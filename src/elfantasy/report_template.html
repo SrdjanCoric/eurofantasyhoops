@@ -511,6 +511,8 @@
     color: var(--muted);
   }
 
+  table.form td.why { color: var(--muted); font-size: 12.5px; font-style: italic; }
+
   .cov {
     font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace;
     letter-spacing: .06em;
@@ -738,13 +740,13 @@
       ? `<div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, (ps.pir / maxPir) * 100).toFixed(1)}%"></div></div>`
       : "";
     return `<tr data-status="${p.status}">
-      <td><span class="who">${esc(p.name)}</span><span class="sub">${esc(p.position)}${p.dorsal ? " · #" + esc(p.dorsal) : ""}</span>${log}</td>
+      <td><span class="who">${esc(p.name)}</span><span class="sub">${esc(p.position)}${p.dorsal ? " · #" + esc(p.dorsal) : ""}${p.registered === false ? " · registration not current" : ""}</span>${log}</td>
       <td><span class="club-tag">${esc(p.club.code)}</span></td>
       <td class="num">${ps ? ps.games : '<span class="nodata">–</span>'}</td>
       <td class="num">${ps ? ps.minutes.toFixed(1) : '<span class="nodata">–</span>'}</td>
-      <td class="num pir">${ps ? ps.pir.toFixed(1) : '<span class="nodata">–</span>'}</td>
-      <td class="bar-cell">${bar}</td>
-      <td class="num">${ps ? ps.pir_per_minute.toFixed(3) : '<span class="nodata">–</span>'}</td>
+      ${ps
+        ? `<td class="num pir">${ps.pir.toFixed(1)}</td><td class="bar-cell">${bar}</td><td class="num">${ps.pir_per_minute.toFixed(3)}</td>`
+        : `<td class="why" colspan="3">${esc(p.why || "no data")}</td>`}
       <td>${p.status === "available" ? '<span class="nodata">available</span>' : `<span class="chip" data-status="${p.status}">${LABEL[p.status]}</span>`}</td>
     </tr>`;
   }
@@ -856,7 +858,8 @@
       .map((r) => {
         const mark = r.won === null ? "" : r.won ? "W" : "L";
         const line = r.cancelled ? "cancelled" : r.for === null ? "to play" : `${r.for}–${r.against}`;
-        return `<li data-r="${mark}"><span class="opp">${esc(r.opponent)}</span><span class="line">${line}</span></li>`;
+        const readable = r.readable ? "" : ' title="no readable box score"';
+        return `<li data-r="${mark}"${readable}><span class="opp">${r.readable ? "◆" : "◇"} ${esc(r.opponent)}</span><span class="line">${line}</span></li>`;
       })
       .join("");
 

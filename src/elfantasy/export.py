@@ -51,6 +51,7 @@ def snapshot(state: LeagueState) -> dict:
                         "against": g.opponent_score,
                         "won": g.won,
                         "cancelled": g.cancelled,
+                        "readable": _was_read(state, team.code, g),
                     }
                     for g in preseason
                 ],
@@ -59,6 +60,7 @@ def snapshot(state: LeagueState) -> dict:
                     {
                         "name": _display_name(p.name),
                         "position": p.position,
+                        "registered": p.active,
                         "dorsal": p.dorsal,
                         "age": p.age,
                         "height": p.height,
@@ -144,7 +146,7 @@ def _form(state: LeagueState, player) -> dict:
 
     line = state.preseason_stats.get(player.code)
     if line is None or not line.games:
-        return {"form": None}
+        return {"form": None, "why": _why_no_form(state, player)}
     return {
         "form": {
             "basis": "preseason",
@@ -164,6 +166,28 @@ def _form(state: LeagueState, player) -> dict:
             ],
         }
     }
+
+
+def _was_read(state: LeagueState, code: str, game) -> bool:
+    """Whether this fixture's box score is one the numbers came from."""
+    report = state.preseason_coverage.get(code)
+    if report is None:
+        return False
+    return f"{game.opponent} ({game.date_label})" in report.read
+
+
+def _why_no_form(state: LeagueState, player) -> str:
+    """Explain a blank, so a missing star does not look like a broken page.
+
+    A player with no preseason number either did not appear in the games whose
+    box scores could be read, or plays for a club none of whose games could be
+    read. Those mean very different things to someone picking a team.
+    """
+    report = state.preseason_coverage.get(player.team_code)
+    if report is None or not report.read:
+        return "no readable box scores for this club yet"
+    games = "game" if len(report.read) == 1 else "games"
+    return f"did not appear in the {len(report.read)} {games} read"
 
 
 def _display_name(name: str) -> str:
