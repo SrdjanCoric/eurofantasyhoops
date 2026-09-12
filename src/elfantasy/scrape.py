@@ -25,10 +25,16 @@ from .models import Injury, InjuryStatus, PreseasonGame, Team
 log = logging.getLogger(__name__)
 
 _TAG = re.compile(r"<[^>]+>")
-_TABLE = re.compile(r"<table.*?</table>", re.S)
-_ROW = re.compile(r"<tr.*?</tr>", re.S)
 _CELL = re.compile(r"<t[dh].*?</t[dh]>", re.S)
+
+# BasketNews wraps its article body in a table of its own, so club tables and
+# club headings all sit nested inside one outer row. Two consequences:
+# grouping the page into <table> blocks swallows the nested tables, and a
+# plain <tr>...</tr> match swallows the headings between them. Matching only
+# innermost rows, then looking up headings by position, survives both.
+_ROW = re.compile(r"<tr(?:(?!<tr\b).)*?</tr>", re.S)
 _HEADING = re.compile(r"<h[1-6][^>]*>(.*?)</h[1-6]>", re.S)
+_RECORD = re.compile(r"\(\s*\d+\s*-\s*\d+\s*\)")
 
 _STATUS_WORDS = {
     "out": InjuryStatus.OUT,
@@ -39,15 +45,16 @@ _STATUS_WORDS = {
     "available": InjuryStatus.AVAILABLE,
 }
 
-# Words that carry no identifying information when matching a scraped club name
-# against an official one ("Crvena Zvezda Meridianbet Belgrade" vs "Crvena
-# Zvezda Meridianbet").
-_NOISE = {
-    "basket", "basketball", "bc", "kk", "fc", "sk", "club", "team",
-    "istanbul", "belgrade", "athens", "tel", "aviv", "madrid", "munich",
-    "milan", "bologna", "kaunas", "piraeus", "paris", "dubai", "villeurbanne",
-    "vitoria", "gasteiz", "valencia",
-}
+# Generic words shared by club names across the league. City names are NOT in
+# here: "Valencia", "Paris" and "Dubai" are the only identifying word in their
+# club's name, and stripping them leaves nothing to match on.
+_NOISE = {"basket", "basketball", "club", "team"}
+
+#: A name must overlap this much with a club's to be accepted...
+_MATCH_THRESHOLD = 0.4
+#: ...and must beat the runner-up by this much. Several clubs share a city, so
+#: "Tel Aviv" alone must never be enough to pick one of them.
+_MATCH_MARGIN = 0.1
 
 
 def _text(fragment: str) -> str:
@@ -67,24 +74,32 @@ def match_team(name: str, teams: Iterable[Team]) -> Team | None:
     """Resolve a scraped club name to an official club.
 
     Scraped names carry sponsors and city suffixes in an unpredictable order,
-    so matching is on distinctive word overlap rather than on equality.
+    so matching is on word overlap rather than equality. Overlap is scored
+    against the union of both names, not the smaller of the two, so a name that
+    shares only a city with a club scores low instead of high — and a match is
+    refused unless it clearly beats the runner-up.
     """
     wanted = _tokens(name)
     if not wanted:
         return None
-    best, best_score = None, 0.0
+
+    scores: list[tuple[float, Team]] = []
     for team in teams:
+        best_for_team = 0.0
         for candidate in (team.name, team.alias):
             have = _tokens(candidate)
             if not have:
                 continue
-            overlap = len(wanted & have)
-            if not overlap:
-                continue
-            score = overlap / min(len(wanted), len(have))
-            if score > best_score:
-                best, best_score = team, score
-    return best if best_score >= 0.5 else None
+            union = wanted | have
+            best_for_team = max(best_for_team, len(wanted & have) / len(union))
+        scores.append((best_for_team, team))
+
+    scores.sort(key=lambda pair: pair[0], reverse=True)
+    if not scores or scores[0][0] < _MATCH_THRESHOLD:
+        return None
+    if len(scores) > 1 and scores[0][0] - scores[1][0] < _MATCH_MARGIN:
+        return None
+    return scores[0][1]
 
 
 # --- injuries --------------------------------------------------------------
@@ -93,39 +108,39 @@ def match_team(name: str, teams: Iterable[Team]) -> Team | None:
 def parse_injuries(page: str, teams: Iterable[Team]) -> list[Injury]:
     """Extract injuries from the BasketNews injury report HTML.
 
-    The report is one table whose rows alternate between a club header (a
-    single cell) and player rows of ``position | player | status | round |
-    comment``.
+    Rows alternate between a club header (a single cell) and player rows of
+    ``position | player | status | round | comment``.
     """
     teams = list(teams)
     injuries: list[Injury] = []
-    for table in _TABLE.findall(page):
-        current: Team | None = None
-        for row in _ROW.findall(table):
-            cells = [c for c in _cells(row) if c]
-            if not cells:
-                continue
-            if len(cells) == 1:
-                matched = match_team(cells[0], teams)
-                if matched:
-                    current = matched
-                continue
-            if current is None or len(cells) < 3:
-                continue
-            name, raw_status = cells[1], cells[2]
-            status = _STATUS_WORDS.get(raw_status.strip().lower())
-            if status is None or name.lower().startswith("player"):
-                continue
-            injuries.append(
-                Injury(
-                    player_name=" ".join(name.split()),
-                    team_code=current.code,
-                    status=status,
-                    round_label=cells[3] if len(cells) > 3 else "",
-                    note=cells[4] if len(cells) > 4 else "",
-                    source="basketnews",
-                )
+    current: Team | None = None
+
+    for row in _ROW.findall(page):
+        cells = [c for c in _cells(row) if c]
+        if not cells:
+            continue
+        if len(cells) == 1:
+            matched = match_team(cells[0], teams)
+            if matched:
+                current = matched
+            continue
+        if current is None or len(cells) < 3:
+            continue
+
+        name, raw_status = cells[1], cells[2]
+        status = _STATUS_WORDS.get(raw_status.strip().lower())
+        if status is None or name.lower().startswith("player"):
+            continue
+        injuries.append(
+            Injury(
+                player_name=" ".join(name.split()),
+                team_code=current.code,
+                status=status,
+                round_label=cells[3] if len(cells) > 3 else "",
+                note=cells[4] if len(cells) > 4 else "",
+                source="basketnews",
             )
+        )
     return injuries
 
 
@@ -139,59 +154,84 @@ def fetch_injuries(teams: Iterable[Team], *, ttl: int | None = None) -> list[Inj
 
 # --- preseason -------------------------------------------------------------
 
-_SCORE = re.compile(r"^(\d{2,3})\s*[-–]\s*(\d{2,3})$")
+#: Scores occasionally carry a note, e.g. ``77-63 (3Q)`` for an abandoned game.
+_SCORE = re.compile(r"^(\d{2,3})\s*[-–]\s*(\d{2,3})")
+
+
+def _club_headings(page: str, teams: list[Team]) -> list[tuple[int, Team]]:
+    """Positions of every heading that names a club in the competition."""
+    found: list[tuple[int, Team]] = []
+    for match in _HEADING.finditer(page):
+        label = _RECORD.sub("", _text(match.group(1))).strip()
+        team = match_team(label, teams) if label else None
+        if team:
+            found.append((match.start(), team))
+    return found
 
 
 def parse_preseason(page: str, teams: Iterable[Team]) -> list[PreseasonGame]:
     """Extract preseason results from the BasketNews preseason tracker HTML.
 
-    Each club has its own ``date | opponent | score | stats`` table, preceded by
-    a heading of the form ``Club Name (W-L)``. Per-player lines are published
-    only as box-score images and are therefore not available here.
+    Each club has a ``date | opponent | score | stats`` table introduced by a
+    heading of the form ``Club Name (W-L)``. Every results row is attributed to
+    the nearest club heading above it. Per-player lines live behind the stats
+    link, not in this table.
     """
     teams = list(teams)
+    headings = _club_headings(page, teams)
+    if not headings:
+        return []
+
     results: list[PreseasonGame] = []
-    for match in _TABLE.finditer(page):
-        heading = _heading_before(page, match.start())
-        team = match_team(heading, teams) if heading else None
-        if team is None:
+    for match in _ROW.finditer(page):
+        above = [team for position, team in headings if position < match.start()]
+        if not above:
             continue
-        for row in _ROW.findall(match.group(0)):
-            cells = _cells(row)
-            if len(cells) < 2 or cells[0].lower().startswith("date"):
-                continue
-            date_label, opponent = cells[0], cells[1]
-            score = cells[2] if len(cells) > 2 else ""
-            if score.lower().startswith("cancel"):
-                results.append(
-                    PreseasonGame(team.code, opponent, date_label, cancelled=True)
-                )
-                continue
-            parsed = _SCORE.match(score)
-            results.append(
-                PreseasonGame(
-                    team_code=team.code,
-                    opponent=opponent,
-                    date_label=date_label,
-                    team_score=int(parsed.group(1)) if parsed else None,
-                    opponent_score=int(parsed.group(2)) if parsed else None,
-                )
+        current = above[-1]
+
+        row = match.group(0)
+        cells = _cells(row)
+        if len(cells) < 2 or cells[0].lower().startswith("date"):
+            continue
+        date_label, opponent = cells[0], cells[1]
+        if not opponent or not re.search(r"[A-Za-z]", opponent):
+            continue
+
+        score = cells[2] if len(cells) > 2 else ""
+        if score.lower().startswith("cancel"):
+            results.append(PreseasonGame(current.code, opponent, date_label, cancelled=True))
+            continue
+
+        parsed = _SCORE.search(score)
+        results.append(
+            PreseasonGame(
+                team_code=current.code,
+                opponent=opponent,
+                date_label=date_label,
+                team_score=int(parsed.group(1)) if parsed else None,
+                opponent_score=int(parsed.group(2)) if parsed else None,
+                stats_url=_stats_link(row),
             )
+        )
     return results
 
 
-def _heading_before(page: str, index: int) -> str | None:
-    """Return the club heading immediately preceding a table.
+_LINK = re.compile(r'href="([^"]+)"')
 
-    Each club's results table is introduced by a heading of the form
-    ``Club Name (W-L)``. The record in brackets is dropped so it cannot
-    interfere with club matching.
+
+def _stats_link(row: str) -> str | None:
+    """The box-score link from a results row, if the row carries one.
+
+    Rows link to whatever the host federation or tournament published — a
+    statistics system, an article, a PDF or a screenshot. Which of those can
+    actually be read is decided later, by :mod:`elfantasy.boxscores`.
     """
-    window = page[max(0, index - 2000) : index]
-    headings = _HEADING.findall(window)
-    if not headings:
-        return None
-    return re.sub(r"\(\s*\d+\s*-\s*\d+\s*\)", "", _text(headings[-1])).strip() or None
+    cells = _CELL.findall(row)
+    for cell in reversed(cells):
+        found = _LINK.search(cell)
+        if found:
+            return html.unescape(found.group(1))
+    return None
 
 
 def fetch_preseason(teams: Iterable[Team], *, ttl: int | None = None) -> list[PreseasonGame]:

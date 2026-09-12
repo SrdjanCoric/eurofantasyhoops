@@ -434,6 +434,93 @@
     font-size: 12.5px;
   }
 
+  /* ---------- form table ---------- */
+
+  .tablewrap {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+
+  table.form { border-collapse: collapse; width: 100%; min-width: 660px; }
+
+  table.form th {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    text-align: left;
+    font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  table.form th.sortable { cursor: pointer; user-select: none; }
+  table.form th.sortable:hover { color: var(--ink); }
+  table.form th[aria-sort] { color: var(--accent); }
+  table.form th .dir { font-size: 9px; margin-left: 3px; }
+
+  table.form td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 14px;
+    vertical-align: baseline;
+  }
+
+  table.form tbody tr:last-child td { border-bottom: 0; }
+  table.form .num { text-align: right; font-variant-numeric: tabular-nums; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+  table.form .pir { font-weight: 600; font-size: 15px; }
+  table.form .who { font-weight: 500; }
+  table.form .sub { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+  table.form tr[data-status="out"] .who { text-decoration: line-through; text-decoration-color: var(--out); }
+
+  .bar-cell { width: 92px; }
+  .bar-track { height: 6px; border-radius: 3px; background: var(--line-soft); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+
+  .log { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .log li { font: 400 11.5px/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+  .log b { color: var(--ink-soft); font-weight: 500; }
+
+  .coverage-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: baseline;
+    margin-bottom: 14px;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+
+  .coverage-note b { color: var(--ink); font-weight: 600; }
+
+  .nodata {
+    font: 400 12px/1 "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--muted);
+  }
+
+  .cov {
+    font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .06em;
+    border-radius: 4px;
+    padding: 4px 6px;
+    white-space: nowrap;
+  }
+
+  .cov[data-has="none"] { color: var(--muted); background: var(--surface-sunk); }
+  .cov[data-has="some"] { color: var(--doubtful); background: var(--doubtful-soft); }
+  .cov[data-has="all"] { color: var(--ok); background: var(--ok-soft); }
+
   .empty {
     padding: 40px 0;
     text-align: center;
@@ -483,6 +570,42 @@
   <dl class="strip" id="strip"></dl>
 
   <div class="section-head">
+    <h2>Preseason form</h2>
+    <p>Minutes and PIR from friendlies, read from the box score of every game whose host published one.</p>
+  </div>
+
+  <div class="coverage-note" id="coverage-note"></div>
+
+  <div class="controls">
+    <div class="field">
+      <label for="q" hidden>Search players or clubs</label>
+      <input id="q" type="search" placeholder="Search a player or club…" autocomplete="off">
+    </div>
+    <label class="toggle" for="onlydata"><input id="onlydata" type="checkbox" checked> With preseason data</label>
+    <label class="toggle" for="onlyfit"><input id="onlyfit" type="checkbox"> Hide unavailable</label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="tablewrap">
+    <table class="form" id="formtable">
+      <thead>
+        <tr>
+          <th class="sortable" data-key="name" scope="col">Player</th>
+          <th scope="col">Club</th>
+          <th class="sortable num" data-key="games" scope="col">G</th>
+          <th class="sortable num" data-key="minutes" scope="col">Min</th>
+          <th class="sortable num" data-key="pir" scope="col">PIR</th>
+          <th class="bar-cell" scope="col"></th>
+          <th class="sortable num" data-key="rate" scope="col">PIR/min</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody id="formbody"></tbody>
+    </table>
+  </div>
+  <p class="empty" id="empty" hidden>Nobody by that name.</p>
+
+  <div class="section-head">
     <h2>Unavailable</h2>
     <p>Every player the injury report lists, most serious first.</p>
   </div>
@@ -494,24 +617,7 @@
     <p>Preseason results in the order they were played, then the registered squad.</p>
   </div>
 
-  <div class="controls">
-    <div class="field">
-      <label class="sr-only" for="q" hidden>Search players or clubs</label>
-      <input id="q" type="search" placeholder="Search a player or club…" autocomplete="off">
-    </div>
-    <label class="toggle" for="only"><input id="only" type="checkbox"> Unavailable only</label>
-    <label class="toggle" for="sort" style="gap:6px">Sort
-      <select id="sort">
-        <option value="form">by preseason form</option>
-        <option value="name">by club name</option>
-        <option value="risk">by players unavailable</option>
-      </select>
-    </label>
-    <span class="count" id="count"></span>
-  </div>
-
   <div class="sheets" id="sheets"></div>
-  <p class="empty" id="empty" hidden>Nobody by that name.</p>
 
   <footer>
     Rosters and fixtures from the official EuroLeague API; injuries and preseason results from
@@ -524,27 +630,26 @@
 <script>
   const DATA = JSON.parse(document.getElementById("payload").textContent);
   const SEVERITY = { out: 0, doubtful: 1, expected: 2, available: 3 };
-  const LABEL = { out: "Out", doubtful: "Doubtful", expected: "Expected back" };
+  const LABEL = { out: "Out", doubtful: "Doubtful", expected: "Expected back", available: "Available" };
 
-  const clubByCode = Object.fromEntries(DATA.clubs.map((c) => [c.code, c]));
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
   const allPlayers = DATA.clubs.flatMap((c) => c.players.map((p) => ({ ...p, club: c })));
   const sidelined = allPlayers
     .filter((p) => p.status !== "available")
     .sort((a, b) => SEVERITY[a.status] - SEVERITY[b.status] || a.name.localeCompare(b.name));
 
   const playedOf = (club) => club.results.filter((r) => r.won !== null);
-  const winRate = (club) => {
-    const played = playedOf(club);
-    return played.length ? played.filter((r) => r.won).length / played.length : -1;
-  };
   const outCount = (club) => club.players.filter((p) => p.status !== "available").length;
 
   // --- masthead figures ---------------------------------------------------
 
   const tip = DATA.opening_tip ? new Date(DATA.opening_tip) : null;
   const days = tip ? Math.max(0, Math.ceil((tip - new Date(DATA.generated)) / 86400000)) : null;
-  const registered = allPlayers.length;
-  const friendlies = DATA.clubs.reduce((n, c) => n + playedOf(c).length, 0);
+  const withData = allPlayers.filter((p) => p.preseason);
+  const gamesRead = DATA.clubs.reduce((n, c) => n + c.coverage.read, 0);
+  const gamesTotal = DATA.clubs.reduce((n, c) => n + c.coverage.total, 0);
 
   document.getElementById("provenance").textContent =
     "Snapshot " + new Date(DATA.generated).toISOString().slice(0, 16).replace("T", " ") + " UTC" +
@@ -552,20 +657,123 @@
 
   const strip = [
     days === null ? null : ["Days to tip-off", days, ""],
-    ["Clubs", DATA.clubs.length, ""],
-    ["Players registered", registered, ""],
+    ["Players with PIR", withData.length, "of " + allPlayers.length],
+    ["Box scores read", gamesRead, "of " + gamesTotal + " games"],
     ["Unavailable", sidelined.length + DATA.unmatched_injuries.length, ""],
-    ["Friendlies played", friendlies, "across all clubs"],
   ].filter(Boolean);
 
   document.getElementById("strip").innerHTML = strip
     .map(([k, v, sub]) => `<div><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ""}</dd></div>`)
     .join("");
 
-  // --- availability board -------------------------------------------------
+  // --- coverage note ------------------------------------------------------
 
-  const esc = (s) =>
-    String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const uncovered = DATA.clubs.filter((c) => c.coverage.read === 0).map((c) => c.code);
+  document.getElementById("coverage-note").innerHTML =
+    `<span><b>${gamesRead} of ${gamesTotal} preseason games</b> had a box score anyone published in a readable form.</span>` +
+    (uncovered.length
+      ? `<span>The other hosts posted theirs as images or not at all, so <b>${uncovered.length} clubs have no PIR yet</b>: ${uncovered.join(", ")}. Their squads still appear below, without numbers.</span>`
+      : "");
+
+  // --- preseason form table ----------------------------------------------
+
+  const bodyEl = document.getElementById("formbody");
+  const emptyEl = document.getElementById("empty");
+  const countEl = document.getElementById("count");
+  const qEl = document.getElementById("q");
+  const onlyDataEl = document.getElementById("onlydata");
+  const onlyFitEl = document.getElementById("onlyfit");
+  const maxPir = Math.max(1, ...withData.map((p) => p.preseason.pir));
+  let sortKey = "pir";
+  let sortDesc = true;
+
+  const VALUE = {
+    name: (p) => p.name.toLowerCase(),
+    games: (p) => (p.preseason ? p.preseason.games : -1),
+    minutes: (p) => (p.preseason ? p.preseason.minutes : -1),
+    pir: (p) => (p.preseason ? p.preseason.pir : -Infinity),
+    rate: (p) => (p.preseason ? p.preseason.pir_per_minute : -Infinity),
+  };
+
+  function row(p) {
+    const ps = p.preseason;
+    const log = ps
+      ? `<ul class="log">${ps.log
+          .map((g) => `<li>${esc(g.opponent)} <b>${g.pir}</b> in ${g.minutes}′</li>`)
+          .join("")}</ul>`
+      : "";
+    const bar = ps
+      ? `<div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, (ps.pir / maxPir) * 100).toFixed(1)}%"></div></div>`
+      : "";
+    return `<tr data-status="${p.status}">
+      <td><span class="who">${esc(p.name)}</span><span class="sub">${esc(p.position)}${p.dorsal ? " · #" + esc(p.dorsal) : ""}</span>${log}</td>
+      <td><span class="club-tag">${esc(p.club.code)}</span></td>
+      <td class="num">${ps ? ps.games : '<span class="nodata">–</span>'}</td>
+      <td class="num">${ps ? ps.minutes.toFixed(1) : '<span class="nodata">–</span>'}</td>
+      <td class="num pir">${ps ? ps.pir.toFixed(1) : '<span class="nodata">–</span>'}</td>
+      <td class="bar-cell">${bar}</td>
+      <td class="num">${ps ? ps.pir_per_minute.toFixed(3) : '<span class="nodata">–</span>'}</td>
+      <td>${p.status === "available" ? '<span class="nodata">available</span>' : `<span class="chip" data-status="${p.status}">${LABEL[p.status]}</span>`}</td>
+    </tr>`;
+  }
+
+  function renderTable() {
+    const q = qEl.value.trim().toLowerCase();
+    let rows = allPlayers.filter((p) => {
+      if (onlyDataEl.checked && !p.preseason) return false;
+      if (onlyFitEl.checked && p.status === "out") return false;
+      if (!q) return true;
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.club.name.toLowerCase().includes(q) ||
+        p.club.code.toLowerCase().includes(q)
+      );
+    });
+
+    const read = VALUE[sortKey];
+    rows.sort((a, b) => {
+      const x = read(a);
+      const y = read(b);
+      const cmp = typeof x === "string" ? x.localeCompare(y) : x - y;
+      return sortDesc ? -cmp : cmp;
+    });
+
+    bodyEl.innerHTML = rows.map(row).join("");
+    countEl.textContent = `${rows.length} players`;
+    emptyEl.hidden = rows.length > 0;
+
+    document.querySelectorAll("#formtable th.sortable").forEach((th) => {
+      const active = th.dataset.key === sortKey;
+      if (active) th.setAttribute("aria-sort", sortDesc ? "descending" : "ascending");
+      else th.removeAttribute("aria-sort");
+      th.querySelector(".dir")?.remove();
+      if (active) th.insertAdjacentHTML("beforeend", `<span class="dir">${sortDesc ? "▼" : "▲"}</span>`);
+    });
+  }
+
+  document.querySelectorAll("#formtable th.sortable").forEach((th) => {
+    th.tabIndex = 0;
+    const activate = () => {
+      const key = th.dataset.key;
+      if (key === sortKey) sortDesc = !sortDesc;
+      else {
+        sortKey = key;
+        sortDesc = key !== "name";
+      }
+      renderTable();
+    };
+    th.addEventListener("click", activate);
+    th.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  [qEl, onlyDataEl, onlyFitEl].forEach((el) => el.addEventListener("input", renderTable));
+
+  // --- availability board -------------------------------------------------
 
   const caseRow = (name, clubLabel, status, note, window_) => `
     <article class="case" data-status="${status}">
@@ -580,54 +788,43 @@
 
   document.getElementById("board").innerHTML =
     sidelined.map((p) => caseRow(p.name, p.club.code, p.status, p.note, p.round)).join("") +
-    DATA.unmatched_injuries
-      .map((i) => caseRow(i.name, i.club, i.status, i.note, i.round))
-      .join("");
+    DATA.unmatched_injuries.map((i) => caseRow(i.name, i.club, i.status, i.note, i.round)).join("");
 
   if (DATA.unmatched_injuries.length) {
     const clubs = [...new Set(DATA.unmatched_injuries.map((i) => i.club))].join(", ");
-    document.getElementById("caveat").innerHTML =
+    const el = document.getElementById("caveat");
+    el.innerHTML =
       `<b>${DATA.unmatched_injuries.length} of these could not be matched to a squad list.</b> ` +
       `${clubs} had not finished registering players when this snapshot was taken, so the ` +
       `injury report names someone the official roster feed does not carry yet.`;
-    document.getElementById("caveat").hidden = false;
+    el.hidden = false;
   }
 
   // --- club sheets --------------------------------------------------------
 
-  const sheetsEl = document.getElementById("sheets");
-  const emptyEl = document.getElementById("empty");
-  const countEl = document.getElementById("count");
-  const qEl = document.getElementById("q");
-  const onlyEl = document.getElementById("only");
-  const sortEl = document.getElementById("sort");
-
   function squadRow(p) {
-    const bits = [p.position, p.height ? p.height + "cm" : null, p.age ? p.age : null]
-      .filter(Boolean)
-      .join(" · ");
+    const ps = p.preseason;
+    const bits = [p.position, p.height ? p.height + "cm" : null, p.age].filter(Boolean).join(" · ");
     return `<li data-status="${p.status}">
       <span class="no">${p.dorsal ? esc(p.dorsal) : "–"}</span>
       <span class="nm">${esc(p.name)}${p.note ? `<em>${esc(p.note)}</em>` : ""}</span>
-      <span class="pos">${esc(bits)}</span>
+      <span class="pos">${ps ? `<b>${ps.pir.toFixed(1)}</b> PIR · ${ps.minutes.toFixed(0)}′` : esc(bits)}</span>
     </li>`;
   }
 
-  function sheet(club, players) {
+  function sheet(club) {
     const played = playedOf(club);
     const missing = outCount(club);
+    const cov = club.coverage;
+    const has = cov.read === 0 ? "none" : cov.read === cov.total ? "all" : "some";
+    const players = [...club.players].sort(
+      (a, b) => (b.preseason?.pir ?? -Infinity) - (a.preseason?.pir ?? -Infinity) || a.name.localeCompare(b.name)
+    );
     const fixtures = club.results
       .map((r) => {
         const mark = r.won === null ? "" : r.won ? "W" : "L";
-        const line = r.cancelled
-          ? "cancelled"
-          : r.for === null
-          ? "to play"
-          : `${r.for}–${r.against}`;
-        return `<li data-r="${mark}">
-          <span class="opp">${esc(r.opponent)}</span>
-          <span class="line">${line}</span>
-        </li>`;
+        const line = r.cancelled ? "cancelled" : r.for === null ? "to play" : `${r.for}–${r.against}`;
+        return `<li data-r="${mark}"><span class="opp">${esc(r.opponent)}</span><span class="line">${line}</span></li>`;
       })
       .join("");
 
@@ -642,41 +839,17 @@
       <ul class="fixtures">${fixtures || '<li data-r=""><span class="opp">No friendlies listed</span><span class="line">–</span></li>'}</ul>
       ${club.players.length < 12 ? `<p class="thin">Squad list still filling: ${club.players.length} players registered so far, so this sheet is incomplete.</p>` : ""}
       <div class="squad">
-        <div class="squad-head"><span>Squad</span><span>${players.length} shown</span></div>
+        <div class="squad-head"><span>Squad</span><span class="cov" data-has="${has}">${cov.read}/${cov.total} box scores</span></div>
         <ul>${players.map(squadRow).join("")}</ul>
       </div>
     </section>`;
   }
 
-  function render() {
-    const q = qEl.value.trim().toLowerCase();
-    const only = onlyEl.checked;
-    const mode = sortEl.value;
+  document.getElementById("sheets").innerHTML = DATA.clubs
+    .slice()
+    .sort((a, b) => b.coverage.read - a.coverage.read || a.name.localeCompare(b.name))
+    .map(sheet)
+    .join("");
 
-    const clubs = DATA.clubs
-      .map((club) => {
-        const clubHit = !q || club.name.toLowerCase().includes(q) || club.code.toLowerCase().includes(q);
-        const players = club.players.filter(
-          (p) => (!only || p.status !== "available") && (clubHit || p.name.toLowerCase().includes(q))
-        );
-        return { club, players };
-      })
-      .filter((entry) => entry.players.length);
-
-    clubs.sort((a, b) => {
-      if (mode === "name") return a.club.name.localeCompare(b.club.name);
-      if (mode === "risk") return outCount(b.club) - outCount(a.club) || a.club.name.localeCompare(b.club.name);
-      return winRate(b.club) - winRate(a.club) || a.club.name.localeCompare(b.club.name);
-    });
-
-    sheetsEl.innerHTML = clubs.map((entry) => sheet(entry.club, entry.players)).join("");
-    const shown = clubs.reduce((n, entry) => n + entry.players.length, 0);
-    countEl.textContent = `${shown} players · ${clubs.length} clubs`;
-    emptyEl.hidden = clubs.length > 0;
-  }
-
-  qEl.addEventListener("input", render);
-  onlyEl.addEventListener("change", render);
-  sortEl.addEventListener("change", render);
-  render();
+  renderTable();
 </script>

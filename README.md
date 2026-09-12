@@ -38,18 +38,32 @@ and Fenerbahce. Taking the roster at face value double-counts them and can
 project a player for a club they have left, so entries are deduplicated on the
 `active` flag.
 
-### Known gap: preseason minutes
+### Preseason PIR, and how far it reaches
 
-Per-player preseason minutes are **not obtainable**. The official API has no
-preseason phase at all, and BasketNews — the only source with complete
-preseason coverage — publishes its box scores as **JPEG images**. SofaScore and
-Proballers block automated access; Flashscore requires signed requests.
+Preseason friendlies are played under whichever federation or tournament hosts
+them, so there is no single feed. Each host runs its own statistics system, and
+`boxscores.py` reads the five that publish machine-readable data:
 
-So preseason contributes team-level information only: results, win rate and a
-small tilt on win probability. The per-player baseline comes from last
-completed season until the new one has enough games, at which point the
-analyser switches over on its own. `PreseasonGame` is the seam where a
-per-player source would plug in if one appears.
+| Source | Games | PIR |
+| --- | --- | --- |
+| FIBA LiveStats / Genius Sports | JSON per game | computed from components |
+| Crete international tournament | HTML tables | computed from components |
+| BasketNews Lithuania | `EFF` column | published |
+| LNB French preseason | `Eval` column | published |
+| SegevStats (Israeli games) | `PIR` column | published |
+
+That currently reads **17 of 69** preseason games. The rest publish box scores
+as JPEG images, as tweets, or not at all.
+
+**Those images are not OCR'd on purpose.** They are clean renders and tesseract
+transcribes the names well, but it merges and drops digits in the dense numeric
+columns — exactly the figures a lineup decision turns on. A wrong PIR is worse
+than a missing one, so uncovered games are reported as uncovered, per club, in
+both the CLI and the report.
+
+Coverage is therefore uneven rather than partial-but-uniform: clubs whose
+friendlies ran through one of the five systems have full per-player numbers,
+and the rest have none yet.
 
 ## What the model does
 
@@ -90,11 +104,14 @@ cannot outweigh a season of real games.
 | Command | Shows |
 | --- | --- |
 | `elfantasy teams` | Clubs, roster sizes, Elo ratings |
+| `elfantasy form [--team X] [--top N] [--min-games N] [--by-minute]` | Preseason minutes and PIR per player |
 | `elfantasy injuries [--team X]` | Injury report, joined to rosters |
 | `elfantasy preseason` | Preseason records and form |
 | `elfantasy schedule [--limit N] [--team X]` | Fixtures with win probability |
 | `elfantasy project [--round N] [--team X] [--top N] [--explain]` | Projected PIR rankings |
 | `elfantasy player NAME` | One player's baseline, status and next fixture |
+| `elfantasy report [--out F]` | Standalone HTML report |
+| `elfantasy export [--out F]` | JSON snapshot behind the report |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
 
@@ -115,6 +132,9 @@ Responses are cached on disk for six hours (`ELFANTASY_CACHE`,
 src/elfantasy/
   api.py       official EuroLeague API client
   scrape.py    BasketNews injury and preseason parsers
+  boxscores.py per-game preseason box scores from five statistics systems
+  preseason.py aggregates box scores into per-player minutes and PIR
+  export.py    JSON snapshot and HTML report rendering
   names.py     matching player names across sources
   ratings.py   Elo and win probability
   fantasy.py   PIR projection model

@@ -122,6 +122,8 @@ class PreseasonGame:
     team_score: int | None = None
     opponent_score: int | None = None
     cancelled: bool = False
+    #: Link to the game's box score, when one was published.
+    stats_url: str | None = None
 
     @property
     def won(self) -> bool | None:

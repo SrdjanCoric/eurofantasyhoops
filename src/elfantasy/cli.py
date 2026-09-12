@@ -227,6 +227,48 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_form(args: argparse.Namespace) -> int:
+    state = _state(args)
+    lines = [
+        line for line in state.preseason_stats.values() if line.games >= args.min_games
+    ]
+    if not lines:
+        console.print("[yellow]No readable preseason box scores yet.[/yellow]")
+        return 1
+    if args.team:
+        lines = [line for line in lines if line.team_code == args.team.upper()]
+
+    lines.sort(key=lambda line: -(line.pir_per_minute if args.by_minute else line.pir))
+    table = Table(title="Preseason form — minutes and PIR from friendlies")
+    for column in ("Player", "Club", "G", "Min", "PIR", "PIR/min", "Status"):
+        table.add_column(column)
+
+    by_code = {p.code: p for p in state.players}
+    for line in lines[: args.top]:
+        player = by_code.get(line.player_code)
+        injury = state.injury_for(player) if player else None
+        table.add_row(
+            line.player_name,
+            line.team_code,
+            str(line.games),
+            f"{line.minutes:.1f}",
+            f"[bold]{line.pir:.1f}[/bold]",
+            f"{line.pir_per_minute:.3f}",
+            injury.status.value if injury else "available",
+        )
+    console.print(table)
+
+    read = sum(len(c.read) for c in state.preseason_coverage.values())
+    total = sum(c.total for c in state.preseason_coverage.values())
+    blind = sorted(
+        code for code, c in state.preseason_coverage.items() if not c.read
+    )
+    console.print(f"[dim]{read} of {total} preseason box scores were readable.[/dim]")
+    if blind:
+        console.print(f"[dim]No PIR yet for: {', '.join(blind)}[/dim]")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="elfantasy", description=__doc__)
     parser.add_argument("--season", default=config.CURRENT_SEASON)
@@ -255,6 +297,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--top", type=int, default=25)
     p.add_argument("--explain", action="store_true")
     p.set_defaults(func=cmd_project)
+
+    p = sub.add_parser("form", help="preseason minutes and PIR per player")
+    p.add_argument("--team")
+    p.add_argument("--top", type=int, default=25)
+    p.add_argument("--min-games", type=int, default=1)
+    p.add_argument("--by-minute", action="store_true", help="rank by PIR per minute")
+    p.set_defaults(func=cmd_form)
 
     p = sub.add_parser("export", help="write a JSON snapshot for the web report")
     p.add_argument("--out", default="report-data.json")

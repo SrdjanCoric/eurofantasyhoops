@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Iterable
 
-from . import api, config, fantasy, ratings, scrape
+from . import api, config, fantasy, preseason as preseason_stats, ratings, scrape
 from .models import (
     Game,
     Injury,
@@ -43,6 +43,10 @@ class LeagueState:
     elo: dict[str, float]
     form: dict[str, float]
     defence: dict[str, float]
+    #: Per-player preseason minutes and PIR, keyed by player code.
+    preseason_stats: dict[str, "preseason_stats.PreseasonLine"] = field(default_factory=dict)
+    #: Which preseason games could be read, per club.
+    preseason_coverage: dict[str, "preseason_stats.Coverage"] = field(default_factory=dict)
     _injury_index: dict[str, Injury] = field(default_factory=dict)
 
     def team(self, code: str) -> Team | None:
@@ -56,6 +60,9 @@ class LeagueState:
 
     def stats_for(self, player: Player) -> PlayerStats | None:
         return self.stats.get(player.code)
+
+    def preseason_for(self, player: Player) -> "preseason_stats.PreseasonLine | None":
+        return self.preseason_stats.get(player.code)
 
     def upcoming(self, *, limit: int | None = None, now: datetime | None = None) -> list[Game]:
         """Unplayed games in chronological order."""
@@ -156,6 +163,10 @@ def load(
     preseason = scrape.fetch_preseason(teams, ttl=ttl) if with_preseason else []
     form = ratings.preseason_form(preseason)
 
+    lines, coverage = (
+        preseason_stats.collect(preseason, players) if with_preseason else ({}, {})
+    )
+
     return LeagueState(
         season=season,
         teams=teams,
@@ -168,6 +179,8 @@ def load(
         elo=elo,
         form=form,
         defence=defence,
+        preseason_stats=lines,
+        preseason_coverage=coverage,
         _injury_index=_index_injuries(injuries, players),
     )
 

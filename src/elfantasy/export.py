@@ -19,7 +19,9 @@ def snapshot(state: LeagueState) -> dict:
     """Build the report payload.
 
     Deliberately carries no previous-season statistics: before a ball has been
-    thrown up, availability and preseason form are the only current evidence.
+    thrown up, availability and preseason minutes and PIR are the only current
+    evidence. Per-club preseason coverage travels with the data so the page can
+    say which numbers are real and which games nobody published readably.
     """
     injury_by_code = {
         code: injury for code, injury in state._injury_index.items()
@@ -51,6 +53,7 @@ def snapshot(state: LeagueState) -> dict:
                     }
                     for g in preseason
                 ],
+                "coverage": _coverage(state, team.code),
                 "players": [
                     {
                         "name": _display_name(p.name),
@@ -71,6 +74,7 @@ def snapshot(state: LeagueState) -> dict:
                             if p.code in injury_by_code
                             else ""
                         ),
+                        **_preseason(state, p),
                     }
                     for p in roster
                 ],
@@ -98,6 +102,36 @@ def snapshot(state: LeagueState) -> dict:
         "opening_tip": next_game[0].date.isoformat() if next_game and next_game[0].date else None,
         "clubs": clubs,
         "unmatched_injuries": unmatched,
+    }
+
+
+def _coverage(state: LeagueState, code: str) -> dict:
+    report = state.preseason_coverage.get(code)
+    if report is None:
+        return {"read": 0, "total": 0, "missing": []}
+    return {
+        "read": len(report.read),
+        "total": report.total,
+        "missing": report.unreadable + report.unlinked,
+    }
+
+
+def _preseason(state: LeagueState, player) -> dict:
+    """Preseason minutes and PIR for one player, when a box score was readable."""
+    line = state.preseason_stats.get(player.code)
+    if line is None or not line.games:
+        return {"preseason": None}
+    return {
+        "preseason": {
+            "games": line.games,
+            "minutes": round(line.minutes, 1),
+            "pir": round(line.pir, 1),
+            "pir_per_minute": round(line.pir_per_minute, 3),
+            "log": [
+                {"opponent": opponent, "minutes": round(minutes, 1), "pir": round(pir, 1)}
+                for opponent, minutes, pir in line.per_game
+            ],
+        }
     }
 
 
