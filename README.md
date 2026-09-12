@@ -52,8 +52,32 @@ them, so there is no single feed. Each host runs its own statistics system, and
 | LNB French preseason | `Eval` column | published |
 | SegevStats (Israeli games) | `PIR` column | published |
 
-That currently reads **17 of 69** preseason games. The rest publish box scores
+That currently reads **15 of 69** preseason games. The rest publish box scores
 as JPEG images, as tweets, or not at all.
+
+### Nothing is trusted without a cross-check
+
+A readable box score is not automatically a correct one. Two published
+SegevStats pages were live-stat pages nobody ever filled in — every minute and
+every rating zero — which would have handed ten Maccabi players a fabricated
+run of scoreless games. Every side now has to pass two checks before its
+numbers count:
+
+* **total player-minutes near 200**, which a regulation game spends. This
+  rejects pages published before the statisticians finished;
+* **points equal to the score on the fixture list**, wherever the source gives
+  scoring components. This rejects reading the wrong game, or the wrong half of
+  the right one.
+
+`elfantasy audit` prints both checks for every game, and rejected games are
+named on the report rather than quietly dropped.
+
+Two things the checks deliberately tolerate. The Crete tournament truncates
+minutes to whole numbers, so its sides total ~175 rather than 200 — its points
+match the official score exactly, so the games are right and the minutes are
+merely coarse. And a player recorded under a different given name (box scores
+list Maozinha Pereira as "Joao PEREIRA") is recovered by a surname match, but
+only when exactly one player in that club's squad could possibly be meant.
 
 **Those images are not OCR'd on purpose.** They are clean renders and tesseract
 transcribes the names well, but it merges and drops digits in the dense numeric
@@ -112,8 +136,23 @@ cannot outweigh a season of real games.
 | `elfantasy player NAME` | One player's baseline, status and next fixture |
 | `elfantasy report [--out F]` | Standalone HTML report |
 | `elfantasy export [--out F]` | JSON snapshot behind the report |
+| `elfantasy audit` | Cross-check every box score that was read |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
+
+## Keeping it current
+
+```sh
+./refresh.sh
+```
+
+Re-reads every source past the cache and rebuilds `report.html`. Run it after a
+round of games.
+
+The report shows whichever evidence is current: preseason friendlies now, and
+the real season's minutes and PIR once games are being played. That switch is
+automatic — the page relabels itself and nothing needs editing when the season
+tips off.
 
 ## Install
 

@@ -24,6 +24,14 @@ log = logging.getLogger(__name__)
 #: sources not at all — so the squad itself identifies which half is ours.
 MIN_ROSTER_MATCHES = 3
 
+#: Plausible range for one side's total player-minutes. A 40-minute game spends
+#: 200; sources that truncate minutes report a little under, overtime a little
+#: over. Well outside that band means the page was published before the
+#: statisticians finished it — live-stat pages left at zero are common — and its
+#: numbers are not a record of anything.
+MIN_TEAM_MINUTES = 150.0
+MAX_TEAM_MINUTES = 320.0
+
 
 @dataclass
 class GameLine:
@@ -69,10 +77,12 @@ class Coverage:
     read: list[str] = field(default_factory=list)
     unreadable: list[str] = field(default_factory=list)
     unlinked: list[str] = field(default_factory=list)
+    #: Games whose box score was readable but failed its consistency check.
+    rejected: list[str] = field(default_factory=list)
 
     @property
     def total(self) -> int:
-        return len(self.read) + len(self.unreadable) + len(self.unlinked)
+        return len(self.read) + len(self.unreadable) + len(self.unlinked) + len(self.rejected)
 
 
 def _our_side(box: BoxScore, roster: list[Player]) -> list[PlayerLine] | None:
@@ -85,6 +95,25 @@ def _our_side(box: BoxScore, roster: list[Player]) -> list[PlayerLine] | None:
         if hits > best_hits:
             best, best_hits = lines, hits
     return best if best_hits >= MIN_ROSTER_MATCHES else None
+
+
+def check(side: list[PlayerLine], reported_points: int | None) -> str | None:
+    """Say why a box score should not be trusted, or ``None`` if it holds up.
+
+    Two independent checks. Total player-minutes must land near the 200 a
+    regulation game spends, which rejects pages the statisticians never
+    finished. Where the source gives scoring components, the side's points must
+    equal the score the fixture list reports, which rejects reading the wrong
+    game or the wrong half of one.
+    """
+    minutes = sum(line.minutes for line in side)
+    if not MIN_TEAM_MINUTES <= minutes <= MAX_TEAM_MINUTES:
+        return f"team total of {minutes:.0f} player-minutes"
+
+    points = sum(line.points for line in side)
+    if points and reported_points and abs(points - reported_points) > 1:
+        return f"{points:.0f} points against a reported {reported_points}"
+    return None
 
 
 def collect(
@@ -124,9 +153,19 @@ def collect(
             report.unreadable.append(label)
             continue
 
+        objection = check(side, game.team_score)
+        if objection is not None:
+            log.warning("rejected %s vs %s: %s", game.team_code, game.opponent, objection)
+            report.rejected.append(f"{label} — {objection}")
+            continue
+
         report.read.append(label)
         for entry in side:
-            player = best_match(entry.name, roster, key=lambda p: p.name)
+            # The side is settled by now, so a looser match is safe here: the
+            # pool is one club's squad, not the whole league.
+            player = best_match(
+                entry.name, roster, key=lambda p: p.name, on_unique_part=True
+            )
             if player is None:
                 continue
             line = lines.setdefault(

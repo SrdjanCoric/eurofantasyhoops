@@ -67,3 +67,44 @@ def test_a_game_linked_to_an_unreadable_source_is_reported_separately():
     _, coverage = collect(games, ROSTER)
     assert coverage["ZAL"].unreadable == ["Rio Breogan (Aug 29)"]
     assert coverage["ZAL"].read == []
+
+
+from elfantasy.boxscores import PlayerLine as _PL
+from elfantasy.preseason import MAX_TEAM_MINUTES, check
+
+
+def full_side(minutes=16.7, points=0.0, n=12):
+    return [_PL(name=f"P{i}", minutes=minutes, points=points) for i in range(n)]
+
+
+def test_a_box_score_that_adds_up_is_accepted():
+    assert check(full_side(), reported_points=None) is None
+
+
+def test_a_box_score_left_at_zero_minutes_is_rejected():
+    # Live-stat pages are routinely published before anyone fills them in.
+    objection = check(full_side(minutes=0.0), reported_points=84)
+    assert objection is not None and "player-minutes" in objection
+
+
+def test_a_half_filled_box_score_is_rejected():
+    assert check(full_side(minutes=5.0), reported_points=95) is not None
+
+
+def test_an_implausibly_long_game_is_rejected():
+    assert check(full_side(minutes=MAX_TEAM_MINUTES), reported_points=None) is not None
+
+
+def test_points_disagreeing_with_the_reported_score_are_rejected():
+    # Catches reading the wrong game, or the wrong half of the right one.
+    objection = check(full_side(points=10.0), reported_points=85)
+    assert objection is not None and "points" in objection
+
+
+def test_points_matching_the_reported_score_are_accepted():
+    assert check(full_side(points=10.0), reported_points=120) is None
+
+
+def test_the_points_check_is_skipped_when_the_source_gives_no_scoring():
+    # Sources that publish only minutes and a rating have nothing to compare.
+    assert check(full_side(points=0.0), reported_points=85) is None

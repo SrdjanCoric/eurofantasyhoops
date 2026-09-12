@@ -269,6 +269,62 @@ def cmd_form(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit(args: argparse.Namespace) -> int:
+    """Cross-check every box score that was read against independent signals."""
+    from . import boxscores, preseason as preseason_module
+
+    state = _state(args)
+    by_team: dict[str, list] = {}
+    for player in state.players:
+        by_team.setdefault(player.team_code, []).append(player)
+
+    table = Table(title="Box score audit")
+    for column in ("Club", "Opponent", "Reported", "Box", "Minutes", "Matched", "Source", "Verdict"):
+        table.add_column(column)
+
+    problems = 0
+    for game in state.preseason:
+        if game.team_score is None or game.cancelled:
+            continue
+        if not boxscores.supported(game.stats_url):
+            continue
+        box = boxscores.fetch(game.stats_url)
+        side = preseason_module._our_side(box, by_team.get(game.team_code, [])) if box else None
+        if side is None:
+            continue
+
+        minutes = sum(line.minutes for line in side)
+        points = sum(line.points for line in side)
+        matched = sum(
+            1
+            for line in side
+            if __import__("elfantasy.names", fromlist=["best_match"]).best_match(
+                line.name, by_team.get(game.team_code, []), key=lambda p: p.name,
+                on_unique_part=True,
+            )
+        )
+        objection = preseason_module.check(side, game.team_score)
+        if objection:
+            problems += 1
+        table.add_row(
+            game.team_code,
+            game.opponent[:26],
+            str(game.team_score),
+            f"{points:.0f}" if points else "—",
+            f"{minutes:.0f}",
+            f"{matched}/{len(side)}",
+            box.source,
+            "[red]rejected[/red]" if objection else "[green]ok[/green]",
+        )
+
+    console.print(table)
+    console.print(
+        "[dim]Reported is the score on the fixture list; Box is the points in the box score. "
+        "Where both exist they must agree.[/dim]"
+    )
+    return 1 if problems else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="elfantasy", description=__doc__)
     parser.add_argument("--season", default=config.CURRENT_SEASON)
@@ -304,6 +360,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--min-games", type=int, default=1)
     p.add_argument("--by-minute", action="store_true", help="rank by PIR per minute")
     p.set_defaults(func=cmd_form)
+
+    p = sub.add_parser("audit", help="cross-check the box scores that were read")
+    p.set_defaults(func=cmd_audit)
 
     p = sub.add_parser("export", help="write a JSON snapshot for the web report")
     p.add_argument("--out", default="report-data.json")

@@ -293,18 +293,63 @@ def _segevstats(url: str) -> BoxScore:
     )
 
 
+#: LNB writes ``No | Joueur | 5d | Min | ... | Eval``. Cells in the middle of a
+#: row merge unpredictably — "0 - 0 0" arrives as one cell — so the row length
+#: varies and header positions cannot be trusted past the first few columns.
+#: Both figures wanted here are safe from that: minutes sit before any merge,
+#: and the rating is always the final cell.
+_LNB_MINUTES_AT = 3
+_LNB_HEADERS = ("No", "Joueur", "5d", "Min", "Pts")
+
+
 def _lnb(url: str) -> BoxScore:
     """French preseason game boxes, which label the side above each table."""
-    counter = iter(range(99))
+    box = BoxScore("lnb", url)
+    page = get_text(url, suffix=".html")
 
-    def team(header: list[str], table: str) -> str:
-        label = re.search(r"(Domicile|Visiteur)\s*:\s*([^<|]+)", _text(table))
-        return label.group(2).strip() if label else f"team {next(counter) + 1}"
+    for table in _TABLE.findall(page):
+        rows = _ROW.findall(table)
+        if not rows:
+            continue
 
-    return _column_table(
-        url, "lnb", name_header="Joueur", minutes_header="Min", pir_header="Eval",
-        team_from=team,
-    )
+        header_at = next(
+            (
+                index
+                for index, row in enumerate(rows[:4])
+                if _cells(row)[: len(_LNB_HEADERS)] == list(_LNB_HEADERS)
+            ),
+            None,
+        )
+        if header_at is None:
+            continue
+
+        label = re.search(r"(?:Domicile|Visiteur)\s*:\s*(.{1,40}?)\s+No\s+Joueur", _text(table))
+        team = label.group(1).strip() if label else f"team {len(box.teams) + 1}"
+
+        # The first player's cells run on from the header row's own cells.
+        header_cells = _cells(rows[header_at])
+        candidates = [header_cells[len(_LNB_HEADERS) + 14:]]
+        candidates += [_cells(row) for row in rows[header_at + 1:]]
+
+        lines = []
+        for cells in candidates:
+            if len(cells) <= _LNB_MINUTES_AT + 1:
+                continue
+            name = cells[1]
+            if not re.search(r"[A-Za-z]{2}", name) or name.upper().startswith(
+                ("TOTAL", "EQUIPE", "POURCENTAGE")
+            ):
+                continue
+            lines.append(
+                PlayerLine(
+                    name=name,
+                    minutes=_minutes(cells[_LNB_MINUTES_AT]),
+                    reported_pir=_number(cells[-1]),
+                )
+            )
+        if lines:
+            box.teams[team] = lines
+    return box
 
 
 _ADAPTERS: list[tuple[re.Pattern[str], Callable[[str], BoxScore]]] = [

@@ -572,8 +572,8 @@
   <dl class="strip" id="strip"></dl>
 
   <div class="section-head">
-    <h2>Preseason form</h2>
-    <p>Minutes and PIR from friendlies, read from the box score of every game whose host published one.</p>
+    <h2 id="form-heading">Form</h2>
+    <p id="form-blurb"></p>
   </div>
 
   <div class="coverage-note" id="coverage-note"></div>
@@ -583,7 +583,7 @@
       <label for="q" hidden>Search players or clubs</label>
       <input id="q" type="search" placeholder="Search a player or club…" autocomplete="off">
     </div>
-    <label class="toggle" for="onlydata"><input id="onlydata" type="checkbox" checked> With preseason data</label>
+    <label class="toggle" for="onlydata"><input id="onlydata" type="checkbox" checked> <span id="onlydata-label">With data</span></label>
     <label class="toggle" for="onlyfit"><input id="onlyfit" type="checkbox"> Hide unavailable</label>
     <span class="count" id="count"></span>
   </div>
@@ -652,7 +652,7 @@
 
   const tip = DATA.opening_tip ? new Date(DATA.opening_tip) : null;
   const days = tip ? Math.max(0, Math.ceil((tip - new Date(DATA.generated)) / 86400000)) : null;
-  const withData = allPlayers.filter((p) => p.preseason);
+  const withData = allPlayers.filter((p) => p.form);
   const gamesRead = DATA.clubs.reduce((n, c) => n + c.coverage.read, 0);
   const gamesTotal = DATA.clubs.reduce((n, c) => n + c.coverage.total, 0);
 
@@ -661,9 +661,9 @@
     (tip ? " · round 1 tips " + tip.toUTCString().slice(0, 16) : "");
 
   const strip = [
-    days === null ? null : ["Days to tip-off", days, ""],
+    days === null || DATA.basis === "season" ? null : ["Days to tip-off", days, ""],
     ["Players with PIR", withData.length, "of " + allPlayers.length],
-    ["Box scores read", gamesRead, "of " + gamesTotal + " games"],
+    DATA.basis === "season" ? null : ["Box scores read", gamesRead, "of " + gamesTotal + " games"],
     ["Unavailable", sidelined.length + DATA.unmatched_injuries.length, ""],
   ].filter(Boolean);
 
@@ -671,14 +671,36 @@
     .map(([k, v, sub]) => `<div><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ""}</dd></div>`)
     .join("");
 
+  // --- what the numbers are based on --------------------------------------
+
+  const isPreseason = DATA.basis !== "season";
+  document.getElementById("form-heading").textContent = isPreseason
+    ? "Preseason form"
+    : "Season form";
+  document.getElementById("form-blurb").textContent = isPreseason
+    ? "Minutes and PIR from friendlies, read from the box score of every game whose host published one."
+    : `Minutes and PIR from ${DATA.season} games played so far, from the official EuroLeague statistics.`;
+  document.getElementById("onlydata-label").textContent = isPreseason
+    ? "With preseason data"
+    : "With games played";
+
   // --- coverage note ------------------------------------------------------
 
   const uncovered = DATA.clubs.filter((c) => c.coverage.read === 0).map((c) => c.code);
-  document.getElementById("coverage-note").innerHTML =
-    `<span><b>${gamesRead} of ${gamesTotal} preseason games</b> had a box score anyone published in a readable form.</span>` +
-    (uncovered.length
-      ? `<span>The other hosts posted theirs as images or not at all, so <b>${uncovered.length} clubs have no PIR yet</b>: ${uncovered.join(", ")}. Their squads still appear below, without numbers.</span>`
-      : "");
+  const rejected = DATA.clubs.flatMap((c) => (c.coverage.rejected || []).map((r) => `${c.code} ${r}`));
+  const note = document.getElementById("coverage-note");
+  if (isPreseason) {
+    note.innerHTML =
+      `<span><b>${gamesRead} of ${gamesTotal} preseason games</b> had a box score anyone published in a readable form.</span>` +
+      (uncovered.length
+        ? `<span>The other hosts posted theirs as images or not at all, so <b>${uncovered.length} clubs have no PIR yet</b>: ${uncovered.join(", ")}. Their squads still appear below, without numbers.</span>`
+        : "") +
+      (rejected.length
+        ? `<span><b>${rejected.length} box scores were read but thrown out</b> for not adding up — ${rejected.join("; ")}.</span>`
+        : "");
+  } else {
+    note.hidden = true;
+  }
 
   // --- preseason form table ----------------------------------------------
 
@@ -688,20 +710,20 @@
   const qEl = document.getElementById("q");
   const onlyDataEl = document.getElementById("onlydata");
   const onlyFitEl = document.getElementById("onlyfit");
-  const maxPir = Math.max(1, ...withData.map((p) => p.preseason.pir));
+  const maxPir = Math.max(1, ...withData.map((p) => p.form.pir));
   let sortKey = "pir";
   let sortDesc = true;
 
   const VALUE = {
     name: (p) => p.name.toLowerCase(),
-    games: (p) => (p.preseason ? p.preseason.games : -1),
-    minutes: (p) => (p.preseason ? p.preseason.minutes : -1),
-    pir: (p) => (p.preseason ? p.preseason.pir : -Infinity),
-    rate: (p) => (p.preseason ? p.preseason.pir_per_minute : -Infinity),
+    games: (p) => (p.form ? p.form.games : -1),
+    minutes: (p) => (p.form ? p.form.minutes : -1),
+    pir: (p) => (p.form ? p.form.pir : -Infinity),
+    rate: (p) => (p.form ? p.form.pir_per_minute : -Infinity),
   };
 
   function row(p) {
-    const ps = p.preseason;
+    const ps = p.form;
     const log = ps
       ? `<ul class="log">${ps.log
           .map((g) => {
@@ -730,7 +752,7 @@
   function renderTable() {
     const q = qEl.value.trim().toLowerCase();
     let rows = allPlayers.filter((p) => {
-      if (onlyDataEl.checked && !p.preseason) return false;
+      if (onlyDataEl.checked && !p.form) return false;
       if (onlyFitEl.checked && p.status === "out") return false;
       if (!q) return true;
       return (
@@ -813,7 +835,7 @@
   // --- club sheets --------------------------------------------------------
 
   function squadRow(p) {
-    const ps = p.preseason;
+    const ps = p.form;
     const bits = [p.position, p.height ? p.height + "cm" : null, p.age].filter(Boolean).join(" · ");
     return `<li data-status="${p.status}">
       <span class="no">${p.dorsal ? esc(p.dorsal) : "–"}</span>
@@ -828,7 +850,7 @@
     const cov = club.coverage;
     const has = cov.read === 0 ? "none" : cov.read === cov.total ? "all" : "some";
     const players = [...club.players].sort(
-      (a, b) => (b.preseason?.pir ?? -Infinity) - (a.preseason?.pir ?? -Infinity) || a.name.localeCompare(b.name)
+      (a, b) => (b.form?.pir ?? -Infinity) - (a.form?.pir ?? -Infinity) || a.name.localeCompare(b.name)
     );
     const fixtures = club.results
       .map((r) => {

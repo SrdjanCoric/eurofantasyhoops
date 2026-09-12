@@ -33,17 +33,50 @@ def similarity(left: str, right: str) -> float:
     return len(a & b) / min(len(a), len(b))
 
 
+#: A name part must be at least this long to identify someone on its own.
+_DISTINCTIVE = 4
+
+
 def best_match(
-    name: str, candidates: Iterable[T], key, *, threshold: float = 0.6
+    name: str,
+    candidates: Iterable[T],
+    key,
+    *,
+    threshold: float = 0.6,
+    on_unique_part: bool = False,
 ) -> T | None:
     """Pick the candidate whose name best matches ``name``.
 
     Returns ``None`` rather than a weak guess when nothing clears ``threshold``;
     a wrong injury attached to the wrong player is worse than a missing one.
+
+    ``on_unique_part`` adds a narrow fallback for players recorded under a
+    different given name — box scores list Maozinha Pereira as "Joao PEREIRA",
+    which shares only a surname and so scores 0.5. The fallback accepts a
+    single shared part, but only when it is long enough to identify someone and
+    only when exactly one candidate shares anything at all. Use it only within
+    a pool already narrowed to one club, where that is nearly always decisive.
     """
+    candidates = list(candidates)
     best, best_score = None, 0.0
     for candidate in candidates:
         score = similarity(name, key(candidate))
         if score > best_score:
             best, best_score = candidate, score
-    return best if best_score >= threshold else None
+    if best_score >= threshold:
+        return best
+
+    if not on_unique_part:
+        return None
+
+    parts = normalise(name)
+    shared = [
+        candidate
+        for candidate in candidates
+        if any(
+            part in normalise(key(candidate))
+            for part in parts
+            if len(part) >= _DISTINCTIVE
+        )
+    ]
+    return shared[0] if len(shared) == 1 else None

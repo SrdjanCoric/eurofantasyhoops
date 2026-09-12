@@ -11,6 +11,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import config
 from .analyze import LeagueState
 from .models import InjuryStatus
 
@@ -74,7 +75,7 @@ def snapshot(state: LeagueState) -> dict:
                             if p.code in injury_by_code
                             else ""
                         ),
-                        **_preseason(state, p),
+                        **_form(state, p),
                     }
                     for p in roster
                 ],
@@ -98,6 +99,7 @@ def snapshot(state: LeagueState) -> dict:
     next_game = state.upcoming(limit=1)
     return {
         "season": state.season,
+        "basis": "season" if state.stats_season == config.CURRENT_SEASON else "preseason",
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "opening_tip": next_game[0].date.isoformat() if next_game and next_game[0].date else None,
         "clubs": clubs,
@@ -113,16 +115,39 @@ def _coverage(state: LeagueState, code: str) -> dict:
         "read": len(report.read),
         "total": report.total,
         "missing": report.unreadable + report.unlinked,
+        "rejected": report.rejected,
     }
 
 
-def _preseason(state: LeagueState, player) -> dict:
-    """Preseason minutes and PIR for one player, when a box score was readable."""
+def _form(state: LeagueState, player) -> dict:
+    """Current minutes and PIR for one player.
+
+    Before the competition starts that means friendlies; once real games are
+    being played it means those instead, and the page relabels itself. Which
+    basis was used travels with the numbers so the two are never mistaken for
+    each other.
+    """
+    if state.stats_season == config.CURRENT_SEASON:
+        season = state.stats.get(player.code)
+        if season and season.games_played:
+            return {
+                "form": {
+                    "basis": "season",
+                    "games": int(season.games_played),
+                    "minutes": round(season.minutes, 1),
+                    "pir": round(season.pir, 1),
+                    "pir_per_minute": round(season.pir_per_minute, 3),
+                    "log": [],
+                }
+            }
+        return {"form": None}
+
     line = state.preseason_stats.get(player.code)
     if line is None or not line.games:
-        return {"preseason": None}
+        return {"form": None}
     return {
-        "preseason": {
+        "form": {
+            "basis": "preseason",
             "games": line.games,
             "minutes": round(line.minutes, 1),
             "pir": round(line.pir, 1),
