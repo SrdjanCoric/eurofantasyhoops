@@ -9,7 +9,7 @@ import sys
 from rich.console import Console
 from rich.table import Table
 
-from . import analyze, config, fantasy
+from . import analyze, config, export, fantasy
 from .models import InjuryStatus
 
 console = Console()
@@ -198,6 +198,35 @@ def cmd_player(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    state = _state(args)
+    path = export.write(state, Path(args.out))
+    payload = export.snapshot(state)
+    players = sum(len(c["players"]) for c in payload["clubs"])
+    unavailable = sum(
+        1
+        for club in payload["clubs"]
+        for player in club["players"]
+        if player["status"] != "available"
+    )
+    console.print(
+        f"Wrote [bold]{path}[/bold] — {len(payload['clubs'])} clubs, "
+        f"{players} players, {unavailable} unavailable"
+    )
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    state = _state(args)
+    path = export.write_report(state, Path(args.out))
+    console.print(f"Wrote [bold]{path}[/bold] — open it in a browser")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="elfantasy", description=__doc__)
     parser.add_argument("--season", default=config.CURRENT_SEASON)
@@ -226,6 +255,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--top", type=int, default=25)
     p.add_argument("--explain", action="store_true")
     p.set_defaults(func=cmd_project)
+
+    p = sub.add_parser("export", help="write a JSON snapshot for the web report")
+    p.add_argument("--out", default="report-data.json")
+    p.set_defaults(func=cmd_export)
+
+    p = sub.add_parser("report", help="render the standalone HTML report")
+    p.add_argument("--out", default="report.html")
+    p.set_defaults(func=cmd_report)
 
     p = sub.add_parser("player", help="one player's baseline, status and projection")
     p.add_argument("name")

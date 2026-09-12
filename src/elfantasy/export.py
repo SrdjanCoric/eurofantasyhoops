@@ -1,0 +1,129 @@
+"""Snapshot the league state as JSON for the web report.
+
+The report is a static page, so it cannot scrape or call the API itself. This
+writes everything it needs — rosters, availability and preseason results — into
+one file, stamped with the time it was taken.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .analyze import LeagueState
+from .models import InjuryStatus
+
+
+def snapshot(state: LeagueState) -> dict:
+    """Build the report payload.
+
+    Deliberately carries no previous-season statistics: before a ball has been
+    thrown up, availability and preseason form are the only current evidence.
+    """
+    injury_by_code = {
+        code: injury for code, injury in state._injury_index.items()
+    }
+    matched_ids = {id(injury) for injury in injury_by_code.values()}
+
+    clubs = []
+    for team in sorted(state.teams, key=lambda t: t.name):
+        preseason = [g for g in state.preseason if g.team_code == team.code]
+        decided = [g for g in preseason if g.won is not None]
+        roster = sorted(state.roster(team.code), key=lambda p: p.name)
+
+        clubs.append(
+            {
+                "code": team.code,
+                "name": team.name,
+                "alias": team.alias,
+                "country": team.country,
+                "wins": sum(1 for g in decided if g.won),
+                "losses": sum(1 for g in decided if not g.won),
+                "results": [
+                    {
+                        "opponent": g.opponent,
+                        "date": g.date_label,
+                        "for": g.team_score,
+                        "against": g.opponent_score,
+                        "won": g.won,
+                        "cancelled": g.cancelled,
+                    }
+                    for g in preseason
+                ],
+                "players": [
+                    {
+                        "name": _display_name(p.name),
+                        "position": p.position,
+                        "dorsal": p.dorsal,
+                        "age": p.age,
+                        "height": p.height,
+                        "status": (
+                            injury_by_code[p.code].status.value
+                            if p.code in injury_by_code
+                            else InjuryStatus.AVAILABLE.value
+                        ),
+                        "note": (
+                            injury_by_code[p.code].note if p.code in injury_by_code else ""
+                        ),
+                        "round": (
+                            injury_by_code[p.code].round_label
+                            if p.code in injury_by_code
+                            else ""
+                        ),
+                    }
+                    for p in roster
+                ],
+            }
+        )
+
+    # Injuries the roster feed cannot confirm yet, kept rather than dropped:
+    # several clubs had not finished registering players at snapshot time.
+    unmatched = [
+        {
+            "name": injury.player_name,
+            "club": injury.team_code,
+            "status": injury.status.value,
+            "note": injury.note,
+            "round": injury.round_label,
+        }
+        for injury in state.injuries
+        if id(injury) not in matched_ids
+    ]
+
+    next_game = state.upcoming(limit=1)
+    return {
+        "season": state.season,
+        "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "opening_tip": next_game[0].date.isoformat() if next_game and next_game[0].date else None,
+        "clubs": clubs,
+        "unmatched_injuries": unmatched,
+    }
+
+
+def _display_name(name: str) -> str:
+    """Turn ``SURNAME, FIRST`` into ``First Surname``."""
+    if "," not in name:
+        return name.title()
+    surname, first = (part.strip() for part in name.split(",", 1))
+    return f"{first.title()} {surname.title()}"
+
+
+def write(state: LeagueState, path: Path) -> Path:
+    path.write_text(json.dumps(snapshot(state), indent=2), encoding="utf-8")
+    return path
+
+
+TEMPLATE = Path(__file__).with_name("report_template.html")
+
+
+def write_report(state: LeagueState, path: Path) -> Path:
+    """Render the standalone HTML report with the snapshot embedded.
+
+    The page cannot reach the API or the scraped sources itself, so the data is
+    inlined. ``</`` is escaped so a club or player name can never close the
+    script element early.
+    """
+    payload = json.dumps(snapshot(state), separators=(",", ":")).replace("</", "<\\/")
+    path.write_text(TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", payload), encoding="utf-8")
+    return path

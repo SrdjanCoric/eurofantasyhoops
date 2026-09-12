@@ -1,0 +1,682 @@
+<title>EuroLeague Readiness Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ground: #e9edf4;
+    --surface: #ffffff;
+    --surface-sunk: #f3f6fa;
+    --ink: #0e1726;
+    --ink-soft: #47546a;
+    --muted: #6b7a91;
+    --line: #d3dae6;
+    --line-soft: #e4e9f1;
+    --accent: #1e47c9;
+    --accent-soft: #e7ecfb;
+    --out: #b5322a;
+    --out-soft: #fae9e7;
+    --doubtful: #9a6408;
+    --doubtful-soft: #fbf0dc;
+    --ok: #1c6f47;
+    --ok-soft: #e4f2ea;
+    --shadow: 0 1px 2px rgba(14, 23, 38, .06), 0 8px 20px -12px rgba(14, 23, 38, .18);
+    --radius: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0b1018;
+      --surface: #141c29;
+      --surface-sunk: #101827;
+      --ink: #e6ecf6;
+      --ink-soft: #aab7cb;
+      --muted: #8695ad;
+      --line: #263246;
+      --line-soft: #1d2737;
+      --accent: #7a97ff;
+      --accent-soft: #1b2845;
+      --out: #f08b80;
+      --out-soft: #3a1d1a;
+      --doubtful: #e8b45c;
+      --doubtful-soft: #372814;
+      --ok: #6cc79a;
+      --ok-soft: #14301f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px -14px rgba(0, 0, 0, .7);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0b1018;
+    --surface: #141c29;
+    --surface-sunk: #101827;
+    --ink: #e6ecf6;
+    --ink-soft: #aab7cb;
+    --muted: #8695ad;
+    --line: #263246;
+    --line-soft: #1d2737;
+    --accent: #7a97ff;
+    --accent-soft: #1b2845;
+    --out: #f08b80;
+    --out-soft: #3a1d1a;
+    --doubtful: #e8b45c;
+    --doubtful-soft: #372814;
+    --ok: #6cc79a;
+    --ok-soft: #14301f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px -14px rgba(0, 0, 0, .7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 15px/1.55 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 36px 72px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead { display: flex; flex-direction: column; gap: 6px; }
+
+  .eyebrow {
+    font: 500 12px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0;
+    font: 700 clamp(38px, 7vw, 60px)/.95 "Barlow Condensed", "Arial Narrow", sans-serif;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    margin: 4px 0 0;
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+
+  .provenance {
+    margin-top: 14px;
+    font: 400 12.5px/1.5 "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--muted);
+  }
+
+  /* ---------- countdown strip ---------- */
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 1px;
+    margin-top: 28px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .strip div { background: var(--surface); padding: 14px 16px; }
+
+  .strip dt {
+    font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .strip dd {
+    margin: 7px 0 0;
+    font: 600 30px/1 "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .strip dd small {
+    font: 400 12px/1 "IBM Plex Sans", sans-serif;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  /* ---------- section headers ---------- */
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 52px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font: 600 clamp(22px, 3.4vw, 28px)/1.1 "Barlow Condensed", "Arial Narrow", sans-serif;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+  }
+
+  .section-head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 52ch; }
+
+  /* ---------- availability board ---------- */
+
+  .board { display: flex; flex-direction: column; gap: 8px; }
+
+  .case {
+    display: grid;
+    grid-template-columns: 5px 1fr auto;
+    gap: 0 16px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .case .bar { align-self: stretch; background: var(--muted); }
+  .case[data-status="out"] .bar { background: var(--out); }
+  .case[data-status="doubtful"] .bar { background: var(--doubtful); }
+  .case[data-status="expected"] .bar { background: var(--ok); }
+
+  .case .who { padding: 12px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .case .who b { font-weight: 600; font-size: 15.5px; }
+  .case .who .note { color: var(--ink-soft); font-size: 13.5px; }
+  .case .meta { padding: 12px 16px 12px 0; display: flex; align-items: center; gap: 10px; }
+
+  .club-tag {
+    font: 500 11.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .06em;
+    color: var(--ink-soft);
+    background: var(--surface-sunk);
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    padding: 4px 6px;
+  }
+
+  .chip {
+    font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 5px 7px;
+    white-space: nowrap;
+  }
+
+  .chip[data-status="out"] { color: var(--out); background: var(--out-soft); }
+  .chip[data-status="doubtful"] { color: var(--doubtful); background: var(--doubtful-soft); }
+  .chip[data-status="expected"] { color: var(--ok); background: var(--ok-soft); }
+
+  .window { font: 400 12.5px/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+
+  .caveat {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-sunk);
+    color: var(--ink-soft);
+    font-size: 13.5px;
+  }
+
+  .caveat b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- controls ---------- */
+
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 0 0 18px;
+    padding: 12px 0;
+    background: var(--ground);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .field { position: relative; flex: 1 1 240px; min-width: 0; }
+
+  .field input {
+    width: 100%;
+    font: 400 14px/1 "IBM Plex Sans", sans-serif;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .field input::placeholder { color: var(--muted); }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toggle input { accent-color: var(--accent); margin: 0; }
+
+  select {
+    font: 400 13.5px/1 "IBM Plex Sans", sans-serif;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  :where(input, select, button, a, summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .count { font: 400 13px/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+
+  /* ---------- club sheets ---------- */
+
+  .sheets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .sheet {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .sheet > header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 4px 12px;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .crest {
+    font: 600 15px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .04em;
+    color: var(--surface);
+    background: var(--ink);
+    border-radius: 6px;
+    padding: 8px 7px;
+  }
+
+  .sheet h3 {
+    margin: 0;
+    font: 600 20px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif;
+    letter-spacing: .01em;
+  }
+
+  .sheet .where {
+    grid-column: 2;
+    font: 400 12px/1 "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--muted);
+  }
+
+  .record {
+    grid-row: span 2;
+    text-align: right;
+    font: 600 24px/1 "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .record span {
+    display: block;
+    font: 400 10.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  .run { display: flex; gap: 3px; padding: 12px 16px 0; }
+
+  .run i {
+    width: 100%;
+    height: 5px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .run i[data-r="W"] { background: var(--ok); }
+  .run i[data-r="L"] { background: var(--out); }
+
+  .fixtures {
+    margin: 0;
+    padding: 10px 16px 14px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+  }
+
+  .fixtures li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .fixtures .opp { color: var(--ink-soft); overflow-wrap: anywhere; }
+  .fixtures .line { font: 500 12.5px/1 "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fixtures li[data-r="W"] .line { color: var(--ok); }
+  .fixtures li[data-r="L"] .line { color: var(--out); }
+  .fixtures li[data-r=""] .line { color: var(--muted); }
+
+  .squad { border-top: 1px solid var(--line-soft); }
+
+  .squad-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 11px 16px 7px;
+    font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .squad ul { margin: 0; padding: 0 0 12px; list-style: none; }
+
+  .squad li {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 10px;
+    align-items: baseline;
+    padding: 5px 16px 5px 13px;
+    border-left: 3px solid transparent;
+  }
+
+  .squad li[data-status="out"] { border-left-color: var(--out); background: var(--out-soft); }
+  .squad li[data-status="doubtful"] { border-left-color: var(--doubtful); background: var(--doubtful-soft); }
+  .squad li[data-status="expected"] { border-left-color: var(--ok); background: var(--ok-soft); }
+
+  .squad .no {
+    font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .squad .nm { font-size: 14px; overflow-wrap: anywhere; }
+  .squad .nm em { font-style: normal; color: var(--ink-soft); font-size: 12.5px; display: block; }
+  .squad .pos { font: 400 11.5px/1.4 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); white-space: nowrap; }
+
+  .thin {
+    margin: 0 16px 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+  }
+
+  .empty {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  footer code {
+    font: 400 12.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    background: var(--surface-sunk);
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    padding: 2px 5px;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 560px) {
+    .case { grid-template-columns: 5px 1fr; }
+    .case .meta { grid-column: 2; padding: 0 16px 12px 0; }
+    .sheets { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow" id="eyebrow">EuroLeague 2026-27</p>
+    <h1>Pre-Tipoff Readiness</h1>
+    <p class="standfirst">
+      Who is fit and who is not, club by club, before a competitive ball has been thrown up.
+      No previous-season averages: until round 1 is played, the only current evidence is
+      availability and how the friendlies went.
+    </p>
+    <p class="provenance" id="provenance"></p>
+  </header>
+
+  <dl class="strip" id="strip"></dl>
+
+  <div class="section-head">
+    <h2>Unavailable</h2>
+    <p>Every player the injury report lists, most serious first.</p>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="caveat" id="caveat" hidden></div>
+
+  <div class="section-head">
+    <h2>Club sheets</h2>
+    <p>Preseason results in the order they were played, then the registered squad.</p>
+  </div>
+
+  <div class="controls">
+    <div class="field">
+      <label class="sr-only" for="q" hidden>Search players or clubs</label>
+      <input id="q" type="search" placeholder="Search a player or club…" autocomplete="off">
+    </div>
+    <label class="toggle" for="only"><input id="only" type="checkbox"> Unavailable only</label>
+    <label class="toggle" for="sort" style="gap:6px">Sort
+      <select id="sort">
+        <option value="form">by preseason form</option>
+        <option value="name">by club name</option>
+        <option value="risk">by players unavailable</option>
+      </select>
+    </label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="sheets" id="sheets"></div>
+  <p class="empty" id="empty" hidden>Nobody by that name.</p>
+
+  <footer>
+    Rosters and fixtures from the official EuroLeague API; injuries and preseason results from
+    the BasketNews daily report. Regenerate this page with
+    <code>elfantasy report --out report.html</code>.
+  </footer>
+</div>
+
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+  const DATA = JSON.parse(document.getElementById("payload").textContent);
+  const SEVERITY = { out: 0, doubtful: 1, expected: 2, available: 3 };
+  const LABEL = { out: "Out", doubtful: "Doubtful", expected: "Expected back" };
+
+  const clubByCode = Object.fromEntries(DATA.clubs.map((c) => [c.code, c]));
+  const allPlayers = DATA.clubs.flatMap((c) => c.players.map((p) => ({ ...p, club: c })));
+  const sidelined = allPlayers
+    .filter((p) => p.status !== "available")
+    .sort((a, b) => SEVERITY[a.status] - SEVERITY[b.status] || a.name.localeCompare(b.name));
+
+  const playedOf = (club) => club.results.filter((r) => r.won !== null);
+  const winRate = (club) => {
+    const played = playedOf(club);
+    return played.length ? played.filter((r) => r.won).length / played.length : -1;
+  };
+  const outCount = (club) => club.players.filter((p) => p.status !== "available").length;
+
+  // --- masthead figures ---------------------------------------------------
+
+  const tip = DATA.opening_tip ? new Date(DATA.opening_tip) : null;
+  const days = tip ? Math.max(0, Math.ceil((tip - new Date(DATA.generated)) / 86400000)) : null;
+  const registered = allPlayers.length;
+  const friendlies = DATA.clubs.reduce((n, c) => n + playedOf(c).length, 0);
+
+  document.getElementById("provenance").textContent =
+    "Snapshot " + new Date(DATA.generated).toISOString().slice(0, 16).replace("T", " ") + " UTC" +
+    (tip ? " · round 1 tips " + tip.toUTCString().slice(0, 16) : "");
+
+  const strip = [
+    days === null ? null : ["Days to tip-off", days, ""],
+    ["Clubs", DATA.clubs.length, ""],
+    ["Players registered", registered, ""],
+    ["Unavailable", sidelined.length + DATA.unmatched_injuries.length, ""],
+    ["Friendlies played", friendlies, "across all clubs"],
+  ].filter(Boolean);
+
+  document.getElementById("strip").innerHTML = strip
+    .map(([k, v, sub]) => `<div><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ""}</dd></div>`)
+    .join("");
+
+  // --- availability board -------------------------------------------------
+
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const caseRow = (name, clubLabel, status, note, window_) => `
+    <article class="case" data-status="${status}">
+      <span class="bar" aria-hidden="true"></span>
+      <p class="who"><b>${esc(name)}</b>${note ? `<span class="note">${esc(note)}</span>` : ""}</p>
+      <p class="meta">
+        ${window_ ? `<span class="window">${esc(window_)}</span>` : ""}
+        <span class="club-tag">${esc(clubLabel)}</span>
+        <span class="chip" data-status="${status}">${LABEL[status] || status}</span>
+      </p>
+    </article>`;
+
+  document.getElementById("board").innerHTML =
+    sidelined.map((p) => caseRow(p.name, p.club.code, p.status, p.note, p.round)).join("") +
+    DATA.unmatched_injuries
+      .map((i) => caseRow(i.name, i.club, i.status, i.note, i.round))
+      .join("");
+
+  if (DATA.unmatched_injuries.length) {
+    const clubs = [...new Set(DATA.unmatched_injuries.map((i) => i.club))].join(", ");
+    document.getElementById("caveat").innerHTML =
+      `<b>${DATA.unmatched_injuries.length} of these could not be matched to a squad list.</b> ` +
+      `${clubs} had not finished registering players when this snapshot was taken, so the ` +
+      `injury report names someone the official roster feed does not carry yet.`;
+    document.getElementById("caveat").hidden = false;
+  }
+
+  // --- club sheets --------------------------------------------------------
+
+  const sheetsEl = document.getElementById("sheets");
+  const emptyEl = document.getElementById("empty");
+  const countEl = document.getElementById("count");
+  const qEl = document.getElementById("q");
+  const onlyEl = document.getElementById("only");
+  const sortEl = document.getElementById("sort");
+
+  function squadRow(p) {
+    const bits = [p.position, p.height ? p.height + "cm" : null, p.age ? p.age : null]
+      .filter(Boolean)
+      .join(" · ");
+    return `<li data-status="${p.status}">
+      <span class="no">${p.dorsal ? esc(p.dorsal) : "–"}</span>
+      <span class="nm">${esc(p.name)}${p.note ? `<em>${esc(p.note)}</em>` : ""}</span>
+      <span class="pos">${esc(bits)}</span>
+    </li>`;
+  }
+
+  function sheet(club, players) {
+    const played = playedOf(club);
+    const missing = outCount(club);
+    const fixtures = club.results
+      .map((r) => {
+        const mark = r.won === null ? "" : r.won ? "W" : "L";
+        const line = r.cancelled
+          ? "cancelled"
+          : r.for === null
+          ? "to play"
+          : `${r.for}–${r.against}`;
+        return `<li data-r="${mark}">
+          <span class="opp">${esc(r.opponent)}</span>
+          <span class="line">${line}</span>
+        </li>`;
+      })
+      .join("");
+
+    return `<section class="sheet">
+      <header>
+        <span class="crest">${esc(club.code)}</span>
+        <h3>${esc(club.name)}</h3>
+        <p class="record">${played.length ? `${played.filter((r) => r.won).length}–${played.filter((r) => !r.won).length}` : "–"}<span>preseason</span></p>
+        <p class="where">${esc(club.country)} · ${club.players.length} registered${missing ? ` · ${missing} unavailable` : ""}</p>
+      </header>
+      ${played.length ? `<div class="run">${played.map((r) => `<i data-r="${r.won ? "W" : "L"}"></i>`).join("")}</div>` : ""}
+      <ul class="fixtures">${fixtures || '<li data-r=""><span class="opp">No friendlies listed</span><span class="line">–</span></li>'}</ul>
+      ${club.players.length < 12 ? `<p class="thin">Squad list still filling: ${club.players.length} players registered so far, so this sheet is incomplete.</p>` : ""}
+      <div class="squad">
+        <div class="squad-head"><span>Squad</span><span>${players.length} shown</span></div>
+        <ul>${players.map(squadRow).join("")}</ul>
+      </div>
+    </section>`;
+  }
+
+  function render() {
+    const q = qEl.value.trim().toLowerCase();
+    const only = onlyEl.checked;
+    const mode = sortEl.value;
+
+    const clubs = DATA.clubs
+      .map((club) => {
+        const clubHit = !q || club.name.toLowerCase().includes(q) || club.code.toLowerCase().includes(q);
+        const players = club.players.filter(
+          (p) => (!only || p.status !== "available") && (clubHit || p.name.toLowerCase().includes(q))
+        );
+        return { club, players };
+      })
+      .filter((entry) => entry.players.length);
+
+    clubs.sort((a, b) => {
+      if (mode === "name") return a.club.name.localeCompare(b.club.name);
+      if (mode === "risk") return outCount(b.club) - outCount(a.club) || a.club.name.localeCompare(b.club.name);
+      return winRate(b.club) - winRate(a.club) || a.club.name.localeCompare(b.club.name);
+    });
+
+    sheetsEl.innerHTML = clubs.map((entry) => sheet(entry.club, entry.players)).join("");
+    const shown = clubs.reduce((n, entry) => n + entry.players.length, 0);
+    countEl.textContent = `${shown} players · ${clubs.length} clubs`;
+    emptyEl.hidden = clubs.length > 0;
+  }
+
+  qEl.addEventListener("input", render);
+  onlyEl.addEventListener("change", render);
+  sortEl.addEventListener("change", render);
+  render();
+</script>
