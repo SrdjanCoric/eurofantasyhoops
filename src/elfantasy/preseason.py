@@ -26,6 +26,18 @@ MIN_ROSTER_MATCHES = 3
 
 
 @dataclass
+class GameLine:
+    """One player's line in one friendly, kept so a total can be audited."""
+
+    opponent: str
+    date: str
+    minutes: float
+    pir: float
+    #: The box score this line was read from, so any figure can be checked.
+    source: str = ""
+
+
+@dataclass
 class PreseasonLine:
     """One player's aggregated preseason form."""
 
@@ -35,7 +47,7 @@ class PreseasonLine:
     games: int = 0
     minutes_total: float = 0.0
     pir_total: float = 0.0
-    per_game: list[tuple[str, float, float]] = field(default_factory=list)
+    per_game: list[GameLine] = field(default_factory=list)
 
     @property
     def minutes(self) -> float:
@@ -124,7 +136,12 @@ def collect(
             line.games += 1
             line.minutes_total += entry.minutes
             line.pir_total += entry.pir
-            line.per_game.append((game.opponent, entry.minutes, entry.pir))
+            line.per_game.append(
+                GameLine(
+                    game.opponent, game.date_label, entry.minutes, entry.pir,
+                    box.url or game.stats_url or "",
+                )
+            )
 
     log.info(
         "read %d of %d preseason games",

@@ -486,6 +486,8 @@
   .log { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; }
   .log li { font: 400 11.5px/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
   .log b { color: var(--ink-soft); font-weight: 500; }
+  .log a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .log a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
   .coverage-note {
     display: flex;
@@ -632,6 +634,9 @@
   const SEVERITY = { out: 0, doubtful: 1, expected: 2, available: 3 };
   const LABEL = { out: "Out", doubtful: "Doubtful", expected: "Expected back", available: "Available" };
 
+  // Dates arrive as the tracker writes them ("September 4, 17:30 CET").
+  const shortDate = (raw) => String(raw).split(",")[0].trim();
+
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -699,7 +704,12 @@
     const ps = p.preseason;
     const log = ps
       ? `<ul class="log">${ps.log
-          .map((g) => `<li>${esc(g.opponent)} <b>${g.pir}</b> in ${g.minutes}′</li>`)
+          .map((g) => {
+            const label = `vs ${esc(g.opponent)}${g.date ? " " + esc(shortDate(g.date)) : ""} · <b>${g.pir}</b> PIR in ${g.minutes}′`;
+            return g.source
+              ? `<li><a href="${esc(g.source)}" target="_blank" rel="noopener">${label}</a></li>`
+              : `<li>${label}</li>`;
+          })
           .join("")}</ul>`
       : "";
     const bar = ps

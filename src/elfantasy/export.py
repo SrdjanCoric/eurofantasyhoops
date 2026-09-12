@@ -128,8 +128,14 @@ def _preseason(state: LeagueState, player) -> dict:
             "pir": round(line.pir, 1),
             "pir_per_minute": round(line.pir_per_minute, 3),
             "log": [
-                {"opponent": opponent, "minutes": round(minutes, 1), "pir": round(pir, 1)}
-                for opponent, minutes, pir in line.per_game
+                {
+                    "opponent": entry.opponent,
+                    "date": entry.date,
+                    "minutes": round(entry.minutes, 1),
+                    "pir": round(entry.pir, 1),
+                    "source": entry.source,
+                }
+                for entry in line.per_game
             ],
         }
     }
