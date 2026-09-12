@@ -1,0 +1,152 @@
+"""Domain types shared across the collectors and the analyser."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime
+from enum import Enum
+
+
+class InjuryStatus(str, Enum):
+    """Availability of a player for the next game.
+
+    Ordered from most to least available. ``UNKNOWN`` means no source reported
+    the player, which for a healthy player is the normal case.
+    """
+
+    AVAILABLE = "available"
+    EXPECTED = "expected"
+    DOUBTFUL = "doubtful"
+    OUT = "out"
+    UNKNOWN = "unknown"
+
+    @property
+    def play_probability(self) -> float:
+        """Probability the player appears in the next game."""
+        return {
+            InjuryStatus.AVAILABLE: 1.0,
+            InjuryStatus.UNKNOWN: 1.0,
+            InjuryStatus.EXPECTED: 0.85,
+            InjuryStatus.DOUBTFUL: 0.4,
+            InjuryStatus.OUT: 0.0,
+        }[self]
+
+
+@dataclass(frozen=True)
+class Team:
+    code: str
+    name: str
+    alias: str
+    country: str
+
+
+@dataclass
+class Player:
+    code: str
+    name: str
+    team_code: str
+    position: str
+    dorsal: str = ""
+    height: int | None = None
+    age: int | None = None
+    active: bool = True
+
+
+@dataclass
+class PlayerStats:
+    """Per-game averages for one player over one season phase."""
+
+    player_code: str
+    player_name: str
+    team_code: str
+    season: str
+    games_played: float = 0.0
+    games_started: float = 0.0
+    minutes: float = 0.0
+    points: float = 0.0
+    rebounds: float = 0.0
+    assists: float = 0.0
+    steals: float = 0.0
+    turnovers: float = 0.0
+    blocks: float = 0.0
+    fouls_drawn: float = 0.0
+    fouls_committed: float = 0.0
+    pir: float = 0.0
+
+    @property
+    def pir_per_minute(self) -> float:
+        return self.pir / self.minutes if self.minutes > 0 else 0.0
+
+
+@dataclass
+class Injury:
+    player_name: str
+    team_code: str
+    status: InjuryStatus
+    note: str = ""
+    round_label: str = ""
+    source: str = ""
+
+
+@dataclass
+class Game:
+    game_code: int
+    season: str
+    round_number: int
+    phase: str
+    date: datetime | None
+    home_code: str
+    away_code: str
+    played: bool = False
+    home_score: int = 0
+    away_score: int = 0
+
+    def opponent_of(self, team_code: str) -> str:
+        return self.away_code if team_code == self.home_code else self.home_code
+
+    def is_home_for(self, team_code: str) -> bool:
+        return team_code == self.home_code
+
+
+@dataclass
+class PreseasonGame:
+    """A friendly played before the competition proper.
+
+    Preseason results are only published as prose and images, so these carry
+    team-level information and no per-player line.
+    """
+
+    team_code: str
+    opponent: str
+    date_label: str
+    team_score: int | None = None
+    opponent_score: int | None = None
+    cancelled: bool = False
+
+    @property
+    def won(self) -> bool | None:
+        if self.team_score is None or self.opponent_score is None:
+            return None
+        return self.team_score > self.opponent_score
+
+
+@dataclass
+class Projection:
+    """The analyser's output for one player in one upcoming game."""
+
+    player: Player
+    stats: PlayerStats | None
+    injury: Injury | None
+    game: Game
+    opponent_code: str
+    is_home: bool
+    projected_minutes: float
+    projected_pir: float
+    win_probability: float
+    drivers: dict[str, float] = field(default_factory=dict)
+    notes: list[str] = field(default_factory=list)
+
+    @property
+    def status(self) -> InjuryStatus:
+        # Absence from the injury report is the normal case for a fit player.
+        return self.injury.status if self.injury else InjuryStatus.AVAILABLE

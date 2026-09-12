@@ -1,0 +1,231 @@
+"""Client for the official EuroLeague competition API.
+
+Base URL is ``https://api-live.euroleague.net``. No key is required for the
+endpoints used here. Two generations are in play: ``/v2`` serves clubs, people
+and games, ``/v3`` serves the aggregated statistics tables.
+"""
+
+from __future__ import annotations
+
+import logging
+from datetime import datetime
+from typing import Any, Iterator
+
+from . import config
+from .http import get_json
+from .models import Game, Player, PlayerStats, Team
+
+log = logging.getLogger(__name__)
+
+_POSITIONS = {1: "Guard", 2: "Forward", 3: "Center"}
+
+
+def _v2(season: str, path: str) -> str:
+    return (
+        f"{config.API_BASE}/v2/competitions/{config.COMPETITION}"
+        f"/seasons/{season}/{path}"
+    )
+
+
+def _v3_stats(kind: str, endpoint: str) -> str:
+    return (
+        f"{config.API_BASE}/v3/competitions/{config.COMPETITION}"
+        f"/statistics/{kind}/{endpoint}"
+    )
+
+
+def _paged(url: str, params: dict[str, Any] | None = None) -> Iterator[dict]:
+    """Yield every row of a paginated ``{"total": n, "data": [...]}`` response."""
+    params = dict(params or {})
+    params.setdefault("limit", 500)
+    offset = 0
+    while True:
+        params["offset"] = offset
+        payload = get_json(url, params)
+        rows = payload.get("data") or []
+        yield from rows
+        offset += len(rows)
+        if not rows or offset >= payload.get("total", 0):
+            return
+
+
+def _parse_date(raw: str | None) -> datetime | None:
+    if not raw:
+        return None
+    try:
+        return datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def get_teams(season: str = config.CURRENT_SEASON) -> list[Team]:
+    """All clubs competing in ``season``."""
+    return [
+        Team(
+            code=row["code"],
+            name=row["name"],
+            alias=row.get("editorialName") or row.get("abbreviatedName") or row["name"],
+            country=(row.get("country") or {}).get("name", ""),
+        )
+        for row in _paged(_v2(season, "clubs"))
+    ]
+
+
+def get_players(season: str = config.CURRENT_SEASON) -> list[Player]:
+    """Every rostered player in ``season``.
+
+    The ``people`` endpoint also returns coaches and staff, which are filtered
+    out here. Rosters fill up through the summer, so early-season calls will
+    legitimately return short squads for some clubs.
+    """
+    rows: list[tuple[str, Player]] = []
+    for row in _paged(_v2(season, "people")):
+        if row.get("typeName") != "Player":
+            continue
+        person = row.get("person") or {}
+        club = row.get("club") or {}
+        if not club.get("code"):
+            continue
+        rows.append((
+            row.get("startDate") or "",
+            Player(
+                code=person.get("code", ""),
+                name=person.get("name", ""),
+                team_code=club["code"],
+                position=row.get("positionName")
+                or _POSITIONS.get(row.get("position"), "")
+                or "",
+                dorsal=row.get("dorsal") or "",
+                height=person.get("height"),
+                age=_age_from(person.get("birthDate")),
+                active=bool(row.get("active", True)),
+            ),
+        ))
+    return _dedupe(rows)
+
+
+def _dedupe(rows: list[tuple[str, Player]]) -> list[Player]:
+    """Keep one club per player.
+
+    A transfer inside the same season leaves the player on both rosters: the old
+    entry closed and flagged ``active: false``, the new one open. Preferring the
+    active entry, then the most recent start date, keeps the club the player
+    will actually suit up for.
+    """
+    best: dict[str, tuple[bool, str, Player]] = {}
+    for start, player in rows:
+        key = player.code or f"{player.name}|{player.team_code}"
+        candidate = (player.active, start, player)
+        current = best.get(key)
+        if current is None or candidate[:2] > current[:2]:
+            best[key] = candidate
+    return [entry[2] for entry in best.values()]
+
+
+def _age_from(birth: str | None) -> int | None:
+    parsed = _parse_date(birth)
+    if parsed is None:
+        return None
+    today = datetime.now()
+    return today.year - parsed.year - ((today.month, today.day) < (parsed.month, parsed.day))
+
+
+def get_games(season: str = config.CURRENT_SEASON) -> list[Game]:
+    """Full schedule for ``season``, played and unplayed."""
+    games: list[Game] = []
+    for row in _paged(_v2(season, "games")):
+        home, away = row.get("local") or {}, row.get("road") or {}
+        home_club, away_club = home.get("club") or {}, away.get("club") or {}
+        if not home_club.get("code") or not away_club.get("code"):
+            continue
+        games.append(
+            Game(
+                game_code=row.get("gameCode", 0),
+                season=season,
+                round_number=row.get("round", 0),
+                phase=(row.get("phaseType") or {}).get("code", ""),
+                date=_parse_date(row.get("utcDate")),
+                home_code=home_club["code"],
+                away_code=away_club["code"],
+                played=bool(row.get("played")),
+                home_score=home.get("score") or 0,
+                away_score=away.get("score") or 0,
+            )
+        )
+    games.sort(key=lambda g: (g.date or datetime.max, g.game_code))
+    return games
+
+
+def get_player_stats(
+    season: str = config.BASELINE_SEASON,
+    *,
+    phase_type_code: str | None = None,
+) -> list[PlayerStats]:
+    """Per-game player statistics for ``season``.
+
+    Season totals are requested rather than the API's own ``perGame`` mode and
+    divided here, because ``perGame`` silently drops players below a
+    qualification threshold — 208 of 335 players in 2025-26, including regulars
+    who missed time through injury. Those are exactly the players a fantasy
+    manager needs a baseline for.
+
+    Returns an empty list when the season has not produced any games yet, which
+    is the expected result for a season that has not tipped off.
+    """
+    params: dict[str, Any] = {
+        "SeasonMode": "Single",
+        "SeasonCode": season,
+        "statisticMode": "accumulated",
+        "limit": 500,
+    }
+    if phase_type_code:
+        params["phaseTypeCode"] = phase_type_code
+
+    payload = get_json(_v3_stats("players", "traditional"), params)
+    rows = payload.get("players") or []
+    if payload.get("total", 0) > len(rows):
+        params["limit"] = payload["total"] + 1
+        rows = get_json(_v3_stats("players", "traditional"), params).get("players") or []
+
+    stats: list[PlayerStats] = []
+    for row in rows:
+        player = row.get("player") or {}
+        team = player.get("team") or {}
+        games = row.get("gamesPlayed", 0.0) or 0.0
+
+        def per_game(key: str) -> float:
+            return (row.get(key, 0.0) or 0.0) / games if games else 0.0
+
+        stats.append(
+            PlayerStats(
+                player_code=player.get("code", ""),
+                player_name=player.get("name", ""),
+                team_code=team.get("code", ""),
+                season=season,
+                games_played=games,
+                games_started=row.get("gamesStarted", 0.0),
+                minutes=per_game("minutesPlayed"),
+                points=per_game("pointsScored"),
+                rebounds=per_game("totalRebounds"),
+                assists=per_game("assists"),
+                steals=per_game("steals"),
+                turnovers=per_game("turnovers"),
+                blocks=per_game("blocks"),
+                fouls_drawn=per_game("foulsDrawn"),
+                fouls_committed=per_game("foulsCommited"),
+                pir=per_game("pir"),
+            )
+        )
+    return stats
+
+
+def get_team_stats(season: str = config.BASELINE_SEASON) -> list[dict]:
+    """Aggregated per-game team statistics, used for pace and defence context."""
+    params = {
+        "SeasonMode": "Single",
+        "SeasonCode": season,
+        "statisticMode": "perGame",
+        "limit": 100,
+    }
+    payload = get_json(_v3_stats("teams", "traditional"), params)
+    return payload.get("teams") or payload.get("data") or []
