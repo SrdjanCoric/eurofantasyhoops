@@ -1,0 +1,1881 @@
+{
+  "checked": "2026-09-12",
+  "clubs": [
+    "ASV",
+    "BAR",
+    "BAS",
+    "BES",
+    "DUB",
+    "HTA",
+    "IST",
+    "MAD",
+    "MIL",
+    "MUN"
+  ],
+  "sources_used": [
+    "fcbarcelona.com basketball first-team squad page",
+    "olimpiamilano.com roster page (partial - some players not listed on fetched page)",
+    "anadoluefessk.org/en/team-players official roster (partial - some players not listed on fetched page)",
+    "dubaibasketball.com team roster page",
+    "en.wikipedia.org / de.wikipedia.org / fr.wikipedia.org / es.wikipedia.org player infobox 'position' field (used as fallback independent source given heavy blocking of preferred sites)",
+    "BLOCKED/UNUSABLE - realmadrid.com (basketball section is a JS single-page app; static fetch returns only an empty shell, no roster data)",
+    "BLOCKED/UNUSABLE - baskonia.com (JS-rendered roster/plantilla pages return only nav shell, no player data)",
+    "BLOCKED/UNUSABLE - bjk.com.tr (403 Forbidden)",
+    "BLOCKED/UNUSABLE - hapoeltlvbasket.co.il and variants (DNS resolution failed / unreachable)",
+    "BLOCKED/UNUSABLE - asvel.com (parked/for-sale domain, not the real club site)",
+    "BLOCKED/UNUSABLE - ldlcasvel.com (403 Forbidden)",
+    "BLOCKED/UNUSABLE - fcbayern.com/basketball (connection timeout)",
+    "BLOCKED/UNUSABLE - euroleaguebasketball.net (403 Forbidden / 429 Too Many Requests / Vercel security checkpoint JS challenge)",
+    "BLOCKED/UNUSABLE - proballers.com (403 Forbidden)",
+    "BLOCKED/UNUSABLE - eurobasket.com / basketball.eurobasket.com (403 Forbidden)",
+    "BLOCKED/UNUSABLE - basketball-reference.com (403 Forbidden / 429 Too Many Requests)",
+    "BLOCKED/UNUSABLE - realgm.com / basketball.realgm.com (403 Forbidden)",
+    "BLOCKED/UNUSABLE - eurocupbasketball.com (403 Forbidden)",
+    "BLOCKED/UNUSABLE - basketnews.com (403 Forbidden)",
+    "BLOCKED/UNUSABLE - transfermarkt.com (fetch tool refused domain)",
+    "BLOCKED/UNUSABLE - lnb.fr (returned unusable/unrelated content)",
+    "BLOCKED/UNUSABLE - acb.com (no usable player-position data returned)",
+    "BLOCKED/UNUSABLE - Google/Bing/DuckDuckGo/Ecosia web search (blocked, CAPTCHA-gated, or search budget exhausted during this run)"
+  ],
+  "players": [
+    {
+      "name": "JONES, DAMIAN",
+      "club": "MAD",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "LLULL, SERGIO",
+      "club": "MAD",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "JANTUNEN, MIKAEL",
+      "club": "MAD",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "PRADILLA, JAIME",
+      "club": "MAD",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / center"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "LUWAWU-CABARROT, TIMOTHE",
+      "club": "MAD",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / shooting guard"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "SHULGA, MAKSYM",
+      "club": "MAD",
+      "ours": "Forward",
+      "sources": [],
+      "verdict": "unclear"
+    },
+    {
+      "name": "SARR, OLIVIER",
+      "club": "MAD",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "LEN, ALEX",
+      "club": "MAD",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "FELIZ, ANDRES",
+      "club": "MAD",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "TAVARES, WALTER",
+      "club": "MAD",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "GARUBA, USMAN",
+      "club": "MAD",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center / power forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "DECK, GABRIEL",
+      "club": "MAD",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "ALMANSA, IZAN",
+      "club": "MAD",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center / power forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "MALEDON, THEO",
+      "club": "MAD",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "HEZONJA, MARIO",
+      "club": "MAD",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "PROCIDA, GABRIELE",
+      "club": "MAD",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / shooting guard"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "OKEKE, CHUMA",
+      "club": "MAD",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward"
+        }
+      ],
+      "verdict": "disagrees",
+      "suggested": "Forward"
+    },
+    {
+      "name": "CAMPAZZO, FACUNDO",
+      "club": "MAD",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "ABALDE, ALBERTO",
+      "club": "MAD",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / shooting guard"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "PARRA, JOEL",
+      "club": "BAR",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / power forward"
+        },
+        {
+          "site": "fcbarcelona.com",
+          "says": "Forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "NUNEZ, JUAN",
+      "club": "BAR",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        },
+        {
+          "site": "fcbarcelona.com",
+          "says": "Guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BRIZUELA, DARIO",
+      "club": "BAR",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        },
+        {
+          "site": "fcbarcelona.com",
+          "says": "Guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "MARCOS, JUANI",
+      "club": "BAR",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "PUNTER, KEVIN",
+      "club": "BAR",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        },
+        {
+          "site": "fcbarcelona.com",
+          "says": "Guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "TRAORE, ARMEL",
+      "club": "ASV",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org (identity unconfirmed - page describes a player currently at Ratiopharm Ulm)",
+          "says": "Small forward / power forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "VAUTIER, BASTIEN",
+      "club": "ASV",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org (identity unconfirmed - page describes a player currently at Bilbao Basket)",
+          "says": "Center"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "MASSA, BODIAN",
+      "club": "ASV",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org (identity confirmed: club listed as ASVEL)",
+          "says": "Center / Pivot"
+        }
+      ],
+      "verdict": "disagrees",
+      "suggested": "Center"
+    },
+    {
+      "name": "ATAMNA, ADAM",
+      "club": "ASV",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "fr.wikipedia.org (identity unconfirmed - described as developing at Ratiopharm Ulm)",
+          "says": "Arrière (Guard)"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "VOSSENBERG, CASPAR",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [],
+      "verdict": "unclear"
+    },
+    {
+      "name": "JOKUBAITIS, ROKAS",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "WILEY, AUSTIN",
+      "club": "MUN",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "SUSIC, ANDRIJA",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [],
+      "verdict": "unclear"
+    },
+    {
+      "name": "JERKIC, NIKO",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "de.wikipedia.org",
+          "says": "Flügelspieler (\"wing player\" - not a clean Guard/Forward split)"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "THIEMANN, JOHANNES",
+      "club": "MUN",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / center"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "FISCHER, KILIAN",
+      "club": "MUN",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "de.wikipedia.org",
+          "says": "Innenspieler (post player/center)"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "OBST, ANDREAS",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "JENSEN, TOBIAS",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "de.wikipedia.org",
+          "says": "Shooting Guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "WASHINGTON, DUANE",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BEAUCHAMP, MARJON",
+      "club": "MUN",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "NORRIS, MILES",
+      "club": "MUN",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BALDWIN, KAMAR",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "HOLLATZ, JUSTUS",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "LUCIC, VLADIMIR",
+      "club": "MUN",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "JESSUP, JUSTINIAN",
+      "club": "MUN",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "VOIGTMANN, JOHANNES",
+      "club": "MUN",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / center"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "GIFFEY, NIELS",
+      "club": "MUN",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / Shooting guard"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "DA SILVA, OSCAR",
+      "club": "MUN",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / center"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "GABRIEL, WENYEN",
+      "club": "BES",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center / power forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "ZIZIC, ANTE",
+      "club": "BES",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BROWN, ANTHONY",
+      "club": "BES",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / shooting guard"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "OMORUYI, EUGENE",
+      "club": "BES",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / power forward"
+        }
+      ],
+      "verdict": "disagrees",
+      "suggested": "Forward"
+    },
+    {
+      "name": "WILBEKIN, SCOTTIE",
+      "club": "BES",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard / shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "MORGAN, CONOR",
+      "club": "BES",
+      "ours": "Center",
+      "sources": [],
+      "verdict": "unclear"
+    },
+    {
+      "name": "DEJULIUS, DAVID",
+      "club": "BES",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "JEFFRIES, DAQUAN",
+      "club": "BES",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "DOTSON, DEVON",
+      "club": "BES",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BLOSSOMGAME, JARON",
+      "club": "DUB",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Forward"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "WALKUP, THOMAS",
+      "club": "DUB",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Guard"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "OKOBO, ELIE",
+      "club": "DUB",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Guard"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard / shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "SHENGELIA, TORNIKE",
+      "club": "DUB",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Forward (listed under FORWARDS)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward"
+        }
+      ],
+      "verdict": "disagrees",
+      "suggested": "Forward"
+    },
+    {
+      "name": "DIAKITE, MAMADI",
+      "club": "DUB",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Center"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center / power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "MINTZ, DAVION",
+      "club": "DUB",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Guard"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting Guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "AVRAMOVIC, ALEKSA",
+      "club": "DUB",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard / shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "KAMENJAS, KENAN",
+      "club": "DUB",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Center"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "PETRUSEV, FILIP",
+      "club": "DUB",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Forward (listed under FORWARDS)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / center"
+        }
+      ],
+      "verdict": "disagrees",
+      "suggested": "Forward"
+    },
+    {
+      "name": "KABENGELE, MFIONDU",
+      "club": "DUB",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Center"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center / power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "MUSA, DZANAN",
+      "club": "DUB",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Guard"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "KONDIC, KOSTA",
+      "club": "DUB",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "ANDERSON, JUSTIN",
+      "club": "DUB",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Forward"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BERTANS, DAVIS",
+      "club": "DUB",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Forward (listed under FORWARDS)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / small forward"
+        }
+      ],
+      "verdict": "disagrees",
+      "suggested": "Forward"
+    },
+    {
+      "name": "PREPELIC, KLEMEN",
+      "club": "DUB",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Guard"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "ABASS, AWUDU",
+      "club": "DUB",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Forward"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BACON, DWAYNE",
+      "club": "DUB",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Forward"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "DANGUBIC, NEMANJA",
+      "club": "DUB",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Forward"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "WRIGHT IV, MCKINLEY",
+      "club": "DUB",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "dubaibasketball.com",
+          "says": "Guard"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "MATHEWS, GARRISON",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Guardia (Guard)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "AKELE, NICOLA",
+      "club": "MIL",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Ala (Forward)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "COLE, RJ",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Playmaker (point guard)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BURNELL, JASON",
+      "club": "MIL",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Ala (Forward)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "PETERS, ALEC",
+      "club": "MIL",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Ala (Forward)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "DIOP, OUSMANE",
+      "club": "MIL",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Centro (Center)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "HALL, DEVON",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Guardia (Guard)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "THOMPSON, DARIUS",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Playmaker (point guard)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "TONUT, STEFANO",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Guardia (Guard)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "WRIGHT, MOSES",
+      "club": "MIL",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Centro (Center)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "SESTINA, NATHAN",
+      "club": "MIL",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / center"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "TOTE, LEONARDO",
+      "club": "MIL",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / center"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "NEBO, JOSH",
+      "club": "MIL",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "GUDURIC, MARKO",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Ala / Guardia (Forward/Guard)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / small forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "FLACCADORI, DIEGO",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Guardia / Playmaker (Guard/point guard)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard / shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "RICCI, GIAMPAOLO",
+      "club": "MIL",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Ala (Forward)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BOLMARO, LEANDRO",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Guardia / Playmaker (Guard/point guard)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard / shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BOOKER, DEVIN",
+      "club": "MIL",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "olimpiamilano.com",
+          "says": "Centro (Center)"
+        },
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center / power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "ELLIS, QUINN",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BROWN, LORENZO",
+      "club": "MIL",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "GINAT, TOMER",
+      "club": "HTA",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "MADAR, YAM",
+      "club": "HTA",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "OTURU, DAN",
+      "club": "HTA",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "MICIC, VASILIJE",
+      "club": "HTA",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "ODIASE, TAI",
+      "club": "HTA",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "RANDOLPH, LEVI",
+      "club": "HTA",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / shooting guard"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "BLAYZER, OZ",
+      "club": "HTA",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "ENNIS, TYLER",
+      "club": "HTA",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "TIMOR, BAR",
+      "club": "HTA",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "PALATIN, GUY",
+      "club": "HTA",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "SEGEV, ITAY",
+      "club": "HTA",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center / power forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "BRYANT, ELIJAH",
+      "club": "HTA",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / small forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "BLAKENEY, ANTONIO",
+      "club": "HTA",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / small forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "FERNANDO, BRUNO",
+      "club": "IST",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "PF/C"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "YUSTA, SANTI",
+      "club": "IST",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "SF"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "MALCOLM, COLLIN",
+      "club": "IST",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "SF"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "RUSSELL, DARON",
+      "club": "IST",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "PG"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "LOYD, JORDAN",
+      "club": "IST",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "PG"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "KARUTASU, DARIUS",
+      "club": "IST",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "G/F"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "YILMAZ, ERKAN",
+      "club": "IST",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "SF"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "OSMANI, ERCAN",
+      "club": "IST",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "PF/C"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "MUTAF, DAVID",
+      "club": "IST",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "G"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "POIRIER, VINCENT",
+      "club": "IST",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "DOZIER, PJ",
+      "club": "IST",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "G"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "DESSERT, BRICE",
+      "club": "IST",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "C"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "SMITS, ROLANDS",
+      "club": "IST",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Power forward / center"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "CORDINIER, ISAIA",
+      "club": "IST",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "G"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "PAPAGIANNIS, GEORGIOS",
+      "club": "IST",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "anadoluefessk.org",
+          "says": "C"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "HAZER, SEHMUS",
+      "club": "IST",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard / shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BEAUBOIS, RODRIGUE",
+      "club": "IST",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "ALVES DE SOUZA, THIERRY HENRY",
+      "club": "BAS",
+      "ours": "Center",
+      "sources": [],
+      "verdict": "unclear"
+    },
+    {
+      "name": "SOUZA, PEDRO",
+      "club": "BAS",
+      "ours": "Forward",
+      "sources": [],
+      "verdict": "unclear"
+    },
+    {
+      "name": "JOKSIMOVIC, STEFAN",
+      "club": "BAS",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        }
+      ],
+      "verdict": "disagrees",
+      "suggested": "Guard"
+    },
+    {
+      "name": "FARIED, KENNETH",
+      "club": "BAS",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center / power forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "STEWART, DJ",
+      "club": "BAS",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "BAUGH, DAMION",
+      "club": "BAS",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "DUARTE, CHRIS",
+      "club": "BAS",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        }
+      ],
+      "verdict": "disagrees",
+      "suggested": "Guard"
+    },
+    {
+      "name": "SIMMONS, KOBI",
+      "club": "BAS",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard / shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "LAWSON, A.J.",
+      "club": "BAS",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        }
+      ],
+      "verdict": "disagrees",
+      "suggested": "Guard"
+    },
+    {
+      "name": "FRISCH, CLEMENT",
+      "club": "BAS",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "fr.wikipedia.org",
+          "says": "Ailier fort (power forward)"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "DIOP, KHALIFA",
+      "club": "BAS",
+      "ours": "Center",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "RADZEVICIUS, GYTIS",
+      "club": "BAS",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / shooting guard"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "SPAGNOLO, MATTEO",
+      "club": "BAS",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard / point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "SEDEKERSKIS, TADAS",
+      "club": "BAS",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Center / power forward"
+        }
+      ],
+      "verdict": "unclear"
+    },
+    {
+      "name": "KURUCS, RODIONS",
+      "club": "BAS",
+      "ours": "Forward",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Small forward / power forward"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "VILLAR, RAFA",
+      "club": "BAS",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "es.wikipedia.org",
+          "says": "Base (point guard)"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "NOWELL, MARKQUIS",
+      "club": "BAS",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Point guard"
+        }
+      ],
+      "verdict": "agrees"
+    },
+    {
+      "name": "HOWARD, MARKUS",
+      "club": "BAS",
+      "ours": "Guard",
+      "sources": [
+        {
+          "site": "en.wikipedia.org",
+          "says": "Shooting guard"
+        }
+      ],
+      "verdict": "agrees"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "club": "BES",
+  "opponent": "Partizan Belgrade",
+  "date": "2026-09-13",
+  "score": [71, 89],
+  "source": "https://pbs.twimg.com/media/HSHygH6XAAAe-bh.jpg?name=orig",
+  "source_kind": "image",
+  "found_via": "Tracker links x.com/We_The_South_GR/status/2099225542369353955; resolved through api.fxtwitter.com/x/status/<id>. Photo of the printed FIBA sheet from the AdmiralBet Open Air game, both sides, with an Ind column that reproduces the PIR formula (checked line by line). Bottom half cropped and upscaled 2x. Aksu, Birsen and Zizic did not play.",
+  "collected_at": "2026-09-20",
+  "verified": true,
+  "lines": [
+    {"name": "Devon Dotson", "minutes": 20.32, "points": 2, "rebounds": 2, "assists": 2, "steals": 1, "blocks": 0, "fouls_drawn": 2, "fg_made": 0, "fg_attempted": 2, "ft_made": 2, "ft_attempted": 2, "turnovers": 4, "blocks_against": 0, "fouls_committed": 5, "pir": -2},
+    {"name": "DaQuan Jeffries", "minutes": 23.97, "points": 9, "rebounds": 2, "assists": 1, "steals": 0, "blocks": 1, "fouls_drawn": 1, "fg_made": 3, "fg_attempted": 7, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 2, "fouls_committed": 4, "pir": 3},
+    {"name": "David DeJulius", "minutes": 11.83, "points": 6, "rebounds": 1, "assists": 0, "steals": 2, "blocks": 0, "fouls_drawn": 5, "fg_made": 2, "fg_attempted": 7, "ft_made": 2, "ft_attempted": 2, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2, "pir": 6},
+    {"name": "Conor Morgan", "minutes": 22.92, "points": 2, "rebounds": 9, "assists": 3, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 1, "fg_attempted": 4, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2, "pir": 9},
+    {"name": "Scottie Wilbekin", "minutes": 20.97, "points": 18, "rebounds": 0, "assists": 2, "steals": 1, "blocks": 0, "fouls_drawn": 4, "fg_made": 6, "fg_attempted": 11, "ft_made": 3, "ft_attempted": 4, "turnovers": 1, "blocks_against": 0, "fouls_committed": 3, "pir": 15},
+    {"name": "Eugene Omoruyi", "minutes": 25.27, "points": 8, "rebounds": 8, "assists": 3, "steals": 1, "blocks": 0, "fouls_drawn": 4, "fg_made": 2, "fg_attempted": 7, "ft_made": 4, "ft_attempted": 8, "turnovers": 6, "blocks_against": 0, "fouls_committed": 4, "pir": 5},
+    {"name": "Anthony Brown", "minutes": 26.42, "points": 8, "rebounds": 3, "assists": 3, "steals": 2, "blocks": 0, "fouls_drawn": 1, "fg_made": 3, "fg_attempted": 5, "ft_made": 1, "ft_attempted": 1, "turnovers": 1, "blocks_against": 0, "fouls_committed": 3, "pir": 11},
+    {"name": "Jaylen Nowell", "minutes": 25.70, "points": 16, "rebounds": 6, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 4, "fg_made": 5, "fg_attempted": 12, "ft_made": 4, "ft_attempted": 5, "turnovers": 1, "blocks_against": 1, "fouls_committed": 2, "pir": 15},
+    {"name": "Wenyen Gabriel", "minutes": 22.62, "points": 2, "rebounds": 4, "assists": 1, "steals": 2, "blocks": 0, "fouls_drawn": 1, "fg_made": 1, "fg_attempted": 5, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 3, "pir": 2}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "club": "BES",
+  "opponent": "Dubai Basketball",
+  "date": "2026-09-06",
+  "score": [71, 83],
+  "source": "https://basketnews.com/image-477216-orig.jpg",
+  "source_kind": "image",
+  "found_via": "Provided BasketNews image URL of the Gloria Cup Summer Games 2026 official FIBA box score.",
+  "collected_at": "2026-09-12",
+  "verified": true,
+  "lines": [
+    {"name": "Devon Durrell Dotson", "minutes": 14.2, "points": 6, "rebounds": 2, "assists": 2, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 2, "fg_attempted": 4, "ft_made": 1, "ft_attempted": 1, "turnovers": 2, "fouls_committed": 1, "pir": 6},
+    {"name": "Daquan Jeffries", "minutes": 20.2, "points": 3, "rebounds": 4, "assists": 1, "steals": 0, "blocks": 1, "fouls_drawn": 2, "fg_made": 1, "fg_attempted": 6, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 5, "pir": 4},
+    {"name": "David De Julius", "minutes": 12.9, "points": 10, "rebounds": 0, "assists": 2, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 4, "fg_attempted": 5, "ft_made": 2, "ft_attempted": 2, "turnovers": 3, "fouls_committed": 0, "pir": 8},
+    {"name": "Berk Ugurlu", "minutes": 13.0, "points": 4, "rebounds": 2, "assists": 3, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 2, "fg_attempted": 2, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 2, "pir": 9},
+    {"name": "Conor Morgan", "minutes": 12.9, "points": 9, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 2, "fg_attempted": 5, "ft_made": 4, "ft_attempted": 6, "turnovers": 0, "fouls_committed": 0, "pir": 9},
+    {"name": "Metecan Birsen", "minutes": 13.9, "points": 5, "rebounds": 6, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 1, "fg_attempted": 2, "ft_made": 2, "ft_attempted": 2, "turnovers": 1, "fouls_committed": 3, "pir": 10},
+    {"name": "Scott Wilbekin", "minutes": 18.1, "points": 6, "rebounds": 2, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 2, "fg_attempted": 10, "ft_made": 0, "ft_attempted": 0, "turnovers": 2, "fouls_committed": 2, "pir": -2},
+    {"name": "Eugene Omoruyi", "minutes": 21.2, "points": 11, "rebounds": 4, "assists": 2, "steals": 1, "blocks": 0, "fouls_drawn": 4, "fg_made": 4, "fg_attempted": 8, "ft_made": 3, "ft_attempted": 7, "turnovers": 1, "fouls_committed": 2, "pir": 9},
+    {"name": "Anthony Lejohn Brown", "minutes": 16.4, "points": 3, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 2, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "fouls_committed": 2, "pir": 1},
+    {"name": "Jaylen Nowell", "minutes": 25.6, "points": 11, "rebounds": 3, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 4, "fg_attempted": 9, "ft_made": 2, "ft_attempted": 3, "turnovers": 0, "fouls_committed": 4, "pir": 9},
+    {"name": "Wenyen Gabriel", "minutes": 19.3, "points": 3, "rebounds": 8, "assists": 1, "steals": 0, "blocks": 2, "fouls_drawn": 6, "fg_made": 1, "fg_attempted": 5, "ft_made": 1, "ft_attempted": 6, "turnovers": 0, "fouls_committed": 0, "pir": 3},
+    {"name": "Ante Zizic", "minutes": 12.4, "points": 0, "rebounds": 1, "assists": 2, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 1, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "fouls_committed": 3, "pir": 0}
+  ]
+}

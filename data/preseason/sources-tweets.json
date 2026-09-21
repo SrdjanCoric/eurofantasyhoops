@@ -1,0 +1,109 @@
+{
+  "technique": {
+    "name": "vxtwitter mirror for X/Twitter box-score images",
+    "why": "Direct fetches of x.com/twitter.com return HTTP 402 (paywalled). The vxtwitter.com mirror (also available as api.vxtwitter.com and fxtwitter.com) proxies the same tweet and returns clean JSON with direct pbs.twimg.com media URLs, which are fetchable without auth.",
+    "steps": [
+      "1. From the tweet URL https://x.com/<user>/status/<id>, fetch https://api.vxtwitter.com/<user>/status/<id> with curl (no special headers needed for this JSON endpoint).",
+      "2. Parse the JSON response's `mediaURLs` (or `media_extended[].url`) array for pbs.twimg.com links. A tweet with multiple images (e.g. one box score per team) lists every image; check ALL of them, not just the first.",
+      "3. Download each full-size image with: curl -sL -A \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)\" -o out.jpg \"<pbs.twimg.com URL>?name=orig\" -- append '?name=orig' (or ':orig') to request the largest rendition; pbs.twimg.com serves a smaller default otherwise.",
+      "4. Open the downloaded jpg with the Read tool. If digits are still too small to read confidently (this account's tables can be dense, e.g. ~630x250px for a 12-player table), crop tight bands per row with Pillow (PIL.Image.crop) and upscale 4-6x with LANCZOS resampling before reading again. Always cross-check against the header row crop to keep column alignment correct -- misreading which numeric column is which (e.g. off-by-one into the wrong stat) was the single biggest source of error in this run, not image legibility.",
+      "5. Verify: sum the player points for the team of interest and confirm it matches (within 1) the known final score before writing any file."
+    ],
+    "url_form_confirmed_working": "https://api.vxtwitter.com/<user>/status/<id> -> JSON with mediaURLs[]; each pbs.twimg.com URL + '?name=orig' -> full-size jpg readable by the Read tool."
+  },
+  "posts_checked": [
+    {
+      "tweet": "https://x.com/We_The_South_GR/status/2098502194869715114",
+      "date": "2026-09-11",
+      "fixture": "Olympiacos 89-87 Crvena Zvezda (Neophytos Chandriotis tournament, Nicosia)",
+      "images": 2,
+      "usable_box_score": true,
+      "notes": "Both images are full per-player box scores (one per team) with minutes, full shooting splits, rebounds/assists/steals/blocks/turnovers/fouls and an INDEX (PIR) column. Fully legible at native resolution (~1150x525px) once cropped/zoomed per row. This is the most-wanted game in the project and both sides (OLY and RED) were written from this single tweet."
+    },
+    {
+      "tweet": "https://x.com/We_The_South_GR/status/2098526445471498303",
+      "date": "2026-09-11",
+      "fixture": "Valencia 108-95 Monbus Obradoiro",
+      "images": 1,
+      "usable_box_score": true,
+      "notes": "Single image, ACB-style box score (Valencia side only), small at 628x248px but fully legible after a straight 4x upscale. Columns: Min/PTS/TC2P(A-I,%)/TC3P(A-I,%)/TL(A-I,%)/Rebotes(Def,Ofe,Tot)/AS/REC(steals)/PER(turnovers)/TAP(blocks made,received)/Faltas(committed,received)/VAL(PIR)/+-."
+    },
+    {
+      "tweet": "https://x.com/We_The_South_GR/status/2098157951030620669",
+      "date": "2026-09-10",
+      "fixture": "Barcelona 88-84 MoraBanc Andorra (Catalan League)",
+      "images": 1,
+      "usable_box_score": true,
+      "notes": "Single image, full Liga Endesa-style box score (Barcelona side only, ~1250x540px), fully legible without extra cropping. No separate 'blocks against' column in this format; recorded as 0 for all lines per the convention already used in sources-BAR.json's sibling file BAR-2026-09-06-morabanc-andorra.json for the same table layout."
+    },
+    {
+      "tweet": "https://x.com/We_The_South_GR/status/2098520739825512491",
+      "date": "2026-09-11",
+      "fixture": "Barcelona 90-77 Manresa (Catalan League)",
+      "images": 1,
+      "usable_box_score": true,
+      "notes": "Same format and legibility as the Andorra game above."
+    },
+    {
+      "tweet": "https://x.com/We_The_South_GR/status/2098507291087781979",
+      "date": "2026-09-11",
+      "fixture": "Real Madrid 97-90 La Laguna Tenerife",
+      "images": null,
+      "usable_box_score": null,
+      "notes": "Not checked -- already collected by another collector per task instructions (data/preseason/MAD-2026-09-11-la-laguna-tenerife.json already exists). Confirms the account (@We_The_South_GR) posts this same graphic style routinely and is worth monitoring for future preseason/regular-season fixtures."
+    },
+    {
+      "tweet": "https://x.com/We_The_South_GR/status/2101340807345111548",
+      "date": "2026-09-20",
+      "fixture": "Anadolu Efes 91-79 UNICS Kazan (VTB Super Cup, 19 Sep)",
+      "images": 1,
+      "usable_box_score": true,
+      "notes": "Efes side only, VTB layout, EF = PIR. Collected as IST-2026-09-19-unics-kazan.json."
+    },
+    {
+      "tweet": "https://x.com/We_The_South_GR/status/2099225542369353955",
+      "date": "2026-09-20",
+      "fixture": "Partizan 89-71 Besiktas (AdmiralBet Open Air, 13 Sep)",
+      "images": 1,
+      "usable_box_score": true,
+      "notes": "Both sides on one photographed FIBA sheet with an Ind column. Collected for PAR and BES."
+    },
+    {
+      "tweet": "https://x.com/We_The_South_GR/status/2098459192923410809",
+      "date": "2026-09-20",
+      "fixture": "Dubai 79-75 Anadolu Efes (11 Sep)",
+      "images": 1,
+      "usable_box_score": true,
+      "notes": "Both sides, TBF layout; EF is NBA-style efficiency, so components were transcribed. Collected for DUB and IST."
+    },
+    {
+      "tweet": "https://x.com/We_The_South_GR/status/2097717822025556180",
+      "date": "2026-09-20",
+      "fixture": "Anadolu Efes 85-74 Lokomotiv Kuban (9 Sep)",
+      "images": 1,
+      "usable_box_score": true,
+      "notes": "Efes side only, TBF layout, components transcribed. Collected as IST-2026-09-09-lokomotiv-kuban.json."
+    },
+    {
+      "tweet": "https://x.com/gkouvaris/status/2098816909844058601",
+      "date": "2026-09-20",
+      "fixture": "Panathinaikos 77-59 Spartak Subotica (12 Sep)",
+      "images": 0,
+      "usable_box_score": false,
+      "notes": "Text-only post listing scorers; no image, no minutes."
+    }
+  ],
+  "alternate_route_checked": {
+    "name": "FIBA LiveStats JSON feed",
+    "pattern": "https://fibalivestats.dcd.shared.geniussports.com/data/<gameId>/data.json",
+    "checked_for": "Olympiacos vs Crvena Zvezda, Neophytos Chandriotis tournament, Nicosia, 11 Sept 2026",
+    "result": "Not found. Probed game ids in the confirmed-working Cyprus org (KOK) range around id 2160648 -- all resolved but to unrelated Cypriot domestic league fixtures (ETHA Engomi, APOEL, Achilleas Kaimakliou, etc.), not the Chandriotis tournament. Web search for the tournament plus 'fibalivestats' / 'livestats' turned up no organiser link to the Genius Sports platform, and the organiser site (pneumapromotions.com) has no livestats reference in its HTML. The tweet-image box score above was used instead and is complete and internally consistent (player points sum to the final score for both teams), so it was not worth further LiveStats id-guessing.",
+    "fxtwitter_2026-09-20": {
+      "date": "2026-09-20",
+      "route": "https://api.fxtwitter.com/x/status/<id>",
+      "works": true,
+      "notes": "api.vxtwitter.com now answers with a Cloudflare 'Just a moment' 403 to plain curl; api.fxtwitter.com returns the same JSON shape under tweet.media.all[].url. Those URLs already end in ?name=orig - appending it again produces an empty download. gkouvaris' Panathinaikos post (2098816909844058601) is text only: points per player, no minutes - a dead end, as expected."
+    }
+  },
+  "reusable_notes": "The vxtwitter mirror technique is durable and should be tried first for any future box-score tweet from accounts like We_The_South_GR. FIBA LiveStats is worth checking when a game id or organiser link can be found, but do not brute-force sequential ids across orgs -- it is not reliable and wastes requests; only try it when a specific id or a page linking to fibalivestats.dcd.shared.geniussports.com is found via search."
+}

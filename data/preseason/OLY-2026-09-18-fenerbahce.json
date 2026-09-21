@@ -1,0 +1,23 @@
+{
+  "club": "OLY",
+  "opponent": "Fenerbahce",
+  "date": "2026-09-18",
+  "score": [92, 90],
+  "source": "https://statssupercup.euroleague.net/api/Boxscore?gamecode=1&seasoncode=SC2026",
+  "source_kind": "federation",
+  "found_via": "Official SuperCup Abu Dhabi 2026 boxscore page for game 1; its public Boxscore API returned the complete player table.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Codi Miller-McIntyre", "minutes": 16.87, "points": 2, "rebounds": 2, "assists": 4, "steals": 1, "blocks": 0, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 2, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2, "pir": 5},
+    {"name": "Tyson Ward", "minutes": 17.52, "points": 9, "rebounds": 1, "assists": 1, "steals": 2, "blocks": 0, "fouls_drawn": 1, "fg_made": 4, "fg_attempted": 9, "ft_made": 0, "ft_attempted": 0, "turnovers": 4, "blocks_against": 0, "fouls_committed": 3, "pir": 2},
+    {"name": "Jean Montero", "minutes": 21.83, "points": 13, "rebounds": 1, "assists": 3, "steals": 1, "blocks": 1, "fouls_drawn": 6, "fg_made": 4, "fg_attempted": 8, "ft_made": 4, "ft_attempted": 5, "turnovers": 2, "blocks_against": 1, "fouls_committed": 2, "pir": 15},
+    {"name": "Sasha Vezenkov", "minutes": 22.17, "points": 7, "rebounds": 3, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 0, "fg_made": 3, "fg_attempted": 5, "ft_made": 0, "ft_attempted": 0, "turnovers": 2, "blocks_against": 0, "fouls_committed": 1, "pir": 7},
+    {"name": "Tyler Dorsey", "minutes": 20.38, "points": 9, "rebounds": 0, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 3, "fg_attempted": 8, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 3, "pir": 1},
+    {"name": "Mbaye Ndiaye", "minutes": 17.83, "points": 9, "rebounds": 5, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 0, "fg_made": 4, "fg_attempted": 6, "ft_made": 0, "ft_attempted": 0, "turnovers": 2, "blocks_against": 0, "fouls_committed": 1, "pir": 11},
+    {"name": "Cory Joseph", "minutes": 19.15, "points": 10, "rebounds": 1, "assists": 3, "steals": 1, "blocks": 0, "fouls_drawn": 1, "fg_made": 3, "fg_attempted": 6, "ft_made": 2, "ft_attempted": 2, "turnovers": 0, "blocks_against": 0, "fouls_committed": 3, "pir": 10},
+    {"name": "Donta Hall", "minutes": 20.18, "points": 12, "rebounds": 12, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 4, "fg_attempted": 7, "ft_made": 4, "ft_attempted": 4, "turnovers": 2, "blocks_against": 0, "fouls_committed": 2, "pir": 21},
+    {"name": "Tyrique Jones", "minutes": 19.82, "points": 2, "rebounds": 3, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 1, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 3, "pir": 1},
+    {"name": "Evan Fournier", "minutes": 24.25, "points": 19, "rebounds": 1, "assists": 2, "steals": 3, "blocks": 0, "fouls_drawn": 7, "fg_made": 5, "fg_attempted": 11, "ft_made": 8, "ft_attempted": 8, "turnovers": 4, "blocks_against": 1, "fouls_committed": 3, "pir": 18}
+  ]
+}

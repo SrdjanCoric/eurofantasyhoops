@@ -1,0 +1,51 @@
+{
+  "club": "VIR",
+  "sources": [
+    {
+      "site": "basketnews.com / basketnews.lt (image + PDF links supplied with fixture list)",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg or https://www.basketnews.lt/config/basketnews.lt/files/0/<id>.pdf",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Val. / Valutazione (image tabellini) or EF (PDF tabellino)",
+      "covers": "All three confirmed Virtus Bologna preseason friendlies so far (Rimini 09-03, Derthona 09-09, Pesaro 09-11) — each is a full FIBA-format tabellino powered by Genius Sports, either photographed (image) or exported (PDF).",
+      "notes": "These are the highest-value source: complete box score with FG/2pt/3pt/FT splits, rebounds (off/def), assists, turnovers, steals, blocks, fouls (committed and drawn), +/-, and a rating column (Val. or EF) that can be used directly as PIR. Read images/PDFs at full resolution and zoom into narrow row-bands when OCR of a wide table is ambiguous — column misalignment across crops is the main risk; always cross-check by summing 2pt+3pt+FT against the reported PTI/PTS and against the team total row before trusting a row."
+    },
+    {
+      "site": "basketnews.com",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF (Efficiency, equivalent to PIR)",
+      "covers": "The 2026-09-16 Virtus Bologna-Maxima Roma tabellino (image-477417).",
+      "notes": "The player points on the Virtus side sum to the reported 97."
+    },
+    {
+      "site": "virtus.it",
+      "pattern": "https://virtus.it/ (news section covers preseason friendlies)",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Not checked directly this session — not needed since basketnews links already supplied full tabellini for all 3 games found. Worth checking first for future games before falling back to search.",
+      "notes": "Marked as untested dead-end placeholder; not actually visited this session."
+    },
+    {
+      "site": "legabasket.it",
+      "pattern": "https://www.legabasket.it/ (typically hosts official LBA season box scores, not preseason friendlies for lower-division/foreign clubs)",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": "Val (when applicable)",
+      "covers": "Not used this session; preseason friendlies for Virtus were fully covered by the FIBA-format tabellini supplied directly, so this was not queried.",
+      "notes": "Likely more useful once Virtus starts official Serie A / EuroLeague games rather than preseason friendlies against lower-tier Italian clubs."
+    },
+    {
+      "site": "legabasket.it game JSON",
+      "pattern": "https://www.legabasket.it/api/championships/get-championships-matches-scores-by-id?id=<gameId> (+ get-championships-matches-by-id for team names)",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "val_lega (= PIR, verified)",
+      "covers": "Supercoppa 2026 (19-20 Sep) and every LBA game whose page the tracker links as legabasket.it/game/<id>/...",
+      "notes": "The game page is a Next.js shell; the two JSON calls behind it are public. Read automatically by elfantasy.boxscores since 20 Sep 2026."
+    }
+  ],
+  "collection_notes": "For the September 16 fixture vs Maxima Roma, no box score exists yet as of 2026-09-12 (collected_at date) — the game is 4 days in the future. Revisit after the game is played; check basketnews.com/basketnews.lt for a supplied image/PDF link first, since that pattern has a 3/3 hit rate so far for this club."
+}

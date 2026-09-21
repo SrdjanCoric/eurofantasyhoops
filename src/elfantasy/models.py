@@ -45,11 +45,22 @@ class Player:
     code: str
     name: str
     team_code: str
+    #: The primary position — what the player is picked as.
     position: str
     dorsal: str = ""
     height: int | None = None
     age: int | None = None
     active: bool = True
+    #: A second position the player is also listed at, where one is recorded.
+    #: The registration feed allows only one, which flattens real hybrids:
+    #: Evan Fournier is a shooting guard who also plays small forward, and a
+    #: filter that admits only one of those hides him from half the league.
+    secondary: str = ""
+
+    @property
+    def positions(self) -> tuple[str, ...]:
+        """Every position the player should match, primary first."""
+        return (self.position, self.secondary) if self.secondary else (self.position,)
 
 
 @dataclass

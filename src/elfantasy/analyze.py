@@ -8,7 +8,15 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Iterable
 
-from . import api, config, fantasy, preseason as preseason_stats, ratings, scrape
+from . import (
+    api,
+    config,
+    fantasy,
+    overrides,
+    preseason as preseason_stats,
+    ratings,
+    scrape,
+)
 from .models import (
     Game,
     Injury,
@@ -134,7 +142,7 @@ def load(
 ) -> LeagueState:
     """Fetch and assemble the full league state."""
     teams = api.get_teams(season)
-    players = api.get_players(season)
+    players = overrides.supplement(overrides.apply(api.get_players(season)))
     games = api.get_games(season)
     log.info("%d teams, %d players, %d games", len(teams), len(players), len(games))
 
@@ -202,6 +210,7 @@ def project_game(state: LeagueState, game: Game) -> list[Projection]:
                     game,
                     win_probability=win,
                     defence=state.defence,
+                    preseason=state.preseason_for(player),
                 )
             )
     projections.sort(key=lambda p: p.projected_pir, reverse=True)

@@ -1,0 +1,25 @@
+{
+  "club": "DUB",
+  "opponent": "Anadolu Efes Istanbul",
+  "date": "2026-09-11",
+  "score": [79, 75],
+  "source": "https://pbs.twimg.com/media/HR85gqva4AA7xZD.jpg?name=orig",
+  "source_kind": "image",
+  "found_via": "Tracker links x.com/We_The_South_GR/status/2098459192923410809; resolved through api.fxtwitter.com/x/status/<id>. TBF-format FIBA sheet, both sides, cropped and upscaled 2x. Its EF column is NBA-style efficiency (no fouls either way), not PIR, so it is left out and PIR is computed from the components. The sheet has no blocks-against column; blocks_against is recorded as 0 (Efes blocked 3 shots in total).",
+  "collected_at": "2026-09-20",
+  "verified": true,
+  "lines": [
+    {"name": "Elie Okobo", "minutes": 24.65, "points": 8, "rebounds": 2, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 2, "fg_made": 3, "fg_attempted": 7, "ft_made": 1, "ft_attempted": 2, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1},
+    {"name": "Justin Anderson", "minutes": 16.67, "points": 0, "rebounds": 0, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 3, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Dwayne Bacon", "minutes": 23.33, "points": 10, "rebounds": 5, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 4, "fg_made": 3, "fg_attempted": 8, "ft_made": 4, "ft_attempted": 6, "turnovers": 2, "blocks_against": 0, "fouls_committed": 3},
+    {"name": "Jaron Blossomgame", "minutes": 12.17, "points": 3, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 1, "fg_attempted": 3, "ft_made": 1, "ft_attempted": 2, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Davion Mintz", "minutes": 15.13, "points": 5, "rebounds": 1, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 2, "fg_attempted": 4, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 1},
+    {"name": "Davis Bertans", "minutes": 5.90, "points": 0, "rebounds": 2, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 1, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1},
+    {"name": "Mfiondu Kabengele", "minutes": 16.73, "points": 13, "rebounds": 3, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 5, "fg_attempted": 12, "ft_made": 1, "ft_attempted": 1, "turnovers": 2, "blocks_against": 0, "fouls_committed": 4},
+    {"name": "Mamadi Diakite", "minutes": 11.53, "points": 5, "rebounds": 4, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 1, "fg_made": 2, "fg_attempted": 2, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Tornike Shengelia", "minutes": 22.17, "points": 11, "rebounds": 8, "assists": 3, "steals": 1, "blocks": 0, "fouls_drawn": 6, "fg_made": 2, "fg_attempted": 6, "ft_made": 6, "ft_attempted": 9, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "McKinley Wright IV", "minutes": 22.98, "points": 14, "rebounds": 6, "assists": 3, "steals": 1, "blocks": 0, "fouls_drawn": 4, "fg_made": 3, "fg_attempted": 6, "ft_made": 6, "ft_attempted": 7, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Filip Petrusev", "minutes": 11.53, "points": 4, "rebounds": 3, "assists": 2, "steals": 1, "blocks": 1, "fouls_drawn": 1, "fg_made": 1, "fg_attempted": 5, "ft_made": 1, "ft_attempted": 2, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Thomas Walkup", "minutes": 17.22, "points": 6, "rebounds": 1, "assists": 5, "steals": 1, "blocks": 0, "fouls_drawn": 3, "fg_made": 1, "fg_attempted": 4, "ft_made": 4, "ft_attempted": 4, "turnovers": 0, "blocks_against": 0, "fouls_committed": 1}
+  ]
+}

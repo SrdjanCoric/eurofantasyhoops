@@ -1,0 +1,52 @@
+{
+  "club": "ZAL",
+  "sources": [
+    {
+      "site": "fibalivestats.dcd.shared.geniussports.com (JSON feed)",
+      "pattern": "https://fibalivestats.dcd.shared.geniussports.com/data/<gameId>/data.json",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "eff_1 (per-player 'eff_1' field = live-computed efficiency/PIR; eff_2..eff_7 are other running stats, not ratings)",
+      "covers": "Any game run on FIBA LiveStats / Genius Sports, in any country or competition (the ORG segment in the human-facing /u/<ORG>/<gameId>/ URL is cosmetic — the JSON feed is reachable purely by gameId, no ORG needed). Verified working for LKL (Lithuania), ESAKE (Greece), KOK (Cyprus) gameIds; by extension should work for any FIBA-run league or friendly.",
+      "notes": "THE KEY FIND. The human page https://fibalivestats.dcd.shared.geniussports.com/u/<ORG>/<gameId>/[variant].html embeds a hidden input `datapath` = '/data/<gameId>/' (view page source, search for id=\"datapath\"). Following that path gives raw JSON with full per-player rows for both teams under tm.1.pl and tm.2.pl (dict keyed by player id), including sMinutes ('mm:ss' string, needs /60 conversion — actually format is 'MM:SS' so parse manually), sPoints, sFieldGoals/ThreePointers/FreeThrows made/attempted, sReboundsOffensive/Defensive/Total, sAssists, sTurnovers, sSteals, sBlocks, sBlocksReceived, sFoulsPersonal/On, and eff_1 (efficiency rating). Team totals are under tm.<n>.score and tot_s* fields — use these to verify the sum-to-score check. Verified by fetching https://fibalivestats.dcd.shared.geniussports.com/data/2882014/data.json (Zalgiris v Zelli, Aug 29) and confirming per-player rows (e.g. Sterling Brown: sMinutes 20:27, sPoints 14, eff_1 17); also cross-checked 2882023 (Zalgiris v Juventus, score 82-77) and 2882042 (Zalgiris v Sabah, score 112-78) match known results, and ESAKE gameId 2096366 (Panathinaikos v Aris) and KOK gameId 2160648 (Cyprus) both return the same schema. ORG code observed per country/competition: LKL = Lithuania (Lietuvos krepsinio lyga), ESAKE = Greece (Stoiximan GBL), KOK = Cyprus, KLSRS = Serbia (Basketball League of Serbia), KZS = Slovenia federation youth events, FFBB = France, KOS = Kosovo, BAL = Basketball Africa League, BBL = Great Britain. Spain/Israel not confirmed to use this platform for their top domestic leagues (ACB and Ligat Ha'al likely run their own stats systems) — no working ORG code found for either in this session; treat as unconfirmed rather than absent.",
+      "gameId_discovery": "No formula (IDs are not sequential per club — Zalgiris's three known LKL friendlies were 2882014, 2882023, 2882042, i.e. +9 then +19, so do not guess adjacent ids). Working discovery routes: (1) web search '<club> <opponent> fibalivestats' or 'geniussports' — reliably surfaces the exact /u/<ORG>/<gameId>/ page when one exists; (2) the host federation's own site sometimes links the livestats page from its fixture/result page (checked lkl.lt/tvarkarastis for the Zalgiris friendlies — it did NOT carry the links for these preseason games, so route (1) is the reliable one for friendlies not officially sanctioned by the league)."
+    },
+    {
+      "site": "fibalivestats.dcd.shared.geniussports.com (HTML page)",
+      "pattern": "https://fibalivestats.dcd.shared.geniussports.com/u/<ORG>/<gameId>/ (also index_en_AU.html, bs_en_AU.html, bs.html, st.html, p.html, lds.html variants — same gameId, different rendered view; box score is bs*.html)",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "none rendered directly as a labelled column on the plain box-score view, but the underlying JSON (see above) carries eff_1 — prefer the JSON feed over scraping this HTML",
+      "covers": "Same coverage as the JSON feed above; this is just the human-facing wrapper around it",
+      "notes": "Superseded by the JSON feed for our purposes — scraping this HTML is unnecessary work once you have the gameId, since /data/<gameId>/data.json gives structured data directly with no HTML parsing."
+    },
+    {
+      "site": "basketnews.lt",
+      "pattern": "https://www.basketnews.lt/rungtynes/ziureti/<id>-<slug>.html",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EFF",
+      "covers": "Lithuanian club games (LKL, Eurocup/EuroLeague, and preseason friendlies) that basketnews.lt chooses to cover; confirmed for all 5 known Zalgiris preseason friendlies (Zelli, Juventus, Sabah, Paris Basketball, Slask Wroclaw)",
+      "notes": "Box score table columns confirmed via fetch of the Sabah game page: #, Zaidejas (Player), MIN, PTS, REB, AST, EFF, FGM-A, 2PM-A, 3PM-A, FTM-A, REB D-O, ST, TO, BS, PF, RF, +/-, EFF. Find <id> via the club's schedule/results page: https://www.basketnews.lt/komandos/265-kauno-zalgiris/tvarkarastis.html lists every game (preseason and regular season) as a table row with a direct link containing the <id>-<slug>.html pattern — this is the reliable index, confirmed to list exactly the 5 known preseason friendlies plus upcoming LKL/EuroLeague fixtures, with no additional preseason game missed as of 2026-09-12. Team id 265 = Kauno Zalgiris; other clubs have their own numeric id findable by searching 'basketnews.lt komandos <club name>'."
+    },
+    {
+      "site": "zalgiris.lt",
+      "pattern": "https://zalgiris.lt/rungtynes (schedule/results index) and https://zalgiris.lt/en/schedule",
+      "works": false,
+      "notes": "Both zalgiris.lt/rungtynes (direct curl) and zalgiris.lt/en/schedule (WebFetch) returned HTTP 403 in this session — likely bot-blocking (Cloudflare or similar) on direct fetch tools. WebFetch DID succeed once via a different access path and returned the schedule table used to cross-check the preseason friendly list against basketnews.lt/tvarkarastis (both matched exactly: Zelli 8/29, Juventus 9/2, Sabah 9/6, Paris Basketball 9/10, Slask Wroclaw 9/11, nothing after). Retry with a browser-like User-Agent or a caching proxy if scripted access is needed again; do not rely on plain curl."
+    },
+    {
+      "site": "basketnews.com/games/view/<id>",
+      "pattern": "https://basketnews.com/games/view/<id>-<slug>.html -> https://www.basketnews.lt/rungtynes/ziureti/<id>-<anything>.html",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EFF",
+      "covers": "Zalgiris 93-69 Neptunas, 20 Sep 2026, and any game the tracker links on the English site.",
+      "notes": "The English page renders its tables client-side; the Lithuanian page at the same id has them in the HTML and ignores the slug. Mapped automatically by elfantasy.boxscores since 20 Sep 2026."
+    }
+  ],
+  "checked_2026-09-12": {
+    "result": "No new Zalgiris preseason fixture found beyond the 5 already collected (Rigas Zelli Aug 29, Juventus Utena Sep 2, Sabah Baku Sep 6, Paris Basketball Sep 10, Slask Wroclaw Sep 11). Both zalgiris.lt and basketnews.lt schedule/results pages agree; the next games (Sep 17 vs Gargzdai, Sep 20 vs Neptunas, Sep 24 vs Crvena Zvezda, Sep 27 vs Siauliai, Sep 29 vs Olympiakos) are regular-season LKL/EuroLeague fixtures, not preseason friendlies, so out of scope for this collection.",
+    "no_game_file_written": true
+  }
+}

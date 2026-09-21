@@ -113,40 +113,6 @@
     color: var(--muted);
   }
 
-  /* ---------- countdown strip ---------- */
-
-  .strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
-    gap: 1px;
-    margin-top: 28px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-
-  .strip div { background: var(--surface); padding: 14px 16px; }
-
-  .strip dt {
-    font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .strip dd {
-    margin: 7px 0 0;
-    font: 600 30px/1 "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .strip dd small {
-    font: 400 12px/1 "IBM Plex Sans", sans-serif;
-    color: var(--muted);
-    margin-left: 4px;
-  }
-
   /* ---------- section headers ---------- */
 
   .section-head {
@@ -277,6 +243,41 @@
 
   .toggle input { accent-color: var(--accent); margin: 0; }
 
+  /* Positions read as one control, so they share a border rather than each
+     carrying their own. More than one can be on at once: a lineup slot often
+     takes either a forward or a centre. */
+  .segmented {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .segmented button {
+    font: 500 13.5px/1 "IBM Plex Sans", sans-serif;
+    letter-spacing: 0.01em;
+    color: var(--ink-soft);
+    background: none;
+    border: 0;
+    border-left: 1px solid var(--line);
+    padding: 10px 13px;
+    cursor: pointer;
+  }
+
+  .segmented button:first-child { border-left: 0; }
+  .segmented button:hover { color: var(--ink); }
+
+  .segmented button[aria-pressed="true"] {
+    color: var(--ground);
+    background: var(--accent);
+  }
+
+  @media (max-width: 520px) {
+    .segmented { width: 100%; }
+    .segmented button { flex: 1; padding: 10px 4px; }
+  }
+
   select {
     font: 400 13.5px/1 "IBM Plex Sans", sans-serif;
     color: var(--ink);
@@ -293,16 +294,16 @@
 
   .count { font: 400 13px/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
 
-  /* ---------- club sheets ---------- */
+  /* ---------- fixtures ---------- */
 
-  .sheets {
+  .fixtures {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
     gap: 16px;
     align-items: start;
   }
 
-  .sheet {
+  .fixture {
     background: var(--surface);
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
@@ -310,128 +311,128 @@
     overflow: hidden;
   }
 
-  .sheet > header {
+  /* Home and away read as two columns the whole way down, so a position is one
+     row across both and the eye compares sideways. */
+  .fixture > header {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 4px 12px;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 4px 10px;
     align-items: center;
-    padding: 14px 16px;
+    padding: 13px 16px;
     border-bottom: 1px solid var(--line-soft);
   }
 
-  .crest {
-    font: 600 15px/1 "IBM Plex Mono", ui-monospace, monospace;
-    letter-spacing: .04em;
-    color: var(--surface);
-    background: var(--ink);
-    border-radius: 6px;
-    padding: 8px 7px;
-  }
-
-  .sheet h3 {
+  .fixture h3 {
     margin: 0;
-    font: 600 20px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif;
-    letter-spacing: .01em;
+    font: 600 19px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif;
   }
 
-  .sheet .where {
-    grid-column: 2;
-    font: 400 12px/1 "IBM Plex Mono", ui-monospace, monospace;
+  .fixture h3.right { text-align: right; }
+
+  .fixture .at {
+    font: 400 11px/1 "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--muted);
+    letter-spacing: .06em;
+  }
+
+  .fixture .when {
+    grid-column: 1 / -1;
+    font: 400 12px/1.3 "IBM Plex Mono", ui-monospace, monospace;
     color: var(--muted);
   }
 
-  .record {
-    grid-row: span 2;
-    text-align: right;
-    font: 600 24px/1 "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .record span {
-    display: block;
-    font: 400 10.5px/1 "IBM Plex Mono", ui-monospace, monospace;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 5px;
-  }
-
-  .run { display: flex; gap: 3px; padding: 12px 16px 0; }
-
-  .run i {
-    width: 100%;
-    height: 5px;
-    border-radius: 2px;
-    background: var(--line);
-  }
-
-  .run i[data-r="W"] { background: var(--ok); }
-  .run i[data-r="L"] { background: var(--out); }
-
-  .fixtures {
-    margin: 0;
-    padding: 10px 16px 14px;
-    list-style: none;
+  .odds {
+    grid-column: 1 / -1;
     display: flex;
-    flex-direction: column;
-    gap: 5px;
+    align-items: center;
+    gap: 8px;
+    font: 400 11.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--muted);
+  }
+
+  .odds .track {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line-soft);
+    overflow: hidden;
+  }
+
+  .odds .fill { height: 100%; background: var(--accent); }
+
+  .spot { border-top: 1px solid var(--line-soft); padding: 11px 16px 13px; }
+  .spot:first-child { border-top: 0; }
+
+  .spot-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+  .spot-head b {
+    font: 600 11.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .verdict {
+    font: 500 11.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--ok);
+    background: var(--ok-soft);
+    border-radius: 5px;
+    padding: 4px 7px;
+  }
+
+  .verdict[data-kind="level"], .verdict[data-kind="unknown"] {
+    color: var(--muted);
+    background: var(--surface-sunk);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2px 10px;
+    align-items: baseline;
     font-size: 13px;
   }
 
-  .fixtures li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-  .fixtures .opp { color: var(--ink-soft); overflow-wrap: anywhere; }
-  .fixtures .line { font: 500 12.5px/1 "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .fixtures li[data-r="W"] .line { color: var(--ok); }
-  .fixtures li[data-r="L"] .line { color: var(--out); }
-  .fixtures li[data-r=""] .line { color: var(--muted); }
+  .pair .who { color: var(--ink); }
+  .pair .who.right { text-align: right; }
+  .pair .who.gone { color: var(--out); }
+  .pair .who.blank { color: var(--muted); }
 
-  .squad { border-top: 1px solid var(--line-soft); }
-
-  .squad-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    padding: 11px 16px 7px;
-    font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace;
-    letter-spacing: .11em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .squad ul { margin: 0; padding: 0 0 12px; list-style: none; }
-
-  .squad li {
-    display: grid;
-    grid-template-columns: 28px 1fr auto;
-    gap: 10px;
-    align-items: baseline;
-    padding: 5px 16px 5px 13px;
-    border-left: 3px solid transparent;
-  }
-
-  .squad li[data-status="out"] { border-left-color: var(--out); background: var(--out-soft); }
-  .squad li[data-status="doubtful"] { border-left-color: var(--doubtful); background: var(--doubtful-soft); }
-  .squad li[data-status="expected"] { border-left-color: var(--ok); background: var(--ok-soft); }
-
-  .squad .no {
-    font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+  .pair .n {
+    font: 500 12.5px/1.5 "IBM Plex Mono", ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
-    color: var(--muted);
-    text-align: right;
+    color: var(--ink-soft);
+    min-width: 3.4em;
   }
 
-  .squad .nm { font-size: 14px; overflow-wrap: anywhere; }
-  .squad .nm em { font-style: normal; color: var(--ink-soft); font-size: 12.5px; display: block; }
-  .squad .pos { font: 400 11.5px/1.4 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); white-space: nowrap; }
+  .pair .n.right { text-align: right; }
+  .pair .n.none { color: var(--muted); }
 
-  .thin {
-    margin: 0 16px 12px;
-    padding: 8px 10px;
-    border-radius: 6px;
+  .pair .vs {
+    font: 400 10px/1.5 "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--muted);
+  }
+
+  .unanswered {
+    margin: 0;
+    padding: 11px 16px 13px;
+    border-top: 1px solid var(--line-soft);
     background: var(--accent-soft);
-    color: var(--ink-soft);
-    font-size: 12.5px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .unanswered b { font-weight: 600; }
+  .unanswered span { color: var(--ink-soft); }
+
+  @media (max-width: 460px) {
+    .fixtures { grid-template-columns: 1fr; }
   }
 
   /* ---------- form table ---------- */
@@ -475,6 +476,10 @@
   table.form tbody tr:last-child td { border-bottom: 0; }
   table.form .num { text-align: right; font-variant-numeric: tabular-nums; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
   table.form .pir { font-weight: 600; font-size: 15px; }
+
+  /* Value is the column to sort by when picking a squad, so it reads as the
+     answer rather than as one more number. */
+  table.form .value { font-weight: 600; color: var(--accent); }
   table.form .who { font-weight: 500; }
   table.form .sub { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
   table.form tr[data-status="out"] .who { text-decoration: line-through; text-decoration-color: var(--out); }
@@ -488,23 +493,6 @@
   .log b { color: var(--ink-soft); font-weight: 500; }
   .log a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--line); }
   .log a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-  .coverage-note {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    align-items: baseline;
-    margin-bottom: 14px;
-    padding: 13px 15px;
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
-    border-radius: var(--radius);
-    background: var(--surface);
-    font-size: 13.5px;
-    color: var(--ink-soft);
-  }
-
-  .coverage-note b { color: var(--ink); font-weight: 600; }
 
   .nodata {
     font: 400 12px/1 "IBM Plex Mono", ui-monospace, monospace;
@@ -571,19 +559,20 @@
     <p class="provenance" id="provenance"></p>
   </header>
 
-  <dl class="strip" id="strip"></dl>
-
   <div class="section-head">
     <h2 id="form-heading">Form</h2>
     <p id="form-blurb"></p>
   </div>
 
-  <div class="coverage-note" id="coverage-note"></div>
-
   <div class="controls">
     <div class="field">
       <label for="q" hidden>Search players or clubs</label>
       <input id="q" type="search" placeholder="Search a player or club…" autocomplete="off">
+    </div>
+    <div class="segmented" id="positions" role="group" aria-label="Filter by position">
+      <button type="button" data-position="Guard" aria-pressed="false">Guards</button>
+      <button type="button" data-position="Forward" aria-pressed="false">Forwards</button>
+      <button type="button" data-position="Center" aria-pressed="false">Centers</button>
     </div>
     <label class="toggle" for="onlydata"><input id="onlydata" type="checkbox" checked> <span id="onlydata-label">With data</span></label>
     <label class="toggle" for="onlyfit"><input id="onlyfit" type="checkbox"> Hide unavailable</label>
@@ -601,6 +590,8 @@
           <th class="sortable num" data-key="pir" scope="col">PIR</th>
           <th class="bar-cell" scope="col"></th>
           <th class="sortable num" data-key="rate" scope="col">PIR/min</th>
+          <th class="sortable num" data-key="price" scope="col">Cost</th>
+          <th class="sortable num" data-key="value" scope="col">PIR/cost</th>
           <th scope="col">Status</th>
         </tr>
       </thead>
@@ -610,18 +601,18 @@
   <p class="empty" id="empty" hidden>Nobody by that name.</p>
 
   <div class="section-head">
+    <h2>Round 1 matchups</h2>
+    <p>Each fixture position by position: the rotation that will take the minutes on both
+      sides, which club is stronger there, and who has nobody opposite him.</p>
+  </div>
+  <div class="fixtures" id="fixtures"></div>
+
+  <div class="section-head">
     <h2>Unavailable</h2>
     <p>Every player the injury report lists, most serious first.</p>
   </div>
   <div class="board" id="board"></div>
   <div class="caveat" id="caveat" hidden></div>
-
-  <div class="section-head">
-    <h2>Club sheets</h2>
-    <p>Preseason results in the order they were played, then the registered squad.</p>
-  </div>
-
-  <div class="sheets" id="sheets"></div>
 
   <footer>
     Rosters and fixtures from the official EuroLeague API; injuries and preseason results from
@@ -647,31 +638,15 @@
     .filter((p) => p.status !== "available")
     .sort((a, b) => SEVERITY[a.status] - SEVERITY[b.status] || a.name.localeCompare(b.name));
 
-  const playedOf = (club) => club.results.filter((r) => r.won !== null);
-  const outCount = (club) => club.players.filter((p) => p.status !== "available").length;
-
   // --- masthead figures ---------------------------------------------------
 
   const tip = DATA.opening_tip ? new Date(DATA.opening_tip) : null;
   const days = tip ? Math.max(0, Math.ceil((tip - new Date(DATA.generated)) / 86400000)) : null;
   const withData = allPlayers.filter((p) => p.form);
-  const gamesRead = DATA.clubs.reduce((n, c) => n + c.coverage.read, 0);
-  const gamesTotal = DATA.clubs.reduce((n, c) => n + c.coverage.total, 0);
 
   document.getElementById("provenance").textContent =
     "Snapshot " + new Date(DATA.generated).toISOString().slice(0, 16).replace("T", " ") + " UTC" +
     (tip ? " · round 1 tips " + tip.toUTCString().slice(0, 16) : "");
-
-  const strip = [
-    days === null || DATA.basis === "season" ? null : ["Days to tip-off", days, ""],
-    ["Players with PIR", withData.length, "of " + allPlayers.length],
-    DATA.basis === "season" ? null : ["Box scores read", gamesRead, "of " + gamesTotal + " games"],
-    ["Unavailable", sidelined.length + DATA.unmatched_injuries.length, ""],
-  ].filter(Boolean);
-
-  document.getElementById("strip").innerHTML = strip
-    .map(([k, v, sub]) => `<div><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ""}</dd></div>`)
-    .join("");
 
   // --- what the numbers are based on --------------------------------------
 
@@ -686,24 +661,6 @@
     ? "With preseason data"
     : "With games played";
 
-  // --- coverage note ------------------------------------------------------
-
-  const uncovered = DATA.clubs.filter((c) => c.coverage.read === 0).map((c) => c.code);
-  const rejected = DATA.clubs.flatMap((c) => (c.coverage.rejected || []).map((r) => `${c.code} ${r}`));
-  const note = document.getElementById("coverage-note");
-  if (isPreseason) {
-    note.innerHTML =
-      `<span><b>${gamesRead} of ${gamesTotal} preseason games</b> had a box score anyone published in a readable form.</span>` +
-      (uncovered.length
-        ? `<span>The other hosts posted theirs as images or not at all, so <b>${uncovered.length} clubs have no PIR yet</b>: ${uncovered.join(", ")}. Their squads still appear below, without numbers.</span>`
-        : "") +
-      (rejected.length
-        ? `<span><b>${rejected.length} box scores were read but thrown out</b> for not adding up — ${rejected.join("; ")}.</span>`
-        : "");
-  } else {
-    note.hidden = true;
-  }
-
   // --- preseason form table ----------------------------------------------
 
   const bodyEl = document.getElementById("formbody");
@@ -715,6 +672,7 @@
   const maxPir = Math.max(1, ...withData.map((p) => p.form.pir));
   let sortKey = "pir";
   let sortDesc = true;
+  const positions = new Set();
 
   const VALUE = {
     name: (p) => p.name.toLowerCase(),
@@ -722,7 +680,17 @@
     minutes: (p) => (p.form ? p.form.minutes : -1),
     pir: (p) => (p.form ? p.form.pir : -Infinity),
     rate: (p) => (p.form ? p.form.pir_per_minute : -Infinity),
+    price: (p) => (p.price == null ? -1 : p.price),
+    value: (p) => valueOf(p),
   };
+
+  // What a point of PIR costs in fantasy credits. This is the whole reason the
+  // price is here: a 19-PIR forward at 17 credits and a 16-PIR one at 4.4 are
+  // not the same signing.
+  function valueOf(p) {
+    if (!p.form || !p.price) return -Infinity;
+    return p.form.pir / p.price;
+  }
 
   function row(p) {
     const ps = p.form;
@@ -740,13 +708,17 @@
       ? `<div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, (ps.pir / maxPir) * 100).toFixed(1)}%"></div></div>`
       : "";
     return `<tr data-status="${p.status}">
-      <td><span class="who">${esc(p.name)}</span><span class="sub">${esc(p.position)}${p.dorsal ? " · #" + esc(p.dorsal) : ""}${p.registered === false ? " · registration not current" : ""}</span>${log}</td>
+      <td><span class="who">${esc(p.name)}</span><span class="sub">${esc((p.positions || [p.position]).join(" / "))}${p.dorsal ? " · #" + esc(p.dorsal) : ""}${p.registered === false ? " · registration not current" : ""}</span>${log}</td>
       <td><span class="club-tag">${esc(p.club.code)}</span></td>
       <td class="num">${ps ? ps.games : '<span class="nodata">–</span>'}</td>
       <td class="num">${ps ? ps.minutes.toFixed(1) : '<span class="nodata">–</span>'}</td>
       ${ps
         ? `<td class="num pir">${ps.pir.toFixed(1)}</td><td class="bar-cell">${bar}</td><td class="num">${ps.pir_per_minute.toFixed(3)}</td>`
         : `<td class="why" colspan="3">${esc(p.why || "no data")}</td>`}
+      <td class="num">${p.price == null ? '<span class="nodata">–</span>' : p.price.toFixed(1)}</td>
+      <td class="num${ps && p.price ? " value" : ""}">${
+        ps && p.price ? valueOf(p).toFixed(2) : '<span class="nodata">–</span>'
+      }</td>
       <td>${p.status === "available" ? '<span class="nodata">available</span>' : `<span class="chip" data-status="${p.status}">${LABEL[p.status]}</span>`}</td>
     </tr>`;
   }
@@ -754,6 +726,12 @@
   function renderTable() {
     const q = qEl.value.trim().toLowerCase();
     let rows = allPlayers.filter((p) => {
+      // No position pressed means every position, which is what an untouched
+      // filter should do — pressing all three would say the same thing. A
+      // player listed at two answers to either: Fournier is a shooting guard
+      // who plays small forward, and both lineups can pick him.
+      if (positions.size && !(p.positions || [p.position]).some((x) => positions.has(x)))
+        return false;
       if (onlyDataEl.checked && !p.form) return false;
       if (onlyFitEl.checked && p.status === "out") return false;
       if (!q) return true;
@@ -773,8 +751,16 @@
     });
 
     bodyEl.innerHTML = rows.map(row).join("");
-    countEl.textContent = `${rows.length} players`;
+    const PLURAL = { Guard: "guards", Forward: "forwards", Center: "centers" };
+    const named = [...positions].map((p) => PLURAL[p]);
+    const noun = named.length
+      ? named.length === 1
+        ? named[0]
+        : named.slice(0, -1).join(", ") + " and " + named[named.length - 1]
+      : "players";
+    countEl.textContent = `${rows.length} ${noun}`;
     emptyEl.hidden = rows.length > 0;
+    emptyEl.textContent = q ? "Nobody by that name." : `No ${noun} match these filters.`;
 
     document.querySelectorAll("#formtable th.sortable").forEach((th) => {
       const active = th.dataset.key === sortKey;
@@ -807,6 +793,16 @@
 
   [qEl, onlyDataEl, onlyFitEl].forEach((el) => el.addEventListener("input", renderTable));
 
+  document.querySelectorAll("#positions button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const position = button.dataset.position;
+      const on = !positions.has(position);
+      on ? positions.add(position) : positions.delete(position);
+      button.setAttribute("aria-pressed", String(on));
+      renderTable();
+    });
+  });
+
   // --- availability board -------------------------------------------------
 
   const caseRow = (name, clubLabel, status, note, window_) => `
@@ -834,57 +830,93 @@
     el.hidden = false;
   }
 
-  // --- club sheets --------------------------------------------------------
+  // --- fixtures -----------------------------------------------------------
 
-  function squadRow(p) {
-    const ps = p.form;
-    const bits = [p.position, p.height ? p.height + "cm" : null, p.age].filter(Boolean).join(" · ");
-    return `<li data-status="${p.status}">
-      <span class="no">${p.dorsal ? esc(p.dorsal) : "–"}</span>
-      <span class="nm">${esc(p.name)}${p.note ? `<em>${esc(p.note)}</em>` : ""}</span>
-      <span class="pos">${ps ? `<b>${ps.pir.toFixed(1)}</b> PIR · ${ps.minutes.toFixed(0)}′` : esc(bits)}</span>
-    </li>`;
+  function sideName(player, alignRight) {
+    const side = alignRight ? " right" : "";
+    if (!player) return `<span class="who blank${side}">–</span>`;
+    if (!player.available)
+      return `<span class="who gone${side}">${esc(player.name)} · ${esc(player.status)}</span>`;
+    const cls = player.pir === null ? "who blank" : "who";
+    return `<span class="${cls}${side}">${esc(player.name)}</span>`;
   }
 
-  function sheet(club) {
-    const played = playedOf(club);
-    const missing = outCount(club);
-    const cov = club.coverage;
-    const has = cov.read === 0 ? "none" : cov.read === cov.total ? "all" : "some";
-    const players = [...club.players].sort(
-      (a, b) => (b.form?.pir ?? -Infinity) - (a.form?.pir ?? -Infinity) || a.name.localeCompare(b.name)
-    );
-    const fixtures = club.results
-      .map((r) => {
-        const mark = r.won === null ? "" : r.won ? "W" : "L";
-        const line = r.cancelled ? "cancelled" : r.for === null ? "to play" : `${r.for}–${r.against}`;
-        const readable = r.readable ? "" : ' title="no readable box score"';
-        return `<li data-r="${mark}"${readable}><span class="opp">${r.readable ? "◆" : "◇"} ${esc(r.opponent)}</span><span class="line">${line}</span></li>`;
-      })
-      .join("");
+  function sideNumber(player, alignRight) {
+    const side = alignRight ? " right" : "";
+    if (!player || player.pir === null)
+      return `<span class="n none${side}">–</span>`;
+    return `<span class="n${side}">${player.pir.toFixed(1)}</span>`;
+  }
 
-    return `<section class="sheet">
+  function spotBlock(spot, fixture) {
+    const rows = Math.max(spot.home.length, spot.away.length, 1);
+    let body = "";
+    for (let i = 0; i < rows; i++) {
+      const home = spot.home[i] || null;
+      const away = spot.away[i] || null;
+      body +=
+        sideName(home, true) +
+        sideNumber(home, true) +
+        (i === 0 ? '<span class="vs">vs</span>' : "<span></span>") +
+        sideNumber(away, false) +
+        sideName(away, false);
+    }
+    // Three columns of names and numbers: home right-aligned, away left, so the
+    // two rotations meet in the middle the way the matchup does.
+    const grid = `<div class="pair" style="grid-template-columns:1fr auto auto auto 1fr">${body}</div>`;
+
+    let verdict = '<span class="verdict" data-kind="level">level</span>';
+    if (!spot.measured)
+      verdict = '<span class="verdict" data-kind="unknown">not enough form</span>';
+    else if (spot.edge === "home")
+      verdict = `<span class="verdict">${esc(fixture.home.code)} +${spot.gap.toFixed(1)}</span>`;
+    else if (spot.edge === "away")
+      verdict = `<span class="verdict">${esc(fixture.away.code)} +${spot.gap.toFixed(1)}</span>`;
+
+    return `<div class="spot">
+      <div class="spot-head"><b>${esc(spot.position)}</b>${verdict}</div>
+      ${grid}
+    </div>`;
+  }
+
+  function fixtureCard(f) {
+    const when = f.date
+      ? new Date(f.date).toLocaleString(undefined, {
+          weekday: "short", day: "numeric", month: "short",
+          hour: "2-digit", minute: "2-digit",
+        })
+      : "date to be confirmed";
+    const pct = Math.round(f.home_win * 100);
+    const stars = f.dominators.length
+      ? `<p class="unanswered">${f.dominators
+          .map(
+            (d) =>
+              `<b>${esc(d.name)}</b> <span>(${esc(d.club)} ${esc(d.position.toLowerCase())}, ${d.pir} PIR) — nobody opposite him is close</span>`,
+          )
+          .join("<br>")}</p>`
+      : "";
+
+    return `<article class="fixture">
       <header>
-        <span class="crest">${esc(club.code)}</span>
-        <h3>${esc(club.name)}</h3>
-        <p class="record">${played.length ? `${played.filter((r) => r.won).length}–${played.filter((r) => !r.won).length}` : "–"}<span>preseason</span></p>
-        <p class="where">${esc(club.country)} · ${club.players.length} registered${missing ? ` · ${missing} unavailable` : ""}</p>
+        <h3 class="right">${esc(f.home.name)}</h3>
+        <span class="at">vs</span>
+        <h3>${esc(f.away.name)}</h3>
+        <p class="when">${esc(when)} · ${esc(f.home.code)} at home</p>
+        <div class="odds">
+          <span>${esc(f.home.code)} ${pct}%</span>
+          <span class="track"><span class="fill" style="width:${pct}%"></span></span>
+          <span>${100 - pct}% ${esc(f.away.code)}</span>
+        </div>
       </header>
-      ${played.length ? `<div class="run">${played.map((r) => `<i data-r="${r.won ? "W" : "L"}"></i>`).join("")}</div>` : ""}
-      <ul class="fixtures">${fixtures || '<li data-r=""><span class="opp">No friendlies listed</span><span class="line">–</span></li>'}</ul>
-      ${club.players.length < 12 ? `<p class="thin">Squad list still filling: ${club.players.length} players registered so far, so this sheet is incomplete.</p>` : ""}
-      <div class="squad">
-        <div class="squad-head"><span>Squad</span><span class="cov" data-has="${has}">${cov.read}/${cov.total} box scores</span></div>
-        <ul>${players.map(squadRow).join("")}</ul>
-      </div>
-    </section>`;
+      ${f.positions.map((s) => spotBlock(s, f)).join("")}
+      ${stars}
+    </article>`;
   }
 
-  document.getElementById("sheets").innerHTML = DATA.clubs
-    .slice()
-    .sort((a, b) => b.coverage.read - a.coverage.read || a.name.localeCompare(b.name))
-    .map(sheet)
-    .join("");
+  const fixturesEl = document.getElementById("fixtures");
+  if (fixturesEl) {
+    fixturesEl.innerHTML = (DATA.fixtures || []).map(fixtureCard).join("");
+  }
 
   renderTable();
 </script>

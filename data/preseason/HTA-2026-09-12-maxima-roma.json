@@ -1,0 +1,27 @@
+{
+  "club": "HTA",
+  "opponent": "Maxima Roma",
+  "date": "2026-09-12",
+  "score": [80, 78],
+  "source": "https://basket.co.il/pics/2026-2027/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%20%D7%90%D7%99%D7%9E%D7%95%D7%9F/WhatsApp%20Image%202026-09-13%20at%2000_53_36.jpeg",
+  "source_kind": "image",
+  "found_via": "Israel Basketball Super League 2026 preseason schedule, Stats link for Hapoel T-A–Maxima Roma on 12 September.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Jacob Toppin", "minutes": 14.57, "points": 5, "pir": 8},
+    {"name": "Eugene German", "minutes": 13.95, "points": 8, "pir": 10},
+    {"name": "Antonio Blakeney", "minutes": 17.13, "points": 10, "pir": 8},
+    {"name": "Elijah Bryant", "minutes": 27.82, "points": 6, "pir": 10},
+    {"name": "Khadeen Carrington", "minutes": 6.32, "points": 2, "pir": 1},
+    {"name": "Amir Coffey", "minutes": 18.05, "points": 6, "pir": 6},
+    {"name": "Bar Timor", "minutes": 3.87, "points": 0, "pir": 0},
+    {"name": "Ish Wainright", "minutes": 18.45, "points": 14, "pir": 14},
+    {"name": "Tomas Satoransky", "minutes": 27.03, "points": 3, "pir": 8},
+    {"name": "Zach LeDay", "minutes": 10.97, "points": 9, "pir": 5},
+    {"name": "Tai Odiase", "minutes": 9.53, "points": 2, "pir": 4},
+    {"name": "Dan Oturu", "minutes": 13.98, "points": 10, "pir": 9},
+    {"name": "Max Heidegger", "minutes": 5.83, "points": 3, "pir": 2},
+    {"name": "Bruno Caboclo", "minutes": 12.50, "points": 2, "pir": 2}
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "club": "PAM",
+  "sources": [
+    {
+      "site": "Opponent-published FIBA/Liga-Endesa-style PDF box score (e.g. casademontzaragoza.es)",
+      "pattern": "one-off PDF URL per game, e.g. https://www.casademontzaragoza.es/sites/default/files/<slug>.pdf",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "val (valoración) - confirmed by hand-calculation to equal standard PIR exactly",
+      "covers": "Casademont Zaragoza vs Valencia Basket, 2026-09-07 (88-81). Full one-page sheet: minutes, 2p/3p/tl makes-attempts-pct, assists (total + by basket type), rebounds (total/def/of), fastbreak points, dunks, fouls (committed/drawn), turnovers, steals, blocks (for/against), +/-, and val/PIR, for every player of both teams.",
+      "notes": "Fetch with curl -A 'Mozilla/5.0' then read with the Read tool (renders PDF pages as text+image). Column layout is dense and multi-token per row - the tail after shooting splits is a fixed 19-token sequence: [ast_tot,ast_2p,ast_3p,ast_fr, reb_tot,reb_def,reb_of, fb_2p,fb_3p,fb_fr, dunks, fouls_committed,fouls_drawn, turnovers,steals,blocks_for,blocks_against, +/-,val]. Verify by checking ast_tot = ast_2p+ast_3p+ast_fr and reb_tot = reb_def+reb_of, and that val matches the standard PIR formula for at least one player before trusting the column order. No general URL pattern - each PDF link must be supplied or found per game (this one came from the opponent's own site, not from Valencia's)."
+    },
+    {
+      "site": "valenciabasket.com (official club news)",
+      "pattern": "https://www.valenciabasket.com/<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Own preseason friendly recaps, e.g. the Monbus Obradoiro game (2026-09-11, 95-108) and EncestaRías coverage",
+      "notes": "Prose recaps only. Sometimes lists every scorer's point total (confirmed these sum to the final score for the Obradoiro game: Osetkowski 17, Brooks 13, Puerto 12, Reuvers 12, Saint-Supery 11, Corbalan 10, Shorts 10, Sima 7, Taylor 6, Gueye 6, Moore 3, Cardenas 1 = 108), but never minutes, rebounds, assists, or any rating column. Not usable for a full box score per the hard rule (points-only is not enough). Their 'balance-estadistico' style pages are old archived content (found one from 2018), not live per-game data."
+    },
+    {
+      "site": "acb.com news + team stats page",
+      "pattern": "https://acb.com/es/liga/noticias/<slug>-<id> and https://acb.com/es/liga/equipos/valencia-basket-13/estadisticas",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Preseason friendly recaps (Casademont Zaragoza, Monbus Obradoiro, EncestaRías) and the club's official stats page",
+      "notes": "News articles are prose recaps, same limitation as valenciabasket.com. The team 'estadisticas' page explicitly states 'Las estadísticas se publicarán cuando haya datos oficiales' (no preseason data ever populated there) - dead end for these friendlies. acb.com/es/liga/tabla-pretemporada/ lists fixtures/results but no box-score links for these games.",
+      "attempted_via": "curl of the raw tabla-pretemporada page grepped for boxscore/estadisticas hrefs - none found"
+    },
+    {
+      "site": "X/Twitter (e.g. @We_The_South_GR)",
+      "pattern": "https://x.com/<handle>/status/<id>",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Fan/media accounts posting photos of printed stat sheets from Spanish preseason tournaments",
+      "notes": "WebFetch returns HTTP 402 Payment Required for x.com status URLs in this environment - unreachable by the tools available this run. Worth retrying with a different fetch method (e.g. nitter mirror, or curl with API bearer token) since this class of source (photographed printed sheets) has been the richest source for other clubs' preseason PDFs/images."
+    },
+    {
+      "site": "campoatras.com, galiciapress.es, diariodesantiago.es, plazadeportiva.valenciaplaza.com (regional Galician/Valencian sports press)",
+      "pattern": "site-specific article URLs, found via WebSearch",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "EncestaRías tournament (Pontevedra) recaps for both the Obradoiro semifinal and the Baskonia final",
+      "notes": "Prose recaps only, same scorer-list-without-minutes limitation. Nothing found with a full component table."
+    },
+    {
+      "site": "fibalivestats.dcd.shared.geniussports.com",
+      "pattern": "unknown - not located this run",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "unattempted; no link to a FIBA LiveStats instance for the EncestaRías tournament was found via search",
+      "notes": "Worth checking directly next time (tournament organizer or a live-blog might link a LiveStats game code) before relying on news recaps."
+    },
+    {
+      "site": "live.acb.com match statistics",
+      "pattern": "https://live.acb.com/en/partidos/<home>-vs-<away>-<gameId>/estadisticas",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Val",
+      "covers": "Supercopa Endesa 2026 (19-20 Sep) and, presumably, every ACB game; the tracker links these directly.",
+      "notes": "Both tables are in the HTML (plus a repeated home table for a second layout). Read automatically by elfantasy.boxscores since 20 Sep 2026 - nothing to transcribe."
+    },
+    {
+      "site": "pbs.twimg.com (Valencia-Baskonia sheet, 12 Sep 2026)",
+      "pattern": "https://pbs.twimg.com/media/HSC45lqWkBQeNug?format=jpg&name=orig",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "VAL",
+      "covers": "Valencia 93-91 Baskonia, 12 Sep 2026; Valencia side collected as PAM-2026-09-12-baskonia.json from the same image that gave the Baskonia side.",
+      "notes": "630px wide; crop the top half and upscale 3x, then the VAL column reads cleanly."
+    }
+  ]
+}

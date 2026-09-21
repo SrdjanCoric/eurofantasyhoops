@@ -1,0 +1,86 @@
+{
+  "club": "IST",
+  "sources": [
+    {
+      "site": "TBF (Turkiye Basketbol Federasyonu) FIBA Box Score report images",
+      "pattern": "Image URLs hosted on third-party sites (basketnews.com/image-<id>-orig.jpg) that republish the TBF/FIBA Box Score report generated for each 'Hazirlik Maci' / TUBAD tournament game; look for the 'FIBA Box Score' header, TBF/FIBA logo, and 'Report Generated' timestamp.",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF (Efficiency, equivalent to PIR)",
+      "covers": "Anadolu Efes's TUBAD tournament preseason friendlies (Esenler Erokspor 4 Sep, AEK Athens 5 Sep, Trabzonspor 7 Sep 2026) when a photo of the printed report is shared via basketnews.com image links.",
+      "notes": "Full per-player box: minutes (MM:SS), FG/2P/3P/FT splits, OR/DR/TOT rebounds, AS, TO, ST, BS, PF, FD, +/-, EF, PTS. No 'blocks against' column. Small print requires cropping/zooming (PIL crop + 2-3x upscale) to read reliably — misreads a single row easily on first pass; always cross-check that player points sum to the team total AND that column-by-column sums (AS, TO, ST, BS, FD, PTS) match the Totals row exactly before trusting a transcription. Team OR/DR/PF/EF totals can exceed the sum of player rows by a fixed amount attributable to an unattributed 'Team/Coach' row (extra team rebounds/technical fouls) — this is expected and not an error."
+    },
+    {
+      "site": "basketnews.com",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF (Efficiency, equivalent to PIR)",
+      "covers": "The 2026-09-13 Anadolu Efes-U-BT Cluj-Napoca Gloria Cup game (image-477268).",
+      "notes": "The published FIBA sheet reports Efes 87-69, with the player points summing to 87."
+    },
+    {
+      "site": "X/Twitter (posts by fan accounts, e.g. We_The_South_GR)",
+      "pattern": "https://x.com/<handle>/status/<id>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Score alerts/recaps for games without a TBF report image (Lokomotiv Kuban 9 Sep, Dubai Basketball 11 Sep 2026)",
+      "notes": "WebFetch returns HTTP 402 Payment Required for x.com status URLs in this environment — cannot be read at all. No alternate route found to the tweet content itself."
+    },
+    {
+      "site": "WebSearch prose recaps (basketfaul.com.tr, hurriyet/milliyet Misli syndication, eurohoops.net)",
+      "pattern": "Turkish sports news search results for '<opponent> hazirlik maci istatistik'",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Lokomotiv Kuban (9 Sep, IST won 85-74) and Dubai Basketball (11 Sep, IST lost 75-79) games",
+      "notes": "Only prose recaps naming top scorers were found for these two games (points and occasionally rebounds/assists for 4-6 players, no minutes, no full team, no rating column, not all IST players covered). Explicitly insufficient per task rules -> both games skipped, no file written. Checked: basketfaul.com.tr, eurohoops.net/tr, hurriyet.com.tr, milliyet.com.tr (Misli stats syndication), sofascore.com match pages (score + play-by-play only, no box score tab reachable via WebFetch), flashscore.com.tr (schedule only), anadoluefessk.org match-detail link (returned data for an unrelated April EuroLeague game, not this one — do not reuse that URL)."
+    },
+    {
+      "site": "tbf.org.tr",
+      "pattern": "https://www.tbf.org.tr/ligler/<leagueId>/takim-detay/<teamId>/istatistik",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Federation team-stats pages turned up in search but were not queried this session",
+      "notes": "Worth checking directly next time (e.g. for the Cluj-Napoca game or any re-check) — appeared in search results as 'anadolu efes (b)' team stats page, not yet verified to contain full preseason friendly box scores."
+    },
+    {
+      "site": "x.com / api.vxtwitter.com / pbs.twimg.com",
+      "pattern": "https://api.vxtwitter.com/<user>/status/<id> -> https://pbs.twimg.com/media/<id>.jpg?name=orig",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF",
+      "covers": "Anadolu Efes friendlies when the full box-score image is posted by a source account",
+      "notes": "Resolved the 18 September Efes–Zenit source post (status 2100974352472678768) to the full-size image HSgpBjCWAAAJ7wZ.jpg."
+    },
+    {
+      "site": "api.fxtwitter.com (X/Twitter mirror)",
+      "pattern": "https://api.fxtwitter.com/x/status/<id> -> tweet.media.all[].url (pbs.twimg.com, already ?name=orig)",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "depends on the sheet posted",
+      "covers": "Any x.com status link the tracker gives; @We_The_South_GR posts full FIBA sheets.",
+      "notes": "As of 20 Sep 2026 api.vxtwitter.com answers with a Cloudflare 403 challenge; fxtwitter's JSON works with a plain curl. The media URL it returns already carries ?name=orig - do not append it twice (that yields an empty file)."
+    },
+    {
+      "site": "TBF-format FIBA sheets: EF column caveat",
+      "pattern": "any 'FIBA Box Score' image with columns Min|FG|2P|3P|FT|OR DR TOT|AS|TO|ST|BS|PF|FD|+/-|EF|PTS",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF is NBA-style efficiency, NOT PIR",
+      "covers": "Every TBF / Gloria Cup / TUBAD sheet collected for this club",
+      "notes": "Checked line by line on 20 Sep 2026: EF = PTS+REB+AS+ST+BS - missed FG - missed FT - TO, ignoring fouls both ways. Transcribe the components and omit pir so the tool computes PIR. There is no blocks-against column; record blocks_against as 0 and say so. The pir values copied from EF in the 4-9 Sep files were removed for that reason."
+    },
+    {
+      "site": "VTB Super Cup sheet (via @We_The_South_GR, 19 Sep 2026)",
+      "pattern": "https://pbs.twimg.com/media/HSl2UmlWUAEEyMp.jpg?name=orig",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF (this VTB layout's EF is PIR, fouls included - verified per line)",
+      "covers": "Anadolu Efes 91-79 UNICS Kazan, 19 Sep 2026; Efes side only. Collected as IST-2026-09-19-unics-kazan.json.",
+      "notes": "Columns: S|PT(min)|Points|2-pt|3-pt|FG|FT|DR|OR|REB|A|S|T|B|F|OF|+/-|EF. Blank cells are zero."
+    }
+  ]
+}

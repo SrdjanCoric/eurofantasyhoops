@@ -1,0 +1,86 @@
+{
+  "club": "MIL",
+  "sources": [
+    {
+      "site": "olimpiamilano.com",
+      "pattern": "https://www.olimpiamilano.com/<slug-recap>/",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "All three MIL preseason club friendlies (Varese, Verona, Strasbourg)",
+      "notes": "Recaps do carry a tabellino-style line at the foot of the article (player + points + shooting splits, e.g. 'Mathews 21 (1/2, 4/8, 7/7, 5 rim)'), and occasionally rebound counts, but never minutes, assists, steals, blocks or a rating/PIR column. Points-only-plus-shooting is not enough per SCHEMA rules. Confirmed by reading the full article body, not just the headline, for all three recaps."
+    },
+    {
+      "site": "pallacanestrovarese.it",
+      "pattern": "https://www.pallacanestrovarese.it/<slug-recap>/",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Varese preseason friendlies",
+      "notes": "Same limitation as olimpiamilano.com: final score plus per-player points, no minutes/rebounds/assists/rating for the August 29 Varese game."
+    },
+    {
+      "site": "scaligerabasket.it",
+      "pattern": "https://www.scaligerabasket.it/<slug-recap>/",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Verona preseason friendlies",
+      "notes": "Same limitation: points-only recap for the September 1 Verona game (35-minute scrimmage, score reset each quarter), no minutes/rebounds/assists/rating."
+    },
+    {
+      "site": "legabasket.it",
+      "pattern": "https://www.legabasket.it/tabellino/<gameId> (regular season / league games only)",
+      "works": false,
+      "has_minutes": true,
+      "rating_column": "Val",
+      "covers": "Serie A regular-season and cup games only",
+      "notes": "legabasket.it does carry full tabellini with a Val column and minutes for official league fixtures, but does NOT cover informal preseason club scrimmages against Varese/Verona/Strasbourg — no gamebox found for any of the three MIL preseason friendlies. Worth rechecking once the regular season starts."
+    },
+    {
+      "site": "pianetabasket.com",
+      "pattern": "https://www.pianetabasket.com/olimpia-milano/<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Milano preseason coverage (narrative)",
+      "notes": "Reports lineup groupings (three five-man units used in ~6-7 minute slots for the Strasbourg game) and total points, but explicitly no per-player minutes, rebounds, assists or rating for any of the three friendlies."
+    },
+    {
+      "site": "presaison.lnb.info",
+      "pattern": "https://presaison.lnb.info/game/gamebox.phtml?lea=fra_pre&year=x2627&code=<NN>",
+      "works": false,
+      "has_minutes": true,
+      "rating_column": "Eval",
+      "covers": "LNB (French) preseason league fixtures only, including several other Strasbourg friendlies (vs Gries-Souffel code 19, Nancy code 33, Gladiators Trier code 56, Fraport Skyliners code 67)",
+      "notes": "Walked the full schedule index at https://presaison.lnb.info/schedule/?lea=fra_pre&year=x2627 (team code 215 = Strasbourg). The September 9 Strasbourg vs Armani Olimpia Milano friendly is simply absent from Strasbourg's LNB schedule (it jumps from Sept 6 vs Gladiators Trier to Sept 12 vs Dijon) — LNB did not record this fixture since Milano is not an LNB opponent. Confirmed dead end for this specific game; site otherwise does serve real gameboxes with minutes and an Eval column for LNB-vs-LNB or LNB-vs-recorded-opponent games."
+    },
+    {
+      "site": "sigstrasbourg.fr",
+      "pattern": "https://sigstrasbourg.fr/2026/09/<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "SIG Strasbourg preseason recaps",
+      "notes": "No dedicated recap/box score for the September 9 Milano game found; site covers subsequent SIG fixtures (Lux'Trophy etc.) but nothing with a full tabellino for this game."
+    },
+    {
+      "site": "crete-ibt.com",
+      "pattern": "n/a — used by other collectors already",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "PIR/Eval",
+      "covers": "Crete International Basketball Tournament games (Crvena Zvezda, Fenerbahce) — already collected, not re-walked here",
+      "notes": "Not investigated in this pass since those two games were explicitly out of scope; noted for completeness only."
+    },
+    {
+      "site": "legabasket.it game JSON",
+      "pattern": "https://www.legabasket.it/api/championships/get-championships-matches-scores-by-id?id=<gameId> (+ get-championships-matches-by-id for team names)",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "val_lega (= PIR, verified)",
+      "covers": "Supercoppa 2026 (19-20 Sep) and every LBA game whose page the tracker links as legabasket.it/game/<id>/...",
+      "notes": "The game page is a Next.js shell; the two JSON calls behind it are public. Read automatically by elfantasy.boxscores since 20 Sep 2026."
+    }
+  ]
+}

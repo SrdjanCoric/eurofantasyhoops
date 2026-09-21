@@ -1,0 +1,59 @@
+{
+  "club": "TEL",
+  "sources": [
+    {
+      "site": "basket.co.il",
+      "pattern": "https://basket.co.il/game-zone.asp?GameId=<id>&lang=en (official game page with HTML box score)",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "VAL (valuation/PIR equivalent)",
+      "covers": "Israeli Supercup and selected Maccabi Tel Aviv preseason/friendly games published by the Israeli Basketball Association.",
+      "notes": "Confirmed for Maccabi Tel Aviv–Hapoel Tel Aviv on 2026-09-17 (101-83). The page publishes both teams' player minutes, points, and VAL, and fills a gap that was incorrectly left as score-only in the report."
+    },
+    {
+      "site": "maccabi.co.il",
+      "pattern": "https://maccabi.co.il/gameZone.asp?gameID=<id> (game page) + https://maccabi.co.il/mtpic/2026-27/games/<N>_prep_<Opp>/[stats|final stats].png (embedded box-score image)",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "מדד (Hebrew, literally \"Index\") or \"INDEX\" (English) - same PIR-equivalent stat",
+      "covers": "Maccabi Tel Aviv preseason friendlies and Neofytos Chandriotis tournament games. Confirmed working for Rishon LeZion (gameID 23915) and Aris Thessaloniki (gameID 23916), both Sept 2026.",
+      "notes": "The club's own site publishes a full box-score as a PNG image inside each gameZone.asp page, under mtpic/2026-27/games/<sequence>_prep_<opponent-code>/. Folder naming is sequential per preseason game (1_prep_BH, 2_prep_RLZ, 3_prep_Aris, ...). gameZone IDs for these preseason games are found by fetching the game recap news article (news.asp?id=...) which links to gameZone.asp?gameID=<id> for past results. IMPORTANT: not every game gets a stats image - checked 1_prep_BH (Bnei Herzeliya, Sept 3) and only a generic banner photo (bc 980.jpg) was published, no stats.png/stats.jpg/boxscore.png exists (all return a 404 fallback page, disguised as HTTP 200). Some rows use Hebrew headers (מדד=Index/PIR, דקות=minutes, נק=points, עבירות על=fouls drawn, עבירות של=fouls committed, חסימות של=blocks made, חסימות על=blocks against, חט=steals, איב=turnovers, אס=assists, ריבאונדים סהכ=total rebounds, מהשדה=combined FG made/attempted, עונשין=free throws made/attempted); other games (e.g. Aris) publish an English-language table with standard headers (MINS, PTS, FG, REB, AST, TO, STL, BLK, BLKR, PF, FLS ON, INDEX) directly. Must download the PNG with a browser User-Agent (WebFetch cannot read images directly; curl + Read tool works) - the raw HTML text of gameZone.asp never contains the numbers as text."
+    },
+    {
+      "site": "stats.segevstats.com",
+      "pattern": "https://stats.segevstats.com/realtimestat_heb/gameStats.php?game_id=<id>&lang=en",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Nominally covers Israeli exhibition/friendly games (game_id 410 = Bnei Herzeliya, 412 = Rishon LeZion for the Sept 2026 preseason)",
+      "notes": "Pages are published but never filled in for these preseason friendlies: game 410 shows all-zero stat lines for every player, and game 412 only has 66 total player-minutes recorded against a real total of 200. Do not transcribe - it would falsely credit players with games/minutes that were never actually logged. Confirmed empty as of 2026-09-12."
+    },
+    {
+      "site": "ibasketball.co.il / basket.co.il (IBBA / Israeli Premier League site)",
+      "pattern": "https://ibasketball.co.il/match/<id>/ and https://basket.co.il/game-zone.asp?GameId=<id>",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Official Winner-Sal league games only",
+      "notes": "These sites index the Israeli league schedule (Winner Sal), which does not include preseason friendlies against Bnei Herzeliya or Rishon LeZion. Searching by team names surfaced only unrelated regular-season fixtures (e.g. a Feb 2026 league game), not the Sept 2026 friendlies. Not useful for preseason collection; keep for in-season Israeli league games instead."
+    },
+    {
+      "site": "Greek media (balla.com.cy, sport24.gr, gazzetta.gr, basket247.gr, eurohoops.net, sdna.gr, tanea.gr)",
+      "pattern": "article URLs per outlet, no fixed pattern",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Neofytos Chandriotis tournament games (Aris, Olympiacos) - prose recaps only",
+      "notes": "These outlets published good shooting-split detail for the Aris game (points, 2P/3P/FT makes-attempts for most players) that summed correctly to the final score, but never minutes, per-player fouls, steals, blocks, or turnovers, and no rating column - so per the hard rule (no full component set = do not write) this was insufficient on its own. Superseded here by maccabi.co.il's own box-score image, which had every field. Keep this source as a fallback / cross-check for scores and top-scorer sanity checks only."
+    },
+    {
+      "site": "x.com / Twitter (e.g. https://x.com/We_The_South_GR/status/...)",
+      "pattern": "individual tweet URLs",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Ad hoc - whatever a fan/journalist posts",
+      "notes": "The specific tweet given for the Aris game (We_The_South_GR) could not be fetched (HTTP 402 via WebFetch - X requires login/paywall for fetch tooling). Not reliable as a repeatable source; treat any tweet link as a lead to verify elsewhere, not a source to fetch directly."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "_comment": [
+    "Corrections to the official roster feed, applied by elfantasy.overrides.",
+    "",
+    "The feed lists a player at whichever club last registered him. During the",
+    "registration window that lags reality: a player can be playing for his new",
+    "club in friendlies while the feed still names the old one, which puts his",
+    "minutes on the wrong club and hides him from his real squad.",
+    "",
+    "Only add an entry when an outside source states the move plainly. Record",
+    "who says so and when, so the claim can be re-checked rather than trusted",
+    "forever; delete the entry once the feed itself catches up."
+  ],
+  "transfers": [
+    {
+      "player": "Jean Montero",
+      "from": "PAM",
+      "to": "OLY",
+      "noted": "2026-09-12",
+      "confirmed_by": [
+        "Sportando and Greek outlets report him playing for Olympiacos at the Neophytos Chandriotis tournament in Nicosia, 2026-09-11",
+        "Spanish outlets (gijonbasket.com, blogdebasket.com) reported the move from Valencia to Olympiacos in May-July 2026"
+      ],
+      "why": "The API still has him on a Valencia registration that ended 2026-09-10."
+    }
+  ]
+}

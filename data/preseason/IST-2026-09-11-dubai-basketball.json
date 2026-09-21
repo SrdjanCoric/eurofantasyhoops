@@ -1,0 +1,24 @@
+{
+  "club": "IST",
+  "opponent": "Dubai Basketball",
+  "date": "2026-09-11",
+  "score": [75, 79],
+  "source": "https://pbs.twimg.com/media/HR85gqva4AA7xZD.jpg?name=orig",
+  "source_kind": "image",
+  "found_via": "Tracker links x.com/We_The_South_GR/status/2098459192923410809; resolved through api.fxtwitter.com/x/status/<id>. TBF-format FIBA sheet, both sides, cropped and upscaled 2x. Its EF column is NBA-style efficiency (no fouls either way), not PIR, so it is left out and PIR is computed from the components. The sheet has no blocks-against column; blocks_against is recorded as 0 (Dubai blocked 1 shot in total). Sarper Mutaf did not play.",
+  "collected_at": "2026-09-20",
+  "verified": true,
+  "lines": [
+    {"name": "Jordan Loyd", "minutes": 20.45, "points": 8, "rebounds": 2, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 3, "fg_made": 2, "fg_attempted": 7, "ft_made": 4, "ft_attempted": 5, "turnovers": 2, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Santiago Yusta Garcia", "minutes": 11.87, "points": 4, "rebounds": 3, "assists": 2, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 2, "fg_attempted": 5, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Dario Saric", "minutes": 33.57, "points": 16, "rebounds": 11, "assists": 2, "steals": 1, "blocks": 0, "fouls_drawn": 4, "fg_made": 6, "fg_attempted": 11, "ft_made": 4, "ft_attempted": 4, "turnovers": 2, "blocks_against": 0, "fouls_committed": 3},
+    {"name": "Daron Russell", "minutes": 11.87, "points": 3, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 1, "fg_attempted": 4, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "PJ Dozier", "minutes": 14.53, "points": 5, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 1, "fouls_drawn": 3, "fg_made": 2, "fg_attempted": 3, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Collin Anthony Malcolm", "minutes": 26.48, "points": 8, "rebounds": 8, "assists": 2, "steals": 0, "blocks": 1, "fouls_drawn": 1, "fg_made": 3, "fg_attempted": 5, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1},
+    {"name": "Burak Can Yildizli", "minutes": 4.33, "points": 0, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 0, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 1},
+    {"name": "Matthew Nelson Strazel", "minutes": 19.88, "points": 13, "rebounds": 4, "assists": 1, "steals": 3, "blocks": 0, "fouls_drawn": 6, "fg_made": 2, "fg_attempted": 6, "ft_made": 7, "ft_attempted": 9, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Erkan Yilmaz", "minutes": 14.27, "points": 0, "rebounds": 1, "assists": 3, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 0, "fg_attempted": 4, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2},
+    {"name": "Michael Perry James", "minutes": 25.88, "points": 14, "rebounds": 4, "assists": 4, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 4, "fg_attempted": 11, "ft_made": 6, "ft_attempted": 7, "turnovers": 4, "blocks_against": 0, "fouls_committed": 5},
+    {"name": "Kai Martinez Jones", "minutes": 16.87, "points": 4, "rebounds": 5, "assists": 2, "steals": 0, "blocks": 1, "fouls_drawn": 1, "fg_made": 1, "fg_attempted": 1, "ft_made": 2, "ft_attempted": 2, "turnovers": 1, "blocks_against": 0, "fouls_committed": 4}
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "club": "MUN",
+  "sources": [
+    {
+      "site": "basketnews.com (photographed printed box score, provided link)",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EFF (last column before +/-; formula printed in legend: (PTS+TR+AS+ST+BS) - ((FGA-FGM)+(FTA-FTM)+TO))",
+      "covers": "FC Bayern Munich vs Ratiopharm Ulm, 29/08/2026 (91-86). A single photographed page (Swiss Timing report layout) with full per-player box scores for both teams, quarter scores, and team shooting splits.",
+      "notes": "Image needs cropping/zooming (sips -c / -z) to read the dense right-hand stat columns (OR/DR/TR/AS/ST/TO/BS/SB/PF/FD/EFF/+/-) reliably at native resolution - the full 1536x2048 frame is too small to read those digits directly. Cross-check every row: sum of OR, DR, TR, AS, ST, TO, BS, SB, PF, FD and EFF each against the printed team totals row, and sum points against the final score, before trusting the transcription. This specific image was a one-off link given by the user, not a discoverable URL pattern - no indication other MUN preseason games have a similar basketnews.com image.",
+      "next_time": "Ask whether basketnews.com or another outlet published similar photographed box-score images for the other MUN preseason fixtures; none were found via WebSearch for Levice, Bamberg, or ASVEL."
+    },
+    {
+      "site": "fcbayern.com/basketball (news/Spielbericht + spielberichte articles)",
+      "pattern": "https://fcbayern.com/basketball/de/news/spielberichte/<season>/<mm>/preseason-fc-bayern-basketball---<opponent-slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Official club recaps for FC Bayern Basketball preseason games (Ulm, Levice, Bamberg all have a corresponding news article). Content is prose only: final score, quarter-by-quarter narrative, and a handful of top scorers' point totals (no rebounds/assists/minutes/rating, no table).",
+      "notes": "Direct curl/WebFetch requests to fcbayern.com return HTTP 403 (bot-blocked) - only reachable via WebSearch's cached summary of the page. Even when read, the article for the Bamberg game (published under news/spielberichte/2026-27/09/preseason-fc-bayern-basketball---bma365-bamberg-baskets) confirmed no box score table exists, only named top scorers with point totals. Not useful for this task's minutes+rating requirement."
+    },
+    {
+      "site": "patriotilevice.sk",
+      "pattern": "https://www.patriotilevice.sk/<article-slug>/",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Slovak club (Patrioti Levice) recap of the 01/09/2026 friendly vs Bayern Munich (112-78). Prose recap with a full per-player point list for both teams (confirmed via WebFetch) plus team FT and 3P splits, but no minutes, rebounds, assists, or rating column - not usable for a PIR-quality line.",
+      "notes": "This is the most complete prose recap found for the Levice game (every player's points, both teams), but per the collection rules a points-only line without minutes/components must not be written as a box score."
+    },
+    {
+      "site": "easycredit-bbl.de",
+      "pattern": "n/a - not applicable to preseason friendlies",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Bundesliga league site; searched for Bamberg and Levice friendlies specifically and found no coverage - these are non-league preseason friendlies, not BBL fixtures, so they fall outside what easycredit-bbl.de publishes.",
+      "notes": "Worth checking again once the 2026/27 BBL regular season starts, but not a source for MUN's preseason friendlies."
+    },
+    {
+      "site": "fibalivestats.dcd.shared.geniussports.com / geniussports.com",
+      "pattern": "unknown - not located",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Searched for Bayern vs Ulm, vs Levice, and vs Bamberg on Genius Sports/FIBA LiveStats domains; no indexed pages found for any of the three games.",
+      "notes": "These friendlies do not appear to run on FIBA LiveStats (or at least aren't indexed by search engines); did not find a working game-id pattern to try directly."
+    },
+    {
+      "site": "City of Cagliari tournament (organizer sites: sardegna.fip.it, sportando.basketball, videolina.it)",
+      "pattern": "unknown - tournament box scores not yet published",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "FC Bayern Munich vs LDLC ASVEL Villeurbanne, semifinal, 12/09/2026 20:30 CEST at PalaPirastu, Cagliari.",
+      "notes": "As of collection time (12/09/2026, before the 20:30 tip-off), the game had not yet been played - only tournament previews/schedules were found (Maxima Roma, ASVEL, Hapoel Tel Aviv, Bayern Munich are the four participants; semifinals 12/09, presumably final/3rd-place 13/09). Revisit after the game: check sportando.basketball and the tournament's own channels for a recap, and re-try fibalivestats/geniussports in case the tournament runs live stats. The sister sources-ASV.json registry (from the ASV side of this same task) independently confirmed the same 'not yet played' status and noted presaison.lnb.info does not cover this fixture (it's an Italian tournament, not French LNB)."
+    },
+    {
+      "site": "easycredit-bbl.de game page (embedded JSON)",
+      "pattern": "https://www.easycredit-bbl.de/spiele/<gameId>#boxscore -> __NEXT_DATA__ props.pageProps.initialGameStats",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "efficiency is NOT PIR (ignores fouls); PIR computed from components, no blocks-against figure",
+      "covers": "Bayern 108-72 Bamberg, 20 Sep 2026, and any BBL game the tracker links this way.",
+      "notes": "Read automatically by elfantasy.boxscores since 20 Sep 2026. The 6 Sep Bamberg game and the 1 Sep / 13 Sep friendlies are not on the BBL site."
+    }
+  ]
+}

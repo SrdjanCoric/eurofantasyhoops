@@ -1,0 +1,24 @@
+{
+  "club": "PAR",
+  "opponent": "Besiktas",
+  "date": "2026-09-13",
+  "score": [89, 71],
+  "source": "https://pbs.twimg.com/media/HSHygH6XAAAe-bh.jpg?name=orig",
+  "source_kind": "image",
+  "found_via": "Tracker links x.com/We_The_South_GR/status/2099225542369353955; resolved through api.fxtwitter.com/x/status/<id>. Photo of the printed FIBA sheet from the AdmiralBet Open Air game, both sides, with an Ind column that reproduces the PIR formula (checked line by line). Top half cropped and upscaled 2x. Kevarrius Hayes did not play.",
+  "collected_at": "2026-09-20",
+  "verified": true,
+  "lines": [
+    {"name": "Kyle Allman", "minutes": 14.78, "points": 8, "rebounds": 2, "assists": 0, "steals": 1, "blocks": 0, "fouls_drawn": 3, "fg_made": 1, "fg_attempted": 7, "ft_made": 5, "ft_attempted": 6, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2, "pir": 5},
+    {"name": "Carlik Jones", "minutes": 22.70, "points": 22, "rebounds": 3, "assists": 4, "steals": 1, "blocks": 0, "fouls_drawn": 5, "fg_made": 7, "fg_attempted": 11, "ft_made": 6, "ft_attempted": 6, "turnovers": 2, "blocks_against": 0, "fouls_committed": 2, "pir": 27},
+    {"name": "Luca Vildoza", "minutes": 17.92, "points": 7, "rebounds": 1, "assists": 5, "steals": 1, "blocks": 0, "fouls_drawn": 3, "fg_made": 3, "fg_attempted": 8, "ft_made": 0, "ft_attempted": 0, "turnovers": 2, "blocks_against": 0, "fouls_committed": 3, "pir": 7},
+    {"name": "Mario Nakic", "minutes": 10.73, "points": 0, "rebounds": 2, "assists": 0, "steals": 1, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 1, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 1, "pir": 1},
+    {"name": "Nikola Tanaskovic", "minutes": 16.87, "points": 9, "rebounds": 2, "assists": 0, "steals": 1, "blocks": 1, "fouls_drawn": 3, "fg_made": 2, "fg_attempted": 4, "ft_made": 5, "ft_attempted": 6, "turnovers": 0, "blocks_against": 0, "fouls_committed": 3, "pir": 10},
+    {"name": "Lamar Stevens", "minutes": 22.60, "points": 11, "rebounds": 7, "assists": 0, "steals": 0, "blocks": 2, "fouls_drawn": 3, "fg_made": 4, "fg_attempted": 8, "ft_made": 1, "ft_attempted": 2, "turnovers": 2, "blocks_against": 1, "fouls_committed": 2, "pir": 13},
+    {"name": "Arijan Lakic", "minutes": 15.93, "points": 9, "rebounds": 3, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 3, "fg_attempted": 3, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2, "pir": 10},
+    {"name": "Tonye Jekiri", "minutes": 20.60, "points": 7, "rebounds": 6, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 2, "fg_made": 3, "fg_attempted": 7, "ft_made": 1, "ft_attempted": 2, "turnovers": 0, "blocks_against": 0, "fouls_committed": 3, "pir": 9},
+    {"name": "Derek Willis", "minutes": 22.72, "points": 2, "rebounds": 5, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 1, "fg_attempted": 5, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 0, "pir": 6},
+    {"name": "Alessandro Pajola", "minutes": 20.27, "points": 8, "rebounds": 2, "assists": 6, "steals": 0, "blocks": 0, "fouls_drawn": 5, "fg_made": 2, "fg_attempted": 7, "ft_made": 4, "ft_attempted": 5, "turnovers": 2, "blocks_against": 0, "fouls_committed": 4, "pir": 9},
+    {"name": "Joffrey Lauvergne", "minutes": 14.88, "points": 6, "rebounds": 3, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 3, "fg_attempted": 4, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 1, "pir": 8}
+  ]
+}

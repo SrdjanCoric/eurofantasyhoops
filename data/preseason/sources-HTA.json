@@ -1,0 +1,69 @@
+{
+  "club": "HTA",
+  "sources": [
+    {
+      "site": "basketnews.com",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Varies by game: the Sofia (FIBA/Genius Sports official sheet, Balkan Botevgrad games) format has no rating column at all (compute PIR from components); the Belgrade tournament (FIBA LiveStats/Genius Sports export, Partizan/FMP games) format has an 'Ind' (Index) column that IS the PIR/EFF rating.",
+      "covers": "Photographed/scanned box-score sheets for HTA's preseason friendlies, mirrored by BasketNews as standalone images. Confirmed working for: Aug 29 Balkan Botevgrad game (image-476505, official FIBA Box Score, Arena Izzy Sofia) and Sep 5 Partizan Mozzart Bet Belgrade game (image-476916, FIBA LiveStats export, shows both the Partizan-side and Hapoel-side tables stacked in one image).",
+      "notes": "Two distinct box-score layouts seen so far for the same club depending on which organiser generated it: (1) FIBA official 'Friendly Game' sheet - columns No/Name/Min/FG/2P/3P/FT (M-A,%)/OR/DR/TOT/AS/TO/ST/BS/PF/FD/+-/PTS, no rating column, has a legend but the 'EF' column it mentions is not actually printed. (2) FIBA LiveStats box - columns Points/Min:Sec/Ind/1pt/2pt/3pt/FieldGoals/Attack/As/Steal/TO/Rebounds(D,O,T)/Fouls(PF,ON,TF)/Blocks(ON,against)/+-. In this layout 'ON' under Fouls is fouls DRAWN (not committed) and 'PF' is fouls committed - verified by reproducing the printed 'Ind' value with the FIBA PIR formula (Pts+Reb+Ast+Stl+Blk+FoulsDrawn) - (FGmiss+FTmiss+TO+BlocksAgainst+FoulsCommitted). 'Attack' column is NOT the same as 'Field goals' attempted (higher numbers, likely 'shots at rim'/paint touches) and was not used for the schema. No index/gallery page on basketnews.com was found for browsing all such images for a club - image ids are only discoverable if already known (e.g. shared directly, or found via a WebSearch hit that happens to surface the specific game's basketnews.com game-view page, which itself does not embed the box-score image). CHECKED: on image-476505 (Aug 29 Balkan game), Hapoel's own printed 'Totals' row shows Min=187:03, i.e. ~13 minutes short of the 200 a 5-on-court x 40-minute game should sum to (Balkan's own side on the SAME sheet does total 200:00). This was re-verified by re-cropping/re-reading the full 14-row Hapoel table at 2x zoom row by row: there is no 15th/missing player row, all 14 rows' minutes sum to exactly 187:03, matching the sheet's own printed total. So this is the source sheet's own shortfall (likely a clock/timing quirk of this particular friendly, not a transcription gap) - do not re-check this file for a missing player."
+    },
+    {
+      "site": "hapoelbc.com",
+      "pattern": "https://hapoelbc.com/<slug>/ (e.g. friendlyfmp, secondtraininggame, first-pre-season-game, friendlypartizan)",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Official club site recap articles (Hebrew) for every preseason friendly, always published same-day/next-day. Found and read the Sep 6 FMP Belgrade recap (secondtraininggame = Aug 31 Balkan rematch; friendlyfmp = Sep 6 FMP) and confirmed both exist for every fixture so far.",
+      "notes": "DEAD END for box scores: these are prose recaps that only list each player's total points (and occasionally rebounds for one standout), e.g. 'קלעו להפועל: אמיר קופי 14 נקודות, תומאס סאטורנסקי 10, ...'. No minutes/shooting splits/other components ever given. Per the hard rule, prose recaps naming top scorers are NOT box scores - do not use these to write a game file even though the site is very easy to reach (direct curl with a browser UA works fine, no 403 unlike WebFetch which does get blocked with a 403 on this domain - use curl -A '<UA>' instead of WebFetch for this host). Useful only for confirming final score/date, and as a cross-check that points named there are a subset of a real box score found elsewhere.",
+      "found_via": "Guessed slugs from the /blog/ listing page (curl'd directly since WebFetch 403s on this domain)."
+    },
+    {
+      "site": "kkfmp.rs",
+      "pattern": "https://www.kkfmp.rs/rezultati-pripreme-za-sezonu-2026-27/ and similar dated result posts",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "FMP's own preseason results roundup post (07 Sep 2026) includes the Sep 6 FMP-Hapoel 66-71 score with quarter-by-quarter and FMP's own player line (points + rebounds only) - but never the opponent (Hapoel) side.",
+      "notes": "DEAD END for HTA: only ever publishes the home team's (FMP's) own box line, not the opponent's. Not useful for this club's files. kkfmp.rs also blocks a plain WebFetch-style fetch less than hapoelbc.com does (200 via curl with browser UA); its own /game-results/ page is a placeholder with no real content."
+    },
+    {
+      "site": "balkan-basket.com",
+      "pattern": "https://balkan-basket.com/en (news index) and article pages",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "BC Balkan Botevgrad's own site covered both Aug 29 and Aug 31 games as news items ('BC Balkan Kick Off Pre-Season...', 'Balkan shows completely different side...').",
+      "notes": "DEAD END so far: the news index only exposes headlines/teasers, no box score was reachable through it this session. Worth trying the full article pages directly next time (not just the index) before giving up on this source."
+    },
+    {
+      "site": "krepsinis.net",
+      "pattern": "https://www.krepsinis.net/naujiena/<slug>/<id>",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Lithuanian outlet that reposts BasketNews-style recaps/photos for HTA preseason games (found an article about the Sep 6 FMP win).",
+      "notes": "Blocked: both WebFetch and a direct curl with a standard browser User-Agent returned HTTP 403. Did not find a working UA/approach this session - would need a different fetch method (e.g. a different UA string, or accepting cookies) to actually read it and check for an embedded box-score image."
+    },
+    {
+      "site": "hapoelbc.com/en/games/",
+      "pattern": "https://hapoelbc.com/en/games/<opponent-slug>/",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Per-game info pages (found 'maxima-roma-tournament' for the Sep 12/13 Cagliari 'City of Cagliari' tournament semifinal vs Maxima Roma, not directly vs Bayern Munich/ASVEL as originally assumed - Bayern and ASVEL play each other in the other semifinal).",
+      "notes": "Not checked for box-score content this session (game had not been played yet at collection time - kickoff 18:00 CET on the collection date itself). Worth revisiting after the tournament concludes; also check basketnews.com for a possible image mirror the way Balkan/Partizan games were covered."
+    },
+    {
+      "site": "basket.co.il",
+      "pattern": "https://basket.co.il/more-games.asp?cYear=2026&lang=en&my-list=2 -> Stats image; https://basket.co.il/game-zone.asp?GameId=<id>&lang=en -> HTML box score",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF on the FIBA images; VAL on the official Supercup HTML page",
+      "covers": "Hapoel IBI Tel Aviv's Israeli federation-listed preseason sheets (Balkan 31 Aug, FMP 6 Sep, Maxima Roma 12 Sep, Bayern Munich 13 Sep) and the 17 Sep Supercup game vs Maccabi Tel Aviv.",
+      "notes": "The federation schedule's Hebrew Stats links resolve to full-size FIBA/Genius Sports JPEG sheets with minutes, points, shooting, rebounds, assists, steals, blocks, fouls and EF where available. The Supercup game-zone page publishes a complete HTML table with minutes, points, rebounds, assists, steals, turnovers, blocks and VAL. This source exposed five games that the BasketNews tracker left as N/A or TBD."
+    }
+  ]
+}

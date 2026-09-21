@@ -1,0 +1,25 @@
+{
+  "club": "IST",
+  "opponent": "U-BT Cluj-Napoca",
+  "date": "2026-09-13",
+  "score": [87, 69],
+  "source": "https://basketnews.com/image-477268-orig.jpg",
+  "source_kind": "image",
+  "found_via": "The BasketNews tracker linked the Gloria Cup 2026 FIBA box-score image for Anadolu Efes-U-BT Cluj-Napoca.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Darius Karutasu", "minutes": 1.93, "points": 0, "pir": 0},
+    {"name": "Jordan Loyd", "minutes": 16.07, "points": 13, "pir": 13},
+    {"name": "Santiago Yusta Garcia", "minutes": 17.32, "points": 10, "pir": 13},
+    {"name": "Dario Saric", "minutes": 16.55, "points": 11, "pir": 9},
+    {"name": "Daron Russell", "minutes": 18.85, "points": 11, "pir": 5},
+    {"name": "P.J. Dozier", "minutes": 15.75, "points": 5, "pir": 7},
+    {"name": "Collin Malcolm", "minutes": 17.93, "points": 10, "pir": 14},
+    {"name": "Burak Can Yildizi", "minutes": 0.0, "points": 0, "pir": 0},
+    {"name": "Sarper David Mutaf", "minutes": 20.92, "points": 0, "pir": -4},
+    {"name": "Erkan Yilmaz", "minutes": 19.95, "points": 6, "pir": 15},
+    {"name": "Mike James", "minutes": 21.15, "points": 13, "pir": 10},
+    {"name": "Kai Jones", "minutes": 33.58, "points": 8, "pir": 21}
+  ]
+}

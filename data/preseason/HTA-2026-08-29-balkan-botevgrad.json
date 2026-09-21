@@ -1,0 +1,27 @@
+{
+  "club": "HTA",
+  "opponent": "Balkan Botevgrad",
+  "date": "2026-08-29",
+  "score": [101, 76],
+  "source": "https://basketnews.com/image-476505-orig.jpg",
+  "source_kind": "image",
+  "found_via": "Provided BasketNews image URL of the official FIBA/Genius Sports box score for the friendly game at Arena Izzy, Sofia.",
+  "collected_at": "2026-09-12",
+  "verified": true,
+  "lines": [
+    {"name": "Jacob Toppin", "minutes": 4.9, "points": 4, "rebounds": 3, "assists": 0, "steals": 1, "blocks": 0, "fouls_drawn": 1, "fg_made": 2, "fg_attempted": 2, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 1},
+    {"name": "Eugene German", "minutes": 10.8, "points": 4, "rebounds": 0, "assists": 2, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 2, "fg_attempted": 4, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "fouls_committed": 0},
+    {"name": "Antonio Blakeney", "minutes": 16.2, "points": 16, "rebounds": 3, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 1, "fg_made": 6, "fg_attempted": 12, "ft_made": 2, "ft_attempted": 2, "turnovers": 0, "fouls_committed": 0},
+    {"name": "Elijah Bryant", "minutes": 12.6, "points": 8, "rebounds": 0, "assists": 2, "steals": 3, "blocks": 0, "fouls_drawn": 1, "fg_made": 4, "fg_attempted": 6, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 1},
+    {"name": "Amir Coffey", "minutes": 17.6, "points": 9, "rebounds": 0, "assists": 2, "steals": 1, "blocks": 0, "fouls_drawn": 1, "fg_made": 3, "fg_attempted": 5, "ft_made": 1, "ft_attempted": 2, "turnovers": 1, "fouls_committed": 1},
+    {"name": "Bar Timor", "minutes": 17.9, "points": 4, "rebounds": 4, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 2, "fg_made": 1, "fg_attempted": 1, "ft_made": 2, "ft_attempted": 4, "turnovers": 0, "fouls_committed": 1},
+    {"name": "Ish Wainright", "minutes": 15.2, "points": 9, "rebounds": 1, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 3, "fg_attempted": 5, "ft_made": 1, "ft_attempted": 2, "turnovers": 0, "fouls_committed": 2},
+    {"name": "Tomas Satoransky", "minutes": 13.4, "points": 3, "rebounds": 1, "assists": 3, "steals": 0, "blocks": 0, "fouls_drawn": 4, "fg_made": 1, "fg_attempted": 4, "ft_made": 1, "ft_attempted": 3, "turnovers": 1, "fouls_committed": 3},
+    {"name": "Oz Blayzer", "minutes": 14.6, "points": 5, "rebounds": 3, "assists": 0, "steals": 1, "blocks": 0, "fouls_drawn": 0, "fg_made": 2, "fg_attempted": 3, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 1},
+    {"name": "Zach Leday", "minutes": 13.9, "points": 10, "rebounds": 2, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 3, "fg_attempted": 4, "ft_made": 3, "ft_attempted": 3, "turnovers": 1, "fouls_committed": 1},
+    {"name": "Frederic Bourdillon", "minutes": 6.7, "points": 0, "rebounds": 0, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 0, "fg_attempted": 1, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 0},
+    {"name": "Tai Odiase", "minutes": 14.9, "points": 8, "rebounds": 5, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 4, "fg_attempted": 5, "ft_made": 0, "ft_attempted": 0, "turnovers": 2, "fouls_committed": 1},
+    {"name": "Vasilije Micic", "minutes": 18.6, "points": 13, "rebounds": 0, "assists": 6, "steals": 2, "blocks": 0, "fouls_drawn": 4, "fg_made": 4, "fg_attempted": 4, "ft_made": 3, "ft_attempted": 3, "turnovers": 0, "fouls_committed": 1},
+    {"name": "Dan Oturu", "minutes": 9.9, "points": 8, "rebounds": 5, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 4, "fg_attempted": 6, "ft_made": 0, "ft_attempted": 1, "turnovers": 2, "fouls_committed": 3}
+  ]
+}

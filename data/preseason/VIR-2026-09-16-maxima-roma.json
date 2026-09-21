@@ -1,0 +1,27 @@
+{
+  "club": "VIR",
+  "opponent": "Maxima Roma",
+  "date": "2026-09-16",
+  "score": [97, 80],
+  "source": "https://basketnews.com/image-477417-orig.jpg",
+  "source_kind": "image",
+  "found_via": "The BasketNews tracker linked the full-size Virtus Bologna-Maxima Roma tabellino image.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Rasheed Bello", "minutes": 15.77, "points": 13, "pir": 15},
+    {"name": "Trent Frazier", "minutes": 17.38, "points": 9, "pir": 8},
+    {"name": "Marcus Carr", "minutes": 16.38, "points": 3, "pir": 7},
+    {"name": "Davide Casarin", "minutes": 7.85, "points": 3, "pir": 6},
+    {"name": "Wendell Moore Jr.", "minutes": 21.03, "points": 13, "pir": 12},
+    {"name": "Kessler Edwards", "minutes": 16.85, "points": 7, "pir": 13},
+    {"name": "Tommaso Baldasso", "minutes": 11.13, "points": 11, "pir": 11},
+    {"name": "Kalifa Sakho", "minutes": 2.17, "points": 2, "pir": 2},
+    {"name": "Derrick Alston Jr.", "minutes": 18.17, "points": 10, "pir": 8},
+    {"name": "Daniel Hackett", "minutes": 13.13, "points": 0, "pir": 1},
+    {"name": "Francesco Ferrari", "minutes": 9.30, "points": 2, "pir": 4},
+    {"name": "Aliou Diarra", "minutes": 16.57, "points": 13, "pir": 20},
+    {"name": "Bobi Klintman", "minutes": 16.97, "points": 5, "pir": 12},
+    {"name": "Momo Diouf", "minutes": 17.30, "points": 6, "pir": 12}
+  ]
+}

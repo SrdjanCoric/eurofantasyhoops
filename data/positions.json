@@ -1,0 +1,2911 @@
+{
+ "_comment": [
+  "Positions a player is actually listed at, in order, checked against",
+  "sources outside the EuroLeague registration feed.",
+  "",
+  "The feed carries one position with three values and flattens real",
+  "hybrids: Evan Fournier reads 'shooting guard / small forward' but the",
+  "feed says only Forward, so a guard filter hid him. The first entry in",
+  "'positions' is the primary; a filter should admit any of them.",
+  "",
+  "'feed' is what the registration feed said when this was checked, kept",
+  "so a later change upstream is visible rather than silent."
+ ],
+ "checked": "2026-09-12",
+ "players": [
+  {
+   "player": "ATAMNA, ADAM",
+   "club": "ASV",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Arrière (Guard)",
+   "source": "fr.wikipedia.org (identity unconfirmed - described as developing at Ratiopharm Ulm)"
+  },
+  {
+   "player": "MASSA, BODIAN",
+   "club": "ASV",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Center / Pivot",
+   "source": "en.wikipedia.org (identity confirmed: club listed as ASVEL)"
+  },
+  {
+   "player": "TRAORE, ARMEL",
+   "club": "ASV",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org (identity unconfirmed - page describes a player currently at Ratiopharm Ulm)"
+  },
+  {
+   "player": "VAUTIER, BASTIEN",
+   "club": "ASV",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org (identity unconfirmed - page describes a player currently at Bilbao Basket)"
+  },
+  {
+   "player": "BRIZUELA, DARIO",
+   "club": "BAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / Guard",
+   "source": "en.wikipedia.org, fcbarcelona.com"
+  },
+  {
+   "player": "MARCOS, JUANI",
+   "club": "BAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "NUNEZ, JUAN",
+   "club": "BAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / Guard",
+   "source": "en.wikipedia.org, fcbarcelona.com"
+  },
+  {
+   "player": "PARRA, JOEL",
+   "club": "BAR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward / Forward",
+   "source": "en.wikipedia.org, fcbarcelona.com"
+  },
+  {
+   "player": "PUNTER, KEVIN",
+   "club": "BAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / Guard",
+   "source": "en.wikipedia.org, fcbarcelona.com"
+  },
+  {
+   "player": "BAUGH, DAMION",
+   "club": "BAS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "DIOP, KHALIFA",
+   "club": "BAS",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "DUARTE, CHRIS",
+   "club": "BAS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "FARIED, KENNETH",
+   "club": "BAS",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "FRISCH, CLEMENT",
+   "club": "BAS",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Ailier fort (power forward)",
+   "source": "fr.wikipedia.org"
+  },
+  {
+   "player": "HOWARD, MARKUS",
+   "club": "BAS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "JOKSIMOVIC, STEFAN",
+   "club": "BAS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "KURUCS, RODIONS",
+   "club": "BAS",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "LAWSON, A.J.",
+   "club": "BAS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "NOWELL, MARKQUIS",
+   "club": "BAS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "RADZEVICIUS, GYTIS",
+   "club": "BAS",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "SEDEKERSKIS, TADAS",
+   "club": "BAS",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Center / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "SIMMONS, KOBI",
+   "club": "BAS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "SPAGNOLO, MATTEO",
+   "club": "BAS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "STEWART, DJ",
+   "club": "BAS",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "VILLAR, RAFA",
+   "club": "BAS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Base (point guard)",
+   "source": "es.wikipedia.org"
+  },
+  {
+   "player": "BROWN, ANTHONY",
+   "club": "BES",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "DEJULIUS, DAVID",
+   "club": "BES",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "DOTSON, DEVON",
+   "club": "BES",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "GABRIEL, WENYEN",
+   "club": "BES",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "JEFFRIES, DAQUAN",
+   "club": "BES",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "OMORUYI, EUGENE",
+   "club": "BES",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "WILBEKIN, SCOTTIE",
+   "club": "BES",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "ZIZIC, ANTE",
+   "club": "BES",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "ABASS, AWUDU",
+   "club": "DUB",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Forward / Small forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "ANDERSON, JUSTIN",
+   "club": "DUB",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Forward / Small forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "AVRAMOVIC, ALEKSA",
+   "club": "DUB",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "BACON, DWAYNE",
+   "club": "DUB",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Forward / Small forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "BERTANS, DAVIS",
+   "club": "DUB",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Forward (listed under FORWARDS) / Power forward / small forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "BLOSSOMGAME, JARON",
+   "club": "DUB",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Forward / Power forward / small forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "DANGUBIC, NEMANJA",
+   "club": "DUB",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Forward / Small forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "DIAKITE, MAMADI",
+   "club": "DUB",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center / Center / power forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "KABENGELE, MFIONDU",
+   "club": "DUB",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center / Center / power forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "KAMENJAS, KENAN",
+   "club": "DUB",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center / Center",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "KONDIC, KOSTA",
+   "club": "DUB",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guard",
+   "source": "dubaibasketball.com"
+  },
+  {
+   "player": "MINTZ, DAVION",
+   "club": "DUB",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guard / Shooting Guard",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "MUSA, DZANAN",
+   "club": "DUB",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Guard / Shooting guard / small forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "OKOBO, ELIE",
+   "club": "DUB",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guard / Point guard / shooting guard",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "PETRUSEV, FILIP",
+   "club": "DUB",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Forward (listed under FORWARDS) / Power forward / center",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "PREPELIC, KLEMEN",
+   "club": "DUB",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guard / Shooting guard",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "SHENGELIA, TORNIKE",
+   "club": "DUB",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Forward (listed under FORWARDS) / Power forward",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "WALKUP, THOMAS",
+   "club": "DUB",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guard / Point guard",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "WRIGHT IV, MCKINLEY",
+   "club": "DUB",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guard / Point guard",
+   "source": "dubaibasketball.com, en.wikipedia.org"
+  },
+  {
+   "player": "BLAKENEY, ANTONIO",
+   "club": "HTA",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "BLAYZER, OZ",
+   "club": "HTA",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "BRYANT, ELIJAH",
+   "club": "HTA",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "ENNIS, TYLER",
+   "club": "HTA",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "GINAT, TOMER",
+   "club": "HTA",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "MADAR, YAM",
+   "club": "HTA",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "MICIC, VASILIJE",
+   "club": "HTA",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "ODIASE, TAI",
+   "club": "HTA",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "OTURU, DAN",
+   "club": "HTA",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "PALATIN, GUY",
+   "club": "HTA",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "RANDOLPH, LEVI",
+   "club": "HTA",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "SEGEV, ITAY",
+   "club": "HTA",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "TIMOR, BAR",
+   "club": "HTA",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "BEAUBOIS, RODRIGUE",
+   "club": "IST",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "HAZER, SEHMUS",
+   "club": "IST",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "POIRIER, VINCENT",
+   "club": "IST",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "SMITS, ROLANDS",
+   "club": "IST",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "ABALDE, ALBERTO",
+   "club": "MAD",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "ALMANSA, IZAN",
+   "club": "MAD",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Center / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "CAMPAZZO, FACUNDO",
+   "club": "MAD",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "DECK, GABRIEL",
+   "club": "MAD",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "FELIZ, ANDRES",
+   "club": "MAD",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "GARUBA, USMAN",
+   "club": "MAD",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "HEZONJA, MARIO",
+   "club": "MAD",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "JANTUNEN, MIKAEL",
+   "club": "MAD",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "JONES, DAMIAN",
+   "club": "MAD",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "LEN, ALEX",
+   "club": "MAD",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "LLULL, SERGIO",
+   "club": "MAD",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "LUWAWU-CABARROT, TIMOTHE",
+   "club": "MAD",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "MALEDON, THEO",
+   "club": "MAD",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "OKEKE, CHUMA",
+   "club": "MAD",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "PRADILLA, JAIME",
+   "club": "MAD",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "PROCIDA, GABRIELE",
+   "club": "MAD",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "SARR, OLIVIER",
+   "club": "MAD",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "TAVARES, WALTER",
+   "club": "MAD",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "AKELE, NICOLA",
+   "club": "MIL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Ala (Forward) / Power forward / small forward",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "BOLMARO, LEANDRO",
+   "club": "MIL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guardia / Playmaker (Guard/point guard) / Point guard / shooting guard",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "BOOKER, DEVIN",
+   "club": "MIL",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Centro (Center) / Center / power forward",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "BROWN, LORENZO",
+   "club": "MIL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "BURNELL, JASON",
+   "club": "MIL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Ala (Forward) / Power forward",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "COLE, RJ",
+   "club": "MIL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Playmaker (point guard) / Point guard",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "DIOP, OUSMANE",
+   "club": "MIL",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Centro (Center) / Center",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "ELLIS, QUINN",
+   "club": "MIL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "FLACCADORI, DIEGO",
+   "club": "MIL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guardia / Playmaker (Guard/point guard) / Point guard / shooting guard",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "GUDURIC, MARKO",
+   "club": "MIL",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Ala / Guardia (Forward/Guard) / Shooting guard / small forward",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "HALL, DEVON",
+   "club": "MIL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guardia (Guard) / Shooting guard / point guard",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "MATHEWS, GARRISON",
+   "club": "MIL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guardia (Guard) / Shooting guard",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "NEBO, JOSH",
+   "club": "MIL",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "PETERS, ALEC",
+   "club": "MIL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Ala (Forward) / Power forward / small forward",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "RICCI, GIAMPAOLO",
+   "club": "MIL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Ala (Forward) / Small forward / power forward",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "SESTINA, NATHAN",
+   "club": "MIL",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "THOMPSON, DARIUS",
+   "club": "MIL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Playmaker (point guard) / Point guard",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "TONUT, STEFANO",
+   "club": "MIL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Guardia (Guard) / Shooting guard / point guard",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "TOTE, LEONARDO",
+   "club": "MIL",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Power forward / center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "WRIGHT, MOSES",
+   "club": "MIL",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Centro (Center) / Center",
+   "source": "olimpiamilano.com, en.wikipedia.org"
+  },
+  {
+   "player": "BALDWIN, KAMAR",
+   "club": "MUN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "BEAUCHAMP, MARJON",
+   "club": "MUN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "DA SILVA, OSCAR",
+   "club": "MUN",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "FISCHER, KILIAN",
+   "club": "MUN",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Innenspieler (post player/center)",
+   "source": "de.wikipedia.org"
+  },
+  {
+   "player": "GIFFEY, NIELS",
+   "club": "MUN",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / Shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "HOLLATZ, JUSTUS",
+   "club": "MUN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "JENSEN, TOBIAS",
+   "club": "MUN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting Guard",
+   "source": "de.wikipedia.org"
+  },
+  {
+   "player": "JERKIC, NIKO",
+   "club": "MUN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Flügelspieler (\"wing player\" - not a clean Guard/Forward split)",
+   "source": "de.wikipedia.org"
+  },
+  {
+   "player": "JESSUP, JUSTINIAN",
+   "club": "MUN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "JOKUBAITIS, ROKAS",
+   "club": "MUN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "LUCIC, VLADIMIR",
+   "club": "MUN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "NORRIS, MILES",
+   "club": "MUN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "OBST, ANDREAS",
+   "club": "MUN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "THIEMANN, JOHANNES",
+   "club": "MUN",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Power forward / center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "VOIGTMANN, JOHANNES",
+   "club": "MUN",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Power forward / center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "WASHINGTON, DUANE",
+   "club": "MUN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "WILEY, AUSTIN",
+   "club": "MUN",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center",
+   "source": "en.wikipedia.org"
+  },
+  {
+   "player": "ANTETOKOUNMPO, KOSTAS",
+   "club": "OLY",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Kostas Antetokounmpo"
+  },
+  {
+   "player": "DORSEY, TYLER",
+   "club": "OLY",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Tyler Dorsey"
+  },
+  {
+   "player": "EVANS, KEENAN",
+   "club": "OLY",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Keenan Evans"
+  },
+  {
+   "player": "FOURNIER, EVAN",
+   "club": "OLY",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org — Evan Fournier"
+  },
+  {
+   "player": "HALL, DONTA",
+   "club": "OLY",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Donta Hall"
+  },
+  {
+   "player": "JONES, TYRIQUE",
+   "club": "OLY",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Tyrique Jones"
+  },
+  {
+   "player": "JOSEPH, CORY",
+   "club": "OLY",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Cory Joseph"
+  },
+  {
+   "player": "LARENTZAKIS, GIANNOULIS",
+   "club": "OLY",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Giannoulis Larentzakis"
+  },
+  {
+   "player": "MILLER-MCINTYRE, CODI",
+   "club": "OLY",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Codi Miller-McIntyre"
+  },
+  {
+   "player": "MILUTINOV, NIKOLA",
+   "club": "OLY",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Nikola Milutinov"
+  },
+  {
+   "player": "NDIAYE, MBAYE",
+   "club": "OLY",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Mbaye Ndiaye (basketball)"
+  },
+  {
+   "player": "NETZIPOGLOU, OMIROS",
+   "club": "OLY",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / Small forward",
+   "source": "en.wikipedia.org — Omiros Netzipoglou"
+  },
+  {
+   "player": "NTILIKINA, FRANK",
+   "club": "OLY",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Frank Ntilikina"
+  },
+  {
+   "player": "PAPANIKOLAOU, KOSTAS",
+   "club": "OLY",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Kostas Papanikolaou"
+  },
+  {
+   "player": "VEZENKOV, SASHA",
+   "club": "OLY",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Aleksandar Vezenkov"
+  },
+  {
+   "player": "WARD, TYSON",
+   "club": "OLY",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org — Tyson Ward"
+  },
+  {
+   "player": "BROOKS, ARMONI",
+   "club": "PAM",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Armoni Brooks"
+  },
+  {
+   "player": "CORBALAN, GONZALO",
+   "club": "PAM",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Guard (basketball)",
+   "source": "en.wikipedia.org — Gonzalo Corbalán"
+  },
+  {
+   "player": "DE LARREA, SERGIO",
+   "club": "PAM",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Sergio de Larrea"
+  },
+  {
+   "player": "GUEYE, MOUHAMADOU",
+   "club": "PAM",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Mouhamadou Gueye"
+  },
+  {
+   "player": "LOPEZ-AROSTEGUI, XABI",
+   "club": "PAM",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Xabier López-Arostegui"
+  },
+  {
+   "player": "MONTERO, JEAN",
+   "club": "PAM",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / Shooting guard",
+   "source": "en.wikipedia.org — Jean Montero"
+  },
+  {
+   "player": "MOORE, OMARI",
+   "club": "PAM",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Omari Moore"
+  },
+  {
+   "player": "OSETKOWSKI, DYLAN",
+   "club": "PAM",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / Center (basketball)",
+   "source": "en.wikipedia.org — Dylan Osetkowski"
+  },
+  {
+   "player": "PUERTO, JOSEP",
+   "club": "PAM",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Josep Puerto"
+  },
+  {
+   "player": "REUVERS, NATHAN",
+   "club": "PAM",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Center (basketball) / power forward",
+   "source": "en.wikipedia.org — Nate Reuvers"
+  },
+  {
+   "player": "SAKO, NEAL",
+   "club": "PAM",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Neal Sako"
+  },
+  {
+   "player": "SHORTS, TJ",
+   "club": "PAM",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — TJ Shorts II"
+  },
+  {
+   "player": "SIMA, YANKUBA",
+   "club": "PAM",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Yankuba Sima"
+  },
+  {
+   "player": "TAYLOR, KAMERON",
+   "club": "PAM",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org — Kameron Taylor"
+  },
+  {
+   "player": "BADIO, BRANCOU",
+   "club": "PAN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Brancou Badio"
+  },
+  {
+   "player": "BONGA, ISAAC",
+   "club": "PAN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org — Isaac Bonga"
+  },
+  {
+   "player": "FALL, MOUSTAPHA",
+   "club": "PAN",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Moustapha Fall"
+  },
+  {
+   "player": "FRANCISCO, SYLVAIN",
+   "club": "PAN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Sylvain Francisco"
+  },
+  {
+   "player": "GRANT, JERIAN",
+   "club": "PAN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Jerian Grant"
+  },
+  {
+   "player": "HAYES-DAVIS, NIGEL",
+   "club": "PAN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Nigel Hayes-Davis"
+  },
+  {
+   "player": "HERNANGOMEZ, JUANCHO",
+   "club": "PAN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Juancho Hernangómez"
+  },
+  {
+   "player": "HOLMES, RICHAUN",
+   "club": "PAN",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Richaun Holmes"
+  },
+  {
+   "player": "KALAITZAKIS, PANAGIOTIS",
+   "club": "PAN",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org — Panagiotis Kalaitzakis"
+  },
+  {
+   "player": "KOUZELOGLOU, IOANNIS",
+   "club": "PAN",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball) / power forward",
+   "source": "en.wikipedia.org — Ioannis Kouzeloglou"
+  },
+  {
+   "player": "LESSORT, MATHIAS",
+   "club": "PAN",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Mathias Lessort"
+  },
+  {
+   "player": "MITOGLOU, KONSTANTINOS",
+   "club": "PAN",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / Center (basketball)",
+   "source": "en.wikipedia.org — Dinos Mitoglou"
+  },
+  {
+   "player": "NUNN, KENDRICK",
+   "club": "PAN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Kendrick Nunn"
+  },
+  {
+   "player": "OSMAN, CEDI",
+   "club": "PAN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Cedi Osman"
+  },
+  {
+   "player": "ROGKAVOPOULOS, NIKOLAOS",
+   "club": "PAN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Nikos Rogkavopoulos"
+  },
+  {
+   "player": "SAMODUROV, ALEXANDROS",
+   "club": "PAN",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Alexandros Samodurov"
+  },
+  {
+   "player": "SLOUKAS, KOSTAS",
+   "club": "PAN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Kostas Sloukas"
+  },
+  {
+   "player": "TOLIOPOULOS, VASSILIS",
+   "club": "PAN",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Vassilis Toliopoulos"
+  },
+  {
+   "player": "YABUSELE, GUERSCHON",
+   "club": "PAN",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Center (basketball) / power forward",
+   "source": "en.wikipedia.org — Guerschon Yabusele"
+  },
+  {
+   "player": "ALLMAN, KYLE",
+   "club": "PAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Kyle Allman Jr."
+  },
+  {
+   "player": "BOSNJAKOVIC, MITAR",
+   "club": "PAR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Mitar Bošnjaković"
+  },
+  {
+   "player": "HAYES, KEVARRIUS",
+   "club": "PAR",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Kevarrius Hayes"
+  },
+  {
+   "player": "JEKIRI, TONYE",
+   "club": "PAR",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Tonye Jekiri"
+  },
+  {
+   "player": "JONES, CARLIK",
+   "club": "PAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Carlik Jones"
+  },
+  {
+   "player": "LAKIC, ARIJAN",
+   "club": "PAR",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Shooting guard / Small forward",
+   "source": "en.wikipedia.org — Arijan Lakić"
+  },
+  {
+   "player": "LAUVERGNE, JOFFREY",
+   "club": "PAR",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Joffrey Lauvergne"
+  },
+  {
+   "player": "MARINKOVIC, VANJA",
+   "club": "PAR",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org — Vanja Marinković"
+  },
+  {
+   "player": "MILTON, SHAKE",
+   "club": "PAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Shake Milton"
+  },
+  {
+   "player": "MUURINEN, MIIKKA",
+   "club": "PAR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Miikka Muurinen"
+  },
+  {
+   "player": "NAKIC, MARIO",
+   "club": "PAR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Mario Nakić"
+  },
+  {
+   "player": "PAJOLA, ALESSANDRO",
+   "club": "PAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Alessandro Pajola"
+  },
+  {
+   "player": "PARKER, JABARI",
+   "club": "PAR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Jabari Parker"
+  },
+  {
+   "player": "POKUSEVSKI, ALEKSEJ",
+   "club": "PAR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Aleksej Pokuševski"
+  },
+  {
+   "player": "RADANOV, ALEKSA",
+   "club": "PAR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Aleksa Radanov"
+  },
+  {
+   "player": "STEVENS, LAMAR",
+   "club": "PAR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org — Lamar Stevens"
+  },
+  {
+   "player": "TANASKOVIC, NIKOLA",
+   "club": "PAR",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Power forward / Center (basketball)",
+   "source": "en.wikipedia.org — Nikola Tanasković"
+  },
+  {
+   "player": "THOMPSON, ETHAN",
+   "club": "PAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Ethan Thompson"
+  },
+  {
+   "player": "VILDOZA, LUCA",
+   "club": "PAR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Luca Vildoza"
+  },
+  {
+   "player": "WILLIS, DEREK",
+   "club": "PAR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Derek Willis"
+  },
+  {
+   "player": "AYAYI, JOEL",
+   "club": "PRS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Joël Ayayi"
+  },
+  {
+   "player": "CAVALIERE, LEOPOLD",
+   "club": "PRS",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Léopold Cavalière"
+  },
+  {
+   "player": "DOKOSSI, ALLAN",
+   "club": "PRS",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Allan Dokossi"
+  },
+  {
+   "player": "FAYE, MOUHAMED",
+   "club": "PRS",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Momo Faye"
+  },
+  {
+   "player": "HERRERA, SEBASTIAN",
+   "club": "PRS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Sebastián Herrera (basketball)"
+  },
+  {
+   "player": "HIFI, NADIR",
+   "club": "PRS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Nadir Hifi"
+  },
+  {
+   "player": "HOMMES, DAULTON",
+   "club": "PRS",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Daulton Hommes"
+  },
+  {
+   "player": "M'BAYE, AMATH",
+   "club": "PRS",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Amath M'Baye"
+  },
+  {
+   "player": "MAOZINHA, PEREIRA",
+   "club": "PRS",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Mãozinha Pereira"
+  },
+  {
+   "player": "MORGAN, JEREMY",
+   "club": "PRS",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org — Jeremy Morgan"
+  },
+  {
+   "player": "RHODEN, JARED",
+   "club": "PRS",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org — Jared Rhoden"
+  },
+  {
+   "player": "ROBINSON, JUSTIN",
+   "club": "PRS",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Justin Robinson (basketball, born 1997)"
+  },
+  {
+   "player": "TARPEY, TERRY",
+   "club": "PRS",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Terry Tarpey"
+  },
+  {
+   "player": "BALDWIN, PATRICK",
+   "club": "RED",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Patrick Baldwin Jr."
+  },
+  {
+   "player": "BUTLER, JARED",
+   "club": "RED",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Jared Butler"
+  },
+  {
+   "player": "CARTER, TYSON",
+   "club": "RED",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Tyson Carter"
+  },
+  {
+   "player": "DAVIDOVAC, DEJAN",
+   "club": "RED",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / Center (basketball)",
+   "source": "en.wikipedia.org — Dejan Davidovac"
+  },
+  {
+   "player": "DJURISIC, NIKOLA",
+   "club": "RED",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Small forward / Shooting guard",
+   "source": "en.wikipedia.org — Nikola Đurišić"
+  },
+  {
+   "player": "DOBRIC, OGNJEN",
+   "club": "RED",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org — Ognjen Dobrić"
+  },
+  {
+   "player": "IZUNDU, EBUKA",
+   "club": "RED",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Ebuka Izundu"
+  },
+  {
+   "player": "JONES, CHRIS",
+   "club": "RED",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / Shooting guard",
+   "source": "en.wikipedia.org — Chris Jones (basketball, born 1993)"
+  },
+  {
+   "player": "KRAMER, DAVID",
+   "club": "RED",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — David Krämer"
+  },
+  {
+   "player": "MILJENOVIC, STEFAN",
+   "club": "RED",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Bogdan Bogdanović (basketball)"
+  },
+  {
+   "player": "MONEKE, CHIMA",
+   "club": "RED",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Chima Moneke"
+  },
+  {
+   "player": "MOTLEY, JOHNATHAN",
+   "club": "RED",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Power forward / center (basketball)",
+   "source": "en.wikipedia.org — Johnathan Motley"
+  },
+  {
+   "player": "NWORA, JORDAN",
+   "club": "RED",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Jordan Nwora"
+  },
+  {
+   "player": "OJELEYE, SEMI",
+   "club": "RED",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org — Semi Ojeleye"
+  },
+  {
+   "player": "PLAVSIC, UROS",
+   "club": "RED",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Uroš Plavšić"
+  },
+  {
+   "player": "RIVERO, JASIEL",
+   "club": "RED",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball) / power forward",
+   "source": "en.wikipedia.org — Jasiel Rivero"
+  },
+  {
+   "player": "WEILER-BABB, NICK",
+   "club": "RED",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org — Nick Weiler-Babb"
+  },
+  {
+   "player": "BACOT JR., ARMANDO",
+   "club": "TEL",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Armando Bacot"
+  },
+  {
+   "player": "CLARK III, JIMMY",
+   "club": "TEL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Jimmy Clark III"
+  },
+  {
+   "player": "COLSON, BONZIE",
+   "club": "TEL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org — Bonzie Colson"
+  },
+  {
+   "player": "DIBARTOLOMEO, JOHN",
+   "club": "TEL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — John DiBartolomeo"
+  },
+  {
+   "player": "DOWTIN JR, JEFFREY",
+   "club": "TEL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Jeff Dowtin Jr."
+  },
+  {
+   "player": "HOARD, JAYLEN",
+   "club": "TEL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Jaylen Hoard"
+  },
+  {
+   "player": "LEAF, TJ",
+   "club": "TEL",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / Center (basketball)",
+   "source": "en.wikipedia.org — T. J. Leaf"
+  },
+  {
+   "player": "LUNDBERG, IFFE",
+   "club": "TEL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Gabriel Lundberg"
+  },
+  {
+   "player": "OMORUYI, CLIFFORD",
+   "club": "TEL",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Clifford Omoruyi"
+  },
+  {
+   "player": "RAYMAN, WILLIAM",
+   "club": "TEL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Will Rayman"
+  },
+  {
+   "player": "SANTOS, MARCIO",
+   "club": "TEL",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball) / power forward",
+   "source": "en.wikipedia.org — Márcio Santos (basketball)"
+  },
+  {
+   "player": "SORKIN, ROMAN",
+   "club": "TEL",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / Center (basketball)",
+   "source": "en.wikipedia.org — Roman Sorkin"
+  },
+  {
+   "player": "TRIFUNOVIC, UROS",
+   "club": "TEL",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org — Uroš Trifunović"
+  },
+  {
+   "player": "WALKER IV, LONNIE",
+   "club": "TEL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Lonnie Walker IV"
+  },
+  {
+   "player": "WALLACE, KEATON",
+   "club": "TEL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Keaton Wallace"
+  },
+  {
+   "player": "BALDWIN IV, WADE",
+   "club": "ULK",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Wade Baldwin IV"
+  },
+  {
+   "player": "BIBEROVIC, TARIK",
+   "club": "ULK",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Tarik Biberović"
+  },
+  {
+   "player": "BINGHAM, MARCUS",
+   "club": "ULK",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Marcus Bingham Jr."
+  },
+  {
+   "player": "BITIM, ONURALP",
+   "club": "ULK",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org — Onuralp Bitim"
+  },
+  {
+   "player": "CLYBURN, WILL",
+   "club": "ULK",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Will Clyburn"
+  },
+  {
+   "player": "FORREST, TRENT",
+   "club": "ULK",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Trent Forrest"
+  },
+  {
+   "player": "HORTON TUCKER, TALEN",
+   "club": "ULK",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Talen Horton-Tucker"
+  },
+  {
+   "player": "JUZANG, JOHNNY",
+   "club": "ULK",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org — Johnny Juzang"
+  },
+  {
+   "player": "KEY, BRAXTON",
+   "club": "ULK",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Braxton Key"
+  },
+  {
+   "player": "LARKIN, SHANE",
+   "club": "ULK",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Shane Larkin"
+  },
+  {
+   "player": "MAHMUTOGLU, MELIH",
+   "club": "ULK",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Melih Mahmutoğlu"
+  },
+  {
+   "player": "MELLI, NICOLO",
+   "club": "ULK",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / Center (basketball)",
+   "source": "en.wikipedia.org — Nicolò Melli"
+  },
+  {
+   "player": "SANLI, SERTAC",
+   "club": "ULK",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Sertaç Şanlı"
+  },
+  {
+   "player": "SARGIUNAS, IGNAS",
+   "club": "ULK",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / Shooting guard",
+   "source": "en.wikipedia.org — Ignas Sargiūnas"
+  },
+  {
+   "player": "SHIELDS, SHAVON",
+   "club": "ULK",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Shavon Shields"
+  },
+  {
+   "player": "SILVA, CHRIS",
+   "club": "ULK",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball) / power forward",
+   "source": "en.wikipedia.org — Chris Silva"
+  },
+  {
+   "player": "ALSTON JR. , DERRICK",
+   "club": "VIR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Derrick Alston Jr."
+  },
+  {
+   "player": "BELLO, RASHEED",
+   "club": "VIR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Rasheed Bello"
+  },
+  {
+   "player": "CANKA, ABRAMO",
+   "club": "VIR",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org — Abramo Canka"
+  },
+  {
+   "player": "CARR, MARCUS",
+   "club": "VIR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Marcus Carr"
+  },
+  {
+   "player": "DIARRA, ALIOU",
+   "club": "VIR",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Aliou Diarra"
+  },
+  {
+   "player": "DIOUF, MOUHAMET",
+   "club": "VIR",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Mouhamet Diouf"
+  },
+  {
+   "player": "EDWARDS, KESSLER",
+   "club": "VIR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Kessler Edwards"
+  },
+  {
+   "player": "FERRARI, FRANCESCO",
+   "club": "VIR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Francesco Ferrari (basketball)"
+  },
+  {
+   "player": "FRAZIER, TRENT",
+   "club": "VIR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Trent Frazier"
+  },
+  {
+   "player": "HACKETT, DANIEL",
+   "club": "VIR",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Daniel Hackett"
+  },
+  {
+   "player": "JALLOW, KARIM",
+   "club": "VIR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Karim Jallow"
+  },
+  {
+   "player": "KLINTMAN, BO",
+   "club": "VIR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / small forward",
+   "source": "en.wikipedia.org — Bobi Klintman"
+  },
+  {
+   "player": "KOKILA, KEVIN",
+   "club": "VIR",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball) / power forward",
+   "source": "en.wikipedia.org — Kevin Kokila"
+  },
+  {
+   "player": "MOORE, WENDELL",
+   "club": "VIR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Wendell Moore Jr."
+  },
+  {
+   "player": "NIANG, SALIOU",
+   "club": "VIR",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward",
+   "source": "en.wikipedia.org — Saliou Niang"
+  },
+  {
+   "player": "SMAILAGIC, ALEN",
+   "club": "VIR",
+   "positions": [
+    "Center",
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Center (basketball) / power forward",
+   "source": "en.wikipedia.org — Alen Smailagić"
+  },
+  {
+   "player": "AKOBUNDU-EHIOGU, KAODIRICHI",
+   "club": "ZAL",
+   "positions": [
+    "Center"
+   ],
+   "feed": "Center",
+   "says": "Center (basketball)",
+   "source": "en.wikipedia.org — Kaodirichi Akobundu-Ehiogu"
+  },
+  {
+   "player": "BROWN, STERLING",
+   "club": "ZAL",
+   "positions": [
+    "Forward",
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Small forward / shooting guard",
+   "source": "en.wikipedia.org — Sterling Brown (basketball)"
+  },
+  {
+   "player": "BUTKEVICIUS, ARNAS",
+   "club": "ZAL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org — Arnas Butkevičius"
+  },
+  {
+   "player": "EDWARDS, CARSEN",
+   "club": "ZAL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / point guard",
+   "source": "en.wikipedia.org — Carsen Edwards"
+  },
+  {
+   "player": "GIEDRAITIS, DOVYDAS",
+   "club": "ZAL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Dovydas Giedraitis"
+  },
+  {
+   "player": "GRIGONIS, MARIUS",
+   "club": "ZAL",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org — Marius Grigonis"
+  },
+  {
+   "player": "LEE, SABEN",
+   "club": "ZAL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard / shooting guard",
+   "source": "en.wikipedia.org — Saben Lee"
+  },
+  {
+   "player": "RUBSTAVICIUS, MANTAS",
+   "club": "ZAL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard",
+   "source": "en.wikipedia.org — Mantas Rubštavičius"
+  },
+  {
+   "player": "SIRVYDIS, DEIVIDAS",
+   "club": "ZAL",
+   "positions": [
+    "Guard",
+    "Forward"
+   ],
+   "feed": "Guard",
+   "says": "Shooting guard / small forward",
+   "source": "en.wikipedia.org — Deividas Sirvydis"
+  },
+  {
+   "player": "SLEVA, DUSTIN",
+   "club": "ZAL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Power forward",
+   "source": "en.wikipedia.org — Dustin Sleva"
+  },
+  {
+   "player": "TUBELIS, AZUOLAS",
+   "club": "ZAL",
+   "positions": [
+    "Forward",
+    "Center"
+   ],
+   "feed": "Forward",
+   "says": "Power forward / Center (basketball)",
+   "source": "en.wikipedia.org — Ąžuolas Tubelis"
+  },
+  {
+   "player": "ULANOVAS, EDGARAS",
+   "club": "ZAL",
+   "positions": [
+    "Forward"
+   ],
+   "feed": "Forward",
+   "says": "Small forward / power forward",
+   "source": "en.wikipedia.org — Edgaras Ulanovas"
+  },
+  {
+   "player": "WILLIAMS-GOSS, NIGEL",
+   "club": "ZAL",
+   "positions": [
+    "Guard"
+   ],
+   "feed": "Guard",
+   "says": "Point guard",
+   "source": "en.wikipedia.org — Nigel Williams-Goss"
+  }
+ ]
+}

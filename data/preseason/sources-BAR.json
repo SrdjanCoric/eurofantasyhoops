@@ -1,0 +1,59 @@
+{
+  "club": "BAR",
+  "sources": [
+    {
+      "site": "Liga Endesa official box-score image (via basketnews.com hotlink)",
+      "pattern": "one-off image URL supplied per game, e.g. https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "val",
+      "covers": "Trofeu d'Encamp (MoraBanc Andorra preseason friendly, 2026-09-06); full ACB-template box score with minutes, all shooting splits, rebounds, assists, steals, blocks, turnovers, fouls and 'val' (PIR) column for both teams",
+      "notes": "Download with curl + a desktop User-Agent, then read with the Read/vision tool. No general URL pattern - each image link must be supplied or found per game."
+    },
+    {
+      "site": "acb.com",
+      "pattern": "https://acb.com/es/liga/noticias/<slug>-<id>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Lliga Catalana preseason recap articles (Barça-Andorra 88-84 on 09-10, Barça-Manresa 90-77 on 09-11)",
+      "notes": "Article text includes a 'Ficha técnica' with each player's points only, e.g. 'Umude (5), Robinson (11)...'. No minutes, no VAL, no shooting splits - confirmed by fetching and grepping the raw HTML/JSON-LD payload. Not usable for full box scores; only good for point totals and score verification. The article links out to basquetcatala.cat for the real stats."
+    },
+    {
+      "site": "basquetcatala.cat (FIBA LiveStats via Federació Catalana de Basquetbol)",
+      "pattern": "https://www.basquetcatala.cat/estadistica/partit/<uuid>",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Lliga Catalana matches (this is the actual full-box-score host acb.com links to for the Andorra/Manresa preseason games)",
+      "notes": "DEAD END for automated fetch: the page is behind a Google reCAPTCHA 'Verificació de seguretat' wall for both curl and the r.jina.ai reader proxy (HTTP 403 / interstitial). Would very likely have minutes + valoración if reachable from a real browser session. Worth retrying manually or with a headless browser that can solve/bypass the challenge."
+    },
+    {
+      "site": "sofascore.com",
+      "pattern": "https://www.sofascore.com/basketball/match/<slug>/<id>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Lliga Catalana and other Spanish preseason fixtures (has match pages but stats load client-side)",
+      "notes": "WebFetch only returns quarter-by-quarter score, no player table (JS-rendered). Direct curl gets HTTP 403 (bot-blocked). The site's own UI claims a 'Box score' and 'Player statistics' tab exist, so their internal API might work with a proper session/headers, but not reachable with plain curl/WebFetch."
+    },
+    {
+      "site": "fcbarcelona.com match reports",
+      "pattern": "https://www.fcbarcelona.com/en/basketball/first-team/news/<id>/<slug>",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "FC Barcelona's own recap articles for basketball games, historically prose-only (quotes + score line), not verified to ever carry a box score table",
+      "notes": "No dedicated article was found yet for the 09-10 or 09-11 2026 games (too recent / not indexed). Past examples of this URL pattern for other games are prose recaps without full stat tables, so unlikely to help even once indexed - but not confirmed either way for these specific games."
+    },
+    {
+      "site": "live.acb.com match statistics",
+      "pattern": "https://live.acb.com/en/partidos/<home>-vs-<away>-<gameId>/estadisticas",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Val",
+      "covers": "Supercopa Endesa 2026 (19-20 Sep) and, presumably, every ACB game; the tracker links these directly.",
+      "notes": "Both tables are in the HTML (plus a repeated home table for a second layout). Read automatically by elfantasy.boxscores since 20 Sep 2026 - nothing to transcribe."
+    }
+  ]
+}

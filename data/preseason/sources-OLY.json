@@ -1,0 +1,104 @@
+{
+  "club": "OLY",
+  "sources": [
+    {
+      "site": "olympiacosbc.gr",
+      "pattern": "https://www.olympiacosbc.gr/el/nea/game-news/<id>-<slug>.html",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Official club recaps of friendlies (e.g. vs Promitheas 30 Aug 2026)",
+      "notes": "Publishes only a scoring list per player (e.g. 'Papas 18, Miller-McIntyre 8, ...'), never minutes/rebounds/assists/FG splits. Not usable as a box-score source on its own."
+    },
+    {
+      "site": "sport24.gr",
+      "pattern": "https://www.sport24.gr/basket/<slug>/",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Olympiacos friendly recaps",
+      "notes": "Recap prose with a handful of named scorers only (e.g. Vezenkov 22, Fournier 16 for the 11 Sep 2026 Crvena Zvezda game). Mentions 'Αναλυτικά τα στατιστικά' referencing a FIBA LiveStats link in some articles, but the link itself is not embedded/discoverable in the fetched content."
+    },
+    {
+      "site": "sdna.gr",
+      "pattern": "https://www.sdna.gr/mpasket/<id>_<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Olympiacos friendly recaps, quarter scores",
+      "notes": "Same as sport24: leaders-only recap, no full per-player table found."
+    },
+    {
+      "site": "eurohoops.net",
+      "pattern": "https://www.eurohoops.net/el/euroleague-el-2/<id>/<slug>/",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Olympiacos roster/lineup news and recaps",
+      "notes": "Good for confirming who dressed (12ada) and headline stats, but no full box score table located for the Nicosia tournament games."
+    },
+    {
+      "site": "cyprusbasket.net",
+      "pattern": "https://cyprusbasket.net/portal/2026/09/<slug>/",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Neofytos Chandriotis tournament (Nicosia) photo recaps",
+      "notes": "Photo-gallery recaps with quarter scores and a few named scorers only; no box score table."
+    },
+    {
+      "site": "cbf.basketball",
+      "pattern": "https://www.cbf.basketball/el/events/details/event-<id>",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Cyprus federation event pages",
+      "notes": "Found a live event page but it surfaced 2018 tournament content (old fibalivestats.com/u/KOK/<id>/bs.html link pattern) rather than the 2026 edition. Worth re-checking closer to/after future Nicosia tournaments for a live 2026 event id; the KOK fibalivestats URL shape may still be valid if a fresh game id can be found."
+    },
+    {
+      "site": "gazzetta.gr",
+      "pattern": "https://www.gazzetta.gr/live-<slug>-<date>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Live blogs of Olympiacos friendlies",
+      "notes": "Live blog text only, no embedded stats widget/iframe found for the 11 Sep 2026 game."
+    },
+    {
+      "site": "pneumapromotions.com",
+      "pattern": "https://pneumapromotions.com/",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Neofytos Chandriotis tournament organiser site",
+      "notes": "403 Forbidden on fetch; could not confirm whether it links to Genius Sports/FIBA LiveStats box scores. Worth a manual retry."
+    },
+    {
+      "site": "fibalivestats.com / geniussports",
+      "pattern": "http://www.fibalivestats.com/u/KOK/<gameId>/bs.html or https://fibalivestats.dcd.shared.geniussports.com/u/<code>/<gameId>/",
+      "works": null,
+      "has_minutes": true,
+      "rating_column": "EFF/PIR (when present)",
+      "covers": "Would be the ideal full box-score source for Cyprus federation (KOK) hosted games, including the Neofytos Chandriotis tournament",
+      "notes": "Confirmed this URL shape was used for the 2018 edition of the tournament (KOK/918005). Could not find the 2026 tournament's specific game id via search or any article's embedded link. Try again by finding the tournament's live-stats/ticker page (soldoutticketbox.com event page, tournament Instagram/Facebook, or asking basket.org.cy directly) to get the game id."
+    },
+    {
+      "site": "statssupercup.euroleague.net",
+      "pattern": "https://statssupercup.euroleague.net/api/Boxscore?gamecode=<gameCode>&seasoncode=SC2026",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation (PIR)",
+      "covers": "SuperCup Abu Dhabi 2026 games",
+      "notes": "The public Boxscore API returned complete player lines for Olympiacos–Fenerbahce (gamecode 1)."
+    },
+    {
+      "site": "statssupercup.euroleague.net ?game=<n> links",
+      "pattern": "https://statssupercup.euroleague.net/?game=4",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation",
+      "covers": "SuperCup Abu Dhabi 18-19 Sep 2026: game 1 Olympiacos-Fenerbahce, 2 Dubai-Real Madrid, 3 Fenerbahce-Dubai, 4 Olympiacos-Real Madrid",
+      "notes": "The tracker's ?game=<n> form is now mapped to the API's gamecode by elfantasy.boxscores; before that the API answered with game 1 for every link, which is why Olympiacos-Real Madrid showed 92 points against a reported 89."
+    }
+  ]
+}

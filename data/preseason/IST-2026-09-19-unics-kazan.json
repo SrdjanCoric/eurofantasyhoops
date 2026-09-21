@@ -1,0 +1,25 @@
+{
+  "club": "IST",
+  "opponent": "UNICS Kazan",
+  "date": "2026-09-19",
+  "score": [91, 79],
+  "source": "https://pbs.twimg.com/media/HSl2UmlWUAEEyMp.jpg?name=orig",
+  "source_kind": "image",
+  "found_via": "Tracker links x.com/We_The_South_GR/status/2101340807345111548; resolved through api.fxtwitter.com/x/status/<id> (the vxtwitter mirror now answers with a Cloudflare challenge). VTB Super Cup sheet, Efes side only, with an EF column that reproduces the PIR formula (checked line by line against the components, fouls included).",
+  "collected_at": "2026-09-20",
+  "verified": true,
+  "lines": [
+    {"name": "Dario Saric", "minutes": 18.10, "points": 5, "pir": 5},
+    {"name": "Collin Malcolm", "minutes": 25.60, "points": 5, "pir": 1},
+    {"name": "Bruno Fernando", "minutes": 16.93, "points": 15, "pir": 23},
+    {"name": "Matthew Strazel", "minutes": 26.13, "points": 13, "pir": 15},
+    {"name": "Mike James", "minutes": 25.72, "points": 17, "pir": 20},
+    {"name": "Darius Karutasu", "minutes": 0.92, "points": 0, "pir": 0},
+    {"name": "Santi Yusta", "minutes": 21.35, "points": 12, "pir": 15},
+    {"name": "Fatts Russell", "minutes": 14.28, "points": 7, "pir": 11},
+    {"name": "David Mutaf", "minutes": 6.92, "points": 5, "pir": 3},
+    {"name": "Ercan Osmani", "minutes": 19.78, "points": 8, "pir": 12},
+    {"name": "Erkan Yilmaz", "minutes": 4.30, "points": 0, "pir": -3},
+    {"name": "Kai Jones", "minutes": 19.97, "points": 4, "pir": 7}
+  ]
+}

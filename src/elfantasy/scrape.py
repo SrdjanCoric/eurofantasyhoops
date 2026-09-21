@@ -14,8 +14,11 @@ changes table shape.
 from __future__ import annotations
 
 import html
+import json
 import logging
 import re
+from dataclasses import replace
+from pathlib import Path
 from typing import Iterable
 
 from . import config
@@ -35,6 +38,10 @@ _CELL = re.compile(r"<t[dh].*?</t[dh]>", re.S)
 _ROW = re.compile(r"<tr(?:(?!<tr\b).)*?</tr>", re.S)
 _HEADING = re.compile(r"<h[1-6][^>]*>(.*?)</h[1-6]>", re.S)
 _RECORD = re.compile(r"\(\s*\d+\s*-\s*\d+\s*\)")
+
+_FIXTURE_OVERRIDES = (
+    Path(__file__).resolve().parents[2] / "data" / "fixture-overrides.json"
+)
 
 _STATUS_WORDS = {
     "out": InjuryStatus.OUT,
@@ -216,6 +223,71 @@ def parse_preseason(page: str, teams: Iterable[Team]) -> list[PreseasonGame]:
     return results
 
 
+def _fixture_tokens(value: str) -> set[str]:
+    return {token for token in re.findall(r"[a-z0-9]+", value.lower()) if len(token) > 2}
+
+
+def _fixture_date(value: str) -> str:
+    match = re.search(r"([a-z]+\s+\d{1,2})", value.lower())
+    return match.group(1) if match else ""
+
+
+def apply_fixture_overrides(
+    games: Iterable[PreseasonGame], overrides: Iterable[dict]
+) -> list[PreseasonGame]:
+    """Replace stale tracker results with verified federation results.
+
+    BasketNews sometimes leaves a completed game as ``TBD`` while an official
+    tournament or federation feed already has the final score and box-score
+    URL. Overrides are deliberately small, dated records for that gap; they
+    do not replace the tracker as the normal fixture source.
+    """
+    updated = list(games)
+    for item in overrides:
+        opponent = item.get("opponent", "")
+        date_label = item.get("date_label", "")
+        tokens = _fixture_tokens(opponent)
+        match = next(
+            (
+                index
+                for index, game in enumerate(updated)
+                if game.team_code == item.get("team_code")
+                and _fixture_date(game.date_label) == _fixture_date(date_label)
+                and tokens
+                and len(tokens & _fixture_tokens(game.opponent)) / len(tokens | _fixture_tokens(game.opponent)) >= 0.5
+            ),
+            None,
+        )
+        replacement = PreseasonGame(
+            team_code=item["team_code"],
+            opponent=opponent,
+            date_label=date_label,
+            team_score=item.get("team_score"),
+            opponent_score=item.get("opponent_score"),
+            stats_url=item.get("stats_url"),
+        )
+        if match is None:
+            updated.append(replacement)
+        else:
+            updated[match] = replace(
+                updated[match],
+                opponent=replacement.opponent,
+                date_label=replacement.date_label,
+                team_score=replacement.team_score,
+                opponent_score=replacement.opponent_score,
+                stats_url=replacement.stats_url or updated[match].stats_url,
+            )
+    return updated
+
+
+def _load_fixture_overrides(path: Path = _FIXTURE_OVERRIDES) -> list[dict]:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError) as error:
+        log.warning("ignoring fixture overrides: %s", error)
+        return []
+
+
 _LINK = re.compile(r'href="([^"]+)"')
 
 
@@ -237,6 +309,6 @@ def _stats_link(row: str) -> str | None:
 def fetch_preseason(teams: Iterable[Team], *, ttl: int | None = None) -> list[PreseasonGame]:
     """Fetch and parse preseason results for every club."""
     page = get_text(config.BASKETNEWS_PRESEASON_URL, ttl=ttl, suffix=".html")
-    games = parse_preseason(page, teams)
+    games = apply_fixture_overrides(parse_preseason(page, teams), _load_fixture_overrides())
     log.info("parsed %d preseason games", len(games))
     return games

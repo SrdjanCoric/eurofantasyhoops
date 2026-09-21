@@ -1,0 +1,24 @@
+{
+  "club": "IST",
+  "opponent": "Esenler Erokspor",
+  "date": "2026-09-04",
+  "score": [75, 77],
+  "source": "https://basketnews.com/image-476855-orig.jpg",
+  "source_kind": "image",
+  "found_via": "Image link supplied directly by the task; a TBF (Turkiye Basketbol Federasyonu) FIBA Box Score report image for the Tubad Turnuvasi game, downloaded and transcribed row by row. The sheet's EF column is NBA-style efficiency (no fouls either way), not PIR, so it is no longer copied into pir; PIR is computed from the components (20 Sep correction).",
+  "collected_at": "2026-09-12",
+  "verified": true,
+  "lines": [
+    {"name": "Darius Karutasu", "minutes": 8.70, "points": 3, "rebounds": 1, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 2, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 3},
+    {"name": "Santiago Yusta Garcia", "minutes": 18.37, "points": 8, "rebounds": 5, "assists": 2, "steals": 0, "blocks": 1, "fouls_drawn": 4, "fg_made": 2, "fg_attempted": 7, "ft_made": 4, "ft_attempted": 6, "turnovers": 2, "fouls_committed": 1},
+    {"name": "Dario Saric", "minutes": 25.50, "points": 11, "rebounds": 5, "assists": 1, "steals": 0, "blocks": 1, "fouls_drawn": 3, "fg_made": 3, "fg_attempted": 8, "ft_made": 4, "ft_attempted": 4, "turnovers": 1, "fouls_committed": 2},
+    {"name": "Daron Russell", "minutes": 22.10, "points": 11, "rebounds": 3, "assists": 6, "steals": 1, "blocks": 0, "fouls_drawn": 3, "fg_made": 3, "fg_attempted": 9, "ft_made": 3, "ft_attempted": 3, "turnovers": 4, "fouls_committed": 1},
+    {"name": "Collin Anthony Malcolm", "minutes": 23.58, "points": 6, "rebounds": 1, "assists": 4, "steals": 1, "blocks": 0, "fouls_drawn": 1, "fg_made": 3, "fg_attempted": 8, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 1},
+    {"name": "Burak Can Yildizi", "minutes": 3.08, "points": 0, "rebounds": 1, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 0, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "fouls_committed": 1},
+    {"name": "Bruno Afonso David Fernando", "minutes": 23.87, "points": 14, "rebounds": 10, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 3, "fg_made": 7, "fg_attempted": 9, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "fouls_committed": 3},
+    {"name": "Sarper David Mutaf", "minutes": 27.87, "points": 8, "rebounds": 4, "assists": 3, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 3, "fg_attempted": 9, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 2},
+    {"name": "Matthew Nelson Strazel", "minutes": 23.80, "points": 10, "rebounds": 5, "assists": 4, "steals": 2, "blocks": 0, "fouls_drawn": 6, "fg_made": 2, "fg_attempted": 6, "ft_made": 5, "ft_attempted": 6, "turnovers": 3, "fouls_committed": 3},
+    {"name": "Erkan Yilmaz", "minutes": 7.15, "points": 4, "rebounds": 2, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 1, "fg_attempted": 3, "ft_made": 2, "ft_attempted": 2, "turnovers": 1, "fouls_committed": 3},
+    {"name": "Kai Martinez Jones", "minutes": 15.95, "points": 0, "rebounds": 4, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 0, "ft_made": 0, "ft_attempted": 0, "turnovers": 2, "fouls_committed": 3}
+  ]
+}

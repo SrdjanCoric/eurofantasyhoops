@@ -1,0 +1,146 @@
+{
+  "club": "PAN",
+  "sources": [
+    {
+      "site": "esake.gr",
+      "pattern": "https://www.esake.gr/... (results/stats index, e.g. \"Αριθμοί: <Team>-<Team>\")",
+      "works": false,
+      "has_minutes": true,
+      "rating_column": "Βαθμολογία (unconfirmed, present on ESAKE league box scores)",
+      "covers": "Official ESAKE (Greek A1) regular-season and cup games only",
+      "notes": "Publishes full box scores with a rating column for official league games, but does NOT carry Panathinaikos preseason friendlies or the Rhodes International Tournament (Sept 2026) — those are not ESAKE-organized events. Checked for Marousi, AEK, and Spartak Subotica games: not listed. Worth checking again once the regular season starts, but not a source for preseason friendlies."
+    },
+    {
+      "site": "fibalivestats.dcd.shared.geniussports.com",
+      "pattern": "https://fibalivestats.dcd.shared.geniussports.com/u/<competition>/<gameId>/ (find via Google site: search or ESAKE game links)",
+      "works": false,
+      "has_minutes": true,
+      "rating_column": "EFF (platform-standard column when used)",
+      "covers": "ESAKE regular-season games and some FIBA-run competitions",
+      "notes": "Confirmed via site: search to index many Panathinaikos ESAKE league games with full stats, but none of the five preseason friendlies (Marousi, AEK, Spartak Subotica, JL Bourg, PAOK) were found on this platform — the Rhodes International Tournament in particular is not run through Genius Sports LiveStats. Re-check once regular season/EuroLeague games begin."
+    },
+    {
+      "site": "live.euroleague.net",
+      "pattern": "https://live.euroleague.net/boxscore?gamecode=<gameCode>&seasoncode=E2026&...",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation (PIR)",
+      "covers": "Panathinaikos friendlies carried by the EuroLeague live feed",
+      "notes": "Confirmed for Panathinaikos–JL Bourg on 2026-09-18 (gamecode 667). The live JSON provides complete player lines, minutes, points, components and valuation; the refreshed report uses this box."
+    },
+    {
+      "site": "paobc.gr",
+      "pattern": "https://www.paobc.gr/en/<slug-of-recap>/ or Greek-language equivalent",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Panathinaikos official club news",
+      "notes": "Publishes prose recaps of friendlies (confirmed for the AEK game: https://www.paobc.gr/en/filiki-epikratisi-epi-tis-aek/) but no box score tables — no minutes, shooting splits, or per-player stats beyond points mentioned in the article text. Did not even mention the Marousi friendly at all."
+    },
+    {
+      "site": "sport24.gr",
+      "pattern": "https://www.sport24.gr/basket/<slug>/",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Greek sports news recaps",
+      "notes": "Publishes points-per-player lists (verified for AEK game: summed exactly to final score of 78) but never minutes, rebounds, assists, shooting, or PIR/EFF. A recap, not a box score. Same points-only pattern repeated verbatim across nearly every other Greek outlet (newsit.gr, protothema.gr, iefimerida.gr, in.gr, fosonline.gr, athensvoice.gr, gazzetta.gr, sportal.gr, sdna.gr, onsports.gr, alphanews.live, athletiko.gr, tanea.gr, basket247.gr, sport-fm.gr) — all appear to draw from a single press release/PA announcement with points only, no advanced stats."
+    },
+    {
+      "site": "gazzetta.gr",
+      "pattern": "https://www.gazzetta.gr/basketball/basket-league/<id>/<slug> ; also a live page template https://www.gazzetta.gr/.../club-friendly/live-...",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Greek sports news recaps + a live-blog widget for club friendlies",
+      "notes": "Same points-only recap pattern as sport24.gr. Has a dedicated 'club-friendly live' page template that might populate a live score widget during/after a game — worth re-checking in real time for future friendlies, but did not yield a box score for the Spartak Subotica game (checked before/during the game window)."
+    },
+    {
+      "site": "eurobasket.com",
+      "pattern": "https://www.eurobasket.com/Greece/news/<id>/<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "English-language recaps of Greek games",
+      "notes": "Published a recap of the AEK friendly (points only, no box score table)."
+    },
+    {
+      "site": "sportando.basketball",
+      "pattern": "https://sportando.basketball/en/<slug>/",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "English-language European basketball news recaps",
+      "notes": "Same points-only recap pattern; no box score table."
+    },
+    {
+      "site": "flashscore.com",
+      "pattern": "https://www.flashscore.com/team/panathinaikos-aktor/<id>/ or match page",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Match results/schedule aggregator",
+      "notes": "Team page only lists upcoming EuroLeague games (e.g. vs Bourg, Dijon, Paris), not preseason friendlies or the Rhodes tournament games. Not useful for these fixtures."
+    },
+    {
+      "site": "scores.sir.sportradar.com",
+      "pattern": "unknown",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Sportradar live scoring widget, embedded by some media sites",
+      "notes": "Returns 403 Forbidden to WebFetch — blocks automated access. Might carry real data but not reachable this way."
+    },
+    {
+      "site": "ebasket.gr",
+      "pattern": "unknown",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Greek basketball news",
+      "notes": "Returns 403 Forbidden to WebFetch."
+    },
+    {
+      "site": "tanea.gr",
+      "pattern": "unknown (live blog format)",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Greek news live-blog",
+      "notes": "Returns 403 Forbidden to WebFetch."
+    },
+    {
+      "site": "sportytrader.com",
+      "pattern": "unknown",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "unknown",
+      "notes": "Returns 403 Forbidden to WebFetch."
+    },
+    {
+      "site": "basket247.gr",
+      "pattern": "https://www.basket247.gr/<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Greek basketball news, previews and recaps of the Rhodes tournament",
+      "notes": "Active preview coverage of the Rhodes International Tournament but no box score tables found. Worth rechecking for recaps of the Spartak/JL Bourg/PAOK games once played."
+    },
+    {
+      "site": "live.euroleague.net (Panathinaikos-PAOK, 19 Sep 2026)",
+      "pattern": "https://live.euroleague.net/api/Boxscore?gamecode=669&seasoncode=E2026",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Panathinaikos 87-81 PAOK, 19 Sep 2026",
+      "notes": "The API returns an empty body for gamecode 669 as of 20 Sep 2026 (666-668 are the other games of the same tournament and read fine). Re-run refresh.sh later; nothing to transcribe."
+    }
+  ],
+  "notes": [
+    "The 2026 preseason friendlies against Marousi, AEK and Spartak Subotica are largely part of low-profile exhibition tournaments (e.g. the '2nd International Tournament Rhodes 2026') that are NOT ESAKE- or FIBA-sanctioned competitions, so they do not appear on esake.gr or fibalivestats.dcd.shared.geniussports.com. JL Bourg was later available through the EuroLeague live feed and is now included.",
+    "Every Greek media outlet checked for these friendlies published only a final/quarter score and, at best, a points-per-player list (verified to sum correctly to the final score for the AEK game) — never minutes, rebounds, assists, shooting splits, or a PIR/EFF rating column. Per the collection hard rules, points-only data is insufficient to write a game file.",
+    "The refreshed 2026-09-19 report includes the JL Bourg box score. Marousi, AEK and Spartak Subotica still have only points/score reporting, while PAOK is still listed as a fixture without a completed box at the time of this refresh. Re-run collection after PAOK is finished and whenever a full box source appears for the earlier games.",
+    "Recommended re-run strategy once ESAKE regular season and EuroLeague preseason (vs stronger, more closely covered opponents) begin: retry esake.gr and fibalivestats.dcd.shared.geniussports.com first, since those are confirmed to carry full box scores with rating columns for official competition games involving Panathinaikos."
+  ]
+}

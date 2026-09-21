@@ -1,0 +1,65 @@
+{
+  "club": "ULK",
+  "sources": [
+    {
+      "site": "TBF (Turkiye Basketbol Federasyonu) official FIBA LiveStats box score images",
+      "pattern": "Image URLs hosted on third-party sites (basketnews.com, club sites like tofasspor.com) that republish the TBF/FIBA Box Score PDF-style report generated for each 'Hazirlik Maci' (preparation game); look for the 'FIBA Box Score' header and TBF logo.",
+      "has_minutes": true,
+      "rating_column": "EF (Efficiency, equivalent to PIR)",
+      "covers": "Fenerbahce Tarfin's Turkish preseason friendlies played under TBF officiating (both BSL clubs and visiting foreign clubs), when a photo/screenshot of the printed report is shared by a club or media outlet",
+      "notes": "Full per-player box: minutes, FG/2P/3P/FT splits, OR/DR/TOT rebounds, AS, TO, ST, BS, PF, FD, +/-, EF, PTS. No 'blocks against' column. Worked for Glint Korfez Basket (29 Aug 2026) and Tofas (1 Sep 2026) games via direct image links supplied by user."
+    },
+    {
+      "site": "fenerbahce.org",
+      "pattern": "https://www.fenerbahce.org/haberler/basketbol/... (news articles)",
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Not checked this session; likely prose recaps only, not box scores",
+      "notes": "Not queried directly this session — worth checking first for future games since it is the club's own site."
+    },
+    {
+      "site": "tbf.org.tr",
+      "pattern": "unknown - not located this session",
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Federation site likely hosts official game reports/box scores for BSL-organized preseason tournaments",
+      "notes": "Not queried directly this session; worth checking for a searchable results/box-score index for future games."
+    },
+    {
+      "site": "eurohoops.net (Turkish edition)",
+      "pattern": "https://www.eurohoops.net/tr/tbl-tr/<id>/<slug>/",
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "News/schedule updates and cancellation notices for Fenerbahce's preseason program",
+      "notes": "works: false for box scores — only prose articles (e.g. confirmed the Balkan Botevgrad friendly, scheduled 13 Sep 2026, had not been cancelled and had not yet been played as of 12 Sep 2026; the Esenler Erokspor friendly on 9 Sep was the one cancelled). Useful for confirming fixture status/dates, not stats.",
+      "works": false
+    },
+    {
+      "site": "basketfaul.com.tr",
+      "pattern": "https://basketfaul.com.tr/turkiye/bsl/fenerbahcenin-hazirlik-mac-programi-2/",
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Fenerbahce's full preseason match schedule list (dates and opponents only)",
+      "notes": "works: false for box scores — schedule/fixture list only, no stats.",
+      "works": false
+    },
+    {
+      "site": "statssupercup.euroleague.net",
+      "pattern": "https://statssupercup.euroleague.net/api/Boxscore?gamecode=<gameCode>&seasoncode=SC2026",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation (PIR)",
+      "covers": "SuperCup Abu Dhabi 2026 games",
+      "notes": "The public Boxscore API returned complete player lines for Olympiacos–Fenerbahce (gamecode 1)."
+    },
+    {
+      "site": "statssupercup.euroleague.net ?game=<n> links",
+      "pattern": "https://statssupercup.euroleague.net/?game=4",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation",
+      "covers": "SuperCup Abu Dhabi 18-19 Sep 2026: game 1 Olympiacos-Fenerbahce, 2 Dubai-Real Madrid, 3 Fenerbahce-Dubai, 4 Olympiacos-Real Madrid",
+      "notes": "The tracker's ?game=<n> form is now mapped to the API's gamecode by elfantasy.boxscores; before that the API answered with game 1 for every link, which is why Olympiacos-Real Madrid showed 92 points against a reported 89."
+    }
+  ]
+}

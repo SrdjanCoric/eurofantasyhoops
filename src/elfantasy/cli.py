@@ -128,7 +128,7 @@ def cmd_project(args: argparse.Namespace) -> int:
     round_label = projections[0].game.round_number if projections else args.round
     table = Table(
         title=f"Projected PIR — round {round_label} "
-        f"(baseline: {state.stats_season})"
+        f"(preseason where available; fallback: {state.stats_season})"
     )
     for column in ("Player", "Club", "Opp", "H/A", "Min", "PIR/min", "Proj PIR", "Win %", "Status"):
         table.add_column(column)
@@ -238,18 +238,31 @@ def cmd_form(args: argparse.Namespace) -> int:
     if args.team:
         lines = [line for line in lines if line.team_code == args.team.upper()]
 
+    by_code = {p.code: p for p in state.players}
+    if args.position:
+        # Match on the first letter so "g", "guard" and "guards" all work, and
+        # against every position the player is listed at — a shooting guard who
+        # plays small forward belongs in both lists.
+        wanted = args.position[0].upper()
+        lines = [
+            line
+            for line in lines
+            if (player := by_code.get(line.player_code))
+            and any(p[:1].upper() == wanted for p in player.positions)
+        ]
+
     lines.sort(key=lambda line: -(line.pir_per_minute if args.by_minute else line.pir))
     table = Table(title="Preseason form — minutes and PIR from friendlies")
-    for column in ("Player", "Club", "G", "Min", "PIR", "PIR/min", "Status"):
+    for column in ("Player", "Club", "Pos", "G", "Min", "PIR", "PIR/min", "Status"):
         table.add_column(column)
 
-    by_code = {p.code: p for p in state.players}
     for line in lines[: args.top]:
         player = by_code.get(line.player_code)
         injury = state.injury_for(player) if player else None
         table.add_row(
             line.player_name,
             line.team_code,
+            "/".join(p[:1] for p in player.positions) if player else "",
             str(line.games),
             f"{line.minutes:.1f}",
             f"[bold]{line.pir:.1f}[/bold]",
@@ -271,7 +284,8 @@ def cmd_form(args: argparse.Namespace) -> int:
 
 def cmd_audit(args: argparse.Namespace) -> int:
     """Cross-check every box score that was read against independent signals."""
-    from . import boxscores, preseason as preseason_module
+    from . import boxscores, collected, preseason as preseason_module
+    from .names import best_match
 
     state = _state(args)
     by_team: dict[str, list] = {}
@@ -282,7 +296,11 @@ def cmd_audit(args: argparse.Namespace) -> int:
     for column in ("Club", "Opponent", "Reported", "Box", "Minutes", "Matched", "Source", "Verdict"):
         table.add_column(column)
 
-    problems = 0
+    # Both kinds of box score face the same checks: the ones a parser reads
+    # live, and the ones transcribed by hand into data/preseason/. A transcript
+    # is the more fallible of the two, so it is audited the same way.
+    transcribed = collected.load()
+    rows: list[tuple[str, str, int | None, list, str]] = []
     for game in state.preseason:
         if game.team_score is None or game.cancelled:
             continue
@@ -290,30 +308,35 @@ def cmd_audit(args: argparse.Namespace) -> int:
             continue
         box = boxscores.fetch(game.stats_url)
         side = preseason_module._our_side(box, by_team.get(game.team_code, [])) if box else None
-        if side is None:
-            continue
+        if side is not None:
+            rows.append((game.team_code, game.opponent, game.team_score, side, box.source))
+    for club, entries in sorted(transcribed.items()):
+        for entry in entries:
+            rows.append((club, entry.opponent, entry.score, entry.lines, entry.path.name))
 
+    problems = 0
+    for team_code, opponent, reported, side, source in rows:
         minutes = sum(line.minutes for line in side)
         points = sum(line.points for line in side)
         matched = sum(
             1
             for line in side
-            if __import__("elfantasy.names", fromlist=["best_match"]).best_match(
-                line.name, by_team.get(game.team_code, []), key=lambda p: p.name,
+            if best_match(
+                line.name, by_team.get(team_code, []), key=lambda p: p.name,
                 on_unique_part=True,
             )
         )
-        objection = preseason_module.check(side, game.team_score)
+        objection = preseason_module.check(side, reported)
         if objection:
             problems += 1
         table.add_row(
-            game.team_code,
-            game.opponent[:26],
-            str(game.team_score),
+            team_code,
+            opponent[:26],
+            str(reported) if reported is not None else "—",
             f"{points:.0f}" if points else "—",
             f"{minutes:.0f}",
             f"{matched}/{len(side)}",
-            box.source,
+            source,
             "[red]rejected[/red]" if objection else "[green]ok[/green]",
         )
 
@@ -323,6 +346,126 @@ def cmd_audit(args: argparse.Namespace) -> int:
         "Where both exist they must agree.[/dim]"
     )
     return 1 if problems else 0
+
+
+def cmd_matchup(args: argparse.Namespace) -> int:
+    """Preview a round position by position, saying where each club is stronger."""
+    from . import matchups
+
+    state = _state(args)
+    previews = matchups.round_preview(state, args.round)
+    if args.team:
+        code = args.team.upper()
+        previews = [p for p in previews if code in (p.home, p.away)]
+    if not previews:
+        console.print("[yellow]No fixtures found for that round.[/yellow]")
+        return 1
+
+    for view in previews:
+        chance = view.win_probability * 100
+        console.print(
+            f"\n[bold]{view.home_name}[/bold] (home) vs [bold]{view.away_name}[/bold]"
+            f"  ·  round {view.game.round_number}"
+            f"  ·  {view.game.date:%a %d %b %H:%M}" if view.game.date else ""
+        )
+        console.print(f"[dim]{view.home} win probability {chance:.0f}%[/dim]")
+
+        table = Table(show_header=True, header_style="bold")
+        table.add_column("Position")
+        table.add_column(view.home, overflow="fold")
+        table.add_column("PIR", justify="right")
+        table.add_column(view.away, overflow="fold")
+        table.add_column("PIR", justify="right")
+        table.add_column("Edge")
+
+        for spot in view.positions:
+            depth = matchups.DEPTH[spot.position]
+            for rank in range(depth):
+                home = spot.home[rank] if rank < len(spot.home) else None
+                away = spot.away[rank] if rank < len(spot.away) else None
+                edge = ""
+                if rank == 0:
+                    if spot.edge == "home":
+                        edge = f"[green]{view.home} +{spot.gap:.1f}[/green]"
+                    elif spot.edge == "away":
+                        edge = f"[green]{view.away} +{spot.gap:.1f}[/green]"
+                    elif not spot.complete:
+                        edge = "[dim]not enough form[/dim]"
+                    else:
+                        edge = "[dim]level[/dim]"
+                table.add_row(
+                    spot.position if rank == 0 else "",
+                    _matchup_name(home),
+                    f"{home.pir:.1f}" if home and home.games else "–",
+                    _matchup_name(away),
+                    f"{away.pir:.1f}" if away and away.games else "–",
+                    edge,
+                )
+        console.print(table)
+
+        if view.dominators:
+            for player in view.dominators:
+                console.print(
+                    f"  [bold green]{player.name}[/bold green] ({player.club}, "
+                    f"{player.position}) — nobody opposite him is close"
+                )
+    return 0
+
+
+def _matchup_name(form) -> str:
+    """A player's name, marked when he will not be on the floor."""
+    if form is None:
+        return "[dim]–[/dim]"
+    if not form.available:
+        return f"[red]{form.name} ({form.status})[/red]"
+    if not form.games:
+        return f"[dim]{form.name} (no data)[/dim]"
+    return form.name
+
+
+def cmd_missing(args: argparse.Namespace) -> int:
+    """List the played fixtures still without a per-player box score.
+
+    This is the worklist for collecting new games: every row is a fixture whose
+    numbers nobody has, with whatever link the tracker offers. Games already in
+    ``data/preseason/`` do not appear, so a rerun after a new round of
+    friendlies shows only what actually changed.
+    """
+    from . import boxscores, collected, preseason as preseason_module
+
+    state = _state(args)
+    transcribed = collected.load()
+
+    table = Table(title="Preseason games still uncovered")
+    for column in ("Club", "Date", "Opponent", "Score", "Link"):
+        table.add_column(column, overflow="fold")
+
+    rows = 0
+    for game in state.preseason:
+        if game.cancelled or game.team_score is None:
+            continue
+        if args.team and game.team_code != args.team.upper():
+            continue
+        if game.stats_url and boxscores.supported(game.stats_url):
+            continue
+        if preseason_module._collected_for(game, transcribed.get(game.team_code, [])):
+            continue
+        rows += 1
+        table.add_row(
+            game.team_code,
+            collected.parse_date(game.date_label) or game.date_label,
+            game.opponent[:30],
+            f"{game.team_score}-{game.opponent_score}",
+            game.stats_url or "[dim]none[/dim]",
+        )
+
+    console.print(table)
+    console.print(
+        f"[dim]{rows} fixtures without per-player numbers. "
+        "See data/preseason/SCHEMA.md to add one, and sources-<CLUB>.json for "
+        "where that club's box scores have been found before.[/dim]"
+    )
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -358,11 +501,25 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--team")
     p.add_argument("--top", type=int, default=25)
     p.add_argument("--min-games", type=int, default=1)
+    p.add_argument(
+        "--position",
+        choices=["guard", "forward", "center", "g", "f", "c"],
+        help="only one position",
+    )
     p.add_argument("--by-minute", action="store_true", help="rank by PIR per minute")
     p.set_defaults(func=cmd_form)
 
     p = sub.add_parser("audit", help="cross-check the box scores that were read")
     p.set_defaults(func=cmd_audit)
+
+    p = sub.add_parser("matchup", help="a round previewed position by position")
+    p.add_argument("--round", type=int, help="round number (default: next)")
+    p.add_argument("--team")
+    p.set_defaults(func=cmd_matchup)
+
+    p = sub.add_parser("missing", help="played fixtures still without a box score")
+    p.add_argument("--team")
+    p.set_defaults(func=cmd_missing)
 
     p = sub.add_parser("export", help="write a JSON snapshot for the web report")
     p.add_argument("--out", default="report-data.json")

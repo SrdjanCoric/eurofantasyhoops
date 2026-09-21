@@ -1,0 +1,59 @@
+{
+  "club": "ASV",
+  "sources": [
+    {
+      "site": "presaison.lnb.info",
+      "pattern": "https://presaison.lnb.info/game/gamebox.phtml?lea=fra_pre&year=x2627&code=<NN>",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Eval (last column of the row, equivalent to PIR/EFF)",
+      "covers": "All 2026 LNB preseason (\"presaison\") games across Pro A, Pro B, and friendlies against non-LNB clubs, including ASVEL Lyon-Villeurbanne's fixtures vs Saint-Chamond-Andrézieux (SCABB), Élan Béarnais Pau-Lacq-Orthez, and Chorale Roanne.",
+      "notes": "code is a small integer (walked 1 through ~110 this session). Layout is awkward: WebFetch's markdown rendering of the raw HTML merges/reorders cells mid-row in places, so minutes can appear to sit near the front of a row and the Eval rating is always the final cell - read the row as a whole and sanity-check by summing points against the final score before trusting any row. Empty/unloaded codes render as an all-zero template with placeholder 'Domicile'/'Visiteur' team names and no date - treat those as 'no data', not as a real 0-0 game. Codes are NOT strictly chronological or contiguous (e.g. code 20 = 25/08, code 25 = no data, code 31 = 28/08, code 35 = 28/08, code 45 = no data) - some codes seem reserved/unused or for games in other feeds (e.g. code 1 = 18/08 PS Karlsruhe Lions vs Gries-Souffel, well before ASV's first game). code=64 and code=82 for ASV's later games were found by scanning upward in steps of ~2 from the previously known ASV code, not by assuming strict date order."
+    },
+    {
+      "site": "presaison.lnb.info (code-to-fixture mapping discovered this session, codes 1-110)",
+      "pattern": "n/a - reference notes only",
+      "works": true,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Reusable map of LNB preseason gamebox codes to fixtures, useful for ASV, Paris Basketball, and any other LNB club.",
+      "notes": "code=1: PS Karlsruhe Lions vs Gries-Souffel, 18/08/2026, 73-75. code=5: Pays Fougères vs Blois, 20/08/2026, 62-83. code=10: Le Cannet Côte d'Azur B vs Antibes, 22/08/2026, 65-102 (Antibes). code=15: Evreux vs Levallois, 22/08/2026, 92-80. code=20: Nancy vs Amicale Steesel, 25/08/2026, 112-65. code=25: no data (empty template). code=31: Saint-Chamond-Andrézieux vs Lyon-Villeurbanne (ASV), 28/08/2026, 69-71 [ASV=71]. code=35: Bourg-en-Bresse vs Lions de Genève, 28/08/2026, 79-68. code=40: Fos-sur-Mer vs Antibes, 28/08/2026, 80-85. code=45: no data (empty template). code=50: Chalon/Saône vs Dijon, 30/08/2026, 78-74. code=55: Cholet vs Nanterre, 01/09/2026, 79-83 (Nanterre). code=60: Nancy vs Gries-Souffel, 04/09/2026, 74-47. code=62: Kortrijk Spurs vs Gravelines-Dunkerque, 04/09/2026, 78-97. code=64: Pau-Lacq-Orthez (Élan Béarnais) vs Lyon-Villeurbanne (ASV), 04/09/2026, 83-73 [ASV=73]. code=66: Bourg-en-Bresse vs Fribourg Olympic, 04/09/2026, 115-60. code=68: Nancy vs Dijon, 05/09/2026, 78-82. code=70: PS Karlsruhe Lions vs Chalon/Saône, 05/09/2026, 73-99 (Chalon). code=72: Nantes vs Quimper, 05/09/2026, 91-91 tie. code=74: Aix-Maurienne vs Lyon So, 05/09/2026, 78-68. code=76: Le Havre vs Châlons-Reims, 05/09/2026, 89-87. code=78: Limoges vs Le Mans, 05/09/2026, 70-91 (Le Mans). code=80: Caen vs Châlons-Reims, 06/09/2026, 81-100. code=82: Roanne vs Lyon-Villeurbanne (ASV), 06/09/2026, 92-76 [ASV=76]. code=84: Bourg-en-Bresse vs Nutribullet Treviso, 06/09/2026, 100-85. code=86: Levallois vs Val de Seine, 06/09/2026, 91-91 tie. code=88: appears mis-indexed to an 09/08/2026 Antibes vs Hyères-Toulon result page (likely a caching/off-by-range artifact, not a genuine code=88 fixture - treat with caution). code=90: no data (empty template). code=92: Nanterre vs Levallois, 09/09/2026, 89-75. code=94/96: no data (empty templates). code=98: no data, page indicates a scheduled 11/09/2026 19:30 game not yet loaded. code=100: no data, indicates scheduled 11/09/2026 19:30. code=105: no data, indicates scheduled 12/09/2026 17:00. As of collection time (12/09/2026, before the 20:30 ko), no code was found yet for Lyon-Villeurbanne vs FC Bayern Munich (12/09, Cagliari) - it likely lands in the 100-120 range once played; re-walk that range after the game."
+    },
+    {
+      "site": "presaison.lnb.info scoreboard index",
+      "pattern": "https://presaison.lnb.info/#scoreboard-a",
+      "works": true,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Human-readable results/fixtures list (recent results + upcoming fixtures) for the current preseason window; confirmed the Bayern Munich fixture is scheduled 12/09/2026 20:30 in Cagliari, and links to gamebox.phtml with the same code parameter.",
+      "notes": "This is server-rendered HTML (a fragment identifier, #scoreboard-a, not a distinct route) - no separate XHR/JSON API endpoint was found; the fetch tool saw no dynamic data loading, just static links following the gamebox.phtml?...&code=<NN> pattern. Only shows a rolling window of recent/upcoming games, not a full season index, so it is only useful to spot-check code guesses, not to enumerate all codes."
+    },
+    {
+      "site": "fcbayern.com/basketball",
+      "pattern": "unknown - not located this session",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Checked via WebSearch for the 12/09/2026 ASVEL vs Bayern Munich preseason game in Cagliari; only preview/schedule content was indexed at collection time (before the 20:30 kickoff), no box score.",
+      "notes": "Revisit after the game - fcbayern.com/basketball typically publishes a game report page (pattern seen for EuroLeague games: fcbayern.com/basketball/en/games/profis/euroleague/<season>/fc-bayern-basketball-<opponent>-<dd-mm-yyyy>/report) but no equivalent was found yet for this friendly."
+    },
+    {
+      "site": "easycredit-bbl.de",
+      "pattern": "unknown - not explored this session",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Suggested as a German source for the Bayern game; not queried this session since presaison.lnb.info and fcbayern.com were tried first and the game simply hadn't been played yet at collection time.",
+      "notes": "Worth trying next time for the Bayern Munich vs ASVEL friendly once played, though easycredit-bbl.de is the Bundesliga league site and may not cover a EuroLeague club's own preseason friendly outside league play."
+    },
+    {
+      "site": "lnb.fr match-center (Sportradar embed JSON)",
+      "pattern": "https://lnb.fr/fr/match-center/<matchUuid> -> https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail?fixtureId=<matchUuid>",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "efficiency (EVAL, the league's Evaluation = PIR; no fouls-drawn column, so taken as published)",
+      "covers": "Fulfil Supercoupe at Roland-Garros, 19-20 Sep 2026 (Paris-Nanterre, ASVEL-Roanne, Paris-Roanne) and any lnb.fr match-center link.",
+      "notes": "The page is a Next.js shell whose box-score tab is a Sportradar 'connect' widget (embed.web.prod.cloud.atriumsports.com/widget.js, data-website-id 12). Its JSON is public: statistics.data.base.{home,away}.persons[0].rows[] with minutes as ISO durations (PT24M50S), fixture.competitors[] for names. api-prod.lnb.fr (Bearer token from lnb.fr/api/token) has only match details, not the box; presaison.lnb.info does not list the Supercoupe. Read automatically by elfantasy.boxscores since 20 Sep 2026."
+    }
+  ]
+}

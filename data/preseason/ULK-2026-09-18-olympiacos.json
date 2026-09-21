@@ -1,0 +1,24 @@
+{
+  "club": "ULK",
+  "opponent": "Olympiacos",
+  "date": "2026-09-18",
+  "score": [90, 92],
+  "source": "https://statssupercup.euroleague.net/api/Boxscore?gamecode=1&seasoncode=SC2026",
+  "source_kind": "federation",
+  "found_via": "Official SuperCup Abu Dhabi 2026 boxscore page for game 1; its public Boxscore API returned the complete player table.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Marcus Bingham Jr.", "minutes": 13.43, "points": 10, "rebounds": 1, "assists": 2, "steals": 1, "blocks": 0, "fouls_drawn": 0, "fg_made": 4, "fg_attempted": 6, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2, "pir": 9},
+    {"name": "Wade Baldwin", "minutes": 28.37, "points": 9, "rebounds": 1, "assists": 4, "steals": 0, "blocks": 0, "fouls_drawn": 4, "fg_made": 3, "fg_attempted": 6, "ft_made": 2, "ft_attempted": 2, "turnovers": 3, "blocks_against": 1, "fouls_committed": 1, "pir": 10},
+    {"name": "Nicolò Melli", "minutes": 20.25, "points": 5, "rebounds": 3, "assists": 2, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 2, "fg_attempted": 4, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 4, "pir": 7},
+    {"name": "Talen Horton-Tucker", "minutes": 20.05, "points": 8, "rebounds": 0, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 2, "fg_attempted": 7, "ft_made": 2, "ft_attempted": 4, "turnovers": 2, "blocks_against": 0, "fouls_committed": 0, "pir": 3},
+    {"name": "Johnny Juzang", "minutes": 12.0, "points": 3, "rebounds": 0, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 3, "ft_made": 0, "ft_attempted": 0, "turnovers": 2, "blocks_against": 0, "fouls_committed": 1, "pir": -1},
+    {"name": "Trent Forrest", "minutes": 18.8, "points": 7, "rebounds": 2, "assists": 3, "steals": 1, "blocks": 0, "fouls_drawn": 3, "fg_made": 1, "fg_attempted": 1, "ft_made": 5, "ft_attempted": 5, "turnovers": 2, "blocks_against": 0, "fouls_committed": 2, "pir": 12},
+    {"name": "Braxton Key", "minutes": 22.57, "points": 17, "rebounds": 6, "assists": 2, "steals": 5, "blocks": 1, "fouls_drawn": 3, "fg_made": 5, "fg_attempted": 5, "ft_made": 6, "ft_attempted": 6, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2, "pir": 31},
+    {"name": "Onuralp Bitim", "minutes": 0.18, "points": 0, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 0, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 1, "pir": -1},
+    {"name": "William Clyburn", "minutes": 20.37, "points": 8, "rebounds": 2, "assists": 4, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 3, "fg_attempted": 7, "ft_made": 0, "ft_attempted": 0, "turnovers": 4, "blocks_against": 0, "fouls_committed": 2, "pir": 6},
+    {"name": "Christopher Silva", "minutes": 16.1, "points": 5, "rebounds": 2, "assists": 1, "steals": 0, "blocks": 1, "fouls_drawn": 4, "fg_made": 1, "fg_attempted": 3, "ft_made": 3, "ft_attempted": 5, "turnovers": 2, "blocks_against": 0, "fouls_committed": 2, "pir": 5},
+    {"name": "Shavon Shields", "minutes": 27.88, "points": 18, "rebounds": 3, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 7, "fg_attempted": 12, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1, "pir": 16}
+  ]
+}

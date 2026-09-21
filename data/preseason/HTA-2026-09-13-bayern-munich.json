@@ -1,0 +1,27 @@
+{
+  "club": "HTA",
+  "opponent": "Bayern Munich",
+  "date": "2026-09-13",
+  "score": [85, 77],
+  "source": "https://basket.co.il/pics/2026-2027/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%20%D7%90%D7%99%D7%9E%D7%95%D7%9F/WhatsApp%20Image%202026-09-13%20at%2023_26_10.jpeg",
+  "source_kind": "image",
+  "found_via": "Israel Basketball Super League 2026 preseason schedule, Stats link for the Hapoel T-A–Bayern game on 13 September.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Eugene German", "minutes": 9.83, "points": 2, "pir": 0},
+    {"name": "Antonio Blakeney", "minutes": 18.37, "points": 17, "pir": 17},
+    {"name": "Khadeen Carrington", "minutes": 14.23, "points": 3, "pir": 5},
+    {"name": "Itay Segev", "minutes": 3.38, "points": 2, "pir": 5},
+    {"name": "Amir Coffey", "minutes": 27.27, "points": 15, "pir": 19},
+    {"name": "Guy Palatin", "minutes": 6.70, "points": 0, "pir": 3},
+    {"name": "Bar Timor", "minutes": 13.45, "points": 2, "pir": 5},
+    {"name": "Ish Wainright", "minutes": 20.33, "points": 7, "pir": 7},
+    {"name": "Tomas Satoransky", "minutes": 17.57, "points": 5, "pir": 9},
+    {"name": "Oz Blayzer", "minutes": 7.50, "points": 0, "pir": 3},
+    {"name": "Zach LeDay", "minutes": 13.55, "points": 12, "pir": 13},
+    {"name": "Tai Odiase", "minutes": 13.55, "points": 6, "pir": 4},
+    {"name": "Dan Oturu", "minutes": 21.68, "points": 9, "pir": 13},
+    {"name": "Max Heidegger", "minutes": 12.60, "points": 5, "pir": 5}
+  ]
+}

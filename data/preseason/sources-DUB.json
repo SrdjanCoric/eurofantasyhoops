@@ -1,0 +1,95 @@
+{
+  "club": "DUB",
+  "sources": [
+    {
+      "site": "basketnews.com (image hotlinks)",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF (Efficiency, FIBA box-score standard, printed on Gloria Cup Summer Games 2026 sheets)",
+      "covers": "Dubai Basketball's Antalya/Gloria Cup preseason friendlies vs Turk Telekom, Besiktas Istanbul and Bahcesehir Koleji (games 6, 11, 16 of the Gloria Cup) - full two-page FIBA box scores with per-player minutes, shooting splits, rebounds (OR/DR), assists, steals, blocks, fouls (committed and drawn), plus-minus and EF/PTS.",
+      "notes": "Image IDs are not sequential per game in any obvious pattern - only use the exact URL supplied for a fixture, do not guess neighboring IDs (tried this for the Efes game and got unrelated photos). Download with a desktop User-Agent; the file is a photographed/scanned printout so crop and 3-4x upscale (PIL) before reading rows, especially the rightmost AS/TO/ST/BS/PF/FD/+-/EF/PTS columns which are easy to misalign by one row at native resolution. Always cross-check by summing FG/FT makes into points and comparing to the printed PTS column and to the final score."
+    },
+    {
+      "site": "dubaibasketball.com (official site + /rss feed)",
+      "pattern": "https://www.dubaibasketball.com/rss and https://www.dubaibasketball.com/media-article/<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Match recap articles for every preseason friendly, including the 11 September Anadolu Efes game (79-75)",
+      "notes": "Site is a JS-rendered SPA - the /news page itself returns no article links in raw HTML, but the /rss feed lists every article with full body text. Recaps only name a handful of top scorers (e.g. for the Efes game: Wright 14, Kabengele 13, Shengelia 11, Bacon [FT makes], Okobo [game-winner]) with no minutes or full roster - not usable as a box score per the schema's 'prose recap is not a box score' rule."
+    },
+    {
+      "site": "sportando.basketball / eurohoops.net (recap articles)",
+      "pattern": "article URLs found via WebSearch",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Same Efes game recap, same handful of top-scorer lines as the official site, no full box score",
+      "notes": "Dead end for a real box score; same numbers as dubaibasketball.com, just re-reported."
+    },
+    {
+      "site": "sofascore.com / flashscore.com / sportradar StatsHub",
+      "pattern": "https://www.sofascore.com/basketball/match/... , https://www.flashscore.com/match/basketball/... , https://scores.sir.sportradar.com/en/match/<id>/statistics",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Live score / schedule pages for ABA Liga preseason games including Dubai-Efes",
+      "notes": "These are JS-heavy SPAs; WebFetch only sees the shell (final score, quarter breakdown) with no player stat tables, and the Sportradar StatsHub page returned 403 Forbidden. Might be worth a real headless-browser render another time, but not fetchable with WebFetch/curl."
+    },
+    {
+      "site": "aba-liga.com / abaliga.com",
+      "pattern": "not found",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Expected to carry ABA League preseason box scores for Dubai (an ABA League club) but no working game-page URL was found via search for these Gloria Cup friendlies - the Gloria Cup games may not be filed under ABA League fixtures on that site.",
+      "notes": "Worth trying again directly on the site's own preseason results index rather than via search."
+    },
+    {
+      "site": "tbf.org.tr (Turkish Basketball Federation)",
+      "pattern": "not found",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Expected to carry box scores for the Turkish opponents (Turk Telekom, Besiktas, Bahcesehir) but not queried directly since basketnews.com screenshots already covered those three games with full data.",
+      "notes": "Untried dead end, not a confirmed non-worker - revisit if a future Turkish-opponent friendly lacks an image source."
+    },
+    {
+      "site": "statssupercup.euroleague.net",
+      "pattern": "https://statssupercup.euroleague.net/api/Boxscore?gamecode=<gameCode>&seasoncode=SC2026",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation (PIR)",
+      "covers": "SuperCup Abu Dhabi 2026 games",
+      "notes": "The public Boxscore API returned complete player lines for Dubai–Real Madrid (gamecode 2)."
+    },
+    {
+      "site": "api.fxtwitter.com (X/Twitter mirror)",
+      "pattern": "https://api.fxtwitter.com/x/status/<id> -> tweet.media.all[].url (pbs.twimg.com, already ?name=orig)",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "depends on the sheet posted",
+      "covers": "Any x.com status link the tracker gives; @We_The_South_GR posts full FIBA sheets.",
+      "notes": "As of 20 Sep 2026 api.vxtwitter.com answers with a Cloudflare 403 challenge; fxtwitter's JSON works with a plain curl. The media URL it returns already carries ?name=orig - do not append it twice (that yields an empty file)."
+    },
+    {
+      "site": "TBF-format FIBA sheets: EF column caveat",
+      "pattern": "any 'FIBA Box Score' image with columns Min|FG|2P|3P|FT|OR DR TOT|AS|TO|ST|BS|PF|FD|+/-|EF|PTS",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF is NBA-style efficiency, NOT PIR",
+      "covers": "Every TBF / Gloria Cup / TUBAD sheet collected for this club",
+      "notes": "Checked line by line on 20 Sep 2026: EF = PTS+REB+AS+ST+BS - missed FG - missed FT - TO, ignoring fouls both ways. Transcribe the components and omit pir so the tool computes PIR. There is no blocks-against column; record blocks_against as 0 and say so. The pir values copied from EF in the 4-9 Sep files were removed for that reason."
+    },
+    {
+      "site": "statssupercup.euroleague.net ?game=<n> links",
+      "pattern": "https://statssupercup.euroleague.net/?game=3",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation",
+      "covers": "SuperCup Abu Dhabi, 18-19 Sep 2026 (game 2 Dubai-Real Madrid, game 3 Fenerbahce-Dubai)",
+      "notes": "The tracker links the human page with ?game=<n>; elfantasy.boxscores now maps that to the API's gamecode. Asking the API with no gamecode returns game 1, which is why Fenerbahce-Dubai first showed up as 90 points against a reported 85."
+    }
+  ]
+}

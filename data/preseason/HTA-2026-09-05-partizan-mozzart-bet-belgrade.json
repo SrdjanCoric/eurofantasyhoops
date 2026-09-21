@@ -1,0 +1,27 @@
+{
+  "club": "HTA",
+  "opponent": "Partizan Mozzart Bet Belgrade",
+  "date": "2026-09-05",
+  "score": [94, 83],
+  "source": "https://basketnews.com/image-476916-orig.jpg",
+  "source_kind": "image",
+  "found_via": "Provided BasketNews image URL of the FIBA LiveStats (Genius Sports) box score from the Belgrade preseason tournament, showing the Partizan vs Hapoel IBI Tel Aviv game with an Ind (Index/PIR) rating column.",
+  "collected_at": "2026-09-12",
+  "verified": true,
+  "lines": [
+    {"name": "Jacob Toppin", "minutes": 8.3, "points": 0, "rebounds": 2, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 0, "fg_attempted": 2, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 1, "pir": 0},
+    {"name": "Eugene German", "minutes": 6.0, "points": 0, "rebounds": 1, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 0, "fg_attempted": 4, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1, "pir": -4},
+    {"name": "Antonio Blakeney", "minutes": 28.0, "points": 13, "rebounds": 5, "assists": 3, "steals": 0, "blocks": 1, "fouls_drawn": 1, "fg_made": 5, "fg_attempted": 10, "ft_made": 1, "ft_attempted": 1, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2, "pir": 15},
+    {"name": "Elijah Bryant", "minutes": 21.3, "points": 14, "rebounds": 7, "assists": 3, "steals": 0, "blocks": 0, "fouls_drawn": 5, "fg_made": 5, "fg_attempted": 8, "ft_made": 3, "ft_attempted": 3, "turnovers": 3, "blocks_against": 0, "fouls_committed": 1, "pir": 22},
+    {"name": "Khadeen Carrington", "minutes": 7.3, "points": 0, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 0, "fg_attempted": 1, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 3, "pir": -3},
+    {"name": "Amir Coffey", "minutes": 17.5, "points": 2, "rebounds": 1, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 3, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1, "pir": -1},
+    {"name": "Ish Wainright", "minutes": 17.5, "points": 13, "rebounds": 3, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 2, "fg_made": 4, "fg_attempted": 5, "ft_made": 2, "ft_attempted": 2, "turnovers": 0, "blocks_against": 0, "fouls_committed": 3, "pir": 16},
+    {"name": "Tomas Satoransky", "minutes": 17.8, "points": 9, "rebounds": 1, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 4, "fg_made": 1, "fg_attempted": 1, "ft_made": 6, "ft_attempted": 10, "turnovers": 4, "blocks_against": 0, "fouls_committed": 2, "pir": 6},
+    {"name": "Oz Blayzer", "minutes": 0.0, "points": 0, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 0, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 0, "pir": 0},
+    {"name": "Zach Leday", "minutes": 17.9, "points": 8, "rebounds": 3, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 2, "fg_attempted": 4, "ft_made": 4, "ft_attempted": 4, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1, "pir": 9},
+    {"name": "Frederic Bourdillon", "minutes": 0.0, "points": 0, "rebounds": 0, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 0, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 0, "pir": 0},
+    {"name": "Tai Odiase", "minutes": 17.2, "points": 12, "rebounds": 6, "assists": 1, "steals": 0, "blocks": 2, "fouls_drawn": 3, "fg_made": 5, "fg_attempted": 6, "ft_made": 2, "ft_attempted": 4, "turnovers": 1, "blocks_against": 0, "fouls_committed": 0, "pir": 20},
+    {"name": "Vasilije Micic", "minutes": 22.2, "points": 13, "rebounds": 1, "assists": 8, "steals": 0, "blocks": 0, "fouls_drawn": 6, "fg_made": 4, "fg_attempted": 9, "ft_made": 4, "ft_attempted": 4, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1, "pir": 21},
+    {"name": "Dan Oturu", "minutes": 19.1, "points": 10, "rebounds": 7, "assists": 0, "steals": 0, "blocks": 2, "fouls_drawn": 3, "fg_made": 4, "fg_attempted": 8, "ft_made": 2, "ft_attempted": 3, "turnovers": 0, "blocks_against": 1, "fouls_committed": 2, "pir": 14}
+  ]
+}

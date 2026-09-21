@@ -1,0 +1,25 @@
+{
+  "club": "PAM",
+  "opponent": "Baskonia",
+  "date": "2026-09-12",
+  "score": [93, 91],
+  "source": "https://pbs.twimg.com/media/HSC45lqWkBQeNug?format=jpg&name=orig",
+  "source_kind": "image",
+  "found_via": "The BasketNews tracker links the Valencia-Baskonia ACB-style sheet directly; the same image already gave the Baskonia side (BAS-2026-09-12-valencia.json). Top half cropped and upscaled 3x to read the VAL column.",
+  "collected_at": "2026-09-20",
+  "verified": true,
+  "lines": [
+    {"name": "Kameron Taylor", "minutes": 18.17, "points": 6, "pir": 4},
+    {"name": "Josep Puerto", "minutes": 15.02, "points": 6, "pir": 10},
+    {"name": "Nathan Reuvers", "minutes": 20.15, "points": 9, "pir": 11},
+    {"name": "Mario Saint-Supery", "minutes": 15.40, "points": 4, "pir": 4},
+    {"name": "Alvaro Cardenas", "minutes": 12.63, "points": 12, "pir": 14},
+    {"name": "Dylan Osetkowsky", "minutes": 19.38, "points": 2, "pir": -3},
+    {"name": "Armoni Brooks", "minutes": 18.77, "points": 13, "pir": 5},
+    {"name": "Elias Voltonen", "minutes": 15.77, "points": 3, "pir": 0},
+    {"name": "Gonzalo Corbalan", "minutes": 17.57, "points": 6, "pir": 7},
+    {"name": "Lucas Mari", "minutes": 8.60, "points": 0, "pir": -3},
+    {"name": "Yankuba Sima", "minutes": 14.92, "points": 10, "pir": 11},
+    {"name": "TJ Shorts", "minutes": 23.63, "points": 22, "pir": 26}
+  ]
+}

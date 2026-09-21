@@ -1,0 +1,75 @@
+{
+  "club": "MAD",
+  "sources": [
+    {
+      "site": "basketnews.com (direct image links)",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "has_minutes": true,
+      "rating_column": "VAL",
+      "covers": "Any fixture where basketnews.com (or whoever supplies the fixture list) has posted the official printed box-score sheet as a photo. Confirmed for Rio Breogan (Dream Game II, official ACB-style sheet) and Baskonia (FEB/FIBA Europe 'I Memorial Urbano Gonzalez Escapa' sheet).",
+      "notes": "Download with curl using a desktop User-Agent, then read the jpg directly. Sheets use the standard ACB column layout: Min, PTS, TC2P(A/I,%), TC3P(A/I,%), TL(A/I,%), Rebotes(Def,Ofe,Tot), AS, REC(=steals), PER(=turnovers), TAP(Com=blocks,Rec=blocks_against), Faltas(Com=committed,Rec=drawn), VAL. Crop+upscale narrow row bands with `sips -c/-z` before reading when the source jpg is small or low-res (the Breogan shot was only 632x587) - much more reliable than reading the whole table at once."
+    },
+    {
+      "site": "x.com (Twitter) fan-stats accounts, e.g. @We_The_South_GR",
+      "pattern": "resolve the given x.com/<user>/status/<id> via https://api.vxtwitter.com/<user>/status/<id> (returns JSON with a direct pbs.twimg.com media URL) since x.com itself 402s the fetch tool and has no public API access here",
+      "has_minutes": true,
+      "rating_column": "val",
+      "covers": "Confirmed for the Real Madrid vs La Laguna Tenerife friendly (2026-09-11, Torneo Costa del Sol). The account posts a full internal Real Madrid stats-sheet graphic per preseason game. Worth checking this account (and similar EuroLeagueFantasy-tagged accounts) for every MAD friendly, especially ones with no official box score.",
+      "notes": "This sheet uses a different, more detailed column layout than the ACB sheets: 5, tiempo, ptos, 2p(m/a), 2p%, 3p(m/a), 3p%, tl(m/a), tl%, then grouped headers asistencias(tot,2p,3p,fr) / rebotes(t,def,of) / contraataque(2p,3p,fr,ma) / faltas(fp,fr) / per / rec / tapones(ta,tr) / +/- / val. Map: rebounds=rebotes.t, assists=asistencias.tot, steals=rec, turnovers=per, blocks=tapones.ta, blocks_against=tapones.tr, fouls_committed=faltas.fp, fouls_drawn=faltas.fr, pir=val. Very small print - crop to a handful of rows at a time and upscale 4x with sips before reading, and cross-check by re-cropping to confirm exact token count per row (19 values after tl%) since adjacent zero cells are easy to miscount at low res."
+    },
+    {
+      "site": "acb.com PDF box scores",
+      "pattern": "https://www.acb.com/docs/descarga/pdf/Pretemporada<season>/<YYYYMMDD>_<Team1>_<Team2>.pdf (season folder is the two-digit start/end years of the ACB season the preseason precedes, e.g. Pretemporada2526 for preseason before the 2025-26 season)",
+      "has_minutes": true,
+      "rating_column": "val",
+      "covers": "Rich official box scores when the friendly is an ACB-organized/co-sanctioned tournament (e.g. Torneo Costa del Sol) and acb.com covered it that year.",
+      "works": false,
+      "notes": "Dead end for the 2026-09-12 Unicaja fixture: guessed 2026 filenames (Pretemporada2627/...) all returned 403, and the only acb.com article found for 'Real Madrid vs Unicaja Costa del Sol' actually linked the PDF for the PRIOR year's edition (07 September 2025, score 82-89) - a trap, since the recap headline and score are coincidentally similar. Always check the date printed inside the PDF/article, not just the score, before trusting it. The 2026-09-12 final was still upcoming (scheduled 19:00 same day per realmadrid.com previa) as of collection time, so no box score existed yet."
+    },
+    {
+      "site": "realmadrid.com previas/noticias baloncesto",
+      "pattern": "https://www.realmadrid.com/es-ES/noticias/baloncesto/primer-equipo/previas/<slug>",
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Preview/recap text only.",
+      "works": false,
+      "notes": "The previa page for the La Laguna Tenerife game returned a site error when fetched ('el sistema esta en fuera de juego'). Even when it loads, these are prose previews/recaps, not box scores."
+    },
+    {
+      "site": "infobae.com / diariodesantiago.es / 8sports.es / radiomarcatenerife.com preseason recaps",
+      "pattern": "news aggregator recap articles",
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Prose recaps naming the top scorer(s) and final score only.",
+      "works": false,
+      "notes": "Useful for confirming final score and top performer as a sanity check, but never a substitute for a real box score - no minutes, no full stat line, no reliable points-sum-to-score check possible."
+    },
+    {
+      "site": "statssupercup.euroleague.net",
+      "pattern": "https://statssupercup.euroleague.net/api/Boxscore?gamecode=<gameCode>&seasoncode=SC2026",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation (PIR)",
+      "covers": "SuperCup Abu Dhabi 2026 games",
+      "notes": "The public Boxscore API returned complete player lines for Real Madrid–Dubai (gamecode 2)."
+    },
+    {
+      "site": "statssupercup.euroleague.net ?game=<n> links",
+      "pattern": "https://statssupercup.euroleague.net/?game=4",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation",
+      "covers": "SuperCup Abu Dhabi 18-19 Sep 2026: game 1 Olympiacos-Fenerbahce, 2 Dubai-Real Madrid, 3 Fenerbahce-Dubai, 4 Olympiacos-Real Madrid",
+      "notes": "The tracker's ?game=<n> form is now mapped to the API's gamecode by elfantasy.boxscores; before that the API answered with game 1 for every link, which is why Olympiacos-Real Madrid showed 92 points against a reported 89."
+    },
+    {
+      "site": "i.ibb.co (Real Madrid-Unicaja sheet, 12 Sep 2026)",
+      "pattern": "https://i.ibb.co/yBGmJ35K/HSCr-Rc-RWMAg74i-F.png",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Real Madrid 113-74 Unicaja, 12 Sep 2026",
+      "notes": "Not reachable from this machine on 20 Sep 2026: i.ibb.co resolves to 0.0.0.0 (a local DNS/hosts block), inside and outside the sandbox. Untried from anywhere else - the image itself may be fine."
+    }
+  ]
+}

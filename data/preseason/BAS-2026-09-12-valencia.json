@@ -1,0 +1,24 @@
+{
+  "club": "BAS",
+  "opponent": "Valencia",
+  "date": "2026-09-12",
+  "score": [91, 93],
+  "source": "https://pbs.twimg.com/media/HSC45lqWkBQeNug?format=jpg&name=orig",
+  "source_kind": "image",
+  "found_via": "The BasketNews tracker linked the full-size FIBA-style sheet mirrored from the Valencia-Baskonia game graphic.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "AJ Lawson", "minutes": 22.63, "points": 13, "pir": 9},
+    {"name": "DJ Stewart", "minutes": 25.68, "points": 19, "pir": 17},
+    {"name": "Chris Duarte", "minutes": 28.40, "points": 25, "pir": 31},
+    {"name": "Matteo Spagnolo", "minutes": 21.37, "points": 12, "pir": 19},
+    {"name": "Pedro Souza", "minutes": 7.48, "points": 3, "pir": 2},
+    {"name": "Damion Baugh", "minutes": 21.88, "points": 6, "pir": 1},
+    {"name": "Thierry Alves", "minutes": 6.87, "points": 2, "pir": 3},
+    {"name": "Lucas N'Guaessan", "minutes": 13.78, "points": 0, "pir": -1},
+    {"name": "Clement Frisch", "minutes": 25.18, "points": 4, "pir": 2},
+    {"name": "Kenneth Faried", "minutes": 19.37, "points": 7, "pir": 11},
+    {"name": "Mehdy Ngouama", "minutes": 9.35, "points": 0, "pir": -5}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "club": "BAS",
+  "opponent": "Real Madrid",
+  "date": "2026-09-05",
+  "score": [80, 121],
+  "source": "https://basketnews.com/image-476890-orig.jpg",
+  "source_kind": "image",
+  "found_via": "Image link supplied directly with the fixture list (official FEB/FIBA Europe 'I Memorial Urbano Gonzalez Escapa' box-score sheet photo, downloaded and read directly).",
+  "collected_at": "2026-09-12",
+  "verified": true,
+  "lines": [
+    {"name": "Chris Duarte", "minutes": 20.65, "points": 10, "rebounds": 1, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 3, "fg_attempted": 9, "ft_made": 2, "ft_attempted": 2, "turnovers": 2, "blocks_against": 0, "fouls_committed": 2, "pir": 4},
+    {"name": "Matteo Spagnolo", "minutes": 23.72, "points": 19, "rebounds": 3, "assists": 2, "steals": 2, "blocks": 0, "fouls_drawn": 3, "fg_made": 6, "fg_attempted": 10, "ft_made": 4, "ft_attempted": 6, "turnovers": 3, "blocks_against": 0, "fouls_committed": 2, "pir": 18},
+    {"name": "Pedro Souza", "minutes": 20.48, "points": 0, "rebounds": 2, "assists": 0, "steals": 1, "blocks": 0, "fouls_drawn": 2, "fg_made": 0, "fg_attempted": 5, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "blocks_against": 0, "fouls_committed": 2, "pir": -3},
+    {"name": "Damion Baugh", "minutes": 18.73, "points": 6, "rebounds": 4, "assists": 4, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 2, "fg_attempted": 6, "ft_made": 1, "ft_attempted": 1, "turnovers": 3, "blocks_against": 1, "fouls_committed": 4, "pir": 6},
+    {"name": "Hugo Alonso", "minutes": 7.48, "points": 0, "rebounds": 2, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 0, "fg_attempted": 2, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 1, "fouls_committed": 2, "pir": -1},
+    {"name": "Thierry Alves", "minutes": 19.42, "points": 3, "rebounds": 3, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 1, "fg_made": 1, "fg_attempted": 1, "ft_made": 1, "ft_attempted": 2, "turnovers": 5, "blocks_against": 0, "fouls_committed": 4, "pir": -1},
+    {"name": "Lucas N'Guaessan", "minutes": 19.42, "points": 12, "rebounds": 6, "assists": 1, "steals": 1, "blocks": 0, "fouls_drawn": 6, "fg_made": 4, "fg_attempted": 7, "ft_made": 4, "ft_attempted": 8, "turnovers": 2, "blocks_against": 0, "fouls_committed": 4, "pir": 13},
+    {"name": "Clement Frisch", "minutes": 20.22, "points": 5, "rebounds": 3, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 1, "fg_attempted": 3, "ft_made": 3, "ft_attempted": 3, "turnovers": 2, "blocks_against": 0, "fouls_committed": 0, "pir": 7},
+    {"name": "Mehdy Ngouama", "minutes": 18.15, "points": 7, "rebounds": 3, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 3, "fg_attempted": 8, "ft_made": 0, "ft_attempted": 0, "turnovers": 2, "blocks_against": 1, "fouls_committed": 2, "pir": 2},
+    {"name": "AJ Lawson", "minutes": 17.75, "points": 11, "rebounds": 2, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 2, "fg_made": 4, "fg_attempted": 9, "ft_made": 2, "ft_attempted": 3, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1, "pir": 7},
+    {"name": "Kobi Simmons", "minutes": 13.98, "points": 7, "rebounds": 0, "assists": 3, "steals": 0, "blocks": 0, "fouls_drawn": 3, "fg_made": 2, "fg_attempted": 5, "ft_made": 3, "ft_attempted": 4, "turnovers": 2, "blocks_against": 0, "fouls_committed": 1, "pir": 6}
+  ]
+}

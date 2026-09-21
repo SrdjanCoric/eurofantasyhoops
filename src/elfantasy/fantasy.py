@@ -12,6 +12,10 @@ does not need to rebuild it from components. It projects PIR directly as
 
     projected PIR = per-minute PIR x projected minutes x context x availability
 
+Before the competition starts, a readable preseason average is the primary
+player signal. The previous EuroLeague season remains the fallback for players
+without a usable preseason line.
+
 with every factor kept separate so the output can explain itself.
 """
 
@@ -21,6 +25,7 @@ from typing import Mapping
 
 from . import config
 from .models import Game, Injury, InjuryStatus, Player, PlayerStats, Projection
+from .preseason import PreseasonLine
 
 #: League-average PIR per minute, used to centre opponent adjustments.
 LEAGUE_PIR_PER_MINUTE = 0.35
@@ -30,17 +35,23 @@ def project_minutes(
     stats: PlayerStats | None,
     injury: Injury | None,
     *,
+    preseason: PreseasonLine | None = None,
     notes: list[str] | None = None,
 ) -> float:
     """Minutes the player is expected to be on court.
 
-    Baseline minutes come from completed games. A player with few games has an
-    unreliable average, so their minutes are shrunk toward the squad-filler
-    assumption rather than trusted outright.
+    Readable preseason minutes take priority because they describe the current
+    rotation. Otherwise, baseline minutes come from completed EuroLeague
+    games. A player with few baseline games has an unreliable average, so their
+    minutes are shrunk toward the squad-filler assumption rather than trusted
+    outright.
     """
     notes = notes if notes is not None else []
 
-    if stats is None or stats.games_played <= 0:
+    if preseason and preseason.games > 0 and preseason.minutes_total > 0:
+        minutes = preseason.minutes
+        notes.append(f"preseason average minutes over {preseason.games} games used")
+    elif stats is None or stats.games_played <= 0:
         notes.append("no EuroLeague baseline; minutes assumed")
         minutes = config.UNKNOWN_PLAYER_MINUTES
     elif stats.games_played < config.MIN_GAMES_FOR_STABLE_MINUTES:
@@ -92,15 +103,23 @@ def build_projection(
     *,
     win_probability: float,
     defence: Mapping[str, float] | None = None,
+    preseason: PreseasonLine | None = None,
 ) -> Projection:
     """Project one player's PIR for one upcoming game."""
     notes: list[str] = []
     is_home = game.is_home_for(player.team_code)
     opponent = game.opponent_of(player.team_code)
 
-    minutes = project_minutes(stats, injury, notes=notes)
-    rate = stats.pir_per_minute if stats and stats.minutes > 0 else LEAGUE_PIR_PER_MINUTE
-    if stats is None or stats.games_played <= 0:
+    minutes = project_minutes(stats, injury, preseason=preseason, notes=notes)
+    using_preseason = bool(
+        preseason and preseason.games > 0 and preseason.minutes_total > 0
+    )
+    if using_preseason:
+        rate = preseason.pir_per_minute
+        notes.append(f"preseason PIR/minute over {preseason.games} games used")
+    else:
+        rate = stats.pir_per_minute if stats and stats.minutes > 0 else LEAGUE_PIR_PER_MINUTE
+    if not using_preseason and (stats is None or stats.games_played <= 0):
         notes.append("PIR rate defaulted to league average")
 
     opponent_adjustment = opponent_factor(opponent, defence)

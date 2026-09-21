@@ -1,0 +1,89 @@
+{
+  "club": "BAS",
+  "sources": [
+    {
+      "site": "basketnews.com (image links)",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "VAL",
+      "covers": "One-off box-score photos of official FEB/FIBA Europe score sheets, when a direct image link is supplied. Confirmed working for the 2026-09-05 Real Madrid game (FIBA Europe / FEB 'I Memorial Urbano Gonzalez Escapa' sheet, 2 pages: Real Madrid table then Kosner Baskonia table below it).",
+      "notes": "The photo is often slightly skewed/rotated (phone photo of a printed sheet). Reading a single fixed-y horizontal strip across the full width can pick up cells from the wrong row on one side of the image. Safer method: crop tall column-wise strips (Name+Min+PTS | 2P/3P/FT | Rebounds/AS/REC/PER | TAP/Faltas/VAL) spanning the whole table height, read each strip top-to-bottom, then zip rows back together by index rather than by pixel y-coordinate. Always verify the summed player points equal the printed team total before trusting the read."
+    },
+    {
+      "site": "pbs.twimg.com (Valencia-Baskonia game graphic)",
+      "pattern": "https://pbs.twimg.com/media/<id>?format=jpg&name=orig",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "VAL",
+      "covers": "The 2026-09-12 Valencia-Baskonia friendly, mirrored from the tracker-linked graphic.",
+      "notes": "The tracker currently exposes a small image URL; replace name=small with name=orig before reading. The sheet's Baskonia points total is 91 and the VAL column is the published PIR-equivalent."
+    },
+    {
+      "site": "acb.com",
+      "pattern": "https://www.acb.com/partido/estadisticas/id/<gameId> ; https://acb.com/articulo/ver/<id>-<slug>.html",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "VAL",
+      "covers": "ACB league games and some preseason tournament recaps (e.g. Torneo EncestaRías) get an acb.com article with a compact score-by-player line, but NOT always a full per-player box score (minutes/rebounds/etc.) inside the article text - only points and quarter-by-quarter team totals.",
+      "notes": "IMPORTANT: acb.com reuses near-identical URLs/article titles across years for the same recurring preseason tournament (e.g. 'El Valencia Basket no da opcion al Baskonia (84-99)' at acb.com/articulo/ver/524173-... turned out to be dated 2025-09-19, i.e. the X Torneo EncestaRias from the PREVIOUS year, not the XI edition in 2026 - roster names looked plausible but were stale). Always check the article's datePublished/dateModified (visible in page JSON-LD, `grep -o '\"datePublished\":\"[^\"]*\"'`) before trusting a score pulled from acb.com or from search-engine summaries of it."
+    },
+    {
+      "site": "baskonia.com",
+      "pattern": "https://www.baskonia.com/<slug>/",
+      "works": false,
+      "has_minutes": false,
+      "covers": "Club news site publishes prose recaps of preseason friendlies (final score, top scorers by name+points) but no structured box score table found for 2026 preseason games checked so far.",
+      "notes": "Worth re-checking closer to each game for a possible dedicated match-center page, but as of 2026-09-12 only narrative articles were found."
+    },
+    {
+      "site": "noticiasdealava.eus",
+      "pattern": "https://www.noticiasdealava.eus/baskonia/<yyyy>/<mm>/<dd>/<slug>-<id>.html",
+      "works": false,
+      "has_minutes": false,
+      "covers": "Detailed Spanish-language match recaps for every Baskonia preseason game, including quarter scores and a full points-by-player list for both teams, and sometimes a deep-dive sidebar on one player's line (e.g. Kenneth Faried's minutes/rebounds/assists/steals/blocks in his debut vs Alba Berlin). Good for narrative/points confirmation but never a full minutes+components table for the whole roster.",
+      "notes": "Use to cross-check the points column of an image/table box score, or as a last resort for the final score and top scorers when no real box score exists - but per project rules, points-only is not enough to write a game file."
+    },
+    {
+      "site": "ceroacero.es",
+      "pattern": "https://www.ceroacero.es/partido/<yyyy-mm-dd>-<slug>/<id>",
+      "works": false,
+      "notes": "Blocks plain requests with HTTP 403 (WebFetch and curl with a standard desktop User-Agent both failed). Not evaluated further; may work with a real browser session."
+    },
+    {
+      "site": "diariodepontevedra.es / pontevedraviva.com",
+      "pattern": "https://www.diariodepontevedra.es/articulo/deporte-local-pontevedra/<slug>/<id>.html",
+      "works": false,
+      "has_minutes": false,
+      "covers": "Good blow-by-blow narrative of Torneo EncestaRias games (hosted in Pontevedra) with quarter scores, but no per-player statistical table.",
+      "notes": "Useful for confirming quarter-by-quarter scores and context, not for full box scores."
+    },
+    {
+      "site": "albaberlin.de",
+      "pattern": "https://www.albaberlin.de/fileadmin/ALBA/final.pdf",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "VAL",
+      "covers": "The 2026-09-11 EncestaRias semifinal between Baskonia and Alba Berlin.",
+      "notes": "ALBA's official recap links a one-page official statistics PDF with complete player tables for both teams. The Baskonia side sums to 101 points and 200:00 player-minutes; the PDF publishes VAL/PIR for every listed player."
+    },
+    {
+      "site": "live.acb.com match statistics",
+      "pattern": "https://live.acb.com/en/partidos/<home>-vs-<away>-<gameId>/estadisticas",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Val",
+      "covers": "Supercopa Endesa 2026 (19-20 Sep) and, presumably, every ACB game; the tracker links these directly.",
+      "notes": "Both tables are in the HTML (plus a repeated home table for a second layout). Read automatically by elfantasy.boxscores since 20 Sep 2026 - nothing to transcribe."
+    },
+    {
+      "site": "msstats.optimalwayconsulting.com (Euskal Kopa / Basque federation match PDF)",
+      "pattern": "https://msstats.optimalwayconsulting.com/v1/esf/get-current-match-stats-pdf/<matchUuid>?period=4",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "VAL",
+      "covers": "Baskonia 85-99 Bilbao Basket, Euskal Kopa 15 Sep 2026 (BAS-2026-09-15-bilbao-basket.json).",
+      "notes": "The PDF has a clean text layer: pypdf extract_text() gives one row per player with T (whole minutes), VAL and PTS as the last columns. No pdftotext on this machine; pip install pypdf into a scratch --target and read it from there."
+    }
+  ]
+}

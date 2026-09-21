@@ -1,7 +1,13 @@
 """Parser tests against HTML shaped like the live BasketNews pages."""
 
 from elfantasy.models import InjuryStatus, Team
-from elfantasy.scrape import match_team, parse_injuries, parse_preseason
+from elfantasy.models import PreseasonGame
+from elfantasy.scrape import (
+    apply_fixture_overrides,
+    match_team,
+    parse_injuries,
+    parse_preseason,
+)
 
 TEAMS = [
     Team("IST", "Anadolu Efes Istanbul", "Efes", "Turkiye"),
@@ -97,3 +103,24 @@ def test_match_team_ignores_sponsors_and_city_suffixes():
 
 def test_match_team_rejects_clubs_outside_the_competition():
     assert match_team("Rio Breogan", TEAMS) is None
+
+
+def test_fixture_overrides_fill_scores_and_stats_for_a_stale_tracker_row():
+    games = [PreseasonGame("MAD", "Dubai Basketball", "September 18, 19:00 CET")]
+    overrides = [
+        {
+            "team_code": "MAD",
+            "opponent": "Dubai Basketball",
+            "date_label": "September 18, 19:00 CET",
+            "team_score": 98,
+            "opponent_score": 95,
+            "stats_url": "https://statssupercup.euroleague.net/api/Boxscore?gamecode=2&seasoncode=SC2026",
+        }
+    ]
+
+    updated = apply_fixture_overrides(games, overrides)
+
+    assert len(updated) == 1
+    assert updated[0].team_score == 98
+    assert updated[0].opponent_score == 95
+    assert updated[0].stats_url.endswith("gamecode=2&seasoncode=SC2026")

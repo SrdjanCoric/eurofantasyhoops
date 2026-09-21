@@ -1,0 +1,24 @@
+{
+  "club": "BAS",
+  "opponent": "Alba Berlin",
+  "date": "2026-09-11",
+  "score": [101, 99],
+  "source": "https://www.albaberlin.de/fileadmin/ALBA/final.pdf",
+  "source_kind": "pdf",
+  "found_via": "ALBA Berlin's official recap, whose Boxscore link opens the one-page official statistics sheet for the EncestaRias semifinal.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Aj Lawson", "minutes": 21.90, "points": 19, "pir": 21},
+    {"name": "Dj Stewart", "minutes": 18.52, "points": 12, "pir": 17},
+    {"name": "Chris Duarte", "minutes": 21.23, "points": 8, "pir": -1},
+    {"name": "Rodion Kurucs", "minutes": 17.80, "points": 11, "pir": 16},
+    {"name": "Matteo Spagnolo", "minutes": 24.08, "points": 10, "pir": 14},
+    {"name": "Pedro Souza", "minutes": 7.37, "points": 0, "pir": 2},
+    {"name": "Damion Baugh", "minutes": 19.30, "points": 4, "pir": -1},
+    {"name": "Thierry Alves", "minutes": 10.43, "points": 2, "pir": -2},
+    {"name": "Clement Frisch", "minutes": 22.48, "points": 18, "pir": 26},
+    {"name": "Kenneth Faried", "minutes": 16.33, "points": 13, "pir": 17},
+    {"name": "Mehdy Ngouama", "minutes": 20.55, "points": 4, "pir": 2}
+  ]
+}

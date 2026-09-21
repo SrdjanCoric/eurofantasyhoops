@@ -1,0 +1,25 @@
+{
+  "club": "TEL",
+  "opponent": "Hapoel Tel Aviv",
+  "date": "2026-09-17",
+  "score": [101, 83],
+  "source": "https://basket.co.il/game-zone.asp?GameId=26633&lang=en",
+  "source_kind": "federation",
+  "found_via": "Israel Basketball Super League official Supercup game page and its published Box Score table.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Gabriel \"Iffe\" Lundberg", "minutes": 23, "points": 11, "pir": 14},
+    {"name": "Jaylen Hoard", "minutes": 23, "points": 3, "pir": 8},
+    {"name": "Amit Ebo", "minutes": 3, "points": 2, "pir": 0},
+    {"name": "Armando Bacot Jr.", "minutes": 18, "points": 9, "pir": 11},
+    {"name": "Nitay Dodo", "minutes": 1, "points": 0, "pir": 0},
+    {"name": "Roman Sorkin", "minutes": 21, "points": 16, "pir": 20},
+    {"name": "Will Rayman", "minutes": 16, "points": 8, "pir": 4},
+    {"name": "John DiBartolomeo", "minutes": 18, "points": 5, "pir": 5},
+    {"name": "Keaton Wallace", "minutes": 23, "points": 10, "pir": 7},
+    {"name": "T.J. Leaf", "minutes": 13, "points": 11, "pir": 14},
+    {"name": "Yam Madar", "minutes": 19, "points": 13, "pir": 22},
+    {"name": "Bonzie Colson", "minutes": 22, "points": 13, "pir": 16}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "club": "HTA",
+  "opponent": "FMP Belgrade",
+  "date": "2026-09-06",
+  "score": [71, 66],
+  "source": "https://basket.co.il/pics/2026-2027/%D7%A9%D7%95%D7%A0%D7%95%D7%AA/WhatsApp%20Image%202026-09-07%20at%2000_16_07.jpeg",
+  "source_kind": "image",
+  "found_via": "Israel Basketball Super League 2026 preseason schedule, Stats link for Hapoel T-A–KK FMP on 6 September.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Jacob Toppin", "minutes": 26.32, "points": 9, "pir": 11},
+    {"name": "Eugene German", "minutes": 22.77, "points": 8, "pir": 7},
+    {"name": "Khadeen Carrington", "minutes": 10.42, "points": 4, "pir": 4},
+    {"name": "Itay Segev", "minutes": 5.10, "points": 2, "pir": 6},
+    {"name": "Amir Coffey", "minutes": 30.17, "points": 14, "pir": 17},
+    {"name": "Guy Palatin", "minutes": 13.05, "points": 0, "pir": 1},
+    {"name": "Bar Timor", "minutes": 17.85, "points": 4, "pir": 0},
+    {"name": "Ish Wainright", "minutes": 24.58, "points": 7, "pir": 10},
+    {"name": "Tomas Satoransky", "minutes": 16.85, "points": 10, "pir": 10},
+    {"name": "Oz Blayzer", "minutes": 14.07, "points": 3, "pir": 2},
+    {"name": "Dan Oturu", "minutes": 10.32, "points": 7, "pir": 4},
+    {"name": "Max Heidegger", "minutes": 8.50, "points": 3, "pir": 2}
+  ]
+}

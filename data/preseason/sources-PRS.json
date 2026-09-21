@@ -1,0 +1,44 @@
+{
+  "club": "PRS",
+  "sources": [
+    {
+      "site": "presaison.lnb.info",
+      "pattern": "https://presaison.lnb.info/game/gamebox.phtml?lea=fra_pre&year=x2627&code=<NN>",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Eval (last column of each row)",
+      "covers": "All Paris Basketball LNB-organized preseason friendlies (French clubs, and any fixture LNB hosted stats for even against a foreign club like Hestia Menorca). Full per-player table: No, Joueur, 5d (starter flag), Min, Pts, Tirs (FG M-A, %), 3 pts (M-A), LF/FT (M-A), Ro (off reb), Rd (def reb), Rt (tot reb), Pd (assists), F (fouls committed), Fpr (fouls drawn), In (steals), Bp (turnovers), Ct (blocks), Cs (blocks against), Eval (PIR).",
+      "notes": "Raw HTML table, not the awkward merged-cell layout initially expected — parses cleanly once tags are stripped; row order per team is No-then-stat-cells with no ambiguity. The page has no index/list of games; the only way to find a fixture is to walk the `code` query param sequentially. Walked code=1 through 65 on 2026-09-12 by grepping each page for opponent-name keywords. Code-to-fixture mapping recovered this run (year=x2627, all codes checked found a 'Paris' fixture — no misses in range 1-65):\n- code=22: Paris vs Orleans Loiret Basket (already collected by another run, per task brief)\n- code=61: Hestia Menorca - Paris, PRE-SAISON LNB, 04/09/2026 20:00, final 62-95 (used for PRS-2026-09-04-hestia-menorca.json)\n- code=64: a page mentioning MILAN, Paris, Pau, and Villeurbanne together (likely a multi-game listing/tournament page, not a single Paris-Milan gamebox) — not fully investigated this run; worth checking directly for an Olimpia Milan fixture next time.\n- codes 1,3,4,7,9,10,12,13,14,15,16,22,25,26,34,37,38,44,45,48,54,59: only 'Paris' matched with no clear second opponent keyword from the shortlist searched — likely Paris fixtures against opponents not in the keyword list used (e.g. non-French/non-shortlisted clubs), or repeat listings of the same games; not individually opened this run.\n- other codes matched a French Pro A/B club name alongside Paris (Blois=5,30,47; Vichy=6,23,53; Roanne=8,41,49,58; Poitiers=11,30; Bourg=17,35,39,43,51; Gravelines=18,21,46,62; Strasbourg=19,33,56; Nancy=20,33,60; Dijon=23,41,50; Cholet=24,27,55; Boulazac=27,57; Nanterre=28,55,65; Pau=28,32,36,55,63,64,65; Le Mans=29,57; Villeurbanne=31,64; Lacq=32,64; Chalon=42,50; Fos=40,52; Limoges=47) — these are almost certainly other clubs' preseason fixtures that happen to also list 'Paris' somewhere (e.g. as a broadcast/venue credit or a shared tournament bracket), not necessarily games Paris Basketball played; needs case-by-case verification before reuse, this run only confirmed code=61 (Menorca) and the task-given code=22 (Orleans).",
+      "asvel_note": "ASVEL Villeurbanne appears paired with Paris at codes 31 and 64 — worth checking those two specifically for the ASVEL-Paris preseason fixture next time.",
+      "milan_note": "Olimpia Milan (searched as 'MILAN') only appeared at code=64, paired with Lacq, Paris, Pau, and Villeurbanne all in one page — needs direct inspection to confirm what fixture(s) code=64 actually is."
+    },
+    {
+      "site": "basketnews.com (image hosting)",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "RKG column on the printed EuroLeague-format sheet (labeled as the rightmost stat column before +/-)",
+      "covers": "Paris Basketball preseason friendlies played away from LNB-tracked venues (e.g. London Lions at Copper Box Arena) where a photo of an official EuroLeague-format printed stat sheet was tweeted/posted and re-hosted as a direct jpg link",
+      "notes": "image-477221 was a photo of a printed EuroLeague official stats sheet (London Lions 84 - Paris Basketball 75, Copper Box Arena, 11/9/2026). Full per-player table: Min, Pts, 2-Pointers M/A/%, 3-Pointers M/A/%, Free Throws M/A/%, Rebounds D/O/T, Fouls CM(committed)/DR(drawn), ST, TO, AS, Blocks F(made)/AG(against), RKG (PIR), +/-. The photo has perspective warp/curvature that makes it easy to misalign a player's name label with the adjacent numeric row for players near the bottom of a table (happened here for Faye/Morgan/Johnson/Pereira until cross-checked against the team's final score to catch the misread). Always re-verify bottom-of-table rows against the point total before trusting them. No index of these image URLs exists; supplied directly in the task.",
+      "prior_run_note": "A separate collector run already used this same source pattern for Partizan Belgrade games under club code PAR (see that club's own sources-PAR.json) — same site, unrelated club."
+    },
+    {
+      "site": "britishbasketballleague.com / londonlions.com / FIBA LiveStats",
+      "pattern": "unknown - not checked this run",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "unattempted",
+      "notes": "Listed as a preferred fallback for London Lions in the task brief but not queried this run because the basketnews.com image (already provided) had a complete, verifiable box score and sufficed."
+    },
+    {
+      "site": "lnb.fr match-center (Sportradar embed JSON)",
+      "pattern": "https://lnb.fr/fr/match-center/<matchUuid> -> https://embed-api.eui.connect.sportradar.com/v1/embed/12/fixture_detail?fixtureId=<matchUuid>",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "efficiency (EVAL, the league's Evaluation = PIR; no fouls-drawn column, so taken as published)",
+      "covers": "Fulfil Supercoupe at Roland-Garros, 19-20 Sep 2026 (Paris-Nanterre, ASVEL-Roanne, Paris-Roanne) and any lnb.fr match-center link.",
+      "notes": "The page is a Next.js shell whose box-score tab is a Sportradar 'connect' widget (embed.web.prod.cloud.atriumsports.com/widget.js, data-website-id 12). Its JSON is public: statistics.data.base.{home,away}.persons[0].rows[] with minutes as ISO durations (PT24M50S), fixture.competitors[] for names. api-prod.lnb.fr (Bearer token from lnb.fr/api/token) has only match details, not the box; presaison.lnb.info does not list the Supercoupe. Read automatically by elfantasy.boxscores since 20 Sep 2026."
+    }
+  ]
+}

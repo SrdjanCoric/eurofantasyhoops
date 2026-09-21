@@ -1,0 +1,24 @@
+{
+  "club": "BAS",
+  "opponent": "Bilbao Basket",
+  "date": "2026-09-15",
+  "score": [85, 99],
+  "source": "https://msstats.optimalwayconsulting.com/v1/esf/get-current-match-stats-pdf/dc15f012-4c9f-4021-82ff-7fc5da833e35?period=4",
+  "source_kind": "pdf",
+  "found_via": "The BasketNews tracker links the Euskal Kopa (Basque federation, EK-ACB) official match PDF; its text layer extracts cleanly with pypdf and carries whole-minute T, VAL and PTS columns. Thierry Alves is listed with 0 minutes and no line.",
+  "collected_at": "2026-09-20",
+  "verified": true,
+  "lines": [
+    {"name": "AJ Lawson", "minutes": 23, "points": 7, "pir": 6},
+    {"name": "Kobi Simmons", "minutes": 14, "points": 3, "pir": 6},
+    {"name": "DJ Stewart", "minutes": 22, "points": 13, "pir": 8},
+    {"name": "Chris Duarte", "minutes": 25, "points": 22, "pir": 17},
+    {"name": "Stefan Joksimovic", "minutes": 15, "points": 9, "pir": 12},
+    {"name": "Tadas Sedekerskis", "minutes": 10, "points": 4, "pir": 3},
+    {"name": "Matteo Spagnolo", "minutes": 14, "points": 9, "pir": 11},
+    {"name": "Damion Baugh", "minutes": 16, "points": 4, "pir": 4},
+    {"name": "Lucas N'Guessan", "minutes": 13, "points": 4, "pir": 6},
+    {"name": "Clement Frisch", "minutes": 24, "points": 2, "pir": 1},
+    {"name": "Kenneth Faried", "minutes": 24, "points": 8, "pir": 14}
+  ]
+}

@@ -1,0 +1,77 @@
+"""The checked-in preseason data has to keep its documented shape.
+
+These files are written by hand, a few per round of friendlies, so the failure
+mode is drift rather than a bug: a renamed field, a bare list where an object
+belongs, a game whose points stopped matching its score. Each of those would be
+absorbed silently by the loader and quietly change somebody's lineup, so they
+are checked here instead.
+"""
+
+import json
+
+import pytest
+
+from elfantasy import collected
+
+GAMES = sorted(p for p in collected.DATA_DIR.glob("*.json") if not p.name.startswith("sources-"))
+REGISTRIES = sorted(collected.DATA_DIR.glob("sources-*.json"))
+
+
+@pytest.mark.parametrize("path", GAMES, ids=lambda p: p.stem)
+def test_a_collected_game_says_where_it_came_from(path):
+    game = json.loads(path.read_text())
+
+    assert game["club"] and game["opponent"]
+    assert game["source"], "a transcribed game must name the source it was read from"
+    # The date is what lets a later pass skip games already covered.
+    assert game["date"].startswith("2026-")
+    assert path.name.startswith(f"{game['club']}-{game['date']}-")
+
+
+@pytest.mark.parametrize("path", GAMES, ids=lambda p: p.stem)
+def test_a_collected_game_adds_up_to_its_own_score(path):
+    game = json.loads(path.read_text())
+    if not game.get("verified", True):
+        pytest.skip("the collector already marked this one unverified")
+
+    points = sum(line.get("points", 0) for line in game["lines"])
+    assert abs(points - game["score"][0]) <= 1, (
+        f"{path.name}: player points total {points} against a score of {game['score'][0]}"
+    )
+
+
+@pytest.mark.parametrize("path", GAMES, ids=lambda p: p.stem)
+def test_every_line_has_the_minutes_a_rate_is_divided_by(path):
+    game = json.loads(path.read_text())
+
+    for line in game["lines"]:
+        assert line["name"]
+        assert line.get("minutes") is not None, f"{path.name}: {line['name']} has no minutes"
+
+
+def club_of(path):
+    """The club a registry belongs to, or None if it documents a technique."""
+    name = path.stem.removeprefix("sources-")
+    return name if len(name) == 3 and name.isupper() else None
+
+
+@pytest.mark.parametrize("path", REGISTRIES, ids=lambda p: p.stem)
+def test_a_source_registry_keeps_its_shape(path):
+    registry = json.loads(path.read_text())
+
+    assert isinstance(registry, dict), "a registry is an object, not a bare list"
+    club = club_of(path)
+    if club is None:
+        # Some routes are not a club's at all — resolving an X post to its
+        # full-size image works for whoever posted it. Those are recorded by
+        # technique instead, and only have to say something.
+        assert registry
+        return
+
+    assert registry["club"] == club
+    for source in registry["sources"]:
+        assert source["site"]
+        # A dead end is as useful as a working source, but only if it says which
+        # it is. Three states, not two: true, false, and null for a lead nobody
+        # has tried — which is honest, where guessing either way is not.
+        assert source.get("works", True) in (True, False, None)

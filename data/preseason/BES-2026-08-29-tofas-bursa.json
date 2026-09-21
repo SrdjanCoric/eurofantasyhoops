@@ -1,0 +1,22 @@
+{
+  "club": "BES",
+  "opponent": "Tofas Bursa",
+  "date": "2026-08-29",
+  "score": [92, 88],
+  "source": "https://basketnews.com/image-476472-orig.jpg",
+  "source_kind": "image",
+  "found_via": "Provided BasketNews image URL of the TBF (Turkiye Basketbol Federasyonu) official FIBA box score for the BSL Hazirlik game.",
+  "collected_at": "2026-09-12",
+  "verified": true,
+  "lines": [
+    {"name": "Devon Dotson", "minutes": 20.3, "points": 4, "rebounds": 2, "assists": 6, "steals": 0, "blocks": 0, "fouls_drawn": 5, "fg_made": 1, "fg_attempted": 3, "ft_made": 2, "ft_attempted": 3, "turnovers": 2, "fouls_committed": 4, "pir": 7},
+    {"name": "Daquan Jeffries", "minutes": 20.0, "points": 13, "rebounds": 2, "assists": 0, "steals": 1, "blocks": 1, "fouls_drawn": 1, "fg_made": 5, "fg_attempted": 7, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "fouls_committed": 5, "pir": 14},
+    {"name": "David De Julius", "minutes": 24.9, "points": 9, "rebounds": 1, "assists": 9, "steals": 1, "blocks": 0, "fouls_drawn": 6, "fg_made": 3, "fg_attempted": 4, "ft_made": 3, "ft_attempted": 4, "turnovers": 2, "fouls_committed": 2, "pir": 16},
+    {"name": "Conor Morgan", "minutes": 23.9, "points": 6, "rebounds": 4, "assists": 2, "steals": 0, "blocks": 1, "fouls_drawn": 1, "fg_made": 2, "fg_attempted": 8, "ft_made": 0, "ft_attempted": 0, "turnovers": 3, "fouls_committed": 3, "pir": 4},
+    {"name": "Yagiz Aksu", "minutes": 12.8, "points": 3, "rebounds": 2, "assists": 0, "steals": 0, "blocks": 1, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 6, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "fouls_committed": 3, "pir": 1},
+    {"name": "Eugene Omoruyi", "minutes": 24.8, "points": 16, "rebounds": 9, "assists": 2, "steals": 0, "blocks": 0, "fouls_drawn": 5, "fg_made": 4, "fg_attempted": 5, "ft_made": 7, "ft_attempted": 8, "turnovers": 5, "fouls_committed": 2, "pir": 20},
+    {"name": "Anthony Brown", "minutes": 26.3, "points": 13, "rebounds": 4, "assists": 4, "steals": 1, "blocks": 0, "fouls_drawn": 1, "fg_made": 5, "fg_attempted": 7, "ft_made": 0, "ft_attempted": 0, "turnovers": 1, "fouls_committed": 4, "pir": 19},
+    {"name": "Jaylen Nowell", "minutes": 25.8, "points": 20, "rebounds": 3, "assists": 0, "steals": 1, "blocks": 0, "fouls_drawn": 5, "fg_made": 5, "fg_attempted": 11, "ft_made": 9, "ft_attempted": 10, "turnovers": 3, "fouls_committed": 0, "pir": 14},
+    {"name": "Ante Zizic", "minutes": 21.1, "points": 8, "rebounds": 3, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 1, "fg_made": 3, "fg_attempted": 3, "ft_made": 2, "ft_attempted": 2, "turnovers": 3, "fouls_committed": 3, "pir": 8}
+  ]
+}

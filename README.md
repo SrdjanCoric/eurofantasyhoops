@@ -10,6 +10,10 @@ elfantasy player "Kendrick Nunn"
 elfantasy injuries --team PAN
 ```
 
+**Collecting the next round of preseason box scores?** Read
+[AGENTS.md](AGENTS.md) first. It carries the cutoff date, what has already been
+read, the routes that work, and the dead ends not worth walking again.
+
 ## Where the data comes from
 
 | Data | Source | Notes |
@@ -42,7 +46,7 @@ project a player for a club they have left, so entries are deduplicated on the
 
 Preseason friendlies are played under whichever federation or tournament hosts
 them, so there is no single feed. Each host runs its own statistics system, and
-`boxscores.py` reads the five that publish machine-readable data:
+`boxscores.py` reads the six that publish machine-readable data:
 
 | Source | Games | PIR |
 | --- | --- | --- |
@@ -51,9 +55,44 @@ them, so there is no single feed. Each host runs its own statistics system, and
 | BasketNews Lithuania | `EFF` column | published |
 | LNB French preseason | `Eval` column | published |
 | SegevStats (Israeli games) | `PIR` column | published |
+| SuperCup Abu Dhabi | JSON `Valuation` column | published |
+| ACB live statistics (live.acb.com) | `Val` column | published |
+| Lega Basket (legabasket.it) | JSON `val_lega` column | published |
+| easyCredit BBL (easycredit-bbl.de) | embedded JSON components | computed |
+| LNB match-center (lnb.fr) | Sportradar embed `efficiency` | published |
 
-That currently reads **15 of 69** preseason games. The rest publish box scores
-as JPEG images, as tweets, or not at all.
+That reads the games whose host runs one of those five systems. The rest publish
+their box score as a JPEG screenshot, as a tweet, or not at all — and for those
+there is a second route.
+
+### Games nobody publishes as data: `data/preseason/`
+
+A screenshot of a FIBA box sheet contains everything PIR needs; it simply is not
+machine-readable. Those games are transcribed once into version-controlled JSON
+under `data/preseason/`, one file per game, and merged by `elfantasy.collected`
+as if they had come from a parser. `data/preseason/SCHEMA.md` is the contract.
+
+Each file records the exact `source` URL and a `found_via` note saying how that
+source was reached, because the same route has to be walked again for the next
+round of fixtures. The filename carries the date
+(`MAD-2026-08-29-rio-breogan.json`), so a later pass can see at a glance which
+games are already covered and skip them — and two meetings with the same
+opponent stay distinct.
+
+Alongside them, `sources-<CLUB>.json` is the reusable registry of where a club's
+box scores actually live: the URL shape, whether it carries minutes and a rating
+column, and the dead ends marked `"works": false` so nobody walks them twice.
+That registry is the durable part — the games expire, the routes do not.
+
+When the tracker temporarily leaves a completed game as `TBD`, verified final
+scores and alternate stats URLs are recorded in `data/fixture-overrides.json`.
+This currently covers official federation or tournament feeds that were ahead
+of the tracker on 18 September 2026.
+
+Transcribed games face exactly the same checks as parsed ones, and appear in
+`elfantasy audit` beside them. A transcript is the more fallible of the two, so
+it is audited the harder: a file whose collector could not make the points add
+up records `"verified": false` and is refused on load.
 
 ### Nothing is trusted without a cross-check
 
@@ -79,15 +118,18 @@ merely coarse. And a player recorded under a different given name (box scores
 list Maozinha Pereira as "Joao PEREIRA") is recovered by a surname match, but
 only when exactly one player in that club's squad could possibly be meant.
 
-**Those images are not OCR'd on purpose.** They are clean renders and tesseract
-transcribes the names well, but it merges and drops digits in the dense numeric
-columns — exactly the figures a lineup decision turns on. A wrong PIR is worse
-than a missing one, so uncovered games are reported as uncovered, per club, in
-both the CLI and the report.
+**Those images are not OCR'd.** Tesseract transcribes the names well but merges
+and drops digits in the dense numeric columns — exactly the figures a lineup
+decision turns on. They are read by vision instead, and the points check is what
+makes that safe: a misread digit almost always breaks the sum against the
+official score, and a game that breaks it is not written.
 
-Coverage is therefore uneven rather than partial-but-uniform: clubs whose
-friendlies ran through one of the five systems have full per-player numbers,
-and the rest have none yet.
+Where no source exists at all — a friendly covered only by a prose recap naming
+the top scorers — the game stays uncovered. "Vezenkov scored 22" cannot become a
+PIR, because PIR also needs his rebounds, turnovers, missed shots and fouls both
+ways. Uncovered games are reported as uncovered, per club, in both the CLI and
+the report, and the report says which of the two kinds of blank a player has:
+absent from the games that were read, or a club with no readable games at all.
 
 ## What the model does
 
@@ -137,6 +179,7 @@ cannot outweigh a season of real games.
 | `elfantasy report [--out F]` | Standalone HTML report |
 | `elfantasy export [--out F]` | JSON snapshot behind the report |
 | `elfantasy audit` | Cross-check every box score that was read |
+| `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
 
@@ -171,7 +214,7 @@ Responses are cached on disk for six hours (`ELFANTASY_CACHE`,
 src/elfantasy/
   api.py       official EuroLeague API client
   scrape.py    BasketNews injury and preseason parsers
-  boxscores.py per-game preseason box scores from five statistics systems
+  boxscores.py per-game preseason box scores from ten statistics systems
   preseason.py aggregates box scores into per-player minutes and PIR
   export.py    JSON snapshot and HTML report rendering
   names.py     matching player names across sources

@@ -24,6 +24,12 @@ def snapshot(state: LeagueState) -> dict:
     evidence. Per-club preseason coverage travels with the data so the page can
     say which numbers are real and which games nobody published readably.
     """
+    from . import overrides
+
+    # What the fantasy game charges. A PIR is only worth what it costs, so the
+    # price travels with the player and the page divides one by the other.
+    price = overrides.prices(roster=state.players)
+
     injury_by_code = {
         code: injury for code, injury in state._injury_index.items()
     }
@@ -60,6 +66,8 @@ def snapshot(state: LeagueState) -> dict:
                     {
                         "name": _display_name(p.name),
                         "position": p.position,
+                        "positions": list(p.positions),
+                        "price": price.get(p.name),
                         "registered": p.active,
                         "dorsal": p.dorsal,
                         "age": p.age,
@@ -106,7 +114,61 @@ def snapshot(state: LeagueState) -> dict:
         "opening_tip": next_game[0].date.isoformat() if next_game and next_game[0].date else None,
         "clubs": clubs,
         "unmatched_injuries": unmatched,
+        "fixtures": _fixtures(state),
     }
+
+
+def _fixtures(state: LeagueState) -> list[dict]:
+    """The next round, previewed position by position.
+
+    A lineup is filled by position, so what matters before a round is not who
+    is good but who is good against what he is about to face.
+    """
+    from . import matchups
+
+    views = []
+    for view in matchups.round_preview(state):
+        views.append(
+            {
+                "round": view.game.round_number,
+                "date": view.game.date.isoformat() if view.game.date else None,
+                "home": {"code": view.home, "name": view.home_name},
+                "away": {"code": view.away, "name": view.away_name},
+                "home_win": round(view.win_probability, 3),
+                "positions": [
+                    {
+                        "position": spot.position,
+                        "edge": spot.edge,
+                        "gap": round(spot.gap, 1),
+                        "measured": spot.complete,
+                        "home": _lineup(spot.home, matchups.DEPTH[spot.position]),
+                        "away": _lineup(spot.away, matchups.DEPTH[spot.position]),
+                    }
+                    for spot in view.positions
+                ],
+                "dominators": [
+                    {"name": _display_name(p.name), "club": p.club, "position": p.position,
+                     "pir": round(p.pir, 1)}
+                    for p in view.dominators
+                ],
+            }
+        )
+    return views
+
+
+def _lineup(side: list, depth: int) -> list[dict]:
+    """The players who will take the minutes at one position."""
+    return [
+        {
+            "name": _display_name(player.name),
+            "games": player.games,
+            "minutes": round(player.minutes, 1),
+            "pir": round(player.pir, 1) if player.games else None,
+            "status": player.status,
+            "available": player.available,
+        }
+        for player in side[:depth]
+    ]
 
 
 def _coverage(state: LeagueState, code: str) -> dict:

@@ -1,0 +1,68 @@
+{
+  "club": "PAR",
+  "sources": [
+    {
+      "site": "basketnews.com (image hosting)",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Ind (index/PIR, labeled 'Ind' on the printed FIBA-LiveStats-style sheet)",
+      "covers": "Partizan preseason friendlies played at Beograd Mala Arena (photos of the printed venue stat sheet, tweeted/posted by basketnews and re-hosted as direct jpg links)",
+      "notes": "Full per-player table: Points, Min:Sec, Ind, 1pt/2pt/3pt makes-attempts-pct, FG, Attack, As, Steal, TO, Rebounds D/O/T, and (when not cropped or physically obscured) Fouls PF/ON/TF and Blocks. Image quality varies: the Hapoel Tel Aviv sheet (image-476916) had the Min:Sec column physically covered by what looks like a cable/marker smudge in the photo, making minutes unrecoverable even though points and Ind were legible - had to skip that game. The Fuenlabrada sheet (image-477219) was cropped before the Fouls/Blocks columns, so those fields are simply absent from the collected file. No index of these image URLs exists; they were supplied directly in the task rather than found via search."
+    },
+    {
+      "site": "sportklub.rs / mondo.rs / danas.rs / kurir.rs / espreso.co.rs / hotsport.rs / b92.net / sportinjo.informer.rs (Serbian sports news)",
+      "pattern": "site-specific article URLs, found via WebSearch 'Partizan <opponent> prijateljska utakmica statistika'",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Partizan preseason friendlies get game recaps on most Serbian sports sites within hours",
+      "notes": "Every article checked for the Hapoel Tel Aviv game (2026-09-05) was a prose recap only - scattered points/rebounds/assists for 4-6 top players woven into paragraphs, never a full roster table with minutes. Not usable as a box-score source; useful only to confirm final score and top-line storylines."
+    },
+    {
+      "site": "kkpartizan.rs",
+      "pattern": "unknown - not checked this run",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "unattempted",
+      "notes": "Listed as a preferred source in the task brief but not queried this run because the basketnews images and news recaps were tried first/sufficed or failed outright; worth checking directly next time for a real box score before falling back to news recaps."
+    },
+    {
+      "site": "abaliga.com",
+      "pattern": "unknown - not checked this run",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "ABA League games only - none of this batch's fixtures (Zenit, Hapoel, Fuenlabrada, Besiktas) are ABA League games, so this source does not apply to preseason friendlies",
+      "notes": "Keep for ABA League regular-season fixtures, not preseason friendlies against non-ABA clubs."
+    },
+    {
+      "site": "live.euroleague.net",
+      "pattern": "https://live.euroleague.net/boxscore?gamecode=<gameCode>&seasoncode=E2026&...",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Valuation (PIR)",
+      "covers": "Official Partizan preseason games that are carried by the EuroLeague live feed",
+      "notes": "Gamecode 666 supplied the complete Partizan–PAOK box score (99-100) on 18 September 2026."
+    },
+    {
+      "site": "api.fxtwitter.com (X/Twitter mirror)",
+      "pattern": "https://api.fxtwitter.com/x/status/<id> -> tweet.media.all[].url (pbs.twimg.com, already ?name=orig)",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "depends on the sheet posted",
+      "covers": "Any x.com status link the tracker gives; @We_The_South_GR posts full FIBA sheets.",
+      "notes": "As of 20 Sep 2026 api.vxtwitter.com answers with a Cloudflare 403 challenge; fxtwitter's JSON works with a plain curl. The media URL it returns already carries ?name=orig - do not append it twice (that yields an empty file)."
+    },
+    {
+      "site": "AdmiralBet Open Air sheet (via @We_The_South_GR, 13 Sep 2026)",
+      "pattern": "https://pbs.twimg.com/media/HSHygH6XAAAe-bh.jpg?name=orig",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Ind (= PIR, verified per line)",
+      "covers": "Partizan 89-71 Besiktas, 13 Sep 2026, both sides. Collected as PAR-2026-09-13-besiktas.json and BES-2026-09-13-partizan-belgrade.json.",
+      "notes": "Photo of the printed FIBA sheet, 1550px wide; crop each half and upscale 2x. 'Blocks ON' is two columns: blocks made, then blocks received."
+    }
+  ]
+}

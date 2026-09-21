@@ -1,0 +1,24 @@
+{
+  "club": "IST",
+  "opponent": "Zenit St. Petersburg",
+  "date": "2026-09-18",
+  "score": [100, 76],
+  "source": "https://pbs.twimg.com/media/HSgpBjCWAAAJ7wZ.jpg?name=orig",
+  "source_kind": "image",
+  "found_via": "BasketNews linked the Anadolu Efes source post; api.vxtwitter.com resolved it to the full-size pbs.twimg.com box-score image. The Erkan Yilmaz row had minutes and +/- but no rating or complete components, so it is omitted.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Jordan Loyd", "minutes": 17.45, "points": 12, "pir": 13},
+    {"name": "Dario Saric", "minutes": 21.07, "points": 12, "pir": 23},
+    {"name": "Bruno Fernando", "minutes": 15.95, "points": 19, "pir": 35},
+    {"name": "Matthew Strazel", "minutes": 22.68, "points": 10, "pir": 3},
+    {"name": "Mike James", "minutes": 21.75, "points": 13, "pir": 13},
+    {"name": "Santiago Yusta Garcia", "minutes": 11.77, "points": 4, "pir": 6},
+    {"name": "Fatts Russell", "minutes": 15.62, "points": 2, "pir": 3},
+    {"name": "P.J. Dozier", "minutes": 10.98, "points": 7, "pir": 5},
+    {"name": "Collin Malcolm", "minutes": 20.4, "points": 2, "pir": 3},
+    {"name": "Ercan Osmani", "minutes": 14.97, "points": 8, "pir": 12},
+    {"name": "Kai Jones", "minutes": 23.4, "points": 11, "pir": 21}
+  ]
+}

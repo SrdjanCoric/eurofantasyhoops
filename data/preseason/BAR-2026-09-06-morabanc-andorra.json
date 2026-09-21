@@ -1,0 +1,26 @@
+{
+  "club": "BAR",
+  "opponent": "MoraBanc Andorra",
+  "date": "2026-09-06",
+  "score": [101, 96],
+  "source": "https://basketnews.com/image-476921-orig.jpg",
+  "source_kind": "image",
+  "found_via": "Image link provided directly in the task fixture list; downloaded and read as a full Liga Endesa-style box score screenshot (VIII Trofeu d'Encamp).",
+  "collected_at": "2026-09-12",
+  "verified": true,
+  "lines": [
+    { "name": "Gibson", "minutes": 17.8, "points": 6, "rebounds": 6, "assists": 6, "steals": 2, "blocks": 0, "fouls_drawn": 2, "fg_made": 2, "fg_attempted": 6, "ft_made": 2, "ft_attempted": 4, "turnovers": 4, "blocks_against": 0, "fouls_committed": 4, "pir": 8 },
+    { "name": "Martin", "minutes": 22.8, "points": 16, "rebounds": 3, "assists": 1, "steals": 1, "blocks": 1, "fouls_drawn": 1, "fg_made": 5, "fg_attempted": 12, "ft_made": 2, "ft_attempted": 2, "turnovers": 1, "blocks_against": 0, "fouls_committed": 1, "pir": 13 },
+    { "name": "Umude", "minutes": 26.7, "points": 14, "rebounds": 1, "assists": 3, "steals": 0, "blocks": 3, "fouls_drawn": 0, "fg_made": 6, "fg_attempted": 10, "ft_made": 1, "ft_attempted": 1, "turnovers": 3, "blocks_against": 2, "fouls_committed": 3, "pir": 17 },
+    { "name": "Robinson", "minutes": 21.5, "points": 4, "rebounds": 0, "assists": 4, "steals": 4, "blocks": 0, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 5, "ft_made": 1, "ft_attempted": 2, "turnovers": 1, "blocks_against": 0, "fouls_committed": 3, "pir": 0 },
+    { "name": "Brizuela", "minutes": 21.6, "points": 9, "rebounds": 1, "assists": 2, "steals": 1, "blocks": 0, "fouls_drawn": 1, "fg_made": 3, "fg_attempted": 7, "ft_made": 2, "ft_attempted": 2, "turnovers": 3, "blocks_against": 0, "fouls_committed": 5, "pir": 2 },
+    { "name": "Ubal", "minutes": 6.7, "points": 2, "rebounds": 2, "assists": 0, "steals": 0, "blocks": 1, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 1, "ft_made": 2, "ft_attempted": 4, "turnovers": 3, "blocks_against": 0, "fouls_committed": 1, "pir": 4 },
+    { "name": "Nkamhoua", "minutes": 21.4, "points": 14, "rebounds": 8, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 6, "fg_attempted": 7, "ft_made": 2, "ft_attempted": 3, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2, "pir": 22 },
+    { "name": "Nuñez", "minutes": 7.5, "points": 2, "rebounds": 3, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 2, "ft_made": 0, "ft_attempted": 2, "turnovers": 0, "blocks_against": 0, "fouls_committed": 1, "pir": 3 },
+    { "name": "Balcerowski", "minutes": 15.5, "points": 9, "rebounds": 4, "assists": 1, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 3, "fg_attempted": 4, "ft_made": 3, "ft_attempted": 5, "turnovers": 0, "blocks_against": 0, "fouls_committed": 5, "pir": 13 },
+    { "name": "Minaya", "minutes": 10.3, "points": 3, "rebounds": 1, "assists": 1, "steals": 0, "blocks": 1, "fouls_drawn": 0, "fg_made": 1, "fg_attempted": 3, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 2, "pir": 1 },
+    { "name": "Nebo", "minutes": 19.9, "points": 9, "rebounds": 6, "assists": 0, "steals": 0, "blocks": 2, "fouls_drawn": 0, "fg_made": 4, "fg_attempted": 4, "ft_made": 1, "ft_attempted": 3, "turnovers": 0, "blocks_against": 0, "fouls_committed": 4, "pir": 13 },
+    { "name": "Dabone", "minutes": 2.5, "points": 0, "rebounds": 1, "assists": 0, "steals": 0, "blocks": 0, "fouls_drawn": 0, "fg_made": 0, "fg_attempted": 1, "ft_made": 0, "ft_attempted": 0, "turnovers": 0, "blocks_against": 0, "fouls_committed": 1, "pir": -1 },
+    { "name": "Parra", "minutes": 30.7, "points": 13, "rebounds": 11, "assists": 2, "steals": 1, "blocks": 1, "fouls_drawn": 2, "fg_made": 4, "fg_attempted": 12, "ft_made": 2, "ft_attempted": 2, "turnovers": 3, "blocks_against": 0, "fouls_committed": 0, "pir": 19 }
+  ]
+}

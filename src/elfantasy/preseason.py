@@ -12,10 +12,11 @@ import logging
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from . import boxscores
+from . import boxscores, collected
 from .boxscores import BoxScore, PlayerLine
+from .collected import CollectedGame
 from .models import Player, PreseasonGame
-from .names import best_match
+from .names import best_match, similarity
 
 log = logging.getLogger(__name__)
 
@@ -97,6 +98,35 @@ def _our_side(box: BoxScore, roster: list[Player]) -> list[PlayerLine] | None:
     return best if best_hits >= MIN_ROSTER_MATCHES else None
 
 
+#: How alike two opponent names must read before a transcribed game is taken to
+#: be the same fixture the tracker lists. The tracker and the box score rarely
+#: spell a club the same way ("Tofas" against "Tofas Bursa"), so this is
+#: deliberately forgiving; the date decides whenever one is recorded.
+_FIXTURE_THRESHOLD = 0.5
+
+
+def _collected_for(
+    game: PreseasonGame, pool: list[CollectedGame]
+) -> CollectedGame | None:
+    """Find the transcribed box score for one fixture, if it was collected.
+
+    Dates settle it where both sides record one — a club can meet the same
+    opponent twice in a preseason, and those are different games. Without a date
+    the opponent's name has to carry it alone.
+    """
+    wanted = collected.parse_date(game.date_label)
+    candidates = [entry for entry in pool if entry.date and wanted and entry.date == wanted]
+    if not candidates:
+        candidates = [entry for entry in pool if not entry.date or not wanted]
+
+    best, best_score = None, _FIXTURE_THRESHOLD
+    for entry in candidates:
+        score = similarity(entry.opponent, game.opponent)
+        if score > best_score:
+            best, best_score = entry, score
+    return best
+
+
 def check(side: list[PlayerLine], reported_points: int | None) -> str | None:
     """Say why a box score should not be trusted, or ``None`` if it holds up.
 
@@ -128,6 +158,7 @@ def collect(
     for player in players:
         by_team[player.team_code].append(player)
 
+    transcribed = collected.load()
     lines: dict[str, PreseasonLine] = {}
     coverage: dict[str, Coverage] = defaultdict(Coverage)
 
@@ -136,27 +167,41 @@ def collect(
             continue
         label = f"{game.opponent} ({game.date_label})"
         report = coverage[game.team_code]
-
-        if not game.stats_url:
-            report.unlinked.append(label)
-            continue
-        if not boxscores.supported(game.stats_url):
-            report.unreadable.append(label)
-            continue
-
-        box = boxscores.fetch(game.stats_url)
         roster = by_team.get(game.team_code, [])
-        side = _our_side(box, roster) if box else None
-        if side is None:
-            # Readable source, but the squad could not be identified in it —
-            # usually a club whose roster feed is still incomplete.
-            report.unreadable.append(label)
-            continue
 
-        objection = check(side, game.team_score)
-        if objection is not None:
-            log.warning("rejected %s vs %s: %s", game.team_code, game.opponent, objection)
-            report.rejected.append(f"{label} — {objection}")
+        side: list[PlayerLine] | None = None
+        source = game.stats_url or ""
+        disowned = False
+
+        if game.stats_url and boxscores.supported(game.stats_url):
+            box = boxscores.fetch(game.stats_url)
+            side = _our_side(box, roster) if box else None
+            if side is not None:
+                objection = check(side, game.team_score)
+                if objection is not None:
+                    log.warning(
+                        "rejected %s vs %s: %s", game.team_code, game.opponent, objection
+                    )
+                    side, disowned = None, True
+                    report.rejected.append(f"{label} — {objection}")
+                elif box is not None:
+                    source = box.url or source
+
+        if side is None:
+            # No live feed, or the one we have did not hold up. A box score
+            # transcribed by hand into data/preseason/ covers the games that
+            # publish only a screenshot, a PDF or nothing at all.
+            record = _collected_for(game, transcribed.get(game.team_code, []))
+            if record is not None:
+                side, source, disowned = record.lines, record.source, False
+
+        if side is None:
+            if disowned:
+                pass  # Already recorded as rejected, with the reason.
+            elif not game.stats_url:
+                report.unlinked.append(label)
+            else:
+                report.unreadable.append(label)
             continue
 
         report.read.append(label)
@@ -177,8 +222,7 @@ def collect(
             line.pir_total += entry.pir
             line.per_game.append(
                 GameLine(
-                    game.opponent, game.date_label, entry.minutes, entry.pir,
-                    box.url or game.stats_url or "",
+                    game.opponent, game.date_label, entry.minutes, entry.pir, source,
                 )
             )
 

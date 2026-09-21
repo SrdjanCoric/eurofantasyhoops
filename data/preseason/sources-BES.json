@@ -1,0 +1,59 @@
+{
+  "club": "BES",
+  "sources": [
+    {
+      "site": "basketnews.com",
+      "pattern": "https://basketnews.com/image-<id>-orig.jpg",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "EF (Efficiency, equivalent to PIR/EFF)",
+      "covers": "Photographed/scanned official FIBA Box Score sheets (TBF Turkiye Basketbol Federasyonu 'BSL Hazirlik' games and the 'Gloria Cup 2026 Summer Games' tournament in Istanbul, which included Besiktas, Dubai Basketball, and CSKA Moscow) that BasketNews mirrors as standalone images.",
+      "notes": "Image ids were given directly by the requester for the Tofas (476472), Dubai Basketball (477216) and CSKA Moscow (477217) games. These are official FIBA Box Score printouts with a full per-player table: Min, FG/2P/3P/FT M-A and %, OR/DR/TOT rebounds, AS, TO, ST, BS, PF, FD, +/-, EF, PTS. High resolution but sometimes low quality (phone photo of a printed sheet) - cropping and 3-4x upscaling with PIL before reading was needed to transcribe small digits reliably, especially for the CSKA Moscow sheet. No article/index page was found that lists further image ids for other games (e.g. Cluj-Napoca) - these seem to be shared ad hoc rather than discoverable via a search or gallery page."
+    },
+    {
+      "site": "pbs.twimg.com (Partizan de Fuenlabrada-Besiktas game graphic)",
+      "pattern": "https://pbs.twimg.com/media/<id>?format=jpg&name=orig",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Ind (Efficiency, equivalent to PIR/EFF)",
+      "covers": "The 2026-09-12 Belgrade friendly vs Partizan de Fuenlabrada.",
+      "notes": "The official sheet reports Besiktas 108-74 and includes minutes, points, and an Ind rating for every listed player."
+    },
+    {
+      "site": "tbf.org.tr",
+      "pattern": "unknown - not explored this session beyond the given BasketNews mirrors",
+      "works": null,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Likely origin of the 'BSL Hazirlik' FIBA Box Score PDFs/images seen via basketnews.com (TBF branding visible on the Tofas sheet), but the direct TBF box-score URL/page structure was not located this session.",
+      "notes": "Worth checking tbf.org.tr's fixtures/stats section directly next time for BSL Hazirlik (Turkish league preparation) games instead of relying on a pre-supplied BasketNews image link."
+    },
+    {
+      "site": "meridiansport.rs",
+      "pattern": "https://meridiansport.rs/kosarka/<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Announced the Partizan Belgrade 'Kalemegdan' outdoor tournament (Partizan, Besiktas, Fuenlabrada, 11-13 Sep 2026) but only as a schedule preview article, no box score.",
+      "notes": "Confirmed via WebSearch that the Besiktas vs Partizan Belgrade game is scheduled for 13 Sep 2026 19:00, i.e. in the future relative to collection date 2026-09-12 - no box score can exist yet for that fixture."
+    },
+    {
+      "site": "api.fxtwitter.com (X/Twitter mirror)",
+      "pattern": "https://api.fxtwitter.com/x/status/<id> -> tweet.media.all[].url (pbs.twimg.com, already ?name=orig)",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "depends on the sheet posted",
+      "covers": "Any x.com status link the tracker gives; @We_The_South_GR posts full FIBA sheets.",
+      "notes": "As of 20 Sep 2026 api.vxtwitter.com answers with a Cloudflare 403 challenge; fxtwitter's JSON works with a plain curl. The media URL it returns already carries ?name=orig - do not append it twice (that yields an empty file)."
+    },
+    {
+      "site": "AdmiralBet Open Air sheet (via @We_The_South_GR, 13 Sep 2026)",
+      "pattern": "https://pbs.twimg.com/media/HSHygH6XAAAe-bh.jpg?name=orig",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "Ind (= PIR, verified per line)",
+      "covers": "Besiktas 71-89 Partizan, 13 Sep 2026 (BES-2026-09-13-partizan-belgrade.json).",
+      "notes": "See sources-PAR.json for the layout. Karsiyaka (18 Sep) has no link anywhere yet."
+    }
+  ]
+}

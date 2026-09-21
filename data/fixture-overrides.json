@@ -1,0 +1,26 @@
+[
+  {
+    "team_code": "RED",
+    "opponent": "Aris Thessaloniki",
+    "date_label": "September 18, 18:00 CET",
+    "team_score": 74,
+    "opponent_score": 98,
+    "stats_url": "https://fibalivestats.dcd.shared.geniussports.com/u/KOK/2885586/bs.html"
+  },
+  {
+    "team_code": "DUB",
+    "opponent": "Real Madrid",
+    "date_label": "September 18, 19:00 CET",
+    "team_score": 95,
+    "opponent_score": 98,
+    "stats_url": "https://statssupercup.euroleague.net/api/Boxscore?gamecode=2&seasoncode=SC2026"
+  },
+  {
+    "team_code": "MAD",
+    "opponent": "Dubai Basketball",
+    "date_label": "September 18, 19:00 CET",
+    "team_score": 98,
+    "opponent_score": 95,
+    "stats_url": "https://statssupercup.euroleague.net/api/Boxscore?gamecode=2&seasoncode=SC2026"
+  }
+]

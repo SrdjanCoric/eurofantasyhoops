@@ -3,6 +3,7 @@ from datetime import datetime
 from elfantasy import config
 from elfantasy.fantasy import build_projection, opponent_factor, project_minutes
 from elfantasy.models import Game, Injury, InjuryStatus, Player, PlayerStats
+from elfantasy.preseason import PreseasonLine
 
 GAME = Game(
     game_code=1, season="E2026", round_number=1, phase="RS",
@@ -110,3 +111,19 @@ def test_more_minutes_at_the_same_rate_projects_more_points():
     fewer = build_projection(PLAYER, stats(minutes=15.0, pir=7.5), None, GAME, win_probability=0.5)
     more = build_projection(PLAYER, stats(minutes=30.0, pir=15.0), None, GAME, win_probability=0.5)
     assert more.projected_pir > fewer.projected_pir
+
+
+def test_a_readable_preseason_average_drives_the_player_projection():
+    preseason = PreseasonLine(
+        "p1", "NUNN, KENDRICK", "PAN", games=2, minutes_total=40.0, pir_total=30.0
+    )
+
+    projection = build_projection(
+        PLAYER, stats(), None, GAME, win_probability=0.7, preseason=preseason
+    )
+
+    # 0.75 preseason PIR/min x 20 average minutes x 1.03 home factor.
+    assert projection.projected_minutes == 20.0
+    assert projection.drivers["pir_per_minute"] == 0.75
+    assert projection.projected_pir == 15.45
+    assert any("preseason" in note for note in projection.notes)

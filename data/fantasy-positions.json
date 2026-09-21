@@ -1,0 +1,2650 @@
+{
+  "_comment": [
+    "Positions and prices as the official EuroLeague Fantasy Challenge",
+    "assigns them. These are the positions that constrain a lineup, so they",
+    "outrank both the registration feed and any outside database.",
+    "",
+    "Fetched with a signed-in session token, which is not stored here",
+    "and is not needed to read this file. To refresh after the game updates",
+    "its roster: sign in, copy the Authorization header from any request to",
+    "fantaking-api.dunkest.com, and re-run against competition 49 (the",
+    "'quotation' column of /stats/players/table is the price).",
+    "",
+    "'absent_from_fantasy' are players the registration feed lists that the",
+    "game does not carry; 'unmatched' are the reverse - rows the game has",
+    "that no registered player matches. An unmatched row may carry a",
+    "'player' key pinning it by hand to the feed's spelling of the same man."
+  ],
+  "source": "https://fantaking-api.dunkest.com/api/v1/competitions/49/stats/players/table",
+  "competition": 49,
+  "fetched": "2026-09-21",
+  "players": [
+    {
+      "player": "VEZENKOV, SASHA",
+      "club": "OLY",
+      "position": "Forward",
+      "price": 17.0,
+      "fantasy_name": "S. Vezenkov"
+    },
+    {
+      "player": "JAMES, MIKE",
+      "club": "IST",
+      "position": "Guard",
+      "price": 16.0,
+      "fantasy_name": "M. James"
+    },
+    {
+      "player": "MONEKE, CHIMA",
+      "club": "RED",
+      "position": "Forward",
+      "price": 15.5,
+      "fantasy_name": "C. Moneke"
+    },
+    {
+      "player": "VALANCIUNAS, JONAS",
+      "club": "ZAL",
+      "position": "Center",
+      "price": 15.5,
+      "fantasy_name": "J. Valanciunas"
+    },
+    {
+      "player": "BRYANT, ELIJAH",
+      "club": "HTA",
+      "position": "Guard",
+      "price": 15.5,
+      "fantasy_name": "E. Bryant"
+    },
+    {
+      "player": "MILUTINOV, NIKOLA",
+      "club": "OLY",
+      "position": "Center",
+      "price": 15.3,
+      "fantasy_name": "N. Milutinov"
+    },
+    {
+      "player": "SHORTS, TJ",
+      "club": "PAM",
+      "position": "Guard",
+      "price": 14.9,
+      "fantasy_name": "T. Shorts"
+    },
+    {
+      "player": "HOARD, JAYLEN",
+      "club": "TEL",
+      "position": "Forward",
+      "price": 14.8,
+      "fantasy_name": "J. Hoard"
+    },
+    {
+      "player": "HIFI, NADIR",
+      "club": "PRS",
+      "position": "Guard",
+      "price": 14.8,
+      "fantasy_name": "N. Hifi"
+    },
+    {
+      "player": "FRANCISCO, SYLVAIN",
+      "club": "PAN",
+      "position": "Guard",
+      "price": 14.8,
+      "fantasy_name": "S. Francisco"
+    },
+    {
+      "player": "TAVARES, WALTER",
+      "club": "MAD",
+      "position": "Center",
+      "price": 14.7,
+      "fantasy_name": "W. Tavares"
+    },
+    {
+      "player": "NUNN, KENDRICK",
+      "club": "PAN",
+      "position": "Guard",
+      "price": 14.6,
+      "fantasy_name": "K. Nunn"
+    },
+    {
+      "player": "KABENGELE, MFIONDU",
+      "club": "DUB",
+      "position": "Center",
+      "price": 14.6,
+      "fantasy_name": "M. Kabengele"
+    },
+    {
+      "player": "SARIC, DARIO",
+      "club": "IST",
+      "position": "Forward",
+      "price": 14.5,
+      "fantasy_name": "D. Saric"
+    },
+    {
+      "player": "LESSORT, MATHIAS",
+      "club": "PAN",
+      "position": "Center",
+      "price": 14.4,
+      "fantasy_name": "M. Lessort"
+    },
+    {
+      "player": "BALDWIN IV, WADE",
+      "club": "ULK",
+      "position": "Guard",
+      "price": 14.3,
+      "fantasy_name": "W. Baldwin"
+    },
+    {
+      "player": "YABUSELE, GUERSCHON",
+      "club": "PAN",
+      "position": "Forward",
+      "price": 14.3,
+      "fantasy_name": "G. Yabusele"
+    },
+    {
+      "player": "OTURU, DAN",
+      "club": "HTA",
+      "position": "Center",
+      "price": 14.2,
+      "fantasy_name": "D. Oturu"
+    },
+    {
+      "player": "WRIGHT, MOSES",
+      "club": "MIL",
+      "position": "Center",
+      "price": 14.0,
+      "fantasy_name": "M. Wright"
+    },
+    {
+      "player": "SHENGELIA, TORNIKE",
+      "club": "DUB",
+      "position": "Forward",
+      "price": 13.8,
+      "fantasy_name": "T. Shengelia"
+    },
+    {
+      "player": "CAMPAZZO, FACUNDO",
+      "club": "MAD",
+      "position": "Guard",
+      "price": 13.7,
+      "fantasy_name": "F. Campazzo"
+    },
+    {
+      "player": "JONES, CARLIK",
+      "club": "PAR",
+      "position": "Guard",
+      "price": 13.6,
+      "fantasy_name": "C. Jones"
+    },
+    {
+      "player": "PUNTER, KEVIN",
+      "club": "BAR",
+      "position": "Guard",
+      "price": 13.6,
+      "fantasy_name": "K. Punter"
+    },
+    {
+      "player": "LARKIN, SHANE",
+      "club": "ULK",
+      "position": "Guard",
+      "price": 13.5,
+      "fantasy_name": "S. Larkin"
+    },
+    {
+      "player": "WRIGHT IV, MCKINLEY",
+      "club": "DUB",
+      "position": "Guard",
+      "price": 13.5,
+      "fantasy_name": "M. Wright"
+    },
+    {
+      "player": "HAYES-DAVIS, NIGEL",
+      "club": "PAN",
+      "position": "Forward",
+      "price": 13.4,
+      "fantasy_name": "N. Hayes-davis"
+    },
+    {
+      "player": "SORKIN, ROMAN",
+      "club": "TEL",
+      "position": "Center",
+      "price": 13.4,
+      "fantasy_name": "R. Sorkin"
+    },
+    {
+      "player": "MUSA, DZANAN",
+      "club": "DUB",
+      "position": "Guard",
+      "price": 13.3,
+      "fantasy_name": "D. Musa"
+    },
+    {
+      "player": "LEDAY, ZACH",
+      "club": "HTA",
+      "position": "Forward",
+      "price": 13.3,
+      "fantasy_name": "Z. Leday"
+    },
+    {
+      "player": "NWORA, JORDAN",
+      "club": "RED",
+      "position": "Forward",
+      "price": 13.0,
+      "fantasy_name": "J. Nwora"
+    },
+    {
+      "player": "MONTERO, JEAN",
+      "club": "OLY",
+      "position": "Guard",
+      "price": 12.8,
+      "fantasy_name": "J. Montero"
+    },
+    {
+      "player": "LUWAWU-CABARROT, TIMOTHE",
+      "club": "MAD",
+      "position": "Forward",
+      "price": 12.8,
+      "fantasy_name": "T. Luwawu-Cabarrot"
+    },
+    {
+      "player": "HORTON TUCKER, TALEN",
+      "club": "ULK",
+      "position": "Guard",
+      "price": 12.7,
+      "fantasy_name": "T. Horton-Tucker"
+    },
+    {
+      "player": "PETRUSEV, FILIP",
+      "club": "DUB",
+      "position": "Forward",
+      "price": 12.7,
+      "fantasy_name": "F. Petrusev"
+    },
+    {
+      "player": "BACON, DWAYNE",
+      "club": "DUB",
+      "position": "Forward",
+      "price": 12.7,
+      "fantasy_name": "D. Bacon"
+    },
+    {
+      "player": "DORSEY, TYLER",
+      "club": "OLY",
+      "position": "Guard",
+      "price": 12.6,
+      "fantasy_name": "T. Dorsey"
+    },
+    {
+      "player": "NEBO, JOSH",
+      "club": "BAR",
+      "position": "Center",
+      "price": 12.5,
+      "fantasy_name": "J. Nebo"
+    },
+    {
+      "player": "COFFEY, AMIR",
+      "club": "HTA",
+      "position": "Forward",
+      "price": 12.5,
+      "fantasy_name": "A. Coffey"
+    },
+    {
+      "player": "SHIELDS, SHAVON",
+      "club": "ULK",
+      "position": "Forward",
+      "price": 12.4,
+      "fantasy_name": "S. Shields"
+    },
+    {
+      "player": "CLYBURN, WILL",
+      "club": "ULK",
+      "position": "Forward",
+      "price": 12.4,
+      "fantasy_name": "W. Clyburn"
+    },
+    {
+      "player": "TAYLOR, KAMERON",
+      "club": "PAM",
+      "position": "Forward",
+      "price": 12.4,
+      "fantasy_name": "K. Taylor"
+    },
+    {
+      "player": "ROBINSON, JUSTIN",
+      "club": "BAR",
+      "position": "Guard",
+      "price": 12.2,
+      "fantasy_name": "J. Robinson"
+    },
+    {
+      "player": "OKOBO, ELIE",
+      "club": "DUB",
+      "position": "Guard",
+      "price": 12.2,
+      "fantasy_name": "E. Okobo"
+    },
+    {
+      "player": "THEIS, DANIEL",
+      "club": "TEL",
+      "position": "Center",
+      "price": 12.2,
+      "fantasy_name": "D. Theis"
+    },
+    {
+      "player": "JONES, CHRIS",
+      "club": "RED",
+      "position": "Guard",
+      "price": 12.1,
+      "fantasy_name": "C. Jones"
+    },
+    {
+      "player": "MICIC, VASILIJE",
+      "club": "HTA",
+      "position": "Guard",
+      "price": 12.0,
+      "fantasy_name": "V. Micic"
+    },
+    {
+      "player": "JONES, TYRIQUE",
+      "club": "OLY",
+      "position": "Center",
+      "price": 12.0,
+      "fantasy_name": "T. Jones"
+    },
+    {
+      "player": "ZIZIC, ANTE",
+      "club": "BES",
+      "position": "Center",
+      "price": 12.0,
+      "fantasy_name": "A. Zizic"
+    },
+    {
+      "player": "PETERS, ALEC",
+      "club": "MIL",
+      "position": "Forward",
+      "price": 11.7,
+      "fantasy_name": "A. Peters"
+    },
+    {
+      "player": "BONGA, ISAAC",
+      "club": "PAN",
+      "position": "Forward",
+      "price": 11.5,
+      "fantasy_name": "I. Bonga"
+    },
+    {
+      "player": "HERNANGOMEZ, JUANCHO",
+      "club": "PAN",
+      "position": "Forward",
+      "price": 11.4,
+      "fantasy_name": "J. Hernangomez"
+    },
+    {
+      "player": "EDWARDS, CARSEN",
+      "club": "ZAL",
+      "position": "Guard",
+      "price": 11.4,
+      "fantasy_name": "C. Edwards"
+    },
+    {
+      "player": "COLSON, BONZIE",
+      "club": "TEL",
+      "position": "Forward",
+      "price": 11.3,
+      "fantasy_name": "B. Colson"
+    },
+    {
+      "player": "BEAUCHAMP, MARJON",
+      "club": "MUN",
+      "position": "Forward",
+      "price": 11.3,
+      "fantasy_name": "M. Beauchamp"
+    },
+    {
+      "player": "BINGHAM, MARCUS",
+      "club": "ULK",
+      "position": "Center",
+      "price": 11.3,
+      "fantasy_name": "M. Bingham"
+    },
+    {
+      "player": "ETIENNE, TYSON",
+      "club": "PRS",
+      "position": "Guard",
+      "price": 11.1,
+      "fantasy_name": "T. Etienne"
+    },
+    {
+      "player": "TUBELIS, AZUOLAS",
+      "club": "ZAL",
+      "position": "Forward",
+      "price": 11.1,
+      "fantasy_name": "A. Tubelis"
+    },
+    {
+      "player": "MILLER-MCINTYRE, CODI",
+      "club": "OLY",
+      "position": "Guard",
+      "price": 11.0,
+      "fantasy_name": "C. Miller-Mcintyre"
+    },
+    {
+      "player": "MOTLEY, JOHNATHAN",
+      "club": "RED",
+      "position": "Center",
+      "price": 11.0,
+      "fantasy_name": "J. Motley"
+    },
+    {
+      "player": "WILEY, AUSTIN",
+      "club": "MUN",
+      "position": "Center",
+      "price": 11.0,
+      "fantasy_name": "A. Wiley"
+    },
+    {
+      "player": "BELLO, RASHEED",
+      "club": "VIR",
+      "position": "Guard",
+      "price": 11.0,
+      "fantasy_name": "R. Bello"
+    },
+    {
+      "player": "HALL, DONTA",
+      "club": "OLY",
+      "position": "Center",
+      "price": 10.9,
+      "fantasy_name": "D. Hall"
+    },
+    {
+      "player": "WALLACE, KEATON",
+      "club": "TEL",
+      "position": "Guard",
+      "price": 10.8,
+      "fantasy_name": "K. Wallace"
+    },
+    {
+      "player": "SLOUKAS, KOSTAS",
+      "club": "PAN",
+      "position": "Guard",
+      "price": 10.7,
+      "fantasy_name": "K. Sloukas"
+    },
+    {
+      "player": "RUSSELL, DARON",
+      "club": "IST",
+      "position": "Guard",
+      "price": 10.7,
+      "fantasy_name": "D. Russell"
+    },
+    {
+      "player": "BALDWIN, PATRICK",
+      "club": "RED",
+      "position": "Center",
+      "price": 10.6,
+      "fantasy_name": "P. Baldwin Jr"
+    },
+    {
+      "player": "FORREST, TRENT",
+      "club": "ULK",
+      "position": "Guard",
+      "price": 10.6,
+      "fantasy_name": "T. Forrest"
+    },
+    {
+      "player": "BROWN, STERLING",
+      "club": "ZAL",
+      "position": "Guard",
+      "price": 10.6,
+      "fantasy_name": "S. Brown"
+    },
+    {
+      "player": "THIEMANN, JOHANNES",
+      "club": "MUN",
+      "position": "Center",
+      "price": 10.6,
+      "fantasy_name": "J. Thiemann"
+    },
+    {
+      "player": "FRAZIER, TRENT",
+      "club": "VIR",
+      "position": "Guard",
+      "price": 10.5,
+      "fantasy_name": "T. Frazier"
+    },
+    {
+      "player": "OMORUYI, EUGENE",
+      "club": "BES",
+      "position": "Forward",
+      "price": 10.5,
+      "fantasy_name": "E. Omoruyi"
+    },
+    {
+      "player": "LEAF, TJ",
+      "club": "TEL",
+      "position": "Forward",
+      "price": 10.5,
+      "fantasy_name": "T. Leaf"
+    },
+    {
+      "player": "SEDEKERSKIS, TADAS",
+      "club": "BAS",
+      "position": "Forward",
+      "price": 10.4,
+      "fantasy_name": "T. Sedekerskis"
+    },
+    {
+      "player": "BROOKS, ARMONI",
+      "club": "PAM",
+      "position": "Guard",
+      "price": 10.3,
+      "fantasy_name": "A. Brooks"
+    },
+    {
+      "player": "FERNANDO, BRUNO",
+      "club": "IST",
+      "position": "Center",
+      "price": 10.3,
+      "fantasy_name": "B. Fernando"
+    },
+    {
+      "player": "REUVERS, NATHAN",
+      "club": "PAM",
+      "position": "Forward",
+      "price": 10.3,
+      "fantasy_name": "N. Reuvers"
+    },
+    {
+      "player": "STRAZEL, MATTHEW",
+      "club": "IST",
+      "position": "Guard",
+      "price": 10.3,
+      "fantasy_name": "M. Strazel"
+    },
+    {
+      "player": "LOYD, JORDAN",
+      "club": "IST",
+      "position": "Guard",
+      "price": 10.2,
+      "fantasy_name": "J. Loyd"
+    },
+    {
+      "player": "BRISSETT, O'SHAE J",
+      "club": "TEL",
+      "position": "Forward",
+      "price": 10.2,
+      "fantasy_name": "O. Brissett"
+    },
+    {
+      "player": "GIBSON, UMOJA",
+      "club": "BAR",
+      "position": "Guard",
+      "price": 10.2,
+      "fantasy_name": "U. Gibson"
+    },
+    {
+      "player": "OBST, ANDREAS",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 10.2,
+      "fantasy_name": "A. Obst"
+    },
+    {
+      "player": "BUTLER, JARED",
+      "club": "RED",
+      "position": "Guard",
+      "price": 10.1,
+      "fantasy_name": "J. Butler"
+    },
+    {
+      "player": "WASHINGTON, DUANE",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 10.1,
+      "fantasy_name": "D. Washington"
+    },
+    {
+      "player": "ALLMAN, KYLE",
+      "club": "PAR",
+      "position": "Guard",
+      "price": 10.1,
+      "fantasy_name": "K. Allman"
+    },
+    {
+      "player": "DIAKITE, MAMADI",
+      "club": "DUB",
+      "position": "Center",
+      "price": 10.1,
+      "fantasy_name": "M. Diakite"
+    },
+    {
+      "player": "THOMPSON, ETHAN",
+      "club": "PAR",
+      "position": "Guard",
+      "price": 10.1,
+      "fantasy_name": "E. Thompson"
+    },
+    {
+      "player": "EDWARDS, KESSLER",
+      "club": "VIR",
+      "position": "Forward",
+      "price": 10.0,
+      "fantasy_name": "K. Edwards"
+    },
+    {
+      "player": "WEILER-BABB, NICK",
+      "club": "RED",
+      "position": "Guard",
+      "price": 10.0,
+      "fantasy_name": "N. Weiler-Babb"
+    },
+    {
+      "player": "JUZANG, JOHNNY",
+      "club": "ULK",
+      "position": "Forward",
+      "price": 10.0,
+      "fantasy_name": "J. Juzang"
+    },
+    {
+      "player": "DUARTE, CHRIS",
+      "club": "BAS",
+      "position": "Guard",
+      "price": 10.0,
+      "fantasy_name": "C. Duarte"
+    },
+    {
+      "player": "DEJULIUS, DAVID",
+      "club": "BES",
+      "position": "Guard",
+      "price": 9.9,
+      "fantasy_name": "D. Dejulius"
+    },
+    {
+      "player": "DOTSON, DEVON",
+      "club": "BES",
+      "position": "Guard",
+      "price": 9.9,
+      "fantasy_name": "D. Dotson"
+    },
+    {
+      "player": "CARR, MARCUS",
+      "club": "VIR",
+      "position": "Guard",
+      "price": 9.9,
+      "fantasy_name": "M. Carr"
+    },
+    {
+      "player": "KLINTMAN, BO",
+      "club": "VIR",
+      "position": "Center",
+      "price": 9.9,
+      "fantasy_name": "B. Klintman"
+    },
+    {
+      "player": "DOTSON, DEVON",
+      "club": "BES",
+      "position": "Guard",
+      "price": 9.9,
+      "fantasy_name": "D. Dotson"
+    },
+    {
+      "player": "MALEDON, THEO",
+      "club": "MAD",
+      "position": "Guard",
+      "price": 9.8,
+      "fantasy_name": "T. Maledon"
+    },
+    {
+      "player": "TOPPIN, JACOB",
+      "club": "HTA",
+      "position": "Forward",
+      "price": 9.8,
+      "fantasy_name": "J. Toppin"
+    },
+    {
+      "player": "JOHNSON, ALIZE",
+      "club": "PRS",
+      "position": "Forward",
+      "price": 9.8,
+      "fantasy_name": "A. Johnson"
+    },
+    {
+      "player": "BOOKER, DEVIN",
+      "club": "MIL",
+      "position": "Center",
+      "price": 9.7,
+      "fantasy_name": "D. Booker"
+    },
+    {
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "club": "ZAL",
+      "position": "Guard",
+      "price": 9.7,
+      "fantasy_name": "N. Williams-Goss"
+    },
+    {
+      "player": "NOWELL, JAYLEN",
+      "club": "BES",
+      "position": "Guard",
+      "price": 9.7,
+      "fantasy_name": "J. Nowell"
+    },
+    {
+      "player": "BROWN, ANTHONY",
+      "club": "BES",
+      "position": "Forward",
+      "price": 9.7,
+      "fantasy_name": "A. Brown"
+    },
+    {
+      "player": "SATORANSKY, TOMAS",
+      "club": "HTA",
+      "position": "Guard",
+      "price": 9.6,
+      "fantasy_name": "T. Satoransky"
+    },
+    {
+      "player": "GUDURIC, MARKO",
+      "club": "MIL",
+      "position": "Guard",
+      "price": 9.6,
+      "fantasy_name": "M. Guduric"
+    },
+    {
+      "player": "SIMMONS, KOBI",
+      "club": "BAS",
+      "position": "Guard",
+      "price": 9.6,
+      "fantasy_name": "K. Simmons"
+    },
+    {
+      "player": "OSMANI, ERCAN",
+      "club": "IST",
+      "position": "Forward",
+      "price": 9.6,
+      "fantasy_name": "E. Osmani"
+    },
+    {
+      "player": "BLAKENEY, ANTONIO",
+      "club": "HTA",
+      "position": "Guard",
+      "price": 9.6,
+      "fantasy_name": "A. Blakeney"
+    },
+    {
+      "player": "CLARK III, JIMMY",
+      "club": "TEL",
+      "position": "Guard",
+      "price": 9.5,
+      "fantasy_name": "J. Clark III"
+    },
+    {
+      "player": "FARIED, KENNETH",
+      "club": "BAS",
+      "position": "Center",
+      "price": 9.5,
+      "fantasy_name": "K. Faried"
+    },
+    {
+      "player": "BLAZEVIC, MAREK",
+      "club": "ZAL",
+      "position": "Center",
+      "price": 9.5,
+      "fantasy_name": "M. Blazevic"
+    },
+    {
+      "player": "BLOSSOMGAME, JARON",
+      "club": "DUB",
+      "position": "Forward",
+      "price": 9.4,
+      "fantasy_name": "J. Blossomgame"
+    },
+    {
+      "player": "IZUNDU, EBUKA",
+      "club": "RED",
+      "position": "Center",
+      "price": 9.4,
+      "fantasy_name": "E. Izundu"
+    },
+    {
+      "player": "EVBUOMWAN, TOSAN",
+      "club": "BAR",
+      "position": "Forward",
+      "price": 9.4,
+      "fantasy_name": "T. Evbuomwan"
+    },
+    {
+      "player": "FOURNIER, EVAN",
+      "club": "OLY",
+      "position": "Guard",
+      "price": 9.4,
+      "fantasy_name": "E. Fournier"
+    },
+    {
+      "player": "MAOZINHA, PEREIRA",
+      "club": "PRS",
+      "position": "Forward",
+      "price": 9.3,
+      "fantasy_name": "M. Pereira"
+    },
+    {
+      "player": "DIOUF, MOUHAMET",
+      "club": "VIR",
+      "position": "Center",
+      "price": 9.3,
+      "fantasy_name": "M. Diouf"
+    },
+    {
+      "player": "BURNELL, JASON",
+      "club": "MIL",
+      "position": "Forward",
+      "price": 9.2,
+      "fantasy_name": "J. Burnell"
+    },
+    {
+      "player": "LAUVERGNE, JOFFREY",
+      "club": "PAR",
+      "position": "Center",
+      "price": 9.1,
+      "fantasy_name": "J. Lauvergne"
+    },
+    {
+      "player": "CORDINIER, ISAIA",
+      "club": "IST",
+      "position": "Guard",
+      "price": 9.1,
+      "fantasy_name": "I. Cordinier"
+    },
+    {
+      "player": "SARR, OLIVIER",
+      "club": "MAD",
+      "position": "Center",
+      "price": 9.1,
+      "fantasy_name": "O. Sarr"
+    },
+    {
+      "player": "JONES, DAMIAN",
+      "club": "MAD",
+      "position": "Center",
+      "price": 9.1,
+      "fantasy_name": "D. Jones"
+    },
+    {
+      "player": "UMUDE, STANLEY",
+      "club": "BAR",
+      "position": "Guard",
+      "price": 9.1,
+      "fantasy_name": "S. Umude"
+    },
+    {
+      "player": "DECK, GABRIEL",
+      "club": "MAD",
+      "position": "Forward",
+      "price": 9.0,
+      "fantasy_name": "G. Deck"
+    },
+    {
+      "player": "LUCIC, VLADIMIR",
+      "club": "MUN",
+      "position": "Forward",
+      "price": 9.0,
+      "fantasy_name": "V. Lucic"
+    },
+    {
+      "player": "RHODEN, JARED",
+      "club": "PRS",
+      "position": "Guard",
+      "price": 9.0,
+      "fantasy_name": "J. Rhoden"
+    },
+    {
+      "player": "CORBALAN, GONZALO",
+      "club": "PAM",
+      "position": "Guard",
+      "price": 9.0,
+      "fantasy_name": "G. Corbalan"
+    },
+    {
+      "player": "OKEKE, CHUMA",
+      "club": "MAD",
+      "position": "Forward",
+      "price": 9.0,
+      "fantasy_name": "C. Okeke"
+    },
+    {
+      "player": "MATHEWS, GARRISON",
+      "club": "MIL",
+      "position": "Guard",
+      "price": 9.0,
+      "fantasy_name": "G. Mathews"
+    },
+    {
+      "player": "NORRIS, MILES",
+      "club": "MUN",
+      "position": "Forward",
+      "price": 8.9,
+      "fantasy_name": "M. Norris"
+    },
+    {
+      "player": "KOKILA, KEVIN",
+      "club": "VIR",
+      "position": "Center",
+      "price": 8.9,
+      "fantasy_name": "K. Kokila"
+    },
+    {
+      "player": "GRANT, JERIAN",
+      "club": "PAN",
+      "position": "Guard",
+      "price": 8.8,
+      "fantasy_name": "J. Grant"
+    },
+    {
+      "player": "SAKO, NEAL",
+      "club": "PAM",
+      "position": "Center",
+      "price": 8.8,
+      "fantasy_name": "N. Sako"
+    },
+    {
+      "player": "MADAR, YAM",
+      "club": "TEL",
+      "position": "Guard",
+      "price": 8.8,
+      "fantasy_name": "Y. Madar"
+    },
+    {
+      "player": "LAWSON, A.J.",
+      "club": "BAS",
+      "position": "Guard",
+      "price": 8.8,
+      "fantasy_name": "A. Lawson"
+    },
+    {
+      "player": "MARTIN, TYRESE",
+      "club": "BAR",
+      "position": "Forward",
+      "price": 8.8,
+      "fantasy_name": "T. Martin"
+    },
+    {
+      "player": "STEWART, DJ",
+      "club": "BAS",
+      "position": "Guard",
+      "price": 8.8,
+      "fantasy_name": "D. Stewart"
+    },
+    {
+      "player": "THOMPSON, DARIUS",
+      "club": "MIL",
+      "position": "Guard",
+      "price": 8.7,
+      "fantasy_name": "D. Thompson"
+    },
+    {
+      "player": "GUEYE, MOUHAMADOU",
+      "club": "PAM",
+      "position": "Forward",
+      "price": 8.7,
+      "fantasy_name": "M. Gueye"
+    },
+    {
+      "player": "BOLMARO, LEANDRO",
+      "club": "MIL",
+      "position": "Guard",
+      "price": 8.7,
+      "fantasy_name": "L. Bolmaro"
+    },
+    {
+      "player": "YUSTA, SANTI",
+      "club": "IST",
+      "position": "Forward",
+      "price": 8.7,
+      "fantasy_name": "S. Yusta"
+    },
+    {
+      "player": "MOORE, WENDELL",
+      "club": "VIR",
+      "position": "Guard",
+      "price": 8.7,
+      "fantasy_name": "W. Moore"
+    },
+    {
+      "player": "PRADILLA, JAIME",
+      "club": "MAD",
+      "position": "Forward",
+      "price": 8.7,
+      "fantasy_name": "J. Pradilla"
+    },
+    {
+      "player": "JOKUBAITIS, ROKAS",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 8.6,
+      "fantasy_name": "R. Jokubaitis"
+    },
+    {
+      "player": "LEE, SABEN",
+      "club": "ZAL",
+      "position": "Guard",
+      "price": 8.6,
+      "fantasy_name": "S. Lee"
+    },
+    {
+      "player": "MOORE, OMARI",
+      "club": "PAM",
+      "position": "Guard",
+      "price": 8.5,
+      "fantasy_name": "O. Moore"
+    },
+    {
+      "player": "COLE, RJ",
+      "club": "MIL",
+      "position": "Guard",
+      "price": 8.5,
+      "fantasy_name": "R. Cole"
+    },
+    {
+      "player": "MORGAN, CONOR",
+      "club": "BES",
+      "position": "Forward",
+      "price": 8.5,
+      "fantasy_name": "C. Morgan"
+    },
+    {
+      "player": "GABRIEL, WENYEN",
+      "club": "BES",
+      "position": "Center",
+      "price": 8.4,
+      "fantasy_name": "W. Gabriel"
+    },
+    {
+      "player": "ALSTON JR. , DERRICK",
+      "club": "VIR",
+      "position": "Forward",
+      "price": 8.4,
+      "fantasy_name": "D. Alston Jr."
+    },
+    {
+      "player": "BAUGH, DAMION",
+      "club": "BAS",
+      "position": "Guard",
+      "price": 8.4,
+      "fantasy_name": "D. Baugh"
+    },
+    {
+      "player": "KORKMAZ, FURKAN",
+      "club": "BES",
+      "position": "Forward",
+      "price": 8.3,
+      "fantasy_name": "F. Korkmaz"
+    },
+    {
+      "player": "HOWARD, MARKUS",
+      "club": "BAS",
+      "position": "Guard",
+      "price": 8.3,
+      "fantasy_name": "M. Howard"
+    },
+    {
+      "player": "LUNDBERG, IFFE",
+      "club": "TEL",
+      "position": "Guard",
+      "price": 8.3,
+      "fantasy_name": "I. Lundberg"
+    },
+    {
+      "player": "JEKIRI, TONYE",
+      "club": "PAR",
+      "position": "Center",
+      "price": 8.3,
+      "fantasy_name": "T. Jekiri"
+    },
+    {
+      "player": "BADIO, BRANCOU",
+      "club": "PAN",
+      "position": "Guard",
+      "price": 8.3,
+      "fantasy_name": "B. Badio"
+    },
+    {
+      "player": "FALL, MOUSTAPHA",
+      "club": "PAN",
+      "position": "Center",
+      "price": 8.2,
+      "fantasy_name": "M. Fall"
+    },
+    {
+      "player": "MELLI, NICOLO",
+      "club": "ULK",
+      "position": "Forward",
+      "price": 8.2,
+      "fantasy_name": "N. Melli"
+    },
+    {
+      "player": "JEFFRIES, DAQUAN",
+      "club": "BES",
+      "position": "Forward",
+      "price": 8.2,
+      "fantasy_name": "D. Jeffries"
+    },
+    {
+      "player": "WALKUP, THOMAS",
+      "club": "DUB",
+      "position": "Guard",
+      "price": 8.2,
+      "fantasy_name": "T. Walkup"
+    },
+    {
+      "player": "HALL, DEVON",
+      "club": "MIL",
+      "position": "Guard",
+      "price": 8.2,
+      "fantasy_name": "D. Hall"
+    },
+    {
+      "player": "MALCOLM, COLLIN",
+      "club": "IST",
+      "position": "Forward",
+      "price": 8.1,
+      "fantasy_name": "C. Malcolm"
+    },
+    {
+      "player": "WILLIS, DEREK",
+      "club": "PAR",
+      "position": "Forward",
+      "price": 8.1,
+      "fantasy_name": "D. Willis"
+    },
+    {
+      "player": "GERMAN, EUGENE",
+      "club": "HTA",
+      "position": "Guard",
+      "price": 8.0,
+      "fantasy_name": "E. German"
+    },
+    {
+      "player": "SHULGA, MAKSYM",
+      "club": "MAD",
+      "position": "Guard",
+      "price": 8.0,
+      "fantasy_name": "M. Shulga"
+    },
+    {
+      "player": "BALCEROWSKI, OLEK",
+      "club": "BAR",
+      "position": "Center",
+      "price": 8.0,
+      "fantasy_name": "A. Balcerowski"
+    },
+    {
+      "player": "DOKOSSI, ALLAN",
+      "club": "PRS",
+      "position": "Center",
+      "price": 8.0,
+      "fantasy_name": "A. Dokossi"
+    },
+    {
+      "player": "STEVENS, LAMAR",
+      "club": "PAR",
+      "position": "Forward",
+      "price": 8.0,
+      "fantasy_name": "L. Stevens"
+    },
+    {
+      "player": "OSETKOWSKI, DYLAN",
+      "club": "PAM",
+      "position": "Forward",
+      "price": 8.0,
+      "fantasy_name": "D. Osetkowski"
+    },
+    {
+      "player": "KEY, BRAXTON",
+      "club": "ULK",
+      "position": "Forward",
+      "price": 8.0,
+      "fantasy_name": "B. Key"
+    },
+    {
+      "player": "SILVA, CHRIS",
+      "club": "ULK",
+      "position": "Center",
+      "price": 7.9,
+      "fantasy_name": "C. Silva"
+    },
+    {
+      "player": "TANASKOVIC, NIKOLA",
+      "club": "PAR",
+      "position": "Center",
+      "price": 7.8,
+      "fantasy_name": "N. Tanaskovic"
+    },
+    {
+      "player": "NKAMHOUA, OLIVIER",
+      "club": "BAR",
+      "position": "Forward",
+      "price": 7.8,
+      "fantasy_name": "O. Nkamhoua"
+    },
+    {
+      "player": "CABOCLO, BRUNO",
+      "club": "HTA",
+      "position": "Center",
+      "price": 7.7,
+      "fantasy_name": "B. Caboclo"
+    },
+    {
+      "player": "VILDOZA, LUCA",
+      "club": "PAR",
+      "position": "Guard",
+      "price": 7.7,
+      "fantasy_name": "L. Vildoza"
+    },
+    {
+      "player": "DOZIER, PJ",
+      "club": "IST",
+      "position": "Guard",
+      "price": 7.7,
+      "fantasy_name": "P. Dozier"
+    },
+    {
+      "player": "JESSUP, JUSTINIAN",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 7.7,
+      "fantasy_name": "J. Jessup"
+    },
+    {
+      "player": "LEN, ALEX",
+      "club": "BAS",
+      "position": "Center",
+      "price": 7.6,
+      "fantasy_name": "A. Len"
+    },
+    {
+      "player": "NDIAYE, MBAYE",
+      "club": "OLY",
+      "position": "Forward",
+      "price": 7.5,
+      "fantasy_name": "M. Ndiaye"
+    },
+    {
+      "player": "WILBEKIN, SCOTTIE",
+      "club": "BES",
+      "position": "Guard",
+      "price": 7.5,
+      "fantasy_name": "S. Wilbekin"
+    },
+    {
+      "player": "WARD, TYSON",
+      "club": "OLY",
+      "position": "Forward",
+      "price": 7.5,
+      "fantasy_name": "T. Ward"
+    },
+    {
+      "player": "VOIGTMANN, JOHANNES",
+      "club": "MUN",
+      "position": "Center",
+      "price": 7.5,
+      "fantasy_name": "J. Voigtmann"
+    },
+    {
+      "player": "NDIAYE, MBAYE",
+      "club": "OLY",
+      "position": "Forward",
+      "price": 7.5,
+      "fantasy_name": "M. Ndiaye"
+    },
+    {
+      "player": "MINAYA, JUSTIN",
+      "club": "BAR",
+      "position": "Forward",
+      "price": 7.5,
+      "fantasy_name": "J. Minaya"
+    },
+    {
+      "player": "CARRINGTON, KHADEEN",
+      "club": "HTA",
+      "position": "Guard",
+      "price": 7.5,
+      "fantasy_name": "K. Carrington"
+    },
+    {
+      "player": "OJELEYE, SEMI",
+      "club": "RED",
+      "position": "Forward",
+      "price": 7.5,
+      "fantasy_name": "S. Ojeleye"
+    },
+    {
+      "player": "RIVERO, JASIEL",
+      "club": "PAM",
+      "position": "Center",
+      "price": 7.4,
+      "fantasy_name": "J. Rivero"
+    },
+    {
+      "player": "HAYES, KEVARRIUS",
+      "club": "PAR",
+      "position": "Center",
+      "price": 7.3,
+      "fantasy_name": "K. Hayes"
+    },
+    {
+      "player": "DA SILVA, OSCAR",
+      "club": "MUN",
+      "position": "Forward",
+      "price": 7.3,
+      "fantasy_name": "O. Da Silva"
+    },
+    {
+      "player": "PAJOLA, ALESSANDRO",
+      "club": "PAR",
+      "position": "Guard",
+      "price": 7.3,
+      "fantasy_name": "A. Pajola"
+    },
+    {
+      "player": "LO, MAODO",
+      "club": "ZAL",
+      "position": "Guard",
+      "price": 7.2,
+      "fantasy_name": "M. Lo"
+    },
+    {
+      "player": "BACOT JR., ARMANDO",
+      "club": "TEL",
+      "position": "Center",
+      "price": 7.2,
+      "fantasy_name": "A. Bacot"
+    },
+    {
+      "player": "BALDWIN, KAMAR",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 7.1,
+      "fantasy_name": "K. Baldwin"
+    },
+    {
+      "player": "PARRA, JOEL",
+      "club": "BAR",
+      "position": "Forward",
+      "price": 7.0,
+      "fantasy_name": "J. Parra"
+    },
+    {
+      "player": "TARPEY, TERRY",
+      "club": "PRS",
+      "position": "Guard",
+      "price": 7.0,
+      "fantasy_name": "T. Tarpey"
+    },
+    {
+      "player": "MAKOUNDOU, YOAN",
+      "club": "BAR",
+      "position": "Center",
+      "price": 7.0,
+      "fantasy_name": "Y. Makoundou"
+    },
+    {
+      "player": "BUTKEVICIUS, ARNAS",
+      "club": "ZAL",
+      "position": "Forward",
+      "price": 7.0,
+      "fantasy_name": "A. Butkevicius"
+    },
+    {
+      "player": "FAYE, MOUHAMED",
+      "club": "PRS",
+      "position": "Center",
+      "price": 7.0,
+      "fantasy_name": "M. Faye"
+    },
+    {
+      "player": "JOSEPH, CORY",
+      "club": "OLY",
+      "position": "Guard",
+      "price": 7.0,
+      "fantasy_name": "C. Joseph"
+    },
+    {
+      "player": "CARTER, TYSON",
+      "club": "RED",
+      "position": "Guard",
+      "price": 6.8,
+      "fantasy_name": "T. Carter"
+    },
+    {
+      "player": "JENSEN, TOBIAS",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 6.8,
+      "fantasy_name": "T. Jensen"
+    },
+    {
+      "player": "AKOBUNDU-EHIOGU, KAODIRICHI",
+      "club": "ZAL",
+      "position": "Center",
+      "price": 6.7,
+      "fantasy_name": "K. Akobundu-Ehiogu"
+    },
+    {
+      "player": "MINTZ, DAVION",
+      "club": "DUB",
+      "position": "Guard",
+      "price": 6.6,
+      "fantasy_name": "D. Mintz"
+    },
+    {
+      "player": "ANDERSON, JUSTIN",
+      "club": "DUB",
+      "position": "Forward",
+      "price": 6.5,
+      "fantasy_name": "J. Anderson"
+    },
+    {
+      "player": "WAINRIGHT, ISH",
+      "club": "HTA",
+      "position": "Forward",
+      "price": 6.5,
+      "fantasy_name": "I. Wainright"
+    },
+    {
+      "player": "KARAGIANNIDIS, ANTONIS",
+      "club": "OLY",
+      "position": "Center",
+      "price": 6.5,
+      "fantasy_name": "A. Karagiannidis"
+    },
+    {
+      "player": "KRAMER, DAVID",
+      "club": "RED",
+      "position": "Guard",
+      "price": 6.5,
+      "fantasy_name": "D. Kramer"
+    },
+    {
+      "player": "SIMA, YANKUBA",
+      "club": "PAM",
+      "position": "Center",
+      "price": 6.5,
+      "fantasy_name": "Y. Sima"
+    },
+    {
+      "player": "KURUCS, RODIONS",
+      "club": "BAS",
+      "position": "Forward",
+      "price": 6.5,
+      "fantasy_name": "R. Kurucs"
+    },
+    {
+      "player": "DIARRA, ALIOU",
+      "club": "VIR",
+      "position": "Center",
+      "price": 6.5,
+      "fantasy_name": "A. Diarra"
+    },
+    {
+      "player": "ULANOVAS, EDGARAS",
+      "club": "ZAL",
+      "position": "Forward",
+      "price": 6.4,
+      "fantasy_name": "E. Ulanovas"
+    },
+    {
+      "player": "SPAGNOLO, MATTEO",
+      "club": "BAS",
+      "position": "Guard",
+      "price": 6.4,
+      "fantasy_name": "M. Spagnolo"
+    },
+    {
+      "player": "BRIZUELA, DARIO",
+      "club": "BAR",
+      "position": "Guard",
+      "price": 6.4,
+      "fantasy_name": "D. Brizuela"
+    },
+    {
+      "player": "M'BAYE, AMATH",
+      "club": "PRS",
+      "position": "Forward",
+      "price": 6.4,
+      "fantasy_name": "A. M'baye"
+    },
+    {
+      "player": "GRIGONIS, MARIUS",
+      "club": "ZAL",
+      "position": "Forward",
+      "price": 6.3,
+      "fantasy_name": "M. Grigonis"
+    },
+    {
+      "player": "ODIASE, TAI",
+      "club": "HTA",
+      "position": "Center",
+      "price": 6.3,
+      "fantasy_name": "T. Odiase"
+    },
+    {
+      "player": "SLEVA, DUSTIN",
+      "club": "ZAL",
+      "position": "Forward",
+      "price": 6.3,
+      "fantasy_name": "D. Sleva"
+    },
+    {
+      "player": "MORGAN, JEREMY",
+      "club": "PRS",
+      "position": "Forward",
+      "price": 6.3,
+      "fantasy_name": "J. Morgan"
+    },
+    {
+      "player": "MASSA, BODIAN",
+      "club": "ASV",
+      "position": "Forward",
+      "price": 6.3,
+      "fantasy_name": "B. Massa"
+    },
+    {
+      "player": "SARGIUNAS, IGNAS",
+      "club": "ULK",
+      "position": "Guard",
+      "price": 6.3,
+      "fantasy_name": "I. Sargiunas"
+    },
+    {
+      "player": "FELIZ, ANDRES",
+      "club": "MAD",
+      "position": "Guard",
+      "price": 6.2,
+      "fantasy_name": "A. Feliz"
+    },
+    {
+      "player": "HOMMES, DAULTON",
+      "club": "PRS",
+      "position": "Forward",
+      "price": 6.2,
+      "fantasy_name": "D. Hommes"
+    },
+    {
+      "player": "GARUBA, USMAN",
+      "club": "MAD",
+      "position": "Center",
+      "price": 6.1,
+      "fantasy_name": "U. Garuba"
+    },
+    {
+      "player": "UBAL, AGUSTIN",
+      "club": "BAR",
+      "position": "Guard",
+      "price": 6.1,
+      "fantasy_name": "A. Ubal"
+    },
+    {
+      "player": "JANTUNEN, MIKAEL",
+      "club": "MAD",
+      "position": "Forward",
+      "price": 6.0,
+      "fantasy_name": "M. Jantunen"
+    },
+    {
+      "player": "KAMENJAS, KENAN",
+      "club": "DUB",
+      "position": "Center",
+      "price": 5.9,
+      "fantasy_name": "K. Kamenjas"
+    },
+    {
+      "player": "ENNIS, TYLER",
+      "club": "HTA",
+      "position": "Guard",
+      "price": 5.7,
+      "fantasy_name": "T. Ennis"
+    },
+    {
+      "player": "MITOGLOU, KONSTANTINOS",
+      "club": "PAN",
+      "position": "Forward",
+      "price": 5.5,
+      "fantasy_name": "K. Mitoglou"
+    },
+    {
+      "player": "NAKIC, MARIO",
+      "club": "PAR",
+      "position": "Forward",
+      "price": 5.5,
+      "fantasy_name": "M. Nakic"
+    },
+    {
+      "player": "BIRSEN, METECAN",
+      "club": "BES",
+      "position": "Forward",
+      "price": 5.5,
+      "fantasy_name": "M. Birsen"
+    },
+    {
+      "player": "CASARIN, DAVIDE",
+      "club": "VIR",
+      "position": "Guard",
+      "price": 5.5,
+      "fantasy_name": "D. Casarin"
+    },
+    {
+      "player": "PUERTO, JOSEP",
+      "club": "PAM",
+      "position": "Guard",
+      "price": 5.5,
+      "fantasy_name": "J. Puerto"
+    },
+    {
+      "player": "BERTANS, DAVIS",
+      "club": "DUB",
+      "position": "Forward",
+      "price": 5.5,
+      "fantasy_name": "D. Bertans"
+    },
+    {
+      "player": "FERRARI, FRANCESCO",
+      "club": "VIR",
+      "position": "Forward",
+      "price": 5.2,
+      "fantasy_name": "F. Ferrari"
+    },
+    {
+      "player": "HOLLATZ, JUSTUS",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 5.1,
+      "fantasy_name": "J. Hollatz"
+    },
+    {
+      "player": "FRISCH, CLEMENT",
+      "club": "BAS",
+      "position": "Forward",
+      "price": 5.1,
+      "fantasy_name": "C. Frisch"
+    },
+    {
+      "player": "SIRVYDIS, DEIVIDAS",
+      "club": "ZAL",
+      "position": "Guard",
+      "price": 5.0,
+      "fantasy_name": "D. Sirvydis"
+    },
+    {
+      "player": "DOBRIC, OGNJEN",
+      "club": "RED",
+      "position": "Forward",
+      "price": 5.0,
+      "fantasy_name": "O. Dobric"
+    },
+    {
+      "player": "MARINKOVIC, VANJA",
+      "club": "PAR",
+      "position": "Guard",
+      "price": 5.0,
+      "fantasy_name": "V. Marinkovic"
+    },
+    {
+      "player": "HERRERA, SEBASTIAN",
+      "club": "PRS",
+      "position": "Guard",
+      "price": 5.0,
+      "fantasy_name": "S. Herrera"
+    },
+    {
+      "player": "AYAYI, JOEL",
+      "club": "PRS",
+      "position": "Guard",
+      "price": 5.0,
+      "fantasy_name": "J. Ayayi"
+    },
+    {
+      "player": "BITIM, ONURALP",
+      "club": "ULK",
+      "position": "Forward",
+      "price": 5.0,
+      "fantasy_name": "O. Bitim"
+    },
+    {
+      "player": "HACKETT, DANIEL",
+      "club": "VIR",
+      "position": "Guard",
+      "price": 4.8,
+      "fantasy_name": "D. Hackett"
+    },
+    {
+      "player": "CAVALIERE, LEOPOLD",
+      "club": "PRS",
+      "position": "Forward",
+      "price": 4.8,
+      "fantasy_name": "L. Cavaliere"
+    },
+    {
+      "player": "DJURISIC, NIKOLA",
+      "club": "RED",
+      "position": "Guard",
+      "price": 4.8,
+      "fantasy_name": "N. Djurisic"
+    },
+    {
+      "player": "SAINT-SUPERY, MARIO",
+      "club": "PAM",
+      "position": "Guard",
+      "price": 4.7,
+      "fantasy_name": "M. Saint-supery"
+    },
+    {
+      "player": "NUNEZ, JUAN",
+      "club": "BAR",
+      "position": "Guard",
+      "price": 4.6,
+      "fantasy_name": "J. Nunez"
+    },
+    {
+      "player": "LAVI, GUR",
+      "club": "TEL",
+      "position": "Forward",
+      "price": 4.5,
+      "fantasy_name": "G. Lavi"
+    },
+    {
+      "player": "SANLI, SERTAC",
+      "club": "ULK",
+      "position": "Center",
+      "price": 4.5,
+      "fantasy_name": "S. Sanli"
+    },
+    {
+      "player": "DIBARTOLOMEO, JOHN",
+      "club": "TEL",
+      "position": "Guard",
+      "price": 4.5,
+      "fantasy_name": "J. Dibartolomeo"
+    },
+    {
+      "player": "ABALDE, ALBERTO",
+      "club": "MAD",
+      "position": "Forward",
+      "price": 4.5,
+      "fantasy_name": "A. Abalde"
+    },
+    {
+      "player": "GIEDRAITIS, DOVYDAS",
+      "club": "ZAL",
+      "position": "Guard",
+      "price": 4.5,
+      "fantasy_name": "D. Giedraitis"
+    },
+    {
+      "player": "RICCI, GIAMPAOLO",
+      "club": "MIL",
+      "position": "Forward",
+      "price": 4.5,
+      "fantasy_name": "G. Ricci"
+    },
+    {
+      "player": "GINAT, TOMER",
+      "club": "HTA",
+      "position": "Forward",
+      "price": 4.5,
+      "fantasy_name": "T. Ginat"
+    },
+    {
+      "player": "PREPELIC, KLEMEN",
+      "club": "DUB",
+      "position": "Guard",
+      "price": 4.5,
+      "fantasy_name": "K. Prepelic"
+    },
+    {
+      "player": "LAVI, GUR",
+      "club": "TEL",
+      "position": "Forward",
+      "price": 4.5,
+      "fantasy_name": "G. Lavi"
+    },
+    {
+      "player": "EBO, AMIT",
+      "club": "TEL",
+      "position": "Guard",
+      "price": 4.5,
+      "fantasy_name": "A. Ebo"
+    },
+    {
+      "player": "CARDENAS, ALVARO",
+      "club": "PAM",
+      "position": "Guard",
+      "price": 4.5,
+      "fantasy_name": "A. Cardenas"
+    },
+    {
+      "player": "DAVIDOVAC, DEJAN",
+      "club": "RED",
+      "position": "Forward",
+      "price": 4.4,
+      "fantasy_name": "D. Davidovac"
+    },
+    {
+      "player": "GIFFEY, NIELS",
+      "club": "MUN",
+      "position": "Forward",
+      "price": 4.4,
+      "fantasy_name": "N. Giffey"
+    },
+    {
+      "player": "YILMAZ, ERKAN",
+      "club": "IST",
+      "position": "Forward",
+      "price": 4.4,
+      "fantasy_name": "E. Yilmaz"
+    },
+    {
+      "player": "UGURLU, BERK",
+      "club": "BES",
+      "position": "Guard",
+      "price": 4.4,
+      "fantasy_name": "B. Ugurlu"
+    },
+    {
+      "player": "PLOTAS, NIKOLAOS",
+      "club": "OLY",
+      "position": "Guard",
+      "price": 4.4,
+      "fantasy_name": "N. Plotas"
+    },
+    {
+      "player": "BALDASSO, TOMMASO",
+      "club": "VIR",
+      "position": "Guard",
+      "price": 4.4,
+      "fantasy_name": "T. Baldasso"
+    },
+    {
+      "player": "PAPANIKOLAOU, KOSTAS",
+      "club": "OLY",
+      "position": "Forward",
+      "price": 4.3,
+      "fantasy_name": "K. Papanikolaou"
+    },
+    {
+      "player": "RAYMAN, WILLIAM",
+      "club": "TEL",
+      "position": "Forward",
+      "price": 4.3,
+      "fantasy_name": "W. Rayman"
+    },
+    {
+      "player": "TONUT, STEFANO",
+      "club": "MIL",
+      "position": "Guard",
+      "price": 4.2,
+      "fantasy_name": "S. Tonut"
+    },
+    {
+      "player": "ABASS, AWUDU",
+      "club": "DUB",
+      "position": "Forward",
+      "price": 4.2,
+      "fantasy_name": "A. Abass"
+    },
+    {
+      "player": "KONDIC, KOSTA",
+      "club": "DUB",
+      "position": "Guard",
+      "price": 4.2,
+      "fantasy_name": "K. Kondic"
+    },
+    {
+      "player": "MARI, LUCAS",
+      "club": "PAM",
+      "position": "Guard",
+      "price": 4.2,
+      "fantasy_name": "L. Mari"
+    },
+    {
+      "player": "PROCIDA, GABRIELE",
+      "club": "MAD",
+      "position": "Forward",
+      "price": 4.1,
+      "fantasy_name": "G. Procida"
+    },
+    {
+      "player": "LAKIC, ARIJAN",
+      "club": "PAR",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "A. Lakic"
+    },
+    {
+      "player": "MAHMUTOGLU, MELIH",
+      "club": "ULK",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "M. Mahmutoglu"
+    },
+    {
+      "player": "DIOP, OUSMANE",
+      "club": "MIL",
+      "position": "Center",
+      "price": 4.0,
+      "fantasy_name": "O. Diop"
+    },
+    {
+      "player": "FLACCADORI, DIEGO",
+      "club": "MIL",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "D. Flaccadori"
+    },
+    {
+      "player": "AKELE, NICOLA",
+      "club": "MIL",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "N. Akele"
+    },
+    {
+      "player": "KALAITZAKIS, PANAGIOTIS",
+      "club": "PAN",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "P. Kalaitzakis"
+    },
+    {
+      "player": "PALATIN, GUY",
+      "club": "HTA",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "G. Palatin"
+    },
+    {
+      "player": "BLAYZER, OZ",
+      "club": "HTA",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "O. Blayzer"
+    },
+    {
+      "player": "TIMOR, BAR",
+      "club": "HTA",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "B. Timor"
+    },
+    {
+      "player": "MUTAF, DAVID",
+      "club": "IST",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "D. Mutaf"
+    },
+    {
+      "player": "MILJENOVIC, STEFAN",
+      "club": "RED",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "S. Miljenovic"
+    },
+    {
+      "player": "DANGUBIC, NEMANJA",
+      "club": "DUB",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "N. Dangubic"
+    },
+    {
+      "player": "KOUZELOGLOU, IOANNIS",
+      "club": "PAN",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "I. Kouzeloglou"
+    },
+    {
+      "player": "NETZIPOGLOU, OMIROS",
+      "club": "OLY",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "O. Netzipoglou"
+    },
+    {
+      "player": "JOKSIMOVIC, STEFAN",
+      "club": "BAS",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "S. Joksimovic"
+    },
+    {
+      "player": "SOUZA, PEDRO",
+      "club": "BAS",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "P. Souza"
+    },
+    {
+      "player": "DANILOVIC, UROS",
+      "club": "PAR",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "U. Danilovic"
+    },
+    {
+      "player": "VOSSENBERG, CASPAR",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "C. Vossenberg"
+    },
+    {
+      "player": "FISCHER, KILIAN",
+      "club": "MUN",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "K. Fischer"
+    },
+    {
+      "player": "BJELIC, ANDREJ",
+      "club": "RED",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "A. Bjelic"
+    },
+    {
+      "player": "KARUTASU, DARIUS",
+      "club": "IST",
+      "position": "Forward",
+      "price": 4.0,
+      "fantasy_name": "D. Karutasu"
+    },
+    {
+      "player": "AKSU, YAGIZ",
+      "club": "BES",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "Y. Aksu"
+    },
+    {
+      "player": "SUSIC, ANDRIJA",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "A. Susic"
+    },
+    {
+      "player": "JERKIC, NIKO",
+      "club": "MUN",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "N. Jerkic"
+    },
+    {
+      "player": "ALVES DE SOUZA, THIERRY HENRY",
+      "club": "BAS",
+      "position": "Center",
+      "price": 4.0,
+      "fantasy_name": "T. Alves de Souza"
+    },
+    {
+      "player": "BOURNELES, GEORGIOS",
+      "club": "OLY",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "G. Bourneles"
+    },
+    {
+      "player": "VARVARITIS, IASON",
+      "club": "PAN",
+      "position": "Guard",
+      "price": 4.0,
+      "fantasy_name": "I. Varvaritis"
+    }
+  ],
+  "coaches": [
+    {
+      "name": "Z. Obradovic",
+      "club": "PAN",
+      "price": "10"
+    },
+    {
+      "name": "G. Bartzokas",
+      "club": "OLY",
+      "price": "10"
+    },
+    {
+      "name": "P. Martinez",
+      "club": "MAD",
+      "price": "9"
+    },
+    {
+      "name": "S. Jasikevicius",
+      "club": "ULK",
+      "price": "9"
+    },
+    {
+      "name": "D. Itoudis",
+      "club": "HTA",
+      "price": "8.5"
+    },
+    {
+      "name": "A. Sekulic",
+      "club": "BAR",
+      "price": "8"
+    },
+    {
+      "name": "X. Pascual",
+      "club": "DUB",
+      "price": "8"
+    },
+    {
+      "name": "P. Laso",
+      "club": "IST",
+      "price": "7.5"
+    },
+    {
+      "name": "T. Masiulis",
+      "club": "ZAL",
+      "price": "7.5"
+    },
+    {
+      "name": "G. Poeta",
+      "club": "MIL",
+      "price": "7"
+    },
+    {
+      "name": "I. Navarro",
+      "club": "RED",
+      "price": "7"
+    },
+    {
+      "name": "X. Albert",
+      "club": "PAM",
+      "price": "7"
+    },
+    {
+      "name": "J. Penarroya",
+      "club": "PAR",
+      "price": "6.5"
+    },
+    {
+      "name": "O. Kattash",
+      "club": "TEL",
+      "price": "6.5"
+    },
+    {
+      "name": "T. Parker",
+      "club": "ASV",
+      "price": "6"
+    },
+    {
+      "name": "D. Alimpijevic",
+      "club": "BES",
+      "price": "6"
+    },
+    {
+      "name": "P. Galbiati",
+      "club": "BAS",
+      "price": "5"
+    },
+    {
+      "name": "A. Mumbru",
+      "club": "VIR",
+      "price": "5"
+    },
+    {
+      "name": "A. Gavel",
+      "club": "MUN",
+      "price": "5"
+    },
+    {
+      "name": "M. Lefevre",
+      "club": "PRS",
+      "price": "5"
+    }
+  ],
+  "unmatched": [
+    {
+      "id": 11514,
+      "name": "P. Mills",
+      "club": "ASV",
+      "position": "Guard",
+      "price": "12.3",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 3773,
+      "name": "N. Mirotic",
+      "club": "VBC",
+      "position": "Forward",
+      "price": "11.6",
+      "our_club": "PAM",
+      "candidates": []
+    },
+    {
+      "id": 11527,
+      "name": "T. Warren",
+      "club": "PBB",
+      "position": "Forward",
+      "price": "11.5",
+      "our_club": "PRS",
+      "candidates": []
+    },
+    {
+      "id": 3822,
+      "name": "J. Bolomboy",
+      "club": "ASV",
+      "position": "Center",
+      "price": "10.4",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 11516,
+      "name": "J. Crowder",
+      "club": "ASV",
+      "position": "Forward",
+      "price": "9.5",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 11518,
+      "name": "M. Dossou-yovo",
+      "club": "ASV",
+      "position": "Forward",
+      "price": "9.4",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 11517,
+      "name": "T. Washington",
+      "club": "ASV",
+      "position": "Guard",
+      "price": "9.3",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 8463,
+      "name": "K. Jones",
+      "club": "EFS",
+      "position": "Center",
+      "price": "8.8",
+      "our_club": "IST",
+      "candidates": []
+    },
+    {
+      "id": 11519,
+      "name": "H. Besson",
+      "club": "ASV",
+      "position": "Guard",
+      "price": "8.8",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 7338,
+      "name": "B. Gach",
+      "club": "ASV",
+      "position": "Forward",
+      "price": "8.7",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 11493,
+      "name": "M. Sissoko",
+      "club": "BJK",
+      "position": "Center",
+      "price": "8.6",
+      "our_club": "BES",
+      "candidates": []
+    },
+    {
+      "id": 12145,
+      "name": "N. Smith Jr",
+      "club": "RMB",
+      "position": "Guard",
+      "price": "8.5",
+      "our_club": "MAD",
+      "candidates": []
+    },
+    {
+      "id": 7243,
+      "name": "N. Sestina",
+      "club": "ASV",
+      "position": "Forward",
+      "price": "7.9",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 3826,
+      "name": "F. Ntilikina",
+      "club": "PBB",
+      "position": "Guard",
+      "price": "7.8",
+      "our_club": "PRS",
+      "candidates": []
+    },
+    {
+      "id": 3960,
+      "name": "T. Blatt",
+      "club": "HTA",
+      "position": "Guard",
+      "price": "7.7",
+      "our_club": "HTA",
+      "candidates": []
+    },
+    {
+      "id": 11520,
+      "name": "Y. Pons",
+      "club": "ASV",
+      "position": "Forward",
+      "price": "7.5",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 11539,
+      "name": "E. Valtonen",
+      "club": "VBC",
+      "position": "Forward",
+      "price": "7.2",
+      "our_club": "PAM",
+      "candidates": []
+    },
+    {
+      "id": 4129,
+      "name": "M. Cale",
+      "club": "ASV",
+      "position": "Guard",
+      "price": "7.1",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 3891,
+      "name": "V. Brown",
+      "club": "BJK",
+      "position": "Forward",
+      "price": "7",
+      "our_club": "BES",
+      "candidates": [
+        "BROWN, ANTHONY"
+      ]
+    },
+    {
+      "id": 3952,
+      "name": "M. Jaiteh",
+      "club": "DUB",
+      "position": "Center",
+      "price": "6.8",
+      "our_club": "DUB",
+      "candidates": []
+    },
+    {
+      "id": 11523,
+      "name": "S. Hunter",
+      "club": "MTA",
+      "position": "Center",
+      "price": "5.9",
+      "our_club": "TEL",
+      "candidates": []
+    },
+    {
+      "id": 3954,
+      "name": "K. Diop",
+      "club": "KBA",
+      "position": "Center",
+      "price": "5.8",
+      "our_club": "BAS",
+      "candidates": []
+    },
+    {
+      "id": 4215,
+      "name": "M. Heidegger",
+      "club": "HTA",
+      "position": "Guard",
+      "price": "5.8",
+      "our_club": "HTA",
+      "candidates": []
+    },
+    {
+      "id": 11531,
+      "name": "N. Boungou-colo",
+      "club": "PBB",
+      "position": "Forward",
+      "price": "5.7",
+      "our_club": "PRS",
+      "candidates": []
+    },
+    {
+      "id": 7231,
+      "name": "B. Dessert",
+      "club": "EFS",
+      "position": "Center",
+      "price": "5.5",
+      "our_club": "IST",
+      "candidates": []
+    },
+    {
+      "id": 3978,
+      "name": "E. Ndiaye",
+      "club": "RMB",
+      "position": "Forward",
+      "price": "5",
+      "our_club": "MAD",
+      "candidates": []
+    },
+    {
+      "id": 11510,
+      "name": "F. Bourdillon",
+      "club": "HTA",
+      "position": "Guard",
+      "price": "5",
+      "our_club": "HTA",
+      "candidates": []
+    },
+    {
+      "id": 3985,
+      "name": "D. Lighty",
+      "club": "ASV",
+      "position": "Forward",
+      "price": "4.8",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 3994,
+      "name": "Y. Ouattara",
+      "club": "PBB",
+      "position": "Guard",
+      "price": "4.8",
+      "our_club": "PRS",
+      "candidates": []
+    },
+    {
+      "id": 11521,
+      "name": "M. Fodzo Dada",
+      "club": "ASV",
+      "position": "Guard",
+      "price": "4.8",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 3979,
+      "name": "G. Larentzakis",
+      "club": "OLY",
+      "position": "Guard",
+      "price": "4.6",
+      "our_club": "OLY",
+      "candidates": []
+    },
+    {
+      "id": 4005,
+      "name": "E. Jackson",
+      "club": "ASV",
+      "position": "Forward",
+      "price": "4.6",
+      "our_club": "ASV",
+      "candidates": []
+    },
+    {
+      "id": 7239,
+      "name": "I. Almansa",
+      "club": "RMB",
+      "position": "Forward",
+      "price": "4.5",
+      "our_club": "MAD",
+      "candidates": []
+    },
+    {
+      "id": 4061,
+      "name": "E. Mantzoukas",
+      "club": "PAO",
+      "position": "Forward",
+      "price": "4.5",
+      "our_club": "PAN",
+      "candidates": []
+    },
+    {
+      "id": 7239,
+      "name": "I. Almansa",
+      "club": "RMB",
+      "position": "Forward",
+      "price": "4.5",
+      "our_club": "MAD",
+      "candidates": []
+    },
+    {
+      "id": 4038,
+      "name": "D. Moraitis",
+      "club": "PAO",
+      "position": "Guard",
+      "price": "4.2",
+      "our_club": "PAN",
+      "candidates": []
+    },
+    {
+      "id": 4003,
+      "name": "E. Shahrvin",
+      "club": "PBB",
+      "position": "Center",
+      "price": "4",
+      "our_club": "PRS",
+      "candidates": []
+    },
+    {
+      "id": 4023,
+      "name": "M. Bosnjakovic",
+      "club": "PAR",
+      "position": "Guard",
+      "price": "4",
+      "our_club": "PAR",
+      "candidates": []
+    },
+    {
+      "id": 4026,
+      "name": "B. Yildizli",
+      "club": "EFS",
+      "position": "Forward",
+      "price": "4",
+      "our_club": "IST",
+      "candidates": []
+    },
+    {
+      "id": 4036,
+      "name": "M. Eksioglu",
+      "club": "FBT",
+      "position": "Guard",
+      "price": "4",
+      "our_club": "ULK",
+      "candidates": []
+    },
+    {
+      "id": 4051,
+      "name": "G. Kalaitzakis",
+      "club": "PAO",
+      "position": "Guard",
+      "price": "4",
+      "our_club": "PAN",
+      "candidates": [
+        "KALAITZAKIS, PANAGIOTIS"
+      ]
+    },
+    {
+      "id": 7254,
+      "name": "I. Segev",
+      "club": "HTA",
+      "position": "Center",
+      "price": "4",
+      "our_club": "HTA",
+      "candidates": []
+    },
+    {
+      "id": 8681,
+      "name": "A. Nedeljkovic",
+      "club": "CZV",
+      "position": "Forward",
+      "price": "4",
+      "our_club": "RED",
+      "candidates": []
+    },
+    {
+      "id": 8770,
+      "name": "R. Fenemen",
+      "club": "EFS",
+      "position": "Guard",
+      "price": "4",
+      "our_club": "IST",
+      "candidates": []
+    },
+    {
+      "id": 9061,
+      "name": "M. Baiocchi",
+      "club": "VIR",
+      "position": "Guard",
+      "price": "4",
+      "our_club": "VIR",
+      "candidates": []
+    },
+    {
+      "id": 11497,
+      "name": "V. Medarevic",
+      "club": "CZV",
+      "position": "Center",
+      "price": "4",
+      "our_club": "RED",
+      "candidates": []
+    },
+    {
+      "id": 11533,
+      "name": "U. Mijailovic",
+      "club": "PAR",
+      "position": "Forward",
+      "price": "4",
+      "our_club": "PAR",
+      "candidates": []
+    }
+  ],
+  "absent_from_fantasy": [
+    {
+      "player": "LLULL, SERGIO",
+      "club": "MAD",
+      "position": "Guard"
+    },
+    {
+      "player": "ROGKAVOPOULOS, NIKOLAOS",
+      "club": "PAN",
+      "position": "Forward"
+    },
+    {
+      "player": "PAPAGIANNIS, GEORGIOS",
+      "club": "IST",
+      "position": "Center"
+    }
+  ]
+}

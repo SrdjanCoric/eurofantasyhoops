@@ -1,0 +1,114 @@
+{
+  "club": "RED",
+  "sources": [
+    {
+      "site": "aba-liga.com",
+      "pattern": "https://aba-liga.com/game-boxscore/<gameId>",
+      "works": false,
+      "has_minutes": true,
+      "rating_column": "IND (index)",
+      "covers": "ABA League regular season/playoffs only",
+      "notes": "Publishes full FIBA-style box scores with an index/rating column for ABA League games, but does not cover preseason friendlies or the Crete/Nicosia tournaments. Checked for September 2026 friendlies (Mladost Zemun, Olympiacos, Aris) and found nothing - dead end for preseason collection."
+    },
+    {
+      "site": "kls.rs",
+      "pattern": "https://kls.rs/ (Serbian league site)",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Serbian domestic league (KLS) only",
+      "notes": "Not checked in depth this round, but KLS covers Serbian league play, not EuroLeague club preseason friendlies against Greek/Israeli/foreign opposition. Unlikely to carry these games."
+    },
+    {
+      "site": "kkcrvenazvezda.rs",
+      "pattern": "https://www.kkcrvenazvezda.rs/news/... or /calendar",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Club news, schedule, recaps",
+      "notes": "Official club site publishes prose recaps and schedule but no box score tables for preseason friendlies, at least not surfaced via web search/fetch. News section not indexed with per-game stat pages."
+    },
+    {
+      "site": "mozzartsport.com",
+      "pattern": "https://www.mozzartsport.com/kosarka/vesti/uzivo-<slug>/<id>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Live text commentary of Crvena Zvezda games",
+      "notes": "Runs live-blog ('uzivo'/'KRAJ') threads for these friendlies with score updates and narrative, but the fetched content did not surface a structured box score table (may be rendered client-side / behind live-blog widget not captured by fetch tool). Worth a manual re-check with a scraper that renders JS.",
+      "example": "https://www.mozzartsport.com/kosarka/vesti/uzivo-crvena-zvezda-olimpijakos/373033"
+    },
+    {
+      "site": "basketballsphere.com",
+      "pattern": "https://basketballsphere.com/<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "English-language recap with top scorers only",
+      "notes": "Covered Mladost Zemun and Nicosia games but only lists 3-4 top scorers with points, no full box score, no minutes/rebounds/assists for the full roster."
+    },
+    {
+      "site": "sportando.basketball",
+      "pattern": "https://sportando.basketball/en/<slug>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "English recap, top performers only",
+      "notes": "Same limitation as basketballsphere - only 2-3 named scorers, no full lineup stats."
+    },
+    {
+      "site": "hotsport.rs / sportinjo.informer.rs / kurir.rs / espreso.co.rs / sportklub.rs / meridiansport.rs",
+      "pattern": "various article URLs",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "Serbian sports media recaps",
+      "notes": "Multiple Serbian outlets covered both the Mladost Zemun (102-68) and Olympiacos Nicosia (87-89) games, but every article found is a narrative recap naming only the top 3-5 scorers (e.g. Baldwin, Ojeleye, Nwora, Carter for Mladost; Moneke, Nwora, Motley for Olympiacos) plus occasional assist totals for 1-2 players. None published a full box score table. Per collection rules, a prose recap naming top scorers is not a box score, so no game file was written from these."
+    },
+    {
+      "site": "basket.org.cy",
+      "pattern": "unknown - not reached",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Cyprus federation - unlikely to cover a club friendly tournament (Neofytos Chandriotis is privately organized by Pneuma Promotions, not a federation competition)",
+      "notes": "No indexed page found linking Cyprus federation to this tournament's box scores."
+    },
+    {
+      "site": "pneumapromotions.com",
+      "pattern": "https://pneumapromotions.com/",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Tournament organizer site for the payabl. / Neofytos Chandriotis tournament in Nicosia",
+      "notes": "WebFetch returned HTTP 403 Forbidden - could not inspect for live-stats or box-score links. Worth a manual browser check; this is the organizer of the Sept 11/13 Nicosia tournament (Olympiacos, Aris, Maccabi, Crvena Zvezda)."
+    },
+    {
+      "site": "fibalivestats.dcd.shared.geniussports.com",
+      "pattern": "https://fibalivestats.dcd.shared.geniussports.com/u/<code>/<gameId>/",
+      "works": false,
+      "has_minutes": null,
+      "rating_column": null,
+      "covers": "Would carry full FIBA LiveStats box scores if the tournament uses Genius Sports, but no specific game-id link was found via search for the Neofytos Chandriotis 2026 games",
+      "notes": "No direct link surfaced by search. If a future collector finds the game id (e.g. shared by tournament organizer, team, or broadcaster on social media), this URL shape gives full box scores with an EFF/rating column."
+    },
+    {
+      "site": "x.com (Twitter)",
+      "pattern": "https://x.com/<handle>/status/<id>",
+      "works": false,
+      "has_minutes": false,
+      "rating_column": null,
+      "covers": "N/A",
+      "notes": "The provided tweet link (https://x.com/We_The_South_GR/status/2098502194869715114) for the Olympiacos Nicosia game could not be fetched - WebFetch returned HTTP 402 Payment Required for x.com. Even if reachable, tweets typically show a graphic/score, not a full box score."
+    },
+    {
+      "site": "fibalivestats.dcd.shared.geniussports.com",
+      "pattern": "https://fibalivestats.dcd.shared.geniussports.com/u/KOK/<gameId>/",
+      "works": true,
+      "has_minutes": true,
+      "rating_column": "eff_1 (PIR)",
+      "covers": "Neofytos Chandriotis tournament games hosted by KOK",
+      "notes": "Game 2885586 supplied the complete Crvena Zvezda–Aris box score (18 September 2026)."
+    }
+  ]
+}

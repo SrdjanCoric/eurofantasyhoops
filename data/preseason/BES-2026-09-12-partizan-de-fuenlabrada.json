@@ -1,0 +1,25 @@
+{
+  "club": "BES",
+  "opponent": "Partizan de Fuenlabrada",
+  "date": "2026-09-12",
+  "score": [108, 74],
+  "source": "https://pbs.twimg.com/media/HSCw8IgaIAAsXq8?format=jpg&name=orig",
+  "source_kind": "image",
+  "found_via": "The BasketNews tracker linked the full-size official FIBA box-score sheet mirrored from the Belgrade friendly.",
+  "collected_at": "2026-09-18",
+  "verified": true,
+  "lines": [
+    {"name": "Devon Durrell Dotson", "minutes": 13.18, "points": 3, "pir": 6},
+    {"name": "Daquan Jeffries", "minutes": 23.50, "points": 10, "pir": 10},
+    {"name": "David De Julius", "minutes": 23.13, "points": 8, "pir": 11},
+    {"name": "Berk Ugurlu", "minutes": 19.63, "points": 10, "pir": 14},
+    {"name": "Conor Morgan", "minutes": 21.23, "points": 13, "pir": 16},
+    {"name": "Yagiz Aksu", "minutes": 14.28, "points": 3, "pir": 0},
+    {"name": "Metecan Birsen", "minutes": 0.0, "points": 0, "pir": 0},
+    {"name": "Scott Wilbekin", "minutes": 0.0, "points": 0, "pir": 0},
+    {"name": "Anthony Lejohn Brown", "minutes": 21.80, "points": 11, "pir": 17},
+    {"name": "Jaylen Nowell", "minutes": 23.57, "points": 15, "pir": 17},
+    {"name": "Wenyen Gabriel", "minutes": 23.0, "points": 21, "pir": 31},
+    {"name": "Ante Zizic", "minutes": 17.0, "points": 14, "pir": 23}
+  ]
+}
