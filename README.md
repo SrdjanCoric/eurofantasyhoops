@@ -14,12 +14,56 @@ elfantasy injuries --team PAN
 [AGENTS.md](AGENTS.md) first. It carries the cutoff date, what has already been
 read, the routes that work, and the dead ends not worth walking again.
 
+## How a projection is built
+
+Expected PIR is the player's recent minutes times his PIR per minute:
+
+- **Minutes** come from every game the player was in the squad for, newest
+  weighted most (each older game counts 0.7 of the next). Sitting in the squad
+  without playing is 0 minutes. The result is scaled by the chance he dresses,
+  read from his club's last five games: dressed in all five is 93%, four of
+  five 82%, three of five 75%. Games missed through a reported injury (the
+  injury report or `data/absences.json`) do not count against him.
+- **PIR per minute** is this season's, pulled toward last season's own rate by
+  150 imaginary minutes — or, for a player with no EuroLeague season behind
+  him, toward this season's position average by 30 — so a hot start is not
+  taken as skill.
+- Then injuries (out = 0, doubtful = 60%), home or away, and the side's chance
+  of winning. The opponent's defence is ignored.
+
+Last season's numbers alone are used for a player who has not appeared yet.
+Replaying every round of 2025-26 with only what was known beforehand, the
+dress chance and last season's rate together picked a better top 30 through
+about round 20 and were neutral after; the dress chance alone removed most of
+the overestimate at the top. Splitting the opponent's defence by guard,
+forward and center predicted nothing in either 2024-25 or 2025-26 — it mostly
+counts how many minutes opponents played at the position — so the matchup
+cards show only each club's overall PIR allowed, which is a small nudge.
+
+Every report run saves the next round's projections to
+`data/projections/<season>-R<round>.json`, rewriting games that have not tipped
+off and leaving started ones alone, so each round can later be scored against
+what the report actually showed.
+
+Preseason friendlies are **off by default**. Replayed against Round 1 of
+2026-27, projections driven by preseason picked a top 30 that averaged 10.9
+PIR; last season's numbers alone picked one that averaged 13.4. Friendlies can
+still be switched on with the report's **Include preseason** box. On the
+command line they are used unless `--no-preseason` is passed. Either way they
+only stand in for players with no EuroLeague history.
+
+```
+./refresh.sh                    # report with a preseason switch, off when opened
+./refresh.sh --no-preseason     # skip preseason collection entirely
+elfantasy --no-preseason project --explain
+```
+
 ## Where the data comes from
 
 | Data | Source | Notes |
 | --- | --- | --- |
 | Clubs, rosters, schedule | `api-live.euroleague.net/v2` | Official, public, no API key |
-| Player statistics | `api-live.euroleague.net/v3` | Season totals, divided per game here |
+| Player statistics | `api-live.euroleague.net/v3` | Box score of every game; the season table lags a round |
 | Injuries | BasketNews injury report | All 20 clubs, updated daily, scraped |
 | Preseason results | BasketNews preseason tracker | Team level only, scraped |
 | Win probability | Computed | Elo fitted on completed games |

@@ -1,0 +1,164 @@
+{
+  "_comment": [
+    "Injuries the BasketNews report does not carry yet, checked by hand",
+    "against other sources. Each entry stops counting after its 'until'",
+    "date, so a stale one drops out on its own instead of keeping a fit",
+    "player on the sidelines. BasketNews wins whenever it lists the same",
+    "player, since it is updated daily."
+  ],
+  "injuries": [
+    {
+      "player": "Nikola Milutinov",
+      "club": "OLY",
+      "status": "doubtful",
+      "note": "Tendonitis; missed Rounds 2-3, estimated return 9 October",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "rotowire (28 Sep)"
+    },
+    {
+      "player": "Shane Larkin",
+      "club": "ULK",
+      "status": "doubtful",
+      "note": "Undisclosed; missed Rounds 1-3",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "basketnews, rotowire (2 Oct)"
+    },
+    {
+      "player": "Daniel Theis",
+      "club": "TEL",
+      "status": "doubtful",
+      "note": "Ankle; missed Round 3 at Panathinaikos",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "rotowire (2 Oct)"
+    },
+    {
+      "player": "Lamar Stevens",
+      "club": "PAR",
+      "status": "doubtful",
+      "note": "Finger/hand; missed Round 3 vs Bayern",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "rotowire, basketnews (2 Oct)"
+    },
+    {
+      "player": "Johnathan Motley",
+      "club": "RED",
+      "status": "doubtful",
+      "note": "Groin strain in Round 3",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "rotowire (2 Oct)"
+    },
+    {
+      "player": "Patrick Baldwin",
+      "club": "RED",
+      "status": "doubtful",
+      "note": "Back; missed Round 3 vs Efes",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "rotowire (1 Oct)"
+    },
+    {
+      "player": "Nikola Djurisic",
+      "club": "RED",
+      "status": "out",
+      "note": "Quadriceps; missed Round 3; the fantasy game lists him injured (0%)",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "official Round 3 report, fantasy game (3 Oct)"
+    },
+    {
+      "player": "Saben Lee",
+      "club": "ZAL",
+      "status": "doubtful",
+      "note": "Hamstring; missed Round 3 at Paris",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "rotowire (1 Oct)"
+    },
+    {
+      "player": "Tomer Ginat",
+      "club": "HTA",
+      "status": "doubtful",
+      "note": "Knee; missed Rounds 2-3",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "rotowire (1 Oct)"
+    },
+    {
+      "player": "Jacob Toppin",
+      "club": "HTA",
+      "status": "doubtful",
+      "note": "Leg; missed Round 3",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "rotowire (1 Oct)"
+    },
+    {
+      "player": "TyTy Washington",
+      "club": "ASV",
+      "status": "doubtful",
+      "note": "Ankle; missed Rounds 1-3",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "rotowire (2 Oct)"
+    },
+    {
+      "player": "Joffrey Lauvergne",
+      "club": "PAR",
+      "status": "doubtful",
+      "note": "Calf; has not played this season",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "basketballsphere, rotowire"
+    },
+    {
+      "player": "Edwin Jackson",
+      "club": "ASV",
+      "status": "doubtful",
+      "note": "Left out of the squad in Rounds 1-3 (coach's decision)",
+      "round": "Round 4",
+      "until": "2026-10-09",
+      "source": "basketnews"
+    },
+    {
+      "player": "Kevin Kokila",
+      "club": "VIR",
+      "status": "out",
+      "note": "Torn right thigh biceps; 2-3 weeks from 24 September",
+      "round": "Rounds 1-4",
+      "until": "2026-10-10",
+      "source": "basketnews, basketballsphere"
+    },
+    {
+      "player": "Amir Coffey",
+      "club": "HTA",
+      "status": "out",
+      "note": "Leg (calf) injury; out several weeks",
+      "round": "Several weeks",
+      "until": "2026-10-15",
+      "source": "rotowire, basketballsphere"
+    },
+    {
+      "player": "Mady Sissoko",
+      "club": "BES",
+      "status": "out",
+      "note": "Contract frozen over a health issue; has not played",
+      "round": "Indefinitely",
+      "until": "2026-10-31",
+      "source": "basketballsphere, rotowire"
+    },
+    {
+      "player": "Nadir Hifi",
+      "club": "PRS",
+      "status": "doubtful",
+      "note": "Left ankle; left the 11 Oct French league game vs Strasbourg after ~31 minutes, limping. No diagnosis yet",
+      "round": "Round 5",
+      "until": "2026-10-14",
+      "source": "bebasket.fr (11 Oct)"
+    }
+  ]
+}

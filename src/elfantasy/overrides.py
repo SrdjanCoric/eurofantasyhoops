@@ -16,9 +16,10 @@ from __future__ import annotations
 import json
 import logging
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
-from .models import Player
+from .models import Injury, InjuryStatus, Player
 from .names import best_match, normalise
 
 log = logging.getLogger(__name__)
@@ -27,6 +28,9 @@ _DATA = Path(__file__).resolve().parents[2] / "data"
 PATH = _DATA / "roster-overrides.json"
 POSITIONS = _DATA / "positions.json"
 FANTASY = _DATA / "fantasy-positions.json"
+INJURIES = _DATA / "injury-overrides.json"
+GAME_INJURIES = _DATA / "game-injuries.json"
+DEFENCE = _DATA / "defence-reputation.json"
 
 
 def fantasy(path: Path | None = None) -> dict:
@@ -43,6 +47,74 @@ def fantasy(path: Path | None = None) -> dict:
     except (OSError, ValueError) as error:
         log.warning("ignoring fantasy roster: %s", error)
         return {}
+
+
+def injuries(path: Path | None = None, *, today: date | None = None) -> list[Injury]:
+    """Hand-checked injuries the daily report does not carry, still in date."""
+    path = path or INJURIES
+    today = today or date.today()
+    try:
+        rows = json.loads(path.read_text()).get("injuries", [])
+    except (OSError, ValueError) as error:
+        log.warning("ignoring injury overrides: %s", error)
+        return []
+    return [
+        Injury(
+            player_name=row["player"],
+            team_code=row["club"],
+            status=InjuryStatus(row["status"]),
+            note=row.get("note", ""),
+            round_label=row.get("round", ""),
+            source="manual",
+        )
+        for row in rows
+        if date.fromisoformat(row["until"]) >= today
+    ]
+
+
+def game_injuries(path: Path | None = None) -> list[Injury]:
+    """The fantasy game's own flags: out, or a chance of playing under 100%.
+
+    Written by ``elfantasy prices`` for the round the game has priced. The
+    game does not say why, so the note carries only the chance.
+    """
+    path = path or GAME_INJURIES
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    label = f"Round {data.get('round', '')}"
+    return [
+        Injury(
+            player_name=row["player"],
+            team_code=row["club"],
+            status=InjuryStatus.OUT if row["chance"] <= 0 else InjuryStatus.DOUBTFUL,
+            note=f"Fantasy game: {row['chance']:.0%} chance of playing",
+            round_label=label,
+            source="game",
+        )
+        for row in data.get("players", [])
+    ]
+
+
+def defenders(path: Path | None = None) -> dict[tuple[str, str], dict]:
+    """Players known as poor or as top defenders, keyed by club and normalised name.
+
+    Reputation, not a statistic: each entry in ``data/defence-reputation.json``
+    cites a scouting report, award or article that calls the player's defence
+    a weakness (``weak``) or a strength (``strong``). The value carries which,
+    and the short reason shown beside the name.
+    """
+    try:
+        data = json.loads((path or DEFENCE).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        log.warning("ignoring defence reputations: %s", error)
+        return {}
+    return {
+        (row["club"], normalise(row["player"])): {"kind": kind, "note": row.get("note", "")}
+        for kind in ("weak", "strong")
+        for row in data.get(kind, [])
+    }
 
 
 def load(path: Path | None = None) -> list[dict]:
@@ -94,16 +166,51 @@ def prices(path: Path | None = None, roster: list[Player] | None = None) -> dict
     against ``roster``, which by now may well list the player — the feed had no
     Valanciunas on 12 September and does on the 20th.
     """
+    return _column("price", path, roster)
+
+
+def points(path: Path | None = None, roster: list[Player] | None = None) -> dict[str, float]:
+    """The fantasy game's own points per game so far, keyed by roster name."""
+    return _column("points", path, roster)
+
+
+def owned(path: Path | None = None, roster: list[Player] | None = None) -> dict[str, float]:
+    """Percent of the game's teams that have each player, keyed by roster name."""
+    return _column("owned", path, roster)
+
+
+def price_log(path: Path | None = None, roster: list[Player] | None = None) -> dict[str, dict[int, float]]:
+    """Each player's price at the start of every round, keyed by roster name.
+
+    The history file is keyed by the game's own player id, so only players
+    whose id the last price refresh recorded are here.
+    """
+    from . import prices
+
+    if not prices.HISTORY.exists():
+        return {}
+    history = json.loads(prices.HISTORY.read_text(encoding="utf-8"))
+    out: dict[str, dict[int, float]] = {}
+    for name, raw in _column("id", path, roster).items():
+        key = str(int(raw))
+        log = {int(number): row[key] for number, row in history.items() if key in row}
+        if log:
+            out[name] = dict(sorted(log.items()))
+    return out
+
+
+def _column(key: str, path: Path | None, roster: list[Player] | None) -> dict[str, float]:
+    """One numeric field of the fantasy file, keyed by roster name."""
     data = fantasy(path)
-    charged = {
-        entry["player"]: entry["price"]
+    values = {
+        entry["player"]: float(entry[key])
         for entry in data.get("players", [])
-        if entry.get("player") and entry.get("price") is not None
+        if entry.get("player") and entry.get(key) is not None
     }
     for name, entry in _resolved(data, roster).items():
-        if entry.get("price") is not None and name not in charged:
-            charged[name] = float(entry["price"])
-    return charged
+        if entry.get(key) is not None and name not in values:
+            values[name] = float(entry[key])
+    return values
 
 
 def _resolved(data: dict, roster: list[Player] | None) -> dict[str, dict]:
@@ -166,7 +273,9 @@ def supplement(players: list[Player]) -> list[Player]:
     if not data:
         return players
 
-    known = {(p.team_code, p.name.split(",")[0].upper()) for p in players}
+    # Surnames are compared without suffixes: the feed's "WASHINGTON JR" is the
+    # game's "T. Washington", not a second player.
+    known = {(p.team_code, normalise(p.name.split(",")[0])) for p in players}
     added = []
     for entry in data.get("unmatched", []):
         club, name = entry.get("our_club"), entry.get("name")
@@ -175,8 +284,10 @@ def supplement(players: list[Player]) -> list[Player]:
         if entry.get("player"):
             continue  # pinned by hand to a roster player, so already listed
         roster_name = _roster_name(name)
-        if (club, roster_name.split(",")[0]) in known:
+        if (club, normalise(roster_name.split(",")[0])) in known:
             continue
+        # The game can list one player twice; add him once.
+        known.add((club, normalise(roster_name.split(",")[0])))
         added.append(
             Player(
                 code=f"FG-{club}-{roster_name.split(',')[0]}",

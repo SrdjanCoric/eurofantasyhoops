@@ -77,7 +77,7 @@
   }
 
   .wrap {
-    max-width: 1180px;
+    max-width: 1320px;
     margin: 0 auto;
     padding-inline: 20px;
     padding-block: 36px 72px;
@@ -226,6 +226,32 @@
   }
 
   .field input::placeholder { color: var(--muted); }
+  .field.budget { flex: 0 1 150px; }
+
+  /* ---------- best pick within budget ---------- */
+
+  .bestpick { margin: 0 0 18px; }
+  .bestpick .head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .bestpick .head p { margin: 0; color: var(--ink-soft); font-size: 13.5px; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .pick {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+  }
+  .pick .pos { font: 500 10.5px/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .pick .name { font: 600 17px/1.25 "IBM Plex Sans", sans-serif; margin: 6px 0 2px; color: var(--ink); }
+  .pick .meta { font-size: 12.5px; color: var(--ink-soft); }
+  .pick .big { font: 600 26px/1 "IBM Plex Mono", monospace; color: var(--accent); margin: 10px 0 2px; }
+  .pick .big small { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .pick .alts { margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--ink-soft); }
+  .pick.none { border-left-color: var(--line); color: var(--muted); }
 
   .toggle {
     display: inline-flex;
@@ -295,6 +321,32 @@
   .count { font: 400 13px/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
 
   /* ---------- fixtures ---------- */
+
+  .turn-head {
+    font: 600 13px/1.2 "IBM Plex Mono", monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 24px 0 12px;
+  }
+  .turn-head:first-child { margin-top: 0; }
+  .matchups > summary { list-style: none; cursor: pointer; }
+  .matchups > summary::-webkit-details-marker { display: none; }
+  .matchups > summary h2::before { content: "▾ "; color: var(--muted); }
+  .matchups:not([open]) > summary h2::before { content: "▸ "; }
+  .fixture > header { cursor: pointer; }
+  .fixture.collapsed > :not(header) { display: none; }
+  .fixture .players { font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line-soft); border-radius: 4px; background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+  .fixture .players[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
+  .pager .fold-all { margin-left: auto; font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line-soft); border-radius: 4px; background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+  .pager { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+  .pager .arrow {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+  }
+  .pager .arrow:disabled { opacity: 0.35; cursor: default; }
+  .pager-label { font-weight: 600; font-size: 17px; display: flex; flex-direction: column; align-items: center; min-width: 90px; }
+  .pager-label .sub { font-weight: 400; font-size: 11.5px; color: var(--muted); }
 
   .fixtures {
     display: grid;
@@ -431,9 +483,70 @@
   .unanswered b { font-weight: 600; }
   .unanswered span { color: var(--ink-soft); }
 
+  .fixture .score {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    margin: 2px 0 0;
+    font: 600 22px/1 "Barlow Condensed", "Arial Narrow", sans-serif;
+    color: var(--muted);
+  }
+  .fixture .score .right { text-align: right; }
+  .fixture .score .won { color: var(--ink); }
+  .pair .mins { font-size: 11px; color: var(--muted); }
+  .pair .n.big { color: var(--ok); font-weight: 600; }
+  .pair .total { border-top: 1px solid var(--line-soft); padding-top: 3px; margin-top: 2px; font-weight: 600; }
+  .pair .who.total { color: var(--muted); font-weight: 400; font-size: 12px; }
+
   @media (max-width: 460px) {
     .fixtures { grid-template-columns: 1fr; }
   }
+
+  /* ---------- schedule difficulty ---------- */
+
+  table.sched { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 620px; padding: 6px; }
+  table.sched th {
+    font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 6px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  table.sched th.club-col, table.sched td.club-col { text-align: left; }
+  table.sched td.club-col { padding: 6px 8px; white-space: nowrap; }
+  table.sched td.club-col button {
+    font: 600 13.5px/1.2 "IBM Plex Sans", sans-serif;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  table.sched td.club-col button:hover { color: var(--accent); text-decoration: underline; }
+  table.sched td.club-col .sub { display: block; color: var(--muted); font-size: 11.5px; }
+  table.sched td.avg { font: 600 13px/1 "IBM Plex Mono", monospace; text-align: center; color: var(--ink); }
+  table.sched td.fx {
+    border-radius: 6px;
+    padding: 7px 4px 6px;
+    text-align: center;
+    min-width: 62px;
+    color: var(--ink);
+  }
+  table.sched td.fx b { display: block; font: 600 12.5px/1.1 "IBM Plex Mono", monospace; }
+  table.sched td.fx span { display: block; font: 400 11px/1.2 "IBM Plex Mono", monospace; color: var(--ink-soft); margin-top: 2px; }
+  table.sched td.fx.dim { opacity: .35; }
+  table.sched td.fx.none { background: var(--surface-sunk); color: var(--muted); }
+
+  .legend { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+  .legend i { display: inline-block; width: 90px; height: 10px; border-radius: 5px;
+    background: linear-gradient(90deg,
+      color-mix(in oklab, var(--out) 55%, var(--surface)),
+      var(--surface-sunk),
+      color-mix(in oklab, var(--ok) 55%, var(--surface))); }
 
   /* ---------- form table ---------- */
 
@@ -482,6 +595,36 @@
   table.form .value { font-weight: 600; color: var(--accent); }
   table.form .who { font-weight: 500; }
   table.form .sub { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+  table.form td.up { color: var(--ok); font-weight: 600; }
+  table.form td.down { color: var(--out); }
+  table.form td.games-tip { position: relative; cursor: help; }
+  table.form td.games-tip .who { border-bottom: 1px dotted var(--muted); }
+  .gametip {
+    display: none; position: fixed; z-index: 50; left: 0; top: 0;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.18); text-align: left;
+    font: 400 12px/1.4 "IBM Plex Mono", ui-monospace, monospace; color: var(--ink); white-space: nowrap;
+  }
+  .gametip table { border-collapse: collapse; }
+  table.form .gametip th, table.form .gametip td {
+    padding: 2px 6px; text-align: right; border: 0; white-space: nowrap;
+    font: 400 12px/1.4 "IBM Plex Mono", ui-monospace, monospace; text-transform: none; letter-spacing: 0; background: none;
+  }
+  table.form .gametip th { color: var(--muted); font-weight: 500; }
+  table.form .gametip td:nth-child(2) { text-align: left; }
+  table.form .gametip tr.dnp td { color: var(--out); }
+  .gametip p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+  .allows { margin: 2px 0 6px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+  .allows b { color: var(--ink-soft); font-weight: 500; }
+  .missing { margin: 6px 0 0; font-size: 12px; color: var(--out); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .missing .right { text-align: right; }
+  .missing b { font-weight: 600; }
+  .missing .fringe { color: var(--muted); }
+  .missing [title] { cursor: help; }
+  .pair .cost { font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+  .pair .strongd { font-size: 10.5px; color: var(--ok); border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; cursor: help; }
+  .pair .weakd { font-size: 10.5px; color: var(--out); border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; cursor: help; }
+  .pair .doubt { font-size: 10.5px; color: var(--doubtful); background: var(--doubtful-soft); border-radius: 3px; padding: 0 4px; }
   table.form tr[data-status="out"] .who { text-decoration: line-through; text-decoration-color: var(--out); }
 
   .bar-cell { width: 92px; }
@@ -545,19 +688,145 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
+
+  /* My teams: the owner's fantasy squads, kept in the artifact's database. */
+  .credits > summary { list-style: none; cursor: pointer; }
+  .credits > summary::-webkit-details-marker { display: none; }
+  .credits > summary h2::before { content: "▾ "; color: var(--muted); }
+  .credits:not([open]) > summary h2::before { content: "▸ "; }
+  .myteams > summary { list-style: none; cursor: pointer; }
+  .myteams > summary::-webkit-details-marker { display: none; }
+  .myteams > summary h2::before { content: "▾ "; color: var(--muted); }
+  .myteams:not([open]) > summary h2::before { content: "▸ "; }
+  .teams-note { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .teams-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .team { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; min-width: 0; }
+  .team h3 { margin: 0; font-size: 16px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .team .tier { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .team .tier.t3 { background: var(--doubtful-soft); color: var(--doubtful); }
+  .team .total { margin-left: auto; font-size: 13px; color: var(--ink-soft); font-weight: 400; }
+  .team table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  .team td { padding: 3px 4px; border-top: 1px solid var(--line-soft); white-space: nowrap; }
+  .team td.nm { white-space: normal; }
+  .team td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .team tr.bench td { color: var(--ink-soft); }
+  .team .slot { color: var(--muted); font-size: 11px; width: 26px; }
+  .team .cap { display: inline-block; font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 50%; width: 15px; height: 15px; line-height: 15px; text-align: center; margin-left: 3px; }
+  .team .shared { font-size: 11px; color: var(--muted); }
+  .team .shared.hi { color: var(--out); font-weight: 600; }
+  .team .unknown { color: var(--out); }
+  .team .doubt { font-size: 10.5px; color: var(--doubtful); background: var(--doubtful-soft); border-radius: 3px; padding: 0 4px; }
+  .team .trades { font-size: 12px; color: var(--ink-soft); margin: 8px 0 0; }
+  .team .coach { font-size: 12px; color: var(--ink-soft); margin: 6px 0 0; }
+  .team .actions { margin-top: 8px; display: flex; gap: 6px; }
+  .team textarea { width: 100%; min-height: 190px; font: 12px/1.45 ui-monospace, Menlo, monospace; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-sunk); color: var(--ink); padding: 6px; }
+  .team .err { color: var(--out); font-size: 12px; }
+  .teams-btn { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-sunk); color: var(--ink); cursor: pointer; }
+  .team .swaps { margin-top: 10px; font-size: 12px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .team .swaps .teams-note { margin: 0 0 6px; }
+  .team .swaprow { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .team .swaps select, .team .swaps input { font: inherit; font-size: 12px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-sunk); color: var(--ink); max-width: 100%; }
+  .team .swaps input { flex: 1; min-width: 120px; }
+  .team .swaps ul { margin: 6px 0; padding-left: 16px; }
+  .team .swaps li { margin: 2px 0; }
+  .team .swaps .neg { color: var(--out); font-weight: 600; }
+  .team .swaps .pos { color: var(--accent); font-weight: 600; }
+  .team .swaps .warn { color: var(--doubtful); }
+  .team .swaps .sum { margin: 6px 0 0; }
+  .team .x { font: inherit; font-size: 11px; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 4px; }
+  .overlap { margin-top: 12px; font-size: 13px; overflow-x: auto; }
+  .overlap table { border-collapse: collapse; }
+  .overlap td, .overlap th { padding: 3px 7px; border: 1px solid var(--line-soft); text-align: center; }
+  .overlap th { font-weight: 600; font-size: 12px; }
+  .overlap td.hot { background: var(--out-soft); color: var(--out); font-weight: 600; }
 </style>
 
 <div class="wrap">
   <header class="masthead">
     <p class="eyebrow" id="eyebrow">EuroLeague 2026-27</p>
-    <h1>Pre-Tipoff Readiness</h1>
-    <p class="standfirst">
-      Who is fit and who is not, club by club, before a competitive ball has been thrown up.
-      No previous-season averages: until round 1 is played, the only current evidence is
-      availability and how the friendlies went.
+    <h1 id="title">Round Preview</h1>
+    <p class="standfirst" id="standfirst">
+      Who is fit, who is likely to win, and what each player is projected to score next round.
+      Projections use this season's games only: recent minutes times PIR per minute, with injuries applied.
     </p>
     <p class="provenance" id="provenance"></p>
   </header>
+
+  <details class="credits" id="credits" open>
+    <summary class="section-head">
+    <h2>Who gains credits next</h2>
+    <p>After each game a player's cost moves by about (that game's points − his cost) ÷ 25; a
+      missed game takes 0.1 off. This looks at each player's last 5 games played and drops his
+      best one in the "no best" columns, so a single huge night does not skew them. <b>Next</b> is
+      what his cost would gain from his next game if he scores like the other 4, best one left
+      out: (their average − today's cost) ÷ 25.
+      Players with fewer than 5 games are left out. Click a column to sort; click this heading to fold the section away.
+      <b>Coaches</b> score only the result, and their cost follows its own steps (about +0.1,
+      +0.3 or +0.4 for a win, −0.3, −0.4 or −0.65 for a loss), so a coach's Next is what
+      he gained over the other 4 games ÷ 4.</p>
+    </summary>
+  <div class="controls">
+    <div class="segmented" id="cg-pos" role="group" aria-label="Position">
+      <button type="button" data-position="" aria-pressed="true">All</button>
+      <button type="button" data-position="Guard" aria-pressed="false">Guards</button>
+      <button type="button" data-position="Forward" aria-pressed="false">Forwards</button>
+      <button type="button" data-position="Center" aria-pressed="false">Centers</button>
+      <button type="button" data-position="Coach" aria-pressed="false">Coaches</button>
+    </div>
+    <div class="segmented" id="cg-top" role="group" aria-label="How many players">
+      <button type="button" data-top="20" aria-pressed="true">Top 20</button>
+      <button type="button" data-top="50" aria-pressed="false">Top 50</button>
+    </div>
+    <label class="toggle" for="cg-fit"><input id="cg-fit" type="checkbox" checked> Hide unavailable</label>
+  </div>
+  <div class="tablewrap">
+    <table class="form" id="cgtable">
+      <thead>
+        <tr>
+          <th class="num" scope="col">#</th>
+          <th scope="col">Player</th>
+          <th class="sortable num" data-key="price" scope="col">Cost</th>
+          <th class="sortable num" data-key="gained" scope="col" title="Credits his cost actually moved over his last 5 games played, from the game's own price lists">Gained L5</th>
+          <th class="sortable num" data-key="best" scope="col" title="His best game of the 5, in fantasy points, and the credits that one game added">Best game</th>
+          <th class="sortable num" data-key="trimmed" scope="col" title="Credits gained over the other 4 games, with the best game taken out">Gained, no best</th>
+          <th class="sortable num" data-key="avg4" scope="col" title="Fantasy points per game over the other 4 games">Pts, no best</th>
+          <th class="sortable num" data-key="avg5" scope="col" title="Fantasy points per game over all 5 games, best one included">Pts L5</th>
+          <th class="sortable num" data-key="next" scope="col" title="(Pts, no best − cost) ÷ 25: credits his cost would gain from his next game if he scores like the other 4 games, best one left out">Next</th>
+          <th class="sortable num" data-key="owned" scope="col" title="Share of all EuroLeague Fantasy teams that have him">Own</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody id="cgbody"></tbody>
+    </table>
+  </div>
+  </details>
+
+  <details class="myteams" id="myteams" open hidden>
+    <summary class="section-head">
+      <h2>My teams</h2>
+      <p>Your squads with each player's price and fantasy points per game this season. Cost adds the
+        ten players and the coach; write <code>credits: 0.3</code> in a team for what you have unspent.
+        Avg counts starters and the 6th man in full, the bench half, the captain double. "In N" says how
+        many of your teams hold the same player. Edit a team to record changes; try swaps under a team to
+        see what you can afford, then apply them to save. Saved here, and Claude can read them.</p>
+    </summary>
+    <p class="teams-note" id="teams-note">Loading your teams…</p>
+    <div class="teams-grid" id="teams"></div>
+    <div class="overlap" id="overlap"></div>
+  </details>
+
+  <details class="matchups" id="matchups" open>
+    <summary class="section-head">
+      <h2 id="fixtures-heading">Next round matchups</h2>
+      <p>Each game position by position; click this heading to fold the whole section away, or a
+        game's header to fold just that game. Use the arrows for earlier rounds.
+        <b>Finished games</b> show what every player who played scored (fantasy points, minutes).
+        <b>Games to come</b> show the rotation on both sides, who is out, who is a known weak
+        defender, and which club is stronger at each position. "Players" filters the table below
+        to the two clubs.</p>
+    </summary>
+    <div id="fixtures"></div>
+  </details>
 
   <div class="section-head">
     <h2 id="form-heading">Form</h2>
@@ -569,15 +838,45 @@
       <label for="q" hidden>Search players or clubs</label>
       <input id="q" type="search" placeholder="Search a player or club…" autocomplete="off">
     </div>
+    <div class="field budget">
+      <label for="budget" hidden>Most you can spend</label>
+      <input id="budget" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Max cost" title="Credits you can spend: shows the best player you can afford">
+    </div>
+    <div class="field budget">
+      <label for="bigline" hidden>Points that count as a big game</label>
+      <input id="bigline" type="number" inputmode="numeric" min="1" step="1" placeholder="Big game pts" title="Points that count as a big game: the big-games column counts games at or above this. Empty means 20.">
+    </div>
+    <div class="field budget">
+      <label for="minovercost" hidden>Least share of games at or above cost</label>
+      <input id="minovercost" type="number" inputmode="numeric" min="0" max="100" step="5" placeholder="Min % ≥ cost" title="Show only players who scored at least their cost in this percent of their games or more. Empty shows everyone.">
+    </div>
+    <div class="field budget">
+      <label for="maxbelow" hidden>Most games below cost</label>
+      <input id="maxbelow" type="number" inputmode="numeric" min="0" step="1" placeholder="Max games < cost" title="Show only players who scored less than their current cost in at most this many of the games they played. Games he did not play do not count. Empty shows everyone.">
+    </div>
+    <label for="clubsel" hidden>Show one team</label>
+    <select id="clubsel" title="Show only one team's players">
+      <option value="">All teams</option>
+    </select>
     <div class="segmented" id="positions" role="group" aria-label="Filter by position">
       <button type="button" data-position="Guard" aria-pressed="false">Guards</button>
       <button type="button" data-position="Forward" aria-pressed="false">Forwards</button>
       <button type="button" data-position="Center" aria-pressed="false">Centers</button>
     </div>
+    <div class="segmented" id="turns" role="group" aria-label="Filter by game day" hidden></div>
+    <label class="toggle" for="onlyhot" title="Scoring at least 3 points a game more than last season, after 2+ games this season"><input id="onlyhot" type="checkbox"> Hot this season</label>
+    <label class="toggle" for="withpre" id="withpre-wrap"><input id="withpre" type="checkbox"> Include preseason</label>
     <label class="toggle" for="onlydata"><input id="onlydata" type="checkbox" checked> <span id="onlydata-label">With data</span></label>
     <label class="toggle" for="onlyfit"><input id="onlyfit" type="checkbox"> Hide unavailable</label>
     <span class="count" id="count"></span>
   </div>
+
+  <section class="bestpick" id="bestpick" hidden aria-live="polite">
+    <div class="head">
+      <p id="bestpick-blurb"></p>
+    </div>
+    <div class="picks" id="picks"></div>
+  </section>
 
   <div class="tablewrap">
     <table class="form" id="formtable">
@@ -586,12 +885,16 @@
           <th class="sortable" data-key="name" scope="col">Player</th>
           <th scope="col">Club</th>
           <th class="sortable num" data-key="games" scope="col">G</th>
-          <th class="sortable num" data-key="minutes" scope="col">Min</th>
-          <th class="sortable num" data-key="pir" scope="col">PIR</th>
+          <th class="sortable num" data-key="minutes" scope="col" title="Average minutes in the games played this season">Min</th>
+          <th class="sortable num" data-key="pir" scope="col" id="score-head" title="EuroLeague Fantasy points per game so far: PIR, plus 10% when the team won">Pts</th>
           <th class="bar-cell" scope="col"></th>
-          <th class="sortable num" data-key="rate" scope="col">PIR/min</th>
+          <th class="sortable num" data-key="last5" scope="col" title="Points per game over the last 5 games he played. Games he missed are skipped, not counted as 0.">L5</th>
+          <th class="sortable num" data-key="surplus" scope="col" title="Points per game minus cost. This is what moves his cost: after each round the game changes it by about (that game's points − cost) ÷ 25, so a game 25 points above cost adds 1 credit and a game 25 below takes 1 away.">Pts − cost</th>
+          <th class="sortable num" data-key="big" scope="col" id="big-head" title="Games at or above the points set in the box next to Max cost. Ties list the cheapest first.">20+</th>
           <th class="sortable num" data-key="price" scope="col">Cost</th>
-          <th class="sortable num" data-key="value" scope="col">PIR/cost</th>
+          <th class="sortable num" data-key="value" scope="col" id="value-head" title="EuroLeague Fantasy points per game divided by cost. Games missed not through injury count as 0.">Pts/cost</th>
+          <th class="sortable num" data-key="l5value" scope="col" title="Points per game over the last 5 games he played, divided by cost. Shows who is in form for the money.">L5/cost</th>
+          <th class="sortable num" data-key="owned" scope="col" title="Share of all EuroLeague Fantasy teams that have him, as of the last refresh. Changes as people trade.">Own</th>
           <th scope="col">Status</th>
         </tr>
       </thead>
@@ -601,23 +904,73 @@
   <p class="empty" id="empty" hidden>Nobody by that name.</p>
 
   <div class="section-head">
-    <h2>Round 1 matchups</h2>
-    <p>Each fixture position by position: the rotation that will take the minutes on both
-      sides, which club is stronger there, and who has nobody opposite him.</p>
+    <h2>Schedule difficulty</h2>
+    <p>Each club's chance of winning its next games, home and away accounted for. Greener is an
+      easier run. Transfers are limited each round, so look for players whose club stays green
+      for a while. Click a club to see its players.</p>
   </div>
-  <div class="fixtures" id="fixtures"></div>
+  <div class="controls">
+    <div class="segmented" id="horizon" role="group" aria-label="Rounds to look ahead">
+      <button type="button" data-rounds="3" aria-pressed="false">Next 3</button>
+      <button type="button" data-rounds="5" aria-pressed="true">Next 5</button>
+      <button type="button" data-rounds="8" aria-pressed="false">Next 8</button>
+    </div>
+    <span class="legend">Harder <i aria-hidden="true"></i> Easier</span>
+  </div>
+  <div class="tablewrap">
+    <table class="sched" id="schedtable">
+      <thead id="schedhead"></thead>
+      <tbody id="schedbody"></tbody>
+    </table>
+  </div>
+
 
   <div class="section-head">
-    <h2>Unavailable</h2>
-    <p>Every player the injury report lists, most serious first.</p>
+    <h2>Fouls drawn</h2>
+    <p>Who gets fouled most at each position, and whether they make the free throws. In PIR every
+      foul drawn is +1 and every missed free throw −1, so a player who draws fouls and makes them
+      has points that do not depend on his shooting night. <b>Foul PIR</b> is that part: fouls
+      drawn + free throws made − free throws missed, per game. This season only; players with
+      5+ games at 15+ minutes. Click a column to sort.</p>
   </div>
-  <div class="board" id="board"></div>
-  <div class="caveat" id="caveat" hidden></div>
+  <div class="controls">
+    <div class="segmented" id="fd-pos" role="group" aria-label="Position">
+      <button type="button" data-position="Guard" aria-pressed="true">Guards</button>
+      <button type="button" data-position="Forward" aria-pressed="false">Forwards</button>
+      <button type="button" data-position="Center" aria-pressed="false">Centers</button>
+    </div>
+    <div class="segmented" id="fd-top" role="group" aria-label="How many players">
+      <button type="button" data-top="10" aria-pressed="false">Top 10</button>
+      <button type="button" data-top="15" aria-pressed="true">Top 15</button>
+    </div>
+    <label class="toggle" for="fd-fit"><input id="fd-fit" type="checkbox" checked> Hide unavailable</label>
+  </div>
+  <div class="tablewrap">
+    <table class="form" id="fdtable">
+      <thead>
+        <tr>
+          <th class="num" scope="col">#</th>
+          <th scope="col">Player</th>
+          <th class="num" scope="col">G</th>
+          <th class="num" scope="col">Min</th>
+          <th class="sortable num" data-key="fd" scope="col" title="Fouls drawn per game">Fouls drawn</th>
+          <th class="sortable num" data-key="fta" scope="col" title="Free throws attempted per game">FT tries</th>
+          <th class="sortable num" data-key="ftp" scope="col" title="Share of free throws made this season (made / tried)">FT%</th>
+          <th class="sortable num" data-key="free" scope="col" title="Fouls drawn + free throws made − free throws missed, per game">Foul PIR</th>
+          <th class="sortable num" data-key="pts" scope="col" title="EuroLeague Fantasy points per game played">Pts</th>
+          <th class="sortable num" data-key="price" scope="col">Cost</th>
+          <th class="sortable num" data-key="owned" scope="col" title="Share of all EuroLeague Fantasy teams that have him, as of the last refresh. Changes as people trade.">Own</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody id="fdbody"></tbody>
+    </table>
+  </div>
+
 
   <footer>
-    Rosters and fixtures from the official EuroLeague API; injuries and preseason results from
-    the BasketNews daily report. Regenerate this page with
-    <code>elfantasy report --out report.html</code>.
+    Rosters, fixtures and game statistics from the official EuroLeague API; injuries and
+    preseason results from BasketNews. Regenerate this page with <code>./refresh.sh</code>.
   </footer>
 </div>
 
@@ -640,26 +993,44 @@
 
   // --- masthead figures ---------------------------------------------------
 
-  const tip = DATA.opening_tip ? new Date(DATA.opening_tip) : null;
-  const days = tip ? Math.max(0, Math.ceil((tip - new Date(DATA.generated)) / 86400000)) : null;
-  const withData = allPlayers.filter((p) => p.form);
+  const tip = DATA.next_tip ? new Date(DATA.next_tip) : null;
+  const roundLabel = DATA.next_round ? `Round ${DATA.next_round}` : "Next round";
 
+  document.getElementById("title").textContent = `${roundLabel} Preview`;
   document.getElementById("provenance").textContent =
     "Snapshot " + new Date(DATA.generated).toISOString().slice(0, 16).replace("T", " ") + " UTC" +
-    (tip ? " · round 1 tips " + tip.toUTCString().slice(0, 16) : "");
+    (tip ? ` · ${roundLabel.toLowerCase()} tips ` + tip.toUTCString().slice(0, 16) : "");
 
   // --- what the numbers are based on --------------------------------------
 
-  const isPreseason = DATA.basis !== "season";
-  document.getElementById("form-heading").textContent = isPreseason
-    ? "Preseason form"
-    : "Season form";
-  document.getElementById("form-blurb").textContent = isPreseason
-    ? "Minutes and PIR from friendlies, read from the box score of every game whose host published one."
-    : `Minutes and PIR from ${DATA.season} games played so far, from the official EuroLeague statistics.`;
-  document.getElementById("onlydata-label").textContent = isPreseason
-    ? "With preseason data"
-    : "With games played";
+  // Preseason is off unless asked for: friendlies proved a worse guide to
+  // Round 1 than last season's numbers, so they are opt-in, not the default.
+  const withPreEl = document.getElementById("withpre");
+  withPreEl.checked = false;
+  document.getElementById("withpre-wrap").hidden = !DATA.has_preseason;
+
+  const usingPreseason = () => withPreEl.checked;
+  const formOf = (p) => (usingPreseason() ? p.preseason : p.season);
+  // The one number per player: the game's points per game this season, or
+  // preseason PIR when the page is switched to friendlies (the game scores
+  // no friendlies).
+  const scoreOf = (p) => {
+    if (usingPreseason()) return p.preseason ? p.preseason.pir : null;
+    return p.season && p.points != null ? p.points : null;
+  };
+
+  function describeBasis() {
+    const pre = usingPreseason();
+    document.getElementById("form-heading").textContent = pre ? "Preseason form" : "Season form";
+    document.getElementById("score-head").firstChild.textContent = pre ? "PIR" : "Pts";
+    document.getElementById("value-head").firstChild.textContent = pre ? "PIR/cost" : "Pts/cost";
+    document.getElementById("form-blurb").textContent = pre
+      ? "Minutes and PIR from friendlies, read from the box score of every game whose host published one. Projections use them only for players with no EuroLeague history."
+      : `EuroLeague Fantasy points per game so far, exactly as the game scores them (PIR, plus 10% when the team won), and what each point costs. ${roundLabel} projections are in the same points.`;
+    document.getElementById("onlydata-label").textContent = pre
+      ? "With preseason data"
+      : "Played this season";
+  }
 
   // --- preseason form table ----------------------------------------------
 
@@ -669,32 +1040,212 @@
   const qEl = document.getElementById("q");
   const onlyDataEl = document.getElementById("onlydata");
   const onlyFitEl = document.getElementById("onlyfit");
-  const maxPir = Math.max(1, ...withData.map((p) => p.form.pir));
-  let sortKey = "pir";
+  const onlyHotEl = document.getElementById("onlyhot");
+  const clubSelEl = document.getElementById("clubsel");
+  [...DATA.clubs]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .forEach((c) => clubSelEl.insertAdjacentHTML("beforeend", `<option value="${esc(c.code)}">${esc(c.name)}</option>`));
+  const maxPir = () => Math.max(1, ...allPlayers.map((p) => scoreOf(p) || 0));
+  let sortKey = "value";
+  // Set by clicking a game at the top: show only those two clubs.
+  let clubPair = null;
   let sortDesc = true;
   const positions = new Set();
 
   const VALUE = {
     name: (p) => p.name.toLowerCase(),
-    games: (p) => (p.form ? p.form.games : -1),
-    minutes: (p) => (p.form ? p.form.minutes : -1),
-    pir: (p) => (p.form ? p.form.pir : -Infinity),
-    rate: (p) => (p.form ? p.form.pir_per_minute : -Infinity),
+    games: (p) => (formOf(p) ? formOf(p).games : -1),
+    minutes: (p) => (formOf(p) ? formOf(p).minutes : -1),
+    nextMinutes: (p) => (p.next ? p.next.minutes : -1),
+    pir: (p) => (scoreOf(p) == null ? -Infinity : scoreOf(p)),
+    median: (p) => (medianOf(p) == null ? -Infinity : medianOf(p)),
+    last5: (p) => (last5Of(p) == null ? -Infinity : last5Of(p)),
+    // Sorted so the first click puts the steadiest players on top.
+    surplus: (p) => (scoreOf(p) == null || !p.price || usingPreseason() ? -Infinity : scoreOf(p) - p.price),
+    overCost: (p) => (overCostOf(p) == null ? -Infinity : overCostOf(p).share + valueOf(p) / 1000),
+    // Negated so the first (descending) click puts the fewest misses on top.
+    below: (p) => (overCostOf(p) == null ? -Infinity : -overCostOf(p).below + valueOf(p) / 1000),
+    big: (p) => (bigGamesOf(p) == null ? -Infinity : bigGamesOf(p)),
     price: (p) => (p.price == null ? -1 : p.price),
+    owned: (p) => (p.owned == null ? -1 : p.owned),
     value: (p) => valueOf(p),
+    l5value: (p) => (last5Of(p) == null || !p.price ? -Infinity : last5Of(p) / p.price),
+    mdValue: (p) => mdValueOf(p),
+    trend: (p) => (trendOf(p) == null ? -Infinity : trendOf(p)),
   };
 
-  // What a point of PIR costs in fantasy credits. This is the whole reason the
-  // price is here: a 19-PIR forward at 17 credits and a 16-PIR one at 4.4 are
+  // Share of the game's teams that have him: 51.1 -> "51%", under 1 keeps a decimal.
+  function ownText(p) {
+    if (p.owned == null) return '<span class="nodata">–</span>';
+    return (p.owned < 1 ? p.owned.toFixed(1) : Math.round(p.owned)) + "%";
+  }
+
+  // The middle game of those played. Unlike the average, one 40-point night
+  // does not drag it up.
+  function medianOf(p) {
+    const ps = formOf(p);
+    if (!ps || !ps.log) return null;
+    const scores = usingPreseason()
+      ? ps.log.map((g) => g.pir)
+      : ps.log.filter((g) => g.played).map((g) => g.points);
+    if (!scores.length) return null;
+    scores.sort((a, b) => a - b);
+    const mid = Math.floor(scores.length / 2);
+    return scores.length % 2 ? scores[mid] : (scores[mid - 1] + scores[mid]) / 2;
+  }
+
+  // The average of the last five games he actually played: current form,
+  // without the early-season games.
+  // How often he scored at least his current price: games played where his
+  // points reached his cost. A steady player for the money pays it back most nights.
+  function overCostOf(p) {
+    const ps = formOf(p);
+    if (!ps || !ps.log || !p.price || usingPreseason()) return null;
+    const scores = ps.log.filter((g) => g.played).map((g) => g.points);
+    if (!scores.length) return null;
+    const hits = scores.filter((s) => s >= p.price).length;
+    return { hits, below: scores.length - hits, games: scores.length, share: (hits / scores.length) * 100 };
+  }
+
+  function last5Of(p) {
+    const ps = formOf(p);
+    if (!ps || !ps.log) return null;
+    const scores = usingPreseason()
+      ? ps.log.map((g) => g.pir)
+      : ps.log.filter((g) => g.played).map((g) => g.points);
+    if (!scores.length) return null;
+    const recent = scores.slice(-5);
+    return recent.reduce((sum, s) => sum + s, 0) / recent.length;
+  }
+
+  // How many games reached the big-game line (20 unless changed): the
+  // nights that win a round.
+  const minOverCostEl = document.getElementById("minovercost");
+  const minOverCost = () => {
+    const value = parseFloat(minOverCostEl.value);
+    return Number.isFinite(value) && value >= 0 ? value : null;
+  };
+  const maxBelowEl = document.getElementById("maxbelow");
+  const maxBelow = () => {
+    const value = parseInt(maxBelowEl.value, 10);
+    return Number.isFinite(value) && value >= 0 ? value : null;
+  };
+  const bigLineEl = document.getElementById("bigline");
+  try {
+    const saved = localStorage.getItem("big-line");
+    // 20 is the default; leave the box empty so its label shows.
+    if (saved && saved !== "20") bigLineEl.value = saved;
+  } catch (_) {}
+  const bigLine = () => {
+    const value = parseFloat(bigLineEl.value);
+    return Number.isFinite(value) && value > 0 ? value : 20;
+  };
+  function bigGamesOf(p) {
+    const ps = formOf(p);
+    if (!ps || !ps.log) return null;
+    const scores = usingPreseason()
+      ? ps.log.map((g) => g.pir)
+      : ps.log.filter((g) => g.played).map((g) => g.points);
+    const line = bigLine();
+    return scores.filter((s) => s >= line).length;
+  }
+
+  // This season's points per game against last season's. Too few games on
+  // either side and the gap says nothing, so it is left blank.
+  const HOT_GAIN = 3;
+  const TREND_MIN_NOW = 2;
+  const TREND_MIN_LAST = 5;
+  function trendOf(p) {
+    const last = p.last_season;
+    if (!p.season || p.points == null || !last) return null;
+    if (p.season.games < TREND_MIN_NOW || last.games < TREND_MIN_LAST) return null;
+    return p.points - last.points;
+  }
+  const isHot = (p) => trendOf(p) != null && trendOf(p) >= HOT_GAIN;
+
+  function trendCell(p) {
+    const t = trendOf(p);
+    const last = p.last_season;
+    if (t == null) {
+      const why = !last ? "new" : last.games < TREND_MIN_LAST ? `${last.games} g last yr` : "";
+      return `<td class="num"><span class="nodata">–</span>${why ? `<span class="sub">${why}</span>` : ""}</td>`;
+    }
+    const cls = t >= HOT_GAIN ? " up" : t <= -HOT_GAIN ? " down" : "";
+    const sign = t > 0 ? "+" : t < 0 ? "−" : "";
+    return `<td class="num${cls}">${sign}${Math.abs(t).toFixed(1)}<span class="sub">last yr ${last.points.toFixed(1)}</span></td>`;
+  }
+
+  // What a point costs in fantasy credits. This is the whole reason the price
+  // is here: a 19-point forward at 17 credits and a 16-point one at 4.4 are
   // not the same signing.
+  // Games that count for value: every game played, plus every miss that was
+  // not an injury, illness or personal matter. A coach leaving a fit player
+  // out is a zero in a fantasy lineup, so it counts as one.
+  function countedGames(ps) {
+    if (!ps || !ps.log) return null;
+    const played = ps.log.filter((g) => g.played).length;
+    const charged = ps.log.filter((g) => !g.played && !g.excused && !g.before_joining).length;
+    return { played, charged };
+  }
+
+  // The game's points per game, with unexcused misses counted as zero.
+  function fairOf(p) {
+    const score = scoreOf(p);
+    if (score == null || usingPreseason()) return score;
+    const c = countedGames(formOf(p));
+    if (!c || !c.played) return score;
+    return (score * c.played) / (c.played + c.charged);
+  }
+
   function valueOf(p) {
-    if (!p.form || !p.price) return -Infinity;
-    return p.form.pir / p.price;
+    const score = fairOf(p);
+    if (score == null || !p.price) return -Infinity;
+    return score / p.price;
+  }
+
+  function mdValueOf(p) {
+    const median = medianOf(p);
+    if (median == null || !p.price) return -Infinity;
+    return median / p.price;
+  }
+
+  // --- each game this season --------------------------------------------
+
+
+  // Under the minutes: the last game's minutes and how often the player
+  // started. A starter who just played 4 minutes has lost the role.
+  function minutesNote(ps) {
+    if (usingPreseason() || !ps.log || !ps.log.length) return "";
+    const last = ps.log[ps.log.length - 1];
+    const lastText = last.played ? `last ${Math.round(last.minutes)}′` : "last DNP";
+    return `<span class="sub">${lastText} · ${ps.started}/${ps.log.length} started</span>`;
+  }
+
+  // On hover or tap: the full line for every game.
+  function gameTable(ps) {
+    if (usingPreseason() || !ps.log || !ps.log.length) return "";
+    const rows = ps.log
+      .map((g) => {
+        const where = `${g.home ? "vs" : "@"} ${esc(g.opponent)}`;
+        const result = g.won ? "W" : "L";
+        if (!g.played)
+          return `<tr class="dnp"><td>R${g.round}</td><td>${where}</td><td>${result}</td><td>0′</td><td colspan="2" title="${esc(g.excused || "")}">${g.absent ? "not in squad" : "DNP"}${g.excused ? " (injured)" : g.before_joining ? " (not yet signed)" : ""}</td></tr>`;
+        return `<tr><td>R${g.round}</td><td>${where}</td><td>${result}</td><td>${Math.round(g.minutes)}′${g.started ? "*" : ""}</td><td>${g.pir}</td><td><b>${g.points.toFixed(1)}</b></td></tr>`;
+      })
+      .join("");
+    return `<div class="gametip" role="tooltip"><table><thead><tr><th>Rd</th><th>Game</th><th></th><th>Min</th><th>PIR</th><th>Pts</th></tr></thead><tbody>${rows}</tbody></table><p>* started</p></div>`;
+  }
+
+  // Under the points, when misses pull the value down: what it counts.
+  function chargedNote(p) {
+    const c = usingPreseason() ? null : countedGames(formOf(p));
+    if (!c || !c.charged) return "";
+    return `<span class="sub" title="Missed ${c.charged} game${c.charged === 1 ? "" : "s"} not through injury; Pts/cost counts them as 0">${fairOf(p).toFixed(1)} w/ ${c.charged} DNP</span>`;
   }
 
   function row(p) {
-    const ps = p.form;
-    const log = ps
+    const ps = formOf(p);
+    const log = ps && usingPreseason()
       ? `<ul class="log">${ps.log
           .map((g) => {
             const label = `vs ${esc(g.opponent)}${g.date ? " " + esc(shortDate(g.date)) : ""} · <b>${g.pir}</b> PIR in ${g.minutes}′`;
@@ -705,20 +1256,25 @@
           .join("")}</ul>`
       : "";
     const bar = ps
-      ? `<div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, (ps.pir / maxPir) * 100).toFixed(1)}%"></div></div>`
+      ? `<div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, ((scoreOf(p) || 0) / maxPir()) * 100).toFixed(1)}%"></div></div>`
       : "";
     return `<tr data-status="${p.status}">
-      <td><span class="who">${esc(p.name)}</span><span class="sub">${esc((p.positions || [p.position]).join(" / "))}${p.dorsal ? " · #" + esc(p.dorsal) : ""}${p.registered === false ? " · registration not current" : ""}</span>${log}</td>
+      <td class="${ps && !usingPreseason() ? "games-tip" : ""}" tabindex="${ps && !usingPreseason() ? 0 : -1}"><span class="who">${esc(p.name)}</span>${ps ? gameTable(ps) : ""}<span class="sub">${esc((p.positions || [p.position]).join(" / "))}${p.dorsal ? " · #" + esc(p.dorsal) : ""}${p.registered === false ? " · registration not current" : ""}</span>${log}</td>
       <td><span class="club-tag">${esc(p.club.code)}</span></td>
       <td class="num">${ps ? ps.games : '<span class="nodata">–</span>'}</td>
-      <td class="num">${ps ? ps.minutes.toFixed(1) : '<span class="nodata">–</span>'}</td>
-      ${ps
-        ? `<td class="num pir">${ps.pir.toFixed(1)}</td><td class="bar-cell">${bar}</td><td class="num">${ps.pir_per_minute.toFixed(3)}</td>`
-        : `<td class="why" colspan="3">${esc(p.why || "no data")}</td>`}
+      <td class="num">${ps ? ps.minutes.toFixed(1) + minutesNote(ps) : '<span class="nodata">–</span>'}</td>
+      ${scoreOf(p) != null
+        ? `<td class="num pir">${scoreOf(p).toFixed(1)}${chargedNote(p)}</td><td class="bar-cell">${bar}</td>`
+        : `<td class="why" colspan="2">${esc(usingPreseason() ? p.why || "no data" : "no games yet")}</td>`}
+      <td class="num">${last5Of(p) == null ? '<span class="nodata">–</span>' : last5Of(p).toFixed(1)}</td>
+      <td class="num">${scoreOf(p) == null || !p.price || usingPreseason() ? '<span class="nodata">–</span>' : (scoreOf(p) - p.price >= 0 ? "+" : "") + (scoreOf(p) - p.price).toFixed(1)}</td>
+      <td class="num">${bigGamesOf(p) == null ? '<span class="nodata">–</span>' : bigGamesOf(p)}</td>
       <td class="num">${p.price == null ? '<span class="nodata">–</span>' : p.price.toFixed(1)}</td>
-      <td class="num${ps && p.price ? " value" : ""}">${
-        ps && p.price ? valueOf(p).toFixed(2) : '<span class="nodata">–</span>'
+      <td class="num${scoreOf(p) != null && p.price ? " value" : ""}">${
+        scoreOf(p) != null && p.price ? valueOf(p).toFixed(2) : '<span class="nodata">–</span>'
       }</td>
+      <td class="num">${last5Of(p) == null || !p.price ? '<span class="nodata">–</span>' : (last5Of(p) / p.price).toFixed(2)}</td>
+      <td class="num">${ownText(p)}</td>
       <td>${p.status === "available" ? '<span class="nodata">available</span>' : `<span class="chip" data-status="${p.status}">${LABEL[p.status]}</span>`}</td>
     </tr>`;
   }
@@ -732,8 +1288,15 @@
       // who plays small forward, and both lineups can pick him.
       if (positions.size && !(p.positions || [p.position]).some((x) => positions.has(x)))
         return false;
-      if (onlyDataEl.checked && !p.form) return false;
+      if (onlyDataEl.checked && !formOf(p)) return false;
+      if (turnFilter && !(p.next && p.next.turn === turnFilter)) return false;
       if (onlyFitEl.checked && p.status === "out") return false;
+      if (onlyHotEl.checked && !isHot(p)) return false;
+      if (clubPair && !clubPair.includes(p.club.code)) return false;
+      if (clubSelEl.value && p.club.code !== clubSelEl.value) return false;
+      if (budget() != null && (p.price == null || p.price > budget())) return false;
+      if (minOverCost() != null && (overCostOf(p) == null || overCostOf(p).share < minOverCost())) return false;
+      if (maxBelow() != null && (overCostOf(p) == null || overCostOf(p).below > maxBelow())) return false;
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
@@ -747,6 +1310,7 @@
       const x = read(a);
       const y = read(b);
       const cmp = typeof x === "string" ? x.localeCompare(y) : x - y;
+      if (cmp === 0 && sortKey === "big") return (a.price ?? Infinity) - (b.price ?? Infinity);
       return sortDesc ? -cmp : cmp;
     });
 
@@ -760,6 +1324,7 @@
       : "players";
     countEl.textContent = `${rows.length} ${noun}`;
     emptyEl.hidden = rows.length > 0;
+    renderBestPick();
     emptyEl.textContent = q ? "Nobody by that name." : `No ${noun} match these filters.`;
 
     document.querySelectorAll("#formtable th.sortable").forEach((th) => {
@@ -791,7 +1356,122 @@
     });
   });
 
-  [qEl, onlyDataEl, onlyFitEl].forEach((el) => el.addEventListener("input", renderTable));
+  [qEl, onlyDataEl, onlyFitEl, clubSelEl].forEach((el) => el.addEventListener("input", renderTable));
+  // Ticking "Hot" sorts by the gain, biggest first, so the hottest lead.
+  onlyHotEl.addEventListener("input", () => {
+    if (onlyHotEl.checked) {
+      sortKey = "trend";
+      sortDesc = true;
+    }
+    renderTable();
+  });
+
+  // --- best player within budget ------------------------------------------
+
+  // Type the credits you have and the page names the player who brings the
+  // most points for that money, per position. Players ruled out are skipped.
+  const budgetEl = document.getElementById("budget");
+  const budget = () => {
+    const value = parseFloat(budgetEl.value);
+    return Number.isFinite(value) && value > 0 ? value : null;
+  };
+  const rankValue = (p) => fairOf(p);
+
+  function pickCard(position, ranked, money) {
+    const PLURAL = { Guard: "Guard", Forward: "Forward", Center: "Center" };
+    if (!ranked.length)
+      return `<article class="pick none"><p class="pos">${PLURAL[position]}</p><p class="name">Nobody</p><p class="meta">No ${position.toLowerCase()} with numbers costs ${money.toFixed(1)} or less.</p></article>`;
+    const [best, ...rest] = ranked;
+    const alts = rest
+      .slice(0, 2)
+      .map((p) => `${esc(p.name)} (${esc(p.club.code)}, ${p.price.toFixed(1)}) ${rankValue(p).toFixed(1)}`)
+      .join(" · ");
+    const flag = best.status !== "available" ? ` · <span class="chip" data-status="${best.status}">${LABEL[best.status]}</span>` : "";
+    return `<article class="pick">
+      <p class="pos">Best ${PLURAL[position]}</p>
+      <p class="name">${esc(best.name)}</p>
+      <p class="meta">${esc(best.club.name)} · costs ${best.price.toFixed(1)} · ${(money - best.price).toFixed(1)} left${flag}</p>
+      <p class="big">${rankValue(best).toFixed(1)} <small>pts per game · ${formOf(best) ? formOf(best).games : 0} game${formOf(best) && formOf(best).games === 1 ? "" : "s"}</small></p>
+      ${alts ? `<p class="alts">Next best: ${alts}</p>` : ""}
+    </article>`;
+  }
+
+  function renderBestPick() {
+    const money = budget();
+    const panel = document.getElementById("bestpick");
+    panel.hidden = money == null;
+    if (money == null) return;
+    const wanted = positions.size ? [...positions] : ["Guard", "Forward", "Center"];
+    const cards = wanted.map((position) => {
+      const ranked = allPlayers
+        .filter((p) =>
+          (p.positions || [p.position]).includes(position) &&
+          p.price != null && p.price <= money &&
+          p.status !== "out" &&
+          (!turnFilter || (p.next && p.next.turn === turnFilter)) &&
+          rankValue(p) != null)
+        .sort((a, b) => rankValue(b) - rankValue(a));
+      return pickCard(position, ranked, money);
+    });
+    document.getElementById("picks").innerHTML = cards.join("");
+    document.getElementById("bestpick-blurb").innerHTML =
+      `Best player you can buy with <b>${money.toFixed(1)}</b> credits` +
+      (turnFilter ? `, playing in Turn ${turnFilter}` : "") +
+      `. Ruled-out players are skipped.`;
+  }
+
+  const showBigLine = () => {
+    document.getElementById("big-head").firstChild.textContent = `${bigLine()}+`;
+  };
+  showBigLine();
+  bigLineEl.addEventListener("input", () => {
+    try { localStorage.setItem("big-line", bigLineEl.value); } catch (_) {}
+    showBigLine();
+    renderTable();
+  });
+
+  minOverCostEl.addEventListener("input", renderTable);
+  maxBelowEl.addEventListener("input", renderTable);
+
+  budgetEl.addEventListener("input", () => {
+    if (budget() != null) {
+      sortKey = "pir";
+      sortDesc = true;
+    }
+    renderTable();
+  });
+  withPreEl.addEventListener("input", () => {
+    describeBasis();
+    renderTable();
+    renderFixtures();
+  });
+
+  // --- game days ----------------------------------------------------------
+
+  // A round is played over two days and the fantasy game scores each as its
+  // own turn, so a lineup is two decisions: who plays the first day, and who
+  // comes in for the second.
+  const dayName = (iso, style) =>
+    new Date(iso + "T12:00:00").toLocaleDateString(undefined, {
+      weekday: style, day: "numeric", month: style === "long" ? "long" : "short",
+    });
+  let turnFilter = null;
+  const turnsEl = document.getElementById("turns");
+  if (DATA.turns.length > 1) {
+    turnsEl.hidden = false;
+    turnsEl.innerHTML =
+      `<button type="button" data-turn="" aria-pressed="true">Both days</button>` +
+      DATA.turns
+        .map((t) => `<button type="button" data-turn="${t.turn}" aria-pressed="false">Turn ${t.turn} · ${esc(dayName(t.date, "short"))}</button>`)
+        .join("");
+    turnsEl.querySelectorAll("button").forEach((button) => {
+      button.addEventListener("click", () => {
+        turnFilter = button.dataset.turn ? Number(button.dataset.turn) : null;
+        turnsEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        renderTable();
+      });
+    });
+  }
 
   document.querySelectorAll("#positions button").forEach((button) => {
     button.addEventListener("click", () => {
@@ -803,34 +1483,19 @@
     });
   });
 
-  // --- availability board -------------------------------------------------
-
-  const caseRow = (name, clubLabel, status, note, window_) => `
-    <article class="case" data-status="${status}">
-      <span class="bar" aria-hidden="true"></span>
-      <p class="who"><b>${esc(name)}</b>${note ? `<span class="note">${esc(note)}</span>` : ""}</p>
-      <p class="meta">
-        ${window_ ? `<span class="window">${esc(window_)}</span>` : ""}
-        <span class="club-tag">${esc(clubLabel)}</span>
-        <span class="chip" data-status="${status}">${LABEL[status] || status}</span>
-      </p>
-    </article>`;
-
-  document.getElementById("board").innerHTML =
-    sidelined.map((p) => caseRow(p.name, p.club.code, p.status, p.note, p.round)).join("") +
-    DATA.unmatched_injuries.map((i) => caseRow(i.name, i.club, i.status, i.note, i.round)).join("");
-
-  if (DATA.unmatched_injuries.length) {
-    const clubs = [...new Set(DATA.unmatched_injuries.map((i) => i.club))].join(", ");
-    const el = document.getElementById("caveat");
-    el.innerHTML =
-      `<b>${DATA.unmatched_injuries.length} of these could not be matched to a squad list.</b> ` +
-      `${clubs} had not finished registering players when this snapshot was taken, so the ` +
-      `injury report names someone the official roster feed does not carry yet.`;
-    el.hidden = false;
-  }
-
   // --- fixtures -----------------------------------------------------------
+
+  // Cost, then a known defensive reputation: a weak defender makes whoever he
+  // guards the better pick, a top one the worse.
+  function extras(player) {
+    const cost = player.price == null ? "" : ` <span class="cost" title="Fantasy cost">${player.price.toFixed(1)}</span>`;
+    const d = player.defence;
+    const tag = !d ? ""
+      : d.kind === "strong"
+        ? ` <span class="strongd" title="Top defender: ${esc(d.note || "known strength")}">lock D</span>`
+        : ` <span class="weakd" title="Poor defender: ${esc(d.note || "known weakness")}">weak D</span>`;
+    return cost + tag;
+  }
 
   function sideName(player, alignRight) {
     const side = alignRight ? " right" : "";
@@ -838,7 +1503,10 @@
     if (!player.available)
       return `<span class="who gone${side}">${esc(player.name)} · ${esc(player.status)}</span>`;
     const cls = player.pir === null ? "who blank" : "who";
-    return `<span class="${cls}${side}">${esc(player.name)}</span>`;
+    // A doubt is still in the lineup, so flag it where the name is read.
+    if (player.status === "doubtful")
+      return `<span class="${cls}${side}" title="${esc(player.note || "Doubtful")}">${esc(player.name)} <span class="doubt">doubtful</span>${extras(player)}</span>`;
+    return `<span class="${cls}${side}">${esc(player.name)}${extras(player)}</span>`;
   }
 
   function sideNumber(player, alignRight) {
@@ -846,6 +1514,33 @@
     if (!player || player.pir === null)
       return `<span class="n none${side}">–</span>`;
     return `<span class="n${side}">${player.pir.toFixed(1)}</span>`;
+  }
+
+  // What each defence has given up per game so far, all positions together.
+  // Tested on two full seasons, the split by guard, forward and center was
+  // noise: it mostly counts how many minutes opponents happened to play there.
+  // Only the overall number held, and it is a small nudge.
+  // Rank 1 gives away the most of the 20 clubs.
+  const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+
+  function defenceLine(f) {
+    const one = (code) => {
+      const a = ((DATA.allowed || {})[code] || {}).All;
+      return a ? `${esc(code)} lets opponents score <b>${a.pir.toFixed(1)}</b> PIR a game · ${ordinal(a.rank)} most of 20` : "";
+    };
+    return `<p class="allows" title="Total PIR per game all opponents have scored against each club so far; #1 gives up the most. Small effect: the softest third of defences is worth under 1 PIR a player against the toughest third, and it only settles from about Round 10.">
+      <span>${one(f.home.code)}</span><span>${one(f.away.code)}</span></p>`;
+  }
+
+  // Who each side is without at this position. Players who have played this
+  // season come first, with their PIR, since those are the ones the club misses.
+  function missingLine(spot) {
+    const home = spot.home_out || [], away = spot.away_out || [];
+    if (!home.length && !away.length) return "";
+    const one = (list) => list.length
+      ? "Out: " + list.map((p) => `<span class="${p.pir === null ? "fringe" : ""}" title="${esc(p.note || "Out")}${p.price == null ? "" : ` · cost ${p.price.toFixed(1)}`}">${esc(p.name)}${p.pir === null ? "" : ` <b>${p.pir.toFixed(1)}</b>`}</span>`).join(", ")
+      : "";
+    return `<p class="missing"><span class="right">${one(home)}</span><span>${one(away)}</span></p>`;
   }
 
   function spotBlock(spot, fixture) {
@@ -876,6 +1571,7 @@
     return `<div class="spot">
       <div class="spot-head"><b>${esc(spot.position)}</b>${verdict}</div>
       ${grid}
+      ${missingLine(spot)}
     </div>`;
   }
 
@@ -896,12 +1592,15 @@
           .join("<br>")}</p>`
       : "";
 
-    return `<article class="fixture">
+    const key = `${f.round}:${f.home.code}-${f.away.code}`;
+    return `<article class="fixture${folded.has(key) ? " collapsed" : ""}" data-key="${esc(key)}">
       <header>
         <h3 class="right">${esc(f.home.name)}</h3>
         <span class="at">vs</span>
         <h3>${esc(f.away.name)}</h3>
-        <p class="when">${esc(when)} · ${esc(f.home.code)} at home</p>
+        <p class="when">${esc(when)} · ${esc(f.home.code)} at home ·
+          <button type="button" class="players" data-pair="${esc(key)}" aria-pressed="${gameFilter === key}">Players</button></p>
+        ${defenceLine(f)}
         <div class="odds">
           <span>${esc(f.home.code)} ${pct}%</span>
           <span class="track"><span class="fill" style="width:${pct}%"></span></span>
@@ -913,10 +1612,783 @@
     </article>`;
   }
 
-  const fixturesEl = document.getElementById("fixtures");
-  if (fixturesEl) {
-    fixturesEl.innerHTML = (DATA.fixtures || []).map(fixtureCard).join("");
+  // A finished game, laid out like a forecast card but with what each player
+  // actually scored. Everyone who played is listed, best fantasy score first.
+  function resultSpot(spot, r) {
+    const total = (side) => side.reduce((sum, p) => sum + p.points, 0);
+    const home = total(spot.home);
+    const away = total(spot.away);
+    const gap = Math.abs(home - away);
+    const verdict = gap < 2
+      ? '<span class="verdict" data-kind="level">level</span>'
+      : `<span class="verdict">${esc(home > away ? r.home.code : r.away.code)} +${gap.toFixed(1)}</span>`;
+    const name = (p, right) =>
+      p ? `<span class="who${right ? " right" : ""}">${esc(p.name)} <span class="mins">${Math.round(p.minutes)}′ · ${Math.round(p.pir)} PIR</span></span>`
+        : `<span class="who blank${right ? " right" : ""}"></span>`;
+    const num = (p, right) =>
+      p ? `<span class="n${right ? " right" : ""}${p.points >= 20 ? " big" : ""}">${p.points.toFixed(1)}</span>`
+        : `<span class="n${right ? " right" : ""}"></span>`;
+    let body = "";
+    const rows = Math.max(spot.home.length, spot.away.length, 1);
+    for (let i = 0; i < rows; i++) {
+      const h = spot.home[i], a = spot.away[i];
+      body += name(h, true) + num(h, true) + (i === 0 ? '<span class="vs">vs</span>' : "<span></span>") + num(a, false) + name(a, false);
+    }
+    body += `<span class="who total right">Total</span><span class="n total right">${home.toFixed(1)}</span><span></span><span class="n total">${away.toFixed(1)}</span><span class="who total">Total</span>`;
+    return `<div class="spot">
+      <div class="spot-head"><b>${esc(spot.position)}</b>${verdict}</div>
+      <div class="pair" style="grid-template-columns:1fr auto auto auto 1fr">${body}</div>
+    </div>`;
   }
 
+  function resultCard(r) {
+    const when = r.date
+      ? new Date(r.date).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+      : "";
+    const homeWon = r.home.score > r.away.score;
+    const everyone = r.positions.flatMap((s) => [
+      ...s.home.map((p) => ({ ...p, club: r.home.code, position: s.position })),
+      ...s.away.map((p) => ({ ...p, club: r.away.code, position: s.position })),
+    ]);
+    const best = everyone.sort((a, b) => b.points - a.points)[0];
+    const star = best
+      ? `<p class="unanswered"><b>${esc(best.name)}</b> <span>(${esc(best.club)} ${esc(best.position.toLowerCase())}, ${Math.round(best.minutes)}′) — best in this game with <b>${best.points.toFixed(1)}</b></span></p>`
+      : "";
+    const key = `${r.round}:${r.home.code}-${r.away.code}`;
+    return `<article class="fixture result${folded.has(key) ? " collapsed" : ""}" data-key="${esc(key)}" id="result-${r.round}-${esc(r.home.code)}-${esc(r.away.code)}">
+      <header>
+        <h3 class="right">${esc(r.home.name)}</h3>
+        <span class="at">vs</span>
+        <h3>${esc(r.away.name)}</h3>
+        <p class="score"><span class="right${homeWon ? " won" : ""}">${r.home.score}</span><span>–</span><span class="${homeWon ? "" : "won"}">${r.away.score}</span></p>
+        <p class="when">${esc(when)} · final · fantasy points, with minutes and PIR</p>
+      </header>
+      ${r.positions.map((s) => resultSpot(s, r)).join("")}
+      ${star}
+    </article>`;
+  }
+
+  // A later round's game: only who plays whom and the odds, since rosters
+  // will have moved on by then.
+  function laterCard(f) {
+    const when = f.date
+      ? new Date(f.date).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+      : "";
+    const homeWin = Math.round(f.home_win * 100);
+    const key = `${f.round}:${f.home.code}-${f.away.code}`;
+    return `<article class="fixture later collapsed" data-key="${esc(key)}">
+      <header>
+        <h3 class="right">${esc(f.home.name)}</h3>
+        <span class="at">vs</span>
+        <h3>${esc(f.away.name)}</h3>
+        <p class="score"><span class="right${homeWin >= 50 ? " won" : ""}">${homeWin}%</span><span>–</span><span class="${homeWin >= 50 ? "" : "won"}">${100 - homeWin}%</span></p>
+        <p class="when">${esc(when)} · chance to win</p>
+      </header>
+    </article>`;
+  }
+
+  // Every round with a finished game, the next one, and the rest of the
+  // season. The page opens on the round being played; the arrows go both ways.
+  const fixturesEl = document.getElementById("fixtures");
+  const results = DATA.results || [];
+  const later = DATA.later || [];
+  const matchupRounds = [...new Set([...results.map((r) => r.round), ...(DATA.next_round ? [DATA.next_round] : []), ...later.map((f) => f.round)])].sort((a, b) => a - b);
+  let matchupRound = Math.max(0, DATA.next_round ? matchupRounds.indexOf(DATA.next_round) : matchupRounds.length - 1);
+  // Games folded away by hand stay folded when the round or basis re-renders.
+  const folded = new Set();
+  let gameFilter = null;
+
+  function renderFixtures() {
+    const round = matchupRounds[matchupRound];
+    document.getElementById("fixtures-heading").textContent = round ? `Round ${round} matchups` : "Matchups";
+    const views = (DATA.fixtures[usingPreseason() ? "preseason" : "season"] || []).filter((f) => f.round === round);
+    const cards = [
+      ...results.filter((r) => r.round === round).map((r) => ({ date: r.date, key: `${r.round}:${r.home.code}-${r.away.code}`, html: resultCard(r), done: true })),
+      ...views.map((f) => ({ date: f.date, key: `${f.round}:${f.home.code}-${f.away.code}`, html: fixtureCard(f), done: false })),
+      ...later.filter((f) => f.round === round).map((f) => ({ date: f.date, key: `${f.round}:${f.home.code}-${f.away.code}`, html: laterCard(f), done: false })),
+    ].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    const finished = cards.filter((c) => c.done).length;
+    const allFolded = cards.length > 0 && cards.every((c) => folded.has(c.key));
+    const status = finished === cards.length ? "finished" : finished ? `${finished} of ${cards.length} played` : "to come";
+    const pager = `<div class="pager">
+        <button type="button" class="arrow" data-step="-1" aria-label="Previous round" ${matchupRound === 0 ? "disabled" : ""}>‹</button>
+        <span class="pager-label">Round ${round ?? ""}<span class="sub">${status}</span></span>
+        <button type="button" class="arrow" data-step="1" aria-label="Next round" ${matchupRound >= matchupRounds.length - 1 ? "disabled" : ""}>›</button>
+        <button type="button" class="fold-all" data-fold="${allFolded ? "open" : "close"}">${allFolded ? "Expand all" : "Collapse all"}</button>
+      </div>`;
+    const dayKey = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }) : "Date to be confirmed");
+    const days = [];
+    for (const c of cards) {
+      const key = dayKey(c.date);
+      let day = days.find((d) => d.key === key);
+      if (!day) days.push((day = { key, cards: [] }));
+      day.cards.push(c);
+    }
+    fixturesEl.innerHTML = pager + days
+      .map((d) => `<h3 class="turn-head">${esc(d.key)} · ${d.cards.length} game${d.cards.length === 1 ? "" : "s"}${d.cards.every((c) => c.done) ? " · finished" : ""}</h3><div class="fixtures">${d.cards.map((c) => c.html).join("")}</div>`)
+      .join("");
+    fixturesEl.querySelectorAll("button[data-step]").forEach((button) => {
+      button.addEventListener("click", () => {
+        matchupRound += Number(button.dataset.step);
+        renderFixtures();
+      });
+    });
+    const foldAll = fixturesEl.querySelector("button[data-fold]");
+    if (foldAll)
+      foldAll.addEventListener("click", () => {
+        for (const c of cards) foldAll.dataset.fold === "close" ? folded.add(c.key) : folded.delete(c.key);
+        renderFixtures();
+      });
+  }
+
+  // A game's header folds it; its Players button filters the table to both clubs.
+  fixturesEl.addEventListener("click", (event) => {
+    const players = event.target.closest("button[data-pair]");
+    if (players) {
+      gameFilter = gameFilter === players.dataset.pair ? null : players.dataset.pair;
+      qEl.value = "";
+      clubPair = gameFilter ? gameFilter.split(":")[1].split("-") : null;
+      renderFixtures();
+      renderTable();
+      if (gameFilter) document.getElementById("formtable").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (event.target.closest("button, a")) return;
+    const card = event.target.closest(".fixture");
+    if (!card || !event.target.closest(".fixture > header")) return;
+    const key = card.dataset.key;
+    folded.has(key) ? folded.delete(key) : folded.add(key);
+    card.classList.toggle("collapsed");
+  });
+
+  // Whether the whole section is folded is a per-viewer convenience.
+  const matchupsEl = document.getElementById("matchups");
+  try {
+    if (localStorage.getItem("matchups-open") === "0") matchupsEl.open = false;
+  } catch (_) {}
+  matchupsEl.addEventListener("toggle", () => {
+    try { localStorage.setItem("matchups-open", matchupsEl.open ? "1" : "0"); } catch (_) {}
+  });
+
+  // --- schedule difficulty ------------------------------------------------
+
+  // A cell's colour is the club's chance of winning: red below even odds,
+  // green above, deeper the further from a coin flip.
+  function shade(win) {
+    const strength = Math.round(Math.min(1, Math.abs(win - 0.5) * 2) * 60);
+    const hue = win >= 0.5 ? "var(--ok)" : "var(--out)";
+    return `color-mix(in oklab, ${hue} ${strength}%, var(--surface))`;
+  }
+
+  let horizon = 5;
+  const schedule = DATA.schedule || { rounds: [], clubs: [] };
+
+  function renderSchedule() {
+    const rounds = schedule.rounds.slice(0, horizon);
+    const inWindow = (g) => rounds.includes(g.round);
+    const average = (club) => {
+      const games = club.games.filter(inWindow);
+      return games.length ? games.reduce((sum, g) => sum + g.win, 0) / games.length : 0;
+    };
+    const clubs = [...schedule.clubs].sort((a, b) => average(b) - average(a));
+
+    document.getElementById("schedhead").innerHTML =
+      `<tr><th class="club-col" scope="col">Club</th><th scope="col">Avg</th>` +
+      rounds.map((r) => `<th scope="col">R${r}</th>`).join("") + `</tr>`;
+
+    document.getElementById("schedbody").innerHTML = clubs
+      .map((club) => {
+        const cells = rounds
+          .map((r) => {
+            const games = club.games.filter((g) => g.round === r);
+            if (!games.length) return `<td class="fx none"><b>–</b><span>no game</span></td>`;
+            return games
+              .map((g) => {
+                const turn = g.turn ? ` · T${g.turn}` : "";
+                return `<td class="fx" style="background:${shade(g.win)}" title="${esc(club.name)} ${g.home ? "at home to" : "away at"} ${esc(g.opponent)}: ${Math.round(g.win * 100)}% to win">
+                  <b>${g.home ? "" : "@"}${esc(g.opponent)}</b><span>${Math.round(g.win * 100)}%${turn}</span></td>`;
+              })
+              .join("");
+          })
+          .join("");
+        const avg = average(club);
+        return `<tr>
+          <td class="club-col"><button type="button" data-club="${esc(club.code)}">${esc(club.code)}</button><span class="sub">${esc(club.name)}</span></td>
+          <td class="avg" style="background:${shade(avg)};border-radius:6px">${Math.round(avg * 100)}%</td>
+          ${cells}
+        </tr>`;
+      })
+      .join("");
+
+    document.querySelectorAll("#schedbody button[data-club]").forEach((button) => {
+      button.addEventListener("click", () => {
+        qEl.value = button.dataset.club;
+        renderTable();
+        document.getElementById("formtable").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  document.querySelectorAll("#horizon button").forEach((button) => {
+    button.addEventListener("click", () => {
+      horizon = Number(button.dataset.rounds);
+      document.querySelectorAll("#horizon button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      renderSchedule();
+    });
+  });
+
+  // The table scrolls sideways, which crops anything sticking out of it, so
+  // the per-game popup floats on the page, placed next to the hovered name.
+  function placeTip(cell) {
+    const tip = cell.querySelector(".gametip");
+    if (!tip) return;
+    tip.style.display = "block";
+    const box = cell.getBoundingClientRect();
+    const width = tip.offsetWidth;
+    const height = tip.offsetHeight;
+    const left = Math.max(8, Math.min(box.left + 12, window.innerWidth - width - 8));
+    const below = box.bottom + 4;
+    const top = below + height > window.innerHeight - 8 ? Math.max(8, box.top - height - 4) : below;
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+  function hideTip(cell) {
+    const tip = cell.querySelector(".gametip");
+    if (tip) tip.style.display = "";
+  }
+  bodyEl.addEventListener("mouseover", (e) => {
+    const cell = e.target.closest("td.games-tip");
+    if (cell) placeTip(cell);
+  });
+  bodyEl.addEventListener("mouseout", (e) => {
+    const cell = e.target.closest("td.games-tip");
+    if (cell && !cell.contains(e.relatedTarget)) hideTip(cell);
+  });
+  bodyEl.addEventListener("focusin", (e) => {
+    const cell = e.target.closest("td.games-tip");
+    if (cell) placeTip(cell);
+  });
+  bodyEl.addEventListener("focusout", (e) => {
+    const cell = e.target.closest("td.games-tip");
+    if (cell) hideTip(cell);
+  });
+  window.addEventListener("scroll", () => {
+    document.querySelectorAll(".gametip").forEach((tip) => (tip.style.display = ""));
+  }, { passive: true });
+
+  qEl.addEventListener("input", () => {
+    if (!gameFilter) return;
+    gameFilter = null;
+    clubPair = null;
+    renderFixtures();
+    renderTable();
+  });
+
+
+  // ---- My teams ---------------------------------------------------------
+  // Squads live in the artifact's database (collection "teams"), so edits
+  // survive republishing and Claude can read them. Names are matched to the
+  // report's players by surname; add a club code ("Carter RED") when two
+  // players share one.
+  const teamsEl = document.getElementById("teams");
+  const teamsNote = document.getElementById("teams-note");
+  const overlapEl = document.getElementById("overlap");
+  let teams = [];
+  let teamsDb = null;
+  const editing = new Set();
+  const plain = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    .replace(/\b(jr|sr|ii|iii)\.?$/, "").trim();
+  const roster = DATA.clubs.flatMap((c) => c.players.map((p) => ({ club: c.code, p, key: plain(p.name) })));
+
+  function findPlayer(entry) {
+    const parts = String(entry || "").trim().split(/\s+/);
+    let club = null;
+    if (parts.length > 1 && /^[A-Z]{3}$/.test(parts[parts.length - 1])) club = parts.pop();
+    const q = plain(parts.join(" "));
+    if (!q) return null;
+    const hits = roster.filter((r) => (!club || r.club === club) &&
+      (r.key === q || r.key.endsWith(" " + q) || r.key.split(/[\s-]+/).includes(q) || r.key.replace(/-/g, " ").endsWith(" " + q)));
+    hits.sort((a, b) => (b.p.next ? 1 : 0) - (a.p.next ? 1 : 0) || (b.p.price || 0) - (a.p.price || 0));
+    return hits[0] || null;
+  }
+  const pointsOf = (p) => (p && p.next ? p.next.pir * (1 + 0.1 * p.next.win) : 0);
+  // Measured only: the game's points per game this season.
+  const avgOf = (p) => (p && p.points != null ? p.points : 0);
+  const priceOf = (p) => (p && p.price != null ? p.price : 0);
+  const coaches = DATA.coaches || [];
+  function findCoach(entry) {
+    const parts = String(entry || "").trim().split(/\s+/);
+    let club = null;
+    if (parts.length > 1 && /^[A-Z]{3}$/.test(parts[parts.length - 1])) club = parts.pop();
+    const q = plain(parts.join(" "));
+    if (!q) return null;
+    const hits = coaches.filter((c) => (!club || c.club === club) &&
+      (plain(c.name) === q || plain(c.name).endsWith(" " + q) || plain(c.name).split(/[\s.]+/).includes(q)));
+    return hits[0] || null;
+  }
+  const short = (p) => (p === "Guard" ? "G" : p === "Forward" ? "F" : p === "Center" ? "C" : "?");
+
+  function teamLines(t) {
+    const rows = [];
+    (t.starters || []).forEach((n) => rows.push({ n, slot: "S", mult: 1 }));
+    if (t.sixth) rows.push({ n: t.sixth, slot: "6th", mult: 1 });
+    (t.bench || []).forEach((n) => rows.push({ n, slot: "B", mult: 0.5 }));
+    rows.forEach((r) => {
+      r.hit = findPlayer(r.n);
+      r.cap = plain(r.n) === plain(t.captain);
+      r.pts = pointsOf(r.hit && r.hit.p) * r.mult * (r.cap ? 2 : 1);
+      r.price = priceOf(r.hit && r.hit.p);
+      r.avg = avgOf(r.hit && r.hit.p) * r.mult * (r.cap ? 2 : 1);
+    });
+    return rows;
+  }
+
+  // Cost of a team: ten players plus the coach, and what that leaves of the budget.
+  function teamCost(t, rows) {
+    const c = findCoach(t.coach);
+    const players = rows.reduce((a, r) => a + r.price, 0);
+    const coach = c ? c.price : 0;
+    const credits = Number.isFinite(parseFloat(t.credits)) ? parseFloat(t.credits) : 0;
+    return { players, coach, total: players + coach, credits, budget: players + coach + credits };
+  }
+
+  function usage() {
+    const count = new Map();
+    teams.forEach((t) => {
+      const seen = new Set(teamLines(t).map((r) => (r.hit ? r.hit.club + ":" + r.hit.p.name : plain(r.n))));
+      seen.forEach((k) => count.set(k, (count.get(k) || 0) + 1));
+    });
+    return count;
+  }
+
+  function coachLine(t) {
+    if (!t.coach) return "";
+    const parts = String(t.coach).trim().split(/\s+/);
+    const club = /^[A-Z]{3}$/.test(parts[parts.length - 1]) ? parts.pop() : null;
+    const sched = club && (DATA.schedule.clubs || []).find((c) => c.code === club);
+    const g = sched && sched.games[0];
+    const odds = g ? ` · ${g.home ? "vs" : "@"} ${esc(g.opponent)}, wins ${Math.round(g.win * 100)}%` : "";
+    const c = findCoach(t.coach);
+    const price = c ? ` · ${c.price.toFixed(1)} cr` : ' <span class="unknown" title="No coach matched">?</span>';
+    return `<p class="coach">Coach: <b>${esc(parts.join(" "))}</b>${club ? " " + esc(club) : ""}${price}${odds}</p>`;
+  }
+
+  function tradesLine(t) {
+    const tr = t.trades || {};
+    const rounds = Object.keys(tr).sort((a, b) => b - a);
+    if (!rounds.length) return "";
+    return rounds.slice(0, 3).map((r) =>
+      `<p class="trades"><b>R${esc(r)} trades:</b> ${(tr[r] || []).map(([i, o]) => `${esc(i)} <span title="in for">⟵</span> ${esc(o)}`).join(" · ")}</p>`).join("");
+  }
+
+  function toText(t) {
+    const tr = t.trades || {};
+    return [
+      `name: ${t.name || ""}`,
+      `priority: ${t.priority || 3}`,
+      `captain: ${t.captain || ""}`,
+      `starters: ${(t.starters || []).join(", ")}`,
+      `sixth: ${t.sixth || ""}`,
+      `bench: ${(t.bench || []).join(", ")}`,
+      `coach: ${t.coach || ""}`,
+      `credits: ${t.credits != null ? t.credits : 0}`,
+      ...Object.keys(tr).sort((a, b) => a - b).map((r) => `trades R${r}: ${(tr[r] || []).map(([i, o]) => `${i} < ${o}`).join(", ")}`),
+    ].join("\n");
+  }
+
+  function fromText(text, base) {
+    const t = { ...base, trades: {} };
+    const list = (v) => v.split(",").map((x) => x.trim()).filter(Boolean);
+    for (const raw of text.split("\n")) {
+      const m = raw.match(/^\s*([a-z ]+?)\s*(?:r(\d+))?\s*:\s*(.*)$/i);
+      if (!m) continue;
+      const key = m[1].toLowerCase().trim(), val = m[3].trim();
+      if (key === "name") t.name = val;
+      else if (key === "priority") t.priority = Math.max(1, Math.min(3, parseInt(val, 10) || 3));
+      else if (key === "captain") t.captain = val;
+      else if (key === "starters") t.starters = list(val);
+      else if (key === "sixth" || key === "6th") t.sixth = val;
+      else if (key === "bench") t.bench = list(val);
+      else if (key === "coach") t.coach = val;
+      else if (key === "credits") t.credits = parseFloat(val.replace(",", ".")) || 0;
+      else if (key === "trades" && m[2]) t.trades[m[2]] = list(val).map((x) => x.split("<").map((y) => y.trim())).filter((x) => x.length === 2 && x[0] && x[1]);
+    }
+    if (!t.name) throw new Error("A team needs a name.");
+    return t;
+  }
+
+  function renderTeams() {
+    const count = usage();
+    const sorted = [...teams].sort((a, b) => (a.priority || 3) - (b.priority || 3) || (a.order || 0) - (b.order || 0));
+    teamsEl.innerHTML = sorted.map((t) => {
+      if (editing.has(t.id)) {
+        return `<article class="team" data-team="${esc(t.id)}">
+          <h3>${esc(t.name)}</h3>
+          <textarea data-edit="${esc(t.id)}" spellcheck="false">${esc(toText(t))}</textarea>
+          <p class="err" data-err="${esc(t.id)}"></p>
+          <div class="actions"><button class="teams-btn" data-save="${esc(t.id)}">Save</button>
+            <button class="teams-btn" data-cancel="${esc(t.id)}">Cancel</button></div></article>`;
+      }
+      const rows = teamLines(t);
+      const cost = teamCost(t, rows);
+      const avg = rows.reduce((a, r) => a + r.avg, 0);
+      const tier = t.priority === 1 ? "Main" : t.priority === 2 ? "Second" : "Risk";
+      const body = rows.map((r) => {
+        const p = r.hit && r.hit.p;
+        const n = r.hit ? count.get(r.hit.club + ":" + p.name) : count.get(plain(r.n));
+        const status = p && p.status !== "available" ? ` <span class="${p.status === "out" ? "unknown" : "doubt"}">${esc(p.status)}</span>` : "";
+        const game = p && p.next ? `${p.next.home ? "vs" : "@"} ${esc(p.next.opponent)} T${p.next.turn || "?"}` : "";
+        return `<tr class="${r.slot === "B" ? "bench" : ""}">
+          <td class="slot">${r.slot}</td>
+          <td class="nm">${p ? esc(p.name) : `<span class="unknown" title="No player matched">${esc(r.n)}?</span>`}${r.cap ? '<span class="cap" title="Captain">C</span>' : ""}${status}</td>
+          <td>${r.hit ? esc(r.hit.club) + " " + short(p.position) : ""}</td>
+          <td>${game}</td>
+          <td class="num" title="Price">${p && p.price != null ? p.price.toFixed(1) : "–"}</td>
+          <td class="num" title="Fantasy points per game this season">${p && p.points != null ? p.points.toFixed(1) : "–"}</td>
+          <td class="num" title="Share of all teams that have him">${p ? ownText(p) : "–"}</td>
+          <td class="shared ${n >= 4 ? "hi" : ""}" title="How many of your teams have him">${n > 1 ? "in " + n : ""}</td></tr>`;
+      }).join("");
+      return `<article class="team" data-team="${esc(t.id)}">
+        <h3>${esc(t.name)} <span class="tier ${t.priority === 3 ? "t3" : ""}">${tier}</span>
+          <span class="total" title="Ten players plus coach; credits = unspent. Avg: starters and 6th in full, bench half, captain double">${cost.total.toFixed(1)} cr + ${cost.credits.toFixed(1)} left · avg ${avg.toFixed(0)}</span></h3>
+        <table><tr><th></th><th></th><th></th><th></th><th class="num">cr</th><th class="num">avg</th><th class="num">own</th><th></th></tr>${body}</table>${coachLine(t)}${tradesLine(t)}
+        ${swapPanel(t, rows, cost)}
+        ${teamsDb ? `<div class="actions"><button class="teams-btn" data-editteam="${esc(t.id)}">Edit</button></div>` : ""}</article>`;
+    }).join("") + (teamsDb ? `<article class="team"><button class="teams-btn" data-addteam>+ Add team</button></article>` : "");
+    renderOverlap(sorted);
+  }
+
+  // ---- Try swaps: what a trade would cost before making it ----------------
+  // Pending swaps live only on the page until applied.
+  const pending = new Map();
+  const round = DATA.next_round;
+
+  function swapOf(t, outName, inName) {
+    const outCoach = findCoach(outName), inCoach = findCoach(inName);
+    const isCoach = plain(outName) === plain(t.coach);
+    if (isCoach) {
+      return { out: outName, in: inName, coach: true, outPrice: outCoach ? outCoach.price : 0,
+        inPrice: inCoach ? inCoach.price : null, inName: inCoach ? inCoach.name + " " + inCoach.club : null, outAvg: 0, inAvg: 0, warn: inCoach ? "" : "no coach matched" };
+    }
+    const o = findPlayer(outName), i = findPlayer(inName);
+    const warn = !i ? "no player matched" : (o && o.p.position !== i.p.position ? `position differs: ${short(o.p.position)} out, ${short(i.p.position)} in` : "");
+    return { out: outName, in: inName, coach: false, outPrice: priceOf(o && o.p), inPrice: i ? priceOf(i.p) : null,
+      inName: i ? i.p.name + " " + i.club : null, outAvg: avgOf(o && o.p), inAvg: i ? avgOf(i.p) : 0, warn,
+      inStatus: i && i.p.status !== "available" ? i.p.status : "" };
+  }
+
+  function swapPanel(t, rows, cost) {
+    if (!teamsDb) return "";
+    const list = pending.get(t.id) || [];
+    const names = rows.map((r) => r.n).concat(t.coach ? [t.coach] : []);
+    const options = names.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+    const items = list.map((sw, k) => {
+      const d = sw.inPrice == null ? null : sw.inPrice - sw.outPrice;
+      return `<li>${esc(sw.out)} ⟶ ${sw.inName ? esc(sw.inName) : `<span class="unknown">${esc(sw.in)}?</span>`}${sw.inStatus ? ` <span class="doubt">${esc(sw.inStatus)}</span>` : ""}:
+        ${sw.outPrice.toFixed(1)} ⟶ ${sw.inPrice == null ? "?" : sw.inPrice.toFixed(1)} cr
+        ${d == null ? "" : `(<span class="${d > 0 ? "neg" : "pos"}">${d > 0 ? "+" : ""}${d.toFixed(1)}</span>)`}
+        ${sw.coach ? "" : `· avg ${sw.outAvg.toFixed(1)} ⟶ ${sw.inAvg.toFixed(1)}`}
+        ${sw.warn ? `<span class="warn">· ${esc(sw.warn)}</span>` : ""}
+        <button class="x" data-delswap="${esc(t.id)}" data-k="${k}" title="Remove">✕</button></li>`;
+    }).join("");
+    const spend = list.reduce((a, sw) => a + ((sw.inPrice == null ? 0 : sw.inPrice) - sw.outPrice), 0);
+    const left = cost.credits - spend;
+    const avgDelta = list.reduce((a, sw) => a + (sw.inAvg - sw.outAvg), 0);
+    const sum = list.length ? `<p class="sum">After ${list.length}/4 swaps: cost ${(cost.total + spend).toFixed(1)} cr,
+      <span class="${left < 0 ? "neg" : "pos"}">${left.toFixed(1)} credits left</span>${left < 0 ? " — not affordable" : ""},
+      avg ${avgDelta >= 0 ? "+" : ""}${avgDelta.toFixed(1)} per game (plain sum, no captain or bench weighting)${list.length > 4 ? ' <span class="warn">· over 4 trades</span>' : ""}</p>
+      <div class="actions"><button class="teams-btn" data-applyswaps="${esc(t.id)}" ${left < 0 || list.some((sw) => sw.inPrice == null) ? "disabled" : ""}>Apply and save</button>
+      <button class="teams-btn" data-clearswaps="${esc(t.id)}">Clear</button></div>` : "";
+    return `<div class="swaps">
+      <p class="teams-note">Try a swap: pick who goes out, type who comes in (add a club code like "Jones PAR" when two share a name).</p>
+      <div class="swaprow"><select data-out="${esc(t.id)}">${options}</select> ⟶
+        <input data-in="${esc(t.id)}" placeholder="Player or coach in" autocomplete="off">
+        <button class="teams-btn" data-addswap="${esc(t.id)}">Add</button></div>
+      ${items ? `<ul>${items}</ul>` : ""}${sum}</div>`;
+  }
+
+  function addSwap(id) {
+    const t = teams.find((x) => x.id === id);
+    const outEl = teamsEl.querySelector(`[data-out="${CSS.escape(id)}"]`);
+    const inEl = teamsEl.querySelector(`[data-in="${CSS.escape(id)}"]`);
+    if (!t || !outEl || !inEl || !inEl.value.trim()) return;
+    const list = pending.get(id) || [];
+    list.push(swapOf(t, outEl.value, inEl.value.trim()));
+    pending.set(id, list);
+    renderTeams();
+    const next = teamsEl.querySelector(`[data-in="${CSS.escape(id)}"]`);
+    if (next) next.focus();
+  }
+
+  async function applySwaps(id) {
+    const t = teams.find((x) => x.id === id);
+    const list = pending.get(id) || [];
+    if (!t || !list.length) return;
+    const swap = (n) => { const sw = list.find((x) => plain(x.out) === plain(n)); return sw ? sw.inName || sw.in : n; };
+    const body = {
+      ...t,
+      starters: (t.starters || []).map(swap),
+      sixth: t.sixth ? swap(t.sixth) : t.sixth,
+      bench: (t.bench || []).map(swap),
+      coach: t.coach ? swap(t.coach) : t.coach,
+      captain: t.captain ? swap(t.captain) : t.captain,
+      credits: Math.round((teamCost(t, teamLines(t)).credits - list.reduce((a, sw) => a + (sw.inPrice - sw.outPrice), 0)) * 10) / 10,
+      trades: { ...(t.trades || {}), [round || "next"]: [...((t.trades || {})[round || "next"] || []), ...list.map((sw) => [sw.inName || sw.in, sw.out])] },
+      updated: new Date().toISOString(),
+    };
+    delete body.id;
+    await teamsDb.collection("teams").doc(id).set(body);
+    pending.delete(id);
+  }
+
+  function renderOverlap(sorted) {
+    if (sorted.length < 2) { overlapEl.innerHTML = ""; return; }
+    const sets = sorted.map((t) => new Set(teamLines(t).map((r) => (r.hit ? r.hit.club + ":" + r.hit.p.name : plain(r.n)))));
+    const head = sorted.map((t) => `<th>${esc(t.name)}</th>`).join("");
+    const body = sorted.map((t, i) => `<tr><th>${esc(t.name)}</th>${sorted.map((u, j) => {
+      if (i === j) return "<td>–</td>";
+      const shared = [...sets[i]].filter((k) => sets[j].has(k)).length;
+      return `<td class="${shared >= 6 ? "hot" : ""}" title="Players both teams hold">${shared}</td>`;
+    }).join("")}</tr>`).join("");
+    overlapEl.innerHTML = `<p class="teams-note">Players shared between two teams (out of 10). Red = 6 or more: those two teams will score almost the same.</p>
+      <table><tr><th></th>${head}</tr>${body}</table>`;
+  }
+
+  teamsEl.addEventListener("click", async (e) => {
+    const b = e.target.closest("button");
+    if (!b || !teamsDb) return;
+    if (b.dataset.editteam) { editing.add(b.dataset.editteam); renderTeams(); return; }
+    if (b.dataset.cancel) { editing.delete(b.dataset.cancel); renderTeams(); return; }
+    if (b.dataset.addswap) { addSwap(b.dataset.addswap); return; }
+    if (b.dataset.delswap) { const l = pending.get(b.dataset.delswap) || []; l.splice(parseInt(b.dataset.k, 10), 1); renderTeams(); return; }
+    if (b.dataset.clearswaps) { pending.delete(b.dataset.clearswaps); renderTeams(); return; }
+    if (b.dataset.applyswaps) {
+      b.disabled = true;
+      try { await applySwaps(b.dataset.applyswaps); } catch (err) { b.disabled = false; alert("Could not save: " + (err && err.message || err)); }
+      return;
+    }
+    if (b.dataset.addteam !== undefined) {
+      const id = "team-" + Date.now().toString(36);
+      teams.push({ id, name: "New team", priority: 3, order: teams.length, starters: [], bench: [], trades: {} });
+      editing.add(id); renderTeams(); return;
+    }
+    if (b.dataset.save) {
+      const id = b.dataset.save;
+      const base = teams.find((t) => t.id === id) || { id };
+      const errEl = teamsEl.querySelector(`[data-err="${CSS.escape(id)}"]`);
+      try {
+        const t = fromText(teamsEl.querySelector(`[data-edit="${CSS.escape(id)}"]`).value, base);
+        const { id: _id, ...body } = t;
+        b.disabled = true;
+        await teamsDb.collection("teams").doc(id).set({ ...body, updated: new Date().toISOString() });
+        editing.delete(id);
+      } catch (err) {
+        b.disabled = false;
+        if (errEl) errEl.textContent = err && err.code ? "Could not save (" + err.code + ")." : String(err.message || err);
+      }
+    }
+  });
+
+  teamsEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.dataset && e.target.dataset.in) { e.preventDefault(); addSwap(e.target.dataset.in); }
+  });
+
+  (async () => {
+    renderTeams();
+    teamsDb = window.claude && window.claude.use ? await window.claude.use("db") : null;
+    if (!teamsDb) { teamsNote.textContent = "Your teams show when this page is opened on claude.ai."; return; }
+    teamsDb.collection("teams").onSnapshot((snap) => {
+      const drafts = teams.filter((t) => editing.has(t.id) && !snap.docs.some((d) => d.id === t.id));
+      teams = snap.docs.map((d) => ({ id: d.id, ...d.data() })).concat(drafts);
+      teamsNote.textContent = teams.length ? "" : "No teams saved yet.";
+      renderTeams();
+    }, () => { teamsNote.textContent = "Could not load your teams."; });
+  })();
+
+  // --- fouls drawn --------------------------------------------------------
+
+  // Season totals from each player's game log, so free-throw percentage is
+  // made over tried across the season rather than an average of percentages.
+  const FD_MIN_GAMES = 5;
+  const FD_MIN_MINUTES = 15;
+  const fdRows = allPlayers
+    .map((p) => {
+      const played = ((p.season && p.season.log) || []).filter((g) => g.played);
+      if (played.length < FD_MIN_GAMES) return null;
+      const sum = (key) => played.reduce((s, g) => s + (g[key] || 0), 0);
+      const n = played.length;
+      const minutes = sum("minutes") / n;
+      if (minutes < FD_MIN_MINUTES) return null;
+      const made = sum("ft_made"), tried = sum("ft_attempted");
+      return {
+        p, n, minutes,
+        fd: sum("fouls_drawn") / n,
+        fta: tried / n,
+        ftp: tried ? made / tried : null,
+        tried,
+        free: (sum("fouls_drawn") + made - (tried - made)) / n,
+        pts: sum("points") / n,
+        price: p.price,
+        owned: p.owned,
+      };
+    })
+    .filter(Boolean);
+  let fdPosition = "Guard", fdTop = 15, fdKey = "fd";
+
+  function renderFouls() {
+    const hideOut = document.getElementById("fd-fit").checked;
+    const rows = fdRows
+      .filter((r) => r.p.position === fdPosition && (!hideOut || r.p.status === "available"))
+      .sort((a, b) => (b[fdKey] ?? -Infinity) - (a[fdKey] ?? -Infinity))
+      .slice(0, fdTop);
+    document.querySelectorAll("#fdtable th.sortable").forEach((th) => {
+      if (th.dataset.key === fdKey) th.setAttribute("aria-sort", "descending");
+      else th.removeAttribute("aria-sort");
+    });
+    const one = (v) => (v == null ? "–" : v.toFixed(1));
+    document.getElementById("fdbody").innerHTML = rows
+      .map((r, i) => {
+        const pct = r.ftp == null ? "–" : `${Math.round(r.ftp * 100)}%`;
+        const pctClass = r.ftp == null ? "" : r.ftp >= 0.8 ? " up" : r.ftp < 0.7 ? " down" : "";
+        const status = r.p.status === "available"
+          ? '<span class="nodata">available</span>'
+          : `<span class="chip" data-status="${r.p.status}">${LABEL[r.p.status]}</span>`;
+        return `<tr data-status="${r.p.status}">
+          <td class="num">${i + 1}</td>
+          <td><span class="who">${esc(r.p.name)}</span><span class="sub">${esc(r.p.club.code)} · ${esc(r.p.club.name)}</span></td>
+          <td class="num">${r.n}</td>
+          <td class="num">${Math.round(r.minutes)}</td>
+          <td class="num pir">${one(r.fd)}</td>
+          <td class="num">${one(r.fta)}</td>
+          <td class="num${pctClass}" title="${r.tried} tried this season">${pct}</td>
+          <td class="num value">${one(r.free)}</td>
+          <td class="num">${one(r.pts)}</td>
+          <td class="num">${r.price == null ? "–" : r.price.toFixed(1)}</td>
+          <td class="num">${ownText(r.p)}</td>
+          <td>${status}</td>
+        </tr>`;
+      })
+      .join("") || `<tr><td colspan="12" class="why">No players qualify.</td></tr>`;
+  }
+
+  const fdGroup = (id, set, render = renderFouls) =>
+    document.querySelectorAll(`#${id} button`).forEach((button) => {
+      button.addEventListener("click", () => {
+        set(button);
+        document.querySelectorAll(`#${id} button`).forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        render();
+      });
+    });
+  fdGroup("fd-pos", (b) => { fdPosition = b.dataset.position; });
+  fdGroup("fd-top", (b) => { fdTop = Number(b.dataset.top); });
+  document.getElementById("fd-fit").addEventListener("change", renderFouls);
+  document.querySelectorAll("#fdtable th.sortable").forEach((th) => {
+    th.addEventListener("click", () => { fdKey = th.dataset.key; renderFouls(); });
+  });
+
+  // --- who gains credits next --------------------------------------------
+
+  // A player's cost moves after every game by about (points − cost) ÷ 25.
+  // The steps here are the real ones, read from the game's price list of
+  // each round; the projection uses the rule.
+  const CG_GAMES = 5, CG_DIVISOR = 25;
+  const cgRows = allPlayers
+    .map((p) => {
+      const log = p.price_log || {};
+      if (p.price == null || !p.season || !p.season.log) return null;
+      const games = p.season.log
+        .filter((g) => g.played && log[g.round] != null && log[g.round + 1] != null)
+        .slice(-CG_GAMES)
+        .map((g) => ({ points: g.points, step: log[g.round + 1] - log[g.round] }));
+      if (games.length < CG_GAMES) return null;
+      const top = games.reduce((a, g) => (g.points > a.points ? g : a));
+      const rest = games.filter((g) => g !== top);
+      const gained = games.reduce((s, g) => s + g.step, 0);
+      const avg4 = rest.reduce((s, g) => s + g.points, 0) / rest.length;
+      const avg5 = games.reduce((s, g) => s + g.points, 0) / games.length;
+      return {
+        p, price: p.price, owned: p.owned, gained, best: top.points, bestStep: top.step,
+        trimmed: gained - top.step, avg4, avg5, next: (avg4 - p.price) / CG_DIVISOR,
+      };
+    })
+    .filter(Boolean);
+
+  // Coaches score the result only: +10, +20 or +25 for a win by up to 10, up
+  // to 20 or more; -5, -10 or -20 for a loss. Their cost does not follow the
+  // players' rule, so Next is the average of the real steps.
+  const coachPoints = (margin) =>
+    margin > 0 ? (margin <= 10 ? 10 : margin <= 20 ? 20 : 25) : margin >= -10 ? -5 : margin >= -20 ? -10 : -20;
+  (DATA.coaches || []).forEach((c) => {
+    const log = c.price_log || {};
+    const games = (DATA.results || [])
+      .filter((g) => g.home.score != null && g.away.score != null &&
+        (g.home.code === c.club || g.away.code === c.club) &&
+        log[g.round] != null && log[g.round + 1] != null)
+      .sort((a, b) => a.round - b.round)
+      .slice(-CG_GAMES)
+      .map((g) => {
+        const margin = g.home.code === c.club ? g.home.score - g.away.score : g.away.score - g.home.score;
+        return { points: coachPoints(margin), step: log[g.round + 1] - log[g.round] };
+      });
+    if (games.length < CG_GAMES) return;
+    const top = games.reduce((a, g) => (g.points > a.points ? g : a));
+    const rest = games.filter((g) => g !== top);
+    const gained = games.reduce((s, g) => s + g.step, 0);
+    cgRows.push({
+      p: { name: c.name, club: { code: c.club }, position: "Coach", status: "available", owned: c.owned },
+      price: c.price, owned: c.owned, gained, best: top.points, bestStep: top.step,
+      trimmed: gained - top.step,
+      avg4: rest.reduce((s, g) => s + g.points, 0) / rest.length,
+      avg5: games.reduce((s, g) => s + g.points, 0) / games.length,
+      next: (gained - top.step) / rest.length,
+    });
+  });
+  let cgPosition = "", cgTop = 20, cgKey = "next";
+
+  function renderCredits() {
+    const hideOut = document.getElementById("cg-fit").checked;
+    const rows = cgRows
+      .filter((r) => (!cgPosition || r.p.position === cgPosition) && (!hideOut || r.p.status === "available"))
+      .sort((a, b) => (b[cgKey] ?? -Infinity) - (a[cgKey] ?? -Infinity))
+      .slice(0, cgTop);
+    document.querySelectorAll("#cgtable th.sortable").forEach((th) => {
+      if (th.dataset.key === cgKey) th.setAttribute("aria-sort", "descending");
+      else th.removeAttribute("aria-sort");
+    });
+    const signed = (v, digits) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(digits);
+    const tone = (v) => (v > 0.005 ? " up" : v < -0.005 ? " down" : "");
+    document.getElementById("cgbody").innerHTML = rows
+      .map((r, i) => {
+        const status = r.p.status === "available"
+          ? '<span class="nodata">available</span>'
+          : `<span class="chip" data-status="${r.p.status}">${LABEL[r.p.status]}</span>`;
+        return `<tr data-status="${r.p.status}">
+          <td class="num">${i + 1}</td>
+          <td><span class="who">${esc(r.p.name)}</span><span class="sub">${esc(r.p.club.code)} · ${esc(r.p.position)}</span></td>
+          <td class="num">${r.price.toFixed(1)}</td>
+          <td class="num${tone(r.gained)}">${signed(r.gained, 1)}</td>
+          <td class="num">${r.best.toFixed(1)}<span class="sub">${signed(r.bestStep, 1)} cr</span></td>
+          <td class="num${tone(r.trimmed)}">${signed(r.trimmed, 1)}</td>
+          <td class="num">${r.avg4.toFixed(1)}</td>
+          <td class="num">${r.avg5.toFixed(1)}</td>
+          <td class="num value${tone(r.next)}">${signed(r.next, 2)}</td>
+          <td class="num">${ownText(r.p)}</td>
+          <td>${status}</td>
+        </tr>`;
+      })
+      .join("") || `<tr><td colspan="11" class="why">No players qualify.</td></tr>`;
+  }
+  fdGroup("cg-pos", (b) => { cgPosition = b.dataset.position; }, renderCredits);
+  fdGroup("cg-top", (b) => { cgTop = Number(b.dataset.top); }, renderCredits);
+  document.getElementById("cg-fit").addEventListener("change", renderCredits);
+  document.querySelectorAll("#cgtable th.sortable").forEach((th) => {
+    th.addEventListener("click", () => { cgKey = th.dataset.key; renderCredits(); });
+  });
+
+  describeBasis();
+  renderCredits();
   renderTable();
+  renderFixtures();
+  renderSchedule();
+  renderFouls();
 </script>

@@ -1,0 +1,340 @@
+"""Every player's line from every game played so far.
+
+The league's season statistics table lags: it can sit a whole round behind
+the results for a day or more. The box score of each game is published within
+minutes of the final buzzer, so the season is rebuilt from those instead. It
+also answers what a season average cannot: did the player play last game, and how
+have the last three gone.
+
+A player in the box score with no time played was in the squad and did not
+play; a player missing from it was not in the squad at all. Both count as a
+game missed.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections import defaultdict
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+
+from . import config
+from .http import get_json
+from .models import Game, PlayerStats
+
+log = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class Line:
+    player_code: str
+    player_name: str
+    team_code: str
+    game_code: int
+    round_number: int
+    opponent: str
+    home: bool
+    won: bool
+    started: bool
+    minutes: float
+    pir: float
+    points: float
+    rebounds: float
+    assists: float
+    steals: float
+    turnovers: float
+    blocks: float
+    fouls_drawn: float
+    fouls_committed: float
+    free_throws_made: float = 0.0
+    free_throws_attempted: float = 0.0
+
+    @property
+    def played(self) -> bool:
+        return self.minutes > 0
+
+    @property
+    def game_points(self) -> float:
+        """The fantasy game's score: PIR, plus a tenth of its size in a win."""
+        return self.pir + (abs(self.pir) * 0.1 if self.won else 0.0)
+
+
+def _url(season: str, game_code: int) -> str:
+    return (
+        f"{config.API_BASE}/v3/competitions/{config.COMPETITION}"
+        f"/seasons/{season}/games/{game_code}/stats"
+    )
+
+
+def _lines(game: Game, payload: dict) -> list[Line]:
+    lines = []
+    for side, team, opponent, home in (
+        ("local", game.home_code, game.away_code, True),
+        ("road", game.away_code, game.home_code, False),
+    ):
+        won = (game.home_score > game.away_score) == home
+        for entry in (payload.get(side) or {}).get("players") or []:
+            person = (entry.get("player") or {}).get("person") or {}
+            stats = entry.get("stats") or {}
+            if not person.get("code"):
+                continue
+            number = lambda key: float(stats.get(key) or 0.0)
+            lines.append(Line(
+                player_code=person["code"],
+                player_name=person.get("name", ""),
+                team_code=team,
+                game_code=game.game_code,
+                round_number=game.round_number,
+                opponent=opponent,
+                home=home,
+                won=won,
+                started=bool(stats.get("startFive")),
+                minutes=number("timePlayed") / 60,
+                pir=number("valuation"),
+                points=number("points"),
+                rebounds=number("totalRebounds"),
+                assists=number("assistances"),
+                steals=number("steals"),
+                turnovers=number("turnovers"),
+                blocks=number("blocksFavour"),
+                fouls_drawn=number("foulsReceived"),
+                fouls_committed=number("foulsCommited"),
+                free_throws_made=number("freeThrowsMade"),
+                free_throws_attempted=number("freeThrowsAttempted"),
+            ))
+    return lines
+
+
+#: A box score this old is final: the league's stat corrections land within a
+#: day or so of the game. Older games are read from the disk cache even when
+#: the cache is otherwise bypassed, so a fresh rebuild only downloads the
+#: games of the last two days instead of the whole season.
+SETTLED_AFTER = timedelta(days=2)
+SETTLED_TTL = 365 * 24 * 3600
+
+
+def fetch(
+    season: str, games: list[Game], *, ttl: int | None = None, now: datetime | None = None
+) -> list[Line]:
+    """Box-score lines for every played game of ``season``, oldest first."""
+    now = now or datetime.now(timezone.utc)
+    lines: list[Line] = []
+    for game in sorted(games, key=lambda g: (g.round_number, g.game_code)):
+        if not game.played:
+            continue
+        settled = game.date is not None and now - game.date > SETTLED_AFTER
+        try:
+            payload = get_json(_url(season, game.game_code), ttl=SETTLED_TTL if settled else ttl)
+            if settled and not _lines(game, payload):
+                # Cached before the stats service had the game: ask again.
+                payload = get_json(_url(season, game.game_code), ttl=0)
+        except Exception as error:  # one missing box score must not sink the rest
+            log.warning("no box score for game %s: %s", game.game_code, error)
+            continue
+        found = _lines(game, payload)
+        if not found:
+            # The league marks a game finished before its stats service has
+            # the box score; the live feed has it from the final buzzer.
+            try:
+                found = _live_lines(game, get_json(_live_url(season, game.game_code), ttl=0))
+            except Exception as error:
+                log.warning("no live box score for game %s: %s", game.game_code, error)
+        lines.extend(found)
+    return lines
+
+
+def _live_url(season: str, game_code: int) -> str:
+    return f"https://live.euroleague.net/api/Boxscore?gamecode={game_code}&seasoncode={season}"
+
+
+def _live_minutes(text: str) -> float:
+    if not text or ":" not in text:
+        return 0.0
+    minutes, seconds = text.split(":", 1)
+    return int(minutes) + int(seconds) / 60
+
+
+def _live_lines(game: Game, payload: dict) -> list[Line]:
+    """The same lines read from the live feed, whose teams come home first."""
+    lines = []
+    sides = (payload.get("Stats") or [])[:2]
+    if len(sides) < 2:
+        return lines
+    for side, team, opponent, home in (
+        (sides[0], game.home_code, game.away_code, True),
+        (sides[1], game.away_code, game.home_code, False),
+    ):
+        won = (game.home_score > game.away_score) == home
+        for entry in side.get("PlayersStats") or []:
+            code = str(entry.get("Player_ID") or "").strip().lstrip("P")
+            if not code:
+                continue
+            number = lambda key: float(entry.get(key) or 0.0)
+            lines.append(Line(
+                player_code=code,
+                player_name=entry.get("Player", ""),
+                team_code=team,
+                game_code=game.game_code,
+                round_number=game.round_number,
+                opponent=opponent,
+                home=home,
+                won=won,
+                started=bool(entry.get("IsStarter")),
+                minutes=_live_minutes(entry.get("Minutes") or ""),
+                pir=number("Valuation"),
+                points=number("Points"),
+                rebounds=number("TotalRebounds"),
+                assists=number("Assistances"),
+                steals=number("Steals"),
+                turnovers=number("Turnovers"),
+                blocks=number("BlocksFavour"),
+                fouls_drawn=number("FoulsReceived"),
+                fouls_committed=number("FoulsCommited"),
+                free_throws_made=number("FreeThrowsMade"),
+                free_throws_attempted=number("FreeThrowsAttempted"),
+            ))
+    return lines
+
+
+def averages(lines: list[Line], season: str) -> dict[str, PlayerStats]:
+    """Per-game averages over the games each player actually played."""
+    by_player: dict[str, list[Line]] = defaultdict(list)
+    for line in lines:
+        by_player[line.player_code].append(line)
+    out: dict[str, PlayerStats] = {}
+    for code, own in by_player.items():
+        played = [line for line in own if line.played]
+        if not played:
+            continue
+        n = len(played)
+        mean = lambda attr: sum(getattr(line, attr) for line in played) / n
+        out[code] = PlayerStats(
+            player_code=code,
+            player_name=own[-1].player_name,
+            team_code=own[-1].team_code,
+            season=season,
+            games_played=float(n),
+            games_started=float(sum(line.started for line in played)),
+            minutes=mean("minutes"),
+            points=mean("points"),
+            rebounds=mean("rebounds"),
+            assists=mean("assists"),
+            steals=mean("steals"),
+            turnovers=mean("turnovers"),
+            blocks=mean("blocks"),
+            fouls_drawn=mean("fouls_drawn"),
+            fouls_committed=mean("fouls_committed"),
+            pir=mean("pir"),
+        )
+    return out
+
+
+@dataclass(frozen=True)
+class PointsPerGame:
+    """One player's fantasy points per game played."""
+
+    games: int
+    points: float
+
+
+def points_per_game(lines: list[Line]) -> dict[str, PointsPerGame]:
+    """Per player: games played and fantasy points per game played."""
+    by_player: dict[str, list[float]] = defaultdict(list)
+    for line in lines:
+        if line.played:
+            by_player[line.player_code].append(line.game_points)
+    return {
+        code: PointsPerGame(games=len(scores), points=sum(scores) / len(scores))
+        for code, scores in by_player.items()
+    }
+
+
+def recent(
+    lines: list[Line], player_code: str, team_code: str, games: list[Game]
+) -> list[Line | Game]:
+    """The player's club games so far, oldest first.
+
+    Each is the player's box-score line, or the club's game itself when the player was not in
+    the squad, so a missed game shows as missed rather than vanishing.
+    """
+    own = {line.game_code: line for line in lines if line.player_code == player_code}
+    club = sorted(
+        (g for g in games if g.played and team_code in (g.home_code, g.away_code)),
+        key=lambda g: (g.round_number, g.game_code),
+    )
+    return [own.get(game.game_code, game) for game in club]
+
+
+@dataclass(frozen=True)
+class Allowed:
+    """What one club's opponents scored at one position, per game."""
+
+    pir: float
+    points: float
+    games: int
+    #: 1 is the club that gives away the most at this position.
+    rank: int = 0
+
+
+def allowed(lines: list[Line], positions: dict[str, str]) -> dict[str, dict[str, Allowed]]:
+    """PIR and game points each club concedes to each position, per game.
+
+    ``"All"`` is every opposing player together, position or not.
+
+    Every opposing player counts at their listed position; one with none known
+    is left out rather than guessed. Clubs are ranked within each position,
+    most generous first.
+    """
+    totals: dict[tuple[str, str, int], list[float]] = defaultdict(lambda: [0.0, 0.0])
+    games: dict[str, set[int]] = defaultdict(set)
+    for line in lines:
+        position = positions.get(line.player_code)
+        games[line.opponent].add(line.game_code)
+        if not position:
+            continue
+        total = totals[(line.opponent, position, line.game_code)]
+        total[0] += line.pir
+        total[1] += line.game_points
+    out: dict[str, dict[str, Allowed]] = defaultdict(dict)
+    whole: dict[tuple[str, int], float] = defaultdict(float)
+    for line in lines:
+        whole[(line.opponent, line.game_code)] += line.pir
+    for club, played in games.items():
+        out[club]["All"] = Allowed(
+            pir=sum(whole[(club, game)] for game in played) / len(played),
+            points=0.0,
+            games=len(played),
+        )
+        for position in ("Guard", "Forward", "Center"):
+            rows = [totals.get((club, position, game), [0.0, 0.0]) for game in played]
+            out[club][position] = Allowed(
+                pir=sum(r[0] for r in rows) / len(rows),
+                points=sum(r[1] for r in rows) / len(rows),
+                games=len(rows),
+            )
+    for position in ("All", "Guard", "Forward", "Center"):
+        ordered = sorted(out, key=lambda club: out[club][position].pir, reverse=True)
+        for rank, club in enumerate(ordered, 1):
+            entry = out[club][position]
+            out[club][position] = Allowed(entry.pir, entry.points, entry.games, rank)
+    return dict(out)
+
+
+def misses(lines: list[Line], players: list, games: list[Game]) -> set[tuple[str, int]]:
+    """(player code, round) for every club game a player missed.
+
+    Only games from the player's first appearance on a box score count, so a
+    signing is not charged for rounds played before joining.
+    """
+    first: dict[str, int] = {}
+    for line in lines:
+        first[line.player_code] = min(first.get(line.player_code, 99), line.round_number)
+    out: set[tuple[str, int]] = set()
+    for player in players:
+        start = first.get(player.code)
+        if start is None:
+            continue
+        for entry in recent(lines, player.code, player.team_code, games):
+            if entry.round_number >= start and not (isinstance(entry, Line) and entry.played):
+                out.add((player.code, entry.round_number))
+    return out

@@ -47,9 +47,15 @@ _STATUS_WORDS = {
     "out": InjuryStatus.OUT,
     "doubtful": InjuryStatus.DOUBTFUL,
     "questionable": InjuryStatus.DOUBTFUL,
+    # BasketNews' word for a doubt: undisclosed absences and coach's
+    # decisions alike. Dropping it left those players looking fit.
+    "uncertain": InjuryStatus.DOUBTFUL,
     "expected": InjuryStatus.EXPECTED,
     "probable": InjuryStatus.EXPECTED,
     "available": InjuryStatus.AVAILABLE,
+    # A return the report confirms. Dropping it let the fantasy game's older,
+    # lower chance of playing stand in for it.
+    "ready": InjuryStatus.AVAILABLE,
 }
 
 # Generic words shared by club names across the league. City names are NOT in

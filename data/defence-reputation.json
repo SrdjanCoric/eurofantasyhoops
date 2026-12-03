@@ -1,0 +1,56 @@
+{
+  "about": "Players known as poor (weak) or top (strong) defenders. Reputation, not a statistic: every entry quotes an award, scouting report or article that calls the player's defence a weakness or a strength. Leave a player out unless a source says so.",
+  "strong": [
+    {"player": "Nick Weiler-Babb", "club": "RED", "note": "Former Best Defender winner; elite perimeter defender", "quote": "one of the best defenders in Europe", "source": "https://www.aba-liga.com/news/55053", "date": "2026-08"},
+    {"player": "Walter Tavares", "club": "MAD", "note": "Elite rim protector; 3-time Best Defender", "quote": "the ultimate deterrent", "source": "https://www.eurohoops.net/en/euroleague/1956234/the-race-for-the-euroleague-best-defender-trophy/", "date": "2026-04"},
+    {"player": "Thomas Walkup", "club": "DUB", "note": "2024 Best Defender; top on-ball guard defender", "quote": "one of Europe's top defensive guards", "source": "https://gulfnews.com/sport/dubai-basketball-make-statement-signing-in-thomas-walkup-1.500666066", "date": "2026-09"},
+    {"player": "Nicolo Melli", "club": "ULK", "note": "2026 Best Defender runner-up; defensive anchor", "quote": "consistently prevent[s] breakdowns", "source": "https://www.eurohoops.net/en/euroleague/1956234/the-race-for-the-euroleague-best-defender-trophy/", "date": "2026-04"},
+    {"player": "Alessandro Pajola", "club": "PAR", "note": "Two-time Italian league Best Defender; perimeter stopper", "quote": "elite perimeter stopper", "source": "https://www.eurohoops.net/en/euroleague/1993465/alessandro-pajola-to-partizan-euroleague/", "date": "2026-07"},
+    {"player": "Terry Tarpey", "club": "PRS", "note": "Club names elite defence as his core strength", "quote": "Elite defence, athleticism, stamina, shooting", "source": "https://parisbasketball.com/en/2026/06/terry-tarpey-a-track-record-of-success-2/", "date": "2026-06"},
+    {"player": "Jerian Grant", "club": "PAN", "note": "Players' vote Best Defender 2024; 2026 finalist", "quote": "named Jerian Grant from Panathinaikos as the Best Defender of the Season in Europe", "source": "https://eurohoops.net/en/euroleague/1681858/mike-james-jerian-grant-mvp-best-defender/amp", "date": ""},
+    {"player": "Brancou Badio", "club": "PAN", "note": "Ball-pressure defender; in 2026 Best Defender race", "quote": "relentless energy and ball pressure", "source": "https://www.eurohoops.net/en/euroleague/1956234/the-race-for-the-euroleague-best-defender-trophy/", "date": "2026-04"},
+    {"player": "Isaac Bonga", "club": "PAN", "note": "Disrupts passing lanes; in 2026 Best Defender race", "quote": "a constant threat in passing lanes", "source": "https://www.eurohoops.net/en/euroleague/1956234/the-race-for-the-euroleague-best-defender-trophy/", "date": "2026-04"}
+  ],
+  "weak": [
+    {
+      "player": "Carsen Edwards",
+      "club": "ZAL",
+      "note": "Undersized scorer; needs help on defence (2022 scouting)",
+      "quote": "Defensively, his physical profile requires support... He competes but is not a stopper",
+      "source": "https://basketballscoutingservice.com/es/2022/07/17/carsen-edwards/",
+      "date": "2022-07"
+    },
+    {
+      "player": "Jean Montero",
+      "club": "OLY",
+      "note": "Undersized; limited defensive upside (2022 draft scouting)",
+      "quote": "Limited defensive upside",
+      "source": "https://mavsdraft.com/?p=3501",
+      "date": "2022-05"
+    },
+    {
+      "player": "Sasha Vezenkov",
+      "club": "OLY",
+      "note": "Defence the main concern in the NBA (2023)",
+      "quote": "Where the concern comes in is regarding his defense",
+      "source": "https://www.nbcsportsbayarea.com/nba/sacramento-kings/sasha-vezenkov-nba-progress-assessment/1677017/",
+      "date": "2023-11"
+    },
+    {
+      "player": "Vasilije Micic",
+      "club": "HTA",
+      "note": "Slow feet; struggles with quick guards (2024)",
+      "quote": "doesn't have the quickest foot speed... Defending perimeter players ... is difficult for Micic",
+      "source": "https://www.si.com/nba/hornets/onsi/news/vasilije-micic-reveals-biggest-lesson-from-his-rookie-nba-season-",
+      "date": "2024-08"
+    },
+    {
+      "player": "Evan Fournier",
+      "club": "OLY",
+      "note": "Weak in pick-and-roll defence (Synergy, Olympiacos scouting)",
+      "quote": "concedes 1.132 PPP in pick-and-roll situations",
+      "source": "https://www.backdoorpodcast.com/en/evan-fournier-scouting-cosa-porta-allolympiacos/3",
+      "date": ""
+    }
+  ]
+}

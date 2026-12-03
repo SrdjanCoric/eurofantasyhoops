@@ -1,0 +1,206 @@
+"""Fantasy prices are refreshed in place, matched on the game's own names."""
+
+from elfantasy.prices import Row, apply
+
+
+def data():
+    return {
+        "players": [
+            {"player": "VEZENKOV, SASHA", "club": "OLY", "fantasy_name": "S. Vezenkov", "price": 17.0},
+            {"player": "NUNN, KENDRICK", "club": "PAN", "fantasy_name": "K. Nunn", "price": 16.0},
+            {"player": "SMITH, A", "club": "PAN", "fantasy_name": "A. Smith", "price": 5.0},
+            {"player": "SMITH, B", "club": "OLY", "fantasy_name": "A. Smith", "price": 6.0},
+        ],
+        "unmatched": [
+            {"id": 9, "name": "P. Mills", "club": "ASV", "our_club": "ASV", "price": "12.3"},
+        ],
+    }
+
+
+ROWS = [
+    Row(1, "S. Vezenkov", "OLY", 17.6),
+    Row(2, "K. Nunn", "PAO", 15.5),
+    Row(3, "A. Smith", "PAO", 5.2),
+    Row(4, "A. Smith", "OLY", 6.0),
+    Row(9, "P. Mills", "ASV", 12.1),
+]
+
+
+def test_prices_move_and_the_changes_are_reported():
+    d = data()
+    changes = apply(d, ROWS, fetched="2026-09-26")
+    assert d["players"][0]["price"] == 17.6
+    assert {c.name for c in changes} >= {"VEZENKOV, SASHA", "NUNN, KENDRICK"}
+    assert d["fetched"] == "2026-09-26"
+
+
+def test_the_game_s_club_codes_are_learned_from_the_file():
+    # The game calls Panathinaikos PAO; Nunn's unique name teaches the pairing,
+    # which then separates two players who share a fantasy name.
+    d = data()
+    apply(d, ROWS)
+    assert d["players"][1]["price"] == 15.5
+    assert d["players"][2]["price"] == 5.2
+    assert d["players"][3]["price"] == 6.0
+
+
+def test_unmatched_rows_update_by_id_and_keep_their_format():
+    d = data()
+    apply(d, ROWS)
+    assert d["unmatched"][0]["price"] == "12.1"
+
+
+def test_an_unchanged_price_is_not_reported():
+    d = data()
+    changes = apply(d, ROWS)
+    assert "SMITH, B" not in {c.name for c in changes}
+
+
+def test_the_game_s_points_are_recorded_beside_the_price():
+    d = data()
+    apply(d, [Row(1, "S. Vezenkov", "OLY", 17.6, points=33.0)])
+    assert d["players"][0]["points"] == 33.0
+
+
+def test_a_player_the_game_has_added_since_is_picked_up():
+    d = data()
+    changes = apply(d, ROWS + [Row(30, "T. Waters", "ASV", 9.4, points=3.2, position="Guard")])
+    added = [e for e in d["unmatched"] if e["id"] == 30]
+    assert added and added[0]["price"] == 9.4 and added[0]["points"] == 3.2
+    assert any(c.name == "T. Waters" and c.old is None for c in changes)
+
+
+def test_running_twice_does_not_add_the_same_player_again():
+    d = data()
+    extra = [Row(30, "T. Waters", "ASV", 9.4, points=3.2)]
+    apply(d, ROWS + extra)
+    apply(d, ROWS + extra)
+    assert sum(1 for e in d["unmatched"] if e["id"] == 30) == 1
+
+
+def test_round_prices_replace_the_table_price_by_id():
+    from elfantasy.prices import Row, with_round_prices
+
+    rows = [Row(1, "E. Bryant", "HTA", 16.0, 30.4, "G"), Row(2, "X. Y", "MIL", 5.0, 1.0, "F")]
+    out = with_round_prices(rows, {1: 17.1})
+    assert out[0].price == 17.1 and out[0].points == 30.4
+    assert out[1].price == 5.0
+
+
+def test_game_injuries_keep_only_flagged_players():
+    from elfantasy.prices import game_injuries
+
+    rows = [
+        {"first_name": "A", "last_name": "Out", "team": {"abbreviation": "PAO"}, "is_injured": True, "probability_of_playing": 0},
+        {"first_name": "B", "last_name": "Maybe", "team": {"abbreviation": "PAO"}, "is_injured": False, "probability_of_playing": 0.5},
+        {"first_name": "C", "last_name": "Fit", "team": {"abbreviation": "PAO"}, "is_injured": False, "probability_of_playing": 1},
+    ]
+    out = game_injuries(4, rows, {"PAO": "PAN"})
+    assert [(r["player"], r["club"], r["chance"]) for r in out["players"]] == [("A Out", "PAN", 0.0), ("B Maybe", "PAN", 0.5)]
+
+
+def test_a_rate_limited_page_is_retried_after_waiting(monkeypatch):
+    from elfantasy import prices
+
+    class Response:
+        def __init__(self, status, headers=None):
+            self.status_code, self.headers = status, headers or {}
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise RuntimeError(self.status_code)
+
+        def json(self):
+            return {"ok": True}
+
+    answers = iter([Response(429, {"Retry-After": "7"}), Response(429), Response(200)])
+
+    class Session:
+        def get(self, *args, **kwargs):
+            return next(answers)
+
+    monkeypatch.setattr(prices, "session", lambda: Session())
+    waited = []
+    assert prices._get("url", {}, {}, sleep=waited.append) == {"ok": True}
+    assert waited == [7, 30]
+
+
+def test_a_player_who_changed_clubs_takes_his_new_price_and_club():
+    # Kamenjas left Dubai for Baskonia: the game lists him at KBA, so the
+    # name and the old club no longer match together.
+    d = data()
+    d["players"].append(
+        {"player": "KAMENJAS, KENAN", "club": "DUB", "fantasy_name": "K. Kamenjas", "price": 4.8}
+    )
+    for n in (7, 8):
+        d["unmatched"].append({"id": n, "name": f"X. Other{n}", "club": "KBA", "our_club": "BAS", "price": 5.0})
+    extra = [Row(7, "X. Other7", "KBA", 5.0), Row(8, "X. Other8", "KBA", 5.0)]
+    apply(d, ROWS + extra + [Row(40, "K. Kamenjas", "KBA", 5.4)])
+    moved = d["players"][-1]
+    assert moved["price"] == 5.4 and moved["club"] == "BAS"
+    assert not any(e.get("id") == 40 for e in d["unmatched"])
+
+
+def test_a_shared_name_is_not_moved_to_another_club():
+    d = data()
+    d["players"].append({"player": "SMITH, C", "club": "MIL", "fantasy_name": "A. Smith", "price": 4.0})
+    apply(d, ROWS)
+    assert d["players"][-1] == {"player": "SMITH, C", "club": "MIL", "fantasy_name": "A. Smith", "price": 4.0}
+
+
+def test_clubs_still_to_play_keep_the_current_round_s_flags():
+    from elfantasy.prices import merge_flags
+
+    latest = {"round": 14, "players": [{"player": "A", "club": "BAY", "chance": 0.0}]}
+    previous = {"round": 13, "players": [
+        {"player": "A", "club": "BAY", "chance": 0.5},
+        {"player": "B", "club": "MAD", "chance": 0.0},
+    ]}
+    out = merge_flags(latest, previous, {"MAD", "OLY"})
+    assert out["round"] == 14
+    assert sorted((p["player"], p["chance"]) for p in out["players"]) == [("A", 0.0), ("B", 0.0)]
+
+
+def test_an_unmatched_row_takes_the_game_s_current_name():
+    # The game kept Milan's coach row when Banchi replaced Poeta.
+    d = data()
+    d["unmatched"].append({"id": 50, "name": "G. Poeta", "club": "MIL", "our_club": "MIL",
+                           "position": "Head Coach", "price": 4.5})
+    apply(d, ROWS + [Row(50, "L. Banchi", "MIL", 4.6, position="Head Coach")])
+    coach = [e for e in d["unmatched"] if e["id"] == 50][0]
+    assert coach["name"] == "L. Banchi" and coach["price"] == 4.6
+
+
+def test_ownership_comes_from_the_round_list_in_percent():
+    from elfantasy.prices import ownership, with_round_prices
+
+    owned = ownership([{"id": 1, "popularity": 0.511}, {"id": 2, "popularity": 0}, {"id": 3}])
+    assert owned == {1: 51.1, 2: 0.0}
+    out = with_round_prices([Row(1, "S. Vezenkov", "OLY", 17.0), Row(9, "P. Mills", "ASV", 12.1)], {}, owned)
+    assert out[0].owned == 51.1 and out[1].owned is None
+
+
+def test_ownership_is_recorded_for_matched_and_unmatched_players():
+    d = data()
+    apply(d, [Row(1, "S. Vezenkov", "OLY", 17.6, owned=51.1), Row(9, "P. Mills", "ASV", 12.1, owned=0.4)])
+    assert d["players"][0]["owned"] == 51.1
+    assert d["unmatched"][0]["owned"] == 0.4
+
+
+def test_the_game_s_id_is_recorded_so_price_history_can_be_joined():
+    d = data()
+    apply(d, ROWS)
+    assert d["players"][0]["id"] == 1
+
+
+def test_price_log_joins_history_on_the_game_s_id(tmp_path, monkeypatch):
+    import json
+
+    from elfantasy import overrides, prices
+
+    fantasy = tmp_path / "fantasy.json"
+    fantasy.write_text(json.dumps({"players": [{"player": "VEZENKOV, SASHA", "club": "OLY", "id": 1}]}))
+    history = tmp_path / "history.json"
+    history.write_text(json.dumps({"2": {"1": 17.5}, "1": {"1": 17.0, "7": 5.0}}))
+    monkeypatch.setattr(prices, "HISTORY", history)
+    assert overrides.price_log(fantasy) == {"VEZENKOV, SASHA": {1: 17.0, 2: 17.5}}

@@ -1,7 +1,11 @@
 from datetime import datetime
 
+import pytest
+
 from elfantasy import config
-from elfantasy.fantasy import build_projection, opponent_factor, project_minutes
+from elfantasy.fantasy import (
+    build_projection, opponent_factor, project_minutes, project_rate, win_factor,
+)
 from elfantasy.models import Game, Injury, InjuryStatus, Player, PlayerStats
 from elfantasy.preseason import PreseasonLine
 
@@ -103,7 +107,8 @@ def test_every_factor_behind_a_projection_is_reported():
     projection = build_projection(PLAYER, stats(), None, GAME, win_probability=0.7)
     assert set(projection.drivers) == {
         "projected_minutes", "pir_per_minute", "base_pir",
-        "opponent_factor", "home_factor", "availability", "team_win_probability",
+        "opponent_factor", "home_factor", "win_factor", "availability",
+        "team_win_probability",
     }
 
 
@@ -113,17 +118,86 @@ def test_more_minutes_at_the_same_rate_projects_more_points():
     assert more.projected_pir > fewer.projected_pir
 
 
-def test_a_readable_preseason_average_drives_the_player_projection():
-    preseason = PreseasonLine(
-        "p1", "NUNN, KENDRICK", "PAN", games=2, minutes_total=40.0, pir_total=30.0
-    )
+PRESEASON = PreseasonLine(
+    "p1", "NUNN, KENDRICK", "PAN", games=2, minutes_total=40.0, pir_total=30.0
+)
 
-    projection = build_projection(
-        PLAYER, stats(), None, GAME, win_probability=0.7, preseason=preseason
+
+def this_season(**kwargs):
+    return stats(**{"season": "E2026", "games_played": 1.0, **kwargs})
+
+
+def test_preseason_stands_in_only_for_a_player_with_no_euroleague_baseline():
+    newcomer = build_projection(
+        PLAYER, None, None, GAME, win_probability=0.5, preseason=PRESEASON
+    )
+    veteran = build_projection(
+        PLAYER, stats(), None, GAME, win_probability=0.5, preseason=PRESEASON
     )
 
     # 0.75 preseason PIR/min x 20 average minutes x 1.03 home factor.
-    assert projection.projected_minutes == 20.0
-    assert projection.drivers["pir_per_minute"] == 0.75
-    assert projection.projected_pir == 15.45
-    assert any("preseason" in note for note in projection.notes)
+    assert newcomer.projected_minutes == 20.0
+    assert newcomer.drivers["pir_per_minute"] == 0.75
+    assert newcomer.projected_pir == 15.45
+    assert any("preseason" in note for note in newcomer.notes)
+    # Last season's 30 minutes at 0.5 per minute are kept.
+    assert veteran.projected_minutes == 30.0
+    assert veteran.drivers["pir_per_minute"] == 0.5
+
+
+def test_one_game_this_season_moves_the_minutes_without_replacing_them():
+    minutes = project_minutes(
+        stats(), None, current=this_season(minutes=12.0), club_games=1
+    )
+    # Two games' worth of prior against one: (2 x 30 + 1 x 12) / 3.
+    assert minutes == pytest.approx(24.0)
+
+
+def test_a_game_the_player_sat_out_counts_as_zero_minutes():
+    minutes = project_minutes(stats(), None, current=None, club_games=1)
+    assert minutes == pytest.approx(20.0)
+
+
+def test_a_newcomer_s_first_game_outweighs_the_filler_assumption():
+    minutes = project_minutes(None, None, current=this_season(minutes=32.0), club_games=1)
+    assert minutes > 25.0
+
+
+def test_this_season_s_rate_is_blended_in_by_minutes_seen():
+    rate = project_rate(stats(), current=this_season(minutes=25.0, pir=25.0))
+    # 25 minutes at 1.0 against 100 prior minutes at 0.5.
+    assert rate == pytest.approx(0.6)
+
+
+def test_a_likely_winner_projects_above_a_likely_loser():
+    assert win_factor(0.5) == 1.0
+    assert win_factor(0.8) > 1.0 > win_factor(0.2)
+    favourite = build_projection(PLAYER, stats(), None, GAME, win_probability=0.8)
+    underdog = build_projection(PLAYER, stats(), None, GAME, win_probability=0.2)
+    assert favourite.projected_pir > underdog.projected_pir
+
+
+def test_recent_minutes_weight_newer_games_more():
+    from elfantasy.fantasy import recent_minutes
+
+    assert recent_minutes((10.0, 30.0), decay=0.5) == pytest.approx((0.5 * 10 + 30) / 1.5)
+    assert recent_minutes((20.0,)) == 20.0
+
+
+def test_season_rate_is_pulled_toward_the_position_average():
+    from elfantasy.fantasy import SeasonForm, season_rate
+
+    form = SeasonForm(minutes=(20.0, 20.0), pir=40.0, minutes_total=40.0, position_rate=0.4)
+    rate = season_rate(form)
+    assert 0.4 < rate < 1.0
+
+
+def test_season_rate_leans_on_last_season_when_there_is_one():
+    from elfantasy.fantasy import SeasonForm, season_rate
+
+    hot_start = dict(minutes=(20.0,), pir=20.0, minutes_total=20.0, position_rate=0.35)
+    own = season_rate(SeasonForm(**hot_start, prior_rate=0.5))
+    position = season_rate(SeasonForm(**hot_start))
+
+    assert own == (20.0 + 150 * 0.5) / (20.0 + 150)
+    assert position == (20.0 + 30 * 0.35) / (20.0 + 30)

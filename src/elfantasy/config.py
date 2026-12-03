@@ -50,3 +50,66 @@ ELO_SEASON_CARRYOVER = 0.75
 MIN_GAMES_FOR_STABLE_MINUTES = 10
 #: Minutes assumed for a player with no EuroLeague baseline at all.
 UNKNOWN_PLAYER_MINUTES = 12.0
+
+# --- Blending the current season in ---------------------------------------
+#: How many games last season's minutes count for against this season's. At 2,
+#: one round played carries a third of the weight and five carry over 70%.
+MINUTES_PRIOR_GAMES = 2.0
+#: Minutes of last season's PIR rate held against this season's. A rate is
+#: noisier than a role, so it takes longer to move: one 25-minute game is ~20%.
+RATE_PRIOR_MINUTES = 100.0
+#: The same two priors for a player with no EuroLeague history, whose starting
+#: guess is only a league-average assumption.
+WEAK_PRIOR_GAMES = 0.5
+WEAK_RATE_PRIOR_MINUTES = 20.0
+
+# --- Win probability in the projection ------------------------------------
+#: PIR multiplier per unit of win probability above even odds. At 0.3 a 75%
+#: favourite is scaled by 1.075 and a 25% underdog by 0.925. In Round 1 of
+#: 2026-27 players on the winning side averaged 11.2 PIR against 8.7 for the
+#: losing side (15+ minutes), but replaying that round with the pre-game chance
+#: only nudged the best picks up and barely moved the average error, so the
+#: weight stays modest until more rounds confirm it.
+WIN_PIR_WEIGHT = 0.3
+
+#: This-season-only model. Recent games count more: each older game weighs
+#: this much of the one after it. Tested on 2025-26: 0.7 beat equal weights
+#: and beat the last game alone.
+RECENT_DECAY = 0.7
+#: Imaginary minutes at this season's position average added to a player's
+#: own PIR per minute, so a two-game hot streak is not taken as skill.
+SEASON_RATE_PRIOR_MINUTES = 30.0
+#: The same pull, but toward the player's own rate last season when he has
+#: one. Replaying 2025-26 round by round, 150 minutes of last season beat the
+#: position average through about round 20 (better top-30 picks, 15-13 rounds)
+#: and was neutral after.
+SEASON_RATE_LAST_PRIOR_MINUTES = 150.0
+#: Minutes of the position average that last season's rate is itself pulled
+#: toward, so a 40-minute cameo last season does not set the bar.
+LAST_RATE_PRIOR_MINUTES = 100.0
+
+#: Chance a player dresses, by (games dressed, games counted) over his club's
+#: last five games — games missed through a reported injury are not counted.
+#: Measured on 2025-26; the share of all games dressed overrated players who
+#: had just been left out (the model said ~96%, they dressed 13-66%).
+DRESS_CHANCE = {
+    (5, 5): 0.93, (4, 5): 0.82, (3, 5): 0.75,
+    (4, 4): 0.93, (3, 4): 0.67,
+    (3, 3): 0.82, (2, 3): 0.78,
+    (2, 2): 0.77,
+    (1, 1): 0.73,
+}
+DRESS_CHANCE_DEFAULT = 0.91
+DRESS_CHANCE_GAMES = 5
+
+#: Game points per projected PIR by the side's chance of winning, measured on
+#: 2025-26 (scripts/backtest_context.py): about 0.95 for a heavy underdog up
+#: to 1.15 for a heavy favourite, win bonus included. Home court is inside
+#: the win chance, so it is not counted again.
+WIN_POINTS_BASE = 0.913
+WIN_POINTS_SLOPE = 0.272
+#: Extra minutes for each available player at a position when a regular there
+#: (15+ recent minutes, in the squad last game) is newly ruled out. Measured
+#: +2.04 +/- 0.21 on 2025-26.
+TEAMMATE_OUT_MINUTES = 2.0
+TEAMMATE_OUT_REGULAR = 15.0

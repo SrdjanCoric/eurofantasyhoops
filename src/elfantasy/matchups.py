@@ -5,9 +5,8 @@ is not "who is good" but "who is good against what he is about to face". This
 module lines both squads up by position and says where each club's strength
 meets the other's weakness.
 
-The comparison runs on preseason form before the season starts and on the
-season's own numbers once they exist, because it reads whatever
-:mod:`elfantasy.preseason` and the API have already produced.
+The comparison runs on either basis the state can offer: the season's own
+games, or preseason friendlies. Which one is the caller's choice.
 """
 
 from __future__ import annotations
@@ -43,6 +42,7 @@ class PlayerForm:
     status: str
     available: bool
     price: float | None = None
+    note: str = ""
 
     @property
     def pir_per_minute(self) -> float:
@@ -140,38 +140,41 @@ class Preview:
         return [p for p in found if p is not None]
 
 
-def _form_of(state: LeagueState, player: Player) -> PlayerForm | None:
+def _numbers(state: LeagueState, player: Player, basis: str) -> tuple[int, float, float]:
+    """Games, minutes and PIR per game on the chosen basis."""
+    if basis == "season":
+        line = state.current_for(player)
+        if line is None or not line.games_played:
+            return 0, 0.0, 0.0
+        return int(line.games_played), line.minutes, line.pir
     line = state.preseason_for(player)
+    if line is None or not line.games:
+        return 0, 0.0, 0.0
+    return line.games, line.minutes, line.pir
+
+
+def _form_of(state: LeagueState, player: Player, basis: str) -> PlayerForm:
     injury = state.injury_for(player)
     status = injury.status if injury else InjuryStatus.AVAILABLE
-    if line is None or line.games == 0:
-        return PlayerForm(
-            name=player.name,
-            club=player.team_code,
-            position=player.position,
-            games=0,
-            minutes=0.0,
-            pir=0.0,
-            status=status.value,
-            available=status.play_probability > 0,
-        )
+    games, minutes, pir = _numbers(state, player, basis)
     return PlayerForm(
         name=player.name,
         club=player.team_code,
         position=player.position,
-        games=line.games,
-        minutes=line.minutes,
-        pir=line.pir,
+        games=games,
+        minutes=minutes,
+        pir=pir,
         status=status.value,
         available=status.play_probability > 0,
+        note=injury.note if injury else "",
     )
 
 
-def _squad(state: LeagueState, club: str, position: str) -> list[PlayerForm]:
+def _squad(state: LeagueState, club: str, position: str, basis: str) -> list[PlayerForm]:
     forms = [
-        form
+        _form_of(state, player, basis)
         for player in state.roster(club)
-        if position in player.positions and (form := _form_of(state, player))
+        if position in player.positions
     ]
     # Unavailable players stay in the list — knowing a club's best centre is
     # out is the point — but they sort below everyone who can play.
@@ -179,8 +182,9 @@ def _squad(state: LeagueState, club: str, position: str) -> list[PlayerForm]:
     return forms
 
 
-def preview(state: LeagueState, game: Game) -> Preview:
+def preview(state: LeagueState, game: Game, basis: str | None = None) -> Preview:
     """Line both squads up position by position for one fixture."""
+    basis = basis or state.basis
     from . import ratings
 
     home = state.team(game.home_code)
@@ -193,23 +197,26 @@ def preview(state: LeagueState, game: Game) -> Preview:
         away_name=away.name if away else game.away_code,
         win_probability=ratings.win_probability(
             state.elo, game.home_code, game.away_code,
-            for_team=game.home_code, form=state.form,
+            for_team=game.home_code,
+            form=state.form if basis == "preseason" else None,
         ),
         positions=[
             PositionMatchup(
                 position=position,
-                home=_squad(state, game.home_code, position),
-                away=_squad(state, game.away_code, position),
+                home=_squad(state, game.home_code, position, basis),
+                away=_squad(state, game.away_code, position, basis),
             )
             for position in POSITIONS
         ],
     )
 
 
-def round_preview(state: LeagueState, round_number: int | None = None) -> list[Preview]:
+def round_preview(
+    state: LeagueState, round_number: int | None = None, *, basis: str | None = None
+) -> list[Preview]:
     """Preview every fixture in a round, defaulting to the next one."""
     upcoming = state.upcoming()
     if not upcoming:
         return []
     wanted = round_number or upcoming[0].round_number
-    return [preview(state, game) for game in upcoming if game.round_number == wanted]
+    return [preview(state, game, basis) for game in upcoming if game.round_number == wanted]

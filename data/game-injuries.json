@@ -1,0 +1,201 @@
+{
+ "round": 15,
+ "fetched": "2026-11-26",
+ "players": [
+  {
+   "player": "Mike James",
+   "club": "IST",
+   "chance": 0.0
+  },
+  {
+   "player": "Facundo Campazzo",
+   "club": "MAD",
+   "chance": 0.0
+  },
+  {
+   "player": "Wenyen Gabriel",
+   "club": "BES",
+   "chance": 0.0
+  },
+  {
+   "player": "Kostas Sloukas",
+   "club": "PAN",
+   "chance": 0.0
+  },
+  {
+   "player": "Josh Nebo",
+   "club": "BAR",
+   "chance": 0.0
+  },
+  {
+   "player": "Kevin Punter",
+   "club": "BAR",
+   "chance": 0.0
+  },
+  {
+   "player": "Nicolo Melli",
+   "club": "ULK",
+   "chance": 0.0
+  },
+  {
+   "player": "Gabriel Deck",
+   "club": "MAD",
+   "chance": 0.0
+  },
+  {
+   "player": "Tadas Sedekerskis",
+   "club": "BAS",
+   "chance": 0.0
+  },
+  {
+   "player": "Usman Garuba",
+   "club": "MAD",
+   "chance": 0.0
+  },
+  {
+   "player": "Isaia Cordinier",
+   "club": "IST",
+   "chance": 0.0
+  },
+  {
+   "player": "Devin Booker",
+   "club": "MIL",
+   "chance": 0.0
+  },
+  {
+   "player": "Jasiel Rivero",
+   "club": "PAM",
+   "chance": 0.0
+  },
+  {
+   "player": "Mikael Jantunen",
+   "club": "MAD",
+   "chance": 0.0
+  },
+  {
+   "player": "Tyler Dorsey",
+   "club": "OLY",
+   "chance": 0.0
+  },
+  {
+   "player": "Derek  Willis",
+   "club": "PAR",
+   "chance": 0.0
+  },
+  {
+   "player": "Leandro Bolmaro",
+   "club": "MIL",
+   "chance": 0.0
+  },
+  {
+   "player": "Iffe Lundberg",
+   "club": "TEL",
+   "chance": 0.0
+  },
+  {
+   "player": "Nigel Williams-Goss",
+   "club": "ZAL",
+   "chance": 0.0
+  },
+  {
+   "player": "Juhann Begarin",
+   "club": "ASV",
+   "chance": 0.0
+  },
+  {
+   "player": "Mam Jaiteh",
+   "club": "DUB",
+   "chance": 0.0
+  },
+  {
+   "player": "Marcio Santos",
+   "club": "BAS",
+   "chance": 0.0
+  },
+  {
+   "player": "Tyler Ennis",
+   "club": "HTA",
+   "chance": 0.0
+  },
+  {
+   "player": "Davide Casarin",
+   "club": "VIR",
+   "chance": 0.0
+  },
+  {
+   "player": "Jean Montero",
+   "club": "OLY",
+   "chance": 0.0
+  },
+  {
+   "player": "Bruno Fernando",
+   "club": "IST",
+   "chance": 0.0
+  },
+  {
+   "player": "Lamar Stevens",
+   "club": "PAR",
+   "chance": 0.0
+  },
+  {
+   "player": "Davis Bertans",
+   "club": "DUB",
+   "chance": 0.0
+  },
+  {
+   "player": "Nathan Reuvers",
+   "club": "PAM",
+   "chance": 0.0
+  },
+  {
+   "player": "Stefan Miljenovic",
+   "club": "RED",
+   "chance": 0.0
+  },
+  {
+   "player": "Umoja Gibson",
+   "club": "BAR",
+   "chance": 0.0
+  },
+  {
+   "player": "Braxton Key",
+   "club": "ULK",
+   "chance": 0.0
+  },
+  {
+   "player": "Kenneth Faried",
+   "club": "BAS",
+   "chance": 0.0
+  },
+  {
+   "player": "Eugene Omoruyi",
+   "club": "BES",
+   "chance": 0.0
+  },
+  {
+   "player": "Jaylen Nowell",
+   "club": "BES",
+   "chance": 0.0
+  },
+  {
+   "player": "Tosan Evbuomwan",
+   "club": "BAR",
+   "chance": 0.0
+  },
+  {
+   "player": "Tj Warren",
+   "club": "PRS",
+   "chance": 0.0
+  },
+  {
+   "player": "Ethan Thompson",
+   "club": "PAR",
+   "chance": 0.0
+  },
+  {
+   "player": "Killian Hayes",
+   "club": "BAR",
+   "chance": 0.0
+  }
+ ]
+}

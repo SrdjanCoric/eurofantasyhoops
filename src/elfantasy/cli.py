@@ -17,6 +17,8 @@ console = Console()
 
 def _state(args: argparse.Namespace, **overrides) -> analyze.LeagueState:
     ttl = 0 if getattr(args, "no_cache", False) else None
+    if getattr(args, "no_preseason", False):
+        overrides["with_preseason"] = False
     return analyze.load(season=args.season, ttl=ttl, **overrides)
 
 
@@ -128,7 +130,8 @@ def cmd_project(args: argparse.Namespace) -> int:
     round_label = projections[0].game.round_number if projections else args.round
     table = Table(
         title=f"Projected PIR — round {round_label} "
-        f"(preseason where available; fallback: {state.stats_season})"
+        f"({state.stats_season} blended with {state.season} games"
+        f"{'; preseason for newcomers' if state.with_preseason else ''})"
     )
     for column in ("Player", "Club", "Opp", "H/A", "Min", "PIR/min", "Proj PIR", "Win %", "Status"):
         table.add_column(column)
@@ -178,6 +181,12 @@ def cmd_player(args: argparse.Namespace) -> int:
         )
     else:
         console.print("[yellow]No EuroLeague baseline statistics.[/yellow]")
+    current = state.current_for(player)
+    if current:
+        console.print(
+            f"{state.season}: {current.games_played:.0f} games, "
+            f"{current.minutes:.1f} min, PIR {current.pir:.1f} ({current.pir_per_minute:.3f}/min)"
+        )
     if injury:
         console.print(f"Injury: [bold]{injury.status.value}[/bold] — {injury.note or 'no detail'} ({injury.round_label})")
     else:
@@ -221,9 +230,13 @@ def cmd_export(args: argparse.Namespace) -> int:
 def cmd_report(args: argparse.Namespace) -> int:
     from pathlib import Path
 
+    from . import projection_log
+
     state = _state(args)
     path = export.write_report(state, Path(args.out))
     console.print(f"Wrote [bold]{path}[/bold] — open it in a browser")
+    for saved in projection_log.record(analyze.project_round(state, with_preseason=False)):
+        console.print(f"Saved this round's projections to [bold]{saved}[/bold]")
     return 0
 
 
@@ -468,10 +481,38 @@ def cmd_missing(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_prices(args: argparse.Namespace) -> int:
+    """Pull the fantasy game's current prices into the data file."""
+    from . import prices
+
+    try:
+        changes = prices.refresh()
+    except prices.MissingToken as error:
+        console.print(f"[red]{error}[/red]")
+        return 1
+    console.print(f"Updated [bold]{len(changes)}[/bold] prices")
+    movers = sorted(
+        (c for c in changes if c.old is not None),
+        key=lambda c: abs(c.new - c.old),
+        reverse=True,
+    )
+    for change in movers[: args.top]:
+        console.print(
+            f"  {change.name:28} {change.club}  {change.old:5.1f} -> {change.new:5.1f}"
+            f"  ({change.new - change.old:+.1f})"
+        )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="elfantasy", description=__doc__)
     parser.add_argument("--season", default=config.CURRENT_SEASON)
     parser.add_argument("--no-cache", action="store_true", help="bypass the disk cache")
+    parser.add_argument(
+        "--no-preseason",
+        action="store_true",
+        help="ignore preseason friendlies; use EuroLeague games only",
+    )
     parser.add_argument("-v", "--verbose", action="store_true")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -528,6 +569,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("report", help="render the standalone HTML report")
     p.add_argument("--out", default="report.html")
     p.set_defaults(func=cmd_report)
+
+    p = sub.add_parser("prices", help="refresh fantasy prices from the game (needs a token)")
+    p.add_argument("--top", type=int, default=15, help="biggest movers to list")
+    p.set_defaults(func=cmd_prices)
 
     p = sub.add_parser("player", help="one player's baseline, status and projection")
     p.add_argument("name")

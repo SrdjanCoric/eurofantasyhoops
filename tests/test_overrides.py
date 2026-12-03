@@ -278,3 +278,38 @@ def test_a_pinned_row_is_not_added_as_a_second_player(tmp_path, monkeypatch):
     roster = squad(("P1", "NKAMHOUA, OLIVIER", "BAR"))
 
     assert overrides.supplement(roster) == roster
+
+
+def test_a_hand_checked_injury_stops_counting_after_its_date(tmp_path):
+    import json
+    from datetime import date
+
+    from elfantasy.models import InjuryStatus
+    from elfantasy.overrides import injuries
+
+    path = tmp_path / "injuries.json"
+    path.write_text(json.dumps({"injuries": [
+        {"player": "Shane Larkin", "club": "ULK", "status": "doubtful", "until": "2026-10-02"},
+    ]}))
+    assert injuries(path, today=date(2026, 10, 2))[0].status is InjuryStatus.DOUBTFUL
+    assert injuries(path, today=date(2026, 10, 3)) == []
+
+
+def test_the_daily_report_wins_over_a_hand_checked_entry():
+    from elfantasy.analyze import _with_manual
+    from elfantasy.models import Injury, InjuryStatus
+
+    daily = Injury("Shane Larkin", "ULK", InjuryStatus.OUT, source="basketnews")
+    manual = Injury("Shane Larkin", "ULK", InjuryStatus.DOUBTFUL, source="manual")
+    assert _with_manual([daily], [manual]) == [daily]
+
+
+def test_a_suffix_on_the_feed_s_surname_does_not_create_a_second_player(monkeypatch):
+    from elfantasy import overrides
+    from elfantasy.models import Player
+
+    monkeypatch.setattr(overrides, "fantasy", lambda path=None: {"unmatched": [
+        {"name": "T. Washington", "our_club": "ASV", "position": "Guard", "price": "9.1"},
+    ]})
+    roster = [Player(code="1", name="WASHINGTON JR, TYTY", team_code="ASV", position="Guard")]
+    assert overrides.supplement(roster) == roster

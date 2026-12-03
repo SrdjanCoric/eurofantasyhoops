@@ -1,0 +1,1983 @@
+{
+  "_comment": [
+    "Games a player missed through injury or illness, so they do not",
+    "count against the player's points per game. Written by every",
+    "refresh from the injury report; entries are never removed."
+  ],
+  "excused": [
+    {
+      "code": "007990",
+      "player": "DIBARTOLOMEO, JOHN",
+      "round": 2,
+      "reason": "Personal reasons; did not travel (official Round 3 report)"
+    },
+    {
+      "code": "012712",
+      "player": "HERNANGOMEZ, JUANCHO",
+      "round": 2,
+      "reason": "Discomfort in his groin (muscle spasm) suffered during Greek SuperCup semifinal"
+    },
+    {
+      "code": "014785",
+      "player": "JEFFRIES, DAQUAN",
+      "round": 2,
+      "reason": "Suffered left wrist fracture in Round 1 vs. Valencia"
+    },
+    {
+      "code": "014316",
+      "player": "JOSEPH, CORY",
+      "round": 2,
+      "reason": "Back injury (rotowire 30 Sep)"
+    },
+    {
+      "code": "003941",
+      "player": "MILUTINOV, NIKOLA",
+      "round": 2,
+      "reason": "Tendonitis; did not travel (rotowire 28 Sep, official report)"
+    },
+    {
+      "code": "015151",
+      "player": "TOPPIN, JACOB",
+      "round": 2,
+      "reason": "Foot injury (official Round 2 report)"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 2,
+      "reason": "Suffered hamstring injury in Round 1 game"
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 2,
+      "reason": "The club announced that Willis will be sidelined for several weeks with an ankle injury suffered in Round 1. His status will be reassessed in three to four weeks."
+    },
+    {
+      "code": "014732",
+      "player": "BEAUCHAMP, MARJON",
+      "round": 3,
+      "reason": "Undisclosed"
+    },
+    {
+      "code": "011244",
+      "player": "DA SILVA, OSCAR",
+      "round": 3,
+      "reason": "Undisclosed"
+    },
+    {
+      "code": "007990",
+      "player": "DIBARTOLOMEO, JOHN",
+      "round": 3,
+      "reason": "Personal reasons"
+    },
+    {
+      "code": "004004",
+      "player": "GUDURIC, MARKO",
+      "round": 3,
+      "reason": "Personal reasons (birth of his daughter)"
+    },
+    {
+      "code": "012712",
+      "player": "HERNANGOMEZ, JUANCHO",
+      "round": 3,
+      "reason": "Discomfort in his groin (muscle spasm) suffered during Greek SuperCup semifinal"
+    },
+    {
+      "code": "014785",
+      "player": "JEFFRIES, DAQUAN",
+      "round": 3,
+      "reason": "Suffered left wrist fracture in Round 1 vs. Valencia"
+    },
+    {
+      "code": "003941",
+      "player": "MILUTINOV, NIKOLA",
+      "round": 3,
+      "reason": "Tendonitis (rotowire 28 Sep)"
+    },
+    {
+      "code": "014009",
+      "player": "STEVENS, LAMAR",
+      "round": 3,
+      "reason": "Hand injury"
+    },
+    {
+      "code": "004132",
+      "player": "THEIS, DANIEL",
+      "round": 3,
+      "reason": "Ankle problem"
+    },
+    {
+      "code": "015151",
+      "player": "TOPPIN, JACOB",
+      "round": 3,
+      "reason": "Leg; missed Round 3"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 3,
+      "reason": "Suffered hamstring injury in Round 1 game"
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 3,
+      "reason": "The club announced that Willis will be sidelined for several weeks with an ankle injury suffered in Round 1. His status will be reassessed in three to four weeks."
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 4,
+      "reason": "Left shoulder injury"
+    },
+    {
+      "code": "007990",
+      "player": "DIBARTOLOMEO, JOHN",
+      "round": 4,
+      "reason": "DNP in Rounds 2-3 (personal reasons)"
+    },
+    {
+      "code": "012712",
+      "player": "HERNANGOMEZ, JUANCHO",
+      "round": 4,
+      "reason": "Ruled out for Round 4 (discomfort in his groin, muscle spasm)"
+    },
+    {
+      "code": "011948",
+      "player": "HOWARD, MARKUS",
+      "round": 4,
+      "reason": "Expected to leave the team"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 4,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "014785",
+      "player": "JEFFRIES, DAQUAN",
+      "round": 4,
+      "reason": "Suffered left wrist fracture in Round 1 vs. Valencia"
+    },
+    {
+      "code": "014094",
+      "player": "MILJENOVIC, STEFAN",
+      "round": 4,
+      "reason": "DNP in Rounds 4-6 (ankle injury)"
+    },
+    {
+      "code": "015142",
+      "player": "MINAYA, JUSTIN",
+      "round": 4,
+      "reason": "Right thigh adductor muscle injury"
+    },
+    {
+      "code": "011157",
+      "player": "MOTLEY, JOHNATHAN",
+      "round": 4,
+      "reason": "Groin injury"
+    },
+    {
+      "code": "014134",
+      "player": "NORRIS, MILES",
+      "round": 4,
+      "reason": "Expected to play after a dental surgery"
+    },
+    {
+      "code": "010091",
+      "player": "PLOTAS, NIKOLAOS",
+      "round": 4,
+      "reason": "Left elbow injury in domestic league game (out for six weeks)"
+    },
+    {
+      "code": "014178",
+      "player": "RHODEN, JARED",
+      "round": 4,
+      "reason": "Played in the domestic league (10.11) after DNP in Round 4"
+    },
+    {
+      "code": "011706",
+      "player": "SAINT-SUPERY, MARIO",
+      "round": 4,
+      "reason": "Illness"
+    },
+    {
+      "code": "014009",
+      "player": "STEVENS, LAMAR",
+      "round": 4,
+      "reason": "Didn't travel for Round 4 after a DNP in Round 3 (hand injury)"
+    },
+    {
+      "code": "006509",
+      "player": "TONUT, STEFANO",
+      "round": 4,
+      "reason": "Left hand contusion"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 4,
+      "reason": "Suffered hamstring injury in Round 1 game"
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 4,
+      "reason": "The club announced that Willis will be sidelined for several weeks with an ankle injury suffered in Round 1. His status will be reassessed in three to four weeks."
+    },
+    {
+      "code": "006760",
+      "player": "BONGA, ISAAC",
+      "round": 5,
+      "reason": "Wrist injury"
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 5,
+      "reason": "Suffered an injury at the beginning of October, set to undergo surgery, expected to be out for 4-5 months (left shoulder injury)"
+    },
+    {
+      "code": "012640",
+      "player": "HIFI, NADIR",
+      "round": 5,
+      "reason": "Suffered ankle injury in domestic league against Strasbourg"
+    },
+    {
+      "code": "011948",
+      "player": "HOWARD, MARKUS",
+      "round": 5,
+      "reason": "Expected to leave the team"
+    },
+    {
+      "code": "014029",
+      "player": "IZUNDU, EBUKA",
+      "round": 5,
+      "reason": "Didn't travel with the team (ankle injury)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 5,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "014785",
+      "player": "JEFFRIES, DAQUAN",
+      "round": 5,
+      "reason": "Suffered left wrist fracture in Round 1 vs. Valencia"
+    },
+    {
+      "code": "014094",
+      "player": "MILJENOVIC, STEFAN",
+      "round": 5,
+      "reason": "DNP in Rounds 4-6 (ankle injury)"
+    },
+    {
+      "code": "015142",
+      "player": "MINAYA, JUSTIN",
+      "round": 5,
+      "reason": "Right thigh adductor muscle injury"
+    },
+    {
+      "code": "011157",
+      "player": "MOTLEY, JOHNATHAN",
+      "round": 5,
+      "reason": "Groin injury"
+    },
+    {
+      "code": "007632",
+      "player": "NAKIC, MARIO",
+      "round": 5,
+      "reason": "Undisclosed"
+    },
+    {
+      "code": "006591",
+      "player": "NTILIKINA, FRANK",
+      "round": 5,
+      "reason": "DNP in Rounds 5-6 (muscle pain)"
+    },
+    {
+      "code": "010091",
+      "player": "PLOTAS, NIKOLAOS",
+      "round": 5,
+      "reason": "Left elbow injury in domestic league game (out for six weeks)"
+    },
+    {
+      "code": "004846",
+      "player": "TIMOR, BAR",
+      "round": 5,
+      "reason": "Didn't travel with the team for double-round week, set to undergo tests (illness)"
+    },
+    {
+      "code": "006509",
+      "player": "TONUT, STEFANO",
+      "round": 5,
+      "reason": "Played in the domestic league (10.11) after a DNP in Round 4 (left hand contusion)"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 5,
+      "reason": "Suffered hamstring injury in Round 1 game"
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 5,
+      "reason": "The club announced that Willis will be sidelined for several weeks with an ankle injury suffered in Round 1. His status will be reassessed in three to four weeks."
+    },
+    {
+      "code": "006760",
+      "player": "BONGA, ISAAC",
+      "round": 6,
+      "reason": "DNP in Rounds 5-6 (wrist injury)"
+    },
+    {
+      "code": "015166",
+      "player": "CROWDER, JAE",
+      "round": 6,
+      "reason": "DNP in Round 6 (undisclosed)"
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 6,
+      "reason": "Suffered an injury at the beginning of October, set to undergo surgery, expected to be out for 4-5 months (left shoulder injury)"
+    },
+    {
+      "code": "009849",
+      "player": "DORSEY, TYLER",
+      "round": 6,
+      "reason": "Returned back to Athens (team's decision after Dorsey's public comments)"
+    },
+    {
+      "code": "012640",
+      "player": "HIFI, NADIR",
+      "round": 6,
+      "reason": "DNP in Rounds 5-6 (ankle injury)"
+    },
+    {
+      "code": "011948",
+      "player": "HOWARD, MARKUS",
+      "round": 6,
+      "reason": "Expected to leave the team"
+    },
+    {
+      "code": "014029",
+      "player": "IZUNDU, EBUKA",
+      "round": 6,
+      "reason": "DNP in Rounds 5-6 (ankle injury)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 6,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "014785",
+      "player": "JEFFRIES, DAQUAN",
+      "round": 6,
+      "reason": "Suffered left wrist fracture in Round 1 vs. Valencia"
+    },
+    {
+      "code": "007519",
+      "player": "JOKUBAITIS, ROKAS",
+      "round": 6,
+      "reason": "DNP in Round 6 (undisclosed)"
+    },
+    {
+      "code": "014094",
+      "player": "MILJENOVIC, STEFAN",
+      "round": 6,
+      "reason": "DNP in Rounds 4-6 (ankle injury)"
+    },
+    {
+      "code": "015163",
+      "player": "MILLS, PATTY",
+      "round": 6,
+      "reason": "DNP in Round 6 (undisclosed)"
+    },
+    {
+      "code": "015142",
+      "player": "MINAYA, JUSTIN",
+      "round": 6,
+      "reason": "Right thigh adductor muscle injury"
+    },
+    {
+      "code": "011157",
+      "player": "MOTLEY, JOHNATHAN",
+      "round": 6,
+      "reason": "Groin injury"
+    },
+    {
+      "code": "007632",
+      "player": "NAKIC, MARIO",
+      "round": 6,
+      "reason": "DNP in Rounds 5-6 (undisclosed)"
+    },
+    {
+      "code": "006591",
+      "player": "NTILIKINA, FRANK",
+      "round": 6,
+      "reason": "DNP in Rounds 5-6 (muscle pain)"
+    },
+    {
+      "code": "010091",
+      "player": "PLOTAS, NIKOLAOS",
+      "round": 6,
+      "reason": "Left elbow injury in domestic league game (out for six weeks)"
+    },
+    {
+      "code": "011085",
+      "player": "ROGKAVOPOULOS, NIKOLAOS",
+      "round": 6,
+      "reason": "Hamstring discomfort"
+    },
+    {
+      "code": "004846",
+      "player": "TIMOR, BAR",
+      "round": 6,
+      "reason": "Didn't travel with the team for double-round week, set to undergo tests (illness)"
+    },
+    {
+      "code": "007201",
+      "player": "VOIGTMANN, JOHANNES",
+      "round": 6,
+      "reason": "DNP in Round 6 (undisclosed)"
+    },
+    {
+      "code": "015168",
+      "player": "WARREN, TJ",
+      "round": 6,
+      "reason": "DNP in Round 6 (undisclosed)"
+    },
+    {
+      "code": "015165",
+      "player": "WATERS, TREMONT",
+      "round": 6,
+      "reason": "DNP in Round 6. Played in the domestic league (10.17)"
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 6,
+      "reason": "DNP in Rounds 1-11, but returned to practices (ankle injury)"
+    },
+    {
+      "code": "009992",
+      "player": "BRIZUELA, DARIO",
+      "round": 7,
+      "reason": "DNP in Round 7 (Physical discomfort)"
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 7,
+      "reason": "Suffered an injury at the beginning of October, set to undergo surgery, expected to be out for 4-5 months (left shoulder injury)"
+    },
+    {
+      "code": "009849",
+      "player": "DORSEY, TYLER",
+      "round": 7,
+      "reason": "Received one-month suspension by the club (10.22)"
+    },
+    {
+      "code": "012742",
+      "player": "DOZIER, PJ",
+      "round": 7,
+      "reason": "Suffered lower back injury in Round 6 (out for 2-3 weeks)"
+    },
+    {
+      "code": "014735",
+      "player": "DUARTE, CHRIS",
+      "round": 7,
+      "reason": "DNP in Round 7 (Muscle injury)"
+    },
+    {
+      "code": "013380",
+      "player": "FOURNIER, EVAN",
+      "round": 7,
+      "reason": "To miss approximately three weeks due to shoulder and knee injuries (10.20)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 7,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "014785",
+      "player": "JEFFRIES, DAQUAN",
+      "round": 7,
+      "reason": "Expected to rejoin the team in around 2-3 weeks (10.20)"
+    },
+    {
+      "code": "009733",
+      "player": "JEKIRI, TONYE",
+      "round": 7,
+      "reason": "Will miss two weeks (adductor injury in Round 6)"
+    },
+    {
+      "code": "010781",
+      "player": "LUNDBERG, IFFE",
+      "round": 7,
+      "reason": "Expected to miss 6-8 weeks after suffering a partial tear of his quadriceps tendon during a team practice (10.20)"
+    },
+    {
+      "code": "008084",
+      "player": "MANTZOUKAS, ELEFTHERIOS",
+      "round": 7,
+      "reason": "DNP in Round 7 (Illness)"
+    },
+    {
+      "code": "014094",
+      "player": "MILJENOVIC, STEFAN",
+      "round": 7,
+      "reason": "DNP in Rounds 4-7 (ankle injury)"
+    },
+    {
+      "code": "010042",
+      "player": "MONTERO, JEAN",
+      "round": 7,
+      "reason": "Underwent a left knee meniscus injury, expected to be sidelined until the end of April."
+    },
+    {
+      "code": "011157",
+      "player": "MOTLEY, JOHNATHAN",
+      "round": 7,
+      "reason": "DNP in Round 7 (Groin injury). Played in the domestic league (10.24)"
+    },
+    {
+      "code": "010091",
+      "player": "PLOTAS, NIKOLAOS",
+      "round": 7,
+      "reason": "Left elbow injury in domestic league game (out for six weeks)"
+    },
+    {
+      "code": "011085",
+      "player": "ROGKAVOPOULOS, NIKOLAOS",
+      "round": 7,
+      "reason": "DNP in Round 7 (hamstring discomfort)"
+    },
+    {
+      "code": "001133",
+      "player": "SHENGELIA, TORNIKE",
+      "round": 7,
+      "reason": "DNP in Round 7 (Undisclosed)"
+    },
+    {
+      "code": "014152",
+      "player": "SIMMONS, KOBI",
+      "round": 7,
+      "reason": "DNP in Round 7 (Head injury)"
+    },
+    {
+      "code": "008855",
+      "player": "WALKUP, THOMAS",
+      "round": 7,
+      "reason": "DNP in Round 7 Back discomfort"
+    },
+    {
+      "code": "015168",
+      "player": "WARREN, TJ",
+      "round": 7,
+      "reason": "DNP in Rounds 6-8 (undisclosed)"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 7,
+      "reason": "Aggravated previous hamstring injury in Round 6. Set to miss about 4 weeks."
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 7,
+      "reason": "DNP in Rounds 1-11, but returned to practices (ankle injury)"
+    },
+    {
+      "code": "006707",
+      "player": "BALDASSO, TOMMASO",
+      "round": 8,
+      "reason": "Leg contusion"
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 8,
+      "reason": "Suffered an injury at the beginning of October, set to undergo surgery, expected to be out for 4-5 months (left shoulder injury)"
+    },
+    {
+      "code": "009849",
+      "player": "DORSEY, TYLER",
+      "round": 8,
+      "reason": "Received one-month suspension by the club (10.22)"
+    },
+    {
+      "code": "013285",
+      "player": "DOTSON, DEVON",
+      "round": 8,
+      "reason": "Undisclosed"
+    },
+    {
+      "code": "012742",
+      "player": "DOZIER, PJ",
+      "round": 8,
+      "reason": "Suffered lower back injury in Round 6 (out for 2-3 weeks)"
+    },
+    {
+      "code": "014735",
+      "player": "DUARTE, CHRIS",
+      "round": 8,
+      "reason": "DNP in Rounds 7-8 (muscle injury)"
+    },
+    {
+      "code": "015143",
+      "player": "ETIENNE, TYSON",
+      "round": 8,
+      "reason": "DNP in Round 8 (undisclosed)"
+    },
+    {
+      "code": "013380",
+      "player": "FOURNIER, EVAN",
+      "round": 8,
+      "reason": "To miss approximately three weeks due to shoulder and knee injuries (10.20)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 8,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "014785",
+      "player": "JEFFRIES, DAQUAN",
+      "round": 8,
+      "reason": "Expected to rejoin the team at the beginning of November"
+    },
+    {
+      "code": "009733",
+      "player": "JEKIRI, TONYE",
+      "round": 8,
+      "reason": "Will miss two weeks (adductor injury in Round 6)"
+    },
+    {
+      "code": "005763",
+      "player": "KORKMAZ, FURKAN",
+      "round": 8,
+      "reason": "DNP in Rounds 8-9 (undisclosed)"
+    },
+    {
+      "code": "005713",
+      "player": "KURUCS, RODIONS",
+      "round": 8,
+      "reason": "DNP in Round 8 (undisclosed injury)"
+    },
+    {
+      "code": "010781",
+      "player": "LUNDBERG, IFFE",
+      "round": 8,
+      "reason": "Expected to miss 6-8 weeks after suffering a partial tear of his quadriceps tendon during a team practice (10.20)"
+    },
+    {
+      "code": "008084",
+      "player": "MANTZOUKAS, ELEFTHERIOS",
+      "round": 8,
+      "reason": "DNP in Rounds 7-8 and in domestic league (Illness), participated in team's practice on Monday"
+    },
+    {
+      "code": "002580",
+      "player": "MICIC, VASILIJE",
+      "round": 8,
+      "reason": "DNP in Round 8 (ankle discomfort)"
+    },
+    {
+      "code": "014094",
+      "player": "MILJENOVIC, STEFAN",
+      "round": 8,
+      "reason": "DNP in Rounds 4-8 (ankle injury)"
+    },
+    {
+      "code": "003941",
+      "player": "MILUTINOV, NIKOLA",
+      "round": 8,
+      "reason": "Toe injury"
+    },
+    {
+      "code": "010042",
+      "player": "MONTERO, JEAN",
+      "round": 8,
+      "reason": "Ankle and knee injuries"
+    },
+    {
+      "code": "007464",
+      "player": "PARRA, JOEL",
+      "round": 8,
+      "reason": "DNP in Round 8 (illness)"
+    },
+    {
+      "code": "008829",
+      "player": "PETERS, ALEC",
+      "round": 8,
+      "reason": "DNP in Round 8 (left knee contusion)"
+    },
+    {
+      "code": "012738",
+      "player": "REUVERS, NATHAN",
+      "round": 8,
+      "reason": "Suffered foot bone injury ahead of domestic league game (10.25)"
+    },
+    {
+      "code": "011085",
+      "player": "ROGKAVOPOULOS, NIKOLAOS",
+      "round": 8,
+      "reason": "DNP in Round 7-8 (hamstring discomfort)."
+    },
+    {
+      "code": "007230",
+      "player": "SEDEKERSKIS, TADAS",
+      "round": 8,
+      "reason": "Suffered a right thigh muscle injury in Round 7"
+    },
+    {
+      "code": "015244",
+      "player": "SMITH JR, NICK",
+      "round": 8,
+      "reason": "DNP in Round 8 (right foot sole discomfort)"
+    },
+    {
+      "code": "008855",
+      "player": "WALKUP, THOMAS",
+      "round": 8,
+      "reason": "DNP in Rounds 7-8 (back discomfort)"
+    },
+    {
+      "code": "015168",
+      "player": "WARREN, TJ",
+      "round": 8,
+      "reason": "DNP in Rounds 6-8 (undisclosed)"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 8,
+      "reason": "Aggravated previous hamstring injury in Round 6. Set to miss about 4 weeks. Will undergo further testing ."
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 8,
+      "reason": "Ankle injury suffered in Round 1"
+    },
+    {
+      "code": "006707",
+      "player": "BALDASSO, TOMMASO",
+      "round": 9,
+      "reason": "DNP in Round 8 (leg contusion)"
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 9,
+      "reason": "Suffered an injury at the beginning of October, set to undergo surgery, expected to be out for 4-5 months (left shoulder injury)"
+    },
+    {
+      "code": "007990",
+      "player": "DIBARTOLOMEO, JOHN",
+      "round": 9,
+      "reason": "DNP in Round 9 (Personal)"
+    },
+    {
+      "code": "009849",
+      "player": "DORSEY, TYLER",
+      "round": 9,
+      "reason": "Received one-month suspension by the club (10.22)"
+    },
+    {
+      "code": "013285",
+      "player": "DOTSON, DEVON",
+      "round": 9,
+      "reason": "Won't play in Round 9 after DNP in Round 8 (undisclosed)"
+    },
+    {
+      "code": "012742",
+      "player": "DOZIER, PJ",
+      "round": 9,
+      "reason": "Suffered lower back injury in Round 6 (out for 2-3 weeks)"
+    },
+    {
+      "code": "014735",
+      "player": "DUARTE, CHRIS",
+      "round": 9,
+      "reason": "DNP in Rounds 7-8 (muscle injury)"
+    },
+    {
+      "code": "013380",
+      "player": "FOURNIER, EVAN",
+      "round": 9,
+      "reason": "To miss approximately three weeks due to shoulder and knee injuries (10.20)"
+    },
+    {
+      "code": "013855",
+      "player": "GIBSON, UMOJA",
+      "round": 9,
+      "reason": "DNP in Round 9 after hard hit to his knee in Round 8. DNP in the domestic league (11.01)"
+    },
+    {
+      "code": "011949",
+      "player": "HOMMES, DAULTON",
+      "round": 9,
+      "reason": "DNP in Round 9-10 (concussion)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 9,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "014785",
+      "player": "JEFFRIES, DAQUAN",
+      "round": 9,
+      "reason": "Expected to rejoin the team at the beginning of November"
+    },
+    {
+      "code": "009733",
+      "player": "JEKIRI, TONYE",
+      "round": 9,
+      "reason": "Will miss two weeks (adductor injury in Round 6)"
+    },
+    {
+      "code": "005763",
+      "player": "KORKMAZ, FURKAN",
+      "round": 9,
+      "reason": "DNP in Rounds 8-9 (undisclosed)"
+    },
+    {
+      "code": "005713",
+      "player": "KURUCS, RODIONS",
+      "round": 9,
+      "reason": "DNP in Rounds 8-9 (undisclosed injury). DNP in the domestic league (11.01)"
+    },
+    {
+      "code": "010781",
+      "player": "LUNDBERG, IFFE",
+      "round": 9,
+      "reason": "Expected to miss 6-8 weeks after suffering a partial tear of his quadriceps tendon during a team practice (10.20)"
+    },
+    {
+      "code": "014094",
+      "player": "MILJENOVIC, STEFAN",
+      "round": 9,
+      "reason": "Ruled out for Round 10 after DNP in Rounds 4-9 (ankle injury)"
+    },
+    {
+      "code": "000796",
+      "player": "MIROTIC, NIKOLA",
+      "round": 9,
+      "reason": "Muscle injury (10.29)"
+    },
+    {
+      "code": "010042",
+      "player": "MONTERO, JEAN",
+      "round": 9,
+      "reason": "Underwent a left knee meniscus injury, expected to be sidelined until the end of April."
+    },
+    {
+      "code": "010106",
+      "player": "NUNEZ, JUAN",
+      "round": 9,
+      "reason": "Right ankle sprain, expected to miss around 10 days (10.29)"
+    },
+    {
+      "code": "012738",
+      "player": "REUVERS, NATHAN",
+      "round": 9,
+      "reason": "Suffered foot bone injury ahead of domestic league game (10.25)"
+    },
+    {
+      "code": "011085",
+      "player": "ROGKAVOPOULOS, NIKOLAOS",
+      "round": 9,
+      "reason": "DNP in Round 7-8 (hamstring discomfort)."
+    },
+    {
+      "code": "007230",
+      "player": "SEDEKERSKIS, TADAS",
+      "round": 9,
+      "reason": "Suffered a right thigh muscle injury in Round 7"
+    },
+    {
+      "code": "001926",
+      "player": "SLOUKAS, KOSTAS",
+      "round": 9,
+      "reason": "Precaution"
+    },
+    {
+      "code": "015244",
+      "player": "SMITH JR, NICK",
+      "round": 9,
+      "reason": "Will travel for Round 10 after DNP in Rounds 8-9 (right foot sole discomfort)"
+    },
+    {
+      "code": "008855",
+      "player": "WALKUP, THOMAS",
+      "round": 9,
+      "reason": "DNP in Rounds 7-8 (back discomfort)"
+    },
+    {
+      "code": "015168",
+      "player": "WARREN, TJ",
+      "round": 9,
+      "reason": "DNP in Rounds 6-9 (undisclosed). Played in the domestic league (11.03)"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 9,
+      "reason": "Aggravated previous hamstring injury in Round 6. Set to miss about 4 weeks. Will undergo further testing ."
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 9,
+      "reason": "Ankle injury suffered in Round 1"
+    },
+    {
+      "code": "006707",
+      "player": "BALDASSO, TOMMASO",
+      "round": 10,
+      "reason": "Ruled out for Round 10 after DNP in Rounds 8-9 (leg contusion)"
+    },
+    {
+      "code": "003458",
+      "player": "BERTANS, DAVIS",
+      "round": 10,
+      "reason": "Out indefinitely (hamstring injury)"
+    },
+    {
+      "code": "005928",
+      "player": "CAMPAZZO, FACUNDO",
+      "round": 10,
+      "reason": "Out indefinitely after suffering a left hamstring injury in a domestic league game (11.01)"
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 10,
+      "reason": "Underwent left shoulder surgery on October 14, expected to be out until mid-February/mid-March."
+    },
+    {
+      "code": "009849",
+      "player": "DORSEY, TYLER",
+      "round": 10,
+      "reason": "Expected to be out until Round 14 after receiving one-month suspension by the club (10.22)"
+    },
+    {
+      "code": "012742",
+      "player": "DOZIER, PJ",
+      "round": 10,
+      "reason": "Ruled out for Round 10 after a back injury in Round 6"
+    },
+    {
+      "code": "013855",
+      "player": "GIBSON, UMOJA",
+      "round": 10,
+      "reason": "DNP in Round 10 (knee soreness)"
+    },
+    {
+      "code": "014739",
+      "player": "GUEYE, MOUHAMADOU",
+      "round": 10,
+      "reason": "DNP in Round 10 (Undisclosed)"
+    },
+    {
+      "code": "010390",
+      "player": "HAYES, KEVARRIUS",
+      "round": 10,
+      "reason": "Minor shoulder injury"
+    },
+    {
+      "code": "011949",
+      "player": "HOMMES, DAULTON",
+      "round": 10,
+      "reason": "DNP in Round 9-10 (concussion)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 10,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "012613",
+      "player": "JANTUNEN, MIKAEL",
+      "round": 10,
+      "reason": "Out indefinitely after a complete rupture of the plantar fascia in left foot (10.30)"
+    },
+    {
+      "code": "014785",
+      "player": "JEFFRIES, DAQUAN",
+      "round": 10,
+      "reason": "Out indefinitely after injury in Round 1 (wrist fracture), expected to rejoin the team at the beginning of November"
+    },
+    {
+      "code": "009733",
+      "player": "JEKIRI, TONYE",
+      "round": 10,
+      "reason": "Adductor injury in Round 6"
+    },
+    {
+      "code": "014031",
+      "player": "KONDIC, KOSTA",
+      "round": 10,
+      "reason": "Ruled out for Round 11 after DNP in Round 10 (hip/psoas muscle injury)"
+    },
+    {
+      "code": "005763",
+      "player": "KORKMAZ, FURKAN",
+      "round": 10,
+      "reason": "DNP in Rounds 8-10 (undisclosed)"
+    },
+    {
+      "code": "005713",
+      "player": "KURUCS, RODIONS",
+      "round": 10,
+      "reason": "DNP in Rounds 8-10 (hip injury)"
+    },
+    {
+      "code": "010781",
+      "player": "LUNDBERG, IFFE",
+      "round": 10,
+      "reason": "Expected to miss 6-8 weeks and return for Round 15 after suffering a partial tear of his quadriceps tendon during a team practice (10.20)"
+    },
+    {
+      "code": "007027",
+      "player": "MALEDON, THEO",
+      "round": 10,
+      "reason": "Out indefinitely due to a right knee sprain (10.30)"
+    },
+    {
+      "code": "014094",
+      "player": "MILJENOVIC, STEFAN",
+      "round": 10,
+      "reason": "Ruled out for Round 10 after DNP in Rounds 4-9 (ankle injury)"
+    },
+    {
+      "code": "000796",
+      "player": "MIROTIC, NIKOLA",
+      "round": 10,
+      "reason": "DNP in Round 9-10, but might be in contention to play in Round 11 ( muscle injury )"
+    },
+    {
+      "code": "010042",
+      "player": "MONTERO, JEAN",
+      "round": 10,
+      "reason": "Underwent a left knee meniscus injury, expected to be sidelined until the end of April."
+    },
+    {
+      "code": "006591",
+      "player": "NTILIKINA, FRANK",
+      "round": 10,
+      "reason": "DNP in Round 10 (undisclosed)"
+    },
+    {
+      "code": "010106",
+      "player": "NUNEZ, JUAN",
+      "round": 10,
+      "reason": "DNP in Round 9-10 (right ankle sprain), expected to miss around 10 days (10.29)"
+    },
+    {
+      "code": "012738",
+      "player": "REUVERS, NATHAN",
+      "round": 10,
+      "reason": "DNP in Round 8-10, but might be in contention to play in Round 11 (foot bone injury)"
+    },
+    {
+      "code": "011085",
+      "player": "ROGKAVOPOULOS, NIKOLAOS",
+      "round": 10,
+      "reason": "Didn't travel for Round 10 after DNP in Rounds 7-9 (hamstring discomfort)"
+    },
+    {
+      "code": "002968",
+      "player": "SANLI, SERTAC",
+      "round": 10,
+      "reason": "DNP in Rounds 10-11 (ankle injury)"
+    },
+    {
+      "code": "002939",
+      "player": "SATORANSKY, TOMAS",
+      "round": 10,
+      "reason": "DNP in Round 10 ( concussion )"
+    },
+    {
+      "code": "012515",
+      "player": "TARPEY, TERRY",
+      "round": 10,
+      "reason": "DNP in Round 10 (undisclosed)"
+    },
+    {
+      "code": "008855",
+      "player": "WALKUP, THOMAS",
+      "round": 10,
+      "reason": "Out indefinitely after DNP in Rounds 7-9 (back injury)"
+    },
+    {
+      "code": "013370",
+      "player": "WASHINGTON, DUANE",
+      "round": 10,
+      "reason": "DNP in Round 10 (undisclosed)"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 10,
+      "reason": "Aggravated previous hamstring injury in Round 6. Expected to be out until Round 14."
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 10,
+      "reason": "Ankle injury suffered in Round 1, Willis was expected to rejoin the team during the second week of November"
+    },
+    {
+      "code": "006707",
+      "player": "BALDASSO, TOMMASO",
+      "round": 11,
+      "reason": "DNP in Rounds 8-11 (leg contusion)"
+    },
+    {
+      "code": "012597",
+      "player": "BALDWIN, KAMAR",
+      "round": 11,
+      "reason": "New signing from Bayern Munich (11.10)"
+    },
+    {
+      "code": "003458",
+      "player": "BERTANS, DAVIS",
+      "round": 11,
+      "reason": "DNP in Round 10-11 and is out indefinitely (hamstring injury)"
+    },
+    {
+      "code": "007056",
+      "player": "BOOKER, DEVIN",
+      "round": 11,
+      "reason": "Out for up to three months (11.06)."
+    },
+    {
+      "code": "012096",
+      "player": "CABOCLO, BRUNO",
+      "round": 11,
+      "reason": "Ruled out for Round 12 and doubtful for Round 13, after DNP in Round 11 (minor calf tear)"
+    },
+    {
+      "code": "009849",
+      "player": "DORSEY, TYLER",
+      "round": 11,
+      "reason": "DNP in Rounds 6-11 (suspension), TBD if he'll play after suspension"
+    },
+    {
+      "code": "015141",
+      "player": "EVBUOMWAN, TOSAN",
+      "round": 11,
+      "reason": "Suffered oblique muscle tear (11.09), set to be out for around three weeks until Round 14"
+    },
+    {
+      "code": "001844",
+      "player": "HACKETT, DANIEL",
+      "round": 11,
+      "reason": "Ruled out for Round 11 (undisclosed)"
+    },
+    {
+      "code": "010390",
+      "player": "HAYES, KEVARRIUS",
+      "round": 11,
+      "reason": "DNP in Rounds 10-11 (minor shoulder injury)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 11,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "014031",
+      "player": "KONDIC, KOSTA",
+      "round": 11,
+      "reason": "DNP in Round 10-11 (hip/psoas muscle injury)"
+    },
+    {
+      "code": "002849",
+      "player": "MELLI, NICOLO",
+      "round": 11,
+      "reason": "DNP in Round 11 (undisclosed injury)"
+    },
+    {
+      "code": "000796",
+      "player": "MIROTIC, NIKOLA",
+      "round": 11,
+      "reason": "DNP in Round 9-11 ( muscle injury )"
+    },
+    {
+      "code": "011157",
+      "player": "MOTLEY, JOHNATHAN",
+      "round": 11,
+      "reason": "Ruled out for Round 12 after DNP in Round 11 (illness)"
+    },
+    {
+      "code": "014786",
+      "player": "NOWELL, JAYLEN",
+      "round": 11,
+      "reason": "Out indefinitely after undergoing surgery on his broken nose (11.10)"
+    },
+    {
+      "code": "010106",
+      "player": "NUNEZ, JUAN",
+      "round": 11,
+      "reason": "DNP in Rounds 9-10 (right ankle sprain), expected to miss around 10 days (10.29). DNP in the domestic league (11.08)"
+    },
+    {
+      "code": "001255",
+      "player": "PAPANIKOLAOU, KOSTAS",
+      "round": 11,
+      "reason": "DNP in Round 11 (tendonitis)"
+    },
+    {
+      "code": "009862",
+      "player": "PUNTER, KEVIN",
+      "round": 11,
+      "reason": "Suffered ankle sprain in domestic league game (11.08), set to be out for six weeks until Round 16"
+    },
+    {
+      "code": "012738",
+      "player": "REUVERS, NATHAN",
+      "round": 11,
+      "reason": "DNP in Round 8-11 (foot bone injury)"
+    },
+    {
+      "code": "011085",
+      "player": "ROGKAVOPOULOS, NIKOLAOS",
+      "round": 11,
+      "reason": "Practiced ahead of Round 11 after DNP in Rounds 7-10 (hamstring injury) and DNP in the domestic league (11.08)"
+    },
+    {
+      "code": "002968",
+      "player": "SANLI, SERTAC",
+      "round": 11,
+      "reason": "DNP in Rounds 10-11 (ankle injury)"
+    },
+    {
+      "code": "014009",
+      "player": "STEVENS, LAMAR",
+      "round": 11,
+      "reason": "DNP in Round 11 (illness)"
+    },
+    {
+      "code": "006509",
+      "player": "TONUT, STEFANO",
+      "round": 11,
+      "reason": "DNP in Round 11 (undisclosed)"
+    },
+    {
+      "code": "003783",
+      "player": "UGURLU, BERK",
+      "round": 11,
+      "reason": "Ruled out for Round 11 (undisclosed)"
+    },
+    {
+      "code": "008855",
+      "player": "WALKUP, THOMAS",
+      "round": 11,
+      "reason": "Out indefinitely after DNP in Rounds 7-11 (back injury)"
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 11,
+      "reason": "DNP in Rounds 1-11, but returned to practices (ankle injury)"
+    },
+    {
+      "code": "003458",
+      "player": "BERTANS, DAVIS",
+      "round": 12,
+      "reason": "DNP in Round 10-11 and is out indefinitely (hamstring injury)"
+    },
+    {
+      "code": "009035",
+      "player": "BOLOMBOY, JOEL",
+      "round": 12,
+      "reason": "Won't play in Rounds 12-13 after a broken nose in Round 11. Will miss at least 10 days"
+    },
+    {
+      "code": "007056",
+      "player": "BOOKER, DEVIN",
+      "round": 12,
+      "reason": "Out for up to three months (11.06)."
+    },
+    {
+      "code": "014163",
+      "player": "BUTLER, JARED",
+      "round": 12,
+      "reason": "Navarro said he expects Butler to be ready for Round 13 after DNP in Round 12 (illness)"
+    },
+    {
+      "code": "012096",
+      "player": "CABOCLO, BRUNO",
+      "round": 12,
+      "reason": "Ruled out for Round 12 and doubtful for Round 13, after DNP in Round 11 (minor calf tear)"
+    },
+    {
+      "code": "005928",
+      "player": "CAMPAZZO, FACUNDO",
+      "round": 12,
+      "reason": "Out indefinitely after suffering a left hamstring injury in a domestic league game (11.01)"
+    },
+    {
+      "code": "009400",
+      "player": "CASARIN, DAVIDE",
+      "round": 12,
+      "reason": "Out for eight weeks and at least until Round 21 (bone bruise, 11.09)"
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 12,
+      "reason": "Underwent left shoulder surgery on October 14, expected to be out until mid-February/mid-March."
+    },
+    {
+      "code": "009849",
+      "player": "DORSEY, TYLER",
+      "round": 12,
+      "reason": "Ruled out for Round 12 (fitness) after DNP in Rounds 6-11 (suspension)"
+    },
+    {
+      "code": "015141",
+      "player": "EVBUOMWAN, TOSAN",
+      "round": 12,
+      "reason": "Suffered oblique muscle tear (11.09), set to be out for around three weeks until Round 14"
+    },
+    {
+      "code": "011284",
+      "player": "FARIED, KENNETH",
+      "round": 12,
+      "reason": "Out indefinitely with a left thigh injury"
+    },
+    {
+      "code": "013667",
+      "player": "FERNANDO, BRUNO",
+      "round": 12,
+      "reason": "Could be out until Round 15-17 as he's set to miss 3-4 weeks with calf injury (11.14)"
+    },
+    {
+      "code": "013855",
+      "player": "GIBSON, UMOJA",
+      "round": 12,
+      "reason": "Suffered a muscle strain of his left abdominal wall in Round 11. Out for around three weeks until Round 15"
+    },
+    {
+      "code": "010390",
+      "player": "HAYES, KEVARRIUS",
+      "round": 12,
+      "reason": "Ruled out for Round 12 after DNP in Rounds 10-11 (shoulder injury)"
+    },
+    {
+      "code": "009513",
+      "player": "HOLLATZ, JUSTUS",
+      "round": 12,
+      "reason": "Ruled out for Round 12 (undisclosed)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 12,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "012613",
+      "player": "JANTUNEN, MIKAEL",
+      "round": 12,
+      "reason": "Out indefinitely after a complete rupture of the plantar fascia in left foot (10.30)"
+    },
+    {
+      "code": "014168",
+      "player": "KEY, BRAXTON",
+      "round": 12,
+      "reason": "Ruled out for Round 12 after suffering a dislocated finger and a tear in domestic league (11.15)"
+    },
+    {
+      "code": "014031",
+      "player": "KONDIC, KOSTA",
+      "round": 12,
+      "reason": "Ruled out for Round 12 after DNP in Round 10-11 (hip/psoas muscle injury). DNP in the domestic league (11.15)"
+    },
+    {
+      "code": "001288",
+      "player": "LUCIC, VLADIMIR",
+      "round": 12,
+      "reason": "Ruled out for Round 12 (undisclosed)"
+    },
+    {
+      "code": "010781",
+      "player": "LUNDBERG, IFFE",
+      "round": 12,
+      "reason": "Expected to miss 6-8 weeks and return for Round 15 after suffering a partial tear of his quadriceps tendon during a team practice (10.20)"
+    },
+    {
+      "code": "002849",
+      "player": "MELLI, NICOLO",
+      "round": 12,
+      "reason": "Out indefinitely after DNP in Round 11 (meniscus injury). Might require surgery, the extent of the injury will be confirmed after additional tests"
+    },
+    {
+      "code": "014094",
+      "player": "MILJENOVIC, STEFAN",
+      "round": 12,
+      "reason": "Out indefinitely after undergoing ankle surgery on Nov. 10"
+    },
+    {
+      "code": "003941",
+      "player": "MILUTINOV, NIKOLA",
+      "round": 12,
+      "reason": "Ruled out for Round 12 (fractured index finger, 11.14)"
+    },
+    {
+      "code": "000796",
+      "player": "MIROTIC, NIKOLA",
+      "round": 12,
+      "reason": "Ruled out for Round 12 after DNP in Rounds 9-11 ( muscle injury )"
+    },
+    {
+      "code": "010042",
+      "player": "MONTERO, JEAN",
+      "round": 12,
+      "reason": "Underwent a left knee meniscus injury, expected to be sidelined until the end of April."
+    },
+    {
+      "code": "011157",
+      "player": "MOTLEY, JOHNATHAN",
+      "round": 12,
+      "reason": "Ruled out for Round 12 after DNP in Round 11 (illness)"
+    },
+    {
+      "code": "014786",
+      "player": "NOWELL, JAYLEN",
+      "round": 12,
+      "reason": "Out indefinitely after undergoing surgery on his broken nose (11.10)"
+    },
+    {
+      "code": "010106",
+      "player": "NUNEZ, JUAN",
+      "round": 12,
+      "reason": "DNP in Rounds 9-11 (right ankle sprain). Only registered in the domestic league game (11.15)"
+    },
+    {
+      "code": "006832",
+      "player": "PONS, YVES",
+      "round": 12,
+      "reason": "Didn't travel for Round 12 and 13 (undisclosed injury)"
+    },
+    {
+      "code": "009862",
+      "player": "PUNTER, KEVIN",
+      "round": 12,
+      "reason": "Suffered an ankle sprain in domestic league game (11.08), set to be out for six weeks until Round 18"
+    },
+    {
+      "code": "012738",
+      "player": "REUVERS, NATHAN",
+      "round": 12,
+      "reason": "Ruled out for Round 12 after DNP in Rounds 8-11 (foot bone injury)"
+    },
+    {
+      "code": "013289",
+      "player": "SANTOS, MARCIO",
+      "round": 12,
+      "reason": "Out indefinitely (left calf tear). DNP in the domestic league (11.15)"
+    },
+    {
+      "code": "007230",
+      "player": "SEDEKERSKIS, TADAS",
+      "round": 12,
+      "reason": "Out after suffering a right thigh muscle injury in Round 7. Expected return in late November."
+    },
+    {
+      "code": "014742",
+      "player": "THOMPSON, ETHAN",
+      "round": 12,
+      "reason": "Ruled out for Round 12 after suffering a hip injury in Round 11."
+    },
+    {
+      "code": "006509",
+      "player": "TONUT, STEFANO",
+      "round": 12,
+      "reason": "DNP in Round 11 (undisclosed). Played in the domestic league (11.15)"
+    },
+    {
+      "code": "003783",
+      "player": "UGURLU, BERK",
+      "round": 12,
+      "reason": "DNP in Rounds 11-13 (undisclosed). Played in the domestic league (11.22)"
+    },
+    {
+      "code": "013278",
+      "player": "WILEY, AUSTIN",
+      "round": 12,
+      "reason": "Ruled out for Round 12 after playing only 10 seconds in the domestic league during the weekend"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 12,
+      "reason": "Aggravated previous hamstring injury in Round 6. Expected to be out until Round 14."
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 12,
+      "reason": "Ruled out for Round 12 after DNP in Rounds 1-11 (ankle injury)"
+    },
+    {
+      "code": "003458",
+      "player": "BERTANS, DAVIS",
+      "round": 13,
+      "reason": "Ruled out for Round 13 after DNP in Rounds 10-12 and is out indefinitely (hamstring injury)"
+    },
+    {
+      "code": "009035",
+      "player": "BOLOMBOY, JOEL",
+      "round": 13,
+      "reason": "Won't play in Rounds 12-13 after a broken nose in Round 11. Will miss at least 10 days"
+    },
+    {
+      "code": "007056",
+      "player": "BOOKER, DEVIN",
+      "round": 13,
+      "reason": "Out for up to three months (11.06)."
+    },
+    {
+      "code": "012096",
+      "player": "CABOCLO, BRUNO",
+      "round": 13,
+      "reason": "Ruled out for Round 13, after DNP in Rounds 11-12 (minor calf tear)"
+    },
+    {
+      "code": "005928",
+      "player": "CAMPAZZO, FACUNDO",
+      "round": 13,
+      "reason": "Out indefinitely after suffering a left hamstring injury in a domestic league game (11.01)"
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 13,
+      "reason": "Underwent left shoulder surgery on October 14, expected to be out until mid-February/mid-March."
+    },
+    {
+      "code": "009849",
+      "player": "DORSEY, TYLER",
+      "round": 13,
+      "reason": "Ruled out for Round 13 after DNP in Round 12 (fitness) and DNP in Rounds 6-11 (suspension)"
+    },
+    {
+      "code": "003048",
+      "player": "DUNSTON, BRYANT",
+      "round": 13,
+      "reason": "Only registered in Round 13. Played in Round 12."
+    },
+    {
+      "code": "015141",
+      "player": "EVBUOMWAN, TOSAN",
+      "round": 13,
+      "reason": "Suffered oblique muscle tear (11.09), set to be out for around three weeks until Round 14"
+    },
+    {
+      "code": "011284",
+      "player": "FARIED, KENNETH",
+      "round": 13,
+      "reason": "Out indefinitely with a left thigh injury"
+    },
+    {
+      "code": "013667",
+      "player": "FERNANDO, BRUNO",
+      "round": 13,
+      "reason": "Could be out until Round 15-17 as he's set to miss 3-4 weeks with calf injury (11.14)"
+    },
+    {
+      "code": "013855",
+      "player": "GIBSON, UMOJA",
+      "round": 13,
+      "reason": "Suffered a muscle strain of his left abdominal wall in Round 11. Out for around three weeks until Round 15"
+    },
+    {
+      "code": "009513",
+      "player": "HOLLATZ, JUSTUS",
+      "round": 13,
+      "reason": "DNP in Rounds 12-14 (undisclosed)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 13,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "012613",
+      "player": "JANTUNEN, MIKAEL",
+      "round": 13,
+      "reason": "Out indefinitely after a complete rupture of the plantar fascia in left foot (10.30)"
+    },
+    {
+      "code": "014168",
+      "player": "KEY, BRAXTON",
+      "round": 13,
+      "reason": "Expected to be out for 6-8 weeks after undergoing surgery because of a dislocated finger and a tear. Estimated return is Round 19-21"
+    },
+    {
+      "code": "014031",
+      "player": "KONDIC, KOSTA",
+      "round": 13,
+      "reason": "DNP in Rounds 10-12, out indefinitely (hip/psoas muscle injury)"
+    },
+    {
+      "code": "010781",
+      "player": "LUNDBERG, IFFE",
+      "round": 13,
+      "reason": "Will undergo surgery and not expected to return before February (quadriceps tendon partial tear)"
+    },
+    {
+      "code": "002849",
+      "player": "MELLI, NICOLO",
+      "round": 13,
+      "reason": "Expected to be out for 6-8 weeks after undergoing surgery because of a meniscus. Estimated return is Round 19-21"
+    },
+    {
+      "code": "014094",
+      "player": "MILJENOVIC, STEFAN",
+      "round": 13,
+      "reason": "Out indefinitely after undergoing ankle surgery on Nov. 10"
+    },
+    {
+      "code": "003941",
+      "player": "MILUTINOV, NIKOLA",
+      "round": 13,
+      "reason": "DNP in Round 12 (fractured index finger, 11.14)"
+    },
+    {
+      "code": "010042",
+      "player": "MONTERO, JEAN",
+      "round": 13,
+      "reason": "Underwent a left knee meniscus injury, expected to be sidelined until the end of April."
+    },
+    {
+      "code": "011157",
+      "player": "MOTLEY, JOHNATHAN",
+      "round": 13,
+      "reason": "DNP in Rounds 11-12 (illness)"
+    },
+    {
+      "code": "014786",
+      "player": "NOWELL, JAYLEN",
+      "round": 13,
+      "reason": "Out indefinitely after undergoing surgery on his broken nose (11.10)"
+    },
+    {
+      "code": "006832",
+      "player": "PONS, YVES",
+      "round": 13,
+      "reason": "Didn't travel for Round 12 and 13 (undisclosed injury)"
+    },
+    {
+      "code": "009862",
+      "player": "PUNTER, KEVIN",
+      "round": 13,
+      "reason": "Suffered an ankle sprain in domestic league game (11.08), set to be out for six weeks until Round 18"
+    },
+    {
+      "code": "012738",
+      "player": "REUVERS, NATHAN",
+      "round": 13,
+      "reason": "Ruled out for Round 13 after DNP in Rounds 8-12 (foot bone injury)"
+    },
+    {
+      "code": "011085",
+      "player": "ROGKAVOPOULOS, NIKOLAOS",
+      "round": 13,
+      "reason": "DNP in Rounds 7-13 (hamstring injury)"
+    },
+    {
+      "code": "013289",
+      "player": "SANTOS, MARCIO",
+      "round": 13,
+      "reason": "Out indefinitely (left calf tear)"
+    },
+    {
+      "code": "007230",
+      "player": "SEDEKERSKIS, TADAS",
+      "round": 13,
+      "reason": "Out after suffering a right thigh muscle injury in Round 7. Expected return in late November."
+    },
+    {
+      "code": "014220",
+      "player": "SILVA, CHRIS",
+      "round": 13,
+      "reason": "Played 4 minutes in Round 12 (new signing from Fenerbahce)"
+    },
+    {
+      "code": "007109",
+      "player": "SMITS, ROLANDS",
+      "round": 13,
+      "reason": "Illness"
+    },
+    {
+      "code": "014009",
+      "player": "STEVENS, LAMAR",
+      "round": 13,
+      "reason": "Calf strain"
+    },
+    {
+      "code": "012515",
+      "player": "TARPEY, TERRY",
+      "round": 13,
+      "reason": "DNP in Round 13-14 (undisclosed)"
+    },
+    {
+      "code": "014742",
+      "player": "THOMPSON, ETHAN",
+      "round": 13,
+      "reason": "Ruled out for Round 13 after DNP in Round 12 (hip injury)"
+    },
+    {
+      "code": "003783",
+      "player": "UGURLU, BERK",
+      "round": 13,
+      "reason": "DNP in Rounds 11-13 (undisclosed). Played in the domestic league (11.22)"
+    },
+    {
+      "code": "007947",
+      "player": "VILDOZA, LUCA",
+      "round": 13,
+      "reason": "Ankle issue"
+    },
+    {
+      "code": "013278",
+      "player": "WILEY, AUSTIN",
+      "round": 13,
+      "reason": "DNP in Round 13 (undisclosed injury)"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 13,
+      "reason": "Aggravated previous hamstring injury in Round 6. Expected to be out until Round 14."
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 13,
+      "reason": "Ruled out for Round 13 after DNP in Rounds 1-12 (ankle injury)"
+    },
+    {
+      "code": "003458",
+      "player": "BERTANS, DAVIS",
+      "round": 14,
+      "reason": "DNP in Rounds 10-13 and is out indefinitely (hamstring injury)"
+    },
+    {
+      "code": "008985",
+      "player": "BOLMARO, LEANDRO",
+      "round": 14,
+      "reason": "DNP in Round 14 (adductor discomfort)"
+    },
+    {
+      "code": "012096",
+      "player": "CABOCLO, BRUNO",
+      "round": 14,
+      "reason": "DNP in Rounds 11-13 (minor calf tear). DNP in the domestic league (11.21)"
+    },
+    {
+      "code": "005928",
+      "player": "CAMPAZZO, FACUNDO",
+      "round": 14,
+      "reason": "Ruled out for Round 14 but is reportedly expected to return for Round 15 (left hamstring injury)"
+    },
+    {
+      "code": "009005",
+      "player": "DECK, GABRIEL",
+      "round": 14,
+      "reason": "Underwent left shoulder surgery on October 14, expected to be out until mid-February/mid-March."
+    },
+    {
+      "code": "009849",
+      "player": "DORSEY, TYLER",
+      "round": 14,
+      "reason": "Ruled out for Round 14 (national team duties) after DNP in Rounds 6-13."
+    },
+    {
+      "code": "003048",
+      "player": "DUNSTON, BRYANT",
+      "round": 14,
+      "reason": "Only registered in Round 13. Played in Round 12. DNP in the domestic league (11.22)"
+    },
+    {
+      "code": "011284",
+      "player": "FARIED, KENNETH",
+      "round": 14,
+      "reason": "Out indefinitely with a left thigh injury"
+    },
+    {
+      "code": "013667",
+      "player": "FERNANDO, BRUNO",
+      "round": 14,
+      "reason": "Could be out until Round 15-17 as he's set to miss 3-4 weeks with calf injury (11.14)"
+    },
+    {
+      "code": "013367",
+      "player": "FORREST, TRENT",
+      "round": 14,
+      "reason": "DNP in Round 14 (undisclosed)"
+    },
+    {
+      "code": "009513",
+      "player": "HOLLATZ, JUSTUS",
+      "round": 14,
+      "reason": "DNP in Rounds 12-14 (undisclosed)"
+    },
+    {
+      "code": "014029",
+      "player": "IZUNDU, EBUKA",
+      "round": 14,
+      "reason": "DNP in Round 14 (undisclosed)"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 14,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "012613",
+      "player": "JANTUNEN, MIKAEL",
+      "round": 14,
+      "reason": "Out indefinitely after a complete rupture of the plantar fascia in left foot (10.30)"
+    },
+    {
+      "code": "014738",
+      "player": "KLINTMAN, BO",
+      "round": 14,
+      "reason": "DNP in Round 14 (left ankle sprain)"
+    },
+    {
+      "code": "009048",
+      "player": "MILLER-MCINTYRE, CODI",
+      "round": 14,
+      "reason": "Illness"
+    },
+    {
+      "code": "010042",
+      "player": "MONTERO, JEAN",
+      "round": 14,
+      "reason": "Underwent a left knee meniscus injury, expected to be sidelined until the end of April."
+    },
+    {
+      "code": "014207",
+      "player": "OMORUYI, EUGENE",
+      "round": 14,
+      "reason": "DNP in Round 14 (undisclosed)"
+    },
+    {
+      "code": "008829",
+      "player": "PETERS, ALEC",
+      "round": 14,
+      "reason": "DNP in Round 14 (hip/psoas muscle injury)"
+    },
+    {
+      "code": "006832",
+      "player": "PONS, YVES",
+      "round": 14,
+      "reason": "DNP in Rounds 12-14 (undisclosed injury)"
+    },
+    {
+      "code": "012738",
+      "player": "REUVERS, NATHAN",
+      "round": 14,
+      "reason": "DNP in Rounds 8-14 (left foot bone injury)"
+    },
+    {
+      "code": "011214",
+      "player": "RIVERO, JASIEL",
+      "round": 14,
+      "reason": "DNP in Round 14 (left foot injury)"
+    },
+    {
+      "code": "013289",
+      "player": "SANTOS, MARCIO",
+      "round": 14,
+      "reason": "Out indefinitely (left calf tear)"
+    },
+    {
+      "code": "007230",
+      "player": "SEDEKERSKIS, TADAS",
+      "round": 14,
+      "reason": "Out after suffering a right thigh muscle injury in Round 7. Expected return in late November. DNP in the domestic league (11.22)"
+    },
+    {
+      "code": "015102",
+      "player": "SHULGA, MAKSYM",
+      "round": 14,
+      "reason": "Ruled out for Round 14 (national team duties)"
+    },
+    {
+      "code": "001926",
+      "player": "SLOUKAS, KOSTAS",
+      "round": 14,
+      "reason": "DNP in Round 14 (knee swelling)"
+    },
+    {
+      "code": "014009",
+      "player": "STEVENS, LAMAR",
+      "round": 14,
+      "reason": "DNP in Round 13 and in the domestic league (11.22) (calf strain)"
+    },
+    {
+      "code": "012515",
+      "player": "TARPEY, TERRY",
+      "round": 14,
+      "reason": "DNP in Round 13-14 (undisclosed)"
+    },
+    {
+      "code": "014742",
+      "player": "THOMPSON, ETHAN",
+      "round": 14,
+      "reason": "DNP in Rounds 12-13 (hip injury). DNP in the domestic league (11.22)"
+    },
+    {
+      "code": "007947",
+      "player": "VILDOZA, LUCA",
+      "round": 14,
+      "reason": "DNP in Round 13 and in the domestic league (11.22) (ankle issue), didn't travel with the team."
+    },
+    {
+      "code": "015168",
+      "player": "WARREN, TJ",
+      "round": 14,
+      "reason": "DNP in Round 14 (undisclosed)"
+    },
+    {
+      "code": "007982",
+      "player": "WILLIAMS-GOSS, NIGEL",
+      "round": 14,
+      "reason": "Ruled out for Round 14 ( Aggravated previous hamstring injury in Round 6 )"
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 14,
+      "reason": "DNP in Rounds 1-13 (ankle injury). DNP in the domestic league (11.22)"
+    }
+  ]
+}

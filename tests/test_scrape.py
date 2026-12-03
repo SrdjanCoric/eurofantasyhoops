@@ -46,6 +46,20 @@ def test_parse_injuries_maps_status_words_onto_availability():
     assert by_name["Kendrick Nunn"].status is InjuryStatus.OUT
 
 
+def test_parse_injuries_reads_uncertain_as_doubtful_and_ready_as_available():
+    page = """
+<table>
+<tr><th>P</th><th>Player</th><th>Status</th><th>Round</th><th>Comments</th></tr>
+<tr><td colspan="5">Panathinaikos AKTOR Athens</td></tr>
+<tr><td>PG</td><td>Kostas Sloukas</td><td>Uncertain</td><td>Round 5</td><td>DNP on Saturday</td></tr>
+<tr><td>SF</td><td>Juan Hernangomez</td><td>Ready</td><td>Round 5</td><td>Played on Saturday</td></tr>
+</table>
+"""
+    by_name = {i.player_name: i for i in parse_injuries(page, TEAMS)}
+    assert by_name["Kostas Sloukas"].status is InjuryStatus.DOUBTFUL
+    assert by_name["Juan Hernangomez"].status is InjuryStatus.AVAILABLE
+
+
 def test_parse_injuries_ignores_clubs_with_nobody_injured():
     assert not [i for i in parse_injuries(INJURY_HTML, TEAMS) if i.team_code == "RED"]
 
