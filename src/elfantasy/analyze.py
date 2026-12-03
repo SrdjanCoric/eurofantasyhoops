@@ -361,8 +361,14 @@ def load(
     with_injuries: bool = True,
     with_preseason: bool = True,
     ttl: int | None = None,
+    read_only: bool = False,
 ) -> LeagueState:
-    """Fetch and assemble the full league state."""
+    """Fetch and assemble the full league state.
+
+    ``read_only`` leaves every file in the repository as it was: absences the
+    injury report newly explains are in the returned state but not recorded in
+    ``data/absences.json``. The network cache is still written.
+    """
     teams = api.get_teams(season)
     players = overrides.supplement(overrides.apply(api.get_players(season)))
     games = api.get_games(season)
@@ -424,7 +430,8 @@ def load(
             _index_injuries(_with_manual(scraped, manual), players),
             last_played,
         )
-        absences.save(excused, {p.code: p.name for p in players})
+        if not read_only:
+            absences.save(excused, {p.code: p.name for p in players})
     preseason = scrape.fetch_preseason(teams, ttl=ttl) if with_preseason else []
     form = ratings.preseason_form(preseason)
 
