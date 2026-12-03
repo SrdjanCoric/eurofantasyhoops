@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your Account | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.pagehead{padding:20px 4px 8px}
+@media (max-width:720px){.pagehead{padding:14px 2px 4px}}
+
+/* page-only pieces, built from site.css tokens */
+.field{width:100%;height:46px;border:0;border-radius:14px;background:var(--tile);box-shadow:var(--sh-inset);color:var(--ink);font:500 14px var(--font);padding:10px 14px}
+.field::placeholder{color:var(--faint)}
+.flabel{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.btn.wide{width:100%;justify-content:center;height:46px;font-size:14px}
+.or{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--faint)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line2)}
+
+.kv{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:13.5px;flex-wrap:wrap}
+.kv:last-child{border-bottom:0}
+.kv .k{flex:0 0 130px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2)}
+.kv .v{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.kv .act{margin-left:auto}
+.starbtn{border:0;background:none;padding:0 2px;font-size:17px;line-height:1;color:var(--accent-text)}
+.lr.off{opacity:.45}
+.lr.off .starbtn{color:var(--faint)}
+.danger{box-shadow:var(--sh-card),inset 0 0 0 1px color-mix(in srgb,var(--red-ink) 45%,transparent)}
+.danger .ct{color:var(--red-ink)}
+.btn.danger-btn{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red-ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red-ink) 45%,transparent)}
+.btn.danger-btn:disabled{opacity:.45;cursor:not-allowed}
+.check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2)}
+.check input{width:16px;height:16px;accent-color:var(--red)}
+.sep{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--faint)}
+.sep::after{content:"";flex:1;height:1px;background:var(--line2)}
+@media (max-width:720px){
+  .starbtn{width:40px;height:40px;font-size:19px;margin:-6px -8px -6px 0}
+  .check{min-height:40px;font-size:13px}
+  .check input{width:20px;height:20px}
+  .kv{gap:6px 12px;font-size:14px}
+  .kv .k{flex:1 1 100%}
+  .field{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="" data-bare data-signed-in></div>
+
+  <main class="stack">
+    <div class="pagehead">
+      <div class="eyebrow">Account</div>
+      <h1 class="h1">Your account</h1>
+      <p class="small muted" style="margin:6px 0 0;max-width:90ch">Your sign-in details, the players you follow and how the site looks.</p>
+    </div>
+
+    <div class="grid">
+      <div class="stack s6">
+        <section class="card">
+          <div class="ch"><h2 class="ct">Sign-in details</h2><span class="pill st-exp">Signed in</span></div>
+          <div class="kv"><span class="k">Email</span><span class="v">alex.novak@example.com</span></div>
+          <div class="kv"><span class="k">Sign-in method</span><span class="v">Email sign-in link</span><span class="small muted">no password</span></div>
+          <div class="kv"><span class="k">Member since</span><span class="v">2 October 2026</span></div>
+          <div class="kv"><span class="k">Plan</span><span class="v">Free</span><span class="small muted">everything is included</span></div>
+        </section>
+
+        <section class="card">
+          <div class="ch"><h2 class="ct">Followed players</h2><span class="cnt" id="follow-count">3</span></div>
+          <div class="list" id="follow-list">
+<div class="lr"><button class="starbtn" id="unfollow-1" type="button" aria-pressed="true" aria-label="Stop following Sasha Vezenkov" title="Stop following">★</button><img class="av" src="img/p-vezenkov-sasha.png" alt=""><a class="nm" href="player.html">Sasha Vezenkov</a><span class="mt">F</span><img class="crest sm" src="img/club-oly.png" alt=""><span class="mt">OLY</span><span class="val">20.1 credits</span></div>
+<div class="lr"><button class="starbtn" id="unfollow-2" type="button" aria-pressed="true" aria-label="Stop following Moses Wright" title="Stop following">★</button><img class="av" src="img/p-wright-moses.png" alt=""><a class="nm" href="player.html">Moses Wright</a><span class="mt">C</span><img class="crest sm" src="img/club-mil.png" alt=""><span class="mt">MIL</span><span class="val">15.1 credits</span></div>
+<div class="lr"><button class="starbtn" id="unfollow-3" type="button" aria-pressed="true" aria-label="Stop following Aliou Diarra" title="Stop following">★</button><img class="av" src="img/p-diarra-aliou.png" alt=""><a class="nm" href="player.html">Aliou Diarra</a><span class="mt">C</span><img class="crest sm" src="img/club-vir.png" alt=""><span class="mt">VIR</span><span class="val">12.1 credits</span></div>
+          </div>
+          <p class="foot">Tap the star to stop following a player. Followed players show first in the player table.</p>
+        </section>
+      </div>
+
+      <div class="stack s6">
+        <section class="card">
+          <div class="ch"><h2 class="ct">Theme</h2><span class="cs">saved on this device</span></div>
+          <div class="seg" role="group" aria-label="Theme" id="theme-seg">
+            <button id="theme-dark" type="button" aria-pressed="true" data-mode-set="dark">Dark</button>
+            <button id="theme-light" type="button" aria-pressed="false" data-mode-set="light">Light</button>
+          </div>
+          <p class="foot">Dark is the default. You can also switch with the sun button at the top of every page.</p>
+        </section>
+
+        <section class="card">
+          <div class="ch"><h2 class="ct">This device</h2></div>
+          <div class="kv" style="padding-top:0"><span class="v">You are signed in on this device.</span><a class="btn ghost act" id="sign-out" href="login.html">Sign out</a></div>
+        </section>
+
+        <div class="sep">Danger area</div>
+        <section class="card danger" aria-labelledby="delete-title">
+          <div class="ch"><h2 class="ct" id="delete-title">Delete account</h2><span class="cs">cannot be undone</span></div>
+          <p class="small muted" style="margin:0 0 12px">This deletes your email, your followed players and your settings for good.</p>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <label class="check" for="delete-confirm"><input id="delete-confirm" type="checkbox"> I understand this cannot be undone</label>
+            <button class="btn danger-btn" id="delete-account" type="button" disabled style="margin-left:auto">Delete account</button>
+          </div>
+          <p class="note" id="delete-done" hidden style="margin-top:12px">Mock-up: nothing was deleted.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  /* theme buttons follow the same setting as the header button */
+  function sync() {
+    var light = root.getAttribute('data-mode') === 'light';
+    document.getElementById('theme-light').setAttribute('aria-pressed', light ? 'true' : 'false');
+    document.getElementById('theme-dark').setAttribute('aria-pressed', light ? 'false' : 'true');
+  }
+  document.getElementById('theme-seg').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var m = b.getAttribute('data-mode-set');
+    root.setAttribute('data-mode', m);
+    try { localStorage.setItem('efh-mode', m); } catch (e) {}
+    sync();
+  });
+  var mt = document.getElementById('mode-toggle');
+  if (mt) mt.addEventListener('click', function () { setTimeout(sync, 0); });
+  sync();
+
+  /* follow stars */
+  document.getElementById('follow-list').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.starbtn'); if (!b) return;
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '\u2605' : '\u2606';
+    b.closest('.lr').classList.toggle('off', !on);
+    document.getElementById('follow-count').textContent = document.querySelectorAll('#follow-list .starbtn[aria-pressed="true"]').length;
+  });
+
+  /* delete needs the tick first; mock only */
+  var ck = document.getElementById('delete-confirm'), del = document.getElementById('delete-account');
+  ck.addEventListener('change', function () { del.disabled = !ck.checked; });
+  del.addEventListener('click', function () { document.getElementById('delete-done').hidden = false; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baskonia: EuroLeague club profile | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.cband{align-items:center}
+.cband .crestbox{width:92px;height:92px;flex:none;border-radius:16px;background:var(--hero-tile);display:grid;place-items:center}
+.cband .crestbox img{width:66px;height:66px;object-fit:contain}
+.cband h1{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.05;margin:2px 0 6px}
+.cband .eyebrow{color:var(--hero-ink);opacity:.9}
+.cband .meta{font-size:12.5px;font-weight:600;line-height:1.7}
+.cband .meta a{text-decoration:underline;text-underline-offset:2px}
+.cband .rec{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.cband .rec .lab{color:var(--hero-ink)}
+.cband .recchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.cband .rc{display:inline-flex;align-items:baseline;gap:5px;border-radius:8px;padding:4px 10px;background:var(--hero-tile);color:var(--hero-ink);font-size:14px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.cband .rc small{font-size:10px;font-weight:700;letter-spacing:.3px}
+.cband .rc.w{background:var(--green2);color:var(--fdr-ink)}
+.cband .rc.l{background:var(--red);color:var(--on-accent)}
+.leaders .lr{font-size:13px;padding:10px 12px}
+.leaders .lr .k{font-weight:800}
+.ovgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:14px;align-items:start}
+.ovgrid .wide{grid-column:2/4}
+.ovgrid .tall{grid-row:span 2}
+.up .lr{padding:10px 2px}
+.up .who2{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.up .who2 .mt{text-transform:uppercase;letter-spacing:.3px}
+.fbars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end}
+.fb{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;line-height:1.15;text-align:center;font-variant-numeric:tabular-nums}
+.fb i{display:block;width:100%;height:34px;border-radius:7px 7px 0 0;background:var(--red)}
+.fb.w i{height:86px;background:var(--green2)}
+.fb .rd{font-size:10.5px;color:var(--ink2)}
+.tiles.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile b.acc{color:var(--accent-text)}
+.irgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
+.ir{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 8px;font-size:12.5px}
+.ir .ps{font-size:11px;font-weight:700;color:var(--ink2);padding-top:2px}
+.ir .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.ir .top .pill{margin-left:auto}
+.ir .mt,.mt{font-size:11px;font-weight:600;color:var(--faint)}
+.ir p{margin:2px 0 0;color:var(--ink2);line-height:1.4}
+a.mt{text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.dt.stand th:nth-child(2),.dt.stand td:nth-child(2){text-align:left}
+.dt.stand th:first-child{text-align:center;padding-left:10px}
+.dt tr.me td{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink);font-weight:700}
+.dt.sticky tr.me td:first-child{background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.dt td.rk{width:34px;text-align:center;color:var(--ink2);font-weight:700}
+.dt td.po{box-shadow:inset 3px 0 0 var(--accent)}
+.dt td.pi{box-shadow:inset 3px 0 0 var(--green)}
+.dt.tight td{padding:7px 10px}
+.dt.tight th{padding:7px 10px}
+.domgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.6fr);gap:14px 26px;align-items:start}
+.domgrid h3{margin:0 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.dt td small{color:var(--faint);font-size:11px;margin-left:5px}
+@media (max-width:1100px){.ovgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ovgrid .wide{grid-column:1/-1}.ovgrid .tall{grid-row:auto}.irgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.domgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:720px){.ovgrid,.irgrid,.domgrid{grid-template-columns:minmax(0,1fr)}.ovgrid .wide{grid-column:auto}.cband .rec{margin-left:0;text-align:left;align-items:flex-start}.cband .recchips{justify-content:flex-start}.tiles.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.cband .rc small{font-size:10.5px}.ir{font-size:13px}.ir p{font-size:13px}.leaders .lr{font-size:13.5px}.fb{font-size:11px}.cband{position:relative;gap:10px}.cband .crestbox{position:absolute;right:14px;top:14px;width:62px;height:62px;border-radius:14px}.cband .crestbox img{width:46px;height:46px}.cband h1{padding-right:72px;font-size:27px}.cband .eyebrow{padding-right:72px}.cband .meta{font-size:13px}.cband .rec{gap:6px;width:100%}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="dashboard"></div>
+
+  <main class="stack" data-fold-all>
+    <a class="backlink" href="dashboard.html">← Back to standings</a>
+
+    <section class="phero cband">
+      <div class="crestbox"><img src="img/club-bas.png" alt="Baskonia crest"></div>
+      <div>
+        <div class="eyebrow">EuroLeague · Club</div>
+        <h1>Baskonia</h1>
+        <div class="meta">Season 2026-27 · 20th in the standings<br>Vitoria-Gasteiz, Spain · Buesa Arena · 15,431 seats · <a href="https://www.baskonia.com/" target="_blank" rel="noopener">official site</a><br>Coach: Paolo Galbiati, Velimir Perasovic <span style="opacity:.85;font-style:italic">(more than one coach this season)</span></div>
+      </div>
+      <div class="rec">
+        <span class="lab">Season record</span>
+        <div class="recchips"><span class="rc w" title="Wins">2 <small>W</small></span><span class="rc l" title="Losses">12 <small>L</small></span><span class="rc" title="Share of games won">.143</span></div>
+        <span class="lab">14 games · −149 point difference (without overtime)</span>
+      </div>
+    </section>
+
+    <div class="rowbar">
+      <div class="seg" role="group" aria-label="Club sections" id="club-tabs">
+        <button id="tabbtn-overview" aria-pressed="true" data-show="#tab-overview">Overview</button><button id="tabbtn-standings" aria-pressed="false" data-show="#tab-standings">Standings</button><button id="tabbtn-ratings" aria-pressed="false" data-show="#tab-ratings">Ratings</button>
+      </div>
+    </div>
+
+    <div class="stack" id="tab-overview">
+      <div class="ovgrid">
+        <section class="card tall up" id="cl-upcoming" data-fold="open" data-fold-sum="Next: Maccabi at home, 3 Dec 21:00">
+          <div class="ch"><h2 class="ct">Upcoming games</h2><span class="cs">times are CET</span></div>
+          <div class="list">
+<a class="lr" href="match.html"><img class="crest md" src="img/club-tel.png" alt=""><span class="who2"><span class="nm">Maccabi</span><span class="mt">R15 · Buesa Arena</span></span><span class="val">3 Dec 21:00</span><span class="fdr f1">1</span></a>
+<a class="lr" href="match.html"><img class="crest md" src="img/club-zal.png" alt=""><span class="who2"><span class="nm">@ Zalgiris</span><span class="mt">R16 · Zalgirio Arena</span></span><span class="val">10 Dec 19:00</span><span class="fdr f4">4</span></a>
+<a class="lr" href="match.html"><img class="crest md" src="img/club-bar.png" alt=""><span class="who2"><span class="nm">Barcelona</span><span class="mt">R17 · Buesa Arena</span></span><span class="val">16 Dec 20:30</span><span class="fdr f2">2</span></a>
+<a class="lr" href="match.html"><img class="crest md" src="img/club-prs.png" alt=""><span class="who2"><span class="nm">Paris</span><span class="mt">R18 · Buesa Arena</span></span><span class="val">18 Dec 20:30</span><span class="fdr f2">2</span></a>
+<a class="lr" href="match.html"><img class="crest md" src="img/club-red.png" alt=""><span class="who2"><span class="nm">@ Crvena Zvezda</span><span class="mt">R19 · Belgrade Arena</span></span><span class="val">23 Dec 20:00</span><span class="fdr f5">5</span></a>
+<a class="lr" href="match.html"><img class="crest md" src="img/club-pam.png" alt=""><span class="who2"><span class="nm">Valencia</span><span class="mt">R20 · Buesa Arena</span></span><span class="val">29 Dec 20:30</span><span class="fdr f4">4</span></a>
+          </div>
+          <div class="legend" style="margin-top:12px">Difficulty <span class="fdr round f1">1</span><span class="fdr round f2">2</span><span class="fdr round f3">3</span><span class="fdr round f4">4</span><span class="fdr round f5">5</span><span>1 easiest · 5 hardest</span></div>
+        </section>
+        <section class="card" id="cl-form" data-fold="closed" data-fold-sum="1 win, 9 losses in the last 10">
+          <div class="ch"><h2 class="ct">Form <span class="r">last 10</span></h2></div>
+          <div class="fbars">
+<a class="fb" href="match.html" title="vs Dubai 79–93"><span>79<br>93</span><i></i><span class="rd">R5</span><img class="crest sm" src="img/club-dub.png" alt=""></a>
+<a class="fb" href="match.html" title="at Virtus 78–86"><span>78<br>86</span><i></i><span class="rd">@R6</span><img class="crest sm" src="img/club-vir.png" alt=""></a>
+<a class="fb" href="match.html" title="at Panathinaikos 79–85"><span>79<br>85</span><i></i><span class="rd">@R7</span><img class="crest sm" src="img/club-pan.png" alt=""></a>
+<a class="fb" href="match.html" title="vs Real Madrid 86–104"><span>86<br>104</span><i></i><span class="rd">R8</span><img class="crest sm" src="img/club-mad.png" alt=""></a>
+<a class="fb" href="match.html" title="at ASVEL 79–94"><span>79<br>94</span><i></i><span class="rd">@R9</span><img class="crest sm" src="img/club-asv.png" alt=""></a>
+<a class="fb" href="match.html" title="at Fenerbahce 65–84"><span>65<br>84</span><i></i><span class="rd">@R10</span><img class="crest sm" src="img/club-ulk.png" alt=""></a>
+<a class="fb" href="match.html" title="at Partizan 66–80"><span>66<br>80</span><i></i><span class="rd">@R11</span><img class="crest sm" src="img/club-par.png" alt=""></a>
+<a class="fb" href="match.html" title="vs Hapoel TLV 82–85"><span>82<br>85</span><i></i><span class="rd">R12</span><img class="crest sm" src="img/club-hta.png" alt=""></a>
+<a class="fb" href="match.html" title="at Bayern 81–100"><span>81<br>100</span><i></i><span class="rd">@R13</span><img class="crest sm" src="img/club-mun.png" alt=""></a>
+<a class="fb w" href="match.html" title="vs Efes 86–81"><span>86<br>81</span><i></i><span class="rd">R14</span><img class="crest sm" src="img/club-ist.png" alt=""></a>
+          </div>
+          <div class="legend" style="margin-top:12px"><span><i style="background:var(--green2)"></i>Win</span><span><i style="background:var(--red)"></i>Loss</span><span>@ = away</span></div>
+        </section>
+        <section class="card" id="cl-leaders" data-fold="closed" data-fold-sum="PIR · Faried 13.8 · points · Lawson 10.6">
+          <div class="ch"><h2 class="ct">Club leaders</h2></div>
+          <div class="list gap leaders">
+<a class="lr sunk" href="player.html"><span class="nm"><span class="k">PIR</span> · Kenneth Faried</span><span class="val"><span class="pirchip">13.8</span></span></a>
+<a class="lr sunk" href="player.html"><span class="nm"><span class="k">Points</span> · A.J. Lawson</span><span class="val"><span class="pirchip">10.6</span></span></a>
+<a class="lr sunk" href="player.html"><span class="nm"><span class="k">Rebounds</span> · Kenneth Faried</span><span class="val"><span class="pirchip">6.9</span></span></a>
+<a class="lr sunk" href="player.html"><span class="nm"><span class="k">Assists</span> · Damion Baugh</span><span class="val"><span class="pirchip">3.7</span></span></a>
+          </div>
+        </section>
+        <section class="card wide" id="cl-ratings" data-fold="closed" data-fold-sum="Net −10.6 · 20th of 20">
+          <div class="ch"><h2 class="ct">Team ratings</h2><span class="cs">rank in the league</span></div>
+          <div class="tiles c4">
+            <div class="tile"><b class="acc">80.6</b><span>Offence · 19th</span></div>
+            <div class="tile"><b class="acc">91.2</b><span>Defence · 17th</span></div>
+            <div class="tile"><b class="acc">−10.6</b><span>Net · 20th</span></div>
+            <div class="tile"><b class="acc">75.9</b><span>Pace · 16th</span></div>
+          </div>
+          <p class="foot">Offence and defence are points per game with overtime included. That is why net × games differs from the point difference in the standings, which leaves overtime out. Pace is the estimated number of possessions.</p>
+        </section>
+      </div>
+
+      <section class="card" id="cl-injuries" data-fold="closed" data-fold-sum="5 listed · 3 out">
+        <div class="ch"><h2 class="ct">Injury report</h2><a class="backlink" href="injuries.html">Full report →</a></div>
+        <div class="irgrid">
+<div class="ir"><span class="ps">C</span><div><div class="top"><a href="player.html">Kenneth Faried</a><span class="pill soft st-out">Out</span></div><div class="mt">Applies to R15</div><p>Left thigh injury keeps him out of round 15. Expected back on Monday 7 Dec. <a class="mt" href="https://www.baskonia.com/" target="_blank" rel="noopener" title="Source: baskonia.com (opens in a new tab)">source</a></p></div></div>
+<div class="ir"><span class="ps">F</span><div><div class="top"><a href="player.html">Rodions Kurucs</a><span class="pill soft st-out">Out</span></div><div class="mt">Applies to R15</div><p>Out of round 15 with a virus. <a class="mt" href="https://www.baskonia.com/" target="_blank" rel="noopener" title="Source: baskonia.com (opens in a new tab)">source</a></p></div></div>
+<div class="ir"><span class="ps">F</span><div><div class="top"><a href="player.html">Tadas Sedekerskis</a><span class="pill soft st-out">Out</span></div><div class="mt">Applies to R15</div><p>Right thigh muscle injury from round 7. Misses round 15, expected back on Monday 7 Dec. <a class="mt" href="https://www.baskonia.com/" target="_blank" rel="noopener" title="Source: baskonia.com (opens in a new tab)">source</a></p></div></div>
+<div class="ir"><span class="ps">F</span><div><div class="top"><a href="player.html">Pedro Souza</a><span class="pill soft st-nis">Not in squad</span></div><div class="mt">Applies to R15</div><p>Was not in the squad for round 14. Reason not disclosed. <a class="mt" href="https://www.baskonia.com/" target="_blank" rel="noopener" title="Source: baskonia.com (opens in a new tab)">source</a></p></div></div>
+<div class="ir"><span class="ps">C</span><div><div class="top"><a href="player.html">Thierry Henry Alves de Souza</a><span class="pill soft st-nis">Not in squad</span></div><div class="mt">Applies to R15</div><p>Was not in the squad for round 14. Reason not disclosed. <a class="mt" href="https://www.baskonia.com/" target="_blank" rel="noopener" title="Source: baskonia.com (opens in a new tab)">source</a></p></div></div>
+        </div>
+      </section>
+
+      <section class="card flush" id="cl-roster" data-fold="closed" data-fold-sum="16 players · Faried leads with 13.8 PIR">
+        <div class="ch" style="padding:16px 17px 0"><h2 class="ct">Roster <span class="r">Baskonia</span></h2><span class="cs">per-game averages · click a column to sort</span></div>
+        <div class="tw"><table class="dt plain sticky" id="roster-table" data-phone-order="0,4,5,6,7,3,2,1">
+          <thead><tr><th>Player</th><th>Pos</th><th>GP</th><th>Min</th><th aria-sort="descending">PIR</th><th>Pts</th><th>Reb</th><th>Ast</th><th>Stl</th><th>Blk</th><th>TS%</th></tr></thead>
+          <tbody>
+<tr><td><span class="who"><img class="av" src="img/p-perrin-zacharie.png" alt=""><a href="player.html">Zacharie Perrin</a> <span class="tag-small">Small sample</span></span></td><td>C</td><td>1</td><td>24.2</td><td data-v="20.0"><span class="pirchip">20.0</span></td><td>11.0</td><td>12.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>67.1</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-kamenjas-kenan.png" alt=""><a href="player.html">Kenan Kamenjas</a> <span class="tag-small">Small sample</span></span></td><td>C</td><td>3</td><td>25.5</td><td data-v="16.3"><span class="pirchip">16.3</span></td><td>12.0</td><td>9.0</td><td>0.7</td><td>0.7</td><td>0.3</td><td>58.4</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-faried-kenneth.png" alt=""><a href="player.html">Kenneth Faried</a> <span class="pill st-out">Out</span></span></td><td>C</td><td>11</td><td>22.0</td><td data-v="13.8"><span class="pirchip">13.8</span></td><td>8.7</td><td>6.9</td><td>1.0</td><td>0.7</td><td>1.2</td><td>59.4</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-sedekerskis-tadas.png" alt=""><a href="player.html">Tadas Sedekerskis</a> <span class="tag-small">Small sample</span> <span class="pill st-out">Out</span></span></td><td>F</td><td>7</td><td>18.5</td><td data-v="13.0"><span class="pirchip">13.0</span></td><td>10.1</td><td>4.7</td><td>0.3</td><td>0.6</td><td>0.0</td><td>81.1</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-duarte-chris.png" alt=""><a href="player.html">Chris Duarte</a></span></td><td>G</td><td>11</td><td>19.5</td><td data-v="10.4"><span class="pirchip">10.4</span></td><td>10.3</td><td>3.3</td><td>1.8</td><td>0.8</td><td>0.3</td><td>59.3</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-santos-marcio.png" alt=""><a href="player.html">Marcio Santos</a> <span class="tag-small">Small sample</span></span></td><td>C</td><td>7</td><td>16.4</td><td data-v="9.6"><span class="pirchip">9.6</span></td><td>8.3</td><td>4.0</td><td>0.7</td><td>0.7</td><td>0.1</td><td>66.4</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-smits-rolands.png" alt=""><a href="player.html">Rolands Smits</a> <span class="tag-small">Small sample</span></span></td><td>C</td><td>2</td><td>22.3</td><td data-v="9.5"><span class="pirchip">9.5</span></td><td>9.5</td><td>4.0</td><td>1.0</td><td>1.0</td><td>0.0</td><td>69.6</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-stewart-dj.png" alt=""><a href="player.html">DJ Stewart</a></span></td><td>G</td><td>14</td><td>23.5</td><td data-v="9.0"><span class="pirchip">9.0</span></td><td>9.4</td><td>2.6</td><td>1.1</td><td>1.3</td><td>0.1</td><td>53.1</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-lawson-a-j.png" alt=""><a href="player.html">A.J. Lawson</a></span></td><td>G</td><td>14</td><td>23.4</td><td data-v="8.1"><span class="pirchip">8.1</span></td><td>10.6</td><td>2.6</td><td>1.9</td><td>0.1</td><td>0.2</td><td>51.4</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-simmons-kobi.png" alt=""><a href="player.html">Kobi Simmons</a></span></td><td>G</td><td>13</td><td>22.7</td><td data-v="6.5"><span class="pirchip">6.5</span></td><td>8.7</td><td>2.3</td><td>3.5</td><td>0.2</td><td>0.1</td><td>46.1</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-kurucs-rodions.png" alt=""><a href="player.html">Rodions Kurucs</a> <span class="pill st-out">Out</span></span></td><td>F</td><td>11</td><td>20.1</td><td data-v="6.5"><span class="pirchip">6.5</span></td><td>4.9</td><td>3.9</td><td>3.0</td><td>0.7</td><td>0.0</td><td>50.5</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-baugh-damion.png" alt=""><a href="player.html">Damion Baugh</a></span></td><td>G</td><td>13</td><td>18.0</td><td data-v="6.2"><span class="pirchip">6.2</span></td><td>5.7</td><td>1.6</td><td>3.7</td><td>0.8</td><td>0.1</td><td>48.0</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-frisch-clement.png" alt=""><a href="player.html">Clement Frisch</a></span></td><td>F</td><td>11</td><td>15.4</td><td data-v="6.1"><span class="pirchip">6.1</span></td><td>5.6</td><td>2.1</td><td>0.9</td><td>0.5</td><td>0.5</td><td>59.2</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-joksimovic-stefan.png" alt=""><a href="player.html">Stefan Joksimovic</a></span></td><td>F</td><td>12</td><td>13.8</td><td data-v="4.2"><span class="pirchip">4.2</span></td><td>5.5</td><td>1.8</td><td>2.2</td><td>0.6</td><td>0.2</td><td>43.2</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-spagnolo-matteo.png" alt=""><a href="player.html">Matteo Spagnolo</a></span></td><td>G</td><td>13</td><td>13.8</td><td data-v="3.6"><span class="pirchip">3.6</span></td><td>4.7</td><td>1.1</td><td>1.8</td><td>0.1</td><td>0.0</td><td>62.0</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-howard-markus.png" alt=""><a href="player.html">Markus Howard</a> <span class="tag-small">Small sample</span></span></td><td>G</td><td>3</td><td>10.4</td><td data-v="0.7"><span class="pirchip">0.7</span></td><td>4.7</td><td>0.7</td><td>0.3</td><td>0.0</td><td>0.0</td><td>46.7</td></tr>
+          </tbody>
+        </table></div>
+        <p class="foot" style="padding:0 17px 14px">GP = games played. TS% = true shooting, which counts twos, threes and free throws together.</p>
+      </section>
+
+    </div>
+
+    <div class="stack" id="tab-standings" hidden>
+      <section class="card" id="cl-standings" data-fold="open" data-fold-sum="Baskonia 20th · 2–12">
+        <div class="ch"><h2 class="ct">EuroLeague standings</h2><span class="cs">Baskonia highlighted</span></div>
+        <div class="legend" style="margin-bottom:10px"><span><i style="background:var(--accent)"></i>Playoffs (1–6)</span><span><i style="background:var(--green)"></i>Play-in (7–10)</span></div>
+        <div class="grid">
+          <div class="s6 tw"><table class="dt plain tight stand" id="standings-a"><thead><tr><th>#</th><th>Team</th><th>GP</th><th>W</th><th>L</th><th>%</th><th>+/−</th></tr></thead><tbody>
+<tr><td class="rk po">1</td><td><a class="who" href="club.html"><img class="crest" src="img/club-oly.png" alt="">Olympiacos</a></td><td>14</td><td>11</td><td>3</td><td><b>.786</b></td><td data-v="116">+116</td></tr>
+<tr><td class="rk po">2</td><td><a class="who" href="club.html"><img class="crest" src="img/club-pam.png" alt="">Valencia</a></td><td>14</td><td>10</td><td>4</td><td><b>.714</b></td><td data-v="101">+101</td></tr>
+<tr><td class="rk po">3</td><td><a class="who" href="club.html"><img class="crest" src="img/club-pan.png" alt="">Panathinaikos</a></td><td>14</td><td>10</td><td>4</td><td><b>.714</b></td><td data-v="97">+97</td></tr>
+<tr><td class="rk po">4</td><td><a class="who" href="club.html"><img class="crest" src="img/club-ulk.png" alt="">Fenerbahce</a></td><td>14</td><td>9</td><td>5</td><td><b>.643</b></td><td data-v="81">+81</td></tr>
+<tr><td class="rk po">5</td><td><a class="who" href="club.html"><img class="crest" src="img/club-dub.png" alt="">Dubai</a></td><td>14</td><td>9</td><td>5</td><td><b>.643</b></td><td data-v="8">+8</td></tr>
+<tr><td class="rk po">6</td><td><a class="who" href="club.html"><img class="crest" src="img/club-mad.png" alt="">Real Madrid</a></td><td>14</td><td>8</td><td>6</td><td><b>.571</b></td><td data-v="90">+90</td></tr>
+<tr><td class="rk pi">7</td><td><a class="who" href="club.html"><img class="crest" src="img/club-red.png" alt="">Crvena Zvezda</a></td><td>14</td><td>8</td><td>6</td><td><b>.571</b></td><td data-v="26">+26</td></tr>
+<tr><td class="rk pi">8</td><td><a class="who" href="club.html"><img class="crest" src="img/club-bar.png" alt="">Barcelona</a></td><td>14</td><td>8</td><td>6</td><td><b>.571</b></td><td data-v="21">+21</td></tr>
+<tr><td class="rk pi">9</td><td><a class="who" href="club.html"><img class="crest" src="img/club-par.png" alt="">Partizan</a></td><td>14</td><td>8</td><td>6</td><td><b>.571</b></td><td data-v="17">+17</td></tr>
+<tr><td class="rk pi">10</td><td><a class="who" href="club.html"><img class="crest" src="img/club-zal.png" alt="">Zalgiris</a></td><td>14</td><td>8</td><td>6</td><td><b>.571</b></td><td data-v="6">+6</td></tr>
+          </tbody></table></div>
+          <div class="s6 tw"><table class="dt plain tight stand" id="standings-b"><thead><tr><th>#</th><th>Team</th><th>GP</th><th>W</th><th>L</th><th>%</th><th>+/−</th></tr></thead><tbody>
+<tr><td class="rk">11</td><td><a class="who" href="club.html"><img class="crest" src="img/club-prs.png" alt="">Paris</a></td><td>14</td><td>8</td><td>6</td><td><b>.571</b></td><td data-v="-20">-20</td></tr>
+<tr><td class="rk">12</td><td><a class="who" href="club.html"><img class="crest" src="img/club-hta.png" alt="">Hapoel TLV</a></td><td>14</td><td>7</td><td>7</td><td><b>.500</b></td><td data-v="12">+12</td></tr>
+<tr><td class="rk">13</td><td><a class="who" href="club.html"><img class="crest" src="img/club-ist.png" alt="">Efes</a></td><td>14</td><td>6</td><td>8</td><td><b>.429</b></td><td data-v="-1">-1</td></tr>
+<tr><td class="rk">14</td><td><a class="who" href="club.html"><img class="crest" src="img/club-vir.png" alt="">Virtus</a></td><td>14</td><td>6</td><td>8</td><td><b>.429</b></td><td data-v="-27">-27</td></tr>
+<tr><td class="rk">15</td><td><a class="who" href="club.html"><img class="crest" src="img/club-bes.png" alt="">Besiktas</a></td><td>14</td><td>6</td><td>8</td><td><b>.429</b></td><td data-v="-36">-36</td></tr>
+<tr><td class="rk">16</td><td><a class="who" href="club.html"><img class="crest" src="img/club-mil.png" alt="">Milan</a></td><td>14</td><td>4</td><td>10</td><td><b>.286</b></td><td data-v="-62">-62</td></tr>
+<tr><td class="rk">17</td><td><a class="who" href="club.html"><img class="crest" src="img/club-mun.png" alt="">Bayern</a></td><td>14</td><td>4</td><td>10</td><td><b>.286</b></td><td data-v="-81">-81</td></tr>
+<tr><td class="rk">18</td><td><a class="who" href="club.html"><img class="crest" src="img/club-tel.png" alt="">Maccabi</a></td><td>14</td><td>4</td><td>10</td><td><b>.286</b></td><td data-v="-84">-84</td></tr>
+<tr><td class="rk">19</td><td><a class="who" href="club.html"><img class="crest" src="img/club-asv.png" alt="">ASVEL</a></td><td>14</td><td>4</td><td>10</td><td><b>.286</b></td><td data-v="-115">-115</td></tr>
+<tr class="me"><td class="rk">20</td><td><a class="who" href="club.html"><img class="crest" src="img/club-bas.png" alt="">Baskonia</a></td><td>14</td><td>2</td><td>12</td><td><b>.143</b></td><td data-v="-149">-149</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack" id="tab-ratings" hidden>
+      <div class="grid">
+        <section class="card s6" id="cl-team-ratings" data-fold="open" data-fold-sum="All 20 teams · offence, defence, pace">
+          <div class="ch"><h2 class="ct">Team ratings <span class="r">offence, defence, pace</span></h2><span class="cs">points per game, overtime included</span></div>
+          <div class="tw"><table class="dt plain tight" id="ratings-table">
+            <thead><tr><th>Team</th><th>Off</th><th>Def</th><th>Net</th><th>Pace</th></tr></thead>
+            <tbody>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-oly.png" alt="">Olympiacos Piraeus</a></td><td>90.4</td><td>81.3</td><td data-v="9.1"><b class="up-t">+9.1</b></td><td>70.1</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-pan.png" alt="">Panathinaikos AKTOR Athens</a></td><td>85.9</td><td>78.7</td><td data-v="7.1"><b class="up-t">+7.1</b></td><td>82.7</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-pam.png" alt="">Valencia Basket</a></td><td>93.6</td><td>86.8</td><td data-v="6.9"><b class="up-t">+6.9</b></td><td>81.7</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mad.png" alt="">Real Madrid</a></td><td>96.1</td><td>89.9</td><td data-v="6.2"><b class="up-t">+6.2</b></td><td>87</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-ulk.png" alt="">Fenerbahce Istanbul</a></td><td>84.3</td><td>78.6</td><td data-v="5.6"><b class="up-t">+5.6</b></td><td>82.7</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-red.png" alt="">Crvena Zvezda Belgrade</a></td><td>84.3</td><td>82.4</td><td data-v="1.9"><b class="up-t">+1.9</b></td><td>73</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-par.png" alt="">Partizan Belgrade</a></td><td>79.5</td><td>77.8</td><td data-v="1.7"><b class="up-t">+1.7</b></td><td>77.9</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-hta.png" alt="">Hapoel Tel Aviv</a></td><td>89.6</td><td>88.7</td><td data-v="0.9"><b class="up-t">+0.9</b></td><td>81.6</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-bar.png" alt="">FC Barcelona</a></td><td>89.2</td><td>88.3</td><td data-v="0.9"><b class="up-t">+0.9</b></td><td>82.1</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-zal.png" alt="">Zalgiris Kaunas</a></td><td>87.4</td><td>86.8</td><td data-v="0.6"><b class="up-t">+0.6</b></td><td>72.5</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-dub.png" alt="">Dubai Basketball</a></td><td>84.5</td><td>83.9</td><td data-v="0.6"><b class="up-t">+0.6</b></td><td>72.7</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-ist.png" alt="">Anadolu Efes Istanbul</a></td><td>86.3</td><td>86.4</td><td data-v="-0.1"><b class="dn-t">-0.1</b></td><td>76.9</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-prs.png" alt="">Paris Basketball</a></td><td>91.1</td><td>92.4</td><td data-v="-1.3"><b class="dn-t">-1.3</b></td><td>93.1</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-vir.png" alt="">Virtus Bologna</a></td><td>87.6</td><td>89.5</td><td data-v="-1.9"><b class="dn-t">-1.9</b></td><td>81.3</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-bes.png" alt="">Besiktas Istanbul</a></td><td>87</td><td>89.9</td><td data-v="-2.9"><b class="dn-t">-2.9</b></td><td>79.8</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mil.png" alt="">Armani Olimpia Milan</a></td><td>82.7</td><td>87.1</td><td data-v="-4.4"><b class="dn-t">-4.4</b></td><td>83</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mun.png" alt="">FC Bayern Munich</a></td><td>89.1</td><td>95.1</td><td data-v="-6"><b class="dn-t">-6</b></td><td>80.6</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-tel.png" alt="">Maccabi Rapyd Tel Aviv</a></td><td>84.5</td><td>90.6</td><td data-v="-6.1"><b class="dn-t">-6.1</b></td><td>78.9</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-asv.png" alt="">LDLC ASVEL Villeurbanne</a></td><td>87.6</td><td>95.9</td><td data-v="-8.2"><b class="dn-t">-8.2</b></td><td>82.5</td></tr>
+<tr class="me"><td><a class="who" href="club.html"><img class="crest" src="img/club-bas.png" alt="">Baskonia Vitoria-Gasteiz</a></td><td>80.6</td><td>91.2</td><td data-v="-10.6"><b class="dn-t">-10.6</b></td><td>75.9</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="card s6" id="cl-schedule" data-fold="closed" data-fold-sum="Points allowed to guards, forwards, centers">
+          <div class="ch"><h2 class="ct">Schedule strength <span class="r">points allowed by position</span></h2><span class="cs">vs guards, forwards, centers</span></div>
+          <p class="small muted" style="margin:-4px 0 8px">A higher number means the team gives up points to that position more easily, which is a good matchup for opposing players there.</p>
+          <div class="tw"><table class="dt plain tight" id="dvp-table">
+            <thead><tr><th aria-sort="ascending">Team (defence)</th><th>vs Guards</th><th>vs Forwards</th><th>vs Centers</th></tr></thead>
+            <tbody>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-ist.png" alt="">Anadolu Efes Istanbul</a></td><td>41.6</td><td>27.6</td><td>17.1</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mil.png" alt="">Armani Olimpia Milan</a></td><td>37.6</td><td>33</td><td>16.6</td></tr>
+<tr class="me"><td><a class="who" href="club.html"><img class="crest" src="img/club-bas.png" alt="">Baskonia Vitoria-Gasteiz</a></td><td>40.7</td><td>28.6</td><td>21.9</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-bes.png" alt="">Besiktas Istanbul</a></td><td>42.3</td><td>33</td><td>14.6</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-red.png" alt="">Crvena Zvezda Belgrade</a></td><td>37.3</td><td>31.8</td><td>13.4</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-dub.png" alt="">Dubai Basketball</a></td><td>38.6</td><td>27.4</td><td>17.9</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-bar.png" alt="">FC Barcelona</a></td><td>44.6</td><td>29.6</td><td>14.1</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mun.png" alt="">FC Bayern Munich</a></td><td>45.4</td><td>31.4</td><td>18.4</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-ulk.png" alt="">Fenerbahce Istanbul</a></td><td>35.4</td><td>26.5</td><td>16.7</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-hta.png" alt="">Hapoel Tel Aviv</a></td><td>38.4</td><td>32.4</td><td>17.9</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-asv.png" alt="">LDLC ASVEL Villeurbanne</a></td><td>42.6</td><td>34.3</td><td>19</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-tel.png" alt="">Maccabi Rapyd Tel Aviv</a></td><td>39.9</td><td>35.8</td><td>15</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-oly.png" alt="">Olympiacos Piraeus</a></td><td>38</td><td>29.1</td><td>14.1</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-pan.png" alt="">Panathinaikos AKTOR Athens</a></td><td>34.5</td><td>27.8</td><td>16.4</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-prs.png" alt="">Paris Basketball</a></td><td>45.6</td><td>31.5</td><td>15.2</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-par.png" alt="">Partizan Belgrade</a></td><td>35.9</td><td>28.8</td><td>13.1</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mad.png" alt="">Real Madrid</a></td><td>42.8</td><td>31.4</td><td>15.8</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-pam.png" alt="">Valencia Basket</a></td><td>40</td><td>33.1</td><td>13.6</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-vir.png" alt="">Virtus Bologna</a></td><td>41.9</td><td>32</td><td>15.6</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-zal.png" alt="">Zalgiris Kaunas</a></td><td>39</td><td>31.2</td><td>16.6</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </div>
+      <section class="card flush" id="cl-factors" data-fold="closed" data-fold-sum="All 20 teams · eFG%, turnovers, rebounds, fouls">
+        <div class="ch" style="padding:16px 17px 0"><h2 class="ct">Rebounds, fouls and free throws</h2><span class="cs">per-game averages · all teams</span></div>
+        <div class="tw"><table class="dt plain tight sticky" id="factors-table">
+          <thead><tr><th>Team</th><th aria-sort="descending">eFG%</th><th>TOV%</th><th>OREB%</th><th>DREB%</th><th>Opp. OREB</th><th>Opp. OREB%</th><th>Fouls</th><th>Fouls drawn</th><th>FT rate</th><th>Opp. FT rate</th><th>Opp. TOV%</th></tr></thead>
+          <tbody>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mad.png" alt="">Real Madrid</a></td><td>57.4</td><td>15.6</td><td>30.9</td><td>71.1</td><td>9.7</td><td>28.9</td><td>21.3</td><td>22.2</td><td>33.2</td><td>29.7</td><td>15.2</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-hta.png" alt="">Hapoel Tel Aviv</a></td><td>57.1</td><td>14.4</td><td>23.7</td><td>70.3</td><td>9.9</td><td>29.7</td><td>21.0</td><td>23.0</td><td>30.8</td><td>30.4</td><td>14.3</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-bar.png" alt="">FC Barcelona</a></td><td>56.9</td><td>17.2</td><td>34.4</td><td>70.4</td><td>9.4</td><td>29.6</td><td>22.4</td><td>20.2</td><td>26.6</td><td>31.0</td><td>16.9</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-asv.png" alt="">LDLC ASVEL Villeurbanne</a></td><td>56.9</td><td>17.5</td><td>26.5</td><td>62.4</td><td>10.9</td><td>37.6</td><td>22.0</td><td>21.6</td><td>30.2</td><td>32.3</td><td>17.7</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mun.png" alt="">FC Bayern Munich</a></td><td>56.9</td><td>17.1</td><td>29.7</td><td>69.7</td><td>9.1</td><td>30.3</td><td>20.6</td><td>19.5</td><td>30.5</td><td>25.8</td><td>13.6</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-oly.png" alt="">Olympiacos Piraeus</a></td><td>56.5</td><td>15.7</td><td>34.7</td><td>68.0</td><td>10.4</td><td>32.0</td><td>18.4</td><td>20.5</td><td>29.3</td><td>22.8</td><td>18.5</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-pan.png" alt="">Panathinaikos AKTOR Athens</a></td><td>55.2</td><td>16.5</td><td>32.2</td><td>70.4</td><td>9.9</td><td>29.6</td><td>19.6</td><td>22.0</td><td>35.4</td><td>26.9</td><td>16.8</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-prs.png" alt="">Paris Basketball</a></td><td>55.2</td><td>15.7</td><td>33.1</td><td>65.6</td><td>10.9</td><td>34.4</td><td>23.5</td><td>19.9</td><td>22.6</td><td>32.4</td><td>17.9</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-bes.png" alt="">Besiktas Istanbul</a></td><td>55.0</td><td>15.3</td><td>27.4</td><td>70.2</td><td>8.9</td><td>29.8</td><td>25.2</td><td>20.3</td><td>25.6</td><td>40.7</td><td>15.7</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-tel.png" alt="">Maccabi Rapyd Tel Aviv</a></td><td>54.6</td><td>17.2</td><td>31.9</td><td>73.2</td><td>7.7</td><td>26.8</td><td>21.1</td><td>19.8</td><td>26.5</td><td>33.3</td><td>16.2</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-ulk.png" alt="">Fenerbahce Istanbul</a></td><td>54.3</td><td>17.2</td><td>31.1</td><td>70.1</td><td>9.9</td><td>29.9</td><td>22.4</td><td>19.9</td><td>28.0</td><td>33.9</td><td>16.4</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-red.png" alt="">Crvena Zvezda Belgrade</a></td><td>54.0</td><td>16.6</td><td>29.3</td><td>66.6</td><td>11.6</td><td>33.4</td><td>22.6</td><td>20.1</td><td>26.4</td><td>30.2</td><td>17.2</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-pam.png" alt="">Valencia Basket</a></td><td>53.9</td><td>12.8</td><td>33.9</td><td>71.7</td><td>9.1</td><td>28.3</td><td>20.8</td><td>21.9</td><td>27.2</td><td>28.6</td><td>16.2</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-ist.png" alt="">Anadolu Efes Istanbul</a></td><td>53.8</td><td>15.7</td><td>25.9</td><td>70.3</td><td>9.7</td><td>29.7</td><td>20.6</td><td>21.9</td><td>31.6</td><td>27.5</td><td>16.6</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-zal.png" alt="">Zalgiris Kaunas</a></td><td>53.7</td><td>16.0</td><td>33.3</td><td>73.9</td><td>8.7</td><td>26.1</td><td>21.1</td><td>21.9</td><td>29.9</td><td>29.0</td><td>14.4</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-dub.png" alt="">Dubai Basketball</a></td><td>53.2</td><td>14.6</td><td>31.7</td><td>70.2</td><td>9.8</td><td>29.8</td><td>19.2</td><td>21.6</td><td>35.0</td><td>24.9</td><td>12.0</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mil.png" alt="">Armani Olimpia Milan</a></td><td>52.2</td><td>17.8</td><td>30.0</td><td>68.0</td><td>9.4</td><td>32.0</td><td>21.7</td><td>21.6</td><td>30.7</td><td>30.5</td><td>17.8</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-vir.png" alt="">Virtus Bologna</a></td><td>51.7</td><td>15.2</td><td>33.2</td><td>67.6</td><td>11.7</td><td>32.4</td><td>21.9</td><td>21.4</td><td>33.5</td><td>25.4</td><td>13.2</td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-par.png" alt="">Partizan Belgrade</a></td><td>51.2</td><td>13.7</td><td>25.7</td><td>70.4</td><td>9.4</td><td>29.6</td><td>21.4</td><td>20.6</td><td>30.1</td><td>29.5</td><td>18.6</td></tr>
+<tr class="me"><td><a class="who" href="club.html"><img class="crest" src="img/club-bas.png" alt="">Baskonia Vitoria-Gasteiz</a></td><td>50.8</td><td>17.9</td><td>30.4</td><td>70.0</td><td>9.2</td><td>30.0</td><td>21.0</td><td>20.8</td><td>31.5</td><td>29.8</td><td>14.5</td></tr>
+          </tbody>
+        </table></div>
+        <p class="foot" style="padding:0 17px 14px">eFG% = shooting percentage that gives extra weight to threes. TOV% = share of possessions that end in a turnover. OREB% and DREB% = share of available offensive and defensive rebounds the team gets. FT rate = free throws attempted per field-goal attempt. "Opp." = what opponents do against the team.</p>
+      </section>
+    </div>
+
+    <section class="card" id="domestic" data-fold="closed" data-fold-sum="Players and team numbers · no game since R14">
+      <div class="ch"><h2 class="ct">Domestic league <span class="r">Liga ACB</span></h2><a class="backlink" href="#">All domestic leagues →</a></div>
+      <div class="domgrid">
+        <div>
+          <h3>Players</h3>
+          <div class="tw"><table class="dt plain tight" id="domestic-players">
+            <thead><tr><th>Player</th><th>GP</th><th>Min</th><th>PIR</th><th>Pts</th></tr></thead>
+            <tbody>
+<tr><td><a href="player.html">Kenan Kamenjas</a></td><td>2</td><td>28.5</td><td><b>30.5</b></td><td>19.5</td></tr>
+<tr><td><a href="player.html">Tadas Sedekerskis</a></td><td>4</td><td>18.0</td><td><b>16.8</b></td><td>8.3</td></tr>
+<tr><td><a href="player.html">Kobi Simmons</a></td><td>7</td><td>23.9</td><td><b>16.4</b></td><td>15.1</td></tr>
+<tr><td><a href="player.html">Kenneth Faried</a></td><td>7</td><td>23.1</td><td><b>14.3</b></td><td>9.4</td></tr>
+<tr><td><a href="player.html">Clement Frisch</a></td><td>8</td><td>19.5</td><td><b>10.8</b></td><td>8.6</td></tr>
+<tr><td><a href="player.html">A.J. Lawson</a></td><td>8</td><td>23.1</td><td><b>8.9</b></td><td>11.0</td></tr>
+<tr><td><a href="player.html">Damion Baugh</a></td><td>9</td><td>18.8</td><td><b>8.1</b></td><td>6.3</td></tr>
+<tr><td><a href="player.html">Rodions Kurucs</a></td><td>6</td><td>18.5</td><td><b>7.5</b></td><td>7.8</td></tr>
+<tr><td><a href="player.html">Stefan Joksimovic</a></td><td>9</td><td>15.2</td><td><b>7.0</b></td><td>7.0</td></tr>
+<tr><td><a href="player.html">Matteo Spagnolo</a></td><td>9</td><td>15.1</td><td><b>4.7</b></td><td>5.8</td></tr>
+<tr><td><a href="player.html">Rolands Smits</a></td><td>2</td><td>17.5</td><td><b>3.5</b></td><td>8.0</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <h3>How the club plays in its league</h3>
+          <div class="cs">Liga ACB · 9 games in the averages · record 5–4</div>
+          <div class="tw"><table class="dt plain tight" id="domestic-team">
+            <thead><tr><th>Stat</th><th>Club</th><th>Allows</th><th>Difference</th></tr></thead>
+            <tbody>
+<tr><td>Points</td><td><b>92.1</b></td><td><b>85.8</b></td><td>+6.3</td></tr>
+<tr><td>Field goals</td><td><b>32/64.1<small>49.9%</small></b></td><td><b>32.7/69.7<small>46.9%</small></b></td><td>+3 pp</td></tr>
+<tr><td>Three-pointers</td><td><b>10.6/25.8<small>40.9%</small></b></td><td><b>8.6/27.8<small>30.8%</small></b></td><td>+10.1 pp</td></tr>
+<tr><td>Free throws</td><td><b>17.6/22.7<small>77.5%</small></b></td><td><b>11.9/16.2<small>73.3%</small></b></td><td>+4.2 pp</td></tr>
+<tr><td>Rebounds</td><td><b>31.2</b></td><td><b>35.1</b></td><td>−3.9</td></tr>
+<tr><td>Assists</td><td><b>19.7</b></td><td><b>17</b></td><td>+2.7</td></tr>
+<tr><td>Steals</td><td><b>8.2</b></td><td><b>7.2</b></td><td>+1</td></tr>
+<tr><td>Blocks</td><td><b>3.2</b></td><td><b>2.6</b></td><td>+0.6</td></tr>
+<tr><td>Turnovers</td><td><b>12.2</b></td><td><b>13.9</b></td><td>−1.7</td></tr>
+<tr><td>Fouls</td><td><b>19.7</b></td><td><b>22.2</b></td><td>−2.5</td></tr>
+<tr><td>PIR</td><td><b>105</b></td><td><b>86.9</b></td><td>+18.1</td></tr>
+            </tbody>
+          </table></div>
+          <p class="foot">Per-game averages. "Allows" is what opponents score against the club. Shooting differences are in percentage points (pp). Rebounds and turnovers are sums of player lines, so they can be a little lower than the official team totals. 9 of the club's 10 games are counted; one cup game is left out.</p>
+        </div>
+        <div>
+          <h3>Between rounds</h3>
+          <div class="cs">Before R15 · 25 Nov 22:30 to 3 Dec 21:00</div>
+          <p class="small muted" style="margin:10px 0 0">The club played no domestic game in this gap.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

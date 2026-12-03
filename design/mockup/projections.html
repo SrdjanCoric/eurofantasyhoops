@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Expected Points | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.pagehead{padding:20px 4px 8px}
+@media (max-width:720px){.pagehead{padding:14px 2px 4px}}
+
+/* page-only pieces, built from site.css tokens */
+.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media (max-width:1250px){.picks{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+.pick{display:flex;flex-direction:column;gap:12px}
+.pick .ch{margin-bottom:0;align-items:center}
+.pick .body{display:flex;align-items:center;gap:12px}
+.pick .foot{margin:0}
+.pick.hero .foot{color:inherit;opacity:.9}
+.pick.hero .cs{color:inherit}
+.opp{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pj{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}
+.pj .op{font-size:11.5px;font-weight:600;color:var(--faint)}
+.pj b{min-width:36px;text-align:right;font-size:14px}
+.pj .fdr{min-width:24px;height:22px;font-size:12px;border-radius:7px}
+.pj .none{color:var(--faint);font-weight:600}
+.pj .nopill{min-width:24px}
+.pick .body .big,.pick .body .bignum{flex:none}
+.pick .nm,.pick .h2{overflow-wrap:anywhere}
+.how{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.how p{margin:0;flex:1 1 420px}
+.how .steps{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 420px}
+.how .steps .tile{flex:1 1 150px}
+.how .steps .tile b{font-size:13px;letter-spacing:0;margin-bottom:2px}
+.how .steps .tile span{text-transform:none;letter-spacing:0;font-weight:500;font-size:11.5px}
+@media (max-width:720px){
+  /* captain picks first; the method card moves under them */
+  main>.how{order:1}
+  main>.how~section{order:2}
+  .how .steps .tile span{font-size:12.5px}
+  .how .steps .tile{flex:1 1 40%}
+  .pick{gap:9px}
+  .pj{gap:5px}
+  .pj .op{font-size:11.5px}
+  #proj-table td{padding-block:8px}
+  .how.foldsec{display:block}
+  .how>.fold-body>p{margin-bottom:12px}
+  #pj-locked>.fold-hd .fold-tg::after{inset:-8px -4px}
+  #pj-locked.is-shut>.fold-hd{margin-bottom:0!important}
+  .filters{gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="projections" data-bare></div>
+
+  <main class="stack">
+    <div class="pagehead">
+      <div class="eyebrow">Tools</div>
+      <h1 class="h1">Expected points <span class="tag-small" style="vertical-align:middle;letter-spacing:.33px">Login</span></h1>
+      <p class="small muted" style="margin:6px 0 0;max-width:90ch">How many fantasy points each player is likely to score in the next three rounds: R15, R16 and R17.</p>
+    </div>
+
+    <!-- how the number is made -->
+    <section class="card how" id="pj-how" data-fold="closed" data-fold-sum="Minutes × points per minute, then the matchup">
+      <h2 class="ct only-phone" data-fold-head>How we get the number</h2>
+      <p class="small"><b>How we get the number.</b> <span class="muted">We take a player's recent minutes and multiply them by what he produces per minute. Then we move the number up or down for two things: how hard the opponent is, and how likely his team is to win. Fantasy points get +10% in a win. A player who is ruled out gets no number.</span></p>
+      <div class="steps">
+        <div class="tile"><b>1. Minutes</b><span>What he played in his last 5 games</span></div>
+        <div class="tile"><b>2. Production</b><span>Fantasy points per minute</span></div>
+        <div class="tile"><b>3. Opponent</b><span>Easy or hard matchup</span></div>
+        <div class="tile"><b>4. Win chance</b><span>Winners get +10%</span></div>
+      </div>
+    </section>
+
+    <!-- captain picks -->
+    <div>
+      <div class="rowbar" style="margin-bottom:10px"><h2 class="h2">Top 5 captain picks for R15</h2><span class="cs push">highest expected fantasy points this round · your captain scores double</span></div>
+      <div class="picks">
+      <a class="hero pick" href="player.html">
+        <div class="ch"><h2 class="ct">Captain pick 1</h2><span class="opp">vs ASV <span class="fdr f1">1</span></span></div>
+        <div class="body"><img class="av sq" src="img/p-vezenkov-sasha.png" alt=""><div style="min-width:0"><div class="nm">Sasha Vezenkov</div><div class="sub">OLY · F · 20.1 credits</div></div><div class="big">30.3<small>expected</small></div></div>
+        <p class="foot">At home against ASVEL, difficulty 1 of 5. His last 5 games: 28.7 fantasy points in 30 minutes on average.</p>
+      </a>
+      <a class="card pick" href="player.html">
+        <div class="ch"><h2 class="ct">Captain pick 2</h2><span class="opp">at BAY <span class="fdr f2">2</span></span></div>
+        <div class="body"><img class="av sq" src="img/p-hifi-nadir.png" alt=""><div style="min-width:0"><div class="h2">Nadir Hifi</div><div class="small muted">PBB · G · 16.6 credits</div></div><div class="bignum" style="margin-left:auto">23.6<small>expected</small></div></div>
+        <p class="foot">Away at Bayern, difficulty 2 of 5. His last 5 games: 24.4 fantasy points in 26 minutes on average.</p>
+      </a>
+      <a class="card pick" href="player.html">
+        <div class="ch"><h2 class="ct">Captain pick 3</h2><span class="opp">vs PAR <span class="fdr f3">3</span></span></div>
+        <div class="body"><img class="av sq" src="img/p-diarra-aliou.png" alt=""><div style="min-width:0"><div class="h2">Aliou Diarra</div><div class="small muted">VIR · C · 12.1 credits</div></div><div class="bignum" style="margin-left:auto">21.8<small>expected</small></div></div>
+        <p class="foot">At home against Partizan, difficulty 3 of 5. His last 5 games: 22.2 fantasy points in 20 minutes on average.</p>
+      </a>
+      <a class="card pick" href="player.html">
+        <div class="ch"><h2 class="ct">Captain pick 4</h2><span class="opp">vs MIL <span class="fdr f1">1</span></span></div>
+        <div class="body"><img class="av sq" src="img/p-bryant-elijah.png" alt=""><div style="min-width:0"><div class="h2">Elijah Bryant</div><div class="small muted">HTA · G · 17.0 credits</div></div><div class="bignum" style="margin-left:auto">21.2<small>expected</small></div></div>
+        <p class="foot">At home against Milan, difficulty 1 of 5. His last 5 games: 18.1 fantasy points in 30 minutes on average.</p>
+      </a>
+      <a class="card pick" href="player.html">
+        <div class="ch"><h2 class="ct">Captain pick 5</h2><span class="opp">vs DUB <span class="fdr f2">2</span></span></div>
+        <div class="body"><img class="av sq" src="img/p-valanciunas-jonas.png" alt=""><div style="min-width:0"><div class="h2">Jonas Valanciunas</div><div class="small muted">ZAL · C · 16.6 credits</div></div><div class="bignum" style="margin-left:auto">20.5<small>expected</small></div></div>
+        <p class="foot">At home against Dubai, difficulty 2 of 5. His last 5 games: 18.9 fantasy points in 20 minutes on average.</p>
+      </a>
+      </div>
+    </div>
+
+    <!-- filters + table -->
+    <section class="card">
+      <div class="filters">
+        <select class="sel" id="proj-pos" aria-label="Position"><option value="">All positions</option><option value="G">Guard</option><option value="F">Forward</option><option value="C">Center</option></select>
+        <select class="sel" id="proj-club" aria-label="Club"><option value="">All clubs</option><option value="BAR">BAR</option><option value="BAY">BAY</option><option value="CZV">CZV</option><option value="DUB">DUB</option><option value="EFS">EFS</option><option value="FBT">FBT</option><option value="HTA">HTA</option><option value="KBA">KBA</option><option value="MIL">MIL</option><option value="MTA">MTA</option><option value="OLY">OLY</option><option value="PAO">PAO</option><option value="PAR">PAR</option><option value="PBB">PBB</option><option value="RMB">RMB</option><option value="VBC">VBC</option><option value="VIR">VIR</option><option value="ZAL">ZAL</option></select>
+        <select class="sel" id="proj-price" aria-label="Maximum price"><option value="">Any price</option><option value="12">Up to 12 credits</option><option value="14">Up to 14 credits</option><option value="16">Up to 16 credits</option><option value="18">Up to 18 credits</option></select>
+        <button class="btn sm ghost" id="proj-reset" type="button">Reset</button>
+        <span class="cs" id="proj-count" style="margin-left:auto">31 of 31 players</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="rowbar" style="margin-bottom:10px"><div><div class="eyebrow">Next three rounds</div><h2 class="h1" style="color:var(--accent-text);font-size:22px">Expected fantasy points</h2></div>
+        <div class="legend push"><span>Difficulty (1 easiest, 5 hardest)</span><span class="form"><span class="fdr f1">1</span><span class="fdr f2">2</span><span class="fdr f3">3</span><span class="fdr f4">4</span><span class="fdr f5">5</span></span></div></div>
+      <div class="card flush"><div class="tw"><table class="dt sticky" id="proj-table" data-phone-order="0,4,7,3,8,5,6,1,2">
+        <thead><tr><th>Player</th><th>Pos</th><th>Club</th><th>Credits</th><th aria-sort="descending">R15</th><th>R16</th><th>R17</th><th>Total</th><th>Pts/credit</th></tr></thead>
+        <tbody>
+<tr data-pos="F" data-club="OLY" data-cr="20.1"><td><span class="who"><img class="av" src="img/p-vezenkov-sasha.png" alt=""><a href="player.html">Sasha Vezenkov</a></span></td><td>F</td><td data-v="OLY"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-oly.png" alt="">OLY</span></td><td>20.1</td><td data-v="30.3" class="hi"><span class="pj"><span class="op">vs ASV</span><span class="fdr f1">1</span><b>30.3</b></span></td><td data-v="24.8"><span class="pj"><span class="op">at PAO</span><span class="fdr f5">5</span><b>24.8</b></span></td><td data-v="29.1"><span class="pj"><span class="op">at PBB</span><span class="fdr f1">1</span><b>29.1</b></span></td><td data-v="84.2"><b>84.2</b></td><td>1.40</td></tr>
+<tr data-pos="G" data-club="PBB" data-cr="16.6"><td><span class="who"><img class="av" src="img/p-hifi-nadir.png" alt=""><a href="player.html">Nadir Hifi</a></span></td><td>G</td><td data-v="PBB"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-prs.png" alt="">PBB</span></td><td>16.6</td><td data-v="23.6" class="hi"><span class="pj"><span class="op">at BAY</span><span class="fdr f2">2</span><b>23.6</b></span></td><td data-v="23.6"><span class="pj"><span class="op">vs RMB</span><span class="fdr f3">3</span><b>23.6</b></span></td><td data-v="21.7"><span class="pj"><span class="op">vs OLY</span><span class="fdr f5">5</span><b>21.7</b></span></td><td data-v="68.9"><b>68.9</b></td><td>1.38</td></tr>
+<tr data-pos="C" data-club="VIR" data-cr="12.1"><td><span class="who"><img class="av" src="img/p-diarra-aliou.png" alt=""><a href="player.html">Aliou Diarra</a></span></td><td>C</td><td data-v="VIR"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-vir.png" alt="">VIR</span></td><td>12.1</td><td data-v="21.8" class="hi"><span class="pj"><span class="op">vs PAR</span><span class="fdr f3">3</span><b>21.8</b></span></td><td data-v="22.7"><span class="pj"><span class="op">vs MTA</span><span class="fdr f2">2</span><b>22.7</b></span></td><td data-v="23.6"><span class="pj"><span class="op">vs ASV</span><span class="fdr f1">1</span><b>23.6</b></span></td><td data-v="68.1"><b>68.1</b></td><td>1.88</td></tr>
+<tr data-pos="G" data-club="HTA" data-cr="17"><td><span class="who"><img class="av" src="img/p-bryant-elijah.png" alt=""><a href="player.html">Elijah Bryant</a></span></td><td>G</td><td data-v="HTA"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-hta.png" alt="">HTA</span></td><td>17.0</td><td data-v="21.2" class="hi"><span class="pj"><span class="op">vs MIL</span><span class="fdr f1">1</span><b>21.2</b></span></td><td data-v="21.2"><span class="pj"><span class="op">vs ASV</span><span class="fdr f1">1</span><b>21.2</b></span></td><td data-v="17.3"><span class="pj"><span class="op">at FBT</span><span class="fdr f5">5</span><b>17.3</b></span></td><td data-v="59.7"><b>59.7</b></td><td>1.17</td></tr>
+<tr data-pos="C" data-club="ZAL" data-cr="16.6"><td><span class="who"><img class="av" src="img/p-valanciunas-jonas.png" alt=""><a href="player.html">Jonas Valanciunas</a></span></td><td>C</td><td data-v="ZAL"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-zal.png" alt="">ZAL</span></td><td>16.6</td><td data-v="20.5" class="hi"><span class="pj"><span class="op">vs DUB</span><span class="fdr f2">2</span><b>20.5</b></span></td><td data-v="21.3"><span class="pj"><span class="op">vs KBA</span><span class="fdr f1">1</span><b>21.3</b></span></td><td data-v="19.7"><span class="pj"><span class="op">at MTA</span><span class="fdr f2">2</span><b>19.7</b></span></td><td data-v="61.5"><b>61.5</b></td><td>1.23</td></tr>
+<tr data-pos="F" data-club="ZAL" data-cr="13.5"><td><span class="who"><img class="av" src="img/p-tubelis-azuolas.png" alt=""><a href="player.html">Azuolas Tubelis</a></span></td><td>F</td><td data-v="ZAL"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-zal.png" alt="">ZAL</span></td><td>13.5</td><td data-v="20.2" class="hi"><span class="pj"><span class="op">vs DUB</span><span class="fdr f2">2</span><b>20.2</b></span></td><td data-v="21.0"><span class="pj"><span class="op">vs KBA</span><span class="fdr f1">1</span><b>21.0</b></span></td><td data-v="19.4"><span class="pj"><span class="op">at MTA</span><span class="fdr f2">2</span><b>19.4</b></span></td><td data-v="60.6"><b>60.6</b></td><td>1.50</td></tr>
+<tr data-pos="G" data-club="VBC" data-cr="17.1"><td><span class="who"><img class="av" src="img/p-shorts-tj.png" alt=""><a href="player.html">TJ Shorts</a></span></td><td>G</td><td data-v="VBC"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-pam.png" alt="">VBC</span></td><td>17.1</td><td data-v="19.9" class="hi"><span class="pj"><span class="op">at EFS</span><span class="fdr f3">3</span><b>19.9</b></span></td><td data-v="19.9"><span class="pj"><span class="op">vs CZV</span><span class="fdr f4">4</span><b>19.9</b></span></td><td data-v="19.9"><span class="pj"><span class="op">vs DUB</span><span class="fdr f4">4</span><b>19.9</b></span></td><td data-v="59.7"><b>59.7</b></td><td>1.16</td></tr>
+<tr data-pos="G" data-club="PAO" data-cr="14.9"><td><span class="who"><img class="av" src="img/p-nunn-kendrick.png" alt=""><a href="player.html">Kendrick Nunn</a></span></td><td>G</td><td data-v="PAO"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-pan.png" alt="">PAO</span></td><td>14.9</td><td data-v="19.7" class="hi"><span class="pj"><span class="op">at BJK</span><span class="fdr f3">3</span><b>19.7</b></span></td><td data-v="18.9"><span class="pj"><span class="op">vs OLY</span><span class="fdr f5">5</span><b>18.9</b></span></td><td data-v="19.7"><span class="pj"><span class="op">vs CZV</span><span class="fdr f4">4</span><b>19.7</b></span></td><td data-v="58.3"><b>58.3</b></td><td>1.30</td></tr>
+<tr data-pos="G" data-club="PAR" data-cr="15.3"><td><span class="who"><img class="av" src="img/p-jones-carlik.png" alt=""><a href="player.html">Carlik Jones</a></span></td><td>G</td><td data-v="PAR"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-par.png" alt="">PAR</span></td><td>15.3</td><td data-v="19.6" class="hi"><span class="pj"><span class="op">at VIR</span><span class="fdr f3">3</span><b>19.6</b></span></td><td data-v="20.4"><span class="pj"><span class="op">vs BAR</span><span class="fdr f3">3</span><b>20.4</b></span></td><td data-v="18.8"><span class="pj"><span class="op">at EFS</span><span class="fdr f4">4</span><b>18.8</b></span></td><td data-v="58.8"><b>58.8</b></td><td>1.28</td></tr>
+<tr data-pos="G" data-club="FBT" data-cr="13.2"><td><span class="who"><img class="av" src="img/p-horton-tucker-talen.png" alt=""><a href="player.html">Talen Horton-Tucker</a></span></td><td>G</td><td data-v="FBT"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-ulk.png" alt="">FBT</span></td><td>13.2</td><td data-v="18.4" class="hi"><span class="pj"><span class="op">vs CZV</span><span class="fdr f3">3</span><b>18.4</b></span></td><td data-v="18.4"><span class="pj"><span class="op">vs EFS</span><span class="fdr f3">3</span><b>18.4</b></span></td><td data-v="18.4"><span class="pj"><span class="op">vs HTA</span><span class="fdr f3">3</span><b>18.4</b></span></td><td data-v="55.2"><b>55.2</b></td><td>1.39</td></tr>
+<tr data-pos="G" data-club="RMB" data-cr="10.1"><td><span class="who"><img class="av" src="img/p-feliz-andres.png" alt=""><a href="player.html">Andres Feliz</a></span></td><td>G</td><td data-v="RMB"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-mad.png" alt="">RMB</span></td><td>10.1</td><td data-v="18.0" class="hi"><span class="pj"><span class="op">vs BAR</span><span class="fdr f2">2</span><b>18.0</b></span></td><td data-v="18.0"><span class="pj"><span class="op">at PBB</span><span class="fdr f1">1</span><b>18.0</b></span></td><td data-v="18.7"><span class="pj"><span class="op">vs BAY</span><span class="fdr f1">1</span><b>18.7</b></span></td><td data-v="54.7"><b>54.7</b></td><td>1.81</td></tr>
+<tr data-pos="C" data-club="DUB" data-cr="15.9"><td><span class="who"><img class="av" src="img/p-kabengele-mfiondu.png" alt=""><a href="player.html">Mfiondu Kabengele</a></span></td><td>C</td><td data-v="DUB"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-dub.png" alt="">DUB</span></td><td>15.9</td><td data-v="17.6" class="hi"><span class="pj"><span class="op">at ZAL</span><span class="fdr f4">4</span><b>17.6</b></span></td><td data-v="19.8"><span class="pj"><span class="op">vs BJK</span><span class="fdr f2">2</span><b>19.8</b></span></td><td data-v="16.9"><span class="pj"><span class="op">at VBC</span><span class="fdr f5">5</span><b>16.9</b></span></td><td data-v="54.3"><b>54.3</b></td><td>1.14</td></tr>
+<tr data-pos="G" data-club="OLY" data-cr="10.4"><td><span class="who"><img class="av" src="img/p-fournier-evan.png" alt=""><a href="player.html">Evan Fournier</a></span></td><td>G</td><td data-v="OLY"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-oly.png" alt="">OLY</span></td><td>10.4</td><td data-v="17.5" class="hi"><span class="pj"><span class="op">vs ASV</span><span class="fdr f1">1</span><b>17.5</b></span></td><td data-v="14.3"><span class="pj"><span class="op">at PAO</span><span class="fdr f5">5</span><b>14.3</b></span></td><td data-v="16.8"><span class="pj"><span class="op">at PBB</span><span class="fdr f1">1</span><b>16.8</b></span></td><td data-v="48.6"><b>48.6</b></td><td>1.56</td></tr>
+<tr data-pos="C" data-club="MIL" data-cr="15.1"><td><span class="who"><img class="av" src="img/p-wright-moses.png" alt=""><a href="player.html">Moses Wright</a></span></td><td>C</td><td data-v="MIL"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-mil.png" alt="">MIL</span></td><td>15.1</td><td data-v="17.3" class="hi"><span class="pj"><span class="op">at HTA</span><span class="fdr f5">5</span><b>17.3</b></span></td><td data-v="21.1"><span class="pj"><span class="op">vs BAY</span><span class="fdr f1">1</span><b>21.1</b></span></td><td data-v="19.5"><span class="pj"><span class="op">at BJK</span><span class="fdr f2">2</span><b>19.5</b></span></td><td data-v="57.9"><b>57.9</b></td><td>1.28</td></tr>
+<tr data-pos="G" data-club="BAY" data-cr="10.8"><td><span class="who"><img class="av" src="img/p-washington-duane.png" alt=""><a href="player.html">Duane Washington</a></span></td><td>G</td><td data-v="BAY"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-mun.png" alt="">BAY</span></td><td>10.8</td><td data-v="16.4" class="hi"><span class="pj"><span class="op">vs PBB</span><span class="fdr f2">2</span><b>16.4</b></span></td><td data-v="15.8"><span class="pj"><span class="op">at MIL</span><span class="fdr f2">2</span><b>15.8</b></span></td><td data-v="15.2"><span class="pj"><span class="op">at RMB</span><span class="fdr f3">3</span><b>15.2</b></span></td><td data-v="47.4"><b>47.4</b></td><td>1.46</td></tr>
+<tr data-pos="G" data-club="MTA" data-cr="11.1"><td><span class="who"><img class="av" src="img/p-madar-yam.png" alt=""><a href="player.html">Yam Madar</a></span></td><td>G</td><td data-v="MTA"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-tel.png" alt="">MTA</span></td><td>11.1</td><td data-v="16.3" class="hi"><span class="pj"><span class="op">at KBA</span><span class="fdr f1">1</span><b>16.3</b></span></td><td data-v="15.7"><span class="pj"><span class="op">at VIR</span><span class="fdr f2">2</span><b>15.7</b></span></td><td data-v="15.0"><span class="pj"><span class="op">vs ZAL</span><span class="fdr f4">4</span><b>15.0</b></span></td><td data-v="47.0"><b>47.0</b></td><td>1.41</td></tr>
+<tr data-pos="G" data-club="EFS" data-cr="11.7"><td><span class="who"><img class="av" src="img/p-strazel-matthew.png" alt=""><a href="player.html">Matthew Strazel</a></span></td><td>G</td><td data-v="EFS"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-ist.png" alt="">EFS</span></td><td>11.7</td><td data-v="15.9" class="hi"><span class="pj"><span class="op">vs VBC</span><span class="fdr f4">4</span><b>15.9</b></span></td><td data-v="14.6"><span class="pj"><span class="op">at FBT</span><span class="fdr f5">5</span><b>14.6</b></span></td><td data-v="15.2"><span class="pj"><span class="op">vs PAR</span><span class="fdr f5">5</span><b>15.2</b></span></td><td data-v="45.7"><b>45.7</b></td><td>1.30</td></tr>
+<tr data-pos="C" data-club="VBC" data-cr="10.7"><td><span class="who"><img class="av" src="img/p-sako-neal.png" alt=""><a href="player.html">Neal Sako</a></span></td><td>C</td><td data-v="VBC"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-pam.png" alt="">VBC</span></td><td>10.7</td><td data-v="15.8" class="hi"><span class="pj"><span class="op">at EFS</span><span class="fdr f3">3</span><b>15.8</b></span></td><td data-v="15.8"><span class="pj"><span class="op">vs CZV</span><span class="fdr f4">4</span><b>15.8</b></span></td><td data-v="15.8"><span class="pj"><span class="op">vs DUB</span><span class="fdr f4">4</span><b>15.8</b></span></td><td data-v="47.4"><b>47.4</b></td><td>1.48</td></tr>
+<tr data-pos="C" data-club="BAY" data-cr="11.4"><td><span class="who"><img class="av" src="img/p-thiemann-johannes.png" alt=""><a href="player.html">Johannes Thiemann</a></span></td><td>C</td><td data-v="BAY"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-mun.png" alt="">BAY</span></td><td>11.4</td><td data-v="15.8" class="hi"><span class="pj"><span class="op">vs PBB</span><span class="fdr f2">2</span><b>15.8</b></span></td><td data-v="15.2"><span class="pj"><span class="op">at MIL</span><span class="fdr f2">2</span><b>15.2</b></span></td><td data-v="14.6"><span class="pj"><span class="op">at RMB</span><span class="fdr f3">3</span><b>14.6</b></span></td><td data-v="45.6"><b>45.6</b></td><td>1.33</td></tr>
+<tr data-pos="F" data-club="EFS" data-cr="14.5"><td><span class="who"><img class="av" src="img/p-saric-dario.png" alt=""><a href="player.html">Dario Saric</a></span></td><td>F</td><td data-v="EFS"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-ist.png" alt="">EFS</span></td><td>14.5</td><td data-v="15.5" class="hi"><span class="pj"><span class="op">vs VBC</span><span class="fdr f4">4</span><b>15.5</b></span></td><td data-v="14.2"><span class="pj"><span class="op">at FBT</span><span class="fdr f5">5</span><b>14.2</b></span></td><td data-v="14.8"><span class="pj"><span class="op">vs PAR</span><span class="fdr f5">5</span><b>14.8</b></span></td><td data-v="44.5"><b>44.5</b></td><td>1.02</td></tr>
+<tr data-pos="C" data-club="PAO" data-cr="15.3"><td><span class="who"><img class="av" src="img/p-lessort-mathias.png" alt=""><a href="player.html">Mathias Lessort</a></span></td><td>C</td><td data-v="PAO"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-pan.png" alt="">PAO</span></td><td>15.3</td><td data-v="15.4" class="hi"><span class="pj"><span class="op">at BJK</span><span class="fdr f3">3</span><b>15.4</b></span></td><td data-v="14.7"><span class="pj"><span class="op">vs OLY</span><span class="fdr f5">5</span><b>14.7</b></span></td><td data-v="15.3"><span class="pj"><span class="op">vs CZV</span><span class="fdr f4">4</span><b>15.3</b></span></td><td data-v="45.4"><b>45.4</b></td><td>0.99</td></tr>
+<tr data-pos="F" data-club="CZV" data-cr="14"><td><span class="who"><img class="av" src="img/p-nwora-jordan.png" alt=""><a href="player.html">Jordan Nwora</a></span></td><td>F</td><td data-v="CZV"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-red.png" alt="">CZV</span></td><td>14.0</td><td data-v="15.3" class="hi"><span class="pj"><span class="op">at FBT</span><span class="fdr f5">5</span><b>15.3</b></span></td><td data-v="15.3"><span class="pj"><span class="op">at VBC</span><span class="fdr f5">5</span><b>15.3</b></span></td><td data-v="15.3"><span class="pj"><span class="op">at PAO</span><span class="fdr f5">5</span><b>15.3</b></span></td><td data-v="45.9"><b>45.9</b></td><td>1.09</td></tr>
+<tr data-pos="C" data-club="KBA" data-cr="10.6"><td><span class="who"><img class="av" src="img/p-faried-kenneth.png" alt=""><a href="player.html">Kenneth Faried</a></span></td><td>C</td><td data-v="KBA"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-bas.png" alt="">KBA</span></td><td>10.6</td><td data-v="-1" class="hi"><span class="pj"><span class="op">vs MTA</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="14.9"><span class="pj"><span class="op">at ZAL</span><span class="fdr f4">4</span><b>14.9</b></span></td><td data-v="16.8"><span class="pj"><span class="op">vs BAR</span><span class="fdr f2">2</span><b>16.8</b></span></td><td data-v="31.7"><b>31.7</b></td><td>1.50</td></tr>
+<tr data-pos="G" data-club="BAR" data-cr="13.3"><td><span class="who"><img class="av" src="img/p-punter-kevin.png" alt=""><a href="player.html">Kevin Punter</a></span></td><td>G</td><td data-v="BAR"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-bar.png" alt="">BAR</span></td><td>13.3</td><td data-v="-1" class="hi"><span class="pj"><span class="op">at RMB</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">at PAR</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">at KBA</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1">—</td><td data-v="-1">—</td></tr>
+<tr data-pos="G" data-club="RMB" data-cr="13.9"><td><span class="who"><img class="av" src="img/p-maledon-theo.png" alt=""><a href="player.html">Theo Maledon</a></span></td><td>G</td><td data-v="RMB"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-mad.png" alt="">RMB</span></td><td>13.9</td><td data-v="-1" class="hi"><span class="pj"><span class="op">vs BAR</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">at PBB</span><span class="nopill"></span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">vs BAY</span><span class="nopill"></span><b class="none">—</b></span></td><td data-v="-1">—</td><td data-v="-1">—</td></tr>
+<tr data-pos="G" data-club="OLY" data-cr="13.9"><td><span class="who"><img class="av" src="img/p-montero-jean.png" alt=""><a href="player.html">Jean Montero</a></span></td><td>G</td><td data-v="OLY"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-oly.png" alt="">OLY</span></td><td>13.9</td><td data-v="-1" class="hi"><span class="pj"><span class="op">vs ASV</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">at PAO</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">at PBB</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1">—</td><td data-v="-1">—</td></tr>
+<tr data-pos="C" data-club="BAR" data-cr="12"><td><span class="who"><img class="av" src="img/p-nebo-josh.png" alt=""><a href="player.html">Josh Nebo</a></span></td><td>C</td><td data-v="BAR"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-bar.png" alt="">BAR</span></td><td>12.0</td><td data-v="-1" class="hi"><span class="pj"><span class="op">at RMB</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">at PAR</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">at KBA</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1">—</td><td data-v="-1">—</td></tr>
+<tr data-pos="F" data-club="RMB" data-cr="6"><td><span class="who"><img class="av" src="img/p-abalde-alberto.png" alt=""><a href="player.html">Alberto Abalde</a></span></td><td>F</td><td data-v="RMB"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-mad.png" alt="">RMB</span></td><td>6.0</td><td data-v="-1" class="hi"><span class="pj"><span class="op">vs BAR</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">at PBB</span><span class="nopill"></span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">vs BAY</span><span class="nopill"></span><b class="none">—</b></span></td><td data-v="-1">—</td><td data-v="-1">—</td></tr>
+<tr data-pos="F" data-club="PAO" data-cr="5.9"><td><span class="who"><img class="av" src="img/p-mitoglou-konstantinos.png" alt=""><a href="player.html">Konstantinos Mitoglou</a></span></td><td>F</td><td data-v="PAO"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-pan.png" alt="">PAO</span></td><td>5.9</td><td data-v="-1" class="hi"><span class="pj"><span class="op">at BJK</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">vs OLY</span><span class="nopill"></span><b class="none">—</b></span></td><td data-v="-1"><span class="pj"><span class="op">vs CZV</span><span class="nopill"></span><b class="none">—</b></span></td><td data-v="-1">—</td><td data-v="-1">—</td></tr>
+<tr data-pos="F" data-club="KBA" data-cr="10.2"><td><span class="who"><img class="av" src="img/p-sedekerskis-tadas.png" alt=""><a href="player.html">Tadas Sedekerskis</a></span></td><td>F</td><td data-v="KBA"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-bas.png" alt="">KBA</span></td><td>10.2</td><td data-v="-1" class="hi"><span class="pj"><span class="op">vs MTA</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="11.6"><span class="pj"><span class="op">at ZAL</span><span class="fdr f4">4</span><b>11.6</b></span></td><td data-v="13.0"><span class="pj"><span class="op">vs BAR</span><span class="fdr f2">2</span><b>13.0</b></span></td><td data-v="24.6"><b>24.6</b></td><td>1.21</td></tr>
+<tr data-pos="F" data-club="KBA" data-cr="6"><td><span class="who"><img class="av" src="img/p-kurucs-rodions.png" alt=""><a href="player.html">Rodions Kurucs</a></span></td><td>F</td><td data-v="KBA"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-bas.png" alt="">KBA</span></td><td>6.0</td><td data-v="-1" class="hi"><span class="pj"><span class="op">vs MTA</span><span class="pill st-out">Out</span><b class="none">—</b></span></td><td data-v="5.9"><span class="pj"><span class="op">at ZAL</span><span class="fdr f4">4</span><b>5.9</b></span></td><td data-v="6.6"><span class="pj"><span class="op">vs BAR</span><span class="fdr f2">2</span><b>6.6</b></span></td><td data-v="12.5"><b>12.5</b></td><td>1.04</td></tr>
+        </tbody>
+      </table></div></div>
+      <p class="foot" id="proj-empty" hidden>No player matches these filters. Try a higher price or another club.</p>
+      <p class="foot">Each round shows the opponent ("vs" = home, "at" = away), how hard that opponent is, and the expected fantasy points. <b>Out</b> = ruled out of that round, so no number. A dash on its own = no return date yet. Total = the rounds with a number, added up. Pts/credit = average expected points per round, divided by his price. Click a column to sort. Credits, fixtures and who is out are real. The expected points are example values: the real model comes later. 31 players shown in this mock-up: the top 22 for round 15 and 9 who are out.</p>
+    </section>
+
+    <!-- what a signed-out visitor sees -->
+    <section id="pj-locked" data-fold="closed" data-fold-sum="Example of the locked table">
+      <div class="rowbar" style="margin-bottom:10px" data-fold-head><h2 class="h2">What you see before you sign in</h2><span class="cs push">example of the locked state</span></div>
+      <div class="locked">
+        <div class="content">
+          <div class="card flush"><div class="tw"><table class="dt" aria-hidden="true">
+            <tbody>
+<tr><th>Player</th><th>Pos</th><th>Club</th><th>Credits</th><th>R15</th><th>R16</th><th>R17</th><th>Total</th><th>Pts/credit</th></tr>
+<tr data-pos="F" data-club="OLY" data-cr="20.1"><td><span class="who"><img class="av" src="img/p-vezenkov-sasha.png" alt=""><a href="player.html">Sasha Vezenkov</a></span></td><td>F</td><td data-v="OLY"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-oly.png" alt="">OLY</span></td><td>20.1</td><td data-v="30.3" class="hi"><span class="pj"><span class="op">vs ASV</span><span class="fdr f1">1</span><b>30.3</b></span></td><td data-v="24.8"><span class="pj"><span class="op">at PAO</span><span class="fdr f5">5</span><b>24.8</b></span></td><td data-v="29.1"><span class="pj"><span class="op">at PBB</span><span class="fdr f1">1</span><b>29.1</b></span></td><td data-v="84.2"><b>84.2</b></td><td>1.40</td></tr>
+<tr data-pos="G" data-club="PBB" data-cr="16.6"><td><span class="who"><img class="av" src="img/p-hifi-nadir.png" alt=""><a href="player.html">Nadir Hifi</a></span></td><td>G</td><td data-v="PBB"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-prs.png" alt="">PBB</span></td><td>16.6</td><td data-v="23.6" class="hi"><span class="pj"><span class="op">at BAY</span><span class="fdr f2">2</span><b>23.6</b></span></td><td data-v="23.6"><span class="pj"><span class="op">vs RMB</span><span class="fdr f3">3</span><b>23.6</b></span></td><td data-v="21.7"><span class="pj"><span class="op">vs OLY</span><span class="fdr f5">5</span><b>21.7</b></span></td><td data-v="68.9"><b>68.9</b></td><td>1.38</td></tr>
+<tr data-pos="C" data-club="VIR" data-cr="12.1"><td><span class="who"><img class="av" src="img/p-diarra-aliou.png" alt=""><a href="player.html">Aliou Diarra</a></span></td><td>C</td><td data-v="VIR"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-vir.png" alt="">VIR</span></td><td>12.1</td><td data-v="21.8" class="hi"><span class="pj"><span class="op">vs PAR</span><span class="fdr f3">3</span><b>21.8</b></span></td><td data-v="22.7"><span class="pj"><span class="op">vs MTA</span><span class="fdr f2">2</span><b>22.7</b></span></td><td data-v="23.6"><span class="pj"><span class="op">vs ASV</span><span class="fdr f1">1</span><b>23.6</b></span></td><td data-v="68.1"><b>68.1</b></td><td>1.88</td></tr>
+<tr data-pos="G" data-club="HTA" data-cr="17"><td><span class="who"><img class="av" src="img/p-bryant-elijah.png" alt=""><a href="player.html">Elijah Bryant</a></span></td><td>G</td><td data-v="HTA"><span class="who" style="justify-content:flex-end"><img class="crest sm" src="img/club-hta.png" alt="">HTA</span></td><td>17.0</td><td data-v="21.2" class="hi"><span class="pj"><span class="op">vs MIL</span><span class="fdr f1">1</span><b>21.2</b></span></td><td data-v="21.2"><span class="pj"><span class="op">vs ASV</span><span class="fdr f1">1</span><b>21.2</b></span></td><td data-v="17.3"><span class="pj"><span class="op">at FBT</span><span class="fdr f5">5</span><b>17.3</b></span></td><td data-v="59.7"><b>59.7</b></td><td>1.17</td></tr>
+            </tbody>
+          </table></div></div>
+        </div>
+        <div class="lockmsg"><div class="lockbox"><h3>Sign in to see projections</h3><p>Free account. No payment.</p><a class="btn" href="login.html">Sign in</a></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+<script>
+(function () {
+  var pos = document.getElementById('proj-pos'), club = document.getElementById('proj-club'), price = document.getElementById('proj-price');
+  var rows = [].slice.call(document.getElementById('proj-table').tBodies[0].rows);
+  function apply() {
+    var shown = 0;
+    rows.forEach(function (r) {
+      var ok = (!pos.value || r.getAttribute('data-pos') === pos.value) &&
+               (!club.value || r.getAttribute('data-club') === club.value) &&
+               (!price.value || parseFloat(r.getAttribute('data-cr')) <= parseFloat(price.value));
+      r.hidden = !ok; if (ok) shown++;
+    });
+    document.getElementById('proj-count').textContent = shown + ' of ' + rows.length + ' players';
+    document.getElementById('proj-empty').hidden = shown > 0;
+  }
+  [pos, club, price].forEach(function (s) { s.addEventListener('change', apply); });
+  document.getElementById('proj-reset').addEventListener('click', function () { pos.value = club.value = price.value = ''; apply(); });
+})();
+</script>
+</body>
+</html>

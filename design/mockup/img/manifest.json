@@ -1,0 +1,3596 @@
+{
+ "clubs": {
+  "IST": {
+   "name": "Anadolu Efes Istanbul",
+   "short": "Anadolu Efes",
+   "img": "img/club-ist.png"
+  },
+  "MIL": {
+   "name": "Armani Olimpia Milan",
+   "short": "Milan",
+   "img": "img/club-mil.png"
+  },
+  "BES": {
+   "name": "Besiktas Fuzul Istanbul",
+   "short": "Besiktas",
+   "img": "img/club-bes.png"
+  },
+  "RED": {
+   "name": "Crvena Zvezda Meridianbet Belgrade",
+   "short": "Crvena Zvezda",
+   "img": "img/club-red.png"
+  },
+  "DUB": {
+   "name": "Dubai Basketball",
+   "short": "Dubai",
+   "img": "img/club-dub.png"
+  },
+  "BAR": {
+   "name": "FC Barcelona",
+   "short": "FC Barcelona",
+   "img": "img/club-bar.png"
+  },
+  "MUN": {
+   "name": "FC Bayern Munich",
+   "short": "Bayern Munich",
+   "img": "img/club-mun.png"
+  },
+  "ULK": {
+   "name": "Fenerbahce Tarfin Istanbul",
+   "short": "Fenerbahce",
+   "img": "img/club-ulk.png"
+  },
+  "HTA": {
+   "name": "Hapoel IBI Tel Aviv",
+   "short": "Hapoel TLV",
+   "img": "img/club-hta.png"
+  },
+  "BAS": {
+   "name": "Kosner Baskonia Vitoria-Gasteiz",
+   "short": "Baskonia",
+   "img": "img/club-bas.png"
+  },
+  "ASV": {
+   "name": "LDLC ASVEL Villeurbanne",
+   "short": "LDLC ASVEL",
+   "img": "img/club-asv.png"
+  },
+  "TEL": {
+   "name": "Maccabi Rapyd Tel Aviv",
+   "short": "Maccabi",
+   "img": "img/club-tel.png"
+  },
+  "OLY": {
+   "name": "Olympiacos Piraeus",
+   "short": "Olympiacos",
+   "img": "img/club-oly.png"
+  },
+  "PAN": {
+   "name": "Panathinaikos AKTOR Athens",
+   "short": "Panathinaikos",
+   "img": "img/club-pan.png"
+  },
+  "PRS": {
+   "name": "Paris Basketball",
+   "short": "Paris",
+   "img": "img/club-prs.png"
+  },
+  "PAR": {
+   "name": "Partizan Mozzart Bet Belgrade",
+   "short": "Partizan",
+   "img": "img/club-par.png"
+  },
+  "MAD": {
+   "name": "Real Madrid",
+   "short": "Real Madrid",
+   "img": "img/club-mad.png"
+  },
+  "PAM": {
+   "name": "Valencia Basket",
+   "short": "Valencia",
+   "img": "img/club-pam.png"
+  },
+  "VIR": {
+   "name": "Virtus Bologna",
+   "short": "Virtus Bologna",
+   "img": "img/club-vir.png"
+  },
+  "ZAL": {
+   "name": "Zalgiris Kaunas",
+   "short": "Zalgiris",
+   "img": "img/club-zal.png"
+  }
+ },
+ "players": {
+  "PAYNE, CAMERON": {
+   "club": "IST",
+   "img": "img/p-payne-cameron.png",
+   "pos": "Guard",
+   "dorsal": "22",
+   "h": 191,
+   "w": 83,
+   "born": "1994-08-08",
+   "country": "United States of America"
+  },
+  "FENEMEN, RUZGAR": {
+   "club": "IST",
+   "img": "img/p-fenemen-ruzgar.png",
+   "pos": "Guard",
+   "dorsal": "16",
+   "h": 185,
+   "w": 86,
+   "born": "2008-04-03",
+   "country": "Turkiye"
+  },
+  "JONES, KAI": {
+   "club": "IST",
+   "img": "img/p-jones-kai.png",
+   "pos": "Center",
+   "dorsal": "88",
+   "h": 211,
+   "w": 105,
+   "born": "2001-01-19",
+   "country": "Bahamas"
+  },
+  "JAMES, MIKE": {
+   "club": "IST",
+   "img": "img/p-james-mike.png",
+   "pos": "Guard",
+   "dorsal": "55",
+   "h": 185,
+   "w": 90,
+   "born": "1990-08-18",
+   "country": "United States of America"
+  },
+  "STRAZEL, MATTHEW": {
+   "club": "IST",
+   "img": "img/p-strazel-matthew.png",
+   "pos": "Guard",
+   "dorsal": "32",
+   "h": 184,
+   "w": 78,
+   "born": "2002-08-05",
+   "country": "France"
+  },
+  "SARIC, DARIO": {
+   "club": "IST",
+   "img": "img/p-saric-dario.png",
+   "pos": "Forward",
+   "dorsal": "5",
+   "h": 207,
+   "w": 101,
+   "born": "1994-04-08",
+   "country": "Croatia"
+  },
+  "FERNANDO, BRUNO": {
+   "club": "IST",
+   "img": "img/p-fernando-bruno.png",
+   "pos": "Center",
+   "dorsal": "20",
+   "h": 208,
+   "w": 106,
+   "born": "1998-08-15",
+   "country": "Angola"
+  },
+  "YUSTA, SANTI": {
+   "club": "IST",
+   "img": "img/p-yusta-santi.png",
+   "pos": "Forward",
+   "dorsal": "4",
+   "h": 200,
+   "w": 87,
+   "born": "1997-04-28",
+   "country": "Spain"
+  },
+  "MALCOLM, COLLIN": {
+   "club": "IST",
+   "img": "img/p-malcolm-collin.png",
+   "pos": "Forward",
+   "dorsal": "17",
+   "h": 200,
+   "w": 91,
+   "born": "1997-07-02",
+   "country": "United States of America"
+  },
+  "RUSSELL, DARON": {
+   "club": "IST",
+   "img": "img/p-russell-daron.png",
+   "pos": "Guard",
+   "dorsal": "11",
+   "h": 180,
+   "w": 75,
+   "born": "1998-05-06",
+   "country": "United States of America"
+  },
+  "LOYD, JORDAN": {
+   "club": "IST",
+   "img": "img/p-loyd-jordan.png",
+   "pos": "Guard",
+   "dorsal": "3",
+   "h": 193,
+   "w": 95,
+   "born": "1993-07-27",
+   "country": "United States of America"
+  },
+  "KARUTASU, DARIUS": {
+   "club": "IST",
+   "img": "img/p-karutasu-darius.png",
+   "pos": "Forward",
+   "dorsal": "2",
+   "h": 202,
+   "w": 92,
+   "born": "2009-03-30",
+   "country": "Turkiye"
+  },
+  "YILMAZ, ERKAN": {
+   "club": "IST",
+   "img": "img/p-yilmaz-erkan.png",
+   "pos": "Forward",
+   "dorsal": "33",
+   "h": 197,
+   "w": 100,
+   "born": "1997-12-03",
+   "country": "Turkiye"
+  },
+  "OSMANI, ERCAN": {
+   "club": "IST",
+   "img": "img/p-osmani-ercan.png",
+   "pos": "Forward",
+   "dorsal": "24",
+   "h": 210,
+   "w": 102,
+   "born": "1998-08-04",
+   "country": "Turkiye"
+  },
+  "MUTAF, DAVID": {
+   "club": "IST",
+   "img": "img/p-mutaf-david.png",
+   "pos": "Guard",
+   "dorsal": "23",
+   "h": 198,
+   "w": 96,
+   "born": "2002-06-14",
+   "country": "Turkiye"
+  },
+  "DOZIER, PJ": {
+   "club": "IST",
+   "img": "img/p-dozier-pj.png",
+   "pos": "Guard",
+   "dorsal": "15",
+   "h": 198,
+   "w": 95,
+   "born": "1996-10-25",
+   "country": "United States of America"
+  },
+  "CORDINIER, ISAIA": {
+   "club": "IST",
+   "img": "img/p-cordinier-isaia.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 196,
+   "w": 90,
+   "born": "1996-11-28",
+   "country": "France"
+  },
+  "PAPAGIANNIS, GEORGIOS": {
+   "club": "IST",
+   "img": "img/p-papagiannis-georgios.png",
+   "pos": "Center",
+   "dorsal": "9",
+   "h": 220,
+   "w": 110,
+   "born": "1997-07-03",
+   "country": "Greece"
+  },
+  "ONYEMA, ZE'RIK": {
+   "club": "MIL",
+   "img": "img/p-onyema-ze-rik.png",
+   "pos": "Center",
+   "dorsal": "12",
+   "h": 206,
+   "w": 107,
+   "born": "2001-10-31",
+   "country": "United States of America"
+  },
+  "MATHEWS, GARRISON": {
+   "club": "MIL",
+   "img": "img/p-mathews-garrison.png",
+   "pos": "Guard",
+   "dorsal": "24",
+   "h": 196,
+   "w": 98,
+   "born": "1996-10-24",
+   "country": "United States of America"
+  },
+  "AKELE, NICOLA": {
+   "club": "MIL",
+   "img": "img/p-akele-nicola.png",
+   "pos": "Forward",
+   "dorsal": "45",
+   "h": 203,
+   "w": 96,
+   "born": "1995-11-07",
+   "country": "Italy"
+  },
+  "COLE, RJ": {
+   "club": "MIL",
+   "img": "img/p-cole-rj.png",
+   "pos": "Guard",
+   "dorsal": "2",
+   "h": 185,
+   "w": 86,
+   "born": "1999-08-24",
+   "country": "United States of America"
+  },
+  "BURNELL, JASON": {
+   "club": "MIL",
+   "img": "img/p-burnell-jason.png",
+   "pos": "Forward",
+   "dorsal": "0",
+   "h": 201,
+   "w": 99,
+   "born": "1997-08-15",
+   "country": "United States of America"
+  },
+  "PETERS, ALEC": {
+   "club": "MIL",
+   "img": "img/p-peters-alec.png",
+   "pos": "Forward",
+   "dorsal": "25",
+   "h": 206,
+   "w": 107,
+   "born": "1995-04-13",
+   "country": "United States of America"
+  },
+  "DIOP, OUSMANE": {
+   "club": "MIL",
+   "img": "img/p-diop-ousmane.png",
+   "pos": "Center",
+   "dorsal": "6",
+   "h": 204,
+   "w": 108,
+   "born": "2000-02-19",
+   "country": "Senegal"
+  },
+  "HALL, DEVON": {
+   "club": "MIL",
+   "img": "img/p-hall-devon.png",
+   "pos": "Guard",
+   "dorsal": "22",
+   "h": 196,
+   "w": 96,
+   "born": "1995-07-07",
+   "country": "United States of America"
+  },
+  "THOMPSON, DARIUS": {
+   "club": "MIL",
+   "img": "img/p-thompson-darius.png",
+   "pos": "Guard",
+   "dorsal": "13",
+   "h": 193,
+   "w": 93,
+   "born": "1995-05-04",
+   "country": "Italy"
+  },
+  "TONUT, STEFANO": {
+   "club": "MIL",
+   "img": "img/p-tonut-stefano.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 194,
+   "w": 95,
+   "born": "1993-11-07",
+   "country": "Italy"
+  },
+  "WRIGHT, MOSES": {
+   "club": "MIL",
+   "img": "img/p-wright-moses.png",
+   "pos": "Center",
+   "dorsal": "5",
+   "h": 207,
+   "w": 106,
+   "born": "1998-12-23",
+   "country": "United States of America"
+  },
+  "GUDURIC, MARKO": {
+   "club": "MIL",
+   "img": "img/p-guduric-marko.png",
+   "pos": "Guard",
+   "dorsal": "23",
+   "h": 196,
+   "w": 97,
+   "born": "1995-03-08",
+   "country": "Serbia"
+  },
+  "FLACCADORI, DIEGO": {
+   "club": "MIL",
+   "img": "img/p-flaccadori-diego.png",
+   "pos": "Guard",
+   "dorsal": "21",
+   "h": 193,
+   "w": 80,
+   "born": "1996-04-05",
+   "country": "Italy"
+  },
+  "RICCI, GIAMPAOLO": {
+   "club": "MIL",
+   "img": "img/p-ricci-giampaolo.png",
+   "pos": "Forward",
+   "dorsal": "17",
+   "h": 201,
+   "w": 102,
+   "born": "1991-09-27",
+   "country": "Italy"
+  },
+  "BOLMARO, LEANDRO": {
+   "club": "MIL",
+   "img": "img/p-bolmaro-leandro.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 200,
+   "w": 82,
+   "born": "2000-09-11",
+   "country": "Italy"
+  },
+  "BOOKER, DEVIN": {
+   "club": "MIL",
+   "img": "img/p-booker-devin.png",
+   "pos": "Center",
+   "dorsal": "31",
+   "h": 205,
+   "w": 113,
+   "born": "1991-02-28",
+   "country": "United States of America"
+  },
+  "SISSOKO, MADY": {
+   "club": "BES",
+   "img": "img/p-sissoko-mady.png",
+   "pos": "Center",
+   "dorsal": "44",
+   "h": 206,
+   "w": 113,
+   "born": "2000-12-20",
+   "country": "Mali"
+  },
+  "WALKER IV, LONNIE": {
+   "club": "BES",
+   "img": "img/p-walker-iv-lonnie.png",
+   "pos": "Guard",
+   "dorsal": "4",
+   "h": 196,
+   "w": 87,
+   "born": "1998-12-14",
+   "country": "United States of America"
+  },
+  "NOWELL, JAYLEN": {
+   "club": "BES",
+   "img": "img/p-nowell-jaylen.png",
+   "pos": "Guard",
+   "dorsal": "24",
+   "h": 191,
+   "w": 90,
+   "born": "1999-07-09",
+   "country": "United States of America"
+  },
+  "KORKMAZ, FURKAN": {
+   "club": "BES",
+   "img": "img/p-korkmaz-furkan.png",
+   "pos": "Forward",
+   "dorsal": "30",
+   "h": 202,
+   "w": 92,
+   "born": "1997-07-24",
+   "country": "Turkiye"
+  },
+  "BIRSEN, METECAN": {
+   "club": "BES",
+   "img": "img/p-birsen-metecan.png",
+   "pos": "Center",
+   "dorsal": "11",
+   "h": 205,
+   "w": 89,
+   "born": "1995-04-06",
+   "country": "Ireland"
+  },
+  "AKSU, YAGIZ": {
+   "club": "BES",
+   "img": "img/p-aksu-yagiz.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 197,
+   "w": 92,
+   "born": "2006-01-31",
+   "country": "Turkiye"
+  },
+  "UGURLU, BERK": {
+   "club": "BES",
+   "img": "img/p-ugurlu-berk.png",
+   "pos": "Guard",
+   "dorsal": "6",
+   "h": 192,
+   "w": 90,
+   "born": "1996-04-27",
+   "country": "Turkiye"
+  },
+  "GABRIEL, WENYEN": {
+   "club": "BES",
+   "img": "img/p-gabriel-wenyen.png",
+   "pos": "Center",
+   "dorsal": "32",
+   "h": 206,
+   "w": 100,
+   "born": "1997-03-26",
+   "country": "United States of America"
+  },
+  "ZIZIC, ANTE": {
+   "club": "BES",
+   "img": "img/p-zizic-ante.png",
+   "pos": "Center",
+   "dorsal": "41",
+   "h": 210,
+   "w": 122,
+   "born": "1997-01-04",
+   "country": "Croatia"
+  },
+  "BROWN, ANTHONY": {
+   "club": "BES",
+   "img": "img/p-brown-anthony.png",
+   "pos": "Forward",
+   "dorsal": "21",
+   "h": 203,
+   "w": 100,
+   "born": "1992-10-10",
+   "country": "United States of America"
+  },
+  "OMORUYI, EUGENE": {
+   "club": "BES",
+   "img": "img/p-omoruyi-eugene.png",
+   "pos": "Center",
+   "dorsal": "20",
+   "h": 198,
+   "w": 107,
+   "born": "1997-02-14",
+   "country": "Canada"
+  },
+  "WILBEKIN, SCOTTIE": {
+   "club": "BES",
+   "img": "img/p-wilbekin-scottie.png",
+   "pos": "Guard",
+   "dorsal": "12",
+   "h": 188,
+   "w": 80,
+   "born": "1993-04-05",
+   "country": "United States of America"
+  },
+  "MORGAN, CONOR": {
+   "club": "BES",
+   "img": "img/p-morgan-conor.png",
+   "pos": "Center",
+   "dorsal": "9",
+   "h": 208,
+   "w": 100,
+   "born": "1994-08-03",
+   "country": "Canada"
+  },
+  "DEJULIUS, DAVID": {
+   "club": "BES",
+   "img": "img/p-dejulius-david.png",
+   "pos": "Guard",
+   "dorsal": "5",
+   "h": 183,
+   "w": 95,
+   "born": "1999-08-09",
+   "country": "Slovakia"
+  },
+  "JEFFRIES, DAQUAN": {
+   "club": "BES",
+   "img": "img/p-jeffries-daquan.png",
+   "pos": "Forward",
+   "dorsal": "2",
+   "h": 196,
+   "w": 99,
+   "born": "1997-08-30",
+   "country": "United States of America"
+  },
+  "DOTSON, DEVON": {
+   "club": "BES",
+   "img": "img/p-dotson-devon.png",
+   "pos": "Guard",
+   "dorsal": "1",
+   "h": 188,
+   "w": 90,
+   "born": "1999-08-02",
+   "country": "United States of America"
+  },
+  "KOLOKO, CHRISTIAN": {
+   "club": "RED",
+   "img": "img/p-koloko-christian.png",
+   "pos": "Center",
+   "dorsal": "35",
+   "h": 211,
+   "w": 102,
+   "born": "2000-06-20",
+   "country": "Cameroon"
+  },
+  "SIMJANOVSKI, OGNJEN": {
+   "club": "RED",
+   "img": null,
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 194,
+   "w": 85,
+   "born": "2009-09-28",
+   "country": "Serbia"
+  },
+  "NEDELJKOVIC, ALEKSEJ": {
+   "club": "RED",
+   "img": null,
+   "pos": "Guard",
+   "dorsal": "5",
+   "h": 201,
+   "w": 85,
+   "born": "2008-05-05",
+   "country": "Serbia"
+  },
+  "BJELIC, ANDREJ": {
+   "club": "RED",
+   "img": "img/p-bjelic-andrej.png",
+   "pos": "Guard",
+   "dorsal": "30",
+   "h": 193,
+   "w": 87,
+   "born": "2008-03-17",
+   "country": "Serbia"
+  },
+  "JONES, CHRIS": {
+   "club": "RED",
+   "img": "img/p-jones-chris.png",
+   "pos": "Guard",
+   "dorsal": "1",
+   "h": 188,
+   "w": 99,
+   "born": "1993-04-10",
+   "country": "United States of America"
+  },
+  "MOTLEY, JOHNATHAN": {
+   "club": "RED",
+   "img": "img/p-motley-johnathan.png",
+   "pos": "Center",
+   "dorsal": "0",
+   "h": 206,
+   "w": 109,
+   "born": "1995-05-04",
+   "country": "United States of America"
+  },
+  "KRAMER, DAVID": {
+   "club": "RED",
+   "img": "img/p-kramer-david.png",
+   "pos": "Guard",
+   "dorsal": "44",
+   "h": 198,
+   "w": 92,
+   "born": "1997-01-14",
+   "country": "Germany"
+  },
+  "BALDWIN, PATRICK": {
+   "club": "RED",
+   "img": "img/p-baldwin-patrick.png",
+   "pos": "Forward",
+   "dorsal": "24",
+   "h": 208,
+   "w": 104,
+   "born": "2002-11-18",
+   "country": "United States of America"
+  },
+  "DJURISIC, NIKOLA": {
+   "club": "RED",
+   "img": "img/p-djurisic-nikola.png",
+   "pos": "Guard",
+   "dorsal": "23",
+   "h": 204,
+   "w": 91,
+   "born": "2004-02-23",
+   "country": "Serbia"
+  },
+  "DAVIDOVAC, DEJAN": {
+   "club": "RED",
+   "img": "img/p-davidovac-dejan.png",
+   "pos": "Forward",
+   "dorsal": "7",
+   "h": 202,
+   "w": 95,
+   "born": "1995-01-17",
+   "country": "Serbia"
+  },
+  "WEILER-BABB, NICK": {
+   "club": "RED",
+   "img": "img/p-weiler-babb-nick.png",
+   "pos": "Guard",
+   "dorsal": "3",
+   "h": 194,
+   "w": 96,
+   "born": "1995-12-12",
+   "country": "Germany"
+  },
+  "MONEKE, CHIMA": {
+   "club": "RED",
+   "img": "img/p-moneke-chima.png",
+   "pos": "Forward",
+   "dorsal": "95",
+   "h": 196,
+   "w": 101,
+   "born": "1995-12-24",
+   "country": "Nigeria"
+  },
+  "OJELEYE, SEMI": {
+   "club": "RED",
+   "img": "img/p-ojeleye-semi.png",
+   "pos": "Forward",
+   "dorsal": "37",
+   "h": 198,
+   "w": 108,
+   "born": "1994-12-05",
+   "country": "United States of America"
+  },
+  "NWORA, JORDAN": {
+   "club": "RED",
+   "img": "img/p-nwora-jordan.png",
+   "pos": "Forward",
+   "dorsal": "33",
+   "h": 203,
+   "w": 102,
+   "born": "1998-09-09",
+   "country": "United States of America"
+  },
+  "IZUNDU, EBUKA": {
+   "club": "RED",
+   "img": "img/p-izundu-ebuka.png",
+   "pos": "Center",
+   "dorsal": "15",
+   "h": 208,
+   "w": 105,
+   "born": "1996-06-28",
+   "country": "Serbia"
+  },
+  "DOBRIC, OGNJEN": {
+   "club": "RED",
+   "img": "img/p-dobric-ognjen.png",
+   "pos": "Forward",
+   "dorsal": "13",
+   "h": 200,
+   "w": 93,
+   "born": "1994-10-27",
+   "country": "Serbia"
+  },
+  "CARTER, TYSON": {
+   "club": "RED",
+   "img": "img/p-carter-tyson.png",
+   "pos": "Guard",
+   "dorsal": "11",
+   "h": 193,
+   "w": 76,
+   "born": "1998-01-14",
+   "country": "United States of America"
+  },
+  "BUTLER, JARED": {
+   "club": "RED",
+   "img": "img/p-butler-jared.png",
+   "pos": "Guard",
+   "dorsal": "6",
+   "h": 191,
+   "w": 88,
+   "born": "2000-08-25",
+   "country": "United States of America"
+  },
+  "MILJENOVIC, STEFAN": {
+   "club": "RED",
+   "img": "img/p-miljenovic-stefan.png",
+   "pos": "Guard",
+   "dorsal": "2",
+   "h": 193,
+   "w": 95,
+   "born": "2001-08-21",
+   "country": "Serbia"
+  },
+  "HUERTAS, MARCELINHO": {
+   "club": "DUB",
+   "img": "img/p-huertas-marcelinho.png",
+   "pos": "Guard",
+   "dorsal": "9",
+   "h": 190,
+   "w": 84,
+   "born": "1983-05-25",
+   "country": "Italy"
+  },
+  "DANGUBIC, NEMANJA": {
+   "club": "DUB",
+   "img": null,
+   "pos": "Forward",
+   "dorsal": "2",
+   "h": 204,
+   "w": 99,
+   "born": "1993-04-13",
+   "country": "Serbia"
+  },
+  "BLOSSOMGAME, JARON": {
+   "club": "DUB",
+   "img": "img/p-blossomgame-jaron.png",
+   "pos": "Forward",
+   "dorsal": "4",
+   "h": 200,
+   "w": 100,
+   "born": "1993-09-16",
+   "country": "United States of America"
+  },
+  "WALKUP, THOMAS": {
+   "club": "DUB",
+   "img": "img/p-walkup-thomas.png",
+   "pos": "Guard",
+   "dorsal": "44",
+   "h": 193,
+   "w": 90,
+   "born": "1992-12-30",
+   "country": "United States of America"
+  },
+  "OKOBO, ELIE": {
+   "club": "DUB",
+   "img": "img/p-okobo-elie.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 190,
+   "w": 95,
+   "born": "1997-10-23",
+   "country": "France"
+  },
+  "SHENGELIA, TORNIKE": {
+   "club": "DUB",
+   "img": "img/p-shengelia-tornike.png",
+   "pos": "Forward",
+   "dorsal": "23",
+   "h": 207,
+   "w": 102,
+   "born": "1991-10-05",
+   "country": "Georgia"
+  },
+  "DIAKITE, MAMADI": {
+   "club": "DUB",
+   "img": "img/p-diakite-mamadi.png",
+   "pos": "Center",
+   "dorsal": "21",
+   "h": 206,
+   "w": 100,
+   "born": "1997-01-21",
+   "country": "Guinea"
+  },
+  "MINTZ, DAVION": {
+   "club": "DUB",
+   "img": "img/p-mintz-davion.png",
+   "pos": "Guard",
+   "dorsal": "6",
+   "h": 195,
+   "w": 88,
+   "born": "1998-06-30",
+   "country": "United States of America"
+  },
+  "KAMENJAS, KENAN": {
+   "club": "BAS",
+   "img": "img/p-kamenjas-kenan.png",
+   "pos": "Center",
+   "dorsal": "34",
+   "h": 207,
+   "w": 110,
+   "born": "2000-01-17",
+   "country": "Bosnia and Herzegovina"
+  },
+  "PETRUSEV, FILIP": {
+   "club": "DUB",
+   "img": "img/p-petrusev-filip.png",
+   "pos": "Center",
+   "dorsal": "30",
+   "h": 211,
+   "w": 104,
+   "born": "2000-04-15",
+   "country": "Serbia"
+  },
+  "KABENGELE, MFIONDU": {
+   "club": "DUB",
+   "img": "img/p-kabengele-mfiondu.png",
+   "pos": "Center",
+   "dorsal": "17",
+   "h": 208,
+   "w": 120,
+   "born": "1997-08-14",
+   "country": "Canada"
+  },
+  "MUSA, DZANAN": {
+   "club": "DUB",
+   "img": "img/p-musa-dzanan.png",
+   "pos": "Guard",
+   "dorsal": "13",
+   "h": 206,
+   "w": 102,
+   "born": "1999-05-08",
+   "country": "Bosnia and Herzegovina"
+  },
+  "KONDIC, KOSTA": {
+   "club": "DUB",
+   "img": "img/p-kondic-kosta.png",
+   "pos": "Guard",
+   "dorsal": "11",
+   "h": 193,
+   "w": 89,
+   "born": "2001-08-05",
+   "country": "Serbia"
+  },
+  "ANDERSON, JUSTIN": {
+   "club": "DUB",
+   "img": "img/p-anderson-justin.png",
+   "pos": "Forward",
+   "dorsal": "1",
+   "h": 198,
+   "w": 104,
+   "born": "1993-11-19",
+   "country": "United States of America"
+  },
+  "BERTANS, DAVIS": {
+   "club": "DUB",
+   "img": "img/p-bertans-davis.png",
+   "pos": "Forward",
+   "dorsal": "8",
+   "h": 210,
+   "w": 100,
+   "born": "1992-11-12",
+   "country": "Latvia"
+  },
+  "PREPELIC, KLEMEN": {
+   "club": "DUB",
+   "img": "img/p-prepelic-klemen.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 192,
+   "w": 92,
+   "born": "1992-10-20",
+   "country": "Slovenia"
+  },
+  "ABASS, AWUDU": {
+   "club": "VIR",
+   "img": "img/p-abass-awudu.png",
+   "pos": "Forward",
+   "dorsal": "50",
+   "h": 200,
+   "w": 100,
+   "born": "1993-01-27",
+   "country": "Italy"
+  },
+  "BACON, DWAYNE": {
+   "club": "DUB",
+   "img": "img/p-bacon-dwayne.png",
+   "pos": "Forward",
+   "dorsal": "3",
+   "h": 204,
+   "w": 104,
+   "born": "1995-08-30",
+   "country": "United States of America"
+  },
+  "WRIGHT IV, MCKINLEY": {
+   "club": "DUB",
+   "img": "img/p-wright-iv-mckinley.png",
+   "pos": "Guard",
+   "dorsal": "25",
+   "h": 182,
+   "w": 90,
+   "born": "1998-10-25",
+   "country": "United States of America"
+  },
+  "HAYES, KILLIAN": {
+   "club": "BAR",
+   "img": "img/p-hayes-killian.png",
+   "pos": "Guard",
+   "dorsal": "9",
+   "h": 196,
+   "w": 98,
+   "born": "2001-07-27",
+   "country": "France"
+  },
+  "POZA, NIL": {
+   "club": "BAR",
+   "img": null,
+   "pos": "Guard",
+   "dorsal": "43",
+   "h": 175,
+   "w": 69,
+   "born": "2009-02-16",
+   "country": "Spain"
+  },
+  "SIFTAR, JAKOB": {
+   "club": "BAR",
+   "img": null,
+   "pos": "Guard",
+   "dorsal": "42",
+   "h": 197,
+   "w": 80,
+   "born": "2009-02-03",
+   "country": "Slovenia"
+  },
+  "KONE, ABDU": {
+   "club": "BAR",
+   "img": "img/p-kone-abdu.png",
+   "pos": "Center",
+   "dorsal": "41",
+   "h": 209,
+   "w": 118,
+   "born": "2009-01-20",
+   "country": "Mali"
+  },
+  "MAKOUNDOU, YOAN": {
+   "club": "BAR",
+   "img": "img/p-makoundou-yoan.png",
+   "pos": "Center",
+   "dorsal": "55",
+   "h": 207,
+   "w": 103,
+   "born": "2000-08-09",
+   "country": "France"
+  },
+  "NEBO, JOSH": {
+   "club": "BAR",
+   "img": "img/p-nebo-josh.png",
+   "pos": "Center",
+   "dorsal": "32",
+   "h": 206,
+   "w": 115,
+   "born": "1997-07-17",
+   "country": "Slovenia"
+  },
+  "MINAYA, JUSTIN": {
+   "club": "BAR",
+   "img": "img/p-minaya-justin.png",
+   "pos": "Guard",
+   "dorsal": "24",
+   "h": 196,
+   "w": 93,
+   "born": "1999-03-26",
+   "country": "Dominican Republic"
+  },
+  "BALCEROWSKI, OLEK": {
+   "club": "BAR",
+   "img": "img/p-balcerowski-olek.png",
+   "pos": "Center",
+   "dorsal": "22",
+   "h": 216,
+   "w": 104,
+   "born": "2000-11-19",
+   "country": "Poland"
+  },
+  "EVBUOMWAN, TOSAN": {
+   "club": "BAR",
+   "img": "img/p-evbuomwan-tosan.png",
+   "pos": "Forward",
+   "dorsal": "20",
+   "h": 203,
+   "w": 98,
+   "born": "2001-02-16",
+   "country": "United Kingdom"
+  },
+  "NKAMHOUA, OLIVIER": {
+   "club": "BAR",
+   "img": "img/p-nkamhoua-olivier.png",
+   "pos": "Forward",
+   "dorsal": "13",
+   "h": 203,
+   "w": 106,
+   "born": "2000-05-02",
+   "country": "Finland"
+  },
+  "UBAL, AGUSTIN": {
+   "club": "BAR",
+   "img": "img/p-ubal-agustin.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 198,
+   "w": 84,
+   "born": "2003-07-19",
+   "country": "Italy"
+  },
+  "ROBINSON, JUSTIN": {
+   "club": "BAR",
+   "img": "img/p-robinson-justin.png",
+   "pos": "Guard",
+   "dorsal": "5",
+   "h": 185,
+   "w": 86,
+   "born": "1997-10-12",
+   "country": "United States of America"
+  },
+  "UMUDE, STANLEY": {
+   "club": "BAR",
+   "img": "img/p-umude-stanley.png",
+   "pos": "Forward",
+   "dorsal": "3",
+   "h": 198,
+   "w": 95,
+   "born": "1999-04-12",
+   "country": "Nigeria"
+  },
+  "MARTIN, TYRESE": {
+   "club": "BAR",
+   "img": "img/p-martin-tyrese.png",
+   "pos": "Forward",
+   "dorsal": "2",
+   "h": 198,
+   "w": 100,
+   "born": "1999-03-07",
+   "country": "United States of America"
+  },
+  "GIBSON, UMOJA": {
+   "club": "BAR",
+   "img": "img/p-gibson-umoja.png",
+   "pos": "Guard",
+   "dorsal": "1",
+   "h": 185,
+   "w": 77,
+   "born": "1998-07-04",
+   "country": "United States of America"
+  },
+  "PARRA, JOEL": {
+   "club": "BAR",
+   "img": "img/p-parra-joel.png",
+   "pos": "Forward",
+   "dorsal": "44",
+   "h": 201,
+   "w": 102,
+   "born": "2000-04-04",
+   "country": "Spain"
+  },
+  "NUNEZ, JUAN": {
+   "club": "BAR",
+   "img": "img/p-nunez-juan.png",
+   "pos": "Guard",
+   "dorsal": "17",
+   "h": 193,
+   "w": 87,
+   "born": "2004-06-04",
+   "country": "Spain"
+  },
+  "BRIZUELA, DARIO": {
+   "club": "BAR",
+   "img": "img/p-brizuela-dario.png",
+   "pos": "Guard",
+   "dorsal": "8",
+   "h": 188,
+   "w": 82,
+   "born": "1994-11-08",
+   "country": "Spain"
+  },
+  "PUNTER, KEVIN": {
+   "club": "BAR",
+   "img": "img/p-punter-kevin.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 193,
+   "w": 86,
+   "born": "1993-06-25",
+   "country": "Serbia"
+  },
+  "VOSSENBERG, CASPAR": {
+   "club": "MUN",
+   "img": "img/p-vossenberg-caspar.png",
+   "pos": "Guard",
+   "dorsal": "37",
+   "h": 202,
+   "w": 96,
+   "born": "2009-03-17",
+   "country": "Germany"
+  },
+  "JOKUBAITIS, ROKAS": {
+   "club": "MUN",
+   "img": "img/p-jokubaitis-rokas.png",
+   "pos": "Guard",
+   "dorsal": "31",
+   "h": 193,
+   "w": 88,
+   "born": "2000-11-19",
+   "country": "Lithuania"
+  },
+  "WILEY, AUSTIN": {
+   "club": "MUN",
+   "img": "img/p-wiley-austin.png",
+   "pos": "Center",
+   "dorsal": "50",
+   "h": 211,
+   "w": 116,
+   "born": "1999-01-08",
+   "country": "United States of America"
+  },
+  "SUSIC, ANDRIJA": {
+   "club": "MUN",
+   "img": "img/p-susic-andrija.png",
+   "pos": "Guard",
+   "dorsal": "42",
+   "h": 195,
+   "w": 86,
+   "born": "2008-04-09",
+   "country": "Serbia"
+  },
+  "JERKIC, NIKO": {
+   "club": "MUN",
+   "img": "img/p-jerkic-niko.png",
+   "pos": "Guard",
+   "dorsal": "39",
+   "h": 203,
+   "w": 92,
+   "born": "2007-09-13",
+   "country": "Germany"
+  },
+  "THIEMANN, JOHANNES": {
+   "club": "MUN",
+   "img": "img/p-thiemann-johannes.png",
+   "pos": "Center",
+   "dorsal": "32",
+   "h": 205,
+   "w": 110,
+   "born": "1994-02-09",
+   "country": "Germany"
+  },
+  "FISCHER, KILIAN": {
+   "club": "MUN",
+   "img": "img/p-fischer-kilian.png",
+   "pos": "Center",
+   "dorsal": "17",
+   "h": 205,
+   "w": 96,
+   "born": "2007-02-08",
+   "country": "Germany"
+  },
+  "OBST, ANDREAS": {
+   "club": "MUN",
+   "img": "img/p-obst-andreas.png",
+   "pos": "Guard",
+   "dorsal": "13",
+   "h": 191,
+   "w": 81,
+   "born": "1996-07-13",
+   "country": "Germany"
+  },
+  "JENSEN, TOBIAS": {
+   "club": "MUN",
+   "img": "img/p-jensen-tobias.png",
+   "pos": "Guard",
+   "dorsal": "8",
+   "h": 197,
+   "w": 81,
+   "born": "2004-05-08",
+   "country": "Denmark"
+  },
+  "WASHINGTON, DUANE": {
+   "club": "MUN",
+   "img": "img/p-washington-duane.png",
+   "pos": "Guard",
+   "dorsal": "4",
+   "h": 191,
+   "w": 89,
+   "born": "2000-03-24",
+   "country": "United States of America"
+  },
+  "BEAUCHAMP, MARJON": {
+   "club": "MUN",
+   "img": "img/p-beauchamp-marjon.png",
+   "pos": "Forward",
+   "dorsal": "3",
+   "h": 201,
+   "w": 90,
+   "born": "2000-10-12",
+   "country": "United States of America"
+  },
+  "NORRIS, MILES": {
+   "club": "MUN",
+   "img": "img/p-norris-miles.png",
+   "pos": "Forward",
+   "dorsal": "0",
+   "h": 206,
+   "w": 100,
+   "born": "2000-04-15",
+   "country": "United States of America"
+  },
+  "BALDWIN, KAMAR": {
+   "club": "TEL",
+   "img": "img/p-baldwin-kamar.png",
+   "pos": "Guard",
+   "dorsal": "44",
+   "h": 185,
+   "w": 86,
+   "born": "1997-09-15",
+   "country": "United States of America"
+  },
+  "HOLLATZ, JUSTUS": {
+   "club": "MUN",
+   "img": "img/p-hollatz-justus.png",
+   "pos": "Guard",
+   "dorsal": "21",
+   "h": 195,
+   "w": 87,
+   "born": "2001-04-21",
+   "country": "Germany"
+  },
+  "LUCIC, VLADIMIR": {
+   "club": "MUN",
+   "img": "img/p-lucic-vladimir.png",
+   "pos": "Forward",
+   "dorsal": "11",
+   "h": 204,
+   "w": 95,
+   "born": "1989-06-17",
+   "country": "Serbia"
+  },
+  "JESSUP, JUSTINIAN": {
+   "club": "MUN",
+   "img": "img/p-jessup-justinian.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 198,
+   "w": 97,
+   "born": "1998-05-23",
+   "country": "United States of America"
+  },
+  "VOIGTMANN, JOHANNES": {
+   "club": "MUN",
+   "img": "img/p-voigtmann-johannes.png",
+   "pos": "Center",
+   "dorsal": "7",
+   "h": 211,
+   "w": 111,
+   "born": "1992-09-30",
+   "country": "Germany"
+  },
+  "GIFFEY, NIELS": {
+   "club": "MUN",
+   "img": "img/p-giffey-niels.png",
+   "pos": "Forward",
+   "dorsal": "5",
+   "h": 200,
+   "w": 97,
+   "born": "1991-06-08",
+   "country": "Germany"
+  },
+  "DA SILVA, OSCAR": {
+   "club": "MUN",
+   "img": "img/p-da-silva-oscar.png",
+   "pos": "Forward",
+   "dorsal": "1",
+   "h": 205,
+   "w": 104,
+   "born": "1998-09-21",
+   "country": "Germany"
+  },
+  "POWELL, DWIGHT": {
+   "club": "ULK",
+   "img": "img/p-powell-dwight.png",
+   "pos": "Center",
+   "dorsal": "16",
+   "h": 212,
+   "w": 109,
+   "born": "1991-07-20",
+   "country": "Canada"
+  },
+  "LARKIN, SHANE": {
+   "club": "ULK",
+   "img": "img/p-larkin-shane.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 180,
+   "w": 82,
+   "born": "1992-10-02",
+   "country": "United States of America"
+  },
+  "MAHMUTOGLU, MELIH": {
+   "club": "ULK",
+   "img": "img/p-mahmutoglu-melih.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 191,
+   "w": 95,
+   "born": "1990-05-12",
+   "country": "Turkiye"
+  },
+  "SANLI, SERTAC": {
+   "club": "ULK",
+   "img": "img/p-sanli-sertac.png",
+   "pos": "Center",
+   "dorsal": "5",
+   "h": 212,
+   "w": 115,
+   "born": "1991-08-05",
+   "country": "Turkiye"
+  },
+  "MELLI, NICOLO": {
+   "club": "ULK",
+   "img": "img/p-melli-nicolo.png",
+   "pos": "Forward",
+   "dorsal": "4",
+   "h": 205,
+   "w": 112,
+   "born": "1991-01-26",
+   "country": "Italy"
+  },
+  "SARGIUNAS, IGNAS": {
+   "club": "ULK",
+   "img": "img/p-sargiunas-ignas.png",
+   "pos": "Guard",
+   "dorsal": "43",
+   "h": 193,
+   "w": 86,
+   "born": "1999-09-11",
+   "country": "Lithuania"
+  },
+  "SHIELDS, SHAVON": {
+   "club": "ULK",
+   "img": "img/p-shields-shavon.png",
+   "pos": "Forward",
+   "dorsal": "31",
+   "h": 201,
+   "w": 98,
+   "born": "1994-06-05",
+   "country": "Denmark"
+  },
+  "CLYBURN, WILL": {
+   "club": "ULK",
+   "img": "img/p-clyburn-will.png",
+   "pos": "Forward",
+   "dorsal": "21",
+   "h": 201,
+   "w": 99,
+   "born": "1990-05-17",
+   "country": "United States of America"
+  },
+  "KEY, BRAXTON": {
+   "club": "ULK",
+   "img": "img/p-key-braxton.png",
+   "pos": "Forward",
+   "dorsal": "12",
+   "h": 203,
+   "w": 102,
+   "born": "1997-02-14",
+   "country": "United States of America"
+  },
+  "FORREST, TRENT": {
+   "club": "ULK",
+   "img": "img/p-forrest-trent.png",
+   "pos": "Guard",
+   "dorsal": "11",
+   "h": 193,
+   "w": 95,
+   "born": "1998-06-12",
+   "country": "United States of America"
+  },
+  "JUZANG, JOHNNY": {
+   "club": "ULK",
+   "img": "img/p-juzang-johnny.png",
+   "pos": "Forward",
+   "dorsal": "9",
+   "h": 201,
+   "w": 0,
+   "born": "2001-03-17",
+   "country": "United States of America"
+  },
+  "BINGHAM, MARCUS": {
+   "club": "ULK",
+   "img": "img/p-bingham-marcus.png",
+   "pos": "Center",
+   "dorsal": "1",
+   "h": 213,
+   "w": 100,
+   "born": "2000-07-14",
+   "country": "United States of America"
+  },
+  "SILVA, CHRIS": {
+   "club": "PAR",
+   "img": "img/p-silva-chris.png",
+   "pos": "Center",
+   "dorsal": "30",
+   "h": 206,
+   "w": 106,
+   "born": "1996-09-19",
+   "country": "Gabon"
+  },
+  "BITIM, ONURALP": {
+   "club": "ULK",
+   "img": "img/p-bitim-onuralp.png",
+   "pos": "Forward",
+   "dorsal": "17",
+   "h": 196,
+   "w": 89,
+   "born": "1999-03-31",
+   "country": "Turkiye"
+  },
+  "HORTON TUCKER, TALEN": {
+   "club": "ULK",
+   "img": "img/p-horton-tucker-talen.png",
+   "pos": "Guard",
+   "dorsal": "8",
+   "h": 193,
+   "w": 106,
+   "born": "2000-11-25",
+   "country": "United States of America"
+  },
+  "BALDWIN IV, WADE": {
+   "club": "ULK",
+   "img": "img/p-baldwin-iv-wade.png",
+   "pos": "Guard",
+   "dorsal": "2",
+   "h": 193,
+   "w": 90,
+   "born": "1996-03-29",
+   "country": "United States of America"
+  },
+  "BLATT, TAMIR": {
+   "club": "HTA",
+   "img": null,
+   "pos": "Guard",
+   "dorsal": "45",
+   "h": 178,
+   "w": 82,
+   "born": "1997-05-04",
+   "country": "Israel"
+  },
+  "CARRINGTON, KHADEEN": {
+   "club": "HTA",
+   "img": "img/p-carrington-khadeen.png",
+   "pos": "Guard",
+   "dorsal": "5",
+   "h": 187,
+   "w": 82,
+   "born": "1995-10-03",
+   "country": "Israel"
+  },
+  "CABOCLO, BRUNO": {
+   "club": "HTA",
+   "img": "img/p-caboclo-bruno.png",
+   "pos": "Center",
+   "dorsal": "51",
+   "h": 208,
+   "w": 102,
+   "born": "1995-09-21",
+   "country": "Brazil"
+  },
+  "LEDAY, ZACH": {
+   "club": "HTA",
+   "img": "img/p-leday-zach.png",
+   "pos": "Forward",
+   "dorsal": "16",
+   "h": 202,
+   "w": 106,
+   "born": "1994-05-30",
+   "country": "United States of America"
+  },
+  "SATORANSKY, TOMAS": {
+   "club": "HTA",
+   "img": "img/p-satoransky-tomas.png",
+   "pos": "Guard",
+   "dorsal": "13",
+   "h": 201,
+   "w": 95,
+   "born": "1991-10-30",
+   "country": "Czech Republic"
+  },
+  "COFFEY, AMIR": {
+   "club": "HTA",
+   "img": "img/p-coffey-amir.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 201,
+   "w": 95,
+   "born": "1997-06-17",
+   "country": "United States of America"
+  },
+  "GERMAN, EUGENE": {
+   "club": "HTA",
+   "img": "img/p-german-eugene.png",
+   "pos": "Guard",
+   "dorsal": "1",
+   "h": 182,
+   "w": 84,
+   "born": "1997-12-02",
+   "country": "United States of America"
+  },
+  "TOPPIN, JACOB": {
+   "club": "HTA",
+   "img": "img/p-toppin-jacob.png",
+   "pos": "Forward",
+   "dorsal": "0",
+   "h": 206,
+   "w": 91,
+   "born": "2000-05-08",
+   "country": "United States of America"
+  },
+  "WAINRIGHT, ISH": {
+   "club": "HTA",
+   "img": "img/p-wainright-ish.png",
+   "pos": "Forward",
+   "dorsal": "12",
+   "h": 196,
+   "w": 111,
+   "born": "1994-09-12",
+   "country": "United States of America"
+  },
+  "GINAT, TOMER": {
+   "club": "HTA",
+   "img": "img/p-ginat-tomer.png",
+   "pos": "Forward",
+   "dorsal": "41",
+   "h": 205,
+   "w": 103,
+   "born": "1994-11-07",
+   "country": "Israel"
+  },
+  "OTURU, DAN": {
+   "club": "HTA",
+   "img": "img/p-oturu-dan.png",
+   "pos": "Center",
+   "dorsal": "25",
+   "h": 208,
+   "w": 102,
+   "born": "1999-09-20",
+   "country": "United States of America"
+  },
+  "MICIC, VASILIJE": {
+   "club": "HTA",
+   "img": "img/p-micic-vasilije.png",
+   "pos": "Guard",
+   "dorsal": "22",
+   "h": 196,
+   "w": 92,
+   "born": "1994-01-13",
+   "country": "Serbia"
+  },
+  "ODIASE, TAI": {
+   "club": "HTA",
+   "img": "img/p-odiase-tai.png",
+   "pos": "Center",
+   "dorsal": "21",
+   "h": 206,
+   "w": 109,
+   "born": "1995-09-21",
+   "country": "United States of America"
+  },
+  "TIMOR, BAR": {
+   "club": "HTA",
+   "img": "img/p-timor-bar.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 191,
+   "w": 90,
+   "born": "1992-03-02",
+   "country": "Israel"
+  },
+  "BRYANT, ELIJAH": {
+   "club": "HTA",
+   "img": "img/p-bryant-elijah.png",
+   "pos": "Guard",
+   "dorsal": "3",
+   "h": 196,
+   "w": 99,
+   "born": "1995-04-19",
+   "country": "United States of America"
+  },
+  "BLAKENEY, ANTONIO": {
+   "club": "HTA",
+   "img": "img/p-blakeney-antonio.png",
+   "pos": "Guard",
+   "dorsal": "2",
+   "h": 193,
+   "w": 89,
+   "born": "1996-10-04",
+   "country": "United States of America"
+  },
+  "PERRIN, ZACHARIE": {
+   "club": "BAS",
+   "img": "img/p-perrin-zacharie.png",
+   "pos": "Center",
+   "dorsal": "52",
+   "h": 208,
+   "w": 109,
+   "born": "2004-08-30",
+   "country": "France"
+  },
+  "SMITS, ROLANDS": {
+   "club": "BAS",
+   "img": "img/p-smits-rolands.png",
+   "pos": "Center",
+   "dorsal": "11",
+   "h": 208,
+   "w": 107,
+   "born": "1995-06-25",
+   "country": "Latvia"
+  },
+  "SANTOS, MARCIO": {
+   "club": "BAS",
+   "img": "img/p-santos-marcio.png",
+   "pos": "Center",
+   "dorsal": "21",
+   "h": 204,
+   "w": 120,
+   "born": "2002-11-02",
+   "country": "Brazil"
+  },
+  "ALVES DE SOUZA, THIERRY HENRY": {
+   "club": "BAS",
+   "img": "img/p-alves-de-souza-thierry-henry.png",
+   "pos": "Center",
+   "dorsal": "16",
+   "h": 211,
+   "w": 98,
+   "born": "2008-01-24",
+   "country": "Brazil"
+  },
+  "SOUZA, PEDRO": {
+   "club": "BAS",
+   "img": "img/p-souza-pedro.png",
+   "pos": "Forward",
+   "dorsal": "13",
+   "h": 192,
+   "w": 87,
+   "born": "2008-12-04",
+   "country": "Brazil"
+  },
+  "JOKSIMOVIC, STEFAN": {
+   "club": "BAS",
+   "img": "img/p-joksimovic-stefan.png",
+   "pos": "Forward",
+   "dorsal": "6",
+   "h": 194,
+   "w": 83,
+   "born": "2008-11-16",
+   "country": "Slovenia"
+  },
+  "FARIED, KENNETH": {
+   "club": "BAS",
+   "img": "img/p-faried-kenneth.png",
+   "pos": "Center",
+   "dorsal": "35",
+   "h": 203,
+   "w": 103,
+   "born": "1989-11-19",
+   "country": "United States of America"
+  },
+  "STEWART, DJ": {
+   "club": "BAS",
+   "img": "img/p-stewart-dj.png",
+   "pos": "Forward",
+   "dorsal": "3",
+   "h": 196,
+   "w": 95,
+   "born": "1999-07-28",
+   "country": "United States of America"
+  },
+  "BAUGH, DAMION": {
+   "club": "BAS",
+   "img": "img/p-baugh-damion.png",
+   "pos": "Guard",
+   "dorsal": "12",
+   "h": 193,
+   "w": 88,
+   "born": "2000-08-03",
+   "country": "United States of America"
+  },
+  "DUARTE, CHRIS": {
+   "club": "BAS",
+   "img": "img/p-duarte-chris.png",
+   "pos": "Forward",
+   "dorsal": "5",
+   "h": 196,
+   "w": 86,
+   "born": "1997-06-13",
+   "country": "Dominican Republic"
+  },
+  "SIMMONS, KOBI": {
+   "club": "BAS",
+   "img": "img/p-simmons-kobi.png",
+   "pos": "Guard",
+   "dorsal": "2",
+   "h": 192,
+   "w": 77,
+   "born": "1997-07-04",
+   "country": "United States of America"
+  },
+  "LAWSON, A.J.": {
+   "club": "BAS",
+   "img": "img/p-lawson-a-j.png",
+   "pos": "Forward",
+   "dorsal": "1",
+   "h": 198,
+   "w": 81,
+   "born": "2000-07-15",
+   "country": "United States of America"
+  },
+  "FRISCH, CLEMENT": {
+   "club": "BAS",
+   "img": "img/p-frisch-clement.png",
+   "pos": "Forward",
+   "dorsal": "25",
+   "h": 201,
+   "w": 100,
+   "born": "2002-01-07",
+   "country": "France"
+  },
+  "SPAGNOLO, MATTEO": {
+   "club": "BAS",
+   "img": "img/p-spagnolo-matteo.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 193,
+   "w": 90,
+   "born": "2003-01-10",
+   "country": "Italy"
+  },
+  "SEDEKERSKIS, TADAS": {
+   "club": "BAS",
+   "img": "img/p-sedekerskis-tadas.png",
+   "pos": "Forward",
+   "dorsal": "8",
+   "h": 206,
+   "w": 98,
+   "born": "1998-01-17",
+   "country": "Lithuania"
+  },
+  "KURUCS, RODIONS": {
+   "club": "BAS",
+   "img": "img/p-kurucs-rodions.png",
+   "pos": "Forward",
+   "dorsal": "7",
+   "h": 206,
+   "w": 102,
+   "born": "1998-02-05",
+   "country": "Latvia"
+  },
+  "HOWARD, MARKUS": {
+   "club": "BAS",
+   "img": "img/p-howard-markus.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 178,
+   "w": 79,
+   "born": "1999-03-03",
+   "country": "United States of America"
+  },
+  "BASSOUMBA, YOHAN": {
+   "club": "ASV",
+   "img": null,
+   "pos": "Forward",
+   "dorsal": "93",
+   "h": 199,
+   "w": 110,
+   "born": "2009-12-18",
+   "country": "France"
+  },
+  "SANZ, LORENZ": {
+   "club": "ASV",
+   "img": "img/p-sanz-lorenz.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 187,
+   "w": 72,
+   "born": "2009-09-24",
+   "country": "France"
+  },
+  "BEGARIN, JUHANN": {
+   "club": "ASV",
+   "img": "img/p-begarin-juhann.png",
+   "pos": "Forward",
+   "dorsal": "97",
+   "h": 196,
+   "w": 84,
+   "born": "2002-08-07",
+   "country": "France"
+  },
+  "CROWDER, JAE": {
+   "club": "ASV",
+   "img": "img/p-crowder-jae.png",
+   "pos": "Forward",
+   "dorsal": "99",
+   "h": 195,
+   "w": 116,
+   "born": "1990-07-06",
+   "country": "United States of America"
+  },
+  "SESTINA, NATHAN": {
+   "club": "ASV",
+   "img": "img/p-sestina-nathan.png",
+   "pos": "Forward",
+   "dorsal": "77",
+   "h": 203,
+   "w": 104,
+   "born": "1997-05-12",
+   "country": "United States of America"
+  },
+  "WATERS, TREMONT": {
+   "club": "ASV",
+   "img": "img/p-waters-tremont.png",
+   "pos": "Guard",
+   "dorsal": "51",
+   "h": 180,
+   "w": 79,
+   "born": "1998-01-10",
+   "country": "United States of America"
+  },
+  "PONS, YVES": {
+   "club": "ASV",
+   "img": "img/p-pons-yves.png",
+   "pos": "Forward",
+   "dorsal": "35",
+   "h": 198,
+   "w": 98,
+   "born": "1999-05-07",
+   "country": "France"
+  },
+  "BESSON, HUGO": {
+   "club": "ASV",
+   "img": "img/p-besson-hugo.png",
+   "pos": "Guard",
+   "dorsal": "25",
+   "h": 194,
+   "w": 90,
+   "born": "2001-04-26",
+   "country": "France"
+  },
+  "LIGHTY, DAVID": {
+   "club": "ASV",
+   "img": "img/p-lighty-david.png",
+   "pos": "Forward",
+   "dorsal": "23",
+   "h": 198,
+   "w": 100,
+   "born": "1988-05-27",
+   "country": "United States of America"
+  },
+  "BOLOMBOY, JOEL": {
+   "club": "ASV",
+   "img": "img/p-bolomboy-joel.png",
+   "pos": "Center",
+   "dorsal": "21",
+   "h": 204,
+   "w": 103,
+   "born": "1994-01-28",
+   "country": "United States of America"
+  },
+  "GACH, BOTH": {
+   "club": "ASV",
+   "img": "img/p-gach-both.png",
+   "pos": "Forward",
+   "dorsal": "14",
+   "h": 200,
+   "w": 90,
+   "born": "1999-02-05",
+   "country": "South Sudan"
+  },
+  "DOSSOU-YOVO, MATHIS": {
+   "club": "ASV",
+   "img": "img/p-dossou-yovo-mathis.png",
+   "pos": "Center",
+   "dorsal": "12",
+   "h": 206,
+   "w": 110,
+   "born": "2000-11-06",
+   "country": "France"
+  },
+  "JACKSON, EDWIN": {
+   "club": "ASV",
+   "img": "img/p-jackson-edwin.png",
+   "pos": "Forward",
+   "dorsal": "11",
+   "h": 190,
+   "w": 92,
+   "born": "1989-09-18",
+   "country": "France"
+  },
+  "MILLS, PATTY": {
+   "club": "ASV",
+   "img": "img/p-mills-patty.png",
+   "pos": "Guard",
+   "dorsal": "8",
+   "h": 181,
+   "w": 82,
+   "born": "1988-08-11",
+   "country": "Australia"
+  },
+  "WASHINGTON JR, TYTY": {
+   "club": "ASV",
+   "img": "img/p-washington-jr-tyty.png",
+   "pos": "Guard",
+   "dorsal": "3",
+   "h": 189,
+   "w": 89,
+   "born": "2001-11-15",
+   "country": "United States of America"
+  },
+  "FODZO DADA, MARC-OWEN": {
+   "club": "ASV",
+   "img": "img/p-fodzo-dada-marc-owen.png",
+   "pos": "Guard",
+   "dorsal": "1",
+   "h": 187,
+   "w": 85,
+   "born": "2006-11-11",
+   "country": "France"
+  },
+  "CALE, MYLES": {
+   "club": "ASV",
+   "img": "img/p-cale-myles.png",
+   "pos": "Forward",
+   "dorsal": "0",
+   "h": 198,
+   "w": 95,
+   "born": "1999-03-05",
+   "country": "United States of America"
+  },
+  "MASSA, BODIAN": {
+   "club": "ASV",
+   "img": "img/p-massa-bodian.png",
+   "pos": "Forward",
+   "dorsal": "10",
+   "h": 210,
+   "w": 108,
+   "born": "1997-10-21",
+   "country": "France"
+  },
+  "HUNTER, SHANE": {
+   "club": "TEL",
+   "img": "img/p-hunter-shane.png",
+   "pos": "Forward",
+   "dorsal": "40",
+   "h": 208,
+   "w": 90,
+   "born": "2001-01-27",
+   "country": "United States of America"
+  },
+  "MADAR, YAM": {
+   "club": "TEL",
+   "img": "img/p-madar-yam.png",
+   "pos": "Guard",
+   "dorsal": "26",
+   "h": 190,
+   "w": 78,
+   "born": "2000-12-21",
+   "country": "Israel"
+  },
+  "THEIS, DANIEL": {
+   "club": "TEL",
+   "img": "img/p-theis-daniel.png",
+   "pos": "Center",
+   "dorsal": "23",
+   "h": 204,
+   "w": 113,
+   "born": "1992-04-04",
+   "country": "Germany"
+  },
+  "COLSON, BONZIE": {
+   "club": "TEL",
+   "img": "img/p-colson-bonzie.png",
+   "pos": "Forward",
+   "dorsal": "50",
+   "h": 198,
+   "w": 102,
+   "born": "1996-01-12",
+   "country": "United States of America"
+  },
+  "WALLACE, KEATON": {
+   "club": "TEL",
+   "img": "img/p-wallace-keaton.png",
+   "pos": "Guard",
+   "dorsal": "17",
+   "h": 191,
+   "w": 90,
+   "born": "1999-02-26",
+   "country": "United States of America"
+  },
+  "DIBARTOLOMEO, JOHN": {
+   "club": "TEL",
+   "img": "img/p-dibartolomeo-john.png",
+   "pos": "Guard",
+   "dorsal": "12",
+   "h": 183,
+   "w": 90,
+   "born": "1991-06-20",
+   "country": "Israel"
+  },
+  "LUNDBERG, IFFE": {
+   "club": "TEL",
+   "img": "img/p-lundberg-iffe.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 193,
+   "w": 94,
+   "born": "1994-12-04",
+   "country": "Denmark"
+  },
+  "RAYMAN, WILLIAM": {
+   "club": "TEL",
+   "img": "img/p-rayman-william.png",
+   "pos": "Forward",
+   "dorsal": "11",
+   "h": 203,
+   "w": 98,
+   "born": "1997-04-01",
+   "country": "Israel"
+  },
+  "BACOT JR., ARMANDO": {
+   "club": "TEL",
+   "img": "img/p-bacot-jr-armando.png",
+   "pos": "Center",
+   "dorsal": "5",
+   "h": 208,
+   "w": 0,
+   "born": "2000-03-06",
+   "country": "United States of America"
+  },
+  "LEAF, TJ": {
+   "club": "TEL",
+   "img": "img/p-leaf-tj.png",
+   "pos": "Forward",
+   "dorsal": "22",
+   "h": 208,
+   "w": 90,
+   "born": "1997-04-30",
+   "country": "United States of America"
+  },
+  "BRISSETT, O'SHAE J": {
+   "club": "TEL",
+   "img": "img/p-brissett-o-shae-j.png",
+   "pos": "Forward",
+   "dorsal": "10",
+   "h": 201,
+   "w": 95,
+   "born": "1998-06-20",
+   "country": "Canada"
+  },
+  "SORKIN, ROMAN": {
+   "club": "TEL",
+   "img": "img/p-sorkin-roman.png",
+   "pos": "Forward",
+   "dorsal": "9",
+   "h": 208,
+   "w": 95,
+   "born": "1996-08-11",
+   "country": "Israel"
+  },
+  "EBO, AMIT": {
+   "club": "TEL",
+   "img": "img/p-ebo-amit.png",
+   "pos": "Guard",
+   "dorsal": "3",
+   "h": 180,
+   "w": 90,
+   "born": "1999-10-06",
+   "country": "Israel"
+  },
+  "LAVI, GUR": {
+   "club": "TEL",
+   "img": "img/p-lavi-gur.png",
+   "pos": "Forward",
+   "dorsal": "4",
+   "h": 200,
+   "w": 90,
+   "born": "2001-03-27",
+   "country": "Israel"
+  },
+  "CLARK III, JIMMY": {
+   "club": "TEL",
+   "img": "img/p-clark-iii-jimmy.png",
+   "pos": "Guard",
+   "dorsal": "2",
+   "h": 190,
+   "w": 83,
+   "born": "2001-04-04",
+   "country": "United States of America"
+  },
+  "HOARD, JAYLEN": {
+   "club": "TEL",
+   "img": "img/p-hoard-jaylen.png",
+   "pos": "Forward",
+   "dorsal": "1",
+   "h": 204,
+   "w": 98,
+   "born": "1999-03-30",
+   "country": "United States of America"
+  },
+  "KONCHAR, JOHN": {
+   "club": "OLY",
+   "img": "img/p-konchar-john.png",
+   "pos": "Forward",
+   "dorsal": "55",
+   "h": 196,
+   "w": 92,
+   "born": "1996-03-22",
+   "country": "United States of America"
+  },
+  "DUNSTON, BRYANT": {
+   "club": "OLY",
+   "img": "img/p-dunston-bryant.png",
+   "pos": "Center",
+   "dorsal": "42",
+   "h": 203,
+   "w": 114,
+   "born": "1986-05-28",
+   "country": "United States of America"
+  },
+  "PLOTAS, NIKOLAOS": {
+   "club": "OLY",
+   "img": "img/p-plotas-nikolaos.png",
+   "pos": "Guard",
+   "dorsal": "9",
+   "h": 195,
+   "w": 80,
+   "born": "2004-06-12",
+   "country": "Greece"
+  },
+  "BOURNELES, GEORGIOS": {
+   "club": "OLY",
+   "img": "img/p-bourneles-georgios.png",
+   "pos": "Guard",
+   "dorsal": "4",
+   "h": 192,
+   "w": 85,
+   "born": "2007-03-04",
+   "country": "Greece"
+  },
+  "KARAGIANNIDIS, ANTONIS": {
+   "club": "OLY",
+   "img": "img/p-karagiannidis-antonis.png",
+   "pos": "Center",
+   "dorsal": "29",
+   "h": 206,
+   "w": 95,
+   "born": "2002-04-13",
+   "country": "Greece"
+  },
+  "MONTERO, JEAN": {
+   "club": "OLY",
+   "img": "img/p-montero-jean.png",
+   "pos": "Guard",
+   "dorsal": "8",
+   "h": 188,
+   "w": 75,
+   "born": "2003-07-03",
+   "country": "Dominican Republic"
+  },
+  "NDIAYE, MBAYE": {
+   "club": "OLY",
+   "img": "img/p-ndiaye-mbaye.png",
+   "pos": "Forward",
+   "dorsal": "24",
+   "h": 204,
+   "w": 95,
+   "born": "1999-01-04",
+   "country": "Senegal"
+  },
+  "MILLER-MCINTYRE, CODI": {
+   "club": "OLY",
+   "img": "img/p-miller-mcintyre-codi.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 191,
+   "w": 93,
+   "born": "1994-06-01",
+   "country": "Bulgaria"
+  },
+  "PAPANIKOLAOU, KOSTAS": {
+   "club": "OLY",
+   "img": "img/p-papanikolaou-kostas.png",
+   "pos": "Forward",
+   "dorsal": "16",
+   "h": 204,
+   "w": 104,
+   "born": "1990-07-31",
+   "country": "Greece"
+  },
+  "FOURNIER, EVAN": {
+   "club": "OLY",
+   "img": "img/p-fournier-evan.png",
+   "pos": "Forward",
+   "dorsal": "94",
+   "h": 200,
+   "w": 92,
+   "born": "1992-10-29",
+   "country": "France"
+  },
+  "JONES, TYRIQUE": {
+   "club": "OLY",
+   "img": "img/p-jones-tyrique.png",
+   "pos": "Center",
+   "dorsal": "88",
+   "h": 206,
+   "w": 108,
+   "born": "1997-05-03",
+   "country": "United States of America"
+  },
+  "HALL, DONTA": {
+   "club": "OLY",
+   "img": "img/p-hall-donta.png",
+   "pos": "Center",
+   "dorsal": "45",
+   "h": 208,
+   "w": 105,
+   "born": "1997-08-07",
+   "country": "United States of America"
+  },
+  "JOSEPH, CORY": {
+   "club": "OLY",
+   "img": "img/p-joseph-cory.png",
+   "pos": "Guard",
+   "dorsal": "34",
+   "h": 188,
+   "w": 90,
+   "born": "1991-08-20",
+   "country": "Canada"
+  },
+  "MILUTINOV, NIKOLA": {
+   "club": "OLY",
+   "img": "img/p-milutinov-nikola.png",
+   "pos": "Center",
+   "dorsal": "33",
+   "h": 213,
+   "w": 114,
+   "born": "1994-12-30",
+   "country": "Serbia"
+  },
+  "DORSEY, TYLER": {
+   "club": "OLY",
+   "img": "img/p-dorsey-tyler.png",
+   "pos": "Guard",
+   "dorsal": "22",
+   "h": 196,
+   "w": 83,
+   "born": "1996-02-18",
+   "country": "Greece"
+  },
+  "NETZIPOGLOU, OMIROS": {
+   "club": "OLY",
+   "img": "img/p-netzipoglou-omiros.png",
+   "pos": "Guard",
+   "dorsal": "21",
+   "h": 193,
+   "w": 90,
+   "born": "2002-11-18",
+   "country": "Greece"
+  },
+  "VEZENKOV, SASHA": {
+   "club": "OLY",
+   "img": "img/p-vezenkov-sasha.png",
+   "pos": "Forward",
+   "dorsal": "14",
+   "h": 206,
+   "w": 102,
+   "born": "1995-08-06",
+   "country": "Greece"
+  },
+  "WARD, TYSON": {
+   "club": "OLY",
+   "img": "img/p-ward-tyson.png",
+   "pos": "Forward",
+   "dorsal": "3",
+   "h": 198,
+   "w": 86,
+   "born": "1997-07-26",
+   "country": "United States of America"
+  },
+  "MANTZOUKAS, ELEFTHERIOS": {
+   "club": "PAN",
+   "img": "img/p-mantzoukas-eleftherios.png",
+   "pos": "Forward",
+   "dorsal": "72",
+   "h": 207,
+   "w": 100,
+   "born": "2003-07-08",
+   "country": "Greece"
+  },
+  "MORAITIS, DIMITRIS": {
+   "club": "PAN",
+   "img": "img/p-moraitis-dimitris.png",
+   "pos": "Guard",
+   "dorsal": "6",
+   "h": 190,
+   "w": 86,
+   "born": "1999-02-03",
+   "country": "Greece"
+  },
+  "VARVARITIS, IASON": {
+   "club": "PAN",
+   "img": "img/p-varvaritis-iason.png",
+   "pos": "Guard",
+   "dorsal": "12",
+   "h": 203,
+   "w": 81,
+   "born": "2010-05-01",
+   "country": "Greece"
+  },
+  "BADIO, BRANCOU": {
+   "club": "PAN",
+   "img": "img/p-badio-brancou.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 191,
+   "w": 83,
+   "born": "1999-02-17",
+   "country": "Senegal"
+  },
+  "FALL, MOUSTAPHA": {
+   "club": "PAN",
+   "img": "img/p-fall-moustapha.png",
+   "pos": "Center",
+   "dorsal": "93",
+   "h": 218,
+   "w": 127,
+   "born": "1992-02-23",
+   "country": "France"
+  },
+  "SLOUKAS, KOSTAS": {
+   "club": "PAN",
+   "img": "img/p-sloukas-kostas.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 190,
+   "w": 87,
+   "born": "1990-01-15",
+   "country": "Greece"
+  },
+  "FRANCISCO, SYLVAIN": {
+   "club": "PAN",
+   "img": "img/p-francisco-sylvain.png",
+   "pos": "Guard",
+   "dorsal": "3",
+   "h": 185,
+   "w": 79,
+   "born": "1997-10-10",
+   "country": "France"
+  },
+  "MITOGLOU, KONSTANTINOS": {
+   "club": "PAN",
+   "img": "img/p-mitoglou-konstantinos.png",
+   "pos": "Forward",
+   "dorsal": "44",
+   "h": 210,
+   "w": 113,
+   "born": "1996-06-11",
+   "country": "Greece"
+  },
+  "BONGA, ISAAC": {
+   "club": "PAN",
+   "img": "img/p-bonga-isaac.png",
+   "pos": "Forward",
+   "dorsal": "32",
+   "h": 203,
+   "w": 105,
+   "born": "1999-11-08",
+   "country": "Germany"
+  },
+  "YABUSELE, GUERSCHON": {
+   "club": "PAN",
+   "img": "img/p-yabusele-guerschon.png",
+   "pos": "Forward",
+   "dorsal": "28",
+   "h": 201,
+   "w": 123,
+   "born": "1995-12-17",
+   "country": "France"
+  },
+  "HERNANGOMEZ, JUANCHO": {
+   "club": "PAN",
+   "img": "img/p-hernangomez-juancho.png",
+   "pos": "Forward",
+   "dorsal": "41",
+   "h": 206,
+   "w": 97,
+   "born": "1995-09-28",
+   "country": "Spain"
+  },
+  "LESSORT, MATHIAS": {
+   "club": "PAN",
+   "img": "img/p-lessort-mathias.png",
+   "pos": "Center",
+   "dorsal": "26",
+   "h": 206,
+   "w": 113,
+   "born": "1995-09-29",
+   "country": "France"
+  },
+  "NUNN, KENDRICK": {
+   "club": "PAN",
+   "img": "img/p-nunn-kendrick.png",
+   "pos": "Guard",
+   "dorsal": "25",
+   "h": 195,
+   "w": 86,
+   "born": "1995-08-03",
+   "country": "United States of America"
+  },
+  "GRANT, JERIAN": {
+   "club": "PAN",
+   "img": "img/p-grant-jerian.png",
+   "pos": "Guard",
+   "dorsal": "22",
+   "h": 196,
+   "w": 91,
+   "born": "1992-10-09",
+   "country": "United States of America"
+  },
+  "ROGKAVOPOULOS, NIKOLAOS": {
+   "club": "PAN",
+   "img": "img/p-rogkavopoulos-nikolaos.png",
+   "pos": "Forward",
+   "dorsal": "17",
+   "h": 201,
+   "w": 100,
+   "born": "2001-06-27",
+   "country": "Greece"
+  },
+  "HAYES-DAVIS, NIGEL": {
+   "club": "PAN",
+   "img": "img/p-hayes-davis-nigel.png",
+   "pos": "Forward",
+   "dorsal": "11",
+   "h": 203,
+   "w": 103,
+   "born": "1994-12-16",
+   "country": "United States of America"
+  },
+  "KALAITZAKIS, PANAGIOTIS": {
+   "club": "PAN",
+   "img": "img/p-kalaitzakis-panagiotis.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 200,
+   "w": 92,
+   "born": "1999-01-02",
+   "country": "Greece"
+  },
+  "NTILIKINA, FRANK": {
+   "club": "PRS",
+   "img": "img/p-ntilikina-frank.png",
+   "pos": "Guard",
+   "dorsal": "5",
+   "h": 194,
+   "w": 97,
+   "born": "1998-07-28",
+   "country": "France"
+  },
+  "WARREN, TJ": {
+   "club": "PRS",
+   "img": "img/p-warren-tj.png",
+   "pos": "Forward",
+   "dorsal": "1",
+   "h": 203,
+   "w": 95,
+   "born": "1993-09-05",
+   "country": "United States of America"
+  },
+  "JOHNSON, ALIZE": {
+   "club": "PRS",
+   "img": "img/p-johnson-alize.png",
+   "pos": "Forward",
+   "dorsal": "24",
+   "h": 206,
+   "w": 92,
+   "born": "1996-04-22",
+   "country": "United States of America"
+  },
+  "ETIENNE, TYSON": {
+   "club": "PRS",
+   "img": "img/p-etienne-tyson.png",
+   "pos": "Guard",
+   "dorsal": "9",
+   "h": 184,
+   "w": 80,
+   "born": "1999-09-17",
+   "country": "United States of America"
+  },
+  "PEREIRA, MAOZINHA": {
+   "club": "PRS",
+   "img": "img/p-pereira-maozinha.png",
+   "pos": "Forward",
+   "dorsal": "45",
+   "h": 203,
+   "w": 31,
+   "born": "2000-08-28",
+   "country": "Brazil"
+  },
+  "HOMMES, DAULTON": {
+   "club": "PRS",
+   "img": "img/p-hommes-daulton.png",
+   "pos": "Forward",
+   "dorsal": "34",
+   "h": 203,
+   "w": 98,
+   "born": "1996-07-04",
+   "country": "United States of America"
+  },
+  "CAVALIERE, LEOPOLD": {
+   "club": "PRS",
+   "img": "img/p-cavaliere-leopold.png",
+   "pos": "Forward",
+   "dorsal": "4",
+   "h": 202,
+   "w": 97,
+   "born": "1996-04-27",
+   "country": "France"
+  },
+  "TARPEY, TERRY": {
+   "club": "PRS",
+   "img": "img/p-tarpey-terry.png",
+   "pos": "Guard",
+   "dorsal": "3",
+   "h": 196,
+   "w": 95,
+   "born": "1994-03-02",
+   "country": "United States of America"
+  },
+  "MORGAN, JEREMY": {
+   "club": "PRS",
+   "img": "img/p-morgan-jeremy.png",
+   "pos": "Forward",
+   "dorsal": "20",
+   "h": 199,
+   "w": 89,
+   "born": "1995-05-08",
+   "country": "United States of America"
+  },
+  "FAYE, MOUHAMED": {
+   "club": "PRS",
+   "img": "img/p-faye-mouhamed.png",
+   "pos": "Center",
+   "dorsal": "15",
+   "h": 209,
+   "w": 98,
+   "born": "2005-02-05",
+   "country": "Senegal"
+  },
+  "DOKOSSI, ALLAN": {
+   "club": "PRS",
+   "img": "img/p-dokossi-allan.png",
+   "pos": "Center",
+   "dorsal": "13",
+   "h": 203,
+   "w": 97,
+   "born": "1999-12-14",
+   "country": "France"
+  },
+  "AYAYI, JOEL": {
+   "club": "PRS",
+   "img": "img/p-ayayi-joel.png",
+   "pos": "Guard",
+   "dorsal": "11",
+   "h": 196,
+   "w": 86,
+   "born": "2000-03-05",
+   "country": "France"
+  },
+  "RHODEN, JARED": {
+   "club": "PRS",
+   "img": "img/p-rhoden-jared.png",
+   "pos": "Guard",
+   "dorsal": "8",
+   "h": 198,
+   "w": 89,
+   "born": "1999-08-27",
+   "country": "United States of America"
+  },
+  "HERRERA, SEBASTIAN": {
+   "club": "PRS",
+   "img": "img/p-herrera-sebastian.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 193,
+   "w": 92,
+   "born": "1997-11-01",
+   "country": "Chile"
+  },
+  "HIFI, NADIR": {
+   "club": "PRS",
+   "img": "img/p-hifi-nadir.png",
+   "pos": "Guard",
+   "dorsal": "2",
+   "h": 185,
+   "w": 82,
+   "born": "2002-07-16",
+   "country": "France"
+  },
+  "FRANKS, ROBERT": {
+   "club": "PAR",
+   "img": "img/p-franks-robert.png",
+   "pos": "Forward",
+   "dorsal": "8",
+   "h": 203,
+   "w": 107,
+   "born": "1996-12-18",
+   "country": "United States of America"
+  },
+  "REEVES, ANTONIO": {
+   "club": "PAR",
+   "img": "img/p-reeves-antonio.png",
+   "pos": "Guard",
+   "dorsal": "12",
+   "h": 196,
+   "w": 93,
+   "born": "2000-11-20",
+   "country": "United States of America"
+  },
+  "SY, BANDJA": {
+   "club": "PAR",
+   "img": "img/p-sy-bandja.png",
+   "pos": "Forward",
+   "dorsal": "",
+   "h": 205,
+   "w": 100,
+   "born": "1990-07-30",
+   "country": "France"
+  },
+  "DANILOVIC, UROS": {
+   "club": "PAR",
+   "img": "img/p-danilovic-uros.png",
+   "pos": "Forward",
+   "dorsal": "44",
+   "h": 203,
+   "w": 80,
+   "born": "2007-09-15",
+   "country": "Serbia"
+  },
+  "JONES, CARLIK": {
+   "club": "PAR",
+   "img": "img/p-jones-carlik.png",
+   "pos": "Guard",
+   "dorsal": "1",
+   "h": 183,
+   "w": 80,
+   "born": "1997-12-23",
+   "country": "United States of America"
+  },
+  "LAUVERGNE, JOFFREY": {
+   "club": "PAR",
+   "img": "img/p-lauvergne-joffrey.png",
+   "pos": "Center",
+   "dorsal": "77",
+   "h": 211,
+   "w": 118,
+   "born": "1991-09-30",
+   "country": "France"
+  },
+  "PAJOLA, ALESSANDRO": {
+   "club": "PAR",
+   "img": "img/p-pajola-alessandro.png",
+   "pos": "Guard",
+   "dorsal": "66",
+   "h": 194,
+   "w": 88,
+   "born": "1999-11-09",
+   "country": "Italy"
+  },
+  "WILLIS, DEREK": {
+   "club": "PAR",
+   "img": "img/p-willis-derek.png",
+   "pos": "Center",
+   "dorsal": "35",
+   "h": 205,
+   "w": 104,
+   "born": "1995-06-21",
+   "country": "United States of America"
+  },
+  "JEKIRI, TONYE": {
+   "club": "PAR",
+   "img": "img/p-jekiri-tonye.png",
+   "pos": "Center",
+   "dorsal": "23",
+   "h": 213,
+   "w": 111,
+   "born": "1994-07-23",
+   "country": "Nigeria"
+  },
+  "HAYES, KEVARRIUS": {
+   "club": "PAR",
+   "img": "img/p-hayes-kevarrius.png",
+   "pos": "Center",
+   "dorsal": "13",
+   "h": 206,
+   "w": 103,
+   "born": "1997-03-05",
+   "country": "United States of America"
+  },
+  "STEVENS, LAMAR": {
+   "club": "PAR",
+   "img": "img/p-stevens-lamar.png",
+   "pos": "Forward",
+   "dorsal": "11",
+   "h": 201,
+   "w": 104,
+   "born": "1997-07-09",
+   "country": "United States of America"
+  },
+  "TANASKOVIC, NIKOLA": {
+   "club": "PAR",
+   "img": "img/p-tanaskovic-nikola.png",
+   "pos": "Center",
+   "dorsal": "10",
+   "h": 205,
+   "w": 98,
+   "born": "1997-10-21",
+   "country": "Serbia"
+  },
+  "MARINKOVIC, VANJA": {
+   "club": "PAR",
+   "img": "img/p-marinkovic-vanja.png",
+   "pos": "Forward",
+   "dorsal": "9",
+   "h": 199,
+   "w": 97,
+   "born": "1997-01-09",
+   "country": "Serbia"
+  },
+  "THOMPSON, ETHAN": {
+   "club": "PAR",
+   "img": "img/p-thompson-ethan.png",
+   "pos": "Forward",
+   "dorsal": "5",
+   "h": 193,
+   "w": 88,
+   "born": "1999-05-04",
+   "country": "United States of America"
+  },
+  "VILDOZA, LUCA": {
+   "club": "PAR",
+   "img": "img/p-vildoza-luca.png",
+   "pos": "Guard",
+   "dorsal": "3",
+   "h": 191,
+   "w": 86,
+   "born": "1995-08-11",
+   "country": "Italy"
+  },
+  "ALLMAN, KYLE": {
+   "club": "PAR",
+   "img": "img/p-allman-kyle.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 191,
+   "w": 83,
+   "born": "1997-09-02",
+   "country": "United States of America"
+  },
+  "LAKIC, ARIJAN": {
+   "club": "PAR",
+   "img": "img/p-lakic-arijan.png",
+   "pos": "Forward",
+   "dorsal": "19",
+   "h": 199,
+   "w": 99,
+   "born": "2000-01-20",
+   "country": "Serbia"
+  },
+  "NAKIC, MARIO": {
+   "club": "PAR",
+   "img": "img/p-nakic-mario.png",
+   "pos": "Forward",
+   "dorsal": "7",
+   "h": 202,
+   "w": 99,
+   "born": "2001-06-14",
+   "country": "Serbia"
+  },
+  "NDIAYE, ELI": {
+   "club": "MAD",
+   "img": "img/p-ndiaye-eli.png",
+   "pos": "Forward",
+   "dorsal": "44",
+   "h": 204,
+   "w": 95,
+   "born": "2004-06-26",
+   "country": "Spain"
+  },
+  "KUTLUAY, OMER": {
+   "club": "MAD",
+   "img": "img/p-kutluay-omer.png",
+   "pos": "Guard",
+   "dorsal": "27",
+   "h": 190,
+   "w": 93,
+   "born": "2009-03-27",
+   "country": "Turkiye"
+  },
+  "SARR, SERIGNE": {
+   "club": "MAD",
+   "img": "img/p-sarr-serigne.png",
+   "pos": "Center",
+   "dorsal": "17",
+   "h": 213,
+   "w": 110,
+   "born": "2009-10-18",
+   "country": "Senegal"
+  },
+  "MERA, PABLO": {
+   "club": "MAD",
+   "img": "img/p-mera-pablo.png",
+   "pos": "Guard",
+   "dorsal": "15",
+   "h": 190,
+   "w": 75,
+   "born": "2010-02-22",
+   "country": "Spain"
+  },
+  "DOLO, SEYDOU": {
+   "club": "MAD",
+   "img": "img/p-dolo-seydou.png",
+   "pos": "Forward",
+   "dorsal": "13",
+   "h": 203,
+   "w": 90,
+   "born": "2009-11-02",
+   "country": "Mali"
+  },
+  "KAYSER, FABIAN": {
+   "club": "MAD",
+   "img": "img/p-kayser-fabian.png",
+   "pos": "Forward",
+   "dorsal": "11",
+   "h": 204,
+   "w": 89,
+   "born": "2009-03-25",
+   "country": "Spain"
+  },
+  "ROBINSON, RHYS": {
+   "club": "MAD",
+   "img": "img/p-robinson-rhys.png",
+   "pos": "Forward",
+   "dorsal": "5",
+   "h": 198,
+   "w": 80,
+   "born": "2010-01-20",
+   "country": "Spain"
+  },
+  "SMITH JR, NICK": {
+   "club": "MAD",
+   "img": "img/p-smith-jr-nick.png",
+   "pos": "Forward",
+   "dorsal": "1",
+   "h": 189,
+   "w": 84,
+   "born": "2004-04-18",
+   "country": "United States of America"
+  },
+  "JONES, DAMIAN": {
+   "club": "MAD",
+   "img": "img/p-jones-damian.png",
+   "pos": "Center",
+   "dorsal": "30",
+   "h": 210,
+   "w": 109,
+   "born": "1995-06-30",
+   "country": "United States of America"
+  },
+  "LLULL, SERGIO": {
+   "club": "MAD",
+   "img": "img/p-llull-sergio.png",
+   "pos": "Guard",
+   "dorsal": "23",
+   "h": 190,
+   "w": 94,
+   "born": "1987-11-15",
+   "country": "Spain"
+  },
+  "JANTUNEN, MIKAEL": {
+   "club": "MAD",
+   "img": "img/p-jantunen-mikael.png",
+   "pos": "Forward",
+   "dorsal": "20",
+   "h": 205,
+   "w": 104,
+   "born": "2000-04-20",
+   "country": "Finland"
+  },
+  "PRADILLA, JAIME": {
+   "club": "MAD",
+   "img": "img/p-pradilla-jaime.png",
+   "pos": "Forward",
+   "dorsal": "4",
+   "h": 205,
+   "w": 104,
+   "born": "2001-01-03",
+   "country": "Spain"
+  },
+  "LUWAWU-CABARROT, TIMOTHE": {
+   "club": "MAD",
+   "img": "img/p-luwawu-cabarrot-timothe.png",
+   "pos": "Forward",
+   "dorsal": "3",
+   "h": 201,
+   "w": 95,
+   "born": "1995-05-09",
+   "country": "France"
+  },
+  "SHULGA, MAKSYM": {
+   "club": "MAD",
+   "img": "img/p-shulga-maksym.png",
+   "pos": "Forward",
+   "dorsal": "2",
+   "h": 195,
+   "w": 94,
+   "born": "2002-06-25",
+   "country": "Ukraine"
+  },
+  "SARR, OLIVIER": {
+   "club": "MAD",
+   "img": "img/p-sarr-olivier.png",
+   "pos": "Center",
+   "dorsal": "33",
+   "h": 210,
+   "w": 110,
+   "born": "1999-02-20",
+   "country": "France"
+  },
+  "FELIZ, ANDRES": {
+   "club": "MAD",
+   "img": "img/p-feliz-andres.png",
+   "pos": "Guard",
+   "dorsal": "24",
+   "h": 186,
+   "w": 94,
+   "born": "1997-07-15",
+   "country": "Spain"
+  },
+  "TAVARES, WALTER": {
+   "club": "MAD",
+   "img": "img/p-tavares-walter.png",
+   "pos": "Center",
+   "dorsal": "22",
+   "h": 220,
+   "w": 125,
+   "born": "1992-03-22",
+   "country": "Cabo Verde"
+  },
+  "GARUBA, USMAN": {
+   "club": "MAD",
+   "img": "img/p-garuba-usman.png",
+   "pos": "Center",
+   "dorsal": "16",
+   "h": 203,
+   "w": 104,
+   "born": "2002-03-09",
+   "country": "Spain"
+  },
+  "DECK, GABRIEL": {
+   "club": "MAD",
+   "img": "img/p-deck-gabriel.png",
+   "pos": "Forward",
+   "dorsal": "14",
+   "h": 198,
+   "w": 101,
+   "born": "1995-02-08",
+   "country": "Spain"
+  },
+  "MALEDON, THEO": {
+   "club": "MAD",
+   "img": "img/p-maledon-theo.png",
+   "pos": "Guard",
+   "dorsal": "12",
+   "h": 193,
+   "w": 80,
+   "born": "2001-06-12",
+   "country": "France"
+  },
+  "PROCIDA, GABRIELE": {
+   "club": "MAD",
+   "img": "img/p-procida-gabriele.png",
+   "pos": "Forward",
+   "dorsal": "9",
+   "h": 201,
+   "w": 91,
+   "born": "2002-06-01",
+   "country": "Italy"
+  },
+  "OKEKE, CHUMA": {
+   "club": "MAD",
+   "img": "img/p-okeke-chuma.png",
+   "pos": "Center",
+   "dorsal": "8",
+   "h": 201,
+   "w": 104,
+   "born": "1998-08-18",
+   "country": "United States of America"
+  },
+  "CAMPAZZO, FACUNDO": {
+   "club": "MAD",
+   "img": "img/p-campazzo-facundo.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 181,
+   "w": 84,
+   "born": "1991-03-23",
+   "country": "Spain"
+  },
+  "ABALDE, ALBERTO": {
+   "club": "MAD",
+   "img": "img/p-abalde-alberto.png",
+   "pos": "Forward",
+   "dorsal": "6",
+   "h": 202,
+   "w": 95,
+   "born": "1995-12-15",
+   "country": "Spain"
+  },
+  "MIROTIC, NIKOLA": {
+   "club": "PAM",
+   "img": "img/p-mirotic-nikola.png",
+   "pos": "Forward",
+   "dorsal": "33",
+   "h": 208,
+   "w": 106,
+   "born": "1991-02-11",
+   "country": "Spain"
+  },
+  "RIVERO, JASIEL": {
+   "club": "PAM",
+   "img": "img/p-rivero-jasiel.png",
+   "pos": "Forward",
+   "dorsal": "41",
+   "h": 206,
+   "w": 110,
+   "born": "1993-10-31",
+   "country": "Spain"
+  },
+  "MARI, LUCAS": {
+   "club": "PAM",
+   "img": null,
+   "pos": "Guard",
+   "dorsal": "23",
+   "h": 198,
+   "w": 98,
+   "born": "2005-10-20",
+   "country": "Spain"
+  },
+  "SAINT-SUPERY, MARIO": {
+   "club": "PAM",
+   "img": "img/p-saint-supery-mario.png",
+   "pos": "Guard",
+   "dorsal": "5",
+   "h": 192,
+   "w": 80,
+   "born": "2006-04-14",
+   "country": "Spain"
+  },
+  "CARDENAS, ALVARO": {
+   "club": "PAM",
+   "img": "img/p-cardenas-alvaro.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 185,
+   "w": 80,
+   "born": "2002-04-29",
+   "country": "Spain"
+  },
+  "CORBALAN, GONZALO": {
+   "club": "PAM",
+   "img": "img/p-corbalan-gonzalo.png",
+   "pos": "Forward",
+   "dorsal": "20",
+   "h": 193,
+   "w": 88,
+   "born": "2002-03-03",
+   "country": "Spain"
+  },
+  "GUEYE, MOUHAMADOU": {
+   "club": "PAM",
+   "img": "img/p-gueye-mouhamadou.png",
+   "pos": "Forward",
+   "dorsal": "16",
+   "h": 208,
+   "w": 95,
+   "born": "1998-07-06",
+   "country": "Senegal"
+  },
+  "BROOKS, ARMONI": {
+   "club": "PAM",
+   "img": "img/p-brooks-armoni.png",
+   "pos": "Guard",
+   "dorsal": "12",
+   "h": 194,
+   "w": 94,
+   "born": "1998-06-05",
+   "country": "United States of America"
+  },
+  "MOORE, OMARI": {
+   "club": "PAM",
+   "img": "img/p-moore-omari.png",
+   "pos": "Guard",
+   "dorsal": "10",
+   "h": 198,
+   "w": 88,
+   "born": "2000-09-18",
+   "country": "North Macedonia"
+  },
+  "OSETKOWSKI, DYLAN": {
+   "club": "PAM",
+   "img": "img/p-osetkowski-dylan.png",
+   "pos": "Forward",
+   "dorsal": "8",
+   "h": 206,
+   "w": 109,
+   "born": "1996-08-08",
+   "country": "Germany"
+  },
+  "REUVERS, NATHAN": {
+   "club": "PAM",
+   "img": "img/p-reuvers-nathan.png",
+   "pos": "Forward",
+   "dorsal": "3",
+   "h": 209,
+   "w": 104,
+   "born": "1998-09-30",
+   "country": "Hungary"
+  },
+  "SHORTS, TJ": {
+   "club": "PAM",
+   "img": "img/p-shorts-tj.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 175,
+   "w": 73,
+   "born": "1997-10-15",
+   "country": "North Macedonia"
+  },
+  "SIMA, YANKUBA": {
+   "club": "PAM",
+   "img": "img/p-sima-yankuba.png",
+   "pos": "Center",
+   "dorsal": "77",
+   "h": 209,
+   "w": 107,
+   "born": "1996-07-28",
+   "country": "Spain"
+  },
+  "SAKO, NEAL": {
+   "club": "PAM",
+   "img": "img/p-sako-neal.png",
+   "pos": "Center",
+   "dorsal": "13",
+   "h": 210,
+   "w": 96,
+   "born": "1998-08-13",
+   "country": "France"
+  },
+  "PUERTO, JOSEP": {
+   "club": "PAM",
+   "img": "img/p-puerto-josep.png",
+   "pos": "Guard",
+   "dorsal": "2",
+   "h": 202,
+   "w": 102,
+   "born": "1999-03-08",
+   "country": "Spain"
+  },
+  "TAYLOR, KAMERON": {
+   "club": "PAM",
+   "img": "img/p-taylor-kameron.png",
+   "pos": "Forward",
+   "dorsal": "1",
+   "h": 198,
+   "w": 95,
+   "born": "1994-10-05",
+   "country": "United States of America"
+  },
+  "LONATI, ACHILLE": {
+   "club": "VIR",
+   "img": "img/p-lonati-achille.png",
+   "pos": "Guard",
+   "dorsal": "22",
+   "h": 195,
+   "w": 85,
+   "born": "2007-01-22",
+   "country": "Italy"
+  },
+  "BAIOCCHI, MATTEO": {
+   "club": "VIR",
+   "img": "img/p-baiocchi-matteo.png",
+   "pos": "Guard",
+   "dorsal": "13",
+   "h": 196,
+   "w": 90,
+   "born": "2007-08-02",
+   "country": "Italy"
+  },
+  "CASARIN, DAVIDE": {
+   "club": "VIR",
+   "img": "img/p-casarin-davide.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 197,
+   "w": 87,
+   "born": "2003-05-22",
+   "country": "Italy"
+  },
+  "BALDASSO, TOMMASO": {
+   "club": "VIR",
+   "img": "img/p-baldasso-tommaso.png",
+   "pos": "Guard",
+   "dorsal": "11",
+   "h": 190,
+   "w": 88,
+   "born": "1998-01-29",
+   "country": "Italy"
+  },
+  "FRAZIER, TRENT": {
+   "club": "VIR",
+   "img": "img/p-frazier-trent.png",
+   "pos": "Guard",
+   "dorsal": "1",
+   "h": 188,
+   "w": 85,
+   "born": "1998-09-08",
+   "country": "United States of America"
+  },
+  "DIOUF, MOUHAMET": {
+   "club": "VIR",
+   "img": "img/p-diouf-mouhamet.png",
+   "pos": "Center",
+   "dorsal": "35",
+   "h": 208,
+   "w": 105,
+   "born": "2001-09-10",
+   "country": "Italy"
+  },
+  "HACKETT, DANIEL": {
+   "club": "VIR",
+   "img": "img/p-hackett-daniel.png",
+   "pos": "Guard",
+   "dorsal": "23",
+   "h": 196,
+   "w": 97,
+   "born": "1987-12-19",
+   "country": "Italy"
+  },
+  "BELLO, RASHEED": {
+   "club": "VIR",
+   "img": "img/p-bello-rasheed.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 183,
+   "w": 80,
+   "born": "2003-07-21",
+   "country": "United States of America"
+  },
+  "KLINTMAN, BO": {
+   "club": "VIR",
+   "img": "img/p-klintman-bo.png",
+   "pos": "Forward",
+   "dorsal": "34",
+   "h": 205,
+   "w": 95,
+   "born": "2003-03-06",
+   "country": "Sweden"
+  },
+  "EDWARDS, KESSLER": {
+   "club": "VIR",
+   "img": "img/p-edwards-kessler.png",
+   "pos": "Forward",
+   "dorsal": "9",
+   "h": 204,
+   "w": 105,
+   "born": "2000-08-09",
+   "country": "United States of America"
+  },
+  "MOORE, WENDELL": {
+   "club": "VIR",
+   "img": "img/p-moore-wendell.png",
+   "pos": "Guard",
+   "dorsal": "8",
+   "h": 196,
+   "w": 90,
+   "born": "2001-09-18",
+   "country": "United States of America"
+  },
+  "KOKILA, KEVIN": {
+   "club": "VIR",
+   "img": "img/p-kokila-kevin.png",
+   "pos": "Center",
+   "dorsal": "3",
+   "h": 205,
+   "w": 110,
+   "born": "2001-09-03",
+   "country": "France"
+  },
+  "CARR, MARCUS": {
+   "club": "VIR",
+   "img": "img/p-carr-marcus.png",
+   "pos": "Guard",
+   "dorsal": "2",
+   "h": 188,
+   "w": 70,
+   "born": "1999-06-06",
+   "country": "Canada"
+  },
+  "DIARRA, ALIOU": {
+   "club": "VIR",
+   "img": "img/p-diarra-aliou.png",
+   "pos": "Center",
+   "dorsal": "31",
+   "h": 206,
+   "w": 100,
+   "born": "2001-12-31",
+   "country": "Mali"
+  },
+  "FERRARI, FRANCESCO": {
+   "club": "VIR",
+   "img": "img/p-ferrari-francesco.png",
+   "pos": "Forward",
+   "dorsal": "24",
+   "h": 204,
+   "w": 95,
+   "born": "2005-08-18",
+   "country": "Italy"
+  },
+  "ALSTON JR. , DERRICK": {
+   "club": "VIR",
+   "img": "img/p-alston-jr-derrick.png",
+   "pos": "Forward",
+   "dorsal": "21",
+   "h": 207,
+   "w": 95,
+   "born": "1997-09-17",
+   "country": "United States of America"
+  },
+  "EVANS, KEENAN": {
+   "club": "ZAL",
+   "img": "img/p-evans-keenan.png",
+   "pos": "Guard",
+   "dorsal": "34",
+   "h": 191,
+   "w": 86,
+   "born": "1996-08-23",
+   "country": "United States of America"
+  },
+  "VALANCIUNAS, JONAS": {
+   "club": "ZAL",
+   "img": "img/p-valanciunas-jonas.png",
+   "pos": "Center",
+   "dorsal": "17",
+   "h": 211,
+   "w": 128,
+   "born": "1992-05-06",
+   "country": "Lithuania"
+  },
+  "BLAZEVIC, MAREK": {
+   "club": "ZAL",
+   "img": "img/p-blazevic-marek.png",
+   "pos": "Center",
+   "dorsal": "22",
+   "h": 211,
+   "w": 116,
+   "born": "2001-09-01",
+   "country": "Lithuania"
+  },
+  "LO, MAODO": {
+   "club": "ZAL",
+   "img": "img/p-lo-maodo.png",
+   "pos": "Guard",
+   "dorsal": "12",
+   "h": 192,
+   "w": 86,
+   "born": "1992-12-31",
+   "country": "Germany"
+  },
+  "GRIGONIS, MARIUS": {
+   "club": "ZAL",
+   "img": "img/p-grigonis-marius.png",
+   "pos": "Guard",
+   "dorsal": "40",
+   "h": 198,
+   "w": 93,
+   "born": "1994-04-26",
+   "country": "Lithuania"
+  },
+  "LEE, SABEN": {
+   "club": "ZAL",
+   "img": "img/p-lee-saben.png",
+   "pos": "Guard",
+   "dorsal": "7",
+   "h": 188,
+   "w": 90,
+   "born": "1999-06-23",
+   "country": "United States of America"
+  },
+  "EDWARDS, CARSEN": {
+   "club": "ZAL",
+   "img": "img/p-edwards-carsen.png",
+   "pos": "Guard",
+   "dorsal": "3",
+   "h": 180,
+   "w": 95,
+   "born": "1998-03-12",
+   "country": "United States of America"
+  },
+  "AKOBUNDU-EHIOGU, KAODIRICHI": {
+   "club": "ZAL",
+   "img": "img/p-akobundu-ehiogu-kaodirichi.png",
+   "pos": "Center",
+   "dorsal": "2",
+   "h": 208,
+   "w": 96,
+   "born": "1999-10-07",
+   "country": "United States of America"
+  },
+  "BROWN, STERLING": {
+   "club": "ZAL",
+   "img": "img/p-brown-sterling.png",
+   "pos": "Guard",
+   "dorsal": "0",
+   "h": 198,
+   "w": 102,
+   "born": "1995-02-10",
+   "country": "United States of America"
+  },
+  "ULANOVAS, EDGARAS": {
+   "club": "ZAL",
+   "img": "img/p-ulanovas-edgaras.png",
+   "pos": "Forward",
+   "dorsal": "92",
+   "h": 199,
+   "w": 100,
+   "born": "1992-01-07",
+   "country": "Lithuania"
+  },
+  "SIRVYDIS, DEIVIDAS": {
+   "club": "ZAL",
+   "img": "img/p-sirvydis-deividas.png",
+   "pos": "Guard",
+   "dorsal": "91",
+   "h": 204,
+   "w": 96,
+   "born": "2000-06-10",
+   "country": "Lithuania"
+  },
+  "BUTKEVICIUS, ARNAS": {
+   "club": "ZAL",
+   "img": "img/p-butkevicius-arnas.png",
+   "pos": "Forward",
+   "dorsal": "51",
+   "h": 197,
+   "w": 95,
+   "born": "1992-10-22",
+   "country": "Lithuania"
+  },
+  "SLEVA, DUSTIN": {
+   "club": "ZAL",
+   "img": "img/p-sleva-dustin.png",
+   "pos": "Forward",
+   "dorsal": "14",
+   "h": 203,
+   "w": 102,
+   "born": "1995-09-23",
+   "country": "United States of America"
+  },
+  "TUBELIS, AZUOLAS": {
+   "club": "ZAL",
+   "img": "img/p-tubelis-azuolas.png",
+   "pos": "Forward",
+   "dorsal": "10",
+   "h": 208,
+   "w": 111,
+   "born": "2002-03-22",
+   "country": "Lithuania"
+  },
+  "GIEDRAITIS, DOVYDAS": {
+   "club": "ZAL",
+   "img": "img/p-giedraitis-dovydas.png",
+   "pos": "Guard",
+   "dorsal": "9",
+   "h": 193,
+   "w": 88,
+   "born": "2000-08-17",
+   "country": "Lithuania"
+  },
+  "WILLIAMS-GOSS, NIGEL": {
+   "club": "ZAL",
+   "img": "img/p-williams-goss-nigel.png",
+   "pos": "Guard",
+   "dorsal": "1",
+   "h": 191,
+   "w": 88,
+   "born": "1994-09-16",
+   "country": "United States of America"
+  }
+ }
+}

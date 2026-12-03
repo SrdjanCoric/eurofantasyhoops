@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moses Wright fantasy stats, price and form | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* page-only pieces; colours come from site.css tokens */
+[hidden]{display:none!important}
+.grid.eq{align-items:stretch}
+.dt td b.up-t{color:var(--green)}.dt td b.dn-t{color:var(--red-ink)}
+.phero .pos{background:var(--hero-tile);color:var(--hero-ink)}
+.phero .name .club{display:inline-flex;align-items:center;gap:7px}
+.chartbox{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.chartbox svg.chart{min-width:500px}
+.sub{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2);margin:12px 0 8px}
+.sub.easy{color:var(--green);text-transform:none;letter-spacing:0;font-size:12.5px}
+.sub.hard{color:var(--red-ink);text-transform:none;letter-spacing:0;font-size:12.5px}
+.chipv{margin-left:auto;background:var(--tile);border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700;box-shadow:var(--sh-chip);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile b{font-size:21px}
+.tile{padding:14px 12px 12px}
+/* next games */
+.ng{display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--tile);border-radius:12px;box-shadow:var(--sh-chip);font-size:13px;font-weight:700;flex-wrap:wrap}
+.ng .rd{width:30px;color:var(--ink2);font-size:12px}
+.ng .ha{color:var(--ink2);font-size:11.5px;font-weight:600}
+.ng .marks{margin-left:auto;display:flex;gap:9px;align-items:flex-start}
+.ng .fdrcol{min-width:36px}
+.ng .delta{line-height:22px;padding:0 9px}
+/* stat rows with a grade */
+.prow{display:grid;grid-template-columns:minmax(96px,1.3fr) minmax(60px,1fr) 44px 76px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700}
+.prow:last-child{border-bottom:0}
+.prow .track{height:5px;border-radius:99px;background:var(--line2);overflow:hidden}
+.prow .track i{display:block;height:100%;border-radius:99px}
+.prow b{text-align:right;font-variant-numeric:tabular-nums}
+.prow .tag{justify-self:start}
+.g-best .track i{background:var(--accent)}.g-good .track i{background:var(--green2)}.g-mid .track i{background:var(--amber)}.g-weak .track i{background:var(--red)}
+.tag-best{color:var(--accent-text);background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.perf{padding:14px 15px;gap:10px;margin-bottom:12px;box-shadow:var(--sh-chip)}
+.perf .fact{min-width:86px;padding:9px 12px}.perf .fact b{font-size:19px}
+/* shot zones */
+.zone{padding:11px 0;border-bottom:1px solid var(--line)}
+.zone:last-of-type{border-bottom:0}
+.zone .zh{display:flex;align-items:baseline;gap:8px;font-size:11px;color:var(--ink2);font-weight:500}
+.zone .zh b{font-size:13px;color:var(--ink);font-weight:700;margin-right:7px}
+.zone .zh .zt{flex:1;min-width:0}
+.zone .zh .pps{white-space:nowrap;font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.zone .zh .pps.up-t{color:var(--green)}.zone .zh .pps.dn-t{color:var(--red-ink)}
+.zone .zh .pps small{font-size:10.5px;font-weight:600;color:var(--ink2);margin-left:4px}
+.zone .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.zone .mini{display:grid;grid-template-columns:1fr 26px;gap:4px 8px;align-items:center;font-size:10.5px;color:var(--ink2)}
+.zone .mini span{grid-column:1/-1}
+.zone .mini .track{height:5px;border-radius:99px;background:var(--line2);overflow:hidden}
+.zone .mini .track i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.zone .mini.freq .track i{background:var(--ink2)}
+.zone .mini b{color:var(--ink);font-size:11.5px;text-align:right}
+.zone .none{font-size:11px;color:var(--faint);margin-top:4px}
+/* shot map */
+.court{display:block;width:100%;margin:10px 0 12px;border-radius:12px;box-shadow:var(--sh-chip)}
+.court .floor{fill:var(--court)}
+.court .plank{fill:var(--court-plank)}
+.court .paint{fill:var(--court-paint)}
+.court .ln{fill:none;stroke:var(--court-line);stroke-width:.5}
+.court .made{fill:var(--court-made);stroke:var(--court-line);stroke-width:.3}
+.court .miss{fill:none;stroke:var(--court-miss);stroke-width:.45}
+.legend i.dot{border-radius:50%;background:var(--court-made)}
+.legend i.ring.big{width:13px;height:13px;vertical-align:-3px}
+/* tables */
+.dt.plain td.name,.dt.plain td:first-child{font-weight:700}
+.headfix th{position:sticky;top:0;z-index:2;background:var(--card)!important}
+.dt tr.next td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.dt .nexttag{display:block;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent-text)}
+.dt .acc{color:var(--accent-text);font-weight:800}
+.dt .live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:2px}
+.dt tr.total td{font-weight:800;color:var(--ink)}
+.dt thead td.grp{text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);padding:4px 10px;border-bottom:0}
+.dt .split{border-left:1px solid var(--line2)}
+.awards{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 28px;align-items:start}
+.award{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.award:last-of-type{border-bottom:0}
+.award small,.awkey small{display:block;font-size:11.5px;font-weight:500;color:var(--ink2);line-height:1.35}
+.awkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.awkey div{background:var(--tile);border-radius:12px;padding:9px 11px;box-shadow:var(--sh-chip);font-size:12.5px;font-weight:700}
+.awkey div.won{box-shadow:var(--sh-chip),inset 0 0 0 1.5px var(--accent)}
+#wo-note{min-height:1.5em}
+.dt tr.pick td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.kpis.boxed{gap:8px}
+.inline-meta{font-size:12px;color:var(--ink2);margin:0 0 8px}
+.inline-meta b{color:var(--ink)}
+@media (max-width:720px){
+  .prow{grid-template-columns:minmax(90px,1.2fr) minmax(40px,1fr) 40px 70px;gap:8px}
+  .ng .marks{width:100%;margin-left:0;justify-content:flex-end}
+  .phero{padding:14px}
+  .awards{grid-template-columns:1fr}
+  .awkey{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chartbox svg.chart{min-width:0}
+  #domestic-table td:first-child{white-space:normal;min-width:118px}
+  .ng{font-size:13.5px}
+  .ng .fdrcol{min-width:44px}
+  .ng .marks{justify-content:space-between;gap:6px}
+  .award{font-size:13.5px}
+  .award small,.awkey small{font-size:12px}
+  .zone .zh{font-size:12px;flex-wrap:wrap}
+  .zone .mini{font-size:11px}
+  .zone .none{font-size:12px}
+  .inline-meta{font-size:12.5px}
+  .chipv{font-size:12px}
+  .dt .nexttag{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="players"></div>
+
+  <main class="stack" data-fold-all>
+    <a class="backlink" href="dashboard.html#all-players">← Back to all players</a>
+
+    <!-- header band -->
+    <section class="phero pband" aria-label="Player summary">
+      <button class="pcard flip" type="button" aria-pressed="false" data-name="Moses Wright" aria-label="Player card for Moses Wright. Turn to the back.">
+        <span class="pc-tilt"><span class="pc-turn">
+          <span class="pc-face pc-front">
+            <span class="no">5</span><span class="ps">C</span>
+            <img class="cr" src="img/club-mil.png" alt="">
+            <img class="ph" src="img/p-wright-moses.png" alt="">
+            <span class="pc-bot">
+              <span class="fn">Moses</span><span class="ln2">Wright</span>
+              <span class="st"><b>16.6<small>PIR</small></b><b>13.4<small>PTS</small></b><b>5.9<small>REB</small></b></span>
+            </span>
+          </span>
+          <span class="pc-face pc-back">
+            <span class="pb-s">Season 2026-27</span>
+            <span class="pb-n">Moses Wright</span>
+            <span class="pb-c">Armani Olimpia Milan · United States of America</span>
+            <span class="pb-g">
+              <span><b>16.6</b><small>PIR</small></span><span><b>13.4</b><small>PTS</small></span>
+              <span><b>5.9</b><small>REB</small></span><span><b>1.1</b><small>AST</small></span>
+              <span><b>23.5</b><small>MIN</small></span><span><b>14</b><small>GP</small></span>
+            </span>
+          </span>
+        </span></span>
+      </button>
+      <div class="info">
+        <div class="name"><h1>Moses Wright</h1><span class="club"><img class="crest" src="img/club-mil.png" alt="">Armani Olimpia Milan</span><span class="pos">C</span></div>
+        <div class="facts">
+          <div class="fact"><b>C</b><span>Position</span></div>
+          <div class="fact"><b>28</b><span>Age</span></div>
+          <div class="fact"><b>207</b><span>Height (cm)</span></div>
+          <div class="fact"><b>106</b><span>Weight (kg)</span></div>
+          <div class="fact"><b>#5</b><span>Jersey</span></div>
+          <div class="fact wide"><b>United States of America</b><span>Country</span></div>
+          <div class="fact"><b>14</b><span>Games</span></div>
+          <div class="fact"><b>15.1</b><span>Price (credits)</span></div>
+          <div class="fact"><b>2026-27</b><span>Season</span></div>
+          <div class="fact"><b>16.6</b><span>PIR</span></div>
+          <div class="fact"><b>13.4</b><span>PTS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- fantasy points and price -->
+    <div class="grid eq">
+      <section class="card s7" id="pl-fpts" data-fold="open" data-fold-sum="17.3 a game · 32.3 over the last 3">
+        <div class="ch"><h2 class="ct">Fantasy points <span class="r">per round</span></h2><span class="cs">our calculation</span></div>
+        <div class="kpis">
+          <div><b>17.3</b><span>Average</span></div>
+          <div><b>32.3</b><span>Last 3</span></div>
+          <div><b>20.4</b><span>Last 5</span></div>
+          <div><b>16.5</b><span>Last 10</span></div>
+          <div><b>39.6</b><span>Best round</span></div>
+          <div><b>15.1</b><span>Price (credits)</span></div>
+          <div><b>1.15</b><span>Points per credit</span></div>
+        </div>
+        <div class="chartbox"><svg class="chart" id="fp-chart" role="img" aria-label="Fantasy points per round, rounds 3 to 14" data-values="19,32,14,19,10,7,13,7,-2,18.7,39.6,38.5" data-labels="R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13,R14" data-wins="0,0,0,0,0,0,0,0,0,1,1,1" data-bands></svg></div>
+        <div class="legend" style="margin-top:8px"><span><i style="background:var(--ink)"></i>0–6</span><span><i style="background:var(--fdr2)"></i>7–14</span><span><i style="background:var(--green)"></i>15–24</span><span><i style="background:var(--accent)"></i>25+</span><span><i class="ring"></i>win</span></div>
+      </section>
+      <section class="card s5" id="pl-price" data-fold="closed" data-fold-sum="15.1 cr · +1.1 this season">
+        <div class="ch"><h2 class="ct">Price through the season <span class="r">credits per round</span></h2><span class="cs">regular season</span></div>
+        <div class="kpis">
+          <div><b>15.1</b><span>Current price</span></div>
+          <div><b>+1.1</b><span>Over the season</span></div>
+          <div><b>15.1</b><span>Highest (last 12)</span></div>
+          <div><b>13.0</b><span>Lowest (last 12)</span></div>
+        </div>
+        <div class="chartbox"><svg class="chart" id="price-chart" role="img" aria-label="Price in credits, rounds 4 to 15" data-h="258" data-values="14,14.7,14.6,14.7,14.5,14.1,14,13.7,13,13.2,14.2,15.1" data-labels="R4,R5,R6,R7,R8,R9,R10,R11,R12,R13,R14,R15" data-moves></svg></div>
+        <div class="legend" style="margin-top:8px"><span><i style="background:var(--green)"></i>rose that round</span><span><i style="background:var(--red)"></i>fell that round</span><span><i style="background:var(--ink)"></i>no change</span></div>
+      </section>
+    </div>
+
+    <!-- four small cards -->
+    <div class="grid eq">
+      <section class="card s3" id="pl-minutes" data-fold="closed" data-fold-sum="25.0 min over the last 5 · up 1.5">
+        <div class="ch"><h2 class="ct">Role <span class="r">minutes trend</span></h2><span class="cs up-t">● +1.5</span></div>
+        <div class="tiles">
+          <div class="tile"><b>25.0</b><span>Min · last 5</span></div>
+          <div class="tile"><b>23.5</b><span>Min · season</span></div>
+          <div class="tile"><b>100%</b><span>Games started</span></div>
+          <div class="tile"><b class="neg">-6.4</b><span>+/- per game</span></div>
+        </div>
+      </section>
+      <section class="card s3" id="pl-consistency" data-fold="closed" data-fold-sum="Safe · captain score 9.9">
+        <div class="ch"><h2 class="ct">Consistency <span class="r">captain</span></h2><span class="tag tag-safe">SAFE</span></div>
+        <div class="tiles">
+          <div class="tile"><b>9.9</b><span>Captain score</span></div>
+          <div class="tile"><b>-2</b><span>Min PIR</span></div>
+          <div class="tile"><b>36</b><span>Max PIR</span></div>
+          <div class="tile"><b>±10.7</b><span>Spread</span></div>
+          <div class="tile wide"><b>43%</b><span>Above average</span></div>
+        </div>
+      </section>
+      <section class="card s3" id="pl-shooting" data-fold="closed" data-fold-sum="TS% 64.8 · 1.21 points per shot">
+        <div class="ch"><h2 class="ct">Shooting <span class="r">percentages</span></h2></div>
+        <div class="tiles">
+          <div class="tile"><b>1.21</b><span>Points per shot</span></div>
+          <div class="tile"><b>67.0</b><span>2P%</span></div>
+          <div class="tile"><b>7.1</b><span>3P%</span></div>
+          <div class="tile"><b>76.4</b><span>FT%</span></div>
+          <div class="tile"><b>64.8</b><span>TS%</span></div>
+          <div class="tile"><b>60.4</b><span>eFG%</span></div>
+        </div>
+      </section>
+      <section class="card s3" id="pl-splits" data-fold="closed" data-fold-sum="Away 19.2 PIR · home 14.6">
+        <div class="ch"><h2 class="ct">Splits <span class="r">home/away · wins/losses</span></h2><span class="cs">PIR · PTS</span></div>
+        <div class="tw"><table class="dt plain" id="splits-table">
+          <thead><tr><th>Split</th><th>Games</th><th>PIR</th><th>PTS</th></tr></thead>
+          <tbody>
+            <tr><td>Home</td><td>8</td><td><span class="pirchip">14.6</span></td><td>10.9</td></tr>
+            <tr><td>Away</td><td>6</td><td><span class="pirchip">19.2</span></td><td>16.7</td></tr>
+            <tr><td>In wins</td><td>4</td><td><span class="pirchip">26.0</span></td><td>18.0</td></tr>
+            <tr><td>In losses</td><td>10</td><td><span class="pirchip">12.8</span></td><td>11.5</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </div>
+
+    <!-- next games, defence vs position, role profile -->
+    <div class="grid eq">
+      <section class="card s5" id="pl-next" data-fold="closed" data-fold-sum="Next: at Hapoel TLV · avg difficulty 2.8">
+        <div class="ch" style="margin-bottom:4px"><h2 class="ct">Next five games</h2><span class="cs">matchup · difficulty · defence vs position · personal</span></div>
+        <p class="foot clamp-ph" style="margin:0 0 12px">Matchup = fantasy points he gains or loses against this opponent. Difficulty = how strong the opponent is, 1 (easy) to 5 (hard), with Milan's win chance. Defence = how well the opponent defends his position, 1 to 5. Personal = all of it combined for him, 1 to 5.</p>
+        <div class="list gap">
+          <div class="ng"><span class="rd">R15</span><img class="crest" src="img/club-hta.png" alt=""><span>Hapoel TLV</span><span class="ha">(away)</span>
+            <div class="marks"><div class="fdrcol"><span class="delta up">+1.0</span>Matchup</div><div class="fdrcol"><span class="fdr f5">5</span>25% win</div><div class="fdrcol"><span class="fdr f5">5</span>Defence</div><div class="fdrcol"><span class="fdr f4">4</span>Personal</div></div></div>
+          <div class="ng"><span class="rd">R16</span><img class="crest" src="img/club-mun.png" alt=""><span>Bayern</span><span class="ha">(home)</span>
+            <div class="marks"><div class="fdrcol"><span class="delta up">+2.7</span>Matchup</div><div class="fdrcol"><span class="fdr f1">1</span>67% win</div><div class="fdrcol"><span class="fdr f2">2</span>Defence</div><div class="fdrcol"><span class="fdr f1">1</span>Personal</div></div></div>
+          <div class="ng"><span class="rd">R17</span><img class="crest" src="img/club-bes.png" alt=""><span>Besiktas</span><span class="ha">(away)</span>
+            <div class="marks"><div class="fdrcol"><span class="delta up">+0.8</span>Matchup</div><div class="fdrcol"><span class="fdr f3">3</span>34% win</div><div class="fdrcol"><span class="fdr f3">3</span>Defence</div><div class="fdrcol"><span class="fdr f2">2</span>Personal</div></div></div>
+          <div class="ng"><span class="rd">R18</span><img class="crest" src="img/club-ist.png" alt=""><span>Efes</span><span class="ha">(away)</span>
+            <div class="marks"><div class="fdrcol"><span class="delta dn">−1.4</span>Matchup</div><div class="fdrcol"><span class="fdr f3">3</span>28% win</div><div class="fdrcol"><span class="fdr f5">5</span>Defence</div><div class="fdrcol"><span class="fdr f2">2</span>Personal</div></div></div>
+          <div class="ng"><span class="rd">R19</span><img class="crest" src="img/club-prs.png" alt=""><span>Paris</span><span class="ha">(home)</span>
+            <div class="marks"><div class="fdrcol"><span class="delta up">+1.0</span>Matchup</div><div class="fdrcol"><span class="fdr f2">2</span>55% win</div><div class="fdrcol"><span class="fdr f3">3</span>Defence</div><div class="fdrcol"><span class="fdr f1">1</span>Personal</div></div></div>
+        </div>
+      </section>
+
+      <section class="card s3" id="pl-dvp" data-fold="closed" data-fold-sum="Forwards · softest MTA 35.8, toughest FBT 26.5">
+        <div class="ch"><h2 class="ct">Defence vs position</h2><span class="cs">forwards</span></div>
+        <div class="sub easy" style="margin-top:0">Easiest (allow the most)</div>
+        <div class="list">
+          <div class="lr"><img class="crest" src="img/club-tel.png" alt=""><span class="nm">MTA</span><span class="chipv">35.8 points</span></div>
+          <div class="lr"><img class="crest" src="img/club-asv.png" alt=""><span class="nm">ASV</span><span class="chipv">34.3 points</span></div>
+          <div class="lr"><img class="crest" src="img/club-pam.png" alt=""><span class="nm">VBC</span><span class="chipv">33.1 points</span></div>
+        </div>
+        <div class="sub hard">Toughest (allow the fewest)</div>
+        <div class="list">
+          <div class="lr"><img class="crest" src="img/club-ulk.png" alt=""><span class="nm">FBT</span><span class="chipv">26.5 points</span></div>
+          <div class="lr"><img class="crest" src="img/club-dub.png" alt=""><span class="nm">DUB</span><span class="chipv">27.4 points</span></div>
+          <div class="lr"><img class="crest" src="img/club-ist.png" alt=""><span class="nm">EFS</span><span class="chipv">27.6 points</span></div>
+        </div>
+        <p class="note" style="margin:12px 0 0">Points each club allows per game to players at this position.</p>
+      </section>
+
+      <section class="card s4" id="pl-role" data-fold="closed" data-fold-sum="Inside scorer 87 · go-to scorer 81">
+        <div class="ch"><h2 class="ct">Role <span class="r">what he does on court</span></h2><span class="cs">percentiles</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag-role">Inside scorer</span><span class="tag-role">Go-to scorer</span><span class="tag-role def">Shot blocker</span></div>
+        <div class="sub">On offence</div>
+        <div class="bars">
+          <div class="bar">Inside scorer<span class="track"><i style="width:87%"></i></span><b>87</b></div>
+          <div class="bar">Go-to scorer<span class="track"><i style="width:81%"></i></span><b>81</b></div>
+          <div class="bar">Creator<span class="track"><i style="width:25%"></i></span><b>25</b></div>
+          <div class="bar">Shooter<span class="track"><i style="width:13%"></i></span><b>13</b></div>
+        </div>
+        <div class="sub">On defence</div>
+        <div class="bars">
+          <div class="bar def">Shot blocker<span class="track"><i style="width:85%"></i></span><b>85</b></div>
+          <div class="bar def">Defensive rebounder<span class="track"><i style="width:82%"></i></span><b>82</b></div>
+          <div class="bar def">Ball thief<span class="track"><i style="width:70%"></i></span><b>70</b></div>
+        </div>
+        <p class="foot">A percentile of 87 means he beats 87% of players with at least five games and ten minutes a game. Box scores only record blocks, steals and rebounds, so the defence bars show what he puts on the sheet, not how well he guards.</p>
+      </section>
+    </div>
+
+    <!-- game by game, records -->
+    <div class="grid eq">
+      <section class="card s7" id="pl-games" data-fold="closed" data-fold-sum="Last: R14 at ASV · 35 PIR, 29 PTS">
+        <div class="ch"><h2 class="ct">Game by game <span class="r">latest rounds</span></h2><span class="cs">scroll for more</span></div>
+        <div class="tw scroll" style="max-height:372px"><table class="dt plain headfix" id="games-table">
+          <thead><tr><th>Round</th><th style="text-align:left">Opponent</th><th>Min</th><th>PIR</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th></tr></thead>
+          <tbody>
+<tr><td data-v="14">R14</td><td style="text-align:left"><b>ASV (A)</b></td><td>30.7</td><td><span class="pirchip">35</span></td><td>29</td><td>8</td><td>2</td><td>3</td><td>1</td></tr>
+<tr><td data-v="13">R13</td><td style="text-align:left"><b>FBT (H)</b></td><td>28.8</td><td><span class="pirchip">36</span></td><td>22</td><td>11</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td data-v="12">R12</td><td style="text-align:left"><b>CZV (H)</b></td><td>25.9</td><td><span class="pirchip">17</span></td><td>10</td><td>5</td><td>1</td><td>4</td><td>1</td></tr>
+<tr><td data-v="11">R11</td><td style="text-align:left"><b>ZAL (H)</b></td><td>20.3</td><td><span class="pirchip">-2</span></td><td>5</td><td>3</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td data-v="10">R10</td><td style="text-align:left"><b>VBC (H)</b></td><td>19.1</td><td><span class="pirchip">7</span></td><td>6</td><td>4</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td data-v="9">R9</td><td style="text-align:left"><b>OLY (A)</b></td><td>21.7</td><td><span class="pirchip">13</span></td><td>16</td><td>5</td><td>2</td><td>1</td><td>1</td></tr>
+<tr><td data-v="8">R8</td><td style="text-align:left"><b>PAO (A)</b></td><td>23.8</td><td><span class="pirchip">7</span></td><td>9</td><td>4</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td data-v="7">R7</td><td style="text-align:left"><b>BAR (H)</b></td><td>21.5</td><td><span class="pirchip">10</span></td><td>6</td><td>8</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td data-v="6">R6</td><td style="text-align:left"><b>DUB (H)</b></td><td>15.4</td><td><span class="pirchip">19</span></td><td>16</td><td>3</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td data-v="5">R5</td><td style="text-align:left"><b>RMB (H)</b></td><td>17.9</td><td><span class="pirchip">14</span></td><td>11</td><td>3</td><td>0</td><td>2</td><td>0</td></tr>
+<tr><td data-v="4">R4</td><td style="text-align:left"><b>MTA (A)</b></td><td>27.0</td><td><span class="pirchip">32</span></td><td>23</td><td>8</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td data-v="3">R3</td><td style="text-align:left"><b>KBA (A)</b></td><td>23.3</td><td><span class="pirchip">19</span></td><td>17</td><td>6</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td data-v="2">R2</td><td style="text-align:left"><b>VIR (H)</b></td><td>26.2</td><td><span class="pirchip">16</span></td><td>11</td><td>7</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td data-v="1">R1</td><td style="text-align:left"><b>PAR (A)</b></td><td>27.5</td><td><span class="pirchip">9</span></td><td>6</td><td>7</td><td>3</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="card s5" id="pl-records" data-fold="closed" data-fold-sum="Max PIR 36 · last 5 PIR 18.6 (+2.0)">
+        <div class="ch"><h2 class="ct">Season records <span class="r">form vs average</span></h2><span class="cs">1 double-double</span></div>
+        <div class="kpis">
+          <div><b>36</b><span>Max PIR</span></div>
+          <div><b>29</b><span>Max points</span></div>
+          <div><b>11</b><span>Max rebounds</span></div>
+          <div><b>3</b><span>Max assists</span></div>
+        </div>
+        <div class="tw"><table class="dt plain" id="form-table">
+          <thead><tr><th>Stat</th><th>Season</th><th>Last 5</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>PIR</td><td>16.6</td><td>18.6</td><td><b class="up-t">+2.0</b></td></tr>
+            <tr><td>PTS</td><td>13.4</td><td>14.4</td><td><b class="up-t">+1.0</b></td></tr>
+            <tr><td>REB</td><td>5.9</td><td>6.2</td><td><b class="up-t">+0.3</b></td></tr>
+            <tr><td>AST</td><td>1.1</td><td>1.4</td><td><b class="up-t">+0.3</b></td></tr>
+            <tr><td>MIN</td><td>23.5</td><td>25.0</td><td><b class="up-t">+1.5</b></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </div>
+
+    <!-- shot map, player statistics, shot choice -->
+    <div class="grid eq">
+      <section class="card s5" id="pl-shotmap" data-fold="closed" data-fold-sum="117 shots · 59% made">
+        <div class="ch"><h2 class="ct">Shot map <span class="r">points by situation</span> <span class="tag-small">Login</span></h2><span class="cs">2026-27</span></div>
+        <div class="seg" id="shot-filter" role="group" aria-label="Filter shots">
+          <button aria-pressed="true" data-shots="all">All</button><button aria-pressed="false" data-shots="made">Makes</button><button aria-pressed="false" data-shots="miss">Misses</button><button aria-pressed="false" data-shots="two">Twos</button><button aria-pressed="false" data-shots="three">Threes</button>
+        </div>
+        <p class="h2" id="shot-summary" style="margin-top:12px;font-size:14px">117 shots · 69 made · 59% · 139 points</p>
+        <svg class="court" id="court" viewBox="-2 -2.5 104 81" role="img" aria-label="Half court with every shot: filled dots are makes, rings are misses">
+          <rect class="floor" x="-2" y="-2.5" width="104" height="81"/>
+          <rect class="plank" x="9.1" y="-2.5" width="11.1" height="81"/><rect class="plank" x="31.3" y="-2.5" width="11.1" height="81"/><rect class="plank" x="53.5" y="-2.5" width="11.1" height="81"/><rect class="plank" x="75.7" y="-2.5" width="11.1" height="81"/><rect class="plank" x="97.9" y="-2.5" width="4.1" height="81"/>
+          <rect class="paint" x="33.7" y="0" width="32.6" height="38.7"/>
+          <path class="ln" d="M0 78.5V0H100V78.5"/>
+          <rect class="ln" x="33.7" y="0" width="32.6" height="38.7"/>
+          <circle class="ln" cx="50" cy="38.7" r="12"/>
+          <path class="ln" d="M6 0V19.9A45 45 0 0 0 94 19.9V0"/>
+          <path class="ln" d="M41.7 10.5A8.3 8.3 0 0 0 58.3 10.5"/>
+          <path class="ln" d="M44 8H56"/>
+          <circle class="ln" cx="50" cy="10.5" r="1.5"/>
+          <g id="shots"></g>
+        </svg>
+        <div class="legend"><span><i class="dot"></i>made</span><span><i class="ring"></i>missed</span><span><i class="ring big"></i>bigger circle = three</span><span style="margin-left:auto">free throws not shown · court shown to just past the three-point line</span></div>
+        <div class="tw" style="margin-top:10px"><table class="dt plain" id="situations-table">
+          <thead><tr><th>Situation</th><th>Baskets</th><th>Points</th></tr></thead>
+          <tbody>
+            <tr><td>Half court</td><td>48</td><td>97</td></tr>
+            <tr><td>Fast break</td><td>8</td><td>16</td></tr>
+            <tr><td>Second chance</td><td>10</td><td>20</td></tr>
+            <tr><td>Off turnovers</td><td>10</td><td>20</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" style="margin:10px 0 0">One basket can count in two rows (a fast break after a steal, say), so the rows add up to more than his total. Free throws are left out.</p>
+      </section>
+
+      <section class="card s4" id="pl-stats" data-fold="closed" data-fold-sum="16.6 PIR · 13.4 PTS · 5.9 REB">
+        <div class="ch"><h2 class="ct">Player statistics</h2><span class="cs">season averages</span></div>
+        <div class="hero perf">
+          <h3 class="ct">Per game</h3>
+          <div class="facts">
+            <div class="fact"><b>16.6</b><span>PIR</span></div><div class="fact"><b>13.4</b><span>PTS</span></div><div class="fact"><b>5.9</b><span>REB</span></div><div class="fact"><b>1.1</b><span>AST</span></div><div class="fact"><b>23.5</b><span>MIN</span></div><div class="fact"><b>14</b><span>GP</span></div>
+          </div>
+        </div>
+        <div class="seg" id="stat-tabs" role="group" aria-label="Statistic group">
+          <button aria-pressed="true" data-show="#st-attack">Attack</button><button aria-pressed="false" data-show="#st-reb">Rebounding</button><button aria-pressed="false" data-show="#st-create">Playmaking</button><button aria-pressed="false" data-show="#st-def">Defence</button><button aria-pressed="false" data-show="#st-eff">Efficiency</button>
+        </div>
+        <div class="rowbar" style="margin:14px 0 4px;justify-content:space-between"><span class="lab">Percentile vs forwards</span>
+          <span class="legend"><span><i style="background:var(--red)"></i>Weak</span><span><i style="background:var(--amber)"></i>Average</span><span><i style="background:var(--green2)"></i>Very good</span><span><i style="background:var(--accent)"></i>League best</span></span></div>
+        <div id="st-attack">
+          <div class="prow g-best">Points<span class="track"><i style="width:95%"></i></span><b>13.4</b><span class="tag tag-best">league best</span></div>
+          <div class="prow g-weak">Threes made<span class="track"><i style="width:9%"></i></span><b>0.1</b><span class="tag tag-boom">weak</span></div>
+          <div class="prow g-best">Free throws made<span class="track"><i style="width:95%"></i></span><b>3.0</b><span class="tag tag-best">league best</span></div>
+          <div class="prow g-weak">Three-point %<span class="track"><i style="width:9%"></i></span><b>7.1</b><span class="tag tag-boom">weak</span></div>
+        </div>
+        <div id="st-reb" hidden>
+          <div class="prow g-best">Rebounds<span class="track"><i style="width:95%"></i></span><b>5.9</b><span class="tag tag-best">league best</span></div>
+          <div class="prow g-best">Offensive<span class="track"><i style="width:95%"></i></span><b>2.3</b><span class="tag tag-best">league best</span></div>
+          <div class="prow g-best">Defensive<span class="track"><i style="width:92%"></i></span><b>3.6</b><span class="tag tag-best">league best</span></div>
+        </div>
+        <div id="st-create" hidden>
+          <div class="prow g-mid">Assists<span class="track"><i style="width:45%"></i></span><b>1.1</b><span class="tag tag-bal">average</span></div>
+          <div class="prow g-weak">Assists per turnover<span class="track"><i style="width:12%"></i></span><b>0.40</b><span class="tag tag-boom">weak</span></div>
+        </div>
+        <div id="st-def" hidden>
+          <div class="prow g-best">Steals<span class="track"><i style="width:92%"></i></span><b>0.9</b><span class="tag tag-best">league best</span></div>
+          <div class="prow g-best">Blocks<span class="track"><i style="width:93%"></i></span><b>0.6</b><span class="tag tag-best">league best</span></div>
+        </div>
+        <div id="st-eff" hidden>
+          <div class="prow g-best">PIR<span class="track"><i style="width:95%"></i></span><b>16.6</b><span class="tag tag-best">league best</span></div>
+          <div class="prow g-good">TS%<span class="track"><i style="width:75%"></i></span><b>64.8</b><span class="tag tag-safe">very good</span></div>
+          <div class="prow g-good">eFG%<span class="track"><i style="width:72%"></i></span><b>60.4</b><span class="tag tag-safe">very good</span></div>
+          <div class="prow g-weak">+/-<span class="track"><i style="width:14%"></i></span><b>-6.4</b><span class="tag tag-boom">weak</span></div>
+        </div>
+      </section>
+
+      <section class="card s3" id="pl-shotchoice" data-fold="closed" data-fold-sum="1.21 points per shot · paint 48% of shots">
+        <div class="ch"><h2 class="ct">Shot choice <span class="r">by zone</span> <span class="tag-small">Login</span></h2><span class="cs">1.21 points per shot</span></div>
+        <p class="foot" style="margin:0">120 shots this season at 1.21 points each. The zones cover 117 of them; three had no court position recorded. Free throws are left out.</p>
+        <div class="zone"><div class="zh"><span class="zt"><b>At the rim</b>29 shots · 24.8% of his shots · 96.6% made</span><span class="pps">1.93<small>league 1.89</small></span></div>
+          <div class="two"><div class="mini freq"><span>How often</span><div class="track"><i style="width:62%"></i></div><b>62</b></div><div class="mini"><span>Payoff</span><div class="track"><i style="width:50%"></i></div><b>50</b></div></div></div>
+        <div class="zone"><div class="zh"><span class="zt"><b>Paint</b>56 shots · 47.9% of his shots · 62.5% made</span><span class="pps up-t">1.25<small>league 1.16</small></span></div>
+          <div class="two"><div class="mini freq"><span>How often</span><div class="track"><i style="width:76%"></i></div><b>76</b></div><div class="mini"><span>Payoff</span><div class="track"><i style="width:73%"></i></div><b>73</b></div></div></div>
+        <div class="zone"><div class="zh"><span class="zt"><b>Mid-range</b>13 shots · 11.1% of his shots · 30.8% made</span><span class="pps dn-t">0.62<small>league 0.77</small></span></div><div class="none">Too few attempts for a league rank.</div></div>
+        <div class="zone"><div class="zh"><span class="zt"><b>Long two</b>5 shots · 4.3% of his shots · 20% made</span><span class="pps dn-t">0.40<small>league 0.87</small></span></div><div class="none">Too few attempts for a league rank.</div></div>
+        <div class="zone"><div class="zh"><span class="zt"><b>Three</b>14 shots · 12% of his shots · 7.1% made</span><span class="pps dn-t">0.21<small>league 1.07</small></span></div><div class="none">Too few attempts for a league rank.</div></div>
+        <p class="foot">The big number is points per shot from that zone. The bars rank him (0–100) against players who shoot enough from there. Payoff ranks are pulled toward the league average when the sample is small.</p>
+      </section>
+    </div>
+
+    <!-- all averages, form trend -->
+    <div class="grid eq">
+      <section class="card s6" id="pl-averages" data-fold="closed" data-fold-sum="13.4 PTS · 5.9 REB · 1.1 AST · 23.5 MIN">
+        <div class="ch"><h2 class="ct">Per-game averages <span class="r">all stats</span></h2><span class="cs">14 games</span></div>
+        <div class="kpis" style="gap:14px 30px">
+          <div><b>13.4</b><span>PTS</span></div><div><b>5.9</b><span>REB</span></div><div><b>2.3</b><span>OREB</span></div><div><b>3.6</b><span>DREB</span></div><div><b>1.1</b><span>AST</span></div><div><b>0.9</b><span>STL</span></div><div><b>0.6</b><span>BLK</span></div><div><b>2.4</b><span>TOV</span></div><div><b>2.3</b><span>Fouls</span></div>
+          <div><b>23.5</b><span>MIN</span></div><div><b>16.6</b><span>PIR</span></div><div><b>0.40</b><span>AST/TO</span></div><div><b>67.0</b><span>2P%</span></div><div><b>7.1</b><span>3P%</span></div><div><b>76.4</b><span>FT%</span></div><div><b>60.4</b><span>eFG%</span></div>
+        </div>
+      </section>
+      <section class="card s6" id="pl-trend" data-fold="closed" data-fold-sum="PIR 17, 36, 35 in the last three rounds">
+        <div class="ch"><h2 class="ct">Form trend <span class="r">per round</span></h2><span class="cs" id="trend-label">PIR</span></div>
+        <div class="seg" id="trend-stat" role="group" aria-label="Statistic to chart">
+          <button aria-pressed="true" data-chart="#trend-chart" data-values="9,16,19,32,14,19,10,7,13,7,-2,17,36,35">PIR</button>
+          <button aria-pressed="false" data-chart="#trend-chart" data-values="6,11,17,23,11,16,6,9,16,6,5,10,22,29">PTS</button>
+          <button aria-pressed="false" data-chart="#trend-chart" data-values="7,7,6,8,3,3,8,4,5,4,3,5,11,8">REB</button>
+          <button aria-pressed="false" data-chart="#trend-chart" data-values="3,0,1,1,0,0,0,1,2,0,2,1,2,2">AST</button>
+          <button aria-pressed="false" data-chart="#trend-chart" data-values="0,0,0,0,2,0,0,0,1,0,2,4,1,3">STL</button>
+          <button aria-pressed="false" data-chart="#trend-chart" data-values="0,0,0,0,0,1,0,1,1,2,1,1,0,1">BLK</button>
+          <button aria-pressed="false" data-chart="#trend-chart" data-values="4,2,1,0,0,1,4,3,6,1,3,2,1,6">TOV</button>
+          <button aria-pressed="false" data-chart="#trend-chart" data-values="28,26,23,27,18,15,22,24,22,19,20,26,29,31">MIN</button>
+          <button aria-pressed="false" data-chart="#trend-chart" data-values="0,0,0,0,0,0,1,0,0,0,0,0,0,0">3PM</button>
+        </div>
+        <div class="chartbox" style="margin-top:8px"><svg class="chart" id="trend-chart" role="img" aria-label="Chosen statistic per round, rounds 1 to 14" data-h="170" data-values="9,16,19,32,14,19,10,7,13,7,-2,17,36,35" data-labels="R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13,R14"></svg></div>
+      </section>
+    </div>
+
+    <!-- career -->
+    <section class="card" id="pl-career" data-fold="closed" data-fold-sum="4 seasons · 91 games · 13.6 career PIR">
+      <div class="ch"><h2 class="ct">Career <span class="r">season by season</span></h2><span class="cs">4 seasons · 3 clubs</span></div>
+      <div class="kpis boxed">
+        <div><b>91</b><span>Games</span></div><div><b>985</b><span>Points</span></div><div><b>449</b><span>Rebounds</span></div><div><b>69</b><span>Assists</span></div><div><b>13.6</b><span style="color:var(--accent-text)">Career PIR</span></div>
+      </div>
+      <div class="tw"><table class="dt plain" id="career-table" data-phone-order="0,1,2,4,5,3">
+        <thead><tr><th>Season</th><th style="text-align:left">Club</th><th>GP</th><th>Min</th><th>PIR</th><th>PTS</th><th>REB</th><th>AST</th></tr></thead>
+        <tbody>
+          <tr><td>2026-27<i class="live" title="Season in progress"></i></td><td data-v="MIL"><span class="who"><img class="crest sm" src="img/club-mil.png" alt="">MIL</span></td><td>14</td><td>23.5</td><td><span class="pirchip">16.6</span></td><td>13.4</td><td>5.9</td><td>1.1</td></tr>
+          <tr><td>2025-26</td><td data-v="ZAL"><span class="who"><img class="crest sm" src="img/club-zal.png" alt="">ZAL</span></td><td>42</td><td>23.6</td><td><span class="pirchip">17.1</span></td><td>13.2</td><td>6.5</td><td>0.8</td></tr>
+          <tr><td>2024-25</td><td data-v="OLY"><span class="who"><img class="crest sm" src="img/club-oly.png" alt="">OLY</span></td><td>18</td><td>12.8</td><td><span class="pirchip">6.3</span></td><td>5.8</td><td>2.6</td><td>0.6</td></tr>
+          <tr><td>2023-24</td><td data-v="OLY"><span class="who"><img class="crest sm" src="img/club-oly.png" alt="">OLY</span></td><td>17</td><td>13.9</td><td><span class="pirchip">10.2</span></td><td>8.1</td><td>2.9</td><td>0.5</td></tr>
+        </tbody>
+        <tfoot><tr class="total"><td>Career</td><td style="text-align:left">average</td><td>91</td><td>19.7</td><td>13.6</td><td>10.8</td><td>4.9</td><td>0.8</td></tr></tfoot>
+      </table></div>
+      <p class="note" style="margin:10px 0 0">Averages per game played. A season with two clubs gets one row per club. The season with a dot is still being played, so its row will change.</p>
+    </section>
+
+    <!-- round awards -->
+    <section class="card" id="pl-awards" data-fold="closed" data-fold-sum="MVP of the round 2× · Guardian 2× · On fire 1×">
+      <div class="ch"><h2 class="ct">Round awards</h2><span class="cs">2026-27</span></div>
+      <div class="awards">
+        <div>
+          <div class="sub" style="margin-top:0">Won by Wright</div>
+          <div class="award"><span>MVP of the round<small>Highest PIR of the round</small></span><span class="chipv">2× · rounds 13, 14</span></div>
+          <div class="award"><span>Guardian<small>Most steals plus blocks</small></span><span class="chipv">2× · rounds 12, 14</span></div>
+          <div class="award"><span>On fire<small>Most points</small></span><span class="chipv">1× · round 14</span></div>
+        </div>
+        <div>
+          <div class="sub" style="margin-top:0">All six awards</div>
+          <div class="awkey">
+            <div class="won">MVP of the round<small>Highest PIR</small></div>
+            <div class="won">On fire<small>Most points</small></div>
+            <div class="won">Guardian<small>Most steals plus blocks</small></div>
+            <div>Conductor<small>Most assists</small></div>
+            <div>Rebounder<small>Most rebounds</small></div>
+            <div>Best value<small>Best return for price</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="margin:12px 0 0">Each award goes to the round's leader in one category. The meanings are our reading of the box scores, not official rules. Outlined tiles are the ones Wright has won.</p>
+    </section>
+
+    <!-- versus opponents, domestic league -->
+    <div class="grid eq">
+      <section class="card s6" id="pl-opponents" data-fold="closed" data-fold-sum="21 opponents · next: Hapoel TLV, 20 PTS a game">
+        <div class="ch" style="margin-bottom:4px"><h2 class="ct">Against each opponent</h2></div>
+        <p class="inline-meta">21 opponents · seasons 2026-27, 2025-26, 2024-25, 2023-24</p>
+        <div class="tw scroll" style="max-height:470px"><table class="dt plain headfix" id="opponents-table" data-phone-order="0,1,7,3,2,4,5,6">
+          <thead><tr><th>Opponent</th><th>GP</th><th>Min</th><th>PTS</th><th>REB</th><th>AST</th><th>Max</th><th>PIR</th></tr></thead>
+          <tbody>
+<tr class="next"><td data-v="Hapoel TLV"><span class="who"><img class="crest" src="img/club-hta.png" alt=""><span>Hapoel TLV<span class="nexttag">Next opponent</span></span></span></td><td>2</td><td>24.1</td><td><b>20</b></td><td>4.5</td><td>0.5</td><td>25</td><td class="acc">22.5</td></tr>
+<tr><td data-v="Fenerbahce"><span class="who"><img class="crest" src="img/club-ulk.png" alt="">Fenerbahce</span></td><td>10</td><td>23.8</td><td><b>12.3</b></td><td>5.6</td><td>0.7</td><td>22</td><td class="acc">14.8</td></tr>
+<tr><td data-v="Barcelona"><span class="who"><img class="crest" src="img/club-bar.png" alt="">Barcelona</span></td><td>8</td><td>15.9</td><td><b>8.3</b></td><td>5.6</td><td>0.1</td><td>18</td><td class="acc">12.4</td></tr>
+<tr><td data-v="Real Madrid"><span class="who"><img class="crest" src="img/club-mad.png" alt="">Real Madrid</span></td><td>7</td><td>12.4</td><td><b>6.6</b></td><td>1.7</td><td>0.3</td><td>16</td><td class="acc">5.4</td></tr>
+<tr><td data-v="Panathinaikos"><span class="who"><img class="crest" src="img/club-pan.png" alt="">Panathinaikos</span></td><td>6</td><td>18.1</td><td><b>13.5</b></td><td>3.2</td><td>1.0</td><td>22</td><td class="acc">13.0</td></tr>
+<tr><td data-v="ASVEL"><span class="who"><img class="crest" src="img/club-asv.png" alt="">ASVEL</span></td><td>6</td><td>17.5</td><td><b>11.8</b></td><td>4.7</td><td>0.8</td><td>29</td><td class="acc">17.2</td></tr>
+<tr><td data-v="Maccabi"><span class="who"><img class="crest" src="img/club-tel.png" alt="">Maccabi</span></td><td>5</td><td>21.5</td><td><b>13.8</b></td><td>6.4</td><td>0.8</td><td>23</td><td class="acc">19.0</td></tr>
+<tr><td data-v="Crvena Zvezda"><span class="who"><img class="crest" src="img/club-red.png" alt="">Crvena Zvezda</span></td><td>4</td><td>20.1</td><td><b>12.3</b></td><td>4.3</td><td>1.0</td><td>20</td><td class="acc">15.0</td></tr>
+<tr><td data-v="Virtus"><span class="who"><img class="crest" src="img/club-vir.png" alt="">Virtus</span></td><td>4</td><td>20.0</td><td><b>12.0</b></td><td>5.8</td><td>0.3</td><td>19</td><td class="acc">15.8</td></tr>
+<tr><td data-v="Valencia"><span class="who"><img class="crest" src="img/club-pam.png" alt="">Valencia</span></td><td>4</td><td>23.7</td><td><b>11.8</b></td><td>6.8</td><td>0.8</td><td>20</td><td class="acc">17.5</td></tr>
+<tr><td data-v="Bayern"><span class="who"><img class="crest" src="img/club-mun.png" alt="">Bayern</span></td><td>4</td><td>21.0</td><td><b>9.8</b></td><td>4.3</td><td>0.5</td><td>16</td><td class="acc">12.3</td></tr>
+<tr><td data-v="Partizan"><span class="who"><img class="crest" src="img/club-par.png" alt="">Partizan</span></td><td>4</td><td>22.4</td><td><b>9.3</b></td><td>6.5</td><td>2.5</td><td>17</td><td class="acc">16.0</td></tr>
+<tr><td data-v="Baskonia"><span class="who"><img class="crest" src="img/club-bas.png" alt="">Baskonia</span></td><td>4</td><td>15.9</td><td><b>8.3</b></td><td>4.3</td><td>0.3</td><td>17</td><td class="acc">8.8</td></tr>
+<tr><td data-v="Efes"><span class="who"><img class="crest" src="img/club-ist.png" alt="">Efes</span></td><td>4</td><td>15.5</td><td><b>7.0</b></td><td>1.3</td><td>0.5</td><td>11</td><td class="acc">4.5</td></tr>
+<tr><td data-v="Olympiacos"><span class="who"><img class="crest" src="img/club-oly.png" alt="">Olympiacos</span></td><td>3</td><td>27.2</td><td><b>14.3</b></td><td>9.3</td><td>1.7</td><td>16</td><td class="acc">19.7</td></tr>
+<tr><td data-v="Dubai"><span class="who"><img class="crest" src="img/club-dub.png" alt="">Dubai</span></td><td>3</td><td>22.0</td><td><b>13.7</b></td><td>4.7</td><td>0.0</td><td>16</td><td class="acc">15.3</td></tr>
+<tr><td data-v="Monaco"><span class="who"><span class="crest ph" title="No crest image">MC</span>Monaco</span></td><td>3</td><td>19.2</td><td><b>10.3</b></td><td>5.7</td><td>0.7</td><td>21</td><td class="acc">13.7</td></tr>
+<tr><td data-v="Milan"><span class="who"><img class="crest" src="img/club-mil.png" alt="">Milan</span></td><td>3</td><td>25.2</td><td><b>10.0</b></td><td>5.0</td><td>1.7</td><td>15</td><td class="acc">10.0</td></tr>
+<tr><td data-v="Zalgiris"><span class="who"><img class="crest" src="img/club-zal.png" alt="">Zalgiris</span></td><td>3</td><td>18.4</td><td><b>6.0</b></td><td>3.3</td><td>1.0</td><td>11</td><td class="acc">4.0</td></tr>
+<tr><td data-v="ALBA Berlin"><span class="who"><span class="crest ph" title="No crest image">AB</span>ALBA Berlin</span></td><td>2</td><td>19.1</td><td><b>11.5</b></td><td>4.0</td><td>1.0</td><td>15</td><td class="acc">16.0</td></tr>
+<tr><td data-v="Paris"><span class="who"><img class="crest" src="img/club-prs.png" alt="">Paris</span></td><td>2</td><td>20.5</td><td><b>11.0</b></td><td>12.0</td><td>1.5</td><td>16</td><td class="acc">27.0</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="card s6" id="pl-domestic" data-fold="closed" data-fold-sum="Serie A · 13.4 PIR in 11 games">
+        <div class="ch" style="margin-bottom:4px"><h2 class="ct">Domestic league</h2></div>
+        <p class="inline-meta">1 league</p>
+        <p class="inline-meta"><b>Serie A (LBA)</b> · 11 games this season · average 13.4 PIR, 22.5 MIN</p>
+        <div class="tw"><table class="dt plain" id="domestic-table">
+          <thead><tr><th>Last 5</th><th>Min</th><th>PIR</th><th>PTS</th><th>REB</th><th>AST</th></tr></thead>
+          <tbody>
+            <tr><td data-v="9">R9 · Tortona <span class="muted" style="font-weight:500">22 Nov</span></td><td>28</td><td><b>16</b></td><td>12</td><td>9</td><td>0</td></tr>
+            <tr><td data-v="8">R8 · Udine <span class="muted" style="font-weight:500">15 Nov</span></td><td>24</td><td><b>14</b></td><td>13</td><td>3</td><td>0</td></tr>
+            <tr><td data-v="7">R7 · Trento <span class="muted" style="font-weight:500">8 Nov</span></td><td>14</td><td><b>6</b></td><td>11</td><td>5</td><td>0</td></tr>
+            <tr><td data-v="6">R6 · Cantu <span class="muted" style="font-weight:500">2 Nov</span></td><td>20</td><td><b>10</b></td><td>8</td><td>6</td><td>0</td></tr>
+            <tr><td data-v="5">R5 · Virtus Bologna <span class="muted" style="font-weight:500">25 Oct</span></td><td>23</td><td><b>12</b></td><td>15</td><td>4</td><td>0</td></tr>
+          </tbody>
+        </table></div>
+        <p class="foot">He plays 22.5 minutes a game in Serie A and 23.5 in the EuroLeague.</p>
+        <p class="foot">Milan allow 81.3 points and 33.2 rebounds a game in Serie A (9 games).</p>
+        <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+          <p class="inline-meta"><span class="lab" style="color:var(--ink)">Between rounds</span> · before R15 · 24 Nov 22:45 to 3 Dec 19:45</p>
+          <p class="foot" style="margin:0">Milan played no domestic game in this gap.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- with and without teammates (login only) -->
+    <div class="locked">
+      <div class="content">
+        <section class="card">
+          <div class="ch" style="margin-bottom:4px"><h2 class="ct">With and without teammates <span class="tag-small">Login</span></h2>
+            <label class="lab" for="wo-injured" style="display:flex;align-items:center;gap:8px">When injured:
+              <select class="sel" id="wo-injured"><option>Pick a teammate</option><option>Devon Hall (0 missed)</option><option>Leandro Bolmaro (1 missed)</option><option>Marko Guduric (1 missed)</option><option>Alec Peters (2 missed)</option><option>Darius Thompson (0 missed)</option><option>RJ Cole (0 missed)</option><option>Jason Burnell (0 missed)</option><option>Garrison Mathews (1 missed)</option><option>Devin Booker (5 missed)</option><option>Giampaolo Ricci (4 missed)</option><option>Ousmane Diop (6 missed)</option><option>Stefano Tonut (13 missed)</option><option>Diego Flaccadori (13 missed)</option><option>Nicola Akele (13 missed)</option><option>Ze'Rik Onyema (14 missed)</option></select></label></div>
+          <p class="inline-meta">8 teammates · season 2026-27</p>
+          <p class="inline-meta" id="wo-note" aria-live="polite"></p>
+          <div class="tw"><table class="dt plain" id="onoff-table">
+            <thead>
+              <tr><td class="grp"></td><td class="grp" colspan="5">On court together</td><td class="grp split" colspan="5">Without him</td><td class="grp"></td></tr>
+              <tr><th>Teammate</th><th>Min</th><th>PTS</th><th>REB</th><th>AST</th><th>PIR</th><th class="split">Min</th><th>PTS</th><th>REB</th><th>AST</th><th>PIR</th><th>PIR change</th></tr>
+            </thead>
+            <tbody>
+<tr><td><span class="who"><img class="av" src="img/p-hall-devon.png" alt="">Devon Hall</span></td><td>243</td><td>23.0</td><td>10.0</td><td>2.0</td><td>29.3</td><td class="split">85</td><td>22.0</td><td>9.8</td><td>1.4</td><td>25.3</td><td><b class="up-t">+4.0</b></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-peters-alec.png" alt="">Alec Peters</span></td><td>197</td><td>21.7</td><td>11.1</td><td>1.6</td><td>29.8</td><td class="split">131</td><td>24.4</td><td>8.2</td><td>2.1</td><td>25.9</td><td><b class="up-t">+3.9</b></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-thompson-darius.png" alt="">Darius Thompson</span></td><td>176</td><td>22.1</td><td>10.0</td><td>2.0</td><td>29.1</td><td class="split">153</td><td>23.5</td><td>9.9</td><td>1.6</td><td>27.2</td><td><b class="up-t">+1.9</b></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-bolmaro-leandro.png" alt="">Leandro Bolmaro</span></td><td>158</td><td>21.8</td><td>9.6</td><td>2.3</td><td>26.6</td><td class="split">171</td><td>23.7</td><td>10.3</td><td>1.4</td><td>29.7</td><td><b class="dn-t">-3.1</b></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-guduric-marko.png" alt="">Marko Guduric</span></td><td>147</td><td>20.9</td><td>9.8</td><td>2.7</td><td>28.0</td><td class="split">182</td><td>24.2</td><td>10.1</td><td>1.1</td><td>28.4</td><td><b class="dn-t">-0.4</b></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-cole-rj.png" alt="">RJ Cole</span></td><td>145</td><td>21.3</td><td>10.0</td><td>0.6</td><td>22.7</td><td class="split">184</td><td>23.9</td><td>10.0</td><td>2.8</td><td>32.6</td><td><b class="dn-t">-9.9</b></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-mathews-garrison.png" alt="">Garrison Mathews</span></td><td>91</td><td>27.4</td><td>9.7</td><td>1.3</td><td>33.1</td><td class="split">238</td><td>21.0</td><td>10.1</td><td>2.0</td><td>26.4</td><td><b class="up-t">+6.7</b></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-burnell-jason.png" alt="">Jason Burnell</span></td><td>84</td><td>25.4</td><td>7.2</td><td>1.4</td><td>21.1</td><td class="split">245</td><td>21.9</td><td>10.9</td><td>2.0</td><td>30.7</td><td><b class="dn-t">-9.6</b></td></tr>
+            </tbody>
+          </table></div>
+          <p class="foot">Wright's numbers per 40 minutes, split by whether each teammate was on the court with him. Worked out from the play-by-play record.</p>
+        </section>
+      </div>
+      <div class="lockmsg"><div class="lockbox"><h3>Sign in to see on/off numbers</h3><p>Free account. No payment.</p><a class="btn" href="login.html">Sign in</a></div></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+<script>
+/* shot map: "x y" in court units (100 wide, baseline at the top); a trailing L marks a three */
+(function () {
+  var MADE = '51.2 12.2;51.7 24.7;42.9 13.8;50.0 11.3;26.2 15.9;49.2 11.3;40.8 15.9;42.1 15.1;44.6 19.7;47.9 11.7;42.1 15.5;50.0 10.9;20.7 13.4;42.9 11.3;45.9 15.5;49.6 20.9;54.6 22.6;54.6 22.2;52.5 13.8;50.0 13.4;48.8 36.8;44.6 20.1;49.2 11.3;67.5 14.2;44.6 13.4;53.7 15.9;50.0 11.7;42.1 16.8;49.2 19.7;53.7 59.0 L;50.0 16.8;48.3 17.2;49.2 10.5;49.2 13.0;46.7 15.1;49.6 11.7;49.2 12.2;60.0 31.4;50.0 10.9;55.0 13.4;55.0 17.6;56.3 12.6;50.8 10.9;50.8 10.5;50.4 12.6;50.8 11.3;44.2 15.1;50.8 10.1;50.0 11.3;50.0 17.6;50.8 10.9;49.2 12.2;50.0 11.3;50.0 17.6;50.0 11.7;50.0 12.6;65.5 42.2;57.1 15.5;50.0 11.7;45.4 14.2;44.6 14.6;50.0 10.9;49.6 10.9;47.1 16.8;45.0 13.8;49.2 11.3;45.9 15.5;50.4 11.3;50.0 11.7';
+  var MISS = '63.3 19.7;4.9 17.2 L;14.5 20.1;29.5 13.4;57.1 65.2 L;65.9 17.6;28.7 57.7 L;75.1 12.2;43.3 59.8 L;52.5 18.4;47.5 33.5;40.8 26.8;14.1 43.5 L;45.9 38.9;50.8 38.5;51.7 20.1;50.4 12.6;41.7 13.4;53.7 59.8 L;6.5 12.6 L;44.2 16.8;17.0 43.5 L;41.7 15.9;50.0 20.5;47.9 19.7;47.9 18.0;30.4 15.1;40.4 23.4;17.8 46.0 L;49.6 22.6;34.1 31.8;78.8 47.3 L;61.3 11.7;61.7 38.5;49.6 39.8;41.7 14.6;50.0 23.8;50.0 31.8;42.1 13.8;51.7 18.4;38.3 17.6;69.2 53.1 L;43.3 13.8;51.7 15.9;24.5 51.0 L;50.0 13.8;34.5 54.8 L;42.1 11.7';
+  var g = document.getElementById('shots'), sum = document.getElementById('shot-summary');
+  function parse(s, made) { return s.split(';').map(function (p) { var a = p.split(' '); return { x: a[0], y: a[1], three: a[2] === 'L', made: made }; }); }
+  var all = parse(MISS, false).concat(parse(MADE, true));
+  function draw(kind) {
+    var list = all.filter(function (s) { return kind === 'made' ? s.made : kind === 'miss' ? !s.made : kind === 'two' ? !s.three : kind === 'three' ? s.three : true; });
+    g.innerHTML = list.map(function (s) { return '<circle class="' + (s.made ? 'made' : 'miss') + '" cx="' + s.x + '" cy="' + s.y + '" r="' + (s.three ? 1.7 : 1.2) + '"/>'; }).join('');
+    var made = list.filter(function (s) { return s.made; }), pts = made.reduce(function (n, s) { return n + (s.three ? 3 : 2); }, 0);
+    sum.textContent = list.length + ' shots · ' + made.length + ' made · ' + Math.round(made.length / list.length * 100) + '% · ' + pts + ' points';
+  }
+  draw('all');
+  document.getElementById('shot-filter').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) draw(b.getAttribute('data-shots')); });
+  /* "When injured": say how many games the chosen teammate missed and mark his row in the table */
+  var wo = document.getElementById('wo-injured'), woNote = document.getElementById('wo-note');
+  wo.addEventListener('change', function () {
+    var m = /^(.*) \((\d+) missed\)$/.exec(wo.value), rows = document.querySelectorAll('#onoff-table tbody tr');
+    [].forEach.call(rows, function (r) { r.classList.toggle('pick', !!m && r.cells[0].textContent.trim() === m[1]); });
+    if (!m) { woNote.textContent = ''; return; }
+    var n = +m[2];
+    woNote.innerHTML = '<b>' + m[1] + '</b> ' + (n === 0 ? 'has not missed a game this season, so there is nothing to compare yet.' : 'has missed ' + n + (n === 1 ? ' game' : ' games') + ' this season. His row is marked below where he shares the court with Wright.');
+  });
+  document.getElementById('trend-stat').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) document.getElementById('trend-label').textContent = b.textContent; });
+})();
+</script>
+</body>
+</html>

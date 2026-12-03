@@ -1,0 +1,46 @@
+<title>Euro Fantasy Hoops Mock-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a short intro, then one card per mock-up page in a grid, grouped open / login-only. Dark graphite by design, matching the site. */
+:root{color-scheme:dark;--bg:#15171b;--card:#20242a;--tile:#15171b;--ink:#f1f2f4;--ink2:#b4b9c2;--line:#ffffff1a;--accent:#ff8a4a;--accent-text:#ffab78;--btn-a:#e2601f;--btn-b:#c2410c;--on:#ffffff}
+body{background:var(--bg);color:var(--ink);font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent-text)}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.8px;line-height:1.1;margin:4px 0 0;text-wrap:balance}
+h2{font-size:11.5px;font-weight:700;letter-spacing:1.035px;text-transform:uppercase;margin:10px 0 0}
+p{margin:0;color:var(--ink2);max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+a.pg{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:22px;padding:16px 17px;color:inherit;text-decoration:none;box-shadow:0 12px 28px -8px #0000009e,0 2px 6px #00000066,inset 0 1px 0 #ffffff0f}
+a.pg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a.pg:hover{background:#272b32}
+a.pg b{font-size:17px;font-weight:700;letter-spacing:-.3px}
+a.pg span{font-size:13px;color:var(--ink2)}
+a.pg em{font-style:normal;font-size:11px;font-weight:700;color:var(--accent-text);margin-top:auto;padding-top:6px}
+a.pg.main{background:linear-gradient(135deg,#d9571a,#8a3408);color:var(--on)}
+a.pg.main span,a.pg.main em{color:var(--on);opacity:.9}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+</style>
+<div class="wrap">
+  <div><span class="eyebrow">Design mock-up for approval</span><h1>Euro Fantasy Hoops, all pages</h1></div>
+  <p>Eleven pages in the graphite design, in English. Open any page below; the header on each page links to the others, and the sun button switches light and dark. Numbers are real where we already have them and examples elsewhere.</p>
+
+  <h2>Open to everyone</h2>
+  <div class="grid">
+    <a class="pg main" href="dashboard.html"><b>Dashboard</b><span>Round status, fixtures, player of the round, injuries, standings, value board, all-players table.</span><em>Start here →</em></a>
+    <a class="pg" href="player.html"><b>Player page</b><span>Moses Wright: charts, next games, role, shot map, career, opponents.</span><em>Open →</em></a>
+    <a class="pg" href="preview.html"><b>Round preview</b><span>Difficulty per team, win chances, pick lists, absences per club.</span><em>Open →</em></a>
+    <a class="pg" href="injuries.html"><b>Injury report</b><span>Every listed player with status, note and filters.</span><em>Open →</em></a>
+    <a class="pg" href="club.html"><b>Club page</b><span>Baskonia: next games, form, ratings, roster, injuries.</span><em>Open →</em></a>
+    <a class="pg" href="match.html"><b>Match page</b><span>Real Madrid v Barcelona: win chance, absences, head to head, comparison.</span><em>Open →</em></a>
+  </div>
+
+  <h2>Needs a free login</h2>
+  <div class="grid">
+    <a class="pg" href="compare.html"><b>Player comparison<span class="tag">Login</span></b><span>Up to four players side by side.</span><em>Open →</em></a>
+    <a class="pg" href="projections.html"><b>Projections<span class="tag">Login</span></b><span>Expected fantasy points for the next three rounds.</span><em>Open →</em></a>
+    <a class="pg" href="prices.html"><b>Price radar<span class="tag">Login</span></b><span>Likely price risers and fallers.</span><em>Open →</em></a>
+    <a class="pg" href="login.html"><b>Sign in</b><span>Google or an emailed link. No password.</span><em>Open →</em></a>
+    <a class="pg" href="account.html"><b>Your account</b><span>Followed players, theme, sign out, delete account.</span><em>Open →</em></a>
+  </div>
+</div>

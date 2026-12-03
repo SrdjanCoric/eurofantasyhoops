@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Real Madrid v Barcelona: Round 15 | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.mhead{text-align:center}
+.mhead .top{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink2)}
+.mhead .teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;padding:14px 0}
+.mhead .tm{display:flex;align-items:center;gap:14px;min-width:0;text-align:left}
+.mhead .tm.r{flex-direction:row-reverse;text-align:right}
+.mhead .tm h2{margin:0 0 6px;font-size:clamp(17px,2.4vw,24px);font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.mhead .vs{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--faint)}
+.mhead .info{border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center}
+.seg.wide{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;background:var(--card);box-shadow:var(--sh-cell)}
+.seg.wide button{padding:10px 6px;font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 28px}
+.two h3{margin:0 0 8px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.wc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wc b{display:block;font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.1;font-variant-numeric:tabular-nums}
+.wc b.acc{font-size:15px;color:var(--accent-text)}
+.wc span span,.wc .k{font-size:11px;font-weight:600;color:var(--ink2)}
+.ab{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700}
+.ab:last-child{border-bottom:0}
+.ab .mt,.mt{font-size:11px;font-weight:600;color:var(--faint)}
+.h2h{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;font-weight:700;margin-bottom:12px}
+.h2h .side{display:flex;align-items:center;gap:10px}
+.h2h .side.r{justify-content:flex-end}
+.h2h .big{text-align:center;font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.1;font-variant-numeric:tabular-nums}
+.h2h .big small{display:block;font-size:11px;font-weight:600;color:var(--ink2);letter-spacing:0}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:var(--tile);border-radius:12px;padding:8px 14px;box-shadow:var(--sh-chip);font-size:13px;font-weight:700}
+.gm .side{display:flex;align-items:center;gap:10px;min-width:0}
+.gm .side.r{justify-content:flex-end;text-align:right}
+.gm .mid{text-align:center;font-size:14px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.gm .mid small{display:block;font-size:11px;font-weight:500;color:var(--faint)}
+.gm .mid .win{color:var(--accent-text)}
+.cmphead{display:flex;justify-content:space-between;font-size:13px;font-weight:800;padding:0 4px}
+.cmphead span{display:flex;align-items:center;gap:8px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.cmp:last-child{border-bottom:0}
+.cmp .c{text-align:center;font-size:12.5px;color:var(--ink2);font-weight:600}
+.cmp .r{text-align:left}
+.cmp .ftxt{letter-spacing:3px;font-weight:800}
+.dt.vs td:nth-child(3){color:var(--ink);font-weight:800}
+.dt.vs th:first-child,.dt.vs td:first-child{width:55%}
+.pv h3{margin:0 0 6px;font-size:19px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+.pv p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--ink);max-width:980px}
+.pv p:last-child{margin-bottom:0}
+.pv p.lead{color:var(--ink2)}
+.pv .verdict{background:var(--raise)}
+.cmp small{font-size:11px;font-weight:600;color:var(--faint);margin:0 5px}
+.cmp .best{color:var(--accent-text)}
+.dt.left th,.dt.left td{text-align:right}
+.dt td .pct{display:inline-block;min-width:38px;text-align:right;font-size:11.5px;font-weight:700;margin-left:6px}
+.dt td small{color:var(--faint);font-size:11px;margin-left:5px}
+.coach{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 17px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.coach b{color:var(--ink)}
+@media (max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.mhead .tm,.mhead .tm.r{flex-direction:column;text-align:center;gap:8px}.mhead .tm .crest.lg{width:44px;height:44px}.seg.wide{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.wide button{font-size:12px;padding:9px 2px}.gm{padding:8px 10px;gap:8px}.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);font-size:12.5px}.cmp .c{font-size:11.5px}.cmp .ftxt{letter-spacing:1.5px}}
+@media (max-width:720px){.page .seg.wide{display:flex;padding:3px}.page .seg.wide button{flex:1 0 auto;font-size:13px;padding:0 13px;min-height:40px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="" data-bare></div>
+
+  <main class="stack">
+    <a class="backlink" href="dashboard.html">← Back to dashboard</a>
+
+    <section class="card mhead">
+      <h1 class="top" style="margin:0">Round 15 · 2026-27 <span style="position:absolute;left:-9999px">Real Madrid v Barcelona</span></h1>
+      <div class="teams">
+        <a class="tm" href="club.html"><img class="crest lg" src="img/club-mad.png" alt=""><div><h2>Real Madrid</h2><span class="form"><i class="l">L</i><i class="w">W</i><i class="l">L</i><i class="l">L</i><i class="w">W</i></span></div></a>
+        <span class="vs">VS</span>
+        <a class="tm r" href="club.html"><img class="crest lg" src="img/club-bar.png" alt=""><div><h2>Barcelona</h2><span class="form"><i class="w">W</i><i class="w">W</i><i class="l">L</i><i class="l">L</i><i class="l">L</i></span></div></a>
+      </div>
+      <div class="info"><span>Thu 3 Dec 2026, 20:45 CET</span><span>Movistar Arena</span><span>Referees: Robert Lottermoser, Thomas Bissuel, Manuel Attard</span></div>
+    </section>
+
+    <div class="seg wide" role="group" aria-label="Match sections" id="match-tabs">
+      <button id="tabbtn-overview" aria-pressed="true" data-show="#tab-overview">Overview</button><button id="tabbtn-h2h" aria-pressed="false" data-show="#tab-h2h">Head to head</button><button id="tabbtn-compare" aria-pressed="false" data-show="#tab-compare">Comparison</button><button id="tabbtn-fantasy" aria-pressed="false" data-show="#tab-fantasy">Fantasy</button>
+    </div>
+
+    <div class="stack" id="tab-overview">
+      <section class="card" id="mt-before" data-fold="open" data-fold-sum="Not played yet">
+        <div class="ch"><h2 class="ct">Before the game</h2></div>
+        <p class="small muted" style="margin:0">This game has not been played yet. The score, box score and shot chart appear here as soon as it ends and the data arrives.</p>
+      </section>
+      <section class="card" id="mt-difficulty" data-fold="open" data-fold-sum="Real Madrid 74% · Barcelona 26%">
+        <div class="ch"><h2 class="ct">Difficulty and win chance</h2><span class="cs">difficulty: 1 easiest · 5 hardest</span></div>
+        <div class="two">
+          <div><h3><img class="crest" src="img/club-mad.png" alt="">Real Madrid</h3><div class="wc"><span class="fdr f2">2</span><span><b>74%</b><span>win chance</span></span><span><b class="acc">RMB +6.4</b><span>expected margin</span></span></div></div>
+          <div><h3><img class="crest" src="img/club-bar.png" alt="">Barcelona</h3><div class="wc"><span class="fdr f5">5</span><span><b>26%</b><span>win chance</span></span><span><b class="acc">BAR −6.4</b><span>expected margin</span></span></div></div>
+        </div>
+      </section>
+      <section class="card" id="mt-absences" data-fold="closed" data-fold-sum="Real Madrid 7 listed · Barcelona 6 listed">
+        <div class="ch"><h2 class="ct">Absences</h2><a class="backlink" href="injuries.html">Full injury report →</a></div>
+        <div class="two">
+          <div><h3><img class="crest" src="img/club-mad.png" alt="">Real Madrid</h3>
+<div class="ab"><a href="player.html">Alberto Abalde</a><span class="mt">F</span><span class="pill soft st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Gabriel Deck</a><span class="mt">F</span><span class="pill soft st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Mikael Jantunen</a><span class="mt">F</span><span class="pill soft st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Theo Maledon</a><span class="mt">G</span><span class="pill soft st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Usman Garuba</a><span class="mt">C</span><span class="pill soft st-out">Out</span><span class="mt">Rest of the season</span></div>
+<div class="ab"><a href="player.html">Maksym Shulga</a><span class="mt">F</span><span class="pill soft st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Olivier Sarr</a><span class="mt">C</span><span class="pill soft st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+          </div>
+          <div><h3><img class="crest" src="img/club-bar.png" alt="">Barcelona</h3>
+<div class="ab"><a href="player.html">Josh Nebo</a><span class="mt">C</span><span class="pill soft st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Kevin Punter</a><span class="mt">G</span><span class="pill soft st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Yoan Makoundou</a><span class="mt">C</span><span class="pill soft st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Tosan Evbuomwan</a><span class="mt">F</span><span class="pill soft st-doubt">Doubtful</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Umoja Gibson</a><span class="mt">G</span><span class="pill soft st-doubt">Doubtful</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Killian Hayes</a><span class="mt">G</span><span class="pill soft st-exp">Expected</span><span class="mt">Expected in round 15</span></div>
+          </div>
+        </div>
+        <p class="foot">Collected from club announcements and press reports. Updated 5 minutes ago.</p>
+      </section>
+    </div>
+
+    <div class="stack" id="tab-h2h" hidden>
+      <section class="card" id="mt-h2h" data-fold="open" data-fold-sum="Real Madrid 22–18 in 40 games">
+        <div class="ch"><h2 class="ct">Head-to-head record</h2></div>
+        <div class="h2h"><span class="side"><img class="crest" src="img/club-mad.png" alt="">Real Madrid</span><span class="big">22–18<small>40 games</small></span><span class="side r">Barcelona<img class="crest" src="img/club-bar.png" alt=""></span></div>
+        <div class="tiles c3">
+          <div class="tile"><b>+3.3</b><span>Average margin (RMB)</span></div>
+          <div class="tile"><b>80.4–77.1</b><span>Average points</span></div>
+          <div class="tile"><b>76.5</b><span>Pace (possessions)</span></div>
+        </div>
+      </section>
+      <section class="card" id="mt-meetings" data-fold="closed" data-fold-sum="Last: Real Madrid 80–61, 16 Jan 2026">
+        <div class="ch"><h2 class="ct">Last meetings</h2><span class="cs">home team on the left · winner's score highlighted</span></div>
+        <div class="list gap">
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-mad.png" alt="">RMB</span><span class="mid"><span class="win">80</span> : <span class="">61</span><small>16 Jan 2026 · 2025-26 · R22</small></span><span class="side r">BAR<img class="crest" src="img/club-bar.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-bar.png" alt="">BAR</span><span class="mid"><span class="">92</span> : <span class="win">101</span><small>7 Nov 2025 · 2025-26 · R9</small></span><span class="side r">RMB<img class="crest" src="img/club-mad.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-mad.png" alt="">RMB</span><span class="mid"><span class="win">96</span> : <span class="">91</span><small>27 Feb 2025 · 2024-25 · R27</small></span><span class="side r">BAR<img class="crest" src="img/club-bar.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-bar.png" alt="">BAR</span><span class="mid"><span class="">90</span> : <span class="win">97</span><small>28 Nov 2024 · 2024-25 · R12</small></span><span class="side r">RMB<img class="crest" src="img/club-mad.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-bar.png" alt="">BAR</span><span class="mid"><span class="win">83</span> : <span class="">78</span><small>3 Jan 2024 · 2023-24 · R18</small></span><span class="side r">RMB<img class="crest" src="img/club-mad.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-mad.png" alt="">RMB</span><span class="mid"><span class="win">65</span> : <span class="">64</span><small>26 Oct 2023 · 2023-24 · R5</small></span><span class="side r">BAR<img class="crest" src="img/club-bar.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-bar.png" alt="">BAR</span><span class="mid"><span class="">66</span> : <span class="win">78</span><small>19 May 2023 · 2022-23 · Final Four</small></span><span class="side r">RMB<img class="crest" src="img/club-mad.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-mad.png" alt="">RMB</span><span class="mid"><span class="win">91</span> : <span class="">86</span><small>26 Jan 2023 · 2022-23 · R21</small></span><span class="side r">BAR<img class="crest" src="img/club-bar.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-bar.png" alt="">BAR</span><span class="mid"><span class="win">75</span> : <span class="">73</span><small>13 Oct 2022 · 2022-23 · R2</small></span><span class="side r">RMB<img class="crest" src="img/club-mad.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest" src="img/club-bar.png" alt="">BAR</span><span class="mid"><span class="">83</span> : <span class="win">86</span><small>19 May 2022 · 2021-22 · Final Four</small></span><span class="side r">RMB<img class="crest" src="img/club-mad.png" alt=""></span></a>
+        </div>
+      </section>
+      <section class="card" id="mt-vs-rmb" data-fold="closed" data-fold-sum="Tavares 18.1 FPT in 6 games">
+        <div class="ch"><h2 class="ct">Players against this opponent <span class="r">Real Madrid</span></h2></div>
+        <div class="tw"><table class="dt plain vs" id="h2h-rmb"><thead><tr><th>Player</th><th>GP</th><th>PIR</th><th>FPT</th></tr></thead><tbody>
+<tr><td><a class="who" href="player.html">Walter Tavares</a></td><td>6</td><td>16.7</td><td>18.1</td></tr>
+<tr><td><a class="who" href="player.html">Facundo Campazzo</a></td><td>6</td><td>15.2</td><td>16.5</td></tr>
+<tr><td><a class="who" href="player.html">Alberto Abalde</a></td><td>6</td><td>5.3</td><td>5.9</td></tr>
+<tr><td><a class="who" href="player.html">Theo Maledon</a></td><td>4</td><td>18.5</td><td>19.8</td></tr>
+<tr><td><a class="who" href="player.html">Andres Feliz</a></td><td>4</td><td>2.0</td><td>2.3</td></tr>
+<tr><td><a class="who" href="player.html">Mikael Jantunen</a></td><td>3</td><td>3.7</td><td>4.1</td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="card" id="mt-vs-bar" data-fold="closed" data-fold-sum="Robinson 14.3 FPT · Punter 12.8">
+        <div class="ch"><h2 class="ct">Players against this opponent <span class="r">Barcelona</span></h2></div>
+        <div class="tw"><table class="dt plain vs" id="h2h-bar"><thead><tr><th>Player</th><th>GP</th><th>PIR</th><th>FPT</th></tr></thead><tbody>
+<tr><td><a class="who" href="player.html">Joel Parra</a></td><td>6</td><td>5.8</td><td>5.9</td></tr>
+<tr><td><a class="who" href="player.html">Dario Brizuela</a></td><td>6</td><td>3.0</td><td>3.0</td></tr>
+<tr><td><a class="who" href="player.html">Kevin Punter</a></td><td>5</td><td>12.8</td><td>12.8</td></tr>
+<tr><td><a class="who" href="player.html">Josh Nebo</a></td><td>4</td><td>11.3</td><td>11.5</td></tr>
+<tr><td><a class="who" href="player.html">Olek Balcerowski</a></td><td>2</td><td>3.5</td><td>3.6</td></tr>
+<tr><td><a class="who" href="player.html">Justin Robinson</a></td><td>1</td><td>13.0</td><td>14.3</td></tr>
+        </tbody></table></div>
+      </section>
+      <p class="foot" style="margin:0">GP = games played against this opponent. FPT = fantasy points per game.</p>
+    </div>
+
+    <div class="stack" id="tab-compare" hidden>
+      <div class="cmphead"><span><img class="crest" src="img/club-mad.png" alt="">RMB</span><span>BAR<img class="crest" src="img/club-bar.png" alt=""></span></div>
+      <section class="card" id="mt-basics" data-fold="open" data-fold-sum="Both 8–6 · Real Madrid score 96.1">
+        <div class="ch"><h2 class="ct">Basics</h2><span class="cs"># = rank in the league · better value highlighted</span></div>
+<div class="cmp"><span><span class="">8–6</span><small>#6</small></span><span class="c">Wins–losses</span><span class="r"><small>#8</small><span class="">8–6</span></span></div>
+<div class="cmp"><span><span class="best">96.1</span><small>#1</small></span><span class="c">Points per game</span><span class="r"><small>#6</small><span class="">89.2</span></span></div>
+<div class="cmp"><span><span class="">89.9</span><small>#15</small></span><span class="c">Points allowed</span><span class="r"><small>#11</small><span class="best">88.3</span></span></div>
+<div class="cmp"><span><span class="">5–1</span><small>#2</small></span><span class="c">Home record / away record</span><span class="r"><small>#3</small><span class="">5–1</span></span></div>
+<div class="cmp"><span><span class=""><span class="ftxt">LWLLW</span></span></span><span class="c">Form (last 5)</span><span class="r"><span class=""><span class="ftxt">WWLLL</span></span></span></div>
+      </section>
+      <section class="card" id="mt-advanced" data-fold="closed" data-fold-sum="Net rating +7.7 vs +1.2">
+        <div class="ch"><h2 class="ct">Advanced stats</h2></div>
+<div class="cmp"><span><span class="">80.2</span></span><span class="c">Pace (possessions)</span><span class="r"><span class="">77.1</span></span></div>
+<div class="cmp"><span><span class="best">119.9</span><small>#1</small></span><span class="c">Offensive rating</span><span class="r"><small>#5</small><span class="">115.6</span></span></div>
+<div class="cmp"><span><span class="best">112.1</span><small>#8</small></span><span class="c">Defensive rating</span><span class="r"><small>#13</small><span class="">114.4</span></span></div>
+<div class="cmp"><span><span class="best">+7.7</span><small>#4</small></span><span class="c">Net rating</span><span class="r"><small>#8</small><span class="">+1.2</span></span></div>
+<div class="cmp"><span><span class="best">57.4%</span><small>#1</small></span><span class="c">eFG%</span><span class="r"><small>#5</small><span class="">56.9%</span></span></div>
+<div class="cmp"><span><span class="best">15.6%</span><small>#7</small></span><span class="c">TOV%</span><span class="r"><small>#17</small><span class="">17.2%</span></span></div>
+<div class="cmp"><span><span class="">30.9%</span><small>#11</small></span><span class="c">OREB%</span><span class="r"><small>#2</small><span class="best">34.4%</span></span></div>
+<div class="cmp"><span><span class="best">71.1%</span><small>#4</small></span><span class="c">DREB%</span><span class="r"><small>#6</small><span class="">70.4%</span></span></div>
+<div class="cmp"><span><span class="">9.7</span><small>#10</small></span><span class="c">Opponent offensive rebounds</span><span class="r"><small>#7</small><span class="best">9.4</span></span></div>
+<div class="cmp"><span><span class="best">33.2%</span><small>#4</small></span><span class="c">Free-throw rate</span><span class="r"><small>#16</small><span class="">26.6%</span></span></div>
+<div class="cmp"><span><span class="best">29.7%</span><small>#10</small></span><span class="c">Opponent free-throw rate</span><span class="r"><small>#15</small><span class="">31.0%</span></span></div>
+<div class="cmp"><span><span class="best">21.3</span><small>#11</small></span><span class="c">Fouls per game</span><span class="r"><small>#16</small><span class="">22.4</span></span></div>
+<div class="cmp"><span><span class="best">22.2</span><small>#2</small></span><span class="c">Fouls drawn</span><span class="r"><small>#15</small><span class="">20.2</span></span></div>
+<div class="cmp"><span><span class="">15.2%</span><small>#14</small></span><span class="c">Forced TOV%</span><span class="r"><small>#7</small><span class="best">16.9%</span></span></div>
+        <p class="foot">Ratings are points per 100 possessions. eFG% gives extra weight to threes. TOV% is the share of possessions lost to turnovers. OREB% and DREB% are the share of available rebounds taken.</p>
+      </section>
+      <section class="card" id="mt-dvp" data-fold="closed" data-fold-sum="Fantasy points allowed by position">
+        <div class="ch"><h2 class="ct">Defence vs position <span class="r">fantasy points</span></h2></div>
+        <p class="small muted" style="margin:-4px 0 6px">Here rank 1 is the best defence (it allows the fewest fantasy points). That is the reverse of the defence-vs-position table, where the weakest defence comes first.</p>
+<div class="cmp"><span><span class="">14.1</span><small>#16</small></span><span class="c">Fantasy points allowed to guards</span><span class="r"><small>#9</small><span class="best">12.8</span></span></div>
+<div class="cmp"><span><span class="best">11.4</span><small>#8</small></span><span class="c">Fantasy points allowed to forwards</span><span class="r"><small>#15</small><span class="">13.1</span></span></div>
+<div class="cmp"><span><span class="">15.7</span><small>#13</small></span><span class="c">Fantasy points allowed to centers</span><span class="r"><small>#7</small><span class="best">14.2</span></span></div>
+      </section>
+      <section class="card" id="mt-projection" data-fold="closed" data-fold-sum="95.2 – 88.8">
+        <div class="ch"><h2 class="ct">Game projection</h2></div>
+        <p class="small muted" style="margin:-4px 0 6px">A model estimate from the rounds played so far. It does not guarantee the result.</p>
+<div class="cmp"><span><span class="best">95.2</span></span><span class="c">Expected points</span><span class="r"><span class="">88.8</span></span></div>
+<div class="cmp"><span><span class="">79.5</span></span><span class="c">Expected possessions (pace)</span><span class="r"><span class="">79.5</span></span></div>
+      </section>
+    </div>
+
+    <div class="stack" id="tab-fantasy" hidden>
+      <section class="card flush" id="mt-fan-rmb" data-fold="open" data-fold-sum="Feliz 18.0 FPT over the last 5 · Maledon out">
+        <div class="ch" style="padding:16px 17px 0"><h2 class="ct" style="display:flex;align-items:center;gap:8px"><img class="crest" src="img/club-mad.png" alt="">Real Madrid</h2></div>
+        <div class="tw"><table class="dt plain" id="fantasy-rmb" data-phone-order="0,2,3,4,5,6,1"><thead><tr><th>Player</th><th>Pos</th><th>Price</th><th aria-sort="descending">FPT last 5</th><th>FPT season</th><th>Player difficulty</th><th>Defence vs position</th></tr></thead><tbody>
+<tr><td><span class="who"><a href="player.html">Theo Maledon</a> <span class="pill soft st-out">Out</span></span></td><td>G</td><td>13.9</td><td><b>25.0</b></td><td>22.0</td><td data-v="1"><span class="fdr round f1">1</span><span class="pct up-t">+14%</span></td><td data-v="12.8"><b>12.8</b><small>#11 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Andres Feliz</a></span></td><td>G</td><td>10.1</td><td><b>18.0</b></td><td>15.4</td><td data-v="1"><span class="fdr round f1">1</span><span class="pct up-t">+13%</span></td><td data-v="12.8"><b>12.8</b><small>#11 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Facundo Campazzo</a></span></td><td>G</td><td>13.1</td><td><b>16.7</b></td><td>14.3</td><td data-v="1"><span class="fdr round f1">1</span><span class="pct up-t">+13%</span></td><td data-v="12.8"><b>12.8</b><small>#11 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Walter Tavares</a></span></td><td>C</td><td>14.5</td><td><b>12.7</b></td><td>15.6</td><td data-v="1"><span class="fdr round f1">1</span><span class="pct up-t">+18%</span></td><td data-v="14.2"><b>14.2</b><small>#14 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Alberto Abalde</a> <span class="pill soft st-out">Out</span></span></td><td>F</td><td>6.0</td><td><b>9.7</b></td><td>8.1</td><td data-v="1"><span class="fdr round f1">1</span><span class="pct up-t">+9%</span></td><td data-v="13.1"><b>13.1</b><small>#6 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Timothe Luwawu-Cabarrot</a></span></td><td>F</td><td>9.4</td><td><b>9.4</b></td><td>5.5</td><td data-v="1"><span class="fdr round f1">1</span><span class="pct up-t">+12%</span></td><td data-v="13.1"><b>13.1</b><small>#6 of 20</small></td></tr>
+        </tbody></table></div>
+        <div class="coach"><span>Coach</span><b>Pedro Martínez</b><span><b>8.9</b> cr</span><span><b>74%</b> win chance</span><span><b>+6.4</b> expected margin</span><span>Expected coach points ≈ <b>9.7</b> (estimate)</span></div>
+      </section>
+      <section class="card flush" id="mt-fan-bar" data-fold="closed" data-fold-sum="Robinson 15.0 FPT over the last 5">
+        <div class="ch" style="padding:16px 17px 0"><h2 class="ct" style="display:flex;align-items:center;gap:8px"><img class="crest" src="img/club-bar.png" alt="">Barcelona</h2></div>
+        <div class="tw"><table class="dt plain" id="fantasy-bar" data-phone-order="0,2,3,4,5,6,1"><thead><tr><th>Player</th><th>Pos</th><th>Price</th><th aria-sort="descending">FPT last 5</th><th>FPT season</th><th>Player difficulty</th><th>Defence vs position</th></tr></thead><tbody>
+<tr><td><span class="who"><a href="player.html">Justin Robinson</a></span></td><td>G</td><td>12.7</td><td><b>15.0</b></td><td>14.4</td><td data-v="3"><span class="fdr round f3">3</span><span class="pct muted">0%</span></td><td data-v="14.1"><b>14.1</b><small>#4 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Dario Brizuela</a></span></td><td>G</td><td>6.9</td><td><b>12.6</b></td><td>7.7</td><td data-v="3"><span class="fdr round f3">3</span><span class="pct dn-t">−1%</span></td><td data-v="14.1"><b>14.1</b><small>#4 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Kevin Punter</a> <span class="pill soft st-out">Out</span></span></td><td>G</td><td>13.3</td><td><b>12.3</b></td><td>16.0</td><td data-v="3"><span class="fdr round f3">3</span><span class="pct up-t">+2%</span></td><td data-v="14.1"><b>14.1</b><small>#4 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Josh Nebo</a> <span class="pill soft st-out">Out</span></span></td><td>C</td><td>12.0</td><td><b>11.3</b></td><td>12.8</td><td data-v="3"><span class="fdr round f3">3</span><span class="pct dn-t">−3%</span></td><td data-v="15.7"><b>15.7</b><small>#8 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Umoja Gibson</a> <span class="pill soft st-doubt">Doubtful</span></span></td><td>G</td><td>9.8</td><td><b>10.7</b></td><td>12.0</td><td data-v="3"><span class="fdr round f3">3</span><span class="pct up-t">+1%</span></td><td data-v="14.1"><b>14.1</b><small>#4 of 20</small></td></tr>
+<tr><td><span class="who"><a href="player.html">Olek Balcerowski</a></span></td><td>C</td><td>8.1</td><td><b>10.6</b></td><td>9.1</td><td data-v="4"><span class="fdr round f4">4</span><span class="pct dn-t">−4%</span></td><td data-v="15.7"><b>15.7</b><small>#8 of 20</small></td></tr>
+        </tbody></table></div>
+        <div class="coach"><span>Coach</span><b>Aleksander Sekulić</b><span><b>7.2</b> cr</span><span><b>26%</b> win chance</span><span><b>−6.4</b> expected margin</span><span>Expected coach points ≈ <b>−3.1</b> (estimate)</span></div>
+      </section>
+      <p class="foot" style="margin:0">FPT = fantasy points per game. cr = credits. Player difficulty: how hard the game is for this player, from the opponent by stat category plus home or away (1 is easiest); the % is the gap to his average. Defence vs position: fantasy points the opponent allows to that position (#1 is the weakest defence).</p>
+    </div>
+
+    
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

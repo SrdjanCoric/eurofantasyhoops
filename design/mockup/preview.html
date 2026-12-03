@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Round 15 preview: EuroLeague fantasy | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.gm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:var(--tile);border-radius:12px;padding:15px 16px;box-shadow:var(--sh-chip);font-size:14px;font-weight:700}
+.gm .side{display:flex;align-items:center;gap:10px;min-width:0}
+.gm .side.r{justify-content:flex-end;text-align:right}
+.gm .mid{text-align:center;font-size:12px;font-weight:700;line-height:1.35}
+.gm .mid small{display:block;font-size:11px;font-weight:500;color:var(--ink2)}
+.dt.ctr th,.dt.ctr td{text-align:center}
+.dt.ctr th:nth-child(-n+2),.dt.ctr td:nth-child(-n+2){text-align:left}
+.dt.tight td{padding:6px 10px}
+.ha{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--ink2);font-size:10px;font-weight:800;margin-right:8px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.picks h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-.2px}
+.picks p{margin:2px 0 10px;font-size:11.5px;color:var(--ink2)}
+.pk .who2{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.pk .pv{margin-left:auto;text-align:right;line-height:1.2;font-variant-numeric:tabular-nums}
+.pk .pv b{display:block;font-size:15px;font-weight:800;color:var(--accent-text)}
+.pk .pv b.up-t{color:var(--green)}
+.pk .pv small{font-size:10.5px;font-weight:600;color:var(--ink2)}
+.pk .crest{width:28px;height:28px}
+.pk .who2 .mt{color:var(--ink2)}
+.absgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.abscard{background:var(--tile);border-radius:12px;padding:12px 13px;box-shadow:var(--sh-chip);min-width:0}
+.abscard h3{margin:0 0 8px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ab{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:3px 0;font-size:12.5px;font-weight:700}
+.ab .mt{font-size:11px;font-weight:500;color:var(--ink2)}
+.stt{font-size:11.5px;font-weight:700;white-space:nowrap}
+.stt.st-out,.stt.st-doubt,.stt.st-gtd,.stt.st-exp,.stt.st-nis,.stt.st-unk{background:none;border:0}
+.stt.st-unk{color:var(--ink)}
+#difficulty-table th:not([aria-sort])::after{content:" \2195";opacity:.55}
+.card > p.small.muted,.picks p{color:var(--ink2)}
+@media (max-width:900px){.picks{grid-template-columns:1fr}}
+@media (max-width:720px){
+  /* pick lists and clubs fold into rows (site.js): one list with a line between rows instead of tiles */
+  .picks{gap:0}
+  .picks>.foldsec{border-bottom:1px solid var(--line)}
+  .picks>.foldsec:last-child{border-bottom:0}
+  .picks>.foldsec>.fold-body{padding-bottom:12px}
+  .picks h3{font-size:14.5px}
+  .absgrid{gap:0}
+  .abscard{background:none;box-shadow:none;border-radius:0;padding:0;border-bottom:1px solid var(--line)}
+  .abscard:last-child{border-bottom:0}
+  .abscard h3{margin:0;font-size:14.5px}
+  .abscard>.fold-body{padding:0 0 10px 30px}
+  /* games of the round: short cards, the venue is on the match page */
+  #pv-games .gm{padding:10px 12px;gap:4px 10px}
+  #pv-games .gm .mid small{display:none}
+  #pv-games .list.gap{gap:8px}
+}
+@media (max-width:720px){.ha{font-size:10.5px}.ab{font-size:13px}.ab .mt{font-size:12px}.stt{font-size:12px}.picks p{font-size:12.5px}}
+@media (max-width:560px){.gm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px}.gm .mid{grid-column:1/-1;grid-row:1}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="preview"></div>
+
+  <main class="stack" data-fold-all>
+    <a class="backlink" href="dashboard.html">← Back to dashboard</a>
+
+    <section class="card">
+      <div class="eyebrow">EuroLeague · Preview</div>
+      <h1 class="h1" style="margin-top:2px">Round preview: Round 15</h1>
+    </section>
+
+    <section class="card" id="pv-games" data-fold="open" data-fold-sum="10 games · Thu 18:30 to Fri 20:15">
+      <div class="ch"><h2 class="ct">Games of the round</h2><span class="cs">10 games · times are CET</span></div>
+      <div class="list gap cap-ph" id="pv-games-list">
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-ist.png" alt=""><span class="nm">Efes</span></span><span class="mid">Thu 3 Dec 2026, 18:30<small>Turkcell Basketball Development Center, Istanbul</small></span><span class="side r"><span class="nm">Valencia</span><img class="crest md" src="img/club-pam.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-ulk.png" alt=""><span class="nm">Fenerbahce</span></span><span class="mid">Thu 3 Dec 2026, 18:45<small>Ulker Sports and Event Hall, Istanbul</small></span><span class="side r"><span class="nm">Crvena Zvezda</span><img class="crest md" src="img/club-red.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-hta.png" alt=""><span class="nm">Hapoel TLV</span></span><span class="mid">Thu 3 Dec 2026, 19:45<small>Arena Botevgrad, Tel Aviv</small></span><span class="side r"><span class="nm">Milan</span><img class="crest md" src="img/club-mil.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-mun.png" alt=""><span class="nm">Bayern</span></span><span class="mid">Thu 3 Dec 2026, 20:00<small>SAP Garden, Munich</small></span><span class="side r"><span class="nm">Paris</span><img class="crest md" src="img/club-prs.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-mad.png" alt=""><span class="nm">Real Madrid</span></span><span class="mid">Thu 3 Dec 2026, 20:45<small>Movistar Arena, Madrid</small></span><span class="side r"><span class="nm">Barcelona</span><img class="crest md" src="img/club-bar.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-bas.png" alt=""><span class="nm">Baskonia</span></span><span class="mid">Thu 3 Dec 2026, 21:00<small>Buesa Arena, Vitoria-Gasteiz</small></span><span class="side r"><span class="nm">Maccabi</span><img class="crest md" src="img/club-tel.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-vir.png" alt=""><span class="nm">Virtus</span></span><span class="mid">Thu 3 Dec 2026, 21:00<small>PalaDozza, Bologna</small></span><span class="side r"><span class="nm">Partizan</span><img class="crest md" src="img/club-par.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-bes.png" alt=""><span class="nm">Besiktas</span></span><span class="mid">Fri 4 Dec 2026, 18:00<small>Turkcell Basketball Development Center, Istanbul</small></span><span class="side r"><span class="nm">Panathinaikos</span><img class="crest md" src="img/club-pan.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-zal.png" alt=""><span class="nm">Zalgiris</span></span><span class="mid">Fri 4 Dec 2026, 19:00<small>Zalgirio Arena, Kaunas</small></span><span class="side r"><span class="nm">Dubai</span><img class="crest md" src="img/club-dub.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-oly.png" alt=""><span class="nm">Olympiacos</span></span><span class="mid">Fri 4 Dec 2026, 20:15<small>Sunel Arena, Piraeus</small></span><span class="side r"><span class="nm">ASVEL</span><img class="crest md" src="img/club-asv.png" alt=""></span></a>
+      </div>
+      <button class="morebtn only-phone" type="button" data-open="#pv-games-list" style="margin-top:8px">Show all 10 games</button>
+    </section>
+
+    <section class="card" id="pv-difficulty" data-fold="closed" data-fold-sum="Easiest: Olympiacos, Hapoel TLV, Baskonia, Maccabi">
+      <div class="ch"><h2 class="ct">Opponent difficulty by team</h2><span class="cs">click a column to sort</span></div>
+      <p class="small muted" style="margin:-4px 0 10px">Difficulty runs from 1 to 5 (1 is the easiest opponent). Win chance and expected margin in points are from each team's side. Sorted from the easiest opponent.</p>
+      <div class="tw"><table class="dt plain ctr tight" id="difficulty-table">
+        <thead><tr><th>Team</th><th>Opponent</th><th>Difficulty</th><th>Win chance</th><th>Expected margin</th></tr></thead>
+        <tbody>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-oly.png" alt="">Olympiacos</a></td><td data-v="ASVEL"><span class="ha" title="Home">H</span><a href="club.html">ASVEL</a></td><td data-v="1"><span class="fdr round f1">1</span></td><td>91%</td><td data-v="13.6"><b>+13.6</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-hta.png" alt="">Hapoel TLV</a></td><td data-v="Milan"><span class="ha" title="Home">H</span><a href="club.html">Milan</a></td><td data-v="1"><span class="fdr round f1">1</span></td><td>75%</td><td data-v="6.6"><b>+6.6</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-bas.png" alt="">Baskonia</a></td><td data-v="Maccabi"><span class="ha" title="Home">H</span><a href="club.html">Maccabi</a></td><td data-v="1"><span class="fdr round f1">1</span></td><td>53%</td><td data-v="0.6"><b>+0.6</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-tel.png" alt="">Maccabi</a></td><td data-v="Baskonia"><span class="ha" title="Away">A</span><a href="club.html">Baskonia</a></td><td data-v="1"><span class="fdr round f1">1</span></td><td>47%</td><td data-v="-0.6"><b>-0.6</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mad.png" alt="">Real Madrid</a></td><td data-v="Barcelona"><span class="ha" title="Home">H</span><a href="club.html">Barcelona</a></td><td data-v="2"><span class="fdr round f2">2</span></td><td>74%</td><td data-v="6.4"><b>+6.4</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-zal.png" alt="">Zalgiris</a></td><td data-v="Dubai"><span class="ha" title="Home">H</span><a href="club.html">Dubai</a></td><td data-v="2"><span class="fdr round f2">2</span></td><td>65%</td><td data-v="3.7"><b>+3.7</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mun.png" alt="">Bayern</a></td><td data-v="Paris"><span class="ha" title="Home">H</span><a href="club.html">Paris</a></td><td data-v="2"><span class="fdr round f2">2</span></td><td>51%</td><td data-v="0.3"><b>+0.3</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-prs.png" alt="">Paris</a></td><td data-v="Bayern"><span class="ha" title="Away">A</span><a href="club.html">Bayern</a></td><td data-v="2"><span class="fdr round f2">2</span></td><td>49%</td><td data-v="-0.3"><b>-0.3</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-ulk.png" alt="">Fenerbahce</a></td><td data-v="Crvena Zvezda"><span class="ha" title="Home">H</span><a href="club.html">Crvena Zvezda</a></td><td data-v="3"><span class="fdr round f3">3</span></td><td>72%</td><td data-v="5.5"><b>+5.5</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-pan.png" alt="">Panathinaikos</a></td><td data-v="Besiktas"><span class="ha" title="Away">A</span><a href="club.html">Besiktas</a></td><td data-v="3"><span class="fdr round f3">3</span></td><td>60%</td><td data-v="2.3"><b>+2.3</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-vir.png" alt="">Virtus</a></td><td data-v="Partizan"><span class="ha" title="Home">H</span><a href="club.html">Partizan</a></td><td data-v="3"><span class="fdr round f3">3</span></td><td>57%</td><td data-v="1.8"><b>+1.8</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-pam.png" alt="">Valencia</a></td><td data-v="Efes"><span class="ha" title="Away">A</span><a href="club.html">Efes</a></td><td data-v="3"><span class="fdr round f3">3</span></td><td>51%</td><td data-v="0.3"><b>+0.3</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-par.png" alt="">Partizan</a></td><td data-v="Virtus"><span class="ha" title="Away">A</span><a href="club.html">Virtus</a></td><td data-v="3"><span class="fdr round f3">3</span></td><td>43%</td><td data-v="-1.8"><b>-1.8</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-ist.png" alt="">Efes</a></td><td data-v="Valencia"><span class="ha" title="Home">H</span><a href="club.html">Valencia</a></td><td data-v="4"><span class="fdr round f4">4</span></td><td>49%</td><td data-v="-0.3"><b>-0.3</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-bes.png" alt="">Besiktas</a></td><td data-v="Panathinaikos"><span class="ha" title="Home">H</span><a href="club.html">Panathinaikos</a></td><td data-v="4"><span class="fdr round f4">4</span></td><td>40%</td><td data-v="-2.3"><b>-2.3</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-dub.png" alt="">Dubai</a></td><td data-v="Zalgiris"><span class="ha" title="Away">A</span><a href="club.html">Zalgiris</a></td><td data-v="4"><span class="fdr round f4">4</span></td><td>35%</td><td data-v="-3.7"><b>-3.7</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-red.png" alt="">Crvena Zvezda</a></td><td data-v="Fenerbahce"><span class="ha" title="Away">A</span><a href="club.html">Fenerbahce</a></td><td data-v="5"><span class="fdr round f5">5</span></td><td>28%</td><td data-v="-5.5"><b>-5.5</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-bar.png" alt="">Barcelona</a></td><td data-v="Real Madrid"><span class="ha" title="Away">A</span><a href="club.html">Real Madrid</a></td><td data-v="5"><span class="fdr round f5">5</span></td><td>26%</td><td data-v="-6.4"><b>-6.4</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-mil.png" alt="">Milan</a></td><td data-v="Hapoel TLV"><span class="ha" title="Away">A</span><a href="club.html">Hapoel TLV</a></td><td data-v="5"><span class="fdr round f5">5</span></td><td>25%</td><td data-v="-6.6"><b>-6.6</b></td></tr>
+<tr><td><a class="who" href="club.html"><img class="crest" src="img/club-asv.png" alt="">ASVEL</a></td><td data-v="Olympiacos"><span class="ha" title="Away">A</span><a href="club.html">Olympiacos</a></td><td data-v="5"><span class="fdr round f5">5</span></td><td>9%</td><td data-v="-13.6"><b>-13.6</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="legend" style="margin-top:12px">Difficulty <span class="fdr round f1">1</span><span class="fdr round f2">2</span><span class="fdr round f3">3</span><span class="fdr round f4">4</span><span class="fdr round f5">5</span><span>1 easiest · 5 hardest</span><span><span class="ha" style="margin-right:4px">H</span>home</span><span><span class="ha" style="margin-right:4px">A</span>away</span></div>
+    </section>
+
+    <section class="card">
+      <div class="ch"><h2 class="ct">For players</h2><span class="tag-small">Login</span></div>
+      <div class="picks">
+        <div id="pv-pick-difficulty" data-fold="closed" data-fold-sum="Fournier 1">
+          <h3>Best player difficulty</h3>
+          <p>How hard the game is for this player: the opponent by stat category, plus home or away (1 is easiest).</p>
+          <div class="list gap">
+<a class="lr sunk pk" href="player.html"><img class="crest" src="img/club-oly.png" alt=""><span class="who2"><span class="nm">Evan Fournier</span><span class="mt">G · vs ASVEL</span></span><span style="margin-left:auto"><span class="fdr round f1">1</span></span><span class="pv" style="margin-left:0"><b class="up-t">+29%</b><small>vs average</small></span></a>
+<a class="lr sunk pk" href="player.html"><img class="crest" src="img/club-oly.png" alt=""><span class="who2"><span class="nm">Cory Joseph</span><span class="mt">G · vs ASVEL</span></span><span style="margin-left:auto"><span class="fdr round f1">1</span></span><span class="pv" style="margin-left:0"><b class="up-t">+25%</b><small>vs average</small></span></a>
+<a class="lr sunk pk" href="player.html"><img class="crest" src="img/club-oly.png" alt=""><span class="who2"><span class="nm">Codi Miller-McIntyre</span><span class="mt">G · vs ASVEL</span></span><span style="margin-left:auto"><span class="fdr round f1">1</span></span><span class="pv" style="margin-left:0"><b class="up-t">+24%</b><small>vs average</small></span></a>
+          </div>
+        </div>
+        <div id="pv-pick-defence" data-fold="closed" data-fold-sum="Hifi 15.1">
+          <h3>Softest defence vs position</h3>
+          <p>Fantasy points the opponent allows to the position. Rank 1 is the weakest defence.</p>
+          <div class="list gap">
+<a class="lr sunk pk" href="player.html"><img class="crest" src="img/club-prs.png" alt=""><span class="who2"><span class="nm">Nadir Hifi</span><span class="mt">G · @ Bayern</span></span><span class="pv"><b>15.1</b><small>#1 of 20</small></span></a>
+<a class="lr sunk pk" href="player.html"><img class="crest" src="img/club-oly.png" alt=""><span class="who2"><span class="nm">Tyrique Jones</span><span class="mt">C · vs ASVEL</span></span><span class="pv"><b>22.8</b><small>#1 of 20</small></span></a>
+<a class="lr sunk pk" href="player.html"><img class="crest" src="img/club-prs.png" alt=""><span class="who2"><span class="nm">Jared Rhoden</span><span class="mt">G · @ Bayern</span></span><span class="pv"><b>15.1</b><small>#1 of 20</small></span></a>
+          </div>
+        </div>
+        <div id="pv-pick-value" data-fold="closed" data-fold-sum="Joseph 2.14">
+          <h3>Value for credits</h3>
+          <p>Fantasy points over the last 5 games per credit, only in games no harder than average.</p>
+          <div class="list gap">
+<a class="lr sunk pk" href="player.html"><img class="crest" src="img/club-oly.png" alt=""><span class="who2"><span class="nm">Cory Joseph</span><span class="mt">G · vs ASVEL</span></span><span class="pv"><b>2.14</b><small>7.2 cr</small></span></a>
+<a class="lr sunk pk" href="player.html"><img class="crest" src="img/club-vir.png" alt=""><span class="who2"><span class="nm">Aliou Diarra</span><span class="mt">C · vs Partizan</span></span><span class="pv"><b>1.83</b><small>12.1 cr</small></span></a>
+<a class="lr sunk pk" href="player.html"><img class="crest" src="img/club-zal.png" alt=""><span class="who2"><span class="nm">Marius Grigonis</span><span class="mt">F · vs Dubai</span></span><span class="pv"><b>1.82</b><small>8 cr</small></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="pv-absences" data-fold="closed" data-fold-sum="100 listed at 20 clubs · 41 out">
+      <div class="ch"><h2 class="ct">Absences</h2><a class="backlink" href="injuries.html">Full injury report →</a></div>
+      <div class="absgrid">
+<div class="abscard" id="pv-abs-crvena-zvezda" data-fold="closed" data-fold-sum="8 listed · 5 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-red.png" alt="">Crvena Zvezda</a></h3>
+<div class="ab"><a href="player.html">Aleksej Nedeljkovic</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Chris Jones</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Nikola Djurisic</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Stefan Miljenovic</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Vojin Medarevic</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Andrej Bjelic</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Patrick Baldwin</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Ebuka Izundu</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-real-madrid" data-fold="closed" data-fold-sum="7 listed · 5 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-mad.png" alt="">Real Madrid</a></h3>
+<div class="ab"><a href="player.html">Alberto Abalde</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Gabriel Deck</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Mikael Jantunen</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Theo Maledon</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Usman Garuba</a><span class="stt st-out">Out</span><span class="mt">Rest of the season</span></div>
+<div class="ab"><a href="player.html">Maksym Shulga</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Olivier Sarr</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-barcelona" data-fold="closed" data-fold-sum="6 listed · 3 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-bar.png" alt="">Barcelona</a></h3>
+<div class="ab"><a href="player.html">Josh Nebo</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Kevin Punter</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Yoan Makoundou</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Tosan Evbuomwan</a><span class="stt st-doubt">Doubtful</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Umoja Gibson</a><span class="stt st-doubt">Doubtful</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Killian Hayes</a><span class="stt st-exp">Expected</span><span class="mt">Expected in round 15</span></div>
+</div>
+<div class="abscard" id="pv-abs-bayern" data-fold="closed" data-fold-sum="6 listed"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-mun.png" alt="">Bayern</a></h3>
+<div class="ab"><a href="player.html">Andrija Susic</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Caspar Vossenberg</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Niko Jerkic</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Justus Hollatz</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Kilian Fischer</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Niels Giffey</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-efes" data-fold="closed" data-fold-sum="6 listed · 2 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-ist.png" alt="">Efes</a></h3>
+<div class="ab"><a href="player.html">Isaia Cordinier</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Mike James</a><span class="stt st-out">Out</span><span class="mt">Rest of the season</span></div>
+<div class="ab"><a href="player.html">Darius Karutasu</a><span class="stt st-doubt">Doubtful</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Ruzgar Fenemen</a><span class="stt st-doubt">Doubtful</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Erkan Yilmaz</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Bruno Fernando</a><span class="stt st-gtd">Game-time decision</span></div>
+</div>
+<div class="abscard" id="pv-abs-panathinaikos" data-fold="closed" data-fold-sum="6 listed · 1 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-pan.png" alt="">Panathinaikos</a></h3>
+<div class="ab"><a href="player.html">Konstantinos Mitoglou</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Dimitris Moraitis</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Eleftherios Mantzoukas</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Iason Varvaritis</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Panagiotis Kalaitzakis</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Kostas Sloukas</a><span class="stt st-exp">Expected</span><span class="mt">Expected in round 15</span></div>
+</div>
+<div class="abscard" id="pv-abs-partizan" data-fold="closed" data-fold-sum="6 listed · 2 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-par.png" alt="">Partizan</a></h3>
+<div class="ab"><a href="player.html">Joffrey Lauvergne</a><span class="stt st-out">Out</span><span class="mt">Length unknown</span></div>
+<div class="ab"><a href="player.html">Lamar Stevens</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Uros Danilovic</a><span class="stt st-doubt">Doubtful</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Derek Willis</a><span class="stt st-exp">Expected</span><span class="mt">Expected in round 15</span></div>
+<div class="ab"><a href="player.html">Ethan Thompson</a><span class="stt st-exp">Expected</span><span class="mt">Expected in round 15</span></div>
+<div class="ab"><a href="player.html">Luca Vildoza</a><span class="stt st-exp">Expected</span><span class="mt">Expected in round 15</span></div>
+</div>
+<div class="abscard" id="pv-abs-baskonia" data-fold="closed" data-fold-sum="5 listed · 3 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-bas.png" alt="">Baskonia</a></h3>
+<div class="ab"><a href="player.html">Kenneth Faried</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Rodions Kurucs</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Tadas Sedekerskis</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Pedro Souza</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Thierry Henry Alves de Souza</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-besiktas" data-fold="closed" data-fold-sum="5 listed · 2 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-bes.png" alt="">Besiktas</a></h3>
+<div class="ab"><a href="player.html">Jaylen Nowell</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Wenyen Gabriel</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Eugene Omoruyi</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Mady Sissoko</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Yagiz Aksu</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-dubai" data-fold="closed" data-fold-sum="5 listed · 2 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-dub.png" alt="">Dubai</a></h3>
+<div class="ab"><a href="player.html">Davis Bertans</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Mam Jaiteh</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Justin Anderson</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Davion Mintz</a><span class="stt st-gtd">Game-time decision</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Thomas Walkup</a><span class="stt st-gtd">Game-time decision</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-maccabi" data-fold="closed" data-fold-sum="5 listed · 2 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-tel.png" alt="">Maccabi</a></h3>
+<div class="ab"><a href="player.html">Iffe Lundberg</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Shane Hunter</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Amit Ebo</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">TJ Leaf</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">William Rayman</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-olympiacos" data-fold="closed" data-fold-sum="5 listed · 3 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-oly.png" alt="">Olympiacos</a></h3>
+<div class="ab"><a href="player.html">Antonis Karagiannidis</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Jean Montero</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Tyler Dorsey</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Georgios Bourneles</a><span class="stt st-doubt">Doubtful</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Codi Miller-McIntyre</a><span class="stt st-exp">Expected</span><span class="mt">Expected in round 15</span></div>
+</div>
+<div class="abscard" id="pv-abs-virtus" data-fold="closed" data-fold-sum="5 listed · 2 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-vir.png" alt="">Virtus</a></h3>
+<div class="ab"><a href="player.html">Bo Klintman</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Davide Casarin</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Achille Lonati</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Francesco Ferrari</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Matteo Baiocchi</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-asvel" data-fold="closed" data-fold-sum="4 listed"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-asv.png" alt="">ASVEL</a></h3>
+<div class="ab"><a href="player.html">David Lighty</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Myles Cale</a><span class="stt st-nis">Not in squad</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Juhann Begarin</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Yves Pons</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-hapoel-tlv" data-fold="closed" data-fold-sum="4 listed · 1 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-hta.png" alt="">Hapoel TLV</a></h3>
+<div class="ab"><a href="player.html">Bruno Caboclo</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Bar Timor</a><span class="stt st-doubt">Doubtful</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Khadeen Carrington</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Tamir Blatt</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-milan" data-fold="closed" data-fold-sum="4 listed · 2 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-mil.png" alt="">Milan</a></h3>
+<div class="ab"><a href="player.html">Alec Peters</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Devin Booker</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Ze'Rik Onyema</a><span class="stt st-gtd">Game-time decision</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Leandro Bolmaro</a><span class="stt st-exp">Expected</span><span class="mt">Expected in round 15</span></div>
+</div>
+<div class="abscard" id="pv-abs-paris" data-fold="closed" data-fold-sum="4 listed · 1 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-prs.png" alt="">Paris</a></h3>
+<div class="ab"><a href="player.html">Nobel Boungou-Colo</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Daulton Hommes</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">TJ Warren</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Terry Tarpey</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-fenerbahce" data-fold="closed" data-fold-sum="3 listed · 2 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-ulk.png" alt="">Fenerbahce</a></h3>
+<div class="ab"><a href="player.html">Braxton Key</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Nicolo Melli</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Trent Forrest</a><span class="stt st-exp">Expected</span><span class="mt">Expected in round 15</span></div>
+</div>
+<div class="abscard" id="pv-abs-valencia" data-fold="closed" data-fold-sum="3 listed · 2 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-pam.png" alt="">Valencia</a></h3>
+<div class="ab"><a href="player.html">Lucas Mari</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Nathan Reuvers</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Jasiel Rivero</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+<div class="abscard" id="pv-abs-zalgiris" data-fold="closed" data-fold-sum="3 listed · 1 out"><h3><a href="club.html" style="display:contents"><img class="crest" src="img/club-zal.png" alt="">Zalgiris</a></h3>
+<div class="ab"><a href="player.html">Dovydas Giedraitis</a><span class="stt st-out">Out</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Marek Blazevic</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+<div class="ab"><a href="player.html">Nigel Williams-Goss</a><span class="stt st-unk">Unknown</span><span class="mt">Applies to R15</span></div>
+</div>
+      </div>
+      <p class="foot">Collected from club announcements and press reports. Updated 5 minutes ago. The <a href="injuries.html" style="color:var(--accent-text)">injury report</a> has the note and source for each player.</p>
+    </section>
+
+    <section class="card" id="pv-key" data-fold="closed" data-fold-sum="Fenerbahce–Crvena Zvezda · Real Madrid–Barcelona · Efes–Valencia">
+      <div class="ch"><h2 class="ct">Key games</h2></div>
+      <p class="small muted" style="margin:-4px 0 10px">First the games where both teams are in the top eight, then the closest games by expected margin. Three at most.</p>
+      <div class="list gap">
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-ulk.png" alt=""><span class="nm">Fenerbahce</span></span><span class="mid">Thu 3 Dec 2026, 18:45<small>Both teams in the top eight · expected margin 5.5 points</small></span><span class="side r"><span class="nm">Crvena Zvezda</span><img class="crest md" src="img/club-red.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-mad.png" alt=""><span class="nm">Real Madrid</span></span><span class="mid">Thu 3 Dec 2026, 20:45<small>Both teams in the top eight · expected margin 6.4 points</small></span><span class="side r"><span class="nm">Barcelona</span><img class="crest md" src="img/club-bar.png" alt=""></span></a>
+<a class="gm" href="match.html"><span class="side"><img class="crest md" src="img/club-ist.png" alt=""><span class="nm">Efes</span></span><span class="mid">Thu 3 Dec 2026, 18:30<small>Expected margin 0.3 points</small></span><span class="side r"><span class="nm">Valencia</span><img class="crest md" src="img/club-pam.png" alt=""></span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

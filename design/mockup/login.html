@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign In | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* page-only pieces, built from site.css tokens */
+.field{width:100%;height:46px;border:0;border-radius:14px;background:var(--tile);box-shadow:var(--sh-inset);color:var(--ink);font:500 14px var(--font);padding:10px 14px}
+.field::placeholder{color:var(--faint)}
+.flabel{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.btn.wide{width:100%;justify-content:center;height:46px;font-size:14px}
+.or{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--faint)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line2)}
+
+.signin{width:100%;max-width:440px;margin:clamp(12px,6vh,64px) auto;padding:26px 24px;display:flex;flex-direction:column;gap:16px}
+.signin .brand{justify-content:center}
+.signin h1{text-align:center}
+.signin .lead{margin:0;text-align:center;font-size:13.5px;color:var(--ink2)}
+.signin form{display:flex;flex-direction:column;gap:10px}
+.signin .fine{margin:0;font-size:11.5px;color:var(--faint);line-height:1.5;text-align:center}
+.signin .fine a{color:var(--ink2);text-decoration:underline}
+.unlocks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+@media (max-width:720px){.field{font-size:16px}.signin{padding:20px 16px;margin-block:8px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="" data-bare></div>
+
+  <main class="stack">
+    <section class="card signin" aria-labelledby="signin-title">
+      <a class="brand" href="dashboard.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 2.6 3 10.2 0 12.8M18.4 5.6c-3 2.6-3 10.2 0 12.8"/></svg></span><span><b>Euro Fantasy Hoops</b><span class="sub">EuroLeague dashboard</span></span></a>
+      <div>
+        <div class="eyebrow" style="text-align:center">Free account</div>
+        <h1 class="h1" id="signin-title" style="font-size:24px">Sign in to Euro Fantasy Hoops</h1>
+      </div>
+      <p class="lead">Free account. No payment. Unlocks the full player table, comparison, projections, price radar, shot maps and on/off numbers.</p>
+
+      <button class="btn ghost wide" id="login-google" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.2 7.2A8.5 8.5 0 1 0 20.5 12H12.4"/></svg> Continue with Google</button>
+
+      <div class="or">or</div>
+
+      <form id="login-form" onsubmit="return false" novalidate>
+        <div>
+          <label class="flabel" for="login-email">Email</label>
+          <input class="field" id="login-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <button class="btn wide" id="login-send" type="submit">Email me a sign-in link</button>
+        <p class="note" id="login-sent" hidden>Check your inbox. The link signs you in with one click. (Mock-up: nothing was sent.)</p>
+      </form>
+
+      <p class="fine">No password to remember. We keep your email and the players you follow, and nothing else. No ads and no newsletters. You can delete your account at any time. <a href="#">Privacy</a></p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+<script>
+/* mock only: nothing is sent anywhere */
+document.getElementById('login-form').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  document.getElementById('login-sent').hidden = false;
+});
+</script>
+</body>
+</html>

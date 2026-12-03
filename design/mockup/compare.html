@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Player Comparison | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.pagehead{padding:20px 4px 8px}
+@media (max-width:720px){.pagehead{padding:14px 2px 4px}}
+
+/* page-only pieces, built from site.css tokens */
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slot{position:relative;display:flex;flex-direction:column;gap:10px;min-height:172px}
+.slot .x{position:absolute;top:12px;right:12px;width:28px;height:28px;border:0;border-radius:9px;background:var(--tile);box-shadow:var(--sh-chip);color:var(--ink2);font-size:17px;line-height:1;display:grid;place-items:center}
+.slot .x:hover{color:var(--ink)}
+.slot .av.xl{width:60px;height:60px;border-radius:14px}
+.slot .nm{font-size:16px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
+.slot .nm small{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--ink2)}
+.slot .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--ink2)}
+.slot .bot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto}
+.slot .bignum{font-size:28px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.slot.empty{background:transparent;box-shadow:none;border:1.5px dashed var(--line2);justify-content:center}
+.slot.empty .search{flex:none;min-width:0}
+.addbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.addbar .search{flex:1 1 240px}
+.addbar .search input{background:var(--tile)}
+.addbar .search input:disabled{opacity:.55}
+.cmp th{cursor:default}
+.cmp th .who{justify-content:flex-end;font-size:11.5px}
+.cmp td.hi{color:var(--accent-text);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.cmp tr.grp td{padding:14px 16px 6px;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);border-bottom:0;background:var(--card)}
+.cmp .cellrow{display:inline-flex;align-items:center;gap:7px}
+.cmp[data-hide~="1"] tr>:nth-child(2),.cmp[data-hide~="2"] tr>:nth-child(3),.cmp[data-hide~="3"] tr>:nth-child(4),.cmp[data-hide~="4"] tr>:nth-child(5){display:none}
+#cmp-chart{height:360px}
+@media (max-width:1100px){#cmp-chart{height:280px}}
+.cmp-side{grid-column:span 5}
+@media (max-width:1100px){.cmp-side{grid-column:span 12}}
+.pc-head{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:13px;font-weight:700}
+.slots .bar{grid-template-columns:minmax(84px,1fr) minmax(40px,1.2fr) 26px}
+.slots.pc{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.slots.pc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){
+  .slots{gap:10px}
+  .slots.pc{grid-template-columns:minmax(0,1fr)}
+  /* player slots: small photo beside the name, so four slots take about a third of a screen */
+  .slot:not(.empty){min-height:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 8px;align-items:center;padding:12px}
+  .slot:not(.empty)>a{grid-row:1/3}
+  .slot .av.xl{width:40px;height:40px;border-radius:11px}
+  .slot .nm{grid-column:2;font-size:14.5px;padding-right:22px;min-width:0}
+  .slot .nm a{overflow-wrap:anywhere}
+  .slot .nm small{font-size:12px}
+  .slot>.meta{grid-column:2;font-size:12.5px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slot>.meta .crest{width:18px;height:18px}
+  .slot .bot{grid-column:1/-1;align-items:center;margin-top:2px}
+  .slot .bot .meta{font-size:12px;gap:5px}
+  .slot .bignum{font-size:22px}
+  .slot .bignum small{display:inline;margin-left:4px}
+  .slot .x{width:40px;height:40px;top:0;right:0;background:none;box-shadow:none}
+  .slot.empty{min-height:118px;padding:12px}
+  .addbar{gap:10px}
+  .addbar .search{flex:1 1 100%}
+  .addbar .search input{height:44px;font-size:16px}
+  /* table: all four players stay on screen, their names stick under the site header while the rows scroll */
+  .cmpcard,.cmpcard .tw{overflow:visible}
+  .cmp{font-size:13px;table-layout:fixed;width:100%}
+  .cmp td,.cmp th{padding:10px 6px}
+  .tw>table.cmp td:first-child,.tw>table.cmp th:first-child{white-space:normal;width:30%;max-width:none;padding-left:12px;line-height:1.25;overflow:visible}
+  .tw>table.cmp thead th{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:4;overflow:hidden}
+  .tw>table.cmp thead th:first-child{z-index:5;font-size:10.5px}
+  .tw>table.cmp th:not(:first-child){padding-inline:3px}
+  /* surnames: one line when they fit, else two lines (no ellipsis) */
+  .cmp th .who{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-align:right;font-size:10.5px;letter-spacing:-.15px;line-height:1.2;text-transform:none;white-space:normal;overflow-wrap:anywhere;overflow:hidden}
+  .cmp th .who .av{display:block;margin:0 0 3px auto}
+  .cmp .cellrow{flex-direction:column;align-items:flex-end;gap:3px;font-size:11.5px}
+  .cmp tr.grp td{padding:12px 12px 4px}
+  #cmp-chart{height:250px}
+  /* percentile cards fold to their header row (site.js) */
+  .pc-head .fold-tt{display:flex;align-items:center;gap:9px}
+  .pc-head .fold-sum{margin-left:37px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="compare" data-bare></div>
+
+  <main class="stack">
+    <div class="pagehead">
+      <div class="eyebrow">Tools</div>
+      <h1 class="h1">Player comparison <span class="tag-small" style="vertical-align:middle;letter-spacing:.33px">Login</span></h1>
+      <p class="small muted" style="margin:6px 0 0;max-width:90ch">Pick up to four players and see them side by side. The best value in each row is highlighted.</p>
+    </div>
+
+    <!-- the four slots -->
+    <div class="slots" id="slots">
+      <article class="card slot" data-slot="1" data-name="Sasha Vezenkov" style="--c:var(--accent)">
+        <button class="x" id="remove-1" type="button" aria-label="Remove Sasha Vezenkov" title="Remove">&times;</button>
+        <a href="player.html"><img class="av xl" src="img/p-vezenkov-sasha.png" alt=""></a>
+        <div class="nm"><small>Sasha</small><span class="swatch" aria-hidden="true"></span> <a href="player.html">Vezenkov</a></div>
+        <div class="meta"><img class="crest" src="img/club-oly.png" alt="">Olympiacos</div>
+        <div class="bot"><span class="meta"><span class="pos">F</span>206 cm · 102 kg</span><div class="bignum">20.1<small>credits</small></div></div>
+      </article>
+      <article class="card slot" data-slot="2" data-name="Moses Wright" style="--c:var(--green)">
+        <button class="x" id="remove-2" type="button" aria-label="Remove Moses Wright" title="Remove">&times;</button>
+        <a href="player.html"><img class="av xl" src="img/p-wright-moses.png" alt=""></a>
+        <div class="nm"><small>Moses</small><span class="swatch" aria-hidden="true"></span> <a href="player.html">Wright</a></div>
+        <div class="meta"><img class="crest" src="img/club-mil.png" alt="">Milan</div>
+        <div class="bot"><span class="meta"><span class="pos">C</span>207 cm · 106 kg</span><div class="bignum">15.1<small>credits</small></div></div>
+      </article>
+      <article class="card slot" data-slot="3" data-name="Nadir Hifi" style="--c:var(--blue)">
+        <button class="x" id="remove-3" type="button" aria-label="Remove Nadir Hifi" title="Remove">&times;</button>
+        <a href="player.html"><img class="av xl" src="img/p-hifi-nadir.png" alt=""></a>
+        <div class="nm"><small>Nadir</small><span class="swatch" aria-hidden="true"></span> <a href="player.html">Hifi</a></div>
+        <div class="meta"><img class="crest" src="img/club-prs.png" alt="">Paris</div>
+        <div class="bot"><span class="meta"><span class="pos">G</span>185 cm · 82 kg</span><div class="bignum">16.6<small>credits</small></div></div>
+      </article>
+      <article class="card slot" data-slot="4" data-name="Aliou Diarra" style="--c:var(--violet)">
+        <button class="x" id="remove-4" type="button" aria-label="Remove Aliou Diarra" title="Remove">&times;</button>
+        <a href="player.html"><img class="av xl" src="img/p-diarra-aliou.png" alt=""></a>
+        <div class="nm"><small>Aliou</small><span class="swatch" aria-hidden="true"></span> <a href="player.html">Diarra</a></div>
+        <div class="meta"><img class="crest" src="img/club-vir.png" alt="">Virtus</div>
+        <div class="bot"><span class="meta"><span class="pos">C</span>206 cm · 100 kg</span><div class="bignum">12.1<small>credits</small></div></div>
+      </article>
+    </div>
+
+    <!-- add player: what the search slot does -->
+    <section class="card addbar" aria-label="Add player">
+      <h2 class="ct">Add player</h2>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="compare-add" type="search" placeholder="Search by name…" aria-label="Add a player by name" disabled></label>
+      <span class="small muted" id="slot-count"><b style="color:var(--ink)">4 of 4</b> slots used. Remove a player (&times;) to free a slot.</span>
+      <button class="btn sm ghost" id="compare-clear" type="button" style="margin-left:auto">Clear all</button>
+      <p class="foot" style="flex-basis:100%;margin:0">An empty slot shows a search box. Type a name, pick the player from the list, and he fills the slot. The table, chart and bars update at once.</p>
+    </section>
+
+    <div class="grid">
+      <!-- stat by stat -->
+      <section class="s7">
+        <div class="card flush cmpcard"><div class="tw"><table class="dt sticky cmp" id="compare-table">
+          <tbody>
+<tr><th scope="col">Per game, season 26/27</th><th scope="col"><span class="who"><img class="av sm" src="img/p-vezenkov-sasha.png" alt="">Vezenkov</span></th><th scope="col"><span class="who"><img class="av sm" src="img/p-wright-moses.png" alt="">Wright</span></th><th scope="col"><span class="who"><img class="av sm" src="img/p-hifi-nadir.png" alt="">Hifi</span></th><th scope="col"><span class="who"><img class="av sm" src="img/p-diarra-aliou.png" alt="">Diarra</span></th></tr>
+<tr class="grp"><td colspan="5">Fantasy</td></tr>
+<tr data-best="min"><td>Credits</td><td data-v="20.1">20.1</td><td data-v="15.1">15.1</td><td data-v="16.6">16.6</td><td data-v="12.1">12.1</td></tr>
+<tr data-best="max"><td>Fantasy points per game</td><td data-v="25.7">25.7</td><td data-v="17.3">17.3</td><td data-v="21.2">21.2</td><td data-v="20.2">20.2</td></tr>
+<tr data-best="max"><td>Last 3 games</td><td data-v="29.0">29.0</td><td data-v="32.3">32.3</td><td data-v="24.9">24.9</td><td data-v="23.7">23.7</td></tr>
+<tr data-best="max"><td>Last 5 games</td><td data-v="28.7">28.7</td><td data-v="20.4">20.4</td><td data-v="24.4">24.4</td><td data-v="22.2">22.2</td></tr>
+<tr data-best="max"><td>Fantasy points per credit</td><td data-v="1.28">1.28</td><td data-v="1.15">1.15</td><td data-v="1.28">1.28</td><td data-v="1.67">1.67</td></tr>
+<tr data-best="max"><td>Picked by</td><td data-v="52.4">52.4%</td><td data-v="14.4">14.4%</td><td data-v="20.9">20.9%</td><td data-v="31.5">31.5%</td></tr>
+<tr class="grp"><td colspan="5">Per game</td></tr>
+<tr data-best="max"><td>Minutes</td><td data-v="27.9">27.9</td><td data-v="23.5">23.5</td><td data-v="25.4">25.4</td><td data-v="19.4">19.4</td></tr>
+<tr data-best="max"><td>PIR</td><td data-v="23.9">23.9</td><td data-v="16.6">16.6</td><td data-v="19.6">19.6</td><td data-v="19.2">19.2</td></tr>
+<tr data-best="max"><td>Points</td><td data-v="20.2">20.2</td><td data-v="13.4">13.4</td><td data-v="20.4">20.4</td><td data-v="12.1">12.1</td></tr>
+<tr data-best="max"><td>Rebounds</td><td data-v="6.1">6.1</td><td data-v="5.9">5.9</td><td data-v="2.5">2.5</td><td data-v="7.2">7.2</td></tr>
+<tr data-best="max"><td>Assists</td><td data-v="1.1">1.1</td><td data-v="1.1">1.1</td><td data-v="4.2">4.2</td><td data-v="0.6">0.6</td></tr>
+<tr data-best="max"><td>Steals</td><td data-v="0.7">0.7</td><td data-v="0.9">0.9</td><td data-v="1.1">1.1</td><td data-v="0.6">0.6</td></tr>
+<tr data-best="max"><td>Blocks</td><td data-v="0.1">0.1</td><td data-v="0.6">0.6</td><td data-v="0.1">0.1</td><td data-v="1.9">1.9</td></tr>
+<tr data-best="min"><td>Turnovers</td><td data-v="1.0">1.0</td><td data-v="2.4">2.4</td><td data-v="3.0">3.0</td><td data-v="0.7">0.7</td></tr>
+<tr class="grp"><td colspan="5">Round 15</td></tr>
+<tr data-best="min"><td>Next opponent</td><td data-v="1"><span class="cellrow">vs ASV <span class="fdr f1">1</span></span></td><td data-v="5"><span class="cellrow">at HTA <span class="fdr f5">5</span></span></td><td data-v="2"><span class="cellrow">at BAY <span class="fdr f2">2</span></span></td><td data-v="3"><span class="cellrow">vs PAR <span class="fdr f3">3</span></span></td></tr>
+<tr><td>Consistency</td><td><span class="tag tag-safe">SAFE</span></td><td><span class="tag tag-bal">BAL</span></td><td><span class="tag tag-safe">SAFE</span></td><td><span class="tag tag-safe">SAFE</span></td></tr>
+          </tbody>
+        </table></div></div>
+        <p class="foot">Highlighted = best of the players shown. For credits and turnovers, lower is better. Difficulty runs from 1 (easiest) to 5 (hardest). SAFE = steady scores, BAL = balanced, BOOM = big games mixed with poor ones. Credits, picked-by and all per-game numbers are real, through round 14.</p>
+      </section>
+
+      <!-- round by round -->
+      <div class="stack cmp-side">
+        <section class="card" id="cmp-chart-card" data-fold="closed" data-fold-sum="Wright 39.6 and 38.5 in his last two · Vezenkov best at 45.1">
+          <div class="ch"><h2 class="ct">Fantasy points by round <span class="r">R3–R14</span></h2><span class="cs">one line per player</span></div>
+          <div class="legend" id="cmp-legend" style="margin-bottom:8px"><span data-for="1"><i style="background:var(--accent)"></i>Vezenkov <span class="num" style="color:var(--faint)">last 3: 29.0</span></span><span data-for="2"><i style="background:var(--green)"></i>Wright <span class="num" style="color:var(--faint)">last 3: 32.3</span></span><span data-for="3"><i style="background:var(--blue)"></i>Hifi <span class="num" style="color:var(--faint)">last 3: 24.9</span></span><span data-for="4"><i style="background:var(--violet)"></i>Diarra <span class="num" style="color:var(--faint)">last 3: 23.7</span></span></div>
+          <svg class="chart" id="cmp-chart" role="img" aria-label="Fantasy points per round for the players shown, rounds 3 to 14"></svg>
+          <p class="foot">Wright scored 39.6 and 38.5 in his last two games. Vezenkov has the highest score on the chart: 45.1 in R12. Hifi missed R5, R6, R7, so his line has a gap.</p>
+        </section>
+        <section class="card">
+          <div class="ch"><h2 class="ct">Quick read</h2></div>
+          <div class="tiles">
+            <div class="tile"><b>Vezenkov</b><span>Most fantasy points per game</span></div><div class="tile"><b>Diarra</b><span>Most points per credit</span></div><div class="tile"><b>Wright</b><span>Hottest last 3 games</span></div><div class="tile"><b>Vezenkov</b><span>Easiest next opponent</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- percentiles -->
+    <div>
+      <div class="rowbar" style="margin-bottom:10px"><h2 class="h2">How each player ranks in the league</h2><span class="cs push">0 = lowest, 100 = highest · against the 261 players with 5 or more games</span></div>
+      <div class="slots pc">
+      <section class="card" data-for="1" id="pct-vezenkov" data-fold="closed" data-fold-sum="Fantasy points 100 · per credit 90" style="--c:var(--accent)">
+        <div class="pc-head" data-fold-head><img class="av" src="img/p-vezenkov-sasha.png" alt=""><span class="swatch" aria-hidden="true"></span>Sasha Vezenkov <span class="cs" style="margin-left:auto">F · OLY</span></div>
+        <div class="bars"><div class="bar"><span>Fantasy points</span><span class="track"><i style="width:100%"></i></span><b>100</b></div><div class="bar"><span>Points per credit</span><span class="track"><i style="width:90%"></i></span><b>90</b></div><div class="bar"><span>Scoring</span><span class="track"><i style="width:100%"></i></span><b>100</b></div><div class="bar"><span>Rebounds</span><span class="track"><i style="width:97%"></i></span><b>97</b></div><div class="bar"><span>Assists</span><span class="track"><i style="width:49%"></i></span><b>49</b></div><div class="bar def"><span>Steals + blocks</span><span class="track"><i style="width:62%"></i></span><b>62</b></div><div class="bar"><span>Minutes</span><span class="track"><i style="width:99%"></i></span><b>99</b></div></div>
+      </section>
+      <section class="card" data-for="2" id="pct-wright" data-fold="closed" data-fold-sum="Fantasy points 95 · per credit 77" style="--c:var(--green)">
+        <div class="pc-head" data-fold-head><img class="av" src="img/p-wright-moses.png" alt=""><span class="swatch" aria-hidden="true"></span>Moses Wright <span class="cs" style="margin-left:auto">C · MIL</span></div>
+        <div class="bars"><div class="bar"><span>Fantasy points</span><span class="track"><i style="width:95%"></i></span><b>95</b></div><div class="bar"><span>Points per credit</span><span class="track"><i style="width:77%"></i></span><b>77</b></div><div class="bar"><span>Scoring</span><span class="track"><i style="width:91%"></i></span><b>91</b></div><div class="bar"><span>Rebounds</span><span class="track"><i style="width:95%"></i></span><b>95</b></div><div class="bar"><span>Assists</span><span class="track"><i style="width:44%"></i></span><b>44</b></div><div class="bar def"><span>Steals + blocks</span><span class="track"><i style="width:93%"></i></span><b>93</b></div><div class="bar"><span>Minutes</span><span class="track"><i style="width:89%"></i></span><b>89</b></div></div>
+      </section>
+      <section class="card" data-for="3" id="pct-hifi" data-fold="closed" data-fold-sum="Fantasy points 98 · per credit 90" style="--c:var(--blue)">
+        <div class="pc-head" data-fold-head><img class="av" src="img/p-hifi-nadir.png" alt=""><span class="swatch" aria-hidden="true"></span>Nadir Hifi <span class="cs" style="margin-left:auto">G · PBB</span></div>
+        <div class="bars"><div class="bar"><span>Fantasy points</span><span class="track"><i style="width:98%"></i></span><b>98</b></div><div class="bar"><span>Points per credit</span><span class="track"><i style="width:90%"></i></span><b>90</b></div><div class="bar"><span>Scoring</span><span class="track"><i style="width:100%"></i></span><b>100</b></div><div class="bar"><span>Rebounds</span><span class="track"><i style="width:53%"></i></span><b>53</b></div><div class="bar"><span>Assists</span><span class="track"><i style="width:94%"></i></span><b>94</b></div><div class="bar def"><span>Steals + blocks</span><span class="track"><i style="width:84%"></i></span><b>84</b></div><div class="bar"><span>Minutes</span><span class="track"><i style="width:97%"></i></span><b>97</b></div></div>
+      </section>
+      <section class="card" data-for="4" id="pct-diarra" data-fold="closed" data-fold-sum="Fantasy points 98 · per credit 99" style="--c:var(--violet)">
+        <div class="pc-head" data-fold-head><img class="av" src="img/p-diarra-aliou.png" alt=""><span class="swatch" aria-hidden="true"></span>Aliou Diarra <span class="cs" style="margin-left:auto">C · VIR</span></div>
+        <div class="bars"><div class="bar"><span>Fantasy points</span><span class="track"><i style="width:98%"></i></span><b>98</b></div><div class="bar"><span>Points per credit</span><span class="track"><i style="width:99%"></i></span><b>99</b></div><div class="bar"><span>Scoring</span><span class="track"><i style="width:87%"></i></span><b>87</b></div><div class="bar"><span>Rebounds</span><span class="track"><i style="width:99%"></i></span><b>99</b></div><div class="bar low"><span>Assists</span><span class="track"><i style="width:21%"></i></span><b>21</b></div><div class="bar def"><span>Steals + blocks</span><span class="track"><i style="width:100%"></i></span><b>100</b></div><div class="bar"><span>Minutes</span><span class="track"><i style="width:61%"></i></span><b>61</b></div></div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+<script>
+(function () {
+  var S = [
+    {slot:1,name:'Vezenkov',c:'var(--accent)',v:[23.0,7.7,17.6,41.8,20.0,20.9,24.2,28.0,28.6,45.1,16.5,25.3]},
+    {slot:2,name:'Wright',c:'var(--green)',v:[19.0,32.0,14.0,19.0,10.0,7.0,13.0,7.0,-2.0,18.7,39.6,38.5]},
+    {slot:3,name:'Hifi',c:'var(--blue)',v:[17.6,21.0,null,null,null,18.7,33.0,42.9,4.4,31.9,25.3,17.6]},
+    {slot:4,name:'Diarra',c:'var(--violet)',v:[33.0,19.8,19.8,16.5,22.0,16.0,12.0,29.0,11.0,26.4,15.0,29.7]}
+  ];
+  var LABELS = ['R3','R4','R5','R6','R7','R8','R9','R10','R11','R12','R13','R14'];
+  var hidden = {};
+  var svg = document.getElementById('cmp-chart');
+  var table = document.getElementById('compare-table');
+
+  /* shared line chart, drawn at the real pixel width so the text stays readable on a phone */
+  function draw() {
+    var W = svg.clientWidth || 640, H = svg.clientHeight || 280, L = 30, R = 16, T = 12, B = 26;
+    var lo = -5, hi = 48, n = LABELS.length;
+    var x = function (i) { return L + i * (W - L - R) / (n - 1); };
+    var y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var s = '';
+    [0, 10, 20, 30, 40].forEach(function (t) {
+      s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '"' + (t === 0 ? ' style="stroke:var(--faint)"' : '') + '/>';
+      s += '<text class="ax" x="' + (L - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + t + '</text>';
+    });
+    var step = W < 460 ? 2 : 1;
+    LABELS.forEach(function (l, i) {
+      if ((n - 1 - i) % step) return;
+      s += '<text class="ax" x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + l + '</text>';
+    });
+    S.forEach(function (p) {
+      if (hidden[p.slot]) return;
+      /* a missed game leaves a gap in the line */
+      var seg = [];
+      var flush = function () {
+        if (seg.length > 1) s += '<polyline points="' + seg.join(' ') + '" style="fill:none;stroke:' + p.c + ';stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>';
+        seg = [];
+      };
+      p.v.forEach(function (v, i) { if (v === null) flush(); else seg.push(x(i).toFixed(1) + ',' + y(v).toFixed(1)); });
+      flush();
+      p.v.forEach(function (v, i) {
+        if (v === null) return;
+        s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3.4" style="fill:var(--card);stroke:' + p.c + ';stroke-width:2"><title>' + p.name + ', ' + LABELS[i] + ': ' + v + '</title></circle>';
+      });
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = s;
+  }
+
+  /* highlight the best value in each row among the players still shown */
+  function mark() {
+    [].forEach.call(table.rows, function (r) {
+      var best = r.getAttribute('data-best');
+      var cells = [].slice.call(r.cells, 1);
+      cells.forEach(function (c) { c.classList.remove('hi'); });
+      if (!best) return;
+      var live = cells.filter(function (c, i) { return !hidden[i + 1]; });
+      var vals = live.map(function (c) { return parseFloat(c.getAttribute('data-v')); });
+      var top = best === 'min' ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+      live.forEach(function (c, i) { if (vals[i] === top && live.length > 1) c.classList.add('hi'); });
+    });
+  }
+
+  function refresh() {
+    var gone = Object.keys(hidden);
+    table.setAttribute('data-hide', gone.join(' '));
+    var used = 4 - gone.length;
+    document.getElementById('slot-count').innerHTML = '<b style="color:var(--ink)">' + used + ' of 4</b> slots used.' + (used === 4 ? ' Remove a player (&times;) to free a slot.' : ' Search to fill an empty slot.');
+    document.getElementById('compare-add').disabled = used === 4;
+    mark(); draw();
+  }
+
+  function remove(slot) {
+    var n = slot.getAttribute('data-slot');
+    if (hidden[n]) return;
+    hidden[n] = true;
+    slot.classList.add('empty');
+    slot.innerHTML = '<span class="ct">Empty slot</span>' +
+      '<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="slot-search-' + n + '" type="search" placeholder="Search by name…" aria-label="Add a player to slot ' + n + '"></label>' +
+      '<span class="small muted">Type a name, then pick from the list.</span>';
+    document.querySelectorAll('[data-for="' + n + '"]').forEach(function (e) { e.hidden = true; });
+  }
+
+  document.getElementById('slots').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.x');
+    if (!b) return;
+    remove(b.closest('.slot')); refresh();
+  });
+  document.getElementById('compare-clear').addEventListener('click', function () {
+    document.querySelectorAll('#slots .slot').forEach(remove); refresh();
+  });
+  window.addEventListener('resize', draw);
+  mark(); draw();
+})();
+</script>
+</body>
+</html>

@@ -7,3 +7,7 @@ __pycache__/
 report.html
 report-data.json
 .claude/
+
+# Local workflow state: review findings and plan/task files stay on this machine
+reviews/
+plans/

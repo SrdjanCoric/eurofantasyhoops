@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EuroLeague Fantasy Dashboard | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* dashboard only */
+.topgrid .fillcard{display:flex;flex-direction:column}
+.topgrid .fill{flex:1 1 0;min-height:250px;overflow-y:auto}
+.topgrid .stack>.card:last-child{flex:1}
+.pvcard .list{margin-bottom:14px}
+.pvcard .end{margin:auto 0 0}
+@media (max-width:1100px){.topgrid .fill{flex:none;max-height:460px}}
+@media (min-width:1101px){.topgrid{grid-template-columns:minmax(0,.92fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.14fr)}.topgrid>*{grid-column:auto}}
+.injsel{flex-wrap:nowrap}.injsel .sel{flex:1 1 0;min-width:0;text-overflow:ellipsis}
+#standings-card .seg{flex-wrap:nowrap}
+#standings-card .ct .r{white-space:nowrap}
+#standings-card .dt.compact th,#standings-card .dt.compact td{padding-inline:4px}
+#standings-card .dt.compact td:first-child,#standings-card .dt.compact th:first-child{padding-left:9px}
+#standings-card .dt .who{gap:7px}
+#standings-card .tn{min-width:0;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+#standings-card .dt.compact .form i{width:16px;height:16px}
+#standings-card .legend .form i{width:16px;height:16px;margin:0;border-radius:5px;font-size:10px}
+.ch.tight{align-items:center;flex-wrap:nowrap}
+.ch .tools{display:flex;align-items:center;gap:6px;margin-left:auto}
+.icobtn{width:28px;height:28px;border:0;border-radius:9px;background:var(--tile);color:var(--ink2);display:grid;place-items:center;box-shadow:var(--sh-chip);padding:0}
+.icobtn svg{width:14px;height:14px}
+.icobtn[aria-pressed="true"]{background:var(--accent-deep);color:var(--on-accent)}
+#standings-card .dt tr.z1 td:first-child,.modal .dt tr.z1 td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+#standings-card .dt tr.z2 td:first-child,.modal .dt tr.z2 td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+#standings-card .dt td:first-child .who{overflow:hidden;text-overflow:ellipsis}
+.rpick{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.rpick .rs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth}
+.rpick button{flex:none;border:0;border-radius:9px;background:var(--tile);color:var(--ink2);font:700 11.5px var(--font);padding:5px 9px;box-shadow:var(--sh-chip)}
+.rpick button[aria-pressed="true"]{background:var(--accent-deep);color:var(--on-accent)}
+.sday{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);padding:8px 2px 2px}
+.sgame .mid{margin-inline:auto;font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sgame .nm{width:34px}.sgame .nm.r{text-align:right}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+dialog.modal{border:0;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:var(--sh-card);padding:16px 17px;width:min(940px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.pfind{position:relative;flex:1 1 220px;min-width:170px}
+.pfind input{width:100%;height:34px;border:0;border-radius:10px;background:var(--tile);box-shadow:var(--sh-inset);color:var(--ink);font:400 13px var(--font);padding:0 12px 0 34px}
+.pfind input::placeholder{color:var(--faint)}
+.pfind svg{position:absolute;left:11px;top:9px;width:15px;height:15px;color:var(--faint)}
+.tgl{height:34px;border:1px solid var(--line2);border-radius:10px;background:var(--tile);color:var(--ink);font:700 12px var(--font);padding:0 12px;box-shadow:var(--sh-chip);white-space:nowrap}
+.tgl[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent);color:var(--on-accent)}
+.pillbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:99px;background:transparent;color:var(--accent-text);font:700 11px var(--font);letter-spacing:.7px;text-transform:uppercase;padding:6px 13px;white-space:nowrap}
+.pillbtn svg{width:13px;height:13px}
+.pillbtn[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.anote{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55;color:var(--ink2);margin-bottom:10px}
+.anote b{color:var(--ink)}
+.n5{display:inline-flex;gap:3px;color:var(--fdr-ink);vertical-align:middle}
+.n5 i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.2px;min-width:33px;text-align:center;border-radius:6px;padding:2px 4px;line-height:1.5}
+#players-table:not(.an) .a,#players-table.an .s{display:none}
+#players-table th:not([aria-sort])::after{content:" \2195";font-weight:600;opacity:.6}
+#players-table .star[aria-pressed="true"]{color:var(--amber)}
+#players-table .star{cursor:pointer;line-height:1}
+#players-table td{padding-block:8px}
+@media (max-width:720px){
+  /* the name column is too wide to pin on a phone: let it scroll away with the rest */
+  #players-table th:first-child,#players-table td:first-child{position:static;box-shadow:none}
+  #standings-card .tn{max-width:76px}
+}
+.empty{padding:22px 16px;font-size:13px;color:var(--ink2)}
+.gloss summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px}
+.gloss summary::-webkit-details-marker{display:none}
+.gloss summary::before{content:"▸";color:var(--ink2)}
+.gloss[open] summary::before{content:"▾"}
+.gloss h3{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--accent-text);margin:16px 0 6px}
+.gloss dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px 24px;margin:0}
+.gloss dl div{display:flex;gap:10px;font-size:12.5px;line-height:1.45;padding:5px 0;border-bottom:1px solid var(--line)}
+.gloss dt{flex:none;width:62px;font-weight:800;color:var(--ink)}
+.gloss dd{margin:0;color:var(--ink2)}
+.gloss dd b{color:var(--ink);font-weight:600}
+.gloss dd code{font:600 11.5px var(--font);color:var(--faint);display:block}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="dashboard"></div>
+
+  <main class="stack">
+    <div class="grid topgrid">
+      <!-- column 1: round preview -->
+      <section class="card s3 fillcard pvcard">
+        <div class="ch"><h2 class="ct">Round preview <span class="r">R{{NEXT_ROUND}}</span></h2></div>
+        <p class="h2" style="margin-bottom:14px">Win chances, absences and difficulty for every game</p>
+        <div class="list gap">
+{{FIXLIST}}
+        </div>
+        <p class="end"><a class="backlink" href="preview.html">Open round preview →</a></p>
+      </section>
+
+      <!-- column 2: player of the round, season best, season leaders -->
+      <div class="stack s3">
+        <a class="hero" href="player.html">
+          <h2 class="ct">Player of the round <span class="r" style="color:inherit">R{{LAST_ROUND}}</span></h2>
+          <div class="body">{{MVP_IMG}}<div><div class="nm">{{MVP_NAME}}</div><div class="sub">{{MVP_SUB}}</div></div><div class="big">{{MVP_PIR}}<small>PIR</small></div></div>
+        </a>
+        <a class="card" href="player.html">
+          <div class="ch"><h2 class="ct">Highest PIR this season</h2><span class="cs">per game</span></div>
+          <div style="display:flex;align-items:center;gap:12px">{{BEST_IMG}}<div><div class="h2">{{BEST_NAME}}</div><div class="small muted">{{BEST_SUB}}</div></div><div class="bignum" style="margin-left:auto">{{BEST_PIR}}<small>PIR</small></div></div>
+        </a>
+        <section class="card">
+          <div class="ch tight"><h2 class="ct">Season leaders</h2>
+            <select class="sel" id="leader-stat" aria-label="Statistic">{{LEADER_OPTS}}</select></div>
+          <div class="list" id="leader-list"></div>
+          <p style="margin:12px 0 0"><button class="btn sm" id="leader-full" type="button">Full list →</button></p>
+        </section>
+      </div>
+
+      <!-- column 3: injury report -->
+      <section class="card s3 fillcard">
+        <div class="ch"><h2 class="ct">Injury report</h2><span class="cnt" id="inj-count">{{INJ_N}}</span></div>
+        <div class="filters injsel" style="margin-bottom:8px">
+          <select class="sel" id="inj-status" aria-label="Status">{{INJ_STATUS}}</select>
+          <select class="sel" id="inj-club" aria-label="Club">{{INJ_CLUB}}</select>
+        </div>
+        <div class="list scroll fill" id="inj-list">
+{{INJ}}
+          <p class="empty" id="inj-empty" hidden>No players match both filters.</p>
+        </div>
+        <p style="margin:12px 0 0"><a class="backlink" href="injuries.html">Full injury report →</a></p>
+      </section>
+
+      <!-- column 4: standings / schedule -->
+      <section class="card s3 fillcard" id="standings-card">
+        <div class="ch tight"><h2 class="ct" id="st-title">Standings <span class="r">season</span></h2>
+          <div class="tools">
+            <button class="icobtn" type="button" data-venue="home" aria-pressed="false" aria-label="Home games only" title="Home games only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
+            <button class="icobtn" type="button" data-venue="away" aria-pressed="false" aria-label="Away games only" title="Away games only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/></svg></button>
+            <div class="seg" role="group" aria-label="Standings or schedule"><button type="button" aria-pressed="true" data-show="#st-table">Table</button><button type="button" aria-pressed="false" data-show="#st-sched">Schedule</button></div>
+          </div></div>
+        <div class="fill scroll" id="st-table">
+          <div class="tw" data-venue="all"><table class="dt plain compact"><thead><tr><th>Team</th><th>W</th><th>L</th><th>%</th><th>Form</th></tr></thead><tbody>
+{{STAND_ALL}}
+          </tbody></table></div>
+          <div class="tw" data-venue="home" hidden><table class="dt plain compact"><thead><tr><th>Team</th><th>W</th><th>L</th><th>%</th><th>Form</th></tr></thead><tbody>
+{{STAND_HOME}}
+          </tbody></table></div>
+          <div class="tw" data-venue="away" hidden><table class="dt plain compact"><thead><tr><th>Team</th><th>W</th><th>L</th><th>%</th><th>Form</th></tr></thead><tbody>
+{{STAND_AWAY}}
+          </tbody></table></div>
+        </div>
+        <div class="fill scroll" id="st-sched" hidden>
+          <div class="rpick"><button type="button" id="r-prev" aria-label="Earlier round">‹</button><div class="rs" id="r-list"></div><button type="button" id="r-next" aria-label="Later round">›</button></div>
+          <div class="list" id="sched-list"></div>
+        </div>
+        <div class="cardfoot">
+          <div class="legend">Form <span class="form"><i class="w">W</i><i class="l">L</i></span><span><i style="background:var(--accent)"></i>Playoffs (1–6)</span><span><i style="background:var(--green)"></i>Play-in (7–10)</span></div>
+          <button class="btn sm gold" type="button" id="full-btn">Full table</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="card s6">
+        <div class="ch"><h2 class="ct">Value board <span class="r">fantasy points per credit</span></h2><span class="cs">best ratio</span></div>
+        <div class="list scroll" style="max-height:290px">
+{{VALUE}}
+        </div>
+      </section>
+      <section class="card s6">
+        <div class="ch"><h2 class="ct">Round in numbers <span class="r">R{{LAST_ROUND}}</span></h2><span class="cs">top five by PIR</span></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">{{SUR_IMG}}<div><div class="h2">{{SUR_NAME}}</div><div class="small muted">{{SUR_SUB}}</div><div class="small up-t" style="font-weight:700">{{SUR_DELTA}}</div></div><div class="bignum" style="margin-left:auto">{{SUR_PIR}}<small>PIR</small></div></div>
+        <div class="list">
+{{TOP5}}
+        </div>
+      </section>
+    </div>
+
+    <!-- filters for the player table -->
+    <section class="card" id="all-players">
+      <div class="filters">
+        <label class="pfind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><input id="player-filter" type="search" placeholder="Search by name…" aria-label="Search players by name" autocomplete="off"></label>
+        <select class="sel" id="f-pos" aria-label="Position"><option value="">Position</option><option value="G">Guard</option><option value="F">Forward</option><option value="C">Center</option></select>
+        <select class="sel" id="f-role" aria-label="Role"><option value="">Role</option><option value="creator">Creator</option><option value="scorer">Go-to scorer</option><option value="shooter">Shooter</option><option value="inside">Inside scorer</option><option value="helper">Role player</option></select>
+        <select class="sel" id="f-club" aria-label="Club"><option value="">Club</option>{{CLUB_OPTS}}</select>
+        <select class="sel" id="f-gp" aria-label="Minimum games"><option value="">Min. games</option><option value="5">5+</option><option value="10">10+</option></select>
+        <select class="sel" id="f-cr" aria-label="Maximum price"><option value="">Max. price</option><option value="8">≤ 8</option><option value="10">≤ 10</option><option value="12">≤ 12</option><option value="14">≤ 14</option><option value="16">≤ 16</option><option value="18">≤ 18</option><option value="20">≤ 20</option><option value="22">≤ 22</option></select>
+        <select class="sel" id="f-sort" aria-label="Sort by">
+          <option value="" hidden>Sort by</option>
+          <option value="fpt" selected>Sort: fantasy points</option><option value="f3">Sort: last 3</option><option value="f5">Sort: last 5</option>
+          <option value="dl3">Sort: heating up (Δ L3)</option><option value="fpi">Sort: ceiling (FPI)</option><option value="usg">Sort: usage (USG%)</option>
+          <option value="odb">Sort: easier next opponent</option><option value="pir">Sort: PIR</option><option value="pts">Sort: points</option>
+          <option value="reb">Sort: rebounds</option><option value="ast">Sort: assists</option><option value="min">Sort: minutes</option>
+          <option value="ts">Sort: TS%</option><option value="val">Sort: points per credit</option><option value="cr">Sort: price</option>
+        </select>
+        <button class="tgl" type="button" id="f-analysis" aria-pressed="false">Fantasy analysis</button>
+        <button class="btn sm ghost" type="button" id="f-clear" hidden>Clear filters</button>
+        <button class="tgl" type="button" id="f-follow" aria-pressed="false" style="margin-left:auto">☆ Followed (<span id="follow-n">0</span>)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="ch"><h2 class="ct">Domestic leagues between rounds <span class="r">before R{{NEXT_ROUND}}</span></h2></div>
+      <p class="small muted" style="margin:0">No club played a domestic game since round {{LAST_ROUND}} (national-team window). After a normal week this lists each club's league game, who played, and who sat out.</p>
+    </section>
+
+    <section>
+      <div class="rowbar" style="margin-bottom:10px"><div><div class="eyebrow" id="p-eyebrow">Player statistics</div><h2 class="h1" id="p-title" style="color:var(--accent-text);font-size:22px">All players</h2></div>
+        <button class="pillbtn" type="button" id="dvp-btn" aria-pressed="false" style="margin-left:18px"><span>Defence vs position</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></svg></button>
+        <span class="cs push" id="p-sub"><b id="p-count">{{COUNT}} players</b> · <span id="p-mode">per-game averages · fantasy points = PIR +10% in a win</span> · click a column to sort</span></div>
+
+      <div id="p-players">
+        <div class="anote" id="an-note" hidden><b>Next 5</b> shows how hard each of the next five games is for this player's position. It mixes how many fantasy points the opponent gives up to a regular guard, forward or center with who plays at home. All upcoming games are split into five equal groups: 1 is the easiest fifth, 5 the hardest. CAPITALS mean a home game, lower case an away game. Hover a chip for the round.
+          <span class="n5" style="margin-left:6px"><i class="f1">1</i><i class="f2">2</i><i class="f3">3</i><i class="f4">4</i><i class="f5">5</i></span></div>
+        <div class="card flush"><div class="tw"><table class="dt sticky" id="players-table" data-nosort>
+          <thead><tr>{{THEAD}}</tr></thead>
+          <tbody>
+{{TABLE}}
+          </tbody>
+        </table></div><p class="empty" id="p-empty" hidden>No players match these filters.</p></div>
+
+        <details class="card gloss" style="margin-top:14px">
+          <summary><h2 class="ct">Glossary</h2><span class="cs">what every column means</span></summary>
+          <p class="small muted" style="margin:10px 0 0">Every short name used in the table above. Numbers are per-game averages unless it says otherwise.</p>
+          <h3>Fantasy and price</h3>
+          <dl>
+            <div><dt>Pos</dt><dd>Position in the fantasy game: <b>G</b> guard, <b>F</b> forward, <b>C</b> center.</dd></div>
+            <div><dt>Credits</dt><dd>What the player costs in the fantasy game right now.</dd></div>
+            <div><dt>Pts</dt><dd>Fantasy points per game. It is his PIR, plus 10% when his club wins.</dd></div>
+            <div><dt>Last 3</dt><dd>Fantasy points per game over his last three games played.</dd></div>
+            <div><dt>Last 5</dt><dd>Fantasy points per game over his last five games played.</dd></div>
+            <div><dt>Pts/cr</dt><dd>Fantasy points for each credit you spend on him.<code>Pts ÷ Credits</code></dd></div>
+            <div><dt>Own %</dt><dd>Share of fantasy squads that hold him this round.</dd></div>
+            <div><dt>SAFE</dt><dd>His scores stay close to his average from game to game.</dd></div>
+            <div><dt>BAL</dt><dd>Some swings up and down. Also shown when he has played fewer than five games.</dd></div>
+            <div><dt>BOOM</dt><dd>Big swings: great games and poor ones.</dd></div>
+            <div><dt>Thu, Fri</dt><dd>The day his club plays in the next round. Squads lock day by day.</dd></div>
+            <div><dt>Small sample</dt><dd>Fewer than eight games played, so read the averages with care.</dd></div>
+            <div><dt>Role</dt><dd>The filter groups players by how they play: creator, go-to scorer, shooter, inside scorer or role player.</dd></div>
+          </dl>
+          <h3>Box score, per game</h3>
+          <dl>
+            <div><dt>GP</dt><dd>Games played this season.</dd></div>
+            <div><dt>Min</dt><dd>Minutes on court.</dd></div>
+            <div><dt>PIR</dt><dd>The EuroLeague's rating. Good things (points, rebounds, assists, steals, blocks, fouls drawn) minus bad things (missed shots, turnovers, shots blocked, fouls).</dd></div>
+            <div><dt>Points</dt><dd>Points scored.</dd></div>
+            <div><dt>Reb</dt><dd>All rebounds: offensive plus defensive.</dd></div>
+            <div><dt>OReb</dt><dd>Rebounds after his own team misses.</dd></div>
+            <div><dt>DReb</dt><dd>Rebounds after the other team misses.</dd></div>
+            <div><dt>Ast</dt><dd>Assists.</dd></div>
+            <div><dt>Stl</dt><dd>Steals.</dd></div>
+            <div><dt>Blk</dt><dd>Shots he blocked.</dd></div>
+            <div><dt>TO</dt><dd>Turnovers. Fewer is better.</dd></div>
+            <div><dt>PF</dt><dd>Fouls he committed. Fewer is better.</dd></div>
+            <div><dt>FD</dt><dd>Fouls drawn. They add to PIR and send him to the free-throw line.</dd></div>
+          </dl>
+          <h3>Shooting</h3>
+          <dl>
+            <div><dt>PPS</dt><dd>Points per shot from the field. A fair way to compare a three-point shooter with an inside scorer.<code>(2 × 2PM + 3 × 3PM) ÷ (2PA + 3PA)</code></dd></div>
+            <div><dt>2PM</dt><dd>Two-point shots made.</dd></div>
+            <div><dt>2PA</dt><dd>Two-point shots tried.</dd></div>
+            <div><dt>2P%</dt><dd>Share of two-point shots made.<code>2PM ÷ 2PA</code></dd></div>
+            <div><dt>3PM</dt><dd>Three-point shots made.</dd></div>
+            <div><dt>3PA</dt><dd>Three-point shots tried.</dd></div>
+            <div><dt>3P%</dt><dd>Share of three-point shots made.<code>3PM ÷ 3PA</code></dd></div>
+            <div><dt>FTM</dt><dd>Free throws made.</dd></div>
+            <div><dt>FTA</dt><dd>Free throws tried.</dd></div>
+            <div><dt>FT%</dt><dd>Share of free throws made.<code>FTM ÷ FTA</code></dd></div>
+            <div><dt>TS%</dt><dd>True shooting: one number for twos, threes and free throws together.<code>Points ÷ (2 × (2PA + 3PA + 0.44 × FTA))</code></dd></div>
+            <div><dt>eFG%</dt><dd>Field-goal percentage where a three counts as one and a half twos.<code>(2PM + 1.5 × 3PM) ÷ (2PA + 3PA)</code></dd></div>
+          </dl>
+          <h3>Fantasy analysis view</h3>
+          <dl>
+            <div><dt>Next 5</dt><dd>His club's next five opponents, coloured from 1 (easiest, green) to 5 (hardest, red) for his position. Sorting puts the easiest run first.</dd></div>
+            <div><dt>Opp D</dt><dd>Fantasy points a regular player (10 minutes or more) at his position scores against the next opponent, on average. Lower means a harder game.</dd></div>
+            <div><dt>Min L3</dt><dd>Minutes per game over his last three games.</dd></div>
+            <div><dt>Δ L3</dt><dd>Last-three fantasy points minus his season average. Plus means he is heating up.</dd></div>
+            <div><dt>FPI</dt><dd>Fantasy ceiling: a score he beats in about one game out of five. A realistic best case, not his record.</dd></div>
+            <div><dt>USG%</dt><dd>Usage: the share of his club's attacks that end with his shot, free throws or turnover while he is on court.</dd></div>
+            <div><dt>Diff</dt><dd>Fantasy points minus price. Above zero means he returns more than he costs.<code>Pts − Credits</code></dd></div>
+            <div><dt>Hit 1×</dt><dd>Share of his games where his fantasy points reached his price.</dd></div>
+            <div><dt>Hit 1.5×</dt><dd>Share of his games where his fantasy points reached one and a half times his price.</dd></div>
+          </dl>
+        </details>
+      </div>
+
+      <div id="p-dvp" hidden>
+        <div class="card flush"><div class="tw"><table class="dt" id="dvp-table">
+          <thead><tr><th>Club</th><th>vs Guards</th><th>Rank</th><th>vs Forwards</th><th>Rank</th><th>vs Centers</th><th>Rank</th><th>All positions</th></tr></thead>
+          <tbody>
+{{DVP}}
+          </tbody>
+        </table></div></div>
+        <p class="foot">Fantasy points each club's opponents score per game, by position. Rank 1 gives up the most, so it is the softest defence for that position.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="full-table" aria-labelledby="ft-title">
+    <div class="ch tight"><h2 class="ct" id="ft-title">Full table <span class="r">after round {{LAST_ROUND}}</span></h2><button class="btn sm ghost" type="button" id="full-close">Close</button></div>
+    <div class="tw scroll" style="max-height:calc(100vh - 150px);overflow-y:auto"><table class="dt plain compact">
+      <thead><tr><th>Team</th><th>W</th><th>L</th><th>%</th><th>Home</th><th>Away</th><th title="Points scored per game">PF</th><th title="Points allowed per game">PA</th><th title="Point difference per game">+/−</th><th>Streak</th><th>Form</th></tr></thead>
+      <tbody>
+{{FULLTABLE}}
+      </tbody>
+    </table></div>
+  </dialog>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- all-players table: sort, filter, follow, views ---------- */
+  var T = $('#players-table'), body = T.tBodies[0], rows = [].slice.call(body.rows), ths = [].slice.call(T.tHead.rows[0].cells), idx = {};
+  ths.forEach(function (th, i) { idx[th.getAttribute('data-k')] = i; });
+  var ASC_FIRST = { name: 1, pos: 1, club: 1, sched: 1 };
+  var cur = { k: 'fpt', asc: false };
+  var sortSel = $('#f-sort');
+  function val(r, i) {
+    var c = r.cells[i], v = c.getAttribute('data-v');
+    if (v === null) v = c.textContent.trim();
+    if (v === '' || v === '–') return null;
+    var n = Number(v.replace('%', ''));
+    return isNaN(n) ? v.toLowerCase() : n;
+  }
+  function sortBy(k, asc) {
+    var i = idx[k]; if (i === undefined) return;
+    cur = { k: k, asc: asc };
+    var keyed = rows.map(function (r) { return [val(r, i), r]; });
+    keyed.sort(function (a, b) {
+      var x = a[0], y = b[0];
+      if (x === null || y === null) return (x === null) - (y === null);   /* blanks always last */
+      return (x > y ? 1 : x < y ? -1 : 0) * (asc ? 1 : -1);
+    });
+    var f = document.createDocumentFragment();
+    rows = keyed.map(function (p) { f.appendChild(p[1]); return p[1]; });
+    body.appendChild(f);
+    ths.forEach(function (th) { th.removeAttribute('aria-sort'); });
+    ths[i].setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+    sortSel.value = !asc && $('option[value="' + k + '"]', sortSel) ? k : '';
+  }
+  ths.forEach(function (th) {
+    th.addEventListener('click', function () {
+      var k = th.getAttribute('data-k');
+      sortBy(k, cur.k === k ? !cur.asc : !!ASC_FIRST[k]);
+    });
+  });
+  sortSel.addEventListener('change', function () { if (sortSel.value) sortBy(sortSel.value, false); });
+
+  var F = { q: $('#player-filter'), pos: $('#f-pos'), role: $('#f-role'), club: $('#f-club'), gp: $('#f-gp'), cr: $('#f-cr') };
+  var followBtn = $('#f-follow'), clearBtn = $('#f-clear'), countEl = $('#p-count'), emptyEl = $('#p-empty');
+  var onlyFollowed = false, followed = {};
+  try { followed = JSON.parse(localStorage.getItem('efh-follow') || '{}') || {}; } catch (e) {}
+  function apply() {
+    var q = F.q.value.trim().toLowerCase(), pos = F.pos.value, role = F.role.value, club = F.club.value, gp = +F.gp.value, cr = +F.cr.value, n = 0;
+    rows.forEach(function (r) {
+      var d = r.dataset;
+      var ok = (!q || d.n.indexOf(q) >= 0) && (!pos || d.pos === pos) && (!role || d.role === role) && (!club || d.club === club) &&
+        (!gp || +r.cells[idx.gp].textContent >= gp) && (!cr || +r.cells[idx.cr].textContent <= cr) && (!onlyFollowed || followed[d.id]);
+      r.hidden = !ok; if (ok) n++;
+    });
+    countEl.textContent = n === rows.length ? n + ' players' : n + ' of ' + rows.length + ' players';
+    emptyEl.hidden = n > 0;
+    emptyEl.textContent = onlyFollowed && !Object.keys(followed).length ? 'You do not follow anyone yet. Click a star next to a player to follow him.' : 'No players match these filters.';
+    clearBtn.hidden = !(q || pos || role || club || gp || cr || onlyFollowed);
+  }
+  F.q.addEventListener('input', apply);
+  ['pos', 'role', 'club', 'gp', 'cr'].forEach(function (k) { F[k].addEventListener('change', apply); });
+  clearBtn.addEventListener('click', function () {
+    F.q.value = ''; ['pos', 'role', 'club', 'gp', 'cr'].forEach(function (k) { F[k].value = ''; });
+    onlyFollowed = false; followBtn.setAttribute('aria-pressed', 'false'); apply();
+  });
+
+  function paintStar(b, on) { b.textContent = on ? '★' : '☆'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  function followCount() {
+    var n = Object.keys(followed).length;
+    $('#follow-n').textContent = n;
+    followBtn.firstChild.nodeValue = (n ? '★' : '☆') + ' Followed (';
+  }
+  rows.forEach(function (r) { if (followed[r.dataset.id]) paintStar($('.star', r), true); });
+  followCount();
+  body.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.star'); if (!b) return;
+    var id = b.closest('tr').dataset.id;
+    if (followed[id]) delete followed[id]; else followed[id] = 1;
+    paintStar(b, !!followed[id]);
+    try { localStorage.setItem('efh-follow', JSON.stringify(followed)); } catch (e) {}
+    followCount();
+    if (onlyFollowed) apply();
+  });
+  followBtn.addEventListener('click', function () {
+    onlyFollowed = !onlyFollowed;
+    followBtn.setAttribute('aria-pressed', onlyFollowed ? 'true' : 'false');
+    apply();
+  });
+
+  var anBtn = $('#f-analysis'), analysis = false;
+  function setAnalysis(on) {
+    analysis = on;
+    T.classList.toggle('an', on);
+    anBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('#an-note').hidden = !on;
+    $('#p-mode').textContent = on ? 'schedule, form and value measures built from fantasy points' : 'per-game averages · fantasy points = PIR +10% in a win';
+  }
+  anBtn.addEventListener('click', function () { setDvp(false); setAnalysis(!analysis); });
+
+  var dvpBtn = $('#dvp-btn'), dvp = false;
+  function setDvp(on) {
+    dvp = on;
+    $('#p-players').hidden = on; $('#p-dvp').hidden = !on;
+    dvpBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('span', dvpBtn).textContent = on ? '← All players' : 'Defence vs position';
+    $('#p-title').textContent = on ? 'Defence vs position' : 'All players';
+    $('#p-eyebrow').textContent = on ? 'Matchups' : 'Player statistics';
+    $('#p-sub').hidden = on;
+  }
+  dvpBtn.addEventListener('click', function () { setDvp(!dvp); });
+
+  /* ---------- season leaders ---------- */
+  var LEAD = {{LEADERS_JSON}};
+  var leadSel = $('#leader-stat'), leadList = $('#leader-list');
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function leaders() {
+    leadList.innerHTML = LEAD[leadSel.value].map(function (p, i) {
+      return '<a class="lr" href="player.html"><span class="rk">' + (i + 1) + '</span>' + p[2] + '<span class="nm">' + esc(p[0]) + '</span><span class="mt">' + p[1] + '</span><span class="val">' + p[3] + '</span></a>';
+    }).join('');
+  }
+  leadSel.addEventListener('change', leaders); leaders();
+  $('#leader-full').addEventListener('click', function () {
+    setDvp(false);
+    if (ths[idx[leadSel.value]].className === 's') setAnalysis(false);
+    sortBy(leadSel.value, false);
+    $('#all-players').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ---------- injury card ---------- */
+  var injS = $('#inj-status'), injC = $('#inj-club'), injRows = $$('#inj-list .lr');
+  function injuries() {
+    var n = 0;
+    injRows.forEach(function (r) {
+      var ok = (!injS.value || r.dataset.st === injS.value) && (!injC.value || r.dataset.club === injC.value);
+      r.hidden = !ok; if (ok) n++;
+    });
+    $('#inj-count').textContent = n; $('#inj-empty').hidden = n > 0; $('#inj-list').scrollTop = 0;
+  }
+  injS.addEventListener('change', injuries); injC.addEventListener('change', injuries);
+
+  /* ---------- standings: home / away, table / schedule, full table ---------- */
+  var card = $('#standings-card'), venue = 'all', schedOn = false, title = $('#st-title');
+  var NEXT = {{NEXT_ROUND}}, round = NEXT, SCHED = {{SCHED_JSON}};
+  function stTitle() {
+    title.innerHTML = schedOn ? 'Schedule <span class="r">R' + round + '</span>' : 'Standings <span class="r">' + (venue === 'all' ? 'season' : venue) + '</span>';
+  }
+  $$('.icobtn', card).forEach(function (b) {
+    b.addEventListener('click', function () {
+      venue = venue === b.dataset.venue ? 'all' : b.dataset.venue;
+      $$('.icobtn', card).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.venue === venue ? 'true' : 'false'); });
+      $$('#st-table .tw').forEach(function (w) { w.hidden = w.dataset.venue !== venue; });
+      stTitle();
+    });
+  });
+  var rList = $('#r-list'), sList = $('#sched-list');
+  rList.innerHTML = Object.keys(SCHED).map(function (r) { return '<button type="button" data-r="' + r + '" aria-pressed="false">R' + r + '</button>'; }).join('');
+  function crest(c) { return '<img class="crest" src="img/club-' + c + '.png" alt="">'; }
+  function schedule(r) {
+    round = Math.max(1, Math.min(r, Object.keys(SCHED).length));
+    var day = '';
+    sList.innerHTML = SCHED[round].map(function (g) {
+      var head = g[0] !== day ? '<div class="sday">' + g[0] + '</div>' : ''; day = g[0];
+      return head + '<a class="lr sgame" href="match.html">' + crest(g[3]) + '<span class="nm">' + g[2] + '</span><span class="mid">' + (g[6] ? '<b>' + g[6] + '</b>' : g[1]) + '</span><span class="nm r">' + g[4] + '</span>' + crest(g[5]) + '</a>';
+    }).join('');
+    $$('button', rList).forEach(function (b) {
+      var on = +b.dataset.r === round; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) rList.scrollLeft = b.offsetLeft - rList.offsetLeft - rList.clientWidth / 2 + b.offsetWidth / 2;
+    });
+    stTitle();
+  }
+  rList.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) schedule(+b.dataset.r); });
+  $('#r-prev').addEventListener('click', function () { schedule(round - 1); });
+  $('#r-next').addEventListener('click', function () { schedule(round + 1); });
+  $$('.seg button', card).forEach(function (b) {
+    b.addEventListener('click', function () {
+      schedOn = b.getAttribute('data-show') === '#st-sched';
+      $$('.icobtn', card).forEach(function (x) { x.hidden = schedOn; });
+      $('.legend', card).style.visibility = schedOn ? 'hidden' : '';
+      setTimeout(function () { schedule(round); }, 0);   /* after site.js has shown the panel */
+    });
+  });
+  var dlg = $('#full-table');
+  $('#full-btn').addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+  $('#full-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+
+  apply();
+})();
+</script>
+</body>
+</html>

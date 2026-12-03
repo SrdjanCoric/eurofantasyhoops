@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Price Radar | Euro Fantasy Hoops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.pagehead{padding:20px 4px 8px}
+@media (max-width:720px){.pagehead{padding:14px 2px 4px}}
+
+/* page-only pieces, built from site.css tokens */
+.pr{align-items:flex-start;gap:12px}
+.pr .txt{min-width:0;flex:1}
+.pr .why{font-size:12.5px;font-weight:400;color:var(--ink2);white-space:normal;line-height:1.4}
+.pr .now{margin-left:auto;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pr .now b{font-size:15px;font-weight:800}
+.pr .now small{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2)}
+.flat{color:var(--faint)}
+@media (max-width:720px){
+  #price-table th{white-space:normal;line-height:1.2;vertical-align:bottom;min-width:62px}
+  #price-table th:first-child{vertical-align:middle}
+  .pr .why{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="site-header" data-active="prices" data-bare></div>
+
+  <main class="stack">
+    <div class="pagehead">
+      <div class="eyebrow">Tools</div>
+      <h1 class="h1">Price radar <span class="tag-small" style="vertical-align:middle;letter-spacing:.33px">Login</span></h1>
+      <p class="small muted" style="margin:6px 0 0;max-width:90ch">Who is likely to cost more or less after round 15. Buy the risers before they go up. Sell the fallers before they drop.</p>
+    </div>
+
+    <div class="grid">
+      <section class="card s6" id="pr-risers" data-fold="open" data-fold-sum="Fournier, Loyd, Jones, Strazel, Sako">
+        <div class="ch"><h2 class="ct">Likely risers <span class="r">after R15</span></h2><span class="cs">credits now · expected change</span></div>
+        <div class="list">
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-fournier-evan.png" alt=""><div class="txt"><div>Evan Fournier <span class="mt">G · OLY</span></div><div class="why">Last 4 games: 22.3 fantasy points on average, well above what 10.4 credits asks for.</div></div><div class="now"><b>10.4</b><span class="delta up">+0.5</span></div></a>
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-loyd-jordan.png" alt=""><div class="txt"><div>Jordan Loyd <span class="mt">G · EFS</span></div><div class="why">Last 4 games: 21.5 fantasy points on average, well above what 11.1 credits asks for.</div></div><div class="now"><b>11.1</b><span class="delta up">+0.4</span></div></a>
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-jones-carlik.png" alt=""><div class="txt"><div>Carlik Jones <span class="mt">G · PAR</span></div><div class="why">Last 4 games: 24.6 fantasy points on average, well above what 15.3 credits asks for.</div></div><div class="now"><b>15.3</b><span class="delta up">+0.4</span></div></a>
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-strazel-matthew.png" alt=""><div class="txt"><div>Matthew Strazel <span class="mt">G · EFS</span></div><div class="why">Last 4 games: 20.9 fantasy points on average, well above what 11.7 credits asks for.</div></div><div class="now"><b>11.7</b><span class="delta up">+0.4</span></div></a>
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-sako-neal.png" alt=""><div class="txt"><div>Neal Sako <span class="mt">C · VBC</span></div><div class="why">Last 4 games: 19.6 fantasy points on average, well above what 10.7 credits asks for.</div></div><div class="now"><b>10.7</b><span class="delta up">+0.4</span></div></a>
+        </div>
+      </section>
+      <section class="card s6" id="pr-fallers" data-fold="open" data-fold-sum="Milutinov, Lessort, Shengelia, Coffey, Okobo">
+        <div class="ch"><h2 class="ct">Likely fallers <span class="r">after R15</span></h2><span class="cs">credits now · expected change</span></div>
+        <div class="list">
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-milutinov-nikola.png" alt=""><div class="txt"><div>Nikola Milutinov <span class="mt">C · OLY</span></div><div class="why">Last 4 games: 3.6 fantasy points on average. He needs about 23 next game to hold his price.</div></div><div class="now"><b>12.5</b><span class="delta dn">−0.4</span></div></a>
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-lessort-mathias.png" alt=""><div class="txt"><div>Mathias Lessort <span class="mt">C · PAO</span></div><div class="why">Last 4 games: 8.8 fantasy points on average. He needs about 23 next game to hold his price.</div></div><div class="now"><b>15.3</b><span class="delta dn">−0.3</span></div></a>
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-shengelia-tornike.png" alt=""><div class="txt"><div>Tornike Shengelia <span class="mt">F · DUB</span></div><div class="why">Last 4 games: 3.8 fantasy points on average. He needs about 17 next game to hold his price.</div></div><div class="now"><b>9.9</b><span class="delta dn">−0.3</span></div></a>
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-coffey-amir.png" alt=""><div class="txt"><div>Amir Coffey <span class="mt">F · HTA</span></div><div class="why">Last 4 games: 4.0 fantasy points on average. He needs about 16 next game to hold his price.</div></div><div class="now"><b>9.6</b><span class="delta dn">−0.3</span></div></a>
+<a class="lr pr" href="player.html"><img class="av lg" src="img/p-okobo-elie.png" alt=""><div class="txt"><div>Elie Okobo <span class="mt">G · DUB</span></div><div class="why">Last 4 games: 6.7 fantasy points on average. He needs about 18 next game to hold his price.</div></div><div class="now"><b>11.7</b><span class="delta dn">−0.2</span></div></a>
+        </div>
+      </section>
+    </div>
+
+    <!-- featured player: price history -->
+    <div class="grid">
+      <section class="card s8" id="pr-history" data-fold="closed" data-fold-sum="Wright 15.1 cr · up 1.1 this season">
+        <div class="ch"><h2 class="ct">Price history <span class="r">Moses Wright · R1–R15</span></h2><span class="cs">credits going into each round</span></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img class="av sq" src="img/p-wright-moses.png" alt=""><div><div class="h2"><a href="player.html">Moses Wright</a></div><div class="small muted">Milan · C</div></div><div class="bignum" style="margin-left:auto">15.1<small>credits now</small></div></div>
+        <svg class="chart" id="price-chart" data-values="14.0,13.7,13.8,14.0,14.7,14.6,14.7,14.5,14.1,14.0,13.7,13.0,13.2,14.2,15.1" data-labels="R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13,R14,R15" data-moves="1" data-dec="1" data-h="230" role="img" aria-label="Moses Wright price in credits, rounds 1 to 15"></svg>
+        <div class="legend" style="margin-top:10px"><span><i style="background:var(--green)"></i>Price went up</span><span><i style="background:var(--red)"></i>Price went down</span></div>
+      </section>
+      <section class="card s4" id="pr-wright" data-fold="closed" data-fold-sum="+0.4 expected after R15">
+        <div class="ch"><h2 class="ct">Wright in numbers</h2></div>
+        <div class="tiles">
+          <div class="tile"><b class="pos-t">+1.1</b><span>Since the season began</span></div>
+          <div class="tile"><b class="pos-t">+0.9</b><span>Last change (after R14)</span></div>
+          <div class="tile"><b>13.0</b><span>Lowest price (R12)</span></div>
+          <div class="tile"><b>23.7</b><span>Average of last 4 games</span></div>
+          <div class="tile wide"><b class="pos-t">+0.4 expected</b><span>He needs 7.7 fantasy points at Hapoel TLV to hold 15.1</span></div>
+        </div>
+        <p class="foot">He was at 13.0 going into round 12. Scores of 39.6 and 38.5 in his last two games pushed him back up fast. The price line is real. The expected change is an example value.</p>
+      </section>
+    </div>
+
+    <!-- full table -->
+    <section>
+      <div class="rowbar" style="margin-bottom:10px"><div><div class="eyebrow">All price moves</div><h2 class="h1" style="color:var(--accent-text);font-size:22px">Price table</h2></div>
+        <span class="cs push">credits · click a column to sort</span></div>
+      <div class="card flush"><div class="tw"><table class="dt sticky" id="price-table" data-phone-order="0,1,4,6,3,2,5">
+        <thead><tr><th>Player</th><th>Credits now</th><th>This season</th><th>Last change</th><th aria-sort="descending">Expected next</th><th>Last-4 average</th><th>Break-even</th></tr></thead>
+        <tbody>
+<tr><td><span class="who"><img class="av" src="img/p-fournier-evan.png" alt=""><a href="player.html">Evan Fournier</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · OLY</span></span></td><td><b>10.4</b></td><td data-v="1.0"><span class="up-t" style="font-weight:700">+1.0</span></td><td data-v="0.8"><span class="up-t" style="font-weight:700">+0.8</span></td><td data-v="0.5" class="hi"><span class="delta up">+0.5</span></td><td data-v="22.3">22.3</td><td data-v="0"><span class="flat">Any</span></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-jones-carlik.png" alt=""><a href="player.html">Carlik Jones</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · PAR</span></span></td><td><b>15.3</b></td><td data-v="1.7"><span class="up-t" style="font-weight:700">+1.7</span></td><td data-v="0.5"><span class="up-t" style="font-weight:700">+0.5</span></td><td data-v="0.4" class="hi"><span class="delta up">+0.4</span></td><td data-v="24.6">24.6</td><td data-v="7.2">7.2</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-loyd-jordan.png" alt=""><a href="player.html">Jordan Loyd</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · EFS</span></span></td><td><b>11.1</b></td><td data-v="0.9"><span class="up-t" style="font-weight:700">+0.9</span></td><td data-v="0.5"><span class="up-t" style="font-weight:700">+0.5</span></td><td data-v="0.4" class="hi"><span class="delta up">+0.4</span></td><td data-v="21.5">21.5</td><td data-v="1.9">1.9</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-strazel-matthew.png" alt=""><a href="player.html">Matthew Strazel</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · EFS</span></span></td><td><b>11.7</b></td><td data-v="1.4"><span class="up-t" style="font-weight:700">+1.4</span></td><td data-v="0.0"><span class="flat">0.0</span></td><td data-v="0.4" class="hi"><span class="delta up">+0.4</span></td><td data-v="20.9">20.9</td><td data-v="3.7">3.7</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-wright-moses.png" alt=""><a href="player.html">Moses Wright</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">C · MIL</span></span></td><td><b>15.1</b></td><td data-v="1.1"><span class="up-t" style="font-weight:700">+1.1</span></td><td data-v="0.9"><span class="up-t" style="font-weight:700">+0.9</span></td><td data-v="0.4" class="hi"><span class="delta up">+0.4</span></td><td data-v="23.7">23.7</td><td data-v="7.7">7.7</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-sako-neal.png" alt=""><a href="player.html">Neal Sako</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">C · VBC</span></span></td><td><b>10.7</b></td><td data-v="1.9"><span class="up-t" style="font-weight:700">+1.9</span></td><td data-v="0.5"><span class="up-t" style="font-weight:700">+0.5</span></td><td data-v="0.4" class="hi"><span class="delta up">+0.4</span></td><td data-v="19.6">19.6</td><td data-v="3.0">3.0</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-vezenkov-sasha.png" alt=""><a href="player.html">Sasha Vezenkov</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">F · OLY</span></span></td><td><b>20.1</b></td><td data-v="3.1"><span class="up-t" style="font-weight:700">+3.1</span></td><td data-v="0.1"><span class="up-t" style="font-weight:700">+0.1</span></td><td data-v="0.4" class="hi"><span class="delta up">+0.4</span></td><td data-v="28.9">28.9</td><td data-v="12.5">12.5</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-diarra-aliou.png" alt=""><a href="player.html">Aliou Diarra</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">C · VIR</span></span></td><td><b>12.1</b></td><td data-v="5.6"><span class="up-t" style="font-weight:700">+5.6</span></td><td data-v="0.7"><span class="up-t" style="font-weight:700">+0.7</span></td><td data-v="0.3" class="hi"><span class="delta up">+0.3</span></td><td data-v="20.5">20.5</td><td data-v="4.9">4.9</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-campazzo-facundo.png" alt=""><a href="player.html">Facundo Campazzo</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · RMB</span></span></td><td><b>13.1</b></td><td data-v="-0.6"><span class="dn-t" style="font-weight:700">−0.6</span></td><td data-v="-0.1"><span class="dn-t" style="font-weight:700">−0.1</span></td><td data-v="0.1" class="hi"><span class="delta up">+0.1</span></td><td data-v="16.5">16.5</td><td data-v="10.9">10.9</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-nunn-kendrick.png" alt=""><a href="player.html">Kendrick Nunn</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · PAO</span></span></td><td><b>14.9</b></td><td data-v="0.3"><span class="up-t" style="font-weight:700">+0.3</span></td><td data-v="-0.3"><span class="dn-t" style="font-weight:700">−0.3</span></td><td data-v="0.1" class="hi"><span class="delta up">+0.1</span></td><td data-v="17.6">17.6</td><td data-v="13.4">13.4</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-hifi-nadir.png" alt=""><a href="player.html">Nadir Hifi</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · PBB</span></span></td><td><b>16.6</b></td><td data-v="1.8"><span class="up-t" style="font-weight:700">+1.8</span></td><td data-v="0.0"><span class="flat">0.0</span></td><td data-v="0.1" class="hi"><span class="delta up">+0.1</span></td><td data-v="19.8">19.8</td><td data-v="14.6">14.6</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-shorts-tj.png" alt=""><a href="player.html">TJ Shorts</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · VBC</span></span></td><td><b>17.1</b></td><td data-v="2.2"><span class="up-t" style="font-weight:700">+2.2</span></td><td data-v="0.1"><span class="up-t" style="font-weight:700">+0.1</span></td><td data-v="0.1" class="hi"><span class="delta up">+0.1</span></td><td data-v="19.7">19.7</td><td data-v="15.7">15.7</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-montero-jean.png" alt=""><a href="player.html">Jean Montero</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · OLY</span></span></td><td><b>13.9</b></td><td data-v="1.1"><span class="up-t" style="font-weight:700">+1.1</span></td><td data-v="-0.1"><span class="dn-t" style="font-weight:700">−0.1</span></td><td data-v="0" class="hi"><span class="pill st-out">Out</span> <span class="flat">—</span></td><td data-v="22.4">22.4</td><td data-v="-1"><span class="flat">—</span></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-valanciunas-jonas.png" alt=""><a href="player.html">Jonas Valanciunas</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">C · ZAL</span></span></td><td><b>16.6</b></td><td data-v="1.1"><span class="up-t" style="font-weight:700">+1.1</span></td><td data-v="-0.6"><span class="dn-t" style="font-weight:700">−0.6</span></td><td data-v="0.0" class="hi"><span class="flat">0.0</span></td><td data-v="17.4">17.4</td><td data-v="17.0">17.0</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-faried-kenneth.png" alt=""><a href="player.html">Kenneth Faried</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">C · KBA</span></span></td><td><b>10.6</b></td><td data-v="1.1"><span class="up-t" style="font-weight:700">+1.1</span></td><td data-v="-0.1"><span class="dn-t" style="font-weight:700">−0.1</span></td><td data-v="0" class="hi"><span class="pill st-out">Out</span> <span class="flat">—</span></td><td data-v="19.2">19.2</td><td data-v="-1"><span class="flat">—</span></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-punter-kevin.png" alt=""><a href="player.html">Kevin Punter</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · BAR</span></span></td><td><b>13.3</b></td><td data-v="-0.3"><span class="dn-t" style="font-weight:700">−0.3</span></td><td data-v="-0.1"><span class="dn-t" style="font-weight:700">−0.1</span></td><td data-v="0" class="hi"><span class="pill st-out">Out</span> <span class="flat">—</span></td><td data-v="15.7">15.7</td><td data-v="-1"><span class="flat">—</span></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-maledon-theo.png" alt=""><a href="player.html">Theo Maledon</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · RMB</span></span></td><td><b>13.9</b></td><td data-v="4.1"><span class="up-t" style="font-weight:700">+4.1</span></td><td data-v="0.1"><span class="up-t" style="font-weight:700">+0.1</span></td><td data-v="0" class="hi"><span class="pill st-out">Out</span> <span class="flat">—</span></td><td data-v="26.8">26.8</td><td data-v="-1"><span class="flat">—</span></td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-okobo-elie.png" alt=""><a href="player.html">Elie Okobo</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · DUB</span></span></td><td><b>11.7</b></td><td data-v="-0.5"><span class="dn-t" style="font-weight:700">−0.5</span></td><td data-v="-0.2"><span class="dn-t" style="font-weight:700">−0.2</span></td><td data-v="-0.2" class="hi"><span class="delta dn">−0.2</span></td><td data-v="6.7">6.7</td><td data-v="17.9">17.9</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-bryant-elijah.png" alt=""><a href="player.html">Elijah Bryant</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">G · HTA</span></span></td><td><b>17.0</b></td><td data-v="1.5"><span class="up-t" style="font-weight:700">+1.5</span></td><td data-v="-0.4"><span class="dn-t" style="font-weight:700">−0.4</span></td><td data-v="-0.2" class="hi"><span class="delta dn">−0.2</span></td><td data-v="13.9">13.9</td><td data-v="21.3">21.3</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-coffey-amir.png" alt=""><a href="player.html">Amir Coffey</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">F · HTA</span></span></td><td><b>9.6</b></td><td data-v="-2.9"><span class="dn-t" style="font-weight:700">−2.9</span></td><td data-v="-0.5"><span class="dn-t" style="font-weight:700">−0.5</span></td><td data-v="-0.3" class="hi"><span class="delta dn">−0.3</span></td><td data-v="4.0">4.0</td><td data-v="16.4">16.4</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-lessort-mathias.png" alt=""><a href="player.html">Mathias Lessort</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">C · PAO</span></span></td><td><b>15.3</b></td><td data-v="0.9"><span class="up-t" style="font-weight:700">+0.9</span></td><td data-v="-0.4"><span class="dn-t" style="font-weight:700">−0.4</span></td><td data-v="-0.3" class="hi"><span class="delta dn">−0.3</span></td><td data-v="8.8">8.8</td><td data-v="23.0">23.0</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-shengelia-tornike.png" alt=""><a href="player.html">Tornike Shengelia</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">F · DUB</span></span></td><td><b>9.9</b></td><td data-v="-3.9"><span class="dn-t" style="font-weight:700">−3.9</span></td><td data-v="-0.3"><span class="dn-t" style="font-weight:700">−0.3</span></td><td data-v="-0.3" class="hi"><span class="delta dn">−0.3</span></td><td data-v="3.8">3.8</td><td data-v="17.2">17.2</td></tr>
+<tr><td><span class="who"><img class="av" src="img/p-milutinov-nikola.png" alt=""><a href="player.html">Nikola Milutinov</a> <span class="mt" style="font-size:11px;font-weight:600;color:var(--faint)">C · OLY</span></span></td><td><b>12.5</b></td><td data-v="-2.8"><span class="dn-t" style="font-weight:700">−2.8</span></td><td data-v="-0.5"><span class="dn-t" style="font-weight:700">−0.5</span></td><td data-v="-0.4" class="hi"><span class="delta dn">−0.4</span></td><td data-v="3.6">3.6</td><td data-v="22.6">22.6</td></tr>
+        </tbody>
+      </table></div></div>
+      <p class="foot">Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. Score less and it goes down. <b>Any</b> = his recent scores are high enough that he holds his price whatever he does next. Last-4 average = his average fantasy points over his last four games. <b>Out</b> = ruled out of round 15, so no change is expected. Credits, past price changes and last-4 averages are real, from the fantasy game. Expected change and break-even are example values: the real price model comes later. 23 players shown in this mock-up.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
