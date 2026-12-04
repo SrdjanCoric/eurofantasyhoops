@@ -7,7 +7,49 @@ import Ajv2020 from "ajv/dist/2020.js";
 import type { ErrorObject } from "ajv";
 
 export type Meta = { season: string; season_label: string; generated_at: string };
-export type SiteData = { meta: Meta };
+export type Club = {
+  code: string;
+  fantasy_code: string;
+  name: string;
+  short_name: string;
+  country: string | null;
+  crest_file: string | null;
+};
+export type Player = {
+  code: string;
+  slug: string;
+  fantasy_id: number | null;
+  name: string;
+  surname: string;
+  club: string;
+  position: "Guard" | "Forward" | "Center" | null;
+  shirt_number: string | null;
+  photo_file: string | null;
+};
+export type Game = {
+  id: string;
+  season: string;
+  game_code: number;
+  round: number;
+  phase: string;
+  date: string | null;
+  home: string;
+  away: string;
+  played: boolean;
+  home_score: number | null;
+  away_score: number | null;
+};
+export type Status = {
+  latest_round: number | null;
+  next_round: number | null;
+  latest_round_games: string[];
+  next_round_games: string[];
+  next_round_first_tipoff: string | null;
+  avg_pir: number | null;
+  min_games: number;
+  leaders: { code: string; avg_pir: number; games: number }[];
+};
+export type SiteData = { meta: Meta; clubs: Club[]; players: Player[]; games: Game[]; status: Status };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
 const PER_PLAYER_SCHEMA = "player.schema.json";
@@ -97,5 +139,12 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
   if (problems.length > 0) {
     throw new SiteDataError(`Site data in ${dataDir} failed the check:\n${problems.join("\n")}`);
   }
-  return { meta: JSON.parse(readFileSync(path.join(dataDir, "meta.json"), "utf8")) as Meta };
+  const read = (name: string) => JSON.parse(readFileSync(path.join(dataDir, name), "utf8"));
+  return {
+    meta: read("meta.json") as Meta,
+    clubs: read("clubs.json").clubs as Club[],
+    players: read("players.json").players as Player[],
+    games: read("games.json").games as Game[],
+    status: read("status.json") as Status,
+  };
 }

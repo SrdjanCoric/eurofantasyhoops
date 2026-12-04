@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "status.schema.json",
+  "title": "status.json",
+  "description": "What the status bar and the fixtures strip show: the latest and next round, their games, Avg PIR and the PIR leaders.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["latest_round", "next_round", "latest_round_games", "next_round_games", "next_round_first_tipoff", "avg_pir", "min_games", "leaders"],
+  "properties": {
+    "latest_round": {"type": ["integer", "null"], "description": "The highest round with at least one played game, or null before the season's first game."},
+    "next_round": {"type": ["integer", "null"], "description": "The lowest round in which no game has been played, or null once the last round has started."},
+    "latest_round_games": {"type": "array", "items": {"type": "string", "pattern": "^E[0-9]{4}-[0-9]+$"}, "description": "Game ids (games.json) of the latest round: tip-off, then game code, no tip-off last."},
+    "next_round_games": {"type": "array", "items": {"type": "string", "pattern": "^E[0-9]{4}-[0-9]+$"}, "description": "Game ids of the next round, in the same order."},
+    "next_round_first_tipoff": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "The earliest known tip-off of the next round, UTC; the countdown counts to it. Null when there is none."},
+    "avg_pir": {"type": ["number", "null"], "description": "PIR over every player game of the season divided by their number, one decimal; null with no player games."},
+    "min_games": {"type": "integer", "minimum": 0, "description": "Player games a leader needs: 5, or the number of rounds with a played game when that is fewer."},
+    "leaders": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "Up to 12 PIR leaders: rounded average first, then more games, then unrounded average, then display name A to Z. Best PIR is the first entry's avg_pir.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "avg_pir", "games"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1, "description": "League player code."},
+          "avg_pir": {"type": "number", "description": "His average PIR, one decimal."},
+          "games": {"type": "integer", "minimum": 1, "description": "His player games."}
+        }
+      }
+    }
+  }
+}

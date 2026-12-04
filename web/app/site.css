@@ -61,6 +61,45 @@ button{font:inherit;color:inherit;cursor:pointer}
    (and before scripts run) it drops out of the layout and the card is the plain card. */
 .fold-body{display:contents}
 
+/* ---------- status bar and fixtures strip (components/StatusBar, components/FixturesStrip) ---------- */
+.btn.sm{height:28px;padding:4px 11px;border-radius:9px;font-size:11.5px;box-shadow:var(--sh-chip)}
+.statusbar{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+.cell{background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:var(--sh-cell);min-width:106px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.cell .k,.lab{font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--ink2);line-height:1.5}
+.cell .v{font-size:32px;font-weight:700;letter-spacing:-.4px;line-height:1;color:var(--accent-text);font-variant-numeric:tabular-nums}
+.cell .v small{font-size:.5em;color:var(--red-ink);font-weight:700}
+.cell.two{flex-direction:row;align-items:center;gap:14px}
+.cell.two .col{display:flex;flex-direction:column;gap:6px}
+.cell.two .v{font-size:19px}
+.ticker{flex:1 1 380px;min-width:0;background:var(--card);border-radius:16px;box-shadow:var(--sh-cell);display:flex;align-items:center;gap:14px;padding-left:16px;overflow:hidden}
+.ticker .lab{color:var(--ink);font-size:12px;white-space:nowrap}
+.ticker .run{display:flex;gap:10px;overflow-x:auto;padding:10px 12px 10px 0;scrollbar-width:none}
+.ticker .run::-webkit-scrollbar{display:none}
+.tchip{flex:none;display:flex;align-items:center;gap:8px;background:var(--tile);border-radius:99px;padding:6px 12px 6px 8px;box-shadow:var(--sh-chip);font-size:12.5px;font-weight:700}
+.tchip em{font-style:normal;color:var(--green);font-size:12px;font-variant-numeric:tabular-nums}
+.rowbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rowbar .push{margin-left:auto}
+.ptabs{display:inline-flex;gap:2px}
+.ptabs button,.ptabs a{border:0;background:transparent;border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.ptabs [aria-pressed="true"],.ptabs [aria-current="page"],.ptabs [aria-selected="true"]{background:var(--card);color:var(--accent-text);box-shadow:var(--sh-chip)}
+.fxstrip{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.fxstrip::-webkit-scrollbar{display:none}
+.fx{flex:none;display:flex;align-items:center;gap:9px;background:var(--card);border-radius:16px;padding:10px 13px;box-shadow:var(--sh-chip);font-size:12.5px;font-weight:700}
+.fx .t{background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:3px 9px;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx .sc{font-size:13px;font-variant-numeric:tabular-nums}
+/* Not in the mock-up, which never shows an empty strip: a plain line where the games would be. */
+.fxnone{margin:0;padding:10px 2px;font-size:13px;font-weight:600;color:var(--ink2)}
+/* Two copies of the items in a row, so the slow scroll loops without a jump (components/ScrollingRow). */
+.marq{--mg:5px;display:flex;gap:10px;width:max-content;animation:efh-marq 75s linear infinite}
+.fxstrip .marq{--mg:6px;gap:12px;animation-duration:90s}
+.ticker .run:hover .marq,.ticker .run:focus-within .marq,.fxstrip:hover .marq,.fxstrip:focus-within .marq{animation-play-state:paused}
+@keyframes efh-marq{to{transform:translateX(calc(-50% - var(--mg)))}}
+@media (prefers-reduced-motion:reduce){
+  .marq{animation:none}
+  .marq .dup{display:none}
+}
+@media (min-width:721px){.only-phone{display:none!important}}
+
 /* ---------- player photos and club crests (components/PlayerPhoto, components/ClubCrest) ----------
    Crests sit on a light tile in both modes so a dark crest stays visible on a dark card. */
 .crest{width:22px;height:22px;object-fit:contain;flex:none;background:var(--crest-tile);border-radius:6px;padding:2px;box-shadow:0 0 0 1px var(--crest-ring)}
@@ -142,6 +181,29 @@ button{font:inherit;color:inherit;cursor:pointer}
   main:has(>.foldall.beside)>.backlink{align-self:flex-start}
   .foldall-btn{min-height:40px;border:0;background:none;padding:0 2px;font:700 13px var(--font);color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
   .foldsec>.fold-body{display:block}
+
+  /* ---- status bar and fixtures strip ---- */
+  .only-desk{display:none!important}
+  .statusbar{gap:8px}
+  .statusbar .cell{flex:1 1 0;min-width:0;padding:7px 10px;border-radius:12px;gap:2px}
+  .statusbar .cell .k{font-size:10.5px;letter-spacing:.2px;white-space:nowrap}
+  .statusbar .cell .v{font-size:19px}
+  .statusbar .cell .v small{font-size:11px}
+  .statusbar .cell.two{gap:8px}
+  .statusbar .cell.two .col{gap:2px}
+  .statusbar .cell.two .v{font-size:13px;line-height:15px}
+  .statusbar .ticker{flex:1 0 100%;border-radius:12px;padding-left:10px;gap:8px}
+  .statusbar .ticker .lab{font-size:10.5px}
+  .statusbar .ticker .run{padding:4px 10px 4px 0}
+  .statusbar .tchip{padding:4px 10px 4px 5px;font-size:12px;min-height:38px}
+  .fxstrip{padding-bottom:4px}
+  .fxstrip .marq{gap:8px;--mg:4px}
+  .fx{padding:7px 10px;border-radius:12px;gap:7px;min-height:40px}
+  .btn.sm{height:40px;padding:0 14px;border-radius:12px;font-size:12.5px}
+  .rowbar{gap:6px}
+  .page .ptabs{display:flex;flex-wrap:nowrap;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .ptabs::-webkit-scrollbar{display:none}
+  .page .ptabs button,.page .ptabs a{flex:none;white-space:nowrap;min-height:40px;padding:0 11px;font-size:13px}
 }
 /* The mock-up keeps the season chip and the "Sign in" label down to 481px, but the row then needs
    about 515px. Dropping the chip first keeps the label; the label goes at 480px as in the mock-up. */

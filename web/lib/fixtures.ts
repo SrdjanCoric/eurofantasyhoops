@@ -1,0 +1,32 @@
+// Formatting for the status bar and the fixtures strip. Every number they show is computed by
+// `elfantasy site-data`; this module only writes it out.
+
+/** Central European time, the zone the built page shows before any script runs (CET or CEST by date). */
+export const CET_ZONE = "Europe/Berlin";
+
+const two = (n: number) => String(n).padStart(2, "0");
+
+/** Time left as "HH:MM" and ":SS"; hours keep growing past 99, nothing below zero. */
+export function countdownParts(ms: number): { hm: string; s: string } {
+  const left = Math.max(0, Math.floor(ms / 1000));
+  return { hm: `${two(Math.floor(left / 3600))}:${two(Math.floor((left % 3600) / 60))}`, s: `:${two(left % 60)}` };
+}
+
+/** "Thu 18:30": short weekday and 24-hour time in `timeZone`, or the runtime's own zone when not given. */
+export function formatTipoff(iso: string, timeZone?: string): string {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone,
+  }).formatToParts(new Date(iso));
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? "";
+  return `${part("weekday")} ${part("hour")}:${part("minute")}`;
+}
+
+/** "R15", or "–" when there is no such round. */
+export const roundLabel = (round: number | null) => (round === null ? "–" : `R${round}`);
+
+/** One decimal, or "–" when there is no value. */
+export const oneDecimal = (value: number | null | undefined) => (value == null ? "–" : value.toFixed(1));

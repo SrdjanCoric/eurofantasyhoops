@@ -11,6 +11,7 @@ on either side stops the build.
 | `clubs.json` | every club of the season | `clubs.schema.json` |
 | `players.json` | every player, with identity | `players.schema.json` |
 | `games.json` | every game of the season, played or not | `games.schema.json` |
+| `status.json` | the latest and next round with their games, Avg PIR and the PIR leaders | `status.schema.json` |
 
 ## Rules for every file, now and later
 

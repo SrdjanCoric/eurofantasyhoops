@@ -16,7 +16,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from . import identity
+from . import identity, site_status
 from .analyze import LeagueState
 from .models import Game
 
@@ -153,7 +153,7 @@ def _game(game: Game) -> dict:
 def build(
     state: LeagueState, identity_doc: dict, club_table: list[dict], *, now: datetime
 ) -> dict[str, dict]:
-    """The four files, as ``file name -> content``.
+    """The data files, as ``file name -> content``.
 
     ``photo_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
     the images it saves.
@@ -176,6 +176,8 @@ def build(
         (_game(g) for g in state.games),
         key=lambda g: (g["date"] is None, g["date"] or "", g["game_code"]),
     )
+    players = _players(state, entries)
+    names = {p["code"]: p["name"] for p in players}
     return {
         "meta.json": {
             "season": state.season,
@@ -183,8 +185,9 @@ def build(
             "generated_at": _utc(now.replace(microsecond=0)),
         },
         "clubs.json": {"clubs": _clubs(state, club_table)},
-        "players.json": {"players": _players(state, entries)},
+        "players.json": {"players": players},
         "games.json": {"games": games},
+        "status.json": site_status.build(games, state.gamelog, names),
     }
 
 
