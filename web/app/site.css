@@ -468,3 +468,35 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   #players-table td:first-child .who>a{flex:0 0 calc(100% - 30px);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
   #players-table .who .tag,#players-table .who .pill{flex:none;font-size:10.5px;line-height:1.45;padding:0 4px;letter-spacing:0;border-radius:5px;white-space:nowrap}
 }
+
+/* ---------- dashboard all-players filters and follow stars (components/AllPlayersFilters; mock-up #all-players) ----------
+   On a phone the bar is a two-column grid: the search box, "Filters" and Sort by (.keep) stay in
+   view, and the rest shows only while the bar is .open. */
+.players-filters{margin-bottom:14px}
+.pfind{position:relative;flex:1 1 220px;min-width:170px}
+.pfind input{width:100%;height:34px;border:0;border-radius:10px;background:var(--tile);box-shadow:var(--sh-inset);color:var(--ink);font:400 13px var(--font);padding:0 12px 0 34px}
+.pfind input::placeholder{color:var(--faint)}
+.pfind svg{position:absolute;left:11px;top:9px;width:15px;height:15px;color:var(--faint)}
+.tgl{height:34px;border:1px solid var(--line2);border-radius:10px;background:var(--tile);color:var(--ink);font:700 12px var(--font);padding:0 12px;box-shadow:var(--sh-chip);white-space:nowrap}
+.tgl[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent);color:var(--on-accent)}
+.follow-btn{margin-left:auto}
+.fold-btn{height:40px;border:1px solid var(--line2);border-radius:12px;background:var(--tile);color:var(--ink);font:700 13px var(--font);padding:0 12px;box-shadow:var(--sh-chip);white-space:nowrap}
+.fold-btn .fcount{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;padding:0 6px;background:var(--accent-deep);color:var(--on-accent);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.dt .star{color:var(--faint);font-size:14px;border:0;background:none;padding:0}
+#players-table .star{cursor:pointer;line-height:1}
+#players-table .star[aria-pressed="true"]{color:var(--amber)}
+@media (max-width:720px){
+  .players-filters{margin-bottom:10px}
+  .filters.fold{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .filters.fold>*{min-width:0;width:100%;margin:0!important}
+  .filters.fold>.keep,.filters.fold>.fold-btn{order:-1}
+  .filters.fold>.fold-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px}
+  .filters.fold>.span2{grid-column:1/-1;order:2;justify-content:center}
+  .filters.fold:not(.open)>:not(.keep):not(.fold-btn){display:none}
+  .filters.fold .tgl,.filters.fold .pfind input{height:40px;font-size:13px}
+  .filters.fold .pfind input{font-size:16px}
+  .fold-btn[aria-expanded="true"]{background:var(--raise)}
+  .dt .star{font-size:17px;padding:10px 7px;margin:-10px -5px -10px -8px}
+  #players-table td:first-child .who{padding-left:27px}
+  #players-table .who .star{position:absolute;left:-5px;top:50%;transform:translateY(-50%);margin:0;padding:12px 6px;font-size:17px}
+}

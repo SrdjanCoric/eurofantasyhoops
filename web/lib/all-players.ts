@@ -107,6 +107,8 @@ export type TableRow = {
   href: string;
   photo: string | null;
   position: string | null;
+  /** His role in all-players.json, or null while the data carries none. */
+  role: string | null;
   /** The club's shown abbreviation (clubs.json fantasy_code). */
   abbr: string;
   crest: string | null;
@@ -139,6 +141,7 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
       href: playerHref(p.slug),
       photo: image(p.photo_file),
       position: r.position,
+      role: (r as AllPlayersRow & { role?: string | null }).role ?? null,
       abbr: club.fantasy_code,
       crest: image(club.crest_file),
       status: r.status,

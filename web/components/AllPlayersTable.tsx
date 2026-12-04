@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { useTipoffZone } from "@/components/TipoffTime";
@@ -18,6 +19,8 @@ import {
   type Sort,
   type TableRow,
 } from "@/lib/all-players";
+import { NO_FILTERS, clubChoices, hasRoles, passes, sortChoice, type Filters } from "@/lib/all-players-filters";
+import { readFollowed, toggleFollowed, writeFollowed } from "@/lib/follow";
 import { usePhone } from "@/lib/fold";
 import { formatWeekday } from "@/lib/fixtures";
 
@@ -26,11 +29,16 @@ const PHONE_ROWS = 30;
 
 const PILLS = { out: { label: "Out", style: "st-out" }, doubtful: { label: "Doubtful", style: "st-doubt" } };
 
-function PlayerCell({ row, zone }: { row: TableRow; zone: string | undefined }) {
+type Star = { on: boolean; toggle: () => void };
+
+function PlayerCell({ row, zone, star }: { row: TableRow; zone: string | undefined; star: Star }) {
   const pill = row.status ? PILLS[row.status] : null;
   return (
     <td>
       <span className="who">
+        <button type="button" className="star" aria-label={`Follow ${row.name}`} aria-pressed={star.on} onClick={star.toggle}>
+          {star.on ? "★" : "☆"}
+        </button>
         <PlayerPhoto name={row.name} src={row.photo} />
         <a href={row.href}>{row.name}</a>
         {pill && <span className={`pill ${pill.style}`}>{pill.label}</span>}
@@ -40,8 +48,8 @@ function PlayerCell({ row, zone }: { row: TableRow; zone: string | undefined }) 
   );
 }
 
-function Cell({ column, row, zone }: { column: Column; row: TableRow; zone: string | undefined }) {
-  if (column.key === "name") return <PlayerCell row={row} zone={zone} />;
+function Cell({ column, row, zone, star }: { column: Column; row: TableRow; zone: string | undefined; star: Star }) {
+  if (column.key === "name") return <PlayerCell row={row} zone={zone} star={star} />;
   if (column.key === "pos") return <td>{row.position ?? "–"}</td>;
   if (column.key === "club")
     return (
@@ -67,7 +75,9 @@ function Cell({ column, row, zone }: { column: Column; row: TableRow; zone: stri
 /**
  * The dashboard's "All players" section: one row per player with his season numbers, sortable by
  * any column. The built page holds the first-load order; `?sort=` in the address is read after
- * load. On a phone the leading columns change order and 30 rows show until "Show all" is tapped.
+ * load. The filter bar hides the rows that fail a chosen filter; followed players are read from
+ * the visitor's browser after load. On a phone the leading columns change order and 30 of the
+ * rows that pass show until "Show all" is tapped.
  */
 export default function AllPlayersTable({ rows }: AllPlayersProps) {
   const zone = useTipoffZone();
@@ -75,6 +85,18 @@ export default function AllPlayersTable({ rows }: AllPlayersProps) {
   const [sort, setSort] = useState<Sort>(FIRST_SORT);
   const [order, setOrder] = useState(rows);
   const [showAll, setShowAll] = useState(false);
+  const [filters, setFilters] = useState<Filters>(NO_FILTERS);
+  const clubs = useMemo(() => clubChoices(rows), [rows]);
+  const [followedCodes, setFollowedCodes] = useState<string[]>([]);
+  const followed = useMemo(() => new Set(followedCodes), [followedCodes]);
+
+  useEffect(() => setFollowedCodes(readFollowed()), []);
+
+  const toggleFollow = (code: string) => {
+    const next = toggleFollowed(followedCodes, code);
+    setFollowedCodes(next);
+    writeFollowed(next);
+  };
 
   useEffect(() => {
     const asked = sortFromAddress(window.location.search);
@@ -83,25 +105,37 @@ export default function AllPlayersTable({ rows }: AllPlayersProps) {
     setOrder(sortRows(rows, asked));
   }, [rows]);
 
-  const press = (key: string) => {
-    const next: Sort = { key, direction: sort.key === key ? (sort.direction === "descending" ? "ascending" : "descending") : firstDirection(key) };
+  const sortBy = (next: Sort) => {
     setSort(next);
     setOrder((current) => sortRows(current, next));
   };
+  const press = (key: string) =>
+    sortBy({ key, direction: sort.key === key ? (sort.direction === "descending" ? "ascending" : "descending") : firstDirection(key) });
 
   const columns = phone ? phoneColumns() : COLUMNS;
-  const capped = phone && !showAll && order.length > PHONE_ROWS;
-  const shown = capped ? order.slice(0, PHONE_ROWS) : order;
+  const passing = order.filter((r) => passes(r, filters, followed));
+  const followedInTable = rows.filter((r) => followed.has(r.code)).length;
+  const capped = phone && !showAll && passing.length > PHONE_ROWS;
+  const shown = capped ? passing.slice(0, PHONE_ROWS) : passing;
 
   return (
     <section id="all-players" className="players-section">
+      <AllPlayersFilters
+        filters={filters}
+        onChange={setFilters}
+        clubs={clubs}
+        roles={hasRoles(rows)}
+        sort={sortChoice(sort)}
+        onSort={(key) => sortBy({ key, direction: "descending" })}
+        followed={followedInTable}
+      />
       <div className="rowbar players-head">
         <div>
           <div className="eyebrow">Player statistics</div>
           <h2 className="h1 players-title">All players</h2>
         </div>
         <span className="cs push">
-          <b>{rows.length} players</b> · per-game averages · fantasy points = PIR +10% in a win · click a column to sort
+          <b>{passing.length === rows.length ? `${rows.length} players` : `${passing.length} of ${rows.length} players`}</b> · per-game averages · fantasy points = PIR +10% in a win · click a column to sort
         </span>
       </div>
       <div className="card flush">
@@ -125,17 +159,24 @@ export default function AllPlayersTable({ rows }: AllPlayersProps) {
               {shown.map((r) => (
                 <tr key={r.code}>
                   {columns.map((c) => (
-                    <Cell key={c.key} column={c} row={r} zone={zone} />
+                    <Cell key={c.key} column={c} row={r} zone={zone} star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }} />
                   ))}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        {passing.length === 0 && (
+          <p className="empty">
+            {filters.followedOnly && followedInTable === 0
+              ? "You do not follow anyone yet. Click a star next to a player to follow him."
+              : "No players match these filters."}
+          </p>
+        )}
       </div>
       {capped && (
         <button type="button" className="morebtn players-more" onClick={() => setShowAll(true)}>
-          Show all {order.length} players
+          Show all {passing.length} players
         </button>
       )}
     </section>
