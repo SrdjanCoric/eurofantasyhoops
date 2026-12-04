@@ -644,3 +644,31 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
   .dt.inj tr[data-row] td:nth-child(3),.dt.inj tr[data-row] td:nth-child(4),.dt.inj tr[data-row] td:nth-child(10),.dt.inj tr[data-row] td:nth-child(7),.dt.inj tr[data-row] td:nth-child(8){font-weight:700;color:var(--ink)}
   a.mt{display:inline-block;padding:6px 0;margin:-6px 0 -6px 4px;font-size:12px}
 }
+
+/* ---------- round preview page (/round-preview/ and /round/<n>/; components/RoundPreviewPage; mock-up preview.html) ----------
+   Game rows put the home club left and the away club right of the tip-off and venue; at 560px and
+   narrower the tip-off and venue take the first line and the clubs the line below. Difficulty is a
+   circle (.fdr.round). The difficulty table scrolls sideways with Team pinned, by the shared
+   .tw>table.dt rule. */
+.pv-title .h1{margin-top:2px}
+.pv-title .pv-none{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:var(--tile);border-radius:12px;padding:15px 16px;box-shadow:var(--sh-chip);font-size:14px;font-weight:700}
+.gm .side{display:flex;align-items:center;gap:10px;min-width:0}
+.gm .side.r{justify-content:flex-end;text-align:right}
+.gm .mid{text-align:center;font-size:12px;font-weight:700;line-height:1.35}
+.gm .mid small{display:block;font-size:11px;font-weight:500;color:var(--ink2)}
+.dt.ctr th,.dt.ctr td{text-align:center}
+.dt.ctr th:nth-child(-n+2),.dt.ctr td:nth-child(-n+2){text-align:left}
+.dt.tight td{padding:6px 10px}
+.ha{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--ink2);font-size:10px;font-weight:800;margin-right:8px}
+.pv-legend .ha{margin-right:4px}
+.fdr.round{width:26px;min-width:26px;height:26px;border-radius:50%;padding:0;font-size:12.5px}
+#difficulty-table th:not([aria-sort])::after{content:" \2195";opacity:.55}
+.card p.pv-intro{margin:-4px 0 10px;color:var(--ink2)}
+.pv-legend{margin-top:12px}
+@media (max-width:720px){
+  .pv-games .gm{padding:10px 12px;gap:4px 10px}
+  .pv-games .list.gap{gap:8px}
+  .ha{font-size:10.5px}
+}
+@media (max-width:560px){.gm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px}.gm .mid{grid-column:1/-1;grid-row:1}}

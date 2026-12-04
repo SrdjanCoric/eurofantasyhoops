@@ -1,0 +1,247 @@
+{
+ "round": 16,
+ "games": [
+  {
+   "id": "E2026-155",
+   "home": "ULK",
+   "away": "IST",
+   "date": "2026-12-10T17:45:00Z",
+   "arena": "Ulker Sports And Event Hall",
+   "city": "Istanbul"
+  },
+  {
+   "id": "E2026-152",
+   "home": "ZAL",
+   "away": "BAS",
+   "date": "2026-12-10T18:00:00Z",
+   "arena": "Zalgirio Arena",
+   "city": "Kaunas"
+  },
+  {
+   "id": "E2026-151",
+   "home": "HTA",
+   "away": "ASV",
+   "date": "2026-12-10T18:45:00Z",
+   "arena": "Arena 8888 Sofia",
+   "city": null
+  },
+  {
+   "id": "E2026-153",
+   "home": "MIL",
+   "away": "MUN",
+   "date": "2026-12-10T19:30:00Z",
+   "arena": "Unipol Forum",
+   "city": "Milan"
+  },
+  {
+   "id": "E2026-157",
+   "home": "PAM",
+   "away": "RED",
+   "date": "2026-12-10T19:30:00Z",
+   "arena": "Roig Arena",
+   "city": "Valencia"
+  },
+  {
+   "id": "E2026-154",
+   "home": "PRS",
+   "away": "MAD",
+   "date": "2026-12-10T19:45:00Z",
+   "arena": "Adidas Arena",
+   "city": "Paris"
+  },
+  {
+   "id": "E2026-156",
+   "home": "DUB",
+   "away": "BES",
+   "date": "2026-12-11T16:00:00Z",
+   "arena": "Coca-Cola Arena",
+   "city": "Dubai"
+  },
+  {
+   "id": "E2026-160",
+   "home": "PAN",
+   "away": "OLY",
+   "date": "2026-12-11T19:15:00Z",
+   "arena": "Telekom Center Athens",
+   "city": "Athens"
+  },
+  {
+   "id": "E2026-158",
+   "home": "VIR",
+   "away": "TEL",
+   "date": "2026-12-11T19:30:00Z",
+   "arena": "Virtus Arena",
+   "city": "Bologna"
+  },
+  {
+   "id": "E2026-159",
+   "home": "PAR",
+   "away": "BAR",
+   "date": "2026-12-11T19:45:00Z",
+   "arena": "Aleksandar Nikolic Hall",
+   "city": null
+  }
+ ],
+ "difficulty": [
+  {
+   "club": "ZAL",
+   "opponent": "BAS",
+   "home": true,
+   "level": 1,
+   "win_chance": 86,
+   "expected_margin": 10.6
+  },
+  {
+   "club": "HTA",
+   "opponent": "ASV",
+   "home": true,
+   "level": 1,
+   "win_chance": 84,
+   "expected_margin": 10.2
+  },
+  {
+   "club": "MIL",
+   "opponent": "MUN",
+   "home": true,
+   "level": 1,
+   "win_chance": 72,
+   "expected_margin": 5.7
+  },
+  {
+   "club": "VIR",
+   "opponent": "TEL",
+   "home": true,
+   "level": 1,
+   "win_chance": 68,
+   "expected_margin": 4.5
+  },
+  {
+   "club": "ULK",
+   "opponent": "IST",
+   "home": true,
+   "level": 2,
+   "win_chance": 81,
+   "expected_margin": 8.8
+  },
+  {
+   "club": "PAM",
+   "opponent": "RED",
+   "home": true,
+   "level": 2,
+   "win_chance": 81,
+   "expected_margin": 8.9
+  },
+  {
+   "club": "DUB",
+   "opponent": "BES",
+   "home": true,
+   "level": 2,
+   "win_chance": 76,
+   "expected_margin": 6.8
+  },
+  {
+   "club": "PAR",
+   "opponent": "BAR",
+   "home": true,
+   "level": 2,
+   "win_chance": 68,
+   "expected_margin": 4.4
+  },
+  {
+   "club": "TEL",
+   "opponent": "VIR",
+   "home": false,
+   "level": 2,
+   "win_chance": 32,
+   "expected_margin": -4.5
+  },
+  {
+   "club": "MUN",
+   "opponent": "MIL",
+   "home": false,
+   "level": 3,
+   "win_chance": 28,
+   "expected_margin": -5.7
+  },
+  {
+   "club": "ASV",
+   "opponent": "HTA",
+   "home": false,
+   "level": 3,
+   "win_chance": 16,
+   "expected_margin": -10.2
+  },
+  {
+   "club": "BAR",
+   "opponent": "PAR",
+   "home": false,
+   "level": 4,
+   "win_chance": 32,
+   "expected_margin": -4.4
+  },
+  {
+   "club": "BES",
+   "opponent": "DUB",
+   "home": false,
+   "level": 4,
+   "win_chance": 24,
+   "expected_margin": -6.8
+  },
+  {
+   "club": "BAS",
+   "opponent": "ZAL",
+   "home": false,
+   "level": 4,
+   "win_chance": 14,
+   "expected_margin": -10.6
+  },
+  {
+   "club": "OLY",
+   "opponent": "PAN",
+   "home": false,
+   "level": 5,
+   "win_chance": 56,
+   "expected_margin": 1.5
+  },
+  {
+   "club": "PRS",
+   "opponent": "MAD",
+   "home": true,
+   "level": 5,
+   "win_chance": 50,
+   "expected_margin": 0.0
+  },
+  {
+   "club": "MAD",
+   "opponent": "PRS",
+   "home": false,
+   "level": 5,
+   "win_chance": 50,
+   "expected_margin": 0.0
+  },
+  {
+   "club": "PAN",
+   "opponent": "OLY",
+   "home": true,
+   "level": 5,
+   "win_chance": 44,
+   "expected_margin": -1.5
+  },
+  {
+   "club": "RED",
+   "opponent": "PAM",
+   "home": false,
+   "level": 5,
+   "win_chance": 19,
+   "expected_margin": -8.9
+  },
+  {
+   "club": "IST",
+   "opponent": "ULK",
+   "home": false,
+   "level": 5,
+   "win_chance": 19,
+   "expected_margin": -8.8
+  }
+ ]
+}

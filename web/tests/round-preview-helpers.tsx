@@ -1,0 +1,35 @@
+import { render } from "@testing-library/react";
+import FoldPage from "@/components/FoldPage";
+import RoundPreviewPage from "@/components/RoundPreviewPage";
+import { roundPreviewPageProps, type RoundPreviewPageProps } from "@/lib/round-preview-page";
+import type { SiteData } from "@/lib/site-data";
+import { fakeMedia } from "./fold-helpers";
+import { sampleData } from "./standings-helpers";
+
+/** The page's props from the sample data; a crest_file is served at "/<file>". */
+export function props(edit?: (data: SiteData) => void): RoundPreviewPageProps {
+  return roundPreviewPageProps(sampleData(edit), (file) => (file === null ? null : `/${file}`));
+}
+
+/** No preview round: the season's last round has started. */
+export const noRound = (d: SiteData) => {
+  d.roundPreview = { round: null, games: [], difficulty: [] };
+};
+
+/** The page at `width` pixels wide (desktop unless said), inside the round pages' FoldPage. */
+export function renderPage(p: RoundPreviewPageProps = props(), width = 1280) {
+  const media = fakeMedia({ width, reduce: true });
+  const view = render(
+    <FoldPage kind="round" foldAll>
+      <RoundPreviewPage {...p} />
+    </FoldPage>,
+  );
+  const q = (sel: string) => view.container.querySelector(sel) as HTMLElement | null;
+  const games = () => q('[data-fold-id="pv-games"]');
+  const difficulty = () => q('[data-fold-id="pv-difficulty"]');
+  const gameRows = () => [...view.container.querySelectorAll<HTMLAnchorElement>("a.gm")];
+  const tableRows = () => [...view.container.querySelectorAll<HTMLTableRowElement>("#difficulty-table tbody tr")];
+  const heading = (label: string) =>
+    [...view.container.querySelectorAll<HTMLTableCellElement>("#difficulty-table th")].find((th) => th.textContent === label)!;
+  return { ...view, media, q, games, difficulty, gameRows, tableRows, heading };
+}

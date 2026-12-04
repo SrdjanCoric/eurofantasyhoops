@@ -201,6 +201,27 @@ export type PlayerDifficultyData = {
   weight: number;
   players: { code: string; average: number | null; fixtures: PlayerFixture[] }[];
 };
+/** A game of round-preview.json: clubs, tip-off in UTC and venue, as the export wrote them. */
+export type RoundPreviewGame = {
+  /** games.json `id`, the last part of /match/<id>/. */
+  id: string;
+  home: string;
+  away: string;
+  date: string | null;
+  arena: string | null;
+  city: string | null;
+};
+/** A club's row of round-preview.json; level 1 (easiest) to 5, win chance in whole per cent, each null when the model gives none. */
+export type RoundPreviewRow = {
+  club: string;
+  opponent: string;
+  home: boolean;
+  level: number | null;
+  win_chance: number | null;
+  expected_margin: number | null;
+};
+/** round-preview.json: the preview round's games and opponent difficulty by team, in their stated orders. */
+export type RoundPreviewData = { round: number | null; games: RoundPreviewGame[]; difficulty: RoundPreviewRow[] };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -217,6 +238,7 @@ export type SiteData = {
   defenceVsPosition: DefenceVsPositionData;
   difficulty: DifficultyData;
   playerDifficulty: PlayerDifficultyData;
+  roundPreview: RoundPreviewData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -324,5 +346,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     defenceVsPosition: read("defence-vs-position.json") as DefenceVsPositionData,
     difficulty: read("difficulty.json") as DifficultyData,
     playerDifficulty: read("player-difficulty.json") as PlayerDifficultyData,
+    roundPreview: read("round-preview.json") as RoundPreviewData,
   };
 }

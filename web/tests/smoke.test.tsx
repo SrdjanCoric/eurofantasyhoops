@@ -16,7 +16,7 @@ describe("the web project", () => {
   it("has the five commands", () => {
     expect(pkg.scripts).toEqual({
       dev: "next dev",
-      build: "node scripts/check-data.ts && next build && node scripts/copy-images.ts",
+      build: "node scripts/check-data.ts && next build && node scripts/copy-images.ts && node scripts/drop-unscheduled-round.ts",
       test: "vitest run",
       typecheck: "tsc --noEmit --incremental false",
     });

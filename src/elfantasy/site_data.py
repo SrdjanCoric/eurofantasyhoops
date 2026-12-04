@@ -18,7 +18,7 @@ from typing import Callable
 from jsonschema import Draft202012Validator
 
 from . import (all_players, defence_vs_position, difficulty, fantasy_join, identity, injury_list, injury_page,
-               leaders, player_difficulty, round_cards, site_status, standings, value_board)
+               leaders, player_difficulty, round_cards, round_preview, site_status, standings, value_board)
 from .analyze import LeagueState
 from .models import Game, Player
 
@@ -206,6 +206,9 @@ def build(
     difficulty_doc = difficulty.build(games, state.gamelog, players, state.elo, [c["code"] for c in clubs])
     player_difficulty_doc = player_difficulty.build(games, state.gamelog, players, difficulty_doc)
     prices = {c: v.price for c, v in fantasy.items()}
+    short_names = {c["code"]: c["short_name"] for c in clubs}
+    venues = {f"{g.season}-{g.game_code}": (g.venue_code, g.venue_name) for g in state.games}
+    homes = {t.code: (t.venue_code, t.city) for t in state.teams}
     return {
         "meta.json": {
             "season": state.season,
@@ -216,7 +219,7 @@ def build(
         "players.json": {"players": players},
         "games.json": {"games": games},
         "status.json": site_status.build(games, state.gamelog, names),
-        "standings.json": standings.build(state.games, {c["code"]: c["short_name"] for c in clubs}),
+        "standings.json": standings.build(state.games, short_names),
         "round-cards.json": round_cards.build(games, state.gamelog, names),
         "leaders.json": leaders.build(state.gamelog, names),
         "value-board.json": value_board.build(state.gamelog, prices, names),
@@ -226,6 +229,7 @@ def build(
         "all-players.json": all_players.build(state.gamelog, players, games, fantasy, injuries_doc),
         "difficulty.json": difficulty_doc,
         "player-difficulty.json": player_difficulty_doc,
+        "round-preview.json": round_preview.build(games, venues, homes, short_names, difficulty_doc),
         "defence-vs-position.json": defence_vs_position.build(
             games, state.gamelog, players, [c["code"] for c in clubs]),
     }

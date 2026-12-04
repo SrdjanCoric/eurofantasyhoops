@@ -21,6 +21,7 @@ on either side stops the build.
 | `all-players.json` | the all-players table: one row per player who has played this season, with his season numbers | `all-players.schema.json` |
 | `difficulty.json` | how hard each club's unplayed games are: team difficulty with win chance and margin, and per-position difficulty | `difficulty.schema.json` |
 | `player-difficulty.json` | how hard each player's next five games are for him: level, per cent and fantasy points against his average | `player-difficulty.schema.json` |
+| `round-preview.json` | the round preview page: the next round's games with tip-off, arena and city, and each playing club's opponent, difficulty, win chance and expected margin | `round-preview.schema.json` |
 | `defence-vs-position.json` | fantasy points each club gives up per game to guards, forwards and centers, with each club's rank | `defence-vs-position.schema.json` |
 
 ## Rules for every file, now and later

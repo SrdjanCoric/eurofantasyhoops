@@ -69,6 +69,8 @@ def get_teams(season: str = config.CURRENT_SEASON) -> list[Team]:
             country=(row.get("country") or {}).get("name", ""),
             crest=(row.get("images") or {}).get("crest") or None,
             venue=venues.get(row["code"]),
+            city=row.get("city") or None,
+            venue_code=row.get("venueCode") or None,
         )
         for row in _paged(_v2(season, "clubs"))
     ]
@@ -192,6 +194,8 @@ def get_games(season: str = config.CURRENT_SEASON) -> list[Game]:
                 away_score=away.get("score") or 0,
                 home_standings_score=home.get("standingsScore") or 0,
                 away_standings_score=away.get("standingsScore") or 0,
+                venue_code=(row.get("venue") or {}).get("code") or None,
+                venue_name=(row.get("venue") or {}).get("name") or None,
             )
         )
     games.sort(key=lambda g: (g.date or datetime.max, g.game_code))

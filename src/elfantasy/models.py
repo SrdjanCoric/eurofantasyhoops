@@ -49,6 +49,10 @@ class Team:
     crest: str | None = None
     #: Where the club plays at home; ``None`` when not known.
     venue: Venue | None = None
+    #: The clubs feed's own city and venue code, as written there; ``None`` when it gives none.
+    #: The venue code is a base code the schedule may extend with digits (``AVB1`` for ``AVB11``).
+    city: str | None = None
+    venue_code: str | None = None
 
 
 @dataclass
@@ -133,6 +137,9 @@ class Game:
     #: The score with overtime points left out, which the standings count.
     home_standings_score: int = 0
     away_standings_score: int = 0
+    #: Where the game is played, as the schedule writes it; ``None`` when not known.
+    venue_code: str | None = None
+    venue_name: str | None = None
 
     def opponent_of(self, team_code: str) -> str:
         return self.away_code if team_code == self.home_code else self.home_code

@@ -65,6 +65,12 @@ describe("site header", () => {
     expect(screen.getAllByRole("link", { current: "page" }).map((a) => a.textContent)).toEqual(["Price radar"]);
   });
 
+  it.each(["/round-preview/", "/round/16/"])("marks Round preview as current on %s", (pathname) => {
+    nav.pathname = pathname;
+    render(<SiteHeader season="E2026" />);
+    expect(screen.getAllByRole("link", { current: "page" }).map((a) => a.textContent)).toEqual(["Round preview"]);
+  });
+
   it("scrolls the pill row so the current pill is in view", () => {
     nav.pathname = "/prices/";
     const sizes = vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(700);

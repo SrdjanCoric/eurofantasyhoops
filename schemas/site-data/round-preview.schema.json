@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "round-preview.schema.json",
+  "title": "round-preview.json",
+  "description": "The round preview page: the preview round's games with tip-off and venue, and each playing club's opponent difficulty with win chance and expected margin.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["round", "games", "difficulty"],
+  "properties": {
+    "round": {"type": ["integer", "null"], "description": "The preview round: the lowest round in which no game has been played (status.json next_round). Null when there is none."},
+    "games": {"type": "array", "items": {"$ref": "#/$defs/game"}, "description": "Every game of the round: tip-off earliest first, games at the same time by the home club's short_name, games with no tip-off last. Empty with no preview round."},
+    "difficulty": {"type": "array", "items": {"$ref": "#/$defs/row"}, "description": "One row per club with a game in the round, in the table's starting order: difficulty easiest first, then win chance highest first, then the club's short_name; a missing value goes last. Empty with no preview round."}
+  },
+  "$defs": {
+    "club": {"type": "string", "minLength": 1, "description": "League club code."},
+    "name": {"type": ["string", "null"], "minLength": 1},
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "home", "away", "date", "arena", "city"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "description": "games.json id; the match page is /match/<id>/."},
+        "home": {"$ref": "#/$defs/club"},
+        "away": {"$ref": "#/$defs/club"},
+        "date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "description": "Tip-off in UTC; null when not known."},
+        "arena": {"$ref": "#/$defs/name", "description": "The name of the league feed's venue for the game, recased when written in capitals only; null when not known."},
+        "city": {"$ref": "#/$defs/name", "description": "The home club's city from the clubs feed, recased when written in capitals only, given only when the game is at the home club's own venue (its venue code, or that code followed by digits); null otherwise."}
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["club", "opponent", "home", "level", "win_chance", "expected_margin"],
+      "properties": {
+        "club": {"$ref": "#/$defs/club"},
+        "opponent": {"$ref": "#/$defs/club"},
+        "home": {"type": "boolean", "description": "Whether the club plays at home."},
+        "level": {"type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "Team difficulty of difficulty.json for this club's side, 1 easiest to 5 hardest; null when the model gives none."},
+        "win_chance": {"type": ["integer", "null"], "minimum": 0, "maximum": 100, "description": "Whole per cent: the home side's chance rounded half up, the away side's 100 minus it; null when the model gives none."},
+        "expected_margin": {"type": ["number", "null"], "description": "Points from this club's side, one decimal: the home side's rounded half away from zero, the away side's its negative; null when the model gives none."}
+      }
+    }
+  }
+}
