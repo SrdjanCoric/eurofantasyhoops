@@ -17,7 +17,8 @@ from typing import Callable
 
 from jsonschema import Draft202012Validator
 
-from . import all_players, difficulty, fantasy_join, identity, injury_list, leaders, round_cards, site_status, standings, value_board
+from . import (all_players, difficulty, fantasy_join, identity, injury_list, leaders, player_difficulty, round_cards,
+               site_status, standings, value_board)
 from .analyze import LeagueState
 from .models import Game, Player
 
@@ -202,6 +203,7 @@ def build(
         say(line)
     fantasy = _fantasy(state)
     injuries_doc = injury_list.build(found, state.games, names)
+    difficulty_doc = difficulty.build(games, state.gamelog, players, state.elo, [c["code"] for c in clubs])
     return {
         "meta.json": {
             "season": state.season,
@@ -218,7 +220,8 @@ def build(
         "value-board.json": value_board.build(state.gamelog, {c: v.price for c, v in fantasy.items()}, names),
         "injuries.json": injuries_doc,
         "all-players.json": all_players.build(state.gamelog, players, games, fantasy, injuries_doc),
-        "difficulty.json": difficulty.build(games, state.gamelog, players, state.elo, [c["code"] for c in clubs]),
+        "difficulty.json": difficulty_doc,
+        "player-difficulty.json": player_difficulty.build(games, state.gamelog, players, difficulty_doc),
     }
 
 

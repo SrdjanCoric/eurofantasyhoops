@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "player-difficulty.schema.json",
+  "title": "player-difficulty.json",
+  "description": "How hard each player's next five games are for him, our own rule: the opponent's fantasy points allowed per game against the league's points per side per game, scaled by weight. pct = 100 × weight × (allowed ÷ league − 1), rounded to a whole number; level 1 (easiest) to 5 (hardest) from the unrounded pct: +8 or higher 1, from +2 to below +8 2, above −3.5 and below +2 3, above −9 down to −3.5 4, −9 or lower 5.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["weight", "players"],
+  "properties": {
+    "weight": {"type": "number", "description": "The constant K of the rule, fitted by hand on this season's results."},
+    "players": {
+      "type": "array",
+      "description": "Every player in players.json, by code.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "average", "fixtures"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1, "description": "The league player code."},
+          "average": {"type": ["number", "null"], "description": "Fantasy points per game in this season's played games for his current club, one decimal, halves away from zero; null with fewer than 3 such games."},
+          "fixtures": {
+            "type": "array",
+            "maxItems": 5,
+            "description": "The first five fixtures of his club in difficulty.json, in that file's order.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["game_code", "round", "opponent", "home", "level", "pct", "points", "reason"],
+              "properties": {
+                "game_code": {"type": "integer", "description": "The league's game code."},
+                "round": {"type": "integer", "description": "Round number."},
+                "opponent": {"type": "string", "minLength": 1, "description": "The opponent's league club code."},
+                "home": {"type": "boolean", "description": "True when his club is the home side."},
+                "level": {"type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "1 (easiest) to 5 (hardest), or null when reason says why not."},
+                "pct": {"type": ["integer", "null"], "description": "Per cent the opponent is expected to move his fantasy points from his average, halves away from zero; null with level."},
+                "points": {"type": ["number", "null"], "description": "That move in fantasy points, from the unrounded average and pct, one decimal, halves away from zero; null when level or average is null."},
+                "reason": {"enum": [null, "no_opponent_data"], "description": "no_opponent_data when the opponent has played fewer than 3 games this season, else null."}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

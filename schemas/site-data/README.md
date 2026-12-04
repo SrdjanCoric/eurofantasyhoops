@@ -19,6 +19,7 @@ on either side stops the build.
 | `injuries.json` | the injury list: one entry per listed player, and a report row per source | `injuries.schema.json` |
 | `all-players.json` | the all-players table: one row per player who has played this season, with his season numbers | `all-players.schema.json` |
 | `difficulty.json` | how hard each club's unplayed games are: team difficulty with win chance and margin, and per-position difficulty | `difficulty.schema.json` |
+| `player-difficulty.json` | how hard each player's next five games are for him: level, per cent and fantasy points against his average | `player-difficulty.schema.json` |
 
 ## Rules for every file, now and later
 

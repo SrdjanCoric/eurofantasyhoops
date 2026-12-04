@@ -372,14 +372,17 @@ def test_difficulty_that_breaks_its_schema_is_refused_and_nothing_is_written(lea
 
     def broken(*args, **kwargs):
         doc = real(*args, **kwargs)
-        doc["clubs"] = "none"
+        # Broken where player-difficulty.json, built from this file, does not read.
+        for listed in doc["clubs"].values():
+            for f in listed:
+                f["team"] = "none"
         return doc
 
     monkeypatch.setattr(difficulty, "build", broken)
 
     said = test_site_data.refused(tmp_path / "out", capsys)
 
-    assert "difficulty.json $.clubs" in said
+    assert "difficulty.json $.clubs." in said and "].team: 'none' is not of type 'object'" in said
 
 
 def test_the_committed_sample_has_every_sample_club_and_its_unplayed_games_with_whole_levels():
