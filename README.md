@@ -225,6 +225,7 @@ cannot outweigh a season of real games.
 | `elfantasy audit` | Cross-check every box score that was read |
 | `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
 | `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file |
+| `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`; writes nothing when a check fails; changes no tracked file |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
 

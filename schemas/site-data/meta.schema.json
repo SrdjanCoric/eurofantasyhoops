@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "meta.schema.json",
+  "title": "meta.json",
+  "description": "The season the site data is for and when it was built.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["season", "season_label", "generated_at"],
+  "properties": {
+    "season": {"type": "string", "pattern": "^E[0-9]{4}$", "description": "Season code, for example E2026."},
+    "season_label": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$", "description": "For example 2026-27."},
+    "generated_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "When the command ran, UTC."}
+  }
+}

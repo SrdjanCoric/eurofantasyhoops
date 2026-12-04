@@ -1,0 +1,242 @@
+"""The data files the public site is built from: ``elfantasy site-data --out <dir>``.
+
+Each file's shape is fixed by a JSON Schema in ``schemas/site-data/``, and the
+rules every later file follows are in that folder's README. Nothing is written
+until every file has been built and checked, so a refusal leaves the output
+folder as it was.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from . import identity
+from .analyze import LeagueState
+from .models import Game
+
+SCHEMAS = Path(__file__).resolve().parents[2] / "schemas" / "site-data"
+
+#: Placeholder players the package makes for fantasy rows the league feed does not list.
+_PLACEHOLDER = "FG-"
+
+
+class Refusal(Exception):
+    """The files cannot be written; ``problems`` says why, one line each."""
+
+    def __init__(self, problems: list[str]) -> None:
+        super().__init__("\n".join(problems))
+        self.problems = problems
+
+
+_KEEP_UPPER = {"II", "III", "IV"}
+
+
+def _word(word: str) -> str:
+    if word in _KEEP_UPPER:
+        return word
+    if word in ("JR", "JR."):
+        return "Jr."
+    return re.sub(r"(^|[-'’])(\w)", lambda m: m.group(1) + m.group(2).upper(), word.lower())
+
+
+def _words(text: str) -> list[str]:
+    return [_word(w) for w in text.split()]
+
+
+def display_name(league: str) -> str:
+    """``BALDWIN IV, WADE`` -> ``Wade Baldwin IV``; a name with no comma keeps its order."""
+    surname, comma, first = league.partition(",")
+    return " ".join(_words(f"{first} {surname}" if comma else league))
+
+
+def surname(league: str) -> str:
+    """``DE COLO, NANDO`` -> ``De Colo``; a name with no comma: its last word."""
+    before, comma, _ = league.partition(",")
+    words = _words(before if comma else league)
+    return " ".join(words if comma else words[-1:])
+
+
+def season_label(season: str) -> str:
+    """``E2026`` -> ``2026-27``."""
+    start = int(season[1:])
+    return f"{start}-{(start + 1) % 100:02d}"
+
+
+def _utc(moment: datetime) -> str:
+    # The feed's ``utcDate`` is UTC, so a time without an offset is read as UTC.
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_club_table() -> list[dict]:
+    """The rows of ``data/club-codes.json``, each with code, fantasy code and short name."""
+    text = (identity._TEXT,)
+    rows = identity._read(identity.CLUB_CODES, {}, {
+        "clubs": {"code": text, "fantasy_code": text, "short_name": text},
+    })
+    return rows["clubs"]
+
+
+def _clubs(state: LeagueState, table: list[dict]) -> list[dict]:
+    rows = {row["code"]: row for row in table}
+    return [
+        {
+            "code": team.code,
+            "fantasy_code": rows[team.code]["fantasy_code"],
+            "name": team.name,
+            "short_name": rows[team.code]["short_name"],
+            "country": team.country or None,
+        }
+        for team in sorted(state.teams, key=lambda t: t.code)
+    ]
+
+
+def _people(state: LeagueState) -> list[tuple[str, str, str, str | None, str | None]]:
+    """Who goes in players.json: (code, league spelling, club, position, shirt number).
+
+    Rostered players with a league code, then box-score players on no roster,
+    each at the club of his latest line.
+    """
+    people = {
+        p.code: (p.code, p.name, p.team_code, p.position or None, p.dorsal or None)
+        for p in state.players
+        if p.code and not p.code.startswith(_PLACEHOLDER)
+    }
+    latest = {}
+    for line in sorted(state.gamelog, key=lambda l: (l.round_number, l.game_code)):
+        if line.player_code and line.player_code not in people:
+            latest[line.player_code] = (line.player_code, line.player_name, line.team_code, None, None)
+    return [*people.values(), *latest.values()]
+
+
+def _players(state: LeagueState, entries: dict[str, dict]) -> list[dict]:
+    return [
+        {
+            "code": code,
+            "slug": entries[code]["slug"],
+            "fantasy_id": entries[code]["fantasy_id"],
+            "name": display_name(spelling),
+            "surname": surname(spelling),
+            "club": club,
+            "position": position,
+            "shirt_number": shirt,
+        }
+        for code, spelling, club, position, shirt in sorted(_people(state))
+    ]
+
+
+def _game(game: Game) -> dict:
+    return {
+        "id": f"{game.season}-{game.game_code}",
+        "season": game.season,
+        "game_code": game.game_code,
+        "round": game.round_number,
+        "phase": game.phase,
+        "date": _utc(game.date) if game.date else None,
+        "home": game.home_code,
+        "away": game.away_code,
+        "played": game.played,
+        "home_score": game.home_score if game.played else None,
+        "away_score": game.away_score if game.played else None,
+    }
+
+
+def build(
+    state: LeagueState, identity_doc: dict, club_table: list[dict], *, now: datetime
+) -> dict[str, dict]:
+    """The four files, as ``file name -> content``."""
+    entries = {entry["code"]: entry for entry in identity_doc["players"]}
+    tabled = {row["code"] for row in club_table}
+    problems = [
+        f"No row in {identity.CLUB_CODES.name}: club {team.code}"
+        for team in sorted(state.teams, key=lambda t: t.code)
+        if team.code not in tabled
+    ]
+    problems += [
+        f"No entry in {identity.IDENTITY.name}: {code} · {spelling} · {club}"
+        for code, spelling, club, _, _ in sorted(_people(state))
+        if code not in entries
+    ]
+    if problems:
+        raise Refusal(problems)
+    games = sorted(
+        (_game(g) for g in state.games),
+        key=lambda g: (g["date"] is None, g["date"] or "", g["game_code"]),
+    )
+    return {
+        "meta.json": {
+            "season": state.season,
+            "season_label": season_label(state.season),
+            "generated_at": _utc(now.replace(microsecond=0)),
+        },
+        "clubs.json": {"clubs": _clubs(state, club_table)},
+        "players.json": {"players": _players(state, entries)},
+        "games.json": {"games": games},
+    }
+
+
+def _schema_problems(files: dict[str, dict]) -> list[str]:
+    problems = []
+    for name, content in files.items():
+        schema = json.loads((SCHEMAS / name.replace(".json", ".schema.json")).read_text(encoding="utf-8"))
+        errors = Draft202012Validator(schema).iter_errors(content)
+        problems += [f"{name} {e.json_path}: {e.message}" for e in sorted(errors, key=lambda e: e.json_path)]
+    return problems
+
+
+def _reference_problems(files: dict[str, dict]) -> list[str]:
+    clubs = {club["code"] for club in files["clubs.json"]["clubs"]}
+    players, games = files["players.json"]["players"], files["games.json"]["games"]
+    problems = [
+        f"players.json: player {p['code']} has club {p['club']}, which is not a code in clubs.json"
+        for p in players
+        if p["club"] not in clubs
+    ]
+    problems += [
+        f"games.json: game {g['id']} has {side} {g[side]}, which is not a code in clubs.json"
+        for g in games
+        for side in ("home", "away")
+        if g[side] not in clubs
+    ]
+    by_slug: dict[str, list[str]] = defaultdict(list)
+    for player in players:
+        by_slug[player["slug"]].append(player["code"])
+    problems += [
+        f"players.json: slug {slug!r} is on players {', '.join(codes)}"
+        for slug, codes in sorted(by_slug.items())
+        if len(codes) > 1
+    ]
+    by_id: dict[str, int] = defaultdict(int)
+    for game in games:
+        by_id[game["id"]] += 1
+    problems += [
+        f"games.json: id {game_id!r} is on {count} games"
+        for game_id, count in sorted(by_id.items())
+        if count > 1
+    ]
+    return problems
+
+
+def check(files: dict[str, dict]) -> None:
+    """Refuse files that break their schema, refer to an unknown club, or repeat a slug or game id."""
+    problems = _schema_problems(files)
+    if problems:
+        raise Refusal(problems)
+    problems = _reference_problems(files)
+    if problems:
+        raise Refusal(problems)
+
+
+def write(files: dict[str, dict], out: Path) -> None:
+    """Write each file into ``out``, creating it; other files there are left alone."""
+    out.mkdir(parents=True, exist_ok=True)
+    for name, content in files.items():
+        text = json.dumps(content, ensure_ascii=False, indent=1) + "\n"
+        (out / name).write_text(text, encoding="utf-8")

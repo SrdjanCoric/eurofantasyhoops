@@ -1,0 +1,622 @@
+"""``elfantasy site-data``: the files the public site is built from.
+
+The league feed is served from the captured samples in ``samples/`` through the
+package's own readers, so every file is built from data in the shape the feed
+really sends. The committed identity, club and fantasy files are read for real
+unless a test points a path at a temporary copy. Nothing reaches the network.
+"""
+
+from __future__ import annotations
+
+import copy
+import dataclasses
+import json
+import os
+import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import jsonschema
+import pytest
+import requests
+
+from elfantasy import analyze, api, cli, gamelog, identity, site_data
+from elfantasy.models import Game
+
+SAMPLES = Path(__file__).parent / "samples"
+REPO = Path(__file__).resolve().parents[1]
+SCHEMAS = REPO / "schemas" / "site-data"
+FILES = ["clubs.json", "games.json", "meta.json", "players.json"]
+FEED = {
+    name: json.loads((SAMPLES / f"E2026-{name}.json").read_text(encoding="utf-8"))
+    for name in ("clubs", "people", "games")
+}
+UTC_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError("a test tried to reach the network")
+
+    monkeypatch.setattr(requests.Session, "request", refuse)
+
+
+class League:
+    """The feed the fake league serves: editable copies of the samples, and box-score lines."""
+
+    def __init__(self) -> None:
+        self.feed = copy.deepcopy(FEED)
+        self.lines: list[gamelog.Line] = []
+        self.season = "E2026"
+        #: The cache lifetime each box-score read was asked for.
+        self.ttls: list[int | None] = []
+
+    def rows(self, name: str, code: str) -> list[dict]:
+        """The sample rows of ``name`` for player or game ``code``."""
+        if name == "people":
+            return [r for r in self.feed[name]["data"] if r["person"]["code"] == code]
+        return [r for r in self.feed[name]["data"] if r["gameCode"] == int(code)]
+
+
+@pytest.fixture
+def league(monkeypatch) -> League:
+    """The 2026 season served from the samples through the package's own feed readers."""
+    served = League()
+
+    def get_json(url, params=None, **kwargs):
+        if f"/seasons/{served.season}/" not in url or (params or {}).get("offset"):
+            return {"data": [], "total": 0}
+        return served.feed[url.rsplit("/", 1)[-1]]
+
+    def fetch(season, games, *, ttl=None, **kwargs):
+        if season != served.season:
+            return []
+        served.ttls.append(ttl)
+        return list(served.lines)
+
+    monkeypatch.setattr(api, "get_json", get_json)
+    monkeypatch.setattr(api, "get_player_stats", lambda *a, **k: [])
+    monkeypatch.setattr(gamelog, "fetch", fetch)
+    return served
+
+
+def run(out: Path, *flags: str) -> int:
+    return cli.main([*flags, "site-data", "--out", str(out)])
+
+
+def read(out: Path, name: str) -> dict:
+    return json.loads((out / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def line(code: str, name: str, club: str, game_code: int, rnd: int) -> gamelog.Line:
+    return gamelog.Line(
+        player_code=code, player_name=name, team_code=club, game_code=game_code,
+        round_number=rnd, opponent="BAR", home=True, won=True, started=False, minutes=12.0,
+        pir=5.0, points=4.0, rebounds=2.0, assists=1.0, steals=0.0, turnovers=1.0, blocks=0.0,
+        fouls_drawn=1.0, fouls_committed=2.0,
+    )
+
+
+def with_identity(monkeypatch, tmp_path: Path, edit) -> None:
+    """Point the command at a copy of the identity file with ``edit`` applied."""
+    doc = json.loads(identity.IDENTITY.read_text(encoding="utf-8"))
+    edit(doc)
+    path = tmp_path / "player-identity.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    monkeypatch.setattr(identity, "IDENTITY", path)
+
+
+def earlier_run(out: Path) -> dict[str, bytes]:
+    """A folder holding files from an earlier good run and one the command does not own."""
+    out.mkdir(parents=True)
+    (out / "meta.json").write_text('{"season": "E2026"}\n', encoding="utf-8")
+    (out / "players.json").write_text('{"players": []}\n', encoding="utf-8")
+    (out / "notes.txt").write_text("kept\n", encoding="utf-8")
+    return contents(out)
+
+
+def contents(out: Path) -> dict[str, bytes]:
+    return {p.name: p.read_bytes() for p in out.iterdir()}
+
+
+def refused(out: Path, capsys, *flags: str) -> str:
+    """Run the command expecting a refusal that leaves ``out`` as it was; the printed text."""
+    before = contents(out) if out.exists() else None
+    assert run(out, *flags) != 0
+    if before is None:
+        assert not out.exists()
+    else:
+        assert contents(out) == before
+    return " ".join(capsys.readouterr().out.split())
+
+
+def sample_players() -> list[dict]:
+    return [r for r in FEED["people"]["data"] if r.get("typeName") == "Player"]
+
+
+# --- Display names -------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "spelling, name, surname",
+    [
+        ("WRIGHT, MOSES", "Moses Wright", "Wright"),
+        ("BALDWIN IV, WADE", "Wade Baldwin IV", "Baldwin IV"),
+        ("HAYES-DAVIS, NIGEL", "Nigel Hayes-Davis", "Hayes-Davis"),
+        ("M'BAYE, AMATH", "Amath M'Baye", "M'Baye"),
+        ("DE COLO, NANDO", "Nando De Colo", "De Colo"),
+        ("CLARK III, JIMMY", "Jimmy Clark III", "Clark III"),
+        ("WASHINGTON JR, TYTY", "Tyty Washington Jr.", "Washington Jr."),
+        ("BACOT JR., ARMANDO", "Armando Bacot Jr.", "Bacot Jr."),
+        ("ALSTON JR. , DERRICK", "Derrick Alston Jr.", "Alston Jr."),
+        ("FODZO DADA, MARC-OWEN", "Marc-Owen Fodzo Dada", "Fodzo Dada"),
+        ("BRISSETT, O'SHAE J", "O'Shae J Brissett", "Brissett"),
+        ("ŠVOB, MATEO", "Mateo Švob", "Švob"),
+        ("MCCOLLUM, ERRICK", "Errick Mccollum", "Mccollum"),
+        ("NIKOLA MIROTIC", "Nikola Mirotic", "Mirotic"),
+    ],
+)
+def test_a_league_spelling_becomes_a_display_name_and_a_surname(spelling, name, surname):
+    assert site_data.display_name(spelling) == name
+    assert site_data.surname(spelling) == surname
+
+
+@pytest.mark.parametrize("season, label", [("E2026", "2026-27"), ("E2099", "2099-00")])
+def test_the_season_label_is_the_start_year_and_the_next_years_last_two_digits(season, label):
+    assert site_data.season_label(season) == label
+
+
+# --- The four files ------------------------------------------------------------------
+
+
+def test_the_command_writes_exactly_the_four_files_into_a_folder_it_creates(league, tmp_path):
+    out = tmp_path / "site" / "data"
+
+    assert run(out) == 0
+
+    assert sorted(p.name for p in out.iterdir()) == FILES
+
+
+def test_meta_holds_the_season_its_label_and_the_build_time_in_utc(league, tmp_path):
+    before = datetime.now(timezone.utc).replace(microsecond=0)
+    assert run(tmp_path) == 0
+    meta = read(tmp_path, "meta")
+
+    assert list(meta) == ["season", "season_label", "generated_at"]
+    assert meta["season"] == "E2026" and meta["season_label"] == "2026-27"
+    assert UTC_TIME.match(meta["generated_at"])
+    built = datetime.strptime(meta["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    assert before <= built <= datetime.now(timezone.utc) + timedelta(seconds=1)
+
+
+def test_clubs_are_every_club_in_code_order_with_the_table_abbreviation_and_short_name(
+    league, tmp_path
+):
+    next(r for r in league.feed["clubs"]["data"] if r["code"] == "ZAL")["country"] = None
+    assert run(tmp_path) == 0
+    clubs = read(tmp_path, "clubs")["clubs"]
+
+    assert [c["code"] for c in clubs] == sorted(r["code"] for r in FEED["clubs"]["data"])
+    assert len(clubs) == 20
+    by_code = {c["code"]: c for c in clubs}
+    assert list(by_code["MUN"].items()) == [
+        ("code", "MUN"), ("fantasy_code", "BAY"), ("name", "FC Bayern Munich"),
+        ("short_name", "Bayern"), ("country", "Germany"),
+    ]
+    assert by_code["ZAL"]["country"] is None
+    table = {r["code"]: r for r in json.loads(identity.CLUB_CODES.read_text())["clubs"]}
+    for club in clubs:
+        assert club["fantasy_code"] == table[club["code"]]["fantasy_code"]
+        assert club["short_name"] == table[club["code"]]["short_name"]
+
+
+def test_the_club_table_carries_the_mockup_short_name_of_all_20_clubs():
+    rows = json.loads(identity.CLUB_CODES.read_text())["clubs"]
+    assert {r["code"]: r["short_name"] for r in rows} == {
+        "ASV": "ASVEL", "BAR": "Barcelona", "BAS": "Baskonia", "BES": "Besiktas", "DUB": "Dubai",
+        "HTA": "Hapoel TLV", "IST": "Efes", "MAD": "Real Madrid", "MIL": "Milan", "MUN": "Bayern",
+        "OLY": "Olympiacos", "PAM": "Valencia", "PAN": "Panathinaikos", "PAR": "Partizan",
+        "PRS": "Paris", "RED": "Crvena Zvezda", "TEL": "Maccabi", "ULK": "Fenerbahce",
+        "VIR": "Virtus", "ZAL": "Zalgiris",
+    }
+    assert all(set(r) == {"code", "fantasy_code", "short_name"} for r in rows)
+
+
+def test_players_are_every_rostered_player_in_code_order_with_identity_and_position(
+    league, tmp_path
+):
+    (league.rows("people", "012606")[0])["dorsal"] = "00"
+    (league.rows("people", "013699")[0])["dorsal"] = ""
+    assert run(tmp_path) == 0
+    players = read(tmp_path, "players")["players"]
+
+    codes = [p["code"] for p in players]
+    assert codes == sorted({r["person"]["code"] for r in sample_players()})
+    by_code = {p["code"]: p for p in players}
+    assert list(by_code["012606"].items()) == [
+        ("code", "012606"), ("slug", "mckinley-wright-iv"), ("fantasy_id", 4096),
+        ("name", "Mckinley Wright IV"), ("surname", "Wright IV"), ("club", "DUB"),
+        ("position", "Guard"), ("shirt_number", "00"),
+    ]
+    assert by_code["013699"]["shirt_number"] is None
+    assert by_code["013699"]["surname"] == "Clark III"
+    entries = {e["code"]: e for e in identity.load_identity()["players"]}
+    for player in players:
+        assert player["slug"] == entries[player["code"]]["slug"]
+        assert player["fantasy_id"] == entries[player["code"]]["fantasy_id"]
+        assert player["position"] in ("Guard", "Forward", "Center")
+
+
+def test_the_season_and_no_cache_flags_reach_the_league_load(league, tmp_path):
+    league.season = "E2027"
+    assert run(tmp_path / "cached") == 0
+    assert run(tmp_path / "fresh", "--season", "E2027", "--no-cache") == 0
+    # Without --season the command reads the current season, which this fake league does not serve.
+    assert read(tmp_path / "cached", "clubs")["clubs"] == []
+
+    meta = read(tmp_path / "fresh", "meta")
+    assert (meta["season"], meta["season_label"]) == ("E2027", "2027-28")
+    games = read(tmp_path / "fresh", "games")["games"]
+    assert games and all(g["id"].startswith("E2027-") and g["season"] == "E2027" for g in games)
+    assert league.ttls[-1] == 0
+
+
+def test_a_rostered_player_with_no_position_anywhere_is_written_with_null(league, monkeypatch, tmp_path):
+    from elfantasy import fantasy_join, overrides
+
+    for row in league.rows("people", "014277"):
+        row["positionName"], row["position"] = None, None
+    monkeypatch.setattr(overrides, "positions", lambda *a, **k: {})
+    real = fantasy_join.join
+
+    def join(players):
+        joined = real(players)
+        joined["014277"] = dataclasses.replace(joined["014277"], position=None)
+        return joined
+
+    monkeypatch.setattr(fantasy_join, "join", join)
+    assert run(tmp_path) == 0
+    players = {p["code"]: p for p in read(tmp_path, "players")["players"]}
+
+    assert players["014277"]["position"] is None
+    assert players["012606"]["position"] == "Guard"
+
+
+def test_a_player_without_a_fantasy_id_is_written_with_null(league, tmp_path):
+    assert run(tmp_path) == 0
+    players = {p["code"]: p for p in read(tmp_path, "players")["players"]}
+
+    assert players["014277"]["fantasy_id"] is None
+    assert players["014277"]["name"] == "Yohan Bassoumba"
+
+
+def test_games_are_every_game_by_date_then_code_with_scores_only_when_played(league, tmp_path):
+    league.rows("games", "149")[0]["utcDate"] = "2026-12-03T21:00:00+01:00"
+    assert run(tmp_path) == 0
+    games = read(tmp_path, "games")["games"]
+
+    assert len(games) == len(FEED["games"]["data"])
+    assert [(g["date"], g["game_code"]) for g in games] == sorted((g["date"], g["game_code"]) for g in games)
+    assert all(UTC_TIME.match(g["date"]) for g in games)
+    by_id = {g["id"]: g for g in games}
+    assert list(by_id["E2026-149"].items()) == [
+        ("id", "E2026-149"), ("season", "E2026"), ("game_code", 149), ("round", 15),
+        ("phase", "RS"), ("date", "2026-12-03T20:00:00Z"), ("home", "VIR"), ("away", "PAR"),
+        ("played", True), ("home_score", 83), ("away_score", 89),
+    ]
+    for game in games:
+        assert game["id"] == f"E2026-{game['game_code']}"
+        if game["played"]:
+            assert isinstance(game["home_score"], int) and isinstance(game["away_score"], int)
+        else:
+            assert game["home_score"] is None and game["away_score"] is None
+    assert sum(g["played"] for g in games) == sum(bool(r.get("played")) for r in FEED["games"]["data"])
+
+
+def test_games_with_no_date_come_last_in_code_order_with_a_null_date(league):
+    state = analyze.load(with_injuries=False, with_preseason=False, read_only=True)
+    undated = [
+        Game(game_code=code, season="E2026", round_number=38, phase="RS", date=None,
+             home_code="MAD", away_code="BAR")
+        for code in (400, 12)
+    ]
+    state = dataclasses.replace(state, games=[*undated, *state.games])
+
+    files = site_data.build(
+        state, identity.load_identity(), site_data.load_club_table(), now=datetime.now(timezone.utc)
+    )
+    games = files["games.json"]["games"]
+
+    assert [g["id"] for g in games[-2:]] == ["E2026-12", "E2026-400"]
+    assert games[-1]["date"] is None and games[-1]["home_score"] is None
+    assert all(g["date"] is not None for g in games[:-2])
+
+
+def test_two_runs_on_the_same_inputs_differ_only_in_the_build_time(league, tmp_path):
+    league.rows("people", "012606")[0]["person"]["name"] = "ŠVOB, MATEO"
+    assert run(tmp_path / "one") == 0
+    assert run(tmp_path / "two") == 0
+
+    for name in FILES:
+        one = (tmp_path / "one" / name).read_bytes()
+        two = (tmp_path / "two" / name).read_bytes()
+        if name == "meta.json":
+            one_meta, two_meta = json.loads(one), json.loads(two)
+            one_meta.pop("generated_at"), two_meta.pop("generated_at")
+            assert one_meta == two_meta
+        else:
+            assert one == two
+    text = (tmp_path / "one" / "players.json").read_text(encoding="utf-8")
+    assert "Mateo Švob" in text and "\\u" not in text
+
+
+# --- The schemas ---------------------------------------------------------------------
+
+
+def _object_schemas(schema):
+    """Every subschema that describes an object with listed fields."""
+    if isinstance(schema, dict):
+        if schema.get("type") == "object":
+            yield schema
+        for value in schema.values():
+            yield from _object_schemas(value)
+    elif isinstance(schema, list):
+        for value in schema:
+            yield from _object_schemas(value)
+
+
+def test_there_is_one_strict_draft_2020_12_schema_per_file():
+    assert sorted(p.name for p in SCHEMAS.glob("*.schema.json")) == [
+        name.replace(".json", ".schema.json") for name in FILES
+    ]
+    for path in SCHEMAS.glob("*.schema.json"):
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+        jsonschema.Draft202012Validator.check_schema(schema)
+        assert schema["type"] == "object"
+        objects = list(_object_schemas(schema))
+        assert len(objects) == (1 if path.name == "meta.schema.json" else 2), path.name
+        for obj in objects:
+            assert obj["additionalProperties"] is False, path.name
+            assert sorted(obj["required"]) == sorted(obj["properties"]), path.name
+
+
+def test_every_file_written_passes_its_schema(league, tmp_path):
+    assert run(tmp_path) == 0
+    for name in FILES:
+        schema = json.loads((SCHEMAS / name.replace(".json", ".schema.json")).read_text())
+        jsonschema.Draft202012Validator(schema).validate(read(tmp_path, name[:-5]))
+
+
+# --- Who is in players.json ----------------------------------------------------------
+
+
+def test_a_box_score_player_on_no_roster_is_listed_at_the_club_of_his_latest_line(league, tmp_path):
+    league.lines = [
+        line("000796", "MIROTIC, NIKOLA", "ULK", 160, 16),
+        line("000796", "MIROTIC, NIKOLA", "MAD", 20, 2),
+        line("012606", "WRIGHT IV, MCKINLEY", "DUB", 20, 2),
+    ]
+    assert run(tmp_path) == 0
+    players = {p["code"]: p for p in read(tmp_path, "players")["players"]}
+
+    assert players["000796"] == {
+        "code": "000796", "slug": "nikola-mirotic", "fantasy_id": 3773, "name": "Nikola Mirotic",
+        "surname": "Mirotic", "club": "ULK", "position": None, "shirt_number": None,
+    }
+    assert players["012606"]["club"] == "DUB" and players["012606"]["shirt_number"] == "25"
+    assert len(players) == len({r["person"]["code"] for r in sample_players()}) + 1
+
+
+def test_placeholder_players_for_unlisted_fantasy_rows_are_left_out(league, monkeypatch, tmp_path):
+    from elfantasy import overrides
+    from elfantasy.models import Player
+
+    real = overrides.supplement
+    placeholder = Player(code="FG-ASV-SMITH", name="SMITH, J.", team_code="ASV", position="Guard", active=False)
+    monkeypatch.setattr(overrides, "supplement", lambda players: [*real(players), placeholder])
+
+    assert run(tmp_path) == 0
+
+    codes = [p["code"] for p in read(tmp_path, "players")["players"]]
+    assert not any(code.startswith("FG-") for code in codes)
+    assert len(codes) == len({r["person"]["code"] for r in sample_players()})
+
+
+def test_a_player_with_no_identity_entry_stops_the_export_and_is_named(
+    league, monkeypatch, tmp_path, capsys
+):
+    def drop(doc):
+        doc["players"] = [e for e in doc["players"] if e["code"] not in ("012606", "000796")]
+
+    with_identity(monkeypatch, tmp_path, drop)
+    league.lines = [line("000796", "MIROTIC, NIKOLA", "MAD", 20, 2)]
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    printed = refused(out, capsys)
+
+    assert "012606 · WRIGHT IV, MCKINLEY · DUB" in printed
+    assert "000796 · MIROTIC, NIKOLA · MAD" in printed
+
+
+def test_a_refusal_does_not_create_a_missing_output_folder(league, monkeypatch, tmp_path, capsys):
+    with_identity(monkeypatch, tmp_path, lambda doc: doc.update(players=[
+        e for e in doc["players"] if e["code"] != "012606"
+    ]))
+
+    refused(tmp_path / "new", capsys)
+
+
+# --- Every other refusal leaves the folder as it was ---------------------------------
+
+
+@pytest.mark.parametrize("text", [None, "{not json", '{"players": "none", "fantasy_only": []}'])
+def test_a_missing_or_unreadable_identity_file_is_named(league, monkeypatch, tmp_path, capsys, text):
+    path = tmp_path / "player-identity.json"
+    if text is not None:
+        path.write_text(text, encoding="utf-8")
+    monkeypatch.setattr(identity, "IDENTITY", path)
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    assert str(path) in refused(out, capsys)
+
+
+def test_a_club_missing_from_the_club_table_is_named(league, monkeypatch, tmp_path, capsys):
+    doc = json.loads(identity.CLUB_CODES.read_text(encoding="utf-8"))
+    doc["clubs"] = [c for c in doc["clubs"] if c["code"] != "ZAL"]
+    path = tmp_path / "club-codes.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    monkeypatch.setattr(identity, "CLUB_CODES", path)
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    printed = refused(out, capsys)
+
+    assert "ZAL" in printed and "club-codes.json" in printed
+
+
+def test_a_club_table_without_short_names_is_named(league, monkeypatch, tmp_path, capsys):
+    doc = json.loads(identity.CLUB_CODES.read_text(encoding="utf-8"))
+    del doc["clubs"][3]["short_name"]
+    path = tmp_path / "club-codes.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    monkeypatch.setattr(identity, "CLUB_CODES", path)
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    printed = refused(out, capsys)
+
+    assert str(path) in printed and "clubs[3].short_name" in printed
+
+
+def test_content_that_breaks_a_schema_is_refused_naming_the_file_and_the_place(
+    league, monkeypatch, tmp_path, capsys
+):
+    from elfantasy import overrides
+
+    real = overrides.apply
+    monkeypatch.setattr(overrides, "apply", lambda players, *a, **k: [
+        dataclasses.replace(p, position="Point Guard") if p.code == "012606" else p
+        for p in real(players, *a, **k)
+    ])
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    printed = refused(out, capsys)
+
+    index = sorted({r["person"]["code"] for r in sample_players()}).index("012606")
+    assert f"players.json $.players[{index}].position" in printed
+    assert "Point Guard" in printed
+
+
+@pytest.mark.parametrize(
+    "edit, place",
+    [
+        (lambda f: f["clubs.json"]["clubs"][0].update(nickname="x"), "clubs.json $.clubs[0]"),
+        (lambda f: f["games.json"]["games"][1].pop("phase"), "games.json $.games[1]"),
+        (lambda f: f["meta.json"].update(generated_at="2026-12-03 18:04"), "meta.json $.generated_at"),
+        (lambda f: f["games.json"]["games"][0].update(played=False), "games.json $.games[0]"),
+        (lambda f: f["players.json"]["players"][2].update(shirt_number=7), "players.json $.players[2].shirt_number"),
+    ],
+)
+def test_the_schema_check_names_the_file_and_the_place(league, edit, place):
+    state = analyze.load(with_injuries=False, with_preseason=False, read_only=True)
+    files = site_data.build(
+        state, identity.load_identity(), site_data.load_club_table(), now=datetime.now(timezone.utc)
+    )
+    site_data.check(files)
+    league_played = files["games.json"]["games"][0]["played"]
+    assert league_played, "the first sample game by date is a played one"
+    edit(files)
+
+    with pytest.raises(site_data.Refusal) as refusal:
+        site_data.check(files)
+
+    assert any(problem.startswith(place) for problem in refusal.value.problems), refusal.value.problems
+
+
+def test_a_player_at_an_unknown_club_is_named_with_the_code(league, tmp_path, capsys):
+    league.lines = [line("000796", "MIROTIC, NIKOLA", "XXX", 20, 2)]
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    printed = refused(out, capsys)
+
+    assert "players.json" in printed and "000796" in printed and "XXX" in printed
+
+
+@pytest.mark.parametrize("side", ["local", "road"])
+def test_a_game_with_an_unknown_club_is_named_with_the_code(league, tmp_path, capsys, side):
+    league.rows("games", "149")[0][side]["club"]["code"] = "XXX"
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    printed = refused(out, capsys)
+
+    assert "games.json" in printed and "E2026-149" in printed and "XXX" in printed
+
+
+def test_two_players_with_one_slug_are_named(league, monkeypatch, tmp_path, capsys):
+    def share(doc):
+        next(e for e in doc["players"] if e["code"] == "013699")["slug"] = "mckinley-wright-iv"
+
+    with_identity(monkeypatch, tmp_path, share)
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    printed = refused(out, capsys)
+
+    assert "mckinley-wright-iv" in printed and "012606" in printed and "013699" in printed
+
+
+def test_two_games_with_one_id_are_named(league, tmp_path, capsys):
+    league.feed["games"]["data"].append(copy.deepcopy(league.rows("games", "149")[0]))
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    printed = refused(out, capsys)
+
+    assert "E2026-149" in printed
+
+
+def test_league_data_that_cannot_be_read_is_said_so(league, monkeypatch, tmp_path, capsys):
+    def unreachable(url, params=None, **kwargs):
+        raise RuntimeError(f"GET {url} failed after 3 attempts")
+
+    monkeypatch.setattr(api, "get_json", unreachable)
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    assert "The league data could not be read" in refused(out, capsys)
+
+
+# --- Read-only -----------------------------------------------------------------------
+
+#: Not project files: tool caches and environments that running Python touches.
+_SKIP = {".git", ".venv", "node_modules", "__pycache__", ".pytest_cache"}
+
+
+def snapshot(root: Path) -> dict[str, tuple[int, int]]:
+    """Size and modification time of every file under ``root``."""
+    out: dict[str, tuple[int, int]] = {}
+    for folder, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in _SKIP]
+        for name in files:
+            path = Path(folder, name)
+            stat = path.stat()
+            out[str(path.relative_to(root))] = (stat.st_size, stat.st_mtime_ns)
+    return out
+
+
+def test_the_export_creates_changes_or_deletes_no_file_in_the_repository(league, tmp_path):
+    # The committed identity, club, fantasy, absences and price files are read for real here.
+    league.lines = [line("000796", "MIROTIC, NIKOLA", "ULK", 160, 16)]
+    before = snapshot(REPO)
+
+    assert run(tmp_path / "out") == 0
+
+    assert snapshot(REPO) == before
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == FILES

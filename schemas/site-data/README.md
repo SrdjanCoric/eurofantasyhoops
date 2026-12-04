@@ -1,0 +1,37 @@
+# Site data files
+
+`elfantasy site-data --out <dir>` writes the JSON files the public site is built from. Each file
+has a schema in this folder that fixes its shape. The command checks every file against its schema
+before it writes anything, and the site checks what it reads against the same schemas. A mismatch
+on either side stops the build.
+
+| File | Holds | Schema |
+| --- | --- | --- |
+| `meta.json` | the season and when the data was built | `meta.schema.json` |
+| `clubs.json` | every club of the season | `clubs.schema.json` |
+| `players.json` | every player, with identity | `players.schema.json` |
+| `games.json` | every game of the season, played or not | `games.schema.json` |
+
+## Rules for every file, now and later
+
+1. **One file per concern.** A file is named for what it holds. Its top level is always an object,
+   never a bare list, so fields can be added.
+2. **One schema per file**, with the same base name, in this folder, written as JSON Schema draft
+   2020-12. The schemas are the only description of the shape. The Python command checks what it
+   writes against them, and the site checks what it reads against the same files.
+3. **Strict.** A schema allows no field it does not list and requires every field it lists. A value
+   that can be missing is written as `null`, and the schema says so. A missing value is never left
+   out, and never written as 0 or as empty text.
+4. **Adding data.** A task that shows a new number adds the field to the export, to the schema and
+   to the page component in the same task. A new concern gets a new file and a new schema.
+5. **References.** Players are referred to by league `code`, clubs by league `code`, and games by
+   `id`. Other files carry these codes, not copies of names.
+6. **Shared files first; per-player files only when size requires it.** A task may add
+   `players/<slug>.json` (one schema, `player.schema.json`, for all of them) only for data used on
+   that one player's page that would push a shared file past about 1 MB. Data that lists or tables
+   need stays in shared files.
+7. **Stable output.** Lists are in a stated order, object keys are written in a fixed order, times
+   are UTC ending in `Z`, and text is UTF-8 with real characters (not `\u` escapes). Two runs on the
+   same inputs differ only in `meta.json` `generated_at`.
+8. **Nothing private.** The files hold only what the public site may show. The user's own fantasy
+   squads and the fantasy-game token never appear in them.

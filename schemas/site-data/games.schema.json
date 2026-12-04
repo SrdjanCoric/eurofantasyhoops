@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "games.schema.json",
+  "title": "games.json",
+  "description": "Every game of the season, played or not, sorted by date then game code; games with no date last.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["games"],
+  "properties": {
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "season", "game_code", "round", "phase", "date", "home", "away", "played", "home_score", "away_score"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^E[0-9]{4}-[0-9]+$", "description": "<season>-<game code>, the last part of /match/<id>/."},
+          "season": {"type": "string", "pattern": "^E[0-9]{4}$"},
+          "game_code": {"type": "integer", "description": "The league's game number."},
+          "round": {"type": "integer"},
+          "phase": {"type": "string", "minLength": 1, "description": "League phase code, for example RS."},
+          "date": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "Tip-off, UTC, or null when not set."},
+          "home": {"type": "string", "minLength": 1, "description": "League club code."},
+          "away": {"type": "string", "minLength": 1, "description": "League club code."},
+          "played": {"type": "boolean"},
+          "home_score": {"type": ["integer", "null"], "description": "Null when the game is not played."},
+          "away_score": {"type": ["integer", "null"], "description": "Null when the game is not played."}
+        },
+        "if": {"properties": {"played": {"const": true}}},
+        "then": {"properties": {"home_score": {"type": "integer"}, "away_score": {"type": "integer"}}},
+        "else": {"properties": {"home_score": {"type": "null"}, "away_score": {"type": "null"}}}
+      }
+    }
+  }
+}

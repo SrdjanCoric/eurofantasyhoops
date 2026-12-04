@@ -534,6 +534,37 @@ def cmd_identity_check(args: argparse.Namespace) -> int:
     return 1
 
 
+def cmd_site_data(args: argparse.Namespace) -> int:
+    """Write the data files the public site is built from; changes no tracked file."""
+    from datetime import datetime, timezone
+    from pathlib import Path
+
+    from . import identity, site_data
+
+    identity_doc, club_table = identity.load_identity(), site_data.load_club_table()
+    try:
+        state = _state(args, with_injuries=False, with_preseason=False, read_only=True)
+    except (RuntimeError, OSError, ValueError) as error:
+        console.print(f"[red]The league data could not be read: {error}[/red]", soft_wrap=True)
+        return 1
+    try:
+        files = site_data.build(state, identity_doc, club_table, now=datetime.now(timezone.utc))
+        site_data.check(files)
+    except site_data.Refusal as refusal:
+        for problem in refusal.problems:
+            console.print(problem, soft_wrap=True, markup=False)
+        console.print(f"[red]Nothing written: {len(refusal.problems)} problems[/red]", soft_wrap=True)
+        return 1
+    out = Path(args.out)
+    site_data.write(files, out)
+    console.print(
+        f"Wrote {', '.join(files)} to [bold]{out}[/bold] — {len(files['clubs.json']['clubs'])} clubs, "
+        f"{len(files['players.json']['players'])} players, {len(files['games.json']['games'])} games",
+        soft_wrap=True,
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="elfantasy", description=__doc__)
     parser.add_argument("--season", default=config.CURRENT_SEASON)
@@ -606,6 +637,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("identity-check", help="check the player identity file (changes no file)")
     p.set_defaults(func=cmd_identity_check)
+
+    p = sub.add_parser("site-data", help="write the public site's data files (changes no tracked file)")
+    p.add_argument("--out", required=True, help="folder to write into; created when missing")
+    p.set_defaults(func=cmd_site_data)
 
     p = sub.add_parser("player", help="one player's baseline, status and projection")
     p.add_argument("name")
