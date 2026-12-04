@@ -780,6 +780,12 @@
       "reason": "DNP in Round 8 (leg contusion)"
     },
     {
+      "code": "014732",
+      "player": "BEAUCHAMP, MARJON",
+      "round": 9,
+      "reason": "DNP in Round 15 (thumb injury), underwent surgery 12.03"
+    },
+    {
       "code": "009005",
       "player": "DECK, GABRIEL",
       "round": 9,
@@ -1116,6 +1122,12 @@
       "reason": "DNP in Round 10 ( concussion )"
     },
     {
+      "code": "007230",
+      "player": "SEDEKERSKIS, TADAS",
+      "round": 10,
+      "reason": "DNP in Rounds 8-15 (right thigh injury). Expected to be back on Monday (12.07)"
+    },
+    {
       "code": "012515",
       "player": "TARPEY, TERRY",
       "round": 10,
@@ -1212,6 +1224,12 @@
       "reason": "DNP in Round 10-11 (hip/psoas muscle injury)"
     },
     {
+      "code": "007027",
+      "player": "MALEDON, THEO",
+      "round": 11,
+      "reason": "DNP in Round 15 (right hamstring tendinosis), also dealing with recurring knee problems (missed Rounds 10-11 due to a right knee strain)"
+    },
+    {
       "code": "002849",
       "player": "MELLI, NICOLO",
       "round": 11,
@@ -1270,6 +1288,12 @@
       "player": "SANLI, SERTAC",
       "round": 11,
       "reason": "DNP in Rounds 10-11 (ankle injury)"
+    },
+    {
+      "code": "007230",
+      "player": "SEDEKERSKIS, TADAS",
+      "round": 11,
+      "reason": "DNP in Rounds 8-15 (right thigh injury). Expected to be back on Monday (12.07)"
     },
     {
       "code": "014009",
@@ -1978,6 +2002,126 @@
       "player": "WILLIS, DEREK",
       "round": 14,
       "reason": "DNP in Rounds 1-13 (ankle injury). DNP in the domestic league (11.22)"
+    },
+    {
+      "code": "003733",
+      "player": "ABALDE, ALBERTO",
+      "round": 15,
+      "reason": "DNP in Round 15 (left big toe flexor injury)"
+    },
+    {
+      "code": "014732",
+      "player": "BEAUCHAMP, MARJON",
+      "round": 15,
+      "reason": "DNP in Round 15 (thumb injury), underwent surgery 12.03"
+    },
+    {
+      "code": "003458",
+      "player": "BERTANS, DAVIS",
+      "round": 15,
+      "reason": "Ruled out for Round 15 after DNP in Rounds 10-14 and is out indefinitely (hamstring injury)"
+    },
+    {
+      "code": "012096",
+      "player": "CABOCLO, BRUNO",
+      "round": 15,
+      "reason": "DNP in Rounds 11-15 (calf tear)"
+    },
+    {
+      "code": "013367",
+      "player": "FORREST, TRENT",
+      "round": 15,
+      "reason": "DNP in Round 14-15 (undisclosed)"
+    },
+    {
+      "code": "013383",
+      "player": "GABRIEL, WENYEN",
+      "round": 15,
+      "reason": "Out indefinitely with undisclosed longterm injury (11.22)"
+    },
+    {
+      "code": "009513",
+      "player": "HOLLATZ, JUSTUS",
+      "round": 15,
+      "reason": "DNP in Round 15 (knee injury), expected to play in domestic league"
+    },
+    {
+      "code": "005985",
+      "player": "JAMES, MIKE",
+      "round": 15,
+      "reason": "Suffered an Achilles tendon injury in Round 3, underwent surgery"
+    },
+    {
+      "code": "010568",
+      "player": "JONES, CHRIS",
+      "round": 15,
+      "reason": "DNP in Round 15 (tendonitis), set to undergo treatment in Belgrade to attempt a return for the next games"
+    },
+    {
+      "code": "014738",
+      "player": "KLINTMAN, BO",
+      "round": 15,
+      "reason": "DNP in Rounds 14-15 (left ankle sprain)"
+    },
+    {
+      "code": "005713",
+      "player": "KURUCS, RODIONS",
+      "round": 15,
+      "reason": "DNP in Round 15 (illness)"
+    },
+    {
+      "code": "007027",
+      "player": "MALEDON, THEO",
+      "round": 15,
+      "reason": "DNP in Round 15 (right hamstring tendinosis), also dealing with recurring knee problems (missed Rounds 10-11 due to a right knee strain)"
+    },
+    {
+      "code": "007866",
+      "player": "MITOGLOU, KONSTANTINOS",
+      "round": 15,
+      "reason": "Injured in FIBA game vs. Georgia (11.26). Out for 2-3 weeks with a left hamstring injury"
+    },
+    {
+      "code": "012710",
+      "player": "OSMANI, ERCAN",
+      "round": 15,
+      "reason": "DNP in Round 15 (undisclosed)"
+    },
+    {
+      "code": "014801",
+      "player": "PEREIRA, MAOZINHA",
+      "round": 15,
+      "reason": "DNP in Round 15 (undisclosed)"
+    },
+    {
+      "code": "008829",
+      "player": "PETERS, ALEC",
+      "round": 15,
+      "reason": "DNP in Rounds 14-15 (hip/psoas muscle injury)"
+    },
+    {
+      "code": "007230",
+      "player": "SEDEKERSKIS, TADAS",
+      "round": 15,
+      "reason": "DNP in Rounds 8-15 (right thigh injury). Expected to be back on Monday (12.07)"
+    },
+    {
+      "code": "004132",
+      "player": "THEIS, DANIEL",
+      "round": 15,
+      "reason": "DNP in Round 15 (undisclosed)"
+    },
+    {
+      "code": "007201",
+      "player": "VOIGTMANN, JOHANNES",
+      "round": 15,
+      "reason": "DNP in Round 15 (back problems), expected to play in domestic league"
+    },
+    {
+      "code": "009664",
+      "player": "WILLIS, DEREK",
+      "round": 15,
+      "reason": "Practiced at full strength ahead of Round 15 but DNP (ankle injury)"
     }
   ]
 }

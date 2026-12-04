@@ -23,10 +23,10 @@
       "player": "VEZENKOV, SASHA",
       "club": "OLY",
       "position": "Forward",
-      "price": 20.1,
+      "price": 19.9,
       "fantasy_name": "S. Vezenkov",
-      "points": 25.7,
-      "owned": null,
+      "points": 25.1,
+      "owned": 52.5,
       "id": 3766
     },
     {
@@ -53,10 +53,10 @@
       "player": "VALANCIUNAS, JONAS",
       "club": "ZAL",
       "position": "Center",
-      "price": 16.6,
+      "price": 16.7,
       "fantasy_name": "J. Valanciunas",
-      "points": 20.0,
-      "owned": null,
+      "points": 20.1,
+      "owned": 11.0,
       "id": 11549
     },
     {
@@ -73,10 +73,10 @@
       "player": "MILUTINOV, NIKOLA",
       "club": "OLY",
       "position": "Center",
-      "price": 12.5,
+      "price": 12.3,
       "fantasy_name": "N. Milutinov",
       "points": 8.9,
-      "owned": null,
+      "owned": 1.1,
       "id": 3782
     },
     {
@@ -106,17 +106,17 @@
       "price": 16.8,
       "fantasy_name": "N. Hifi",
       "points": 21.3,
-      "owned": 21.2,
+      "owned": 21.1,
       "id": 3834
     },
     {
       "player": "FRANCISCO, SYLVAIN",
       "club": "PAN",
       "position": "Guard",
-      "price": 13.0,
+      "price": 13.4,
       "fantasy_name": "S. Francisco",
-      "points": 13.1,
-      "owned": null,
+      "points": 13.8,
+      "owned": 6.2,
       "id": 3887
     },
     {
@@ -133,10 +133,10 @@
       "player": "NUNN, KENDRICK",
       "club": "PAN",
       "position": "Guard",
-      "price": 14.9,
+      "price": 14.8,
       "fantasy_name": "K. Nunn",
-      "points": 19.0,
-      "owned": null,
+      "points": 18.5,
+      "owned": 15.8,
       "id": 3805
     },
     {
@@ -145,8 +145,8 @@
       "position": "Center",
       "price": 15.9,
       "fantasy_name": "M. Kabengele",
-      "points": 19.0,
-      "owned": null,
+      "points": 18.8,
+      "owned": 6.0,
       "id": 4233
     },
     {
@@ -163,10 +163,10 @@
       "player": "LESSORT, MATHIAS",
       "club": "PAN",
       "position": "Center",
-      "price": 15.3,
+      "price": 14.7,
       "fantasy_name": "M. Lessort",
-      "points": 18.7,
-      "owned": null,
+      "points": 17.5,
+      "owned": 9.2,
       "id": 3768
     },
     {
@@ -183,10 +183,10 @@
       "player": "YABUSELE, GUERSCHON",
       "club": "PAN",
       "position": "Forward",
-      "price": 12.2,
+      "price": 11.5,
       "fantasy_name": "G. Yabusele",
-      "points": 10.9,
-      "owned": null,
+      "points": 9.9,
+      "owned": 3.0,
       "id": 11526
     },
     {
@@ -213,10 +213,10 @@
       "player": "SHENGELIA, TORNIKE",
       "club": "DUB",
       "position": "Forward",
-      "price": 9.9,
+      "price": 10.5,
       "fantasy_name": "T. Shengelia",
-      "points": 5.6,
-      "owned": null,
+      "points": 7.1,
+      "owned": 1.1,
       "id": 3774
     },
     {
@@ -235,8 +235,8 @@
       "position": "Guard",
       "price": 15.9,
       "fantasy_name": "C. Jones",
-      "points": 19.3,
-      "owned": 23.6,
+      "points": 19.4,
+      "owned": 23.7,
       "id": 3791
     },
     {
@@ -263,10 +263,10 @@
       "player": "WRIGHT IV, MCKINLEY",
       "club": "DUB",
       "position": "Guard",
-      "price": 11.1,
+      "price": 10.7,
       "fantasy_name": "M. Wright",
-      "points": 9.4,
-      "owned": null,
+      "points": 8.9,
+      "owned": 0.9,
       "id": 4096
     },
     {
@@ -275,8 +275,8 @@
       "position": "Forward",
       "price": 12.5,
       "fantasy_name": "N. Hayes-davis",
-      "points": 12.8,
-      "owned": null,
+      "points": 12.9,
+      "owned": 6.8,
       "id": 3787
     },
     {
@@ -293,10 +293,10 @@
       "player": "MUSA, DZANAN",
       "club": "DUB",
       "position": "Guard",
-      "price": 11.9,
+      "price": 12.0,
       "fantasy_name": "D. Musa",
-      "points": 11.0,
-      "owned": null,
+      "points": 11.4,
+      "owned": 0.7,
       "id": 3790
     },
     {
@@ -323,10 +323,10 @@
       "player": "MONTERO, JEAN",
       "club": "OLY",
       "position": "Guard",
-      "price": 13.9,
+      "price": 13.8,
       "fantasy_name": "J. Montero",
       "points": 22.2,
-      "owned": null,
+      "owned": 3.0,
       "id": 4252
     },
     {
@@ -353,10 +353,10 @@
       "player": "PETRUSEV, FILIP",
       "club": "DUB",
       "position": "Forward",
-      "price": 11.8,
+      "price": 12.2,
       "fantasy_name": "F. Petrusev",
-      "points": 11.4,
-      "owned": null,
+      "points": 12.2,
+      "owned": 1.7,
       "id": 3926
     },
     {
@@ -365,18 +365,18 @@
       "position": "Forward",
       "price": 14.4,
       "fantasy_name": "D. Bacon",
-      "points": 18.4,
-      "owned": null,
+      "points": 18.2,
+      "owned": 9.8,
       "id": 7201
     },
     {
       "player": "DORSEY, TYLER",
       "club": "OLY",
       "position": "Guard",
-      "price": 11.4,
+      "price": 11.3,
       "fantasy_name": "T. Dorsey",
       "points": 12.9,
-      "owned": null,
+      "owned": 1.2,
       "id": 3874
     },
     {
@@ -443,10 +443,10 @@
       "player": "OKOBO, ELIE",
       "club": "DUB",
       "position": "Guard",
-      "price": 11.7,
+      "price": 12.0,
       "fantasy_name": "E. Okobo",
-      "points": 12.4,
-      "owned": null,
+      "points": 12.9,
+      "owned": 1.3,
       "id": 3807
     },
     {
@@ -483,20 +483,20 @@
       "player": "JONES, TYRIQUE",
       "club": "OLY",
       "position": "Center",
-      "price": 10.6,
+      "price": 10.5,
       "fantasy_name": "T. Jones",
-      "points": 9.3,
-      "owned": null,
+      "points": 9.2,
+      "owned": 2.4,
       "id": 3870
     },
     {
       "player": "ZIZIC, ANTE",
       "club": "BES",
       "position": "Center",
-      "price": 10.4,
+      "price": 10.7,
       "fantasy_name": "A. Zizic",
-      "points": 10.2,
-      "owned": null,
+      "points": 10.8,
+      "owned": 1.2,
       "id": 3898
     },
     {
@@ -513,30 +513,30 @@
       "player": "BONGA, ISAAC",
       "club": "PAN",
       "position": "Forward",
-      "price": 8.6,
+      "price": 9.2,
       "fantasy_name": "I. Bonga",
-      "points": 5.3,
-      "owned": null,
+      "points": 6.9,
+      "owned": 2.4,
       "id": 3934
     },
     {
       "player": "HERNANGOMEZ, JUANCHO",
       "club": "PAN",
       "position": "Forward",
-      "price": 9.7,
+      "price": 9.5,
       "fantasy_name": "J. Hernangomez",
-      "points": 8.1,
-      "owned": null,
+      "points": 7.9,
+      "owned": 1.3,
       "id": 3825
     },
     {
       "player": "EDWARDS, CARSEN",
       "club": "ZAL",
       "position": "Guard",
-      "price": 11.2,
+      "price": 11.5,
       "fantasy_name": "C. Edwards",
-      "points": 12.2,
-      "owned": null,
+      "points": 12.6,
+      "owned": 3.4,
       "id": 3899
     },
     {
@@ -583,10 +583,10 @@
       "player": "TUBELIS, AZUOLAS",
       "club": "ZAL",
       "position": "Forward",
-      "price": 13.5,
+      "price": 13.1,
       "fantasy_name": "A. Tubelis",
-      "points": 17.7,
-      "owned": null,
+      "points": 16.9,
+      "owned": 23.5,
       "id": 7221
     },
     {
@@ -595,8 +595,8 @@
       "position": "Guard",
       "price": 9.9,
       "fantasy_name": "C. Miller-Mcintyre",
-      "points": 9.5,
-      "owned": null,
+      "points": 9.6,
+      "owned": 3.1,
       "id": 3808
     },
     {
@@ -633,10 +633,10 @@
       "player": "HALL, DONTA",
       "club": "OLY",
       "position": "Center",
-      "price": 10.0,
+      "price": 10.4,
       "fantasy_name": "D. Hall",
-      "points": 9.2,
-      "owned": null,
+      "points": 10.0,
+      "owned": 1.7,
       "id": 3821
     },
     {
@@ -653,10 +653,10 @@
       "player": "SLOUKAS, KOSTAS",
       "club": "PAN",
       "position": "Guard",
-      "price": 9.0,
+      "price": 8.8,
       "fantasy_name": "K. Sloukas",
-      "points": 7.1,
-      "owned": null,
+      "points": 6.8,
+      "owned": 0.3,
       "id": 3779
     },
     {
@@ -693,10 +693,10 @@
       "player": "BROWN, STERLING",
       "club": "ZAL",
       "position": "Guard",
-      "price": 9.7,
+      "price": 9.4,
       "fantasy_name": "S. Brown",
-      "points": 9.9,
-      "owned": null,
+      "points": 9.4,
+      "owned": 1.5,
       "id": 3888
     },
     {
@@ -725,8 +725,8 @@
       "position": "Forward",
       "price": 10.0,
       "fantasy_name": "E. Omoruyi",
-      "points": 10.1,
-      "owned": null,
+      "points": 10.2,
+      "owned": 0.7,
       "id": 8808
     },
     {
@@ -856,17 +856,17 @@
       "price": 8.9,
       "fantasy_name": "K. Allman",
       "points": 8.6,
-      "owned": 0.9,
+      "owned": 1.0,
       "id": 4340
     },
     {
       "player": "DIAKITE, MAMADI",
       "club": "DUB",
       "position": "Center",
-      "price": 7.4,
+      "price": 6.9,
       "fantasy_name": "M. Diakite",
-      "points": 4.9,
-      "owned": null,
+      "points": 4.3,
+      "owned": 0.4,
       "id": 8368
     },
     {
@@ -923,20 +923,20 @@
       "player": "DEJULIUS, DAVID",
       "club": "BES",
       "position": "Guard",
-      "price": 8.2,
+      "price": 8.0,
       "fantasy_name": "D. Dejulius",
-      "points": 6.4,
-      "owned": null,
+      "points": 6.1,
+      "owned": 0.3,
       "id": 11491
     },
     {
       "player": "DOTSON, DEVON",
       "club": "BES",
       "position": "Guard",
-      "price": 8.8,
+      "price": 8.9,
       "fantasy_name": "D. Dotson",
-      "points": 9.6,
-      "owned": null,
+      "points": 9.7,
+      "owned": 0.4,
       "id": 4180
     },
     {
@@ -963,10 +963,10 @@
       "player": "DOTSON, DEVON",
       "club": "BES",
       "position": "Guard",
-      "price": 8.8,
+      "price": 8.9,
       "fantasy_name": "D. Dotson",
-      "points": 9.6,
-      "owned": null,
+      "points": 9.7,
+      "owned": 0.4,
       "id": 4180
     },
     {
@@ -1013,30 +1013,30 @@
       "player": "WILLIAMS-GOSS, NIGEL",
       "club": "ZAL",
       "position": "Guard",
-      "price": 8.2,
+      "price": 8.1,
       "fantasy_name": "N. Williams-Goss",
       "points": 6.2,
-      "owned": null,
+      "owned": 0.5,
       "id": 3914
     },
     {
       "player": "NOWELL, JAYLEN",
       "club": "BES",
       "position": "Guard",
-      "price": 8.4,
+      "price": 8.2,
       "fantasy_name": "J. Nowell",
-      "points": 8.3,
-      "owned": null,
+      "points": 7.8,
+      "owned": 0.2,
       "id": 11492
     },
     {
       "player": "BROWN, ANTHONY",
       "club": "BES",
       "position": "Forward",
-      "price": 8.3,
+      "price": 8.2,
       "fantasy_name": "A. Brown",
       "points": 7.6,
-      "owned": null,
+      "owned": 0.6,
       "id": 4210
     },
     {
@@ -1113,20 +1113,20 @@
       "player": "BLAZEVIC, MAREK",
       "club": "ZAL",
       "position": "Center",
-      "price": 6.9,
+      "price": 6.7,
       "fantasy_name": "M. Blazevic",
       "points": 1.6,
-      "owned": null,
+      "owned": 0.2,
       "id": 4280
     },
     {
       "player": "BLOSSOMGAME, JARON",
       "club": "DUB",
       "position": "Forward",
-      "price": 8.5,
+      "price": 8.7,
       "fantasy_name": "J. Blossomgame",
-      "points": 7.8,
-      "owned": null,
+      "points": 8.2,
+      "owned": 1.3,
       "id": 3907
     },
     {
@@ -1153,10 +1153,10 @@
       "player": "FOURNIER, EVAN",
       "club": "OLY",
       "position": "Guard",
-      "price": 10.4,
+      "price": 11.2,
       "fantasy_name": "E. Fournier",
-      "points": 12.7,
-      "owned": null,
+      "points": 14.2,
+      "owned": 14.7,
       "id": 4360
     },
     {
@@ -1323,10 +1323,10 @@
       "player": "GRANT, JERIAN",
       "club": "PAN",
       "position": "Guard",
-      "price": 7.5,
+      "price": 7.4,
       "fantasy_name": "J. Grant",
-      "points": 7.2,
-      "owned": null,
+      "points": 7.1,
+      "owned": 1.3,
       "id": 3853
     },
     {
@@ -1453,10 +1453,10 @@
       "player": "LEE, SABEN",
       "club": "ZAL",
       "position": "Guard",
-      "price": 7.6,
+      "price": 7.7,
       "fantasy_name": "S. Lee",
-      "points": 7.4,
-      "owned": null,
+      "points": 7.7,
+      "owned": 0.5,
       "id": 4670
     },
     {
@@ -1483,20 +1483,20 @@
       "player": "MORGAN, CONOR",
       "club": "BES",
       "position": "Forward",
-      "price": 7.7,
+      "price": 7.3,
       "fantasy_name": "C. Morgan",
-      "points": 7.6,
-      "owned": null,
+      "points": 7.0,
+      "owned": 0.6,
       "id": 4081
     },
     {
       "player": "GABRIEL, WENYEN",
       "club": "BES",
       "position": "Center",
-      "price": 8.0,
+      "price": 7.9,
       "fantasy_name": "W. Gabriel",
       "points": 7.8,
-      "owned": null,
+      "owned": 0.4,
       "id": 3776
     },
     {
@@ -1523,10 +1523,10 @@
       "player": "KORKMAZ, FURKAN",
       "club": "BES",
       "position": "Forward",
-      "price": 6.6,
+      "price": 6.5,
       "fantasy_name": "F. Korkmaz",
       "points": 4.6,
-      "owned": null,
+      "owned": 0.3,
       "id": 3780
     },
     {
@@ -1563,20 +1563,20 @@
       "player": "BADIO, BRANCOU",
       "club": "PAN",
       "position": "Guard",
-      "price": 6.1,
+      "price": 5.8,
       "fantasy_name": "B. Badio",
-      "points": 4.0,
-      "owned": null,
+      "points": 3.7,
+      "owned": 2.5,
       "id": 4251
     },
     {
       "player": "FALL, MOUSTAPHA",
       "club": "PAN",
       "position": "Center",
-      "price": 6.4,
+      "price": 6.1,
       "fantasy_name": "M. Fall",
-      "points": 4.7,
-      "owned": null,
+      "points": 4.1,
+      "owned": 1.0,
       "id": 3797
     },
     {
@@ -1593,20 +1593,20 @@
       "player": "JEFFRIES, DAQUAN",
       "club": "BES",
       "position": "Forward",
-      "price": 7.0,
+      "price": 6.7,
       "fantasy_name": "D. Jeffries",
-      "points": 6.3,
-      "owned": null,
+      "points": 5.3,
+      "owned": 2.0,
       "id": 12460
     },
     {
       "player": "WALKUP, THOMAS",
       "club": "DUB",
       "position": "Guard",
-      "price": 6.4,
+      "price": 6.3,
       "fantasy_name": "T. Walkup",
       "points": 3.7,
-      "owned": null,
+      "owned": 0.8,
       "id": 3861
     },
     {
@@ -1626,7 +1626,7 @@
       "price": 10.8,
       "fantasy_name": "C. Malcolm",
       "points": 14.4,
-      "owned": 15.7,
+      "owned": 15.8,
       "id": 3838
     },
     {
@@ -1793,30 +1793,30 @@
       "player": "NDIAYE, MBAYE",
       "club": "OLY",
       "position": "Forward",
-      "price": 8.3,
+      "price": 8.1,
       "fantasy_name": "M. Ndiaye",
-      "points": 10.3,
-      "owned": null,
+      "points": 9.9,
+      "owned": 4.2,
       "id": 3948
     },
     {
       "player": "WILBEKIN, SCOTTIE",
       "club": "BES",
       "position": "Guard",
-      "price": 9.5,
+      "price": 9.4,
       "fantasy_name": "S. Wilbekin",
-      "points": 12.7,
-      "owned": null,
+      "points": 12.5,
+      "owned": 7.2,
       "id": 3842
     },
     {
       "player": "WARD, TYSON",
       "club": "OLY",
       "position": "Forward",
-      "price": 8.3,
+      "price": 8.7,
       "fantasy_name": "T. Ward",
-      "points": 9.8,
-      "owned": null,
+      "points": 10.5,
+      "owned": 6.0,
       "id": 3846
     },
     {
@@ -1833,10 +1833,10 @@
       "player": "NDIAYE, MBAYE",
       "club": "OLY",
       "position": "Forward",
-      "price": 8.3,
+      "price": 8.1,
       "fantasy_name": "M. Ndiaye",
-      "points": 10.3,
-      "owned": null,
+      "points": 9.9,
+      "owned": 4.2,
       "id": 3948
     },
     {
@@ -1913,10 +1913,10 @@
       "player": "LO, MAODO",
       "club": "ZAL",
       "position": "Guard",
-      "price": 5.0,
+      "price": 5.2,
       "fantasy_name": "M. Lo",
-      "points": 1.6,
-      "owned": null,
+      "points": 2.6,
+      "owned": 1.1,
       "id": 3942
     },
     {
@@ -1973,10 +1973,10 @@
       "player": "BUTKEVICIUS, ARNAS",
       "club": "ZAL",
       "position": "Forward",
-      "price": 6.6,
+      "price": 6.4,
       "fantasy_name": "A. Butkevicius",
-      "points": 6.4,
-      "owned": null,
+      "points": 6.2,
+      "owned": 1.3,
       "id": 4375
     },
     {
@@ -1993,10 +1993,10 @@
       "player": "JOSEPH, CORY",
       "club": "OLY",
       "position": "Guard",
-      "price": 7.2,
+      "price": 7.4,
       "fantasy_name": "C. Joseph",
-      "points": 7.2,
-      "owned": null,
+      "points": 7.7,
+      "owned": 8.2,
       "id": 8993
     },
     {
@@ -2023,30 +2023,30 @@
       "player": "AKOBUNDU-EHIOGU, KAODIRICHI",
       "club": "ZAL",
       "position": "Center",
-      "price": 5.0,
+      "price": 4.9,
       "fantasy_name": "K. Akobundu-Ehiogu",
       "points": 2.2,
-      "owned": null,
+      "owned": 0.5,
       "id": 7328
     },
     {
       "player": "MINTZ, DAVION",
       "club": "DUB",
       "position": "Guard",
-      "price": 4.7,
+      "price": 4.4,
       "fantasy_name": "D. Mintz",
-      "points": 2.5,
-      "owned": null,
+      "points": 2.1,
+      "owned": 0.2,
       "id": 11498
     },
     {
       "player": "ANDERSON, JUSTIN",
       "club": "DUB",
       "position": "Forward",
-      "price": 5.1,
+      "price": 5.0,
       "fantasy_name": "J. Anderson",
       "points": 0.0,
-      "owned": null,
+      "owned": 0.6,
       "id": 3904
     },
     {
@@ -2063,10 +2063,10 @@
       "player": "KARAGIANNIDIS, ANTONIS",
       "club": "OLY",
       "position": "Center",
-      "price": 5.1,
+      "price": 5.0,
       "fantasy_name": "A. Karagiannidis",
       "points": 0.0,
-      "owned": null,
+      "owned": 0.2,
       "id": 11525
     },
     {
@@ -2113,10 +2113,10 @@
       "player": "ULANOVAS, EDGARAS",
       "club": "ZAL",
       "position": "Forward",
-      "price": 5.9,
+      "price": 6.0,
       "fantasy_name": "E. Ulanovas",
-      "points": 5.9,
-      "owned": null,
+      "points": 6.1,
+      "owned": 1.2,
       "id": 3852
     },
     {
@@ -2153,10 +2153,10 @@
       "player": "GRIGONIS, MARIUS",
       "club": "ZAL",
       "position": "Forward",
-      "price": 8.0,
+      "price": 7.8,
       "fantasy_name": "M. Grigonis",
-      "points": 10.7,
-      "owned": null,
+      "points": 10.3,
+      "owned": 6.4,
       "id": 3918
     },
     {
@@ -2173,10 +2173,10 @@
       "player": "SLEVA, DUSTIN",
       "club": "ZAL",
       "position": "Forward",
-      "price": 6.3,
+      "price": 6.2,
       "fantasy_name": "D. Sleva",
-      "points": 6.8,
-      "owned": null,
+      "points": 6.6,
+      "owned": 2.0,
       "id": 4084
     },
     {
@@ -2196,7 +2196,7 @@
       "price": 5.6,
       "fantasy_name": "B. Massa",
       "points": 4.7,
-      "owned": null,
+      "owned": 0.7,
       "id": 7232
     },
     {
@@ -2216,7 +2216,7 @@
       "price": 10.0,
       "fantasy_name": "A. Feliz",
       "points": 15.0,
-      "owned": 25.4,
+      "owned": 25.3,
       "id": 3851
     },
     {
@@ -2283,10 +2283,10 @@
       "player": "MITOGLOU, KONSTANTINOS",
       "club": "PAN",
       "position": "Forward",
-      "price": 5.9,
+      "price": 5.8,
       "fantasy_name": "K. Mitoglou",
       "points": 7.7,
-      "owned": null,
+      "owned": 6.0,
       "id": 3836
     },
     {
@@ -2303,10 +2303,10 @@
       "player": "BIRSEN, METECAN",
       "club": "BES",
       "position": "Forward",
-      "price": 4.1,
+      "price": 4.2,
       "fantasy_name": "M. Birsen",
-      "points": 3.0,
-      "owned": null,
+      "points": 3.4,
+      "owned": 2.4,
       "id": 4008
     },
     {
@@ -2336,7 +2336,7 @@
       "price": 4.0,
       "fantasy_name": "D. Bertans",
       "points": 2.5,
-      "owned": null,
+      "owned": 1.9,
       "id": 7216
     },
     {
@@ -2376,7 +2376,7 @@
       "price": 4.0,
       "fantasy_name": "D. Sirvydis",
       "points": 3.7,
-      "owned": null,
+      "owned": 2.6,
       "id": 3830
     },
     {
@@ -2446,7 +2446,7 @@
       "price": 4.1,
       "fantasy_name": "L. Cavaliere",
       "points": 4.0,
-      "owned": 5.7,
+      "owned": 5.6,
       "id": 3933
     },
     {
@@ -2486,7 +2486,7 @@
       "price": 4.0,
       "fantasy_name": "G. Lavi",
       "points": 3.3,
-      "owned": 0.3,
+      "owned": 0.4,
       "id": 7241
     },
     {
@@ -2526,7 +2526,7 @@
       "price": 4.0,
       "fantasy_name": "D. Giedraitis",
       "points": -0.6,
-      "owned": null,
+      "owned": 1.0,
       "id": 3998
     },
     {
@@ -2556,7 +2556,7 @@
       "price": 4.0,
       "fantasy_name": "K. Prepelic",
       "points": 0.0,
-      "owned": null,
+      "owned": 0.9,
       "id": 7228
     },
     {
@@ -2566,7 +2566,7 @@
       "price": 4.0,
       "fantasy_name": "G. Lavi",
       "points": 3.3,
-      "owned": 0.3,
+      "owned": 0.4,
       "id": 7241
     },
     {
@@ -2626,7 +2626,7 @@
       "price": 4.0,
       "fantasy_name": "B. Ugurlu",
       "points": 1.9,
-      "owned": null,
+      "owned": 0.9,
       "id": 4088
     },
     {
@@ -2636,7 +2636,7 @@
       "price": 4.0,
       "fantasy_name": "N. Plotas",
       "points": 0.6,
-      "owned": null,
+      "owned": 0.3,
       "id": 11524
     },
     {
@@ -2655,8 +2655,8 @@
       "position": "Forward",
       "price": 4.0,
       "fantasy_name": "K. Papanikolaou",
-      "points": 3.8,
-      "owned": null,
+      "points": 3.3,
+      "owned": 13.7,
       "id": 3867
     },
     {
@@ -2666,7 +2666,7 @@
       "price": 4.0,
       "fantasy_name": "W. Rayman",
       "points": 0.9,
-      "owned": 1.5,
+      "owned": 1.4,
       "id": 4378
     },
     {
@@ -2693,10 +2693,10 @@
       "player": "KONDIC, KOSTA",
       "club": "DUB",
       "position": "Guard",
-      "price": 4.0,
+      "price": 4.2,
       "fantasy_name": "K. Kondic",
-      "points": 2.4,
-      "owned": null,
+      "points": 3.5,
+      "owned": 1.5,
       "id": 8623
     },
     {
@@ -2776,7 +2776,7 @@
       "price": 4.0,
       "fantasy_name": "P. Kalaitzakis",
       "points": 1.9,
-      "owned": null,
+      "owned": 6.9,
       "id": 4019
     },
     {
@@ -2786,7 +2786,7 @@
       "price": 4.0,
       "fantasy_name": "G. Palatin",
       "points": 0.0,
-      "owned": 0.3,
+      "owned": 0.4,
       "id": 4174
     },
     {
@@ -2836,7 +2836,7 @@
       "price": 4.0,
       "fantasy_name": "N. Dangubic",
       "points": 2.7,
-      "owned": null,
+      "owned": 4.9,
       "id": 7248
     },
     {
@@ -2846,7 +2846,7 @@
       "price": 4.0,
       "fantasy_name": "I. Kouzeloglou",
       "points": 0.0,
-      "owned": null,
+      "owned": 1.4,
       "id": 7250
     },
     {
@@ -2855,8 +2855,8 @@
       "position": "Guard",
       "price": 4.0,
       "fantasy_name": "O. Netzipoglou",
-      "points": 2.2,
-      "owned": null,
+      "points": 2.1,
+      "owned": 2.0,
       "id": 7255
     },
     {
@@ -2936,7 +2936,7 @@
       "price": 4.0,
       "fantasy_name": "Y. Aksu",
       "points": 0.0,
-      "owned": null,
+      "owned": 0.3,
       "id": 12466
     },
     {
@@ -2976,7 +2976,7 @@
       "price": 4.0,
       "fantasy_name": "G. Bourneles",
       "points": 0.0,
-      "owned": null,
+      "owned": 1.5,
       "id": 12470
     },
     {
@@ -2986,7 +2986,7 @@
       "price": 4.0,
       "fantasy_name": "I. Varvaritis",
       "points": 0.0,
-      "owned": null,
+      "owned": 1.3,
       "id": 12471
     }
   ],
@@ -3098,11 +3098,11 @@
       "name": "P. Mills",
       "club": "ASV",
       "position": "Guard",
-      "price": "12.2",
+      "price": "12.1",
       "our_club": "ASV",
       "candidates": [],
       "points": 13.7,
-      "owned": null
+      "owned": 1.4
     },
     {
       "id": 3773,
@@ -3135,40 +3135,40 @@
       "our_club": "ASV",
       "candidates": [],
       "points": 9.0,
-      "owned": null
+      "owned": 1.0
     },
     {
       "id": 11516,
       "name": "J. Crowder",
       "club": "ASV",
       "position": "Forward",
-      "price": "9.1",
+      "price": "9",
       "our_club": "ASV",
       "candidates": [],
       "points": 10.1,
-      "owned": null
+      "owned": 1.5
     },
     {
       "id": 11518,
       "name": "M. Dossou-yovo",
       "club": "ASV",
       "position": "Forward",
-      "price": "8.5",
+      "price": "8.4",
       "our_club": "ASV",
       "candidates": [],
       "points": 9.3,
-      "owned": null
+      "owned": 0.3
     },
     {
       "id": 11517,
       "name": "T. Washington",
       "club": "ASV",
       "position": "Guard",
-      "price": "9.4",
+      "price": "9.3",
       "our_club": "ASV",
       "candidates": [],
-      "points": 11.2,
-      "owned": null
+      "points": 10.9,
+      "owned": 0.5
     },
     {
       "id": 8463,
@@ -3186,11 +3186,11 @@
       "name": "H. Besson",
       "club": "ASV",
       "position": "Guard",
-      "price": "9.1",
+      "price": "9.3",
       "our_club": "ASV",
       "candidates": [],
-      "points": 11.1,
-      "owned": null
+      "points": 11.3,
+      "owned": 0.3
     },
     {
       "id": 7338,
@@ -3200,19 +3200,19 @@
       "price": "9.2",
       "our_club": "ASV",
       "candidates": [],
-      "points": 10.3,
-      "owned": null
+      "points": 10.2,
+      "owned": 1.0
     },
     {
       "id": 11493,
       "name": "M. Sissoko",
       "club": "BJK",
       "position": "Center",
-      "price": "8.6",
+      "price": "8.1",
       "our_club": "BES",
       "candidates": [],
-      "points": 0.0,
-      "owned": null
+      "points": -2.0,
+      "owned": 0.0
     },
     {
       "id": 12145,
@@ -3233,8 +3233,8 @@
       "price": "6.4",
       "our_club": "ASV",
       "candidates": [],
-      "points": 4.8,
-      "owned": null
+      "points": 4.9,
+      "owned": 0.5
     },
     {
       "id": 3826,
@@ -3263,11 +3263,11 @@
       "name": "Y. Pons",
       "club": "ASV",
       "position": "Forward",
-      "price": "5.8",
+      "price": "5.5",
       "our_club": "ASV",
       "candidates": [],
-      "points": 3.9,
-      "owned": null
+      "points": 3.4,
+      "owned": 0.2
     },
     {
       "id": 11539,
@@ -3309,11 +3309,11 @@
       "name": "M. Jaiteh",
       "club": "DUB",
       "position": "Center",
-      "price": "5.4",
+      "price": "5.3",
       "our_club": "DUB",
       "candidates": [],
       "points": 0.0,
-      "owned": null
+      "owned": 0.1
     },
     {
       "id": 11523,
@@ -3397,11 +3397,11 @@
       "name": "D. Lighty",
       "club": "ASV",
       "position": "Forward",
-      "price": "4.1",
+      "price": "4.2",
       "our_club": "ASV",
       "candidates": [],
-      "points": 4.2,
-      "owned": null
+      "points": 4.4,
+      "owned": 2.5
     },
     {
       "id": 3994,
@@ -3419,11 +3419,11 @@
       "name": "M. Fodzo Dada",
       "club": "ASV",
       "position": "Guard",
-      "price": "5.1",
+      "price": "5",
       "our_club": "ASV",
       "candidates": [],
-      "points": 5.8,
-      "owned": null
+      "points": 5.6,
+      "owned": 5.7
     },
     {
       "id": 3979,
@@ -3441,11 +3441,11 @@
       "name": "E. Jackson",
       "club": "ASV",
       "position": "Forward",
-      "price": "4.1",
+      "price": "4",
       "our_club": "ASV",
       "candidates": [],
-      "points": 8.3,
-      "owned": null
+      "points": 6.2,
+      "owned": 8.1
     },
     {
       "id": 7239,
@@ -3463,11 +3463,11 @@
       "name": "E. Mantzoukas",
       "club": "PAO",
       "position": "Forward",
-      "price": "4.1",
+      "price": "4",
       "our_club": "PAN",
       "candidates": [],
       "points": 7.2,
-      "owned": null
+      "owned": 4.1
     },
     {
       "id": 7239,
@@ -3489,7 +3489,7 @@
       "our_club": "PAN",
       "candidates": [],
       "points": 0.0,
-      "owned": null
+      "owned": 0.3
     },
     {
       "id": 4003,
@@ -3522,7 +3522,7 @@
       "our_club": "IST",
       "candidates": [],
       "points": 0.0,
-      "owned": 0.8
+      "owned": 0.9
     },
     {
       "id": 4036,
@@ -3619,11 +3619,11 @@
       "name": "Z. Obradovic",
       "club": "PAO",
       "position": "Head Coach",
-      "price": 10.1,
+      "price": 10.4,
       "our_club": "PAN",
       "candidates": [],
-      "points": 10.4,
-      "owned": null
+      "points": 11.0,
+      "owned": 7.5
     },
     {
       "id": 3943,
@@ -3634,7 +3634,7 @@
       "our_club": "PAR",
       "candidates": [],
       "points": 7.0,
-      "owned": 7.6
+      "owned": 7.7
     },
     {
       "id": 3936,
@@ -3644,8 +3644,8 @@
       "price": 4.7,
       "our_club": "PAN",
       "candidates": [],
-      "points": 9.9,
-      "owned": null
+      "points": 9.0,
+      "owned": 11.3
     },
     {
       "id": 3897,
@@ -3674,44 +3674,44 @@
       "name": "G. Bartzokas",
       "club": "OLY",
       "position": "Head Coach",
-      "price": 10.6,
+      "price": 11.0,
       "our_club": "OLY",
       "candidates": [],
       "points": 11.4,
-      "owned": null
+      "owned": 13.4
     },
     {
       "id": 7235,
       "name": "X. Pascual",
       "club": "DUB",
       "position": "Head Coach",
-      "price": 7.6,
+      "price": 7.9,
       "our_club": "DUB",
       "candidates": [],
-      "points": 5.7,
-      "owned": null
+      "points": 6.7,
+      "owned": 2.0
     },
     {
       "id": 4086,
       "name": "D. Alimpijevic",
       "club": "BJK",
       "position": "Head Coach",
-      "price": 4.3,
+      "price": 4.0,
       "our_club": "BES",
       "candidates": [],
-      "points": 0.7,
-      "owned": null
+      "points": 0.0,
+      "owned": 2.8
     },
     {
       "id": 11515,
       "name": "T. Waters",
       "club": "ASV",
       "position": "Guard",
-      "price": 9.3,
+      "price": 8.9,
       "our_club": "ASV",
       "candidates": [],
-      "points": 9.6,
-      "owned": null
+      "points": 8.9,
+      "owned": 0.3
     },
     {
       "id": 4172,
@@ -3751,11 +3751,11 @@
       "name": "T. Masiulis",
       "club": "ZAL",
       "position": "Head Coach",
-      "price": 6.7,
+      "price": 6.3,
       "our_club": "ZAL",
       "candidates": [],
-      "points": 4.3,
-      "owned": null
+      "points": 3.3,
+      "owned": 5.2
     },
     {
       "id": 3828,
@@ -3784,11 +3784,11 @@
       "name": "B. Dunston",
       "club": "OLY",
       "position": "Center",
-      "price": 4.2,
+      "price": 4.1,
       "our_club": "OLY",
       "candidates": [],
       "points": 3.1,
-      "owned": null
+      "owned": 2.3
     },
     {
       "id": 3968,
@@ -3821,7 +3821,7 @@
       "our_club": "OLY",
       "candidates": [],
       "points": 0.0,
-      "owned": null
+      "owned": 0.2
     },
     {
       "id": 12517,
@@ -3865,7 +3865,7 @@
       "our_club": "ASV",
       "candidates": [],
       "points": -4.3,
-      "owned": null
+      "owned": 1.7
     },
     {
       "id": 3964,
@@ -3898,7 +3898,7 @@
       "our_club": "TEL",
       "candidates": [],
       "points": -5.0,
-      "owned": 5.7
+      "owned": 5.6
     },
     {
       "id": 3995,
@@ -3949,11 +3949,11 @@
       "name": "J. Begarin",
       "club": "ASV",
       "position": "Forward",
-      "price": 5.1,
+      "price": 5.0,
       "our_club": "ASV",
       "candidates": [],
       "points": 0.0,
-      "owned": null
+      "owned": 0.1
     },
     {
       "id": 13930,
@@ -3971,22 +3971,22 @@
       "name": "L. Walker IV",
       "club": "BJK",
       "position": "Guard",
-      "price": 11.9,
+      "price": 11.5,
       "our_club": "BES",
       "candidates": [],
-      "points": 17.0,
-      "owned": null
+      "points": 15.2,
+      "owned": 6.8
     },
     {
       "id": 3788,
       "name": "K. Evans",
       "club": "ZAL",
       "position": "Guard",
-      "price": 7.7,
+      "price": 7.5,
       "our_club": "ZAL",
       "candidates": [],
-      "points": 6.0,
-      "owned": null
+      "points": 5.8,
+      "owned": 0.5
     },
     {
       "id": 13935,
@@ -4059,11 +4059,11 @@
       "name": "M. Huertas",
       "club": "DUB",
       "position": "Guard",
-      "price": 5.1,
+      "price": 5.4,
       "our_club": "DUB",
       "candidates": [],
-      "points": 4.2,
-      "owned": null
+      "points": 6.2,
+      "owned": 1.2
     },
     {
       "id": 4094,
