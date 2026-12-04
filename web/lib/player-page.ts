@@ -3,6 +3,16 @@
 // module only formats it.
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import {
+  fantasyPointsCardProps,
+  gamesCardProps,
+  priceCardProps,
+  type ChartCardProps,
+  type FantasyPointsBlock,
+  type GameEntry,
+  type GamesCardProps,
+  type PriceBlock,
+} from "@/lib/player-season";
 import { siteDataDir, type SiteData } from "@/lib/site-data";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
@@ -21,7 +31,13 @@ export type PlayerProfile = {
   minutes: number | null;
   credits: number | null;
 };
-export type PlayerFile = { code: string; profile: PlayerProfile };
+export type PlayerFile = {
+  code: string;
+  profile: PlayerProfile;
+  fantasy_points: FantasyPointsBlock;
+  price: PriceBlock;
+  games: GameEntry[];
+};
 
 export type Image = (file: string | null) => string | null;
 
@@ -129,10 +145,22 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
   };
 }
 
-export type PlayerPageProps = { header: PlayerHeaderProps };
+export type PlayerPageProps = {
+  header: PlayerHeaderProps;
+  fantasyPoints: ChartCardProps;
+  price: ChartCardProps;
+  games: GamesCardProps;
+};
 
 /** The page of the player with `slug`; null when players.json has no such player. */
 export function playerPageProps(data: SiteData, slug: string, image: Image, dataDir: string = siteDataDir()): PlayerPageProps | null {
-  if (!data.players.some((p) => p.slug === slug)) return null;
-  return { header: playerHeaderProps(data, readPlayerFile(slug, dataDir), image) };
+  const player = data.players.find((p) => p.slug === slug);
+  if (!player) return null;
+  const file = readPlayerFile(slug, dataDir);
+  return {
+    header: playerHeaderProps(data, file, image),
+    fantasyPoints: fantasyPointsCardProps(file.fantasy_points),
+    price: priceCardProps(file.price, player.fantasy_id),
+    games: gamesCardProps(file.games, data.clubs),
+  };
 }

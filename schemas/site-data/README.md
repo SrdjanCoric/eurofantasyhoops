@@ -24,7 +24,7 @@ on either side stops the build.
 | `round-preview.json` | the round preview page: the next round's games with tip-off, arena and city, each playing club's opponent, difficulty, win chance and expected margin, the key games, and each playing club's absences | `round-preview.schema.json` |
 | `round-picks.json` | the round preview page's three pick lists (best player difficulty, softest defence vs position, value for credits), apart from the public round data so they can be locked | `round-picks.schema.json` |
 | `defence-vs-position.json` | fantasy points each club gives up per game to guards, forwards and centers, with each club's rank | `defence-vs-position.schema.json` |
-| `players/<slug>.json` | one file per player in `players.json`, as named blocks for his page: `profile` (header band and trading card: name parts, age, height, weight, country, games, season averages and price) | `player.schema.json` |
+| `players/<slug>.json` | one file per player in `players.json`, as named blocks for his page: `profile` (header band and trading card: name parts, age, height, weight, country, games, season averages and price), `fantasy_points` (fantasy points KPIs and the last 12 played or missed games), `price` (price KPIs and the last 12 rounds of his price history) and `games` (each game played, newest first) | `player.schema.json` |
 
 ## Rules for every file, now and later
 

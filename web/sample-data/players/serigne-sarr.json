@@ -14,5 +14,23 @@
   "assists": null,
   "minutes": null,
   "credits": null
- }
+ },
+ "fantasy_points": {
+  "average": null,
+  "last3": null,
+  "last5": null,
+  "last10": null,
+  "best": null,
+  "credits": null,
+  "points_per_credit": null,
+  "chart": []
+ },
+ "price": {
+  "current": null,
+  "season_change": null,
+  "highest": null,
+  "lowest": null,
+  "rounds": []
+ },
+ "games": []
 }

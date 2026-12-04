@@ -14,5 +14,230 @@
   "assists": 0.8333333333333334,
   "minutes": 15.275,
   "credits": 4.1
- }
+ },
+ "fantasy_points": {
+  "average": 7.1499999999999995,
+  "last3": 0.3666666666666667,
+  "last5": 5.9399999999999995,
+  "last10": 7.1499999999999995,
+  "best": 20.9,
+  "credits": 4.1,
+  "points_per_credit": 1.7439024390243902,
+  "chart": [
+   {
+    "round": 3,
+    "missed": false,
+    "fantasy_points": 7.7,
+    "won": true
+   },
+   {
+    "round": 4,
+    "missed": false,
+    "fantasy_points": 0.0,
+    "won": true
+   },
+   {
+    "round": 5,
+    "missed": false,
+    "fantasy_points": 1.1,
+    "won": true
+   },
+   {
+    "round": 6,
+    "missed": false,
+    "fantasy_points": 0.0,
+    "won": false
+   },
+   {
+    "round": 7,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 8,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 9,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 10,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 11,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 12,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 13,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 14,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   }
+  ]
+ },
+ "price": {
+  "current": null,
+  "season_change": null,
+  "highest": 5.3,
+  "lowest": 4.1,
+  "rounds": [
+   {
+    "round": 5,
+    "price": 5.3,
+    "move": "fell"
+   },
+   {
+    "round": 6,
+    "price": 5.1,
+    "move": "fell"
+   },
+   {
+    "round": 7,
+    "price": 4.9,
+    "move": "fell"
+   },
+   {
+    "round": 8,
+    "price": 4.8,
+    "move": "fell"
+   },
+   {
+    "round": 9,
+    "price": 4.7,
+    "move": "fell"
+   },
+   {
+    "round": 10,
+    "price": 4.6,
+    "move": "fell"
+   },
+   {
+    "round": 11,
+    "price": 4.5,
+    "move": "fell"
+   },
+   {
+    "round": 12,
+    "price": 4.4,
+    "move": "fell"
+   },
+   {
+    "round": 13,
+    "price": 4.3,
+    "move": "fell"
+   },
+   {
+    "round": 14,
+    "price": 4.2,
+    "move": "fell"
+   },
+   {
+    "round": 15,
+    "price": 4.1,
+    "move": "fell"
+   },
+   {
+    "round": 16,
+    "price": null,
+    "move": null
+   }
+  ]
+ },
+ "games": [
+  {
+   "round": 6,
+   "opponent": "HTA",
+   "home": true,
+   "minutes": 3.5166666666666666,
+   "pir": 0.0,
+   "points": 2.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 5,
+   "opponent": "PAR",
+   "home": false,
+   "minutes": 8.45,
+   "pir": 1.0,
+   "points": 2.0,
+   "rebounds": 2.0,
+   "assists": 0.0,
+   "steals": 1.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 4,
+   "opponent": "ULK",
+   "home": true,
+   "minutes": 11.316666666666666,
+   "pir": 0.0,
+   "points": 2.0,
+   "rebounds": 0.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 3,
+   "opponent": "TEL",
+   "home": true,
+   "minutes": 22.816666666666666,
+   "pir": 7.0,
+   "points": 11.0,
+   "rebounds": 2.0,
+   "assists": 2.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 2,
+   "opponent": "ASV",
+   "home": true,
+   "minutes": 22.483333333333334,
+   "pir": 19.0,
+   "points": 16.0,
+   "rebounds": 6.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 1,
+   "opponent": "PRS",
+   "home": true,
+   "minutes": 23.066666666666666,
+   "pir": 12.0,
+   "points": 10.0,
+   "rebounds": 4.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 3.0
+  }
+ ]
 }

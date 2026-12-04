@@ -14,5 +14,84 @@
   "assists": null,
   "minutes": null,
   "credits": 4.0
- }
+ },
+ "fantasy_points": {
+  "average": null,
+  "last3": null,
+  "last5": null,
+  "last10": null,
+  "best": null,
+  "credits": 4.0,
+  "points_per_credit": null,
+  "chart": []
+ },
+ "price": {
+  "current": 4.0,
+  "season_change": -0.5,
+  "highest": 4.1,
+  "lowest": 4.0,
+  "rounds": [
+   {
+    "round": 5,
+    "price": 4.1,
+    "move": "fell"
+   },
+   {
+    "round": 6,
+    "price": 4.0,
+    "move": "fell"
+   },
+   {
+    "round": 7,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 8,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 9,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 10,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 11,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 12,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 13,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 14,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 15,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 16,
+    "price": 4.0,
+    "move": "same"
+   }
+  ]
+ },
+ "games": []
 }

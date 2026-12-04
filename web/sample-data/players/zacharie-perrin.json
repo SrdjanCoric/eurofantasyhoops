@@ -14,5 +14,72 @@
   "assists": 2.5,
   "minutes": 24.441666666666666,
   "credits": 8.9
- }
+ },
+ "fantasy_points": {
+  "average": 23.65,
+  "last3": 23.65,
+  "last5": 23.65,
+  "last10": 23.65,
+  "best": 25.3,
+  "credits": 8.9,
+  "points_per_credit": 2.657303370786517,
+  "chart": [
+   {
+    "round": 14,
+    "missed": false,
+    "fantasy_points": 22.0,
+    "won": true
+   },
+   {
+    "round": 15,
+    "missed": false,
+    "fantasy_points": 25.3,
+    "won": true
+   }
+  ]
+ },
+ "price": {
+  "current": 8.9,
+  "season_change": 0.7000000000000011,
+  "highest": 8.9,
+  "lowest": 8.2,
+  "rounds": [
+   {
+    "round": 15,
+    "price": 8.2,
+    "move": "same"
+   },
+   {
+    "round": 16,
+    "price": 8.9,
+    "move": "rose"
+   }
+  ]
+ },
+ "games": [
+  {
+   "round": 15,
+   "opponent": "TEL",
+   "home": true,
+   "minutes": 24.7,
+   "pir": 23.0,
+   "points": 15.0,
+   "rebounds": 6.0,
+   "assists": 4.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 14,
+   "opponent": "IST",
+   "home": true,
+   "minutes": 24.183333333333334,
+   "pir": 20.0,
+   "points": 11.0,
+   "rebounds": 12.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  }
+ ]
 }

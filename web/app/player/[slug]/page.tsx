@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { playerCards } from "@/components/PlayerCards";
 import PlayerPage from "@/components/PlayerPage";
 import { imageSrc } from "@/lib/images";
 import { playerPageProps } from "@/lib/player-page";
@@ -28,5 +29,6 @@ export async function generateMetadata(route: Params): Promise<Metadata> {
 
 /** /player/<slug>/: one player's page, built from the site data at build time. */
 export default async function PlayerRoute(route: Params) {
-  return <PlayerPage {...await props(route)} cards={[]} />;
+  const page = await props(route);
+  return <PlayerPage {...page} cards={playerCards(page)} />;
 }

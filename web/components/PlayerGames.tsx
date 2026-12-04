@@ -1,0 +1,70 @@
+"use client";
+
+import { useState } from "react";
+import CollapsibleSection from "@/components/CollapsibleSection";
+import { GAME_COLUMNS, NO_GAMES, nextGameSort, opponentText, sortGames, type GameSort, type GamesCardProps } from "@/lib/player-season";
+
+const whole = (value: number) => String(Math.round(value));
+
+/** The player page's "Game by game" card: every game he played, newest first, sortable by column. */
+export default function PlayerGames({ rows, summary }: GamesCardProps) {
+  const [sort, setSort] = useState<GameSort>(null);
+  return (
+    <CollapsibleSection
+      id="pl-games"
+      starts="closed"
+      summary={summary}
+      title={
+        <>
+          Game by game <span className="r">latest rounds</span>
+        </>
+      }
+      titleClassName="ct"
+      headClassName="ch"
+      headExtra={<span className="cs">scroll for more</span>}
+      className="card"
+    >
+      {rows.length === 0 ? (
+        <p className="empty-line">{NO_GAMES}</p>
+      ) : (
+        <div className="tw scroll" style={{ maxHeight: 372 }}>
+          <table className="dt plain headfix" id="games-table">
+            <thead>
+              <tr>
+                {GAME_COLUMNS.map((c) => (
+                  <th
+                    key={c.key}
+                    style={c.key === "opponent" ? { textAlign: "left" } : undefined}
+                    aria-sort={sort?.key === c.key ? sort.direction : undefined}
+                    onClick={() => setSort(nextGameSort(sort, c.key))}
+                  >
+                    {c.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {sortGames(rows, sort).map((r) => (
+                <tr key={`${r.round}-${r.opponent}`}>
+                  <td>R{r.round}</td>
+                  <td style={{ textAlign: "left" }}>
+                    <b>{opponentText(r)}</b>
+                  </td>
+                  <td>{r.minutes.toFixed(1)}</td>
+                  <td>
+                    <span className="pirchip">{whole(r.pir)}</span>
+                  </td>
+                  <td>{whole(r.points)}</td>
+                  <td>{whole(r.rebounds)}</td>
+                  <td>{whole(r.assists)}</td>
+                  <td>{whole(r.steals)}</td>
+                  <td>{whole(r.blocks)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </CollapsibleSection>
+  );
+}

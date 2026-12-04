@@ -14,5 +14,254 @@
   "assists": 2.75,
   "minutes": 13.833333333333334,
   "credits": 6.4
- }
+ },
+ "fantasy_points": {
+  "average": 3.65,
+  "last3": 5.866666666666667,
+  "last5": 4.0,
+  "last10": 3.65,
+  "best": 14.3,
+  "credits": 6.4,
+  "points_per_credit": 0.5703125,
+  "chart": [
+   {
+    "round": 3,
+    "missed": false,
+    "fantasy_points": 0.0,
+    "won": false
+   },
+   {
+    "round": 4,
+    "missed": false,
+    "fantasy_points": -2.0,
+    "won": false
+   },
+   {
+    "round": 5,
+    "missed": false,
+    "fantasy_points": 4.4,
+    "won": true
+   },
+   {
+    "round": 6,
+    "missed": false,
+    "fantasy_points": 0.0,
+    "won": true
+   },
+   {
+    "round": 7,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 8,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 9,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 10,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 11,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 12,
+    "missed": false,
+    "fantasy_points": 3.3,
+    "won": true
+   },
+   {
+    "round": 13,
+    "missed": false,
+    "fantasy_points": 14.3,
+    "won": true
+   },
+   {
+    "round": 14,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   }
+  ]
+ },
+ "price": {
+  "current": null,
+  "season_change": null,
+  "highest": 7.2,
+  "lowest": 6.2,
+  "rounds": [
+   {
+    "round": 5,
+    "price": 7.2,
+    "move": "fell"
+   },
+   {
+    "round": 6,
+    "price": 7.1,
+    "move": "fell"
+   },
+   {
+    "round": 7,
+    "price": 6.8,
+    "move": "fell"
+   },
+   {
+    "round": 8,
+    "price": 6.7,
+    "move": "fell"
+   },
+   {
+    "round": 9,
+    "price": 6.6,
+    "move": "fell"
+   },
+   {
+    "round": 10,
+    "price": 6.5,
+    "move": "fell"
+   },
+   {
+    "round": 11,
+    "price": 6.4,
+    "move": "fell"
+   },
+   {
+    "round": 12,
+    "price": 6.3,
+    "move": "fell"
+   },
+   {
+    "round": 13,
+    "price": 6.2,
+    "move": "fell"
+   },
+   {
+    "round": 14,
+    "price": 6.5,
+    "move": "rose"
+   },
+   {
+    "round": 15,
+    "price": 6.4,
+    "move": "fell"
+   },
+   {
+    "round": 16,
+    "price": null,
+    "move": null
+   }
+  ]
+ },
+ "games": [
+  {
+   "round": 13,
+   "opponent": "TEL",
+   "home": false,
+   "minutes": 18.583333333333332,
+   "pir": 13.0,
+   "points": 8.0,
+   "rebounds": 2.0,
+   "assists": 5.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 12,
+   "opponent": "IST",
+   "home": true,
+   "minutes": 14.683333333333334,
+   "pir": 3.0,
+   "points": 0.0,
+   "rebounds": 5.0,
+   "assists": 4.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 6,
+   "opponent": "MIL",
+   "home": false,
+   "minutes": 14.716666666666667,
+   "pir": 0.0,
+   "points": 0.0,
+   "rebounds": 1.0,
+   "assists": 2.0,
+   "steals": 2.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 5,
+   "opponent": "BAS",
+   "home": false,
+   "minutes": 13.816666666666666,
+   "pir": 4.0,
+   "points": 3.0,
+   "rebounds": 3.0,
+   "assists": 2.0,
+   "steals": 1.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 4,
+   "opponent": "RED",
+   "home": true,
+   "minutes": 14.7,
+   "pir": -2.0,
+   "points": 0.0,
+   "rebounds": 2.0,
+   "assists": 3.0,
+   "steals": 1.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 3,
+   "opponent": "ULK",
+   "home": false,
+   "minutes": 5.933333333333334,
+   "pir": 0.0,
+   "points": 0.0,
+   "rebounds": 0.0,
+   "assists": 2.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 2,
+   "opponent": "BAR",
+   "home": true,
+   "minutes": 12.516666666666667,
+   "pir": 10.0,
+   "points": 5.0,
+   "rebounds": 3.0,
+   "assists": 4.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 1,
+   "opponent": "MAD",
+   "home": true,
+   "minutes": 15.716666666666667,
+   "pir": -2.0,
+   "points": 5.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  }
+ ]
 }

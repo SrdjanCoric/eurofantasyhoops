@@ -14,5 +14,122 @@
   "assists": 1.0,
   "minutes": 9.475,
   "credits": 4.0
- }
+ },
+ "fantasy_points": {
+  "average": 1.6500000000000001,
+  "last3": 1.6500000000000001,
+  "last5": 1.6500000000000001,
+  "last10": 1.6500000000000001,
+  "best": 2.2,
+  "credits": 4.0,
+  "points_per_credit": 0.41250000000000003,
+  "chart": [
+   {
+    "round": 14,
+    "missed": false,
+    "fantasy_points": 2.2,
+    "won": true
+   },
+   {
+    "round": 15,
+    "missed": false,
+    "fantasy_points": 1.1,
+    "won": true
+   }
+  ]
+ },
+ "price": {
+  "current": 4.0,
+  "season_change": -0.20000000000000018,
+  "highest": 4.0,
+  "lowest": 4.0,
+  "rounds": [
+   {
+    "round": 5,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 6,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 7,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 8,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 9,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 10,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 11,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 12,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 13,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 14,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 15,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 16,
+    "price": 4.0,
+    "move": "same"
+   }
+  ]
+ },
+ "games": [
+  {
+   "round": 15,
+   "opponent": "HTA",
+   "home": false,
+   "minutes": 3.6,
+   "pir": 1.0,
+   "points": 0.0,
+   "rebounds": 1.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 14,
+   "opponent": "ASV",
+   "home": false,
+   "minutes": 15.35,
+   "pir": 2.0,
+   "points": 0.0,
+   "rebounds": 4.0,
+   "assists": 2.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  }
+ ]
 }

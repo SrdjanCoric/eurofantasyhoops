@@ -5,7 +5,7 @@
   "description": "One player's page data, one file per player in players.json, named by his slug. Each card group of the player page has its own named block; a task adds its block and leaves the others alone.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["code", "profile"],
+  "required": ["code", "profile", "fantasy_points", "price", "games"],
   "properties": {
     "code": {"type": "string", "minLength": 1, "description": "League player code, as in players.json."},
     "profile": {
@@ -27,6 +27,85 @@
         "assists": {"type": ["number", "null"], "description": "Assists per game over the games he played; null with no games."},
         "minutes": {"type": ["number", "null"], "description": "Minutes per game over the games he played; null with no games."},
         "credits": {"type": ["number", "null"], "description": "His current fantasy price, found by fantasy id; null when he has none."}
+      }
+    },
+    "fantasy_points": {
+      "type": "object",
+      "description": "The card \"Fantasy points per round\". Fantasy points of a game are its PIR plus 10% of the PIR's size in a win. Average, last3, last5, credits and points_per_credit are the same unrounded values as on his all-players.json row. With no game played every value but credits is null and the chart is empty.",
+      "additionalProperties": false,
+      "required": ["average", "last3", "last5", "last10", "best", "credits", "points_per_credit", "chart"],
+      "properties": {
+        "average": {"type": ["number", "null"], "description": "Mean fantasy points over his games played."},
+        "last3": {"type": ["number", "null"], "description": "Mean over his last 3 games played; with fewer, over the games he has."},
+        "last5": {"type": ["number", "null"], "description": "Mean over his last 5 games played; with fewer, over the games he has."},
+        "last10": {"type": ["number", "null"], "description": "Mean over his last 10 games played; with fewer, over the games he has."},
+        "best": {"type": ["number", "null"], "description": "His highest fantasy points in one game."},
+        "credits": {"type": ["number", "null"], "description": "His current fantasy price, found by fantasy id; null when he has none."},
+        "points_per_credit": {"type": ["number", "null"], "description": "average divided by credits; null when either is missing or the price is 0."},
+        "chart": {
+          "type": "array",
+          "maxItems": 12,
+          "description": "His last 12 games played or missed, in round order. A missed game is a game his current club played, from his first game played for it this season on, in which he has no minutes, in a round in which he played for no club.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["round", "missed", "fantasy_points", "won"],
+            "properties": {
+              "round": {"type": "integer", "minimum": 1, "description": "Round number."},
+              "missed": {"type": "boolean", "description": "True for a missed game: a gap in the chart."},
+              "fantasy_points": {"type": ["number", "null"], "description": "Fantasy points of the game; null for a missed game."},
+              "won": {"type": ["boolean", "null"], "description": "Whether his club won the game; null for a missed game."}
+            }
+          }
+        }
+      }
+    },
+    "price": {
+      "type": "object",
+      "description": "The card \"Price through the season\", from data/price-history.json by fantasy id. A priced round is a history round with a price for his id. Every value is null and rounds is empty when he has no fantasy id or no priced round.",
+      "additionalProperties": false,
+      "required": ["current", "season_change", "highest", "lowest", "rounds"],
+      "properties": {
+        "current": {"type": ["number", "null"], "description": "His price for the latest round in the history; null when that round has none for him."},
+        "season_change": {"type": ["number", "null"], "description": "current minus his first priced round's price, unrounded; null when current is null."},
+        "highest": {"type": ["number", "null"], "description": "Highest price among the charted rounds."},
+        "lowest": {"type": ["number", "null"], "description": "Lowest price among the charted rounds."},
+        "rounds": {
+          "type": "array",
+          "maxItems": 12,
+          "description": "The charted rounds, in order: the last 12 rounds of the history, none earlier than his first priced round.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["round", "price", "move"],
+            "properties": {
+              "round": {"type": "integer", "minimum": 1, "description": "Round number."},
+              "price": {"type": ["number", "null"], "description": "His price at the start of the round; null for a gap (no price for him that round)."},
+              "move": {"enum": ["rose", "fell", "same", null], "description": "His price against his previous priced round, wherever it is; same for his first priced round; null for a gap."}
+            }
+          }
+        }
+      }
+    },
+    "games": {
+      "type": "array",
+      "description": "The card \"Game by game\": one entry per game played this season (more than 0 minutes, any club), newest first. Box-score numbers are as the league gives them.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["round", "opponent", "home", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks"],
+        "properties": {
+          "round": {"type": "integer", "minimum": 1, "description": "Round number."},
+          "opponent": {"type": "string", "minLength": 1, "description": "The opponent's league club code, as in clubs.json."},
+          "home": {"type": "boolean", "description": "True for a home game."},
+          "minutes": {"type": "number", "exclusiveMinimum": 0, "description": "Minutes played."},
+          "pir": {"type": "number", "description": "PIR."},
+          "points": {"type": "number", "minimum": 0},
+          "rebounds": {"type": "number", "minimum": 0},
+          "assists": {"type": "number", "minimum": 0},
+          "steals": {"type": "number", "minimum": 0},
+          "blocks": {"type": "number", "minimum": 0}
+        }
       }
     }
   }

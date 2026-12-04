@@ -95,6 +95,11 @@ def _rows(data: dict) -> dict[int, dict]:
     return rows
 
 
+def history_rounds() -> list[int]:
+    """The rounds of ``data/price-history.json``, in order; none when the file is absent."""
+    return sorted(int(number) for number in _history())
+
+
 def _history() -> dict[str, dict[str, float]]:
     if not prices.HISTORY.exists():
         return {}

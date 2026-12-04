@@ -63,7 +63,7 @@ def test_every_player_in_players_json_gets_a_file_that_passes_the_schema_and_no_
     for code, slug in by_code.items():
         doc = player_file(out, slug)
         jsonschema.Draft202012Validator(SCHEMA).validate(doc)
-        assert list(doc) == ["code", "profile"]
+        assert list(doc)[:2] == ["code", "profile"]
         assert doc["code"] == code
         assert list(doc["profile"]) == PROFILE
 

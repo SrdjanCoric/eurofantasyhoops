@@ -14,5 +14,133 @@
   "assists": 0.3333333333333333,
   "minutes": 10.444444444444445,
   "credits": null
- }
+ },
+ "fantasy_points": {
+  "average": 0.7000000000000001,
+  "last3": 0.7000000000000001,
+  "last5": 0.7000000000000001,
+  "last10": 0.7000000000000001,
+  "best": 8.0,
+  "credits": null,
+  "points_per_credit": null,
+  "chart": [
+   {
+    "round": 4,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 5,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 6,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 7,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 8,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 9,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 10,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 11,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 12,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 13,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 14,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 15,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   }
+  ]
+ },
+ "price": {
+  "current": null,
+  "season_change": null,
+  "highest": null,
+  "lowest": null,
+  "rounds": []
+ },
+ "games": [
+  {
+   "round": 3,
+   "opponent": "MIL",
+   "home": true,
+   "minutes": 8.433333333333334,
+   "pir": -1.0,
+   "points": 0.0,
+   "rebounds": 1.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 2,
+   "opponent": "PAM",
+   "home": false,
+   "minutes": 10.4,
+   "pir": -5.0,
+   "points": 5.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 1,
+   "opponent": "OLY",
+   "home": true,
+   "minutes": 12.5,
+   "pir": 8.0,
+   "points": 9.0,
+   "rebounds": 1.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  }
+ ]
 }

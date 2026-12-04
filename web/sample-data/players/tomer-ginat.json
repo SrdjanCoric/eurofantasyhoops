@@ -14,5 +14,140 @@
   "assists": 0.5,
   "minutes": 4.325,
   "credits": 4.0
- }
+ },
+ "fantasy_points": {
+  "average": 1.5,
+  "last3": 1.5,
+  "last5": 1.5,
+  "last10": 1.5,
+  "best": 3.0,
+  "credits": 4.0,
+  "points_per_credit": 0.375,
+  "chart": [
+   {
+    "round": 11,
+    "missed": false,
+    "fantasy_points": 3.0,
+    "won": false
+   },
+   {
+    "round": 12,
+    "missed": false,
+    "fantasy_points": 0.0,
+    "won": true
+   },
+   {
+    "round": 13,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 14,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 15,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   }
+  ]
+ },
+ "price": {
+  "current": 4.0,
+  "season_change": -0.5,
+  "highest": 4.1,
+  "lowest": 4.0,
+  "rounds": [
+   {
+    "round": 5,
+    "price": 4.1,
+    "move": "fell"
+   },
+   {
+    "round": 6,
+    "price": 4.0,
+    "move": "fell"
+   },
+   {
+    "round": 7,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 8,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 9,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 10,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 11,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 12,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 13,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 14,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 15,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 16,
+    "price": 4.0,
+    "move": "same"
+   }
+  ]
+ },
+ "games": [
+  {
+   "round": 12,
+   "opponent": "BAS",
+   "home": false,
+   "minutes": 2.6,
+   "pir": 0.0,
+   "points": 0.0,
+   "rebounds": 1.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 11,
+   "opponent": "TEL",
+   "home": false,
+   "minutes": 6.05,
+   "pir": 3.0,
+   "points": 5.0,
+   "rebounds": 1.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  }
+ ]
 }

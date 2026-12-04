@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -98,7 +98,8 @@ describe("the per-player files", () => {
     try {
       cpSync(SAMPLE, dir, { recursive: true });
       expect(checkSiteData(dir)).toEqual([]);
-      writeFileSync(path.join(dir, "players", "moses-wright.json"), JSON.stringify({ code: "012878", profile: { games: 15 } }));
+      const file = path.join(dir, "players", "moses-wright.json");
+      writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), profile: { games: 15 } }));
       expect(checkSiteData(dir)).toEqual(["players/moses-wright.json: at /profile must have required property 'first_names'"]);
     } finally {
       rmSync(dir, { recursive: true, force: true });

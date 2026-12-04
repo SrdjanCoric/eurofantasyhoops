@@ -18,8 +18,8 @@ from typing import Callable
 from jsonschema import Draft202012Validator
 
 from . import (all_players, defence_vs_position, difficulty, fantasy_join, identity, injury_list, injury_page,
-               leaders, player_difficulty, player_profile, round_cards, round_picks, round_preview, site_status, standings,
-               value_board)
+               leaders, player_difficulty, player_fantasy, player_price, player_profile, round_cards, round_picks,
+               round_preview, site_status, standings, value_board)
 from .analyze import LeagueState
 from .models import Game, Player
 
@@ -213,6 +213,17 @@ def build(
     standings_doc = standings.build(state.games, short_names)
     defence_doc = defence_vs_position.build(games, state.gamelog, players, [c["code"] for c in clubs])
     all_players_doc = all_players.build(state.gamelog, players, games, fantasy, injuries_doc)
+    played = all_players.played_games(state.gamelog, players, games)
+    fantasy_blocks = player_fantasy.build(players, played, games, all_players_doc, fantasy)
+    history_rounds = fantasy_join.history_rounds()
+    blocks = {
+        code: {
+            "fantasy_points": fantasy_blocks[code]["fantasy_points"],
+            "price": player_price.block(fantasy.get(code, fantasy_join.FantasyValues()), history_rounds),
+            "games": fantasy_blocks[code]["games"],
+        }
+        for code in fantasy_blocks
+    }
     return {
         "meta.json": {
             "season": state.season,
@@ -239,7 +250,7 @@ def build(
         "round-picks.json": round_picks.build(
             games, state.gamelog, players, prices, injuries_doc, difficulty_doc, player_difficulty_doc, defence_doc),
         "defence-vs-position.json": defence_doc,
-        **player_profile.build(state.players, players, all_players_doc, fantasy),
+        **player_profile.build(state.players, players, all_players_doc, fantasy, blocks),
     }
 
 

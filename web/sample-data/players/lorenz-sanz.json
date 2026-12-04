@@ -14,5 +14,91 @@
   "assists": 0.0,
   "minutes": 1.1666666666666667,
   "credits": null
- }
+ },
+ "fantasy_points": {
+  "average": 1.0,
+  "last3": 1.0,
+  "last5": 1.0,
+  "last10": 1.0,
+  "best": 1.0,
+  "credits": null,
+  "points_per_credit": null,
+  "chart": [
+   {
+    "round": 6,
+    "missed": false,
+    "fantasy_points": 1.0,
+    "won": false
+   },
+   {
+    "round": 7,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 8,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 9,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 10,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 11,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 12,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 13,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 14,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   }
+  ]
+ },
+ "price": {
+  "current": null,
+  "season_change": null,
+  "highest": null,
+  "lowest": null,
+  "rounds": []
+ },
+ "games": [
+  {
+   "round": 6,
+   "opponent": "MAD",
+   "home": false,
+   "minutes": 1.1666666666666667,
+   "pir": 1.0,
+   "points": 0.0,
+   "rebounds": 1.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  }
+ ]
 }

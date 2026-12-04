@@ -1,0 +1,193 @@
+// The player page's season cards: "Fantasy points per round", "Price through the season" and
+// "Game by game". The fantasy_points, price and games blocks of players/<slug>.json hold every
+// number; this module only rounds, formats and colours them.
+import type { ChartPoint } from "@/lib/line-chart";
+import type { Club } from "@/lib/site-data";
+
+export type FantasyChartPoint = { round: number; missed: boolean; fantasy_points: number | null; won: boolean | null };
+export type FantasyPointsBlock = {
+  average: number | null;
+  last3: number | null;
+  last5: number | null;
+  last10: number | null;
+  best: number | null;
+  credits: number | null;
+  points_per_credit: number | null;
+  chart: FantasyChartPoint[];
+};
+export type PriceMove = "rose" | "fell" | "same";
+export type PriceRound = { round: number; price: number | null; move: PriceMove | null };
+export type PriceBlock = {
+  current: number | null;
+  season_change: number | null;
+  highest: number | null;
+  lowest: number | null;
+  rounds: PriceRound[];
+};
+export type GameEntry = {
+  round: number;
+  opponent: string;
+  home: boolean;
+  minutes: number;
+  pir: number;
+  points: number;
+  rebounds: number;
+  assists: number;
+  steals: number;
+  blocks: number;
+};
+
+const MISSING = "—";
+const MINUS = "−";
+/** The fantasy points chart and the price chart show this many rounds when the season is that old. */
+const CHARTED = 12;
+
+export type Kpi = { label: string; value: string };
+export type LegendItem = { text: string; color?: string; ring?: boolean };
+export type ChartProps = { label: string; points: ChartPoint[]; height: number };
+/** A card with a KPI row and a chart, or a line instead of the chart when there is nothing to draw. */
+export type ChartCardProps = { kpis: Kpi[]; chart: ChartProps | null; empty: string | null; legend: LegendItem[]; summary: string };
+
+const decimals = (value: number | null, places: number) => (value === null ? MISSING : value.toFixed(places));
+const oneDecimal = (value: number | null) => decimals(value, 1);
+
+/** One decimal without a trailing ".0": 19, 18.7. */
+const trimmed = (value: number) => String(Number(value.toFixed(1)));
+
+/** One decimal with its sign: "+1.1", "−0.4", "0.0". */
+export function signedOneDecimal(value: number | null): string {
+  if (value === null) return MISSING;
+  const rounded = Number(value.toFixed(1));
+  if (rounded === 0) return "0.0";
+  return `${rounded > 0 ? "+" : MINUS}${Math.abs(rounded).toFixed(1)}`;
+}
+
+const roundsName = (rounds: number[]) => `rounds ${rounds[0]} to ${rounds[rounds.length - 1]}`;
+
+// ---- Fantasy points per round ----
+
+export const NO_GAMES = "No games played this season.";
+
+/** The dot colour of a game's unrounded fantasy points, with its legend text. */
+const BANDS: { from: number; text: string; color: string }[] = [
+  { from: 25, text: "25+", color: "var(--accent)" },
+  { from: 15, text: "15–24", color: "var(--green)" },
+  { from: 7, text: "7–14", color: "var(--fdr2)" },
+  { from: -Infinity, text: "0–6", color: "var(--ink)" },
+];
+const band = (points: number) => BANDS.find((b) => points >= b.from)!;
+const FANTASY_LEGEND: LegendItem[] = [...[...BANDS].reverse().map((b) => ({ text: b.text, color: b.color })), { text: "win", ring: true }];
+
+export function fantasyPointsCardProps(block: FantasyPointsBlock): ChartCardProps {
+  const kpis = [
+    { label: "Average", value: oneDecimal(block.average) },
+    { label: "Last 3", value: oneDecimal(block.last3) },
+    { label: "Last 5", value: oneDecimal(block.last5) },
+    { label: "Last 10", value: oneDecimal(block.last10) },
+    { label: "Best round", value: oneDecimal(block.best) },
+    { label: "Price (credits)", value: oneDecimal(block.credits) },
+    { label: "Points per credit", value: decimals(block.points_per_credit, 2) },
+  ];
+  const points: ChartPoint[] = block.chart.map((p) =>
+    p.fantasy_points === null
+      ? { label: `R${p.round}`, value: null, text: "", color: "var(--ink)" }
+      : { label: `R${p.round}`, value: p.fantasy_points, text: trimmed(p.fantasy_points), color: band(p.fantasy_points).color, ring: p.won === true },
+  );
+  const played = block.average !== null;
+  return {
+    kpis,
+    chart: played ? { label: `Fantasy points per round, ${roundsName(block.chart.map((p) => p.round))}`, points, height: 210 } : null,
+    empty: played ? null : NO_GAMES,
+    legend: FANTASY_LEGEND,
+    summary: played ? `${kpis[0].value} a game · ${kpis[1].value} over the last 3` : NO_GAMES.replace(/\.$/, ""),
+  };
+}
+
+// ---- Price through the season ----
+
+export const NOT_LISTED = "The fantasy game does not list this player.";
+export const NO_HISTORY = "No price history yet.";
+
+const MOVES: Record<PriceMove, LegendItem> = {
+  rose: { text: "rose that round", color: "var(--green)" },
+  fell: { text: "fell that round", color: "var(--red)" },
+  same: { text: "no change", color: "var(--ink)" },
+};
+
+/** The price card; `fantasyId` is the player's id from players.json, null when the game does not carry him. */
+export function priceCardProps(block: PriceBlock, fantasyId: number | null): ChartCardProps {
+  const n = block.rounds.length || CHARTED;
+  const kpis = [
+    { label: "Current price", value: oneDecimal(block.current) },
+    { label: "Over the season", value: signedOneDecimal(block.season_change) },
+    { label: `Highest (last ${n})`, value: oneDecimal(block.highest) },
+    { label: `Lowest (last ${n})`, value: oneDecimal(block.lowest) },
+  ];
+  const empty = fantasyId === null ? NOT_LISTED : block.rounds.length === 0 ? NO_HISTORY : null;
+  const points: ChartPoint[] = block.rounds.map((r) =>
+    r.price === null
+      ? { label: `R${r.round}`, value: null, text: "", color: "var(--ink)" }
+      : { label: `R${r.round}`, value: r.price, text: r.price.toFixed(1), color: MOVES[r.move ?? "same"].color! },
+  );
+  return {
+    kpis,
+    chart: empty === null ? { label: `Price in credits, ${roundsName(block.rounds.map((r) => r.round))}`, points, height: 258 } : null,
+    empty,
+    legend: [MOVES.rose, MOVES.fell, MOVES.same],
+    summary: empty === null ? `${kpis[0].value} cr · ${kpis[1].value} this season` : empty.replace(/\.$/, ""),
+  };
+}
+
+// ---- Game by game ----
+
+export type GameRow = GameEntry & { abbreviation: string };
+export type GamesCardProps = { rows: GameRow[]; summary: string };
+
+/** Newest first, as the export gives them; `clubs` turns the opponent's code into its shown abbreviation. */
+export function gamesCardProps(games: GameEntry[], clubs: Club[]): GamesCardProps {
+  const abbreviation = new Map(clubs.map((c) => [c.code, c.fantasy_code]));
+  const rows = games.map((g) => ({ ...g, abbreviation: abbreviation.get(g.opponent) ?? g.opponent }));
+  const last = rows[0];
+  return {
+    rows,
+    summary: last
+      ? `Last: R${last.round} ${last.home ? "vs" : "at"} ${last.abbreviation} · ${Math.round(last.pir)} PIR, ${Math.round(last.points)} PTS`
+      : NO_GAMES.replace(/\.$/, ""),
+  };
+}
+
+export type GameSortKey = "round" | "opponent" | "minutes" | "pir" | "points" | "rebounds" | "assists" | "steals" | "blocks";
+export type GameSort = { key: GameSortKey; direction: "descending" | "ascending" } | null;
+
+export const GAME_COLUMNS: { key: GameSortKey; label: string }[] = [
+  { key: "round", label: "Round" },
+  { key: "opponent", label: "Opponent" },
+  { key: "minutes", label: "Min" },
+  { key: "pir", label: "PIR" },
+  { key: "points", label: "PTS" },
+  { key: "rebounds", label: "REB" },
+  { key: "assists", label: "AST" },
+  { key: "steals", label: "STL" },
+  { key: "blocks", label: "BLK" },
+];
+
+/** A first click sorts high to low, the next low to high, and so on; a new column starts high to low. */
+export function nextGameSort(sort: GameSort, key: GameSortKey): GameSort {
+  if (sort === null || sort.key !== key) return { key, direction: "descending" };
+  return { key, direction: sort.direction === "descending" ? "ascending" : "descending" };
+}
+
+/** The opponent cell as shown: "ASV (A)". */
+export const opponentText = (row: GameRow) => `${row.abbreviation} (${row.home ? "H" : "A"})`;
+
+/** The rows in the sort's order; ties keep their order (newest first). */
+export function sortGames(rows: GameRow[], sort: GameSort): GameRow[] {
+  if (sort === null) return rows;
+  const sign = sort.direction === "ascending" ? 1 : -1;
+  const value = (row: GameRow) => (sort.key === "opponent" ? opponentText(row).toLowerCase() : row[sort.key]);
+  return [...rows].sort((a, b) => {
+    const x = value(a);
+    const y = value(b);
+    return sign * (x < y ? -1 : x > y ? 1 : 0);
+  });
+}

@@ -108,6 +108,24 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
     }
 
 
+def played_games(lines: list[Line], players: list[dict], games: list[dict]) -> dict[str, list[Line]]:
+    """Each ``players.json`` player's games played this season, oldest to newest by tip-off and then
+    game code; a player with no game played has no entry. ``games`` is the list of ``games.json``.
+    """
+    known = {p["code"] for p in players}
+    tipoffs = {g["game_code"]: g["date"] for g in games}
+    season: dict[str, list[Line]] = defaultdict(list)
+    for line in lines:
+        if line.played and line.player_code in known:
+            season[line.player_code].append(line)
+
+    def when(line: Line) -> tuple:
+        date = tipoffs.get(line.game_code)
+        return (date is None, date or "", line.game_code)
+
+    return {code: sorted(played, key=when) for code, played in season.items()}
+
+
 def build(lines: list[Line], players: list[dict], games: list[dict], fantasy: dict[str, FantasyValues],
           injuries: dict) -> dict:
     """The content of ``all-players.json``.
@@ -117,26 +135,16 @@ def build(lines: list[Line], players: list[dict], games: list[dict], fantasy: di
     fantasy values, as :func:`.fantasy_join.join` gives them.
     """
     known = {p["code"]: p for p in players}
-    tipoffs = {g["game_code"]: g["date"] for g in games}
-    season: dict[str, list[Line]] = defaultdict(list)
-    for line in lines:
-        if line.played and line.player_code in known:
-            season[line.player_code].append(line)
     next_tipoff = _next_tipoffs(games)
     clubs = tags_and_roles.club_games(lines)
     status = {e["player_code"]: e["status"] for e in injuries["entries"] if e["status"] in SHOWN_STATUSES}
-
-    def when(line: Line) -> tuple:
-        date = tipoffs.get(line.game_code)
-        return (date is None, date or "", line.game_code)
-
     last3 = fantasy_analysis.club_last_three(games)
 
     rows = []
-    for code, played in season.items():
+    for code, played in played_games(lines, players, games).items():
         player = known[code]
         rows.append(_row(
-            player, sorted(played, key=when), fantasy.get(code, FantasyValues()),
+            player, played, fantasy.get(code, FantasyValues()),
             next_tipoff.get(player["club"]), status.get(code), tags_and_roles.usage_pct(played, clubs),
             last3.get(player["club"], set()),
         ))

@@ -14,5 +14,104 @@
   "assists": 0.0,
   "minutes": 0.13333333333333333,
   "credits": 4.0
- }
+ },
+ "fantasy_points": {
+  "average": 0.0,
+  "last3": 0.0,
+  "last5": 0.0,
+  "last10": 0.0,
+  "best": 0.0,
+  "credits": 4.0,
+  "points_per_credit": 0.0,
+  "chart": [
+   {
+    "round": 15,
+    "missed": false,
+    "fantasy_points": 0.0,
+    "won": true
+   }
+  ]
+ },
+ "price": {
+  "current": 4.0,
+  "season_change": -1.0,
+  "highest": 4.6,
+  "lowest": 4.0,
+  "rounds": [
+   {
+    "round": 5,
+    "price": 4.6,
+    "move": "fell"
+   },
+   {
+    "round": 6,
+    "price": 4.5,
+    "move": "fell"
+   },
+   {
+    "round": 7,
+    "price": 4.4,
+    "move": "fell"
+   },
+   {
+    "round": 8,
+    "price": 4.3,
+    "move": "fell"
+   },
+   {
+    "round": 9,
+    "price": 4.2,
+    "move": "fell"
+   },
+   {
+    "round": 10,
+    "price": 4.1,
+    "move": "fell"
+   },
+   {
+    "round": 11,
+    "price": 4.0,
+    "move": "fell"
+   },
+   {
+    "round": 12,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 13,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 14,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 15,
+    "price": 4.0,
+    "move": "same"
+   },
+   {
+    "round": 16,
+    "price": 4.0,
+    "move": "same"
+   }
+  ]
+ },
+ "games": [
+  {
+   "round": 15,
+   "opponent": "RED",
+   "home": true,
+   "minutes": 0.13333333333333333,
+   "pir": 0.0,
+   "points": 0.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  }
+ ]
 }

@@ -14,5 +14,59 @@
   "assists": 2.0,
   "minutes": 10.516666666666667,
   "credits": 8.5
- }
+ },
+ "fantasy_points": {
+  "average": 0.0,
+  "last3": 0.0,
+  "last5": 0.0,
+  "last10": 0.0,
+  "best": 0.0,
+  "credits": 8.5,
+  "points_per_credit": 0.0,
+  "chart": [
+   {
+    "round": 15,
+    "missed": false,
+    "fantasy_points": 0.0,
+    "won": false
+   }
+  ]
+ },
+ "price": {
+  "current": 8.5,
+  "season_change": -0.5,
+  "highest": 9.0,
+  "lowest": 8.5,
+  "rounds": [
+   {
+    "round": 14,
+    "price": 9.0,
+    "move": "same"
+   },
+   {
+    "round": 15,
+    "price": 8.9,
+    "move": "fell"
+   },
+   {
+    "round": 16,
+    "price": 8.5,
+    "move": "fell"
+   }
+  ]
+ },
+ "games": [
+  {
+   "round": 15,
+   "opponent": "MAD",
+   "home": false,
+   "minutes": 10.516666666666667,
+   "pir": 0.0,
+   "points": 4.0,
+   "rebounds": 0.0,
+   "assists": 2.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  }
+ ]
 }

@@ -13,6 +13,24 @@
   "rebounds": null,
   "assists": null,
   "minutes": null,
-  "credits": 8.1
- }
+  "credits": 8.6
+ },
+ "fantasy_points": {
+  "average": null,
+  "last3": null,
+  "last5": null,
+  "last10": null,
+  "best": null,
+  "credits": 8.6,
+  "points_per_credit": null,
+  "chart": []
+ },
+ "price": {
+  "current": null,
+  "season_change": null,
+  "highest": null,
+  "lowest": null,
+  "rounds": []
+ },
+ "games": []
 }

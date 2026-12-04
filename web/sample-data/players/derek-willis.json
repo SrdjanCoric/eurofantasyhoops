@@ -14,5 +14,170 @@
   "assists": 0.0,
   "minutes": 3.15,
   "credits": 6.6
- }
+ },
+ "fantasy_points": {
+  "average": 5.5,
+  "last3": 5.5,
+  "last5": 5.5,
+  "last10": 5.5,
+  "best": 5.5,
+  "credits": 6.6,
+  "points_per_credit": 0.8333333333333334,
+  "chart": [
+   {
+    "round": 4,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 5,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 6,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 7,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 8,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 9,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 10,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 11,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 12,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 13,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 14,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 15,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   }
+  ]
+ },
+ "price": {
+  "current": 6.6,
+  "season_change": -1.5,
+  "highest": 7.7,
+  "lowest": 6.6,
+  "rounds": [
+   {
+    "round": 5,
+    "price": 7.7,
+    "move": "fell"
+   },
+   {
+    "round": 6,
+    "price": 7.6,
+    "move": "fell"
+   },
+   {
+    "round": 7,
+    "price": 7.5,
+    "move": "fell"
+   },
+   {
+    "round": 8,
+    "price": 7.4,
+    "move": "fell"
+   },
+   {
+    "round": 9,
+    "price": 7.3,
+    "move": "fell"
+   },
+   {
+    "round": 10,
+    "price": 7.2,
+    "move": "fell"
+   },
+   {
+    "round": 11,
+    "price": 7.1,
+    "move": "fell"
+   },
+   {
+    "round": 12,
+    "price": 7.0,
+    "move": "fell"
+   },
+   {
+    "round": 13,
+    "price": 6.9,
+    "move": "fell"
+   },
+   {
+    "round": 14,
+    "price": 6.8,
+    "move": "fell"
+   },
+   {
+    "round": 15,
+    "price": 6.7,
+    "move": "fell"
+   },
+   {
+    "round": 16,
+    "price": 6.6,
+    "move": "fell"
+   }
+  ]
+ },
+ "games": [
+  {
+   "round": 1,
+   "opponent": "MIL",
+   "home": true,
+   "minutes": 3.15,
+   "pir": 5.0,
+   "points": 3.0,
+   "rebounds": 1.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 1.0
+  }
+ ]
 }

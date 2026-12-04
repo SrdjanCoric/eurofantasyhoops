@@ -37,12 +37,13 @@ def _profile(player: dict, bio: Player | None, row: dict | None, values: Fantasy
 
 
 def build(roster: list[Player], players: list[dict], all_players: dict,
-          fantasy: dict[str, FantasyValues]) -> dict[str, dict]:
+          fantasy: dict[str, FantasyValues], blocks: dict[str, dict]) -> dict[str, dict]:
     """The per-player files, as ``"players/<slug>.json" -> content``, in ``players`` order.
 
     ``roster`` is the league feed's players (bio values), ``players`` the list of
     ``players.json``, ``all_players`` the content of ``all-players.json`` and ``fantasy`` each
-    player's fantasy values by league code.
+    player's fantasy values by league code. ``blocks`` holds each player's other blocks by league
+    code, written after the profile in their order.
     """
     bios = {p.code: p for p in roster}
     rows = {r["code"]: r for r in all_players["players"]}
@@ -50,6 +51,7 @@ def build(roster: list[Player], players: list[dict], all_players: dict,
         f"players/{p['slug']}.json": {
             "code": p["code"],
             "profile": _profile(p, bios.get(p["code"]), rows.get(p["code"]), fantasy.get(p["code"], FantasyValues())),
+            **blocks[p["code"]],
         }
         for p in players
     }

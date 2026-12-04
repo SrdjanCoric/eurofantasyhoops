@@ -14,5 +14,254 @@
   "assists": 0.375,
   "minutes": 13.408333333333333,
   "credits": 6.6
- }
+ },
+ "fantasy_points": {
+  "average": 4.6125,
+  "last3": 3.8000000000000003,
+  "last5": 3.7,
+  "last10": 4.6125,
+  "best": 12.1,
+  "credits": 6.6,
+  "points_per_credit": 0.6988636363636364,
+  "chart": [
+   {
+    "round": 3,
+    "missed": false,
+    "fantasy_points": 3.0,
+    "won": false
+   },
+   {
+    "round": 4,
+    "missed": false,
+    "fantasy_points": 3.3,
+    "won": true
+   },
+   {
+    "round": 5,
+    "missed": false,
+    "fantasy_points": 6.0,
+    "won": false
+   },
+   {
+    "round": 6,
+    "missed": false,
+    "fantasy_points": 1.1,
+    "won": true
+   },
+   {
+    "round": 7,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 8,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 9,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 10,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 11,
+    "missed": false,
+    "fantasy_points": 4.4,
+    "won": true
+   },
+   {
+    "round": 12,
+    "missed": true,
+    "fantasy_points": null,
+    "won": null
+   },
+   {
+    "round": 13,
+    "missed": false,
+    "fantasy_points": -1.0,
+    "won": false
+   },
+   {
+    "round": 14,
+    "missed": false,
+    "fantasy_points": 8.0,
+    "won": false
+   }
+  ]
+ },
+ "price": {
+  "current": null,
+  "season_change": null,
+  "highest": 7.9,
+  "lowest": 6.6,
+  "rounds": [
+   {
+    "round": 5,
+    "price": 7.9,
+    "move": "fell"
+   },
+   {
+    "round": 6,
+    "price": 7.8,
+    "move": "fell"
+   },
+   {
+    "round": 7,
+    "price": 7.5,
+    "move": "fell"
+   },
+   {
+    "round": 8,
+    "price": 7.4,
+    "move": "fell"
+   },
+   {
+    "round": 9,
+    "price": 7.3,
+    "move": "fell"
+   },
+   {
+    "round": 10,
+    "price": 7.2,
+    "move": "fell"
+   },
+   {
+    "round": 11,
+    "price": 7.1,
+    "move": "fell"
+   },
+   {
+    "round": 12,
+    "price": 7.0,
+    "move": "fell"
+   },
+   {
+    "round": 13,
+    "price": 6.9,
+    "move": "fell"
+   },
+   {
+    "round": 14,
+    "price": 6.6,
+    "move": "fell"
+   },
+   {
+    "round": 15,
+    "price": 6.6,
+    "move": "same"
+   },
+   {
+    "round": 16,
+    "price": null,
+    "move": null
+   }
+  ]
+ },
+ "games": [
+  {
+   "round": 14,
+   "opponent": "PRS",
+   "home": true,
+   "minutes": 20.716666666666665,
+   "pir": 8.0,
+   "points": 7.0,
+   "rebounds": 5.0,
+   "assists": 1.0,
+   "steals": 1.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 13,
+   "opponent": "PAR",
+   "home": false,
+   "minutes": 5.05,
+   "pir": -1.0,
+   "points": 0.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 11,
+   "opponent": "ASV",
+   "home": false,
+   "minutes": 14.35,
+   "pir": 4.0,
+   "points": 5.0,
+   "rebounds": 2.0,
+   "assists": 0.0,
+   "steals": 1.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 6,
+   "opponent": "MUN",
+   "home": true,
+   "minutes": 9.2,
+   "pir": 1.0,
+   "points": 3.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 5,
+   "opponent": "HTA",
+   "home": false,
+   "minutes": 20.85,
+   "pir": 6.0,
+   "points": 4.0,
+   "rebounds": 7.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 1.0
+  },
+  {
+   "round": 4,
+   "opponent": "BAS",
+   "home": false,
+   "minutes": 9.5,
+   "pir": 3.0,
+   "points": 2.0,
+   "rebounds": 2.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 3,
+   "opponent": "BAR",
+   "home": true,
+   "minutes": 16.7,
+   "pir": 3.0,
+   "points": 2.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  },
+  {
+   "round": 2,
+   "opponent": "TEL",
+   "home": false,
+   "minutes": 10.9,
+   "pir": 11.0,
+   "points": 11.0,
+   "rebounds": 1.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0
+  }
+ ]
 }
