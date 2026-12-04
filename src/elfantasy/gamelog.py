@@ -48,6 +48,14 @@ class Line:
     fouls_committed: float
     free_throws_made: float = 0.0
     free_throws_attempted: float = 0.0
+    two_points_made: float = 0.0
+    two_points_attempted: float = 0.0
+    three_points_made: float = 0.0
+    three_points_attempted: float = 0.0
+    offensive_rebounds: float = 0.0
+    defensive_rebounds: float = 0.0
+    #: None when the feed does not give it: 0 is a real plus-minus.
+    plus_minus: float | None = None
 
     @property
     def played(self) -> bool:
@@ -57,6 +65,11 @@ class Line:
     def game_points(self) -> float:
         """The fantasy game's score: PIR, plus a tenth of its size in a win."""
         return self.pir + (abs(self.pir) * 0.1 if self.won else 0.0)
+
+
+def _known(value) -> float | None:
+    """The feed's number, or None when it is absent or empty."""
+    return None if value is None or value == "" else float(value)
 
 
 def _url(season: str, game_code: int) -> str:
@@ -101,6 +114,13 @@ def _lines(game: Game, payload: dict) -> list[Line]:
                 fouls_committed=number("foulsCommited"),
                 free_throws_made=number("freeThrowsMade"),
                 free_throws_attempted=number("freeThrowsAttempted"),
+                two_points_made=number("fieldGoalsMade2"),
+                two_points_attempted=number("fieldGoalsAttempted2"),
+                three_points_made=number("fieldGoalsMade3"),
+                three_points_attempted=number("fieldGoalsAttempted3"),
+                offensive_rebounds=number("offensiveRebounds"),
+                defensive_rebounds=number("defensiveRebounds"),
+                plus_minus=_known(stats.get("plusMinus")),
             ))
     return lines
 
@@ -205,6 +225,13 @@ def _live_lines(game: Game, payload: dict) -> list[Line]:
                 fouls_committed=number("FoulsCommited"),
                 free_throws_made=number("FreeThrowsMade"),
                 free_throws_attempted=number("FreeThrowsAttempted"),
+                two_points_made=number("FieldGoalsMade2"),
+                two_points_attempted=number("FieldGoalsAttempted2"),
+                three_points_made=number("FieldGoalsMade3"),
+                three_points_attempted=number("FieldGoalsAttempted3"),
+                offensive_rebounds=number("OffensiveRebounds"),
+                defensive_rebounds=number("DefensiveRebounds"),
+                plus_minus=_known(entry.get("Plusminus")),
             ))
     return lines
 
