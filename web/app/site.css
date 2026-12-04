@@ -56,6 +56,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--faint)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* ---------- collapsible sections ----------
+   The body wrapper is always there so crossing 720px never remounts the content; above 720px
+   (and before scripts run) it drops out of the layout and the card is the plain card. */
+.fold-body{display:contents}
+
 /* ---------- player photos and club crests (components/PlayerPhoto, components/ClubCrest) ----------
    Crests sit on a light tile in both modes so a dark crest stays visible on a dark card. */
 .crest{width:22px;height:22px;object-fit:contain;flex:none;background:var(--crest-tile);border-radius:6px;padding:2px;box-shadow:0 0 0 1px var(--crest-ring)}
@@ -99,9 +104,49 @@ button{font:inherit;color:inherit;cursor:pointer}
   .navpills a{display:flex;align-items:center;min-height:38px;padding:0 13px;font-size:13px}
   [id]{scroll-margin-top:64px}
   .av.ph{font-size:10.5px}
+
+  /* ---- collapsible sections (components/CollapsibleSection, components/FoldPage; built on a phone only) ---- */
+  .foldsec>.fold-hd{position:relative;padding-right:30px}
+  .foldsec>.fold-hd>:not(.ct):not(h2):not(h3):not(.fold-tg){position:relative;z-index:2}
+  .fold-tg{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;line-height:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .fold-tg::after{content:"";position:absolute;inset:-14px -14px -8px;border-radius:16px}
+  .fold-tg:focus-visible{outline:0}
+  .fold-tg:focus-visible::after{outline:2px solid var(--accent);outline-offset:-3px}
+  .fold-chev{position:absolute;right:-2px;top:-2px;width:22px;height:22px;color:var(--ink2);transform:rotate(180deg);transition:transform .2s}
+  .foldsec.is-shut>.fold-hd .fold-chev{transform:none;top:50%;margin-top:-11px}
+  .fold-sum{display:block;margin-top:3px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.35;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .foldsec:not(.is-shut)>.fold-hd .fold-sum{display:none}
+  .foldsec.is-shut>.fold-hd{margin-bottom:0}
+  .foldsec.is-shut>.fold-hd>.ct{flex:1 1 100%;min-width:0}
+  .foldsec.is-shut>.fold-hd>:not(.ct):not(h2):not(h3):not(.fold-tg){display:none}
+  .fold-body.fold-anim{overflow:hidden}
+  .fold-unlink{display:contents}
+  .fold-tt>.crest,.fold-tt>.fold-unlink>.crest{display:inline-block;vertical-align:-6px;margin-right:8px}
+  .hero .fold-chev,.hero .fold-sum{color:inherit}
+  /* flush cards keep their header padding inline: the chevron and the closed state follow it */
+  .card.flush.foldsec>.fold-hd{padding-right:46px!important}
+  .card.flush.foldsec>.fold-hd .fold-tg::after{inset:0 0 -8px}
+  .card.flush.foldsec>.fold-hd .fold-chev{right:14px;top:14px}
+  .card.flush.foldsec.is-shut>.fold-hd{padding-bottom:14px!important}
+  .card.flush.foldsec.is-shut>.fold-hd .fold-chev{top:50%}
+  /* h3 header row (a club, a pick list): summary on the title row, at the right */
+  .fold-sub>.fold-hd{padding-right:28px;margin-bottom:0}
+  .fold-sub>.fold-hd>.fold-tg{display:flex;align-items:center;gap:10px;min-height:44px}
+  .fold-sub>.fold-hd>.fold-tg::after{inset:0 -6px}
+  .fold-sub>.fold-hd .fold-tt{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
+  .fold-sub>.fold-hd .fold-sum{flex:0 1 auto;max-width:58%;margin:0;font-size:12.5px}
+  .fold-sub>.fold-hd .fold-chev,.fold-sub.is-shut>.fold-hd .fold-chev{top:50%;margin-top:-11px}
+  .fold-sub:not(.is-shut)>.fold-hd .fold-sum{display:block}
+  .foldall{display:flex;justify-content:flex-end}
+  .foldall.beside{margin-top:-50px;align-self:flex-end}
+  main:has(>.foldall.beside)>.backlink{align-self:flex-start}
+  .foldall-btn{min-height:40px;border:0;background:none;padding:0 2px;font:700 13px var(--font);color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
+  .foldsec>.fold-body{display:block}
 }
 /* The mock-up keeps the season chip and the "Sign in" label down to 481px, but the row then needs
    about 515px. Dropping the chip first keeps the label; the label goes at 480px as in the mock-up. */
+@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}}
+
 @media (max-width:560px){
   .topbar .season{display:none}
 }

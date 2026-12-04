@@ -1,3 +1,5 @@
+import FoldPage from "@/components/FoldPage";
+
 export default function Home() {
-  return <main id="main" />;
+  return <FoldPage kind="dashboard" foldAll />;
 }
