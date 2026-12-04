@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "leaders.schema.json",
+  "title": "leaders.json",
+  "description": "The dashboard's season leaders card: for each statistic in its picker, the top five players per game this season.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["min_games", "stats"],
+  "properties": {
+    "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to be listed: 5."},
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt"],
+      "description": "One list per statistic, in picker order: PIR, points, rebounds, offensive rebounds, defensive rebounds, assists, steals, blocks, minutes, fantasy points. Each list is up to five players with min_games or more games: the shown figure highest first, then more games, then the higher unrounded figure, then display name A to Z ignoring capitals and accents. Empty when nobody qualifies.",
+      "properties": {
+        "pir": {"$ref": "#/$defs/list"},
+        "pts": {"$ref": "#/$defs/list"},
+        "reb": {"$ref": "#/$defs/list"},
+        "oreb": {"$ref": "#/$defs/list"},
+        "dreb": {"$ref": "#/$defs/list"},
+        "ast": {"$ref": "#/$defs/list"},
+        "stl": {"$ref": "#/$defs/list"},
+        "blk": {"$ref": "#/$defs/list"},
+        "min": {"$ref": "#/$defs/list"},
+        "fpt": {"$ref": "#/$defs/list"}
+      }
+    }
+  },
+  "$defs": {
+    "list": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/row"}},
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "value", "games"],
+      "properties": {
+        "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+        "value": {"type": "number", "description": "Season total divided by games played, one decimal. Fantasy points are PIR plus a tenth of its size in a win."},
+        "games": {"type": "integer", "minimum": 1, "description": "His games played this season: games he was on court in."}
+      }
+    }
+  }
+}

@@ -85,6 +85,14 @@ describe("checking the data files against the committed schemas", () => {
     expect(checkSiteData(dir)).toEqual(["round-cards.json: the file is missing"]);
   });
 
+  it("checks leaders.json and names a missing statistic in it", () => {
+    const dir = copyOfSample();
+    editJson(path.join(dir, "leaders.json"), (data) => delete data.stats.fpt);
+    expect(checkSiteData(dir)).toEqual(["leaders.json: at /stats must have required property 'fpt'"]);
+    rmSync(path.join(dir, "leaders.json"));
+    expect(checkSiteData(dir)).toEqual(["leaders.json: the file is missing"]);
+  });
+
   it("rejects a top-level .json file that has no schema of the same name", () => {
     const dir = copyOfSample();
     writeFileSync(path.join(dir, "extra.json"), "{}");

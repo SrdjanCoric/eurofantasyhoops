@@ -387,3 +387,11 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .cs{font-size:12px}
   .lr .mt,.lr .val{font-size:12px}
 }
+
+/* ---------- dashboard season leaders (components/SeasonLeadersCard; mock-up #dash-leaders) ---------- */
+.sel{height:34px;border:0;border-radius:10px;background:var(--tile);color:var(--ink);font:700 12px var(--font);padding:0 30px 0 12px;box-shadow:var(--sh-chip);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 15px) 14px,calc(100% - 10px) 14px;background-size:5px 5px;background-repeat:no-repeat}
+.topgrid .stack>.card:last-child{flex:1}
+.leaders-more{margin:12px 0 0}
+@media (max-width:720px){
+  .sel{height:40px;font-size:14px;border-radius:12px;background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px;max-width:100%}
+}

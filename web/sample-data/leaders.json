@@ -1,0 +1,275 @@
+{
+ "min_games": 5,
+ "stats": {
+  "pir": [
+   {
+    "player_code": "003469",
+    "value": 23.9,
+    "games": 14
+   },
+   {
+    "player_code": "007027",
+    "value": 20.9,
+    "games": 12
+   },
+   {
+    "player_code": "010042",
+    "value": 20.3,
+    "games": 6
+   },
+   {
+    "player_code": "009846",
+    "value": 20.2,
+    "games": 15
+   },
+   {
+    "player_code": "014108",
+    "value": 20.1,
+    "games": 15
+   }
+  ],
+  "pts": [
+   {
+    "player_code": "003469",
+    "value": 20.2,
+    "games": 14
+   },
+   {
+    "player_code": "012640",
+    "value": 20.2,
+    "games": 12
+   },
+   {
+    "player_code": "012774",
+    "value": 19.0,
+    "games": 8
+   },
+   {
+    "player_code": "007027",
+    "value": 16.8,
+    "games": 12
+   },
+   {
+    "player_code": "012608",
+    "value": 16.7,
+    "games": 15
+   }
+  ],
+  "reb": [
+   {
+    "player_code": "012796",
+    "value": 8.9,
+    "games": 14
+   },
+   {
+    "player_code": "000898",
+    "value": 8.8,
+    "games": 14
+   },
+   {
+    "player_code": "011199",
+    "value": 7.7,
+    "games": 10
+   },
+   {
+    "player_code": "014108",
+    "value": 7.3,
+    "games": 15
+   },
+   {
+    "player_code": "005791",
+    "value": 6.9,
+    "games": 15
+   }
+  ],
+  "oreb": [
+   {
+    "player_code": "012796",
+    "value": 3.3,
+    "games": 14
+   },
+   {
+    "player_code": "011199",
+    "value": 3.2,
+    "games": 10
+   },
+   {
+    "player_code": "014108",
+    "value": 3.1,
+    "games": 15
+   },
+   {
+    "player_code": "003842",
+    "value": 3.0,
+    "games": 14
+   },
+   {
+    "player_code": "011284",
+    "value": 2.7,
+    "games": 11
+   }
+  ],
+  "dreb": [
+   {
+    "player_code": "000898",
+    "value": 6.5,
+    "games": 14
+   },
+   {
+    "player_code": "012796",
+    "value": 5.6,
+    "games": 14
+   },
+   {
+    "player_code": "005791",
+    "value": 4.9,
+    "games": 15
+   },
+   {
+    "player_code": "003469",
+    "value": 4.8,
+    "games": 14
+   },
+   {
+    "player_code": "009846",
+    "value": 4.7,
+    "games": 15
+   }
+  ],
+  "ast": [
+   {
+    "player_code": "012608",
+    "value": 5.9,
+    "games": 15
+   },
+   {
+    "player_code": "013369",
+    "value": 5.7,
+    "games": 15
+   },
+   {
+    "player_code": "010568",
+    "value": 5.1,
+    "games": 14
+   },
+   {
+    "player_code": "009048",
+    "value": 5.1,
+    "games": 13
+   },
+   {
+    "player_code": "014213",
+    "value": 5.0,
+    "games": 12
+   }
+  ],
+  "stl": [
+   {
+    "player_code": "007947",
+    "value": 1.7,
+    "games": 13
+   },
+   {
+    "player_code": "015165",
+    "value": 1.6,
+    "games": 13
+   },
+   {
+    "player_code": "006739",
+    "value": 1.5,
+    "games": 15
+   },
+   {
+    "player_code": "011078",
+    "value": 1.3,
+    "games": 15
+   },
+   {
+    "player_code": "013380",
+    "value": 1.3,
+    "games": 11
+   }
+  ],
+  "blk": [
+   {
+    "player_code": "015396",
+    "value": 1.8,
+    "games": 8
+   },
+   {
+    "player_code": "014108",
+    "value": 1.7,
+    "games": 15
+   },
+   {
+    "player_code": "013278",
+    "value": 1.5,
+    "games": 13
+   },
+   {
+    "player_code": "012403",
+    "value": 1.4,
+    "games": 15
+   },
+   {
+    "player_code": "012788",
+    "value": 1.3,
+    "games": 15
+   }
+  ],
+  "min": [
+   {
+    "player_code": "009846",
+    "value": 29.1,
+    "games": 15
+   },
+   {
+    "player_code": "013369",
+    "value": 28.4,
+    "games": 15
+   },
+   {
+    "player_code": "003469",
+    "value": 27.9,
+    "games": 14
+   },
+   {
+    "player_code": "011286",
+    "value": 27.6,
+    "games": 14
+   },
+   {
+    "player_code": "008962",
+    "value": 27.5,
+    "games": 12
+   }
+  ],
+  "fpt": [
+   {
+    "player_code": "003469",
+    "value": 25.7,
+    "games": 14
+   },
+   {
+    "player_code": "010042",
+    "value": 22.2,
+    "games": 6
+   },
+   {
+    "player_code": "007027",
+    "value": 22.0,
+    "games": 12
+   },
+   {
+    "player_code": "009846",
+    "value": 21.4,
+    "games": 15
+   },
+   {
+    "player_code": "012608",
+    "value": 21.3,
+    "games": 15
+   }
+  ]
+ }
+}

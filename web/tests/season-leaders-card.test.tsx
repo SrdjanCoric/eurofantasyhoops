@@ -1,0 +1,190 @@
+import { render, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import FoldPage from "@/components/FoldPage";
+import SeasonLeaders from "@/components/SeasonLeaders";
+import SeasonLeadersCard from "@/components/SeasonLeadersCard";
+import { leadersProps, type LeadersProps } from "@/lib/leaders";
+import type { SiteData } from "@/lib/site-data";
+import { fakeMedia } from "./fold-helpers";
+import { sampleData } from "./standings-helpers";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  localStorage.clear();
+});
+
+const LABELS = [
+  "PIR",
+  "Points",
+  "Rebounds",
+  "Offensive rebounds",
+  "Defensive rebounds",
+  "Assists",
+  "Steals",
+  "Blocks",
+  "Minutes",
+  "Fantasy points",
+];
+const KEYS = ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt"];
+
+/** The card's props from the sample data; a player's photo_file is served at "/<file>". */
+function props(edit?: (data: SiteData) => void): LeadersProps {
+  return leadersProps(sampleData(edit), (file) => (file === null ? null : `/${file}`));
+}
+
+const nobodyAtFive = (d: SiteData) => {
+  for (const key of Object.keys(d.leaders.stats)) d.leaders.stats[key as keyof typeof d.leaders.stats] = [];
+};
+
+function renderCard(p: LeadersProps = props(), width = 1280) {
+  fakeMedia({ width, reduce: true });
+  const view = render(
+    <FoldPage kind="dashboard">
+      <SeasonLeadersCard {...p} />
+    </FoldPage>,
+  );
+  const card = () => view.container.querySelector('[data-fold-id="dash-leaders"]') as HTMLElement;
+  const picker = () => within(card()).getByRole("combobox", { name: "Statistic" }) as HTMLSelectElement;
+  const rows = () => [...card().querySelectorAll<HTMLAnchorElement>(".list a.lr")];
+  const fullList = () => within(card()).getByRole("link", { name: "Full list →" });
+  return { ...view, card, picker, rows, fullList };
+}
+
+const rowText = (a: HTMLElement) =>
+  [".rk", ".nm", ".mt", ".val"].map((sel) => a.querySelector(sel)?.textContent).join(" | ");
+
+describe("the Season leaders card", () => {
+  it("has a picker with the ten statistics in order, with Rebounds chosen", () => {
+    const { card, picker } = renderCard();
+    expect(within(card()).getByRole("heading", { level: 2 })).toHaveTextContent(/^Season leaders$/);
+    expect([...picker().options].map((o) => o.textContent)).toEqual(LABELS);
+    expect([...picker().options].map((o) => o.value)).toEqual(KEYS);
+    expect(picker().value).toBe("reb");
+  });
+
+  it("shows five rows of rank, photo, name, club abbreviation and the figure with one decimal, each linked to his page", () => {
+    const { rows } = renderCard(props((d) => (d.players.find((p) => p.code === "012796")!.photo_file = "images/players/012796.png")));
+    expect(rows()).toHaveLength(5);
+    expect(rows().map(rowText)).toEqual([
+      "1 | Mfiondu Kabengele | DUB | 8.9",
+      "2 | Jonas Valanciunas | ZAL | 8.8",
+      "3 | Josh Nebo | BAR | 7.7",
+      "4 | Aliou Diarra | VIR | 7.3",
+      "5 | Walter Tavares | RMB | 6.9",
+    ]);
+    expect(rows()[0]).toHaveAttribute("href", "/player/mfiondu-kabengele/");
+    expect(rows()[0].querySelector("img.av")).toHaveAttribute("src", "/images/players/012796.png");
+    expect(rows()[1].querySelector(".av.ph")).toHaveTextContent("JV");
+  });
+
+  it("writes a whole figure with one decimal", () => {
+    const { rows } = renderCard(props((d) => (d.leaders.stats.reb[0].value = 9)));
+    expect(rows()[0].querySelector(".val")).toHaveTextContent(/^9\.0$/);
+  });
+
+  it("swaps the rows when another statistic is chosen, without leaving the page", async () => {
+    const user = userEvent.setup();
+    const { picker, rows } = renderCard();
+    await user.selectOptions(picker(), "Points");
+    expect(picker().value).toBe("pts");
+    expect(rows().map(rowText)).toEqual([
+      "1 | Sasha Vezenkov | OLY | 20.2",
+      "2 | Nadir Hifi | PBB | 20.2",
+      "3 | Kendrick Nunn | PAO | 19.0",
+      "4 | Theo Maledon | RMB | 16.8",
+      "5 | Tj Shorts | VBC | 16.7",
+    ]);
+    await user.selectOptions(picker(), "Fantasy points");
+    expect(rows()[0].querySelector(".nm")).toHaveTextContent("Sasha Vezenkov");
+    expect(rows()[0].querySelector(".val")).toHaveTextContent("25.7");
+  });
+
+  it("links Full list to the all-players table sorted by the chosen statistic", async () => {
+    const user = userEvent.setup();
+    const { picker, fullList } = renderCard();
+    expect(fullList()).toHaveAttribute("href", "/?sort=reb#all-players");
+    for (const [label, key] of LABELS.map((l, i) => [l, KEYS[i]])) {
+      await user.selectOptions(picker(), label);
+      expect(fullList()).toHaveAttribute("href", `/?sort=${key}#all-players`);
+    }
+  });
+
+  it("says nobody has 5 games yet in place of the rows, and keeps the picker and the button", () => {
+    const { card, picker, rows, fullList } = renderCard(props(nobodyAtFive));
+    expect(rows()).toHaveLength(0);
+    expect(card()).toHaveTextContent("No player has played 5 games yet.");
+    expect(picker().value).toBe("reb");
+    expect(fullList()).toHaveAttribute("href", "/?sort=reb#all-players");
+  });
+
+  it("says so for one statistic with nobody listed while the others keep their rows", async () => {
+    const user = userEvent.setup();
+    const { card, picker, rows } = renderCard(props((d) => (d.leaders.stats.blk = [])));
+    await user.selectOptions(picker(), "Blocks");
+    expect(rows()).toHaveLength(0);
+    expect(card()).toHaveTextContent("No player has played 5 games yet.");
+    await user.selectOptions(picker(), "Steals");
+    expect(rows()).toHaveLength(5);
+  });
+
+  it("refuses a leader who is not in players.json", () => {
+    expect(() => props((d) => (d.leaders.stats.reb[0].player_code = "999999"))).toThrow(/999999/);
+  });
+});
+
+describe("the Season leaders card on a phone", () => {
+  it("is a collapsible section that starts closed with the statistic, the first surname and his figure as its summary", () => {
+    const { card } = renderCard(props(), 390);
+    expect(card()).toHaveAttribute("data-fold", "closed");
+    expect(card()).toHaveClass("is-shut");
+    expect(card().querySelector(".fold-body")).not.toBeVisible();
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^Rebounds · Kabengele 8\.9$/);
+  });
+
+  it("follows the picker in its summary", async () => {
+    const user = userEvent.setup();
+    const { card, picker } = renderCard(props(), 390);
+    await user.click(within(card()).getByRole("button", { name: /Season leaders/ }));
+    await user.selectOptions(picker(), "Assists");
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^Assists · Shorts 5\.9$/);
+  });
+
+  it("says nobody has 5 games yet in the summary when nobody is listed", () => {
+    const { card } = renderCard(props(nobodyAtFive), 390);
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^Rebounds · no player has 5 games yet$/);
+  });
+
+  it("opens when its title is pressed and remembers the choice", async () => {
+    const user = userEvent.setup();
+    const { card } = renderCard(props(), 390);
+    await user.click(within(card()).getByRole("button", { name: /Season leaders/ }));
+    expect(card()).not.toHaveClass("is-shut");
+    expect(localStorage.getItem("efh-fold:dashboard:dash-leaders")).toBe("1");
+  });
+});
+
+describe("the Season leaders card in the built page", () => {
+  const html = renderToStaticMarkup(
+    <FoldPage kind="dashboard">
+      <SeasonLeaders />
+    </FoldPage>,
+  );
+  const doc = new DOMParser().parseFromString(html, "text/html");
+
+  it("contains five rows for Rebounds and a Full list link ending in #all-players", () => {
+    const card = doc.querySelector('[data-fold-id="dash-leaders"]')!;
+    expect(card.querySelectorAll(".list a.lr")).toHaveLength(5);
+    expect(card.querySelector(".list a.lr .nm")?.textContent).toBe("Mfiondu Kabengele");
+    expect(card.querySelector("a.btn.sm")?.getAttribute("href")).toMatch(/#all-players$/);
+  });
+
+  it("marks the card as a collapsible section that starts closed", () => {
+    expect(html).toMatch(/<section[^>]*data-fold="closed"[^>]*data-fold-id="dash-leaders"/);
+  });
+
+  it("builds the summary line from the sample data", () => {
+    expect(props().stats.find((s) => s.key === "reb")!.summary).toBe("Rebounds · Kabengele 8.9");
+  });
+});

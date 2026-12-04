@@ -14,6 +14,7 @@ on either side stops the build.
 | `status.json` | the latest and next round with their games, Avg PIR and the PIR leaders | `status.schema.json` |
 | `standings.json` | the league table after the latest round: overall, home and away | `standings.schema.json` |
 | `round-cards.json` | player of the round, the round's top five and surprise, and the highest PIR per game this season | `round-cards.schema.json` |
+| `leaders.json` | the season leaders card: the top five per game for each of its ten statistics | `leaders.schema.json` |
 
 ## Rules for every file, now and later
 

@@ -78,6 +78,11 @@ export type RoundCardsData = {
   surprise: { player_code: string; pir: number; season_avg: number; delta: number } | null;
   season_best: { player_code: string; pir_avg: number; games: number; min_games: number } | null;
 };
+export type LeaderKey = "pir" | "pts" | "reb" | "oreb" | "dreb" | "ast" | "stl" | "blk" | "min" | "fpt";
+export type LeadersData = {
+  min_games: number;
+  stats: Record<LeaderKey, { player_code: string; value: number; games: number }[]>;
+};
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -86,6 +91,7 @@ export type SiteData = {
   status: Status;
   standings: Standings;
   roundCards: RoundCardsData;
+  leaders: LeadersData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -185,5 +191,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     status: read("status.json") as Status,
     standings: read("standings.json") as Standings,
     roundCards: read("round-cards.json") as RoundCardsData,
+    leaders: read("leaders.json") as LeadersData,
   };
 }

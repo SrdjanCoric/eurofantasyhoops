@@ -1,0 +1,54 @@
+"use client";
+
+import { useState } from "react";
+import CollapsibleSection from "@/components/CollapsibleSection";
+import PlayerPhoto from "@/components/PlayerPhoto";
+import { FIRST_STAT, fullListHref, type LeadersProps } from "@/lib/leaders";
+import type { LeaderKey } from "@/lib/site-data";
+
+/** The dashboard's "Season leaders" card: a statistic picker over its top five. A collapsible section on a phone. */
+export default function SeasonLeadersCard({ stats, empty }: LeadersProps) {
+  const [key, setKey] = useState<LeaderKey>(FIRST_STAT);
+  const chosen = stats.find((s) => s.key === key)!;
+  return (
+    <CollapsibleSection
+      id="dash-leaders"
+      starts="closed"
+      summary={chosen.summary}
+      title="Season leaders"
+      titleClassName="ct"
+      headClassName="ch tight"
+      headExtra={
+        <select className="sel" aria-label="Statistic" value={key} onChange={(e) => setKey(e.target.value as LeaderKey)}>
+          {stats.map((s) => (
+            <option key={s.key} value={s.key}>
+              {s.label}
+            </option>
+          ))}
+        </select>
+      }
+      className="card"
+    >
+      {chosen.rows.length === 0 ? (
+        <p className="empty-line">{empty}</p>
+      ) : (
+        <div className="list">
+          {chosen.rows.map((r, i) => (
+            <a key={r.href} className="lr" href={r.href}>
+              <span className="rk">{i + 1}</span>
+              <PlayerPhoto name={r.name} src={r.photo} />
+              <span className="nm">{r.name}</span>
+              <span className="mt">{r.abbr}</span>
+              <span className="val">{r.value}</span>
+            </a>
+          ))}
+        </div>
+      )}
+      <p className="leaders-more">
+        <a className="btn sm" href={fullListHref(key)}>
+          Full list →
+        </a>
+      </p>
+    </CollapsibleSection>
+  );
+}
