@@ -51,7 +51,7 @@ describe("the two routes", () => {
   });
 
   it("builds no /round/<n>/ page when no round is scheduled: the placeholder page is not found and the build deletes it", async () => {
-    const dir = dataDirWith((d) => Object.assign(d, { round: null, games: [], difficulty: [] }));
+    const dir = dataDirWith((d) => Object.assign(d, { round: null, games: [], difficulty: [], key_games: [], absences: [] }));
     const out = mkdtempSync(path.join(os.tmpdir(), "efh-out-"));
     try {
       expect(await generateStaticParams()).toEqual([{ n: NO_ROUND_PARAM }]);
@@ -90,7 +90,7 @@ describe("the two routes", () => {
       expect([back.textContent, back.getAttribute("href")]).toEqual(["← Back to dashboard", "/"]);
       expect(main.querySelector(".eyebrow")!.textContent).toBe("EuroLeague · Preview");
       expect(main.querySelector("h1")!.textContent).toBe("Round preview: Round 16");
-      expect(doc.querySelectorAll("a.gm")).toHaveLength(10);
+      expect(doc.querySelectorAll('[data-fold-id="pv-games"] a.gm')).toHaveLength(10);
       expect(doc.querySelectorAll("#difficulty-table tbody tr")).toHaveLength(20);
     }
     expect(round.body.innerHTML).toBe(preview.body.innerHTML);
@@ -102,7 +102,7 @@ describe("the two routes", () => {
   });
 
   it("with no round scheduled, /round-preview/ shows only the title card with its line and is its own address", async () => {
-    const dir = dataDirWith((d) => Object.assign(d, { round: null, games: [], difficulty: [] }));
+    const dir = dataDirWith((d) => Object.assign(d, { round: null, games: [], difficulty: [], key_games: [], absences: [] }));
     try {
       const doc = parse(renderToStaticMarkup(<RoundPreviewRoute />));
       const main = doc.querySelector("main")!;
@@ -243,6 +243,7 @@ describe("the two cards on a phone", () => {
     const same = renderPage(
       props((d) => {
         d.roundPreview.games = d.roundPreview.games.slice(0, 2).map((g) => ({ ...g, date: "2026-12-10T17:45:00Z" }));
+        d.roundPreview.key_games = [];
       }),
       390,
     );

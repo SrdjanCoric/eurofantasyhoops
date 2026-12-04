@@ -2,14 +2,16 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "round-preview.schema.json",
   "title": "round-preview.json",
-  "description": "The round preview page: the preview round's games with tip-off and venue, and each playing club's opponent difficulty with win chance and expected margin.",
+  "description": "The round preview page: the preview round's games with tip-off and venue, each playing club's opponent difficulty with win chance and expected margin, the key games, and each playing club's absences. The pick lists are in round-picks.json.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["round", "games", "difficulty"],
+  "required": ["round", "games", "difficulty", "key_games", "absences"],
   "properties": {
     "round": {"type": ["integer", "null"], "description": "The preview round: the lowest round in which no game has been played (status.json next_round). Null when there is none."},
     "games": {"type": "array", "items": {"$ref": "#/$defs/game"}, "description": "Every game of the round: tip-off earliest first, games at the same time by the home club's short_name, games with no tip-off last. Empty with no preview round."},
-    "difficulty": {"type": "array", "items": {"$ref": "#/$defs/row"}, "description": "One row per club with a game in the round, in the table's starting order: difficulty easiest first, then win chance highest first, then the club's short_name; a missing value goes last. Empty with no preview round."}
+    "difficulty": {"type": "array", "items": {"$ref": "#/$defs/row"}, "description": "One row per club with a game in the round, in the table's starting order: difficulty easiest first, then win chance highest first, then the club's short_name; a missing value goes last. Empty with no preview round."},
+    "key_games": {"type": "array", "maxItems": 3, "items": {"$ref": "#/$defs/key_game"}, "description": "At most three games of the round: first those where both clubs are in places 1 to 8 of standings.json (a club that has played no game is not), then the others; each group by the size of the expected margin as shown, smallest first; ties by earlier tip-off (none last), then the home club's short_name. A game with no expected margin is left out. Empty with no preview round."},
+    "absences": {"type": "array", "items": {"$ref": "#/$defs/absence_club"}, "description": "One card per club with a game in the round: most listed players first, then the club's short_name; clubs with none last. Empty with no preview round."}
   },
   "$defs": {
     "club": {"type": "string", "minLength": 1, "description": "League club code."},
@@ -38,6 +40,35 @@
         "level": {"type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "Team difficulty of difficulty.json for this club's side, 1 easiest to 5 hardest; null when the model gives none."},
         "win_chance": {"type": ["integer", "null"], "minimum": 0, "maximum": 100, "description": "Whole per cent: the home side's chance rounded half up, the away side's 100 minus it; null when the model gives none."},
         "expected_margin": {"type": ["number", "null"], "description": "Points from this club's side, one decimal: the home side's rounded half away from zero, the away side's its negative; null when the model gives none."}
+      }
+    },
+    "key_game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "top_eight", "expected_margin"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "description": "The id of one of this file's games."},
+        "top_eight": {"type": "boolean", "description": "Whether both clubs are in places 1 to 8 of the standings."},
+        "expected_margin": {"type": "number", "minimum": 0, "description": "The size of the home side's expected margin in the difficulty rows, one decimal, no sign."}
+      }
+    },
+    "absence_club": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["club", "players"],
+      "properties": {
+        "club": {"$ref": "#/$defs/club"},
+        "players": {"type": "array", "items": {"$ref": "#/$defs/absence"}, "description": "The club's entries of injuries.json whose player is in players.json, every status: Out, Doubtful, Not in squad, Game-time decision, Unknown, Expected, then display name A to Z ignoring capitals and accents."}
+      }
+    },
+    "absence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "status", "applies"],
+      "properties": {
+        "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+        "status": {"enum": ["out", "doubtful", "gtd", "expected", "not_in_squad", "unknown"], "description": "The injuries.json status."},
+        "applies": {"enum": ["season_over", "expected", "round"], "description": "Which round the status applies to, the first that matches: season_over when the expected return says the season is over, expected when the status is Expected, round otherwise (the preview round)."}
       }
     }
   }

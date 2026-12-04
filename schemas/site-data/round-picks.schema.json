@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "round-picks.schema.json",
+  "title": "round-picks.json",
+  "description": "The round preview page's three pick lists for the preview round, kept apart from the public round data so they can be locked. A player can be picked when his club plays in the round, he has a position, he has played at least 5 games this season and at least 3 of his club's last 5, and the injury list does not have him as Out or Not in squad.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["round", "difficulty", "defence", "value"],
+  "properties": {
+    "round": {"type": ["integer", "null"], "description": "The preview round, as round-preview.json gives it. Null when there is none, and every list is then empty."},
+    "difficulty": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/difficulty"},
+      "description": "Best player difficulty: the largest pct first; ties by higher season fantasy points per game, then display name A to Z. A player whose fixture has no level, or who has no fixture, is left out."
+    },
+    "defence": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/defence"},
+      "description": "Softest defence vs position: the opponent's best rank against his position first (1 gives up the most); ties by higher season fantasy points per game, then display name A to Z. A player with no figure for his position is left out."
+    },
+    "value": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/value"},
+      "description": "Value for credits, only for games whose team difficulty in difficulty.json is 3 or lower: the highest value as shown first; ties by lower price, then display name A to Z. A player with no price, or whose club has no fixture, is left out."
+    }
+  },
+  "$defs": {
+    "difficulty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "club", "opponent", "home", "position", "level", "pct"],
+      "properties": {
+        "player_code": {"type": "string", "minLength": 1, "description": "League player code; name, slug and crest come from players.json and clubs.json."},
+        "club": {"type": "string", "minLength": 1, "description": "His club's league code (players.json club)."},
+        "opponent": {"type": "string", "minLength": 1, "description": "The league code of the club he plays in the round."},
+        "home": {"type": "boolean", "description": "Whether his club plays at home."},
+        "position": {"enum": ["G", "F", "C"], "description": "The first letter of his players.json position."},
+        "level": {"type": "integer", "minimum": 1, "maximum": 5, "description": "His own difficulty for the game, 1 easiest to 5 hardest: player-difficulty.json level."},
+        "pct": {"type": "integer", "description": "His gap to his own average, whole per cent: player-difficulty.json pct."}
+      }
+    },
+    "defence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "club", "opponent", "home", "position", "value", "rank"],
+      "properties": {
+        "player_code": {"type": "string", "minLength": 1, "description": "League player code; name, slug and crest come from players.json and clubs.json."},
+        "club": {"type": "string", "minLength": 1, "description": "His club's league code (players.json club)."},
+        "opponent": {"type": "string", "minLength": 1, "description": "The league code of the club he plays in the round."},
+        "home": {"type": "boolean", "description": "Whether his club plays at home."},
+        "position": {"enum": ["G", "F", "C"], "description": "The first letter of his players.json position."},
+        "value": {"type": "number", "description": "Fantasy points per game the opponent gives up to his position (defence-vs-position.json), one decimal, halves away from zero."},
+        "rank": {"type": "integer", "minimum": 1, "description": "The opponent's rank against his position among the clubs; 1 gives up the most."}
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "club", "opponent", "home", "position", "value", "price"],
+      "properties": {
+        "player_code": {"type": "string", "minLength": 1, "description": "League player code; name, slug and crest come from players.json and clubs.json."},
+        "club": {"type": "string", "minLength": 1, "description": "His club's league code (players.json club)."},
+        "opponent": {"type": "string", "minLength": 1, "description": "The league code of the club he plays in the round."},
+        "home": {"type": "boolean", "description": "Whether his club plays at home."},
+        "position": {"enum": ["G", "F", "C"], "description": "The first letter of his players.json position."},
+        "value": {"type": "number", "description": "His fantasy points per game over his last 5 games played, divided by his price; two decimals, halves away from zero."},
+        "price": {"type": "number", "minimum": 0, "description": "His current fantasy price in credits, one decimal, halves away from zero."}
+      }
+    }
+  }
+}

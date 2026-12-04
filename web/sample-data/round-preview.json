@@ -243,5 +243,729 @@
    "win_chance": 19,
    "expected_margin": -8.8
   }
+ ],
+ "key_games": [
+  {
+   "id": "E2026-154",
+   "top_eight": true,
+   "expected_margin": 0.0
+  },
+  {
+   "id": "E2026-160",
+   "top_eight": true,
+   "expected_margin": 1.5
+  },
+  {
+   "id": "E2026-159",
+   "top_eight": false,
+   "expected_margin": 4.4
+  }
+ ],
+ "absences": [
+  {
+   "club": "MAD",
+   "players": [
+    {
+     "player_code": "003733",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "009005",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "012613",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "007027",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "007630",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "009213",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "013553",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014380",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014384",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014379",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014635",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014244",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "006833",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "BAR",
+   "players": [
+    {
+     "player_code": "011199",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "009862",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "015141",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "013855",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "011935",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "014422",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014423",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "012879",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "ASV",
+   "players": [
+    {
+     "player_code": "015163",
+     "status": "doubtful",
+     "applies": "round"
+    },
+    {
+     "player_code": "003526",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "013269",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014277",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "008161",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "014597",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "006832",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "MUN",
+   "players": [
+    {
+     "player_code": "014732",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "012838",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "013541",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "012158",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "013579",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "007201",
+     "status": "expected",
+     "applies": "expected"
+    },
+    {
+     "player_code": "009513",
+     "status": "expected",
+     "applies": "expected"
+    }
+   ]
+  },
+  {
+   "club": "RED",
+   "players": [
+    {
+     "player_code": "012948",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "010262",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "014196",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "014094",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "012806",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "011157",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "010568",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "IST",
+   "players": [
+    {
+     "player_code": "009549",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "005985",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "013943",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "008176",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "013431",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "012710",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "013422",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "PAR",
+   "players": [
+    {
+     "player_code": "009664",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "004194",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "014009",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "005793",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "007632",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "004761",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "012453",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "BAS",
+   "players": [
+    {
+     "player_code": "005713",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "011948",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014103",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014506",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "011284",
+     "status": "expected",
+     "applies": "expected"
+    },
+    {
+     "player_code": "007230",
+     "status": "expected",
+     "applies": "expected"
+    }
+   ]
+  },
+  {
+   "club": "BES",
+   "players": [
+    {
+     "player_code": "003783",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "013383",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "014207",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "015550",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "012233",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "014786",
+     "status": "expected",
+     "applies": "expected"
+    }
+   ]
+  },
+  {
+   "club": "OLY",
+   "players": [
+    {
+     "player_code": "015126",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "010042",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "009849",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "013141",
+     "status": "doubtful",
+     "applies": "round"
+    },
+    {
+     "player_code": "015402",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "009048",
+     "status": "expected",
+     "applies": "expected"
+    }
+   ]
+  },
+  {
+   "club": "PAN",
+   "players": [
+    {
+     "player_code": "008084",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "007866",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "006544",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "015159",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "011209",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "001926",
+     "status": "expected",
+     "applies": "expected"
+    }
+   ]
+  },
+  {
+   "club": "VIR",
+   "players": [
+    {
+     "player_code": "009400",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "012113",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014738",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "014219",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "012707",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "013028",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "DUB",
+   "players": [
+    {
+     "player_code": "003458",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "012795",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "014731",
+     "status": "gtd",
+     "applies": "round"
+    },
+    {
+     "player_code": "002661",
+     "status": "gtd",
+     "applies": "round"
+    },
+    {
+     "player_code": "008855",
+     "status": "gtd",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "ULK",
+   "players": [
+    {
+     "player_code": "014168",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "002849",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "002969",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "007929",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "013367",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "TEL",
+   "players": [
+    {
+     "player_code": "010781",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "015398",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "006020",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "004132",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "013381",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "MIL",
+   "players": [
+    {
+     "player_code": "008829",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "007056",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "005670",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "011816",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "015557",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "HTA",
+   "players": [
+    {
+     "player_code": "004846",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "012096",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "008912",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "011193",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "PAM",
+   "players": [
+    {
+     "player_code": "012738",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "005596",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "010754",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "014115",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "ZAL",
+   "players": [
+    {
+     "player_code": "007513",
+     "status": "out",
+     "applies": "round"
+    },
+    {
+     "player_code": "007029",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "008186",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "007982",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  },
+  {
+   "club": "PRS",
+   "players": [
+    {
+     "player_code": "015143",
+     "status": "not_in_squad",
+     "applies": "round"
+    },
+    {
+     "player_code": "011949",
+     "status": "unknown",
+     "applies": "round"
+    },
+    {
+     "player_code": "014801",
+     "status": "unknown",
+     "applies": "round"
+    }
+   ]
+  }
  ]
 }

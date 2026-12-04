@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import { AbsencesCard, PicksCard } from "@/components/RoundPreviewCards";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
   DASH,
@@ -12,6 +13,7 @@ import {
   formatGameTime,
   gamesSubheading,
   gamesSummary,
+  keyGamesSummary,
   marginText,
   nextDifficultySort,
   sortDifficulty,
@@ -35,7 +37,8 @@ function TitleCard({ round }: { round: number | null }) {
   );
 }
 
-function GameRow({ game, zone }: { game: PreviewGame; zone: string | undefined }) {
+/** A game as a row: the tip-off and, under it, `note` (the venue unless given). */
+function GameRow({ game, zone, note = game.venue }: { game: PreviewGame; zone: string | undefined; note?: string | null }) {
   return (
     <a className="gm" href={`/match/${game.id}/`}>
       <span className="side">
@@ -44,7 +47,7 @@ function GameRow({ game, zone }: { game: PreviewGame; zone: string | undefined }
       </span>
       <span className="mid">
         <span>{formatGameTime(game.date, zone)}</span>
-        {game.venue !== null && <small>{game.venue}</small>}
+        {note !== null && <small>{note}</small>}
       </span>
       <span className="side r">
         <span className="nm">{game.away.name}</span>
@@ -128,10 +131,20 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
 }
 
 /**
- * The round preview page's sections: the title card, "Games of the round" and "Opponent difficulty
- * by team". With no preview round only the title card shows, with a line saying so.
+ * The round preview page's sections: the title card, "Games of the round", "Opponent difficulty by
+ * team", "For players", "Absences" and "Key games" (left out when no game qualifies). With no
+ * preview round only the title card shows, with a line saying so.
  */
-export default function RoundPreviewPage({ round, games, difficulty }: RoundPreviewPageProps) {
+export default function RoundPreviewPage({
+  round,
+  games,
+  difficulty,
+  picks,
+  absences,
+  absencesSummary,
+  injuriesUpdatedAt,
+  keyGames,
+}: RoundPreviewPageProps) {
   const zone = useTipoffZone();
   if (round === null) return <TitleCard round={null} />;
   return (
@@ -169,6 +182,28 @@ export default function RoundPreviewPage({ round, games, difficulty }: RoundPrev
         </p>
         <DifficultyTable rows={difficulty} />
       </CollapsibleSection>
+      <PicksCard lists={picks} />
+      <AbsencesCard clubs={absences} summary={absencesSummary} updatedAt={injuriesUpdatedAt} />
+      {keyGames.length > 0 && (
+        <CollapsibleSection
+          id="pv-key"
+          starts="closed"
+          summary={keyGamesSummary(keyGames)}
+          title="Key games"
+          titleClassName="ct"
+          headClassName="ch"
+          className="card pv-key"
+        >
+          <p className="small muted pv-intro">
+            First the games where both teams are in the top eight, then the closest games by expected margin. Three at most.
+          </p>
+          <div className="list gap">
+            {keyGames.map((k) => (
+              <GameRow key={k.game.id} game={k.game} zone={zone} note={k.note} />
+            ))}
+          </div>
+        </CollapsibleSection>
+      )}
     </>
   );
 }

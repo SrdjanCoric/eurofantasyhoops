@@ -1,0 +1,90 @@
+{
+ "round": 16,
+ "difficulty": [
+  {
+   "player_code": "009846",
+   "club": "HTA",
+   "opponent": "ASV",
+   "home": true,
+   "position": "G",
+   "level": 1,
+   "pct": 12
+  },
+  {
+   "player_code": "012788",
+   "club": "HTA",
+   "opponent": "ASV",
+   "home": true,
+   "position": "C",
+   "level": 1,
+   "pct": 12
+  },
+  {
+   "player_code": "002580",
+   "club": "HTA",
+   "opponent": "ASV",
+   "home": true,
+   "position": "G",
+   "level": 1,
+   "pct": 12
+  }
+ ],
+ "defence": [
+  {
+   "player_code": "012878",
+   "club": "MIL",
+   "opponent": "MUN",
+   "home": true,
+   "position": "C",
+   "value": 28.1,
+   "rank": 1
+  },
+  {
+   "player_code": "008987",
+   "club": "HTA",
+   "opponent": "ASV",
+   "home": true,
+   "position": "F",
+   "value": 43.3,
+   "rank": 1
+  },
+  {
+   "player_code": "011205",
+   "club": "MIL",
+   "opponent": "MUN",
+   "home": true,
+   "position": "G",
+   "value": 53.4,
+   "rank": 1
+  }
+ ],
+ "value": [
+  {
+   "player_code": "002328",
+   "club": "ZAL",
+   "opponent": "BAS",
+   "home": true,
+   "position": "F",
+   "value": 1.82,
+   "price": 8.0
+  },
+  {
+   "player_code": "014108",
+   "club": "VIR",
+   "opponent": "TEL",
+   "home": true,
+   "position": "C",
+   "value": 1.77,
+   "price": 12.9
+  },
+  {
+   "player_code": "013385",
+   "club": "MIL",
+   "opponent": "MUN",
+   "home": true,
+   "position": "C",
+   "value": 1.69,
+   "price": 5.2
+  }
+ ]
+}

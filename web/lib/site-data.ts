@@ -220,8 +220,27 @@ export type RoundPreviewRow = {
   win_chance: number | null;
   expected_margin: number | null;
 };
-/** round-preview.json: the preview round's games and opponent difficulty by team, in their stated orders. */
-export type RoundPreviewData = { round: number | null; games: RoundPreviewGame[]; difficulty: RoundPreviewRow[] };
+/** A key game of round-preview.json: one of its games, whether both clubs are in the top eight, and the margin's size. */
+export type RoundPreviewKeyGame = { id: string; top_eight: boolean; expected_margin: number };
+/** A listed player on a club's Absences card, and which round his status applies to. */
+export type RoundPreviewAbsence = { player_code: string; status: InjuryStatus; applies: "season_over" | "expected" | "round" };
+/** round-preview.json: the preview round's games, opponent difficulty by team, key games and absences, in their stated orders. */
+export type RoundPreviewData = {
+  round: number | null;
+  games: RoundPreviewGame[];
+  difficulty: RoundPreviewRow[];
+  key_games: RoundPreviewKeyGame[];
+  absences: { club: string; players: RoundPreviewAbsence[] }[];
+};
+/** Who a pick is: league codes, his club's side and his position letter. */
+export type RoundPick = { player_code: string; club: string; opponent: string; home: boolean; position: "G" | "F" | "C" };
+/** round-picks.json: the round preview's three pick lists, each in its stated order, at most three rows. */
+export type RoundPicksData = {
+  round: number | null;
+  difficulty: (RoundPick & { level: number; pct: number })[];
+  defence: (RoundPick & { value: number; rank: number })[];
+  value: (RoundPick & { value: number; price: number })[];
+};
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -239,6 +258,7 @@ export type SiteData = {
   difficulty: DifficultyData;
   playerDifficulty: PlayerDifficultyData;
   roundPreview: RoundPreviewData;
+  roundPicks: RoundPicksData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -347,5 +367,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     difficulty: read("difficulty.json") as DifficultyData,
     playerDifficulty: read("player-difficulty.json") as PlayerDifficultyData,
     roundPreview: read("round-preview.json") as RoundPreviewData,
+    roundPicks: read("round-picks.json") as RoundPicksData,
   };
 }

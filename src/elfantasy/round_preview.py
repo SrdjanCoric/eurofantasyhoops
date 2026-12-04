@@ -1,8 +1,10 @@
-"""``round-preview.json``: the round preview page's games and opponent difficulty by team.
+"""``round-preview.json``: the round preview page's games, opponent difficulty, key games and absences.
 
 The preview round is the status bar's next round (:func:`.site_status.next_round`), so every game
 in it is unplayed. Difficulty, win chance and margin are the match difficulty model's own numbers
-(``difficulty.json``), only rounded here for display.
+(``difficulty.json``), only rounded here for display. Key games come first when both clubs are in
+places 1 to 8 of the standings, then by the size of the expected margin as shown. Absences are the
+merged injury list (``injuries.json``) by club, for every club of the round.
 """
 
 from __future__ import annotations
@@ -97,11 +99,63 @@ def _start_order(row: dict, names: Mapping[str, str]) -> tuple:
     return (level is None, level or 0, chance is None, -(chance or 0), _name_key(names[row["club"]]))
 
 
-def build(games: list[dict], venues: Venues, homes: Homes, names: Mapping[str, str], difficulty_doc: dict) -> dict:
+#: Key games shown at most.
+KEY_GAMES = 3
+#: The standings places that count as "the top eight".
+TOP_PLACES = 8
+#: The order of a club's absences, most serious first, as on the injury page.
+STATUS_ORDER = ("out", "doubtful", "not_in_squad", "gtd", "unknown", "expected")
+
+
+def _key_games(listed: list[dict], rows: list[dict], standings: dict, names: Mapping[str, str]) -> list[dict]:
+    """``listed`` in the file's game order; ``rows`` the difficulty rows; ``standings`` ``standings.json``."""
+    # ``pct`` is null exactly when the club has played no game (standings.schema.json).
+    top = {r["club"] for r in standings["tables"]["all"] if r["position"] <= TOP_PLACES and r["pct"] is not None}
+    margins = {r["club"]: r["expected_margin"] for r in rows if r["home"]}
+    found = []
+    for g in listed:
+        margin = margins.get(g["home"])
+        if margin is None:
+            continue
+        both = g["home"] in top and g["away"] in top
+        order = (not both, abs(margin), g["date"] is None, g["date"] or "", _name_key(names[g["home"]]))
+        found.append((order, {"id": g["id"], "top_eight": both, "expected_margin": abs(margin)}))
+    return [game for _, game in sorted(found, key=lambda f: f[0])[:KEY_GAMES]]
+
+
+def _applies(entry: dict) -> str:
+    back = entry["expected_return"]
+    if back is not None and back["season_over"]:
+        return "season_over"
+    return "expected" if entry["status"] == "expected" else "round"
+
+
+def _absences(listed: list[dict], injuries: dict, players: list[dict], names: Mapping[str, str]) -> list[dict]:
+    """One card per club of ``listed``; ``injuries`` is ``injuries.json``, ``players`` the list of ``players.json``."""
+    known = {p["code"]: p["name"] for p in players}
+    clubs = {g[side] for g in listed for side in ("home", "away")}
+    by_club: dict[str, list[dict]] = {club: [] for club in clubs}
+    for e in injuries["entries"]:
+        if e["club"] in by_club and e["player_code"] in known:
+            by_club[e["club"]].append(e)
+    cards = []
+    for club, entries in by_club.items():
+        entries.sort(key=lambda e: (STATUS_ORDER.index(e["status"]), _name_key(known[e["player_code"]]), e["player_code"]))
+        cards.append({
+            "club": club,
+            "players": [{"player_code": e["player_code"], "status": e["status"], "applies": _applies(e)} for e in entries],
+        })
+    cards.sort(key=lambda c: (-len(c["players"]), _name_key(names[c["club"]])))
+    return cards
+
+
+def build(games: list[dict], venues: Venues, homes: Homes, names: Mapping[str, str], difficulty_doc: dict, *,
+          standings: dict, injuries: dict, players: list[dict]) -> dict:
     """The file's content.
 
-    ``games`` are rows as ``games.json`` holds them, ``names`` each club's ``short_name`` and
-    ``difficulty_doc`` the content of ``difficulty.json``.
+    ``games`` are rows as ``games.json`` holds them, ``names`` each club's ``short_name``,
+    ``difficulty_doc``, ``standings`` and ``injuries`` the contents of ``difficulty.json``,
+    ``standings.json`` and ``injuries.json``, and ``players`` the list of ``players.json``.
     """
     rnd = site_status.next_round(games)
     listed = [_game(g, venues, homes) for g in games if rnd is not None and g["round"] == rnd]
@@ -109,4 +163,10 @@ def build(games: list[dict], venues: Venues, homes: Homes, names: Mapping[str, s
     by_id = {g["id"]: g for g in games}
     rows = [row for g in listed for row in _sides(by_id[g["id"]], difficulty_doc)]
     rows.sort(key=lambda r: _start_order(r, names))
-    return {"round": rnd, "games": listed, "difficulty": rows}
+    return {
+        "round": rnd,
+        "games": listed,
+        "difficulty": rows,
+        "key_games": _key_games(listed, rows, standings, names),
+        "absences": _absences(listed, injuries, players, names),
+    }

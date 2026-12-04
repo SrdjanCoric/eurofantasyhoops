@@ -3,6 +3,7 @@
 // module only looks clubs up, writes values out and reorders the table when a heading is clicked.
 import { nameKey } from "@/lib/all-players";
 import { CET_ZONE, formatTipoff } from "@/lib/fixtures";
+import { previewCards, type AbsenceClub, type PickList } from "@/lib/round-preview-cards";
 import type { SiteData } from "@/lib/site-data";
 
 export type PreviewClub = {
@@ -41,6 +42,15 @@ export type RoundPreviewPageProps = {
   games: PreviewGame[];
   /** In the file's starting order: difficulty, then win chance, then short_name. */
   difficulty: DifficultyRow[];
+  /** The three lists of "For players", in the page's order. */
+  picks: PickList[];
+  /** One card per club of the round, in the file's order. */
+  absences: AbsenceClub[];
+  absencesSummary: string;
+  /** injuries.json updated_at; the Absences card says how long ago in the browser. */
+  injuriesUpdatedAt: string | null;
+  /** At most three, in the file's order; the second line replaces the venue. */
+  keyGames: { game: PreviewGame; note: string }[];
 };
 
 /** What the page shows for a value the model does not give. */
@@ -56,15 +66,27 @@ export function roundPreviewPageProps(data: SiteData, image: (file: string | nul
     return { code, name: c.short_name, abbr: c.fantasy_code, crest: image(c.crest_file) };
   };
   const { round, games, difficulty } = data.roundPreview;
+  const shown = games.map((g) => ({
+    id: g.id,
+    home: club(g.home),
+    away: club(g.away),
+    date: g.date,
+    venue: [g.arena, g.city].filter((part) => part !== null).join(", ") || null,
+  }));
+  const byId = new Map(shown.map((g) => [g.id, g]));
+  const cards = previewCards(data, club);
   return {
     round,
-    games: games.map((g) => ({
-      id: g.id,
-      home: club(g.home),
-      away: club(g.away),
-      date: g.date,
-      venue: [g.arena, g.city].filter((part) => part !== null).join(", ") || null,
-    })),
+    games: shown,
+    picks: cards.picks,
+    absences: cards.absences,
+    absencesSummary: cards.absencesSummary,
+    injuriesUpdatedAt: cards.injuriesUpdatedAt,
+    keyGames: cards.keyGames.map((k) => {
+      const game = byId.get(k.id);
+      if (!game) throw new Error(`round-preview.json names key game ${k.id}, which is not one of its games`);
+      return { game, note: k.note };
+    }),
     difficulty: difficulty.map((r) => ({
       team: club(r.club),
       opponent: club(r.opponent),
@@ -106,6 +128,10 @@ export function gamesSummary(games: PreviewGame[], timeZone?: string): string {
   const last = formatTipoff(known[known.length - 1], timeZone);
   return `${games.length} games · ${first === last ? first : `${first} to ${last}`}`;
 }
+
+/** The phone summary of "Key games": "<home>–<away>" short names joined by " · ". */
+export const keyGamesSummary = (keyGames: { game: PreviewGame }[]) =>
+  keyGames.map(({ game }) => `${game.home.name}–${game.away.name}`).join(" · ");
 
 /** Clubs a summary names at most. */
 const EASIEST = 4;

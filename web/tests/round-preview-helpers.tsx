@@ -13,7 +13,8 @@ export function props(edit?: (data: SiteData) => void): RoundPreviewPageProps {
 
 /** No preview round: the season's last round has started. */
 export const noRound = (d: SiteData) => {
-  d.roundPreview = { round: null, games: [], difficulty: [] };
+  d.roundPreview = { round: null, games: [], difficulty: [], key_games: [], absences: [] };
+  d.roundPicks = { round: null, difficulty: [], defence: [], value: [] };
 };
 
 /** The page at `width` pixels wide (desktop unless said), inside the round pages' FoldPage. */
@@ -27,7 +28,7 @@ export function renderPage(p: RoundPreviewPageProps = props(), width = 1280) {
   const q = (sel: string) => view.container.querySelector(sel) as HTMLElement | null;
   const games = () => q('[data-fold-id="pv-games"]');
   const difficulty = () => q('[data-fold-id="pv-difficulty"]');
-  const gameRows = () => [...view.container.querySelectorAll<HTMLAnchorElement>("a.gm")];
+  const gameRows = () => [...view.container.querySelectorAll<HTMLAnchorElement>('[data-fold-id="pv-games"] a.gm')];
   const tableRows = () => [...view.container.querySelectorAll<HTMLTableRowElement>("#difficulty-table tbody tr")];
   const heading = (label: string) =>
     [...view.container.querySelectorAll<HTMLTableCellElement>("#difficulty-table th")].find((th) => th.textContent === label)!;

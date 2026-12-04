@@ -671,4 +671,49 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
   .pv-games .list.gap{gap:8px}
   .ha{font-size:10.5px}
 }
+/* "For players": three pick lists side by side, one column at 900px and narrower. "Absences": a
+   grid of club cards, one column when a card would be narrower than 300px; the status is plain
+   coloured text (the .st-* colours without the pill's fill and border). On a phone the lists and
+   the club cards fold into rows divided by a line. */
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.picks h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-.2px}
+.picks p{margin:2px 0 10px;font-size:11.5px;color:var(--ink2)}
+.pk .who2{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.pk .pv{margin-left:auto;text-align:right;line-height:1.2;font-variant-numeric:tabular-nums}
+.pk .pk-level{margin-left:auto}
+.pk .pk-level+.pv{margin-left:0}
+.pk .pv b{display:block;font-size:15px;font-weight:800;color:var(--accent-text)}
+.pk .pv b.up-t{color:var(--green)}
+.pk .pv b.dn-t{color:var(--red-ink)}
+.pk .pv small{font-size:10.5px;font-weight:600;color:var(--ink2)}
+.pk .crest{width:28px;height:28px}
+.pk .who2 .mt{color:var(--ink2)}
+.absgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.abscard{background:var(--tile);border-radius:12px;padding:12px 13px;box-shadow:var(--sh-chip);min-width:0}
+.abscard h3{margin:0 0 8px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.abscard h3>a{display:contents}
+.ab{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:3px 0;font-size:12.5px;font-weight:700}
+.ab .mt{font-size:11px;font-weight:500;color:var(--ink2)}
+.abscard p.ab-none{margin:0;font-size:12.5px;color:var(--ink2)}
+.stt{font-size:11.5px;font-weight:700;white-space:nowrap}
+.stt.st-out,.stt.st-doubt,.stt.st-gtd,.stt.st-exp,.stt.st-nis,.stt.st-unk{background:none;border:0}
+.stt.st-unk{color:var(--ink)}
+.pv-absences .foot a{color:var(--accent-text)}
+@media (max-width:900px){.picks{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .picks{gap:0}
+  .picks>.foldsec{border-bottom:1px solid var(--line)}
+  .picks>.foldsec:last-child{border-bottom:0}
+  .picks>.foldsec>.fold-body{padding-bottom:12px}
+  .picks h3{font-size:14.5px}
+  .picks p{font-size:12.5px}
+  .absgrid{gap:0}
+  .abscard{background:none;box-shadow:none;border-radius:0;padding:0;border-bottom:1px solid var(--line)}
+  .abscard:last-child{border-bottom:0}
+  .abscard h3{margin:0;font-size:14.5px}
+  .abscard>.fold-body{padding:0 0 10px 30px}
+  .ab{font-size:13px;min-height:38px}
+  .ab .mt,.stt{font-size:12px}
+  .ab a{display:inline-block;padding-block:11px;margin-block:-11px}
+}
 @media (max-width:560px){.gm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px}.gm .mid{grid-column:1/-1;grid-row:1}}

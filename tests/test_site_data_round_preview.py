@@ -20,6 +20,12 @@ from test_site_data import league, no_network  # noqa: F401  (fixtures)
 from test_standings import SEASON_FEED
 
 SCHEMA = json.loads((test_site_data.SCHEMAS / "round-preview.schema.json").read_text(encoding="utf-8"))
+#: No standings, no injury list and no players: the key games and absences are tested in their own files.
+NO_EXTRAS = {
+    "standings": {"after_round": None, "tables": {"all": [], "home": [], "away": []}},
+    "injuries": {"updated_at": None, "sources": [], "entries": []},
+    "players": [],
+}
 
 
 @pytest.fixture
@@ -84,7 +90,7 @@ def test_games_with_no_tipoff_go_last():
     ]
     names = {"ZAL": "Zalgiris", "BAR": "Barcelona", "ASV": "ASVEL", "MAD": "Real Madrid"}
 
-    doc = round_preview.build(games, {}, {}, names, {"clubs": {}})
+    doc = round_preview.build(games, {}, {}, names, {"clubs": {}}, **NO_EXTRAS)
 
     assert [(g["id"], g["date"]) for g in doc["games"]] == [("E-2", "2026-12-10T19:00:00Z"), ("E-1", None)]
 
@@ -184,7 +190,7 @@ def test_the_starting_order_breaks_ties_by_short_name_and_puts_a_missing_level_l
     }}
     names = {"ZAL": "Zalgiris", "BAR": "Barcelona", "ASV": "ASVEL", "MAD": "Real Madrid"}
 
-    doc = round_preview.build(games, {}, {}, names, difficulty_doc)
+    doc = round_preview.build(games, {}, {}, names, difficulty_doc, **NO_EXTRAS)
 
     assert [r["club"] for r in doc["difficulty"]] == ["ASV", "BAR", "ZAL", "MAD"]
     assert doc["difficulty"][-1] == {
@@ -208,7 +214,7 @@ def test_win_chances_add_to_100_and_margins_mirror_after_rounding(chance, margin
         "BAR": [{"game_code": 1, "team": {"level": 4, "win_chance": 1 - chance, "expected_margin": -margin}}],
     }}
 
-    rows = {r["club"]: r for r in round_preview.build(games, {}, {}, {"ZAL": "Z", "BAR": "B"}, difficulty_doc)["difficulty"]}
+    rows = {r["club"]: r for r in round_preview.build(games, {}, {}, {"ZAL": "Z", "BAR": "B"}, difficulty_doc, **NO_EXTRAS)["difficulty"]}
 
     assert (rows["ZAL"]["win_chance"], rows["ZAL"]["expected_margin"]) == home
     assert (rows["BAR"]["win_chance"], rows["BAR"]["expected_margin"]) == away
@@ -225,7 +231,7 @@ def test_with_no_preview_round_the_file_says_so_and_holds_no_games(season, tmp_p
 
     doc = written(tmp_path)
 
-    assert doc == {"round": None, "games": [], "difficulty": []}
+    assert doc == {"round": None, "games": [], "difficulty": [], "key_games": [], "absences": []}
 
 
 # --- The schema and the committed sample -----------------------------------------------
@@ -236,6 +242,8 @@ def _full_doc() -> dict:
         "round": 16,
         "games": [{"id": "E2026-1", "home": "ZAL", "away": "BAS", "date": "2026-12-10T18:00:00Z", "arena": "Zalgirio Arena", "city": "Kaunas"}],
         "difficulty": [{"club": "ZAL", "opponent": "BAS", "home": True, "level": 2, "win_chance": 61, "expected_margin": 3.2}],
+        "key_games": [{"id": "E2026-1", "top_eight": True, "expected_margin": 3.2}],
+        "absences": [{"club": "ZAL", "players": [{"player_code": "P1", "status": "out", "applies": "round"}]}],
     }
 
 
@@ -252,6 +260,11 @@ def _full_doc() -> dict:
         (lambda d: d["difficulty"][0].update(win_chance=0.61), "$.difficulty[0].win_chance"),
         (lambda d: d["difficulty"][0].update(win_chance=101), "$.difficulty[0].win_chance"),
         (lambda d: d["difficulty"][0].update(extra=1), "$.difficulty[0]"),
+        (lambda d: d["key_games"][0].update(expected_margin=-3.2), "$.key_games[0].expected_margin"),
+        (lambda d: d["key_games"].extend([d["key_games"][0]] * 3), "$.key_games"),
+        (lambda d: d["absences"][0]["players"][0].update(status="injured"), "$.absences[0].players[0].status"),
+        (lambda d: d["absences"][0]["players"][0].update(applies="R16"), "$.absences[0].players[0].applies"),
+        (lambda d: d["absences"][0].update(extra=1), "$.absences[0]"),
     ],
 )
 def test_the_round_preview_schema_is_strict(edit, where):
