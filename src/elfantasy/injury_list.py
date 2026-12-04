@@ -460,7 +460,7 @@ def _stamp(moment: datetime | None) -> str | None:
     return _utc(moment).strftime("%Y-%m-%dT%H:%M:%SZ") if moment else None
 
 
-def _next_rounds(games: list[Game]) -> dict[str, int]:
+def next_rounds(games: list[Game]) -> dict[str, int]:
     """Each club's next round: the round of its earliest unplayed game by tip-off."""
     undated = datetime.max.replace(tzinfo=timezone.utc)
     upcoming = sorted(
@@ -545,11 +545,11 @@ def _sort_name(name: str) -> str:
 
 def build(readings: list[Reading], games: list[Game], names: dict[str, str]) -> dict:
     """``injuries.json``: the per-source report and one entry per listed player."""
-    next_rounds = _next_rounds(games)
+    upcoming = next_rounds(games)
     by_player: dict[str, list[Claim]] = {}
     for reading in readings:
         for claim in reading.claims:
-            current = _current(claim, next_rounds.get(claim.club))
+            current = _current(claim, upcoming.get(claim.club))
             if current:
                 by_player.setdefault(current.player_code, []).append(current)
     entries = [e for e in (_entry(claims) for claims in by_player.values()) if e]

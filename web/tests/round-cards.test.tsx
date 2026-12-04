@@ -114,7 +114,7 @@ describe("the Round in numbers card", () => {
     const margin = surprise.querySelector(".up-t")!;
     expect(margin).toHaveTextContent(/^\+24\.0 above his average$/);
     expect(text(surprise.querySelector(".bignum")!)).toBe("31PIR");
-    expect(round().firstElementChild!.nextElementSibling!.firstElementChild).toBe(surprise);
+    expect(round().querySelector(".fold-body")!.firstElementChild).toBe(surprise);
   });
 
   it("lists the five rows with rank, photo, name, points, rebounds and assists, and PIR, each linked to the player's page", () => {

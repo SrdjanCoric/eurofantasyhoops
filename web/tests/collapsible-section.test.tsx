@@ -143,7 +143,9 @@ describe("above 720px", () => {
     render(<Leaders />);
     const sec = section();
     expect(sec.className).toBe("card");
-    expect(sec.querySelector("button.fold-tg, svg, .fold-sum")).toBeNull();
+    expect(sec.querySelector("button.fold-tg, svg")).toBeNull();
+    // the summary stays for the built HTML; the stylesheet hides it above 720px
+    expect(sec.querySelector(".fold-sum")).toHaveClass("fold-sum-pre");
     expect(sec.querySelector(".ch")!.className).toBe("ch tight");
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Season leaders R14");
     expect(screen.getByRole("link", { name: "R14" })).toHaveAttribute("href", "/round/14/");
@@ -395,7 +397,9 @@ describe("the built HTML", () => {
     expect(html).toContain("Kabengele 8.9");
     expect(html).toContain("100 listed");
     expect(html).toContain('<a href="/round/14/">R14</a>');
-    expect(html).not.toMatch(/hidden|<button|fold-sum|is-shut|foldsec|Expand all/);
+    expect(html).toContain('<span class="fold-sum fold-sum-pre">Rebounds · Kabengele 8.9</span>');
+    expect(html.match(/fold-sum/g)).toHaveLength(2);
+    expect(html).not.toMatch(/hidden|<button|is-shut|foldsec|Expand all/);
   });
 
   it("ports the mock-up's fold rules, and keeps the body wrapper out of the layout above 720px", () => {

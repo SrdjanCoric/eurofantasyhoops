@@ -40,7 +40,8 @@ function Chevron() {
 /**
  * A card that folds down to its title and a one-line summary at 720px and narrower, as the
  * mock-up's [data-fold] sections do. The built HTML is always the open card; above 720px nothing
- * changes. The body sits in a wrapper that is `display: contents` above 720px, so crossing the
+ * changes, except that the summary line is in the built HTML too (`.fold-sum-pre`, shown by the
+ * stylesheet at 720px and narrower) so a phone has it from first paint. The body sits in a wrapper that is `display: contents` above 720px, so crossing the
  * line never remounts the content and its state survives.
  */
 export default function CollapsibleSection({
@@ -205,6 +206,7 @@ export default function CollapsibleSection({
       data-fold-id={id}
     >
       {head}
+      {!phone && summary && <span className="fold-sum fold-sum-pre">{summary}</span>}
       <div ref={bodyRef} className="fold-body" id={phone ? bodyId : undefined} hidden={phone && !open && !closing}>
         {children}
       </div>

@@ -86,6 +86,13 @@ describe("the home page", () => {
     expect(html).not.toMatch(/data-fold-id="dash-round"[\s\S]*data-fold-id="dash-value"/);
   });
 
+  it("carries each card's summary line in the built HTML, hidden above 720px by the stylesheet", () => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const lines = new Map([...doc.querySelectorAll("[data-fold-id]")].map((el) => [el.getAttribute("data-fold-id"), el.querySelector(":scope > .fold-sum")?.textContent ?? ""]));
+    expect([...lines.keys()].sort()).toEqual(["dash-leaders", "dash-preview", "dash-round", "dash-value", "inj-card", "standings-card"]);
+    for (const [id, line] of lines) expect(line, String(id)).not.toBe("");
+  });
+
   it("ends with the All players section, under the cards, holding its heading", () => {
     expect(html).toMatch(/<section id="all-players"[^>]*>[\s\S]*<h2[^>]*>All players<\/h2>[\s\S]*<\/section><\/main>/);
     expect(html.match(/id="all-players"/g)).toHaveLength(1);

@@ -17,8 +17,8 @@ from typing import Callable
 
 from jsonschema import Draft202012Validator
 
-from . import (all_players, defence_vs_position, difficulty, fantasy_join, identity, injury_list, leaders,
-               player_difficulty, round_cards, site_status, standings, value_board)
+from . import (all_players, defence_vs_position, difficulty, fantasy_join, identity, injury_list, injury_page,
+               leaders, player_difficulty, round_cards, site_status, standings, value_board)
 from .analyze import LeagueState
 from .models import Game, Player
 
@@ -173,8 +173,8 @@ def build(
     """The data files, as ``file name -> content``.
 
     ``photo_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
-    the images it saves. ``say`` gets one line per injury source not read and per name that
-    matched no one player.
+    the images it saves. ``say`` gets one line per injury source not read, per name that
+    matched no one player, and per listed player left off the injury page.
     """
     entries = {entry["code"]: entry for entry in identity_doc["players"]}
     tabled = {row["code"] for row in club_table}
@@ -204,6 +204,8 @@ def build(
     fantasy = _fantasy(state)
     injuries_doc = injury_list.build(found, state.games, names)
     difficulty_doc = difficulty.build(games, state.gamelog, players, state.elo, [c["code"] for c in clubs])
+    player_difficulty_doc = player_difficulty.build(games, state.gamelog, players, difficulty_doc)
+    prices = {c: v.price for c, v in fantasy.items()}
     return {
         "meta.json": {
             "season": state.season,
@@ -217,11 +219,13 @@ def build(
         "standings.json": standings.build(state.games, {c["code"]: c["short_name"] for c in clubs}),
         "round-cards.json": round_cards.build(games, state.gamelog, names),
         "leaders.json": leaders.build(state.gamelog, names),
-        "value-board.json": value_board.build(state.gamelog, {c: v.price for c, v in fantasy.items()}, names),
+        "value-board.json": value_board.build(state.gamelog, prices, names),
         "injuries.json": injuries_doc,
+        "injury-page.json": injury_page.build(
+            injuries_doc, players, games, state.gamelog, prices, player_difficulty_doc, say=say),
         "all-players.json": all_players.build(state.gamelog, players, games, fantasy, injuries_doc),
         "difficulty.json": difficulty_doc,
-        "player-difficulty.json": player_difficulty.build(games, state.gamelog, players, difficulty_doc),
+        "player-difficulty.json": player_difficulty_doc,
         "defence-vs-position.json": defence_vs_position.build(
             games, state.gamelog, players, [c["code"] for c in clubs]),
     }

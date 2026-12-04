@@ -1,0 +1,1819 @@
+{
+ "rows": [
+  {
+   "player_code": "012879",
+   "list": "main",
+   "position": "C",
+   "credits": 4.0,
+   "pir": 0.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 159,
+    "opponent": "PAR",
+    "home": false,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "012113",
+   "list": "collapsed",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 158,
+    "opponent": "TEL",
+    "home": true,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "003733",
+   "list": "main",
+   "position": "F",
+   "credits": 5.9,
+   "pir": 7.642857142857143,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "008829",
+   "list": "main",
+   "position": "F",
+   "credits": 9.8,
+   "pir": 8.916666666666666,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MUN",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "012948",
+   "list": "main",
+   "position": "F",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 157,
+    "opponent": "PAM",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "006020",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 158,
+    "opponent": "VIR",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "012806",
+   "list": "collapsed",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 157,
+    "opponent": "PAM",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "012838",
+   "list": "collapsed",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MIL",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "015126",
+   "list": "main",
+   "position": "C",
+   "credits": 5.1,
+   "pir": null,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 150,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "005793",
+   "list": "collapsed",
+   "position": "F",
+   "credits": null,
+   "pir": 1.6,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 159,
+    "opponent": "BAR",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "004846",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 151,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "003783",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": 1.75,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 146,
+    "opponent": "PAN",
+    "home": true,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "014738",
+   "list": "main",
+   "position": "C",
+   "credits": 8.6,
+   "pir": 7.333333333333333,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 158,
+    "opponent": "TEL",
+    "home": true,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "014168",
+   "list": "main",
+   "position": "F",
+   "credits": 7.2,
+   "pir": 7.909090909090909,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 155,
+    "opponent": "IST",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "012096",
+   "list": "main",
+   "position": "C",
+   "credits": 6.1,
+   "pir": 4.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 151,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "013541",
+   "list": "collapsed",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MIL",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "010568",
+   "list": "main",
+   "position": "G",
+   "credits": 11.5,
+   "pir": 12.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 157,
+    "opponent": "PAM",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "009048",
+   "list": "main",
+   "position": "G",
+   "credits": 9.9,
+   "pir": 8.692307692307692,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "004132",
+   "list": "main",
+   "position": "C",
+   "credits": 10.3,
+   "pir": 9.25,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 158,
+    "opponent": "VIR",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "013431",
+   "list": "main",
+   "position": "F",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 155,
+    "opponent": "ULK",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "013943",
+   "list": "collapsed",
+   "position": "G",
+   "credits": 7.6,
+   "pir": 2.2857142857142856,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 155,
+    "opponent": "ULK",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "011949",
+   "list": "main",
+   "position": "F",
+   "credits": 4.7,
+   "pir": 3.375,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "MAD",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "003526",
+   "list": "collapsed",
+   "position": "F",
+   "credits": 4.1,
+   "pir": 4.083333333333333,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "OLY",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "008176",
+   "list": "collapsed",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 155,
+    "opponent": "ULK",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "009400",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": 2.0,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 158,
+    "opponent": "TEL",
+    "home": true,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "014731",
+   "list": "main",
+   "position": "G",
+   "credits": 4.7,
+   "pir": 2.111111111111111,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 147,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "003458",
+   "list": "main",
+   "position": "F",
+   "credits": 4.0,
+   "pir": 2.125,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 147,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "007029",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": 3.6666666666666665,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 147,
+    "opponent": "DUB",
+    "home": true,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "009664",
+   "list": "main",
+   "position": "F",
+   "credits": 6.6,
+   "pir": 5.0,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 159,
+    "opponent": "BAR",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "007056",
+   "list": "main",
+   "position": "C",
+   "credits": 7.8,
+   "pir": 6.444444444444445,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MUN",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "005670",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": -1.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MUN",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "006544",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": -1.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 146,
+    "opponent": "BES",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "007513",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": -0.6,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 147,
+    "opponent": "DUB",
+    "home": true,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "008084",
+   "list": "main",
+   "position": "F",
+   "credits": 4.1,
+   "pir": 6.5,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 146,
+    "opponent": "BES",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "009213",
+   "list": "collapsed",
+   "position": "F",
+   "credits": null,
+   "pir": 1.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "012710",
+   "list": "main",
+   "position": "F",
+   "credits": 6.3,
+   "pir": 2.857142857142857,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 155,
+    "opponent": "ULK",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "014207",
+   "list": "main",
+   "position": "F",
+   "credits": 10.0,
+   "pir": 9.538461538461538,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 146,
+    "opponent": "PAN",
+    "home": true,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "013553",
+   "list": "collapsed",
+   "position": "F",
+   "credits": null,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "014219",
+   "list": "main",
+   "position": "F",
+   "credits": 4.0,
+   "pir": 0.125,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 158,
+    "opponent": "TEL",
+    "home": true,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "009005",
+   "list": "main",
+   "position": "F",
+   "credits": 6.6,
+   "pir": -1.0,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "013141",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "015159",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 146,
+    "opponent": "BES",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "010781",
+   "list": "main",
+   "position": "G",
+   "credits": 7.1,
+   "pir": 7.333333333333333,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 158,
+    "opponent": "VIR",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "009549",
+   "list": "main",
+   "position": "G",
+   "credits": 7.6,
+   "pir": null,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 155,
+    "opponent": "ULK",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "014422",
+   "list": "collapsed",
+   "position": "G",
+   "credits": null,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 159,
+    "opponent": "PAR",
+    "home": false,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "014786",
+   "list": "main",
+   "position": "G",
+   "credits": 8.4,
+   "pir": 7.8,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 146,
+    "opponent": "PAN",
+    "home": true,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "010042",
+   "list": "main",
+   "position": "G",
+   "credits": 13.9,
+   "pir": 20.333333333333332,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 150,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "004194",
+   "list": "main",
+   "position": "C",
+   "credits": 5.9,
+   "pir": 0.375,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 159,
+    "opponent": "BAR",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "007201",
+   "list": "main",
+   "position": "C",
+   "credits": 6.7,
+   "pir": 6.461538461538462,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MIL",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "015402",
+   "list": "collapsed",
+   "position": "F",
+   "credits": null,
+   "pir": -1.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "011157",
+   "list": "collapsed",
+   "position": "C",
+   "credits": 7.6,
+   "pir": -1.8,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 157,
+    "opponent": "PAM",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "011199",
+   "list": "main",
+   "position": "C",
+   "credits": 11.9,
+   "pir": 12.1,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 159,
+    "opponent": "PAR",
+    "home": false,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "008161",
+   "list": "main",
+   "position": "F",
+   "credits": 5.1,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "OLY",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "012795",
+   "list": "collapsed",
+   "position": "F",
+   "credits": 5.1,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 147,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "009513",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": 0.5,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MIL",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "011284",
+   "list": "main",
+   "position": "C",
+   "credits": 10.5,
+   "pir": 13.818181818181818,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 152,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "009862",
+   "list": "main",
+   "position": "G",
+   "credits": 13.2,
+   "pir": 14.8,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 159,
+    "opponent": "PAR",
+    "home": false,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "008912",
+   "list": "main",
+   "position": "G",
+   "credits": 5.5,
+   "pir": 1.3333333333333333,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 151,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "013579",
+   "list": "main",
+   "position": "F",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MIL",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "002661",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 147,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "007866",
+   "list": "main",
+   "position": "F",
+   "credits": 5.9,
+   "pir": 7.083333333333333,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 146,
+    "opponent": "BES",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "001926",
+   "list": "main",
+   "position": "G",
+   "credits": 9.0,
+   "pir": 6.6,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 146,
+    "opponent": "BES",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "014009",
+   "list": "main",
+   "position": "F",
+   "credits": 8.5,
+   "pir": 11.333333333333334,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 159,
+    "opponent": "BAR",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "014597",
+   "list": "main",
+   "position": "G",
+   "credits": null,
+   "pir": 1.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "OLY",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "010754",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 157,
+    "opponent": "RED",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "015550",
+   "list": "main",
+   "position": "C",
+   "credits": 8.6,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 146,
+    "opponent": "PAN",
+    "home": true,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "014801",
+   "list": "main",
+   "position": "F",
+   "credits": 8.0,
+   "pir": 6.666666666666667,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "MAD",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "012707",
+   "list": "main",
+   "position": "G",
+   "credits": 9.4,
+   "pir": 9.666666666666666,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 158,
+    "opponent": "TEL",
+    "home": true,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "008186",
+   "list": "main",
+   "position": "C",
+   "credits": 6.9,
+   "pir": 1.5,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 147,
+    "opponent": "DUB",
+    "home": true,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "007632",
+   "list": "collapsed",
+   "position": "F",
+   "credits": 4.0,
+   "pir": 0.25,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 159,
+    "opponent": "BAR",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "014732",
+   "list": "main",
+   "position": "F",
+   "credits": 9.0,
+   "pir": 6.416666666666667,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MIL",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "011948",
+   "list": "collapsed",
+   "position": "G",
+   "credits": null,
+   "pir": 0.6666666666666666,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 152,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "013028",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 158,
+    "opponent": "TEL",
+    "home": true,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "002969",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": 4.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 155,
+    "opponent": "IST",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "012613",
+   "list": "main",
+   "position": "F",
+   "credits": 5.7,
+   "pir": 7.444444444444445,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "005985",
+   "list": "main",
+   "position": "G",
+   "credits": 14.5,
+   "pir": 14.0,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 155,
+    "opponent": "ULK",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "013269",
+   "list": "collapsed",
+   "position": "F",
+   "credits": null,
+   "pir": 4.6,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "OLY",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "012738",
+   "list": "main",
+   "position": "F",
+   "credits": 8.9,
+   "pir": 8.142857142857142,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 157,
+    "opponent": "RED",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "011816",
+   "list": "main",
+   "position": "F",
+   "credits": 4.0,
+   "pir": 0.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MUN",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "002849",
+   "list": "main",
+   "position": "F",
+   "credits": 7.4,
+   "pir": 7.3,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 155,
+    "opponent": "IST",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "007982",
+   "list": "main",
+   "position": "G",
+   "credits": 8.2,
+   "pir": 5.5,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 147,
+    "opponent": "DUB",
+    "home": true,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "012158",
+   "list": "collapsed",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MIL",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "010262",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": 2.8,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 157,
+    "opponent": "PAM",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "014423",
+   "list": "collapsed",
+   "position": "G",
+   "credits": null,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 159,
+    "opponent": "PAR",
+    "home": false,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "014196",
+   "list": "main",
+   "position": "G",
+   "credits": null,
+   "pir": null,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 157,
+    "opponent": "PAM",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "006833",
+   "list": "main",
+   "position": "C",
+   "credits": 7.3,
+   "pir": 4.5,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "014115",
+   "list": "main",
+   "position": "G",
+   "credits": 5.9,
+   "pir": 3.0833333333333335,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 157,
+    "opponent": "RED",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "014380",
+   "list": "collapsed",
+   "position": "G",
+   "credits": null,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "007929",
+   "list": "main",
+   "position": "F",
+   "credits": 4.0,
+   "pir": 0.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 155,
+    "opponent": "IST",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "014384",
+   "list": "collapsed",
+   "position": "G",
+   "credits": null,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "011209",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": 1.6666666666666667,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 146,
+    "opponent": "BES",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "015163",
+   "list": "main",
+   "position": "G",
+   "credits": 12.2,
+   "pir": 13.083333333333334,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "OLY",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "014103",
+   "list": "collapsed",
+   "position": "F",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 152,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "014379",
+   "list": "collapsed",
+   "position": "F",
+   "credits": null,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "005713",
+   "list": "main",
+   "position": "F",
+   "credits": 5.9,
+   "pir": 6.454545454545454,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 152,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "013422",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 155,
+    "opponent": "ULK",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "014635",
+   "list": "collapsed",
+   "position": "C",
+   "credits": null,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "014244",
+   "list": "collapsed",
+   "position": "F",
+   "credits": null,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "015398",
+   "list": "main",
+   "position": "C",
+   "credits": 4.4,
+   "pir": null,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 158,
+    "opponent": "VIR",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "014094",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": 0.0,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 157,
+    "opponent": "PAM",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "007230",
+   "list": "main",
+   "position": "F",
+   "credits": 10.1,
+   "pir": 13.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 152,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "011193",
+   "list": "main",
+   "position": "G",
+   "credits": 6.2,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 151,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "007027",
+   "list": "main",
+   "position": "G",
+   "credits": 13.8,
+   "pir": 20.916666666666668,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "014506",
+   "list": "collapsed",
+   "position": "C",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 152,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "008855",
+   "list": "main",
+   "position": "G",
+   "credits": 6.4,
+   "pir": 3.25,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 147,
+    "opponent": "ZAL",
+    "home": false,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "015141",
+   "list": "main",
+   "position": "F",
+   "credits": 7.9,
+   "pir": 6.142857142857143,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 159,
+    "opponent": "PAR",
+    "home": false,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "013367",
+   "list": "main",
+   "position": "G",
+   "credits": 8.2,
+   "pir": 5.538461538461538,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 155,
+    "opponent": "IST",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "009849",
+   "list": "main",
+   "position": "G",
+   "credits": 11.4,
+   "pir": 12.0,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 150,
+    "opponent": "ASV",
+    "home": true,
+    "level": 1
+   }
+  },
+  {
+   "player_code": "015143",
+   "list": "collapsed",
+   "position": "G",
+   "credits": 8.8,
+   "pir": 7.083333333333333,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 154,
+    "opponent": "MAD",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "013855",
+   "list": "main",
+   "position": "G",
+   "credits": 9.7,
+   "pir": 11.11111111111111,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 159,
+    "opponent": "PAR",
+    "home": false,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "012453",
+   "list": "main",
+   "position": "F",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 159,
+    "opponent": "BAR",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "007630",
+   "list": "main",
+   "position": "C",
+   "credits": 4.6,
+   "pir": null,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 154,
+    "opponent": "PRS",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "004761",
+   "list": "collapsed",
+   "position": "G",
+   "credits": 4.2,
+   "pir": 4.4,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 159,
+    "opponent": "BAR",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "013383",
+   "list": "main",
+   "position": "C",
+   "credits": 8.0,
+   "pir": 7.3076923076923075,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 146,
+    "opponent": "PAN",
+    "home": true,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "013381",
+   "list": "main",
+   "position": "F",
+   "credits": 4.0,
+   "pir": 0.9,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 158,
+    "opponent": "VIR",
+    "home": false,
+    "level": 2
+   }
+  },
+  {
+   "player_code": "012233",
+   "list": "main",
+   "position": "G",
+   "credits": 4.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 146,
+    "opponent": "PAN",
+    "home": true,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "005596",
+   "list": "collapsed",
+   "position": "C",
+   "credits": 5.0,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 157,
+    "opponent": "RED",
+    "home": true,
+    "level": 3
+   }
+  },
+  {
+   "player_code": "011935",
+   "list": "main",
+   "position": "C",
+   "credits": 5.5,
+   "pir": null,
+   "return": null,
+   "misses": "unknown",
+   "next_game": {
+    "game_code": 159,
+    "opponent": "PAR",
+    "home": false,
+    "level": 4
+   }
+  },
+  {
+   "player_code": "014277",
+   "list": "collapsed",
+   "position": "F",
+   "credits": null,
+   "pir": -2.0,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "OLY",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "006832",
+   "list": "main",
+   "position": "F",
+   "credits": 5.8,
+   "pir": 3.6666666666666665,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 150,
+    "opponent": "OLY",
+    "home": false,
+    "level": 5
+   }
+  },
+  {
+   "player_code": "015557",
+   "list": "main",
+   "position": "C",
+   "credits": 7.4,
+   "pir": null,
+   "return": null,
+   "misses": null,
+   "next_game": {
+    "game_code": 153,
+    "opponent": "MUN",
+    "home": true,
+    "level": 1
+   }
+  }
+ ]
+}

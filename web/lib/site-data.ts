@@ -89,8 +89,28 @@ export type ValueBoardData = {
 };
 export type InjuryStatus = "out" | "doubtful" | "gtd" | "expected" | "not_in_squad" | "unknown";
 /** The fields of an injuries.json entry the pages use; the file holds more (see its schema). */
-export type InjuryEntry = { player_code: string; club: string; status: InjuryStatus; note: string };
-export type InjuriesData = { entries: InjuryEntry[] };
+export type InjuryEntry = {
+  player_code: string;
+  club: string;
+  status: InjuryStatus;
+  note: string;
+  source: { name: string; url: string | null; kind: "report" | "fantasy_game" | "squad_rule" };
+};
+export type InjuriesData = { updated_at: string | null; entries: InjuryEntry[] };
+/** One row of injury-page.json: the injury page's numbers for an injuries.json entry (see its schema). */
+export type InjuryPageRow = {
+  player_code: string;
+  list: "main" | "collapsed";
+  position: "G" | "F" | "C" | null;
+  credits: number | null;
+  pir: number | null;
+  /** The round he is expected back in, "season_over", or null when unknown. */
+  return: number | "season_over" | null;
+  /** For a player who is out: rounds he is expected to miss, or "unknown"; null for other statuses. */
+  misses: number | "unknown" | null;
+  next_game: { game_code: number; opponent: string; home: boolean; level: number | null } | null;
+};
+export type InjuryPageData = { rows: InjuryPageRow[] };
 /** One row of all-players.json: a player's season numbers, unrounded (see its schema). */
 export type AllPlayersRow = {
   code: string;
@@ -192,6 +212,7 @@ export type SiteData = {
   leaders: LeadersData;
   valueBoard: ValueBoardData;
   injuries: InjuriesData;
+  injuryPage: InjuryPageData;
   allPlayers: AllPlayersData;
   defenceVsPosition: DefenceVsPositionData;
   difficulty: DifficultyData;
@@ -298,6 +319,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     leaders: read("leaders.json") as LeadersData,
     valueBoard: read("value-board.json") as ValueBoardData,
     injuries: read("injuries.json") as InjuriesData,
+    injuryPage: read("injury-page.json") as InjuryPageData,
     allPlayers: read("all-players.json") as AllPlayersData,
     defenceVsPosition: read("defence-vs-position.json") as DefenceVsPositionData,
     difficulty: read("difficulty.json") as DifficultyData,

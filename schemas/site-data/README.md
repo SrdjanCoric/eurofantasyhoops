@@ -17,6 +17,7 @@ on either side stops the build.
 | `leaders.json` | the season leaders card: the top five per game for each of its ten statistics | `leaders.schema.json` |
 | `value-board.json` | the value board: the twelve players with the most fantasy points per credit | `value-board.schema.json` |
 | `injuries.json` | the injury list: one entry per listed player, and a report row per source | `injuries.schema.json` |
+| `injury-page.json` | the injury page: for each player on the injury list, his list, position, price, season PIR, Return, Misses and next game | `injury-page.schema.json` |
 | `all-players.json` | the all-players table: one row per player who has played this season, with his season numbers | `all-players.schema.json` |
 | `difficulty.json` | how hard each club's unplayed games are: team difficulty with win chance and margin, and per-position difficulty | `difficulty.schema.json` |
 | `player-difficulty.json` | how hard each player's next five games are for him: level, per cent and fantasy points against his average | `player-difficulty.schema.json` |
