@@ -38,6 +38,9 @@ MATCHDAY_URL = "https://fantaking-api.dunkest.com/api/v1/players-lists/{competit
 FIRST_MATCHDAY = 1528
 TOKEN_FILE = config.CACHE_DIR / "dunkest-token"
 HISTORY = overrides._DATA / "price-history.json"
+#: The newest round list that covers every club, kept so the identity check
+#: can run without a token.
+ROUND_PLAYERS = overrides._DATA / "fantasy-round-players.json"
 
 
 class MissingToken(RuntimeError):
@@ -146,15 +149,61 @@ def matchday_rows(competition: int, matchday: int, bearer: str) -> list[dict]:
     return rows
 
 
-def latest_round(competition: int, bearer: str) -> tuple[int, list[dict]]:
-    """The newest round the game has priced, and its rows."""
-    found: tuple[int, list[dict]] = (0, [])
+def priced_rounds(competition: int, bearer: str) -> list[tuple[int, list[dict]]]:
+    """Every round the game has priced, oldest first, with its rows."""
+    found: list[tuple[int, list[dict]]] = []
     for number in range(1, 60):
         rows = matchday_rows(competition, FIRST_MATCHDAY + number - 1, bearer)
         if not rows:
             break
-        found = (number, rows)
+        found.append((number, rows))
     return found
+
+
+def _club(row: dict) -> str:
+    return (row.get("team") or {}).get("abbreviation", "")
+
+
+def covering_every_club(rounds: list[tuple[int, list[dict]]]) -> tuple[int, list[dict]]:
+    """The newest round whose list has every club any round lists.
+
+    A new round's list leaves out the clubs still to play the current round.
+    """
+    every = {_club(r) for _, rows in rounds for r in rows}
+    for number, rows in reversed(rounds):
+        if {_club(r) for r in rows} == every:
+            return number, rows
+    return 0, []
+
+
+def round_snapshot(number: int, rows: list[dict], *, fetched: str | None = None) -> dict:
+    """The round list's players, reduced to what the identity file is built from."""
+    players = [
+        {
+            "id": int(r["id"]),
+            "first_name": r["first_name"],
+            "last_name": r["last_name"],
+            "club": _club(r),
+            "jersey": None if r.get("jersey") is None else str(r["jersey"]),
+            "position": (r.get("position") or {}).get("name", ""),
+        }
+        for r in rows
+        if (r.get("position") or {}).get("name") != "Head Coach"
+    ]
+    players.sort(key=lambda r: r["id"])
+    return {"fetched": fetched or date.today().isoformat(), "round": number, "players": players}
+
+
+def _snapshot_text(snapshot: dict) -> str:
+    """The snapshot as JSON with one player per line, so a change reads cleanly in a diff."""
+    rows = ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in snapshot["players"])
+    return (
+        "{\n"
+        f' "fetched": {json.dumps(snapshot["fetched"])},\n'
+        f' "round": {snapshot["round"]},\n'
+        f' "players": [\n{rows}\n ]\n'
+        "}\n"
+    )
 
 
 def game_injuries(number: int, rows: list[dict], clubs: dict[str, str]) -> dict:
@@ -344,14 +393,20 @@ def record(number: int, prices_: dict[int, float], path: Path | None = None) -> 
 
 
 def refresh(path: Path | None = None) -> list[Change]:
-    """Fetch the newest round's prices and rewrite the fantasy file in place."""
+    """Fetch the newest round's prices and rewrite the fantasy file in place.
+
+    Also saves the newest round list that covers every club as
+    ``data/fantasy-round-players.json``, the fantasy side of the identity file.
+    """
     path = path or overrides.FANTASY
     data = json.loads(path.read_text(encoding="utf-8"))
     competition = int(data.get("competition", 49))
     bearer = token()
     rows = fetch(competition, bearer)
-    number, round_rows = latest_round(competition, bearer)
+    rounds = priced_rounds(competition, bearer)
+    number, round_rows = rounds[-1] if rounds else (0, [])
     if round_rows:
+        ROUND_PLAYERS.write_text(_snapshot_text(round_snapshot(*covering_every_club(rounds))), encoding="utf-8")
         round_prices = {int(r["id"]): float(r["quotation"]) for r in round_rows}
         rows = with_round_prices(rows, round_prices, ownership(round_rows))
         record(number, round_prices)

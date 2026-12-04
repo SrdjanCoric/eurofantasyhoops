@@ -504,6 +504,36 @@ def cmd_prices(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_identity_check(args: argparse.Namespace) -> int:
+    """Say loudly when a league or fantasy player is missing from the identity file."""
+    from . import identity
+
+    try:
+        doc, snapshot, clubs = identity.load_inputs()
+    except identity.FileProblem as error:
+        console.print(f"[red]{error}[/red]", soft_wrap=True)
+        return 1
+    try:
+        league = identity.league_players(args.season, ttl=0 if args.no_cache else None)
+    except (RuntimeError, OSError, ValueError) as error:
+        console.print(f"[red]The league data could not be read: {error}[/red]", soft_wrap=True)
+        return 1
+
+    problems = identity.check(doc, snapshot, clubs, league, identity.known_fantasy_ids())
+    if not problems:
+        console.print(identity.summary(doc), soft_wrap=True)
+        return 0
+    groups: dict[str, list[str]] = {}
+    for problem in problems:
+        groups.setdefault(problem.kind, []).append(problem.detail)
+    for kind, details in groups.items():
+        console.print(f"[bold red]{kind}[/bold red] ({len(details)})", soft_wrap=True)
+        for detail in details:
+            console.print(f"  {detail}", soft_wrap=True, markup=False)
+    console.print(f"{len(problems)} problems", soft_wrap=True)
+    return 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="elfantasy", description=__doc__)
     parser.add_argument("--season", default=config.CURRENT_SEASON)
@@ -573,6 +603,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("prices", help="refresh fantasy prices from the game (needs a token)")
     p.add_argument("--top", type=int, default=15, help="biggest movers to list")
     p.set_defaults(func=cmd_prices)
+
+    p = sub.add_parser("identity-check", help="check the player identity file (changes no file)")
+    p.set_defaults(func=cmd_identity_check)
 
     p = sub.add_parser("player", help="one player's baseline, status and projection")
     p.add_argument("name")

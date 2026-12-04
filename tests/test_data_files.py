@@ -1,4 +1,4 @@
-"""The checked-in preseason data has to keep its documented shape.
+"""The checked-in data files have to keep their documented shape.
 
 These files are written by hand, a few per round of friendlies, so the failure
 mode is drift rather than a bug: a renamed field, a bare list where an object
@@ -11,7 +11,7 @@ import json
 
 import pytest
 
-from elfantasy import collected
+from elfantasy import collected, identity, prices
 
 GAMES = sorted(p for p in collected.DATA_DIR.glob("*.json") if not p.name.startswith("sources-"))
 REGISTRIES = sorted(collected.DATA_DIR.glob("sources-*.json"))
@@ -75,3 +75,46 @@ def test_a_source_registry_keeps_its_shape(path):
         # it is. Three states, not two: true, false, and null for a lead nobody
         # has tried — which is honest, where guessing either way is not.
         assert source.get("works", True) in (True, False, None)
+
+
+# --- The player identity file and the files it is checked against -----------
+
+
+def test_the_club_code_table_has_every_club_in_code_order():
+    clubs = json.loads(identity.CLUB_CODES.read_text())["clubs"]
+    pairs = {c["code"]: c["fantasy_code"] for c in clubs}
+    assert [c["code"] for c in clubs] == sorted(pairs) and len(pairs) == 20
+    assert pairs == {
+        "ASV": "ASV", "BAR": "BAR", "BAS": "KBA", "BES": "BJK", "DUB": "DUB",
+        "HTA": "HTA", "IST": "EFS", "MAD": "RMB", "MIL": "MIL", "MUN": "BAY",
+        "OLY": "OLY", "PAM": "VBC", "PAN": "PAO", "PAR": "PAR", "PRS": "PBB",
+        "RED": "CZV", "TEL": "MTA", "ULK": "FBT", "VIR": "VIR", "ZAL": "ZAL",
+    }
+
+
+def test_the_round_player_snapshot_keeps_only_the_listed_fields_in_id_order():
+    snapshot = json.loads(prices.ROUND_PLAYERS.read_text())
+    assert set(snapshot) == {"fetched", "round", "players"}
+    ids = [p["id"] for p in snapshot["players"]]
+    assert ids == sorted(set(ids))
+    for player in snapshot["players"]:
+        assert set(player) == {"id", "first_name", "last_name", "club", "jersey", "position"}
+        assert player["position"] in {"Guard", "Forward", "Center"}
+
+
+def test_the_identity_file_is_in_its_stated_order():
+    doc = json.loads(identity.IDENTITY.read_text())
+    assert set(doc) == {"players", "fantasy_only"}
+    assert [e["code"] for e in doc["players"]] == sorted(e["code"] for e in doc["players"])
+    assert [e["fantasy_id"] for e in doc["fantasy_only"]] == sorted(e["fantasy_id"] for e in doc["fantasy_only"])
+    assert all(set(e) == {"code", "fantasy_id", "slug", "name"} for e in doc["players"])
+    assert all(set(e) == {"fantasy_id", "name", "club", "reason"} for e in doc["fantasy_only"])
+
+
+def test_the_identity_file_accounts_for_the_committed_fantasy_data():
+    # With no league side, this is everything the check can say from the
+    # committed files alone: duplicates, slugs, ids, and every snapshot player
+    # linked or listed. Season-table rows outside the snapshot are not asked for.
+    doc, snapshot, clubs = identity.load_inputs()
+    problems = identity.check(doc, snapshot, clubs, [], identity.known_fantasy_ids())
+    assert problems == []

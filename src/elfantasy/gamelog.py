@@ -114,9 +114,18 @@ SETTLED_TTL = 365 * 24 * 3600
 
 
 def fetch(
-    season: str, games: list[Game], *, ttl: int | None = None, now: datetime | None = None
+    season: str,
+    games: list[Game],
+    *,
+    ttl: int | None = None,
+    now: datetime | None = None,
+    strict: bool = False,
 ) -> list[Line]:
-    """Box-score lines for every played game of ``season``, oldest first."""
+    """Box-score lines for every played game of ``season``, oldest first.
+
+    ``strict`` raises when a box score cannot be read instead of skipping the
+    game, for a caller that must not pass on partial data.
+    """
     now = now or datetime.now(timezone.utc)
     lines: list[Line] = []
     for game in sorted(games, key=lambda g: (g.round_number, g.game_code)):
@@ -129,6 +138,8 @@ def fetch(
                 # Cached before the stats service had the game: ask again.
                 payload = get_json(_url(season, game.game_code), ttl=0)
         except Exception as error:  # one missing box score must not sink the rest
+            if strict:
+                raise
             log.warning("no box score for game %s: %s", game.game_code, error)
             continue
         found = _lines(game, payload)
@@ -138,6 +149,8 @@ def fetch(
             try:
                 found = _live_lines(game, get_json(_live_url(season, game.game_code), ttl=0))
             except Exception as error:
+                if strict:
+                    raise
                 log.warning("no live box score for game %s: %s", game.game_code, error)
         lines.extend(found)
     return lines

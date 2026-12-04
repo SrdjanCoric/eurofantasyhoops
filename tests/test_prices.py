@@ -204,3 +204,59 @@ def test_price_log_joins_history_on_the_game_s_id(tmp_path, monkeypatch):
     history.write_text(json.dumps({"2": {"1": 17.5}, "1": {"1": 17.0, "7": 5.0}}))
     monkeypatch.setattr(prices, "HISTORY", history)
     assert overrides.price_log(fantasy) == {"VEZENKOV, SASHA": {1: 17.0, 2: 17.5}}
+
+
+def round_row(id_, first, last, club, jersey, position="Guard"):
+    """A row of the game's round list, with every field the real list carries."""
+    return {
+        "id": id_, "first_name": first, "last_name": last, "quotation": 10.0, "jersey": jersey,
+        "face_path": None, "avg_pts": 12.0, "is_on_fire": False, "popularity": 0.1,
+        "position": {"id": 28, "name": position},
+        "team": {"id": 146, "name": "Club " + club, "abbreviation": club, "position": "home"},
+        "opponent": {"id": 147, "name": "Other", "abbreviation": "OTH", "position": "away"},
+        "round": {"id": 2556, "number": 1}, "is_injured": False, "probability_of_playing": 1,
+        "fantasy_team": None, "started_from_bench": False, "label": "opponent",
+    }
+
+
+def test_prices_save_the_newest_round_list_that_covers_every_club(tmp_path, monkeypatch):
+    import json
+
+    from elfantasy import overrides, prices
+
+    lists = {
+        1: [round_row(7, "Patty", "Mills", "ASV", "8"), round_row(3, "Sergio", "Llull", "RMB", "23")],
+        2: [
+            round_row(7, "Patty", "Mills", "ASV", "8"),
+            round_row(3, "Sergio", "Llull", "RMB", None),
+            round_row(90, "Sergio", "Scariolo", "RMB", None, position="Head Coach"),
+        ],
+        # Real Madrid have not played round 2 yet, so round 3's list lacks them.
+        3: [round_row(7, "Patty", "Mills", "ASV", "8")],
+    }
+    fantasy = tmp_path / "fantasy.json"
+    fantasy.write_text(json.dumps({"players": [], "unmatched": []}))
+    monkeypatch.setattr(prices, "token", lambda: "secret")
+    monkeypatch.setattr(prices, "fetch", lambda competition, bearer: [])
+    monkeypatch.setattr(
+        prices, "matchday_rows",
+        lambda competition, matchday, bearer: lists.get(matchday - prices.FIRST_MATCHDAY + 1, []),
+    )
+    monkeypatch.setattr(prices, "_still_to_play", lambda number: set())
+    monkeypatch.setattr(prices, "HISTORY", tmp_path / "history.json")
+    monkeypatch.setattr(prices, "ROUND_PLAYERS", tmp_path / "round-players.json")
+    monkeypatch.setattr(overrides, "GAME_INJURIES", tmp_path / "game-injuries.json")
+
+    prices.refresh(fantasy)
+
+    saved = json.loads((tmp_path / "round-players.json").read_text())
+    assert saved["round"] == 2
+    assert saved["fetched"] == __import__("datetime").date.today().isoformat()
+    assert saved["players"] == [
+        {"id": 3, "first_name": "Sergio", "last_name": "Llull", "club": "RMB", "jersey": None, "position": "Guard"},
+        {"id": 7, "first_name": "Patty", "last_name": "Mills", "club": "ASV", "jersey": "8", "position": "Guard"},
+    ]
+    assert set(saved) == {"fetched", "round", "players"}
+    # The newest list still sets the round and the price history.
+    assert json.loads(fantasy.read_text())["round"] == 3
+    assert set(json.loads((tmp_path / "history.json").read_text())) == {"3"}

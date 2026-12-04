@@ -224,8 +224,15 @@ cannot outweigh a season of real games.
 | `elfantasy export [--out F]` | JSON snapshot behind the report |
 | `elfantasy audit` | Cross-check every box score that was read |
 | `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
+| `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
+
+**Adding a new player.** `data/player-identity.json` ties each league player code to
+his fantasy-game id and page slug. When `elfantasy identity-check` lists a new player,
+add a `players` entry by hand from what it prints (code, the matching fantasy id or
+`null`, a slug made from his name, the league name), in code order. Never remove or
+re-slug an entry.
 
 ## Keeping it current
 

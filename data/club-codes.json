@@ -1,0 +1,24 @@
+{
+ "clubs": [
+  {"code": "ASV", "fantasy_code": "ASV"},
+  {"code": "BAR", "fantasy_code": "BAR"},
+  {"code": "BAS", "fantasy_code": "KBA"},
+  {"code": "BES", "fantasy_code": "BJK"},
+  {"code": "DUB", "fantasy_code": "DUB"},
+  {"code": "HTA", "fantasy_code": "HTA"},
+  {"code": "IST", "fantasy_code": "EFS"},
+  {"code": "MAD", "fantasy_code": "RMB"},
+  {"code": "MIL", "fantasy_code": "MIL"},
+  {"code": "MUN", "fantasy_code": "BAY"},
+  {"code": "OLY", "fantasy_code": "OLY"},
+  {"code": "PAM", "fantasy_code": "VBC"},
+  {"code": "PAN", "fantasy_code": "PAO"},
+  {"code": "PAR", "fantasy_code": "PAR"},
+  {"code": "PRS", "fantasy_code": "PBB"},
+  {"code": "RED", "fantasy_code": "CZV"},
+  {"code": "TEL", "fantasy_code": "MTA"},
+  {"code": "ULK", "fantasy_code": "FBT"},
+  {"code": "VIR", "fantasy_code": "VIR"},
+  {"code": "ZAL", "fantasy_code": "ZAL"}
+ ]
+}
