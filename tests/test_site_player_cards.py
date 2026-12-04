@@ -1,0 +1,242 @@
+"""``players/<slug>.json``: the ``minutes_trend``, ``consistency``, ``shooting`` and ``splits`` blocks.
+
+The four small cards of the player page. The command is run on the captured season feed through
+the package's own readers, as in ``test_site_player_fantasy_points``; nothing reaches the network.
+"""
+
+from __future__ import annotations
+
+import json
+import statistics
+
+import jsonschema
+import pytest
+
+import test_site_data
+from test_site_data import league, no_network  # noqa: F401  (fixtures)
+from test_site_data_value_board import ABASS, LONATI, with_prices
+from test_site_player_fantasy_points import abass, game_line, points, row, season  # noqa: F401  (fixture)
+from test_site_player_profile import SCHEMA, player_file, slugs
+
+MINUTES_TREND = ["last5", "season", "started_pct", "plus_minus", "trend"]
+CONSISTENCY = ["captain_score", "min_pir", "max_pir", "spread", "above_average_pct"]
+SHOOTING = ["points_per_shot", "two_pct", "three_pct", "ft_pct", "true_shooting_pct", "effective_fg_pct"]
+SPLIT = ["games", "pir", "points"]
+SPLITS = ["home", "away", "wins", "losses"]
+
+
+def block(out, name: str, code: str = ABASS):
+    return player_file(out, slugs(out)[code])[name]
+
+
+def run(season, monkeypatch, tmp_path, lines) -> object:  # noqa: F811
+    season.lines = lines
+    with_prices(monkeypatch, tmp_path / "in", {ABASS: 10.0, LONATI: 3.0})
+    assert test_site_data.run(tmp_path / "out") == 0
+    return tmp_path / "out"
+
+
+# ---- minutes_trend ----
+
+
+def test_the_minutes_trend_follows_its_rules_and_agrees_with_the_all_players_row(season, monkeypatch, tmp_path):
+    minutes = [10.0, 12.0, 30.0, 28.0, 26.0, 24.0, 22.0]
+    starts = [False, True, True, True, False, True, True]
+    plus_minus = [3.0, None, -5.0, 0.0, 8.0, None, -1.0]
+    lines = [
+        abass(r + 1, minutes=m, started=s, plus_minus=pm)
+        for r, (m, s, pm) in enumerate(zip(minutes, starts, plus_minus))
+    ]
+    # A squad game with no minutes is no game played.
+    lines.append(abass(8, minutes=0.0, started=True, plus_minus=-20.0))
+    out = run(season, monkeypatch, tmp_path, lines)
+
+    trend = block(out, "minutes_trend")
+    assert list(trend) == MINUTES_TREND
+    assert trend["last5"] == pytest.approx(sum(minutes[-5:]) / 5)
+    assert trend["season"] == pytest.approx(sum(minutes) / 7)
+    assert trend["season"] == row(out)["minutes"]
+    assert trend["started_pct"] == pytest.approx(100 * 5 / 7)
+    assert trend["plus_minus"] == pytest.approx((3 - 5 + 0 + 8 - 1) / 5)
+    assert trend["trend"] == pytest.approx(sum(minutes[-5:]) / 5 - sum(minutes) / 7)
+
+
+def test_with_fewer_than_5_games_last_5_is_their_mean_and_no_plus_minus_gives_null(season, monkeypatch, tmp_path):
+    out = run(season, monkeypatch, tmp_path, [abass(1, minutes=20.0), abass(2, minutes=30.0)])
+
+    trend = block(out, "minutes_trend")
+    assert trend == {"last5": 25.0, "season": 25.0, "started_pct": 0.0, "plus_minus": None, "trend": 0.0}
+
+
+def test_a_player_with_no_game_played_has_null_in_every_card(season, monkeypatch, tmp_path):
+    out = run(season, monkeypatch, tmp_path, [
+        abass(1), game_line(LONATI, "LONATI, ACHILLE", "VIR", 1, minutes=0.0, plus_minus=4.0),
+    ])
+
+    assert block(out, "minutes_trend", LONATI) == dict.fromkeys(MINUTES_TREND)
+    assert block(out, "consistency", LONATI) == dict.fromkeys(CONSISTENCY)
+    assert block(out, "shooting", LONATI) == dict.fromkeys(SHOOTING)
+    assert block(out, "splits", LONATI) == {s: {"games": 0, "pir": None, "points": None} for s in SPLITS}
+
+
+# ---- consistency ----
+
+
+def test_the_consistency_block_follows_its_rules_from_5_games(season, monkeypatch, tmp_path):
+    pirs = [10.0, -2.0, 36.0, 14.0, 20.0, 8.0]
+    lines = [abass(r + 1, pir=p) for r, p in enumerate(pirs)]
+    out = run(season, monkeypatch, tmp_path, lines)
+
+    cons = block(out, "consistency")
+    assert list(cons) == CONSISTENCY
+    spread = statistics.pstdev(pirs)
+    average = sum(points(line.pir, line.won) for line in lines) / 6
+    assert average == pytest.approx(row(out)["fantasy_points"])
+    assert cons["captain_score"] == pytest.approx(average - spread / 2)
+    assert (cons["min_pir"], cons["max_pir"]) == (-2.0, 36.0)
+    assert cons["spread"] == pytest.approx(spread)
+    # The season average PIR is 14.33: 36 and 20 are strictly above it.
+    assert cons["above_average_pct"] == pytest.approx(100 * 2 / 6)
+
+
+def test_with_fewer_than_5_games_only_min_and_max_pir_are_given(season, monkeypatch, tmp_path):
+    out = run(season, monkeypatch, tmp_path, [abass(r + 1, pir=p) for r, p in enumerate([7.0, 3.0, 12.0, 5.0])])
+
+    assert block(out, "consistency") == {
+        "captain_score": None, "min_pir": 3.0, "max_pir": 12.0, "spread": None, "above_average_pct": None,
+    }
+
+
+def test_above_average_counts_only_games_strictly_above_his_average(season, monkeypatch, tmp_path):
+    out = run(season, monkeypatch, tmp_path, [abass(r + 1, pir=10.0) for r in range(5)])
+
+    cons = block(out, "consistency")
+    assert (cons["spread"], cons["above_average_pct"]) == (0.0, 0.0)
+
+
+# ---- shooting ----
+
+
+def test_the_shooting_block_comes_from_season_totals_and_equals_the_all_players_row(season, monkeypatch, tmp_path):
+    out = run(season, monkeypatch, tmp_path, [
+        abass(1, two_points_made=1.0, two_points_attempted=1.0, three_points_made=0.0, three_points_attempted=0.0,
+              free_throws_made=0.0, free_throws_attempted=0.0, points=2.0),
+        abass(2, two_points_made=5.0, two_points_attempted=10.0, three_points_made=2.0, three_points_attempted=6.0,
+              free_throws_made=3.0, free_throws_attempted=4.0, points=19.0),
+    ])
+
+    shooting = block(out, "shooting")
+    assert list(shooting) == SHOOTING
+    fga, fta = 17.0, 4.0
+    assert shooting["points_per_shot"] == pytest.approx((2 * 6 + 3 * 2) / fga)
+    assert shooting["two_pct"] == pytest.approx(100 * 6 / 11)
+    assert shooting["three_pct"] == pytest.approx(100 * 2 / 6)
+    assert shooting["ft_pct"] == pytest.approx(75.0)
+    assert shooting["true_shooting_pct"] == pytest.approx(100 * 21 / (2 * (fga + 0.44 * fta)))
+    assert shooting["effective_fg_pct"] == pytest.approx(100 * (6 + 1.5 * 2) / fga)
+    listed = row(out)
+    assert [shooting[k] for k in SHOOTING] == [listed[k] for k in SHOOTING]
+
+
+def test_a_shot_he_never_took_gives_0(season, monkeypatch, tmp_path):
+    out = run(season, monkeypatch, tmp_path, [abass(1, points=0.0)])
+
+    assert block(out, "shooting") == dict.fromkeys(SHOOTING, 0.0)
+
+
+# ---- splits ----
+
+
+def test_the_splits_are_home_away_wins_and_losses_in_that_order(season, monkeypatch, tmp_path):
+    lines = [abass(r, pir=float(3 * r), points=float(r)) for r in range(1, 9)]
+    out = run(season, monkeypatch, tmp_path, lines)
+
+    splits = block(out, "splits")
+    assert list(splits) == SPLITS
+    assert all(list(s) == SPLIT for s in splits.values())
+    for split, keep in zip(splits.values(), (
+        lambda l: l.home, lambda l: not l.home, lambda l: l.won, lambda l: not l.won,
+    )):
+        games = [line for line in lines if keep(line)]
+        assert split["games"] == len(games)
+        if games:
+            assert split["pir"] == pytest.approx(sum(l.pir for l in games) / len(games))
+            assert split["points"] == pytest.approx(sum(l.points for l in games) / len(games))
+    assert splits["home"]["games"] + splits["away"]["games"] == splits["wins"]["games"] + splits["losses"]["games"] == 8
+
+
+def test_a_split_with_no_games_has_0_games_and_no_averages(season, monkeypatch, tmp_path):
+    line = abass(1, pir=12.0, points=9.0)
+    out = run(season, monkeypatch, tmp_path, [line])
+
+    played = ("home" if line.home else "away", "wins" if line.won else "losses")
+    for name, split in block(out, "splits").items():
+        if name in played:
+            assert split == {"games": 1, "pir": 12.0, "points": 9.0}
+        else:
+            assert split == {"games": 0, "pir": None, "points": None}
+
+
+# ---- shape ----
+
+
+def test_every_player_file_with_the_four_blocks_passes_the_schema(season, monkeypatch, tmp_path):
+    out = run(season, monkeypatch, tmp_path, [abass(r, pir=12.0, plus_minus=2.0) for r in range(1, 7)])
+
+    for path in (out / "players").iterdir():
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator(SCHEMA).validate(doc)
+        assert list(doc) == [
+            "code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits",
+        ]
+
+
+def empty_doc() -> dict:
+    return {
+        "code": "003527",
+        "profile": {k: None for k in SCHEMA["properties"]["profile"]["required"]} | {"surname": "Abass", "games": 0},
+        "fantasy_points": dict.fromkeys(SCHEMA["properties"]["fantasy_points"]["required"]) | {"chart": []},
+        "price": {"current": None, "season_change": None, "highest": None, "lowest": None, "rounds": []},
+        "games": [],
+        "minutes_trend": dict.fromkeys(MINUTES_TREND),
+        "consistency": dict.fromkeys(CONSISTENCY),
+        "shooting": dict.fromkeys(SHOOTING),
+        "splits": {s: {"games": 0, "pir": None, "points": None} for s in SPLITS},
+    }
+
+
+@pytest.mark.parametrize(
+    "where, edit",
+    [
+        ("minutes_trend", lambda b: b.update(extra=1)),
+        ("consistency", lambda b: b.pop("spread")),
+        ("shooting", lambda b: b.update(two_pct="50")),
+        ("splits", lambda b: b.pop("losses")),
+        ("splits", lambda b: b["home"].update(split="home")),
+        ("splits", lambda b: b["away"].update(games=-1)),
+    ],
+)
+def test_the_four_blocks_are_strict(where, edit):
+    doc = empty_doc()
+    jsonschema.Draft202012Validator(SCHEMA).validate(doc)
+    edit(doc[where])
+    assert list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(doc))
+
+
+def test_the_committed_sample_has_the_four_blocks_and_agrees_with_its_all_players_rows():
+    sample = test_site_data.REPO / "web" / "sample-data"
+    players = json.loads((sample / "players.json").read_text(encoding="utf-8"))["players"]
+    rows = {r["code"]: r for r in json.loads((sample / "all-players.json").read_text(encoding="utf-8"))["players"]}
+    with_five = 0
+    for listed in players:
+        doc = json.loads((sample / "players" / f"{listed['slug']}.json").read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator(SCHEMA).validate(doc)
+        listed_row = rows.get(listed["code"])
+        if listed_row is None:
+            assert doc["minutes_trend"]["season"] is None
+            continue
+        assert doc["minutes_trend"]["season"] == listed_row["minutes"]
+        assert [doc["shooting"][k] for k in SHOOTING] == [listed_row[k] for k in SHOOTING]
+        assert doc["splits"]["home"]["games"] + doc["splits"]["away"]["games"] == listed_row["games"]
+        with_five += doc["consistency"]["captain_score"] is not None
+    assert with_five > 100

@@ -1,6 +1,10 @@
+import PlayerConsistency from "@/components/PlayerConsistency";
 import PlayerFantasyPoints from "@/components/PlayerFantasyPoints";
 import PlayerGames from "@/components/PlayerGames";
+import PlayerMinutes from "@/components/PlayerMinutes";
 import PlayerPrice from "@/components/PlayerPrice";
+import PlayerShooting from "@/components/PlayerShooting";
+import PlayerSplits from "@/components/PlayerSplits";
 import type { PlacedCard } from "@/components/PlayerSlots";
 import type { PlayerPageProps } from "@/lib/player-page";
 
@@ -9,6 +13,10 @@ export function playerCards(props: PlayerPageProps): PlacedCard[] {
   return [
     { slot: "pl-fpts", card: <PlayerFantasyPoints {...props.fantasyPoints} /> },
     { slot: "pl-price", card: <PlayerPrice {...props.price} /> },
+    { slot: "pl-minutes", card: <PlayerMinutes {...props.minutes} /> },
+    { slot: "pl-consistency", card: <PlayerConsistency {...props.consistency} /> },
+    { slot: "pl-shooting", card: <PlayerShooting {...props.shooting} /> },
+    { slot: "pl-splits", card: <PlayerSplits {...props.splits} /> },
     { slot: "pl-games", card: <PlayerGames {...props.games} /> },
   ];
 }

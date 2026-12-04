@@ -786,6 +786,14 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
   .pband .fact.wide{grid-column:span 2}
 }
 
+/* stat tiles: value above its label, two columns; a wide tile spans both */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--tile);border-radius:12px;padding:12px 12px 10px;box-shadow:var(--sh-chip)}
+.tile.wide{grid-column:1/-1}
+.tile b{display:block;font-size:19px;font-weight:700;letter-spacing:-.3px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile span{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2)}
+.tile b.neg{color:var(--red-ink)}.tile b.pos-t{color:var(--green)}
+
 /* KPI rows: value above its label */
 .kpis{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:8px}
 .kpis div b{display:block;font-size:20px;font-weight:700;letter-spacing:-.3px;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -816,5 +824,6 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   svg.chart .ph-hide{display:none}
   .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
   .kpis div span{display:block;line-height:1.3}
+  .tile{padding:10px 10px 9px}
   .tw>table.dt.headfix th:first-child{z-index:3}
 }

@@ -4,6 +4,20 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import {
+  consistencyCardProps,
+  minutesCardProps,
+  shootingCardProps,
+  splitsCardProps,
+  type ConsistencyBlock,
+  type ConsistencyCardProps,
+  type MinutesCardProps,
+  type MinutesTrendBlock,
+  type ShootingBlock,
+  type ShootingCardProps,
+  type SplitsBlock,
+  type SplitsCardProps,
+} from "@/lib/player-cards";
+import {
   fantasyPointsCardProps,
   gamesCardProps,
   priceCardProps,
@@ -37,6 +51,10 @@ export type PlayerFile = {
   fantasy_points: FantasyPointsBlock;
   price: PriceBlock;
   games: GameEntry[];
+  minutes_trend: MinutesTrendBlock;
+  consistency: ConsistencyBlock;
+  shooting: ShootingBlock;
+  splits: SplitsBlock;
 };
 
 export type Image = (file: string | null) => string | null;
@@ -150,6 +168,10 @@ export type PlayerPageProps = {
   fantasyPoints: ChartCardProps;
   price: ChartCardProps;
   games: GamesCardProps;
+  minutes: MinutesCardProps;
+  consistency: ConsistencyCardProps;
+  shooting: ShootingCardProps;
+  splits: SplitsCardProps;
 };
 
 /** The page of the player with `slug`; null when players.json has no such player. */
@@ -162,5 +184,9 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     fantasyPoints: fantasyPointsCardProps(file.fantasy_points),
     price: priceCardProps(file.price, player.fantasy_id),
     games: gamesCardProps(file.games, data.clubs),
+    minutes: minutesCardProps(file.minutes_trend),
+    consistency: consistencyCardProps(file.consistency, data.allPlayers.players.find((r) => r.code === player.code)?.consistency ?? null),
+    shooting: shootingCardProps(file.shooting),
+    splits: splitsCardProps(file.splits),
   };
 }

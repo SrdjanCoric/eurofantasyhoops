@@ -204,7 +204,7 @@ def test_every_player_file_with_the_new_blocks_passes_the_schema(season, monkeyp
     for path in (tmp_path / "out" / "players").iterdir():
         doc = json.loads(path.read_text(encoding="utf-8"))
         jsonschema.Draft202012Validator(SCHEMA).validate(doc)
-        assert list(doc) == ["code", "profile", "fantasy_points", "price", "games"]
+        assert list(doc)[:5] == ["code", "profile", "fantasy_points", "price", "games"]
 
 
 @pytest.mark.parametrize(
@@ -223,6 +223,11 @@ def test_the_new_blocks_are_strict(where, edit):
         "fantasy_points": {k: None for k in FANTASY_POINTS} | {"chart": []},
         "price": {"current": None, "season_change": None, "highest": None, "lowest": None, "rounds": []},
         "games": [],
+        **{
+            name: dict.fromkeys(SCHEMA["properties"][name]["required"])
+            for name in ("minutes_trend", "consistency", "shooting")
+        },
+        "splits": {s: {"games": 0, "pir": None, "points": None} for s in ("home", "away", "wins", "losses")},
     }
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     edit(doc[where])

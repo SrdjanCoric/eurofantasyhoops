@@ -5,7 +5,7 @@
   "description": "One player's page data, one file per player in players.json, named by his slug. Each card group of the player page has its own named block; a task adds its block and leaves the others alone.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["code", "profile", "fantasy_points", "price", "games"],
+  "required": ["code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits"],
   "properties": {
     "code": {"type": "string", "minLength": 1, "description": "League player code, as in players.json."},
     "profile": {
@@ -106,6 +106,70 @@
           "steals": {"type": "number", "minimum": 0},
           "blocks": {"type": "number", "minimum": 0}
         }
+      }
+    },
+    "minutes_trend": {
+      "type": "object",
+      "description": "The card \"Role minutes trend\". A game played has more than 0 minutes this season, for any club. Every value is null with no game played.",
+      "additionalProperties": false,
+      "required": ["last5", "season", "started_pct", "plus_minus", "trend"],
+      "properties": {
+        "last5": {"type": ["number", "null"], "description": "Mean minutes over his last 5 games played; with fewer, over the games he has."},
+        "season": {"type": ["number", "null"], "description": "Mean minutes over his games played; the same value as minutes on his all-players.json row."},
+        "started_pct": {"type": ["number", "null"], "description": "Games he started as a percentage (0 to 100) of his games played."},
+        "plus_minus": {"type": ["number", "null"], "description": "Mean plus-minus over his games played that have one; null when none has one."},
+        "trend": {"type": ["number", "null"], "description": "last5 minus season, unrounded."}
+      }
+    },
+    "consistency": {
+      "type": "object",
+      "description": "The card \"Consistency captain\". The consistency tag is read from his all-players.json row, not repeated here. Every value is null with no game played.",
+      "additionalProperties": false,
+      "required": ["captain_score", "min_pir", "max_pir", "spread", "above_average_pct"],
+      "properties": {
+        "captain_score": {"type": ["number", "null"], "description": "Our captain score: his average fantasy points (fantasy_points on his all-players.json row) minus half of spread; null with fewer than 5 games played."},
+        "min_pir": {"type": ["number", "null"], "description": "His lowest PIR in a game played."},
+        "max_pir": {"type": ["number", "null"], "description": "His highest PIR in a game played."},
+        "spread": {"type": ["number", "null"], "description": "Standard deviation of his PIR over games played, dividing by the number of games; null with fewer than 5 games played."},
+        "above_average_pct": {"type": ["number", "null"], "description": "Percentage (0 to 100) of his games played with a PIR strictly above his season average PIR; null with fewer than 5 games played."}
+      }
+    },
+    "shooting": {
+      "type": "object",
+      "description": "The card \"Shooting percentages\", from his season totals over games played: the same unrounded values as on his all-players.json row. A formula whose divisor is 0 gives 0. Every value is null with no game played.",
+      "additionalProperties": false,
+      "required": ["points_per_shot", "two_pct", "three_pct", "ft_pct", "true_shooting_pct", "effective_fg_pct"],
+      "properties": {
+        "points_per_shot": {"type": ["number", "null"], "description": "(2 x 2PM + 3 x 3PM) / FGA, where FGA = 2PA + 3PA."},
+        "two_pct": {"type": ["number", "null"], "description": "100 x 2PM / 2PA."},
+        "three_pct": {"type": ["number", "null"], "description": "100 x 3PM / 3PA."},
+        "ft_pct": {"type": ["number", "null"], "description": "100 x FTM / FTA."},
+        "true_shooting_pct": {"type": ["number", "null"], "description": "100 x PTS / (2 x (FGA + 0.44 x FTA))."},
+        "effective_fg_pct": {"type": ["number", "null"], "description": "100 x (2PM + 1.5 x 3PM) / FGA."}
+      }
+    },
+    "splits": {
+      "type": "object",
+      "description": "The card \"Splits home/away · wins/losses\", over his games played: home games, away games, games his club won and games it lost.",
+      "additionalProperties": false,
+      "required": ["home", "away", "wins", "losses"],
+      "properties": {
+        "home": {"$ref": "#/$defs/split"},
+        "away": {"$ref": "#/$defs/split"},
+        "wins": {"$ref": "#/$defs/split"},
+        "losses": {"$ref": "#/$defs/split"}
+      }
+    }
+  },
+  "$defs": {
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["games", "pir", "points"],
+      "properties": {
+        "games": {"type": "integer", "minimum": 0, "description": "His games played in this split."},
+        "pir": {"type": ["number", "null"], "description": "Mean PIR over those games; null when there are none."},
+        "points": {"type": ["number", "null"], "description": "Mean points over those games; null when there are none."}
       }
     }
   }

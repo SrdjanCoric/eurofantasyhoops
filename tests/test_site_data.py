@@ -376,7 +376,7 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"defence-vs-position.schema.json": 3, "player.schema.json": 7, "difficulty.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6}
+OBJECT_SCHEMAS = {"defence-vs-position.schema.json": 3, "player.schema.json": 12, "difficulty.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():

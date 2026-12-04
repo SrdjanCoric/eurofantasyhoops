@@ -32,5 +32,49 @@
   "lowest": null,
   "rounds": []
  },
- "games": []
+ "games": [],
+ "minutes_trend": {
+  "last5": null,
+  "season": null,
+  "started_pct": null,
+  "plus_minus": null,
+  "trend": null
+ },
+ "consistency": {
+  "captain_score": null,
+  "min_pir": null,
+  "max_pir": null,
+  "spread": null,
+  "above_average_pct": null
+ },
+ "shooting": {
+  "points_per_shot": null,
+  "two_pct": null,
+  "three_pct": null,
+  "ft_pct": null,
+  "true_shooting_pct": null,
+  "effective_fg_pct": null
+ },
+ "splits": {
+  "home": {
+   "games": 0,
+   "pir": null,
+   "points": null
+  },
+  "away": {
+   "games": 0,
+   "pir": null,
+   "points": null
+  },
+  "wins": {
+   "games": 0,
+   "pir": null,
+   "points": null
+  },
+  "losses": {
+   "games": 0,
+   "pir": null,
+   "points": null
+  }
+ }
 }

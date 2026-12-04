@@ -1,0 +1,45 @@
+import CollapsibleSection from "@/components/CollapsibleSection";
+import type { SplitsCardProps } from "@/lib/player-cards";
+
+/** The player page's "Splits home/away · wins/losses" card: four fixed rows, no sorting. Closed at first on a phone. */
+export default function PlayerSplits({ rows, summary }: SplitsCardProps) {
+  return (
+    <CollapsibleSection
+      id="pl-splits"
+      starts="closed"
+      summary={summary}
+      title={
+        <>
+          Splits <span className="r">home/away · wins/losses</span>
+        </>
+      }
+      titleClassName="ct"
+      headClassName="ch"
+      headExtra={<span className="cs">PIR · PTS</span>}
+      className="card"
+    >
+      <div className="tw">
+        <table className="dt plain" id="splits-table">
+          <thead>
+            <tr>
+              <th>Split</th>
+              <th>Games</th>
+              <th>PIR</th>
+              <th>PTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.label}>
+                <td>{r.label}</td>
+                <td>{r.games}</td>
+                <td>{r.pir === null ? "—" : <span className="pirchip">{r.pir}</span>}</td>
+                <td>{r.points}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </CollapsibleSection>
+  );
+}

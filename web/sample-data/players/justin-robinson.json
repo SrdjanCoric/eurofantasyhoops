@@ -347,5 +347,49 @@
    "steals": 0.0,
    "blocks": 0.0
   }
- ]
+ ],
+ "minutes_trend": {
+  "last5": 26.743333333333332,
+  "season": 22.616666666666667,
+  "started_pct": 100.0,
+  "plus_minus": -1.8666666666666667,
+  "trend": 4.126666666666665
+ },
+ "consistency": {
+  "captain_score": 10.4638217265685,
+  "min_pir": 4.0,
+  "max_pir": 23.0,
+  "spread": 6.392356546862997,
+  "above_average_pct": 40.0
+ },
+ "shooting": {
+  "points_per_shot": 1.15527950310559,
+  "two_pct": 52.0,
+  "three_pct": 41.86046511627907,
+  "ft_pct": 80.48780487804878,
+  "true_shooting_pct": 61.15951742627346,
+  "effective_fg_pct": 57.7639751552795
+ },
+ "splits": {
+  "home": {
+   "games": 8,
+   "pir": 15.0,
+   "points": 16.0
+  },
+  "away": {
+   "games": 7,
+   "pir": 10.571428571428571,
+   "points": 13.0
+  },
+  "wins": {
+   "games": 8,
+   "pir": 13.625,
+   "points": 14.625
+  },
+  "losses": {
+   "games": 7,
+   "pir": 12.142857142857142,
+   "points": 14.571428571428571
+  }
+ }
 }
