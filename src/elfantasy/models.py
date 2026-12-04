@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from enum import Enum
 
 
@@ -33,11 +33,22 @@ class InjuryStatus(str, Enum):
 
 
 @dataclass(frozen=True)
+class Venue:
+    name: str
+    #: Seats; ``None`` when the feed gives none or 0.
+    capacity: int | None = None
+
+
+@dataclass(frozen=True)
 class Team:
     code: str
     name: str
     alias: str
     country: str
+    #: Web address of the crest image; ``None`` when the feed has none.
+    crest: str | None = None
+    #: Where the club plays at home; ``None`` when not known.
+    venue: Venue | None = None
 
 
 @dataclass
@@ -51,6 +62,14 @@ class Player:
     height: int | None = None
     age: int | None = None
     active: bool = True
+    #: Bio and photo details. ``None`` is "not known": the feed gave nothing usable.
+    weight: int | None = None
+    birth_date: date | None = None
+    #: Nationality, not country of birth: three-letter code and name.
+    country_code: str | None = None
+    country_name: str | None = None
+    #: Web address of the season's head shot.
+    photo: str | None = None
     #: A second position the player is also listed at, where one is recorded.
     #: The registration feed allows only one, which flattens real hybrids:
     #: Evan Fournier is a shooting guard who also plays small forward, and a

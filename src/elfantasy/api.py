@@ -8,12 +8,12 @@ and games, ``/v3`` serves the aggregated statistics tables.
 from __future__ import annotations
 
 import logging
-from datetime import datetime
-from typing import Any, Iterator
+from datetime import datetime, timezone
+from typing import Any, Iterable, Iterator
 
 from . import config
 from .http import get_json
-from .models import Game, Player, PlayerStats, Team
+from .models import Game, Player, PlayerStats, Team, Venue
 
 log = logging.getLogger(__name__)
 
@@ -59,16 +59,47 @@ def _parse_date(raw: str | None) -> datetime | None:
 
 
 def get_teams(season: str = config.CURRENT_SEASON) -> list[Team]:
-    """All clubs competing in ``season``."""
+    """All clubs competing in ``season``, each with its crest and home venue."""
+    venues = _home_venues(_paged(_v2(season, "games")))
     return [
         Team(
             code=row["code"],
             name=row["name"],
             alias=row.get("editorialName") or row.get("abbreviatedName") or row["name"],
             country=(row.get("country") or {}).get("name", ""),
+            crest=(row.get("images") or {}).get("crest") or None,
+            venue=venues.get(row["code"]),
         )
         for row in _paged(_v2(season, "clubs"))
     ]
+
+
+def _home_venues(games: Iterable[dict]) -> dict[str, Venue | None]:
+    """Each club's home venue: that of its latest home game played, else its first one scheduled.
+
+    The clubs feed carries a ``venueCode`` of its own, but for most clubs it
+    matches no venue the schedule uses (``ASF`` against ``ASF6``), and some name
+    an arena the club does not play in this season, so the schedule decides.
+    """
+    home: dict[str, list[dict]] = {}
+    for row in games:
+        code = ((row.get("local") or {}).get("club") or {}).get("code")
+        if code:
+            home.setdefault(code, []).append(row)
+
+    undated = datetime.max.replace(tzinfo=timezone.utc)
+    venues: dict[str, Venue | None] = {}
+    for code, rows in home.items():
+        rows.sort(key=lambda r: (_parse_date(r.get("utcDate")) or undated, r.get("gameCode", 0)))
+        played = [r for r in rows if r.get("played")]
+        chosen = played[-1] if played else rows[0]
+        venue = chosen.get("venue") or {}
+        venues[code] = (
+            Venue(name=venue["name"], capacity=venue.get("capacity") or None)
+            if venue.get("name")
+            else None
+        )
+    return venues
 
 
 def get_players(season: str = config.CURRENT_SEASON) -> list[Player]:
@@ -86,6 +117,8 @@ def get_players(season: str = config.CURRENT_SEASON) -> list[Player]:
         club = row.get("club") or {}
         if not club.get("code"):
             continue
+        birth = _parse_date(person.get("birthDate"))
+        country = person.get("country") or {}
         rows.append((
             row.get("startDate") or "",
             Player(
@@ -99,6 +132,13 @@ def get_players(season: str = config.CURRENT_SEASON) -> list[Player]:
                 height=person.get("height"),
                 age=_age_from(person.get("birthDate")),
                 active=bool(row.get("active", True)),
+                # The feed sends weight 0 for people it has no weight for.
+                weight=person.get("weight") or None,
+                birth_date=birth.date() if birth else None,
+                country_code=country.get("code") or None,
+                country_name=country.get("name") or None,
+                # The head shot is on the roster entry; the person's own images are usually empty.
+                photo=(row.get("images") or {}).get("headshot") or None,
             ),
         ))
     return _dedupe(rows)

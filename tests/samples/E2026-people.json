@@ -1,0 +1,4772 @@
+{
+ "data": [
+  {
+   "person": {
+    "code": "003527",
+    "name": "ABASS, AWUDU",
+    "alias": "Abass",
+    "aliasRaw": "Abass",
+    "passportName": "AWUDU ABASS",
+    "passportSurname": "ABASS",
+    "jerseyName": "ABASS",
+    "abbreviatedName": "Abass, A.",
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 200,
+    "weight": 100,
+    "birthDate": "1993-01-27T00:00:00",
+    "birthCountry": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "abibass23",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-11-23T16:21:40.785",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "50",
+   "dorsalRaw": "50",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 57461,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHIVrs2/7e5420d8-b446-4af9-97d2-3562a938a213.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHIVrs2/7e5420d8-b446-4af9-97d2-3562a938a213.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "012113",
+    "name": "LONATI, ACHILLE",
+    "alias": "LONATI, A.",
+    "aliasRaw": "LONATI, A.",
+    "passportName": "ACHILLE",
+    "passportSurname": "LONATI",
+    "jerseyName": "LONATI",
+    "abbreviatedName": "",
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 195,
+    "weight": 85,
+    "birthDate": "2007-01-22T00:00:00",
+    "birthCountry": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-11-23T16:21:40.509",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "22",
+   "dorsalRaw": "22",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "ST. BONAVENTURE",
+   "externalId": 57460,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHIVrs2/4b7372cd-3ce5-42d6-9c45-a0ded31e7d05.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHIVrs2/4b7372cd-3ce5-42d6-9c45-a0ded31e7d05.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "JUJ",
+    "name": "HUERTAS, MARCELINHO",
+    "alias": "Huertas",
+    "aliasRaw": "Huertas",
+    "passportName": "MARCELO",
+    "passportSurname": "TIEPPO HUERTAS",
+    "jerseyName": "MARCELINHO",
+    "abbreviatedName": "Huertas, M.",
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 190,
+    "weight": 84,
+    "birthDate": "1983-05-25T00:00:00",
+    "birthCountry": {
+     "code": "BRA",
+     "name": "Brazil"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-11-16T16:58:31.309",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "9",
+   "dorsalRaw": "9",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "CB 1939 CANARIAS",
+   "externalId": 57305,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTQ0/8a0fd79c-23d2-4ee9-a2aa-cfaf0dc88956.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTQ0/8a0fd79c-23d2-4ee9-a2aa-cfaf0dc88956.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "012597",
+    "name": "BALDWIN, KAMAR",
+    "alias": "BALDWIN, KAMAR",
+    "aliasRaw": "BALDWIN, KAMAR",
+    "passportName": "KAMAR MALIK",
+    "passportSurname": "BALDWIN",
+    "jerseyName": "BALDWIN",
+    "abbreviatedName": "",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 185,
+    "weight": 86,
+    "birthDate": "1997-09-15T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-11-16T14:39:08.899",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "44",
+   "dorsalRaw": "44",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "BAYERN MUNICH",
+   "externalId": 57301,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTPy/9f6079be-1bf1-4606-9461-ef254a4021dd.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTPy/9f6079be-1bf1-4606-9461-ef254a4021dd.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014277",
+    "name": "BASSOUMBA, YOHAN",
+    "alias": "BASSOUMBA, YOHAN",
+    "aliasRaw": "BASSOUMBA, YOHAN",
+    "passportName": "YOHAN",
+    "passportSurname": "BASSOUMBA",
+    "jerseyName": "BASSOUMBA",
+    "abbreviatedName": null,
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 199,
+    "weight": 110,
+    "birthDate": "2009-12-18T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-11-04T07:32:15.007",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "93",
+   "dorsalRaw": "93",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "LDLC ASVEL",
+   "externalId": 57273,
+   "images": {},
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "015398",
+    "name": "HUNTER, SHANE",
+    "alias": "HUNTER, SHANE",
+    "aliasRaw": "HUNTER, SHANE",
+    "passportName": "SHANE TRUPIN",
+    "passportSurname": "HUNTER",
+    "jerseyName": "HUNTER",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 208,
+    "weight": 90,
+    "birthDate": "2001-01-27T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-10-26T14:43:11.871",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "40",
+   "dorsalRaw": "40",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "NORRKOPING DOLPHINS",
+   "externalId": 57254,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/3bde9c2e-512f-4143-ad02-0a73806991af.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/3bde9c2e-512f-4143-ad02-0a73806991af.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014597",
+    "name": "SANZ, LORENZ",
+    "alias": "SANZ, LORENZ,ANTOINE",
+    "aliasRaw": "SANZ, LORENZ,ANTOINE",
+    "passportName": "LORENZ,ANTOINE",
+    "passportSurname": "SANZ",
+    "jerseyName": "SANZ",
+    "abbreviatedName": null,
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 187,
+    "weight": 72,
+    "birthDate": "2009-09-24T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-10-13T18:05:51.471",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "7",
+   "dorsalRaw": "7",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "LDLC ASVEL",
+   "externalId": 57077,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTLp/72a72c1b-0829-45a2-8a05-157fd2a2b0ff.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTLp/72a72c1b-0829-45a2-8a05-157fd2a2b0ff.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "008161",
+    "name": "BEGARIN, JUHANN",
+    "alias": "BEGARIN, JUHANN",
+    "aliasRaw": "BEGARIN, JUHANN",
+    "passportName": "JUHANN, MATHIEU",
+    "passportSurname": "BEGARIN",
+    "jerseyName": "BEGARIN",
+    "abbreviatedName": "Begarin, J.",
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 196,
+    "weight": 84,
+    "birthDate": "2002-08-07T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-10-12T08:04:28.326",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "97",
+   "dorsalRaw": "97",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "AS MONACO",
+   "externalId": 57070,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTLp/0f69867a-6725-446c-a66a-2438206176b0.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTLp/0f69867a-6725-446c-a66a-2438206176b0.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "005942",
+    "name": "DANGUBIC, NEMANJA",
+    "alias": "Dangubic",
+    "aliasRaw": "Dangubic",
+    "passportName": "NEMANJA",
+    "passportSurname": "DANGUBIC",
+    "jerseyName": "DANGUBIC",
+    "abbreviatedName": "Dangubic, N.",
+    "country": {
+     "code": "SRB",
+     "name": "Serbia"
+    },
+    "height": 204,
+    "weight": 99,
+    "birthDate": "1993-04-13T00:00:00",
+    "birthCountry": {
+     "code": "SRB",
+     "name": "Serbia"
+    },
+    "twitterAccount": "ndanga06",
+    "instagramAccount": "danga06",
+    "facebookAccount": "NemanjaDangubicBasketball",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-28T15:44:48.898",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "2",
+   "dorsalRaw": "2",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 57034,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/cb63dd32-23db-47ea-94c6-6b7fb0520fab.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/cb63dd32-23db-47ea-94c6-6b7fb0520fab.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "013028",
+    "name": "BAIOCCHI, MATTEO",
+    "alias": "BAIOCCHI, MATTEO",
+    "aliasRaw": "BAIOCCHI, MATTEO",
+    "passportName": "MATTEO",
+    "passportSurname": "BAIOCCHI",
+    "jerseyName": "BAIOCCHI",
+    "abbreviatedName": null,
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 196,
+    "weight": 90,
+    "birthDate": "2007-08-02T00:00:00",
+    "birthCountry": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-23T09:29:30.874",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "13",
+   "dorsalRaw": "13",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "VIRTUS BOLOGNA",
+   "externalId": 56969,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/b41b15f2-bc1e-44d6-8eef-c250aa50d95c.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/b41b15f2-bc1e-44d6-8eef-c250aa50d95c.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "015166",
+    "name": "CROWDER, JAE",
+    "alias": "CROWDER, COREY JAE",
+    "aliasRaw": "CROWDER, COREY JAE",
+    "passportName": "COREY JAE",
+    "passportSurname": "CROWDER",
+    "jerseyName": "CROWDER",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 195,
+    "weight": 116,
+    "birthDate": "1990-07-06T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:19.333",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "99",
+   "dorsalRaw": "99",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "VAQUEROS DE BAYAMON",
+   "externalId": 56891,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/40639706-c3c2-478d-9d64-e0e5f20ab561.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/40639706-c3c2-478d-9d64-e0e5f20ab561.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "011980",
+    "name": "SESTINA, NATHAN",
+    "alias": "SESTINA, NATHAN",
+    "aliasRaw": "SESTINA, NATHAN",
+    "passportName": "NATHAN MICHAEL",
+    "passportSurname": "SESTINA",
+    "jerseyName": "SESTINA",
+    "abbreviatedName": "",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 203,
+    "weight": 104,
+    "birthDate": "1997-05-12T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:19.041",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "77",
+   "dorsalRaw": "77",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "OLIMPIA MILAN",
+   "externalId": 56890,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/8ba46742-6769-488b-b657-85dce431176d.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/8ba46742-6769-488b-b657-85dce431176d.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "015165",
+    "name": "WATERS, TREMONT",
+    "alias": "WATERS, TREMONT RAYSHON",
+    "aliasRaw": "WATERS, TREMONT RAYSHON",
+    "passportName": "TREMONT RAYSHON",
+    "passportSurname": "WATERS",
+    "jerseyName": "WATERS",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 180,
+    "weight": 79,
+    "birthDate": "1998-01-10T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:18.712",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "51",
+   "dorsalRaw": "51",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "GIGANTES DE CAROLINA",
+   "externalId": 56889,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/d6e1e61f-236c-478e-920b-0df1f3779bbb.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/d6e1e61f-236c-478e-920b-0df1f3779bbb.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "006832",
+    "name": "PONS, YVES",
+    "alias": "PONS, YVES",
+    "aliasRaw": "PONS, YVES",
+    "passportName": "YVES",
+    "passportSurname": "PONS",
+    "jerseyName": "PONS",
+    "abbreviatedName": "Pons, Y.",
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 198,
+    "weight": 98,
+    "birthDate": "1999-05-07T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:18.277",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "35",
+   "dorsalRaw": "35",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "BC ANDORRA",
+   "externalId": 56888,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/0620101a-be18-44b4-b152-63a5ca49cd74.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/0620101a-be18-44b4-b152-63a5ca49cd74.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "015164",
+    "name": "BESSON, HUGO",
+    "alias": "BESSON, HUGO",
+    "aliasRaw": "BESSON, HUGO",
+    "passportName": "HUGO, ERIC",
+    "passportSurname": "BESSON",
+    "jerseyName": "HUGO",
+    "abbreviatedName": null,
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 194,
+    "weight": 90,
+    "birthDate": "2001-04-26T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:17.959",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "25",
+   "dorsalRaw": "25",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "TOFAS SK",
+   "externalId": 56887,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/600b9dfa-df21-4159-99e3-b95e4bd180f7.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/600b9dfa-df21-4159-99e3-b95e4bd180f7.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "003526",
+    "name": "LIGHTY, DAVID",
+    "alias": "Lighty",
+    "aliasRaw": "Lighty",
+    "passportName": "DAVID MAURICE",
+    "passportSurname": "LIGHTY JR",
+    "jerseyName": "LIGHTY",
+    "abbreviatedName": "Lighty, D.",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 198,
+    "weight": 100,
+    "birthDate": "1988-05-27T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "OSULighty23",
+    "instagramAccount": "the_lighty/",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:17.642",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "23",
+   "dorsalRaw": "23",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "LASC ASVEL",
+   "externalId": 56886,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/ca29fd28-aef3-414c-8b78-78525f8ac1eb.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/ca29fd28-aef3-414c-8b78-78525f8ac1eb.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "009035",
+    "name": "BOLOMBOY, JOEL",
+    "alias": "BOLOMBOY, JOEL",
+    "aliasRaw": "BOLOMBOY, JOEL",
+    "passportName": "JOEL",
+    "passportSurname": "BOLOMBOY",
+    "jerseyName": "BOLOMBOY",
+    "abbreviatedName": "Bolomboy, J.",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 204,
+    "weight": 103,
+    "birthDate": "1994-01-28T00:00:00",
+    "birthCountry": {
+     "code": "UKR",
+     "name": "Ukraine"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "bolomboy21/",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:17.4",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "21",
+   "dorsalRaw": "21",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "RED STAR",
+   "externalId": 56885,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/454d73d1-9f8a-4520-bdb9-2c67f6fcf1b7.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/454d73d1-9f8a-4520-bdb9-2c67f6fcf1b7.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "013900",
+    "name": "GACH, BOTH",
+    "alias": "GACH, BOTH",
+    "aliasRaw": "GACH, BOTH",
+    "passportName": "BOTH, TUT",
+    "passportSurname": "GACH",
+    "jerseyName": "GACH",
+    "abbreviatedName": null,
+    "country": {
+     "code": "SSD",
+     "name": "South Sudan"
+    },
+    "height": 200,
+    "weight": 90,
+    "birthDate": "1999-02-05T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:17.002",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "14",
+   "dorsalRaw": "14",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "JL BOURG",
+   "externalId": 56884,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/baa64b06-2320-4ee7-8a5c-2eac569b87c1.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/baa64b06-2320-4ee7-8a5c-2eac569b87c1.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "007483",
+    "name": "DOSSOU-YOVO, MATHIS",
+    "alias": "DOSSOU-YOVO, MATHIS",
+    "aliasRaw": "DOSSOU-YOVO, MATHIS",
+    "passportName": "MATHIS",
+    "passportSurname": "DOSSOU-YOVO",
+    "jerseyName": "DOSSOU-YOVO",
+    "abbreviatedName": "Dossou-Yovo, M.",
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 206,
+    "weight": 110,
+    "birthDate": "2000-11-06T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:16.56",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "12",
+   "dorsalRaw": "12",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "NANTERRE",
+   "externalId": 56883,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/9aeb9dc2-4447-484d-984d-c7a5e71c1f52.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/9aeb9dc2-4447-484d-984d-c7a5e71c1f52.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "000229",
+    "name": "JACKSON, EDWIN",
+    "alias": "Jackson",
+    "aliasRaw": "Jackson",
+    "passportName": "EDWIN PIERRE",
+    "passportSurname": "JACKSON",
+    "jerseyName": "JACKSON",
+    "abbreviatedName": "Jackson, E.",
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 190,
+    "weight": 92,
+    "birthDate": "1989-09-18T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "edjacks",
+    "instagramAccount": "edwinjackson11/",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:16.297",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "11",
+   "dorsalRaw": "11",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "LDLC ASVEL",
+   "externalId": 56882,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/7e64fb9a-87d0-4545-97af-2159b010f0aa.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/7e64fb9a-87d0-4545-97af-2159b010f0aa.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "015163",
+    "name": "MILLS, PATTY",
+    "alias": "MILLS, PATTY",
+    "aliasRaw": "MILLS, PATTY",
+    "passportName": "PATRICK",
+    "passportSurname": "MILLS",
+    "jerseyName": "MILLS",
+    "abbreviatedName": null,
+    "country": {
+     "code": "AUS",
+     "name": "Australia"
+    },
+    "height": 181,
+    "weight": 82,
+    "birthDate": "1988-08-11T00:00:00",
+    "birthCountry": {
+     "code": "AUS",
+     "name": "Australia"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:15.473",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "8",
+   "dorsalRaw": "8",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "TENERIF",
+   "externalId": 56881,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/5ba43974-6f81-4a02-8adb-ee2fa6b5ea74.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/5ba43974-6f81-4a02-8adb-ee2fa6b5ea74.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "015162",
+    "name": "WASHINGTON JR, TYTY",
+    "alias": "WASHINGTON JR, TYTY",
+    "aliasRaw": "WASHINGTON JR, TYTY",
+    "passportName": "TYRONE LEWIS",
+    "passportSurname": "WASHINGTON JR",
+    "jerseyName": "WASHINGTON JR",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 189,
+    "weight": 89,
+    "birthDate": "2001-11-15T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:15.106",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "3",
+   "dorsalRaw": "3",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "SAN DIEGO CLIPPERS",
+   "externalId": 56880,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/bbfbda68-7ac3-4213-9022-57559320954a.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/bbfbda68-7ac3-4213-9022-57559320954a.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "015161",
+    "name": "FODZO DADA, MARC-OWEN",
+    "alias": "FODZO DADA, MARC-OWEN",
+    "aliasRaw": "FODZO DADA, MARC-OWEN",
+    "passportName": "MARC-OWEN",
+    "passportSurname": "FODZO DADA",
+    "jerseyName": "FODZO DADA",
+    "abbreviatedName": null,
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 187,
+    "weight": 85,
+    "birthDate": "2006-11-11T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:14.785",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "1",
+   "dorsalRaw": "1",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "NANCY",
+   "externalId": 56879,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/d613be61-305f-4b48-9c51-5fc31e1011d6.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/d613be61-305f-4b48-9c51-5fc31e1011d6.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "013269",
+    "name": "CALE, MYLES",
+    "alias": "CALE, MYLES",
+    "aliasRaw": "CALE, MYLES",
+    "passportName": "MYLES ALEXANDER",
+    "passportSurname": "CALE",
+    "jerseyName": "CALE",
+    "abbreviatedName": "",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 198,
+    "weight": 95,
+    "birthDate": "1999-03-05T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-21T07:50:14.494",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "0",
+   "dorsalRaw": "0",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "FC BARCELONE",
+   "externalId": 56878,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/f809659a-6ca0-4d54-82db-a19c8e6b33a3.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/f809659a-6ca0-4d54-82db-a19c8e6b33a3.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "009400",
+    "name": "CASARIN, DAVIDE",
+    "alias": "CASARIN, DAVIDE",
+    "aliasRaw": "CASARIN, DAVIDE",
+    "passportName": "DAVIDE",
+    "passportSurname": "CASARIN",
+    "jerseyName": "CASARIN",
+    "abbreviatedName": "Casarin, D.",
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 197,
+    "weight": 87,
+    "birthDate": "2003-05-22T00:00:00",
+    "birthCountry": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-18T07:10:11.215",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "7",
+   "dorsalRaw": "7",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "REYER VENEZIA",
+   "externalId": 56876,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/9d63c99d-41a5-4a50-91d4-98f14d97fe0d.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/9d63c99d-41a5-4a50-91d4-98f14d97fe0d.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "011052",
+    "name": "MADAR, YAM",
+    "alias": "MADAR, YAM",
+    "aliasRaw": "MADAR, YAM",
+    "passportName": "YAM",
+    "passportSurname": "MADAR",
+    "jerseyName": "MADAR",
+    "abbreviatedName": "Madar, Y.",
+    "country": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "height": 190,
+    "weight": 78,
+    "birthDate": "2000-12-21T00:00:00",
+    "birthCountry": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "yam_madar11",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-17T14:48:08.24",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "26",
+   "dorsalRaw": "26",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "HAPOEL TEL AVIV",
+   "externalId": 56869,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/2ed6fb94-2e87-467d-89f6-67500e3e76b8.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/2ed6fb94-2e87-467d-89f6-67500e3e76b8.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "004132",
+    "name": "THEIS, DANIEL",
+    "alias": "Theis",
+    "aliasRaw": "Theis",
+    "passportName": "DANIEL",
+    "passportSurname": "THEIS",
+    "jerseyName": "THEIS",
+    "abbreviatedName": "Theis, D.",
+    "country": {
+     "code": "GER",
+     "name": "Germany"
+    },
+    "height": 204,
+    "weight": 113,
+    "birthDate": "1992-04-04T00:00:00",
+    "birthCountry": {
+     "code": "GER",
+     "name": "Germany"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-17T05:47:10.241",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "23",
+   "dorsalRaw": "23",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "MONACO",
+   "externalId": 56730,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/18a7b04c-9b8b-4999-a57f-936ac7384a4d.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/18a7b04c-9b8b-4999-a57f-936ac7384a4d.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "003550",
+    "name": "PARKER, TONY",
+    "alias": "PARKER, ANTHONY",
+    "aliasRaw": "PARKER, ANTHONY",
+    "passportName": "TONY",
+    "passportSurname": "PARKER",
+    "jerseyName": "",
+    "abbreviatedName": "Parker, A.",
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 0,
+    "weight": 0,
+    "birthDate": "1982-05-17T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "E",
+   "typeName": "Coach",
+   "active": true,
+   "startDate": "2026-09-16T10:26:15.891",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "",
+   "dorsalRaw": "",
+   "position": 0,
+   "positionName": null,
+   "lastTeam": "",
+   "externalId": 56727,
+   "images": {},
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "TFT",
+    "name": "KATTASH, ODED",
+    "alias": "KATTACHE, DAVID ODED",
+    "aliasRaw": "KATTACHE, DAVID ODED",
+    "passportName": "DAVID ODED",
+    "passportSurname": "KATTACHE",
+    "jerseyName": "",
+    "abbreviatedName": "Kattash, O.",
+    "country": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "height": 0,
+    "weight": 0,
+    "birthDate": "1974-10-10T00:00:00",
+    "birthCountry": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "E",
+   "typeName": "Coach",
+   "active": true,
+   "startDate": "2026-09-16T10:23:43.666",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "",
+   "dorsalRaw": "",
+   "position": 0,
+   "positionName": null,
+   "lastTeam": "",
+   "externalId": 56725,
+   "images": {},
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "BFJ",
+    "name": "MUMBRU, ALEX",
+    "alias": "Mumbru",
+    "aliasRaw": "Mumbru",
+    "passportName": "ALEX",
+    "passportSurname": "MUMBRU MURCIA",
+    "jerseyName": "MUMBRU",
+    "abbreviatedName": "Mumbru, A.",
+    "country": {
+     "code": "ESP",
+     "name": "Spain"
+    },
+    "height": 0,
+    "weight": 0,
+    "birthDate": "1979-06-12T00:00:00",
+    "birthCountry": {
+     "code": "ESP",
+     "name": "Spain"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "E",
+   "typeName": "Coach",
+   "active": true,
+   "startDate": "2026-09-15T08:33:38.37",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "",
+   "dorsalRaw": "",
+   "position": 0,
+   "positionName": null,
+   "lastTeam": "",
+   "externalId": 56700,
+   "images": {},
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "006707",
+    "name": "BALDASSO, TOMMASO",
+    "alias": "Baldasso",
+    "aliasRaw": "Baldasso",
+    "passportName": "TOMMASO",
+    "passportSurname": "BALDASSO",
+    "jerseyName": "Baldasso",
+    "abbreviatedName": "Baldasso, T.",
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 190,
+    "weight": 88,
+    "birthDate": "1998-01-29T00:00:00",
+    "birthCountry": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-15T08:13:13.512",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "11",
+   "dorsalRaw": "11",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "BERTRAM DERTHONA",
+   "externalId": 56699,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/3e053ce0-5004-4a46-bce2-367a572df87d.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/3e053ce0-5004-4a46-bce2-367a572df87d.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "011231",
+    "name": "BLOSSOMGAME, JARON",
+    "alias": "BLOSSOMGAME, JARON",
+    "aliasRaw": "BLOSSOMGAME, JARON",
+    "passportName": "JARON SAMUEL",
+    "passportSurname": "BLOSSOMGAME",
+    "jerseyName": "BLOSSOMGAME",
+    "abbreviatedName": "Blossomgame, J.",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 200,
+    "weight": 100,
+    "birthDate": "1993-09-16T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "jaronbgame",
+    "instagramAccount": "jaronbgame",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-12T10:11:21.65",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "4",
+   "dorsalRaw": "4",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "AS MONACO BASKET",
+   "externalId": 56521,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/a637e8aa-f631-445b-86ed-3b35a556c867.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/a637e8aa-f631-445b-86ed-3b35a556c867.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "008855",
+    "name": "WALKUP, THOMAS",
+    "alias": "WALKUP, THOMAS",
+    "aliasRaw": "WALKUP, THOMAS",
+    "passportName": "THOMAS RYAN",
+    "passportSurname": "WALKUP",
+    "jerseyName": "WALKUP",
+    "abbreviatedName": "Walkup, T.",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 193,
+    "weight": 90,
+    "birthDate": "1992-12-30T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "twalkup23",
+    "instagramAccount": "twalkup23/",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-11T13:44:46.982",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "44",
+   "dorsalRaw": "44",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "OLYMPIACOS BC",
+   "externalId": 56520,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/821535cc-04f7-4f35-9724-2024d5f3c831.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/821535cc-04f7-4f35-9724-2024d5f3c831.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "011212",
+    "name": "OKOBO, ELIE",
+    "alias": "OKOBO, ELIE",
+    "aliasRaw": "OKOBO, ELIE",
+    "passportName": "ELIE-FRANCK REY",
+    "passportSurname": "OKOBO",
+    "jerseyName": "OKOBO",
+    "abbreviatedName": "Okobo, E.",
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 190,
+    "weight": 95,
+    "birthDate": "1997-10-23T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "ElieOkobo_0",
+    "instagramAccount": "elieokobo/",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-11T13:44:46.741",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "0",
+   "dorsalRaw": "0",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "AS MONACO BASKET",
+   "externalId": 56519,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONy/dc1ea7ec-98de-473b-80ea-8c799a84504a.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONy/dc1ea7ec-98de-473b-80ea-8c799a84504a.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "009783",
+    "name": "COLSON, BONZIE",
+    "alias": "COLSON, BONZIE",
+    "aliasRaw": "COLSON, BONZIE",
+    "passportName": "BONZIE ALEXANDER",
+    "passportSurname": "COLSON II",
+    "jerseyName": "COLSON II",
+    "abbreviatedName": "Colson, B.",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 198,
+    "weight": 102,
+    "birthDate": "1996-01-12T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-10T12:33:58.975",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "50",
+   "dorsalRaw": "50",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "FENERBAHCE",
+   "externalId": 56465,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/87d131fa-c5bc-4ad6-806f-b8fcf07dd682.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/87d131fa-c5bc-4ad6-806f-b8fcf07dd682.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "015085",
+    "name": "WALLACE, KEATON",
+    "alias": "WALLACE, KEATON",
+    "aliasRaw": "WALLACE, KEATON",
+    "passportName": "KEATON LAF AYETTE",
+    "passportSurname": "WALLACE",
+    "jerseyName": "WALLACE",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 191,
+    "weight": 90,
+    "birthDate": "1999-02-26T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-10T12:33:58.718",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "17",
+   "dorsalRaw": "17",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "ATLANTA HAWKS",
+   "externalId": 56464,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/e02ac33d-71ab-48ad-a3f9-b80df4096093.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/e02ac33d-71ab-48ad-a3f9-b80df4096093.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "007990",
+    "name": "DIBARTOLOMEO, JOHN",
+    "alias": "DIBARTOLOMEO, JOHN",
+    "aliasRaw": "DIBARTOLOMEO, JOHN",
+    "passportName": "JOHN DANIEL",
+    "passportSurname": "DI BARTOLOMEO",
+    "jerseyName": "DIBARTOLOMEO",
+    "abbreviatedName": "DiBartolomeo, J.",
+    "country": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "height": 183,
+    "weight": 90,
+    "birthDate": "1991-06-20T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "j_dibarto12",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-10T12:33:58.429",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "12",
+   "dorsalRaw": "12",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 56463,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/fa17418f-980a-46d6-a5f3-ebd69bebb92d.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/fa17418f-980a-46d6-a5f3-ebd69bebb92d.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "010781",
+    "name": "LUNDBERG, IFFE",
+    "alias": "LUNDBERG, IFFE",
+    "aliasRaw": "LUNDBERG, IFFE",
+    "passportName": "GABRIEL",
+    "passportSurname": "LUNDBERG",
+    "jerseyName": "IFFE",
+    "abbreviatedName": "Lundberg, I.",
+    "country": {
+     "code": "DEN",
+     "name": "Denmark"
+    },
+    "height": 193,
+    "weight": 94,
+    "birthDate": "1994-12-04T00:00:00",
+    "birthCountry": {
+     "code": "DEN",
+     "name": "Denmark"
+    },
+    "twitterAccount": "IffeLundberg",
+    "instagramAccount": "iffelundberg/",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-10T12:33:58.134",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "0",
+   "dorsalRaw": "0",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 56462,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/63defe93-90f3-4b5d-a197-23a4401c4d63.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/63defe93-90f3-4b5d-a197-23a4401c4d63.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "KOW",
+    "name": "PASCUAL, XAVI",
+    "alias": "PASCUAL, XAVI",
+    "aliasRaw": "PASCUAL, XAVI",
+    "passportName": "XAVIER",
+    "passportSurname": "PASCUAL VIVES",
+    "jerseyName": "",
+    "abbreviatedName": "Pascual, X.",
+    "country": {
+     "code": "ESP",
+     "name": "Spain"
+    },
+    "height": 0,
+    "weight": 0,
+    "birthDate": "1972-09-09T00:00:00",
+    "birthCountry": {
+     "code": "ESP",
+     "name": "Spain"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "E",
+   "typeName": "Coach",
+   "active": true,
+   "startDate": "2026-09-09T15:47:18.594",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "",
+   "dorsalRaw": "",
+   "position": 0,
+   "positionName": null,
+   "lastTeam": "",
+   "externalId": 56367,
+   "images": {},
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "015029",
+    "name": "FRAZIER, TRENT",
+    "alias": "FRAZIER, TRENT",
+    "aliasRaw": "FRAZIER, TRENT",
+    "passportName": "TRENTON JAMAR",
+    "passportSurname": "FRAZIER",
+    "jerseyName": "FRAZIER",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 188,
+    "weight": 85,
+    "birthDate": "1998-09-08T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-09T15:42:10.418",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "1",
+   "dorsalRaw": "1",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "ZENIT ST. PETERSBURG",
+   "externalId": 56363,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/b8414f77-acc5-4101-bec2-522b8eca7002.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/b8414f77-acc5-4101-bec2-522b8eca7002.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "013381",
+    "name": "RAYMAN, WILLIAM",
+    "alias": "RAYMAN, WILLIAM",
+    "aliasRaw": "RAYMAN, WILLIAM",
+    "passportName": "WILLIAM HENRY",
+    "passportSurname": "RAYMAN",
+    "jerseyName": "RAYMAN",
+    "abbreviatedName": "",
+    "country": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "height": 203,
+    "weight": 98,
+    "birthDate": "1997-04-01T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-09T14:34:56.585",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "11",
+   "dorsalRaw": "11",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 56335,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/8d9e8529-db95-4e71-b212-68e2716504f6.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/8d9e8529-db95-4e71-b212-68e2716504f6.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014015",
+    "name": "BACOT JR., ARMANDO",
+    "alias": "BACOT JR., ARMANDO LINWOOD",
+    "aliasRaw": "BACOT JR., ARMANDO LINWOOD",
+    "passportName": "ARMANDO LINWOOD",
+    "passportSurname": "BACOT JR.",
+    "jerseyName": "BACOT JR",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 208,
+    "weight": 0,
+    "birthDate": "2000-03-06T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-09T14:34:56.301",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "5",
+   "dorsalRaw": "5",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "FENERBAHCE",
+   "externalId": 56334,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/e4a07b77-6908-4790-b710-7187f9a57537.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/e4a07b77-6908-4790-b710-7187f9a57537.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "013374",
+    "name": "DIOUF, MOUHAMET",
+    "alias": "DIOUF, MOUHAMET",
+    "aliasRaw": "DIOUF, MOUHAMET",
+    "passportName": "MOUHAMET RASSOUL",
+    "passportSurname": "DIOUF",
+    "jerseyName": "DIOUF",
+    "abbreviatedName": "",
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 208,
+    "weight": 105,
+    "birthDate": "2001-09-10T00:00:00",
+    "birthCountry": {
+     "code": "SEN",
+     "name": "Senegal"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-07T12:09:53.407",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "35",
+   "dorsalRaw": "35",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "VIRTUS BOLOGNA",
+   "externalId": 55862,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/44fceb26-24ea-4de5-b66b-724b5e569867.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/44fceb26-24ea-4de5-b66b-724b5e569867.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "001844",
+    "name": "HACKETT, DANIEL",
+    "alias": "Hackett",
+    "aliasRaw": "Hackett",
+    "passportName": "DANIEL LORENZO",
+    "passportSurname": "HACKETT",
+    "jerseyName": "HACKETT",
+    "abbreviatedName": "Hackett, D.",
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 196,
+    "weight": 97,
+    "birthDate": "1987-12-19T00:00:00",
+    "birthCountry": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "lorenzo_0_daniele/",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-07T12:09:53.188",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "23",
+   "dorsalRaw": "23",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "VIRTUS BOLOGNA",
+   "externalId": 55861,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/f3a04739-9830-4126-8c40-d7ac9b7ef187.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/f3a04739-9830-4126-8c40-d7ac9b7ef187.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014802",
+    "name": "BELLO, RASHEED",
+    "alias": "BELLO, RASHEED",
+    "aliasRaw": "BELLO, RASHEED",
+    "passportName": "ABDULRASHEED OLAMILEKAN",
+    "passportSurname": "BELLO",
+    "jerseyName": "BELLO",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 183,
+    "weight": 80,
+    "birthDate": "2003-07-21T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-07T12:09:52.96",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "0",
+   "dorsalRaw": "0",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "ANTWERP GIANTS",
+   "externalId": 55860,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/0cd10838-d234-40a2-869f-c7edb73fbe8b.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/0cd10838-d234-40a2-869f-c7edb73fbe8b.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014738",
+    "name": "KLINTMAN, BO",
+    "alias": "KLINTMAN, BO",
+    "aliasRaw": "KLINTMAN, BO",
+    "passportName": "BO",
+    "passportSurname": "KLINTMAN",
+    "jerseyName": "KLINTMAN",
+    "abbreviatedName": null,
+    "country": {
+     "code": "SWE",
+     "name": "Sweden"
+    },
+    "height": 205,
+    "weight": 95,
+    "birthDate": "2003-03-06T00:00:00",
+    "birthCountry": {
+     "code": "SWE",
+     "name": "Sweden"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-04T12:06:10.97",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "34",
+   "dorsalRaw": "34",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "DETROIT PISTONS",
+   "externalId": 55705,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/d0274316-1129-4094-87d7-1d434e9badd3.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/d0274316-1129-4094-87d7-1d434e9badd3.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014416",
+    "name": "EDWARDS, KESSLER",
+    "alias": "EDWARDS, KESSLER",
+    "aliasRaw": "EDWARDS, KESSLER",
+    "passportName": "KESSLER DONOVAN",
+    "passportSurname": "EDWARDS",
+    "jerseyName": "EDWARDS",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 204,
+    "weight": 105,
+    "birthDate": "2000-08-09T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-04T12:06:09.638",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "9",
+   "dorsalRaw": "9",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "HAPOEL TEL AVIV",
+   "externalId": 55704,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/2a8752bb-1e79-44fb-9f45-1f0ebcfb7465.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/2a8752bb-1e79-44fb-9f45-1f0ebcfb7465.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014737",
+    "name": "MOORE, WENDELL",
+    "alias": "MOORE, WENDELL",
+    "aliasRaw": "MOORE, WENDELL",
+    "passportName": "WENDELL HORACE",
+    "passportSurname": "MOORE",
+    "jerseyName": "MOORE",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 196,
+    "weight": 90,
+    "birthDate": "2001-09-18T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-04T12:06:09.287",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "8",
+   "dorsalRaw": "8",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "MOTOR CITY CRUISE",
+   "externalId": 55703,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/2d92fbef-34d7-4af0-8786-eda390ffbb6a.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/2d92fbef-34d7-4af0-8786-eda390ffbb6a.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "011837",
+    "name": "KOKILA, KEVIN",
+    "alias": "KOKILA, KEVIN",
+    "aliasRaw": "KOKILA, KEVIN",
+    "passportName": "KEVIN, MBALA",
+    "passportSurname": "KOKILA",
+    "jerseyName": "KOKILA",
+    "abbreviatedName": "",
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 205,
+    "weight": 110,
+    "birthDate": "2001-09-03T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-04T12:06:08.985",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "3",
+   "dorsalRaw": "3",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "JL BOURG",
+   "externalId": 55702,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/b44a739e-fa05-4702-ac81-474770eccf49.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/b44a739e-fa05-4702-ac81-474770eccf49.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "012707",
+    "name": "CARR, MARCUS",
+    "alias": "CARR, MARCUS JOSHUA",
+    "aliasRaw": "CARR, MARCUS JOSHUA",
+    "passportName": "MARCUS JOSHUA",
+    "passportSurname": "CARR",
+    "jerseyName": "MARCUS CARR",
+    "abbreviatedName": "",
+    "country": {
+     "code": "CAN",
+     "name": "Canada"
+    },
+    "height": 188,
+    "weight": 70,
+    "birthDate": "1999-06-06T00:00:00",
+    "birthCountry": {
+     "code": "CAN",
+     "name": "Canada"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-04T12:06:08.692",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "2",
+   "dorsalRaw": "2",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "WURZBURG BASKET",
+   "externalId": 55701,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/3c9492d7-56e9-4a4e-9d49-8d6c7c20b2c7.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/3c9492d7-56e9-4a4e-9d49-8d6c7c20b2c7.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "001133",
+    "name": "SHENGELIA, TORNIKE",
+    "alias": "Shengelia",
+    "aliasRaw": "Shengelia",
+    "passportName": "TORNIKE",
+    "passportSurname": "SHENGELIA",
+    "jerseyName": "SHENGELIA",
+    "abbreviatedName": "Shengelia, T.",
+    "country": {
+     "code": "GEO",
+     "name": "Georgia"
+    },
+    "height": 207,
+    "weight": 102,
+    "birthDate": "1991-10-05T00:00:00",
+    "birthCountry": {
+     "code": "GEO",
+     "name": "Georgia"
+    },
+    "twitterAccount": "TokoShengelia23",
+    "instagramAccount": "tshengel1a/",
+    "facebookAccount": "ShengeliaTornike/",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-03T13:23:51.875",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "23",
+   "dorsalRaw": "23",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "FC BARCELONA",
+   "externalId": 55674,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/e5269ade-cab3-4ddc-84df-0d58fb9adb9b.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/e5269ade-cab3-4ddc-84df-0d58fb9adb9b.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014027",
+    "name": "DIAKITE, MAMADI",
+    "alias": "DIAKITE, MAMADI",
+    "aliasRaw": "DIAKITE, MAMADI",
+    "passportName": "MAMADI",
+    "passportSurname": "DIAKITE",
+    "jerseyName": "DIAKITE",
+    "abbreviatedName": null,
+    "country": {
+     "code": "GUI",
+     "name": "Guinea"
+    },
+    "height": 206,
+    "weight": 100,
+    "birthDate": "1997-01-21T00:00:00",
+    "birthCountry": {
+     "code": "GUI",
+     "name": "Guinea"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-03T13:23:51.641",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "21",
+   "dorsalRaw": "21",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "SASKI BASCONIA",
+   "externalId": 55673,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/701d7d33-8770-49b9-9a81-210629ef427a.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/701d7d33-8770-49b9-9a81-210629ef427a.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014731",
+    "name": "MINTZ, DAVION",
+    "alias": "MINTZ, DAVION DEE LEE O'NEAL",
+    "aliasRaw": "MINTZ, DAVION DEE LEE O'NEAL",
+    "passportName": "DAVION DEE LEE ONEAL",
+    "passportSurname": "MINTZ",
+    "jerseyName": "MINTZ",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 195,
+    "weight": 88,
+    "birthDate": "1998-06-30T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-09-03T13:23:50.502",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "6",
+   "dorsalRaw": "6",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "WURZBURG BASKETS",
+   "externalId": 55672,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/83813e2e-120b-48e7-b65c-fd725e572040.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/83813e2e-120b-48e7-b65c-fd725e572040.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014108",
+    "name": "DIARRA, ALIOU",
+    "alias": "DIARRA, ALIOU FADIALA",
+    "aliasRaw": "DIARRA, ALIOU FADIALA",
+    "passportName": "ALIOU FADIALA",
+    "passportSurname": "DIARRA",
+    "jerseyName": "DIARRA",
+    "abbreviatedName": null,
+    "country": {
+     "code": "MLI",
+     "name": "Mali"
+    },
+    "height": 206,
+    "weight": 100,
+    "birthDate": "2001-12-31T00:00:00",
+    "birthCountry": {
+     "code": "MLI",
+     "name": "Mali"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:22:15.277",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "31",
+   "dorsalRaw": "31",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "VIRTUS BOLOGNA",
+   "externalId": 54930,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/622f5afe-0cda-41b3-8e86-f73efd580d9a.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/622f5afe-0cda-41b3-8e86-f73efd580d9a.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014219",
+    "name": "FERRARI, FRANCESCO",
+    "alias": "FERRARI, FRANCESCO",
+    "aliasRaw": "FERRARI, FRANCESCO",
+    "passportName": "FRANCESCO",
+    "passportSurname": "FERRARI",
+    "jerseyName": "FERRARI",
+    "abbreviatedName": null,
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 204,
+    "weight": 95,
+    "birthDate": "2005-08-18T00:00:00",
+    "birthCountry": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:22:15.04",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "24",
+   "dorsalRaw": "24",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "VIRTUS BOLOGNA",
+   "externalId": 54929,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/2c8a51e8-7003-4d2f-909f-208cb763fd00.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/2c8a51e8-7003-4d2f-909f-208cb763fd00.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014005",
+    "name": "ALSTON JR. , DERRICK",
+    "alias": "ALSTON JR. , DERRICK SAMUEL",
+    "aliasRaw": "ALSTON JR. , DERRICK SAMUEL",
+    "passportName": "DERRICK SAMUEL",
+    "passportSurname": "ALSTON JR.",
+    "jerseyName": "ALSTON",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 207,
+    "weight": 95,
+    "birthDate": "1997-09-17T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:22:14.554",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "21",
+   "dorsalRaw": "21",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "VIRTUS BOLOGNA",
+   "externalId": 54927,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/3351b25e-52eb-478a-ad83-0e1a659b6337.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONz/3351b25e-52eb-478a-ad83-0e1a659b6337.png"
+   },
+   "club": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "editorialName": "Virtus",
+    "tvCode": "VIR",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014012",
+    "name": "LEAF, TJ",
+    "alias": "LEAF, TJ",
+    "aliasRaw": "LEAF, TJ",
+    "passportName": "TY JACOB",
+    "passportSurname": "LEAF",
+    "jerseyName": "LEAF",
+    "abbreviatedName": null,
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 208,
+    "weight": 90,
+    "birthDate": "1997-04-30T00:00:00",
+    "birthCountry": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:00:45.751",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "22",
+   "dorsalRaw": "22",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 54853,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/edfbe4a4-e6d1-41ad-9638-d4638ba18adf.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOO0/edfbe4a4-e6d1-41ad-9638-d4638ba18adf.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014127",
+    "name": "BRISSETT, O'SHAE J",
+    "alias": "BRISSETT, O'SHAE J",
+    "aliasRaw": "BRISSETT, O'SHAE J",
+    "passportName": "OSHAE J",
+    "passportSurname": "BRISSETT",
+    "jerseyName": "BRISSETT",
+    "abbreviatedName": null,
+    "country": {
+     "code": "CAN",
+     "name": "Canada"
+    },
+    "height": 201,
+    "weight": 95,
+    "birthDate": "1998-06-20T00:00:00",
+    "birthCountry": {
+     "code": "CAN",
+     "name": "Canada"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:00:45.031",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "10",
+   "dorsalRaw": "10",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 54850,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/a5a60d09-ef95-4264-86a0-a558d353ef58.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/a5a60d09-ef95-4264-86a0-a558d353ef58.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "011219",
+    "name": "SORKIN, ROMAN",
+    "alias": "SORKIN, ROMAN",
+    "aliasRaw": "SORKIN, ROMAN",
+    "passportName": "ROMAN",
+    "passportSurname": "SORKIN",
+    "jerseyName": "SORKIN",
+    "abbreviatedName": "Sorkin, R.",
+    "country": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "height": 208,
+    "weight": 95,
+    "birthDate": "1996-08-11T00:00:00",
+    "birthCountry": {
+     "code": "BLR",
+     "name": "Belarus"
+    },
+    "twitterAccount": "RomannSorkin",
+    "instagramAccount": "romsorkin/",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:00:44.783",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "9",
+   "dorsalRaw": "9",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 54849,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/c056fe88-30e4-4adf-81b8-5817e9132d13.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/c056fe88-30e4-4adf-81b8-5817e9132d13.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "006020",
+    "name": "EBO, AMIT",
+    "alias": "Ebo",
+    "aliasRaw": "Ebo",
+    "passportName": "AMIT",
+    "passportSurname": "EBO",
+    "jerseyName": "EBO",
+    "abbreviatedName": "Ebo, A.",
+    "country": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "height": 180,
+    "weight": 90,
+    "birthDate": "1999-10-06T00:00:00",
+    "birthCountry": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:00:44.071",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "3",
+   "dorsalRaw": "3",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 54846,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/75c89b2d-83f3-49b3-a390-c54c82bafa4e.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/75c89b2d-83f3-49b3-a390-c54c82bafa4e.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014120",
+    "name": "LAVI, GUR",
+    "alias": "GUR , LAVI",
+    "aliasRaw": "GUR , LAVI",
+    "passportName": "GUR GUR EL",
+    "passportSurname": "LAVI",
+    "jerseyName": "LAVI",
+    "abbreviatedName": null,
+    "country": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "height": 200,
+    "weight": 90,
+    "birthDate": "2001-03-27T00:00:00",
+    "birthCountry": {
+     "code": "ISR",
+     "name": "Israel"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:00:43.849",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "4",
+   "dorsalRaw": "4",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 54845,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/3eb8e1e5-40b5-4312-9582-1a95ceb03e73.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/3eb8e1e5-40b5-4312-9582-1a95ceb03e73.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "013699",
+    "name": "CLARK III, JIMMY",
+    "alias": "CLARK III, JIMMY",
+    "aliasRaw": "CLARK III, JIMMY",
+    "passportName": "JIMMY",
+    "passportSurname": "CLARK JR III",
+    "jerseyName": "CLARK III",
+    "abbreviatedName": "",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 190,
+    "weight": 83,
+    "birthDate": "2001-04-04T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:00:43.363",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "2",
+   "dorsalRaw": "2",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 54843,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/006c60ff-e935-4695-8889-a1ab9a512eff.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/006c60ff-e935-4695-8889-a1ab9a512eff.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "006835",
+    "name": "HOARD, JAYLEN",
+    "alias": "Hoard",
+    "aliasRaw": "Hoard",
+    "passportName": "JAYLEN TREMELL",
+    "passportSurname": "HOARD",
+    "jerseyName": "HOARD",
+    "abbreviatedName": "Hoard, J.",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 204,
+    "weight": 98,
+    "birthDate": "1999-03-30T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T08:00:43.131",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "1",
+   "dorsalRaw": "1",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "MACCABI TEL AVIV",
+   "externalId": 54842,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/f984c4c4-4a29-4483-8f55-b6bb6bb0e2a0.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/f984c4c4-4a29-4483-8f55-b6bb6bb0e2a0.png"
+   },
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "012618",
+    "name": "MASSA, BODIAN",
+    "alias": "MASSA, BODIAN",
+    "aliasRaw": "MASSA, BODIAN",
+    "passportName": "BODIAN",
+    "passportSurname": "MASSA",
+    "jerseyName": "MASSA",
+    "abbreviatedName": "",
+    "country": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "height": 210,
+    "weight": 108,
+    "birthDate": "1997-10-21T00:00:00",
+    "birthCountry": {
+     "code": "FRA",
+     "name": "France"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T07:58:14.386",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "10",
+   "dorsalRaw": "10",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "ASVEL BASKET",
+   "externalId": 54839,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/4f3bb25d-b835-4e0e-9159-8c1635c4ce2a.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS3/4f3bb25d-b835-4e0e-9159-8c1635c4ce2a.png"
+   },
+   "club": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "editorialName": "ASVEL",
+    "tvCode": "ASV",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "008325",
+    "name": "KAMENJAS, KENAN",
+    "alias": "KAMENJAS, KENAN",
+    "aliasRaw": "KAMENJAS, KENAN",
+    "passportName": "KENAN",
+    "passportSurname": "KAMENJAS",
+    "jerseyName": "KAMENJAS",
+    "abbreviatedName": "Kamenjas, K.",
+    "country": {
+     "code": "BIH",
+     "name": "Bosnia and Herzegovina"
+    },
+    "height": 207,
+    "weight": 110,
+    "birthDate": "2000-01-17T00:00:00",
+    "birthCountry": {
+     "code": "BIH",
+     "name": "Bosnia and Herzegovina"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": false,
+   "startDate": "2026-08-12T07:41:25.555",
+   "endDate": "2026-09-17T14:39:15.355",
+   "order": 0,
+   "dorsal": "34",
+   "dorsalRaw": "34",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "",
+   "externalId": 54785,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/5b0bd75f-af22-4996-84a9-d0d648f79bf3.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/5b0bd75f-af22-4996-84a9-d0d648f79bf3.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "011194",
+    "name": "PETRUSEV, FILIP",
+    "alias": "PETRUSEV, FILIP",
+    "aliasRaw": "PETRUSEV, FILIP",
+    "passportName": "FILIP",
+    "passportSurname": "PETRUSEV",
+    "jerseyName": "PETRUŠEV",
+    "abbreviatedName": "Petrusev, F.",
+    "country": {
+     "code": "SRB",
+     "name": "Serbia"
+    },
+    "height": 211,
+    "weight": 104,
+    "birthDate": "2000-04-15T00:00:00",
+    "birthCountry": {
+     "code": "SRB",
+     "name": "Serbia"
+    },
+    "twitterAccount": "petrusevfilip",
+    "instagramAccount": "filip3petrusev",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T07:41:25.335",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "30",
+   "dorsalRaw": "30",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 54784,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/646836ea-3fdd-498b-ab6c-ccbea13061b0.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/646836ea-3fdd-498b-ab6c-ccbea13061b0.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "012796",
+    "name": "KABENGELE, MFIONDU",
+    "alias": "KABENGELE, MFIONDU",
+    "aliasRaw": "KABENGELE, MFIONDU",
+    "passportName": "MFIONDU",
+    "passportSurname": "TSHIMANGA KABENGELE",
+    "jerseyName": "KABENGELE",
+    "abbreviatedName": "",
+    "country": {
+     "code": "CAN",
+     "name": "Canada"
+    },
+    "height": 208,
+    "weight": 120,
+    "birthDate": "1997-08-14T00:00:00",
+    "birthCountry": {
+     "code": "CAN",
+     "name": "Canada"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T07:41:25.085",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "17",
+   "dorsalRaw": "17",
+   "position": 3,
+   "positionName": "Center",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 54783,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/0bbbab43-98f1-4296-a58b-20f841bb5133.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/0bbbab43-98f1-4296-a58b-20f841bb5133.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "006540",
+    "name": "MUSA, DZANAN",
+    "alias": "MUSA, DZANAN",
+    "aliasRaw": "MUSA, DZANAN",
+    "passportName": "DZANAN",
+    "passportSurname": "MUSA",
+    "jerseyName": "MUSA",
+    "abbreviatedName": "Musa, D.",
+    "country": {
+     "code": "BIH",
+     "name": "Bosnia and Herzegovina"
+    },
+    "height": 206,
+    "weight": 102,
+    "birthDate": "1999-05-08T00:00:00",
+    "birthCountry": {
+     "code": "BIH",
+     "name": "Bosnia and Herzegovina"
+    },
+    "twitterAccount": "DzananM13",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T07:41:24.859",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "13",
+   "dorsalRaw": "13",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 54782,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/23d74c36-1398-44c2-bde6-1a14ba013993.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/23d74c36-1398-44c2-bde6-1a14ba013993.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "014031",
+    "name": "KONDIC, KOSTA",
+    "alias": "KONDIC, KOSTA",
+    "aliasRaw": "KONDIC, KOSTA",
+    "passportName": "KOSTA",
+    "passportSurname": "KONDIC",
+    "jerseyName": "KONDIC",
+    "abbreviatedName": null,
+    "country": {
+     "code": "SRB",
+     "name": "Serbia"
+    },
+    "height": 193,
+    "weight": 89,
+    "birthDate": "2001-08-05T00:00:00",
+    "birthCountry": {
+     "code": "BIH",
+     "name": "Bosnia and Herzegovina"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T07:41:24.613",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "11",
+   "dorsalRaw": "11",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 54781,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/bc9bc395-efb1-46ff-8eee-039093e0f397.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/bc9bc395-efb1-46ff-8eee-039093e0f397.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "012795",
+    "name": "ANDERSON, JUSTIN",
+    "alias": "ANDERSON, JUSTIN LAMAR",
+    "aliasRaw": "ANDERSON, JUSTIN LAMAR",
+    "passportName": "JUSTIN LAMAR",
+    "passportSurname": "ANDERSON",
+    "jerseyName": "ANDERSON",
+    "abbreviatedName": "",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 198,
+    "weight": 104,
+    "birthDate": "1993-11-19T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": false,
+   "startDate": "2026-08-12T07:41:24.38",
+   "endDate": "2026-12-03T10:15:07.449",
+   "order": 0,
+   "dorsal": "1",
+   "dorsalRaw": "1",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 54780,
+   "images": {
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/549694d6-9e5b-4c11-b9fc-a06f8207a271.png",
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/549694d6-9e5b-4c11-b9fc-a06f8207a271.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "003458",
+    "name": "BERTANS, DAVIS",
+    "alias": "Bertans",
+    "aliasRaw": "Bertans",
+    "passportName": "DAVIS",
+    "passportSurname": "BERTANS",
+    "jerseyName": "BERTANS",
+    "abbreviatedName": "Bertans, D.",
+    "country": {
+     "code": "LAT",
+     "name": "Latvia"
+    },
+    "height": 210,
+    "weight": 100,
+    "birthDate": "1992-11-12T00:00:00",
+    "birthCountry": {
+     "code": "LAT",
+     "name": "Latvia"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T07:41:24.153",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "8",
+   "dorsalRaw": "8",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 54779,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/a8eba30d-2ec0-4169-9b31-a393345480c5.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/a8eba30d-2ec0-4169-9b31-a393345480c5.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "002661",
+    "name": "PREPELIC, KLEMEN",
+    "alias": "Prepelic",
+    "aliasRaw": "Prepelic",
+    "passportName": "KLEMEN",
+    "passportSurname": "PREPELIC",
+    "jerseyName": "PREPELIC",
+    "abbreviatedName": "Prepelic, K.",
+    "country": {
+     "code": "SLO",
+     "name": "Slovenia"
+    },
+    "height": 192,
+    "weight": 92,
+    "birthDate": "1992-10-20T00:00:00",
+    "birthCountry": {
+     "code": "SLO",
+     "name": "Slovenia"
+    },
+    "twitterAccount": "prle_10",
+    "instagramAccount": "prepelicklemen",
+    "facebookAccount": "klemen.prepelic.3",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T07:41:23.923",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "7",
+   "dorsalRaw": "7",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 54778,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/2b6e8cc2-c349-437c-9512-d5cd7f2eca04.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/2b6e8cc2-c349-437c-9512-d5cd7f2eca04.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "003527",
+    "name": "ABASS, AWUDU",
+    "alias": "Abass",
+    "aliasRaw": "Abass",
+    "passportName": "AWUDU ABASS",
+    "passportSurname": "ABASS",
+    "jerseyName": "ABASS",
+    "abbreviatedName": "Abass, A.",
+    "country": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "height": 200,
+    "weight": 100,
+    "birthDate": "1993-01-27T00:00:00",
+    "birthCountry": {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "abibass23",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": false,
+   "startDate": "2026-08-12T07:41:23.721",
+   "endDate": "2026-08-31T10:59:56.248",
+   "order": 0,
+   "dorsal": "5",
+   "dorsalRaw": "5",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "",
+   "externalId": 54777,
+   "images": {},
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "011286",
+    "name": "BACON, DWAYNE",
+    "alias": "BACON, DWAYNE",
+    "aliasRaw": "BACON, DWAYNE",
+    "passportName": "DWAYNE LEE",
+    "passportSurname": "BACON JR",
+    "jerseyName": "BACON",
+    "abbreviatedName": "Bacon, D.",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 204,
+    "weight": 104,
+    "birthDate": "1995-08-30T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "dbacon",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-12T07:41:23.503",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "3",
+   "dorsalRaw": "3",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 54776,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/7fb63419-56e1-48f8-ab5b-e5a6a3042215.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/7fb63419-56e1-48f8-ab5b-e5a6a3042215.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "005942",
+    "name": "DANGUBIC, NEMANJA",
+    "alias": "Dangubic",
+    "aliasRaw": "Dangubic",
+    "passportName": "NEMANJA",
+    "passportSurname": "DANGUBIC",
+    "jerseyName": "DANGUBIC",
+    "abbreviatedName": "Dangubic, N.",
+    "country": {
+     "code": "SRB",
+     "name": "Serbia"
+    },
+    "height": 204,
+    "weight": 99,
+    "birthDate": "1993-04-13T00:00:00",
+    "birthCountry": {
+     "code": "SRB",
+     "name": "Serbia"
+    },
+    "twitterAccount": "ndanga06",
+    "instagramAccount": "danga06",
+    "facebookAccount": "NemanjaDangubicBasketball",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": false,
+   "startDate": "2026-08-12T07:41:23.269",
+   "endDate": "2026-09-17T14:39:15.19",
+   "order": 0,
+   "dorsal": "2",
+   "dorsalRaw": "2",
+   "position": 2,
+   "positionName": "Forward",
+   "lastTeam": "",
+   "externalId": 54775,
+   "images": {},
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  },
+  {
+   "person": {
+    "code": "012606",
+    "name": "WRIGHT IV, MCKINLEY",
+    "alias": "WRIGHT IV, MCKINLEY",
+    "aliasRaw": "WRIGHT IV, MCKINLEY",
+    "passportName": "MCKINLEY",
+    "passportSurname": "WRIGHT IV",
+    "jerseyName": "WRIGHT IV",
+    "abbreviatedName": "",
+    "country": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "height": 182,
+    "weight": 90,
+    "birthDate": "1998-10-25T00:00:00",
+    "birthCountry": {
+     "code": "USA",
+     "name": "United States of America"
+    },
+    "twitterAccount": "",
+    "instagramAccount": "",
+    "facebookAccount": "",
+    "isReferee": false,
+    "images": {}
+   },
+   "type": "J",
+   "typeName": "Player",
+   "active": true,
+   "startDate": "2026-08-11T10:25:22.916",
+   "endDate": "2027-06-30T00:00:00",
+   "order": 0,
+   "dorsal": "25",
+   "dorsalRaw": "25",
+   "position": 1,
+   "positionName": "Guard",
+   "lastTeam": "DUBAI BASKETBALL",
+   "externalId": 54738,
+   "images": {
+    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/3ba17637-8f86-49cd-a1ea-33abf8a3a658.png",
+    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/3ba17637-8f86-49cd-a1ea-33abf8a3a658.png"
+   },
+   "club": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "editorialName": "Dubai",
+    "tvCode": "DUB",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
+   },
+   "season": {
+    "name": "EuroLeague 2026-27",
+    "code": "E2026",
+    "alias": "2026-27",
+    "competitionCode": "E",
+    "year": 2026,
+    "startDate": "2026-07-01T00:00:00"
+   }
+  }
+ ],
+ "total": 76
+}
