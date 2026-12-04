@@ -1,0 +1,101 @@
+// Reads the data files written by `elfantasy site-data` and checks each one against the schema
+// files in schemas/site-data/ before anything uses it. Imported by the build check script, which
+// Node runs directly, so this module imports only Node built-ins and packages.
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import Ajv2020 from "ajv/dist/2020.js";
+import type { ErrorObject } from "ajv";
+
+export type Meta = { season: string; season_label: string; generated_at: string };
+export type SiteData = { meta: Meta };
+
+/** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
+const PER_PLAYER_SCHEMA = "player.schema.json";
+const PER_PLAYER_FOLDER = "players";
+const SCHEMA_SUFFIX = ".schema.json";
+
+/** The folder named by SITE_DATA_DIR, or the committed sample data. Relative paths resolve from
+ * the working directory, which is web/ under every `pnpm --dir web` command. */
+export function siteDataDir(): string {
+  const chosen = process.env.SITE_DATA_DIR;
+  return path.resolve(chosen ? chosen : "sample-data");
+}
+
+/** The schema files committed next to the Python package; the site keeps no copy. */
+export function schemaDir(): string {
+  return path.resolve("..", "schemas", "site-data");
+}
+
+function describeError(error: ErrorObject | undefined): string {
+  if (!error) return "does not match its schema";
+  const where = `at ${error.instancePath || "/"}`;
+  if (error.keyword === "additionalProperties") {
+    return `${where} ${error.message} ('${String(error.params.additionalProperty)}')`;
+  }
+  return `${where} ${error.message}`;
+}
+
+function jsonFiles(dir: string): string[] {
+  return readdirSync(dir)
+    .filter((name) => name.endsWith(".json") && statSync(path.join(dir, name)).isFile())
+    .sort();
+}
+
+/**
+ * Checks a data folder. Returns one line per failing file, "<file>: <first fault>", in file
+ * order; an empty list means every file passed.
+ */
+export function checkSiteData(dataDir: string, schemas: string = schemaDir()): string[] {
+  if (!existsSync(dataDir) || !statSync(dataDir).isDirectory()) {
+    return [`${dataDir}: the data folder does not exist`];
+  }
+  const ajv = new Ajv2020({ allErrors: false });
+  const schemaNames = readdirSync(schemas)
+    .filter((name) => name.endsWith(SCHEMA_SUFFIX))
+    .sort();
+  const validators = new Map(
+    schemaNames.map((name) => [name, ajv.compile(JSON.parse(readFileSync(path.join(schemas, name), "utf8")))]),
+  );
+  const problems: Array<[string, string]> = [];
+
+  const checkFile = (shown: string, file: string, schemaName: string) => {
+    const validate = validators.get(schemaName);
+    if (!validate) return problems.push([shown, `no schema ${schemaName} checks this file`]);
+    if (!existsSync(file)) return problems.push([shown, "the file is missing"]);
+    let value: unknown;
+    try {
+      value = JSON.parse(readFileSync(file, "utf8"));
+    } catch (error) {
+      return problems.push([shown, `not valid JSON (${(error as Error).message})`]);
+    }
+    if (!validate(value)) problems.push([shown, describeError(validate.errors?.[0])]);
+  };
+
+  const required = schemaNames.filter((name) => name !== PER_PLAYER_SCHEMA).map((name) => name.slice(0, -SCHEMA_SUFFIX.length) + ".json");
+  const topLevel = new Set([...required, ...jsonFiles(dataDir)]);
+  for (const name of topLevel) {
+    checkFile(name, path.join(dataDir, name), name.replace(/\.json$/, SCHEMA_SUFFIX));
+  }
+
+  const playersDir = path.join(dataDir, PER_PLAYER_FOLDER);
+  if (existsSync(playersDir) && statSync(playersDir).isDirectory()) {
+    for (const name of jsonFiles(playersDir)) {
+      checkFile(`${PER_PLAYER_FOLDER}/${name}`, path.join(playersDir, name), PER_PLAYER_SCHEMA);
+    }
+  }
+
+  return problems
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([file, fault]) => `${file}: ${fault}`);
+}
+
+export class SiteDataError extends Error {}
+
+/** Checks the data folder and returns what the pages need; throws when any file fails. */
+export function readSiteData(dataDir: string = siteDataDir()): SiteData {
+  const problems = checkSiteData(dataDir);
+  if (problems.length > 0) {
+    throw new SiteDataError(`Site data in ${dataDir} failed the check:\n${problems.join("\n")}`);
+  }
+  return { meta: JSON.parse(readFileSync(path.join(dataDir, "meta.json"), "utf8")) as Meta };
+}

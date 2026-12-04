@@ -1,0 +1,3494 @@
+{
+ "players": [
+  {
+   "code": "000229",
+   "slug": "edwin-jackson",
+   "fantasy_id": 4005,
+   "name": "Edwin Jackson",
+   "surname": "Jackson",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "11"
+  },
+  {
+   "code": "000796",
+   "slug": "nikola-mirotic",
+   "fantasy_id": 3773,
+   "name": "Nikola Mirotic",
+   "surname": "Mirotic",
+   "club": "PAM",
+   "position": "Forward",
+   "shirt_number": "33"
+  },
+  {
+   "code": "000898",
+   "slug": "jonas-valanciunas",
+   "fantasy_id": 11549,
+   "name": "Jonas Valanciunas",
+   "surname": "Valanciunas",
+   "club": "ZAL",
+   "position": "Center",
+   "shirt_number": "17"
+  },
+  {
+   "code": "001133",
+   "slug": "tornike-shengelia",
+   "fantasy_id": 3774,
+   "name": "Tornike Shengelia",
+   "surname": "Shengelia",
+   "club": "DUB",
+   "position": "Forward",
+   "shirt_number": "23"
+  },
+  {
+   "code": "001255",
+   "slug": "kostas-papanikolaou",
+   "fantasy_id": 3867,
+   "name": "Kostas Papanikolaou",
+   "surname": "Papanikolaou",
+   "club": "OLY",
+   "position": "Forward",
+   "shirt_number": "16"
+  },
+  {
+   "code": "001288",
+   "slug": "vladimir-lucic",
+   "fantasy_id": 3859,
+   "name": "Vladimir Lucic",
+   "surname": "Lucic",
+   "club": "MUN",
+   "position": "Forward",
+   "shirt_number": "11"
+  },
+  {
+   "code": "001518",
+   "slug": "giampaolo-ricci",
+   "fantasy_id": 4012,
+   "name": "Giampaolo Ricci",
+   "surname": "Ricci",
+   "club": "MIL",
+   "position": "Forward",
+   "shirt_number": "17"
+  },
+  {
+   "code": "001557",
+   "slug": "niels-giffey",
+   "fantasy_id": 3986,
+   "name": "Niels Giffey",
+   "surname": "Giffey",
+   "club": "MUN",
+   "position": "Forward",
+   "shirt_number": "5"
+  },
+  {
+   "code": "001844",
+   "slug": "daniel-hackett",
+   "fantasy_id": 3886,
+   "name": "Daniel Hackett",
+   "surname": "Hackett",
+   "club": "VIR",
+   "position": "Guard",
+   "shirt_number": "23"
+  },
+  {
+   "code": "001926",
+   "slug": "kostas-sloukas",
+   "fantasy_id": 3779,
+   "name": "Kostas Sloukas",
+   "surname": "Sloukas",
+   "club": "PAN",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "002328",
+   "slug": "marius-grigonis",
+   "fantasy_id": 3918,
+   "name": "Marius Grigonis",
+   "surname": "Grigonis",
+   "club": "ZAL",
+   "position": "Forward",
+   "shirt_number": "40"
+  },
+  {
+   "code": "002329",
+   "slug": "edgaras-ulanovas",
+   "fantasy_id": 3852,
+   "name": "Edgaras Ulanovas",
+   "surname": "Ulanovas",
+   "club": "ZAL",
+   "position": "Forward",
+   "shirt_number": "92"
+  },
+  {
+   "code": "002580",
+   "slug": "vasilije-micic",
+   "fantasy_id": 7193,
+   "name": "Vasilije Micic",
+   "surname": "Micic",
+   "club": "HTA",
+   "position": "Guard",
+   "shirt_number": "22"
+  },
+  {
+   "code": "002661",
+   "slug": "klemen-prepelic",
+   "fantasy_id": 7228,
+   "name": "Klemen Prepelic",
+   "surname": "Prepelic",
+   "club": "DUB",
+   "position": "Guard",
+   "shirt_number": "7"
+  },
+  {
+   "code": "002676",
+   "slug": "arnas-butkevicius",
+   "fantasy_id": 4375,
+   "name": "Arnas Butkevicius",
+   "surname": "Butkevicius",
+   "club": "ZAL",
+   "position": "Forward",
+   "shirt_number": "51"
+  },
+  {
+   "code": "002849",
+   "slug": "nicolo-melli",
+   "fantasy_id": 3801,
+   "name": "Nicolo Melli",
+   "surname": "Melli",
+   "club": "ULK",
+   "position": "Forward",
+   "shirt_number": "4"
+  },
+  {
+   "code": "002939",
+   "slug": "tomas-satoransky",
+   "fantasy_id": 3841,
+   "name": "Tomas Satoransky",
+   "surname": "Satoransky",
+   "club": "HTA",
+   "position": "Guard",
+   "shirt_number": "13"
+  },
+  {
+   "code": "002968",
+   "slug": "sertac-sanli",
+   "fantasy_id": 3984,
+   "name": "Sertac Sanli",
+   "surname": "Sanli",
+   "club": "ULK",
+   "position": "Center",
+   "shirt_number": "5"
+  },
+  {
+   "code": "002969",
+   "slug": "melih-mahmutoglu",
+   "fantasy_id": 4000,
+   "name": "Melih Mahmutoglu",
+   "surname": "Mahmutoglu",
+   "club": "ULK",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "003048",
+   "slug": "bryant-dunston",
+   "fantasy_id": 3947,
+   "name": "Bryant Dunston",
+   "surname": "Dunston",
+   "club": "OLY",
+   "position": "Center",
+   "shirt_number": "42"
+  },
+  {
+   "code": "003091",
+   "slug": "metecan-birsen",
+   "fantasy_id": 4008,
+   "name": "Metecan Birsen",
+   "surname": "Birsen",
+   "club": "BES",
+   "position": "Forward",
+   "shirt_number": "11"
+  },
+  {
+   "code": "003112",
+   "slug": "dario-saric",
+   "fantasy_id": 11487,
+   "name": "Dario Saric",
+   "surname": "Saric",
+   "club": "IST",
+   "position": "Forward",
+   "shirt_number": "5"
+  },
+  {
+   "code": "003458",
+   "slug": "davis-bertans",
+   "fantasy_id": 7216,
+   "name": "Davis Bertans",
+   "surname": "Bertans",
+   "club": "DUB",
+   "position": "Forward",
+   "shirt_number": "8"
+  },
+  {
+   "code": "003469",
+   "slug": "sasha-vezenkov",
+   "fantasy_id": 3766,
+   "name": "Sasha Vezenkov",
+   "surname": "Vezenkov",
+   "club": "OLY",
+   "position": "Forward",
+   "shirt_number": "14"
+  },
+  {
+   "code": "003526",
+   "slug": "david-lighty",
+   "fantasy_id": 3985,
+   "name": "David Lighty",
+   "surname": "Lighty",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "23"
+  },
+  {
+   "code": "003527",
+   "slug": "awudu-abass",
+   "fantasy_id": 7230,
+   "name": "Awudu Abass",
+   "surname": "Abass",
+   "club": "VIR",
+   "position": "Forward",
+   "shirt_number": "50"
+  },
+  {
+   "code": "003733",
+   "slug": "alberto-abalde",
+   "fantasy_id": 3991,
+   "name": "Alberto Abalde",
+   "surname": "Abalde",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "6"
+  },
+  {
+   "code": "003783",
+   "slug": "berk-ugurlu",
+   "fantasy_id": 4088,
+   "name": "Berk Ugurlu",
+   "surname": "Ugurlu",
+   "club": "BES",
+   "position": "Guard",
+   "shirt_number": "6"
+  },
+  {
+   "code": "003842",
+   "slug": "mathias-lessort",
+   "fantasy_id": 3768,
+   "name": "Mathias Lessort",
+   "surname": "Lessort",
+   "club": "PAN",
+   "position": "Center",
+   "shirt_number": "26"
+  },
+  {
+   "code": "003941",
+   "slug": "nikola-milutinov",
+   "fantasy_id": 3782,
+   "name": "Nikola Milutinov",
+   "surname": "Milutinov",
+   "club": "OLY",
+   "position": "Center",
+   "shirt_number": "33"
+  },
+  {
+   "code": "003958",
+   "slug": "johannes-thiemann",
+   "fantasy_id": 11504,
+   "name": "Johannes Thiemann",
+   "surname": "Thiemann",
+   "club": "MUN",
+   "position": "Center",
+   "shirt_number": "32"
+  },
+  {
+   "code": "004004",
+   "slug": "marko-guduric",
+   "fantasy_id": 3875,
+   "name": "Marko Guduric",
+   "surname": "Guduric",
+   "club": "MIL",
+   "position": "Guard",
+   "shirt_number": "23"
+  },
+  {
+   "code": "004007",
+   "slug": "ognjen-dobric",
+   "fantasy_id": 3950,
+   "name": "Ognjen Dobric",
+   "surname": "Dobric",
+   "club": "RED",
+   "position": "Forward",
+   "shirt_number": "13"
+  },
+  {
+   "code": "004132",
+   "slug": "daniel-theis",
+   "fantasy_id": 4882,
+   "name": "Daniel Theis",
+   "surname": "Theis",
+   "club": "TEL",
+   "position": "Center",
+   "shirt_number": "23"
+  },
+  {
+   "code": "004194",
+   "slug": "joffrey-lauvergne",
+   "fantasy_id": 3845,
+   "name": "Joffrey Lauvergne",
+   "surname": "Lauvergne",
+   "club": "PAR",
+   "position": "Center",
+   "shirt_number": "77"
+  },
+  {
+   "code": "004508",
+   "slug": "andreas-obst",
+   "fantasy_id": 3946,
+   "name": "Andreas Obst",
+   "surname": "Obst",
+   "club": "MUN",
+   "position": "Guard",
+   "shirt_number": "13"
+  },
+  {
+   "code": "004554",
+   "slug": "ante-zizic",
+   "fantasy_id": 3898,
+   "name": "Ante Zizic",
+   "surname": "Zizic",
+   "club": "BES",
+   "position": "Center",
+   "shirt_number": "41"
+  },
+  {
+   "code": "004761",
+   "slug": "vanja-marinkovic",
+   "fantasy_id": 3971,
+   "name": "Vanja Marinkovic",
+   "surname": "Marinkovic",
+   "club": "PAR",
+   "position": "Guard",
+   "shirt_number": "9"
+  },
+  {
+   "code": "004846",
+   "slug": "bar-timor",
+   "fantasy_id": 4551,
+   "name": "Bar Timor",
+   "surname": "Timor",
+   "club": "HTA",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "004888",
+   "slug": "will-clyburn",
+   "fantasy_id": 3777,
+   "name": "Will Clyburn",
+   "surname": "Clyburn",
+   "club": "ULK",
+   "position": "Forward",
+   "shirt_number": "21"
+  },
+  {
+   "code": "005368",
+   "slug": "santi-yusta",
+   "fantasy_id": 11488,
+   "name": "Santi Yusta",
+   "surname": "Yusta",
+   "club": "IST",
+   "position": "Forward",
+   "shirt_number": "4"
+  },
+  {
+   "code": "005596",
+   "slug": "yankuba-sima",
+   "fantasy_id": 7234,
+   "name": "Yankuba Sima",
+   "surname": "Sima",
+   "club": "PAM",
+   "position": "Center",
+   "shirt_number": "77"
+  },
+  {
+   "code": "005637",
+   "slug": "nikola-tanaskovic",
+   "fantasy_id": 4097,
+   "name": "Nikola Tanaskovic",
+   "surname": "Tanaskovic",
+   "club": "PAR",
+   "position": "Center",
+   "shirt_number": "10"
+  },
+  {
+   "code": "005670",
+   "slug": "diego-flaccadori",
+   "fantasy_id": 4013,
+   "name": "Diego Flaccadori",
+   "surname": "Flaccadori",
+   "club": "MIL",
+   "position": "Guard",
+   "shirt_number": "21"
+  },
+  {
+   "code": "005713",
+   "slug": "rodions-kurucs",
+   "fantasy_id": 7238,
+   "name": "Rodions Kurucs",
+   "surname": "Kurucs",
+   "club": "BAS",
+   "position": "Forward",
+   "shirt_number": "7"
+  },
+  {
+   "code": "005763",
+   "slug": "furkan-korkmaz",
+   "fantasy_id": 3780,
+   "name": "Furkan Korkmaz",
+   "surname": "Korkmaz",
+   "club": "BES",
+   "position": "Forward",
+   "shirt_number": "30"
+  },
+  {
+   "code": "005791",
+   "slug": "walter-tavares",
+   "fantasy_id": 3769,
+   "name": "Walter Tavares",
+   "surname": "Tavares",
+   "club": "MAD",
+   "position": "Center",
+   "shirt_number": "22"
+  },
+  {
+   "code": "005793",
+   "slug": "bandja-sy",
+   "fantasy_id": null,
+   "name": "Bandja Sy",
+   "surname": "Sy",
+   "club": "PAR",
+   "position": "Forward",
+   "shirt_number": null
+  },
+  {
+   "code": "005844",
+   "slug": "georgios-papagiannis",
+   "fantasy_id": 3828,
+   "name": "Georgios Papagiannis",
+   "surname": "Papagiannis",
+   "club": "IST",
+   "position": "Center",
+   "shirt_number": "9"
+  },
+  {
+   "code": "005928",
+   "slug": "facundo-campazzo",
+   "fantasy_id": 3772,
+   "name": "Facundo Campazzo",
+   "surname": "Campazzo",
+   "club": "MAD",
+   "position": "Guard",
+   "shirt_number": "7"
+  },
+  {
+   "code": "005942",
+   "slug": "nemanja-dangubic",
+   "fantasy_id": 7248,
+   "name": "Nemanja Dangubic",
+   "surname": "Dangubic",
+   "club": "DUB",
+   "position": "Forward",
+   "shirt_number": "2"
+  },
+  {
+   "code": "005985",
+   "slug": "mike-james",
+   "fantasy_id": 3765,
+   "name": "Mike James",
+   "surname": "James",
+   "club": "IST",
+   "position": "Guard",
+   "shirt_number": "55"
+  },
+  {
+   "code": "006020",
+   "slug": "amit-ebo",
+   "fantasy_id": 9063,
+   "name": "Amit Ebo",
+   "surname": "Ebo",
+   "club": "TEL",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "006372",
+   "slug": "erkan-yilmaz",
+   "fantasy_id": 4007,
+   "name": "Erkan Yilmaz",
+   "surname": "Yilmaz",
+   "club": "IST",
+   "position": "Forward",
+   "shirt_number": "33"
+  },
+  {
+   "code": "006482",
+   "slug": "david-kramer",
+   "fantasy_id": 7225,
+   "name": "David Kramer",
+   "surname": "Kramer",
+   "club": "RED",
+   "position": "Guard",
+   "shirt_number": "44"
+  },
+  {
+   "code": "006509",
+   "slug": "stefano-tonut",
+   "fantasy_id": 3997,
+   "name": "Stefano Tonut",
+   "surname": "Tonut",
+   "club": "MIL",
+   "position": "Guard",
+   "shirt_number": "7"
+  },
+  {
+   "code": "006540",
+   "slug": "dzanan-musa",
+   "fantasy_id": 3790,
+   "name": "Dzanan Musa",
+   "surname": "Musa",
+   "club": "DUB",
+   "position": "Guard",
+   "shirt_number": "13"
+  },
+  {
+   "code": "006544",
+   "slug": "dimitris-moraitis",
+   "fantasy_id": 4038,
+   "name": "Dimitris Moraitis",
+   "surname": "Moraitis",
+   "club": "PAN",
+   "position": "Guard",
+   "shirt_number": "6"
+  },
+  {
+   "code": "006591",
+   "slug": "frank-ntilikina",
+   "fantasy_id": 3826,
+   "name": "Frank Ntilikina",
+   "surname": "Ntilikina",
+   "club": "PRS",
+   "position": "Guard",
+   "shirt_number": "5"
+  },
+  {
+   "code": "006643",
+   "slug": "josep-puerto",
+   "fantasy_id": 4258,
+   "name": "Josep Puerto",
+   "surname": "Puerto",
+   "club": "PAM",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "006661",
+   "slug": "scottie-wilbekin",
+   "fantasy_id": 3842,
+   "name": "Scottie Wilbekin",
+   "surname": "Wilbekin",
+   "club": "BES",
+   "position": "Guard",
+   "shirt_number": "12"
+  },
+  {
+   "code": "006707",
+   "slug": "tommaso-baldasso",
+   "fantasy_id": 11548,
+   "name": "Tommaso Baldasso",
+   "surname": "Baldasso",
+   "club": "VIR",
+   "position": "Guard",
+   "shirt_number": "11"
+  },
+  {
+   "code": "006739",
+   "slug": "alessandro-pajola",
+   "fantasy_id": 3963,
+   "name": "Alessandro Pajola",
+   "surname": "Pajola",
+   "club": "PAR",
+   "position": "Guard",
+   "shirt_number": "66"
+  },
+  {
+   "code": "006760",
+   "slug": "isaac-bonga",
+   "fantasy_id": 3934,
+   "name": "Isaac Bonga",
+   "surname": "Bonga",
+   "club": "PAN",
+   "position": "Forward",
+   "shirt_number": "32"
+  },
+  {
+   "code": "006832",
+   "slug": "yves-pons",
+   "fantasy_id": 11520,
+   "name": "Yves Pons",
+   "surname": "Pons",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "35"
+  },
+  {
+   "code": "006833",
+   "slug": "olivier-sarr",
+   "fantasy_id": 11534,
+   "name": "Olivier Sarr",
+   "surname": "Sarr",
+   "club": "MAD",
+   "position": "Center",
+   "shirt_number": "33"
+  },
+  {
+   "code": "006835",
+   "slug": "jaylen-hoard",
+   "fantasy_id": 3812,
+   "name": "Jaylen Hoard",
+   "surname": "Hoard",
+   "club": "TEL",
+   "position": "Forward",
+   "shirt_number": "1"
+  },
+  {
+   "code": "006896",
+   "slug": "ignas-sargiunas",
+   "fantasy_id": 11506,
+   "name": "Ignas Sargiunas",
+   "surname": "Sargiunas",
+   "club": "ULK",
+   "position": "Guard",
+   "shirt_number": "43"
+  },
+  {
+   "code": "006904",
+   "slug": "joel-ayayi",
+   "fantasy_id": 4546,
+   "name": "Joel Ayayi",
+   "surname": "Ayayi",
+   "club": "PRS",
+   "position": "Guard",
+   "shirt_number": "11"
+  },
+  {
+   "code": "007027",
+   "slug": "theo-maledon",
+   "fantasy_id": 3850,
+   "name": "Theo Maledon",
+   "surname": "Maledon",
+   "club": "MAD",
+   "position": "Guard",
+   "shirt_number": "12"
+  },
+  {
+   "code": "007029",
+   "slug": "deividas-sirvydis",
+   "fantasy_id": 3830,
+   "name": "Deividas Sirvydis",
+   "surname": "Sirvydis",
+   "club": "ZAL",
+   "position": "Guard",
+   "shirt_number": "91"
+  },
+  {
+   "code": "007032",
+   "slug": "maodo-lo",
+   "fantasy_id": 3942,
+   "name": "Maodo Lo",
+   "surname": "Lo",
+   "club": "ZAL",
+   "position": "Guard",
+   "shirt_number": "12"
+  },
+  {
+   "code": "007056",
+   "slug": "devin-booker",
+   "fantasy_id": 3860,
+   "name": "Devin Booker",
+   "surname": "Booker",
+   "club": "MIL",
+   "position": "Center",
+   "shirt_number": "31"
+  },
+  {
+   "code": "007109",
+   "slug": "rolands-smits",
+   "fantasy_id": 3878,
+   "name": "Rolands Smits",
+   "surname": "Smits",
+   "club": "BAS",
+   "position": "Center",
+   "shirt_number": "11"
+  },
+  {
+   "code": "007200",
+   "slug": "shane-larkin",
+   "fantasy_id": 3767,
+   "name": "Shane Larkin",
+   "surname": "Larkin",
+   "club": "ULK",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "007201",
+   "slug": "johannes-voigtmann",
+   "fantasy_id": 3883,
+   "name": "Johannes Voigtmann",
+   "surname": "Voigtmann",
+   "club": "MUN",
+   "position": "Center",
+   "shirt_number": "7"
+  },
+  {
+   "code": "007230",
+   "slug": "tadas-sedekerskis",
+   "fantasy_id": 3804,
+   "name": "Tadas Sedekerskis",
+   "surname": "Sedekerskis",
+   "club": "BAS",
+   "position": "Forward",
+   "shirt_number": "8"
+  },
+  {
+   "code": "007464",
+   "slug": "joel-parra",
+   "fantasy_id": 3973,
+   "name": "Joel Parra",
+   "surname": "Parra",
+   "club": "BAR",
+   "position": "Forward",
+   "shirt_number": "44"
+  },
+  {
+   "code": "007483",
+   "slug": "mathis-dossou-yovo",
+   "fantasy_id": 11518,
+   "name": "Mathis Dossou-Yovo",
+   "surname": "Dossou-Yovo",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "12"
+  },
+  {
+   "code": "007513",
+   "slug": "dovydas-giedraitis",
+   "fantasy_id": 3998,
+   "name": "Dovydas Giedraitis",
+   "surname": "Giedraitis",
+   "club": "ZAL",
+   "position": "Guard",
+   "shirt_number": "9"
+  },
+  {
+   "code": "007519",
+   "slug": "rokas-jokubaitis",
+   "fantasy_id": 3892,
+   "name": "Rokas Jokubaitis",
+   "surname": "Jokubaitis",
+   "club": "MUN",
+   "position": "Guard",
+   "shirt_number": "31"
+  },
+  {
+   "code": "007527",
+   "slug": "brancou-badio",
+   "fantasy_id": 4251,
+   "name": "Brancou Badio",
+   "surname": "Badio",
+   "club": "PAN",
+   "position": "Guard",
+   "shirt_number": "7"
+  },
+  {
+   "code": "007553",
+   "slug": "olek-balcerowski",
+   "fantasy_id": 3980,
+   "name": "Olek Balcerowski",
+   "surname": "Balcerowski",
+   "club": "BAR",
+   "position": "Center",
+   "shirt_number": "22"
+  },
+  {
+   "code": "007630",
+   "slug": "usman-garuba",
+   "fantasy_id": 3835,
+   "name": "Usman Garuba",
+   "surname": "Garuba",
+   "club": "MAD",
+   "position": "Center",
+   "shirt_number": "16"
+  },
+  {
+   "code": "007632",
+   "slug": "mario-nakic",
+   "fantasy_id": 3962,
+   "name": "Mario Nakic",
+   "surname": "Nakic",
+   "club": "PAR",
+   "position": "Forward",
+   "shirt_number": "7"
+  },
+  {
+   "code": "007736",
+   "slug": "arijan-lakic",
+   "fantasy_id": 3976,
+   "name": "Arijan Lakic",
+   "surname": "Lakic",
+   "club": "PAR",
+   "position": "Forward",
+   "shirt_number": "19"
+  },
+  {
+   "code": "007831",
+   "slug": "shavon-shields",
+   "fantasy_id": 3775,
+   "name": "Shavon Shields",
+   "surname": "Shields",
+   "club": "ULK",
+   "position": "Forward",
+   "shirt_number": "31"
+  },
+  {
+   "code": "007866",
+   "slug": "konstantinos-mitoglou",
+   "fantasy_id": 3836,
+   "name": "Konstantinos Mitoglou",
+   "surname": "Mitoglou",
+   "club": "PAN",
+   "position": "Forward",
+   "shirt_number": "44"
+  },
+  {
+   "code": "007929",
+   "slug": "onuralp-bitim",
+   "fantasy_id": 4698,
+   "name": "Onuralp Bitim",
+   "surname": "Bitim",
+   "club": "ULK",
+   "position": "Forward",
+   "shirt_number": "17"
+  },
+  {
+   "code": "007947",
+   "slug": "luca-vildoza",
+   "fantasy_id": 3824,
+   "name": "Luca Vildoza",
+   "surname": "Vildoza",
+   "club": "PAR",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "007960",
+   "slug": "dejan-davidovac",
+   "fantasy_id": 3983,
+   "name": "Dejan Davidovac",
+   "surname": "Davidovac",
+   "club": "RED",
+   "position": "Forward",
+   "shirt_number": "7"
+  },
+  {
+   "code": "007975",
+   "slug": "sylvain-francisco",
+   "fantasy_id": 3887,
+   "name": "Sylvain Francisco",
+   "surname": "Francisco",
+   "club": "PAN",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "007982",
+   "slug": "nigel-williams-goss",
+   "fantasy_id": 3914,
+   "name": "Nigel Williams-Goss",
+   "surname": "Williams-Goss",
+   "club": "ZAL",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "007990",
+   "slug": "john-dibartolomeo",
+   "fantasy_id": 3988,
+   "name": "John Dibartolomeo",
+   "surname": "Dibartolomeo",
+   "club": "TEL",
+   "position": "Guard",
+   "shirt_number": "12"
+  },
+  {
+   "code": "008084",
+   "slug": "eleftherios-mantzoukas",
+   "fantasy_id": 4061,
+   "name": "Eleftherios Mantzoukas",
+   "surname": "Mantzoukas",
+   "club": "PAN",
+   "position": "Forward",
+   "shirt_number": "72"
+  },
+  {
+   "code": "008099",
+   "slug": "matthew-strazel",
+   "fantasy_id": 3993,
+   "name": "Matthew Strazel",
+   "surname": "Strazel",
+   "club": "IST",
+   "position": "Guard",
+   "shirt_number": "32"
+  },
+  {
+   "code": "008161",
+   "slug": "juhann-begarin",
+   "fantasy_id": 3922,
+   "name": "Juhann Begarin",
+   "surname": "Begarin",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "97"
+  },
+  {
+   "code": "008173",
+   "slug": "matteo-spagnolo",
+   "fantasy_id": 3915,
+   "name": "Matteo Spagnolo",
+   "surname": "Spagnolo",
+   "club": "BAS",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "008176",
+   "slug": "david-mutaf",
+   "fantasy_id": 7245,
+   "name": "David Mutaf",
+   "surname": "Mutaf",
+   "club": "IST",
+   "position": "Guard",
+   "shirt_number": "23"
+  },
+  {
+   "code": "008186",
+   "slug": "marek-blazevic",
+   "fantasy_id": 4280,
+   "name": "Marek Blazevic",
+   "surname": "Blazevic",
+   "club": "ZAL",
+   "position": "Center",
+   "shirt_number": "22"
+  },
+  {
+   "code": "008192",
+   "slug": "azuolas-tubelis",
+   "fantasy_id": 7221,
+   "name": "Azuolas Tubelis",
+   "surname": "Tubelis",
+   "club": "ZAL",
+   "position": "Forward",
+   "shirt_number": "10"
+  },
+  {
+   "code": "008325",
+   "slug": "kenan-kamenjas",
+   "fantasy_id": 4094,
+   "name": "Kenan Kamenjas",
+   "surname": "Kamenjas",
+   "club": "BAS",
+   "position": "Center",
+   "shirt_number": "34"
+  },
+  {
+   "code": "008384",
+   "slug": "gabriele-procida",
+   "fantasy_id": 3916,
+   "name": "Gabriele Procida",
+   "surname": "Procida",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "9"
+  },
+  {
+   "code": "008811",
+   "slug": "moustapha-fall",
+   "fantasy_id": 3797,
+   "name": "Moustapha Fall",
+   "surname": "Fall",
+   "club": "PAN",
+   "position": "Center",
+   "shirt_number": "93"
+  },
+  {
+   "code": "008829",
+   "slug": "alec-peters",
+   "fantasy_id": 3820,
+   "name": "Alec Peters",
+   "surname": "Peters",
+   "club": "MIL",
+   "position": "Forward",
+   "shirt_number": "25"
+  },
+  {
+   "code": "008855",
+   "slug": "thomas-walkup",
+   "fantasy_id": 3861,
+   "name": "Thomas Walkup",
+   "surname": "Walkup",
+   "club": "DUB",
+   "position": "Guard",
+   "shirt_number": "44"
+  },
+  {
+   "code": "008912",
+   "slug": "khadeen-carrington",
+   "fantasy_id": 4159,
+   "name": "Khadeen Carrington",
+   "surname": "Carrington",
+   "club": "HTA",
+   "position": "Guard",
+   "shirt_number": "5"
+  },
+  {
+   "code": "008962",
+   "slug": "nigel-hayes-davis",
+   "fantasy_id": 3787,
+   "name": "Nigel Hayes-Davis",
+   "surname": "Hayes-Davis",
+   "club": "PAN",
+   "position": "Forward",
+   "shirt_number": "11"
+  },
+  {
+   "code": "008985",
+   "slug": "leandro-bolmaro",
+   "fantasy_id": 3881,
+   "name": "Leandro Bolmaro",
+   "surname": "Bolmaro",
+   "club": "MIL",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "008987",
+   "slug": "zach-leday",
+   "fantasy_id": 3799,
+   "name": "Zach Leday",
+   "surname": "Leday",
+   "club": "HTA",
+   "position": "Forward",
+   "shirt_number": "16"
+  },
+  {
+   "code": "009005",
+   "slug": "gabriel-deck",
+   "fantasy_id": 3803,
+   "name": "Gabriel Deck",
+   "surname": "Deck",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "14"
+  },
+  {
+   "code": "009025",
+   "slug": "anthony-brown",
+   "fantasy_id": 4210,
+   "name": "Anthony Brown",
+   "surname": "Brown",
+   "club": "BES",
+   "position": "Forward",
+   "shirt_number": "21"
+  },
+  {
+   "code": "009035",
+   "slug": "joel-bolomboy",
+   "fantasy_id": 3822,
+   "name": "Joel Bolomboy",
+   "surname": "Bolomboy",
+   "club": "ASV",
+   "position": "Center",
+   "shirt_number": "21"
+  },
+  {
+   "code": "009048",
+   "slug": "codi-miller-mcintyre",
+   "fantasy_id": 3808,
+   "name": "Codi Miller-Mcintyre",
+   "surname": "Miller-Mcintyre",
+   "club": "OLY",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "009213",
+   "slug": "eli-ndiaye",
+   "fantasy_id": null,
+   "name": "Eli Ndiaye",
+   "surname": "Ndiaye",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "44"
+  },
+  {
+   "code": "009400",
+   "slug": "davide-casarin",
+   "fantasy_id": 4242,
+   "name": "Davide Casarin",
+   "surname": "Casarin",
+   "club": "VIR",
+   "position": "Guard",
+   "shirt_number": "7"
+  },
+  {
+   "code": "009513",
+   "slug": "justus-hollatz",
+   "fantasy_id": 3972,
+   "name": "Justus Hollatz",
+   "surname": "Hollatz",
+   "club": "MUN",
+   "position": "Guard",
+   "shirt_number": "21"
+  },
+  {
+   "code": "009549",
+   "slug": "isaia-cordinier",
+   "fantasy_id": 3856,
+   "name": "Isaia Cordinier",
+   "surname": "Cordinier",
+   "club": "IST",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "009661",
+   "slug": "killian-hayes",
+   "fantasy_id": 13960,
+   "name": "Killian Hayes",
+   "surname": "Hayes",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "9"
+  },
+  {
+   "code": "009664",
+   "slug": "derek-willis",
+   "fantasy_id": 3880,
+   "name": "Derek Willis",
+   "surname": "Willis",
+   "club": "PAR",
+   "position": "Forward",
+   "shirt_number": "35"
+  },
+  {
+   "code": "009680",
+   "slug": "conor-morgan",
+   "fantasy_id": 4081,
+   "name": "Conor Morgan",
+   "surname": "Morgan",
+   "club": "BES",
+   "position": "Forward",
+   "shirt_number": "9"
+  },
+  {
+   "code": "009733",
+   "slug": "tonye-jekiri",
+   "fantasy_id": 8846,
+   "name": "Tonye Jekiri",
+   "surname": "Jekiri",
+   "club": "PAR",
+   "position": "Center",
+   "shirt_number": "23"
+  },
+  {
+   "code": "009754",
+   "slug": "jordan-loyd",
+   "fantasy_id": 3792,
+   "name": "Jordan Loyd",
+   "surname": "Loyd",
+   "club": "IST",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "009783",
+   "slug": "bonzie-colson",
+   "fantasy_id": 3810,
+   "name": "Bonzie Colson",
+   "surname": "Colson",
+   "club": "TEL",
+   "position": "Forward",
+   "shirt_number": "50"
+  },
+  {
+   "code": "009846",
+   "slug": "elijah-bryant",
+   "fantasy_id": 3903,
+   "name": "Elijah Bryant",
+   "surname": "Bryant",
+   "club": "HTA",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "009849",
+   "slug": "tyler-dorsey",
+   "fantasy_id": 3874,
+   "name": "Tyler Dorsey",
+   "surname": "Dorsey",
+   "club": "OLY",
+   "position": "Guard",
+   "shirt_number": "22"
+  },
+  {
+   "code": "009862",
+   "slug": "kevin-punter",
+   "fantasy_id": 3794,
+   "name": "Kevin Punter",
+   "surname": "Punter",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "009863",
+   "slug": "wade-baldwin-iv",
+   "fantasy_id": 3771,
+   "name": "Wade Baldwin IV",
+   "surname": "Baldwin IV",
+   "club": "ULK",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "009992",
+   "slug": "dario-brizuela",
+   "fantasy_id": 3967,
+   "name": "Dario Brizuela",
+   "surname": "Brizuela",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "8"
+  },
+  {
+   "code": "010042",
+   "slug": "jean-montero",
+   "fantasy_id": 4252,
+   "name": "Jean Montero",
+   "surname": "Montero",
+   "club": "OLY",
+   "position": "Guard",
+   "shirt_number": "8"
+  },
+  {
+   "code": "010062",
+   "slug": "agustin-ubal",
+   "fantasy_id": 7378,
+   "name": "Agustin Ubal",
+   "surname": "Ubal",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "010091",
+   "slug": "nikolaos-plotas",
+   "fantasy_id": 11524,
+   "name": "Nikolaos Plotas",
+   "surname": "Plotas",
+   "club": "OLY",
+   "position": "Guard",
+   "shirt_number": "9"
+  },
+  {
+   "code": "010106",
+   "slug": "juan-nunez",
+   "fantasy_id": 3896,
+   "name": "Juan Nunez",
+   "surname": "Nunez",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "17"
+  },
+  {
+   "code": "010262",
+   "slug": "nikola-djurisic",
+   "fantasy_id": 11495,
+   "name": "Nikola Djurisic",
+   "surname": "Djurisic",
+   "club": "RED",
+   "position": "Guard",
+   "shirt_number": "23"
+  },
+  {
+   "code": "010357",
+   "slug": "guerschon-yabusele",
+   "fantasy_id": 11526,
+   "name": "Guerschon Yabusele",
+   "surname": "Yabusele",
+   "club": "PAN",
+   "position": "Forward",
+   "shirt_number": "28"
+  },
+  {
+   "code": "010390",
+   "slug": "kevarrius-hayes",
+   "fantasy_id": 3911,
+   "name": "Kevarrius Hayes",
+   "surname": "Hayes",
+   "club": "PAR",
+   "position": "Center",
+   "shirt_number": "13"
+  },
+  {
+   "code": "010391",
+   "slug": "nick-weiler-babb",
+   "fantasy_id": 3940,
+   "name": "Nick Weiler-Babb",
+   "surname": "Weiler-Babb",
+   "club": "RED",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "010393",
+   "slug": "jaime-pradilla",
+   "fantasy_id": 4257,
+   "name": "Jaime Pradilla",
+   "surname": "Pradilla",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "4"
+  },
+  {
+   "code": "010431",
+   "slug": "jeremy-morgan",
+   "fantasy_id": 4156,
+   "name": "Jeremy Morgan",
+   "surname": "Morgan",
+   "club": "PRS",
+   "position": "Forward",
+   "shirt_number": "20"
+  },
+  {
+   "code": "010545",
+   "slug": "neal-sako",
+   "fantasy_id": 3884,
+   "name": "Neal Sako",
+   "surname": "Sako",
+   "club": "PAM",
+   "position": "Center",
+   "shirt_number": "13"
+  },
+  {
+   "code": "010550",
+   "slug": "tomer-ginat",
+   "fantasy_id": 4165,
+   "name": "Tomer Ginat",
+   "surname": "Ginat",
+   "club": "HTA",
+   "position": "Forward",
+   "shirt_number": "41"
+  },
+  {
+   "code": "010568",
+   "slug": "chris-jones",
+   "fantasy_id": 4247,
+   "name": "Chris Jones",
+   "surname": "Jones",
+   "club": "RED",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "010581",
+   "slug": "dylan-osetkowski",
+   "fantasy_id": 7215,
+   "name": "Dylan Osetkowski",
+   "surname": "Osetkowski",
+   "club": "PAM",
+   "position": "Forward",
+   "shirt_number": "8"
+  },
+  {
+   "code": "010726",
+   "slug": "tobias-jensen",
+   "fantasy_id": 7390,
+   "name": "Tobias Jensen",
+   "surname": "Jensen",
+   "club": "MUN",
+   "position": "Guard",
+   "shirt_number": "8"
+  },
+  {
+   "code": "010754",
+   "slug": "lucas-mari",
+   "fantasy_id": 11542,
+   "name": "Lucas Mari",
+   "surname": "Mari",
+   "club": "PAM",
+   "position": "Guard",
+   "shirt_number": "23"
+  },
+  {
+   "code": "010781",
+   "slug": "iffe-lundberg",
+   "fantasy_id": 3905,
+   "name": "Iffe Lundberg",
+   "surname": "Lundberg",
+   "club": "TEL",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "011052",
+   "slug": "yam-madar",
+   "fantasy_id": 3930,
+   "name": "Yam Madar",
+   "surname": "Madar",
+   "club": "TEL",
+   "position": "Guard",
+   "shirt_number": "26"
+  },
+  {
+   "code": "011078",
+   "slug": "darius-thompson",
+   "fantasy_id": 3831,
+   "name": "Darius Thompson",
+   "surname": "Thompson",
+   "club": "MIL",
+   "position": "Guard",
+   "shirt_number": "13"
+  },
+  {
+   "code": "011085",
+   "slug": "nikolaos-rogkavopoulos",
+   "fantasy_id": 3936,
+   "name": "Nikolaos Rogkavopoulos",
+   "surname": "Rogkavopoulos",
+   "club": "PAN",
+   "position": "Forward",
+   "shirt_number": "17"
+  },
+  {
+   "code": "011157",
+   "slug": "johnathan-motley",
+   "fantasy_id": 4164,
+   "name": "Johnathan Motley",
+   "surname": "Motley",
+   "club": "RED",
+   "position": "Center",
+   "shirt_number": "0"
+  },
+  {
+   "code": "011193",
+   "slug": "tamir-blatt",
+   "fantasy_id": 3960,
+   "name": "Tamir Blatt",
+   "surname": "Blatt",
+   "club": "HTA",
+   "position": "Guard",
+   "shirt_number": "45"
+  },
+  {
+   "code": "011194",
+   "slug": "filip-petrusev",
+   "fantasy_id": 3926,
+   "name": "Filip Petrusev",
+   "surname": "Petrusev",
+   "club": "DUB",
+   "position": "Forward",
+   "shirt_number": "30"
+  },
+  {
+   "code": "011196",
+   "slug": "donta-hall",
+   "fantasy_id": 3821,
+   "name": "Donta Hall",
+   "surname": "Hall",
+   "club": "OLY",
+   "position": "Center",
+   "shirt_number": "45"
+  },
+  {
+   "code": "011199",
+   "slug": "josh-nebo",
+   "fantasy_id": 3785,
+   "name": "Josh Nebo",
+   "surname": "Nebo",
+   "club": "BAR",
+   "position": "Center",
+   "shirt_number": "32"
+  },
+  {
+   "code": "011204",
+   "slug": "jerian-grant",
+   "fantasy_id": 3853,
+   "name": "Jerian Grant",
+   "surname": "Grant",
+   "club": "PAN",
+   "position": "Guard",
+   "shirt_number": "22"
+  },
+  {
+   "code": "011205",
+   "slug": "devon-hall",
+   "fantasy_id": 3925,
+   "name": "Devon Hall",
+   "surname": "Hall",
+   "club": "MIL",
+   "position": "Guard",
+   "shirt_number": "22"
+  },
+  {
+   "code": "011209",
+   "slug": "panagiotis-kalaitzakis",
+   "fantasy_id": 4019,
+   "name": "Panagiotis Kalaitzakis",
+   "surname": "Kalaitzakis",
+   "club": "PAN",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "011212",
+   "slug": "elie-okobo",
+   "fantasy_id": 3807,
+   "name": "Elie Okobo",
+   "surname": "Okobo",
+   "club": "DUB",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "011214",
+   "slug": "jasiel-rivero",
+   "fantasy_id": 3862,
+   "name": "Jasiel Rivero",
+   "surname": "Rivero",
+   "club": "PAM",
+   "position": "Center",
+   "shirt_number": "41"
+  },
+  {
+   "code": "011217",
+   "slug": "kameron-taylor",
+   "fantasy_id": 7218,
+   "name": "Kameron Taylor",
+   "surname": "Taylor",
+   "club": "PAM",
+   "position": "Forward",
+   "shirt_number": "1"
+  },
+  {
+   "code": "011218",
+   "slug": "keenan-evans",
+   "fantasy_id": 3788,
+   "name": "Keenan Evans",
+   "surname": "Evans",
+   "club": "ZAL",
+   "position": "Guard",
+   "shirt_number": "34"
+  },
+  {
+   "code": "011219",
+   "slug": "roman-sorkin",
+   "fantasy_id": 3910,
+   "name": "Roman Sorkin",
+   "surname": "Sorkin",
+   "club": "TEL",
+   "position": "Center",
+   "shirt_number": "9"
+  },
+  {
+   "code": "011231",
+   "slug": "jaron-blossomgame",
+   "fantasy_id": 3907,
+   "name": "Jaron Blossomgame",
+   "surname": "Blossomgame",
+   "club": "DUB",
+   "position": "Forward",
+   "shirt_number": "4"
+  },
+  {
+   "code": "011244",
+   "slug": "oscar-da-silva",
+   "fantasy_id": 3957,
+   "name": "Oscar Da Silva",
+   "surname": "Da Silva",
+   "club": "MUN",
+   "position": "Forward",
+   "shirt_number": "1"
+  },
+  {
+   "code": "011247",
+   "slug": "andres-feliz",
+   "fantasy_id": 3851,
+   "name": "Andres Feliz",
+   "surname": "Feliz",
+   "club": "MAD",
+   "position": "Guard",
+   "shirt_number": "24"
+  },
+  {
+   "code": "011284",
+   "slug": "kenneth-faried",
+   "fantasy_id": 8730,
+   "name": "Kenneth Faried",
+   "surname": "Faried",
+   "club": "BAS",
+   "position": "Center",
+   "shirt_number": "35"
+  },
+  {
+   "code": "011286",
+   "slug": "dwayne-bacon",
+   "fantasy_id": 7201,
+   "name": "Dwayne Bacon",
+   "surname": "Bacon",
+   "club": "DUB",
+   "position": "Forward",
+   "shirt_number": "3"
+  },
+  {
+   "code": "011305",
+   "slug": "tyson-carter",
+   "fantasy_id": 7217,
+   "name": "Tyson Carter",
+   "surname": "Carter",
+   "club": "RED",
+   "position": "Guard",
+   "shirt_number": "11"
+  },
+  {
+   "code": "011579",
+   "slug": "zacharie-perrin",
+   "fantasy_id": 7346,
+   "name": "Zacharie Perrin",
+   "surname": "Perrin",
+   "club": "BAS",
+   "position": "Center",
+   "shirt_number": "52"
+  },
+  {
+   "code": "011706",
+   "slug": "mario-saint-supery",
+   "fantasy_id": 11540,
+   "name": "Mario Saint-Supery",
+   "surname": "Saint-Supery",
+   "club": "PAM",
+   "position": "Guard",
+   "shirt_number": "5"
+  },
+  {
+   "code": "011816",
+   "slug": "nicola-akele",
+   "fantasy_id": 4016,
+   "name": "Nicola Akele",
+   "surname": "Akele",
+   "club": "MIL",
+   "position": "Forward",
+   "shirt_number": "45"
+  },
+  {
+   "code": "011823",
+   "slug": "tai-odiase",
+   "fantasy_id": 4073,
+   "name": "Tai Odiase",
+   "surname": "Odiase",
+   "club": "HTA",
+   "position": "Center",
+   "shirt_number": "21"
+  },
+  {
+   "code": "011837",
+   "slug": "kevin-kokila",
+   "fantasy_id": 4124,
+   "name": "Kevin Kokila",
+   "surname": "Kokila",
+   "club": "VIR",
+   "position": "Center",
+   "shirt_number": "3"
+  },
+  {
+   "code": "011924",
+   "slug": "kyle-allman",
+   "fantasy_id": 4340,
+   "name": "Kyle Allman",
+   "surname": "Allman",
+   "club": "PAR",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "011927",
+   "slug": "dustin-sleva",
+   "fantasy_id": 4084,
+   "name": "Dustin Sleva",
+   "surname": "Sleva",
+   "club": "ZAL",
+   "position": "Forward",
+   "shirt_number": "14"
+  },
+  {
+   "code": "011935",
+   "slug": "yoan-makoundou",
+   "fantasy_id": 4212,
+   "name": "Yoan Makoundou",
+   "surname": "Makoundou",
+   "club": "BAR",
+   "position": "Center",
+   "shirt_number": "55"
+  },
+  {
+   "code": "011948",
+   "slug": "markus-howard",
+   "fantasy_id": null,
+   "name": "Markus Howard",
+   "surname": "Howard",
+   "club": "BAS",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "011949",
+   "slug": "daulton-hommes",
+   "fantasy_id": 3927,
+   "name": "Daulton Hommes",
+   "surname": "Hommes",
+   "club": "PRS",
+   "position": "Forward",
+   "shirt_number": "34"
+  },
+  {
+   "code": "011980",
+   "slug": "nathan-sestina",
+   "fantasy_id": 7243,
+   "name": "Nathan Sestina",
+   "surname": "Sestina",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "77"
+  },
+  {
+   "code": "011981",
+   "slug": "tyrique-jones",
+   "fantasy_id": 3870,
+   "name": "Tyrique Jones",
+   "surname": "Jones",
+   "club": "OLY",
+   "position": "Center",
+   "shirt_number": "88"
+  },
+  {
+   "code": "011982",
+   "slug": "semi-ojeleye",
+   "fantasy_id": 4246,
+   "name": "Semi Ojeleye",
+   "surname": "Ojeleye",
+   "club": "RED",
+   "position": "Forward",
+   "shirt_number": "37"
+  },
+  {
+   "code": "011987",
+   "slug": "carsen-edwards",
+   "fantasy_id": 3899,
+   "name": "Carsen Edwards",
+   "surname": "Edwards",
+   "club": "ZAL",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "012080",
+   "slug": "timothe-luwawu-cabarrot",
+   "fantasy_id": 3864,
+   "name": "Timothe Luwawu-Cabarrot",
+   "surname": "Luwawu-Cabarrot",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "3"
+  },
+  {
+   "code": "012096",
+   "slug": "bruno-caboclo",
+   "fantasy_id": 3818,
+   "name": "Bruno Caboclo",
+   "surname": "Caboclo",
+   "club": "HTA",
+   "position": "Center",
+   "shirt_number": "51"
+  },
+  {
+   "code": "012113",
+   "slug": "achille-lonati",
+   "fantasy_id": 13965,
+   "name": "Achille Lonati",
+   "surname": "Lonati",
+   "club": "VIR",
+   "position": "Guard",
+   "shirt_number": "22"
+  },
+  {
+   "code": "012158",
+   "slug": "niko-jerkic",
+   "fantasy_id": 12468,
+   "name": "Niko Jerkic",
+   "surname": "Jerkic",
+   "club": "MUN",
+   "position": "Guard",
+   "shirt_number": "39"
+  },
+  {
+   "code": "012201",
+   "slug": "chima-moneke",
+   "fantasy_id": 3770,
+   "name": "Chima Moneke",
+   "surname": "Moneke",
+   "club": "RED",
+   "position": "Forward",
+   "shirt_number": "95"
+  },
+  {
+   "code": "012233",
+   "slug": "yagiz-aksu",
+   "fantasy_id": 12466,
+   "name": "Yagiz Aksu",
+   "surname": "Aksu",
+   "club": "BES",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "012403",
+   "slug": "mouhamed-faye",
+   "fantasy_id": 7229,
+   "name": "Mouhamed Faye",
+   "surname": "Faye",
+   "club": "PRS",
+   "position": "Center",
+   "shirt_number": "15"
+  },
+  {
+   "code": "012453",
+   "slug": "uros-danilovic",
+   "fantasy_id": 8769,
+   "name": "Uros Danilovic",
+   "surname": "Danilovic",
+   "club": "PAR",
+   "position": "Forward",
+   "shirt_number": "44"
+  },
+  {
+   "code": "012515",
+   "slug": "terry-tarpey",
+   "fantasy_id": 3992,
+   "name": "Terry Tarpey",
+   "surname": "Tarpey",
+   "club": "PRS",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "012597",
+   "slug": "kamar-baldwin",
+   "fantasy_id": 3917,
+   "name": "Kamar Baldwin",
+   "surname": "Baldwin",
+   "club": "TEL",
+   "position": "Guard",
+   "shirt_number": "44"
+  },
+  {
+   "code": "012606",
+   "slug": "mckinley-wright-iv",
+   "fantasy_id": 4096,
+   "name": "Mckinley Wright IV",
+   "surname": "Wright IV",
+   "club": "DUB",
+   "position": "Guard",
+   "shirt_number": "25"
+  },
+  {
+   "code": "012608",
+   "slug": "tj-shorts",
+   "fantasy_id": 3795,
+   "name": "Tj Shorts",
+   "surname": "Shorts",
+   "club": "PAM",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "012609",
+   "slug": "collin-malcolm",
+   "fantasy_id": 3838,
+   "name": "Collin Malcolm",
+   "surname": "Malcolm",
+   "club": "IST",
+   "position": "Forward",
+   "shirt_number": "17"
+  },
+  {
+   "code": "012610",
+   "slug": "tyson-ward",
+   "fantasy_id": 3846,
+   "name": "Tyson Ward",
+   "surname": "Ward",
+   "club": "OLY",
+   "position": "Forward",
+   "shirt_number": "3"
+  },
+  {
+   "code": "012611",
+   "slug": "sebastian-herrera",
+   "fantasy_id": 3975,
+   "name": "Sebastian Herrera",
+   "surname": "Herrera",
+   "club": "PRS",
+   "position": "Guard",
+   "shirt_number": "7"
+  },
+  {
+   "code": "012613",
+   "slug": "mikael-jantunen",
+   "fantasy_id": 3869,
+   "name": "Mikael Jantunen",
+   "surname": "Jantunen",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "20"
+  },
+  {
+   "code": "012618",
+   "slug": "bodian-massa",
+   "fantasy_id": 7232,
+   "name": "Bodian Massa",
+   "surname": "Massa",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "10"
+  },
+  {
+   "code": "012640",
+   "slug": "nadir-hifi",
+   "fantasy_id": 3834,
+   "name": "Nadir Hifi",
+   "surname": "Hifi",
+   "club": "PRS",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "012700",
+   "slug": "dj-stewart",
+   "fantasy_id": 4108,
+   "name": "Dj Stewart",
+   "surname": "Stewart",
+   "club": "BAS",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "012707",
+   "slug": "marcus-carr",
+   "fantasy_id": 11545,
+   "name": "Marcus Carr",
+   "surname": "Carr",
+   "club": "VIR",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "012710",
+   "slug": "ercan-osmani",
+   "fantasy_id": 7422,
+   "name": "Ercan Osmani",
+   "surname": "Osmani",
+   "club": "IST",
+   "position": "Forward",
+   "shirt_number": "24"
+  },
+  {
+   "code": "012712",
+   "slug": "juancho-hernangomez",
+   "fantasy_id": 3825,
+   "name": "Juancho Hernangomez",
+   "surname": "Hernangomez",
+   "club": "PAN",
+   "position": "Forward",
+   "shirt_number": "41"
+  },
+  {
+   "code": "012720",
+   "slug": "sterling-brown",
+   "fantasy_id": 3888,
+   "name": "Sterling Brown",
+   "surname": "Brown",
+   "club": "ZAL",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "012731",
+   "slug": "mbaye-ndiaye",
+   "fantasy_id": 3948,
+   "name": "Mbaye Ndiaye",
+   "surname": "Ndiaye",
+   "club": "OLY",
+   "position": "Forward",
+   "shirt_number": "24"
+  },
+  {
+   "code": "012738",
+   "slug": "nathan-reuvers",
+   "fantasy_id": 7237,
+   "name": "Nathan Reuvers",
+   "surname": "Reuvers",
+   "club": "PAM",
+   "position": "Forward",
+   "shirt_number": "3"
+  },
+  {
+   "code": "012742",
+   "slug": "pj-dozier",
+   "fantasy_id": 4758,
+   "name": "Pj Dozier",
+   "surname": "Dozier",
+   "club": "IST",
+   "position": "Guard",
+   "shirt_number": "15"
+  },
+  {
+   "code": "012774",
+   "slug": "kendrick-nunn",
+   "fantasy_id": 3805,
+   "name": "Kendrick Nunn",
+   "surname": "Nunn",
+   "club": "PAN",
+   "position": "Guard",
+   "shirt_number": "25"
+  },
+  {
+   "code": "012788",
+   "slug": "dan-oturu",
+   "fantasy_id": 3857,
+   "name": "Dan Oturu",
+   "surname": "Oturu",
+   "club": "HTA",
+   "position": "Center",
+   "shirt_number": "25"
+  },
+  {
+   "code": "012795",
+   "slug": "justin-anderson",
+   "fantasy_id": 3904,
+   "name": "Justin Anderson",
+   "surname": "Anderson",
+   "club": "DUB",
+   "position": "Forward",
+   "shirt_number": "1"
+  },
+  {
+   "code": "012796",
+   "slug": "mfiondu-kabengele",
+   "fantasy_id": 4233,
+   "name": "Mfiondu Kabengele",
+   "surname": "Kabengele",
+   "club": "DUB",
+   "position": "Center",
+   "shirt_number": "17"
+  },
+  {
+   "code": "012806",
+   "slug": "andrej-bjelic",
+   "fantasy_id": 11496,
+   "name": "Andrej Bjelic",
+   "surname": "Bjelic",
+   "club": "RED",
+   "position": "Guard",
+   "shirt_number": "30"
+  },
+  {
+   "code": "012838",
+   "slug": "andrija-susic",
+   "fantasy_id": 12467,
+   "name": "Andrija Susic",
+   "surname": "Susic",
+   "club": "MUN",
+   "position": "Guard",
+   "shirt_number": "42"
+  },
+  {
+   "code": "012878",
+   "slug": "moses-wright",
+   "fantasy_id": 3843,
+   "name": "Moses Wright",
+   "surname": "Wright",
+   "club": "MIL",
+   "position": "Center",
+   "shirt_number": "5"
+  },
+  {
+   "code": "012879",
+   "slug": "abdu-kone",
+   "fantasy_id": 12517,
+   "name": "Abdu Kone",
+   "surname": "Kone",
+   "club": "BAR",
+   "position": "Center",
+   "shirt_number": "41"
+  },
+  {
+   "code": "012948",
+   "slug": "aleksej-nedeljkovic",
+   "fantasy_id": 8681,
+   "name": "Aleksej Nedeljkovic",
+   "surname": "Nedeljkovic",
+   "club": "RED",
+   "position": "Forward",
+   "shirt_number": "5"
+  },
+  {
+   "code": "013028",
+   "slug": "matteo-baiocchi",
+   "fantasy_id": 9061,
+   "name": "Matteo Baiocchi",
+   "surname": "Baiocchi",
+   "club": "VIR",
+   "position": "Guard",
+   "shirt_number": "13"
+  },
+  {
+   "code": "013141",
+   "slug": "georgios-bourneles",
+   "fantasy_id": 12470,
+   "name": "Georgios Bourneles",
+   "surname": "Bourneles",
+   "club": "OLY",
+   "position": "Guard",
+   "shirt_number": "4"
+  },
+  {
+   "code": "013250",
+   "slug": "david-dejulius",
+   "fantasy_id": 11491,
+   "name": "David Dejulius",
+   "surname": "Dejulius",
+   "club": "BES",
+   "position": "Guard",
+   "shirt_number": "5"
+  },
+  {
+   "code": "013269",
+   "slug": "myles-cale",
+   "fantasy_id": null,
+   "name": "Myles Cale",
+   "surname": "Cale",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "0"
+  },
+  {
+   "code": "013278",
+   "slug": "austin-wiley",
+   "fantasy_id": 7269,
+   "name": "Austin Wiley",
+   "surname": "Wiley",
+   "club": "MUN",
+   "position": "Center",
+   "shirt_number": "50"
+  },
+  {
+   "code": "013284",
+   "slug": "ish-wainright",
+   "fantasy_id": 4167,
+   "name": "Ish Wainright",
+   "surname": "Wainright",
+   "club": "HTA",
+   "position": "Forward",
+   "shirt_number": "12"
+  },
+  {
+   "code": "013285",
+   "slug": "devon-dotson",
+   "fantasy_id": 4180,
+   "name": "Devon Dotson",
+   "surname": "Dotson",
+   "club": "BES",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "013289",
+   "slug": "marcio-santos",
+   "fantasy_id": 4192,
+   "name": "Marcio Santos",
+   "surname": "Santos",
+   "club": "BAS",
+   "position": "Center",
+   "shirt_number": "21"
+  },
+  {
+   "code": "013290",
+   "slug": "justinian-jessup",
+   "fantasy_id": 4195,
+   "name": "Justinian Jessup",
+   "surname": "Jessup",
+   "club": "MUN",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "013363",
+   "slug": "jordan-nwora",
+   "fantasy_id": 3793,
+   "name": "Jordan Nwora",
+   "surname": "Nwora",
+   "club": "RED",
+   "position": "Forward",
+   "shirt_number": "33"
+  },
+  {
+   "code": "013367",
+   "slug": "trent-forrest",
+   "fantasy_id": 3815,
+   "name": "Trent Forrest",
+   "surname": "Forrest",
+   "club": "ULK",
+   "position": "Guard",
+   "shirt_number": "11"
+  },
+  {
+   "code": "013369",
+   "slug": "carlik-jones",
+   "fantasy_id": 3791,
+   "name": "Carlik Jones",
+   "surname": "Jones",
+   "club": "PAR",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "013370",
+   "slug": "duane-washington",
+   "fantasy_id": 3806,
+   "name": "Duane Washington",
+   "surname": "Washington",
+   "club": "MUN",
+   "position": "Guard",
+   "shirt_number": "4"
+  },
+  {
+   "code": "013373",
+   "slug": "leopold-cavaliere",
+   "fantasy_id": 3933,
+   "name": "Leopold Cavaliere",
+   "surname": "Cavaliere",
+   "club": "PRS",
+   "position": "Forward",
+   "shirt_number": "4"
+  },
+  {
+   "code": "013374",
+   "slug": "mouhamet-diouf",
+   "fantasy_id": 3981,
+   "name": "Mouhamet Diouf",
+   "surname": "Diouf",
+   "club": "VIR",
+   "position": "Center",
+   "shirt_number": "35"
+  },
+  {
+   "code": "013380",
+   "slug": "evan-fournier",
+   "fantasy_id": 4360,
+   "name": "Evan Fournier",
+   "surname": "Fournier",
+   "club": "OLY",
+   "position": "Guard",
+   "shirt_number": "94"
+  },
+  {
+   "code": "013381",
+   "slug": "william-rayman",
+   "fantasy_id": 4378,
+   "name": "William Rayman",
+   "surname": "Rayman",
+   "club": "TEL",
+   "position": "Forward",
+   "shirt_number": "11"
+  },
+  {
+   "code": "013383",
+   "slug": "wenyen-gabriel",
+   "fantasy_id": 3776,
+   "name": "Wenyen Gabriel",
+   "surname": "Gabriel",
+   "club": "BES",
+   "position": "Center",
+   "shirt_number": "32"
+  },
+  {
+   "code": "013384",
+   "slug": "armoni-brooks",
+   "fantasy_id": 3833,
+   "name": "Armoni Brooks",
+   "surname": "Brooks",
+   "club": "PAM",
+   "position": "Guard",
+   "shirt_number": "12"
+  },
+  {
+   "code": "013385",
+   "slug": "ousmane-diop",
+   "fantasy_id": 4009,
+   "name": "Ousmane Diop",
+   "surname": "Diop",
+   "club": "MIL",
+   "position": "Center",
+   "shirt_number": "6"
+  },
+  {
+   "code": "013389",
+   "slug": "saben-lee",
+   "fantasy_id": 4670,
+   "name": "Saben Lee",
+   "surname": "Lee",
+   "club": "ZAL",
+   "position": "Guard",
+   "shirt_number": "7"
+  },
+  {
+   "code": "013402",
+   "slug": "antonio-blakeney",
+   "fantasy_id": 4675,
+   "name": "Antonio Blakeney",
+   "surname": "Blakeney",
+   "club": "HTA",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "013403",
+   "slug": "lonnie-walker-iv",
+   "fantasy_id": 4688,
+   "name": "Lonnie Walker IV",
+   "surname": "Walker IV",
+   "club": "BES",
+   "position": "Guard",
+   "shirt_number": "4"
+  },
+  {
+   "code": "013422",
+   "slug": "ruzgar-fenemen",
+   "fantasy_id": 8770,
+   "name": "Ruzgar Fenemen",
+   "surname": "Fenemen",
+   "club": "IST",
+   "position": "Guard",
+   "shirt_number": "16"
+  },
+  {
+   "code": "013431",
+   "slug": "darius-karutasu",
+   "fantasy_id": 12465,
+   "name": "Darius Karutasu",
+   "surname": "Karutasu",
+   "club": "IST",
+   "position": "Forward",
+   "shirt_number": "2"
+  },
+  {
+   "code": "013506",
+   "slug": "marcus-bingham",
+   "fantasy_id": 4712,
+   "name": "Marcus Bingham",
+   "surname": "Bingham",
+   "club": "ULK",
+   "position": "Center",
+   "shirt_number": "1"
+  },
+  {
+   "code": "013541",
+   "slug": "caspar-vossenberg",
+   "fantasy_id": 9006,
+   "name": "Caspar Vossenberg",
+   "surname": "Vossenberg",
+   "club": "MUN",
+   "position": "Guard",
+   "shirt_number": "37"
+  },
+  {
+   "code": "013553",
+   "slug": "fabian-kayser",
+   "fantasy_id": null,
+   "name": "Fabian Kayser",
+   "surname": "Kayser",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "11"
+  },
+  {
+   "code": "013579",
+   "slug": "kilian-fischer",
+   "fantasy_id": 9062,
+   "name": "Kilian Fischer",
+   "surname": "Fischer",
+   "club": "MUN",
+   "position": "Forward",
+   "shirt_number": "17"
+  },
+  {
+   "code": "013667",
+   "slug": "bruno-fernando",
+   "fantasy_id": 4808,
+   "name": "Bruno Fernando",
+   "surname": "Fernando",
+   "club": "IST",
+   "position": "Center",
+   "shirt_number": "20"
+  },
+  {
+   "code": "013699",
+   "slug": "jimmy-clark-iii",
+   "fantasy_id": 4884,
+   "name": "Jimmy Clark III",
+   "surname": "Clark III",
+   "club": "TEL",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "013845",
+   "slug": "kaodirichi-akobundu-ehiogu",
+   "fantasy_id": 7328,
+   "name": "Kaodirichi Akobundu-Ehiogu",
+   "surname": "Akobundu-Ehiogu",
+   "club": "ZAL",
+   "position": "Center",
+   "shirt_number": "2"
+  },
+  {
+   "code": "013855",
+   "slug": "umoja-gibson",
+   "fantasy_id": 7362,
+   "name": "Umoja Gibson",
+   "surname": "Gibson",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "013900",
+   "slug": "both-gach",
+   "fantasy_id": 7338,
+   "name": "Both Gach",
+   "surname": "Gach",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "14"
+  },
+  {
+   "code": "013929",
+   "slug": "rj-cole",
+   "fantasy_id": 7268,
+   "name": "Rj Cole",
+   "surname": "Cole",
+   "club": "MIL",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "013943",
+   "slug": "daron-russell",
+   "fantasy_id": 7258,
+   "name": "Daron Russell",
+   "surname": "Russell",
+   "club": "IST",
+   "position": "Guard",
+   "shirt_number": "11"
+  },
+  {
+   "code": "014005",
+   "slug": "derrick-alston-jr",
+   "fantasy_id": 7212,
+   "name": "Derrick Alston Jr.",
+   "surname": "Alston Jr.",
+   "club": "VIR",
+   "position": "Forward",
+   "shirt_number": "21"
+  },
+  {
+   "code": "014006",
+   "slug": "chuma-okeke",
+   "fantasy_id": 7194,
+   "name": "Chuma Okeke",
+   "surname": "Okeke",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "8"
+  },
+  {
+   "code": "014008",
+   "slug": "justin-robinson",
+   "fantasy_id": 7202,
+   "name": "Justin Robinson",
+   "surname": "Robinson",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "5"
+  },
+  {
+   "code": "014009",
+   "slug": "lamar-stevens",
+   "fantasy_id": 7209,
+   "name": "Lamar Stevens",
+   "surname": "Stevens",
+   "club": "PAR",
+   "position": "Forward",
+   "shirt_number": "11"
+  },
+  {
+   "code": "014010",
+   "slug": "allan-dokossi",
+   "fantasy_id": 7226,
+   "name": "Allan Dokossi",
+   "surname": "Dokossi",
+   "club": "PRS",
+   "position": "Center",
+   "shirt_number": "13"
+  },
+  {
+   "code": "014012",
+   "slug": "tj-leaf",
+   "fantasy_id": 7204,
+   "name": "Tj Leaf",
+   "surname": "Leaf",
+   "club": "TEL",
+   "position": "Forward",
+   "shirt_number": "22"
+  },
+  {
+   "code": "014015",
+   "slug": "armando-bacot-jr",
+   "fantasy_id": 7867,
+   "name": "Armando Bacot Jr.",
+   "surname": "Bacot Jr.",
+   "club": "TEL",
+   "position": "Center",
+   "shirt_number": "5"
+  },
+  {
+   "code": "014026",
+   "slug": "clement-frisch",
+   "fantasy_id": 7223,
+   "name": "Clement Frisch",
+   "surname": "Frisch",
+   "club": "BAS",
+   "position": "Forward",
+   "shirt_number": "25"
+  },
+  {
+   "code": "014027",
+   "slug": "mamadi-diakite",
+   "fantasy_id": 8368,
+   "name": "Mamadi Diakite",
+   "surname": "Diakite",
+   "club": "DUB",
+   "position": "Center",
+   "shirt_number": "21"
+  },
+  {
+   "code": "014029",
+   "slug": "ebuka-izundu",
+   "fantasy_id": 7220,
+   "name": "Ebuka Izundu",
+   "surname": "Izundu",
+   "club": "RED",
+   "position": "Center",
+   "shirt_number": "15"
+  },
+  {
+   "code": "014031",
+   "slug": "kosta-kondic",
+   "fantasy_id": 8623,
+   "name": "Kosta Kondic",
+   "surname": "Kondic",
+   "club": "DUB",
+   "position": "Guard",
+   "shirt_number": "11"
+  },
+  {
+   "code": "014094",
+   "slug": "stefan-miljenovic",
+   "fantasy_id": 7246,
+   "name": "Stefan Miljenovic",
+   "surname": "Miljenovic",
+   "club": "RED",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "014102",
+   "slug": "kai-jones",
+   "fantasy_id": 8463,
+   "name": "Kai Jones",
+   "surname": "Jones",
+   "club": "IST",
+   "position": "Center",
+   "shirt_number": "88"
+  },
+  {
+   "code": "014103",
+   "slug": "pedro-souza",
+   "fantasy_id": 8677,
+   "name": "Pedro Souza",
+   "surname": "Souza",
+   "club": "BAS",
+   "position": "Forward",
+   "shirt_number": "13"
+  },
+  {
+   "code": "014107",
+   "slug": "stefan-joksimovic",
+   "fantasy_id": 8644,
+   "name": "Stefan Joksimovic",
+   "surname": "Joksimovic",
+   "club": "BAS",
+   "position": "Forward",
+   "shirt_number": "6"
+  },
+  {
+   "code": "014108",
+   "slug": "aliou-diarra",
+   "fantasy_id": 7424,
+   "name": "Aliou Diarra",
+   "surname": "Diarra",
+   "club": "VIR",
+   "position": "Center",
+   "shirt_number": "31"
+  },
+  {
+   "code": "014115",
+   "slug": "omari-moore",
+   "fantasy_id": 7210,
+   "name": "Omari Moore",
+   "surname": "Moore",
+   "club": "PAM",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "014120",
+   "slug": "gur-lavi",
+   "fantasy_id": 7241,
+   "name": "Gur Lavi",
+   "surname": "Lavi",
+   "club": "TEL",
+   "position": "Forward",
+   "shirt_number": "4"
+  },
+  {
+   "code": "014122",
+   "slug": "omiros-netzipoglou",
+   "fantasy_id": 7255,
+   "name": "Omiros Netzipoglou",
+   "surname": "Netzipoglou",
+   "club": "OLY",
+   "position": "Guard",
+   "shirt_number": "21"
+  },
+  {
+   "code": "014124",
+   "slug": "talen-horton-tucker",
+   "fantasy_id": 8567,
+   "name": "Talen Horton Tucker",
+   "surname": "Horton Tucker",
+   "club": "ULK",
+   "position": "Guard",
+   "shirt_number": "8"
+  },
+  {
+   "code": "014127",
+   "slug": "oshae-j-brissett",
+   "fantasy_id": 7197,
+   "name": "O'Shae J Brissett",
+   "surname": "Brissett",
+   "club": "TEL",
+   "position": "Forward",
+   "shirt_number": "10"
+  },
+  {
+   "code": "014134",
+   "slug": "miles-norris",
+   "fantasy_id": 7203,
+   "name": "Miles Norris",
+   "surname": "Norris",
+   "club": "MUN",
+   "position": "Forward",
+   "shirt_number": "0"
+  },
+  {
+   "code": "014152",
+   "slug": "kobi-simmons",
+   "fantasy_id": 8714,
+   "name": "Kobi Simmons",
+   "surname": "Simmons",
+   "club": "BAS",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "014163",
+   "slug": "jared-butler",
+   "fantasy_id": 8721,
+   "name": "Jared Butler",
+   "surname": "Butler",
+   "club": "RED",
+   "position": "Guard",
+   "shirt_number": "6"
+  },
+  {
+   "code": "014168",
+   "slug": "braxton-key",
+   "fantasy_id": 8727,
+   "name": "Braxton Key",
+   "surname": "Key",
+   "club": "ULK",
+   "position": "Forward",
+   "shirt_number": "12"
+  },
+  {
+   "code": "014178",
+   "slug": "jared-rhoden",
+   "fantasy_id": 8762,
+   "name": "Jared Rhoden",
+   "surname": "Rhoden",
+   "club": "PRS",
+   "position": "Guard",
+   "shirt_number": "8"
+  },
+  {
+   "code": "014196",
+   "slug": "ognjen-simjanovski",
+   "fantasy_id": null,
+   "name": "Ognjen Simjanovski",
+   "surname": "Simjanovski",
+   "club": "RED",
+   "position": "Guard",
+   "shirt_number": "10"
+  },
+  {
+   "code": "014207",
+   "slug": "eugene-omoruyi",
+   "fantasy_id": 8808,
+   "name": "Eugene Omoruyi",
+   "surname": "Omoruyi",
+   "club": "BES",
+   "position": "Forward",
+   "shirt_number": "20"
+  },
+  {
+   "code": "014213",
+   "slug": "cameron-payne",
+   "fantasy_id": 8815,
+   "name": "Cameron Payne",
+   "surname": "Payne",
+   "club": "IST",
+   "position": "Guard",
+   "shirt_number": "22"
+  },
+  {
+   "code": "014219",
+   "slug": "francesco-ferrari",
+   "fantasy_id": 8830,
+   "name": "Francesco Ferrari",
+   "surname": "Ferrari",
+   "club": "VIR",
+   "position": "Forward",
+   "shirt_number": "24"
+  },
+  {
+   "code": "014220",
+   "slug": "chris-silva",
+   "fantasy_id": 8834,
+   "name": "Chris Silva",
+   "surname": "Silva",
+   "club": "PAR",
+   "position": "Center",
+   "shirt_number": "30"
+  },
+  {
+   "code": "014244",
+   "slug": "seydou-dolo",
+   "fantasy_id": null,
+   "name": "Seydou Dolo",
+   "surname": "Dolo",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "13"
+  },
+  {
+   "code": "014277",
+   "slug": "yohan-bassoumba",
+   "fantasy_id": null,
+   "name": "Yohan Bassoumba",
+   "surname": "Bassoumba",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "93"
+  },
+  {
+   "code": "014316",
+   "slug": "cory-joseph",
+   "fantasy_id": 8993,
+   "name": "Cory Joseph",
+   "surname": "Joseph",
+   "club": "OLY",
+   "position": "Guard",
+   "shirt_number": "34"
+  },
+  {
+   "code": "014379",
+   "slug": "rhys-robinson",
+   "fantasy_id": null,
+   "name": "Rhys Robinson",
+   "surname": "Robinson",
+   "club": "MAD",
+   "position": "Forward",
+   "shirt_number": "5"
+  },
+  {
+   "code": "014380",
+   "slug": "omer-kutluay",
+   "fantasy_id": null,
+   "name": "Omer Kutluay",
+   "surname": "Kutluay",
+   "club": "MAD",
+   "position": "Guard",
+   "shirt_number": "27"
+  },
+  {
+   "code": "014384",
+   "slug": "pablo-mera",
+   "fantasy_id": null,
+   "name": "Pablo Mera",
+   "surname": "Mera",
+   "club": "MAD",
+   "position": "Guard",
+   "shirt_number": "15"
+  },
+  {
+   "code": "014416",
+   "slug": "kessler-edwards",
+   "fantasy_id": 9064,
+   "name": "Kessler Edwards",
+   "surname": "Edwards",
+   "club": "VIR",
+   "position": "Forward",
+   "shirt_number": "9"
+  },
+  {
+   "code": "014422",
+   "slug": "jakob-siftar",
+   "fantasy_id": null,
+   "name": "Jakob Siftar",
+   "surname": "Siftar",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "42"
+  },
+  {
+   "code": "014423",
+   "slug": "nil-poza",
+   "fantasy_id": null,
+   "name": "Nil Poza",
+   "surname": "Poza",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "43"
+  },
+  {
+   "code": "014506",
+   "slug": "thierry-henry-alves-de-souza",
+   "fantasy_id": 12469,
+   "name": "Thierry Henry Alves De Souza",
+   "surname": "Alves De Souza",
+   "club": "BAS",
+   "position": "Center",
+   "shirt_number": "16"
+  },
+  {
+   "code": "014597",
+   "slug": "lorenz-sanz",
+   "fantasy_id": null,
+   "name": "Lorenz Sanz",
+   "surname": "Sanz",
+   "club": "ASV",
+   "position": "Guard",
+   "shirt_number": "7"
+  },
+  {
+   "code": "014635",
+   "slug": "serigne-sarr",
+   "fantasy_id": null,
+   "name": "Serigne Sarr",
+   "surname": "Sarr",
+   "club": "MAD",
+   "position": "Center",
+   "shirt_number": "17"
+  },
+  {
+   "code": "014728",
+   "slug": "patrick-baldwin",
+   "fantasy_id": 11494,
+   "name": "Patrick Baldwin",
+   "surname": "Baldwin",
+   "club": "RED",
+   "position": "Center",
+   "shirt_number": "24"
+  },
+  {
+   "code": "014731",
+   "slug": "davion-mintz",
+   "fantasy_id": 11498,
+   "name": "Davion Mintz",
+   "surname": "Mintz",
+   "club": "DUB",
+   "position": "Guard",
+   "shirt_number": "6"
+  },
+  {
+   "code": "014732",
+   "slug": "marjon-beauchamp",
+   "fantasy_id": 11503,
+   "name": "Marjon Beauchamp",
+   "surname": "Beauchamp",
+   "club": "MUN",
+   "position": "Forward",
+   "shirt_number": "3"
+  },
+  {
+   "code": "014733",
+   "slug": "johnny-juzang",
+   "fantasy_id": 11505,
+   "name": "Johnny Juzang",
+   "surname": "Juzang",
+   "club": "ULK",
+   "position": "Forward",
+   "shirt_number": "9"
+  },
+  {
+   "code": "014734",
+   "slug": "aj-lawson",
+   "fantasy_id": 11512,
+   "name": "A.j. Lawson",
+   "surname": "Lawson",
+   "club": "BAS",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "014735",
+   "slug": "chris-duarte",
+   "fantasy_id": 11511,
+   "name": "Chris Duarte",
+   "surname": "Duarte",
+   "club": "BAS",
+   "position": "Guard",
+   "shirt_number": "5"
+  },
+  {
+   "code": "014736",
+   "slug": "damion-baugh",
+   "fantasy_id": 11513,
+   "name": "Damion Baugh",
+   "surname": "Baugh",
+   "club": "BAS",
+   "position": "Guard",
+   "shirt_number": "12"
+  },
+  {
+   "code": "014737",
+   "slug": "wendell-moore",
+   "fantasy_id": 11547,
+   "name": "Wendell Moore",
+   "surname": "Moore",
+   "club": "VIR",
+   "position": "Guard",
+   "shirt_number": "8"
+  },
+  {
+   "code": "014738",
+   "slug": "bo-klintman",
+   "fantasy_id": 11546,
+   "name": "Bo Klintman",
+   "surname": "Klintman",
+   "club": "VIR",
+   "position": "Center",
+   "shirt_number": "34"
+  },
+  {
+   "code": "014739",
+   "slug": "mouhamadou-gueye",
+   "fantasy_id": 11538,
+   "name": "Mouhamadou Gueye",
+   "surname": "Gueye",
+   "club": "PAM",
+   "position": "Forward",
+   "shirt_number": "16"
+  },
+  {
+   "code": "014740",
+   "slug": "gonzalo-corbalan",
+   "fantasy_id": 11537,
+   "name": "Gonzalo Corbalan",
+   "surname": "Corbalan",
+   "club": "PAM",
+   "position": "Guard",
+   "shirt_number": "20"
+  },
+  {
+   "code": "014741",
+   "slug": "alvaro-cardenas",
+   "fantasy_id": 11541,
+   "name": "Alvaro Cardenas",
+   "surname": "Cardenas",
+   "club": "PAM",
+   "position": "Guard",
+   "shirt_number": "7"
+  },
+  {
+   "code": "014742",
+   "slug": "ethan-thompson",
+   "fantasy_id": 11532,
+   "name": "Ethan Thompson",
+   "surname": "Thompson",
+   "club": "PAR",
+   "position": "Guard",
+   "shirt_number": "5"
+  },
+  {
+   "code": "014782",
+   "slug": "jason-burnell",
+   "fantasy_id": 11489,
+   "name": "Jason Burnell",
+   "surname": "Burnell",
+   "club": "MIL",
+   "position": "Forward",
+   "shirt_number": "0"
+  },
+  {
+   "code": "014783",
+   "slug": "garrison-mathews",
+   "fantasy_id": 11490,
+   "name": "Garrison Mathews",
+   "surname": "Mathews",
+   "club": "MIL",
+   "position": "Guard",
+   "shirt_number": "24"
+  },
+  {
+   "code": "014785",
+   "slug": "daquan-jeffries",
+   "fantasy_id": 12460,
+   "name": "Daquan Jeffries",
+   "surname": "Jeffries",
+   "club": "BES",
+   "position": "Forward",
+   "shirt_number": "2"
+  },
+  {
+   "code": "014786",
+   "slug": "jaylen-nowell",
+   "fantasy_id": 11492,
+   "name": "Jaylen Nowell",
+   "surname": "Nowell",
+   "club": "BES",
+   "position": "Guard",
+   "shirt_number": "24"
+  },
+  {
+   "code": "014801",
+   "slug": "maozinha-pereira",
+   "fantasy_id": 11530,
+   "name": "Maozinha Pereira",
+   "surname": "Pereira",
+   "club": "PRS",
+   "position": "Forward",
+   "shirt_number": "45"
+  },
+  {
+   "code": "014802",
+   "slug": "rasheed-bello",
+   "fantasy_id": 11543,
+   "name": "Rasheed Bello",
+   "surname": "Bello",
+   "club": "VIR",
+   "position": "Guard",
+   "shirt_number": "0"
+  },
+  {
+   "code": "015029",
+   "slug": "trent-frazier",
+   "fantasy_id": 11544,
+   "name": "Trent Frazier",
+   "surname": "Frazier",
+   "club": "VIR",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "015085",
+   "slug": "keaton-wallace",
+   "fantasy_id": 11522,
+   "name": "Keaton Wallace",
+   "surname": "Wallace",
+   "club": "TEL",
+   "position": "Guard",
+   "shirt_number": "17"
+  },
+  {
+   "code": "015102",
+   "slug": "maksym-shulga",
+   "fantasy_id": 11535,
+   "name": "Maksym Shulga",
+   "surname": "Shulga",
+   "club": "MAD",
+   "position": "Guard",
+   "shirt_number": "2"
+  },
+  {
+   "code": "015103",
+   "slug": "damian-jones",
+   "fantasy_id": 11536,
+   "name": "Damian Jones",
+   "surname": "Jones",
+   "club": "MAD",
+   "position": "Center",
+   "shirt_number": "30"
+  },
+  {
+   "code": "015126",
+   "slug": "antonis-karagiannidis",
+   "fantasy_id": 11525,
+   "name": "Antonis Karagiannidis",
+   "surname": "Karagiannidis",
+   "club": "OLY",
+   "position": "Center",
+   "shirt_number": "29"
+  },
+  {
+   "code": "015138",
+   "slug": "tyrese-martin",
+   "fantasy_id": 11501,
+   "name": "Tyrese Martin",
+   "surname": "Martin",
+   "club": "BAR",
+   "position": "Forward",
+   "shirt_number": "2"
+  },
+  {
+   "code": "015139",
+   "slug": "stanley-umude",
+   "fantasy_id": 11500,
+   "name": "Stanley Umude",
+   "surname": "Umude",
+   "club": "BAR",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "015140",
+   "slug": "olivier-nkamhoua",
+   "fantasy_id": 11502,
+   "name": "Olivier Nkamhoua",
+   "surname": "Nkamhoua",
+   "club": "BAR",
+   "position": "Forward",
+   "shirt_number": "13"
+  },
+  {
+   "code": "015141",
+   "slug": "tosan-evbuomwan",
+   "fantasy_id": 11499,
+   "name": "Tosan Evbuomwan",
+   "surname": "Evbuomwan",
+   "club": "BAR",
+   "position": "Forward",
+   "shirt_number": "20"
+  },
+  {
+   "code": "015142",
+   "slug": "justin-minaya",
+   "fantasy_id": 11558,
+   "name": "Justin Minaya",
+   "surname": "Minaya",
+   "club": "BAR",
+   "position": "Forward",
+   "shirt_number": "24"
+  },
+  {
+   "code": "015143",
+   "slug": "tyson-etienne",
+   "fantasy_id": 11528,
+   "name": "Tyson Etienne",
+   "surname": "Etienne",
+   "club": "PRS",
+   "position": "Guard",
+   "shirt_number": "9"
+  },
+  {
+   "code": "015151",
+   "slug": "jacob-toppin",
+   "fantasy_id": 11508,
+   "name": "Jacob Toppin",
+   "surname": "Toppin",
+   "club": "HTA",
+   "position": "Forward",
+   "shirt_number": "0"
+  },
+  {
+   "code": "015152",
+   "slug": "eugene-german",
+   "fantasy_id": 11509,
+   "name": "Eugene German",
+   "surname": "German",
+   "club": "HTA",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "015153",
+   "slug": "amir-coffey",
+   "fantasy_id": 11507,
+   "name": "Amir Coffey",
+   "surname": "Coffey",
+   "club": "HTA",
+   "position": "Forward",
+   "shirt_number": "7"
+  },
+  {
+   "code": "015159",
+   "slug": "iason-varvaritis",
+   "fantasy_id": 12471,
+   "name": "Iason Varvaritis",
+   "surname": "Varvaritis",
+   "club": "PAN",
+   "position": "Guard",
+   "shirt_number": "12"
+  },
+  {
+   "code": "015160",
+   "slug": "alize-johnson",
+   "fantasy_id": 11529,
+   "name": "Alize Johnson",
+   "surname": "Johnson",
+   "club": "PRS",
+   "position": "Forward",
+   "shirt_number": "24"
+  },
+  {
+   "code": "015161",
+   "slug": "marc-owen-fodzo-dada",
+   "fantasy_id": 11521,
+   "name": "Marc-Owen Fodzo Dada",
+   "surname": "Fodzo Dada",
+   "club": "ASV",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "015162",
+   "slug": "tyty-washington-jr",
+   "fantasy_id": 11517,
+   "name": "Tyty Washington Jr.",
+   "surname": "Washington Jr.",
+   "club": "ASV",
+   "position": "Guard",
+   "shirt_number": "3"
+  },
+  {
+   "code": "015163",
+   "slug": "patty-mills",
+   "fantasy_id": 11514,
+   "name": "Patty Mills",
+   "surname": "Mills",
+   "club": "ASV",
+   "position": "Guard",
+   "shirt_number": "8"
+  },
+  {
+   "code": "015164",
+   "slug": "hugo-besson",
+   "fantasy_id": 11519,
+   "name": "Hugo Besson",
+   "surname": "Besson",
+   "club": "ASV",
+   "position": "Guard",
+   "shirt_number": "25"
+  },
+  {
+   "code": "015165",
+   "slug": "tremont-waters",
+   "fantasy_id": 11515,
+   "name": "Tremont Waters",
+   "surname": "Waters",
+   "club": "ASV",
+   "position": "Guard",
+   "shirt_number": "51"
+  },
+  {
+   "code": "015166",
+   "slug": "jae-crowder",
+   "fantasy_id": 11516,
+   "name": "Jae Crowder",
+   "surname": "Crowder",
+   "club": "ASV",
+   "position": "Forward",
+   "shirt_number": "99"
+  },
+  {
+   "code": "015168",
+   "slug": "tj-warren",
+   "fantasy_id": 11527,
+   "name": "Tj Warren",
+   "surname": "Warren",
+   "club": "PRS",
+   "position": "Forward",
+   "shirt_number": "1"
+  },
+  {
+   "code": "015244",
+   "slug": "nick-smith-jr",
+   "fantasy_id": 12145,
+   "name": "Nick Smith Jr.",
+   "surname": "Smith Jr.",
+   "club": "MAD",
+   "position": "Guard",
+   "shirt_number": "1"
+  },
+  {
+   "code": "015396",
+   "slug": "christian-koloko",
+   "fantasy_id": 13930,
+   "name": "Christian Koloko",
+   "surname": "Koloko",
+   "club": "RED",
+   "position": "Center",
+   "shirt_number": "35"
+  },
+  {
+   "code": "015397",
+   "slug": "antonio-reeves",
+   "fantasy_id": 13935,
+   "name": "Antonio Reeves",
+   "surname": "Reeves",
+   "club": "PAR",
+   "position": "Guard",
+   "shirt_number": "12"
+  },
+  {
+   "code": "015398",
+   "slug": "shane-hunter",
+   "fantasy_id": 11523,
+   "name": "Shane Hunter",
+   "surname": "Hunter",
+   "club": "TEL",
+   "position": "Center",
+   "shirt_number": "40"
+  },
+  {
+   "code": "015400",
+   "slug": "robert-franks",
+   "fantasy_id": 13936,
+   "name": "Robert Franks",
+   "surname": "Franks",
+   "club": "PAR",
+   "position": "Forward",
+   "shirt_number": "8"
+  },
+  {
+   "code": "015402",
+   "slug": "john-konchar",
+   "fantasy_id": null,
+   "name": "John Konchar",
+   "surname": "Konchar",
+   "club": "OLY",
+   "position": "Forward",
+   "shirt_number": "55"
+  },
+  {
+   "code": "015405",
+   "slug": "dwight-powell",
+   "fantasy_id": 13948,
+   "name": "Dwight Powell",
+   "surname": "Powell",
+   "club": "ULK",
+   "position": "Center",
+   "shirt_number": "16"
+  },
+  {
+   "code": "015550",
+   "slug": "mady-sissoko",
+   "fantasy_id": 11493,
+   "name": "Mady Sissoko",
+   "surname": "Sissoko",
+   "club": "BES",
+   "position": "Center",
+   "shirt_number": "44"
+  },
+  {
+   "code": "015557",
+   "slug": "zerik-onyema",
+   "fantasy_id": 13975,
+   "name": "Ze'Rik Onyema",
+   "surname": "Onyema",
+   "club": "MIL",
+   "position": "Center",
+   "shirt_number": "12"
+  },
+  {
+   "code": "JUJ",
+   "slug": "marcelinho-huertas",
+   "fantasy_id": 10947,
+   "name": "Marcelinho Huertas",
+   "surname": "Huertas",
+   "club": "DUB",
+   "position": "Guard",
+   "shirt_number": "9"
+  },
+  {
+   "code": "TGB",
+   "slug": "sergio-llull",
+   "fantasy_id": 3977,
+   "name": "Sergio Llull",
+   "surname": "Llull",
+   "club": "MAD",
+   "position": "Guard",
+   "shirt_number": "23"
+  }
+ ]
+}

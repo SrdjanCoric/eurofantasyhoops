@@ -1,0 +1,106 @@
+/* Base, header and footer rules, ported from design/mockup/site.css. Colours come only from tokens.css. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{max-width:1600px;margin:0 auto;padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+
+/* ---------- top bar ----------
+   The nav row is a sibling of <header>, not a child, so only the slim header sticks on a phone.
+   Above 720px the header's box is dropped and the wrapper's grid places all six items.
+   The mock-up's single wrapping flex row needs about 1410px; narrower, it breaks into two or three
+   ragged rows. So from 721px to 1439px the brand, search and buttons share one row and the pills
+   get a centred row of their own; from 1440px everything sits on one row, pills in the middle. */
+.masthead>.topbar{display:contents}
+@media (min-width:721px){
+  .masthead{display:grid;grid-template-columns:auto minmax(150px,1fr) auto auto auto;align-items:center;gap:12px}
+  .masthead .search{max-width:230px}
+  .masthead>.navpills{grid-row:2;grid-column:1/-1}
+}
+@media (min-width:1440px){
+  .masthead{grid-template-columns:auto minmax(150px,230px) minmax(0,1fr) auto auto auto}
+  .masthead>.navpills{grid-row:1;grid-column:3}
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));display:grid;place-items:center;box-shadow:var(--sh-chip)}
+.brand .mark svg{width:22px;height:22px;color:var(--on-accent)}
+.brand b{display:block;font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.1}
+.brand .sub{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--accent-text)}
+.search{position:relative;flex:0 1 230px;min-width:150px}
+.search input{width:100%;height:40px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--sh-inset);color:var(--ink);font:400 13px var(--font);padding:10px 14px 10px 38px}
+.search input::placeholder{color:var(--faint)}
+.search svg{position:absolute;left:13px;top:12px;width:16px;height:16px;color:var(--faint)}
+/* The mock-up writes this shadow colour as a literal; it is --btn-b at 32% opacity. */
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:10px 17px;border:0;border-radius:16px;font-size:13.5px;font-weight:700;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:var(--btn-ink);box-shadow:0 5px 15px color-mix(in srgb,var(--btn-b) 32%,transparent);white-space:nowrap}
+.btn svg{width:16px;height:16px}
+/* One row at every width: if the pills ever outgrow their space they scroll sideways, never wrap. */
+.navpills{display:flex;gap:2px;margin-inline:auto;background:var(--card);border-radius:99px;padding:4px;box-shadow:var(--sh-cell);flex-wrap:nowrap;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.navpills::-webkit-scrollbar{display:none}
+.navpills.more-r{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)}
+.navpills.more-l{-webkit-mask-image:linear-gradient(to left,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to left,var(--ink) calc(100% - 30px),transparent)}
+.navpills.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,var(--ink) 30px,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to right,transparent,var(--ink) 30px,var(--ink) calc(100% - 30px),transparent)}
+.navpills a{flex:none;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--ink2);padding:6px 12px;border-radius:99px}
+.navpills a[aria-current="page"]{background:var(--tile);color:var(--accent-text);box-shadow:var(--sh-chip)}
+.iconbtn{width:40px;height:40px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--sh-cell);display:grid;place-items:center;color:var(--ink2)}
+.iconbtn svg{width:17px;height:17px}
+.season{height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 13px;border-radius:14px;background:var(--card);box-shadow:var(--sh-cell);font-size:13px;font-weight:700}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);margin-top:10px;padding-top:22px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;font-size:12.5px;color:var(--ink2)}
+.footer h4{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink);border-left:3px solid var(--accent);padding-left:8px}
+.footer a{display:block;padding:4px 0}
+.footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ================= phone layout (720px and narrower) ================= */
+@media (max-width:720px){
+  .page{gap:10px;padding-block:0 32px}
+  .footer{grid-template-columns:1fr;gap:14px;padding-top:16px}
+  .footer a{padding:10px 0}
+
+  /* slim sticky header; the wrapper's box is dropped so the header sticks for the whole page.
+     It never wraps: only the brand may shrink, and its name then breaks onto two lines. */
+  .masthead{display:contents}
+  .masthead>.topbar{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);margin-inline:-16px;padding:8px 16px;box-shadow:0 calc(-1*env(safe-area-inset-top,0px)) 0 var(--bg),0 1px 0 var(--line)}
+  .topbar>*{flex:none}
+  .topbar>.brand{flex:0 1 auto;min-width:0}
+  .brand{margin-right:auto;gap:8px;min-height:40px}
+  .brand .sub{display:none}
+  .brand b{font-size:15.5px}
+  .brand .mark{width:34px;height:34px}
+  .topbar .iconbtn{width:40px;height:40px;border-radius:12px}
+  .topbar>.btn{min-width:40px;height:40px;padding:8px 12px;border-radius:12px;font-size:12.5px}
+
+  /* search shrinks to an icon button and opens across the header when focused */
+  .topbar .search{flex:none;width:40px;min-width:40px}
+  .topbar .search input{height:40px;border-radius:12px;padding:0 0 0 36px;cursor:pointer;font-size:16px}
+  .topbar .search input::placeholder{color:transparent}
+  .topbar .search svg{left:12px;top:12px}
+  .topbar .search:focus-within{position:absolute;left:16px;right:16px;top:8px;width:auto;z-index:6}
+  .topbar .search:focus-within input{padding:0 12px 0 38px;cursor:text}
+  .topbar .search:focus-within input::placeholder{color:var(--faint)}
+
+  /* one full-width pill row under the header; it scrolls away with the page */
+  .navpills{flex:none;margin:0;padding:3px}
+  .navpills a{display:flex;align-items:center;min-height:38px;padding:0 13px;font-size:13px}
+  [id]{scroll-margin-top:64px}
+}
+/* The mock-up keeps the season chip and the "Sign in" label down to 481px, but the row then needs
+   about 515px. Dropping the chip first keeps the label; the label goes at 480px as in the mock-up. */
+@media (max-width:560px){
+  .topbar .season{display:none}
+}
+@media (max-width:480px){
+  .topbar>.btn .lbl{display:none}
+  .topbar>.btn{width:40px;padding:0;justify-content:center}
+}
+@media (max-width:380px){
+  .topbar{gap:6px}
+  .brand{gap:7px}
+  .brand b{font-size:14px;letter-spacing:-.2px}
+  .brand .mark{width:32px;height:32px}
+}

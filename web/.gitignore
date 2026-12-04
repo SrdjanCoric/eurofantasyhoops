@@ -1,0 +1,6 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+# written by `next build` and `next dev`; points into .next/
+next-env.d.ts

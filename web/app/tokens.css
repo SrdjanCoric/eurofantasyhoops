@@ -1,0 +1,38 @@
+/* Euro Fantasy Hoops design tokens (graphite), carried over unchanged from design/mockup/site.css.
+   Dark is the default; html[data-mode="light"] switches to the light theme.
+   Every colour is a token. Components never use literal colours. */
+:root{
+  color-scheme:dark;
+  --bg:#15171b; --bg2:#1a1d22; --card:#20242a; --tile:#15171b; --raise:#272b32;
+  --ink:#f1f2f4; --ink2:#b4b9c2; --faint:#868c97; --line:#ffffff0f; --line2:#ffffff1a;
+  --accent:#ff8a4a; --accent-text:#ffab78; --accent-ink:#1a1008; --accent-deep:#a8440f;
+  --hero-a:#d9571a; --hero-b:#8a3408; --hero-ink:#ffffff; --hero-tile:#ffffff24;
+  --btn-a:#e2601f; --btn-b:#c2410c; --btn-ink:#ffffff;
+  --green:#14bba4; --green2:#0fa28d; --red:#d85a5a; --red-ink:#f07070; --amber:#e8b24a; --blue:#5aa9e6; --violet:#a98bff;
+  --fdr1:#119a86; --fdr2:#76c9bb; --fdr3:#e8b24a; --fdr4:#dd7536; --fdr5:#d75d5d; --fdr-ink:#14161a;
+  --sh-card:0 12px 28px -8px #0000009e,0 2px 6px #00000066,inset 0 1px 0 #ffffff0f;
+  --sh-cell:0 7px 16px -6px #0000008c,0 1px 3px #0000005c,inset 0 1px 0 #ffffff0e;
+  --sh-chip:0 3px 8px -3px #00000080,inset 0 1px 0 #ffffff0d;
+  --sh-inset:inset 3px 3px 9px #0000008c,inset -2px -2px 6px #ffffff0e;
+  --role-bg:#f3efff; --role-ink:#5b3fd0; --role-def-bg:#e9faf6; --role-def-ink:#0a7b6a; --on-accent:#ffffff;
+  --crest-tile:#ffffff; --crest-ring:#00000000; --doubt:#dd7536; --gold-ink:#14161a; --th-sorted:#cc6e3b;
+  --pcard-a:#ffb37a; --pcard-b:#e2601f; --pcard-ink:#ffffff; --pcard-edge:#ffffff59; --pcard-tile:#ffffff2e; --pcard-shadow:0 10px 22px -8px #000000a6;
+  --court:#b9824c; --court-plank:#ad7641; --court-paint:#a56d39; --court-line:#fff6e8; --court-made:#0b6f5b; --court-miss:#fffaf2;
+  --font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html[data-mode="light"]{
+  color-scheme:light;
+  --bg:#f3f4f6; --bg2:#eceef1; --card:#ffffff; --tile:#f3f4f6; --raise:#f7f8fa;
+  --ink:#1b1e23; --ink2:#59606b; --faint:#636a75; --line:#1b1e2314; --line2:#1b1e2326;
+  --accent:#c2410c; --accent-text:#b23c0b; --accent-ink:#ffffff; --accent-deep:#c2410c;
+  --hero-a:#e2601f; --hero-b:#a83a0b;
+  --green:#087868; --green2:#0a8f7c; --red:#c94545; --red-ink:#b93434; --amber:#8f6105; --blue:#2a6fa9; --violet:#6b4fd8;
+  --crest-ring:#1b1e231f; --doubt:#b04e0c; --gold-ink:#ffffff; --th-sorted:#9b340a;
+  --court:#d7a56d; --court-plank:#cc9960; --court-paint:#c48f55; --court-line:#fffaf2; --court-made:#0a6a57; --court-miss:#ffffff;
+  --sh-card:0 1px 3px #1b1e2312,0 10px 26px -10px #1b1e2326;
+  --sh-cell:0 1px 2px #1b1e2312,0 6px 14px -8px #1b1e2326;
+  --sh-chip:0 1px 2px #1b1e231a;
+  --sh-inset:inset 0 1px 3px #1b1e231f;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}

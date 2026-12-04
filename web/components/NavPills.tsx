@@ -1,0 +1,64 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+
+const NAV = [
+  { label: "Dashboard", href: "/" },
+  { label: "Players", href: "/#all-players" },
+  { label: "Round preview", href: "/round-preview/" },
+  { label: "Injuries", href: "/injuries/" },
+  { label: "Compare", href: "/compare/" },
+  { label: "Projections", href: "/projections/" },
+  { label: "Price radar", href: "/prices/" },
+];
+
+/** On a phone the row scrolls sideways; centre the current pill when it starts out of view. */
+function reveal(row: HTMLElement) {
+  const pill = row.querySelector<HTMLElement>('[aria-current="page"]');
+  if (!pill || row.scrollWidth <= row.clientWidth) return;
+  const p = pill.getBoundingClientRect();
+  const r = row.getBoundingClientRect();
+  if (p.left < r.left + 24 || p.right > r.right - 24) {
+    row.scrollLeft += p.left - r.left - (r.width - p.width) / 2;
+  }
+}
+
+/** Marks which side of the row still hides pills, so the stylesheet can fade that edge. */
+function markEdges(row: HTMLElement) {
+  const max = row.scrollWidth - row.clientWidth;
+  row.classList.toggle("more-l", max > 4 && row.scrollLeft > 4);
+  row.classList.toggle("more-r", max > 4 && row.scrollLeft < max - 4);
+}
+
+export default function NavPills() {
+  const pathname = usePathname();
+  const row = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (row.current) reveal(row.current);
+  }, [pathname]);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const update = () => markEdges(el);
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <nav className="navpills" aria-label="Main" ref={row}>
+      {NAV.map(({ label, href }) => (
+        // A pill with a #part points into a page section, so it is never the current page.
+        <a key={href} href={href} aria-current={href === pathname ? "page" : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+}

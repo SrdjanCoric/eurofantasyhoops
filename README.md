@@ -235,6 +235,41 @@ add a `players` entry by hand from what it prints (code, the matching fantasy id
 `null`, a slug made from his name, the league name), in code order. Never remove or
 re-slug an entry.
 
+## Site
+
+The public site lives in `web/`. It is a Next.js project that only reads the data files written by
+`elfantasy site-data` and builds plain HTML pages from them. It never fetches anything itself.
+
+The site pins its own Node and pnpm versions in `web/package.json`. pnpm fetches that Node version
+on first install and uses it for every command below.
+
+```sh
+pnpm --dir web install     # install the packages
+pnpm --dir web test        # run all site tests once
+pnpm --dir web typecheck   # check the TypeScript types; writes nothing
+pnpm --dir web build       # check the data files, then write the site to web/out/
+pnpm --dir web dev         # serve the site locally while you work
+```
+
+To look at a finished build, serve `web/out/`, for example with
+`python3 -m http.server 4173 --directory web/out`.
+
+**Which data the site reads.** By default the site reads the sample data committed in
+`web/sample-data/`, so tests and builds work with no network and no secrets. Set `SITE_DATA_DIR` to
+build from another folder, for example fresh output of `elfantasy site-data`:
+
+```sh
+.venv/bin/elfantasy site-data --out /tmp/site-data
+env SITE_DATA_DIR=/tmp/site-data pnpm --dir web build
+```
+
+Give an absolute path; a relative one is read from inside `web/`. Every build first checks each
+data file against its schema in `schemas/site-data/`. If a file is missing, is not valid JSON, or
+does not match, the build stops before writing any page and names the file and the first fault.
+
+When the export changes what it writes, refresh the sample in the same change:
+`.venv/bin/elfantasy site-data --out web/sample-data`.
+
 ## Keeping it current
 
 ```sh

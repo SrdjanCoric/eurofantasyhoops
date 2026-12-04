@@ -1,0 +1,76 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import RootLayout, { metadata } from "@/app/layout";
+import Home from "@/app/page";
+import nextConfig from "@/next.config";
+import { MODE_INIT_SCRIPT } from "@/lib/theme";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
+
+const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+const EXACT = /^\d+\.\d+\.\d+$/;
+
+describe("the web project", () => {
+  it("has the five commands", () => {
+    expect(pkg.scripts).toEqual({
+      dev: "next dev",
+      build: "node scripts/check-data.ts && next build",
+      test: "vitest run",
+      typecheck: "tsc --noEmit --incremental false",
+    });
+  });
+
+  it("pins the pnpm and Node versions inside web/", () => {
+    const [name, version] = pkg.packageManager.split("@");
+    expect(name).toBe("pnpm");
+    expect(version).toMatch(EXACT);
+    expect(pkg.devEngines.runtime).toMatchObject({ name: "node", onFail: "download" });
+    expect(pkg.devEngines.runtime.version).toMatch(EXACT);
+    expect(process.versions.node).toBe(pkg.devEngines.runtime.version);
+  });
+
+  it("pins every package to an exact version", () => {
+    const all = { ...pkg.dependencies, ...pkg.devDependencies };
+    for (const [name, version] of Object.entries(all)) expect(`${name}@${version}`).toMatch(/@\d+\.\d+\.\d+$/);
+    expect(Object.keys(pkg.dependencies)).toContain("@fontsource/rubik");
+  });
+
+  it("ignores the build output, the packages folder and the build caches", () => {
+    const ignored = readFileSync(".gitignore", "utf8").split("\n");
+    expect(ignored).toEqual(expect.arrayContaining(["node_modules/", ".next/", "out/", "*.tsbuildinfo", "next-env.d.ts"]));
+  });
+
+  it("builds plain HTML files with addresses that end in a slash", () => {
+    expect(nextConfig).toMatchObject({ output: "export", trailingSlash: true });
+  });
+});
+
+describe("the home page", () => {
+  const sampleSeason = JSON.parse(readFileSync(path.resolve("sample-data", "meta.json"), "utf8")).season;
+  const html = renderToStaticMarkup(
+    <RootLayout>
+      <Home />
+    </RootLayout>,
+  );
+
+  it("has the page title", () => {
+    expect(metadata.title).toBe("EuroLeague Fantasy Dashboard | Euro Fantasy Hoops");
+  });
+
+  it("restores the light/dark choice in <head>, before the body is drawn", () => {
+    const head = html.slice(0, html.indexOf("<body"));
+    expect(head).toContain(MODE_INIT_SCRIPT);
+  });
+
+  it("draws the header with the season from the data, and the footer", () => {
+    expect(sampleSeason).toBe("E2026");
+    expect(html).toMatch(/<html lang="en"/);
+    expect(html).toContain("26/27");
+    expect(html).toContain('aria-current="page">Dashboard</a>');
+    expect(html).toContain("Sign in");
+    expect(html).toContain('<footer class="footer">');
+    expect(html).toMatch(/<main[^>]*><\/main>/);
+  });
+});

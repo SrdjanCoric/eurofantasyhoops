@@ -1,0 +1,144 @@
+{
+ "clubs": [
+  {
+   "code": "ASV",
+   "fantasy_code": "ASV",
+   "name": "LDLC ASVEL Villeurbanne",
+   "short_name": "ASVEL",
+   "country": "France"
+  },
+  {
+   "code": "BAR",
+   "fantasy_code": "BAR",
+   "name": "FC Barcelona",
+   "short_name": "Barcelona",
+   "country": "Spain"
+  },
+  {
+   "code": "BAS",
+   "fantasy_code": "KBA",
+   "name": "Kosner Baskonia Vitoria-Gasteiz",
+   "short_name": "Baskonia",
+   "country": "Spain"
+  },
+  {
+   "code": "BES",
+   "fantasy_code": "BJK",
+   "name": "Besiktas Fuzul Istanbul",
+   "short_name": "Besiktas",
+   "country": "Turkiye"
+  },
+  {
+   "code": "DUB",
+   "fantasy_code": "DUB",
+   "name": "Dubai Basketball",
+   "short_name": "Dubai",
+   "country": "United Arab Emirates"
+  },
+  {
+   "code": "HTA",
+   "fantasy_code": "HTA",
+   "name": "Hapoel IBI Tel Aviv",
+   "short_name": "Hapoel TLV",
+   "country": "Israel"
+  },
+  {
+   "code": "IST",
+   "fantasy_code": "EFS",
+   "name": "Anadolu Efes Istanbul",
+   "short_name": "Efes",
+   "country": "Turkiye"
+  },
+  {
+   "code": "MAD",
+   "fantasy_code": "RMB",
+   "name": "Real Madrid",
+   "short_name": "Real Madrid",
+   "country": "Spain"
+  },
+  {
+   "code": "MIL",
+   "fantasy_code": "MIL",
+   "name": "Armani Olimpia Milan",
+   "short_name": "Milan",
+   "country": "Italy"
+  },
+  {
+   "code": "MUN",
+   "fantasy_code": "BAY",
+   "name": "FC Bayern Munich",
+   "short_name": "Bayern",
+   "country": "Germany"
+  },
+  {
+   "code": "OLY",
+   "fantasy_code": "OLY",
+   "name": "Olympiacos Piraeus",
+   "short_name": "Olympiacos",
+   "country": "Greece"
+  },
+  {
+   "code": "PAM",
+   "fantasy_code": "VBC",
+   "name": "Valencia Basket",
+   "short_name": "Valencia",
+   "country": "Spain"
+  },
+  {
+   "code": "PAN",
+   "fantasy_code": "PAO",
+   "name": "Panathinaikos AKTOR Athens",
+   "short_name": "Panathinaikos",
+   "country": "Greece"
+  },
+  {
+   "code": "PAR",
+   "fantasy_code": "PAR",
+   "name": "Partizan Mozzart Bet Belgrade",
+   "short_name": "Partizan",
+   "country": "Serbia"
+  },
+  {
+   "code": "PRS",
+   "fantasy_code": "PBB",
+   "name": "Paris Basketball",
+   "short_name": "Paris",
+   "country": "France"
+  },
+  {
+   "code": "RED",
+   "fantasy_code": "CZV",
+   "name": "Crvena Zvezda Meridianbet Belgrade",
+   "short_name": "Crvena Zvezda",
+   "country": "Serbia"
+  },
+  {
+   "code": "TEL",
+   "fantasy_code": "MTA",
+   "name": "Maccabi Rapyd Tel Aviv",
+   "short_name": "Maccabi",
+   "country": "Israel"
+  },
+  {
+   "code": "ULK",
+   "fantasy_code": "FBT",
+   "name": "Fenerbahce Tarfin Istanbul",
+   "short_name": "Fenerbahce",
+   "country": "Turkiye"
+  },
+  {
+   "code": "VIR",
+   "fantasy_code": "VIR",
+   "name": "Virtus Bologna",
+   "short_name": "Virtus",
+   "country": "Italy"
+  },
+  {
+   "code": "ZAL",
+   "fantasy_code": "ZAL",
+   "name": "Zalgiris Kaunas",
+   "short_name": "Zalgiris",
+   "country": "Lithuania"
+  }
+ ]
+}

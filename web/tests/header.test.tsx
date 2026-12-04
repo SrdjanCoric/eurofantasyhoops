@@ -1,0 +1,139 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import SiteHeader from "@/components/SiteHeader";
+import { seasonChip } from "@/lib/season";
+
+const nav = vi.hoisted(() => ({ pathname: "/" }));
+vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
+
+beforeEach(() => {
+  nav.pathname = "/";
+});
+
+describe("season chip text", () => {
+  it("writes the season code as two short years", () => {
+    expect(seasonChip("E2026")).toBe("26/27");
+    expect(seasonChip("E2009")).toBe("09/10");
+    expect(seasonChip("E2099")).toBe("99/00");
+  });
+});
+
+describe("site header", () => {
+  it("shows the brand linking home", () => {
+    render(<SiteHeader season="E2026" />);
+    const brand = screen.getByRole("link", { name: /Euro Fantasy Hoops/ });
+    expect(brand).toHaveAttribute("href", "/");
+    expect(brand).toHaveTextContent("EuroLeague dashboard");
+    expect(brand.querySelector(".mark svg")).not.toBeNull();
+  });
+
+  it("shows the search box as a placeholder that suggests nothing", () => {
+    render(<SiteHeader season="E2026" />);
+    const search = screen.getByRole("searchbox", { name: "Search players and clubs" });
+    expect(search).toHaveAttribute("placeholder", "Search players, clubs…");
+    expect(search.closest("form")).toBeNull();
+    fireEvent.change(search, { target: { value: "vezenkov" } });
+    fireEvent.keyDown(search, { key: "Enter" });
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(screen.queryByText(/vezenkov/i)).toBeNull();
+    expect(search.closest("header")!.querySelector(".sugg")).toBeNull();
+  });
+
+  it("lists the seven pills in order with their addresses", () => {
+    render(<SiteHeader season="E2026" />);
+    const pills = within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link");
+    expect(pills.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["Dashboard", "/"],
+      ["Players", "/#all-players"],
+      ["Round preview", "/round-preview/"],
+      ["Injuries", "/injuries/"],
+      ["Compare", "/compare/"],
+      ["Projections", "/projections/"],
+      ["Price radar", "/prices/"],
+    ]);
+  });
+
+  it("marks Dashboard, and only Dashboard, as current on the home page", () => {
+    render(<SiteHeader season="E2026" />);
+    const current = screen.getAllByRole("link", { current: "page" });
+    expect(current.map((a) => a.textContent)).toEqual(["Dashboard"]);
+  });
+
+  it("marks the pill of the page being shown", () => {
+    nav.pathname = "/prices/";
+    render(<SiteHeader season="E2026" />);
+    expect(screen.getAllByRole("link", { current: "page" }).map((a) => a.textContent)).toEqual(["Price radar"]);
+  });
+
+  it("scrolls the pill row so the current pill is in view", () => {
+    nav.pathname = "/prices/";
+    const sizes = vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(700);
+    const widths = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(350);
+    const rects = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const box = this.matches("nav") ? { left: 0, right: 350, width: 350 } : { left: 600, right: 690, width: 90 };
+      return { ...box, top: 0, bottom: 40, height: 40, x: box.left, y: 0, toJSON() {} } as DOMRect;
+    });
+    render(<SiteHeader season="E2026" />);
+    expect(screen.getByRole("navigation", { name: "Main" }).scrollLeft).toBe(470);
+    [sizes, widths, rects].forEach((spy) => spy.mockRestore());
+  });
+
+  it("shows the season chip from the season code", () => {
+    const { container } = render(<SiteHeader season="E2026" />);
+    const chip = container.querySelector(".season")!;
+    expect(chip).toHaveTextContent(/^26\/27$/);
+    expect(chip.querySelector("svg")).not.toBeNull();
+  });
+
+  it("shows the light/dark button and the Sign in link", () => {
+    render(<SiteHeader season="E2026" />);
+    expect(screen.getByRole("button", { name: "Switch between light and dark" })).toBeInTheDocument();
+    const signIn = screen.getByRole("link", { name: "Sign in" });
+    expect(signIn).toHaveAttribute("href", "/login/");
+    expect(signIn).toHaveTextContent("Sign in");
+  });
+
+  // The stylesheet's grid places the header's items in source order and lifts the pill row out of
+  // the header, so this order and nesting are what keep each width's layout in the mock-up's order.
+  it("keeps the header's items in the mock-up's order with the pill row right after the header", () => {
+    const { container } = render(<SiteHeader season="E2026" />);
+    const masthead = container.firstElementChild!;
+    expect(masthead).toHaveClass("masthead");
+    const [header, nav] = Array.from(masthead.children);
+    expect(header.tagName).toBe("HEADER");
+    expect(header).toHaveClass("topbar");
+    expect(nav).toHaveClass("navpills");
+    expect(masthead.children).toHaveLength(2);
+    const slots = Array.from(header.children).map(
+      (el) => (el.id ? `#${el.id}` : `.${el.classList[0]}`),
+    );
+    expect(slots).toEqual([".brand", ".search", ".season", "#mode-toggle", ".btn"]);
+  });
+
+  it("can shrink Sign in to its icon and keep its name", () => {
+    render(<SiteHeader season="E2026" />);
+    const signIn = screen.getByRole("link", { name: "Sign in" });
+    expect(signIn.parentElement).toHaveClass("topbar");
+    expect(signIn.querySelector("svg")).not.toBeNull();
+    expect(signIn.querySelector(".lbl")).toHaveTextContent(/^Sign in$/);
+  });
+});
+
+describe("pill row edge fade", () => {
+  it("marks the side that still hides pills", () => {
+    render(<SiteHeader season="E2026" />);
+    const row = screen.getByRole("navigation", { name: "Main" });
+    Object.defineProperty(row, "scrollWidth", { configurable: true, value: 600 });
+    Object.defineProperty(row, "clientWidth", { configurable: true, value: 300 });
+    fireEvent.scroll(row);
+    expect(row).toHaveClass("more-r");
+    expect(row).not.toHaveClass("more-l");
+    row.scrollLeft = 150;
+    fireEvent.scroll(row);
+    expect(row).toHaveClass("more-l", "more-r");
+    row.scrollLeft = 300;
+    fireEvent.scroll(row);
+    expect(row).toHaveClass("more-l");
+    expect(row).not.toHaveClass("more-r");
+  });
+});
