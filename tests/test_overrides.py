@@ -64,11 +64,10 @@ def test_no_overrides_leaves_the_roster_untouched():
     assert overrides.apply(players, []) == players
 
 
-def checked(tmp_path, monkeypatch, *entries, game=()):
-    """Point both position layers at temporary files.
+def checked(tmp_path, monkeypatch, *entries):
+    """Point the cross-check against outside sources at a temporary file, with no game rows.
 
-    ``entries`` is the cross-check against outside sources; ``game`` is the
-    fantasy game's own assignment, which outranks it.
+    The game's own position, joined by fantasy id, is tested in test_fantasy_join.py.
     """
     path = tmp_path / "positions.json"
     path.write_text(
@@ -79,9 +78,7 @@ def checked(tmp_path, monkeypatch, *entries, game=()):
     monkeypatch.setattr(overrides, "POSITIONS", path)
 
     played = tmp_path / "fantasy.json"
-    played.write_text(
-        json.dumps({"players": [{"player": n, "position": p} for n, p in game]})
-    )
+    played.write_text(json.dumps({"players": []}))
     monkeypatch.setattr(overrides, "FANTASY", played)
 
 
@@ -121,33 +118,6 @@ def test_a_correction_for_a_name_the_feed_no_longer_uses_does_nothing(tmp_path, 
     players = squad(("P1", "BERTANS, DAVIS", "DUB"))
 
     assert overrides.apply(players, [])[0].position == "Guard"
-
-
-def test_the_game_outranks_the_cross_check(tmp_path, monkeypatch):
-    # Wikipedia calls Yabusele a centre who plays power forward; the fantasy
-    # game lists him as a Forward, and the game is what a lineup is built
-    # against — so it wins, and it wins outright rather than adding a second.
-    checked(
-        tmp_path,
-        monkeypatch,
-        ("YABUSELE, GUERSCHON", ["Center", "Forward"]),
-        game=(("YABUSELE, GUERSCHON", "Forward"),),
-    )
-    players = squad(("P1", "YABUSELE, GUERSCHON", "PAN"))
-
-    assert overrides.apply(players, [])[0].positions == ("Forward",)
-
-
-def test_the_cross_check_still_covers_players_the_game_omits(tmp_path, monkeypatch):
-    checked(
-        tmp_path,
-        monkeypatch,
-        ("FOURNIER, EVAN", ["Guard", "Forward"]),
-        game=(("YABUSELE, GUERSCHON", "Forward"),),
-    )
-    players = squad(("P1", "FOURNIER, EVAN", "OLY"))
-
-    assert overrides.apply(players, [])[0].positions == ("Guard", "Forward")
 
 
 def test_players_the_feed_has_not_registered_yet_are_added(tmp_path, monkeypatch):
@@ -203,70 +173,6 @@ def _snapshot(tmp_path, monkeypatch, **data):
     path.write_text(json.dumps({"players": [], "unmatched": [], **data}))
     monkeypatch.setattr(overrides, "FANTASY", path)
     return path
-
-
-def test_an_unmatched_row_is_priced_once_the_feed_lists_the_player(tmp_path, monkeypatch):
-    # The snapshot could not place "J. Valanciunas" on 12 September because the
-    # feed had no Zalgiris centre of that name. It does now.
-    _snapshot(
-        tmp_path, monkeypatch,
-        players=[{"player": "BROWN, STERLING", "club": "ZAL", "position": "Guard", "price": 10.6}],
-        unmatched=[
-            {"name": "J. Valanciunas", "club": "ZAL", "our_club": "ZAL", "position": "Center", "price": "15.5"},
-            {"name": "M. James", "club": "EFS", "our_club": "IST", "position": "Guard", "price": "16"},
-        ],
-    )
-    roster = squad(
-        ("P1", "VALANCIUNAS, JONAS", "ZAL"), ("P2", "BROWN, STERLING", "ZAL"),
-        ("P3", "JAMES, MIKE", "IST"), ("P4", "JAMES, MARCUS", "BAR"),
-    )
-
-    priced = overrides.prices(roster=roster)
-
-    assert priced == {"BROWN, STERLING": 10.6, "VALANCIUNAS, JONAS": 15.5, "JAMES, MIKE": 16.0,
-                      "VALANCIUNAS, J.": 15.5, "JAMES, M.": 16.0}
-    # The game's position is the binding one for a matched player too.
-    assert overrides.positions(roster=roster)["VALANCIUNAS, JONAS"] == ["Center"]
-
-
-def test_an_unmatched_row_that_fits_two_players_stays_unmatched(tmp_path, monkeypatch):
-    _snapshot(
-        tmp_path, monkeypatch,
-        unmatched=[{"name": "J. Jones", "club": "X", "our_club": "OLY", "position": "Guard", "price": "5"}],
-    )
-    roster = squad(("P1", "JONES, JOHN", "OLY"), ("P2", "JONES, JAMES", "OLY"))
-
-    assert "JONES, JOHN" not in overrides.prices(roster=roster)
-    assert "JONES, JAMES" not in overrides.prices(roster=roster)
-    # ...but the placeholder name the supplement would use is still priced.
-    assert overrides.prices(roster=roster)["JONES, J."] == 5.0
-
-
-def test_a_double_barrelled_surname_and_a_different_initial_are_told_apart(tmp_path, monkeypatch):
-    _snapshot(
-        tmp_path, monkeypatch,
-        unmatched=[
-            {"name": "M. Saint-supery", "club": "PAM", "our_club": "PAM", "position": "Guard", "price": "4.7"},
-            {"name": "E. Ndiaye", "club": "MAD", "our_club": "MAD", "position": "Forward", "price": "5"},
-        ],
-    )
-    roster = squad(("P1", "SAINT-SUPERY, MARIO", "PAM"), ("P2", "NDIAYE, MBAYE", "MAD"))
-
-    priced = overrides.prices(roster=roster)
-
-    assert priced["SAINT-SUPERY, MARIO"] == 4.7
-    assert "NDIAYE, MBAYE" not in priced  # Mbaye is not E.
-
-
-def test_a_row_pinned_to_a_roster_name_by_hand_is_priced_as_that_player(tmp_path, monkeypatch):
-    _snapshot(
-        tmp_path, monkeypatch,
-        unmatched=[{"name": "O. Nkamboua", "club": "BAR", "our_club": "BAR", "position": "Forward",
-                    "price": "7.8", "player": "NKAMHOUA, OLIVIER"}],
-    )
-    roster = squad(("P1", "NKAMHOUA, OLIVIER", "BAR"))
-
-    assert overrides.prices(roster=roster) == {"NKAMHOUA, OLIVIER": 7.8}
 
 
 def test_a_pinned_row_is_not_added_as_a_second_player(tmp_path, monkeypatch):

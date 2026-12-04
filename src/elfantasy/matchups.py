@@ -43,6 +43,8 @@ class PlayerForm:
     available: bool
     price: float | None = None
     note: str = ""
+    #: The league player code, which fantasy values are keyed by.
+    code: str = ""
 
     @property
     def pir_per_minute(self) -> float:
@@ -158,6 +160,7 @@ def _form_of(state: LeagueState, player: Player, basis: str) -> PlayerForm:
     status = injury.status if injury else InjuryStatus.AVAILABLE
     games, minutes, pir = _numbers(state, player, basis)
     return PlayerForm(
+        code=player.code,
         name=player.name,
         club=player.team_code,
         position=player.position,

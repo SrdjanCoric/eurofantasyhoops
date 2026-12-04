@@ -86,13 +86,54 @@ def test_known_defenders_and_costs_are_marked_in_the_lineup(tmp_path):
     }))
     known = defenders(path)
 
-    def form(name):
+    def form(code, name):
         return PlayerForm(name=name, club="AAA", position="Guard", games=3, minutes=20.0,
-                          pir=10.0, status="available", available=True)
+                          pir=10.0, status="available", available=True, code=code)
 
-    lineup = _lineup([form("SLOW, ANN"), form("QUICK, BO"), form("PLAIN, CY")], 3, known,
-                     {"SLOW, ANN": 12.5})
+    # Costs are keyed by league code: a namesake elsewhere has his own price.
+    lineup = _lineup([form("a1", "SLOW, ANN"), form("b2", "QUICK, BO"), form("c3", "PLAIN, CY")],
+                     3, known, {"a1": 12.5, "SLOW, ANN": 99.0})
     assert [p["defence"] for p in lineup] == [
         {"kind": "weak", "note": "Slow feet"}, {"kind": "strong", "note": "Best Defender"}, None,
     ]
     assert [p["price"] for p in lineup] == [12.5, None, None]
+
+
+def test_the_report_carries_the_same_fantasy_values_as_before_for_matched_players():
+    """Every player the identity file pins to the row the snapshot already matched him to.
+
+    Before the join by id, these values came from the row whose roster name was
+    the player's; they must not change now that the id decides.
+    """
+    import json
+
+    from elfantasy import export, overrides, prices
+
+    rows = overrides.fantasy()["players"]
+    entries = json.loads((overrides._DATA / "player-identity.json").read_text())["players"]
+    history = json.loads(prices.HISTORY.read_text())
+    by_name = {}
+    for row in rows:
+        by_name.setdefault((row["player"], row["id"]), row)
+    matched = [(e, by_name[(e["name"], e["fantasy_id"])]) for e in entries
+               if (e["name"], e["fantasy_id"]) in by_name]
+    assert len(matched) > 200
+    clubs = sorted({row["club"] for _, row in matched})
+    state = LeagueState(
+        season="E2026",
+        teams=[Team(code, code, code, "") for code in clubs],
+        players=[Player(code=e["code"], name=e["name"], team_code=row["club"], position="Guard")
+                 for e, row in matched],
+        games=[], stats={}, stats_season="E2025", injuries=[], preseason=[],
+        elo={}, form={}, defence={}, gamelog=[],
+    )
+
+    shown = {p["name"]: p for club in export.snapshot(state)["clubs"] for p in club["players"]}
+
+    for e, row in matched:
+        player = shown[export._display_name(e["name"])]
+        steps = {int(n): r[str(row["id"])] for n, r in history.items() if str(row["id"]) in r}
+        assert player["price"] == float(row["price"])
+        assert player["owned"] == (None if row["owned"] is None else float(row["owned"]))
+        assert player["points"] == (None if row["points"] is None else float(row["points"]))
+        assert player["price_log"] == {str(k): v for k, v in sorted(steps.items())}

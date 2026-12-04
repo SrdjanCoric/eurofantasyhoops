@@ -620,7 +620,13 @@ def main(argv: list[str] | None = None) -> int:
         level=logging.INFO if args.verbose else logging.WARNING,
         format="%(levelname)s %(name)s: %(message)s",
     )
-    return args.func(args)
+    from . import identity
+
+    try:
+        return args.func(args)
+    except identity.FileProblem as error:
+        console.print(f"[red]{error}[/red]", soft_wrap=True)
+        return 1
 
 
 if __name__ == "__main__":

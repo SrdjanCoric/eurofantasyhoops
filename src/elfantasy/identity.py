@@ -291,18 +291,27 @@ def _read(path: Path, top: dict, lists: dict) -> dict:
     return data
 
 
-def load_inputs() -> tuple[dict, dict, list[dict]]:
-    """The identity file, the round-player snapshot and the club code rows, checked for shape."""
-    doc = _read(IDENTITY, {}, {
+def load_identity() -> dict:
+    """The identity file, checked for shape."""
+    return _read(IDENTITY, {}, {
         "players": {"code": (_TEXT,), "fantasy_id": (_WHOLE, _NULL), "slug": (_TEXT,), "name": (_TEXT,)},
         "fantasy_only": {"fantasy_id": (_WHOLE,), "name": (_TEXT,), "club": (_TEXT,), "reason": (_TEXT,)},
     })
-    snapshot = _read(prices.ROUND_PLAYERS, {"fetched": (_TEXT,), "round": (_WHOLE,)}, {
+
+
+def load_round_players() -> dict:
+    """The round-player snapshot, checked for shape."""
+    return _read(prices.ROUND_PLAYERS, {"fetched": (_TEXT,), "round": (_WHOLE,)}, {
         "players": {
             "id": (_WHOLE,), "first_name": (_TEXT,), "last_name": (_TEXT,),
             "club": (_TEXT,), "jersey": (_TEXT, _NULL), "position": (_TEXT,),
         },
     })
+
+
+def load_inputs() -> tuple[dict, dict, list[dict]]:
+    """The identity file, the round-player snapshot and the club code rows, checked for shape."""
+    doc, snapshot = load_identity(), load_round_players()
     clubs = _read(CLUB_CODES, {}, {"clubs": {"code": (_TEXT,), "fantasy_code": (_TEXT,)}})
     return doc, snapshot, clubs["clubs"]
 

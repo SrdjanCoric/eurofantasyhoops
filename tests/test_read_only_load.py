@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 import requests
 
-from elfantasy import absences, analyze, api, gamelog, overrides, prices, scrape
+from elfantasy import absences, analyze, api, fantasy_join, gamelog, overrides, prices, scrape
 from elfantasy.models import Game, Injury, InjuryStatus, Player, Team
 
 REPO = Path(__file__).resolve().parents[1]
@@ -246,9 +246,7 @@ def test_a_read_only_build_changes_no_file_in_the_repository(league, monkeypatch
 
     state = load(monkeypatch, path, read_only=True)
     projections = analyze.project_round(state)
-    overrides.prices(roster=state.players)
-    overrides.owned(roster=state.players)
-    overrides.price_log(roster=state.players)
+    fantasy_join.join(state.players)
     overrides.fantasy()
     overrides.game_injuries()
 

@@ -27,17 +27,11 @@ def snapshot(state: LeagueState) -> dict:
     Each player's projection for the next round comes twice — with and without
     preseason — so the page's preseason switch changes the picks too.
     """
-    from . import overrides
+    from . import fantasy_join, overrides
 
-    # What the fantasy game charges. A PIR is only worth what it costs, so the
-    # price travels with the player and the page divides one by the other.
-    price = overrides.prices(roster=state.players)
-    # The game's own points so far: PIR with its bonus for winning.
-    points = overrides.points(roster=state.players)
-    # Share of the game's teams that have him, as of the last price refresh.
-    owned = overrides.owned(roster=state.players)
-    # His price at the start of each round, to show what each game did to it.
-    price_log = overrides.price_log(roster=state.players)
+    game = fantasy_join.join(state.players)
+    # A PIR is only worth what it costs, so the previews carry the price too.
+    price = {code: values.price for code, values in game.items() if values.price is not None}
 
     injury_by_code = {
         code: injury for code, injury in state._injury_index.items()
@@ -86,10 +80,10 @@ def snapshot(state: LeagueState) -> dict:
                         "name": _display_name(p.name),
                         "position": p.position,
                         "positions": list(p.positions),
-                        "price": price.get(p.name),
-                        "points": points.get(p.name),
-                        "owned": owned.get(p.name),
-                        "price_log": {str(k): v for k, v in price_log.get(p.name, {}).items()},
+                        "price": game[p.code].price,
+                        "points": game[p.code].points,
+                        "owned": game[p.code].owned,
+                        "price_log": {str(k): v for k, v in game[p.code].price_log.items()},
                         "registered": p.active,
                         "dorsal": p.dorsal,
                         "age": p.age,
@@ -431,7 +425,7 @@ def _lineup(side: list, depth: int, known: dict | None = None, price: dict | Non
     return [
         {
             "name": _display_name(player.name),
-            "price": price.get(player.name),
+            "price": price.get(player.code),
             "defence": known.get((player.club, normalise(_display_name(player.name)))),
             "games": player.games,
             "minutes": round(player.minutes, 1),
@@ -454,7 +448,7 @@ def _missing(side: list, price: dict | None = None) -> list[dict]:
         {
             "name": _display_name(player.name),
             "pir": round(player.pir, 1) if player.games else None,
-            "price": (price or {}).get(player.name),
+            "price": (price or {}).get(player.code),
             "note": player.note,
         }
         for player in side

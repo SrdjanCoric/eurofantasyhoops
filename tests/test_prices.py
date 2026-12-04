@@ -193,19 +193,6 @@ def test_the_game_s_id_is_recorded_so_price_history_can_be_joined():
     assert d["players"][0]["id"] == 1
 
 
-def test_price_log_joins_history_on_the_game_s_id(tmp_path, monkeypatch):
-    import json
-
-    from elfantasy import overrides, prices
-
-    fantasy = tmp_path / "fantasy.json"
-    fantasy.write_text(json.dumps({"players": [{"player": "VEZENKOV, SASHA", "club": "OLY", "id": 1}]}))
-    history = tmp_path / "history.json"
-    history.write_text(json.dumps({"2": {"1": 17.5}, "1": {"1": 17.0, "7": 5.0}}))
-    monkeypatch.setattr(prices, "HISTORY", history)
-    assert overrides.price_log(fantasy) == {"VEZENKOV, SASHA": {1: 17.0, 2: 17.5}}
-
-
 def round_row(id_, first, last, club, jersey, position="Guard"):
     """A row of the game's round list, with every field the real list carries."""
     return {

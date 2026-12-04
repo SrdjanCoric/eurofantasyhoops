@@ -338,8 +338,8 @@ def apply(data: dict, rows: list[Row], *, fetched: str | None = None) -> list[Ch
             entry["price"] = f"{row.price:g}" if isinstance(entry.get("price"), str) else row.price
 
     # Players the game has added since the file was built. They go in as
-    # unmatched rows, which the roster is matched against on every load, so a
-    # signing gets his price and points without anyone editing the file.
+    # unmatched rows; a signing gets his price and points once his fantasy id
+    # is pinned in player-identity.json, and is a warning on every load until then.
     for row in rows:
         if row.id in used:
             continue

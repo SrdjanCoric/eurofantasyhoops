@@ -118,3 +118,23 @@ def test_the_identity_file_accounts_for_the_committed_fantasy_data():
     doc, snapshot, clubs = identity.load_inputs()
     problems = identity.check(doc, snapshot, clubs, [], identity.known_fantasy_ids())
     assert problems == []
+
+
+def test_every_fantasy_id_in_the_identity_file_resolves_without_a_warning(caplog):
+    import logging
+
+    from elfantasy import fantasy_join
+    from elfantasy.models import Player
+
+    doc = json.loads(identity.IDENTITY.read_text())
+    linked = [e for e in doc["players"] if e["fantasy_id"] is not None]
+    players = [Player(code=e["code"], name=e["name"], team_code="", position="") for e in linked]
+
+    with caplog.at_level(logging.WARNING, logger="elfantasy.fantasy_join"):
+        values = fantasy_join.join(players)
+
+    assert linked
+    unresolved = [e["code"] for e in linked
+                  if values[e["code"]].price is None and not values[e["code"]].price_log]
+    assert unresolved == []
+    assert [r.getMessage() for r in caplog.records] == []
