@@ -68,6 +68,11 @@
    "chance": 0.0
   },
   {
+   "player": "Tyler Dorsey",
+   "club": "OLY",
+   "chance": 0.0
+  },
+  {
    "player": "Derek  Willis",
    "club": "PAR",
    "chance": 0.0
@@ -81,6 +86,11 @@
    "player": "Nigel Williams-Goss",
    "club": "ZAL",
    "chance": 0.5
+  },
+  {
+   "player": "Juhann Begarin",
+   "club": "ASV",
+   "chance": 0.0
   },
   {
    "player": "Mam Jaiteh",
@@ -121,6 +131,11 @@
    "player": "Chris Jones",
    "club": "RED",
    "chance": 0.25
+  },
+  {
+   "player": "Jean Montero",
+   "club": "OLY",
+   "chance": 0.0
   },
   {
    "player": "Bruno Fernando",
@@ -180,21 +195,6 @@
   {
    "player": "Marjon Beauchamp",
    "club": "MUN",
-   "chance": 0.0
-  },
-  {
-   "player": "Tyler Dorsey",
-   "club": "OLY",
-   "chance": 0.0
-  },
-  {
-   "player": "Juhann Begarin",
-   "club": "ASV",
-   "chance": 0.0
-  },
-  {
-   "player": "Jean Montero",
-   "club": "OLY",
    "chance": 0.0
   }
  ]
