@@ -65,11 +65,14 @@ def get_text(
     ttl: int | None = None,
     suffix: str = ".txt",
     allow_stale: bool = True,
+    attempts: int | None = None,
 ) -> str:
     """Fetch ``url`` as text, serving from and populating the disk cache.
 
     When every attempt fails, an old cached copy is served unless ``allow_stale`` is false.
+    ``attempts`` defaults to ``config.MAX_RETRIES``; 1 asks the site exactly once.
     """
+    attempts = config.MAX_RETRIES if attempts is None else attempts
     ttl = config.CACHE_TTL if ttl is None else ttl
     path = _cache_path(url, params, suffix)
     cached = _read_cache(path, ttl)
@@ -78,7 +81,7 @@ def get_text(
         return cached
 
     last_error: Exception | None = None
-    for attempt in range(config.MAX_RETRIES):
+    for attempt in range(attempts):
         try:
             response = session().get(
                 url, params=params, timeout=config.REQUEST_TIMEOUT
@@ -88,15 +91,18 @@ def get_text(
             return response.text
         except requests.RequestException as exc:  # pragma: no cover - network
             last_error = exc
-            wait = 2**attempt
-            log.warning("request failed (%s), retrying in %ss: %s", exc, wait, url)
-            time.sleep(wait)
+            if attempt + 1 < attempts:
+                wait = 2**attempt
+                log.warning("request failed (%s), retrying in %ss: %s", exc, wait, url)
+                time.sleep(wait)
+            else:
+                log.warning("request failed (%s): %s", exc, url)
 
     # A stale cache entry beats no data at all when the source is down.
     if allow_stale and path.exists():
         log.warning("serving stale cache for %s after failure", url)
         return path.read_text(encoding="utf-8")
-    raise RuntimeError(f"GET {url} failed after {config.MAX_RETRIES} attempts") from last_error
+    raise RuntimeError(f"GET {url} failed after {attempts} attempts") from last_error
 
 
 def saved_at(url: str, params: Mapping[str, Any] | None = None, *, suffix: str = ".txt") -> datetime | None:

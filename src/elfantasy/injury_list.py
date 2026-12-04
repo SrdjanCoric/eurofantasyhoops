@@ -18,9 +18,9 @@ from datetime import date, datetime, time, timezone
 from pathlib import Path
 from typing import Iterable, Mapping
 
-from . import config, http
+from . import basketballsphere, config, http
 from .models import Game, Player, Team
-from .scrape import ReportRow, report_rows
+from .scrape import ReportRow, match_team, report_rows
 
 STATUSES = ("out", "doubtful", "gtd", "expected", "not_in_squad", "unknown")
 FIT = "fit"
@@ -57,6 +57,9 @@ BASKETNEWS = Source("BasketNews", 2, "report", config.BASKETNEWS_INJURY_URL, {
     "out": "out", "doubtful": "doubtful", "questionable": "gtd", "game-time": "gtd", "uncertain": "unknown",
     "expected": "expected", "probable": "expected", "available": FIT, "ready": FIT,
 })
+BASKETBALLSPHERE = Source("Basketballsphere", 2, "report", config.BASKETBALLSPHERE_INJURY_URL, {
+    "out": "out", "doubtful": "doubtful", "day to day": "gtd", "cleared": "expected",
+})
 FANTASY = Source("Fantasy game", 3, "fantasy_game", config.FANTASY_GAME_URL)
 SQUAD = Source("Squad rule", 4, "squad_rule", None)
 
@@ -68,6 +71,8 @@ class Return:
     round: int | None = None
     date: date | None = None
     season_over: bool = False
+    #: A date that falls after the club's last scheduled game; only Basketballsphere sets it.
+    after_last_game: bool = False
 
 
 @dataclass(frozen=True)
@@ -339,6 +344,111 @@ def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list
     return reading
 
 
+_NOT_GIVEN = {"", "-", "–", "—"}
+_INJURY_WORD = re.compile(r"injur|sprain|strain|fractur|surg|illness|concuss|sore|pain|\btear|\btorn|ligament|\bacl\b|\bmcl\b|meniscus|ruptur|bruis|contusion", re.I)
+_LABEL_LONGEST = 60
+
+
+def _sphere_label(cell: str) -> str | None:
+    """The "Injury" cell as a short injury type, or ``None`` when it names no body part or injury."""
+    label = " ".join(cell.split())
+    if label in _NOT_GIVEN or label.lower().startswith("undisclosed"):
+        return None
+    words = set(re.findall(r"[a-z]+", label.lower()))
+    if not (words & _BODY_PARTS.keys() or _INJURY_WORD.search(label)):
+        return None
+    if len(label) > _LABEL_LONGEST:
+        label = label[:_LABEL_LONGEST].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return label
+
+
+def _sphere_rounds(
+    outcome: str, back: Return | None, club: str, games: list[Game], next_round: int | None,
+) -> tuple[tuple[int, ...], bool] | None:
+    """(rounds, open-ended) of a Basketballsphere claim; ``None`` when an Out claim has passed.
+
+    Only Out follows "Back for": up to the round before his return round, or before the round of
+    his club's first game on or after his return date. Every other status covers the next round.
+    """
+    if outcome != "out":
+        return (), False
+    if back is None or next_round is None:
+        return (), True
+    if back.round is not None:
+        back_round = back.round
+    else:
+        later = sorted(
+            (g for g in games if club in (g.home_code, g.away_code) and g.date and _utc(g.date).date() >= back.date),
+            key=lambda g: (_utc(g.date), g.game_code),
+        )
+        if not later:
+            return (), True
+        back_round = later[0].round_number
+    rounds = tuple(range(next_round, back_round))
+    return (rounds, False) if rounds else None
+
+
+def sphere_reading(
+    page: basketballsphere.Page, downloaded: datetime | None, teams: list[Team], games: list[Game],
+    people: list[Person],
+) -> Reading:
+    """Basketballsphere's rows, as of the page's "Updated" time, or its download without one.
+
+    A row is skipped when its club is no league club, its player matches no one player there, or
+    it has no player or no status cell. A player's first usable row in page order is the one used,
+    so the league-wide table, read first, wins over a club table.
+    """
+    source = BASKETBALLSPHERE
+    as_of = page.as_of or downloaded
+    as_of_day = (as_of or datetime.now(timezone.utc)).date()
+    upcoming = next_rounds(games)
+    last_round = max((g.round_number for g in games), default=0)
+    reading = Reading(source, read=True, rows_read=len(page.rows), updated=as_of)
+    seen: set[str] = set()
+    for row in page.rows:
+        team = match_team(row.club, teams) if row.player and row.status is not None else None
+        if team is None:
+            reading.rows_skipped += 1
+            continue
+        code = _matched(source.name, row.player, team.code, people, reading)
+        if code is None or code in seen:
+            continue
+        seen.add(code)
+        label = " ".join(row.status.split()).lower()
+        outcome = source.outcomes.get(label)
+        if outcome is None:
+            outcome = "unknown"
+            reading.unmatched.append(f"{source.name}: status {row.status!r} not recognised ({row.player}, {row.club})")
+        round_number, day = basketballsphere.when_back(row.back, as_of_day, durations=not row.league_wide)
+        if round_number is not None and not 1 <= round_number <= last_round:
+            round_number = None
+        if outcome != "out":
+            next_round = upcoming.get(team.code)
+            if round_number is not None and next_round is not None and round_number < next_round:
+                round_number = None
+            if day is not None and day < as_of_day:
+                day = None
+        after_last = bool(day) and not any(
+            team.code in (g.home_code, g.away_code) and g.date and _utc(g.date).date() >= day for g in games
+        )
+        back = Return(round=round_number, date=day, after_last_game=after_last) if round_number is not None or day else None
+        covered = _sphere_rounds(outcome, back, team.code, games, upcoming.get(team.code))
+        if covered is None:
+            continue
+        injury_type = _sphere_label(row.injury)
+        reason = "none" if injury_type is None else "injury"
+        if reason == "none" or _ILLNESS & set(re.findall(r"[a-z]+", injury_type.lower())):
+            facts = text_facts(row.injury)[0]
+            reason = facts if facts in ("illness", "coach") else reason
+        reading.claims.append(Claim(
+            player_code=code, club=team.code, outcome=outcome, rank=source.rank, kind=source.kind,
+            name=source.name, url=source.url, updated=as_of, rounds=covered[0], open_ended=covered[1],
+            reason=reason, injury_type=injury_type,
+            type_from_field=bool(injury_type), expected_return=back,
+        ))
+    return reading
+
+
 def _chance_outcome(chance: float) -> str | None:
     if chance <= 0:
         return "out"
@@ -421,6 +531,7 @@ def note(
 ) -> str:
     """The entry's note, built from its facts by the fixed sentence table."""
     parts: list[str] = []
+    season_said = False
     if own_note:
         parts.append(own_note)
     else:
@@ -433,8 +544,12 @@ def note(
         elif reason == "coach":
             parts.append("Coach's decision.")
         r = _rounds_text(rounds)
+        season_said = status == "out" and open_ended and bool(expected_return and expected_return.after_last_game)
         parts.append({
-            "out": "Out with no return date." if open_ended else f"Out of {r}.",
+            "out": (
+                "Out for the rest of the season." if season_said
+                else "Out with no return date." if open_ended else f"Out of {r}."
+            ),
             "doubtful": f"Doubtful for {r}.",
             "gtd": f"Game-time decision for {r}.",
             "expected": f"Expected to play in {r}.",
@@ -443,7 +558,8 @@ def note(
         }[status])
     if expected_return:
         if expected_return.season_over:
-            parts.append("Out for the rest of the season.")
+            if not season_said:
+                parts.append("Out for the rest of the season.")
         elif expected_return.date:
             parts.append(f"Expected back on {expected_return.date.day} {expected_return.date:%b}.")
         elif expected_return.round is not None:
@@ -582,6 +698,7 @@ class Inputs:
 
     manual: dict | str
     report: tuple[str, datetime | None] | str
+    sphere: tuple[str, datetime | None] | str
     flags: dict | str
     today: date
 
@@ -596,6 +713,24 @@ def fetch_report(ttl: int | None = None) -> tuple[str, datetime | None]:
     return page, http.saved_at(url, suffix=".html")
 
 
+def fetch_sphere(ttl: int | None = None) -> tuple[str, datetime | None]:
+    """The Basketballsphere page and when the copy in use was downloaded: one plain page request.
+
+    As for BasketNews, a failed download raises even when an old copy is cached. A failed request
+    is not tried again: the site may be refusing us.
+    """
+    url = config.BASKETBALLSPHERE_INJURY_URL
+    page = http.get_text(url, ttl=ttl, suffix=".html", allow_stale=False, attempts=1)
+    return page, http.saved_at(url, suffix=".html")
+
+
+def _fetched(fetch, ttl: int | None) -> tuple[str, datetime | None] | str:
+    try:
+        return fetch(ttl)
+    except Exception as error:  # noqa: BLE001 - any failure to fetch means "not read"
+        return f"the page could not be fetched: {error}"
+
+
 def _json(path: Path) -> dict | str:
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
@@ -605,15 +740,12 @@ def _json(path: Path) -> dict | str:
 
 
 def load_inputs(manual: Path, flags: Path, *, ttl: int | None, today: date) -> Inputs:
-    """Read the manual file and the flags file, and download the report page; never raises."""
-    try:
-        report: tuple[str, datetime | None] | str = fetch_report(ttl)
-    except Exception as error:  # noqa: BLE001 - any failure to fetch means "not read"
-        report = f"the page could not be fetched: {error}"
+    """Read the manual file and the flags file, and download the two report pages; never raises."""
+    report, sphere = _fetched(fetch_report, ttl), _fetched(fetch_sphere, ttl)
     doc = _json(manual)
     if isinstance(doc, dict) and (problems := manual_problems(doc, today)):
         doc = f"{manual.name} fails its check: " + "; ".join(problems)
-    return Inputs(manual=doc, report=report, flags=_json(flags), today=today)
+    return Inputs(manual=doc, report=report, sphere=sphere, flags=_json(flags), today=today)
 
 
 def readings(inputs: Inputs, teams: list[Team], players: list[Player], games: list[Game],
@@ -624,6 +756,7 @@ def readings(inputs: Inputs, teams: list[Team], players: list[Player], games: li
         else manual_reading(inputs.manual, people, inputs.today),
         unread(BASKETNEWS, inputs.report) if isinstance(inputs.report, str)
         else report_reading(report_rows(inputs.report[0], teams), inputs.report[1], people),
+        _sphere(inputs.sphere, teams, games, people),
     ]
     if isinstance(inputs.flags, str):
         out.append(unread(FANTASY, inputs.flags))
@@ -634,6 +767,22 @@ def readings(inputs: Inputs, teams: list[Team], players: list[Player], games: li
             out.append(unread(FANTASY, f"the flags file could not be read: {error!r}"))
     out.append(squad_reading(players, games, gamelog, people))
     return out
+
+
+def _sphere(sphere: tuple[str, datetime | None] | str, teams: list[Team], games: list[Game],
+            people: list[Person]) -> Reading:
+    if isinstance(sphere, str):
+        return unread(BASKETBALLSPHERE, sphere)
+    try:
+        page = basketballsphere.read_page(sphere[0])
+    except basketballsphere.Unreadable as error:
+        return unread(BASKETBALLSPHERE, str(error))
+    except Exception as error:  # noqa: BLE001 - nothing on the page may fail the build
+        return unread(BASKETBALLSPHERE, f"the page could not be read: {error!r}")
+    try:
+        return sphere_reading(page, sphere[1], teams, games, people)
+    except Exception as error:  # noqa: BLE001 - nothing on the page may fail the build
+        return unread(BASKETBALLSPHERE, f"the page could not be read: {error!r}")
 
 
 def messages(found: list[Reading]) -> list[str]:

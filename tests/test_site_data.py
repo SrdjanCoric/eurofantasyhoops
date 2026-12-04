@@ -32,7 +32,9 @@ FEED = {
     for name in ("clubs", "people", "games")
 }
 #: Injury inputs for calling ``site_data.build`` directly: no source could be read.
-NO_INJURY_SOURCES = injury_list.Inputs(manual="not read", report="not read", flags="not read", today=date(2026, 12, 4))
+NO_INJURY_SOURCES = injury_list.Inputs(
+    manual="not read", report="not read", sphere="not read", flags="not read", today=date(2026, 12, 4),
+)
 UTC_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 

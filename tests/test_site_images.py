@@ -73,6 +73,7 @@ def server(monkeypatch, league) -> Server:
 
     # Only image downloads go through this server; the injury report is tested elsewhere.
     monkeypatch.setattr(injury_list, "fetch_report", no_report)
+    monkeypatch.setattr(injury_list, "fetch_sphere", no_report)
     monkeypatch.delenv("EFH_IMAGES", raising=False)
     return served
 

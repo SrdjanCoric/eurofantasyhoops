@@ -18,6 +18,8 @@ LIVE_BASE = "https://live.euroleague.net/api"
 BASKETNEWS_INJURY_URL = (
     "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
 )
+#: Basketballsphere's EuroLeague injury table: read once per build, and the link the site gives for it.
+BASKETBALLSPHERE_INJURY_URL = "https://basketballsphere.com/en/injuries/euroleague/"
 #: The official EuroLeague Fantasy Challenge home page: the link the site gives for the game's flags.
 FANTASY_GAME_URL = "https://euroleaguefantasy.euroleaguebasketball.net/"
 BASKETNEWS_PRESEASON_URL = (

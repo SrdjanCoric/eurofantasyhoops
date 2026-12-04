@@ -2,7 +2,7 @@
 
 The command runs on the captured season feed through the package's own readers, as in
 ``test_site_data``. The BasketNews page is the committed real copy, served in place of the
-download; the manual file and the flags file are temporary copies a test writes. Nothing reaches
+download; the Basketballsphere page is an empty table unless a test serves its real copy; the manual file and the flags file are temporary copies a test writes. Nothing reaches
 the network.
 """
 
@@ -24,20 +24,28 @@ from test_site_data import league, no_network  # noqa: F401  (fixtures)
 SCHEMA = json.loads((test_site_data.SCHEMAS / "injuries.schema.json").read_text(encoding="utf-8"))
 DOWNLOADED = datetime(2026, 12, 4, 8, 47, 19, tzinfo=timezone.utc)
 TOKEN = "secret-token-4f1c9e"
+#: A Basketballsphere page whose injury table has no rows: read, and no claims.
+EMPTY_SPHERE = (
+    "<html><body><table><thead><tr><th>Player</th><th>Team</th><th>Status</th><th>Injury</th>"
+    "<th>Back for</th></tr></thead><tbody></tbody></table></body></html>"
+)
 
 
 @pytest.fixture
 def sources(monkeypatch, tmp_path):
     """The real report page, an empty manual file and a flags file, all served locally."""
-    served = {"report": (REPORT, DOWNLOADED)}
+    served = {"report": (REPORT, DOWNLOADED), "sphere": (EMPTY_SPHERE, DOWNLOADED)}
 
-    def fetch(ttl=None):
-        report = served["report"]
-        if isinstance(report, Exception):
-            raise report
-        return report
+    def fetcher(name):
+        def fetch(ttl=None):
+            page = served[name]
+            if isinstance(page, Exception):
+                raise page
+            return page
+        return fetch
 
-    monkeypatch.setattr(injury_list, "fetch_report", fetch)
+    monkeypatch.setattr(injury_list, "fetch_report", fetcher("report"))
+    monkeypatch.setattr(injury_list, "fetch_sphere", fetcher("sphere"))
     manual, flags = tmp_path / "injury-overrides.json", tmp_path / "game-injuries.json"
     manual.write_text(json.dumps({"injuries": []}), encoding="utf-8")
     flags.write_text(json.dumps({"round": 16, "fetched": "2026-12-04", "players": [
@@ -93,7 +101,9 @@ def test_the_list_is_built_from_the_real_report_and_passes_its_schema(league, so
         "name": "Fantasy game", "rank": 3, "read": True, "reason": None, "rows_read": 3, "rows_skipped": 1,
         "updated": "2026-12-04T00:00:00Z",
     }
-    assert [row["name"] for row in doc["sources"]] == ["Manual", "BasketNews", "Fantasy game", "Squad rule"]
+    assert [row["name"] for row in doc["sources"]] == [
+        "Manual", "BasketNews", "Basketballsphere", "Fantasy game", "Squad rule",
+    ]
     assert doc["updated_at"] == "2026-12-04T08:47:19Z"
     assert "Fantasy game: Nobody Known (TEL) matches no player" in printed
 

@@ -16,7 +16,7 @@
         "additionalProperties": false,
         "required": ["name", "rank", "read", "reason", "rows_read", "rows_skipped", "updated"],
         "properties": {
-          "name": {"type": "string", "minLength": 1, "description": "Manual, BasketNews, Fantasy game or Squad rule."},
+          "name": {"type": "string", "minLength": 1, "description": "Manual, BasketNews, Basketballsphere, Fantasy game or Squad rule."},
           "rank": {"type": "integer", "minimum": 1, "description": "1 manual file, 2 daily press reports, 3 fantasy game, 4 squad rule."},
           "read": {"type": "boolean", "description": "False when the source could not be read this build; it then gave no claims."},
           "reason": {"type": ["string", "null"], "description": "Why the source could not be read; null when it was."},
@@ -49,7 +49,7 @@
             "required": ["name", "url", "kind"],
             "description": "The source of the deciding claim.",
             "properties": {
-              "name": {"type": "string", "minLength": 1, "description": "The source's name: the manual entry's own source text, BasketNews, Fantasy game or EuroLeague box score."},
+              "name": {"type": "string", "minLength": 1, "description": "The source's name: the manual entry's own source text, BasketNews, Basketballsphere, Fantasy game or EuroLeague box score."},
               "url": {"type": ["string", "null"], "minLength": 1, "description": "Its page: a web address, or the site's match page for the squad rule."},
               "kind": {"enum": ["report", "fantasy_game", "squad_rule"], "description": "What kind of source decided."}
             }

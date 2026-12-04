@@ -64,6 +64,9 @@ _STATUS_WORDS = {
 # club's name, and stripping them leaves nothing to match on.
 _NOISE = {"basket", "basketball", "club", "team"}
 
+#: Spellings the feed's names and aliases do not cover, by league club code.
+_CLUB_ALIASES = {"MIL": ("Milano",)}
+
 #: A name must overlap this much with a club's to be accepted...
 _MATCH_THRESHOLD = 0.4
 #: ...and must beat the runner-up by this much. Several clubs share a city, so
@@ -100,7 +103,7 @@ def match_team(name: str, teams: Iterable[Team]) -> Team | None:
     scores: list[tuple[float, Team]] = []
     for team in teams:
         best_for_team = 0.0
-        for candidate in (team.name, team.alias):
+        for candidate in (team.name, team.alias, *_CLUB_ALIASES.get(team.code, ())):
             have = _tokens(candidate)
             if not have:
                 continue

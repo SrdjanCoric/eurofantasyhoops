@@ -65,6 +65,7 @@ elfantasy --no-preseason project --explain
 | Clubs, rosters, schedule | `api-live.euroleague.net/v2` | Official, public, no API key |
 | Player statistics | `api-live.euroleague.net/v3` | Box score of every game; the season table lags a round |
 | Injuries | BasketNews injury report | All 20 clubs, updated daily, scraped |
+| Injuries (site list) | Basketballsphere injury table | One request per build, facts only, scraped |
 | Preseason results | BasketNews preseason tracker | Team level only, scraped |
 | Win probability | Computed | Elo fitted on completed games |
 
@@ -306,6 +307,7 @@ decides, then the more serious status.
 | --- | --- | --- |
 | 1 | The manual file `data/injury-overrides.json` | its own status, note, injury and return date |
 | 2 | Daily press reports: the BasketNews injury report | a status word, a round and a comment |
+| 2 | Daily press reports: the [Basketballsphere injury table](https://basketballsphere.com/en/injuries/euroleague/) | a status, an injury label and an expected return |
 | 3 | The fantasy game's flags in `data/game-injuries.json` | a chance of playing |
 | 4 | The squad rule | "not in squad" for a rostered player missing from his club's last box score |
 
@@ -318,6 +320,27 @@ from a source. A source that cannot be read (the page is down, a file is missing
 nothing this build; the command prints one line naming it, records it in the file's `sources`
 list, and builds the list from the rest. A name that matches no player, or more than one, is
 printed and skipped. The command never calls the fantasy game and never needs its token.
+
+**Basketballsphere.** Each build downloads the page once, through the package's disk cache, and
+reads its league-wide table and every club table (a player in both keeps the league-wide row).
+Only facts are kept: the player, the club, the status, the injury label and the expected return,
+dated by the page's "Updated" line, with a link back to the page. Its statuses map as Out → Out,
+Doubtful → Doubtful, Day to day → Game-time decision, Cleared → Expected; any other label is
+Unknown and is printed. An Out row covers the rounds up to its return round or date (no return
+given: no end); any other status covers the club's next round only. A club table's "2-3 weeks"
+or "Six months" counts from the "Updated" day, lower bound first; "Reassessment in two weeks" is
+no return. Rows whose club is no league club, whose player matches no one at that club, or that
+have no player or status are skipped and counted.
+
+When the page cannot be read, the build still finishes from the other sources and prints one of:
+
+- `Basketballsphere: not read: the page could not be fetched: …` (no answer or an error code);
+- `Basketballsphere: not read: no injury table was found: the layout changed, or a challenge or sign-in page came back`;
+- `Basketballsphere: not read: the layout changed: none of the N rows could be read`;
+- `Basketballsphere: not read: the page is larger than 2 MB` or `the page took too long to read` (a page over 2 MB, or one that takes over 5 seconds to read, is not read);
+- `Basketballsphere: not read: the page could not be read: …` (any other error while reading the page or its rows).
+
+An empty table is no failure: the source is read and lists nobody.
 
 **The manual file.** Each entry in `data/injury-overrides.json` has these fields:
 
