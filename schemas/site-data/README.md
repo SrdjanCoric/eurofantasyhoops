@@ -18,6 +18,7 @@ on either side stops the build.
 | `value-board.json` | the value board: the twelve players with the most fantasy points per credit | `value-board.schema.json` |
 | `injuries.json` | the injury list: one entry per listed player, and a report row per source | `injuries.schema.json` |
 | `all-players.json` | the all-players table: one row per player who has played this season, with his season numbers | `all-players.schema.json` |
+| `difficulty.json` | how hard each club's unplayed games are: team difficulty with win chance and margin, and per-position difficulty | `difficulty.schema.json` |
 
 ## Rules for every file, now and later
 
@@ -29,6 +30,8 @@ on either side stops the build.
 3. **Strict.** A schema allows no field it does not list and requires every field it lists. A value
    that can be missing is written as `null`, and the schema says so. A missing value is never left
    out, and never written as 0 or as empty text.
+   An object keyed by codes (the clubs of `difficulty.json`) lists no fields: its keys are
+   checked by `propertyNames` and every value by one schema.
 4. **Adding data.** A task that shows a new number adds the field to the export, to the schema and
    to the page component in the same task. A new concern gets a new file and a new schema.
 5. **References.** Players are referred to by league `code`, clubs by league `code`, and games by

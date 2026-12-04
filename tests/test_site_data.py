@@ -26,7 +26,7 @@ from elfantasy.models import Game
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["all-players.json", "clubs.json", "games.json", "injuries.json", "leaders.json", "meta.json", "players.json", "round-cards.json", "standings.json", "status.json", "value-board.json"]
+FILES = ["all-players.json", "clubs.json", "difficulty.json", "games.json", "injuries.json", "leaders.json", "meta.json", "players.json", "round-cards.json", "standings.json", "status.json", "value-board.json"]
 FEED = {
     name: json.loads((SAMPLES / f"E2026-{name}.json").read_text(encoding="utf-8"))
     for name in ("clubs", "people", "games")
@@ -374,7 +374,7 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"injuries.schema.json": 5, "leaders.schema.json": 3, "meta.schema.json": 1, "round-cards.schema.json": 5, "standings.schema.json": 6}
+OBJECT_SCHEMAS = {"difficulty.schema.json": 6, "injuries.schema.json": 5, "leaders.schema.json": 3, "meta.schema.json": 1, "round-cards.schema.json": 5, "standings.schema.json": 6}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
@@ -389,6 +389,10 @@ def test_there_is_one_strict_draft_2020_12_schema_per_file():
         objects = list(_object_schemas(schema))
         assert len(objects) == OBJECT_SCHEMAS.get(path.name, 2), path.name
         for obj in objects:
+            if "propertyNames" in obj:
+                # A map keyed by codes lists no fields: every value has one schema instead.
+                assert "properties" not in obj and isinstance(obj["additionalProperties"], dict), path.name
+                continue
             assert obj["additionalProperties"] is False, path.name
             assert sorted(obj["required"]) == sorted(obj["properties"]), path.name
 

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "difficulty.schema.json",
+  "title": "difficulty.json",
+  "description": "How hard each club's unplayed games are, our own rules, 1 (easiest) to 5 (hardest): team difficulty from the opponent's Elo rating with the venue, cut into league fifths, and per-position difficulty from the fantasy points regular players at that position scored against the opponent, with the venue, cut into fifths of every club's next five games. Numbers are unrounded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["clubs"],
+  "properties": {
+    "clubs": {
+      "type": "object",
+      "description": "Every club of the season, keyed by league club code, written A to Z.",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {
+        "type": "array",
+        "description": "The club's unplayed games by round, then tip-off (games with no time last in their round), then game code.",
+        "items": {"$ref": "#/$defs/fixture"}
+      }
+    }
+  },
+  "$defs": {
+    "level": {"type": "integer", "minimum": 1, "maximum": 5},
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "conceded"],
+      "properties": {
+        "level": {"anyOf": [{"$ref": "#/$defs/level"}, {"type": "null"}], "description": "Per-position difficulty, or null when it cannot be decided."},
+        "conceded": {"type": ["number", "null"], "description": "Average fantasy points of regular lines (10 minutes or more) at this position against the opponent this season, or null when there are none."}
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["game_code", "round", "date", "opponent", "home", "team", "positions"],
+      "properties": {
+        "game_code": {"type": "integer", "description": "The league's game code."},
+        "round": {"type": "integer", "description": "Round number."},
+        "date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "description": "Tip-off time in UTC, or null when not set yet."},
+        "opponent": {"type": "string", "minLength": 1, "description": "The opponent's league club code."},
+        "home": {"type": "boolean", "description": "True when this club is the home side."},
+        "team": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["level", "win_chance", "expected_margin"],
+          "properties": {
+            "level": {"$ref": "#/$defs/level", "description": "Team difficulty."},
+            "win_chance": {"type": "number", "minimum": 0, "maximum": 1, "description": "This club's Elo chance to win, home advantage included, no pre-season form."},
+            "expected_margin": {"type": "number", "description": "Expected point margin, positive when this club is favoured: 400 × log10(win_chance ÷ (1 − win_chance)) ÷ 29."}
+          }
+        },
+        "positions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["G", "F", "C"],
+          "properties": {
+            "G": {"$ref": "#/$defs/position"},
+            "F": {"$ref": "#/$defs/position"},
+            "C": {"$ref": "#/$defs/position"}
+          }
+        }
+      }
+    }
+  }
+}
