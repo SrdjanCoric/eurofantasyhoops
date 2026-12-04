@@ -83,6 +83,10 @@ export type LeadersData = {
   min_games: number;
   stats: Record<LeaderKey, { player_code: string; value: number; games: number }[]>;
 };
+export type ValueBoardData = {
+  min_games: number;
+  rows: { player_code: string; credits: number; fantasy_points_avg: number; games: number; ratio: number }[];
+};
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -92,6 +96,7 @@ export type SiteData = {
   standings: Standings;
   roundCards: RoundCardsData;
   leaders: LeadersData;
+  valueBoard: ValueBoardData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -192,5 +197,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     standings: read("standings.json") as Standings,
     roundCards: read("round-cards.json") as RoundCardsData,
     leaders: read("leaders.json") as LeadersData,
+    valueBoard: read("value-board.json") as ValueBoardData,
   };
 }

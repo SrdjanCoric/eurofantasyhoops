@@ -93,6 +93,14 @@ describe("checking the data files against the committed schemas", () => {
     expect(checkSiteData(dir)).toEqual(["leaders.json: the file is missing"]);
   });
 
+  it("checks value-board.json and names a row field that breaks it", () => {
+    const dir = copyOfSample();
+    editJson(path.join(dir, "value-board.json"), (data) => (data.rows[0].credits = 0));
+    expect(checkSiteData(dir)).toEqual(["value-board.json: at /rows/0/credits must be > 0"]);
+    rmSync(path.join(dir, "value-board.json"));
+    expect(checkSiteData(dir)).toEqual(["value-board.json: the file is missing"]);
+  });
+
   it("rejects a top-level .json file that has no schema of the same name", () => {
     const dir = copyOfSample();
     writeFileSync(path.join(dir, "extra.json"), "{}");

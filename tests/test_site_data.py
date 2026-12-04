@@ -26,7 +26,7 @@ from elfantasy.models import Game
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["clubs.json", "games.json", "leaders.json", "meta.json", "players.json", "round-cards.json", "standings.json", "status.json"]
+FILES = ["clubs.json", "games.json", "leaders.json", "meta.json", "players.json", "round-cards.json", "standings.json", "status.json", "value-board.json"]
 FEED = {
     name: json.loads((SAMPLES / f"E2026-{name}.json").read_text(encoding="utf-8"))
     for name in ("clubs", "people", "games")

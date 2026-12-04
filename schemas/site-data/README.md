@@ -15,6 +15,7 @@ on either side stops the build.
 | `standings.json` | the league table after the latest round: overall, home and away | `standings.schema.json` |
 | `round-cards.json` | player of the round, the round's top five and surprise, and the highest PIR per game this season | `round-cards.schema.json` |
 | `leaders.json` | the season leaders card: the top five per game for each of its ten statistics | `leaders.schema.json` |
+| `value-board.json` | the value board: the twelve players with the most fantasy points per credit | `value-board.schema.json` |
 
 ## Rules for every file, now and later
 

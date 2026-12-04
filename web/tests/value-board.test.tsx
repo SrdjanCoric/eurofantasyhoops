@@ -1,0 +1,160 @@
+import { render, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import FoldPage from "@/components/FoldPage";
+import ValueBoard from "@/components/ValueBoard";
+import ValueBoardCard from "@/components/ValueBoardCard";
+import type { SiteData } from "@/lib/site-data";
+import { valueBoardProps, type ValueBoardProps } from "@/lib/value-board";
+import { fakeMedia } from "./fold-helpers";
+import { sampleData } from "./standings-helpers";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  localStorage.clear();
+});
+
+/** The card's props from the sample data; a player's photo_file is served at "/<file>". */
+function props(edit?: (data: SiteData) => void): ValueBoardProps {
+  return valueBoardProps(sampleData(edit), (file) => (file === null ? null : `/${file}`));
+}
+
+const nobodyEligible = (d: SiteData) => {
+  d.valueBoard.rows = [];
+};
+
+function renderCard(p: ValueBoardProps = props(), width = 1280) {
+  fakeMedia({ width, reduce: true });
+  const view = render(
+    <FoldPage kind="dashboard">
+      <ValueBoardCard {...p} />
+    </FoldPage>,
+  );
+  const card = () => view.container.querySelector('[data-fold-id="dash-value"]') as HTMLElement;
+  const rows = () => [...card().querySelectorAll<HTMLAnchorElement>(".list a.lr")];
+  return { ...view, card, rows };
+}
+
+const rowText = (a: HTMLElement) => [".nm", ".mt", ".valnum"].map((sel) => a.querySelector(sel)?.textContent).join(" | ");
+
+describe("the Value board card", () => {
+  it("is headed Value board, fantasy points per credit, with the label best ratio", () => {
+    const { card } = renderCard();
+    const heading = within(card()).getByRole("heading", { level: 2 });
+    expect(heading).toHaveTextContent(/^Value board fantasy points per credit$/);
+    expect(heading.querySelector(".r")).toHaveTextContent(/^fantasy points per credit$/);
+    expect(card().querySelector(".cs")).toHaveTextContent(/^best ratio$/);
+  });
+
+  it("shows the twelve rows in the data's order: photo, name, credits and club, then the ratio, each linked to his page", () => {
+    const { rows } = renderCard(props((d) => (d.players.find((p) => p.code === "014108")!.photo_file = "images/players/014108.png")));
+    expect(rows().map(rowText)).toEqual([
+      "Aliou Diarra | 12.9 cr · VIR | 1.62",
+      "Theo Maledon | 13.8 cr · RMB | 1.60",
+      "Ousmane Diop | 5.2 cr · MIL | 1.54",
+      "Andres Feliz | 10.0 cr · RMB | 1.50",
+      "Tonye Jekiri | 9.7 cr · PAR | 1.50",
+      "Lamar Stevens | 8.5 cr · PAR | 1.41",
+      "Mikael Jantunen | 5.7 cr · RMB | 1.39",
+      "Alberto Abalde | 5.9 cr · RMB | 1.38",
+      "Kevarrius Hayes | 8.8 cr · PAR | 1.37",
+      "Gabriele Procida | 5.2 cr · RMB | 1.35",
+      "Scottie Wilbekin | 9.5 cr · BJK | 1.34",
+      "Marius Grigonis | 8.0 cr · ZAL | 1.34",
+    ]);
+    expect(rows()[0]).toHaveAttribute("href", "/player/aliou-diarra/");
+    expect(rows()[0].querySelector("img.av")).toHaveAttribute("src", "/images/players/014108.png");
+    expect(rows()[1].querySelector(".av.ph")).toHaveTextContent("TM");
+  });
+
+  it("follows the data's order rather than ranking anything itself", () => {
+    const { rows } = renderCard(props((d) => d.valueBoard.rows.reverse()));
+    expect(rows()[0].querySelector(".nm")).toHaveTextContent("Marius Grigonis");
+    expect(rows()[11].querySelector(".nm")).toHaveTextContent("Aliou Diarra");
+  });
+
+  it("writes whole credits with one decimal and the ratio with two", () => {
+    const { rows } = renderCard(
+      props((d) => {
+        d.valueBoard.rows[0].credits = 12;
+        d.valueBoard.rows[0].ratio = 1.6;
+      }),
+    );
+    expect(rows()[0].querySelector(".mt")).toHaveTextContent(/^12\.0 cr · VIR$/);
+    expect(rows()[0].querySelector(".valnum")).toHaveTextContent(/^1\.60$/);
+  });
+
+  it("lists fewer rows when fewer players are eligible", () => {
+    const { rows } = renderCard(props((d) => (d.valueBoard.rows = d.valueBoard.rows.slice(0, 2))));
+    expect(rows()).toHaveLength(2);
+  });
+
+  it("scrolls the list inside the card", () => {
+    const { card } = renderCard();
+    expect(card().querySelector(".list")).toHaveClass("scroll", "value-list");
+  });
+
+  it("says nobody has played 9 games yet in place of the rows", () => {
+    const { card, rows } = renderCard(props(nobodyEligible));
+    expect(rows()).toHaveLength(0);
+    expect(card().querySelector(".list")).toBeNull();
+    expect(card()).toHaveTextContent("No player has played 9 games yet.");
+  });
+
+  it("refuses a row for a player who is not in players.json", () => {
+    expect(() => props((d) => (d.valueBoard.rows[0].player_code = "999999"))).toThrow(/999999/);
+  });
+});
+
+describe("the Value board card on a phone", () => {
+  it("is a collapsible section that starts closed with the first three surnames and ratios as its summary", () => {
+    const { card } = renderCard(props(), 390);
+    expect(card()).toHaveAttribute("data-fold", "closed");
+    expect(card()).toHaveClass("is-shut");
+    expect(card().querySelector(".fold-body")).not.toBeVisible();
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^Diarra 1\.62 · Maledon 1\.60 · Diop 1\.54$/);
+  });
+
+  it("names the rows there are when fewer than three are listed", () => {
+    const { card } = renderCard(props((d) => (d.valueBoard.rows = d.valueBoard.rows.slice(0, 2))), 390);
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^Diarra 1\.62 · Maledon 1\.60$/);
+  });
+
+  it("says nobody has played 9 games yet in the summary when nobody is listed", () => {
+    const { card } = renderCard(props(nobodyEligible), 390);
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^No player has played 9 games yet\.$/);
+  });
+
+  it("opens when its title is pressed and remembers the choice", async () => {
+    const user = userEvent.setup();
+    const { card } = renderCard(props(), 390);
+    await user.click(within(card()).getByRole("button", { name: /Value board/ }));
+    expect(card()).not.toHaveClass("is-shut");
+    expect(localStorage.getItem("efh-fold:dashboard:dash-value")).toBe("1");
+  });
+});
+
+describe("the Value board card in the built page", () => {
+  const html = renderToStaticMarkup(
+    <FoldPage kind="dashboard">
+      <ValueBoard />
+    </FoldPage>,
+  );
+  const doc = new DOMParser().parseFromString(html, "text/html");
+
+  it("contains the twelve rows of value-board.json", () => {
+    const card = doc.querySelector('[data-fold-id="dash-value"]')!;
+    expect(card.querySelectorAll(".list a.lr")).toHaveLength(12);
+    expect(card.querySelector(".list a.lr .nm")?.textContent).toBe("Aliou Diarra");
+    expect(card.querySelector(".list a.lr .valnum")?.textContent).toBe("1.62");
+  });
+
+  it("marks the card as a collapsible section that starts closed", () => {
+    expect(html).toMatch(/<section[^>]*data-fold="closed"[^>]*data-fold-id="dash-value"/);
+  });
+
+  it("builds the summary line from the sample data", () => {
+    expect(props().summary).toBe("Diarra 1.62 · Maledon 1.60 · Diop 1.54");
+  });
+});

@@ -16,9 +16,9 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from . import identity, leaders, round_cards, site_status, standings
+from . import fantasy_join, identity, leaders, round_cards, site_status, standings, value_board
 from .analyze import LeagueState
-from .models import Game
+from .models import Game, Player
 
 SCHEMAS = Path(__file__).resolve().parents[2] / "schemas" / "site-data"
 
@@ -134,6 +134,15 @@ def _players(state: LeagueState, entries: dict[str, dict]) -> list[dict]:
     ]
 
 
+def _prices(state: LeagueState) -> dict[str, float | None]:
+    """Each player's current price, through his fantasy id; ``None`` where he has none."""
+    people = [
+        Player(code=code, name=spelling, team_code=club, position=position or "")
+        for code, spelling, club, position, _ in _people(state)
+    ]
+    return {code: values.price for code, values in fantasy_join.join(people).items()}
+
+
 def _game(game: Game) -> dict:
     return {
         "id": f"{game.season}-{game.game_code}",
@@ -192,6 +201,7 @@ def build(
         "standings.json": standings.build(state.games, {c["code"]: c["short_name"] for c in clubs}),
         "round-cards.json": round_cards.build(games, state.gamelog, names),
         "leaders.json": leaders.build(state.gamelog, names),
+        "value-board.json": value_board.build(state.gamelog, _prices(state), names),
     }
 
 

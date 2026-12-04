@@ -74,4 +74,9 @@ describe("the home page", () => {
     expect(html).toMatch(/<main[^>]*><div class="grid topgrid"><div class="stack s3"><a class="hero"/);
     expect(html).toMatch(/<\/div><section[^>]*data-fold-id="standings-card"[\s\S]*<section[^>]*data-fold-id="dash-round"/);
   });
+
+  it("puts the value board beside Round in numbers in the row under the top grid, as in the mock-up", () => {
+    expect(html).toMatch(/<\/div><div class="grid"><section[^>]*data-fold-id="dash-value"[\s\S]*<section[^>]*data-fold-id="dash-round"[\s\S]*<\/div><\/main>/);
+    expect(html).not.toMatch(/data-fold-id="dash-round"[\s\S]*data-fold-id="dash-value"/);
+  });
 });

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "value-board.schema.json",
+  "title": "value-board.json",
+  "description": "The dashboard's value board: the players who return the most fantasy points for each credit they cost.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["min_games", "rows"],
+  "properties": {
+    "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to be listed: 9."},
+    "rows": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "Up to twelve players with min_games or more games and a current price above zero: the ratio as shown highest first, then more fantasy points per game, then display name A to Z ignoring capitals and accents. A player with no price is not listed. Empty when nobody qualifies.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["player_code", "credits", "fantasy_points_avg", "games", "ratio"],
+        "properties": {
+          "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+          "credits": {"type": "number", "exclusiveMinimum": 0, "description": "His current price in the fantasy game, one decimal."},
+          "fantasy_points_avg": {"type": "number", "description": "Fantasy points per game this season, one decimal: PIR plus a tenth of its size in a win, over the games he was on court in."},
+          "games": {"type": "integer", "minimum": 1, "description": "His games played this season: games he was on court in."},
+          "ratio": {"type": "number", "description": "Fantasy points per game divided by credits, from the unrounded figures, two decimals."}
+        }
+      }
+    }
+  }
+}
