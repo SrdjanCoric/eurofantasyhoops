@@ -270,6 +270,19 @@ does not match, the build stops before writing any page and names the file and t
 When the export changes what it writes, refresh the sample in the same change:
 `.venv/bin/elfantasy site-data --out web/sample-data`.
 
+**Automated checks.** On every push and every pull request, GitHub runs
+`.github/workflows/checks.yml`: the Python tests, the site type-check, the site tests, and a site
+build from the committed sample data. It uses no secrets and calls neither the league nor the
+fantasy game. To run the same four checks locally:
+
+```sh
+.venv/bin/python -m pytest -q
+pnpm --dir web install --frozen-lockfile
+pnpm --dir web typecheck
+pnpm --dir web test
+pnpm --dir web build             # with SITE_DATA_DIR unset
+```
+
 ## Keeping it current
 
 ```sh
