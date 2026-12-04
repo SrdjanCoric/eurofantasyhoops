@@ -77,6 +77,14 @@ describe("checking the data files against the committed schemas", () => {
     expect(checkSiteData(dir)).toEqual(["standings.json: the file is missing"]);
   });
 
+  it("checks round-cards.json and names a wrong number in it", () => {
+    const dir = copyOfSample();
+    editJson(path.join(dir, "round-cards.json"), (data) => (data.top[0].points = 29.5));
+    expect(checkSiteData(dir)).toEqual(["round-cards.json: at /top/0/points must be integer"]);
+    rmSync(path.join(dir, "round-cards.json"));
+    expect(checkSiteData(dir)).toEqual(["round-cards.json: the file is missing"]);
+  });
+
   it("rejects a top-level .json file that has no schema of the same name", () => {
     const dir = copyOfSample();
     writeFileSync(path.join(dir, "extra.json"), "{}");

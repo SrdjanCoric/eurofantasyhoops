@@ -71,6 +71,13 @@ export type Standings = {
   after_round: number | null;
   tables: { all: OverallRow[]; home: VenueRow[]; away: VenueRow[] };
 };
+export type RoundCardsData = {
+  round: number | null;
+  player_of_round: { player_code: string; pir: number } | null;
+  top: { player_code: string; pir: number; points: number; rebounds: number; assists: number }[];
+  surprise: { player_code: string; pir: number; season_avg: number; delta: number } | null;
+  season_best: { player_code: string; pir_avg: number; games: number; min_games: number } | null;
+};
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -78,6 +85,7 @@ export type SiteData = {
   games: Game[];
   status: Status;
   standings: Standings;
+  roundCards: RoundCardsData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -176,5 +184,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     games: read("games.json").games as Game[],
     status: read("status.json") as Status,
     standings: read("standings.json") as Standings,
+    roundCards: read("round-cards.json") as RoundCardsData,
   };
 }

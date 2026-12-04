@@ -118,6 +118,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .ct{font-size:11.5px;font-weight:700;letter-spacing:1.035px;text-transform:uppercase;color:var(--ink);margin:0}
 .ct .r{margin-left:6px;color:var(--ink2);letter-spacing:.3px}
+.cs{font-size:11.5px;font-weight:600;color:var(--faint)}
 .scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 .list{display:flex;flex-direction:column}
 .lr{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;min-width:0}
@@ -346,4 +347,43 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .brand{gap:7px}
   .brand b{font-size:14px;letter-spacing:-.2px}
   .brand .mark{width:32px;height:32px}
+}
+
+/* ---------- dashboard round cards (components/RoundCardViews; mock-up hero card, season best and #dash-round) ----------
+   Names are cut with an ellipsis (.cut, .lr .nm) so the number always stays on the card. */
+.s6{grid-column:span 6}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.h2{font-size:16px;font-weight:700;letter-spacing:-.5px;line-height:1.25;margin:0;text-wrap:balance}
+.muted{color:var(--ink2)}.small{font-size:12.5px}
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);border-radius:22px;padding:18px 17px;box-shadow:var(--sh-card);display:flex;flex-direction:column;gap:14px}
+.hero .ct{color:var(--hero-ink)}
+.hero .body{display:flex;align-items:center;gap:12px}
+.hero .nm{font-size:17px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
+.hero .sub{font-size:11.5px;font-weight:600;opacity:.85}
+.hero .big{margin-left:auto;text-align:right;font-size:34px;font-weight:700;letter-spacing:-.4px;line-height:1;font-variant-numeric:tabular-nums}
+.hero .big small{display:block;font-size:11px;font-weight:700;letter-spacing:.3px;margin-top:4px}
+.bignum{font-size:34px;font-weight:700;letter-spacing:-.4px;line-height:1;color:var(--accent-text);font-variant-numeric:tabular-nums;text-align:right}
+.bignum small{display:block;font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:.3px;margin-top:4px}
+.pick{display:flex;align-items:center;gap:12px}
+.pick .bignum{margin-left:auto}
+.pick.surprise{margin-bottom:6px}
+.surprise .up-t{font-weight:700}
+.txt{min-width:0}
+.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty-line{margin:0;font-size:13px;color:var(--ink2)}
+.hero .empty-line{color:inherit;opacity:.85}
+.lr .mt{font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap}
+.lr .val{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lr .val.big{font-size:15px;font-weight:800}
+@media (max-width:720px){
+  .s6{grid-column:span 12}
+  .stack{gap:10px}
+  /* phone order, as in the mock-up: player of the round first */
+  .topgrid>.stack{display:contents}
+  .topgrid>.stack>*{grid-column:1/-1}
+  .topgrid>.stack>.hero{order:-3}
+  .hero{border-radius:18px;padding:14px}
+  .small{font-size:13px}
+  .cs{font-size:12px}
+  .lr .mt,.lr .val{font-size:12px}
 }

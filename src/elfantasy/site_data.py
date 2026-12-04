@@ -16,7 +16,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from . import identity, site_status, standings
+from . import identity, round_cards, site_status, standings
 from .analyze import LeagueState
 from .models import Game
 
@@ -190,6 +190,7 @@ def build(
         "games.json": {"games": games},
         "status.json": site_status.build(games, state.gamelog, names),
         "standings.json": standings.build(state.games, {c["code"]: c["short_name"] for c in clubs}),
+        "round-cards.json": round_cards.build(games, state.gamelog, names),
     }
 
 

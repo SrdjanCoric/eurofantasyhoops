@@ -1,0 +1,56 @@
+{
+ "round": 14,
+ "player_of_round": {
+  "player_code": "012878",
+  "pir": 35
+ },
+ "top": [
+  {
+   "player_code": "012878",
+   "pir": 35,
+   "points": 29,
+   "rebounds": 8,
+   "assists": 2
+  },
+  {
+   "player_code": "014316",
+   "pir": 31,
+   "points": 27,
+   "rebounds": 1,
+   "assists": 3
+  },
+  {
+   "player_code": "007831",
+   "pir": 28,
+   "points": 26,
+   "rebounds": 6,
+   "assists": 1
+  },
+  {
+   "player_code": "013403",
+   "pir": 28,
+   "points": 24,
+   "rebounds": 4,
+   "assists": 2
+  },
+  {
+   "player_code": "013380",
+   "pir": 27,
+   "points": 23,
+   "rebounds": 1,
+   "assists": 11
+  }
+ ],
+ "surprise": {
+  "player_code": "014316",
+  "pir": 31,
+  "season_avg": 6.6,
+  "delta": 24.4
+ },
+ "season_best": {
+  "player_code": "003469",
+  "pir_avg": 23.9,
+  "games": 14,
+  "min_games": 8
+ }
+}

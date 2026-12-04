@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "round-cards.schema.json",
+  "title": "round-cards.json",
+  "description": "The dashboard's round cards: player of the round and the round's top five and surprise, for the last completed round, and the highest PIR per game this season.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["round", "player_of_round", "top", "surprise", "season_best"],
+  "properties": {
+    "round": {"type": ["integer", "null"], "description": "The last completed round: the highest round whose games have all been played, or that a later round has a played game past. Null when there is none."},
+    "player_of_round": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/player_of_round"}], "description": "The highest PIR in the round; null with no completed round."},
+    "top": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/top_row"}, "description": "Up to five players of the round: PIR, then points, then display name A to Z ignoring capitals and accents. Empty with no completed round."},
+    "surprise": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/surprise"}], "description": "The player of the round furthest above his season PIR per game, among players with 5 or more games; null when nobody is eligible or the largest margin is zero or below."},
+    "season_best": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/season_best"}], "description": "The highest PIR per game this season among players with 8 or more games: the shown figure, then more games, then display name. Null when nobody has 8 games."}
+  },
+  "$defs": {
+    "code": {"type": "string", "minLength": 1, "description": "League player code."},
+    "player_of_round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "pir"],
+      "properties": {
+        "player_code": {"$ref": "#/$defs/code"},
+        "pir": {"type": "integer", "description": "His PIR in the round."}
+      }
+    },
+    "top_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "pir", "points", "rebounds", "assists"],
+      "properties": {
+        "player_code": {"$ref": "#/$defs/code"},
+        "pir": {"type": "integer"},
+        "points": {"type": "integer", "minimum": 0},
+        "rebounds": {"type": "integer", "minimum": 0},
+        "assists": {"type": "integer", "minimum": 0}
+      }
+    },
+    "surprise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "pir", "season_avg", "delta"],
+      "properties": {
+        "player_code": {"$ref": "#/$defs/code"},
+        "pir": {"type": "integer", "description": "His PIR in the round."},
+        "season_avg": {"type": "number", "description": "His PIR per game over every game this season, the round included, one decimal."},
+        "delta": {"type": "number", "minimum": 0, "description": "His PIR in the round minus his unrounded season average, one decimal."}
+      }
+    },
+    "season_best": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "pir_avg", "games", "min_games"],
+      "properties": {
+        "player_code": {"$ref": "#/$defs/code"},
+        "pir_avg": {"type": "number", "description": "Total PIR divided by games played, one decimal."},
+        "games": {"type": "integer", "minimum": 1, "description": "His games played this season."},
+        "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to qualify: 8."}
+      }
+    }
+  }
+}

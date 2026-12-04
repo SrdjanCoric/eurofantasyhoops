@@ -26,7 +26,7 @@ from elfantasy.models import Game
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["clubs.json", "games.json", "meta.json", "players.json", "standings.json", "status.json"]
+FILES = ["clubs.json", "games.json", "meta.json", "players.json", "round-cards.json", "standings.json", "status.json"]
 FEED = {
     name: json.loads((SAMPLES / f"E2026-{name}.json").read_text(encoding="utf-8"))
     for name in ("clubs", "people", "games")
@@ -369,7 +369,7 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"meta.schema.json": 1, "standings.schema.json": 6}
+OBJECT_SCHEMAS = {"meta.schema.json": 1, "round-cards.schema.json": 5, "standings.schema.json": 6}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
