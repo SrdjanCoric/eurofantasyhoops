@@ -2,6 +2,7 @@
 // `elfantasy site-data` computed it, with names and slugs from players.json and the shown club
 // abbreviation and crest from clubs.json; this module only looks them up, rounds them for display
 // and orders the rows.
+import { defenceProps, type DefenceProps } from "@/lib/defence-vs-position";
 import { playerHref } from "@/lib/round-cards";
 import type { AllPlayersRow, SiteData } from "@/lib/site-data";
 
@@ -117,7 +118,8 @@ export type TableRow = {
   data: AllPlayersRow;
 };
 
-export type AllPlayersProps = { rows: TableRow[] };
+/** `defence`: the clubs table the section switches to with its "Defence vs position" button. */
+export type AllPlayersProps = { rows: TableRow[]; defence: DefenceProps };
 
 /** A name compared without capitals or accents. */
 export const nameKey = (name: string) => name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
@@ -149,7 +151,7 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
       data: r,
     };
   });
-  return { rows };
+  return { rows, defence: defenceProps(data, image) };
 }
 
 /** A number cell as shown: rounded to the column's decimals, or a dash when there is no value. */

@@ -136,6 +136,18 @@ export type AllPlayersRow = {
   usage_pct: number | null;
 };
 export type AllPlayersData = { players: AllPlayersRow[] };
+/** A club's value and rank against one position in defence-vs-position.json; null when it has played no game. */
+export type DefencePosition = { value: number | null; rank: number | null };
+/** One club of defence-vs-position.json: fantasy points it gives up per game, unrounded (see its schema). */
+export type DefenceClub = {
+  club: string;
+  games: number;
+  guards: DefencePosition;
+  forwards: DefencePosition;
+  centers: DefencePosition;
+  all: number | null;
+};
+export type DefenceVsPositionData = { clubs: DefenceClub[] };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -148,6 +160,7 @@ export type SiteData = {
   valueBoard: ValueBoardData;
   injuries: InjuriesData;
   allPlayers: AllPlayersData;
+  defenceVsPosition: DefenceVsPositionData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -251,5 +264,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     valueBoard: read("value-board.json") as ValueBoardData,
     injuries: read("injuries.json") as InjuriesData,
     allPlayers: read("all-players.json") as AllPlayersData,
+    defenceVsPosition: read("defence-vs-position.json") as DefenceVsPositionData,
   };
 }

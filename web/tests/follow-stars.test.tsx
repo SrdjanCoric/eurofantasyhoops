@@ -197,7 +197,7 @@ describe("the built page", () => {
       </FoldPage>,
     );
     const doc = new DOMParser().parseFromString(html, "text/html");
-    const rows = doc.querySelectorAll("tbody tr");
+    const rows = doc.querySelectorAll("#players-table tbody tr");
     expect(rows.length).toBeGreaterThan(0);
     expect(doc.querySelectorAll("tbody tr td:first-child .who > button.star")).toHaveLength(rows.length);
     expect(doc.querySelector("#p-filters button[aria-pressed]")?.textContent).toBe("☆ Followed (0)");

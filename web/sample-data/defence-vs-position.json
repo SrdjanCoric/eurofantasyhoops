@@ -1,0 +1,344 @@
+{
+ "clubs": [
+  {
+   "club": "ASV",
+   "games": 14,
+   "guards": {
+    "value": 46.82857142857143,
+    "rank": 6
+   },
+   "forwards": {
+    "value": 43.307142857142864,
+    "rank": 1
+   },
+   "centers": {
+    "value": 27.414285714285715,
+    "rank": 3
+   },
+   "all": 117.55000000000001
+  },
+  {
+   "club": "BAR",
+   "games": 15,
+   "guards": {
+    "value": 40.92000000000001,
+    "rank": 15
+   },
+   "forwards": {
+    "value": 37.42666666666666,
+    "rank": 4
+   },
+   "centers": {
+    "value": 19.77333333333333,
+    "rank": 14
+   },
+   "all": 98.12
+  },
+  {
+   "club": "BAS",
+   "games": 15,
+   "guards": {
+    "value": 45.96,
+    "rank": 8
+   },
+   "forwards": {
+    "value": 33.96666666666666,
+    "rank": 10
+   },
+   "centers": {
+    "value": 27.959999999999997,
+    "rank": 2
+   },
+   "all": 107.88666666666666
+  },
+  {
+   "club": "BES",
+   "games": 14,
+   "guards": {
+    "value": 48.61428571428571,
+    "rank": 3
+   },
+   "forwards": {
+    "value": 35.685714285714276,
+    "rank": 7
+   },
+   "centers": {
+    "value": 23.492857142857144,
+    "rank": 5
+   },
+   "all": 107.79285714285713
+  },
+  {
+   "club": "DUB",
+   "games": 14,
+   "guards": {
+    "value": 43.33571428571429,
+    "rank": 12
+   },
+   "forwards": {
+    "value": 23.014285714285712,
+    "rank": 20
+   },
+   "centers": {
+    "value": 23.014285714285712,
+    "rank": 7
+   },
+   "all": 89.36428571428571
+  },
+  {
+   "club": "HTA",
+   "games": 15,
+   "guards": {
+    "value": 43.69333333333335,
+    "rank": 11
+   },
+   "forwards": {
+    "value": 28.473333333333336,
+    "rank": 18
+   },
+   "centers": {
+    "value": 24.533333333333328,
+    "rank": 4
+   },
+   "all": 96.70000000000002
+  },
+  {
+   "club": "IST",
+   "games": 15,
+   "guards": {
+    "value": 48.253333333333345,
+    "rank": 4
+   },
+   "forwards": {
+    "value": 29.453333333333333,
+    "rank": 16
+   },
+   "centers": {
+    "value": 17.57333333333333,
+    "rank": 18
+   },
+   "all": 95.28
+  },
+  {
+   "club": "MAD",
+   "games": 15,
+   "guards": {
+    "value": 42.059999999999995,
+    "rank": 13
+   },
+   "forwards": {
+    "value": 34.19333333333334,
+    "rank": 9
+   },
+   "centers": {
+    "value": 19.66,
+    "rank": 16
+   },
+   "all": 95.91333333333334
+  },
+  {
+   "club": "MIL",
+   "games": 15,
+   "guards": {
+    "value": 46.36,
+    "rank": 7
+   },
+   "forwards": {
+    "value": 33.16,
+    "rank": 13
+   },
+   "centers": {
+    "value": 22.24,
+    "rank": 9
+   },
+   "all": 101.75999999999999
+  },
+  {
+   "club": "MUN",
+   "games": 15,
+   "guards": {
+    "value": 53.446666666666665,
+    "rank": 1
+   },
+   "forwards": {
+    "value": 33.68666666666667,
+    "rank": 11
+   },
+   "centers": {
+    "value": 28.06,
+    "rank": 1
+   },
+   "all": 115.19333333333333
+  },
+  {
+   "club": "OLY",
+   "games": 14,
+   "guards": {
+    "value": 37.614285714285714,
+    "rank": 16
+   },
+   "forwards": {
+    "value": 29.642857142857142,
+    "rank": 15
+   },
+   "centers": {
+    "value": 14.535714285714286,
+    "rank": 20
+   },
+   "all": 81.79285714285714
+  },
+  {
+   "club": "PAM",
+   "games": 15,
+   "guards": {
+    "value": 41.88666666666666,
+    "rank": 14
+   },
+   "forwards": {
+    "value": 33.486666666666665,
+    "rank": 12
+   },
+   "centers": {
+    "value": 19.473333333333333,
+    "rank": 17
+   },
+   "all": 94.84666666666666
+  },
+  {
+   "club": "PAN",
+   "games": 14,
+   "guards": {
+    "value": 29.907142857142862,
+    "rank": 20
+   },
+   "forwards": {
+    "value": 28.749999999999996,
+    "rank": 17
+   },
+   "centers": {
+    "value": 21.650000000000002,
+    "rank": 10
+   },
+   "all": 80.30714285714286
+  },
+  {
+   "club": "PAR",
+   "games": 15,
+   "guards": {
+    "value": 35.053333333333335,
+    "rank": 18
+   },
+   "forwards": {
+    "value": 31.573333333333327,
+    "rank": 14
+   },
+   "centers": {
+    "value": 19.706666666666667,
+    "rank": 15
+   },
+   "all": 86.33333333333333
+  },
+  {
+   "club": "PRS",
+   "games": 15,
+   "guards": {
+    "value": 48.72,
+    "rank": 2
+   },
+   "forwards": {
+    "value": 34.9,
+    "rank": 8
+   },
+   "centers": {
+    "value": 23.413333333333338,
+    "rank": 6
+   },
+   "all": 107.03333333333333
+  },
+  {
+   "club": "RED",
+   "games": 15,
+   "guards": {
+    "value": 35.6,
+    "rank": 17
+   },
+   "forwards": {
+    "value": 37.133333333333326,
+    "rank": 5
+   },
+   "centers": {
+    "value": 20.666666666666664,
+    "rank": 11
+   },
+   "all": 93.39999999999999
+  },
+  {
+   "club": "TEL",
+   "games": 15,
+   "guards": {
+    "value": 47.49333333333334,
+    "rank": 5
+   },
+   "forwards": {
+    "value": 38.37333333333334,
+    "rank": 2
+   },
+   "centers": {
+    "value": 20.33333333333333,
+    "rank": 13
+   },
+   "all": 106.20000000000002
+  },
+  {
+   "club": "ULK",
+   "games": 15,
+   "guards": {
+    "value": 32.966666666666676,
+    "rank": 19
+   },
+   "forwards": {
+    "value": 26.81999999999999,
+    "rank": 19
+   },
+   "centers": {
+    "value": 22.453333333333333,
+    "rank": 8
+   },
+   "all": 82.24
+  },
+  {
+   "club": "VIR",
+   "games": 15,
+   "guards": {
+    "value": 44.46666666666667,
+    "rank": 9
+   },
+   "forwards": {
+    "value": 37.74666666666666,
+    "rank": 3
+   },
+   "centers": {
+    "value": 20.533333333333335,
+    "rank": 12
+   },
+   "all": 102.74666666666667
+  },
+  {
+   "club": "ZAL",
+   "games": 14,
+   "guards": {
+    "value": 43.70714285714287,
+    "rank": 10
+   },
+   "forwards": {
+    "value": 35.785714285714285,
+    "rank": 6
+   },
+   "centers": {
+    "value": 15.792857142857143,
+    "rank": 19
+   },
+   "all": 95.28571428571429
+  }
+ ]
+}

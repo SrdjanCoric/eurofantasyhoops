@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
+import DefenceVsPosition from "@/components/DefenceVsPosition";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
@@ -82,14 +83,16 @@ function Cell({ column, row, zone, star, phone }: CellProps) {
  * any column. The built page holds the first-load order; `?sort=` in the address is read after
  * load. The filter bar hides the rows that fail a chosen filter; followed players are read from
  * the visitor's browser after load. On a phone the leading columns change order and 30 of the
- * rows that pass show until "Show all" is tapped.
+ * rows that pass show until "Show all" is tapped. The "Defence vs position" button swaps the players
+ * table and its count line for the clubs table; the page always opens on the players.
  */
-export default function AllPlayersTable({ rows }: AllPlayersProps) {
+export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
   const zone = useTipoffZone();
   const phone = usePhone();
   const [sort, setSort] = useState<Sort>(FIRST_SORT);
   const [order, setOrder] = useState(rows);
   const [showAll, setShowAll] = useState(false);
+  const [dvp, setDvp] = useState(false);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const clubs = useMemo(() => clubChoices(rows), [rows]);
   const [followedCodes, setFollowedCodes] = useState<string[]>([]);
@@ -136,61 +139,70 @@ export default function AllPlayersTable({ rows }: AllPlayersProps) {
       />
       <div className="rowbar players-head">
         <div>
-          <div className="eyebrow">Player statistics</div>
-          <h2 className="h1 players-title">All players</h2>
+          <div className="eyebrow">{dvp ? "Matchups" : "Player statistics"}</div>
+          <h2 className="h1 players-title">{dvp ? "Defence vs position" : "All players"}</h2>
         </div>
-        <span className="cs push">
+        <button type="button" className="pillbtn dvp-btn" aria-pressed={dvp} onClick={() => setDvp(!dvp)}>
+          <span>{dvp ? "← All players" : "Defence vs position"}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+          </svg>
+        </button>
+        <span className="cs push" hidden={dvp}>
           <b>{passing.length === rows.length ? `${rows.length} players` : `${passing.length} of ${rows.length} players`}</b> · per-game averages · fantasy points = PIR +10% in a win · click a column to sort
         </span>
       </div>
-      <div className="card flush">
-        <div className="tw">
-          <table className="dt sticky" id="players-table">
-            <thead>
-              <tr>
-                {columns.map((c) => (
-                  <th
-                    key={c.key}
-                    title={c.title}
-                    aria-sort={sort.key === c.key ? sort.direction : undefined}
-                    onClick={() => press(c.key)}
-                  >
-                    {phone && c.key === "cr" ? "Cr" : c.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((r) => (
-                <tr key={r.code}>
+      <div id="p-players" hidden={dvp}>
+        <div className="card flush">
+          <div className="tw">
+            <table className="dt sticky" id="players-table">
+              <thead>
+                <tr>
                   {columns.map((c) => (
-                    <Cell
+                    <th
                       key={c.key}
-                      column={c}
-                      row={r}
-                      zone={zone}
-                      phone={phone}
-                      star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }}
-                    />
+                      title={c.title}
+                      aria-sort={sort.key === c.key ? sort.direction : undefined}
+                      onClick={() => press(c.key)}
+                    >
+                      {phone && c.key === "cr" ? "Cr" : c.label}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {shown.map((r) => (
+                  <tr key={r.code}>
+                    {columns.map((c) => (
+                      <Cell
+                        key={c.key}
+                        column={c}
+                        row={r}
+                        zone={zone}
+                        phone={phone}
+                        star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }}
+                      />
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {passing.length === 0 && (
+            <p className="empty">
+              {filters.followedOnly && followedInTable === 0
+                ? "You do not follow anyone yet. Click a star next to a player to follow him."
+                : "No players match these filters."}
+            </p>
+          )}
         </div>
-        {passing.length === 0 && (
-          <p className="empty">
-            {filters.followedOnly && followedInTable === 0
-              ? "You do not follow anyone yet. Click a star next to a player to follow him."
-              : "No players match these filters."}
-          </p>
+        {capped && (
+          <button type="button" className="morebtn players-more" onClick={() => setShowAll(true)}>
+            Show all {passing.length} players
+          </button>
         )}
       </div>
-      {capped && (
-        <button type="button" className="morebtn players-more" onClick={() => setShowAll(true)}>
-          Show all {passing.length} players
-        </button>
-      )}
+      <DefenceVsPosition {...defence} hidden={!dvp} />
     </section>
   );
 }

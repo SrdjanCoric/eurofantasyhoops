@@ -504,3 +504,21 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   #players-table td:first-child .who{padding-left:27px}
   #players-table .who .star{position:absolute;left:-5px;top:50%;transform:translateY(-50%);margin:0;padding:12px 6px;font-size:17px}
 }
+
+/* ---------- dashboard "Defence vs position" view (components/DefenceVsPosition; mock-up #dvp-btn, #p-dvp) ----------
+   The button beside the "All players" heading swaps the players table for the clubs table. Rank
+   chips take the five difficulty colours: f1 green (gives up the most) to f5 red. On a phone the
+   clubs table scrolls sideways with the Club column pinned, by the shared .tw>table.dt rule. */
+.pillbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:99px;background:transparent;color:var(--accent-text);font:700 11px var(--font);letter-spacing:.7px;text-transform:uppercase;padding:6px 13px;white-space:nowrap}
+.pillbtn svg{width:13px;height:13px}
+.pillbtn[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.players-head .dvp-btn{margin-left:18px}
+.fdr{display:inline-grid;place-items:center;min-width:28px;height:26px;border-radius:8px;font-size:13px;font-weight:800;color:var(--fdr-ink);box-shadow:var(--sh-chip);font-variant-numeric:tabular-nums;padding:0 6px}
+.f1{background:var(--fdr1);color:var(--on-accent)}.f2{background:var(--fdr2)}.f3{background:var(--fdr3)}.f4{background:var(--fdr4)}.f5{background:var(--fdr5);color:var(--on-accent)}
+.foot{font-size:11.5px;color:var(--faint);line-height:1.5;margin:10px 0 0}
+@media (max-width:720px){
+  .players-head{gap:6px 10px}
+  .players-head .dvp-btn{margin-left:auto;min-height:40px}
+  .players-head .cs.push{margin-left:0;flex:1 0 100%}
+  .foot{font-size:12.5px}
+}

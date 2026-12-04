@@ -447,7 +447,7 @@ describe("the dashboard", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     expect(doc.querySelector("#all-players h2")?.textContent).toBe("All players");
-    expect(doc.querySelectorAll("#all-players thead th")).toHaveLength(34);
-    expect(doc.querySelectorAll("#all-players tbody tr")).toHaveLength(sampleRows.length);
+    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(34);
+    expect(doc.querySelectorAll("#players-table tbody tr")).toHaveLength(sampleRows.length);
   });
 });

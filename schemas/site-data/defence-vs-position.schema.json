@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "defence-vs-position.schema.json",
+  "title": "defence-vs-position.json",
+  "description": "Fantasy points each club gives up per game to guards, forwards and centers, our own rule, from this season's played games: every opposing player at the position (position from players.json, any minutes; no position left out), all games added together, divided by the club's games played. Unrounded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["clubs"],
+  "$defs": {
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "rank"],
+      "properties": {
+        "value": {"type": ["number", "null"], "description": "Fantasy points per game opponents at this position score against the club; 0 when none has played against it; null when the club has played no game."},
+        "rank": {"type": ["integer", "null"], "minimum": 1, "description": "Clubs ordered by value, highest first (1 gives up the most, the softest defence); clubs level on the unrounded value go by club code A to Z; null when the club has played no game."}
+      }
+    }
+  },
+  "properties": {
+    "clubs": {
+      "type": "array",
+      "description": "Every club in clubs.json, by club code A to Z.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["club", "games", "guards", "forwards", "centers", "all"],
+        "properties": {
+          "club": {"type": "string", "minLength": 1, "description": "The league club code."},
+          "games": {"type": "integer", "minimum": 0, "description": "Games the club has played this season."},
+          "guards": {"$ref": "#/$defs/position"},
+          "forwards": {"$ref": "#/$defs/position"},
+          "centers": {"$ref": "#/$defs/position"},
+          "all": {"type": ["number", "null"], "description": "The three values added together; null when the club has played no game."}
+        }
+      }
+    }
+  }
+}
