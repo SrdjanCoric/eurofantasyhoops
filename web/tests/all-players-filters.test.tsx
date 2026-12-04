@@ -35,8 +35,8 @@ describe("the filter bar's controls", () => {
       (el) => el.getAttribute("aria-label") ?? el.textContent,
     );
     expect(controls).toEqual([
-      "Search players by name", "Position", "Role", "Club", "Minimum games", "Maximum price", "Sort by", "Clear filters",
-      "☆ Followed (0)",
+      "Search players by name", "Position", "Role", "Club", "Minimum games", "Maximum price", "Sort by", "Fantasy analysis",
+      "Clear filters", "☆ Followed (0)",
     ]);
     expect(bar().lastElementChild).toHaveClass("follow-btn");
     expect(css).toContain(".follow-btn{margin-left:auto}");
@@ -198,12 +198,13 @@ describe("the Role picker", () => {
 
 describe("the Sort by picker", () => {
   const SORTS = [
-    "Sort: fantasy points", "Sort: last 3", "Sort: last 5", "Sort: PIR", "Sort: points", "Sort: rebounds", "Sort: assists",
+    "Sort: fantasy points", "Sort: last 3", "Sort: last 5", "Sort: heating up (Δ L3)", "Sort: ceiling (FPI)",
+    "Sort: usage (USG%)", "Sort: easier next opponent", "Sort: PIR", "Sort: points", "Sort: rebounds", "Sort: assists",
     "Sort: minutes", "Sort: TS%", "Sort: points per credit", "Sort: price",
   ];
   const shownChoice = (select: HTMLSelectElement) => select.options[select.selectedIndex].textContent;
 
-  it("lists the eleven sorts after a hidden plain Sort by, and shows Sort: fantasy points on first load", () => {
+  it("lists the fifteen sorts after a hidden plain Sort by, and shows Sort: fantasy points on first load", () => {
     const { picker } = renderTable();
     const sort = picker("Sort by")!;
     expect(optionTexts(sort)).toEqual(["Sort by", ...SORTS]);

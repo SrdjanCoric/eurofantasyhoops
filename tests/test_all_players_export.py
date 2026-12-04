@@ -24,6 +24,9 @@ from test_site_data_injuries import sources  # noqa: F401  (fixture)
 from test_site_data_value_board import ABASS, BALDWIN, LONATI, with_prices
 from test_standings import SEASON_FEED
 
+#: The fantasy analysis view's fields; each may be null.
+ANALYSIS = ["minutes_last3", "last3_change", "ceiling", "price_difference", "hit_rate_1x", "hit_rate_1_5x"]
+
 SCHEMA = json.loads((test_site_data.SCHEMAS / "all-players.schema.json").read_text(encoding="utf-8"))
 
 FIELDS = [
@@ -32,7 +35,8 @@ FIELDS = [
     "def_rebounds", "assists", "steals", "blocks", "turnovers", "fouls", "fouls_drawn",
     "points_per_shot", "two_made", "two_attempted", "two_pct", "three_made", "three_attempted",
     "three_pct", "ft_made", "ft_attempted", "ft_pct", "true_shooting_pct", "effective_fg_pct",
-    "next_tipoff", "status", "consistency", "small_sample", "role", "usage_pct",
+    "next_tipoff", "status", "consistency", "small_sample", "role", "usage_pct", "minutes_last3",
+    "last3_change", "ceiling", "price_difference", "hit_rate_1x", "hit_rate_1_5x",
 ]
 
 
@@ -322,6 +326,13 @@ def _full_doc() -> dict:
         (lambda d: d["players"][0].pop("usage_pct"), "$.players[0]"),
         (lambda d: d["players"][0].update(usage_pct="21.5"), "$.players[0].usage_pct"),
         (lambda d: d["players"][0].update(usage_pct=-1), "$.players[0].usage_pct"),
+        *[(lambda d, f=f: d["players"][0].pop(f), "$.players[0]") for f in ANALYSIS],
+        *[(lambda d, f=f: d["players"][0].update({f: "1.5"}), f"$.players[0].{f}") for f in ANALYSIS],
+        (lambda d: d["players"][0].update(minutes_last3=-1), "$.players[0].minutes_last3"),
+        (lambda d: d["players"][0].update(hit_rate_1x=101), "$.players[0].hit_rate_1x"),
+        (lambda d: d["players"][0].update(hit_rate_1x=-1), "$.players[0].hit_rate_1x"),
+        (lambda d: d["players"][0].update(hit_rate_1_5x=101), "$.players[0].hit_rate_1_5x"),
+        (lambda d: d["players"][0].update(hit_rate_1_5x=-1), "$.players[0].hit_rate_1_5x"),
     ],
 )
 def test_the_all_players_schema_is_strict(edit, where):
@@ -338,7 +349,7 @@ def test_the_schema_allows_null_where_data_can_be_missing():
     doc = _full_doc()
     doc["players"][0].update(position=None, fantasy_id=None, credits=None, ownership_pct=None,
                              points_per_credit=None, next_tipoff=None, status=None, role=None,
-                             usage_pct=None)
+                             usage_pct=None, **{f: None for f in ANALYSIS})
 
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
 

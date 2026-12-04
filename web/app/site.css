@@ -522,3 +522,32 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .players-head .cs.push{margin-left:0;flex:1 0 100%}
   .foot{font-size:12.5px}
 }
+
+/* ---------- dashboard "Fantasy analysis" view and glossary (components/AllPlayersTable, Glossary; mock-up #f-analysis, #an-note, .gloss) ----------
+   Next 5 chips take the five difficulty colours (.f1 green to .f5 red); a chip with no level is
+   grey (.nd). Both column sets are in the page; the hidden attribute hides the inactive one. */
+.anote{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55;color:var(--ink2);margin-bottom:10px}
+.anote b{color:var(--ink)}
+.n5{display:inline-flex;gap:3px;color:var(--fdr-ink);vertical-align:middle}
+.n5 i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.2px;min-width:33px;text-align:center;border-radius:6px;padding:2px 4px;line-height:1.5}
+.n5 i.nd{background:var(--tile);color:var(--ink2);box-shadow:var(--sh-chip)}
+.anote .n5{margin-left:6px}
+.gloss{margin-top:14px}
+.gloss summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px}
+.gloss summary::-webkit-details-marker{display:none}
+.gloss summary::before{content:"▸";color:var(--ink2)}
+.gloss[open] summary::before{content:"▾"}
+.gloss .gloss-intro{margin:10px 0 0}
+.gloss .gloss-own{margin:14px 0 0}
+.gloss h3{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--accent-text);margin:16px 0 6px}
+.gloss dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px 24px;margin:0}
+.gloss dl div{display:flex;gap:10px;font-size:12.5px;line-height:1.45;padding:5px 0;border-bottom:1px solid var(--line)}
+.gloss dt{flex:none;width:62px;font-weight:800;color:var(--ink)}
+.gloss dd{margin:0;color:var(--ink2)}
+.gloss dd code{font:600 11.5px var(--font);color:var(--faint);display:block}
+@media (max-width:720px){
+  #players-table .n5 i{min-width:30px}
+  .anote{font-size:12.5px}
+  .gloss dl{grid-template-columns:minmax(0,1fr)}
+  .gloss dl div{font-size:13px}
+}

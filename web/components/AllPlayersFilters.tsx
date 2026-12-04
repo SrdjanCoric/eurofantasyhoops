@@ -27,12 +27,15 @@ type Props = {
   onSort: (key: string) => void;
   /** How many followed players have a row in the table. */
   followed: number;
+  /** Whether the fantasy analysis view is on; the button shows as pressed while it is. */
+  analysis: boolean;
+  onAnalysis: () => void;
 };
 
 type PickerField = "position" | "role" | "club" | "minGames" | "maxPrice";
 
 /** The all-players filter card, as in the mock-up's #all-players card. */
-export default function AllPlayersFilters({ filters, onChange, clubs, roles, sort, onSort, followed }: Props) {
+export default function AllPlayersFilters({ filters, onChange, clubs, roles, sort, onSort, followed, analysis, onAnalysis }: Props) {
   const [open, setOpen] = useState(false);
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
   const folded = foldedInUse(filters);
@@ -92,6 +95,9 @@ export default function AllPlayersFilters({ filters, onChange, clubs, roles, sor
             </option>
           ))}
         </select>
+        <button type="button" className="tgl keep" aria-pressed={analysis} onClick={onAnalysis}>
+          Fantasy analysis
+        </button>
         <button type="button" className="btn sm ghost span2" hidden={!anyInUse(filters)} onClick={() => onChange(NO_FILTERS)}>
           Clear filters
         </button>

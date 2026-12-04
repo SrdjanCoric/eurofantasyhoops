@@ -38,6 +38,9 @@ function props(edit?: (data: SiteData) => void): AllPlayersProps {
   return allPlayersProps(sampleData(edit), (file) => (file === null ? null : `/${file}`));
 }
 
+/** A row's cells in the normal view, in header order. */
+const shownCells = (row: HTMLTableRowElement) => [...row.cells].filter((c) => !c.hidden);
+
 /** A row of the sample, by league code, to edit. */
 const rowOf = (d: SiteData, code: string) => d.allPlayers.players.find((r) => r.code === code)!;
 const nameOf = (d: SiteData, code: string) => d.players.find((p) => p.code === code)!.name;
@@ -51,13 +54,14 @@ function renderTable(p: AllPlayersProps = props(), width = 1280) {
   );
   const section = () => view.container.querySelector("#all-players") as HTMLElement;
   const table = () => section().querySelector("table") as HTMLTableElement;
-  const headers = () => [...table().tHead!.rows[0].cells];
+  // Both views' columns are in the page; these read the ones the normal view shows.
+  const headers = () => [...table().tHead!.rows[0].cells].filter((h) => !h.hidden);
   const header = (label: string) => headers().find((h) => text(h) === label)!;
   const rows = () => [...table().tBodies[0].rows];
   const names = () => rows().map((r) => r.querySelector("td:first-child a")!.textContent);
   const column = (label: string) => {
     const i = headers().findIndex((h) => text(h) === label);
-    return rows().map((r) => text(r.cells[i]));
+    return rows().map((r) => text(shownCells(r)[i]));
   };
   const more = () => within(section()).queryByRole("button", { name: /^Show all/ });
   return { ...view, media, section, table, headers, header, rows, names, column, more };
@@ -71,7 +75,7 @@ describe("the All players section", () => {
   it("carries the all-players anchor and is headed All players under Player statistics", () => {
     const { section } = renderTable();
     expect(section().tagName).toBe("SECTION");
-    const heading = within(section()).getByRole("heading", { level: 2 });
+    const heading = within(section().querySelector(".players-head") as HTMLElement).getByRole("heading", { level: 2 });
     expect(text(heading)).toBe("All players");
     expect(section().querySelector(".eyebrow")).toHaveTextContent(/^Player statistics$/);
   });
@@ -138,14 +142,14 @@ describe("the All players section", () => {
       effective_fg_pct: 66.37,
     };
     const { rows } = renderTable(props((d) => Object.assign(rowOf(d, code), exact)));
-    const cells = [...rows()[0].cells].map(text);
+    const cells = shownCells(rows()[0]).map(text);
     expect(cells.slice(1)).toEqual([
       "F", sample.clubs.find((c) => c.code === sampleRows[0].club)!.fantasy_code, "20.1", "25.7", "29.0", "28.7", "1.28",
       "52.4", "14", "27.9", "23.9", "20.2", "6.1", "1.4", "4.8", "1.1", "0.7", "0.1", "1.0", "0.9", "3.3", "1.33", "5.4",
       "7.5", "71.4", "1.9", "4.9", "39.1", "3.7", "4.4", "85.2", "70.5", "66.4",
     ]);
-    expect(rows()[0].cells[4]).toHaveClass("hi");
-    expect(rows()[0].cells[11].querySelector("b")).toHaveTextContent(/^23\.9$/);
+    expect(shownCells(rows()[0])[4]).toHaveClass("hi");
+    expect(shownCells(rows()[0])[11].querySelector("b")).toHaveTextContent(/^23\.9$/);
   });
 
   it("shows a dash for missing credits, ownership, ratio and position, and 0.0 where nothing was tried", () => {
@@ -394,7 +398,7 @@ describe("the table on a phone", () => {
     const first = sampleRows[0];
     expect(text(rows()[0].cells[1])).toBe(first.credits!.toFixed(1));
     expect(text(rows()[0].cells[6])).toBe(first.position ?? "–");
-    expect(rows()[0].cells).toHaveLength(headers().length);
+    expect(shownCells(rows()[0])).toHaveLength(headers().length);
   });
 
   it("shows the first 30 rows and a button naming how many there are; tapping it shows every row", async () => {
@@ -447,7 +451,8 @@ describe("the dashboard", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     expect(doc.querySelector("#all-players h2")?.textContent).toBe("All players");
-    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(34);
+    // Both views' columns: 34 in the normal view and 9 more in the fantasy analysis view.
+    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(43);
     expect(doc.querySelectorAll("#players-table tbody tr")).toHaveLength(sampleRows.length);
   });
 });

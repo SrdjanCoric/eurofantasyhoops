@@ -56,7 +56,13 @@
           "consistency",
           "small_sample",
           "role",
-          "usage_pct"
+          "usage_pct",
+          "minutes_last3",
+          "last3_change",
+          "ceiling",
+          "price_difference",
+          "hit_rate_1x",
+          "hit_rate_1_5x"
         ],
         "properties": {
           "code": {
@@ -268,6 +274,53 @@
             ],
             "minimum": 0,
             "description": "Our usage %: 100 x his attacks finished x his clubs' game lengths / (his minutes x his clubs' attacks finished), over his games; an attack finished is a field-goal attempt, 0.44 of a free-throw attempt or a turnover, and a game length is the club's player minutes / 5. Null when his minutes or the club attacks add up to 0."
+          },
+          "minutes_last3": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Our Min L3: his average minutes over his last three games. Null unless he has played at least 4 games and one of them is among his club's (players.json club) last three played games by tip-off."
+          },
+          "last3_change": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Our Δ L3: his average fantasy points over his last three games minus fantasy_points. Null under the same condition as minutes_last3."
+          },
+          "ceiling": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Our FPI, his fantasy ceiling: the 80th percentile of his per-game fantasy points, the games sorted low to high at spot 0.8 x (games - 1) counted from 0, mixing the two games around it in proportion. Null with fewer than 3 games."
+          },
+          "price_difference": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Our Diff: fantasy_points minus credits. Null without credits."
+          },
+          "hit_rate_1x": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Our Hit 1x: per cent of his games with fantasy points at or above his current credits. Null without credits."
+          },
+          "hit_rate_1_5x": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Our Hit 1.5x: per cent of his games with fantasy points at or above 1.5 x his current credits. Null without credits."
           }
         }
       }

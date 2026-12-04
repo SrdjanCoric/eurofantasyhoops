@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from . import tags_and_roles
+from . import fantasy_analysis, tags_and_roles
 from .fantasy_join import FantasyValues
 from .gamelog import Line
 from .site_status import _name_key
@@ -41,7 +41,7 @@ def _next_tipoffs(games: list[dict]) -> dict[str, str]:
 
 
 def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: str | None,
-         status: str | None, usage: float | None) -> dict:
+         status: str | None, usage: float | None, club_last3: set[int]) -> dict:
     count = len(played)
     total = lambda number: sum(number(l) for l in played)
     per_game = lambda number: total(number) / count
@@ -102,6 +102,9 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
         "small_sample": tags_and_roles.small_sample(count),
         "role": role,
         "usage_pct": usage,
+        **fantasy_analysis.recent(played, club_last3),
+        "ceiling": fantasy_analysis.ceiling(fantasy),
+        **fantasy_analysis.value(fantasy, price),
     }
 
 
@@ -127,12 +130,15 @@ def build(lines: list[Line], players: list[dict], games: list[dict], fantasy: di
         date = tipoffs.get(line.game_code)
         return (date is None, date or "", line.game_code)
 
+    last3 = fantasy_analysis.club_last_three(games)
+
     rows = []
     for code, played in season.items():
         player = known[code]
         rows.append(_row(
             player, sorted(played, key=when), fantasy.get(code, FantasyValues()),
             next_tipoff.get(player["club"]), status.get(code), tags_and_roles.usage_pct(played, clubs),
+            last3.get(player["club"], set()),
         ))
     rows.sort(key=lambda r: (-r["fantasy_points"], _name_key(known[r["code"]]["name"]), r["code"]))
     return {"players": rows}

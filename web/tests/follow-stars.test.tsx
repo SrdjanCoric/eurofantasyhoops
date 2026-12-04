@@ -200,6 +200,6 @@ describe("the built page", () => {
     const rows = doc.querySelectorAll("#players-table tbody tr");
     expect(rows.length).toBeGreaterThan(0);
     expect(doc.querySelectorAll("tbody tr td:first-child .who > button.star")).toHaveLength(rows.length);
-    expect(doc.querySelector("#p-filters button[aria-pressed]")?.textContent).toBe("☆ Followed (0)");
+    expect(doc.querySelector("#p-filters .follow-btn")?.textContent).toBe("☆ Followed (0)");
   });
 });

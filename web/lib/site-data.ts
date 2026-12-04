@@ -134,6 +134,12 @@ export type AllPlayersRow = {
   small_sample: boolean;
   role: "creator" | "scorer" | "shooter" | "inside" | "helper" | null;
   usage_pct: number | null;
+  minutes_last3: number | null;
+  last3_change: number | null;
+  ceiling: number | null;
+  price_difference: number | null;
+  hit_rate_1x: number | null;
+  hit_rate_1_5x: number | null;
 };
 export type AllPlayersData = { players: AllPlayersRow[] };
 /** A club's value and rank against one position in defence-vs-position.json; null when it has played no game. */
@@ -148,6 +154,33 @@ export type DefenceClub = {
   all: number | null;
 };
 export type DefenceVsPositionData = { clubs: DefenceClub[] };
+/** A club's value against one position in a difficulty.json fixture. */
+export type FixturePosition = { level: number | null; conceded: number | null };
+/** The fields of a difficulty.json fixture the pages use; the file holds more (see its schema). */
+export type ClubFixture = {
+  game_code: number;
+  round: number;
+  opponent: string;
+  home: boolean;
+  positions: Record<"G" | "F" | "C", FixturePosition>;
+};
+/** difficulty.json: each club's unplayed games in order, keyed by league club code. */
+export type DifficultyData = { clubs: Record<string, ClubFixture[]> };
+/** One of a player's next five games in player-difficulty.json; level 1 (easiest) to 5, or null. */
+export type PlayerFixture = {
+  game_code: number;
+  round: number;
+  opponent: string;
+  home: boolean;
+  level: number | null;
+  pct: number | null;
+  points: number | null;
+  reason: "no_opponent_data" | null;
+};
+export type PlayerDifficultyData = {
+  weight: number;
+  players: { code: string; average: number | null; fixtures: PlayerFixture[] }[];
+};
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -161,6 +194,8 @@ export type SiteData = {
   injuries: InjuriesData;
   allPlayers: AllPlayersData;
   defenceVsPosition: DefenceVsPositionData;
+  difficulty: DifficultyData;
+  playerDifficulty: PlayerDifficultyData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -265,5 +300,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     injuries: read("injuries.json") as InjuriesData,
     allPlayers: read("all-players.json") as AllPlayersData,
     defenceVsPosition: read("defence-vs-position.json") as DefenceVsPositionData,
+    difficulty: read("difficulty.json") as DifficultyData,
+    playerDifficulty: read("player-difficulty.json") as PlayerDifficultyData,
   };
 }

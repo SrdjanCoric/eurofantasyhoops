@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
 import DefenceVsPosition from "@/components/DefenceVsPosition";
+import Glossary from "@/components/Glossary";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
@@ -11,11 +12,14 @@ import {
   FIRST_SORT,
   cellText,
   firstDirection,
+  inView,
   isNumberColumn,
   phoneColumns,
   sortFromAddress,
   sortRows,
+  tone,
   type AllPlayersProps,
+  type Chip,
   type Column,
   type Sort,
   type TableRow,
@@ -27,6 +31,10 @@ import { formatWeekday } from "@/lib/fixtures";
 
 /** Rows a phone shows before "Show all" is tapped. */
 const PHONE_ROWS = 30;
+
+/** The middle of the line beside the heading, per view. */
+const STATS_LINE = "per-game averages · fantasy points = PIR +10% in a win";
+const ANALYSIS_LINE = "schedule, form and value measures built from fantasy points";
 
 const PILLS = { out: { label: "Out", style: "st-out" }, doubtful: { label: "Doubtful", style: "st-doubt" } };
 
@@ -52,9 +60,22 @@ function PlayerCell({ row, zone, star, phone }: { row: TableRow; zone: string | 
   );
 }
 
-type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; phone: boolean };
+function Chips({ chips }: { chips: Chip[] }) {
+  if (chips.length === 0) return <>–</>;
+  return (
+    <span className="n5">
+      {chips.map((c, i) => (
+        <i key={i} className={c.level === null ? "nd" : `f${c.level}`} title={c.title}>
+          {c.text}
+        </i>
+      ))}
+    </span>
+  );
+}
 
-function Cell({ column, row, zone, star, phone }: CellProps) {
+type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; phone: boolean; hidden: boolean };
+
+function Cell({ column, row, zone, star, phone, hidden }: CellProps) {
   if (column.key === "name") return <PlayerCell row={row} zone={zone} star={star} phone={phone} />;
   if (column.key === "pos") return <td>{row.position ?? "–"}</td>;
   if (column.key === "club")
@@ -66,16 +87,48 @@ function Cell({ column, row, zone, star, phone }: CellProps) {
         </span>
       </td>
     );
+  if (column.key === "sched")
+    return (
+      <td hidden={hidden}>
+        <Chips chips={row.next5} />
+      </td>
+    );
   if (!isNumberColumn(column)) return null;
   const shown = cellText(column, row);
   if (column.look === "hi") return <td className="hi">{shown}</td>;
   if (column.look === "bold")
     return (
-      <td>
+      <td hidden={hidden}>
         <b>{shown}</b>
       </td>
     );
-  return <td>{shown}</td>;
+  if (column.format === "signed")
+    return (
+      <td hidden={hidden}>
+        <span className={tone(column, row)}>{shown}</span>
+      </td>
+    );
+  return <td hidden={hidden}>{shown}</td>;
+}
+
+/** The note above the table in the analysis view: what Next 5 means, with five sample chips. */
+function AnalysisNote({ hidden }: { hidden: boolean }) {
+  return (
+    <div className="anote" hidden={hidden}>
+      <b>Next 5</b> shows how hard each of the next five games is for this player. It comes from how many fantasy points
+      the opponent gives up compared with an average opponent, measured on this season&apos;s results: 1 means the
+      opponent should lift him about 8% or more above his average, 3 about his average, 5 about 9% or more below. A grey
+      chip means the opponent has played too few games to tell. CAPITALS are home games and lower case away games. Hover
+      a chip for the round.{" "}
+      <span className="n5">
+        {[1, 2, 3, 4, 5].map((level) => (
+          <i key={level} className={`f${level}`}>
+            {level}
+          </i>
+        ))}
+      </span>
+    </div>
+  );
 }
 
 /**
@@ -84,7 +137,9 @@ function Cell({ column, row, zone, star, phone }: CellProps) {
  * load. The filter bar hides the rows that fail a chosen filter; followed players are read from
  * the visitor's browser after load. On a phone the leading columns change order and 30 of the
  * rows that pass show until "Show all" is tapped. The "Defence vs position" button swaps the players
- * table and its count line for the clubs table; the page always opens on the players.
+ * table and its count line for the clubs table; the page always opens on the players. The "Fantasy
+ * analysis" button shows the analysis columns instead of the statistic ones; both sets are in the
+ * built page and the page always opens in the normal view.
  */
 export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
   const zone = useTipoffZone();
@@ -93,6 +148,7 @@ export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
   const [order, setOrder] = useState(rows);
   const [showAll, setShowAll] = useState(false);
   const [dvp, setDvp] = useState(false);
+  const [analysis, setAnalysis] = useState(false);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const clubs = useMemo(() => clubChoices(rows), [rows]);
   const [followedCodes, setFollowedCodes] = useState<string[]>([]);
@@ -120,6 +176,11 @@ export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
   const press = (key: string) =>
     sortBy({ key, direction: sort.key === key ? (sort.direction === "descending" ? "ascending" : "descending") : firstDirection(key) });
 
+  const pressAnalysis = () => {
+    setAnalysis(dvp || !analysis);
+    setDvp(false);
+  };
+
   const columns = phone ? phoneColumns() : COLUMNS;
   const passing = order.filter((r) => passes(r, filters, followed));
   const followedInTable = rows.filter((r) => followed.has(r.code)).length;
@@ -136,6 +197,8 @@ export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
         sort={sortChoice(sort)}
         onSort={(key) => sortBy({ key, direction: "descending" })}
         followed={followedInTable}
+        analysis={analysis}
+        onAnalysis={pressAnalysis}
       />
       <div className="rowbar players-head">
         <div>
@@ -149,10 +212,12 @@ export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
           </svg>
         </button>
         <span className="cs push" hidden={dvp}>
-          <b>{passing.length === rows.length ? `${rows.length} players` : `${passing.length} of ${rows.length} players`}</b> · per-game averages · fantasy points = PIR +10% in a win · click a column to sort
+          <b>{passing.length === rows.length ? `${rows.length} players` : `${passing.length} of ${rows.length} players`}</b> ·{" "}
+          {analysis ? ANALYSIS_LINE : STATS_LINE} · click a column to sort
         </span>
       </div>
       <div id="p-players" hidden={dvp}>
+        <AnalysisNote hidden={!analysis} />
         <div className="card flush">
           <div className="tw">
             <table className="dt sticky" id="players-table">
@@ -161,6 +226,7 @@ export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
                   {columns.map((c) => (
                     <th
                       key={c.key}
+                      hidden={!inView(c, analysis)}
                       title={c.title}
                       aria-sort={sort.key === c.key ? sort.direction : undefined}
                       onClick={() => press(c.key)}
@@ -180,6 +246,7 @@ export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
                         row={r}
                         zone={zone}
                         phone={phone}
+                        hidden={!inView(c, analysis)}
                         star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }}
                       />
                     ))}
@@ -201,6 +268,7 @@ export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
             Show all {passing.length} players
           </button>
         )}
+        <Glossary />
       </div>
       <DefenceVsPosition {...defence} hidden={!dvp} />
     </section>
