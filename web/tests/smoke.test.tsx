@@ -71,6 +71,6 @@ describe("the home page", () => {
     expect(html).toContain('aria-current="page">Dashboard</a>');
     expect(html).toContain("Sign in");
     expect(html).toContain('<footer class="footer">');
-    expect(html).toMatch(/<main[^>]*><\/main>/);
+    expect(html).toMatch(/<main[^>]*><div class="grid topgrid"><section[^>]*data-fold-id="standings-card"/);
   });
 });

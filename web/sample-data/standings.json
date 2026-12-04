@@ -1,0 +1,1151 @@
+{
+ "after_round": 15,
+ "tables": {
+  "all": [
+   {
+    "club": "OLY",
+    "position": 1,
+    "wins": 11,
+    "losses": 3,
+    "pct": 0.786,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "W"
+    ],
+    "home_record": {
+     "wins": 5,
+     "losses": 2
+    },
+    "away_record": {
+     "wins": 6,
+     "losses": 1
+    },
+    "points_for_avg": 87.6,
+    "points_against_avg": 79.3,
+    "diff_avg": 8.3,
+    "streak": {
+     "result": "W",
+     "length": 4
+    }
+   },
+   {
+    "club": "PAM",
+    "position": 2,
+    "wins": 11,
+    "losses": 4,
+    "pct": 0.733,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "W"
+    ],
+    "home_record": {
+     "wins": 5,
+     "losses": 3
+    },
+    "away_record": {
+     "wins": 6,
+     "losses": 1
+    },
+    "points_for_avg": 92.2,
+    "points_against_avg": 85.4,
+    "diff_avg": 6.8,
+    "streak": {
+     "result": "W",
+     "length": 1
+    }
+   },
+   {
+    "club": "PAN",
+    "position": 3,
+    "wins": 10,
+    "losses": 4,
+    "pct": 0.714,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "W"
+    ],
+    "home_record": {
+     "wins": 6,
+     "losses": 2
+    },
+    "away_record": {
+     "wins": 4,
+     "losses": 2
+    },
+    "points_for_avg": 84.9,
+    "points_against_avg": 77.9,
+    "diff_avg": 6.9,
+    "streak": {
+     "result": "W",
+     "length": 2
+    }
+   },
+   {
+    "club": "ULK",
+    "position": 4,
+    "wins": 10,
+    "losses": 5,
+    "pct": 0.667,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "W",
+     "W"
+    ],
+    "home_record": {
+     "wins": 8,
+     "losses": 0
+    },
+    "away_record": {
+     "wins": 2,
+     "losses": 5
+    },
+    "points_for_avg": 83.9,
+    "points_against_avg": 77.8,
+    "diff_avg": 6.1,
+    "streak": {
+     "result": "W",
+     "length": 2
+    }
+   },
+   {
+    "club": "DUB",
+    "position": 5,
+    "wins": 9,
+    "losses": 5,
+    "pct": 0.643,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "L"
+    ],
+    "home_record": {
+     "wins": 4,
+     "losses": 3
+    },
+    "away_record": {
+     "wins": 5,
+     "losses": 2
+    },
+    "points_for_avg": 84.5,
+    "points_against_avg": 83.9,
+    "diff_avg": 0.6,
+    "streak": {
+     "result": "L",
+     "length": 1
+    }
+   },
+   {
+    "club": "MAD",
+    "position": 6,
+    "wins": 9,
+    "losses": 6,
+    "pct": 0.6,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "W"
+    ],
+    "home_record": {
+     "wins": 6,
+     "losses": 1
+    },
+    "away_record": {
+     "wins": 3,
+     "losses": 5
+    },
+    "points_for_avg": 94.9,
+    "points_against_avg": 88.1,
+    "diff_avg": 6.8,
+    "streak": {
+     "result": "W",
+     "length": 2
+    }
+   },
+   {
+    "club": "PAR",
+    "position": 7,
+    "wins": 9,
+    "losses": 6,
+    "pct": 0.6,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "W"
+    ],
+    "home_record": {
+     "wins": 5,
+     "losses": 2
+    },
+    "away_record": {
+     "wins": 4,
+     "losses": 4
+    },
+    "points_for_avg": 78.5,
+    "points_against_avg": 77.0,
+    "diff_avg": 1.5,
+    "streak": {
+     "result": "W",
+     "length": 3
+    }
+   },
+   {
+    "club": "PRS",
+    "position": 8,
+    "wins": 9,
+    "losses": 6,
+    "pct": 0.6,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ],
+    "home_record": {
+     "wins": 3,
+     "losses": 4
+    },
+    "away_record": {
+     "wins": 6,
+     "losses": 2
+    },
+    "points_for_avg": 89.5,
+    "points_against_avg": 90.2,
+    "diff_avg": -0.7,
+    "streak": {
+     "result": "W",
+     "length": 8
+    }
+   },
+   {
+    "club": "ZAL",
+    "position": 9,
+    "wins": 8,
+    "losses": 6,
+    "pct": 0.571,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "L"
+    ],
+    "home_record": {
+     "wins": 3,
+     "losses": 3
+    },
+    "away_record": {
+     "wins": 5,
+     "losses": 3
+    },
+    "points_for_avg": 86.3,
+    "points_against_avg": 85.9,
+    "diff_avg": 0.4,
+    "streak": {
+     "result": "L",
+     "length": 2
+    }
+   },
+   {
+    "club": "RED",
+    "position": 10,
+    "wins": 8,
+    "losses": 7,
+    "pct": 0.533,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
+    ],
+    "home_record": {
+     "wins": 4,
+     "losses": 3
+    },
+    "away_record": {
+     "wins": 4,
+     "losses": 4
+    },
+    "points_for_avg": 82.7,
+    "points_against_avg": 81.6,
+    "diff_avg": 1.1,
+    "streak": {
+     "result": "L",
+     "length": 2
+    }
+   },
+   {
+    "club": "BAR",
+    "position": 11,
+    "wins": 8,
+    "losses": 7,
+    "pct": 0.533,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "L",
+     "L"
+    ],
+    "home_record": {
+     "wins": 3,
+     "losses": 5
+    },
+    "away_record": {
+     "wins": 5,
+     "losses": 2
+    },
+    "points_for_avg": 86.9,
+    "points_against_avg": 86.3,
+    "diff_avg": 0.6,
+    "streak": {
+     "result": "L",
+     "length": 4
+    }
+   },
+   {
+    "club": "HTA",
+    "position": 12,
+    "wins": 7,
+    "losses": 8,
+    "pct": 0.467,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "L",
+     "L"
+    ],
+    "home_record": {
+     "wins": 4,
+     "losses": 3
+    },
+    "away_record": {
+     "wins": 3,
+     "losses": 5
+    },
+    "points_for_avg": 88.5,
+    "points_against_avg": 88.3,
+    "diff_avg": 0.2,
+    "streak": {
+     "result": "L",
+     "length": 3
+    }
+   },
+   {
+    "club": "BES",
+    "position": 13,
+    "wins": 6,
+    "losses": 8,
+    "pct": 0.429,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "L",
+     "L"
+    ],
+    "home_record": {
+     "wins": 2,
+     "losses": 5
+    },
+    "away_record": {
+     "wins": 4,
+     "losses": 3
+    },
+    "points_for_avg": 86.3,
+    "points_against_avg": 88.9,
+    "diff_avg": -2.6,
+    "streak": {
+     "result": "L",
+     "length": 2
+    }
+   },
+   {
+    "club": "IST",
+    "position": 14,
+    "wins": 6,
+    "losses": 9,
+    "pct": 0.4,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "L",
+     "L"
+    ],
+    "home_record": {
+     "wins": 5,
+     "losses": 3
+    },
+    "away_record": {
+     "wins": 1,
+     "losses": 6
+    },
+    "points_for_avg": 85.7,
+    "points_against_avg": 85.9,
+    "diff_avg": -0.1,
+    "streak": {
+     "result": "L",
+     "length": 2
+    }
+   },
+   {
+    "club": "VIR",
+    "position": 15,
+    "wins": 6,
+    "losses": 9,
+    "pct": 0.4,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "W",
+     "L"
+    ],
+    "home_record": {
+     "wins": 3,
+     "losses": 4
+    },
+    "away_record": {
+     "wins": 3,
+     "losses": 5
+    },
+    "points_for_avg": 87.3,
+    "points_against_avg": 89.5,
+    "diff_avg": -2.2,
+    "streak": {
+     "result": "L",
+     "length": 1
+    }
+   },
+   {
+    "club": "MIL",
+    "position": 16,
+    "wins": 5,
+    "losses": 10,
+    "pct": 0.333,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "W"
+    ],
+    "home_record": {
+     "wins": 3,
+     "losses": 5
+    },
+    "away_record": {
+     "wins": 2,
+     "losses": 5
+    },
+    "points_for_avg": 82.7,
+    "points_against_avg": 86.3,
+    "diff_avg": -3.5,
+    "streak": {
+     "result": "W",
+     "length": 4
+    }
+   },
+   {
+    "club": "ASV",
+    "position": 17,
+    "wins": 4,
+    "losses": 10,
+    "pct": 0.286,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "L"
+    ],
+    "home_record": {
+     "wins": 3,
+     "losses": 5
+    },
+    "away_record": {
+     "wins": 1,
+     "losses": 5
+    },
+    "points_for_avg": 87.6,
+    "points_against_avg": 95.9,
+    "diff_avg": -8.2,
+    "streak": {
+     "result": "L",
+     "length": 5
+    }
+   },
+   {
+    "club": "MUN",
+    "position": 18,
+    "wins": 4,
+    "losses": 11,
+    "pct": 0.267,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
+    ],
+    "home_record": {
+     "wins": 1,
+     "losses": 6
+    },
+    "away_record": {
+     "wins": 3,
+     "losses": 5
+    },
+    "points_for_avg": 87.5,
+    "points_against_avg": 93.5,
+    "diff_avg": -6.1,
+    "streak": {
+     "result": "L",
+     "length": 2
+    }
+   },
+   {
+    "club": "TEL",
+    "position": 19,
+    "wins": 4,
+    "losses": 11,
+    "pct": 0.267,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "L"
+    ],
+    "home_record": {
+     "wins": 2,
+     "losses": 5
+    },
+    "away_record": {
+     "wins": 2,
+     "losses": 6
+    },
+    "points_for_avg": 82.3,
+    "points_against_avg": 89.5,
+    "diff_avg": -7.3,
+    "streak": {
+     "result": "L",
+     "length": 1
+    }
+   },
+   {
+    "club": "BAS",
+    "position": 20,
+    "wins": 3,
+    "losses": 12,
+    "pct": 0.2,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "W"
+    ],
+    "home_record": {
+     "wins": 3,
+     "losses": 5
+    },
+    "away_record": {
+     "wins": 0,
+     "losses": 7
+    },
+    "points_for_avg": 81.1,
+    "points_against_avg": 89.4,
+    "diff_avg": -8.3,
+    "streak": {
+     "result": "W",
+     "length": 2
+    }
+   }
+  ],
+  "home": [
+   {
+    "club": "ULK",
+    "position": 1,
+    "wins": 8,
+    "losses": 0,
+    "pct": 1.0,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "MAD",
+    "position": 2,
+    "wins": 6,
+    "losses": 1,
+    "pct": 0.857,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "PAN",
+    "position": 3,
+    "wins": 6,
+    "losses": 2,
+    "pct": 0.75,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "OLY",
+    "position": 4,
+    "wins": 5,
+    "losses": 2,
+    "pct": 0.714,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "PAR",
+    "position": 5,
+    "wins": 5,
+    "losses": 2,
+    "pct": 0.714,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "club": "IST",
+    "position": 6,
+    "wins": 5,
+    "losses": 3,
+    "pct": 0.625,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "PAM",
+    "position": 7,
+    "wins": 5,
+    "losses": 3,
+    "pct": 0.625,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "HTA",
+    "position": 8,
+    "wins": 4,
+    "losses": 3,
+    "pct": 0.571,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "club": "RED",
+    "position": 9,
+    "wins": 4,
+    "losses": 3,
+    "pct": 0.571,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "DUB",
+    "position": 10,
+    "wins": 4,
+    "losses": 3,
+    "pct": 0.571,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "ZAL",
+    "position": 11,
+    "wins": 3,
+    "losses": 3,
+    "pct": 0.5,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "PRS",
+    "position": 12,
+    "wins": 3,
+    "losses": 4,
+    "pct": 0.429,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "VIR",
+    "position": 13,
+    "wins": 3,
+    "losses": 4,
+    "pct": 0.429,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "ASV",
+    "position": 14,
+    "wins": 3,
+    "losses": 5,
+    "pct": 0.375,
+    "form": [
+     "W",
+     "W",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "club": "BAR",
+    "position": 15,
+    "wins": 3,
+    "losses": 5,
+    "pct": 0.375,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "club": "MIL",
+    "position": 16,
+    "wins": 3,
+    "losses": 5,
+    "pct": 0.375,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "BAS",
+    "position": 17,
+    "wins": 3,
+    "losses": 5,
+    "pct": 0.375,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "TEL",
+    "position": 18,
+    "wins": 2,
+    "losses": 5,
+    "pct": 0.286,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "club": "BES",
+    "position": 19,
+    "wins": 2,
+    "losses": 5,
+    "pct": 0.286,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "MUN",
+    "position": 20,
+    "wins": 1,
+    "losses": 6,
+    "pct": 0.143,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
+    ]
+   }
+  ],
+  "away": [
+   {
+    "club": "PAM",
+    "position": 1,
+    "wins": 6,
+    "losses": 1,
+    "pct": 0.857,
+    "form": [
+     "W",
+     "L",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "OLY",
+    "position": 2,
+    "wins": 6,
+    "losses": 1,
+    "pct": 0.857,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "PRS",
+    "position": 3,
+    "wins": 6,
+    "losses": 2,
+    "pct": 0.75,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "DUB",
+    "position": 4,
+    "wins": 5,
+    "losses": 2,
+    "pct": 0.714,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "club": "BAR",
+    "position": 5,
+    "wins": 5,
+    "losses": 2,
+    "pct": 0.714,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "PAN",
+    "position": 6,
+    "wins": 4,
+    "losses": 2,
+    "pct": 0.667,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "ZAL",
+    "position": 7,
+    "wins": 5,
+    "losses": 3,
+    "pct": 0.625,
+    "form": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "BES",
+    "position": 8,
+    "wins": 4,
+    "losses": 3,
+    "pct": 0.571,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "PAR",
+    "position": 9,
+    "wins": 4,
+    "losses": 4,
+    "pct": 0.5,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "RED",
+    "position": 10,
+    "wins": 4,
+    "losses": 4,
+    "pct": 0.5,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "MAD",
+    "position": 11,
+    "wins": 3,
+    "losses": 5,
+    "pct": 0.375,
+    "form": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "club": "VIR",
+    "position": 12,
+    "wins": 3,
+    "losses": 5,
+    "pct": 0.375,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "club": "HTA",
+    "position": 13,
+    "wins": 3,
+    "losses": 5,
+    "pct": 0.375,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "club": "MUN",
+    "position": 14,
+    "wins": 3,
+    "losses": 5,
+    "pct": 0.375,
+    "form": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "club": "MIL",
+    "position": 15,
+    "wins": 2,
+    "losses": 5,
+    "pct": 0.286,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "club": "ULK",
+    "position": 16,
+    "wins": 2,
+    "losses": 5,
+    "pct": 0.286,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "W"
+    ]
+   },
+   {
+    "club": "TEL",
+    "position": 17,
+    "wins": 2,
+    "losses": 6,
+    "pct": 0.25,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "L"
+    ]
+   },
+   {
+    "club": "ASV",
+    "position": 18,
+    "wins": 1,
+    "losses": 5,
+    "pct": 0.167,
+    "form": [
+     "W",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "club": "IST",
+    "position": 19,
+    "wins": 1,
+    "losses": 6,
+    "pct": 0.143,
+    "form": [
+     "L",
+     "W",
+     "L",
+     "L",
+     "L"
+    ]
+   },
+   {
+    "club": "BAS",
+    "position": 20,
+    "wins": 0,
+    "losses": 7,
+    "pct": 0.0,
+    "form": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   }
+  ]
+ }
+}

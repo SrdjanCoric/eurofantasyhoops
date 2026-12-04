@@ -110,6 +110,92 @@ button{font:inherit;color:inherit;cursor:pointer}
 .av.lg{width:40px;height:40px}.av.sq{border-radius:10px;width:40px;height:40px}.av.sm{width:22px;height:22px}
 .av.ph{display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--ink2)}
 
+/* ---------- grid, cards, tables (ported from design/mockup/site.css) ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:stretch}
+.s3{grid-column:span 3}
+@media (max-width:1100px){.s3{grid-column:span 6}}
+.card{background:var(--card);border-radius:22px;padding:16px 17px;box-shadow:var(--sh-card);min-width:0}
+.ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ct{font-size:11.5px;font-weight:700;letter-spacing:1.035px;text-transform:uppercase;color:var(--ink);margin:0}
+.ct .r{margin-left:6px;color:var(--ink2);letter-spacing:.3px}
+.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.list{display:flex;flex-direction:column}
+.lr{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;min-width:0}
+.lr:last-child{border-bottom:0}
+.lr .rk{width:16px;text-align:center;color:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
+.lr .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.form{display:inline-flex;gap:4px}
+.form i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.15px;color:var(--fdr-ink)}
+.form .w{background:var(--green2)}.form .l{background:var(--red)}
+.up-t{color:var(--green)}.dn-t{color:var(--red-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:11px;font-weight:700;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend i.z1{background:var(--accent)}.legend i.z2{background:var(--green)}
+.tw{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.dt th{background:var(--accent);color:var(--accent-ink);font-size:11.5px;font-weight:800;letter-spacing:.2px;text-transform:uppercase;text-align:right;padding:13px 11px;white-space:nowrap;cursor:pointer;user-select:none}
+.dt th:first-child{border-radius:13px 0 0 0;text-align:left;padding-left:24px}
+.dt th:last-child{border-radius:0 13px 0 0}
+.dt th[aria-sort]{background:var(--th-sorted)}
+table.dt:not([data-nosort]) thead tr:last-child th:not([aria-sort]):not(:empty)::after{content:" \2195";font-weight:600;opacity:.6}
+.dt th[aria-sort]::after{content:" \2193";font-weight:800}
+.dt th[aria-sort="ascending"]::after{content:" \2191"}
+table.dt[data-nosort] th{cursor:default}
+.dt td{padding:12px 11px;text-align:right;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+.dt td:first-child{text-align:left;color:var(--ink);padding-left:16px}
+.dt tr:last-child td{border-bottom:0}
+.dt td b{color:var(--ink)}
+.dt td .up-t{color:var(--green)}.dt td .dn-t{color:var(--red-ink)}
+.dt .who{display:flex;align-items:center;gap:9px;font-weight:700;font-size:12.5px}
+.dt.plain th{background:transparent;color:var(--ink2);border-bottom:1px solid var(--line2);padding:8px 10px;border-radius:0}
+.dt.plain th:first-child{padding-left:10px;border-radius:0}
+.dt.plain td{padding:10px}
+.dt.plain td:first-child{padding-left:10px}
+.dt.compact{font-size:12.5px}
+.dt.compact th,.dt.compact td{padding:8px 5px}
+.dt.compact .form i{width:17px;height:17px;font-size:10px;border-radius:5px}
+.dt.compact .form{gap:3px}
+.dt.plain th[aria-sort]{background:transparent;color:var(--accent-text)}
+.seg{display:inline-flex;background:var(--tile);border-radius:12px;padding:3px;gap:2px;box-shadow:var(--sh-chip);flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--accent-deep);color:var(--on-accent)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--sh-cell)}
+.btn.gold{background:var(--amber);color:var(--gold-ink);box-shadow:var(--sh-chip)}
+
+/* ---------- dashboard top row and the standings card (components/StandingsCard; mock-up #standings-card) ---------- */
+.topgrid .fillcard{display:flex;flex-direction:column}
+.topgrid .fill{flex:1 1 0;min-height:250px;overflow-y:auto}
+@media (max-width:1100px){.topgrid .fill{flex:none;max-height:460px}}
+@media (min-width:1101px){.topgrid{grid-template-columns:minmax(0,.92fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.14fr)}.topgrid>*{grid-column:auto}}
+.ch.tight{align-items:center;flex-wrap:nowrap}
+.ch .tools{display:flex;align-items:center;gap:6px;margin-left:auto}
+.icobtn{width:28px;height:28px;border:0;border-radius:9px;background:var(--tile);color:var(--ink2);display:grid;place-items:center;box-shadow:var(--sh-chip);padding:0}
+.icobtn svg{width:14px;height:14px}
+.icobtn[aria-pressed="true"]{background:var(--accent-deep);color:var(--on-accent)}
+.standings .seg{flex-wrap:nowrap}
+.standings .ct .r{white-space:nowrap}
+.standings .dt.compact th,.standings .dt.compact td{padding-inline:4px}
+.standings .dt.compact td:first-child,.standings .dt.compact th:first-child{padding-left:9px}
+.standings .dt .who{gap:7px}
+.standings .tn{min-width:0;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.standings .dt.compact .form i{width:16px;height:16px}
+.standings .legend .form i{width:16px;height:16px;margin:0;border-radius:5px;font-size:10px}
+.standings .dt tr.z1 td:first-child,.modal .dt tr.z1 td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.standings .dt tr.z2 td:first-child,.modal .dt tr.z2 td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+.standings .dt td:first-child .who{overflow:hidden;text-overflow:ellipsis}
+.rpick{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.rpick .rs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth}
+.rpick button{flex:none;border:0;border-radius:9px;background:var(--tile);color:var(--ink2);font:700 11.5px var(--font);padding:5px 9px;box-shadow:var(--sh-chip)}
+.rpick button[aria-pressed="true"]{background:var(--accent-deep);color:var(--on-accent)}
+.sday{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);padding:8px 2px 2px}
+.sgame .mid{margin-inline:auto;font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sgame .nm{width:34px}.sgame .nm.r{text-align:right}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+dialog.modal{border:0;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:var(--sh-card);padding:16px 17px;width:min(940px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.modal .ftw{max-height:calc(100vh - 150px);overflow-y:auto}
+@media (prefers-reduced-motion:reduce){.rpick .rs{scroll-behavior:auto}}
+
 /* ================= phone layout (720px and narrower) ================= */
 @media (max-width:720px){
   .page{gap:10px;padding-block:0 32px}
@@ -204,6 +290,45 @@ button{font:inherit;color:inherit;cursor:pointer}
   .page .ptabs{display:flex;flex-wrap:nowrap;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   .ptabs::-webkit-scrollbar{display:none}
   .page .ptabs button,.page .ptabs a{flex:none;white-space:nowrap;min-height:40px;padding:0 11px;font-size:13px}
+
+  /* ---- cards, tables and the standings card ---- */
+  .s3{grid-column:span 12}
+  .grid{gap:10px}
+  .card{padding:14px;border-radius:18px}
+  .ch{margin-bottom:10px}
+  .legend{gap:6px 12px;font-size:11.5px}
+  .lr{min-height:44px;flex-shrink:0;font-size:13.5px}
+  .form i,.dt.compact .form i{font-size:10.5px}
+  .page .seg{display:flex;flex-wrap:nowrap;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .page .seg button{flex:none;white-space:nowrap;min-height:38px;padding:0 14px;font-size:13px}
+  table.dt{font-size:12.5px}
+  .dt th{font-size:11px;padding:12px 8px;letter-spacing:.1px}
+  .dt td{padding:10px 8px}
+  .dt th:first-child,.dt td:first-child{padding-left:12px}
+  .dt.plain th{padding:12px 8px}
+  .dt.plain td{padding:10px 8px}
+  .dt.plain th:first-child,.dt.plain td:first-child{padding-left:4px}
+  .dt.compact th,.dt.compact td{padding:10px 5px}
+  .dt td a.who{min-height:40px;margin-block:-9px}
+  .tw>table.dt th:first-child,.tw>table.dt td:first-child{position:sticky;left:0;z-index:1}
+  .tw>table.dt td:first-child,.tw>table.dt.plain th:first-child{background:var(--card)}
+  .tw>table.dt td:first-child,.tw>table.dt th:first-child{max-width:148px}
+  .tw>table.dt td:first-child{overflow:hidden;text-overflow:ellipsis}
+  .dt .who{font-size:12.5px;gap:7px}
+  .standings .tn{max-width:98px}
+  .topgrid .fill{max-height:392px}
+  .sgame .nm{width:40px}
+  .cardfoot .legend{flex:1 1 100%}
+  .icobtn{width:38px;height:38px;border-radius:11px}
+  .standings .ch.tight{flex-wrap:wrap}
+  .standings .tools{min-width:0}
+  .standings .ct .r{margin-left:4px}
+  .standings .legend .form i{font-size:10.5px}
+  .rpick button{min-width:40px;min-height:38px;font-size:12.5px}
+  dialog.modal{padding:14px;border-radius:18px;width:calc(100vw - 16px)}
+  .modal .tw>table.dt td:first-child{max-width:none}
+  .modal .tw>table.dt td:first-child .who{max-width:176px}
 }
 /* The mock-up keeps the season chip and the "Sign in" label down to 481px, but the row then needs
    about 515px. Dropping the chip first keeps the label; the label goes at 480px as in the mock-up. */

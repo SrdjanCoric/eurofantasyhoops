@@ -49,7 +49,36 @@ export type Status = {
   min_games: number;
   leaders: { code: string; avg_pir: number; games: number }[];
 };
-export type SiteData = { meta: Meta; clubs: Club[]; players: Player[]; games: Game[]; status: Status };
+export type GameResult = "W" | "L";
+export type WinLoss = { wins: number; losses: number };
+export type VenueRow = {
+  club: string;
+  position: number;
+  wins: number;
+  losses: number;
+  pct: number | null;
+  form: GameResult[];
+};
+export type OverallRow = VenueRow & {
+  home_record: WinLoss;
+  away_record: WinLoss;
+  points_for_avg: number | null;
+  points_against_avg: number | null;
+  diff_avg: number | null;
+  streak: { result: GameResult; length: number } | null;
+};
+export type Standings = {
+  after_round: number | null;
+  tables: { all: OverallRow[]; home: VenueRow[]; away: VenueRow[] };
+};
+export type SiteData = {
+  meta: Meta;
+  clubs: Club[];
+  players: Player[];
+  games: Game[];
+  status: Status;
+  standings: Standings;
+};
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
 const PER_PLAYER_SCHEMA = "player.schema.json";
@@ -146,5 +175,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     players: read("players.json").players as Player[],
     games: read("games.json").games as Game[],
     status: read("status.json") as Status,
+    standings: read("standings.json") as Standings,
   };
 }

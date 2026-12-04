@@ -26,7 +26,7 @@ from elfantasy.models import Game
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["clubs.json", "games.json", "meta.json", "players.json", "status.json"]
+FILES = ["clubs.json", "games.json", "meta.json", "players.json", "standings.json", "status.json"]
 FEED = {
     name: json.loads((SAMPLES / f"E2026-{name}.json").read_text(encoding="utf-8"))
     for name in ("clubs", "people", "games")
@@ -368,6 +368,10 @@ def _object_schemas(schema):
             yield from _object_schemas(value)
 
 
+#: Objects each schema describes, when not the file and its list entries.
+OBJECT_SCHEMAS = {"meta.schema.json": 1, "standings.schema.json": 6}
+
+
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
     assert sorted(p.name for p in SCHEMAS.glob("*.schema.json")) == [
         name.replace(".json", ".schema.json") for name in FILES
@@ -378,7 +382,7 @@ def test_there_is_one_strict_draft_2020_12_schema_per_file():
         jsonschema.Draft202012Validator.check_schema(schema)
         assert schema["type"] == "object"
         objects = list(_object_schemas(schema))
-        assert len(objects) == (1 if path.name == "meta.schema.json" else 2), path.name
+        assert len(objects) == OBJECT_SCHEMAS.get(path.name, 2), path.name
         for obj in objects:
             assert obj["additionalProperties"] is False, path.name
             assert sorted(obj["required"]) == sorted(obj["properties"]), path.name

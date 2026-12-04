@@ -130,6 +130,9 @@ class Game:
     played: bool = False
     home_score: int = 0
     away_score: int = 0
+    #: The score with overtime points left out, which the standings count.
+    home_standings_score: int = 0
+    away_standings_score: int = 0
 
     def opponent_of(self, team_code: str) -> str:
         return self.away_code if team_code == self.home_code else self.home_code

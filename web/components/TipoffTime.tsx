@@ -5,10 +5,19 @@ import { CET_ZONE, formatTipoff } from "@/lib/fixtures";
 
 const never = () => () => {};
 
-/** A game's tip-off: Central European time in the built page, the visitor's own zone once loaded. */
-export default function TipoffTime({ date }: { date: string | null }) {
+/**
+ * The zone tip-offs are shown in: Central European time in the built page, the visitor's own zone
+ * (undefined) once the page has loaded.
+ */
+export function useTipoffZone(): string | undefined {
   // The server snapshot is used for the built HTML and during hydration, so both agree on CET.
   const loaded = useSyncExternalStore(never, () => true, () => false);
+  return loaded ? undefined : CET_ZONE;
+}
+
+/** A game's tip-off: Central European time in the built page, the visitor's own zone once loaded. */
+export default function TipoffTime({ date }: { date: string | null }) {
+  const zone = useTipoffZone();
   if (date === null) return <>TBC</>;
-  return <>{formatTipoff(date, loaded ? undefined : CET_ZONE)}</>;
+  return <>{formatTipoff(date, zone)}</>;
 }

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "standings.schema.json",
+  "title": "standings.json",
+  "description": "The league table from played regular-season games: overall (Article 19 tiebreak), home games only and away games only. Points use the standings score, which leaves overtime points out.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["after_round", "tables"],
+  "properties": {
+    "after_round": {"type": ["integer", "null"], "description": "The highest round with a played regular-season game; null before the season's first game."},
+    "tables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["all", "home", "away"],
+      "properties": {
+        "all": {"type": "array", "items": {"$ref": "#/$defs/overall_row"}, "description": "Every club in table order: wins, fewer games, then the official tiebreak, then short name A to Z."},
+        "home": {"type": "array", "items": {"$ref": "#/$defs/venue_row"}, "description": "Every club, home games only: win share (no games as .000), point difference, wins, short name."},
+        "away": {"type": "array", "items": {"$ref": "#/$defs/venue_row"}, "description": "Every club, away games only, ordered as home."}
+      }
+    }
+  },
+  "$defs": {
+    "result": {"enum": ["W", "L"]},
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wins", "losses"],
+      "properties": {
+        "wins": {"type": "integer", "minimum": 0},
+        "losses": {"type": "integer", "minimum": 0}
+      }
+    },
+    "streak": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "length"],
+      "properties": {
+        "result": {"$ref": "#/$defs/result", "description": "The latest result."},
+        "length": {"type": "integer", "minimum": 1, "description": "How many in a row, the latest included."}
+      }
+    },
+    "venue_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["club", "position", "wins", "losses", "pct", "form"],
+      "properties": {
+        "club": {"type": "string", "minLength": 1, "description": "League club code."},
+        "position": {"type": "integer", "minimum": 1},
+        "wins": {"type": "integer", "minimum": 0},
+        "losses": {"type": "integer", "minimum": 0},
+        "pct": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Wins divided by games, three decimals; null with no games."},
+        "form": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/result"}, "description": "The last five results in this table, oldest first."}
+      }
+    },
+    "overall_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["club", "position", "wins", "losses", "pct", "form", "home_record", "away_record", "points_for_avg", "points_against_avg", "diff_avg", "streak"],
+      "properties": {
+        "club": {"type": "string", "minLength": 1, "description": "League club code."},
+        "position": {"type": "integer", "minimum": 1},
+        "wins": {"type": "integer", "minimum": 0},
+        "losses": {"type": "integer", "minimum": 0},
+        "pct": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Wins divided by games, three decimals; null with no games."},
+        "form": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/result"}, "description": "The last five results, oldest first."},
+        "home_record": {"$ref": "#/$defs/record"},
+        "away_record": {"$ref": "#/$defs/record"},
+        "points_for_avg": {"type": ["number", "null"], "description": "Standings points scored per game, one decimal; null with no games."},
+        "points_against_avg": {"type": ["number", "null"], "description": "Standings points allowed per game, one decimal; null with no games."},
+        "diff_avg": {"type": ["number", "null"], "description": "Point difference per game, one decimal; null with no games."},
+        "streak": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/streak"}], "description": "The latest result and how many in a row; null with no games."}
+      }
+    }
+  }
+}

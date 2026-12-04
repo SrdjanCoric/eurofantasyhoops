@@ -16,7 +16,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from . import identity, site_status
+from . import identity, site_status, standings
 from .analyze import LeagueState
 from .models import Game
 
@@ -178,16 +178,18 @@ def build(
     )
     players = _players(state, entries)
     names = {p["code"]: p["name"] for p in players}
+    clubs = _clubs(state, club_table)
     return {
         "meta.json": {
             "season": state.season,
             "season_label": season_label(state.season),
             "generated_at": _utc(now.replace(microsecond=0)),
         },
-        "clubs.json": {"clubs": _clubs(state, club_table)},
+        "clubs.json": {"clubs": clubs},
         "players.json": {"players": players},
         "games.json": {"games": games},
         "status.json": site_status.build(games, state.gamelog, names),
+        "standings.json": standings.build(state.games, {c["code"]: c["short_name"] for c in clubs}),
     }
 
 

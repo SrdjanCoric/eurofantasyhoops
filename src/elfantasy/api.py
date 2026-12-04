@@ -190,6 +190,8 @@ def get_games(season: str = config.CURRENT_SEASON) -> list[Game]:
                 played=bool(row.get("played")),
                 home_score=home.get("score") or 0,
                 away_score=away.get("score") or 0,
+                home_standings_score=home.get("standingsScore") or 0,
+                away_standings_score=away.get("standingsScore") or 0,
             )
         )
     games.sort(key=lambda g: (g.date or datetime.max, g.game_code))

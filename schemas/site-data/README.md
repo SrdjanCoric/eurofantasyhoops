@@ -12,6 +12,7 @@ on either side stops the build.
 | `players.json` | every player, with identity | `players.schema.json` |
 | `games.json` | every game of the season, played or not | `games.schema.json` |
 | `status.json` | the latest and next round with their games, Avg PIR and the PIR leaders | `status.schema.json` |
+| `standings.json` | the league table after the latest round: overall, home and away | `standings.schema.json` |
 
 ## Rules for every file, now and later
 

@@ -25,6 +25,23 @@ export function formatTipoff(iso: string, timeZone?: string): string {
   return `${part("weekday")} ${part("hour")}:${part("minute")}`;
 }
 
+function parts(iso: string, timeZone: string | undefined, options: Intl.DateTimeFormatOptions) {
+  const list = new Intl.DateTimeFormat("en-GB", { ...options, timeZone }).formatToParts(new Date(iso));
+  return (type: Intl.DateTimeFormatPartTypes) => list.find((p) => p.type === type)?.value ?? "";
+}
+
+/** "Thu 4 Dec": short weekday, day and month in `timeZone`, or the runtime's own zone when not given. */
+export function formatDay(iso: string, timeZone?: string): string {
+  const part = parts(iso, timeZone, { weekday: "short", day: "numeric", month: "short" });
+  return `${part("weekday")} ${part("day")} ${part("month")}`;
+}
+
+/** "20:30": 24-hour time in `timeZone`, or the runtime's own zone when not given. */
+export function formatClock(iso: string, timeZone?: string): string {
+  const part = parts(iso, timeZone, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  return `${part("hour")}:${part("minute")}`;
+}
+
 /** "R15", or "–" when there is no such round. */
 export const roundLabel = (round: number | null) => (round === null ? "–" : `R${round}`);
 
