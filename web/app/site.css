@@ -439,3 +439,32 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .pvcard .pv-sub{font-size:15px;margin-bottom:10px}
   .pvcard .list{margin-bottom:10px}
 }
+
+/* ---------- dashboard all-players table (components/AllPlayersTable; mock-up #players-section) ----------
+   The table scrolls sideways in its card with the Player column pinned. On a phone the Player
+   column is narrow: the name on one line, cut with an ellipsis, and the tags wrap under it. */
+.card.flush{padding:0;overflow:hidden}
+.h1{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.6px;line-height:1.15;margin:0;text-wrap:balance}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent-text)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.2px;border-radius:6px;padding:1px 5px;line-height:1.5;white-space:nowrap}
+.tag-day{color:var(--ink2);background:var(--card);border:1px solid var(--line2)}
+.dt td.hi{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--accent) 11%,transparent)}
+.dt.sticky th:first-child,.dt.sticky td:first-child{position:sticky;left:0;z-index:1}
+.dt.sticky td:first-child{background:var(--card);box-shadow:7px 0 9px -7px var(--line2)}
+.dt .who.end{justify-content:flex-end}
+.players-section{margin-top:14px}
+.players-head{margin-bottom:10px}
+.players-title{color:var(--accent-text);font-size:22px}
+.players-more{margin-top:10px}
+#players-table td{padding-block:8px}
+@media (max-width:720px){
+  .players-section{margin-top:10px}
+  #players-table th{padding:13px 6px}
+  #players-table td{padding:7px 6px}
+  #players-table th:not([aria-sort])::after{content:""}
+  #players-table td:first-child,#players-table th:first-child{max-width:none;padding-left:6px;padding-right:6px}
+  #players-table td:first-child .who{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;position:relative;width:40vw;max-width:164px}
+  #players-table .who .av{width:26px;height:26px}
+  #players-table td:first-child .who>a{flex:0 0 calc(100% - 30px);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  #players-table .who .tag,#players-table .who .pill{flex:none;font-size:10.5px;line-height:1.45;padding:0 4px;letter-spacing:0;border-radius:5px;white-space:nowrap}
+}

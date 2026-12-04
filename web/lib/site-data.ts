@@ -91,6 +91,47 @@ export type InjuryStatus = "out" | "doubtful" | "gtd" | "expected" | "not_in_squ
 /** The fields of an injuries.json entry the pages use; the file holds more (see its schema). */
 export type InjuryEntry = { player_code: string; club: string; status: InjuryStatus; note: string };
 export type InjuriesData = { entries: InjuryEntry[] };
+/** One row of all-players.json: a player's season numbers, unrounded (see its schema). */
+export type AllPlayersRow = {
+  code: string;
+  position: "G" | "F" | "C" | null;
+  club: string;
+  fantasy_id: number | null;
+  credits: number | null;
+  ownership_pct: number | null;
+  games: number;
+  fantasy_points: number;
+  last3: number;
+  last5: number;
+  points_per_credit: number | null;
+  minutes: number;
+  pir: number;
+  points: number;
+  rebounds: number;
+  off_rebounds: number;
+  def_rebounds: number;
+  assists: number;
+  steals: number;
+  blocks: number;
+  turnovers: number;
+  fouls: number;
+  fouls_drawn: number;
+  points_per_shot: number;
+  two_made: number;
+  two_attempted: number;
+  two_pct: number;
+  three_made: number;
+  three_attempted: number;
+  three_pct: number;
+  ft_made: number;
+  ft_attempted: number;
+  ft_pct: number;
+  true_shooting_pct: number;
+  effective_fg_pct: number;
+  next_tipoff: string | null;
+  status: "out" | "doubtful" | null;
+};
+export type AllPlayersData = { players: AllPlayersRow[] };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -102,6 +143,7 @@ export type SiteData = {
   leaders: LeadersData;
   valueBoard: ValueBoardData;
   injuries: InjuriesData;
+  allPlayers: AllPlayersData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -204,5 +246,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     leaders: read("leaders.json") as LeadersData,
     valueBoard: read("value-board.json") as ValueBoardData,
     injuries: read("injuries.json") as InjuriesData,
+    allPlayers: read("all-players.json") as AllPlayersData,
   };
 }

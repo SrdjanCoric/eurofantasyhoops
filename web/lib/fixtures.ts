@@ -36,6 +36,11 @@ export function formatDay(iso: string, timeZone?: string): string {
   return `${part("weekday")} ${part("day")} ${part("month")}`;
 }
 
+/** "Thu": the short weekday in `timeZone`, or the runtime's own zone when not given. */
+export function formatWeekday(iso: string, timeZone?: string): string {
+  return parts(iso, timeZone, { weekday: "short" })("weekday");
+}
+
 /** "20:30": 24-hour time in `timeZone`, or the runtime's own zone when not given. */
 export function formatClock(iso: string, timeZone?: string): string {
   const part = parts(iso, timeZone, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });

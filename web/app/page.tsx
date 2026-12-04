@@ -1,3 +1,4 @@
+import AllPlayers from "@/components/AllPlayers";
 import FoldPage from "@/components/FoldPage";
 import InjuryReport from "@/components/InjuryReport";
 import { RoundInNumbers, RoundStack } from "@/components/RoundCards";
@@ -21,6 +22,7 @@ export default function Home() {
           <ValueBoard />
           <RoundInNumbers />
         </div>
+        <AllPlayers />
       </FoldPage>
     </>
   );

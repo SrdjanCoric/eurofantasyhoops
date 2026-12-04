@@ -101,6 +101,14 @@ describe("checking the data files against the committed schemas", () => {
     expect(checkSiteData(dir)).toEqual(["value-board.json: the file is missing"]);
   });
 
+  it("checks all-players.json and names a row field that breaks it", () => {
+    const dir = copyOfSample();
+    editJson(path.join(dir, "all-players.json"), (data) => (data.players[0].status = "gtd"));
+    expect(checkSiteData(dir)).toEqual(["all-players.json: at /players/0/status must be equal to one of the allowed values"]);
+    rmSync(path.join(dir, "all-players.json"));
+    expect(checkSiteData(dir)).toEqual(["all-players.json: the file is missing"]);
+  });
+
   it("rejects a top-level .json file that has no schema of the same name", () => {
     const dir = copyOfSample();
     writeFileSync(path.join(dir, "extra.json"), "{}");

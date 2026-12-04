@@ -82,7 +82,12 @@ describe("the home page", () => {
   });
 
   it("puts the value board beside Round in numbers in the row under the top grid, as in the mock-up", () => {
-    expect(html).toMatch(/<\/div><div class="grid"><section[^>]*data-fold-id="dash-value"[\s\S]*<section[^>]*data-fold-id="dash-round"[\s\S]*<\/div><\/main>/);
+    expect(html).toMatch(/<\/div><div class="grid"><section[^>]*data-fold-id="dash-value"[\s\S]*<section[^>]*data-fold-id="dash-round"[\s\S]*<\/div><section id="all-players"/);
     expect(html).not.toMatch(/data-fold-id="dash-round"[\s\S]*data-fold-id="dash-value"/);
+  });
+
+  it("ends with the All players section, under the cards, holding its heading", () => {
+    expect(html).toMatch(/<section id="all-players"[^>]*>[\s\S]*<h2[^>]*>All players<\/h2>[\s\S]*<\/section><\/main>/);
+    expect(html.match(/id="all-players"/g)).toHaveLength(1);
   });
 });

@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "all-players.schema.json",
+  "title": "all-players.json",
+  "description": "The dashboard's all-players table: one row per player with a game played this season and an entry in the player identity file, with his season numbers unrounded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "players"
+  ],
+  "properties": {
+    "players": {
+      "type": "array",
+      "description": "Fantasy points per game high to low, then display name A to Z ignoring capitals and accents, then code.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "position",
+          "club",
+          "fantasy_id",
+          "credits",
+          "ownership_pct",
+          "games",
+          "fantasy_points",
+          "last3",
+          "last5",
+          "points_per_credit",
+          "minutes",
+          "pir",
+          "points",
+          "rebounds",
+          "off_rebounds",
+          "def_rebounds",
+          "assists",
+          "steals",
+          "blocks",
+          "turnovers",
+          "fouls",
+          "fouls_drawn",
+          "points_per_shot",
+          "two_made",
+          "two_attempted",
+          "two_pct",
+          "three_made",
+          "three_attempted",
+          "three_pct",
+          "ft_made",
+          "ft_attempted",
+          "ft_pct",
+          "true_shooting_pct",
+          "effective_fg_pct",
+          "next_tipoff",
+          "status"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "description": "League player code."
+          },
+          "position": {
+            "enum": [
+              "G",
+              "F",
+              "C",
+              null
+            ],
+            "description": "First letter of his position in players.json, or null when none is known."
+          },
+          "club": {
+            "type": "string",
+            "minLength": 1,
+            "description": "League code of his current club: his club in players.json."
+          },
+          "fantasy_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "His fantasy game player id, or null when he has none."
+          },
+          "credits": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "His current price in the fantasy game, or null with no fantasy id or no price row."
+          },
+          "ownership_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percent of fantasy teams that have him (0-100), or null with no fantasy id or no price row."
+          },
+          "games": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Games played this season: games he was on court in."
+          },
+          "fantasy_points": {
+            "type": "number",
+            "description": "Mean fantasy points per game: PIR, plus a tenth of its size in a win."
+          },
+          "last3": {
+            "type": "number",
+            "description": "Mean fantasy points of his last 3 games by tip-off, or of all his games when fewer."
+          },
+          "last5": {
+            "type": "number",
+            "description": "Mean fantasy points of his last 5 games by tip-off, or of all his games when fewer."
+          },
+          "points_per_credit": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "fantasy_points divided by credits, or null when credits is null or 0."
+          },
+          "minutes": {
+            "type": "number",
+            "description": "Minutes per game."
+          },
+          "pir": {
+            "type": "number",
+            "description": "PIR per game."
+          },
+          "points": {
+            "type": "number",
+            "description": "Points per game."
+          },
+          "rebounds": {
+            "type": "number",
+            "description": "Rebounds per game."
+          },
+          "off_rebounds": {
+            "type": "number",
+            "description": "Offensive rebounds per game."
+          },
+          "def_rebounds": {
+            "type": "number",
+            "description": "Defensive rebounds per game."
+          },
+          "assists": {
+            "type": "number",
+            "description": "Assists per game."
+          },
+          "steals": {
+            "type": "number",
+            "description": "Steals per game."
+          },
+          "blocks": {
+            "type": "number",
+            "description": "Blocks per game."
+          },
+          "turnovers": {
+            "type": "number",
+            "description": "Turnovers per game."
+          },
+          "fouls": {
+            "type": "number",
+            "description": "Fouls committed per game."
+          },
+          "fouls_drawn": {
+            "type": "number",
+            "description": "Fouls drawn per game."
+          },
+          "points_per_shot": {
+            "type": "number",
+            "description": "(2 x total 2PM + 3 x total 3PM) / (total 2PA + total 3PA); 0 with no field-goal attempt."
+          },
+          "two_made": {
+            "type": "number",
+            "description": "Two-pointers made per game."
+          },
+          "two_attempted": {
+            "type": "number",
+            "description": "Two-pointers tried per game."
+          },
+          "two_pct": {
+            "type": "number",
+            "description": "100 x total made / total tried; 0 with no attempt."
+          },
+          "three_made": {
+            "type": "number",
+            "description": "Three-pointers made per game."
+          },
+          "three_attempted": {
+            "type": "number",
+            "description": "Three-pointers tried per game."
+          },
+          "three_pct": {
+            "type": "number",
+            "description": "100 x total made / total tried; 0 with no attempt."
+          },
+          "ft_made": {
+            "type": "number",
+            "description": "Free throws made per game."
+          },
+          "ft_attempted": {
+            "type": "number",
+            "description": "Free throws tried per game."
+          },
+          "ft_pct": {
+            "type": "number",
+            "description": "100 x total made / total tried; 0 with no attempt."
+          },
+          "true_shooting_pct": {
+            "type": "number",
+            "description": "100 x total points / (2 x (total 2PA + total 3PA + 0.44 x total FTA)); 0 with no attempt."
+          },
+          "effective_fg_pct": {
+            "type": "number",
+            "description": "100 x (total 2PM + 1.5 x total 3PM) / (total 2PA + total 3PA); 0 with no field-goal attempt."
+          },
+          "next_tipoff": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "UTC tip-off of his club's earliest unplayed game that has a known tip-off, or null when there is none."
+          },
+          "status": {
+            "enum": [
+              "out",
+              "doubtful",
+              null
+            ],
+            "description": "His status in injuries.json when it is out or doubtful; null otherwise."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+"""``all-players.json``: one row per player who has played this season, with his season numbers.
+
+A player is one league code, so a player who changed clubs has one row over all his games, at the
+club ``players.json`` gives him. His games are the ones he was on court in, oldest to newest by
+tip-off and then game code. Every number is exported unrounded; the site only rounds, formats and
+sorts. Credits and ownership come from the fantasy join; a missing price is ``null``, never 0.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+
+from .fantasy_join import FantasyValues
+from .gamelog import Line
+from .site_status import _name_key
+
+#: Injury statuses the table shows; every other status shows nothing.
+SHOWN_STATUSES = ("out", "doubtful")
+
+
+def _share(part: float, whole: float, scale: float = 100.0) -> float:
+    """``scale × part ÷ whole``, or 0 when nothing was tried."""
+    return scale * part / whole if whole else 0.0
+
+
+def _mean(values: list[float]) -> float:
+    return sum(values) / len(values)
+
+
+def _next_tipoffs(games: list[dict]) -> dict[str, str]:
+    """Each club's earliest tip-off among its unplayed games that have one."""
+    found: dict[str, str] = {}
+    for g in games:
+        if g["played"] or g["date"] is None:
+            continue
+        for club in (g["home"], g["away"]):
+            if club not in found or g["date"] < found[club]:
+                found[club] = g["date"]
+    return found
+
+
+def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: str | None,
+         status: str | None) -> dict:
+    count = len(played)
+    total = lambda number: sum(number(l) for l in played)
+    per_game = lambda number: total(number) / count
+    fantasy = [l.game_points for l in played]
+    fantasy_points = _mean(fantasy)
+    two_made, two_tried = total(lambda l: l.two_points_made), total(lambda l: l.two_points_attempted)
+    three_made, three_tried = total(lambda l: l.three_points_made), total(lambda l: l.three_points_attempted)
+    ft_made, ft_tried = total(lambda l: l.free_throws_made), total(lambda l: l.free_throws_attempted)
+    shots = two_tried + three_tried
+    price = values.price
+    return {
+        "code": player["code"],
+        "position": player["position"][0] if player["position"] else None,
+        "club": player["club"],
+        "fantasy_id": player["fantasy_id"],
+        "credits": price,
+        "ownership_pct": values.owned,
+        "games": count,
+        "fantasy_points": fantasy_points,
+        "last3": _mean(fantasy[-3:]),
+        "last5": _mean(fantasy[-5:]),
+        "points_per_credit": fantasy_points / price if price else None,
+        "minutes": per_game(lambda l: l.minutes),
+        "pir": per_game(lambda l: l.pir),
+        "points": per_game(lambda l: l.points),
+        "rebounds": per_game(lambda l: l.rebounds),
+        "off_rebounds": per_game(lambda l: l.offensive_rebounds),
+        "def_rebounds": per_game(lambda l: l.defensive_rebounds),
+        "assists": per_game(lambda l: l.assists),
+        "steals": per_game(lambda l: l.steals),
+        "blocks": per_game(lambda l: l.blocks),
+        "turnovers": per_game(lambda l: l.turnovers),
+        "fouls": per_game(lambda l: l.fouls_committed),
+        "fouls_drawn": per_game(lambda l: l.fouls_drawn),
+        "points_per_shot": _share(2 * two_made + 3 * three_made, shots, scale=1.0),
+        "two_made": two_made / count,
+        "two_attempted": two_tried / count,
+        "two_pct": _share(two_made, two_tried),
+        "three_made": three_made / count,
+        "three_attempted": three_tried / count,
+        "three_pct": _share(three_made, three_tried),
+        "ft_made": ft_made / count,
+        "ft_attempted": ft_tried / count,
+        "ft_pct": _share(ft_made, ft_tried),
+        "true_shooting_pct": _share(total(lambda l: l.points), 2 * (shots + 0.44 * ft_tried)),
+        "effective_fg_pct": _share(two_made + 1.5 * three_made, shots),
+        "next_tipoff": next_tipoff,
+        "status": status,
+    }
+
+
+def build(lines: list[Line], players: list[dict], games: list[dict], fantasy: dict[str, FantasyValues],
+          injuries: dict) -> dict:
+    """The content of ``all-players.json``.
+
+    ``players``, ``games`` and ``injuries`` are the content of ``players.json`` (its list),
+    ``games.json`` (its list) and ``injuries.json``; ``fantasy`` maps a league player code to his
+    fantasy values, as :func:`.fantasy_join.join` gives them.
+    """
+    known = {p["code"]: p for p in players}
+    tipoffs = {g["game_code"]: g["date"] for g in games}
+    season: dict[str, list[Line]] = defaultdict(list)
+    for line in lines:
+        if line.played and line.player_code in known:
+            season[line.player_code].append(line)
+    next_tipoff = _next_tipoffs(games)
+    status = {e["player_code"]: e["status"] for e in injuries["entries"] if e["status"] in SHOWN_STATUSES}
+
+    def when(line: Line) -> tuple:
+        date = tipoffs.get(line.game_code)
+        return (date is None, date or "", line.game_code)
+
+    rows = []
+    for code, played in season.items():
+        player = known[code]
+        rows.append(_row(
+            player, sorted(played, key=when), fantasy.get(code, FantasyValues()),
+            next_tipoff.get(player["club"]), status.get(code),
+        ))
+    rows.sort(key=lambda r: (-r["fantasy_points"], _name_key(known[r["code"]]["name"]), r["code"]))
+    return {"players": rows}
