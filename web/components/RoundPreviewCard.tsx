@@ -1,0 +1,76 @@
+"use client";
+
+import { useState } from "react";
+import ClubCrest from "@/components/ClubCrest";
+import CollapsibleSection from "@/components/CollapsibleSection";
+import TipoffTime, { useTipoffZone } from "@/components/TipoffTime";
+import { usePhone } from "@/lib/fold";
+import { NO_GAMES, roundPreviewSummary, type RoundPreviewCardProps } from "@/lib/round-preview";
+
+/** Rows a phone shows before "Show all N games" is tapped. */
+const PHONE_ROWS = 4;
+
+/**
+ * The dashboard's "Round preview" card: the next round's games with their tip-offs, each linking to
+ * its match page. On a phone it shows four games until "Show all" is tapped, and is a collapsible
+ * section.
+ */
+export default function RoundPreviewCard(props: RoundPreviewCardProps) {
+  const { round, games } = props;
+  const zone = useTipoffZone();
+  const phone = usePhone();
+  const [showAll, setShowAll] = useState(false);
+  const capped = phone && !showAll && games.length > PHONE_ROWS;
+  const shown = capped ? games.slice(0, PHONE_ROWS) : games;
+
+  return (
+    <CollapsibleSection
+      id="dash-preview"
+      starts="closed"
+      summary={roundPreviewSummary(props, zone)}
+      title={
+        <>
+          Round preview
+          {round !== null && (
+            <>
+              {" "}
+              <span className="r">R{round}</span>
+            </>
+          )}
+        </>
+      }
+      titleClassName="ct"
+      headClassName="ch"
+      className="card s3 fillcard pvcard"
+    >
+      <p className="h2 pv-sub">Win chances, absences and difficulty for every game</p>
+      {round === null ? (
+        <p className="empty">{NO_GAMES}</p>
+      ) : (
+        <div className="list gap">
+          {shown.map((g) => (
+            <a key={g.id} className="lr sunk" href={`/match/${g.id}/`}>
+              <ClubCrest abbreviation={g.home.abbr} src={g.home.crest} />
+              <span className="nm">{g.home.abbr}</span>
+              <span className="mt pv-time">
+                <TipoffTime date={g.date} />
+              </span>
+              <span className="nm">{g.away.abbr}</span>
+              <ClubCrest abbreviation={g.away.abbr} src={g.away.crest} />
+            </a>
+          ))}
+        </div>
+      )}
+      {capped && (
+        <button type="button" className="morebtn pv-more" onClick={() => setShowAll(true)}>
+          Show all {games.length} games
+        </button>
+      )}
+      <p className="end">
+        <a className="backlink" href="/round-preview/">
+          Open round preview →
+        </a>
+      </p>
+    </CollapsibleSection>
+  );
+}
