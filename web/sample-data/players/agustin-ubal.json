@@ -1,0 +1,18 @@
+{
+ "code": "010062",
+ "profile": {
+  "first_names": "Agustin",
+  "surname": "Ubal",
+  "age": 23,
+  "height_cm": 198,
+  "weight_kg": 84,
+  "country": "Italy",
+  "games": 8,
+  "pir": 3.75,
+  "points": 2.0,
+  "rebounds": 1.125,
+  "assists": 0.375,
+  "minutes": 8.13125,
+  "credits": 4.9
+ }
+}

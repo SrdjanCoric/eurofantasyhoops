@@ -1,0 +1,18 @@
+{
+ "code": "009400",
+ "profile": {
+  "first_names": "Davide",
+  "surname": "Casarin",
+  "age": 23,
+  "height_cm": 197,
+  "weight_kg": 87,
+  "country": "Italy",
+  "games": 1,
+  "pir": 2.0,
+  "points": 2.0,
+  "rebounds": 1.0,
+  "assists": 0.0,
+  "minutes": 5.4,
+  "credits": 4.0
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "code": "011204",
+ "profile": {
+  "first_names": "Jerian",
+  "surname": "Grant",
+  "age": 34,
+  "height_cm": 196,
+  "weight_kg": 91,
+  "country": "United States of America",
+  "games": 12,
+  "pir": 6.666666666666667,
+  "points": 6.0,
+  "rebounds": 1.25,
+  "assists": 2.25,
+  "minutes": 15.030555555555557,
+  "credits": 7.5
+ }
+}

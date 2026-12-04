@@ -1,0 +1,18 @@
+{
+ "code": "014010",
+ "profile": {
+  "first_names": "Allan",
+  "surname": "Dokossi",
+  "age": 26,
+  "height_cm": 203,
+  "weight_kg": 97,
+  "country": "France",
+  "games": 15,
+  "pir": 11.066666666666666,
+  "points": 6.2,
+  "rebounds": 5.666666666666667,
+  "assists": 2.0,
+  "minutes": 18.77111111111111,
+  "credits": 9.5
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "code": "011219",
+ "profile": {
+  "first_names": "Roman",
+  "surname": "Sorkin",
+  "age": 30,
+  "height_cm": 208,
+  "weight_kg": 95,
+  "country": "Israel",
+  "games": 15,
+  "pir": 9.666666666666666,
+  "points": 10.266666666666667,
+  "rebounds": 2.3333333333333335,
+  "assists": 0.8,
+  "minutes": 17.39,
+  "credits": 11.3
+ }
+}

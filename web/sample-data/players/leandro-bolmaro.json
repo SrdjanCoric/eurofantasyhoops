@@ -1,0 +1,18 @@
+{
+ "code": "008985",
+ "profile": {
+  "first_names": "Leandro",
+  "surname": "Bolmaro",
+  "age": 26,
+  "height_cm": 200,
+  "weight_kg": 82,
+  "country": "Italy",
+  "games": 14,
+  "pir": 9.0,
+  "points": 10.5,
+  "rebounds": 3.0,
+  "assists": 2.4285714285714284,
+  "minutes": 23.180952380952384,
+  "credits": 8.9
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "code": "004846",
+ "profile": {
+  "first_names": "Bar",
+  "surname": "Timor",
+  "age": 34,
+  "height_cm": 191,
+  "weight_kg": 90,
+  "country": "Israel",
+  "games": 0,
+  "pir": null,
+  "points": null,
+  "rebounds": null,
+  "assists": null,
+  "minutes": null,
+  "credits": 4.0
+ }
+}

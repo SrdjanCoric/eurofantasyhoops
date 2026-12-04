@@ -1,0 +1,18 @@
+{
+ "code": "014213",
+ "profile": {
+  "first_names": "Cameron",
+  "surname": "Payne",
+  "age": 32,
+  "height_cm": 191,
+  "weight_kg": 83,
+  "country": "United States of America",
+  "games": 12,
+  "pir": 11.083333333333334,
+  "points": 13.916666666666666,
+  "rebounds": 1.0,
+  "assists": 5.0,
+  "minutes": 21.004166666666666,
+  "credits": 9.7
+ }
+}

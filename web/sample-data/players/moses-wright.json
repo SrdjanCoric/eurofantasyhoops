@@ -1,0 +1,18 @@
+{
+ "code": "012878",
+ "profile": {
+  "first_names": "Moses",
+  "surname": "Wright",
+  "age": 27,
+  "height_cm": 207,
+  "weight_kg": 106,
+  "country": "United States of America",
+  "games": 15,
+  "pir": 17.133333333333333,
+  "points": 13.733333333333333,
+  "rebounds": 5.933333333333334,
+  "assists": 1.0,
+  "minutes": 23.563333333333333,
+  "credits": 15.5
+ }
+}

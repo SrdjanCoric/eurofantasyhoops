@@ -13,9 +13,11 @@ const NAV = [
   { label: "Price radar", href: "/prices/" },
 ];
 
-/** A round page (/round/<n>/) shows the same preview as /round-preview/, so it marks that pill. */
+/** A round page (/round/<n>/) shows the same preview as /round-preview/, so it marks that pill; a player page marks Players. */
 const isCurrent = (href: string, pathname: string) =>
-  href === pathname || (href === "/round-preview/" && pathname.startsWith("/round/"));
+  href === pathname ||
+  (href === "/round-preview/" && pathname.startsWith("/round/")) ||
+  (href === "/#all-players" && pathname.startsWith("/player/"));
 
 /** On a phone the row scrolls sideways; centre the current pill when it starts out of view. */
 function reveal(row: HTMLElement) {
@@ -58,7 +60,7 @@ export default function NavPills() {
   return (
     <nav className="navpills" aria-label="Main" ref={row}>
       {NAV.map(({ label, href }) => (
-        // A pill with a #part points into a page section, so it is never the current page.
+        // A #part never equals a pathname, so Players is current only on a player page.
         <a key={href} href={href} aria-current={isCurrent(href, pathname) ? "page" : undefined}>
           {label}
         </a>

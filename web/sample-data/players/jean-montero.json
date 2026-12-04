@@ -1,0 +1,18 @@
+{
+ "code": "010042",
+ "profile": {
+  "first_names": "Jean",
+  "surname": "Montero",
+  "age": 23,
+  "height_cm": 188,
+  "weight_kg": 75,
+  "country": "Dominican Republic",
+  "games": 6,
+  "pir": 20.333333333333332,
+  "points": 15.5,
+  "rebounds": 3.5,
+  "assists": 4.5,
+  "minutes": 23.969444444444445,
+  "credits": 13.9
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "code": "010726",
+ "profile": {
+  "first_names": "Tobias",
+  "surname": "Jensen",
+  "age": 22,
+  "height_cm": 197,
+  "weight_kg": 81,
+  "country": "Denmark",
+  "games": 7,
+  "pir": 1.7142857142857142,
+  "points": 2.7142857142857144,
+  "rebounds": 1.0,
+  "assists": 1.4285714285714286,
+  "minutes": 10.188095238095238,
+  "credits": 4.8
+ }
+}

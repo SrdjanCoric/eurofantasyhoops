@@ -1,0 +1,18 @@
+{
+ "code": "011209",
+ "profile": {
+  "first_names": "Panagiotis",
+  "surname": "Kalaitzakis",
+  "age": 27,
+  "height_cm": 200,
+  "weight_kg": 92,
+  "country": "Greece",
+  "games": 9,
+  "pir": 1.6666666666666667,
+  "points": 1.6666666666666667,
+  "rebounds": 0.8888888888888888,
+  "assists": 1.7777777777777777,
+  "minutes": 10.855555555555556,
+  "credits": 4.0
+ }
+}

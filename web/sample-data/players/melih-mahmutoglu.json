@@ -1,0 +1,18 @@
+{
+ "code": "002969",
+ "profile": {
+  "first_names": "Melih",
+  "surname": "Mahmutoglu",
+  "age": 36,
+  "height_cm": 191,
+  "weight_kg": 95,
+  "country": "Turkiye",
+  "games": 1,
+  "pir": 4.0,
+  "points": 5.0,
+  "rebounds": 2.0,
+  "assists": 1.0,
+  "minutes": 10.0,
+  "credits": 4.0
+ }
+}

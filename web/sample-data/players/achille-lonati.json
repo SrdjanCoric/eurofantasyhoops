@@ -1,0 +1,18 @@
+{
+ "code": "012113",
+ "profile": {
+  "first_names": "Achille",
+  "surname": "Lonati",
+  "age": 19,
+  "height_cm": 195,
+  "weight_kg": 85,
+  "country": "Italy",
+  "games": 0,
+  "pir": null,
+  "points": null,
+  "rebounds": null,
+  "assists": null,
+  "minutes": null,
+  "credits": 4.0
+ }
+}

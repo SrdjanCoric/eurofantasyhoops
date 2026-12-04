@@ -1,0 +1,18 @@
+{
+ "code": "003733",
+ "profile": {
+  "first_names": "Alberto",
+  "surname": "Abalde",
+  "age": 30,
+  "height_cm": 202,
+  "weight_kg": 95,
+  "country": "Spain",
+  "games": 14,
+  "pir": 7.642857142857143,
+  "points": 7.571428571428571,
+  "rebounds": 2.4285714285714284,
+  "assists": 1.7142857142857142,
+  "minutes": 18.926190476190477,
+  "credits": 5.9
+ }
+}

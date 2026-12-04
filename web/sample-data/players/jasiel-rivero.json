@@ -1,0 +1,18 @@
+{
+ "code": "011214",
+ "profile": {
+  "first_names": "Jasiel",
+  "surname": "Rivero",
+  "age": 33,
+  "height_cm": 206,
+  "weight_kg": 110,
+  "country": "Spain",
+  "games": 14,
+  "pir": 7.142857142857143,
+  "points": 5.785714285714286,
+  "rebounds": 3.2857142857142856,
+  "assists": 0.5714285714285714,
+  "minutes": 15.25952380952381,
+  "credits": 7.3
+ }
+}

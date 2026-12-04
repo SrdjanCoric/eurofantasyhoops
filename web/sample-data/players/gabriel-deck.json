@@ -1,0 +1,18 @@
+{
+ "code": "009005",
+ "profile": {
+  "first_names": "Gabriel",
+  "surname": "Deck",
+  "age": 31,
+  "height_cm": 198,
+  "weight_kg": 101,
+  "country": "Spain",
+  "games": 3,
+  "pir": -1.0,
+  "points": 1.0,
+  "rebounds": 1.3333333333333333,
+  "assists": 0.3333333333333333,
+  "minutes": 17.099999999999998,
+  "credits": 6.6
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "code": "012806",
+ "profile": {
+  "first_names": "Andrej",
+  "surname": "Bjelic",
+  "age": 18,
+  "height_cm": 193,
+  "weight_kg": 87,
+  "country": "Serbia",
+  "games": 0,
+  "pir": null,
+  "points": null,
+  "rebounds": null,
+  "assists": null,
+  "minutes": null,
+  "credits": 4.0
+ }
+}

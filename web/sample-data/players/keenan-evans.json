@@ -1,0 +1,18 @@
+{
+ "code": "011218",
+ "profile": {
+  "first_names": "Keenan",
+  "surname": "Evans",
+  "age": 30,
+  "height_cm": 191,
+  "weight_kg": 86,
+  "country": "United States of America",
+  "games": 7,
+  "pir": 5.571428571428571,
+  "points": 5.714285714285714,
+  "rebounds": 1.7142857142857142,
+  "assists": 3.4285714285714284,
+  "minutes": 18.62142857142857,
+  "credits": 7.7
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "code": "010091",
+ "profile": {
+  "first_names": "Nikolaos",
+  "surname": "Plotas",
+  "age": 22,
+  "height_cm": 195,
+  "weight_kg": 80,
+  "country": "Greece",
+  "games": 3,
+  "pir": 0.3333333333333333,
+  "points": 0.6666666666666666,
+  "rebounds": 0.6666666666666666,
+  "assists": 0.0,
+  "minutes": 8.383333333333333,
+  "credits": 4.0
+ }
+}

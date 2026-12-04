@@ -1,0 +1,18 @@
+{
+ "code": "014102",
+ "profile": {
+  "first_names": "Kai",
+  "surname": "Jones",
+  "age": 25,
+  "height_cm": 211,
+  "weight_kg": 105,
+  "country": "Bahamas",
+  "games": 15,
+  "pir": 7.2,
+  "points": 3.533333333333333,
+  "rebounds": 3.0,
+  "assists": 0.4,
+  "minutes": 15.19,
+  "credits": 8.0
+ }
+}

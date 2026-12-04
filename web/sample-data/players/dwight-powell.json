@@ -1,0 +1,18 @@
+{
+ "code": "015405",
+ "profile": {
+  "first_names": "Dwight",
+  "surname": "Powell",
+  "age": 35,
+  "height_cm": 212,
+  "weight_kg": 109,
+  "country": "Canada",
+  "games": 6,
+  "pir": 7.833333333333333,
+  "points": 3.8333333333333335,
+  "rebounds": 4.833333333333333,
+  "assists": 1.8333333333333333,
+  "minutes": 18.691666666666666,
+  "credits": 8.4
+ }
+}

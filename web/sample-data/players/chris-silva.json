@@ -1,0 +1,18 @@
+{
+ "code": "014220",
+ "profile": {
+  "first_names": "Chris",
+  "surname": "Silva",
+  "age": 30,
+  "height_cm": 206,
+  "weight_kg": 106,
+  "country": "Gabon",
+  "games": 7,
+  "pir": -0.14285714285714285,
+  "points": 2.0,
+  "rebounds": 1.5714285714285714,
+  "assists": 0.0,
+  "minutes": 5.45952380952381,
+  "credits": 5.1
+ }
+}

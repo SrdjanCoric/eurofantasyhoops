@@ -1,0 +1,18 @@
+{
+ "code": "004132",
+ "profile": {
+  "first_names": "Daniel",
+  "surname": "Theis",
+  "age": 34,
+  "height_cm": 204,
+  "weight_kg": 113,
+  "country": "Germany",
+  "games": 12,
+  "pir": 9.25,
+  "points": 7.583333333333333,
+  "rebounds": 2.9166666666666665,
+  "assists": 1.5833333333333333,
+  "minutes": 18.623611111111114,
+  "credits": 10.3
+ }
+}

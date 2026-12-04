@@ -1,0 +1,18 @@
+{
+ "code": "011247",
+ "profile": {
+  "first_names": "Andres",
+  "surname": "Feliz",
+  "age": 29,
+  "height_cm": 186,
+  "weight_kg": 94,
+  "country": "Spain",
+  "games": 15,
+  "pir": 14.0,
+  "points": 13.466666666666667,
+  "rebounds": 3.6,
+  "assists": 3.7333333333333334,
+  "minutes": 22.09777777777778,
+  "credits": 10.0
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "code": "007027",
+ "profile": {
+  "first_names": "Theo",
+  "surname": "Maledon",
+  "age": 25,
+  "height_cm": 193,
+  "weight_kg": 80,
+  "country": "France",
+  "games": 12,
+  "pir": 20.916666666666668,
+  "points": 16.75,
+  "rebounds": 3.9166666666666665,
+  "assists": 4.916666666666667,
+  "minutes": 23.037499999999998,
+  "credits": 13.8
+ }
+}

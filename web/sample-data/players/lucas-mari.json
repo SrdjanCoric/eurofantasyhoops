@@ -1,0 +1,18 @@
+{
+ "code": "010754",
+ "profile": {
+  "first_names": "Lucas",
+  "surname": "Mari",
+  "age": 21,
+  "height_cm": 198,
+  "weight_kg": 98,
+  "country": "Spain",
+  "games": 0,
+  "pir": null,
+  "points": null,
+  "rebounds": null,
+  "assists": null,
+  "minutes": null,
+  "credits": 4.0
+ }
+}

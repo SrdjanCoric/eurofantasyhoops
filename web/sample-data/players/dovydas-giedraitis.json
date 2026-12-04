@@ -1,0 +1,18 @@
+{
+ "code": "007513",
+ "profile": {
+  "first_names": "Dovydas",
+  "surname": "Giedraitis",
+  "age": 26,
+  "height_cm": 193,
+  "weight_kg": 88,
+  "country": "Lithuania",
+  "games": 5,
+  "pir": -0.6,
+  "points": 0.4,
+  "rebounds": 0.8,
+  "assists": 0.6,
+  "minutes": 7.763333333333334,
+  "credits": 4.0
+ }
+}

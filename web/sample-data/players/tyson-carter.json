@@ -1,0 +1,18 @@
+{
+ "code": "011305",
+ "profile": {
+  "first_names": "Tyson",
+  "surname": "Carter",
+  "age": 28,
+  "height_cm": 193,
+  "weight_kg": 76,
+  "country": "United States of America",
+  "games": 15,
+  "pir": 9.666666666666666,
+  "points": 11.2,
+  "rebounds": 1.6,
+  "assists": 2.466666666666667,
+  "minutes": 19.86,
+  "credits": 8.2
+ }
+}

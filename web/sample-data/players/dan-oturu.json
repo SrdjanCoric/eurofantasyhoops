@@ -1,0 +1,18 @@
+{
+ "code": "012788",
+ "profile": {
+  "first_names": "Dan",
+  "surname": "Oturu",
+  "age": 27,
+  "height_cm": 208,
+  "weight_kg": 102,
+  "country": "United States of America",
+  "games": 15,
+  "pir": 13.8,
+  "points": 10.6,
+  "rebounds": 5.666666666666667,
+  "assists": 0.7333333333333333,
+  "minutes": 21.303333333333335,
+  "credits": 13.5
+ }
+}

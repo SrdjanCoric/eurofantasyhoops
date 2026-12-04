@@ -1,0 +1,18 @@
+{
+ "code": "011837",
+ "profile": {
+  "first_names": "Kevin",
+  "surname": "Kokila",
+  "age": 25,
+  "height_cm": 205,
+  "weight_kg": 110,
+  "country": "France",
+  "games": 12,
+  "pir": 4.333333333333333,
+  "points": 3.75,
+  "rebounds": 2.9166666666666665,
+  "assists": 0.16666666666666666,
+  "minutes": 11.676388888888889,
+  "credits": 6.7
+ }
+}

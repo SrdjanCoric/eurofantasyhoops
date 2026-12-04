@@ -1,0 +1,18 @@
+{
+ "code": "004007",
+ "profile": {
+  "first_names": "Ognjen",
+  "surname": "Dobric",
+  "age": 32,
+  "height_cm": 200,
+  "weight_kg": 93,
+  "country": "Serbia",
+  "games": 14,
+  "pir": 3.7142857142857144,
+  "points": 4.071428571428571,
+  "rebounds": 1.5714285714285714,
+  "assists": 0.6428571428571429,
+  "minutes": 11.45595238095238,
+  "credits": 4.3
+ }
+}

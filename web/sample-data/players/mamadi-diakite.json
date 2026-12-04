@@ -1,0 +1,18 @@
+{
+ "code": "014027",
+ "profile": {
+  "first_names": "Mamadi",
+  "surname": "Diakite",
+  "age": 29,
+  "height_cm": 206,
+  "weight_kg": 100,
+  "country": "Guinea",
+  "games": 13,
+  "pir": 4.615384615384615,
+  "points": 4.538461538461538,
+  "rebounds": 1.6153846153846154,
+  "assists": 0.38461538461538464,
+  "minutes": 10.76025641025641,
+  "credits": 7.4
+ }
+}

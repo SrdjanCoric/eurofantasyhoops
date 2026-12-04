@@ -1,0 +1,18 @@
+{
+ "code": "014733",
+ "profile": {
+  "first_names": "Johnny",
+  "surname": "Juzang",
+  "age": 25,
+  "height_cm": 201,
+  "weight_kg": null,
+  "country": "United States of America",
+  "games": 9,
+  "pir": 7.0,
+  "points": 6.111111111111111,
+  "rebounds": 3.111111111111111,
+  "assists": 0.5555555555555556,
+  "minutes": 13.237037037037036,
+  "credits": 8.5
+ }
+}

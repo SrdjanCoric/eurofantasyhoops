@@ -1,0 +1,18 @@
+{
+ "code": "013381",
+ "profile": {
+  "first_names": "William",
+  "surname": "Rayman",
+  "age": 29,
+  "height_cm": 203,
+  "weight_kg": 98,
+  "country": "Israel",
+  "games": 10,
+  "pir": 0.9,
+  "points": 0.5,
+  "rebounds": 1.2,
+  "assists": 0.2,
+  "minutes": 5.366666666666666,
+  "credits": 4.0
+ }
+}

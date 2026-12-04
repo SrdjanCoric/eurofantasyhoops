@@ -1,0 +1,18 @@
+{
+ "code": "012515",
+ "profile": {
+  "first_names": "Terry",
+  "surname": "Tarpey",
+  "age": 32,
+  "height_cm": 196,
+  "weight_kg": 95,
+  "country": "United States of America",
+  "games": 11,
+  "pir": 5.454545454545454,
+  "points": 2.909090909090909,
+  "rebounds": 2.3636363636363638,
+  "assists": 1.6363636363636365,
+  "minutes": 16.533333333333335,
+  "credits": 6.0
+ }
+}

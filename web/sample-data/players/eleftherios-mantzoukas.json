@@ -1,0 +1,18 @@
+{
+ "code": "008084",
+ "profile": {
+  "first_names": "Eleftherios",
+  "surname": "Mantzoukas",
+  "age": 23,
+  "height_cm": 207,
+  "weight_kg": 100,
+  "country": "Greece",
+  "games": 6,
+  "pir": 6.5,
+  "points": 7.166666666666667,
+  "rebounds": 2.3333333333333335,
+  "assists": 0.8333333333333334,
+  "minutes": 15.275,
+  "credits": 4.1
+ }
+}

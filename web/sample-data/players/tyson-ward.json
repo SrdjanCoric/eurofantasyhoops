@@ -1,0 +1,18 @@
+{
+ "code": "012610",
+ "profile": {
+  "first_names": "Tyson",
+  "surname": "Ward",
+  "age": 29,
+  "height_cm": 198,
+  "weight_kg": 86,
+  "country": "United States of America",
+  "games": 14,
+  "pir": 9.0,
+  "points": 8.142857142857142,
+  "rebounds": 3.7142857142857144,
+  "assists": 2.142857142857143,
+  "minutes": 23.60238095238095,
+  "credits": 8.3
+ }
+}

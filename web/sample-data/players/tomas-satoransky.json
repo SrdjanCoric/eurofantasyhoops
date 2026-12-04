@@ -1,0 +1,18 @@
+{
+ "code": "002939",
+ "profile": {
+  "first_names": "Tomas",
+  "surname": "Satoransky",
+  "age": 35,
+  "height_cm": 201,
+  "weight_kg": 95,
+  "country": "Czech Republic",
+  "games": 14,
+  "pir": 8.357142857142858,
+  "points": 4.928571428571429,
+  "rebounds": 3.2142857142857144,
+  "assists": 3.857142857142857,
+  "minutes": 20.973809523809525,
+  "credits": 9.0
+ }
+}

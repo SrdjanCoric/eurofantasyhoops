@@ -1,0 +1,18 @@
+{
+ "code": "014107",
+ "profile": {
+  "first_names": "Stefan",
+  "surname": "Joksimovic",
+  "age": 18,
+  "height_cm": 194,
+  "weight_kg": 83,
+  "country": "Slovenia",
+  "games": 13,
+  "pir": 4.846153846153846,
+  "points": 6.153846153846154,
+  "rebounds": 1.8461538461538463,
+  "assists": 2.076923076923077,
+  "minutes": 14.557692307692308,
+  "credits": 5.1
+ }
+}

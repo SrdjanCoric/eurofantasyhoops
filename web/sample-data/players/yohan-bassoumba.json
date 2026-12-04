@@ -1,0 +1,18 @@
+{
+ "code": "014277",
+ "profile": {
+  "first_names": "Yohan",
+  "surname": "Bassoumba",
+  "age": 16,
+  "height_cm": 199,
+  "weight_kg": 110,
+  "country": "France",
+  "games": 2,
+  "pir": -2.0,
+  "points": 0.0,
+  "rebounds": 1.0,
+  "assists": 0.0,
+  "minutes": 5.175,
+  "credits": null
+ }
+}

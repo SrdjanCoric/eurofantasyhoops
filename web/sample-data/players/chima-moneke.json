@@ -1,0 +1,18 @@
+{
+ "code": "012201",
+ "profile": {
+  "first_names": "Chima",
+  "surname": "Moneke",
+  "age": 30,
+  "height_cm": 196,
+  "weight_kg": 101,
+  "country": "Nigeria",
+  "games": 13,
+  "pir": 13.384615384615385,
+  "points": 10.692307692307692,
+  "rebounds": 4.3076923076923075,
+  "assists": 1.5384615384615385,
+  "minutes": 20.642307692307693,
+  "credits": 14.2
+ }
+}

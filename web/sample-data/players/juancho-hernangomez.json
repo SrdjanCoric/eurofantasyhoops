@@ -1,0 +1,18 @@
+{
+ "code": "012712",
+ "profile": {
+  "first_names": "Juancho",
+  "surname": "Hernangomez",
+  "age": 31,
+  "height_cm": 206,
+  "weight_kg": 97,
+  "country": "Spain",
+  "games": 11,
+  "pir": 7.545454545454546,
+  "points": 4.545454545454546,
+  "rebounds": 4.0,
+  "assists": 0.2727272727272727,
+  "minutes": 15.515151515151514,
+  "credits": 9.7
+ }
+}

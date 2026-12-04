@@ -1,0 +1,18 @@
+{
+ "code": "007990",
+ "profile": {
+  "first_names": "John",
+  "surname": "Dibartolomeo",
+  "age": 35,
+  "height_cm": 183,
+  "weight_kg": 90,
+  "country": "Israel",
+  "games": 6,
+  "pir": 1.3333333333333333,
+  "points": 2.0,
+  "rebounds": 1.6666666666666667,
+  "assists": 0.6666666666666666,
+  "minutes": 12.855555555555556,
+  "credits": 4.0
+ }
+}

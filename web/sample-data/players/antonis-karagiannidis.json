@@ -1,0 +1,18 @@
+{
+ "code": "015126",
+ "profile": {
+  "first_names": "Antonis",
+  "surname": "Karagiannidis",
+  "age": 24,
+  "height_cm": 206,
+  "weight_kg": 95,
+  "country": "Greece",
+  "games": 0,
+  "pir": null,
+  "points": null,
+  "rebounds": null,
+  "assists": null,
+  "minutes": null,
+  "credits": 5.0
+ }
+}

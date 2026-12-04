@@ -1,0 +1,18 @@
+{
+ "code": "013369",
+ "profile": {
+  "first_names": "Carlik",
+  "surname": "Jones",
+  "age": 28,
+  "height_cm": 183,
+  "weight_kg": 80,
+  "country": "United States of America",
+  "games": 15,
+  "pir": 18.0,
+  "points": 15.8,
+  "rebounds": 3.3333333333333335,
+  "assists": 5.733333333333333,
+  "minutes": 28.404444444444444,
+  "credits": 15.9
+ }
+}

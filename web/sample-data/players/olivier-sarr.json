@@ -1,0 +1,18 @@
+{
+ "code": "006833",
+ "profile": {
+  "first_names": "Olivier",
+  "surname": "Sarr",
+  "age": 27,
+  "height_cm": 210,
+  "weight_kg": 110,
+  "country": "France",
+  "games": 4,
+  "pir": 4.5,
+  "points": 3.25,
+  "rebounds": 1.5,
+  "assists": 0.25,
+  "minutes": 9.420833333333334,
+  "credits": 7.3
+ }
+}

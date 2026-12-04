@@ -1,0 +1,18 @@
+{
+ "code": "012948",
+ "profile": {
+  "first_names": "Aleksej",
+  "surname": "Nedeljkovic",
+  "age": 18,
+  "height_cm": 201,
+  "weight_kg": 85,
+  "country": "Serbia",
+  "games": 0,
+  "pir": null,
+  "points": null,
+  "rebounds": null,
+  "assists": null,
+  "minutes": null,
+  "credits": 4.0
+ }
+}

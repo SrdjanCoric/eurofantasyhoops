@@ -1,0 +1,18 @@
+{
+ "code": "011244",
+ "profile": {
+  "first_names": "Oscar",
+  "surname": "Da Silva",
+  "age": 28,
+  "height_cm": 205,
+  "weight_kg": 104,
+  "country": "Germany",
+  "games": 13,
+  "pir": 10.076923076923077,
+  "points": 8.153846153846153,
+  "rebounds": 3.923076923076923,
+  "assists": 0.7692307692307693,
+  "minutes": 18.32820512820513,
+  "credits": 8.2
+ }
+}

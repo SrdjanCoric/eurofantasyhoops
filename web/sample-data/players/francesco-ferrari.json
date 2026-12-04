@@ -1,0 +1,18 @@
+{
+ "code": "014219",
+ "profile": {
+  "first_names": "Francesco",
+  "surname": "Ferrari",
+  "age": 21,
+  "height_cm": 204,
+  "weight_kg": 95,
+  "country": "Italy",
+  "games": 8,
+  "pir": 0.125,
+  "points": 0.625,
+  "rebounds": 0.25,
+  "assists": 0.0,
+  "minutes": 3.1375,
+  "credits": 4.0
+ }
+}

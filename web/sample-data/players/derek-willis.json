@@ -1,0 +1,18 @@
+{
+ "code": "009664",
+ "profile": {
+  "first_names": "Derek",
+  "surname": "Willis",
+  "age": 31,
+  "height_cm": 205,
+  "weight_kg": 104,
+  "country": "United States of America",
+  "games": 1,
+  "pir": 5.0,
+  "points": 3.0,
+  "rebounds": 1.0,
+  "assists": 0.0,
+  "minutes": 3.15,
+  "credits": 6.6
+ }
+}

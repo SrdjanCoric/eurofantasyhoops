@@ -1,0 +1,18 @@
+{
+ "code": "000229",
+ "profile": {
+  "first_names": "Edwin",
+  "surname": "Jackson",
+  "age": 37,
+  "height_cm": 190,
+  "weight_kg": 92,
+  "country": "France",
+  "games": 4,
+  "pir": 8.25,
+  "points": 7.5,
+  "rebounds": 1.5,
+  "assists": 2.75,
+  "minutes": 17.729166666666668,
+  "credits": 4.1
+ }
+}

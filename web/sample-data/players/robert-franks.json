@@ -1,0 +1,18 @@
+{
+ "code": "015400",
+ "profile": {
+  "first_names": "Robert",
+  "surname": "Franks",
+  "age": 29,
+  "height_cm": 203,
+  "weight_kg": 107,
+  "country": "United States of America",
+  "games": 8,
+  "pir": 7.625,
+  "points": 6.375,
+  "rebounds": 3.75,
+  "assists": 1.25,
+  "minutes": 20.575,
+  "credits": 7.3
+ }
+}

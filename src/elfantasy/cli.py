@@ -571,8 +571,10 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     if images:
         saved, failed = site_images.save(files, state, out, lambda line: print(line, file=sys.stderr))
     site_data.write(files, out)
+    shared = [name for name in files if not name.startswith(site_data.PLAYER_FOLDER)]
     console.print(
-        f"Wrote {', '.join(files)} to [bold]{out}[/bold] — {len(files['clubs.json']['clubs'])} clubs, "
+        f"Wrote {', '.join(shared)} and {len(files) - len(shared)} player files to [bold]{out}[/bold] — "
+        f"{len(files['clubs.json']['clubs'])} clubs, "
         f"{len(files['players.json']['players'])} players, {len(files['games.json']['games'])} games",
         soft_wrap=True,
     )

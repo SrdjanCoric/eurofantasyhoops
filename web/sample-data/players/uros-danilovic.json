@@ -1,0 +1,18 @@
+{
+ "code": "012453",
+ "profile": {
+  "first_names": "Uros",
+  "surname": "Danilovic",
+  "age": 19,
+  "height_cm": 203,
+  "weight_kg": 80,
+  "country": "Serbia",
+  "games": 0,
+  "pir": null,
+  "points": null,
+  "rebounds": null,
+  "assists": null,
+  "minutes": null,
+  "credits": 4.0
+ }
+}

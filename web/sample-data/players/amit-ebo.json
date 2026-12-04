@@ -1,0 +1,18 @@
+{
+ "code": "006020",
+ "profile": {
+  "first_names": "Amit",
+  "surname": "Ebo",
+  "age": 27,
+  "height_cm": 180,
+  "weight_kg": 90,
+  "country": "Israel",
+  "games": 0,
+  "pir": null,
+  "points": null,
+  "rebounds": null,
+  "assists": null,
+  "minutes": null,
+  "credits": 4.0
+ }
+}

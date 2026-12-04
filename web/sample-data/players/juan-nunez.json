@@ -1,0 +1,18 @@
+{
+ "code": "010106",
+ "profile": {
+  "first_names": "Juan",
+  "surname": "Nunez",
+  "age": 22,
+  "height_cm": 193,
+  "weight_kg": 87,
+  "country": "Spain",
+  "games": 6,
+  "pir": 4.833333333333333,
+  "points": 3.1666666666666665,
+  "rebounds": 2.6666666666666665,
+  "assists": 2.3333333333333335,
+  "minutes": 10.047222222222222,
+  "credits": 4.4
+ }
+}

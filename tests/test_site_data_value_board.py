@@ -101,7 +101,7 @@ def test_the_fantasy_game_token_appears_in_no_output(season, monkeypatch, tmp_pa
     said = capsys.readouterr()
     assert secret not in said.out + said.err + caplog.text
     assert test_site_data.read(tmp_path / "out", "value-board")["rows"]
-    assert all(secret not in path.read_text(encoding="utf-8") for path in (tmp_path / "out").iterdir())
+    assert all(secret not in path.read_text(encoding="utf-8") for path in (tmp_path / "out").rglob("*.json"))
 
 
 def _full_doc() -> dict:

@@ -1,0 +1,18 @@
+{
+ "code": "015102",
+ "profile": {
+  "first_names": "Maksym",
+  "surname": "Shulga",
+  "age": 24,
+  "height_cm": 195,
+  "weight_kg": 94,
+  "country": "Ukraine",
+  "games": 4,
+  "pir": 0.25,
+  "points": 1.5,
+  "rebounds": 0.0,
+  "assists": 0.75,
+  "minutes": 5.229166666666667,
+  "credits": 5.9
+ }
+}

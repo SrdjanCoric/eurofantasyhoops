@@ -1,0 +1,18 @@
+{
+ "code": "002328",
+ "profile": {
+  "first_names": "Marius",
+  "surname": "Grigonis",
+  "age": 32,
+  "height_cm": 198,
+  "weight_kg": 93,
+  "country": "Lithuania",
+  "games": 14,
+  "pir": 10.142857142857142,
+  "points": 9.642857142857142,
+  "rebounds": 2.0714285714285716,
+  "assists": 1.8571428571428572,
+  "minutes": 18.691666666666666,
+  "credits": 8.0
+ }
+}

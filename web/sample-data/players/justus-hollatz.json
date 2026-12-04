@@ -1,0 +1,18 @@
+{
+ "code": "009513",
+ "profile": {
+  "first_names": "Justus",
+  "surname": "Hollatz",
+  "age": 25,
+  "height_cm": 195,
+  "weight_kg": 87,
+  "country": "Germany",
+  "games": 6,
+  "pir": 0.5,
+  "points": 2.0,
+  "rebounds": 0.8333333333333334,
+  "assists": 1.1666666666666667,
+  "minutes": 9.758333333333333,
+  "credits": 4.0
+ }
+}

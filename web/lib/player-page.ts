@@ -1,0 +1,138 @@
+// The player page's data: players/<slug>.json read next to the shared files, turned into what the
+// header band and the trading card show. Every number is computed by the Python package; this
+// module only formats it.
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { siteDataDir, type SiteData } from "@/lib/site-data";
+
+/** The profile block of players/<slug>.json (see player.schema.json). */
+export type PlayerProfile = {
+  first_names: string | null;
+  surname: string;
+  age: number | null;
+  height_cm: number | null;
+  weight_kg: number | null;
+  country: string | null;
+  games: number;
+  pir: number | null;
+  points: number | null;
+  rebounds: number | null;
+  assists: number | null;
+  minutes: number | null;
+  credits: number | null;
+};
+export type PlayerFile = { code: string; profile: PlayerProfile };
+
+export type Image = (file: string | null) => string | null;
+
+/** What the page shows for a value the data does not have. */
+export const MISSING = "—";
+
+const whole = (value: number | null) => (value === null ? MISSING : String(value));
+const oneDecimal = (value: number | null) => (value === null ? MISSING : value.toFixed(1));
+
+/** A players/<slug>.json file. The build's data check has already checked it against its schema. */
+export function readPlayerFile(slug: string, dataDir: string = siteDataDir()): PlayerFile {
+  return JSON.parse(readFileSync(path.join(dataDir, "players", `${slug}.json`), "utf8")) as PlayerFile;
+}
+
+export type CardStat = { label: string; value: string };
+
+export type PlayerCardProps = {
+  name: string;
+  firstNames: string | null;
+  surname: string;
+  /** The shirt number without "#", or the dash. */
+  number: string;
+  position: string;
+  clubAbbreviation: string;
+  crest: string | null;
+  photo: string | null;
+  season: string;
+  /** "<club full name> · <country>". */
+  clubLine: string;
+  /** PIR, PTS, REB on the front. */
+  front: CardStat[];
+  /** PIR, PTS, REB, AST, MIN, GP on the back. */
+  back: CardStat[];
+};
+
+export type Fact = { label: string; value: string; wide?: boolean };
+
+export type PlayerHeaderProps = {
+  name: string;
+  clubName: string;
+  clubAbbreviation: string;
+  crest: string | null;
+  position: string;
+  facts: Fact[];
+  card: PlayerCardProps;
+};
+
+/** The header band of one player's page. `image` turns a photo_file or crest_file into its address. */
+export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image): PlayerHeaderProps {
+  const player = data.players.find((p) => p.code === file.code);
+  if (!player) throw new Error(`players.json has no player ${file.code}`);
+  const club = data.clubs.find((c) => c.code === player.club);
+  if (!club) throw new Error(`clubs.json has no club ${player.club}`);
+  const p = file.profile;
+  const position = player.position === null ? MISSING : player.position[0];
+  const season = data.meta.season_label;
+  const pir = oneDecimal(p.pir);
+  const pts = oneDecimal(p.points);
+  const reb = oneDecimal(p.rebounds);
+  const crest = image(club.crest_file);
+  return {
+    name: player.name,
+    clubName: club.name,
+    clubAbbreviation: club.fantasy_code,
+    crest,
+    position,
+    facts: [
+      { label: "Position", value: position },
+      { label: "Age", value: whole(p.age) },
+      { label: "Height (cm)", value: whole(p.height_cm) },
+      { label: "Weight (kg)", value: whole(p.weight_kg) },
+      { label: "Jersey", value: player.shirt_number === null ? MISSING : `#${player.shirt_number}` },
+      { label: "Country", value: p.country ?? MISSING, wide: true },
+      { label: "Games", value: whole(p.games) },
+      { label: "Price (credits)", value: oneDecimal(p.credits) },
+      { label: "Season", value: season },
+      { label: "PIR", value: pir },
+      { label: "PTS", value: pts },
+    ],
+    card: {
+      name: player.name,
+      firstNames: p.first_names,
+      surname: p.surname,
+      number: player.shirt_number ?? MISSING,
+      position,
+      clubAbbreviation: club.fantasy_code,
+      crest,
+      photo: image(player.photo_file),
+      season,
+      clubLine: `${club.name} · ${p.country ?? MISSING}`,
+      front: [
+        { label: "PIR", value: pir },
+        { label: "PTS", value: pts },
+        { label: "REB", value: reb },
+      ],
+      back: [
+        { label: "PIR", value: pir },
+        { label: "PTS", value: pts },
+        { label: "REB", value: reb },
+        { label: "AST", value: oneDecimal(p.assists) },
+        { label: "MIN", value: oneDecimal(p.minutes) },
+        { label: "GP", value: whole(p.games) },
+      ],
+    },
+  };
+}
+
+export type PlayerPageProps = { header: PlayerHeaderProps };
+
+/** The page of the player with `slug`; null when players.json has no such player. */
+export function playerPageProps(data: SiteData, slug: string, image: Image, dataDir: string = siteDataDir()): PlayerPageProps | null {
+  if (!data.players.some((p) => p.slug === slug)) return null;
+  return { header: playerHeaderProps(data, readPlayerFile(slug, dataDir), image) };
+}

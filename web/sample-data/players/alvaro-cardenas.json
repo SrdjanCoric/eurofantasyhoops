@@ -1,0 +1,18 @@
+{
+ "code": "014741",
+ "profile": {
+  "first_names": "Alvaro",
+  "surname": "Cardenas",
+  "age": 24,
+  "height_cm": 185,
+  "weight_kg": 80,
+  "country": "Spain",
+  "games": 13,
+  "pir": 4.3076923076923075,
+  "points": 3.769230769230769,
+  "rebounds": 1.7692307692307692,
+  "assists": 2.8461538461538463,
+  "minutes": 12.842307692307692,
+  "credits": 4.4
+ }
+}

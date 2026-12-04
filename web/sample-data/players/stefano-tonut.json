@@ -1,0 +1,18 @@
+{
+ "code": "006509",
+ "profile": {
+  "first_names": "Stefano",
+  "surname": "Tonut",
+  "age": 33,
+  "height_cm": 194,
+  "weight_kg": 95,
+  "country": "Italy",
+  "games": 2,
+  "pir": 1.5,
+  "points": 0.0,
+  "rebounds": 2.5,
+  "assists": 1.0,
+  "minutes": 9.475,
+  "credits": 4.0
+ }
+}

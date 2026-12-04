@@ -1,0 +1,18 @@
+{
+ "code": "011948",
+ "profile": {
+  "first_names": "Markus",
+  "surname": "Howard",
+  "age": 27,
+  "height_cm": 178,
+  "weight_kg": 79,
+  "country": "United States of America",
+  "games": 3,
+  "pir": 0.6666666666666666,
+  "points": 4.666666666666667,
+  "rebounds": 0.6666666666666666,
+  "assists": 0.3333333333333333,
+  "minutes": 10.444444444444445,
+  "credits": null
+ }
+}

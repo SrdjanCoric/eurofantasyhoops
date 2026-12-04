@@ -1,0 +1,18 @@
+{
+ "code": "007230",
+ "profile": {
+  "first_names": "Tadas",
+  "surname": "Sedekerskis",
+  "age": 28,
+  "height_cm": 206,
+  "weight_kg": 98,
+  "country": "Lithuania",
+  "games": 7,
+  "pir": 13.0,
+  "points": 10.142857142857142,
+  "rebounds": 4.714285714285714,
+  "assists": 0.2857142857142857,
+  "minutes": 18.464285714285715,
+  "credits": 10.1
+ }
+}

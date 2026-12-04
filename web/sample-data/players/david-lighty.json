@@ -1,0 +1,18 @@
+{
+ "code": "003526",
+ "profile": {
+  "first_names": "David",
+  "surname": "Lighty",
+  "age": 38,
+  "height_cm": 198,
+  "weight_kg": 100,
+  "country": "United States of America",
+  "games": 12,
+  "pir": 4.083333333333333,
+  "points": 3.6666666666666665,
+  "rebounds": 0.9166666666666666,
+  "assists": 0.75,
+  "minutes": 11.426388888888889,
+  "credits": 4.1
+ }
+}

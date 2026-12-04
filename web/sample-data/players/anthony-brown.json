@@ -1,0 +1,18 @@
+{
+ "code": "009025",
+ "profile": {
+  "first_names": "Anthony",
+  "surname": "Brown",
+  "age": 34,
+  "height_cm": 203,
+  "weight_kg": 100,
+  "country": "United States of America",
+  "games": 14,
+  "pir": 7.285714285714286,
+  "points": 7.571428571428571,
+  "rebounds": 3.357142857142857,
+  "assists": 1.4285714285714286,
+  "minutes": 21.14761904761905,
+  "credits": 8.3
+ }
+}

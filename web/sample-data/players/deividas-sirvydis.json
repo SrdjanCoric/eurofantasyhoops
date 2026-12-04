@@ -1,0 +1,18 @@
+{
+ "code": "007029",
+ "profile": {
+  "first_names": "Deividas",
+  "surname": "Sirvydis",
+  "age": 26,
+  "height_cm": 204,
+  "weight_kg": 96,
+  "country": "Lithuania",
+  "games": 3,
+  "pir": 3.6666666666666665,
+  "points": 5.333333333333333,
+  "rebounds": 1.0,
+  "assists": 0.6666666666666666,
+  "minutes": 8.883333333333335,
+  "credits": 4.0
+ }
+}

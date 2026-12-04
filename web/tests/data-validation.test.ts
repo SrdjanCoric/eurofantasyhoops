@@ -137,6 +137,7 @@ describe("checking the data files against the committed schemas", () => {
       }),
     );
     const dir = copyOfSample();
+    rmSync(path.join(dir, "players"), { recursive: true });
     mkdirSync(path.join(dir, "players"));
     writeFileSync(path.join(dir, "players", "a-good.json"), JSON.stringify({ code: "001" }));
     expect(checkSiteData(dir, schemas)).toEqual([]);
@@ -152,10 +153,13 @@ describe("checking the data files against the committed schemas", () => {
   });
 
   it("rejects files in players/ when there is no player.schema.json", () => {
+    const schemas = copyOfSchemas();
+    rmSync(path.join(schemas, "player.schema.json"));
     const dir = copyOfSample();
+    rmSync(path.join(dir, "players"), { recursive: true });
     mkdirSync(path.join(dir, "players"));
     writeFileSync(path.join(dir, "players", "x.json"), "{}");
-    expect(checkSiteData(dir)).toEqual(["players/x.json: no schema player.schema.json checks this file"]);
+    expect(checkSiteData(dir, schemas)).toEqual(["players/x.json: no schema player.schema.json checks this file"]);
   });
 
   it("lists every file that fails, each with its first fault", () => {

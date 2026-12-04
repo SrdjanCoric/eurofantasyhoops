@@ -1,0 +1,18 @@
+{
+ "code": "003458",
+ "profile": {
+  "first_names": "Davis",
+  "surname": "Bertans",
+  "age": 34,
+  "height_cm": 210,
+  "weight_kg": 100,
+  "country": "Latvia",
+  "games": 8,
+  "pir": 2.125,
+  "points": 3.25,
+  "rebounds": 1.375,
+  "assists": 0.375,
+  "minutes": 11.439583333333333,
+  "credits": 4.0
+ }
+}

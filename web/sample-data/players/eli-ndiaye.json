@@ -1,0 +1,18 @@
+{
+ "code": "009213",
+ "profile": {
+  "first_names": "Eli",
+  "surname": "Ndiaye",
+  "age": 22,
+  "height_cm": 204,
+  "weight_kg": 95,
+  "country": "Spain",
+  "games": 1,
+  "pir": 1.0,
+  "points": 3.0,
+  "rebounds": 0.0,
+  "assists": 1.0,
+  "minutes": 11.133333333333333,
+  "credits": null
+ }
+}

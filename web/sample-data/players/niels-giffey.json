@@ -1,0 +1,18 @@
+{
+ "code": "001557",
+ "profile": {
+  "first_names": "Niels",
+  "surname": "Giffey",
+  "age": 35,
+  "height_cm": 200,
+  "weight_kg": 97,
+  "country": "Germany",
+  "games": 5,
+  "pir": 1.0,
+  "points": 2.2,
+  "rebounds": 0.6,
+  "assists": 0.2,
+  "minutes": 7.959999999999999,
+  "credits": 4.0
+ }
+}

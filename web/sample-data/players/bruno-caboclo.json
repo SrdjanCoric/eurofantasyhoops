@@ -1,0 +1,18 @@
+{
+ "code": "012096",
+ "profile": {
+  "first_names": "Bruno",
+  "surname": "Caboclo",
+  "age": 31,
+  "height_cm": 208,
+  "weight_kg": 102,
+  "country": "Brazil",
+  "games": 8,
+  "pir": 4.0,
+  "points": 5.0,
+  "rebounds": 1.25,
+  "assists": 0.25,
+  "minutes": 7.0125,
+  "credits": 6.1
+ }
+}

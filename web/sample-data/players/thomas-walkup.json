@@ -1,0 +1,18 @@
+{
+ "code": "008855",
+ "profile": {
+  "first_names": "Thomas",
+  "surname": "Walkup",
+  "age": 33,
+  "height_cm": 193,
+  "weight_kg": 90,
+  "country": "United States of America",
+  "games": 8,
+  "pir": 3.25,
+  "points": 2.625,
+  "rebounds": 2.0,
+  "assists": 2.75,
+  "minutes": 13.833333333333334,
+  "credits": 6.4
+ }
+}

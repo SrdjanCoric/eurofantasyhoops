@@ -1,0 +1,18 @@
+{
+ "code": "012611",
+ "profile": {
+  "first_names": "Sebastian",
+  "surname": "Herrera",
+  "age": 29,
+  "height_cm": 193,
+  "weight_kg": 92,
+  "country": "Chile",
+  "games": 15,
+  "pir": 7.333333333333333,
+  "points": 8.933333333333334,
+  "rebounds": 1.5333333333333334,
+  "assists": 2.0,
+  "minutes": 20.237777777777776,
+  "credits": 6.2
+ }
+}

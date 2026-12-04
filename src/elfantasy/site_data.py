@@ -18,7 +18,7 @@ from typing import Callable
 from jsonschema import Draft202012Validator
 
 from . import (all_players, defence_vs_position, difficulty, fantasy_join, identity, injury_list, injury_page,
-               leaders, player_difficulty, round_cards, round_picks, round_preview, site_status, standings,
+               leaders, player_difficulty, player_profile, round_cards, round_picks, round_preview, site_status, standings,
                value_board)
 from .analyze import LeagueState
 from .models import Game, Player
@@ -171,7 +171,7 @@ def build(
     injuries: injury_list.Inputs,
     say: Callable[[str], None] = lambda line: None,
 ) -> dict[str, dict]:
-    """The data files, as ``file name -> content``.
+    """The data files, as ``file name -> content``; per-player files are ``players/<slug>.json``.
 
     ``photo_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
     the images it saves. ``say`` gets one line per injury source not read, per name that
@@ -212,6 +212,7 @@ def build(
     homes = {t.code: (t.venue_code, t.city) for t in state.teams}
     standings_doc = standings.build(state.games, short_names)
     defence_doc = defence_vs_position.build(games, state.gamelog, players, [c["code"] for c in clubs])
+    all_players_doc = all_players.build(state.gamelog, players, games, fantasy, injuries_doc)
     return {
         "meta.json": {
             "season": state.season,
@@ -229,7 +230,7 @@ def build(
         "injuries.json": injuries_doc,
         "injury-page.json": injury_page.build(
             injuries_doc, players, games, state.gamelog, prices, player_difficulty_doc, say=say),
-        "all-players.json": all_players.build(state.gamelog, players, games, fantasy, injuries_doc),
+        "all-players.json": all_players_doc,
         "difficulty.json": difficulty_doc,
         "player-difficulty.json": player_difficulty_doc,
         "round-preview.json": round_preview.build(
@@ -238,13 +239,22 @@ def build(
         "round-picks.json": round_picks.build(
             games, state.gamelog, players, prices, injuries_doc, difficulty_doc, player_difficulty_doc, defence_doc),
         "defence-vs-position.json": defence_doc,
+        **player_profile.build(state.players, players, all_players_doc, fantasy),
     }
+
+
+#: The folder of per-player files, all checked by the one schema ``player.schema.json``.
+PLAYER_FOLDER = "players/"
+
+
+def _schema_name(name: str) -> str:
+    return "player.schema.json" if name.startswith(PLAYER_FOLDER) else name.replace(".json", ".schema.json")
 
 
 def _schema_problems(files: dict[str, dict]) -> list[str]:
     problems = []
     for name, content in files.items():
-        schema = json.loads((SCHEMAS / name.replace(".json", ".schema.json")).read_text(encoding="utf-8"))
+        schema = json.loads((SCHEMAS / _schema_name(name)).read_text(encoding="utf-8"))
         errors = Draft202012Validator(schema).iter_errors(content)
         problems += [f"{name} {e.json_path}: {e.message}" for e in sorted(errors, key=lambda e: e.json_path)]
     return problems
@@ -298,4 +308,5 @@ def write(files: dict[str, dict], out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         text = json.dumps(content, ensure_ascii=False, indent=1) + "\n"
+        (out / name).parent.mkdir(exist_ok=True)
         (out / name).write_text(text, encoding="utf-8")

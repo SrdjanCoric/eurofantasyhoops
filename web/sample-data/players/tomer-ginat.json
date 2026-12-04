@@ -1,0 +1,18 @@
+{
+ "code": "010550",
+ "profile": {
+  "first_names": "Tomer",
+  "surname": "Ginat",
+  "age": 32,
+  "height_cm": 205,
+  "weight_kg": 103,
+  "country": "Israel",
+  "games": 2,
+  "pir": 1.5,
+  "points": 2.5,
+  "rebounds": 1.0,
+  "assists": 0.5,
+  "minutes": 4.325,
+  "credits": 4.0
+ }
+}

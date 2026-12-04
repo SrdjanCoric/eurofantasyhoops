@@ -1,0 +1,18 @@
+{
+ "code": "010568",
+ "profile": {
+  "first_names": "Chris",
+  "surname": "Jones",
+  "age": 33,
+  "height_cm": 188,
+  "weight_kg": 99,
+  "country": "United States of America",
+  "games": 14,
+  "pir": 12.0,
+  "points": 8.071428571428571,
+  "rebounds": 2.2857142857142856,
+  "assists": 5.071428571428571,
+  "minutes": 19.575,
+  "credits": 11.5
+ }
+}

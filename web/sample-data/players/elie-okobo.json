@@ -1,0 +1,18 @@
+{
+ "code": "011212",
+ "profile": {
+  "first_names": "Elie",
+  "surname": "Okobo",
+  "age": 29,
+  "height_cm": 190,
+  "weight_kg": 95,
+  "country": "France",
+  "games": 14,
+  "pir": 11.428571428571429,
+  "points": 9.714285714285714,
+  "rebounds": 2.0,
+  "assists": 4.357142857142857,
+  "minutes": 25.791666666666664,
+  "credits": 11.7
+ }
+}

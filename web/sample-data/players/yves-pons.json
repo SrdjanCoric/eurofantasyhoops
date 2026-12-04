@@ -1,0 +1,18 @@
+{
+ "code": "006832",
+ "profile": {
+  "first_names": "Yves",
+  "surname": "Pons",
+  "age": 27,
+  "height_cm": 198,
+  "weight_kg": 98,
+  "country": "France",
+  "games": 9,
+  "pir": 3.6666666666666665,
+  "points": 3.4444444444444446,
+  "rebounds": 1.8888888888888888,
+  "assists": 0.2222222222222222,
+  "minutes": 12.600000000000001,
+  "credits": 5.8
+ }
+}

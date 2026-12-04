@@ -1,0 +1,18 @@
+{
+ "code": "003112",
+ "profile": {
+  "first_names": "Dario",
+  "surname": "Saric",
+  "age": 32,
+  "height_cm": 207,
+  "weight_kg": 101,
+  "country": "Croatia",
+  "games": 15,
+  "pir": 14.533333333333333,
+  "points": 11.6,
+  "rebounds": 6.333333333333333,
+  "assists": 2.1333333333333333,
+  "minutes": 25.266666666666666,
+  "credits": 14.2
+ }
+}

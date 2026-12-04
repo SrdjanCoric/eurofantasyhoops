@@ -1,0 +1,18 @@
+{
+ "code": "010262",
+ "profile": {
+  "first_names": "Nikola",
+  "surname": "Djurisic",
+  "age": 22,
+  "height_cm": 204,
+  "weight_kg": 91,
+  "country": "Serbia",
+  "games": 5,
+  "pir": 2.8,
+  "points": 3.2,
+  "rebounds": 1.4,
+  "assists": 0.8,
+  "minutes": 11.48,
+  "credits": 4.0
+ }
+}

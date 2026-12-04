@@ -425,7 +425,8 @@ def test_all_players_that_breaks_its_schema_is_refused_and_nothing_is_written(se
 
     def broken(*args, **kwargs):
         doc = real(*args, **kwargs)
-        doc["players"] = "none"
+        # Still a list of rows, so the per-player files built from it can be built too.
+        doc["players"] = [{"code": "none"}]
         return doc
 
     monkeypatch.setattr(all_players, "build", broken)

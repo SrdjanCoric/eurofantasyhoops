@@ -1,0 +1,18 @@
+{
+ "code": "011231",
+ "profile": {
+  "first_names": "Jaron",
+  "surname": "Blossomgame",
+  "age": 33,
+  "height_cm": 200,
+  "weight_kg": 100,
+  "country": "United States of America",
+  "games": 14,
+  "pir": 7.142857142857143,
+  "points": 6.785714285714286,
+  "rebounds": 2.5,
+  "assists": 0.2857142857142857,
+  "minutes": 17.916666666666668,
+  "credits": 8.5
+ }
+}

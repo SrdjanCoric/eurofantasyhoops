@@ -1,0 +1,18 @@
+{
+ "code": "012403",
+ "profile": {
+  "first_names": "Mouhamed",
+  "surname": "Faye",
+  "age": 21,
+  "height_cm": 209,
+  "weight_kg": 98,
+  "country": "Senegal",
+  "games": 15,
+  "pir": 10.4,
+  "points": 6.4,
+  "rebounds": 4.666666666666667,
+  "assists": 0.9333333333333333,
+  "minutes": 17.234444444444442,
+  "credits": 8.8
+ }
+}

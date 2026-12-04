@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "player.schema.json",
+  "title": "players/<slug>.json",
+  "description": "One player's page data, one file per player in players.json, named by his slug. Each card group of the player page has its own named block; a task adds its block and leaves the others alone.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "profile"],
+  "properties": {
+    "code": {"type": "string", "minLength": 1, "description": "League player code, as in players.json."},
+    "profile": {
+      "type": "object",
+      "description": "The header band and trading card. Name, club, position and shirt number are read from players.json and clubs.json, not repeated here. The numbers that are also on his all-players.json row are the same unrounded values; the page shows one decimal.",
+      "additionalProperties": false,
+      "required": ["first_names", "surname", "age", "height_cm", "weight_kg", "country", "games", "pir", "points", "rebounds", "assists", "minutes", "credits"],
+      "properties": {
+        "first_names": {"type": ["string", "null"], "minLength": 1, "description": "His display name without the surname, for the card front; null when the name is the surname alone."},
+        "surname": {"type": "string", "minLength": 1, "description": "The players.json surname."},
+        "age": {"type": ["integer", "null"], "minimum": 0, "description": "Whole years from his birth date in the league feed; null when the feed has none."},
+        "height_cm": {"type": ["integer", "null"], "exclusiveMinimum": 0, "description": "Height in centimetres from the league feed; null when the feed has none."},
+        "weight_kg": {"type": ["integer", "null"], "exclusiveMinimum": 0, "description": "Weight in kilograms from the league feed; null when the feed has none."},
+        "country": {"type": ["string", "null"], "minLength": 1, "description": "Country name (nationality) from the league feed; null when the feed has none."},
+        "games": {"type": "integer", "minimum": 0, "description": "Games he played this season, for any club: box-score lines with more than 0 minutes."},
+        "pir": {"type": ["number", "null"], "description": "PIR per game over the games he played; null with no games."},
+        "points": {"type": ["number", "null"], "description": "Points per game over the games he played; null with no games."},
+        "rebounds": {"type": ["number", "null"], "description": "Rebounds per game over the games he played; null with no games."},
+        "assists": {"type": ["number", "null"], "description": "Assists per game over the games he played; null with no games."},
+        "minutes": {"type": ["number", "null"], "description": "Minutes per game over the games he played; null with no games."},
+        "credits": {"type": ["number", "null"], "description": "His current fantasy price, found by fantasy id; null when he has none."}
+      }
+    }
+  }
+}

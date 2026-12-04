@@ -1,0 +1,18 @@
+{
+ "code": "011085",
+ "profile": {
+  "first_names": "Nikolaos",
+  "surname": "Rogkavopoulos",
+  "age": 25,
+  "height_cm": 201,
+  "weight_kg": 100,
+  "country": "Greece",
+  "games": 5,
+  "pir": 9.0,
+  "points": 7.0,
+  "rebounds": 2.0,
+  "assists": 1.2,
+  "minutes": 12.306666666666667,
+  "credits": 4.7
+ }
+}

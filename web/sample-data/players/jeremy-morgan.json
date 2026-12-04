@@ -1,0 +1,18 @@
+{
+ "code": "010431",
+ "profile": {
+  "first_names": "Jeremy",
+  "surname": "Morgan",
+  "age": 31,
+  "height_cm": 199,
+  "weight_kg": 89,
+  "country": "United States of America",
+  "games": 15,
+  "pir": 1.7333333333333334,
+  "points": 2.2,
+  "rebounds": 1.0666666666666667,
+  "assists": 0.8,
+  "minutes": 12.639999999999999,
+  "credits": 4.0
+ }
+}

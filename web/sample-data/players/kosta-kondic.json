@@ -1,0 +1,18 @@
+{
+ "code": "014031",
+ "profile": {
+  "first_names": "Kosta",
+  "surname": "Kondic",
+  "age": 25,
+  "height_cm": 193,
+  "weight_kg": 89,
+  "country": "Serbia",
+  "games": 6,
+  "pir": 2.1666666666666665,
+  "points": 2.6666666666666665,
+  "rebounds": 0.8333333333333334,
+  "assists": 0.6666666666666666,
+  "minutes": 7.497222222222223,
+  "credits": 4.0
+ }
+}

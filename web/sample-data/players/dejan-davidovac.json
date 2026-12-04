@@ -1,0 +1,18 @@
+{
+ "code": "007960",
+ "profile": {
+  "first_names": "Dejan",
+  "surname": "Davidovac",
+  "age": 31,
+  "height_cm": 202,
+  "weight_kg": 95,
+  "country": "Serbia",
+  "games": 12,
+  "pir": 5.75,
+  "points": 3.25,
+  "rebounds": 2.1666666666666665,
+  "assists": 0.8333333333333334,
+  "minutes": 11.819444444444445,
+  "credits": 4.7
+ }
+}

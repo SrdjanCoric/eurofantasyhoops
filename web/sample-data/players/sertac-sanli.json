@@ -1,0 +1,18 @@
+{
+ "code": "002968",
+ "profile": {
+  "first_names": "Sertac",
+  "surname": "Sanli",
+  "age": 35,
+  "height_cm": 212,
+  "weight_kg": 115,
+  "country": "Turkiye",
+  "games": 13,
+  "pir": 0.7692307692307693,
+  "points": 3.4615384615384617,
+  "rebounds": 1.6153846153846154,
+  "assists": 0.15384615384615385,
+  "minutes": 10.826923076923077,
+  "credits": 4.0
+ }
+}

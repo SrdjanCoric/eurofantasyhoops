@@ -1,0 +1,18 @@
+{
+ "code": "011052",
+ "profile": {
+  "first_names": "Yam",
+  "surname": "Madar",
+  "age": 25,
+  "height_cm": 190,
+  "weight_kg": 78,
+  "country": "Israel",
+  "games": 15,
+  "pir": 13.733333333333333,
+  "points": 11.466666666666667,
+  "rebounds": 2.1333333333333333,
+  "assists": 4.533333333333333,
+  "minutes": 21.346666666666668,
+  "credits": 10.6
+ }
+}

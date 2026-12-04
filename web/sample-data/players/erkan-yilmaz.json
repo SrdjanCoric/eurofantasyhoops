@@ -1,0 +1,18 @@
+{
+ "code": "006372",
+ "profile": {
+  "first_names": "Erkan",
+  "surname": "Yilmaz",
+  "age": 29,
+  "height_cm": 197,
+  "weight_kg": 100,
+  "country": "Turkiye",
+  "games": 5,
+  "pir": 1.8,
+  "points": 1.0,
+  "rebounds": 1.0,
+  "assists": 0.8,
+  "minutes": 5.416666666666666,
+  "credits": 4.0
+ }
+}

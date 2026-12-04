@@ -1,0 +1,18 @@
+{
+ "code": "008829",
+ "profile": {
+  "first_names": "Alec",
+  "surname": "Peters",
+  "age": 31,
+  "height_cm": 206,
+  "weight_kg": 107,
+  "country": "United States of America",
+  "games": 12,
+  "pir": 8.916666666666666,
+  "points": 8.083333333333334,
+  "rebounds": 3.9166666666666665,
+  "assists": 0.8333333333333334,
+  "minutes": 22.56527777777778,
+  "credits": 9.8
+ }
+}

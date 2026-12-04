@@ -1,0 +1,18 @@
+{
+ "code": "006482",
+ "profile": {
+  "first_names": "David",
+  "surname": "Kramer",
+  "age": 29,
+  "height_cm": 198,
+  "weight_kg": 92,
+  "country": "Germany",
+  "games": 14,
+  "pir": 2.5714285714285716,
+  "points": 3.9285714285714284,
+  "rebounds": 1.6428571428571428,
+  "assists": 0.35714285714285715,
+  "minutes": 13.986904761904762,
+  "credits": 4.6
+ }
+}

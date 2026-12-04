@@ -1,0 +1,18 @@
+{
+ "code": "015244",
+ "profile": {
+  "first_names": "Nick",
+  "surname": "Smith Jr.",
+  "age": 22,
+  "height_cm": 189,
+  "weight_kg": 84,
+  "country": "United States of America",
+  "games": 12,
+  "pir": 4.416666666666667,
+  "points": 6.916666666666667,
+  "rebounds": 1.5833333333333333,
+  "assists": 1.0,
+  "minutes": 12.856944444444444,
+  "credits": 6.5
+ }
+}

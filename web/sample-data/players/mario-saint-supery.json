@@ -1,0 +1,18 @@
+{
+ "code": "011706",
+ "profile": {
+  "first_names": "Mario",
+  "surname": "Saint-Supery",
+  "age": 20,
+  "height_cm": 192,
+  "weight_kg": 80,
+  "country": "Spain",
+  "games": 12,
+  "pir": 2.25,
+  "points": 3.4166666666666665,
+  "rebounds": 1.25,
+  "assists": 0.9166666666666666,
+  "minutes": 13.723611111111111,
+  "credits": 4.0
+ }
+}

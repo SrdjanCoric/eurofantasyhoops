@@ -1,0 +1,18 @@
+{
+ "code": "001926",
+ "profile": {
+  "first_names": "Kostas",
+  "surname": "Sloukas",
+  "age": 36,
+  "height_cm": 190,
+  "weight_kg": 87,
+  "country": "Greece",
+  "games": 5,
+  "pir": 6.6,
+  "points": 6.0,
+  "rebounds": 1.0,
+  "assists": 2.8,
+  "minutes": 14.866666666666665,
+  "credits": 9.0
+ }
+}

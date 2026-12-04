@@ -1,0 +1,18 @@
+{
+ "code": "001255",
+ "profile": {
+  "first_names": "Kostas",
+  "surname": "Papanikolaou",
+  "age": 36,
+  "height_cm": 204,
+  "weight_kg": 104,
+  "country": "Greece",
+  "games": 13,
+  "pir": 3.3076923076923075,
+  "points": 3.076923076923077,
+  "rebounds": 2.1538461538461537,
+  "assists": 1.0769230769230769,
+  "minutes": 15.375641025641025,
+  "credits": 4.0
+ }
+}

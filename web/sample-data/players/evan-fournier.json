@@ -1,0 +1,18 @@
+{
+ "code": "013380",
+ "profile": {
+  "first_names": "Evan",
+  "surname": "Fournier",
+  "age": 34,
+  "height_cm": 200,
+  "weight_kg": 92,
+  "country": "France",
+  "games": 11,
+  "pir": 11.545454545454545,
+  "points": 14.909090909090908,
+  "rebounds": 2.0,
+  "assists": 4.090909090909091,
+  "minutes": 26.736363636363638,
+  "credits": 10.4
+ }
+}

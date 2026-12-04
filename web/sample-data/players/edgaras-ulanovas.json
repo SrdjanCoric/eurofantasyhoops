@@ -1,0 +1,18 @@
+{
+ "code": "002329",
+ "profile": {
+  "first_names": "Edgaras",
+  "surname": "Ulanovas",
+  "age": 34,
+  "height_cm": 199,
+  "weight_kg": 100,
+  "country": "Lithuania",
+  "games": 14,
+  "pir": 5.571428571428571,
+  "points": 4.214285714285714,
+  "rebounds": 2.357142857142857,
+  "assists": 1.0714285714285714,
+  "minutes": 15.627380952380951,
+  "credits": 5.9
+ }
+}

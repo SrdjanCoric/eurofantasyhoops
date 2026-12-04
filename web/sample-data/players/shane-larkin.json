@@ -1,0 +1,18 @@
+{
+ "code": "007200",
+ "profile": {
+  "first_names": "Shane",
+  "surname": "Larkin",
+  "age": 34,
+  "height_cm": 180,
+  "weight_kg": 82,
+  "country": "United States of America",
+  "games": 11,
+  "pir": 9.636363636363637,
+  "points": 10.272727272727273,
+  "rebounds": 1.4545454545454546,
+  "assists": 2.090909090909091,
+  "minutes": 20.849999999999998,
+  "credits": 11.9
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "code": "013289",
+ "profile": {
+  "first_names": "Marcio",
+  "surname": "Santos",
+  "age": 24,
+  "height_cm": 204,
+  "weight_kg": 120,
+  "country": "Brazil",
+  "games": 8,
+  "pir": 9.25,
+  "points": 8.5,
+  "rebounds": 3.75,
+  "assists": 0.875,
+  "minutes": 16.5625,
+  "credits": 7.7
+ }
+}

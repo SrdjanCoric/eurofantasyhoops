@@ -1,0 +1,18 @@
+{
+ "code": "011205",
+ "profile": {
+  "first_names": "Devon",
+  "surname": "Hall",
+  "age": 31,
+  "height_cm": 196,
+  "weight_kg": 96,
+  "country": "United States of America",
+  "games": 15,
+  "pir": 10.2,
+  "points": 8.933333333333334,
+  "rebounds": 2.6666666666666665,
+  "assists": 4.133333333333334,
+  "minutes": 25.141111111111112,
+  "credits": 8.7
+ }
+}

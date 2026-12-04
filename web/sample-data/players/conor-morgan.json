@@ -1,0 +1,18 @@
+{
+ "code": "009680",
+ "profile": {
+  "first_names": "Conor",
+  "surname": "Morgan",
+  "age": 32,
+  "height_cm": 208,
+  "weight_kg": 100,
+  "country": "Canada",
+  "games": 14,
+  "pir": 7.214285714285714,
+  "points": 7.0,
+  "rebounds": 2.857142857142857,
+  "assists": 1.4285714285714286,
+  "minutes": 18.982142857142858,
+  "credits": 7.7
+ }
+}

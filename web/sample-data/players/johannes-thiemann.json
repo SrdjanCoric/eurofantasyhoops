@@ -1,0 +1,18 @@
+{
+ "code": "003958",
+ "profile": {
+  "first_names": "Johannes",
+  "surname": "Thiemann",
+  "age": 32,
+  "height_cm": 205,
+  "weight_kg": 110,
+  "country": "Germany",
+  "games": 15,
+  "pir": 11.866666666666667,
+  "points": 10.333333333333334,
+  "rebounds": 4.0,
+  "assists": 1.6666666666666667,
+  "minutes": 20.08555555555556,
+  "credits": 10.7
+ }
+}

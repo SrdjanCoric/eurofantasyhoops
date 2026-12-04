@@ -1,0 +1,90 @@
+import { render, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import PlayerHeader from "@/components/PlayerHeader";
+import { playerHeaderProps, readPlayerFile, type PlayerFile } from "@/lib/player-page";
+import type { SiteData } from "@/lib/site-data";
+import { SAMPLE, sampleData } from "./standings-helpers";
+
+const image = (file: string | null) => (file === null ? null : `/${file}`);
+
+function band(slug: string, edit?: { data?: (d: SiteData) => void; file?: (f: PlayerFile) => void }) {
+  const file = structuredClone(readPlayerFile(slug, SAMPLE));
+  edit?.file?.(file);
+  const view = render(<PlayerHeader {...playerHeaderProps(sampleData(edit?.data), file, image)} />);
+  const section = view.container.querySelector("section.phero.pband") as HTMLElement;
+  const tiles = () =>
+    [...section.querySelectorAll(".info .facts .fact")].map((f) => [f.querySelector("span")!.textContent, f.querySelector("b")!.textContent]);
+  return { section, tiles, info: section.querySelector(".info") as HTMLElement };
+}
+
+describe("the header band", () => {
+  it("shows the name row: heading, crest with the club's full name, and the position pill", () => {
+    const { section, info } = band("moses-wright", {
+      data: (d) => (d.clubs.find((c) => c.code === "MIL")!.crest_file = "images/clubs/mil.png"),
+    });
+    expect(section).toHaveAttribute("aria-label", "Player summary");
+    const name = info.querySelector(".name")!;
+    expect(within(name as HTMLElement).getByRole("heading", { level: 1 })).toHaveTextContent("Moses Wright");
+    const club = name.querySelector(".club")!;
+    expect(club).toHaveTextContent("Armani Olimpia Milan");
+    expect(club.querySelector("img.crest")).toHaveAttribute("src", "/images/clubs/mil.png");
+    expect(name.querySelector(".pos")).toHaveTextContent("C");
+  });
+
+  it("shows the eleven fact tiles in order, numbers to one decimal, Country wide", () => {
+    const { tiles, section } = band("moses-wright");
+    expect(tiles()).toEqual([
+      ["Position", "C"],
+      ["Age", "27"],
+      ["Height (cm)", "207"],
+      ["Weight (kg)", "106"],
+      ["Jersey", "#5"],
+      ["Country", "United States of America"],
+      ["Games", "15"],
+      ["Price (credits)", "15.5"],
+      ["Season", "2026-27"],
+      ["PIR", "17.1"],
+      ["PTS", "13.7"],
+    ]);
+    const wide = [...section.querySelectorAll(".fact.wide span")].map((s) => s.textContent);
+    expect(wide).toEqual(["Country"]);
+  });
+
+  it("shows a dash for every missing value, Games 0 and dashes for a player with no games", () => {
+    const { tiles } = band("moses-wright", {
+      data: (d) => Object.assign(d.players.find((p) => p.slug === "moses-wright")!, { position: null, shirt_number: null }),
+      file: (f) =>
+        Object.assign(f.profile, {
+          age: null, height_cm: null, weight_kg: null, country: null, games: 0,
+          pir: null, points: null, rebounds: null, assists: null, minutes: null, credits: null,
+        }),
+    });
+    expect(tiles()).toEqual([
+      ["Position", "—"],
+      ["Age", "—"],
+      ["Height (cm)", "—"],
+      ["Weight (kg)", "—"],
+      ["Jersey", "—"],
+      ["Country", "—"],
+      ["Games", "0"],
+      ["Price (credits)", "—"],
+      ["Season", "2026-27"],
+      ["PIR", "—"],
+      ["PTS", "—"],
+    ]);
+  });
+
+  it("takes the position letter from players.json", () => {
+    const { tiles, info } = band("moses-wright", {
+      data: (d) => (d.players.find((p) => p.slug === "moses-wright")!.position = "Forward"),
+    });
+    expect(tiles()[0]).toEqual(["Position", "F"]);
+    expect(info.querySelector(".name .pos")).toHaveTextContent("F");
+  });
+
+  it("puts the trading card before the name row", () => {
+    const { section } = band("moses-wright");
+    expect(section.firstElementChild!.matches("button.pcard.flip")).toBe(true);
+    expect(section.children[1]).toHaveClass("info");
+  });
+});

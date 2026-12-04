@@ -1,0 +1,18 @@
+{
+ "code": "013667",
+ "profile": {
+  "first_names": "Bruno",
+  "surname": "Fernando",
+  "age": 28,
+  "height_cm": 208,
+  "weight_kg": 106,
+  "country": "Angola",
+  "games": 12,
+  "pir": 11.583333333333334,
+  "points": 8.166666666666666,
+  "rebounds": 5.916666666666667,
+  "assists": 1.0833333333333333,
+  "minutes": 19.40277777777778,
+  "credits": 10.7
+ }
+}

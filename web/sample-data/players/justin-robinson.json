@@ -1,0 +1,18 @@
+{
+ "code": "014008",
+ "profile": {
+  "first_names": "Justin",
+  "surname": "Robinson",
+  "age": 29,
+  "height_cm": 185,
+  "weight_kg": 86,
+  "country": "United States of America",
+  "games": 15,
+  "pir": 12.933333333333334,
+  "points": 14.6,
+  "rebounds": 1.7333333333333334,
+  "assists": 4.2,
+  "minutes": 22.616666666666667,
+  "credits": 12.3
+ }
+}

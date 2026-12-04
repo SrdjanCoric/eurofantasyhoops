@@ -1,0 +1,18 @@
+{
+ "code": "001518",
+ "profile": {
+  "first_names": "Giampaolo",
+  "surname": "Ricci",
+  "age": 35,
+  "height_cm": 201,
+  "weight_kg": 102,
+  "country": "Italy",
+  "games": 11,
+  "pir": 2.5454545454545454,
+  "points": 2.909090909090909,
+  "rebounds": 2.909090909090909,
+  "assists": 0.36363636363636365,
+  "minutes": 11.831818181818182,
+  "credits": 4.2
+ }
+}

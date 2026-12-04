@@ -1,0 +1,18 @@
+{
+ "code": "004004",
+ "profile": {
+  "first_names": "Marko",
+  "surname": "Guduric",
+  "age": 31,
+  "height_cm": 196,
+  "weight_kg": 97,
+  "country": "Serbia",
+  "games": 14,
+  "pir": 7.571428571428571,
+  "points": 10.214285714285714,
+  "rebounds": 2.0,
+  "assists": 2.2857142857142856,
+  "minutes": 21.423809523809524,
+  "credits": 8.7
+ }
+}

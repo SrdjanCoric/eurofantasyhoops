@@ -1,0 +1,18 @@
+{
+ "code": "013402",
+ "profile": {
+  "first_names": "Antonio",
+  "surname": "Blakeney",
+  "age": 30,
+  "height_cm": 193,
+  "weight_kg": 89,
+  "country": "United States of America",
+  "games": 15,
+  "pir": 9.933333333333334,
+  "points": 13.533333333333333,
+  "rebounds": 2.0,
+  "assists": 1.0,
+  "minutes": 22.055555555555554,
+  "credits": 9.5
+ }
+}

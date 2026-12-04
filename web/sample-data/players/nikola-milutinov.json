@@ -1,0 +1,18 @@
+{
+ "code": "003941",
+ "profile": {
+  "first_names": "Nikola",
+  "surname": "Milutinov",
+  "age": 31,
+  "height_cm": 213,
+  "weight_kg": 114,
+  "country": "Serbia",
+  "games": 8,
+  "pir": 8.25,
+  "points": 3.25,
+  "rebounds": 5.5,
+  "assists": 0.875,
+  "minutes": 13.925,
+  "credits": 12.5
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "code": "011199",
+ "profile": {
+  "first_names": "Josh",
+  "surname": "Nebo",
+  "age": 29,
+  "height_cm": 206,
+  "weight_kg": 115,
+  "country": "Slovenia",
+  "games": 10,
+  "pir": 12.1,
+  "points": 7.7,
+  "rebounds": 7.7,
+  "assists": 0.8,
+  "minutes": 22.82,
+  "credits": 11.9
+ }
+}
