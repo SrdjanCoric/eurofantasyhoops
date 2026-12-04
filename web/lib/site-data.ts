@@ -87,6 +87,10 @@ export type ValueBoardData = {
   min_games: number;
   rows: { player_code: string; credits: number; fantasy_points_avg: number; games: number; ratio: number }[];
 };
+export type InjuryStatus = "out" | "doubtful" | "gtd" | "expected" | "not_in_squad" | "unknown";
+/** The fields of an injuries.json entry the pages use; the file holds more (see its schema). */
+export type InjuryEntry = { player_code: string; club: string; status: InjuryStatus; note: string };
+export type InjuriesData = { entries: InjuryEntry[] };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -97,6 +101,7 @@ export type SiteData = {
   roundCards: RoundCardsData;
   leaders: LeadersData;
   valueBoard: ValueBoardData;
+  injuries: InjuriesData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -198,5 +203,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     roundCards: read("round-cards.json") as RoundCardsData,
     leaders: read("leaders.json") as LeadersData,
     valueBoard: read("value-board.json") as ValueBoardData,
+    injuries: read("injuries.json") as InjuriesData,
   };
 }

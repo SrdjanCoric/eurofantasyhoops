@@ -400,3 +400,27 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
    The list scrolls inside the card; the name is cut with an ellipsis (.lr .nm) so the ratio stays on the card. */
 .value-list{max-height:290px}
 .valnum{min-width:36px;text-align:center;background:var(--accent-deep);color:var(--on-accent);border-radius:9px;padding:0 6px;font-size:16px;font-weight:700;line-height:24px;box-shadow:var(--sh-chip);font-variant-numeric:tabular-nums}
+
+/* ---------- dashboard injury report (components/InjuryCard; mock-up #inj-card) ----------
+   The pickers share one line and cut their text with an ellipsis; the note wraps. */
+.cnt{font-size:15px;font-weight:800;color:var(--accent-text)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.injsel{flex-wrap:nowrap;margin-bottom:8px}.injsel .sel{flex:1 1 0;min-width:0;text-overflow:ellipsis}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.66px;text-transform:uppercase;border-radius:99px;padding:1px 6px;border:1px solid;white-space:nowrap;line-height:1.6}
+.st-out{color:var(--red-ink);background:color-mix(in srgb,var(--red-ink) 12%,transparent);border-color:color-mix(in srgb,var(--red-ink) 32%,transparent)}
+.st-doubt{color:var(--doubt);background:color-mix(in srgb,var(--doubt) 12%,transparent);border-color:color-mix(in srgb,var(--doubt) 32%,transparent)}
+.st-gtd{color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent);border-color:color-mix(in srgb,var(--amber) 32%,transparent)}
+.st-exp{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);border-color:color-mix(in srgb,var(--green) 32%,transparent)}
+.st-nis{color:var(--accent-text);background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
+.st-unk{color:var(--ink2);background:var(--line);border-color:var(--line2)}
+.inj-row{align-items:flex-start}
+.inj-who{min-width:0;flex:1}
+.inj-note{font-weight:400;white-space:normal}
+.inj-row .pill{margin-top:5px}
+.empty{padding:22px 16px;font-size:13px;color:var(--ink2)}
+.backlink{font-size:12.5px;font-weight:700;color:var(--accent-text);display:inline-flex;gap:6px;align-items:center}
+.inj-more{margin:12px 0 0}
+@media (max-width:720px){
+  .topgrid>.inj-card{order:-1}
+  .backlink{min-height:40px;margin-block:-6px}
+}

@@ -72,7 +72,13 @@ describe("the home page", () => {
     expect(html).toContain("Sign in");
     expect(html).toContain('<footer class="footer">');
     expect(html).toMatch(/<main[^>]*><div class="grid topgrid"><div class="stack s3"><a class="hero"/);
-    expect(html).toMatch(/<\/div><section[^>]*data-fold-id="standings-card"[\s\S]*<section[^>]*data-fold-id="dash-round"/);
+    expect(html).toMatch(/<\/div><section[^>]*data-fold-id="inj-card"[\s\S]*<\/section><section[^>]*data-fold-id="standings-card"[\s\S]*<section[^>]*data-fold-id="dash-round"/);
+  });
+
+  it("puts the injury report between the round stack and the standings in the top grid, as in the mock-up", () => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const top = [...doc.querySelector(".topgrid")!.children];
+    expect(top.map((el) => el.getAttribute("data-fold-id") ?? el.className)).toEqual(["stack s3", "inj-card", "standings-card", "modal"]);
   });
 
   it("puts the value board beside Round in numbers in the row under the top grid, as in the mock-up", () => {

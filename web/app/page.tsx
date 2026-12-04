@@ -1,4 +1,5 @@
 import FoldPage from "@/components/FoldPage";
+import InjuryReport from "@/components/InjuryReport";
 import { RoundInNumbers, RoundStack } from "@/components/RoundCards";
 import SeasonStatus from "@/components/SeasonStatus";
 import Standings from "@/components/Standings";
@@ -11,6 +12,7 @@ export default function Home() {
       <FoldPage kind="dashboard" foldAll>
         <div className="grid topgrid">
           <RoundStack />
+          <InjuryReport />
           <Standings />
         </div>
         <div className="grid">
