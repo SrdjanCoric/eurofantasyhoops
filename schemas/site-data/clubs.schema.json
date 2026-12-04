@@ -12,13 +12,14 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["code", "fantasy_code", "name", "short_name", "country"],
+        "required": ["code", "fantasy_code", "name", "short_name", "country", "crest_file"],
         "properties": {
           "code": {"type": "string", "minLength": 1, "description": "League club code, upper case (MAD). The club page is /club/<code in lower case>/."},
           "fantasy_code": {"type": "string", "minLength": 1, "description": "The fantasy game's abbreviation, the one the site shows (RMB)."},
           "name": {"type": "string", "minLength": 1, "description": "Full name from the league feed."},
           "short_name": {"type": "string", "minLength": 1, "description": "Short name from data/club-codes.json (Real Madrid, Bayern)."},
-          "country": {"type": ["string", "null"], "minLength": 1, "description": "Country name from the league feed, or null."}
+          "country": {"type": ["string", "null"], "minLength": 1, "description": "Country name from the league feed, or null."},
+          "crest_file": {"type": ["string", "null"], "pattern": "^images/clubs/[a-z0-9_-]+\\.(png|jpg|webp)$", "description": "The club's crest, relative to the data folder (images/clubs/<code in lower case>.png), or null when there is none."}
         }
       }
     }

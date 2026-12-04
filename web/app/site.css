@@ -56,6 +56,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--faint)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* ---------- player photos and club crests (components/PlayerPhoto, components/ClubCrest) ----------
+   Crests sit on a light tile in both modes so a dark crest stays visible on a dark card. */
+.crest{width:22px;height:22px;object-fit:contain;flex:none;background:var(--crest-tile);border-radius:6px;padding:2px;box-shadow:0 0 0 1px var(--crest-ring)}
+.crest.lg{width:56px;height:56px;border-radius:13px;padding:6px}.crest.md{width:32px;height:32px;border-radius:8px;padding:3px}.crest.sm{width:17px;height:17px;border-radius:4.5px;padding:1.5px}
+.crest.ph{display:inline-grid;place-items:center;background:var(--raise);color:var(--ink2);font-size:8.5px;font-weight:800;letter-spacing:0;padding:0;box-shadow:0 0 0 1px var(--line2)}
+.crest.ph.lg{font-size:18px}.crest.ph.md{font-size:11px}.crest.ph.sm{font-size:7px}
+.av{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:var(--raise);flex:none;box-shadow:0 0 0 1.5px var(--line2)}
+.av.lg{width:40px;height:40px}.av.sq{border-radius:10px;width:40px;height:40px}.av.sm{width:22px;height:22px}
+.av.ph{display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--ink2)}
+
 /* ================= phone layout (720px and narrower) ================= */
 @media (max-width:720px){
   .page{gap:10px;padding-block:0 32px}
@@ -88,6 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .navpills{flex:none;margin:0;padding:3px}
   .navpills a{display:flex;align-items:center;min-height:38px;padding:0 13px;font-size:13px}
   [id]{scroll-margin-top:64px}
+  .av.ph{font-size:10.5px}
 }
 /* The mock-up keeps the season chip and the "Sign in" label down to 481px, but the row then needs
    about 515px. Dropping the chip first keeps the label; the label goes at 480px as in the mock-up. */

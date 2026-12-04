@@ -225,7 +225,7 @@ cannot outweigh a season of real games.
 | `elfantasy audit` | Cross-check every box score that was read |
 | `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
 | `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file |
-| `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`; writes nothing when a check fails; changes no tracked file |
+| `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; writes nothing when a check fails; changes no tracked file |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
 
@@ -247,7 +247,7 @@ on first install and uses it for every command below.
 pnpm --dir web install     # install the packages
 pnpm --dir web test        # run all site tests once
 pnpm --dir web typecheck   # check the TypeScript types; writes nothing
-pnpm --dir web build       # check the data files, then write the site to web/out/
+pnpm --dir web build       # check the data files, write the site to web/out/, copy its images
 pnpm --dir web dev         # serve the site locally while you work
 ```
 
@@ -267,8 +267,26 @@ Give an absolute path; a relative one is read from inside `web/`. Every build fi
 data file against its schema in `schemas/site-data/`. If a file is missing, is not valid JSON, or
 does not match, the build stops before writing any page and names the file and the first fault.
 
-When the export changes what it writes, refresh the sample in the same change:
-`.venv/bin/elfantasy site-data --out web/sample-data`.
+When the export changes what it writes, refresh the sample in the same change, with images off so
+the sample stays free of pictures: `env EFH_IMAGES=off .venv/bin/elfantasy site-data --out web/sample-data`.
+
+**Photos and crests.** `elfantasy site-data` downloads each player's photo and each club's crest from
+the address the league feed gives, into `<dir>/images/players/<player code>.<ext>` and
+`<dir>/images/clubs/<club code in lower case>.<ext>`. It keeps only `https://` addresses and PNG,
+JPEG or WebP files up to 10 MB. Each image is tried once. A failed image is a warning line naming the
+player or club, never an error, and the closing line counts the images saved and failed. The data
+then names each saved file in `photo_file` or `crest_file`, or holds `null`. The site build never
+downloads anything: it copies into `web/out/images/` exactly the files the data names, and every
+place without a file shows an initials placeholder. Images are never committed: they exist only in a
+data folder made by a run and in `web/out/`.
+
+One setting, `EFH_IMAGES`, is read by both the export and the site build:
+
+| `EFH_IMAGES` | `elfantasy site-data` | `pnpm --dir web build` |
+| --- | --- | --- |
+| not set, or `on` | downloads photos and crests | shows pictures where a file exists |
+| `off` | downloads nothing and writes `null` everywhere | shows placeholders everywhere and copies no image |
+| anything else | stops and names the two allowed values | stops the same way |
 
 **Automated checks.** On every push and every pull request, GitHub runs
 `.github/workflows/checks.yml`: the Python tests, the site type-check, the site tests, and a site

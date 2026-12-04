@@ -5,140 +5,160 @@
    "fantasy_code": "ASV",
    "name": "LDLC ASVEL Villeurbanne",
    "short_name": "ASVEL",
-   "country": "France"
+   "country": "France",
+   "crest_file": null
   },
   {
    "code": "BAR",
    "fantasy_code": "BAR",
    "name": "FC Barcelona",
    "short_name": "Barcelona",
-   "country": "Spain"
+   "country": "Spain",
+   "crest_file": null
   },
   {
    "code": "BAS",
    "fantasy_code": "KBA",
    "name": "Kosner Baskonia Vitoria-Gasteiz",
    "short_name": "Baskonia",
-   "country": "Spain"
+   "country": "Spain",
+   "crest_file": null
   },
   {
    "code": "BES",
    "fantasy_code": "BJK",
    "name": "Besiktas Fuzul Istanbul",
    "short_name": "Besiktas",
-   "country": "Turkiye"
+   "country": "Turkiye",
+   "crest_file": null
   },
   {
    "code": "DUB",
    "fantasy_code": "DUB",
    "name": "Dubai Basketball",
    "short_name": "Dubai",
-   "country": "United Arab Emirates"
+   "country": "United Arab Emirates",
+   "crest_file": null
   },
   {
    "code": "HTA",
    "fantasy_code": "HTA",
    "name": "Hapoel IBI Tel Aviv",
    "short_name": "Hapoel TLV",
-   "country": "Israel"
+   "country": "Israel",
+   "crest_file": null
   },
   {
    "code": "IST",
    "fantasy_code": "EFS",
    "name": "Anadolu Efes Istanbul",
    "short_name": "Efes",
-   "country": "Turkiye"
+   "country": "Turkiye",
+   "crest_file": null
   },
   {
    "code": "MAD",
    "fantasy_code": "RMB",
    "name": "Real Madrid",
    "short_name": "Real Madrid",
-   "country": "Spain"
+   "country": "Spain",
+   "crest_file": null
   },
   {
    "code": "MIL",
    "fantasy_code": "MIL",
    "name": "Armani Olimpia Milan",
    "short_name": "Milan",
-   "country": "Italy"
+   "country": "Italy",
+   "crest_file": null
   },
   {
    "code": "MUN",
    "fantasy_code": "BAY",
    "name": "FC Bayern Munich",
    "short_name": "Bayern",
-   "country": "Germany"
+   "country": "Germany",
+   "crest_file": null
   },
   {
    "code": "OLY",
    "fantasy_code": "OLY",
    "name": "Olympiacos Piraeus",
    "short_name": "Olympiacos",
-   "country": "Greece"
+   "country": "Greece",
+   "crest_file": null
   },
   {
    "code": "PAM",
    "fantasy_code": "VBC",
    "name": "Valencia Basket",
    "short_name": "Valencia",
-   "country": "Spain"
+   "country": "Spain",
+   "crest_file": null
   },
   {
    "code": "PAN",
    "fantasy_code": "PAO",
    "name": "Panathinaikos AKTOR Athens",
    "short_name": "Panathinaikos",
-   "country": "Greece"
+   "country": "Greece",
+   "crest_file": null
   },
   {
    "code": "PAR",
    "fantasy_code": "PAR",
    "name": "Partizan Mozzart Bet Belgrade",
    "short_name": "Partizan",
-   "country": "Serbia"
+   "country": "Serbia",
+   "crest_file": null
   },
   {
    "code": "PRS",
    "fantasy_code": "PBB",
    "name": "Paris Basketball",
    "short_name": "Paris",
-   "country": "France"
+   "country": "France",
+   "crest_file": null
   },
   {
    "code": "RED",
    "fantasy_code": "CZV",
    "name": "Crvena Zvezda Meridianbet Belgrade",
    "short_name": "Crvena Zvezda",
-   "country": "Serbia"
+   "country": "Serbia",
+   "crest_file": null
   },
   {
    "code": "TEL",
    "fantasy_code": "MTA",
    "name": "Maccabi Rapyd Tel Aviv",
    "short_name": "Maccabi",
-   "country": "Israel"
+   "country": "Israel",
+   "crest_file": null
   },
   {
    "code": "ULK",
    "fantasy_code": "FBT",
    "name": "Fenerbahce Tarfin Istanbul",
    "short_name": "Fenerbahce",
-   "country": "Turkiye"
+   "country": "Turkiye",
+   "crest_file": null
   },
   {
    "code": "VIR",
    "fantasy_code": "VIR",
    "name": "Virtus Bologna",
    "short_name": "Virtus",
-   "country": "Italy"
+   "country": "Italy",
+   "crest_file": null
   },
   {
    "code": "ZAL",
    "fantasy_code": "ZAL",
    "name": "Zalgiris Kaunas",
    "short_name": "Zalgiris",
-   "country": "Lithuania"
+   "country": "Lithuania",
+   "crest_file": null
   }
  ]
 }

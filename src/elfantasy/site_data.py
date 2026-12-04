@@ -93,6 +93,7 @@ def _clubs(state: LeagueState, table: list[dict]) -> list[dict]:
             "name": team.name,
             "short_name": rows[team.code]["short_name"],
             "country": team.country or None,
+            "crest_file": None,
         }
         for team in sorted(state.teams, key=lambda t: t.code)
     ]
@@ -127,6 +128,7 @@ def _players(state: LeagueState, entries: dict[str, dict]) -> list[dict]:
             "club": club,
             "position": position,
             "shirt_number": shirt,
+            "photo_file": None,
         }
         for code, spelling, club, position, shirt in sorted(_people(state))
     ]
@@ -151,7 +153,11 @@ def _game(game: Game) -> dict:
 def build(
     state: LeagueState, identity_doc: dict, club_table: list[dict], *, now: datetime
 ) -> dict[str, dict]:
-    """The four files, as ``file name -> content``."""
+    """The four files, as ``file name -> content``.
+
+    ``photo_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
+    the images it saves.
+    """
     entries = {entry["code"]: entry for entry in identity_doc["players"]}
     tabled = {row["code"] for row in club_table}
     problems = [

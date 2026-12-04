@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -126,6 +126,39 @@ describe("checking the data files against the committed schemas", () => {
       "clubs.json: the file is missing",
       'meta.json: at /season must match pattern "^E[0-9]{4}$"',
     ]);
+  });
+
+  it("requires photo_file on every player and crest_file on every club", () => {
+    const dir = copyOfSample();
+    editJson(path.join(dir, "players.json"), (data) => delete data.players[2].photo_file);
+    editJson(path.join(dir, "clubs.json"), (data) => delete data.clubs[0].crest_file);
+    expect(checkSiteData(dir)).toEqual([
+      "clubs.json: at /clubs/0 must have required property 'crest_file'",
+      "players.json: at /players/2 must have required property 'photo_file'",
+    ]);
+  });
+
+  it("accepts an image path in its own folder or null, and refuses any other path", () => {
+    const dir = copyOfSample();
+    editJson(path.join(dir, "players.json"), (data) => (data.players[0].photo_file = "images/players/000229.webp"));
+    editJson(path.join(dir, "clubs.json"), (data) => (data.clubs[0].crest_file = "images/clubs/asv.jpg"));
+    expect(checkSiteData(dir)).toEqual([]);
+
+    for (const bad of ["../images/players/x.png", "images/clubs/000229.png", "images/players/a/b.png", "images/players/x.svg"]) {
+      editJson(path.join(dir, "players.json"), (data) => (data.players[0].photo_file = bad));
+      expect(checkSiteData(dir), bad).toEqual([
+        'players.json: at /players/0/photo_file must match pattern "^images/players/[A-Za-z0-9_-]+\\.(png|jpg|webp)$"',
+      ]);
+    }
+  });
+
+  it("the committed sample data has no images: every photo_file and crest_file is null", () => {
+    const read = (name: string) => JSON.parse(readFileSync(path.join(SAMPLE, name), "utf8"));
+    expect(read("players.json").players.map((p: any) => p.photo_file)).toEqual(
+      read("players.json").players.map(() => null),
+    );
+    expect(read("clubs.json").clubs.map((c: any) => c.crest_file)).toEqual(read("clubs.json").clubs.map(() => null));
+    expect(existsSync(path.join(SAMPLE, "images"))).toBe(false);
   });
 
   it("refuses to hand out data from a folder that fails the check", () => {

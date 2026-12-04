@@ -539,8 +539,13 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     from datetime import datetime, timezone
     from pathlib import Path
 
-    from . import identity, site_data
+    from . import identity, site_data, site_images
 
+    try:
+        images = site_images.enabled()
+    except site_images.SettingError as error:
+        print(error, file=sys.stderr)
+        return 1
     identity_doc, club_table = identity.load_identity(), site_data.load_club_table()
     try:
         state = _state(args, with_injuries=False, with_preseason=False, read_only=True)
@@ -556,12 +561,16 @@ def cmd_site_data(args: argparse.Namespace) -> int:
         console.print(f"[red]Nothing written: {len(refusal.problems)} problems[/red]", soft_wrap=True)
         return 1
     out = Path(args.out)
+    if images:
+        saved, failed = site_images.save(files, state, out, lambda line: print(line, file=sys.stderr))
     site_data.write(files, out)
     console.print(
         f"Wrote {', '.join(files)} to [bold]{out}[/bold] — {len(files['clubs.json']['clubs'])} clubs, "
         f"{len(files['players.json']['players'])} players, {len(files['games.json']['games'])} games",
         soft_wrap=True,
     )
+    if images:
+        console.print(f"Images: {saved} saved, {failed} failed", soft_wrap=True)
     return 0
 
 

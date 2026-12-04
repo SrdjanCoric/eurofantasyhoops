@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/check-data.ts && next build",
+    "build": "node scripts/check-data.ts && next build && node scripts/copy-images.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit --incremental false"
   },
