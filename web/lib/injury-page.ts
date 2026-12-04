@@ -19,7 +19,7 @@ export const SOURCES_LINE = "From club announcements and press reports, each wit
 export const NOBODY_LISTED = "No players are listed right now.";
 export const NO_REASON = "Reason not disclosed.";
 export const FOOTNOTE =
-  'Price is in credits. Next game shows the opponent, home (H) or away (A), and difficulty from 1 (easiest) to 5 (hardest). Misses is the number of rounds the player is expected to sit out; "?" means nobody has said.';
+  'Price is in credits. Next game shows the opponent, home (H) or away (A), and difficulty from 1 (easiest) to 5 (hardest). Misses is the number of rounds the player is expected to sit out; "?" means nobody has said. Click a column heading to sort.';
 export const COLLAPSED_TITLE = "Not in the last squad, no injury reported";
 export const COLUMNS = ["Player", "Club", "Pos", "Price", "Status", "Injury", "Return", "Misses", "Next game", "PIR"];
 
@@ -37,14 +37,16 @@ export const ABOUT =
   'Each row comes from a club announcement or a press report, linked as its source. "Not in squad" only means the player was left out of the squad in the last round played.';
 export const ABOUT_SUMMARY = "Sources and what “not in squad” means";
 
-const OUT_NEXT_ROUND = new Set<InjuryStatus>(["out", "doubtful", "not_in_squad"]);
-const QUESTIONABLE = new Set<InjuryStatus>(["expected", "gtd"]);
+export const OUT_NEXT_ROUND = new Set<InjuryStatus>(["out", "doubtful", "not_in_squad"]);
+export const QUESTIONABLE = new Set<InjuryStatus>(["expected", "gtd"]);
 
 export type InjuryPageRow = {
   code: string;
   name: string;
   href: string;
   photo: string | null;
+  /** The club's league code, which the club picker filters on. */
+  club: string;
   /** clubs.json short_name, shown in small print under the name. */
   clubName: string;
   /** clubs.json fantasy_code, the abbreviation shown in the Club column. */
@@ -147,6 +149,7 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
       name: p.name,
       href: playerHref(p.slug),
       photo: image(p.photo_file),
+      club: e.club,
       clubName: club.name,
       clubAbbr: club.abbr,
       clubHref: club.href,

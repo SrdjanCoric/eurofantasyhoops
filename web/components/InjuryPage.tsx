@@ -1,10 +1,23 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import InjuryFilterRow from "@/components/InjuryFilterRow";
 import PlayerPhoto from "@/components/PlayerPhoto";
+import { nameKey } from "@/lib/all-players";
 import { STATUSES } from "@/lib/injury-card";
+import {
+  NO_FILTERS,
+  NO_MATCH,
+  QUICK_VIEWS,
+  nextSort,
+  passes,
+  sortLabel,
+  sortRows,
+  type InjuryFilters,
+  type InjurySort,
+} from "@/lib/injury-filters";
 import {
   ABOUT,
   COLLAPSED_TITLE,
@@ -30,9 +43,9 @@ function Pill({ status }: { status: InjuryStatus }) {
   return <span className={`pill ${pill.style}`}>{pill.label}</span>;
 }
 
-function Row({ row, club }: { row: InjuryPageRow; club: string }) {
+function Row({ row }: { row: InjuryPageRow }) {
   return (
-    <tr data-row="" data-code={row.code} data-club={club} data-status={row.status}>
+    <tr data-row="" data-code={row.code} data-club={row.clubAbbr} data-status={row.status}>
       <td>
         <span className="who">
           <PlayerPhoto name={row.name} src={row.photo} />
@@ -81,41 +94,56 @@ function Row({ row, club }: { row: InjuryPageRow; club: string }) {
   );
 }
 
-/** A table of club groups; with `cap`, only the first `cap` players in page order and their clubs' headings. */
-function InjuryTable({ id, groups, cap }: { id: string; groups: InjuryClubGroup[]; cap: number | null }) {
+/** One list's rows that pass the filters: in club groups, or one flat list while a column is sorted. */
+type Arranged = { groups: { group: InjuryClubGroup; rows: InjuryPageRow[] }[]; flat: InjuryPageRow[] | null; total: number };
+
+function arrange(groups: InjuryClubGroup[], filters: InjuryFilters, sort: InjurySort): Arranged {
+  const passing = groups.map((group) => ({ group, rows: group.rows.filter((r) => passes(r, filters)) })).filter((g) => g.rows.length > 0);
+  const rows = passing.flatMap((g) => g.rows);
+  return { groups: passing, flat: sort === null ? null : sortRows(rows, sort), total: rows.length };
+}
+
+type TableProps = { id: string; list: Arranged; cap: number | null; sort: InjurySort; onSort: (col: number) => void };
+
+/** A list's table; with `cap`, only the first `cap` players in the current order and their clubs' headings. */
+function InjuryTable({ id, list, cap, sort, onSort }: TableProps) {
   let left = cap ?? Infinity;
   return (
     <div className="tw">
-      <table className="dt plain left inj" id={id}>
+      <table className={sort ? "dt plain left inj sorted" : "dt plain left inj"} id={id}>
         <thead>
           <tr>
-            {COLUMNS.map((c) => (
-              <th key={c}>{c}</th>
+            {COLUMNS.map((c, i) => (
+              <th key={c} aria-sort={sort?.col === i ? sort.dir : undefined} onClick={() => onSort(i)}>
+                {c}
+              </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {groups.map((g) => {
-            const shown = g.rows.slice(0, Math.max(0, left));
-            left -= shown.length;
-            if (shown.length === 0) return null;
-            return (
-              <Fragment key={g.code}>
-                <tr className="grp" data-club={g.abbr}>
-                  <td colSpan={COLUMNS.length}>
-                    <a className="who" href={g.href}>
-                      <ClubCrest abbreviation={g.abbr} src={g.crest} />
-                      {g.name}
-                      <span className="n">{g.rows.length}</span>
-                    </a>
-                  </td>
-                </tr>
-                {shown.map((r) => (
-                  <Row key={r.code} row={r} club={g.abbr} />
-                ))}
-              </Fragment>
-            );
-          })}
+          {list.flat
+            ? list.flat.slice(0, left).map((r) => <Row key={r.code} row={r} />)
+            : list.groups.map(({ group: g, rows }) => {
+                const shown = rows.slice(0, Math.max(0, left));
+                left -= shown.length;
+                if (shown.length === 0) return null;
+                return (
+                  <Fragment key={g.code}>
+                    <tr className="grp" data-club={g.abbr}>
+                      <td colSpan={COLUMNS.length}>
+                        <a className="who" href={g.href}>
+                          <ClubCrest abbreviation={g.abbr} src={g.crest} />
+                          {g.name}
+                          <span className="n">{rows.length}</span>
+                        </a>
+                      </td>
+                    </tr>
+                    {shown.map((r) => (
+                      <Row key={r.code} row={r} />
+                    ))}
+                  </Fragment>
+                );
+              })}
         </tbody>
       </table>
     </div>
@@ -123,6 +151,17 @@ function InjuryTable({ id, groups, cap }: { id: string; groups: InjuryClubGroup[
 }
 
 const size = (groups: InjuryClubGroup[]) => groups.reduce((n, g) => n + g.rows.length, 0);
+
+/** The club picker's clubs: every club with a row in either list, A to Z by short name, with its rows in both. */
+function pickerClubs(main: InjuryClubGroup[], collapsed: InjuryClubGroup[]) {
+  const clubs = new Map<string, { code: string; name: string; rows: number }>();
+  for (const g of [...main, ...collapsed]) {
+    const club = clubs.get(g.code) ?? { code: g.code, name: g.name, rows: 0 };
+    club.rows += g.rows.length;
+    clubs.set(g.code, club);
+  }
+  return [...clubs.values()].sort((a, b) => (nameKey(a.name) < nameKey(b.name) ? -1 : nameKey(a.name) > nameKey(b.name) ? 1 : 0));
+}
 
 /** "Updated … ago", worked out after load so a page built hours ago does not claim to be fresh. */
 function useUpdated(iso: string | null): string | null {
@@ -134,15 +173,27 @@ function useUpdated(iso: string | null): string | null {
 /**
  * The /injuries/ page below its back link: the header band with the three counts, the main table,
  * the collapsed list of players left out of the squad with no injury reported, and the two
- * explanation cards. On a phone the intro and both cards fold, the tables become cards (the
- * stylesheet), and the main list shows its first 20 players until "Show all" is pressed.
+ * explanation cards, with the quick views, filter row and column sorting acting on both lists. On a
+ * phone the intro and both cards fold, the tables become cards (the stylesheet), the filters sit
+ * behind a "Filters" button, and the main list shows its first 20 passing players until "Show all"
+ * is pressed.
  */
 export default function InjuryPage({ main, collapsed, counts, updatedAt, statusesSummary, aboutSummary }: InjuryPageProps) {
   const phone = usePhone();
   const [all, setAll] = useState(false);
+  const [filters, setFilters] = useState<InjuryFilters>(NO_FILTERS);
+  const [sort, setSort] = useState<InjurySort>(null);
+  const [extraOpen, setExtraOpen] = useState(false);
   const updated = useUpdated(updatedAt);
-  const mainSize = size(main);
-  const capped = phone && !all && mainSize > PHONE_CAP;
+  const clubs = useMemo(() => pickerClubs(main, collapsed), [main, collapsed]);
+  const shownMain = arrange(main, filters, sort);
+  const shownExtra = arrange(collapsed, filters, sort);
+  const capped = phone && !all && shownMain.total > PHONE_CAP;
+  const pressHeading = (col: number) => setSort(nextSort(sort, col));
+  const opensExtra = shownMain.total === 0 && shownExtra.total > 0;
+  useEffect(() => {
+    if (opensExtra) setExtraOpen(true);
+  }, [opensExtra]);
 
   return (
     <>
@@ -185,23 +236,51 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
         </div>
       </section>
 
+      <div className="rowbar">
+        <div className="seg pillseg" role="group" aria-label="Quick view" id="inj-view">
+          {QUICK_VIEWS.map((v) => (
+            <button key={v.value} type="button" aria-pressed={filters.view === v.value} onClick={() => setFilters({ ...filters, view: v.value })}>
+              {v.label}
+            </button>
+          ))}
+        </div>
+        <span className="cs push">
+          <b id="inj-count">{shownMain.total + shownExtra.total}</b> players shown
+        </span>
+      </div>
+
       <section className="card flush">
-        {mainSize > 0 ? <InjuryTable id="inj-table" groups={main} cap={capped ? PHONE_CAP : null} /> : <p className="foot inj-empty">{NOBODY_LISTED}</p>}
+        <InjuryFilterRow filters={filters} onChange={setFilters} clubs={clubs} sort={sort} onSort={setSort} />
+        {sort && (
+          <p className="sortnote" id="inj-sortnote">
+            <span>
+              Sorted by <b id="inj-sortcol">{sortLabel(sort)}</b>, so clubs are not grouped. The Club column says who plays where.
+            </span>
+            <button type="button" className="linkbtn" id="inj-group" onClick={() => setSort(null)}>
+              Group by club again
+            </button>
+          </p>
+        )}
+        {shownMain.total > 0 ? (
+          <InjuryTable id="inj-table" list={shownMain} cap={capped ? PHONE_CAP : null} sort={sort} onSort={pressHeading} />
+        ) : (
+          <p className="foot inj-empty">{size(main) > 0 ? NO_MATCH : NOBODY_LISTED}</p>
+        )}
         {capped && (
           <button className="morebtn" type="button" id="inj-more" onClick={() => setAll(true)}>
-            Show all {mainSize} players
+            Show all {shownMain.total} players
           </button>
         )}
         <p className="foot inj-foot">{FOOTNOTE}</p>
       </section>
 
-      {collapsed.length > 0 && (
+      {shownExtra.total > 0 && (
         <section className="card">
-          <details className="extra">
+          <details className="extra" open={extraOpen} onToggle={(e) => setExtraOpen(e.currentTarget.open)}>
             <summary>
-              {COLLAPSED_TITLE} <span className="cnt">{size(collapsed)}</span>
+              {COLLAPSED_TITLE} <span className="cnt">{shownExtra.total}</span>
             </summary>
-            <InjuryTable id="inj-extra-table" groups={collapsed} cap={null} />
+            <InjuryTable id="inj-extra-table" list={shownExtra} cap={null} sort={sort} onSort={pressHeading} />
           </details>
         </section>
       )}
