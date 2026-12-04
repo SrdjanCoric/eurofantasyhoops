@@ -130,6 +130,10 @@ export type AllPlayersRow = {
   effective_fg_pct: number;
   next_tipoff: string | null;
   status: "out" | "doubtful" | null;
+  consistency: "safe" | "bal" | "boom";
+  small_sample: boolean;
+  role: "creator" | "scorer" | "shooter" | "inside" | "helper" | null;
+  usage_pct: number | null;
 };
 export type AllPlayersData = { players: AllPlayersRow[] };
 export type SiteData = {

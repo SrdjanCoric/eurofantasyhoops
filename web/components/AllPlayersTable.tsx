@@ -31,8 +31,9 @@ const PILLS = { out: { label: "Out", style: "st-out" }, doubtful: { label: "Doub
 
 type Star = { on: boolean; toggle: () => void };
 
-function PlayerCell({ row, zone, star }: { row: TableRow; zone: string | undefined; star: Star }) {
+function PlayerCell({ row, zone, star, phone }: { row: TableRow; zone: string | undefined; star: Star; phone: boolean }) {
   const pill = row.status ? PILLS[row.status] : null;
+  const tag = row.data.consistency;
   return (
     <td>
       <span className="who">
@@ -41,6 +42,8 @@ function PlayerCell({ row, zone, star }: { row: TableRow; zone: string | undefin
         </button>
         <PlayerPhoto name={row.name} src={row.photo} />
         <a href={row.href}>{row.name}</a>
+        <span className={`tag tag-${tag}`}>{tag.toUpperCase()}</span>
+        {row.data.small_sample && <span className="tag-small">{phone ? "<8 GP" : "Small sample"}</span>}
         {pill && <span className={`pill ${pill.style}`}>{pill.label}</span>}
         {row.nextTipoff !== null && <span className="tag tag-day">{formatWeekday(row.nextTipoff, zone)}</span>}
       </span>
@@ -48,8 +51,10 @@ function PlayerCell({ row, zone, star }: { row: TableRow; zone: string | undefin
   );
 }
 
-function Cell({ column, row, zone, star }: { column: Column; row: TableRow; zone: string | undefined; star: Star }) {
-  if (column.key === "name") return <PlayerCell row={row} zone={zone} star={star} />;
+type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; phone: boolean };
+
+function Cell({ column, row, zone, star, phone }: CellProps) {
+  if (column.key === "name") return <PlayerCell row={row} zone={zone} star={star} phone={phone} />;
   if (column.key === "pos") return <td>{row.position ?? "–"}</td>;
   if (column.key === "club")
     return (
@@ -159,7 +164,14 @@ export default function AllPlayersTable({ rows }: AllPlayersProps) {
               {shown.map((r) => (
                 <tr key={r.code}>
                   {columns.map((c) => (
-                    <Cell key={c.key} column={c} row={r} zone={zone} star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }} />
+                    <Cell
+                      key={c.key}
+                      column={c}
+                      row={r}
+                      zone={zone}
+                      phone={phone}
+                      star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }}
+                    />
                   ))}
                 </tr>
               ))}

@@ -180,7 +180,7 @@ describe("the status pill and the day tag", () => {
     expect(pill(1)).toHaveClass("st-doubt");
     expect(pill(2)).toBeNull();
     const tags = [...rows()[0].cells[0].querySelector(".who")!.children].map((el) => el.className);
-    expect(tags.slice(-3)).toEqual(["", "pill st-out", "tag tag-day"]);
+    expect(tags.slice(-2)).toEqual(["pill st-out", "tag tag-day"]);
   });
 
   it("shows the weekday in Central European time in the built page", () => {
@@ -198,6 +198,61 @@ describe("the status pill and the day tag", () => {
     const { rows } = renderTable(props(tagged));
     const day = (i: number) => rows()[i].querySelector(".tag-day")?.textContent ?? null;
     expect([day(0), day(1), day(2)]).toEqual(["Fri", null, "Fri"]);
+  });
+});
+
+describe("the consistency tag and the small-sample marker", () => {
+  const [safe, bal, boom] = [sampleRows[0].code, sampleRows[1].code, sampleRows[2].code];
+  const tagged = (d: SiteData) => {
+    Object.assign(rowOf(d, safe), { consistency: "safe", small_sample: true, status: "out", next_tipoff: "2026-12-03T17:30:00Z" });
+    Object.assign(rowOf(d, bal), { consistency: "bal", small_sample: false, status: null, next_tipoff: null });
+    Object.assign(rowOf(d, boom), { consistency: "boom", small_sample: true, status: null, next_tipoff: null });
+  };
+  /** The class and text of everything after the name, in order. */
+  const after = (row: HTMLTableRowElement) => {
+    const parts = [...row.cells[0].querySelector(".who")!.children];
+    return parts.slice(parts.findIndex((el) => el.tagName === "A") + 1).map((el) => [el.className, el.textContent]);
+  };
+
+  it("shows the tag in its colour after the name, then Small sample when it applies, then the pill and the day", () => {
+    const { rows } = renderTable(props(tagged));
+    expect(after(rows()[0])).toEqual([
+      ["tag tag-safe", "SAFE"],
+      ["tag-small", "Small sample"],
+      ["pill st-out", "Out"],
+      ["tag tag-day", "Fri"], // the visitor's own time zone, Tokyo
+    ]);
+    expect(after(rows()[1])).toEqual([["tag tag-bal", "BAL"]]);
+    expect(after(rows()[2])).toEqual([
+      ["tag tag-boom", "BOOM"],
+      ["tag-small", "Small sample"],
+    ]);
+  });
+
+  it("puts a tag on every row of the sample, and Small sample exactly on the rows that carry it", () => {
+    const { rows } = renderTable();
+    const shown = rows().map((r) => [r.querySelector(".tag:not(.tag-day)")?.textContent, r.querySelector(".tag-small") !== null]);
+    expect(shown).toEqual(sampleRows.map((r) => [r.consistency.toUpperCase(), r.small_sample]));
+  });
+
+  it("reads <8 GP for Small sample on a phone", () => {
+    const { rows } = renderTable(props(tagged), 390);
+    expect(after(rows()[2])).toEqual([
+      ["tag tag-boom", "BOOM"],
+      ["tag-small", "<8 GP"],
+    ]);
+  });
+
+  it("keeps the tag and the marker in the built page", () => {
+    const html = renderToStaticMarkup(
+      <FoldPage kind="dashboard">
+        <AllPlayersTable {...props(tagged)} />
+      </FoldPage>,
+    );
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const first = doc.querySelector("tbody tr")!;
+    expect(first.querySelector(".tag-safe")?.textContent).toBe("SAFE");
+    expect(first.querySelector(".tag-small")?.textContent).toBe("Small sample");
   });
 });
 

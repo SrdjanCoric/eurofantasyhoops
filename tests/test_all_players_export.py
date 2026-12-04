@@ -32,7 +32,7 @@ FIELDS = [
     "def_rebounds", "assists", "steals", "blocks", "turnovers", "fouls", "fouls_drawn",
     "points_per_shot", "two_made", "two_attempted", "two_pct", "three_made", "three_attempted",
     "three_pct", "ft_made", "ft_attempted", "ft_pct", "true_shooting_pct", "effective_fg_pct",
-    "next_tipoff", "status",
+    "next_tipoff", "status", "consistency", "small_sample", "role", "usage_pct",
 ]
 
 
@@ -287,7 +287,8 @@ def test_the_built_file_passes_its_schema_with_nulls_where_data_is_missing():
 def _full_doc() -> dict:
     r = {name: 1.5 for name in FIELDS}
     r.update(code="011187", position="G", club="MAD", fantasy_id=3917, games=4,
-             next_tipoff="2026-12-04T19:45:00Z", status="out")
+             next_tipoff="2026-12-04T19:45:00Z", status="out", consistency="safe", small_sample=True,
+             role="creator", usage_pct=21.5)
     return {"players": [r]}
 
 
@@ -310,6 +311,17 @@ def _full_doc() -> dict:
         (lambda d: d["players"][0].update(two_pct="50"), "$.players[0].two_pct"),
         (lambda d: d["players"][0].update(next_tipoff="2026-12-04 19:45"), "$.players[0].next_tipoff"),
         (lambda d: d["players"][0].update(status="gtd"), "$.players[0].status"),
+        (lambda d: d["players"][0].pop("consistency"), "$.players[0]"),
+        (lambda d: d["players"][0].update(consistency=None), "$.players[0].consistency"),
+        (lambda d: d["players"][0].update(consistency="SAFE"), "$.players[0].consistency"),
+        (lambda d: d["players"][0].update(small_sample=None), "$.players[0].small_sample"),
+        (lambda d: d["players"][0].update(small_sample=1), "$.players[0].small_sample"),
+        (lambda d: d["players"][0].pop("role"), "$.players[0]"),
+        (lambda d: d["players"][0].update(role="Creator"), "$.players[0].role"),
+        (lambda d: d["players"][0].update(role=""), "$.players[0].role"),
+        (lambda d: d["players"][0].pop("usage_pct"), "$.players[0]"),
+        (lambda d: d["players"][0].update(usage_pct="21.5"), "$.players[0].usage_pct"),
+        (lambda d: d["players"][0].update(usage_pct=-1), "$.players[0].usage_pct"),
     ],
 )
 def test_the_all_players_schema_is_strict(edit, where):
@@ -325,7 +337,8 @@ def test_the_all_players_schema_is_strict(edit, where):
 def test_the_schema_allows_null_where_data_can_be_missing():
     doc = _full_doc()
     doc["players"][0].update(position=None, fantasy_id=None, credits=None, ownership_pct=None,
-                             points_per_credit=None, next_tipoff=None, status=None)
+                             points_per_credit=None, next_tipoff=None, status=None, role=None,
+                             usage_pct=None)
 
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
 
@@ -421,3 +434,16 @@ def test_the_committed_sample_names_sample_players_and_clubs_in_the_default_orde
     assert len(rows) > 200
     assert all(r["code"] in players and r["club"] == players[r["code"]]["club"] for r in rows)
     assert [r["fantasy_points"] for r in rows] == sorted((r["fantasy_points"] for r in rows), reverse=True)
+
+
+def test_the_committed_sample_tags_every_row_and_gives_no_role_below_4_games():
+    sample = test_site_data.REPO / "web" / "sample-data"
+    rows = json.loads((sample / "all-players.json").read_text(encoding="utf-8"))["players"]
+    names = {p["code"]: p["name"] for p in json.loads((sample / "players.json").read_text(encoding="utf-8"))["players"]}
+
+    assert all(r["consistency"] in ("safe", "bal", "boom") for r in rows)
+    assert all(r["role"] is None for r in rows if r["games"] < 4)
+    assert {r["role"] for r in rows} == {"creator", "scorer", "shooter", "inside", "helper", None}
+    perrin = next(r for r in rows if names[r["code"]] == "Zacharie Perrin")
+    assert perrin["games"] < 4
+    assert (perrin["consistency"], perrin["small_sample"], perrin["role"]) == ("bal", True, None)

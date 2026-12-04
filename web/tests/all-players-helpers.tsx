@@ -11,14 +11,11 @@ export function props(edit?: (data: SiteData) => void): AllPlayersProps {
   return allPlayersProps(sampleData(edit), (file) => (file === null ? null : `/${file}`));
 }
 
-/** A row of all-players.json that carries a role. */
-export type RowWithRole = AllPlayersRow & { role?: string | null };
-
 /**
  * Only the first `count` rows of the sample, named "P1", "P2", … in file order, with `edit`
  * applied to each row in turn; a small table whose every value the test sets.
  */
-export function small(count: number, edit: (row: RowWithRole, i: number, d: SiteData) => void = () => {}) {
+export function small(count: number, edit: (row: AllPlayersRow, i: number, d: SiteData) => void = () => {}) {
   return props((d) => {
     d.allPlayers.players = d.allPlayers.players.slice(0, count);
     d.allPlayers.players.forEach((r, i) => {

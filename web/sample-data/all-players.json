@@ -37,7 +37,11 @@
    "true_shooting_pct": 70.45409281019717,
    "effective_fg_pct": 66.37931034482759,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 25.85673905715431
   },
   {
    "code": "011579",
@@ -76,7 +80,11 @@
    "true_shooting_pct": 80.84577114427861,
    "effective_fg_pct": 84.61538461538461,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 19.23217942776706
   },
   {
    "code": "010042",
@@ -115,7 +123,11 @@
    "true_shooting_pct": 57.5780089153046,
    "effective_fg_pct": 48.529411764705884,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": true,
+   "role": "scorer",
+   "usage_pct": 29.44736615378529
   },
   {
    "code": "007027",
@@ -154,7 +166,11 @@
    "true_shooting_pct": 64.17624521072797,
    "effective_fg_pct": 50.85470085470085,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 30.46989801065978
   },
   {
    "code": "009846",
@@ -193,7 +209,11 @@
    "true_shooting_pct": 58.810716619472885,
    "effective_fg_pct": 47.972972972972975,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 23.58020098064457
   },
   {
    "code": "012640",
@@ -232,7 +252,11 @@
    "true_shooting_pct": 53.44888263241246,
    "effective_fg_pct": 45.59585492227979,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 38.11973075367826
   },
   {
    "code": "012608",
@@ -271,7 +295,11 @@
    "true_shooting_pct": 58.09630042758877,
    "effective_fg_pct": 54.01069518716577,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 30.555333983546465
   },
   {
    "code": "014108",
@@ -310,7 +338,11 @@
    "true_shooting_pct": 71.97769068435333,
    "effective_fg_pct": 68.31683168316832,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 21.786161485600818
   },
   {
    "code": "000898",
@@ -349,7 +381,11 @@
    "true_shooting_pct": 59.97659449970743,
    "effective_fg_pct": 53.211009174311926,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 25.430474502469263
   },
   {
    "code": "013369",
@@ -388,7 +424,11 @@
    "true_shooting_pct": 56.45007621951219,
    "effective_fg_pct": 49.72222222222222,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 27.39154212944773
   },
   {
    "code": "012774",
@@ -427,7 +467,11 @@
    "true_shooting_pct": 67.4715909090909,
    "effective_fg_pct": 62.121212121212125,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 34.052973773627734
   },
   {
    "code": "012796",
@@ -466,7 +510,11 @@
    "true_shooting_pct": 59.036144578313255,
    "effective_fg_pct": 54.861111111111114,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 27.336894584536015
   },
   {
    "code": "003842",
@@ -505,7 +553,11 @@
    "true_shooting_pct": 64.5054581541515,
    "effective_fg_pct": 60.43956043956044,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 20.928365200595838
   },
   {
    "code": "011286",
@@ -544,7 +596,11 @@
    "true_shooting_pct": 59.586308273834526,
    "effective_fg_pct": 53.72670807453416,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 26.896446833427152
   },
   {
    "code": "012878",
@@ -583,7 +639,11 @@
    "true_shooting_pct": 65.43837357052097,
    "effective_fg_pct": 61.45038167938932,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 25.227621730941554
   },
   {
    "code": "008192",
@@ -622,7 +682,11 @@
    "true_shooting_pct": 61.36606189967982,
    "effective_fg_pct": 58.01526717557252,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 21.239847157621245
   },
   {
    "code": "013403",
@@ -661,7 +725,11 @@
    "true_shooting_pct": 63.34643949322848,
    "effective_fg_pct": 61.111111111111114,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "scorer",
+   "usage_pct": 28.190049881441922
   },
   {
    "code": "009862",
@@ -700,7 +768,11 @@
    "true_shooting_pct": 58.47308031774051,
    "effective_fg_pct": 52.892561983471076,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 29.44697094019885
   },
   {
    "code": "013363",
@@ -739,7 +811,11 @@
    "true_shooting_pct": 56.37467476149176,
    "effective_fg_pct": 52.71084337349398,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 28.115439697572096
   },
   {
    "code": "008325",
@@ -778,7 +854,11 @@
    "true_shooting_pct": 57.829181494661924,
    "effective_fg_pct": 60.714285714285715,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "inside",
+   "usage_pct": 20.266533440728864
   },
   {
    "code": "005791",
@@ -817,7 +897,11 @@
    "true_shooting_pct": 75.37960954446855,
    "effective_fg_pct": 74.68354430379746,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 16.04185386427024
   },
   {
    "code": "003112",
@@ -856,7 +940,11 @@
    "true_shooting_pct": 56.143520908621575,
    "effective_fg_pct": 47.674418604651166,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 22.24432486581003
   },
   {
    "code": "011247",
@@ -895,7 +983,11 @@
    "true_shooting_pct": 61.167635658914726,
    "effective_fg_pct": 56.25,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 26.533814850159438
   },
   {
    "code": "014124",
@@ -934,7 +1026,11 @@
    "true_shooting_pct": 57.929669306008385,
    "effective_fg_pct": 50.67567567567568,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 31.04686515738392
   },
   {
    "code": "007831",
@@ -973,7 +1069,11 @@
    "true_shooting_pct": 64.96960486322189,
    "effective_fg_pct": 60.08771929824562,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 18.828267920045384
   },
   {
    "code": "009733",
@@ -1012,7 +1112,11 @@
    "true_shooting_pct": 65.5793795620438,
    "effective_fg_pct": 64.1025641025641,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 23.971140396083342
   },
   {
    "code": "005985",
@@ -1051,7 +1155,11 @@
    "true_shooting_pct": 49.21259842519685,
    "effective_fg_pct": 42.5,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 28.546967165201373
   },
   {
    "code": "012609",
@@ -1090,7 +1198,11 @@
    "true_shooting_pct": 62.27625298329355,
    "effective_fg_pct": 60.0,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 17.794752272169667
   },
   {
    "code": "000796",
@@ -1129,7 +1241,11 @@
    "true_shooting_pct": 68.2559087204564,
    "effective_fg_pct": 59.876543209876544,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 24.230360313906207
   },
   {
    "code": "012788",
@@ -1168,7 +1284,11 @@
    "true_shooting_pct": 65.72420634920634,
    "effective_fg_pct": 68.86792452830188,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 21.07128489225248
   },
   {
    "code": "008099",
@@ -1207,7 +1327,11 @@
    "true_shooting_pct": 56.05946082136558,
    "effective_fg_pct": 43.54838709677419,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 25.205010303926162
   },
   {
    "code": "012201",
@@ -1246,7 +1370,11 @@
    "true_shooting_pct": 69.27830940988837,
    "effective_fg_pct": 66.47727272727273,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 19.464685479218737
   },
   {
    "code": "011052",
@@ -1285,7 +1413,11 @@
    "true_shooting_pct": 61.977515134044395,
    "effective_fg_pct": 54.78260869565217,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 25.215032829933794
   },
   {
    "code": "011284",
@@ -1324,7 +1456,11 @@
    "true_shooting_pct": 59.43536404160475,
    "effective_fg_pct": 56.61764705882353,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 18.429506436682175
   },
   {
    "code": "005928",
@@ -1363,7 +1499,11 @@
    "true_shooting_pct": 57.32801595214357,
    "effective_fg_pct": 50.70422535211268,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 21.836438420623473
   },
   {
    "code": "009863",
@@ -1402,7 +1542,11 @@
    "true_shooting_pct": 56.04103343465045,
    "effective_fg_pct": 51.798561151079134,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 24.81217898781309
   },
   {
    "code": "014008",
@@ -1441,7 +1585,11 @@
    "true_shooting_pct": 61.15951742627346,
    "effective_fg_pct": 57.7639751552795,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 29.33175792612655
   },
   {
    "code": "015163",
@@ -1480,7 +1628,11 @@
    "true_shooting_pct": 69.82811540822591,
    "effective_fg_pct": 66.94915254237289,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": "doubtful"
+   "status": "doubtful",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 26.91395065460287
   },
   {
    "code": "002580",
@@ -1519,7 +1671,11 @@
    "true_shooting_pct": 53.425864727913634,
    "effective_fg_pct": 47.1875,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 27.130002684091096
   },
   {
    "code": "008987",
@@ -1558,7 +1714,11 @@
    "true_shooting_pct": 60.4089219330855,
    "effective_fg_pct": 52.02020202020202,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 19.985432326534163
   },
   {
    "code": "007230",
@@ -1597,7 +1757,11 @@
    "true_shooting_pct": 81.12431444241317,
    "effective_fg_pct": 79.76190476190476,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": true,
+   "role": "helper",
+   "usage_pct": 15.812530289928066
   },
   {
    "code": "007975",
@@ -1636,7 +1800,11 @@
    "true_shooting_pct": 51.60415192262326,
    "effective_fg_pct": 46.95945945945946,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 31.2086661464828
   },
   {
    "code": "009849",
@@ -1675,7 +1843,11 @@
    "true_shooting_pct": 64.65517241379311,
    "effective_fg_pct": 61.627906976744185,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "scorer",
+   "usage_pct": 26.421547863287802
   },
   {
    "code": "011199",
@@ -1714,7 +1886,11 @@
    "true_shooting_pct": 58.54622871046228,
    "effective_fg_pct": 54.716981132075475,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 16.112805482764603
   },
   {
    "code": "008962",
@@ -1753,7 +1929,11 @@
    "true_shooting_pct": 58.30536912751678,
    "effective_fg_pct": 54.716981132075475,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 18.858661512927497
   },
   {
    "code": "006661",
@@ -1792,7 +1972,11 @@
    "true_shooting_pct": 56.02736494456239,
    "effective_fg_pct": 53.144654088050316,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 26.519149756102372
   },
   {
    "code": "010545",
@@ -1831,7 +2015,11 @@
    "true_shooting_pct": 60.54601497137825,
    "effective_fg_pct": 62.666666666666664,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 17.033130544025987
   },
   {
    "code": "013380",
@@ -1870,7 +2058,11 @@
    "true_shooting_pct": 52.99896587383661,
    "effective_fg_pct": 48.55072463768116,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 28.094285285279753
   },
   {
    "code": "011217",
@@ -1909,7 +2101,11 @@
    "true_shooting_pct": 60.65253764640268,
    "effective_fg_pct": 57.95454545454545,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 20.748052285656954
   },
   {
    "code": "010568",
@@ -1948,7 +2144,11 @@
    "true_shooting_pct": 54.473582722715,
    "effective_fg_pct": 52.04081632653061,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 22.237883523202058
   },
   {
    "code": "015396",
@@ -1987,7 +2187,11 @@
    "true_shooting_pct": 75.68359375,
    "effective_fg_pct": 72.97297297297297,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 15.048300296436004
   },
   {
    "code": "011212",
@@ -2026,7 +2230,11 @@
    "true_shooting_pct": 56.36604774535809,
    "effective_fg_pct": 51.401869158878505,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 18.611297556511794
   },
   {
    "code": "003958",
@@ -2065,7 +2273,11 @@
    "true_shooting_pct": 60.30189853719265,
    "effective_fg_pct": 53.883495145631066,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 22.618613274558435
   },
   {
    "code": "011987",
@@ -2104,7 +2316,11 @@
    "true_shooting_pct": 55.15433320142461,
    "effective_fg_pct": 50.270270270270274,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 33.42118838161749
   },
   {
    "code": "013667",
@@ -2143,7 +2359,11 @@
    "true_shooting_pct": 70.7683419988446,
    "effective_fg_pct": 70.0,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 17.52254925555477
   },
   {
    "code": "010390",
@@ -2182,7 +2402,11 @@
    "true_shooting_pct": 61.35296628254375,
    "effective_fg_pct": 60.38961038961039,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 21.612881536620794
   },
   {
    "code": "013384",
@@ -2221,7 +2445,11 @@
    "true_shooting_pct": 60.45560747663552,
    "effective_fg_pct": 57.59493670886076,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 26.04210514881009
   },
   {
    "code": "014009",
@@ -2260,7 +2488,11 @@
    "true_shooting_pct": 59.98956703182055,
    "effective_fg_pct": 56.71641791044776,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 22.860278639705996
   },
   {
    "code": "013855",
@@ -2299,7 +2531,11 @@
    "true_shooting_pct": 73.32402234636871,
    "effective_fg_pct": 70.1923076923077,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 22.725577182137233
   },
   {
    "code": "009754",
@@ -2338,7 +2574,11 @@
    "true_shooting_pct": 64.29473019880088,
    "effective_fg_pct": 60.08771929824562,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 18.06559540281142
   },
   {
    "code": "013370",
@@ -2377,7 +2617,11 @@
    "true_shooting_pct": 59.1118800461361,
    "effective_fg_pct": 56.32911392405063,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 33.77453809687482
   },
   {
    "code": "014010",
@@ -2416,7 +2660,11 @@
    "true_shooting_pct": 66.73363949483351,
    "effective_fg_pct": 70.0,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 14.167130293068665
   },
   {
    "code": "014178",
@@ -2455,7 +2703,11 @@
    "true_shooting_pct": 55.173661360347324,
    "effective_fg_pct": 52.0,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 31.06909170131492
   },
   {
    "code": "014213",
@@ -2494,7 +2746,11 @@
    "true_shooting_pct": 59.455995442893766,
    "effective_fg_pct": 56.97674418604651,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 31.502990741278644
   },
   {
    "code": "004888",
@@ -2533,7 +2789,11 @@
    "true_shooting_pct": 55.05181347150259,
    "effective_fg_pct": 49.193548387096776,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 22.268703551913905
   },
   {
    "code": "011194",
@@ -2572,7 +2832,11 @@
    "true_shooting_pct": 68.94790602655772,
    "effective_fg_pct": 64.39393939393939,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 19.85740706892847
   },
   {
    "code": "014735",
@@ -2611,7 +2875,11 @@
    "true_shooting_pct": 61.710677382319176,
    "effective_fg_pct": 54.44444444444444,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 24.418108227231958
   },
   {
    "code": "013278",
@@ -2650,7 +2918,11 @@
    "true_shooting_pct": 64.49948400412796,
    "effective_fg_pct": 61.904761904761905,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 22.99302148139095
   },
   {
    "code": "015162",
@@ -2689,7 +2961,11 @@
    "true_shooting_pct": 64.25233644859813,
    "effective_fg_pct": 61.42857142857143,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 21.275854256190737
   },
   {
    "code": "015164",
@@ -2728,7 +3004,11 @@
    "true_shooting_pct": 64.14081145584726,
    "effective_fg_pct": 61.111111111111114,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 22.33241539748768
   },
   {
    "code": "012403",
@@ -2767,7 +3047,11 @@
    "true_shooting_pct": 76.82458386683739,
    "effective_fg_pct": 78.18181818181819,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 13.014004359560959
   },
   {
    "code": "014737",
@@ -2806,7 +3090,11 @@
    "true_shooting_pct": 54.842161583734615,
    "effective_fg_pct": 50.370370370370374,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 23.570402731862927
   },
   {
    "code": "010357",
@@ -2845,7 +3133,11 @@
    "true_shooting_pct": 52.435122644863135,
    "effective_fg_pct": 49.48979591836735,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 17.16280563148961
   },
   {
    "code": "006540",
@@ -2884,7 +3176,11 @@
    "true_shooting_pct": 51.459580838323355,
    "effective_fg_pct": 40.476190476190474,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "creator",
+   "usage_pct": 21.77236912481502
   },
   {
    "code": "002328",
@@ -2923,7 +3219,11 @@
    "true_shooting_pct": 70.87358252834943,
    "effective_fg_pct": 69.76744186046511,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 19.87451423530055
   },
   {
    "code": "006835",
@@ -2962,7 +3262,11 @@
    "true_shooting_pct": 59.96110630942091,
    "effective_fg_pct": 58.53658536585366,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 13.1497036095953
   },
   {
    "code": "011205",
@@ -3001,7 +3305,11 @@
    "true_shooting_pct": 52.39286831404442,
    "effective_fg_pct": 48.706896551724135,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 19.13295175938453
   },
   {
    "code": "013402",
@@ -3040,7 +3348,11 @@
    "true_shooting_pct": 61.69462679309506,
    "effective_fg_pct": 59.0,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 26.786466295445255
   },
   {
    "code": "014127",
@@ -3079,7 +3391,11 @@
    "true_shooting_pct": 59.631985461154024,
    "effective_fg_pct": 53.57142857142857,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 13.897862151745082
   },
   {
    "code": "007200",
@@ -3118,7 +3434,11 @@
    "true_shooting_pct": 70.3086112493778,
    "effective_fg_pct": 65.97222222222223,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 20.092285091706426
   },
   {
    "code": "015168",
@@ -3157,7 +3477,11 @@
    "true_shooting_pct": 62.695924764890286,
    "effective_fg_pct": 61.111111111111114,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 25.690732567250965
   },
   {
    "code": "012731",
@@ -3196,7 +3520,11 @@
    "true_shooting_pct": 70.1957753735188,
    "effective_fg_pct": 73.4375,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 20.23443715063853
   },
   {
    "code": "012707",
@@ -3235,7 +3563,11 @@
    "true_shooting_pct": 52.32846172900669,
    "effective_fg_pct": 48.25174825174825,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 26.849836803778498
   },
   {
    "code": "011305",
@@ -3274,7 +3606,11 @@
    "true_shooting_pct": 63.21493076459964,
    "effective_fg_pct": 60.33057851239669,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 24.556529355772774
   },
   {
    "code": "009783",
@@ -3313,7 +3649,11 @@
    "true_shooting_pct": 66.71749904689287,
    "effective_fg_pct": 65.4639175257732,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 18.835424847649133
   },
   {
    "code": "013699",
@@ -3352,7 +3692,11 @@
    "true_shooting_pct": 55.22202084277299,
    "effective_fg_pct": 53.31325301204819,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 31.742159167726705
   },
   {
    "code": "013900",
@@ -3391,7 +3735,11 @@
    "true_shooting_pct": 66.90997566909975,
    "effective_fg_pct": 61.1764705882353,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 17.02437560803173
   },
   {
    "code": "004554",
@@ -3430,7 +3778,11 @@
    "true_shooting_pct": 67.7182919056724,
    "effective_fg_pct": 68.0,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 17.2552470440643
   },
   {
    "code": "011244",
@@ -3469,7 +3821,11 @@
    "true_shooting_pct": 65.9532105525137,
    "effective_fg_pct": 65.97222222222223,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 17.673116064398233
   },
   {
    "code": "015166",
@@ -3508,7 +3864,11 @@
    "true_shooting_pct": 45.39858417974761,
    "effective_fg_pct": 40.43478260869565,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 25.550814193716683
   },
   {
    "code": "011219",
@@ -3547,7 +3907,11 @@
    "true_shooting_pct": 62.66276041666667,
    "effective_fg_pct": 60.810810810810814,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 25.173499087071768
   },
   {
    "code": "011085",
@@ -3586,7 +3950,11 @@
    "true_shooting_pct": 84.29672447013486,
    "effective_fg_pct": 81.57894736842105,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 19.148354999571563
   },
   {
    "code": "014207",
@@ -3625,7 +3993,11 @@
    "true_shooting_pct": 52.21130221130221,
    "effective_fg_pct": 47.474747474747474,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 24.62558382017919
   },
   {
    "code": "012720",
@@ -3664,7 +4036,11 @@
    "true_shooting_pct": 65.16587677725119,
    "effective_fg_pct": 63.541666666666664,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 21.209295762113253
   },
   {
    "code": "012610",
@@ -3703,7 +4079,11 @@
    "true_shooting_pct": 51.66787527193619,
    "effective_fg_pct": 48.46938775510204,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 18.10736901843383
   },
   {
    "code": "013285",
@@ -3742,7 +4122,11 @@
    "true_shooting_pct": 62.5,
    "effective_fg_pct": 59.01639344262295,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 16.25794000214413
   },
   {
    "code": "014006",
@@ -3781,7 +4165,11 @@
    "true_shooting_pct": 61.90595297648825,
    "effective_fg_pct": 61.8421052631579,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 14.598480831522927
   },
   {
    "code": "015165",
@@ -3820,7 +4208,11 @@
    "true_shooting_pct": 52.55385684503127,
    "effective_fg_pct": 48.57142857142857,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 27.430712927094554
   },
   {
    "code": "004132",
@@ -3859,7 +4251,11 @@
    "true_shooting_pct": 70.56451612903226,
    "effective_fg_pct": 66.66666666666667,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 17.198355216499305
   },
   {
    "code": "013289",
@@ -3898,7 +4294,11 @@
    "true_shooting_pct": 67.83719074221868,
    "effective_fg_pct": 61.25,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 20.996568674530486
   },
   {
    "code": "009048",
@@ -3937,7 +4337,11 @@
    "true_shooting_pct": 52.03996669442132,
    "effective_fg_pct": 50.53763440860215,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 20.027876010362668
   },
   {
    "code": "007553",
@@ -3976,7 +4380,11 @@
    "true_shooting_pct": 74.73544973544973,
    "effective_fg_pct": 68.96551724137932,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 16.085134713609058
   },
   {
    "code": "007464",
@@ -4015,7 +4423,11 @@
    "true_shooting_pct": 61.04432757325319,
    "effective_fg_pct": 59.5959595959596,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.26871205156224
   },
   {
    "code": "014005",
@@ -4054,7 +4466,11 @@
    "true_shooting_pct": 58.09347768682335,
    "effective_fg_pct": 51.8796992481203,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 24.929821032146926
   },
   {
    "code": "012700",
@@ -4093,7 +4509,11 @@
    "true_shooting_pct": 54.80410447761194,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 18.766589702882126
   },
   {
    "code": "012606",
@@ -4132,7 +4552,11 @@
    "true_shooting_pct": 54.34782608695652,
    "effective_fg_pct": 49.48979591836735,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 16.840173507811166
   },
   {
    "code": "008985",
@@ -4171,7 +4595,11 @@
    "true_shooting_pct": 55.91905051734632,
    "effective_fg_pct": 53.333333333333336,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 22.380032511189054
   },
   {
    "code": "007483",
@@ -4210,7 +4638,11 @@
    "true_shooting_pct": 66.09642301710731,
    "effective_fg_pct": 65.0,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "inside",
+   "usage_pct": 21.576306355236788
   },
   {
    "code": "001288",
@@ -4249,7 +4681,11 @@
    "true_shooting_pct": 67.15916722632639,
    "effective_fg_pct": 58.16326530612245,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 12.088269834548983
   },
   {
    "code": "011196",
@@ -4288,7 +4724,11 @@
    "true_shooting_pct": 68.80733944954129,
    "effective_fg_pct": 64.86486486486487,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 11.733808200814149
   },
   {
    "code": "011981",
@@ -4327,7 +4767,11 @@
    "true_shooting_pct": 70.21690767519466,
    "effective_fg_pct": 67.96875,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 19.715375297524197
   },
   {
    "code": "008829",
@@ -4366,7 +4810,11 @@
    "true_shooting_pct": 57.73809523809524,
    "effective_fg_pct": 50.68493150684932,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.017785674612025
   },
   {
    "code": "013929",
@@ -4405,7 +4853,11 @@
    "true_shooting_pct": 58.21658462703521,
    "effective_fg_pct": 52.71739130434783,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 22.14810981379808
   },
   {
    "code": "009035",
@@ -4444,7 +4896,11 @@
    "true_shooting_pct": 71.96372239747635,
    "effective_fg_pct": 71.11111111111111,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 14.37530548497813
   },
   {
    "code": "007519",
@@ -4483,7 +4939,11 @@
    "true_shooting_pct": 59.08895573700043,
    "effective_fg_pct": 53.79746835443038,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 20.41314257320441
   },
   {
    "code": "003941",
@@ -4522,7 +4982,11 @@
    "true_shooting_pct": 47.10144927536231,
    "effective_fg_pct": 33.333333333333336,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 13.11085744445975
   },
   {
    "code": "002939",
@@ -4561,7 +5025,11 @@
    "true_shooting_pct": 62.45474293989862,
    "effective_fg_pct": 58.69565217391305,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 11.136300535012422
   },
   {
    "code": "015160",
@@ -4600,7 +5068,11 @@
    "true_shooting_pct": 57.58807588075881,
    "effective_fg_pct": 57.69230769230769,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 15.345886617661867
   },
   {
    "code": "012738",
@@ -4639,7 +5111,11 @@
    "true_shooting_pct": 63.908145580589256,
    "effective_fg_pct": 62.5,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": true,
+   "role": "helper",
+   "usage_pct": 20.33766076843129
   },
   {
    "code": "004508",
@@ -4678,7 +5154,11 @@
    "true_shooting_pct": 58.2437275985663,
    "effective_fg_pct": 53.81679389312977,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 20.28392024604171
   },
   {
    "code": "011924",
@@ -4717,7 +5197,11 @@
    "true_shooting_pct": 55.94033031433138,
    "effective_fg_pct": 48.36065573770492,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 21.419036644555216
   },
   {
    "code": "011982",
@@ -4756,7 +5240,11 @@
    "true_shooting_pct": 59.64116719242902,
    "effective_fg_pct": 52.53164556962025,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.388679538213847
   },
   {
    "code": "014168",
@@ -4795,7 +5283,11 @@
    "true_shooting_pct": 52.72192251103482,
    "effective_fg_pct": 51.40845070422535,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 19.103744144109385
   },
   {
    "code": "015405",
@@ -4834,7 +5326,11 @@
    "true_shooting_pct": 73.15521628498728,
    "effective_fg_pct": 60.0,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "inside",
+   "usage_pct": 9.799186981451118
   },
   {
    "code": "015138",
@@ -4873,7 +5369,11 @@
    "true_shooting_pct": 48.0225988700565,
    "effective_fg_pct": 46.666666666666664,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 22.078230420373043
   },
   {
    "code": "013374",
@@ -4912,7 +5412,11 @@
    "true_shooting_pct": 56.56665027053616,
    "effective_fg_pct": 51.724137931034484,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 20.171148877149577
   },
   {
    "code": "005637",
@@ -4951,7 +5455,11 @@
    "true_shooting_pct": 56.32492765605622,
    "effective_fg_pct": 53.57142857142857,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 17.341157164772525
   },
   {
    "code": "006739",
@@ -4990,7 +5498,11 @@
    "true_shooting_pct": 49.42442442442442,
    "effective_fg_pct": 48.611111111111114,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 15.397025959835167
   },
   {
    "code": "014786",
@@ -5029,7 +5541,11 @@
    "true_shooting_pct": 50.79108234448041,
    "effective_fg_pct": 45.588235294117645,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 27.22933963070769
   },
   {
    "code": "000229",
@@ -5068,7 +5584,11 @@
    "true_shooting_pct": 61.67763157894737,
    "effective_fg_pct": 60.869565217391305,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "creator",
+   "usage_pct": 19.22990735933102
   },
   {
    "code": "003733",
@@ -5107,7 +5627,11 @@
    "true_shooting_pct": 66.38276553106212,
    "effective_fg_pct": 64.66666666666667,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 14.904280175385379
   },
   {
    "code": "012712",
@@ -5146,7 +5670,11 @@
    "true_shooting_pct": 70.14590347923681,
    "effective_fg_pct": 69.6969696969697,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 11.04207118552626
   },
   {
    "code": "014163",
@@ -5185,7 +5713,11 @@
    "true_shooting_pct": 53.37705833100754,
    "effective_fg_pct": 49.23664122137404,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 32.84223840011106
   },
   {
    "code": "010393",
@@ -5224,7 +5756,11 @@
    "true_shooting_pct": 55.06292906178489,
    "effective_fg_pct": 49.193548387096776,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 17.2323611464257
   },
   {
    "code": "013290",
@@ -5263,7 +5799,11 @@
    "true_shooting_pct": 62.44922826969943,
    "effective_fg_pct": 59.34065934065934,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 21.899250418591205
   },
   {
    "code": "015400",
@@ -5302,7 +5842,11 @@
    "true_shooting_pct": 57.58807588075881,
    "effective_fg_pct": 53.84615384615385,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 14.51313379875501
   },
   {
    "code": "013385",
@@ -5341,7 +5885,11 @@
    "true_shooting_pct": 71.81942544459643,
    "effective_fg_pct": 70.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 14.096750790278282
   },
   {
    "code": "015029",
@@ -5380,7 +5928,11 @@
    "true_shooting_pct": 49.039780521261996,
    "effective_fg_pct": 45.62043795620438,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 22.0360274781336
   },
   {
    "code": "004004",
@@ -5419,7 +5971,11 @@
    "true_shooting_pct": 59.247596950613186,
    "effective_fg_pct": 54.5045045045045,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 24.332441190166588
   },
   {
    "code": "012613",
@@ -5458,7 +6014,11 @@
    "true_shooting_pct": 68.50961538461539,
    "effective_fg_pct": 64.28571428571429,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 13.462233626736424
   },
   {
    "code": "014734",
@@ -5497,7 +6057,11 @@
    "true_shooting_pct": 50.698361536395375,
    "effective_fg_pct": 47.30769230769231,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 21.972518900550664
   },
   {
    "code": "013383",
@@ -5536,7 +6100,11 @@
    "true_shooting_pct": 63.31403762662807,
    "effective_fg_pct": 61.333333333333336,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 20.429112887457627
   },
   {
    "code": "012611",
@@ -5575,7 +6143,11 @@
    "true_shooting_pct": 59.43931866572037,
    "effective_fg_pct": 57.47663551401869,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.76895345199733
   },
   {
    "code": "002849",
@@ -5614,7 +6186,11 @@
    "true_shooting_pct": 55.71030640668524,
    "effective_fg_pct": 53.75,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 12.671048216837374
   },
   {
    "code": "011214",
@@ -5653,7 +6229,11 @@
    "true_shooting_pct": 59.3493552168816,
    "effective_fg_pct": 55.932203389830505,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 15.63970464244935
   },
   {
    "code": "011231",
@@ -5692,7 +6272,11 @@
    "true_shooting_pct": 62.76427061310782,
    "effective_fg_pct": 63.63636363636363,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 15.17886553791422
   },
   {
    "code": "007866",
@@ -5731,7 +6315,11 @@
    "true_shooting_pct": 61.933007676203765,
    "effective_fg_pct": 57.77777777777778,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 21.371352249250236
   },
   {
    "code": "014102",
@@ -5770,7 +6358,11 @@
    "true_shooting_pct": 84.93589743589743,
    "effective_fg_pct": 86.20689655172414,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 6.9928292625286605
   },
   {
    "code": "009025",
@@ -5809,7 +6401,11 @@
    "true_shooting_pct": 62.23579145138563,
    "effective_fg_pct": 59.49367088607595,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 15.285206765309725
   },
   {
    "code": "009680",
@@ -5848,7 +6444,11 @@
    "true_shooting_pct": 68.13125695216908,
    "effective_fg_pct": 67.1875,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 15.234204119561474
   },
   {
    "code": "011823",
@@ -5887,7 +6487,11 @@
    "true_shooting_pct": 67.54874651810586,
    "effective_fg_pct": 68.25396825396825,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 18.980204878167285
   },
   {
    "code": "014738",
@@ -5926,7 +6530,11 @@
    "true_shooting_pct": 61.10440555220278,
    "effective_fg_pct": 58.19672131147541,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 15.094995768796961
   },
   {
    "code": "014416",
@@ -5965,7 +6573,11 @@
    "true_shooting_pct": 46.556122448979586,
    "effective_fg_pct": 44.5945945945946,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 11.95889227927894
   },
   {
    "code": "010781",
@@ -6004,7 +6616,11 @@
    "true_shooting_pct": 53.290083410565344,
    "effective_fg_pct": 43.24324324324324,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 19.22059228376693
   },
   {
    "code": "014742",
@@ -6043,7 +6659,11 @@
    "true_shooting_pct": 55.7742782152231,
    "effective_fg_pct": 53.125,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 21.03420107755727
   },
   {
    "code": "014733",
@@ -6082,7 +6702,11 @@
    "true_shooting_pct": 67.27005870841487,
    "effective_fg_pct": 66.25,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 18.18485024465491
   },
   {
    "code": "013506",
@@ -6121,7 +6745,11 @@
    "true_shooting_pct": 60.66081569437274,
    "effective_fg_pct": 60.714285714285715,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 20.446458514089663
   },
   {
    "code": "014152",
@@ -6160,7 +6788,11 @@
    "true_shooting_pct": 47.148114075436986,
    "effective_fg_pct": 42.436974789915965,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 22.714740242570603
   },
   {
    "code": "009992",
@@ -6199,7 +6831,11 @@
    "true_shooting_pct": 53.29153605015674,
    "effective_fg_pct": 52.06611570247934,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 24.325677110555986
   },
   {
    "code": "014801",
@@ -6238,7 +6874,11 @@
    "true_shooting_pct": 94.8509485094851,
    "effective_fg_pct": 92.3076923076923,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 14.368270653050557
   },
   {
    "code": "015143",
@@ -6277,7 +6917,11 @@
    "true_shooting_pct": 54.39244663382595,
    "effective_fg_pct": 53.214285714285715,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 30.19437855844494
   },
   {
    "code": "015103",
@@ -6316,7 +6960,11 @@
    "true_shooting_pct": 71.56753752084492,
    "effective_fg_pct": 71.32352941176471,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 17.908639972500563
   },
   {
    "code": "014316",
@@ -6355,7 +7003,11 @@
    "true_shooting_pct": 63.33518930957683,
    "effective_fg_pct": 60.44776119402985,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 15.567746421546573
   },
   {
    "code": "011204",
@@ -6394,7 +7046,11 @@
    "true_shooting_pct": 61.64383561643836,
    "effective_fg_pct": 59.25925925925926,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 18.06418702149785
   },
   {
    "code": "011078",
@@ -6433,7 +7089,11 @@
    "true_shooting_pct": 55.09795191451469,
    "effective_fg_pct": 51.76470588235294,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 17.563218820128217
   },
   {
    "code": "013389",
@@ -6472,7 +7132,11 @@
    "true_shooting_pct": 50.50505050505051,
    "effective_fg_pct": 40.0,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 17.920604448852036
   },
   {
    "code": "008084",
@@ -6511,7 +7175,11 @@
    "true_shooting_pct": 73.3287858117326,
    "effective_fg_pct": 73.21428571428571,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 17.260184065462305
   },
   {
    "code": "001926",
@@ -6550,7 +7218,11 @@
    "true_shooting_pct": 70.09345794392524,
    "effective_fg_pct": 61.76470588235294,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": true,
+   "role": "creator",
+   "usage_pct": 16.94924454974681
   },
   {
    "code": "008384",
@@ -6589,7 +7261,11 @@
    "true_shooting_pct": 60.73943661971831,
    "effective_fg_pct": 58.333333333333336,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 17.956786245896637
   },
   {
    "code": "007947",
@@ -6628,7 +7304,11 @@
    "true_shooting_pct": 50.025329280648435,
    "effective_fg_pct": 48.0,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 19.601553103901107
   },
   {
    "code": "014134",
@@ -6667,7 +7347,11 @@
    "true_shooting_pct": 54.24528301886792,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.645926428229327
   },
   {
    "code": "011927",
@@ -6706,7 +7390,11 @@
    "true_shooting_pct": 58.246073298429316,
    "effective_fg_pct": 59.02777777777778,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 15.163985428207788
   },
   {
    "code": "007201",
@@ -6745,7 +7433,11 @@
    "true_shooting_pct": 62.43358129649309,
    "effective_fg_pct": 60.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 11.659855022655856
   },
   {
    "code": "014732",
@@ -6784,7 +7476,11 @@
    "true_shooting_pct": 51.21566861773975,
    "effective_fg_pct": 49.404761904761905,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 19.664245796509075
   },
   {
    "code": "015141",
@@ -6823,7 +7519,11 @@
    "true_shooting_pct": 46.39448568398728,
    "effective_fg_pct": 46.875,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "inside",
+   "usage_pct": 18.689972116079726
   },
   {
    "code": "003527",
@@ -6862,7 +7562,11 @@
    "true_shooting_pct": 60.09615384615385,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 16.48818228994669
   },
   {
    "code": "TGB",
@@ -6901,7 +7605,11 @@
    "true_shooting_pct": 59.523809523809526,
    "effective_fg_pct": 52.5,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": true,
+   "role": "creator",
+   "usage_pct": 18.07146927289877
   },
   {
    "code": "005713",
@@ -6940,7 +7648,11 @@
    "true_shooting_pct": 50.486163051608074,
    "effective_fg_pct": 45.65217391304348,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 15.50629898287451
   },
   {
    "code": "007056",
@@ -6979,7 +7691,11 @@
    "true_shooting_pct": 52.44088482074752,
    "effective_fg_pct": 40.24390243902439,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 21.18179183060106
   },
   {
    "code": "007109",
@@ -7018,7 +7734,11 @@
    "true_shooting_pct": 63.10096153846153,
    "effective_fg_pct": 67.85714285714286,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 15.346523564415026
   },
   {
    "code": "012080",
@@ -7057,7 +7777,11 @@
    "true_shooting_pct": 51.4155982905983,
    "effective_fg_pct": 47.44525547445255,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 25.226583127518317
   },
   {
    "code": "014782",
@@ -7096,7 +7820,11 @@
    "true_shooting_pct": 56.976097832128964,
    "effective_fg_pct": 54.411764705882355,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.804022437963933
   },
   {
    "code": "015140",
@@ -7135,7 +7863,11 @@
    "true_shooting_pct": 58.670143415906125,
    "effective_fg_pct": 57.54716981132076,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 15.859337667816622
   },
   {
    "code": "002676",
@@ -7174,7 +7906,11 @@
    "true_shooting_pct": 58.18619582664526,
    "effective_fg_pct": 54.44444444444444,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 9.181729110238722
   },
   {
    "code": "013250",
@@ -7213,7 +7949,11 @@
    "true_shooting_pct": 56.67701863354037,
    "effective_fg_pct": 53.333333333333336,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 18.92424007733259
   },
   {
    "code": "014736",
@@ -7252,7 +7992,11 @@
    "true_shooting_pct": 48.0269989615784,
    "effective_fg_pct": 45.0,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 20.042747847083913
   },
   {
    "code": "007960",
@@ -7291,7 +8035,11 @@
    "true_shooting_pct": 70.14388489208633,
    "effective_fg_pct": 65.78947368421052,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 9.820081156698674
   },
   {
    "code": "007982",
@@ -7330,7 +8078,11 @@
    "true_shooting_pct": 40.13761467889908,
    "effective_fg_pct": 38.23529411764706,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 27.810884334069367
   },
   {
    "code": "012597",
@@ -7369,7 +8121,11 @@
    "true_shooting_pct": 55.74912891986063,
    "effective_fg_pct": 52.83018867924528,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 21.926372434155233
   },
   {
    "code": "014785",
@@ -7408,7 +8164,11 @@
    "true_shooting_pct": 56.740027510316374,
    "effective_fg_pct": 51.92307692307692,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 17.933166151513387
   },
   {
    "code": "014026",
@@ -7447,7 +8207,11 @@
    "true_shooting_pct": 59.16030534351145,
    "effective_fg_pct": 57.291666666666664,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 16.098627629955388
   },
   {
    "code": "011218",
@@ -7486,7 +8250,11 @@
    "true_shooting_pct": 47.16981132075472,
    "effective_fg_pct": 42.10526315789474,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "creator",
+   "usage_pct": 18.81444029246831
   },
   {
    "code": "002329",
@@ -7525,7 +8293,11 @@
    "true_shooting_pct": 59.571890145395805,
    "effective_fg_pct": 51.42857142857143,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 12.284650569910447
   },
   {
    "code": "013367",
@@ -7564,7 +8336,11 @@
    "true_shooting_pct": 51.59304851556843,
    "effective_fg_pct": 45.65217391304348,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 13.799550839950307
   },
   {
    "code": "005368",
@@ -7603,7 +8379,11 @@
    "true_shooting_pct": 67.41751269035534,
    "effective_fg_pct": 64.28571428571429,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 19.658116885235394
   },
   {
    "code": "012515",
@@ -7642,7 +8422,11 @@
    "true_shooting_pct": 53.19148936170213,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 9.372946538571876
   },
   {
    "code": "015161",
@@ -7681,7 +8465,11 @@
    "true_shooting_pct": 59.4900849858357,
    "effective_fg_pct": 52.83018867924528,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 24.73916327471405
   },
   {
    "code": "006643",
@@ -7720,7 +8508,11 @@
    "true_shooting_pct": 69.44444444444446,
    "effective_fg_pct": 67.46031746031746,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 14.972794138117864
   },
   {
    "code": "001133",
@@ -7759,7 +8551,11 @@
    "true_shooting_pct": 53.56186395286556,
    "effective_fg_pct": 47.69230769230769,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 21.681136786427327
   },
   {
    "code": "013284",
@@ -7798,7 +8594,11 @@
    "true_shooting_pct": 72.9606188466948,
    "effective_fg_pct": 72.32142857142857,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 12.066099613975423
   },
   {
    "code": "009664",
@@ -7837,7 +8637,11 @@
    "true_shooting_pct": 150.0,
    "effective_fg_pct": 150.0,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 16.090234032454006
   },
   {
    "code": "006591",
@@ -7876,7 +8680,11 @@
    "true_shooting_pct": 57.603686635944705,
    "effective_fg_pct": 55.12820512820513,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 20.82208442111474
   },
   {
    "code": "010581",
@@ -7915,7 +8723,11 @@
    "true_shooting_pct": 45.65491183879093,
    "effective_fg_pct": 43.333333333333336,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 13.964384588574925
   },
   {
    "code": "006760",
@@ -7954,7 +8766,11 @@
    "true_shooting_pct": 60.45241809672387,
    "effective_fg_pct": 54.34782608695652,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 13.027279960651493
   },
   {
    "code": "015153",
@@ -7993,7 +8809,11 @@
    "true_shooting_pct": 55.024916943521596,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 12.969050129674057
   },
   {
    "code": "015139",
@@ -8032,7 +8852,11 @@
    "true_shooting_pct": 60.958118187033854,
    "effective_fg_pct": 60.9375,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 15.410911246030752
   },
   {
    "code": "014107",
@@ -8071,7 +8895,11 @@
    "true_shooting_pct": 45.35147392290249,
    "effective_fg_pct": 38.666666666666664,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 25.02171814887687
   },
   {
    "code": "014015",
@@ -8110,7 +8938,11 @@
    "true_shooting_pct": 61.377245508982035,
    "effective_fg_pct": 56.89655172413793,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 12.819623039571903
   },
   {
    "code": "014802",
@@ -8149,7 +8981,11 @@
    "true_shooting_pct": 46.94154084397987,
    "effective_fg_pct": 41.75824175824176,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 25.69716797034871
   },
   {
    "code": "010106",
@@ -8188,7 +9024,11 @@
    "true_shooting_pct": 42.562724014336915,
    "effective_fg_pct": 38.095238095238095,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "creator",
+   "usage_pct": 24.996775332642667
   },
   {
    "code": "014027",
@@ -8227,7 +9067,11 @@
    "true_shooting_pct": 65.03527336860671,
    "effective_fg_pct": 60.810810810810814,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 17.624697059021223
   },
   {
    "code": "011980",
@@ -8266,7 +9110,11 @@
    "true_shooting_pct": 57.00778642936596,
    "effective_fg_pct": 54.6875,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 18.40919954349557
   },
   {
    "code": "006833",
@@ -8305,7 +9153,11 @@
    "true_shooting_pct": 71.58590308370044,
    "effective_fg_pct": 58.333333333333336,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 12.56439959867249
   },
   {
    "code": "014728",
@@ -8344,7 +9196,11 @@
    "true_shooting_pct": 68.15159574468086,
    "effective_fg_pct": 68.51851851851852,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 19.946770927095255
   },
   {
    "code": "004761",
@@ -8383,7 +9239,11 @@
    "true_shooting_pct": 47.39336492890995,
    "effective_fg_pct": 43.75,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 18.047487651332407
   },
   {
    "code": "012618",
@@ -8422,7 +9282,11 @@
    "true_shooting_pct": 58.10950413223141,
    "effective_fg_pct": 60.60606060606061,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 10.544601950949115
   },
   {
    "code": "015142",
@@ -8461,7 +9325,11 @@
    "true_shooting_pct": 69.44444444444444,
    "effective_fg_pct": 75.0,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 8.524908530942398
   },
   {
    "code": "015244",
@@ -8500,7 +9368,11 @@
    "true_shooting_pct": 58.78186968838527,
    "effective_fg_pct": 54.6875,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "scorer",
+   "usage_pct": 24.86410942105474
   },
   {
    "code": "013269",
@@ -8539,7 +9411,11 @@
    "true_shooting_pct": 49.313893653516296,
    "effective_fg_pct": 47.72727272727273,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 16.954562043577543
   },
   {
    "code": "005763",
@@ -8578,7 +9454,11 @@
    "true_shooting_pct": 53.191489361702125,
    "effective_fg_pct": 48.214285714285715,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 15.05014684556234
   },
   {
    "code": "014741",
@@ -8617,7 +9497,11 @@
    "true_shooting_pct": 54.88351254480287,
    "effective_fg_pct": 53.57142857142857,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 15.011395302832637
   },
   {
    "code": "011837",
@@ -8656,7 +9540,11 @@
    "true_shooting_pct": 74.60212201591511,
    "effective_fg_pct": 72.91666666666667,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 13.340865932300531
   },
   {
    "code": "008811",
@@ -8695,7 +9583,11 @@
    "true_shooting_pct": 59.523809523809526,
    "effective_fg_pct": 64.70588235294117,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": null,
+   "usage_pct": 19.332858962256946
   },
   {
    "code": "008173",
@@ -8734,7 +9626,11 @@
    "true_shooting_pct": 65.1840490797546,
    "effective_fg_pct": 61.95652173913044,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 17.053116650178023
   },
   {
    "code": "012096",
@@ -8773,7 +9669,11 @@
    "true_shooting_pct": 74.73841554559043,
    "effective_fg_pct": 72.0,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": null,
+   "usage_pct": 23.332814312697955
   },
   {
    "code": "002969",
@@ -8812,7 +9712,11 @@
    "true_shooting_pct": 50.0,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 23.58490566037736
   },
   {
    "code": "010391",
@@ -8851,7 +9755,11 @@
    "true_shooting_pct": 33.69039391845197,
    "effective_fg_pct": 32.45614035087719,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 13.129254105006634
   },
   {
    "code": "014783",
@@ -8890,7 +9798,11 @@
    "true_shooting_pct": 51.57921548650026,
    "effective_fg_pct": 41.40625,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 19.650923542362147
   },
   {
    "code": "014740",
@@ -8929,7 +9841,11 @@
    "true_shooting_pct": 45.129427792915536,
    "effective_fg_pct": 39.62264150943396,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.830614680866706
   },
   {
    "code": "006904",
@@ -8968,7 +9884,11 @@
    "true_shooting_pct": 48.03395889186774,
    "effective_fg_pct": 46.51162790697674,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 16.431506108160434
   },
   {
    "code": "003526",
@@ -9007,7 +9927,11 @@
    "true_shooting_pct": 66.26506024096385,
    "effective_fg_pct": 62.903225806451616,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 12.559299951072935
   },
   {
    "code": "JUJ",
@@ -9046,7 +9970,11 @@
    "true_shooting_pct": 65.78947368421052,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 17.379669059813985
   },
   {
    "code": "012742",
@@ -9085,7 +10013,11 @@
    "true_shooting_pct": 46.016898008449004,
    "effective_fg_pct": 40.16393442622951,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 24.29539163402757
   },
   {
    "code": "001844",
@@ -9124,7 +10056,11 @@
    "true_shooting_pct": 66.15598885793872,
    "effective_fg_pct": 58.69565217391305,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 8.329376549351663
   },
   {
    "code": "007527",
@@ -9163,7 +10099,11 @@
    "true_shooting_pct": 45.56396148555709,
    "effective_fg_pct": 38.46153846153846,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.685819082341435
   },
   {
    "code": "004007",
@@ -9202,7 +10142,11 @@
    "true_shooting_pct": 54.723502304147466,
    "effective_fg_pct": 53.06122448979592,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 17.277736255366243
   },
   {
    "code": "013373",
@@ -9241,7 +10185,11 @@
    "true_shooting_pct": 72.63922518159806,
    "effective_fg_pct": 73.07692307692308,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 8.952839075044082
   },
   {
    "code": "010062",
@@ -9280,7 +10228,11 @@
    "true_shooting_pct": 70.17543859649122,
    "effective_fg_pct": 57.142857142857146,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": null,
+   "usage_pct": 8.537657076616084
   },
   {
    "code": "006832",
@@ -9319,7 +10271,11 @@
    "true_shooting_pct": 64.3687707641196,
    "effective_fg_pct": 59.523809523809526,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 11.13001734441403
   },
   {
    "code": "014012",
@@ -9358,7 +10314,11 @@
    "true_shooting_pct": 47.4537037037037,
    "effective_fg_pct": 45.1219512195122,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 19.02332954297624
   },
   {
    "code": "015085",
@@ -9397,7 +10357,11 @@
    "true_shooting_pct": 42.190305206463194,
    "effective_fg_pct": 40.18691588785047,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 24.144757103813554
   },
   {
    "code": "015151",
@@ -9436,7 +10400,11 @@
    "true_shooting_pct": 59.523809523809526,
    "effective_fg_pct": 58.333333333333336,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 11.100580516794528
   },
   {
    "code": "001255",
@@ -9475,7 +10443,11 @@
    "true_shooting_pct": 47.25897920604915,
    "effective_fg_pct": 48.78048780487805,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 12.70943138803765
   },
   {
    "code": "006896",
@@ -9514,7 +10486,11 @@
    "true_shooting_pct": 58.92255892255892,
    "effective_fg_pct": 56.06060606060606,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 14.979741813682748
   },
   {
    "code": "014029",
@@ -9553,7 +10529,11 @@
    "true_shooting_pct": 50.09319664492078,
    "effective_fg_pct": 42.857142857142854,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": false,
+   "role": "inside",
+   "usage_pct": 17.813456679544935
   },
   {
    "code": "007029",
@@ -9592,7 +10572,11 @@
    "true_shooting_pct": 88.88888888888889,
    "effective_fg_pct": 88.88888888888889,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 23.12236742212579
   },
   {
    "code": "008855",
@@ -9631,7 +10615,11 @@
    "true_shooting_pct": 43.969849246231156,
    "effective_fg_pct": 41.30434782608695,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 14.403511513025803
   },
   {
    "code": "011949",
@@ -9670,7 +10658,11 @@
    "true_shooting_pct": 37.546933667083856,
    "effective_fg_pct": 30.357142857142858,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.783038211511645
   },
   {
    "code": "005844",
@@ -9709,7 +10701,11 @@
    "true_shooting_pct": 47.36842105263158,
    "effective_fg_pct": 47.36842105263158,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": "inside",
+   "usage_pct": 11.207548045873027
   },
   {
    "code": "014115",
@@ -9748,7 +10744,11 @@
    "true_shooting_pct": 36.793183578621225,
    "effective_fg_pct": 33.673469387755105,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 20.774106786711496
   },
   {
    "code": "014120",
@@ -9787,7 +10787,11 @@
    "true_shooting_pct": 50.0,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 13.407173340506167
   },
   {
    "code": "010262",
@@ -9826,7 +10830,11 @@
    "true_shooting_pct": 53.76344086021505,
    "effective_fg_pct": 53.57142857142857,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "helper",
+   "usage_pct": 13.612299758613121
   },
   {
    "code": "003048",
@@ -9865,7 +10873,11 @@
    "true_shooting_pct": 63.45177664974619,
    "effective_fg_pct": 71.42857142857143,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 10.50656443339927
   },
   {
    "code": "012710",
@@ -9904,7 +10916,11 @@
    "true_shooting_pct": 46.13807245386192,
    "effective_fg_pct": 44.54545454545455,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 15.079591552952326
   },
   {
    "code": "003091",
@@ -9943,7 +10959,11 @@
    "true_shooting_pct": 45.955882352941174,
    "effective_fg_pct": 41.25,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "helper",
+   "usage_pct": 17.690351113948754
   },
   {
    "code": "006482",
@@ -9982,7 +11002,11 @@
    "true_shooting_pct": 54.0912667191188,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 14.115422298757302
   },
   {
    "code": "001518",
@@ -10021,7 +11045,11 @@
    "true_shooting_pct": 43.38394793926247,
    "effective_fg_pct": 43.05555555555556,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 14.196665893532838
   },
   {
    "code": "005942",
@@ -10060,7 +11088,11 @@
    "true_shooting_pct": 68.02721088435375,
    "effective_fg_pct": 65.0,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 12.554534467910166
   },
   {
    "code": "003458",
@@ -10099,7 +11131,11 @@
    "true_shooting_pct": 54.71380471380471,
    "effective_fg_pct": 52.27272727272727,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 12.94196661354182
   },
   {
    "code": "011706",
@@ -10138,7 +11174,11 @@
    "true_shooting_pct": 42.425496688741724,
    "effective_fg_pct": 40.42553191489362,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 15.728548289904836
   },
   {
    "code": "014731",
@@ -10177,7 +11217,11 @@
    "true_shooting_pct": 40.43600562587904,
    "effective_fg_pct": 39.285714285714285,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 13.471453731715629
   },
   {
    "code": "014031",
@@ -10216,7 +11260,11 @@
    "true_shooting_pct": 58.651026392961874,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 17.980303787413643
   },
   {
    "code": "013943",
@@ -10255,7 +11303,11 @@
    "true_shooting_pct": 29.566360052562416,
    "effective_fg_pct": 28.333333333333332,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 27.561645652861184
   },
   {
    "code": "015397",
@@ -10294,7 +11346,11 @@
    "true_shooting_pct": 48.87440758293839,
    "effective_fg_pct": 46.875,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 17.65419428629118
   },
   {
    "code": "006707",
@@ -10333,7 +11389,11 @@
    "true_shooting_pct": 47.916666666666664,
    "effective_fg_pct": 47.916666666666664,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": null,
+   "usage_pct": 18.156244571338913
   },
   {
    "code": "014122",
@@ -10372,7 +11432,11 @@
    "true_shooting_pct": 44.169611307420496,
    "effective_fg_pct": 35.0,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 11.301697665958303
   },
   {
    "code": "009400",
@@ -10411,7 +11475,11 @@
    "true_shooting_pct": 100.0,
    "effective_fg_pct": 100.0,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 7.642805826875163
   },
   {
    "code": "013845",
@@ -10450,7 +11518,11 @@
    "true_shooting_pct": 77.31958762886597,
    "effective_fg_pct": 66.66666666666667,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 11.589595283152981
   },
   {
    "code": "015152",
@@ -10489,7 +11561,11 @@
    "true_shooting_pct": 52.72633744855967,
    "effective_fg_pct": 51.31578947368421,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": null,
+   "usage_pct": 22.51344561146801
   },
   {
    "code": "007736",
@@ -10528,7 +11604,11 @@
    "true_shooting_pct": 39.99179655455291,
    "effective_fg_pct": 38.297872340425535,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 12.845672992511966
   },
   {
    "code": "003783",
@@ -10567,7 +11647,11 @@
    "true_shooting_pct": 50.0,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 10.4513947944897
   },
   {
    "code": "010431",
@@ -10606,7 +11690,11 @@
    "true_shooting_pct": 37.5,
    "effective_fg_pct": 37.5,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 10.90463518977279
   },
   {
    "code": "006372",
@@ -10645,7 +11733,11 @@
    "true_shooting_pct": 56.306306306306304,
    "effective_fg_pct": 62.5,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 7.607353203640906
   },
   {
    "code": "011209",
@@ -10684,7 +11776,11 @@
    "true_shooting_pct": 37.72635814889336,
    "effective_fg_pct": 36.8421052631579,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 11.594957261803259
   },
   {
    "code": "010726",
@@ -10723,7 +11819,11 @@
    "true_shooting_pct": 58.21078431372549,
    "effective_fg_pct": 53.333333333333336,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "helper",
+   "usage_pct": 17.120513132748826
   },
   {
    "code": "005793",
@@ -10762,7 +11862,11 @@
    "true_shooting_pct": 27.77777777777778,
    "effective_fg_pct": 27.77777777777778,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 10.443213460327451
   },
   {
    "code": "006509",
@@ -10801,7 +11905,11 @@
    "true_shooting_pct": 0.0,
    "effective_fg_pct": 0.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 2.429019495917729
   },
   {
    "code": "007032",
@@ -10840,7 +11948,11 @@
    "true_shooting_pct": 30.594405594405593,
    "effective_fg_pct": 27.272727272727273,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "creator",
+   "usage_pct": 20.31825125407708
   },
   {
    "code": "008186",
@@ -10879,7 +11991,11 @@
    "true_shooting_pct": 41.243654822335024,
    "effective_fg_pct": 35.714285714285715,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 21.276279721380867
   },
   {
    "code": "008912",
@@ -10918,7 +12034,11 @@
    "true_shooting_pct": 50.0,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 9.21064750851985
   },
   {
    "code": "010550",
@@ -10957,7 +12077,11 @@
    "true_shooting_pct": 62.5,
    "effective_fg_pct": 62.5,
    "next_tipoff": "2026-12-10T18:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 23.080995541040178
   },
   {
    "code": "007990",
@@ -10996,7 +12120,11 @@
    "true_shooting_pct": 34.40366972477064,
    "effective_fg_pct": 32.35294117647059,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 12.126249762292119
   },
   {
    "code": "014739",
@@ -11035,7 +12163,11 @@
    "true_shooting_pct": 35.28225806451613,
    "effective_fg_pct": 40.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 18.114144675774465
   },
   {
    "code": "001557",
@@ -11074,7 +12206,11 @@
    "true_shooting_pct": 61.93693693693693,
    "effective_fg_pct": 62.5,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "safe",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 12.606845331620287
   },
   {
    "code": "009213",
@@ -11113,7 +12249,11 @@
    "true_shooting_pct": 75.0,
    "effective_fg_pct": 75.0,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 8.161777308626727
   },
   {
    "code": "014597",
@@ -11152,7 +12292,11 @@
    "true_shooting_pct": 0.0,
    "effective_fg_pct": 0.0,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 0.0
   },
   {
    "code": "002968",
@@ -11191,7 +12335,11 @@
    "true_shooting_pct": 55.201177625122675,
    "effective_fg_pct": 53.84615384615385,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": "shooter",
+   "usage_pct": 16.17196017620946
   },
   {
    "code": "013381",
@@ -11230,7 +12378,11 @@
    "true_shooting_pct": 23.234200743494423,
    "effective_fg_pct": 11.11111111111111,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": null,
+   "usage_pct": 11.106833052519248
   },
   {
    "code": "011948",
@@ -11269,7 +12421,11 @@
    "true_shooting_pct": 46.666666666666664,
    "effective_fg_pct": 46.666666666666664,
    "next_tipoff": "2026-12-10T18:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 23.834522982399843
   },
   {
    "code": "010091",
@@ -11308,7 +12464,11 @@
    "true_shooting_pct": 33.333333333333336,
    "effective_fg_pct": 33.333333333333336,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 7.958918714568303
   },
   {
    "code": "007632",
@@ -11347,7 +12507,11 @@
    "true_shooting_pct": 50.0,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 13.65350255007605
   },
   {
    "code": "009513",
@@ -11386,7 +12550,11 @@
    "true_shooting_pct": 50.0,
    "effective_fg_pct": 50.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "shooter",
+   "usage_pct": 11.112867708586213
   },
   {
    "code": "004194",
@@ -11425,7 +12593,11 @@
    "true_shooting_pct": 38.42213114754099,
    "effective_fg_pct": 31.25,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "boom",
+   "small_sample": false,
+   "role": null,
+   "usage_pct": 21.630033223774465
   },
   {
    "code": "015102",
@@ -11464,7 +12636,11 @@
    "true_shooting_pct": 60.0,
    "effective_fg_pct": 60.0,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 12.749347400828748
   },
   {
    "code": "014219",
@@ -11503,7 +12679,11 @@
    "true_shooting_pct": 41.666666666666664,
    "effective_fg_pct": 41.666666666666664,
    "next_tipoff": "2026-12-11T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": false,
+   "role": null,
+   "usage_pct": 10.941472694871047
   },
   {
    "code": "014220",
@@ -11542,7 +12722,11 @@
    "true_shooting_pct": 43.859649122807014,
    "effective_fg_pct": 33.333333333333336,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 27.58609715975838
   },
   {
    "code": "014094",
@@ -11581,7 +12765,11 @@
    "true_shooting_pct": 75.0,
    "effective_fg_pct": 75.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 14.590162339872967
   },
   {
    "code": "012879",
@@ -11620,7 +12808,11 @@
    "true_shooting_pct": 0.0,
    "effective_fg_pct": 0.0,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 0.0
   },
   {
    "code": "009661",
@@ -11659,7 +12851,11 @@
    "true_shooting_pct": 33.333333333333336,
    "effective_fg_pct": 33.333333333333336,
    "next_tipoff": "2026-12-11T19:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 34.05090894645068
   },
   {
    "code": "011816",
@@ -11698,7 +12894,11 @@
    "true_shooting_pct": 0.0,
    "effective_fg_pct": 0.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 0.0
   },
   {
    "code": "007929",
@@ -11737,7 +12937,11 @@
    "true_shooting_pct": 0.0,
    "effective_fg_pct": 0.0,
    "next_tipoff": "2026-12-10T17:45:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 0.0
   },
   {
    "code": "007513",
@@ -11776,7 +12980,11 @@
    "true_shooting_pct": 14.285714285714286,
    "effective_fg_pct": 14.285714285714286,
    "next_tipoff": "2026-12-04T18:00:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "boom",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 12.42484438456357
   },
   {
    "code": "015402",
@@ -11815,7 +13023,11 @@
    "true_shooting_pct": 0.0,
    "effective_fg_pct": 0.0,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 9.104931078923496
   },
   {
    "code": "006544",
@@ -11854,7 +13066,11 @@
    "true_shooting_pct": 35.714285714285715,
    "effective_fg_pct": 35.714285714285715,
    "next_tipoff": "2026-12-04T17:00:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 28.970578767784716
   },
   {
    "code": "005670",
@@ -11893,7 +13109,11 @@
    "true_shooting_pct": 0.0,
    "effective_fg_pct": 0.0,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 15.462243777735392
   },
   {
    "code": "009005",
@@ -11932,7 +13152,11 @@
    "true_shooting_pct": 30.737704918032787,
    "effective_fg_pct": 25.0,
    "next_tipoff": "2026-12-10T19:45:00Z",
-   "status": "out"
+   "status": "out",
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 7.154459143771036
   },
   {
    "code": "011157",
@@ -11971,7 +13195,11 @@
    "true_shooting_pct": 22.371364653243848,
    "effective_fg_pct": 23.529411764705884,
    "next_tipoff": "2026-12-10T19:30:00Z",
-   "status": null
+   "status": null,
+   "consistency": "boom",
+   "small_sample": true,
+   "role": "inside",
+   "usage_pct": 20.319077519320807
   },
   {
    "code": "014277",
@@ -12010,7 +13238,11 @@
    "true_shooting_pct": 0.0,
    "effective_fg_pct": 0.0,
    "next_tipoff": "2026-12-04T19:15:00Z",
-   "status": null
+   "status": null,
+   "consistency": "bal",
+   "small_sample": true,
+   "role": null,
+   "usage_pct": 17.663319467627552
   }
  ]
 }

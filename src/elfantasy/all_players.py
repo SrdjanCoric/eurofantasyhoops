@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from . import tags_and_roles
 from .fantasy_join import FantasyValues
 from .gamelog import Line
 from .site_status import _name_key
@@ -40,7 +41,7 @@ def _next_tipoffs(games: list[dict]) -> dict[str, str]:
 
 
 def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: str | None,
-         status: str | None) -> dict:
+         status: str | None, usage: float | None) -> dict:
     count = len(played)
     total = lambda number: sum(number(l) for l in played)
     per_game = lambda number: total(number) / count
@@ -51,9 +52,17 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
     ft_made, ft_tried = total(lambda l: l.free_throws_made), total(lambda l: l.free_throws_attempted)
     shots = two_tried + three_tried
     price = values.price
+    position = player["position"][0] if player["position"] else None
+    minutes = per_game(lambda l: l.minutes)
+    per30 = lambda number: per_game(number) / minutes * 30
+    role = tags_and_roles.role(
+        games=count, minutes=minutes, pts30=per30(lambda l: l.points), ast30=per30(lambda l: l.assists),
+        reb30=per30(lambda l: l.rebounds), three_share=_share(three_tried, shots, scale=1.0),
+        usage_pct=usage, position=position,
+    )
     return {
         "code": player["code"],
-        "position": player["position"][0] if player["position"] else None,
+        "position": position,
         "club": player["club"],
         "fantasy_id": player["fantasy_id"],
         "credits": price,
@@ -63,7 +72,7 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
         "last3": _mean(fantasy[-3:]),
         "last5": _mean(fantasy[-5:]),
         "points_per_credit": fantasy_points / price if price else None,
-        "minutes": per_game(lambda l: l.minutes),
+        "minutes": minutes,
         "pir": per_game(lambda l: l.pir),
         "points": per_game(lambda l: l.points),
         "rebounds": per_game(lambda l: l.rebounds),
@@ -89,6 +98,10 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
         "effective_fg_pct": _share(two_made + 1.5 * three_made, shots),
         "next_tipoff": next_tipoff,
         "status": status,
+        "consistency": tags_and_roles.consistency(fantasy),
+        "small_sample": tags_and_roles.small_sample(count),
+        "role": role,
+        "usage_pct": usage,
     }
 
 
@@ -107,6 +120,7 @@ def build(lines: list[Line], players: list[dict], games: list[dict], fantasy: di
         if line.played and line.player_code in known:
             season[line.player_code].append(line)
     next_tipoff = _next_tipoffs(games)
+    clubs = tags_and_roles.club_games(lines)
     status = {e["player_code"]: e["status"] for e in injuries["entries"] if e["status"] in SHOWN_STATUSES}
 
     def when(line: Line) -> tuple:
@@ -118,7 +132,7 @@ def build(lines: list[Line], players: list[dict], games: list[dict], fantasy: di
         player = known[code]
         rows.append(_row(
             player, sorted(played, key=when), fantasy.get(code, FantasyValues()),
-            next_tipoff.get(player["club"]), status.get(code),
+            next_tipoff.get(player["club"]), status.get(code), tags_and_roles.usage_pct(played, clubs),
         ))
     rows.sort(key=lambda r: (-r["fantasy_points"], _name_key(known[r["code"]]["name"]), r["code"]))
     return {"players": rows}

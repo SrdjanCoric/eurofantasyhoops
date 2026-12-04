@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { AllPlayersRow } from "@/lib/site-data";
 import { props, renderTable, small } from "./all-players-helpers";
 import { sampleData } from "./standings-helpers";
 
@@ -157,13 +158,28 @@ describe("missing values", () => {
 
 describe("the Role picker", () => {
   it("is not shown while no row carries a role", () => {
-    const { picker } = renderTable();
-    expect(picker("Role")).toBeNull();
     expect(renderTable(small(2, (r) => (r.role = null))).picker("Role")).toBeNull();
   });
 
+  it("shows with the sample's roles, in the stated order, and keeps exactly the players of the chosen role", async () => {
+    const { picker, names, rows } = renderTable();
+    const role = picker("Role")!;
+    expect(optionTexts(role)).toEqual(["Role", "Creator", "Go-to scorer", "Shooter", "Inside scorer", "Role player"]);
+    const data = sampleData();
+    const nameOf = new Map(data.players.map((p) => [p.code, p.name]));
+    const user = userEvent.setup();
+    for (const [label, value] of [["Creator", "creator"], ["Go-to scorer", "scorer"], ["Shooter", "shooter"], ["Inside scorer", "inside"], ["Role player", "helper"]]) {
+      await user.selectOptions(role, label);
+      const expected = data.allPlayers.players.filter((r) => r.role === value).map((r) => nameOf.get(r.code));
+      expect(expected.length).toBeGreaterThan(0);
+      expect(names()).toEqual(expected);
+    }
+    await user.selectOptions(role, "Role");
+    expect(rows()).toHaveLength(data.allPlayers.players.length);
+  });
+
   it("shows with the five roles once rows carry one, and keeps the players of the chosen role", async () => {
-    const roles = ["creator", "scorer", "shooter", "inside", "helper", null, "scorer"];
+    const roles: AllPlayersRow["role"][] = ["creator", "scorer", "shooter", "inside", "helper", null, "scorer"];
     const { picker, names, section } = renderTable(small(7, (r, i) => (r.role = roles[i])));
     const role = picker("Role")!;
     expect(optionTexts(role)).toEqual(["Role", "Creator", "Go-to scorer", "Shooter", "Inside scorer", "Role player"]);
@@ -270,7 +286,7 @@ describe("Clear filters", () => {
   });
 
   it("shows when a Role is chosen", async () => {
-    const view = renderTable(small(3, (r, i) => (r.role = ["creator", "scorer", null][i])));
+    const view = renderTable(small(3, (r, i) => (r.role = (["creator", "scorer", null] as const)[i])));
     await userEvent.setup().selectOptions(view.picker("Role")!, "Creator");
     expect(clear(view.button)).not.toBeNull();
   });

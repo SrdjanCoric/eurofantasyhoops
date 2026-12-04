@@ -448,6 +448,10 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent-text)}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.2px;border-radius:6px;padding:1px 5px;line-height:1.5;white-space:nowrap}
 .tag-day{color:var(--ink2);background:var(--card);border:1px solid var(--line2)}
+.tag-safe{color:var(--green);background:color-mix(in srgb,var(--green2) 22%,transparent)}
+.tag-bal{color:var(--amber);background:color-mix(in srgb,var(--amber) 22%,transparent)}
+.tag-boom{color:var(--red-ink);background:color-mix(in srgb,var(--red) 22%,transparent)}
+.tag-small{font-size:11px;font-weight:600;letter-spacing:.33px;text-transform:uppercase;color:var(--ink2);background:var(--line);border:1px solid var(--line);border-radius:99px;padding:1px 6px}
 .dt td.hi{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--accent) 11%,transparent)}
 .dt.sticky th:first-child,.dt.sticky td:first-child{position:sticky;left:0;z-index:1}
 .dt.sticky td:first-child{background:var(--card);box-shadow:7px 0 9px -7px var(--line2)}
@@ -466,7 +470,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   #players-table td:first-child .who{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;position:relative;width:40vw;max-width:164px}
   #players-table .who .av{width:26px;height:26px}
   #players-table td:first-child .who>a{flex:0 0 calc(100% - 30px);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
-  #players-table .who .tag,#players-table .who .pill{flex:none;font-size:10.5px;line-height:1.45;padding:0 4px;letter-spacing:0;border-radius:5px;white-space:nowrap}
+  #players-table .who .tag,#players-table .who .tag-small,#players-table .who .pill{flex:none;font-size:10.5px;line-height:1.45;padding:0 4px;letter-spacing:0;border-radius:5px;white-space:nowrap}
 }
 
 /* ---------- dashboard all-players filters and follow stars (components/AllPlayersFilters; mock-up #all-players) ----------

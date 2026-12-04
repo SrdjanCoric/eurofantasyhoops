@@ -52,7 +52,11 @@
           "true_shooting_pct",
           "effective_fg_pct",
           "next_tipoff",
-          "status"
+          "status",
+          "consistency",
+          "small_sample",
+          "role",
+          "usage_pct"
         ],
         "properties": {
           "code": {
@@ -233,6 +237,37 @@
               null
             ],
             "description": "His status in injuries.json when it is out or doubtful; null otherwise."
+          },
+          "consistency": {
+            "enum": [
+              "safe",
+              "bal",
+              "boom"
+            ],
+            "description": "Our consistency tag from the swing of his fantasy points (population standard deviation / mean): fewer than 5 games bal; a mean of 0 or below boom; swing below 0.7 safe, below 1.0 bal, else boom."
+          },
+          "small_sample": {
+            "type": "boolean",
+            "description": "True when he has played fewer than 8 games."
+          },
+          "role": {
+            "enum": [
+              "creator",
+              "scorer",
+              "shooter",
+              "inside",
+              "helper",
+              null
+            ],
+            "description": "Our role for him, the first that fits: null with fewer than 4 games or fewer than 9 minutes a game; scorer with usage_pct 23.5 or more and 15 or more points per 30 minutes; creator with 4.3 or more assists per 30 minutes; inside with under 0.33 of his shots threes and a center or 5.5 or more rebounds per 30 minutes; shooter with 0.4 or more of his shots threes; otherwise helper."
+          },
+          "usage_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Our usage %: 100 x his attacks finished x his clubs' game lengths / (his minutes x his clubs' attacks finished), over his games; an attack finished is a field-goal attempt, 0.44 of a free-throw attempt or a turnover, and a game length is the club's player minutes / 5. Null when his minutes or the club attacks add up to 0."
           }
         }
       }
