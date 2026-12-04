@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 import requests
 
-from elfantasy import site_data
+from elfantasy import injury_list, site_data
 from test_site_data import FILES, REPO, League, league, read, run, snapshot, with_identity  # noqa: F401
 
 PNG = b"\x89PNG\r\n\x1a\nfake png body"
@@ -67,6 +67,12 @@ class Server:
 def server(monkeypatch, league) -> Server:
     served = Server()
     monkeypatch.setattr(requests.Session, "request", served.request)
+
+    def no_report(ttl=None):
+        raise OSError("the injury report is not served in these tests")
+
+    # Only image downloads go through this server; the injury report is tested elsewhere.
+    monkeypatch.setattr(injury_list, "fetch_report", no_report)
     monkeypatch.delenv("EFH_IMAGES", raising=False)
     return served
 

@@ -219,3 +219,20 @@ def test_a_suffix_on_the_feed_s_surname_does_not_create_a_second_player(monkeypa
     ]})
     roster = [Player(code="1", name="WASHINGTON JR, TYTY", team_code="ASV", position="Guard")]
     assert overrides.supplement(roster) == roster
+
+
+def test_a_game_time_decision_counts_as_doubtful_in_the_projections_and_new_fields_are_accepted(tmp_path):
+    from datetime import date
+
+    from elfantasy.models import InjuryStatus
+    from elfantasy.overrides import injuries
+
+    path = tmp_path / "injuries.json"
+    path.write_text(json.dumps({"injuries": [
+        {"player": "Shane Larkin", "club": "ULK", "status": "gtd", "until": "2026-12-10",
+         "round": "Round 16", "source": "club (3 Dec)", "body_part": "Hamstring",
+         "return_date": "2026-12-12", "source_url": "https://example.org/x", "checked": "2026-12-03"},
+    ]}))
+
+    [larkin] = injuries(path, today=date(2026, 12, 4))
+    assert (larkin.player_name, larkin.status, larkin.round_label) == ("Shane Larkin", InjuryStatus.DOUBTFUL, "Round 16")

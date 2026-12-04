@@ -3,8 +3,13 @@
     "Injuries the BasketNews report does not carry yet, checked by hand",
     "against other sources. Each entry stops counting after its 'until'",
     "date, so a stale one drops out on its own instead of keeping a fit",
-    "player on the sidelines. BasketNews wins whenever it lists the same",
-    "player, since it is updated daily."
+    "player on the sidelines. On the site's injury list a manual entry",
+    "wins over the daily report. The projections still let BasketNews win",
+    "whenever it lists the same player, since it is updated daily.",
+    "Status: out, doubtful, gtd (game-time decision), expected, unknown or",
+    "available. An entry still in date needs 'source_url' and 'checked'",
+    "(YYYY-MM-DD, the day it was last checked); 'body_part' and",
+    "'return_date' (YYYY-MM-DD) are optional."
   ],
   "injuries": [
     {

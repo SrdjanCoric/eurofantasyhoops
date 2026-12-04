@@ -1,0 +1,642 @@
+"""The site's injury list: one entry per player, merged from every source the package reads.
+
+Each source makes at most one **claim** per player: one of the six site statuses, or ``fit``
+("this source says he can play"). Claims are matched to players, limited to the rounds they
+cover, merged by source rank, and given a short note built from facts, never copied from a
+source's sentence. The rules are fixed in the README section "The site's injury list".
+
+The projections keep their own, separate merge in :mod:`elfantasy.analyze`.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from dataclasses import dataclass, field, replace
+from datetime import date, datetime, time, timezone
+from pathlib import Path
+from typing import Iterable, Mapping
+
+from . import config, http
+from .models import Game, Player, Team
+from .scrape import ReportRow, report_rows
+
+STATUSES = ("out", "doubtful", "gtd", "expected", "not_in_squad", "unknown")
+FIT = "fit"
+#: Most serious first; decides between claims of one rank whose times are equal or unknown.
+SERIOUSNESS = ("out", "doubtful", "not_in_squad", "gtd", "unknown", "expected", FIT)
+
+#: Placeholder players the package makes for fantasy rows the league feed does not list.
+_PLACEHOLDER = "FG-"
+
+#: (league code, league spelling ``SURNAME, FIRST NAMES``, club) of every player in players.json.
+Person = tuple[str, str, str]
+
+
+@dataclass(frozen=True)
+class Source:
+    """What a source brings: its name and page, its rank (lower is trusted more) and its value table.
+
+    ``outcomes`` maps the source's own values, compared without capitals or surrounding spaces,
+    to the seven outcomes; a value it does not list is Unknown.
+    """
+
+    name: str
+    rank: int
+    kind: str
+    url: str | None
+    outcomes: Mapping[str, str] = field(default_factory=dict)
+
+
+MANUAL = Source("Manual", 1, "report", None, {
+    "out": "out", "doubtful": "doubtful", "gtd": "gtd", "expected": "expected",
+    "unknown": "unknown", "available": FIT,
+})
+BASKETNEWS = Source("BasketNews", 2, "report", config.BASKETNEWS_INJURY_URL, {
+    "out": "out", "doubtful": "doubtful", "questionable": "gtd", "game-time": "gtd", "uncertain": "unknown",
+    "expected": "expected", "probable": "expected", "available": FIT, "ready": FIT,
+})
+FANTASY = Source("Fantasy game", 3, "fantasy_game", config.FANTASY_GAME_URL)
+SQUAD = Source("Squad rule", 4, "squad_rule", None)
+
+
+@dataclass(frozen=True)
+class Return:
+    """When a source says a player is expected back."""
+
+    round: int | None = None
+    date: date | None = None
+    season_over: bool = False
+
+
+@dataclass(frozen=True)
+class Row:
+    """One player row of a report source, in the source's own terms.
+
+    ``text`` is free text the fact rules read (BasketNews' comment and round label); a source
+    that has fields of its own gives ``injury_type``, ``expected_return`` and ``updated`` instead.
+    ``name``, ``url`` and ``note`` are set only by the manual file, whose entries carry their own.
+    """
+
+    player: str
+    club: str
+    value: str
+    round_label: str = ""
+    text: str = ""
+    injury_type: str | None = None
+    expected_return: Return | None = None
+    updated: datetime | None = None
+    name: str | None = None
+    url: str | None = None
+    note: str | None = None
+
+
+@dataclass(frozen=True)
+class Claim:
+    """One source's word on one player.
+
+    ``rounds`` is the rounds the claim names; empty when it names none, which means the club's
+    next round unless ``open_ended``.
+    """
+
+    player_code: str
+    club: str
+    outcome: str
+    rank: int
+    kind: str
+    name: str
+    url: str | None
+    updated: datetime | None
+    rounds: tuple[int, ...] = ()
+    open_ended: bool = False
+    reason: str = "none"
+    injury_type: str | None = None
+    type_from_field: bool = False
+    expected_return: Return | None = None
+    note: str | None = None
+    #: The round of the club's last played game, for a squad-rule claim.
+    squad_round: int | None = None
+
+
+@dataclass
+class Reading:
+    """What one source gave this build, and the row it gets in the per-source report."""
+
+    source: Source
+    read: bool
+    reason: str | None = None
+    rows_read: int = 0
+    rows_skipped: int = 0
+    updated: datetime | None = None
+    claims: list[Claim] = field(default_factory=list)
+    #: One line per name that matched nobody or more than one player.
+    unmatched: list[str] = field(default_factory=list)
+
+
+def unread(source: Source, reason: str) -> Reading:
+    return Reading(source, read=False, reason=reason)
+
+
+# --- Names --------------------------------------------------------------------------
+
+_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
+
+
+def _words(name: str) -> frozenset[str]:
+    decomposed = unicodedata.normalize("NFKD", name)
+    plain = "".join(c for c in decomposed if not unicodedata.combining(c)).lower()
+    plain = re.sub(r"['’]", "", plain)
+    return frozenset(w for w in re.findall(r"[a-z0-9]+", plain) if len(w) > 1 and w not in _SUFFIXES)
+
+
+def _fits(name: str, club: str, people: Iterable[Person]) -> list[str]:
+    """The codes the first name rule that fits anyone at ``club`` fits."""
+    wanted = _words(name)
+    at_club = [(code, spelling) for code, spelling, where in people if where == club]
+    rules = (
+        lambda spelling: _words(spelling) == wanted,
+        lambda spelling: bool(surname := _words(spelling.split(",")[0])) and surname <= wanted,
+    )
+    for rule in rules:
+        hits = [code for code, spelling in at_club if rule(spelling)]
+        if hits:
+            return hits
+    return []
+
+
+def match(name: str, club: str, people: Iterable[Person]) -> str | None:
+    """The code of the one player at ``club`` a source's ``name`` means, or ``None``.
+
+    First rule: the same name parts, in any order. Second: every word of his surname (the league
+    spelling before the comma) is in the name. The first rule that fits exactly one player wins;
+    a rule that fits two or more ends the matching with no player.
+    """
+    hits = _fits(name, club, people)
+    return hits[0] if len(hits) == 1 else None
+
+
+def _matched(source: str, name: str, club: str, people: list[Person], reading: Reading) -> str | None:
+    """``match``, counting and recording a name that matches nobody or more than one player."""
+    hits = _fits(name, club, people)
+    if len(hits) == 1:
+        return hits[0]
+    reading.rows_skipped += 1
+    reading.unmatched.append(f"{source}: {name} ({club}) matches {'more than one player' if hits else 'no player'}")
+    return None
+
+
+# --- Facts from free text -----------------------------------------------------------
+
+_BODY_PARTS = {
+    word: word.capitalize()
+    for word in (
+        "ankle knee foot toe heel achilles calf shin hamstring thigh quadriceps groin hip back rib "
+        "abdominal oblique shoulder elbow wrist hand finger thumb neck head nose eye jaw"
+    ).split()
+}
+_BODY_PARTS.update({"quad": "Quadriceps", "ribs": "Rib"})
+# "back" is a body part only beside an injury word; "expected to be back on Monday" means return.
+_BACK_INJURY = re.compile(r"\b(?:back\s+(?:injury|pain|spasms?|soreness)|lower\s+back)\b")
+_ILLNESS = {"illness", "ill", "flu", "virus", "sick", "fever"}
+
+
+def text_facts(text: str) -> tuple[str, str | None]:
+    """(reason, injury type) read from free text by the fixed word rules, nothing else.
+
+    One body part found: an injury of that part. Two or more different ones: no reason at all.
+    """
+    lowered = text.lower()
+    words = set(re.findall(r"[a-z]+", lowered))
+    if not _BACK_INJURY.search(lowered):
+        words.discard("back")
+    parts = {_BODY_PARTS[w] for w in words if w in _BODY_PARTS}
+    if len(parts) == 1:
+        return "injury", parts.pop()
+    if parts:
+        return "none", None
+    if words & _ILLNESS:
+        return "illness", None
+    if "coach" in words:
+        return "coach", None
+    return "none", None
+
+
+# --- Which rounds a claim names -----------------------------------------------------
+
+_OPEN_ENDED = ("indefinite", "long-term", "several weeks", "season")
+_ROUNDS = re.compile(r"rounds?\s*(\d+)(?:\s*[-–]\s*(\d+))?", re.I)
+
+
+def cover(label: str) -> tuple[tuple[int, ...], bool]:
+    """(rounds named, open-ended) for a round label: "Round 2-3" names 2 and 3."""
+    if any(word in label.lower() for word in _OPEN_ENDED):
+        return (), True
+    found = _ROUNDS.search(label)
+    if not found:
+        return (), False
+    first = int(found.group(1))
+    last = int(found.group(2)) if found.group(2) else first
+    return tuple(range(first, last + 1)), False
+
+
+# --- The sources --------------------------------------------------------------------
+
+
+def _midnight(day: str) -> datetime:
+    return datetime.combine(date.fromisoformat(day), time(0), tzinfo=timezone.utc)
+
+
+def rows_reading(source: Source, rows: list[Row], people: list[Person]) -> Reading:
+    """The claims of a report source's rows: its value table, its facts, matched by name and club."""
+    reading = Reading(source, read=True, rows_read=len(rows))
+    for row in rows:
+        code = _matched(source.name, row.player, row.club, people, reading)
+        if code is None:
+            continue
+        if row.injury_type:
+            reason, injury_type = "injury", row.injury_type
+        else:
+            reason, injury_type = text_facts(row.text)
+        rounds, open_ended = cover(row.round_label)
+        reading.claims.append(Claim(
+            player_code=code, club=row.club,
+            outcome=source.outcomes.get(row.value.strip().lower(), "unknown"),
+            rank=source.rank, kind=source.kind, name=row.name or source.name,
+            url=row.url or source.url, updated=row.updated,
+            rounds=rounds, open_ended=open_ended, reason=reason, injury_type=injury_type,
+            type_from_field=bool(row.injury_type), expected_return=row.expected_return, note=row.note,
+        ))
+    times = [c.updated for c in reading.claims if c.updated]
+    reading.updated = max(times, default=None)
+    return reading
+
+
+_REQUIRED = ("player", "club", "status", "until", "source")
+_DATES = ("until", "checked", "return_date")
+
+
+def _is_day(value) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def manual_problems(doc: dict, today: date) -> list[str]:
+    """One line per broken entry of the manual file, naming it; empty when the file is sound.
+
+    An entry whose ``until`` day has not passed must say where it was checked and when.
+    """
+    problems = []
+    for number, entry in enumerate(doc.get("injuries", []), start=1):
+        name = f"entry {number} ({entry.get('player', '?')}, {entry.get('club', '?')})"
+        found = [f"{key} is missing" for key in _REQUIRED if not entry.get(key)]
+        found += [
+            f"{key} {entry[key]!r} is not a YYYY-MM-DD date"
+            for key in _DATES if entry.get(key) and not _is_day(entry[key])
+        ]
+        if entry.get("status") and entry["status"] not in MANUAL.outcomes:
+            found.append(f"status {entry['status']!r} is not one of {', '.join(MANUAL.outcomes)}")
+        if not found and date.fromisoformat(entry["until"]) >= today:
+            found += [f"an entry still in date needs {key}" for key in ("source_url", "checked") if not entry.get(key)]
+        problems += [f"{name}: {problem}" for problem in found]
+    return problems
+
+
+def manual_reading(doc: dict, people: list[Person], today: date) -> Reading:
+    """The manual file's entries; one whose ``until`` day is before today gives no claim."""
+    entries = doc.get("injuries", [])
+    current = [e for e in entries if date.fromisoformat(e["until"]) >= today]
+    rows = [
+        Row(
+            player=e["player"], club=e["club"], value=e["status"], round_label=e.get("round", ""),
+            injury_type=e.get("body_part") or None,
+            expected_return=Return(date=date.fromisoformat(e["return_date"])) if e.get("return_date") else None,
+            updated=_midnight(e["checked"]), name=e["source"], url=e["source_url"],
+            note=e.get("note") or None,
+        )
+        for e in current
+    ]
+    reading = rows_reading(MANUAL, rows, people)
+    reading.rows_read = len(entries)
+    return reading
+
+
+def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list[Person]) -> Reading:
+    """BasketNews' rows, as of the moment the copy of the page in use was downloaded."""
+    if not rows:
+        return unread(BASKETNEWS, "no player rows could be read")
+    reading = rows_reading(BASKETNEWS, [
+        Row(player=r.player, club=r.club, value=r.status, round_label=r.round_label,
+            text=f"{r.comment} {r.round_label}", updated=fetched)
+        for r in rows
+    ], people)
+    reading.updated = fetched
+    return reading
+
+
+def _chance_outcome(chance: float) -> str | None:
+    if chance <= 0:
+        return "out"
+    if chance < 0.5:
+        return "doubtful"
+    if chance < 0.75:
+        return "gtd"
+    if chance < 1:
+        return "expected"
+    return None
+
+
+def fantasy_reading(doc: dict, people: list[Person]) -> Reading:
+    """The fantasy game's flags: a chance of playing below 1, for the round its file names."""
+    players = doc.get("players", [])
+    fetched = _midnight(doc["fetched"])
+    reading = Reading(FANTASY, read=True, rows_read=len(players), updated=fetched)
+    for row in players:
+        code = _matched(FANTASY.name, row["player"], row["club"], people, reading)
+        if code is None:
+            continue
+        outcome = _chance_outcome(row["chance"])
+        if outcome is None:
+            continue
+        reading.claims.append(Claim(
+            player_code=code, club=row["club"], outcome=outcome, rank=FANTASY.rank, kind=FANTASY.kind,
+            name=FANTASY.name, url=FANTASY.url, updated=fetched, rounds=(doc["round"],),
+        ))
+    return reading
+
+
+def _utc(moment: datetime) -> datetime:
+    return moment.replace(tzinfo=timezone.utc) if moment.tzinfo is None else moment.astimezone(timezone.utc)
+
+
+def squad_reading(players: list[Player], games: list[Game], gamelog: list, people: list[Person]) -> Reading:
+    """Rostered players left off their club's last box score altogether: not in squad.
+
+    A club whose last game has no box-score lines at all is not judged: no box score was read.
+    """
+    played = sorted((g for g in games if g.played and g.date), key=lambda g: (_utc(g.date), g.game_code))
+    reading = Reading(SQUAD, read=True, updated=_utc(played[-1].date) if played else None)
+    last: dict[str, Game] = {}
+    for g in played:
+        last[g.home_code] = last[g.away_code] = g
+    on_box: dict[int, set[str]] = {}
+    for line in gamelog:
+        on_box.setdefault(line.game_code, set()).add(line.player_code)
+    clubs = {code: club for code, _, club in people}
+    for player in players:
+        g = last.get(player.team_code)
+        if (
+            g is None or not player.code or player.code.startswith(_PLACEHOLDER)
+            or clubs.get(player.code) != player.team_code or g.game_code not in on_box
+        ):
+            continue
+        reading.rows_read += 1
+        if player.code in on_box[g.game_code]:
+            continue
+        reading.claims.append(Claim(
+            player_code=player.code, club=player.team_code, outcome="not_in_squad", rank=SQUAD.rank,
+            kind=SQUAD.kind, name="EuroLeague box score", url=f"/match/{g.season}-{g.game_code}/",
+            updated=_utc(g.date), squad_round=g.round_number,
+        ))
+    return reading
+
+
+# --- The note -----------------------------------------------------------------------
+
+
+def _rounds_text(rounds: list[int]) -> str:
+    return f"round {rounds[0]}" if len(rounds) == 1 else f"rounds {rounds[0]}–{rounds[-1]}"
+
+
+def note(
+    status: str, rounds: list[int], open_ended: bool, *, reason: str = "none",
+    injury_type: str | None = None, type_from_field: bool = False,
+    expected_return: Return | None = None, own_note: str | None = None,
+    squad_round: int | None = None, fantasy_out: bool = False,
+) -> str:
+    """The entry's note, built from its facts by the fixed sentence table."""
+    parts: list[str] = []
+    if own_note:
+        parts.append(own_note)
+    else:
+        if type_from_field and injury_type:
+            parts.append(f"{injury_type[:1].upper()}{injury_type[1:]}.")
+        elif reason == "injury" and injury_type:
+            parts.append(f"{injury_type} injury.")
+        elif reason == "illness":
+            parts.append("Illness.")
+        elif reason == "coach":
+            parts.append("Coach's decision.")
+        r = _rounds_text(rounds)
+        parts.append({
+            "out": "Out with no return date." if open_ended else f"Out of {r}.",
+            "doubtful": f"Doubtful for {r}.",
+            "gtd": f"Game-time decision for {r}.",
+            "expected": f"Expected to play in {r}.",
+            "unknown": f"On the injury report for {r}. No details given.",
+            "not_in_squad": f"Not in the round {squad_round} squad. No reason given.",
+        }[status])
+    if expected_return:
+        if expected_return.season_over:
+            parts.append("Out for the rest of the season.")
+        elif expected_return.date:
+            parts.append(f"Expected back on {expected_return.date.day} {expected_return.date:%b}.")
+        elif expected_return.round is not None:
+            parts.append(f"Expected back in round {expected_return.round}.")
+    if fantasy_out:
+        parts.append("The fantasy game lists him as out.")
+    return " ".join(parts)
+
+
+# --- Merging ------------------------------------------------------------------------
+
+
+def _stamp(moment: datetime | None) -> str | None:
+    return _utc(moment).strftime("%Y-%m-%dT%H:%M:%SZ") if moment else None
+
+
+def _next_rounds(games: list[Game]) -> dict[str, int]:
+    """Each club's next round: the round of its earliest unplayed game by tip-off."""
+    undated = datetime.max.replace(tzinfo=timezone.utc)
+    upcoming = sorted(
+        (g for g in games if not g.played),
+        key=lambda g: (_utc(g.date) if g.date else undated, g.game_code),
+        reverse=True,
+    )
+    rounds: dict[str, int] = {}
+    for g in upcoming:
+        rounds[g.home_code] = rounds[g.away_code] = g.round_number
+    return rounds
+
+
+def _current(claim: Claim, next_round: int | None) -> Claim | None:
+    """The claim limited to rounds not yet passed, or ``None`` once it has passed."""
+    if next_round is None:
+        return None
+    if claim.open_ended or not claim.rounds:
+        return replace(claim, rounds=(next_round,))
+    left = tuple(r for r in claim.rounds if r >= next_round)
+    return replace(claim, rounds=left) if left else None
+
+
+def _ordered(claims: list[Claim]) -> list[Claim]:
+    """Best rank first; within a rank newer facts first, then the more serious outcome.
+
+    When any claim of a rank has no time, that rank is ordered by seriousness alone.
+    """
+    out: list[Claim] = []
+    for rank in sorted({c.rank for c in claims}):
+        same = [c for c in claims if c.rank == rank]
+        timed = all(c.updated for c in same)
+        out += sorted(same, key=lambda c: (
+            -_utc(c.updated).timestamp() if timed else 0, SERIOUSNESS.index(c.outcome),
+        ))
+    return out
+
+
+def _entry(claims: list[Claim]) -> dict | None:
+    ordered = _ordered(claims)
+    deciding = ordered[0]
+    if deciding.outcome == FIT:
+        return None
+    fantasy = next((c for c in claims if c.kind == "fantasy_game"), None)
+    upgraded = (
+        deciding.kind == "report" and deciding.outcome in ("doubtful", "gtd", "unknown")
+        and fantasy is not None and fantasy.outcome == "out"
+    )
+    status = "out" if upgraded else deciding.outcome
+    facts = next((c for c in ordered if c.reason != "none" or c.injury_type), None)
+    back = next((c.expected_return for c in ordered if c.expected_return), None)
+    reason = facts.reason if facts else "none"
+    injury_type = facts.injury_type if facts else None
+    rounds = list(deciding.rounds)
+    return {
+        "player_code": deciding.player_code,
+        "club": deciding.club,
+        "status": status,
+        "note": note(
+            status, rounds, deciding.open_ended, reason=reason, injury_type=injury_type,
+            type_from_field=bool(facts and facts.type_from_field), expected_return=back,
+            own_note=deciding.note, squad_round=deciding.squad_round, fantasy_out=upgraded,
+        ),
+        "rounds": rounds,
+        "open_ended": deciding.open_ended,
+        "reason": reason,
+        "injury_type": injury_type,
+        "expected_return": None if back is None else {
+            "round": back.round,
+            "date": back.date.isoformat() if back.date else None,
+            "season_over": back.season_over,
+        },
+        "source": {"name": deciding.name, "url": deciding.url, "kind": deciding.kind},
+        "updated": _stamp(deciding.updated),
+    }
+
+
+def _sort_name(name: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", name)
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
+
+
+def build(readings: list[Reading], games: list[Game], names: dict[str, str]) -> dict:
+    """``injuries.json``: the per-source report and one entry per listed player."""
+    next_rounds = _next_rounds(games)
+    by_player: dict[str, list[Claim]] = {}
+    for reading in readings:
+        for claim in reading.claims:
+            current = _current(claim, next_rounds.get(claim.club))
+            if current:
+                by_player.setdefault(current.player_code, []).append(current)
+    entries = [e for e in (_entry(claims) for claims in by_player.values()) if e]
+    entries.sort(key=lambda e: (_sort_name(names.get(e["player_code"], "")), e["player_code"]))
+    read = [r.updated for r in readings if r.read and r.updated]
+    return {
+        "updated_at": _stamp(max(read, key=_utc)) if read else None,
+        "sources": [
+            {
+                "name": r.source.name,
+                "rank": r.source.rank,
+                "read": r.read,
+                "reason": None if r.read else r.reason,
+                "rows_read": r.rows_read if r.read else 0,
+                "rows_skipped": r.rows_skipped if r.read else 0,
+                "updated": _stamp(r.updated) if r.read else None,
+            }
+            for r in sorted(readings, key=lambda r: r.source.rank)
+        ],
+        "entries": entries,
+    }
+
+
+# --- One build's sources ------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Inputs:
+    """What a build has to read: each source's content, or the reason it could not be read."""
+
+    manual: dict | str
+    report: tuple[str, datetime | None] | str
+    flags: dict | str
+    today: date
+
+
+def fetch_report(ttl: int | None = None) -> tuple[str, datetime | None]:
+    """The BasketNews page and when the copy in use was downloaded.
+
+    A failed download raises even when an old copy is cached: the site list never reuses old claims.
+    """
+    url = config.BASKETNEWS_INJURY_URL
+    page = http.get_text(url, ttl=ttl, suffix=".html", allow_stale=False)
+    return page, http.saved_at(url, suffix=".html")
+
+
+def _json(path: Path) -> dict | str:
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return f"{path.name} could not be read: {error}"
+    return doc if isinstance(doc, dict) else f"{path.name} is not a JSON object"
+
+
+def load_inputs(manual: Path, flags: Path, *, ttl: int | None, today: date) -> Inputs:
+    """Read the manual file and the flags file, and download the report page; never raises."""
+    try:
+        report: tuple[str, datetime | None] | str = fetch_report(ttl)
+    except Exception as error:  # noqa: BLE001 - any failure to fetch means "not read"
+        report = f"the page could not be fetched: {error}"
+    doc = _json(manual)
+    if isinstance(doc, dict) and (problems := manual_problems(doc, today)):
+        doc = f"{manual.name} fails its check: " + "; ".join(problems)
+    return Inputs(manual=doc, report=report, flags=_json(flags), today=today)
+
+
+def readings(inputs: Inputs, teams: list[Team], players: list[Player], games: list[Game],
+             gamelog: list, people: list[Person]) -> list[Reading]:
+    """Every source's reading for this build, the unreadable ones included."""
+    out = [
+        unread(MANUAL, inputs.manual) if isinstance(inputs.manual, str)
+        else manual_reading(inputs.manual, people, inputs.today),
+        unread(BASKETNEWS, inputs.report) if isinstance(inputs.report, str)
+        else report_reading(report_rows(inputs.report[0], teams), inputs.report[1], people),
+    ]
+    if isinstance(inputs.flags, str):
+        out.append(unread(FANTASY, inputs.flags))
+    else:
+        try:
+            out.append(fantasy_reading(inputs.flags, people))
+        except (KeyError, TypeError, ValueError) as error:
+            out.append(unread(FANTASY, f"the flags file could not be read: {error!r}"))
+    out.append(squad_reading(players, games, gamelog, people))
+    return out
+
+
+def messages(found: list[Reading]) -> list[str]:
+    """The lines the command prints: each source not read, and each name that matched no one player."""
+    lines = [f"{r.source.name}: not read: {r.reason}" for r in found if not r.read]
+    return lines + [line for r in found for line in r.unmatched]

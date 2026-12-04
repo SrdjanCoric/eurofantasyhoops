@@ -2619,7 +2619,7 @@
    "game_code": 203,
    "round": 21,
    "phase": "RS",
-   "date": "2027-01-07T17:00:00Z",
+   "date": "2027-01-07T17:20:00Z",
    "home": "TEL",
    "away": "PAN",
    "played": false,
@@ -2783,6 +2783,19 @@
    "away_score": null
   },
   {
+   "id": "E2026-214",
+   "season": "E2026",
+   "game_code": 214,
+   "round": 22,
+   "phase": "RS",
+   "date": "2027-01-12T19:05:00Z",
+   "home": "TEL",
+   "away": "MUN",
+   "played": false,
+   "home_score": null,
+   "away_score": null
+  },
+  {
    "id": "E2026-218",
    "season": "E2026",
    "game_code": 218,
@@ -2791,19 +2804,6 @@
    "date": "2027-01-12T19:15:00Z",
    "home": "PAN",
    "away": "PAM",
-   "played": false,
-   "home_score": null,
-   "away_score": null
-  },
-  {
-   "id": "E2026-214",
-   "season": "E2026",
-   "game_code": 214,
-   "round": 22,
-   "phase": "RS",
-   "date": "2027-01-12T19:30:00Z",
-   "home": "TEL",
-   "away": "MUN",
    "played": false,
    "home_score": null,
    "away_score": null

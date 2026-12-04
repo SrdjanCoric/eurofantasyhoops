@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "injuries.schema.json",
+  "title": "injuries.json",
+  "description": "The site's injury list: one entry per player, merged from every source the package reads, with a per-source report.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["updated_at", "sources", "entries"],
+  "properties": {
+    "updated_at": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "The newest updated among the sources that were read, UTC; null when none was."},
+    "sources": {
+      "type": "array",
+      "description": "One row per source, in rank order (lower rank is trusted more).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "rank", "read", "reason", "rows_read", "rows_skipped", "updated"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "description": "Manual, BasketNews, Fantasy game or Squad rule."},
+          "rank": {"type": "integer", "minimum": 1, "description": "1 manual file, 2 daily press reports, 3 fantasy game, 4 squad rule."},
+          "read": {"type": "boolean", "description": "False when the source could not be read this build; it then gave no claims."},
+          "reason": {"type": ["string", "null"], "description": "Why the source could not be read; null when it was."},
+          "rows_read": {"type": "integer", "minimum": 0, "description": "Rows the source gave (players checked, for the squad rule); 0 when not read."},
+          "rows_skipped": {"type": "integer", "minimum": 0, "description": "Rows whose player could not be matched; 0 when not read."},
+          "updated": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "When the source's facts were current, UTC; a day alone is that day at 00:00:00Z. Null when not read or unknown."}
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "description": "One entry per listed player, by display name A to Z ignoring capitals and accents, then player code.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["player_code", "club", "status", "note", "rounds", "open_ended", "reason", "injury_type", "expected_return", "source", "updated"],
+        "properties": {
+          "player_code": {"type": "string", "minLength": 1, "description": "League player code; name, position, photo and page come from players.json."},
+          "club": {"type": "string", "minLength": 1, "description": "League club code."},
+          "status": {"enum": ["out", "doubtful", "gtd", "expected", "not_in_squad", "unknown"], "description": "Out, Doubtful, Game-time decision, Expected, Not in squad or Unknown."},
+          "note": {"type": "string", "minLength": 1, "description": "A short note in our own words, built from the entry's facts."},
+          "rounds": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}, "description": "The rounds the entry covers that have not passed, lowest first; the club's next round alone when open-ended."},
+          "open_ended": {"type": "boolean", "description": "True when the source gave no end."},
+          "reason": {"enum": ["injury", "illness", "coach", "none"], "description": "Why he is listed, when a source says."},
+          "injury_type": {"type": ["string", "null"], "description": "A short label such as Ankle; null when unknown."},
+          "expected_return": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/expected_return"}], "description": "When he is expected back; null when nothing is known."},
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "url", "kind"],
+            "description": "The source of the deciding claim.",
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "description": "The source's name: the manual entry's own source text, BasketNews, Fantasy game or EuroLeague box score."},
+              "url": {"type": ["string", "null"], "minLength": 1, "description": "Its page: a web address, or the site's match page for the squad rule."},
+              "kind": {"enum": ["report", "fantasy_game", "squad_rule"], "description": "What kind of source decided."}
+            }
+          },
+          "updated": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "When that source's facts were current, UTC."}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "expected_return": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["round", "date", "season_over"],
+      "properties": {
+        "round": {"type": ["integer", "null"], "minimum": 1, "description": "The round he is expected back in, or null."},
+        "date": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The day he is expected back, or null."},
+        "season_over": {"type": "boolean", "description": "True when he is out for the rest of the season."}
+      }
+    }
+  }
+}

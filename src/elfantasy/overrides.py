@@ -62,7 +62,8 @@ def injuries(path: Path | None = None, *, today: date | None = None) -> list[Inj
         Injury(
             player_name=row["player"],
             team_code=row["club"],
-            status=InjuryStatus(row["status"]),
+            # The site's game-time decision; the projections have no such status.
+            status=InjuryStatus.DOUBTFUL if row["status"] == "gtd" else InjuryStatus(row["status"]),
             note=row.get("note", ""),
             round_label=row.get("round", ""),
             source="manual",

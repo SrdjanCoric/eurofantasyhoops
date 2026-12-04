@@ -1,0 +1,2342 @@
+{
+ "updated_at": "2026-12-04T15:24:39Z",
+ "sources": [
+  {
+   "name": "Manual",
+   "rank": 1,
+   "read": true,
+   "reason": null,
+   "rows_read": 17,
+   "rows_skipped": 0,
+   "updated": null
+  },
+  {
+   "name": "BasketNews",
+   "rank": 2,
+   "read": true,
+   "reason": null,
+   "rows_read": 104,
+   "rows_skipped": 10,
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "name": "Fantasy game",
+   "rank": 3,
+   "read": true,
+   "reason": null,
+   "rows_read": 42,
+   "rows_skipped": 2,
+   "updated": "2026-12-04T00:00:00Z"
+  },
+  {
+   "name": "Squad rule",
+   "rank": 4,
+   "read": true,
+   "reason": null,
+   "rows_read": 349,
+   "rows_skipped": 0,
+   "updated": "2026-12-03T20:00:00Z"
+  }
+ ],
+ "entries": [
+  {
+   "player_code": "012879",
+   "club": "BAR",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012113",
+   "club": "VIR",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-149/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T20:00:00Z"
+  },
+  {
+   "player_code": "003733",
+   "club": "MAD",
+   "status": "out",
+   "note": "Toe injury. Out of round 16. The fantasy game lists him as out.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Toe",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "008829",
+   "club": "MIL",
+   "status": "out",
+   "note": "Hip injury. Out of round 16. The fantasy game lists him as out.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Hip",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012948",
+   "club": "RED",
+   "status": "out",
+   "note": "Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "006020",
+   "club": "TEL",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012806",
+   "club": "RED",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-144/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T17:45:00Z"
+  },
+  {
+   "player_code": "012838",
+   "club": "MUN",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-143/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:00:00Z"
+  },
+  {
+   "player_code": "015126",
+   "club": "OLY",
+   "status": "out",
+   "note": "Coach's decision. Out of round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "005793",
+   "club": "PAR",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-149/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T20:00:00Z"
+  },
+  {
+   "player_code": "004846",
+   "club": "HTA",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "003783",
+   "club": "BES",
+   "status": "out",
+   "note": "Coach's decision. Out of round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014738",
+   "club": "VIR",
+   "status": "unknown",
+   "note": "Ankle injury. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Ankle",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014168",
+   "club": "ULK",
+   "status": "out",
+   "note": "Finger injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Finger",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012096",
+   "club": "HTA",
+   "status": "unknown",
+   "note": "Calf injury. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Calf",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013541",
+   "club": "MUN",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-143/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:00:00Z"
+  },
+  {
+   "player_code": "010568",
+   "club": "RED",
+   "status": "unknown",
+   "note": "On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "009048",
+   "club": "OLY",
+   "status": "expected",
+   "note": "Illness. Expected to play in round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "illness",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "004132",
+   "club": "TEL",
+   "status": "unknown",
+   "note": "On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013431",
+   "club": "IST",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013943",
+   "club": "IST",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-142/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T17:30:00Z"
+  },
+  {
+   "player_code": "011949",
+   "club": "PRS",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "003526",
+   "club": "ASV",
+   "status": "not_in_squad",
+   "note": "Not in the round 14 squad. No reason given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-136/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-11-24T19:45:00Z"
+  },
+  {
+   "player_code": "008176",
+   "club": "IST",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-142/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T17:30:00Z"
+  },
+  {
+   "player_code": "009400",
+   "club": "VIR",
+   "status": "out",
+   "note": "Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014731",
+   "club": "DUB",
+   "status": "gtd",
+   "note": "Coach's decision. Game-time decision for round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "003458",
+   "club": "DUB",
+   "status": "out",
+   "note": "Hamstring injury. Out of round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Hamstring",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007029",
+   "club": "ZAL",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "009664",
+   "club": "PAR",
+   "status": "out",
+   "note": "Ankle injury. Out of round 16. The fantasy game lists him as out.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Ankle",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007056",
+   "club": "MIL",
+   "status": "out",
+   "note": "Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "005670",
+   "club": "MIL",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "006544",
+   "club": "PAN",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007513",
+   "club": "ZAL",
+   "status": "out",
+   "note": "Knee injury. Out of round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Knee",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "008084",
+   "club": "PAN",
+   "status": "out",
+   "note": "Coach's decision. Out of round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "009213",
+   "club": "MAD",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:45:00Z"
+  },
+  {
+   "player_code": "012710",
+   "club": "IST",
+   "status": "unknown",
+   "note": "On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014207",
+   "club": "BES",
+   "status": "unknown",
+   "note": "On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013553",
+   "club": "MAD",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:45:00Z"
+  },
+  {
+   "player_code": "014219",
+   "club": "VIR",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "009005",
+   "club": "MAD",
+   "status": "out",
+   "note": "Shoulder injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Shoulder",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013141",
+   "club": "OLY",
+   "status": "doubtful",
+   "note": "Coach's decision. Doubtful for round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "015159",
+   "club": "PAN",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "010781",
+   "club": "TEL",
+   "status": "out",
+   "note": "Quadriceps injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Quadriceps",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "009549",
+   "club": "IST",
+   "status": "out",
+   "note": "Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014422",
+   "club": "BAR",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:45:00Z"
+  },
+  {
+   "player_code": "014786",
+   "club": "BES",
+   "status": "expected",
+   "note": "Nose injury. Expected to play in round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Nose",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "010042",
+   "club": "OLY",
+   "status": "out",
+   "note": "Knee injury. Out of round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Knee",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "004194",
+   "club": "PAR",
+   "status": "out",
+   "note": "Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007201",
+   "club": "MUN",
+   "status": "expected",
+   "note": "Expected to play in round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "015402",
+   "club": "OLY",
+   "status": "not_in_squad",
+   "note": "Not in the round 14 squad. No reason given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-140/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-11-25T19:15:00Z"
+  },
+  {
+   "player_code": "011157",
+   "club": "RED",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-144/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T17:45:00Z"
+  },
+  {
+   "player_code": "011199",
+   "club": "BAR",
+   "status": "out",
+   "note": "Knee injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Knee",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "008161",
+   "club": "ASV",
+   "status": "unknown",
+   "note": "On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012795",
+   "club": "DUB",
+   "status": "not_in_squad",
+   "note": "Not in the round 14 squad. No reason given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-137/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-11-25T16:00:00Z"
+  },
+  {
+   "player_code": "009513",
+   "club": "MUN",
+   "status": "expected",
+   "note": "Knee injury. Expected to play in round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Knee",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "011284",
+   "club": "BAS",
+   "status": "expected",
+   "note": "Thigh injury. Expected to play in round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Thigh",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "009862",
+   "club": "BAR",
+   "status": "out",
+   "note": "Ankle injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Ankle",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "008912",
+   "club": "HTA",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013579",
+   "club": "MUN",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "002661",
+   "club": "DUB",
+   "status": "gtd",
+   "note": "Coach's decision. Game-time decision for round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007866",
+   "club": "PAN",
+   "status": "out",
+   "note": "Hamstring injury. Out of round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Hamstring",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "001926",
+   "club": "PAN",
+   "status": "expected",
+   "note": "Knee injury. Expected to play in round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Knee",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014009",
+   "club": "PAR",
+   "status": "out",
+   "note": "Calf injury. Out of round 16. The fantasy game lists him as out.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Calf",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014597",
+   "club": "ASV",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "010754",
+   "club": "PAM",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "015550",
+   "club": "BES",
+   "status": "unknown",
+   "note": "On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014801",
+   "club": "PRS",
+   "status": "unknown",
+   "note": "On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012707",
+   "club": "VIR",
+   "status": "unknown",
+   "note": "Hand injury. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Hand",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "008186",
+   "club": "ZAL",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007632",
+   "club": "PAR",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-149/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T20:00:00Z"
+  },
+  {
+   "player_code": "014732",
+   "club": "MUN",
+   "status": "out",
+   "note": "Thumb injury. Out with no return date.",
+   "rounds": [
+    16
+   ],
+   "open_ended": true,
+   "reason": "injury",
+   "injury_type": "Thumb",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "011948",
+   "club": "BAS",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-148/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T20:00:00Z"
+  },
+  {
+   "player_code": "013028",
+   "club": "VIR",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "002969",
+   "club": "ULK",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012613",
+   "club": "MAD",
+   "status": "out",
+   "note": "Foot injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Foot",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "005985",
+   "club": "IST",
+   "status": "out",
+   "note": "Achilles injury. Out with no return date.",
+   "rounds": [
+    16
+   ],
+   "open_ended": true,
+   "reason": "injury",
+   "injury_type": "Achilles",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013269",
+   "club": "ASV",
+   "status": "not_in_squad",
+   "note": "Not in the round 14 squad. No reason given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-136/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-11-24T19:45:00Z"
+  },
+  {
+   "player_code": "012738",
+   "club": "PAM",
+   "status": "out",
+   "note": "Foot injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Foot",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "011816",
+   "club": "MIL",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "002849",
+   "club": "ULK",
+   "status": "out",
+   "note": "Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007982",
+   "club": "ZAL",
+   "status": "unknown",
+   "note": "Hamstring injury. On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Hamstring",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012158",
+   "club": "MUN",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-143/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:00:00Z"
+  },
+  {
+   "player_code": "010262",
+   "club": "RED",
+   "status": "out",
+   "note": "Quadriceps injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Quadriceps",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014423",
+   "club": "BAR",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:45:00Z"
+  },
+  {
+   "player_code": "014196",
+   "club": "RED",
+   "status": "out",
+   "note": "Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "006833",
+   "club": "MAD",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014115",
+   "club": "PAM",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014380",
+   "club": "MAD",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:45:00Z"
+  },
+  {
+   "player_code": "007929",
+   "club": "ULK",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014384",
+   "club": "MAD",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:45:00Z"
+  },
+  {
+   "player_code": "011209",
+   "club": "PAN",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "015163",
+   "club": "ASV",
+   "status": "doubtful",
+   "note": "Doubtful for round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014103",
+   "club": "BAS",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-148/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T20:00:00Z"
+  },
+  {
+   "player_code": "014379",
+   "club": "MAD",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:45:00Z"
+  },
+  {
+   "player_code": "005713",
+   "club": "BAS",
+   "status": "out",
+   "note": "Illness. Out of round 16. The fantasy game lists him as out.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "illness",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013422",
+   "club": "IST",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014635",
+   "club": "MAD",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:45:00Z"
+  },
+  {
+   "player_code": "014244",
+   "club": "MAD",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:45:00Z"
+  },
+  {
+   "player_code": "015398",
+   "club": "TEL",
+   "status": "out",
+   "note": "Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014094",
+   "club": "RED",
+   "status": "out",
+   "note": "Ankle injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Ankle",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007230",
+   "club": "BAS",
+   "status": "expected",
+   "note": "Thigh injury. Expected to play in round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Thigh",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "011193",
+   "club": "HTA",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007027",
+   "club": "MAD",
+   "status": "out",
+   "note": "Out of round 16. The fantasy game lists him as out.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014506",
+   "club": "BAS",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-148/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T20:00:00Z"
+  },
+  {
+   "player_code": "008855",
+   "club": "DUB",
+   "status": "gtd",
+   "note": "Game-time decision for round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "015141",
+   "club": "BAR",
+   "status": "out",
+   "note": "Oblique injury. Out of round 16. The fantasy game lists him as out.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Oblique",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013367",
+   "club": "ULK",
+   "status": "unknown",
+   "note": "On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "009849",
+   "club": "OLY",
+   "status": "out",
+   "note": "Coach's decision. Out of round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "015143",
+   "club": "PRS",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-143/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T19:00:00Z"
+  },
+  {
+   "player_code": "013855",
+   "club": "BAR",
+   "status": "out",
+   "note": "Abdominal injury. Out of round 16. The fantasy game lists him as out.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Abdominal",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012453",
+   "club": "PAR",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "007630",
+   "club": "MAD",
+   "status": "out",
+   "note": "Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "004761",
+   "club": "PAR",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-149/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T20:00:00Z"
+  },
+  {
+   "player_code": "013383",
+   "club": "BES",
+   "status": "out",
+   "note": "Out of round 15.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "013381",
+   "club": "TEL",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "012233",
+   "club": "BES",
+   "status": "unknown",
+   "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "coach",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "005596",
+   "club": "PAM",
+   "status": "not_in_squad",
+   "note": "Not in the round 15 squad. No reason given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-142/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-12-03T17:30:00Z"
+  },
+  {
+   "player_code": "011935",
+   "club": "BAR",
+   "status": "out",
+   "note": "Knee injury. Out of round 16.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "injury",
+   "injury_type": "Knee",
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "014277",
+   "club": "ASV",
+   "status": "not_in_squad",
+   "note": "Not in the round 14 squad. No reason given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-136/",
+    "kind": "squad_rule"
+   },
+   "updated": "2026-11-24T19:45:00Z"
+  },
+  {
+   "player_code": "006832",
+   "club": "ASV",
+   "status": "unknown",
+   "note": "On the injury report for round 15. No details given.",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  },
+  {
+   "player_code": "015557",
+   "club": "MIL",
+   "status": "unknown",
+   "note": "On the injury report for round 16. No details given.",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "reason": "none",
+   "injury_type": null,
+   "expected_return": null,
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+    "kind": "report"
+   },
+   "updated": "2026-12-04T15:24:39Z"
+  }
+ ]
+}

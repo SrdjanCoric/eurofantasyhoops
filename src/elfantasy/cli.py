@@ -536,10 +536,10 @@ def cmd_identity_check(args: argparse.Namespace) -> int:
 
 def cmd_site_data(args: argparse.Namespace) -> int:
     """Write the data files the public site is built from; changes no tracked file."""
-    from datetime import datetime, timezone
+    from datetime import date, datetime, timezone
     from pathlib import Path
 
-    from . import identity, site_data, site_images
+    from . import identity, injury_list, overrides, site_data, site_images
 
     try:
         images = site_images.enabled()
@@ -552,8 +552,15 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     except (RuntimeError, OSError, ValueError) as error:
         console.print(f"[red]The league data could not be read: {error}[/red]", soft_wrap=True)
         return 1
+    injuries = injury_list.load_inputs(
+        overrides.INJURIES, overrides.GAME_INJURIES,
+        ttl=0 if args.no_cache else None, today=date.today(),
+    )
     try:
-        files = site_data.build(state, identity_doc, club_table, now=datetime.now(timezone.utc))
+        files = site_data.build(
+            state, identity_doc, club_table, now=datetime.now(timezone.utc), injuries=injuries,
+            say=lambda line: console.print(line, soft_wrap=True, markup=False),
+        )
         site_data.check(files)
     except site_data.Refusal as refusal:
         for problem in refusal.problems:

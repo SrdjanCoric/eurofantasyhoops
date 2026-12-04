@@ -16,6 +16,7 @@ on either side stops the build.
 | `round-cards.json` | player of the round, the round's top five and surprise, and the highest PIR per game this season | `round-cards.schema.json` |
 | `leaders.json` | the season leaders card: the top five per game for each of its ten statistics | `leaders.schema.json` |
 | `value-board.json` | the value board: the twelve players with the most fantasy points per credit | `value-board.schema.json` |
+| `injuries.json` | the injury list: one entry per listed player, and a report row per source | `injuries.schema.json` |
 
 ## Rules for every file, now and later
 

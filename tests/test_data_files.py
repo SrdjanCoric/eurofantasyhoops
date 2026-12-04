@@ -138,3 +138,54 @@ def test_every_fantasy_id_in_the_identity_file_resolves_without_a_warning(caplog
                   if values[e["code"]].price is None and not values[e["code"]].price_log]
     assert unresolved == []
     assert [r.getMessage() for r in caplog.records] == []
+
+
+# --- The manual injury file ----------------------------------------------------
+
+
+def test_the_manual_injury_file_passes_its_check():
+    from datetime import date
+
+    from elfantasy import injury_list, overrides
+
+    doc = json.loads(overrides.INJURIES.read_text())
+    assert injury_list.manual_problems(doc, date.today()) == []
+    assert "wins over the daily report" in " ".join(doc["_comment"])
+
+
+def _entry(**fields):
+    entry = {"player": "Mike James", "club": "IST", "status": "out", "round": "Round 16",
+             "until": "2026-12-10", "source": "club (3 Dec)",
+             "source_url": "https://example.org/x", "checked": "2026-12-03"}
+    entry.update(fields)
+    return {key: value for key, value in entry.items() if value is not None}
+
+
+@pytest.mark.parametrize(
+    "fields, problem",
+    [
+        (dict(status="injured"), "entry 2 (Mike James, IST): status 'injured' is not one of out, doubtful, gtd, expected, unknown, available"),
+        (dict(source_url=None), "entry 2 (Mike James, IST): an entry still in date needs source_url"),
+        (dict(checked=None), "entry 2 (Mike James, IST): an entry still in date needs checked"),
+        (dict(checked="3 Dec"), "entry 2 (Mike James, IST): checked '3 Dec' is not a YYYY-MM-DD date"),
+        (dict(return_date="soon"), "entry 2 (Mike James, IST): return_date 'soon' is not a YYYY-MM-DD date"),
+        (dict(until=None), "entry 2 (Mike James, IST): until is missing"),
+    ],
+)
+def test_the_manual_injury_check_names_a_broken_entry(fields, problem):
+    from datetime import date
+
+    from elfantasy import injury_list
+
+    doc = {"injuries": [_entry(), _entry(**fields)]}
+    assert injury_list.manual_problems(doc, date(2026, 12, 4)) == [problem]
+
+
+def test_an_entry_past_its_until_date_needs_no_source_url_or_checked_day():
+    from datetime import date
+
+    from elfantasy import injury_list
+
+    doc = {"injuries": [_entry(until="2026-12-03", source_url=None, checked=None),
+                        _entry(status="gtd", body_part="Knee", return_date="2026-12-12")]}
+    assert injury_list.manual_problems(doc, date(2026, 12, 4)) == []

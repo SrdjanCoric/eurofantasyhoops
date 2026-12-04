@@ -17,7 +17,8 @@ import html
 import json
 import logging
 import re
-from dataclasses import replace
+import unicodedata
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Iterable
 
@@ -155,6 +156,55 @@ def parse_injuries(page: str, teams: Iterable[Team]) -> list[Injury]:
             )
         )
     return injuries
+
+
+@dataclass(frozen=True)
+class ReportRow:
+    """One player row of the daily report, every cell as printed (blank cells stay blank)."""
+
+    club: str
+    position: str
+    player: str
+    status: str
+    round_label: str
+    comment: str
+
+
+def _strip_accents(text: str) -> str:
+    # The report writes "Barça" and "Žalgiris"; the club table has no accents.
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
+def report_rows(page: str, teams: Iterable[Team]) -> list[ReportRow]:
+    """The report's player rows for the site's injury list.
+
+    Unlike :func:`parse_injuries`, which feeds the projections, a blank cell
+    keeps its place instead of shifting the cells after it, and a row is kept
+    whatever its status word says. Club header rows are recognised after
+    stripping accents, which the projections' reading does not do.
+    """
+    teams = list(teams)
+    rows: list[ReportRow] = []
+    current: Team | None = None
+
+    for row in _ROW.findall(page):
+        cells = _cells(row)
+        filled = [c for c in cells if c]
+        if not filled:
+            continue
+        if len(filled) == 1:
+            matched = match_team(_strip_accents(filled[0]), teams)
+            if matched:
+                current = matched
+            continue
+        if current is None or len(cells) < 3:
+            continue
+
+        position, name, status, round_label, comment = (cells + [""] * 5)[:5]
+        if not name or name.lower().startswith("player"):
+            continue
+        rows.append(ReportRow(current.code, position, " ".join(name.split()), status, round_label, comment))
+    return rows
 
 
 def fetch_injuries(teams: Iterable[Team], *, ttl: int | None = None) -> list[Injury]:

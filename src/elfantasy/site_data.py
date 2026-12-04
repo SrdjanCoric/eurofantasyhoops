@@ -13,10 +13,11 @@ import re
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable
 
 from jsonschema import Draft202012Validator
 
-from . import fantasy_join, identity, leaders, round_cards, site_status, standings, value_board
+from . import fantasy_join, identity, injury_list, leaders, round_cards, site_status, standings, value_board
 from .analyze import LeagueState
 from .models import Game, Player
 
@@ -160,12 +161,19 @@ def _game(game: Game) -> dict:
 
 
 def build(
-    state: LeagueState, identity_doc: dict, club_table: list[dict], *, now: datetime
+    state: LeagueState,
+    identity_doc: dict,
+    club_table: list[dict],
+    *,
+    now: datetime,
+    injuries: injury_list.Inputs,
+    say: Callable[[str], None] = lambda line: None,
 ) -> dict[str, dict]:
     """The data files, as ``file name -> content``.
 
     ``photo_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
-    the images it saves.
+    the images it saves. ``say`` gets one line per injury source not read and per name that
+    matched no one player.
     """
     entries = {entry["code"]: entry for entry in identity_doc["players"]}
     tabled = {row["code"] for row in club_table}
@@ -188,6 +196,10 @@ def build(
     players = _players(state, entries)
     names = {p["code"]: p["name"] for p in players}
     clubs = _clubs(state, club_table)
+    people = [(code, spelling, club) for code, spelling, club, _, _ in _people(state)]
+    found = injury_list.readings(injuries, state.teams, state.players, state.games, state.gamelog, people)
+    for line in injury_list.messages(found):
+        say(line)
     return {
         "meta.json": {
             "season": state.season,
@@ -202,6 +214,7 @@ def build(
         "round-cards.json": round_cards.build(games, state.gamelog, names),
         "leaders.json": leaders.build(state.gamelog, names),
         "value-board.json": value_board.build(state.gamelog, _prices(state), names),
+        "injuries.json": injury_list.build(found, state.games, names),
     }
 
 

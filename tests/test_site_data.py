@@ -13,33 +13,37 @@ import dataclasses
 import json
 import os
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import jsonschema
 import pytest
 import requests
 
-from elfantasy import analyze, api, cli, gamelog, identity, site_data
+from elfantasy import analyze, api, cli, config, gamelog, identity, injury_list, site_data
 from elfantasy.models import Game
 
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["clubs.json", "games.json", "leaders.json", "meta.json", "players.json", "round-cards.json", "standings.json", "status.json", "value-board.json"]
+FILES = ["clubs.json", "games.json", "injuries.json", "leaders.json", "meta.json", "players.json", "round-cards.json", "standings.json", "status.json", "value-board.json"]
 FEED = {
     name: json.loads((SAMPLES / f"E2026-{name}.json").read_text(encoding="utf-8"))
     for name in ("clubs", "people", "games")
 }
+#: Injury inputs for calling ``site_data.build`` directly: no source could be read.
+NO_INJURY_SOURCES = injury_list.Inputs(manual="not read", report="not read", flags="not read", today=date(2026, 12, 4))
 UTC_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
 @pytest.fixture(autouse=True)
-def no_network(monkeypatch):
+def no_network(monkeypatch, tmp_path_factory):
     def refuse(*args, **kwargs):
         raise AssertionError("a test tried to reach the network")
 
     monkeypatch.setattr(requests.Session, "request", refuse)
+    # An empty cache, so no page downloaded by a real run (the injury report) is read here.
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path_factory.mktemp("cache"))
     # Photos and crests are tested in test_site_images; here only the data files are written.
     monkeypatch.setenv("EFH_IMAGES", "off")
 
@@ -326,7 +330,8 @@ def test_games_with_no_date_come_last_in_code_order_with_a_null_date(league):
     state = dataclasses.replace(state, games=[*undated, *state.games])
 
     files = site_data.build(
-        state, identity.load_identity(), site_data.load_club_table(), now=datetime.now(timezone.utc)
+        state, identity.load_identity(), site_data.load_club_table(), now=datetime.now(timezone.utc),
+        injuries=NO_INJURY_SOURCES,
     )
     games = files["games.json"]["games"]
 
@@ -369,7 +374,7 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"leaders.schema.json": 3, "meta.schema.json": 1, "round-cards.schema.json": 5, "standings.schema.json": 6}
+OBJECT_SCHEMAS = {"injuries.schema.json": 5, "leaders.schema.json": 3, "meta.schema.json": 1, "round-cards.schema.json": 5, "standings.schema.json": 6}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
@@ -532,7 +537,8 @@ def test_content_that_breaks_a_schema_is_refused_naming_the_file_and_the_place(
 def test_the_schema_check_names_the_file_and_the_place(league, edit, place):
     state = analyze.load(with_injuries=False, with_preseason=False, read_only=True)
     files = site_data.build(
-        state, identity.load_identity(), site_data.load_club_table(), now=datetime.now(timezone.utc)
+        state, identity.load_identity(), site_data.load_club_table(), now=datetime.now(timezone.utc),
+        injuries=NO_INJURY_SOURCES,
     )
     site_data.check(files)
     league_played = files["games.json"]["games"][0]["played"]

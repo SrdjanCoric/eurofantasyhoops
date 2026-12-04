@@ -288,6 +288,58 @@ One setting, `EFH_IMAGES`, is read by both the export and the site build:
 | `off` | downloads nothing and writes `null` everywhere | shows placeholders everywhere and copies no image |
 | anything else | stops and names the two allowed values | stops the same way |
 
+### The site's injury list
+
+`elfantasy site-data` writes `injuries.json`: one list of injured or missing players, with each
+player at most once. It is separate from the injury handling the projections use, which keeps its
+own rules.
+
+**The six statuses.** Out (`out`), Doubtful (`doubtful`), Game-time decision (`gtd`), Expected
+(`expected`), Not in squad (`not_in_squad`) and Unknown (`unknown`). A source may also say a player
+is fit; a fit player is not listed.
+
+**The sources and their ranks.** A lower rank is trusted more. For each player the best-ranked
+source that says anything decides. Between two sources of the same rank, the one with newer facts
+decides, then the more serious status.
+
+| Rank | Source | What it gives |
+| --- | --- | --- |
+| 1 | The manual file `data/injury-overrides.json` | its own status, note, injury and return date |
+| 2 | Daily press reports: the BasketNews injury report | a status word, a round and a comment |
+| 3 | The fantasy game's flags in `data/game-injuries.json` | a chance of playing |
+| 4 | The squad rule | "not in squad" for a rostered player missing from his club's last box score |
+
+Two more rules: when a report says doubtful, game-time decision or unknown but the fantasy game
+says out, the player is listed as out and the note says so. A claim for rounds that have already
+passed is dropped before any of this.
+
+The note is built from facts by fixed sentences ("Ankle injury. Out of round 16."), never copied
+from a source. A source that cannot be read (the page is down, a file is missing or broken) gives
+nothing this build; the command prints one line naming it, records it in the file's `sources`
+list, and builds the list from the rest. A name that matches no player, or more than one, is
+printed and skipped. The command never calls the fantasy game and never needs its token.
+
+**The manual file.** Each entry in `data/injury-overrides.json` has these fields:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `player` | yes | The player's name, as "Mike James" |
+| `club` | yes | League club code, as `IST` |
+| `status` | yes | `out`, `doubtful`, `gtd`, `expected`, `unknown` or `available` (fit) |
+| `until` | yes | `YYYY-MM-DD`: the entry stops counting after this day |
+| `source` | yes | Who says so and when, as "club statement (3 Dec)" |
+| `source_url` | while in date | The page it was checked against |
+| `checked` | while in date | `YYYY-MM-DD`: the day the entry was last checked |
+| `round` | no | "Round 16", "Round 16-17" or "Out indefinitely"; none means the club's next round |
+| `note` | no | Our own wording, shown as written in place of the built status sentence |
+| `body_part` | no | A short injury label such as "Hamstring" |
+| `return_date` | no | `YYYY-MM-DD`: the day he is expected back |
+
+A test checks the file: an entry with an unknown status, a malformed date, or (while still in
+date) no `source_url` or `checked` fails it, naming the entry. At build time a file that fails the
+check counts as unreadable. For the projections, `gtd` counts as doubtful, and there the daily
+report still wins over the manual file.
+
 **Automated checks.** On every push and every pull request, GitHub runs
 `.github/workflows/checks.yml`: the Python tests, the site type-check, the site tests, and a site
 build from the committed sample data. It uses no secrets and calls neither the league nor the
