@@ -593,9 +593,9 @@
       "player": "MILLER-MCINTYRE, CODI",
       "club": "OLY",
       "position": "Guard",
-      "price": 9.9,
+      "price": 10.0,
       "fantasy_name": "C. Miller-Mcintyre",
-      "points": 9.6,
+      "points": 9.7,
       "owned": 3.1,
       "id": 3808
     },
@@ -633,9 +633,9 @@
       "player": "HALL, DONTA",
       "club": "OLY",
       "position": "Center",
-      "price": 10.4,
+      "price": 10.5,
       "fantasy_name": "D. Hall",
-      "points": 10.0,
+      "points": 10.2,
       "owned": 1.7,
       "id": 3821
     },
@@ -2855,7 +2855,7 @@
       "position": "Guard",
       "price": 4.0,
       "fantasy_name": "O. Netzipoglou",
-      "points": 2.1,
+      "points": 2.7,
       "owned": 2.0,
       "id": 7255
     },
@@ -3131,10 +3131,10 @@
       "name": "J. Bolomboy",
       "club": "ASV",
       "position": "Center",
-      "price": "9.4",
+      "price": "9.3",
       "our_club": "ASV",
       "candidates": [],
-      "points": 9.0,
+      "points": 8.9,
       "owned": 1.0
     },
     {
@@ -3186,10 +3186,10 @@
       "name": "H. Besson",
       "club": "ASV",
       "position": "Guard",
-      "price": "9.3",
+      "price": "9.6",
       "our_club": "ASV",
       "candidates": [],
-      "points": 11.3,
+      "points": 11.9,
       "owned": 0.3
     },
     {
@@ -3263,10 +3263,10 @@
       "name": "Y. Pons",
       "club": "ASV",
       "position": "Forward",
-      "price": "5.5",
+      "price": "5.9",
       "our_club": "ASV",
       "candidates": [],
-      "points": 3.4,
+      "points": 4.3,
       "owned": 0.2
     },
     {
@@ -3522,7 +3522,7 @@
       "our_club": "IST",
       "candidates": [],
       "points": 0.0,
-      "owned": 0.9
+      "owned": 0.8
     },
     {
       "id": 4036,
@@ -3674,7 +3674,7 @@
       "name": "G. Bartzokas",
       "club": "OLY",
       "position": "Head Coach",
-      "price": 11.0,
+      "price": 10.8,
       "our_club": "OLY",
       "candidates": [],
       "points": 11.4,
