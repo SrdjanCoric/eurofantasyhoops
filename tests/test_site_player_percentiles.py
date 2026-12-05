@@ -282,7 +282,7 @@ def test_the_command_writes_both_blocks_into_every_player_file_and_they_pass_the
     for path in (out / "players").iterdir():
         doc = json.loads(path.read_text(encoding="utf-8"))
         jsonschema.Draft202012Validator(SCHEMA).validate(doc)
-        assert list(doc)[-2:] == ["role_profile", "stat_percentiles"]
+        assert list(doc)[-5:-3] == ["role_profile", "stat_percentiles"]
 
     files = {code: player_file(out, slug) for code, slug in slugs(out).items()}
     abass_file = files[ABASS]

@@ -355,5 +355,203 @@
    "percentile": 57,
    "grade": "average"
   }
- }
+ },
+ "records": {
+  "double_doubles": 0,
+  "max_pir": 12.0,
+  "max_points": 11.0,
+  "max_rebounds": 4.0,
+  "max_assists": 2.0,
+  "form": {
+   "pir": {
+    "season": 2.8,
+    "last5": 2.8,
+    "change": 0.0
+   },
+   "points": {
+    "season": 3.2,
+    "last5": 3.2,
+    "change": 0.0
+   },
+   "rebounds": {
+    "season": 1.4,
+    "last5": 1.4,
+    "change": 0.0
+   },
+   "assists": {
+    "season": 0.8,
+    "last5": 0.8,
+    "change": 0.0
+   },
+   "minutes": {
+    "season": 11.48,
+    "last5": 11.48,
+    "change": 0.0
+   }
+  }
+ },
+ "averages": {
+  "games": 5,
+  "points": 3.2,
+  "rebounds": 1.4,
+  "off_rebounds": 0.6,
+  "def_rebounds": 0.8,
+  "assists": 0.8,
+  "steals": 0.0,
+  "blocks": 0.2,
+  "turnovers": 0.2,
+  "fouls": 1.6,
+  "minutes": 11.48,
+  "pir": 2.8,
+  "assists_per_turnover": 4.0,
+  "two_pct": 54.54545454545455,
+  "three_pct": 33.333333333333336,
+  "ft_pct": 50.0,
+  "effective_fg_pct": 53.57142857142857
+ },
+ "trend": [
+  {
+   "round": 5,
+   "missed": false,
+   "pir": -1.0,
+   "points": 2.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0,
+   "turnovers": 0.0,
+   "minutes": 11.3,
+   "threes_made": 0.0
+  },
+  {
+   "round": 6,
+   "missed": false,
+   "pir": 12.0,
+   "points": 11.0,
+   "rebounds": 4.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 1.0,
+   "turnovers": 0.0,
+   "minutes": 14.583333333333334,
+   "threes_made": 1.0
+  },
+  {
+   "round": 7,
+   "missed": false,
+   "pir": 2.0,
+   "points": 2.0,
+   "rebounds": 2.0,
+   "assists": 1.0,
+   "steals": 0.0,
+   "blocks": 0.0,
+   "turnovers": 1.0,
+   "minutes": 10.8,
+   "threes_made": 0.0
+  },
+  {
+   "round": 8,
+   "missed": true,
+   "pir": null,
+   "points": null,
+   "rebounds": null,
+   "assists": null,
+   "steals": null,
+   "blocks": null,
+   "turnovers": null,
+   "minutes": null,
+   "threes_made": null
+  },
+  {
+   "round": 9,
+   "missed": true,
+   "pir": null,
+   "points": null,
+   "rebounds": null,
+   "assists": null,
+   "steals": null,
+   "blocks": null,
+   "turnovers": null,
+   "minutes": null,
+   "threes_made": null
+  },
+  {
+   "round": 10,
+   "missed": false,
+   "pir": -1.0,
+   "points": 0.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "steals": 0.0,
+   "blocks": 0.0,
+   "turnovers": 0.0,
+   "minutes": 6.0,
+   "threes_made": 0.0
+  },
+  {
+   "round": 11,
+   "missed": true,
+   "pir": null,
+   "points": null,
+   "rebounds": null,
+   "assists": null,
+   "steals": null,
+   "blocks": null,
+   "turnovers": null,
+   "minutes": null,
+   "threes_made": null
+  },
+  {
+   "round": 12,
+   "missed": false,
+   "pir": 2.0,
+   "points": 1.0,
+   "rebounds": 1.0,
+   "assists": 2.0,
+   "steals": 0.0,
+   "blocks": 0.0,
+   "turnovers": 0.0,
+   "minutes": 14.716666666666667,
+   "threes_made": 0.0
+  },
+  {
+   "round": 13,
+   "missed": true,
+   "pir": null,
+   "points": null,
+   "rebounds": null,
+   "assists": null,
+   "steals": null,
+   "blocks": null,
+   "turnovers": null,
+   "minutes": null,
+   "threes_made": null
+  },
+  {
+   "round": 14,
+   "missed": true,
+   "pir": null,
+   "points": null,
+   "rebounds": null,
+   "assists": null,
+   "steals": null,
+   "blocks": null,
+   "turnovers": null,
+   "minutes": null,
+   "threes_made": null
+  },
+  {
+   "round": 15,
+   "missed": true,
+   "pir": null,
+   "points": null,
+   "rebounds": null,
+   "assists": null,
+   "steals": null,
+   "blocks": null,
+   "turnovers": null,
+   "minutes": null,
+   "threes_made": null
+  }
+ ]
 }

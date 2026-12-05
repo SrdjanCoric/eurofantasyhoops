@@ -113,8 +113,7 @@ describe("the three season cards on the player page", () => {
     expect(fpts.parentElement!.className).toBe("slot s7");
     expect(price.parentElement!.className).toBe("slot s5");
     expect(fpts.parentElement!.parentElement).toBe(price.parentElement!.parentElement);
-    // Row 5 has no records card yet, so the game table shares its row alone.
-    expect(games.parentElement!.style.getPropertyValue("--w")).toBe("7");
+    expect(games.parentElement!.className).toBe("slot s7");
     const rows = [...doc.querySelectorAll("main .grid.eq")];
     expect(rows.indexOf(fpts.closest(".grid")!)).toBeLessThan(rows.indexOf(games.closest(".grid")!));
   });

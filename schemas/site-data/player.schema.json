@@ -5,7 +5,7 @@
   "description": "One player's page data, one file per player in players.json, named by his slug. Each card group of the player page has its own named block; a task adds its block and leaves the others alone.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits", "role_profile", "stat_percentiles"],
+  "required": ["code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits", "role_profile", "stat_percentiles", "records", "averages", "trend"],
   "properties": {
     "code": {"type": "string", "minLength": 1, "description": "League player code, as in players.json."},
     "profile": {
@@ -204,6 +204,79 @@
         "effective_fg_pct": {"$ref": "#/$defs/stat", "description": "100 x (2PM + 1.5 x 3PM) / FGA, 0 with no attempt; own minimum 20 field-goal attempts."},
         "plus_minus": {"$ref": "#/$defs/stat", "description": "Mean plus-minus over his games played that have one; null when none has one; own minimum 1 game with a plus-minus."}
       }
+    },
+    "records": {
+      "type": "object",
+      "description": "The card \"Season records form vs average\". A game played has more than 0 minutes this season, for any club. With no game played every value is null and double_doubles is 0.",
+      "additionalProperties": false,
+      "required": ["double_doubles", "max_pir", "max_points", "max_rebounds", "max_assists", "form"],
+      "properties": {
+        "double_doubles": {"type": "integer", "minimum": 0, "description": "Games played with 10 or more in at least two of points, rebounds, assists, steals and blocks; a game counts once."},
+        "max_pir": {"type": ["number", "null"], "description": "His highest PIR in one game played this season; null with no game played."},
+        "max_points": {"type": ["number", "null"], "description": "His most points in one game played this season; null with no game played."},
+        "max_rebounds": {"type": ["number", "null"], "description": "His most rebounds in one game played this season; null with no game played."},
+        "max_assists": {"type": ["number", "null"], "description": "His most assists in one game played this season; null with no game played."},
+        "form": {
+          "type": "object",
+          "description": "The form table's five rows, in its order.",
+          "additionalProperties": false,
+          "required": ["pir", "points", "rebounds", "assists", "minutes"],
+          "properties": {
+            "pir": {"$ref": "#/$defs/form_row", "description": "PIR."},
+            "points": {"$ref": "#/$defs/form_row", "description": "Points."},
+            "rebounds": {"$ref": "#/$defs/form_row", "description": "Rebounds."},
+            "assists": {"$ref": "#/$defs/form_row", "description": "Assists."},
+            "minutes": {"$ref": "#/$defs/form_row", "description": "Minutes."}
+          }
+        }
+      }
+    },
+    "averages": {
+      "type": "object",
+      "description": "The card \"Per-game averages all stats\": per-game averages over games played and season shooting numbers. With no game played games is 0 and every other value is null.",
+      "additionalProperties": false,
+      "required": ["games", "points", "rebounds", "off_rebounds", "def_rebounds", "assists", "steals", "blocks", "turnovers", "fouls", "minutes", "pir", "assists_per_turnover", "two_pct", "three_pct", "ft_pct", "effective_fg_pct"],
+      "properties": {
+        "games": {"type": "integer", "minimum": 0, "description": "Games played this season, for any club."},
+        "points": {"type": ["number", "null"], "description": "Points per game; the same value as on his all-players.json row."},
+        "rebounds": {"type": ["number", "null"], "description": "Rebounds per game; the same value as on his all-players.json row."},
+        "off_rebounds": {"type": ["number", "null"], "description": "Offensive rebounds per game; the same value as on his all-players.json row."},
+        "def_rebounds": {"type": ["number", "null"], "description": "Defensive rebounds per game; the same value as on his all-players.json row."},
+        "assists": {"type": ["number", "null"], "description": "Assists per game; the same value as on his all-players.json row."},
+        "steals": {"type": ["number", "null"], "description": "Steals per game; the same value as on his all-players.json row."},
+        "blocks": {"type": ["number", "null"], "description": "Blocks per game; the same value as on his all-players.json row."},
+        "turnovers": {"type": ["number", "null"], "description": "Turnovers per game; the same value as on his all-players.json row."},
+        "fouls": {"type": ["number", "null"], "description": "Fouls committed per game; the same value as on his all-players.json row."},
+        "minutes": {"type": ["number", "null"], "description": "Minutes per game; the same value as on his all-players.json row."},
+        "pir": {"type": ["number", "null"], "description": "PIR per game; the same value as on his all-players.json row."},
+        "assists_per_turnover": {"type": ["number", "null"], "description": "Season assists / season turnovers; null with no turnover."},
+        "two_pct": {"type": ["number", "null"], "description": "100 x 2PM / 2PA over the season, 0 with no attempt; the same value as on his all-players.json row."},
+        "three_pct": {"type": ["number", "null"], "description": "100 x 3PM / 3PA over the season, 0 with no attempt; the same value as on his all-players.json row."},
+        "ft_pct": {"type": ["number", "null"], "description": "100 x FTM / FTA over the season, 0 with no attempt; the same value as on his all-players.json row."},
+        "effective_fg_pct": {"type": ["number", "null"], "description": "100 x (2PM + 1.5 x 3PM) / FGA over the season, 0 with no attempt; the same value as on his all-players.json row."}
+      }
+    },
+    "trend": {
+      "type": "array",
+      "description": "The card \"Form trend per round\": every game played and every missed game of the season, in round order. A missed game is a game his current club played, from his first game played for it this season on, in which he has no minutes, in a round in which he played for no club. Empty with no game played.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["round", "missed", "pir", "points", "rebounds", "assists", "steals", "blocks", "turnovers", "minutes", "threes_made"],
+        "properties": {
+          "round": {"type": "integer", "minimum": 1, "description": "Round number."},
+          "missed": {"type": "boolean", "description": "True for a missed game: a gap in the chart, with every number null."},
+          "pir": {"type": ["number", "null"], "description": "PIR in the game; null for a missed game."},
+          "points": {"type": ["number", "null"], "description": "Points in the game; null for a missed game."},
+          "rebounds": {"type": ["number", "null"], "description": "Rebounds in the game; null for a missed game."},
+          "assists": {"type": ["number", "null"], "description": "Assists in the game; null for a missed game."},
+          "steals": {"type": ["number", "null"], "description": "Steals in the game; null for a missed game."},
+          "blocks": {"type": ["number", "null"], "description": "Blocks in the game; null for a missed game."},
+          "turnovers": {"type": ["number", "null"], "description": "Turnovers in the game; null for a missed game."},
+          "minutes": {"type": ["number", "null"], "description": "Minutes in the game, unrounded; null for a missed game."},
+          "threes_made": {"type": ["number", "null"], "description": "Three-point shots made in the game; null for a missed game."}
+        }
+      }
     }
   },
   "$defs": {
@@ -216,6 +289,16 @@
         "value": {"type": ["number", "null"], "description": "The statistic, unrounded."},
         "percentile": {"$ref": "#/$defs/score", "description": "Null when he is not ranked, does not meet the statistic's own minimum, or no other player in the group does."},
         "grade": {"enum": ["league_best", "very_good", "average", "weak", null], "description": "From the percentile: 90 to 100 league_best, 67 to 89 very_good, 34 to 66 average, 0 to 33 weak; null with no percentile."}
+      }
+    },
+    "form_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["season", "last5", "change"],
+      "properties": {
+        "season": {"type": ["number", "null"], "description": "Mean over his games played; the same value as on his all-players.json row. Null with no game played."},
+        "last5": {"type": ["number", "null"], "description": "Mean over his last 5 games played; with fewer, over the games he has. Null with no game played."},
+        "change": {"type": ["number", "null"], "description": "last5 minus season, unrounded. Null with no game played."}
       }
     },
     "split": {

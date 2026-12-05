@@ -166,5 +166,59 @@
    "percentile": null,
    "grade": null
   }
- }
+ },
+ "records": {
+  "double_doubles": 0,
+  "max_pir": null,
+  "max_points": null,
+  "max_rebounds": null,
+  "max_assists": null,
+  "form": {
+   "pir": {
+    "season": null,
+    "last5": null,
+    "change": null
+   },
+   "points": {
+    "season": null,
+    "last5": null,
+    "change": null
+   },
+   "rebounds": {
+    "season": null,
+    "last5": null,
+    "change": null
+   },
+   "assists": {
+    "season": null,
+    "last5": null,
+    "change": null
+   },
+   "minutes": {
+    "season": null,
+    "last5": null,
+    "change": null
+   }
+  }
+ },
+ "averages": {
+  "games": 0,
+  "points": null,
+  "rebounds": null,
+  "off_rebounds": null,
+  "def_rebounds": null,
+  "assists": null,
+  "steals": null,
+  "blocks": null,
+  "turnovers": null,
+  "fouls": null,
+  "minutes": null,
+  "pir": null,
+  "assists_per_turnover": null,
+  "two_pct": null,
+  "three_pct": null,
+  "ft_pct": null,
+  "effective_fg_pct": null
+ },
+ "trend": []
 }

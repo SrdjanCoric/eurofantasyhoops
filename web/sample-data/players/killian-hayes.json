@@ -202,5 +202,73 @@
    "percentile": null,
    "grade": null
   }
- }
+ },
+ "records": {
+  "double_doubles": 0,
+  "max_pir": 0.0,
+  "max_points": 4.0,
+  "max_rebounds": 0.0,
+  "max_assists": 2.0,
+  "form": {
+   "pir": {
+    "season": 0.0,
+    "last5": 0.0,
+    "change": 0.0
+   },
+   "points": {
+    "season": 4.0,
+    "last5": 4.0,
+    "change": 0.0
+   },
+   "rebounds": {
+    "season": 0.0,
+    "last5": 0.0,
+    "change": 0.0
+   },
+   "assists": {
+    "season": 2.0,
+    "last5": 2.0,
+    "change": 0.0
+   },
+   "minutes": {
+    "season": 10.516666666666667,
+    "last5": 10.516666666666667,
+    "change": 0.0
+   }
+  }
+ },
+ "averages": {
+  "games": 1,
+  "points": 4.0,
+  "rebounds": 0.0,
+  "off_rebounds": 0.0,
+  "def_rebounds": 0.0,
+  "assists": 2.0,
+  "steals": 0.0,
+  "blocks": 0.0,
+  "turnovers": 2.0,
+  "fouls": 4.0,
+  "minutes": 10.516666666666667,
+  "pir": 0.0,
+  "assists_per_turnover": 1.0,
+  "two_pct": 40.0,
+  "three_pct": 0.0,
+  "ft_pct": 0.0,
+  "effective_fg_pct": 33.333333333333336
+ },
+ "trend": [
+  {
+   "round": 15,
+   "missed": false,
+   "pir": 0.0,
+   "points": 4.0,
+   "rebounds": 0.0,
+   "assists": 2.0,
+   "steals": 0.0,
+   "blocks": 0.0,
+   "turnovers": 2.0,
+   "minutes": 10.516666666666667,
+   "threes_made": 0.0
+  }
+ ]
 }

@@ -41,6 +41,17 @@ import {
   type DefenceCardProps,
   type NextGamesCardProps,
 } from "@/lib/player-next-games";
+import {
+  averagesCardProps,
+  recordsCardProps,
+  trendCardProps,
+  type AveragesBlock,
+  type AveragesCardProps,
+  type RecordsBlock,
+  type RecordsCardProps,
+  type TrendCardProps,
+  type TrendPoint,
+} from "@/lib/player-records";
 import { siteDataDir, type SiteData } from "@/lib/site-data";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
@@ -71,6 +82,9 @@ export type PlayerFile = {
   splits: SplitsBlock;
   role_profile: RoleProfileBlock;
   stat_percentiles: StatPercentilesBlock;
+  records: RecordsBlock;
+  averages: AveragesBlock;
+  trend: TrendPoint[];
 };
 
 export type Image = (file: string | null) => string | null;
@@ -192,6 +206,9 @@ export type PlayerPageProps = {
   defence: DefenceCardProps;
   role: RoleCardProps;
   statistics: StatsCardProps;
+  records: RecordsCardProps;
+  averages: AveragesCardProps;
+  trend: TrendCardProps;
 };
 
 /** The page of the player with `slug`; null when players.json has no such player. */
@@ -213,5 +230,8 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     defence: defenceCardProps(data, player.code, image),
     role: roleCardProps(file.role_profile),
     statistics: statsCardProps(file.stat_percentiles, header.card.back, player.position, file.profile.games),
+    records: recordsCardProps(file.records),
+    averages: averagesCardProps(file.averages),
+    trend: trendCardProps(file.trend),
   };
 }

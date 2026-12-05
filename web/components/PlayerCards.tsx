@@ -1,3 +1,4 @@
+import PlayerAverages from "@/components/PlayerAverages";
 import PlayerConsistency from "@/components/PlayerConsistency";
 import PlayerDefence from "@/components/PlayerDefence";
 import PlayerFantasyPoints from "@/components/PlayerFantasyPoints";
@@ -5,10 +6,12 @@ import PlayerGames from "@/components/PlayerGames";
 import PlayerMinutes from "@/components/PlayerMinutes";
 import PlayerNextGames from "@/components/PlayerNextGames";
 import PlayerPrice from "@/components/PlayerPrice";
+import PlayerRecords from "@/components/PlayerRecords";
 import PlayerRole from "@/components/PlayerRole";
 import PlayerShooting from "@/components/PlayerShooting";
 import PlayerSplits from "@/components/PlayerSplits";
 import PlayerStatistics from "@/components/PlayerStatistics";
+import PlayerTrend from "@/components/PlayerTrend";
 import type { PlacedCard } from "@/components/PlayerSlots";
 import type { PlayerPageProps } from "@/lib/player-page";
 
@@ -25,6 +28,9 @@ export function playerCards(props: PlayerPageProps): PlacedCard[] {
     { slot: "pl-dvp", card: <PlayerDefence {...props.defence} /> },
     { slot: "pl-role", card: <PlayerRole {...props.role} /> },
     { slot: "pl-games", card: <PlayerGames {...props.games} /> },
+    { slot: "pl-records", card: <PlayerRecords {...props.records} /> },
     { slot: "pl-stats", card: <PlayerStatistics {...props.statistics} /> },
+    { slot: "pl-averages", card: <PlayerAverages {...props.averages} /> },
+    { slot: "pl-trend", card: <PlayerTrend {...props.trend} /> },
   ];
 }

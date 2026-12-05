@@ -37,17 +37,20 @@ def _missed(club: str, played: list[Line], games: list[dict]) -> list[dict]:
     ]
 
 
+def season_games(club: str, played: list[Line], games: list[dict]) -> list[tuple[int, Line | None]]:
+    """Every game played and every missed game of the season, in round order, as ``(round, line)``;
+    a missed game has no line. ``club`` is his current club."""
+    found = [(line.round_number, i, line) for i, line in enumerate(played)]
+    found += [(g["round"], 0, None) for g in _missed(club, played, games)]
+    return [(rnd, line) for rnd, _, line in sorted(found, key=lambda f: f[:2])]
+
+
 def _chart(club: str, played: list[Line], games: list[dict]) -> list[dict]:
-    points = [
-        (line.round_number, i, {"round": line.round_number, "missed": False,
-                                "fantasy_points": line.game_points, "won": line.won})
-        for i, line in enumerate(played)
-    ]
-    points += [
-        (g["round"], 0, {"round": g["round"], "missed": True, "fantasy_points": None, "won": None})
-        for g in _missed(club, played, games)
-    ]
-    return [point for *_, point in sorted(points, key=lambda p: p[:2])][-CHARTED:]
+    return [
+        {"round": rnd, "missed": True, "fantasy_points": None, "won": None} if line is None
+        else {"round": rnd, "missed": False, "fantasy_points": line.game_points, "won": line.won}
+        for rnd, line in season_games(club, played, games)
+    ][-CHARTED:]
 
 
 def _fantasy_points(played: list[Line], row: dict | None, values: FantasyValues, chart: list[dict]) -> dict:

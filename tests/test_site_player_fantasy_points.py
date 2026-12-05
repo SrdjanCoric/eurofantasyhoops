@@ -237,6 +237,12 @@ def test_the_new_blocks_are_strict(where, edit):
             k: {"value": None, "percentile": None, "grade": None}
             for k in SCHEMA["properties"]["stat_percentiles"]["required"]
         },
+        "records": {
+            "double_doubles": 0, "max_pir": None, "max_points": None, "max_rebounds": None, "max_assists": None,
+            "form": {s: {"season": None, "last5": None, "change": None} for s in ("pir", "points", "rebounds", "assists", "minutes")},
+        },
+        "averages": dict.fromkeys(SCHEMA["properties"]["averages"]["required"]) | {"games": 0},
+        "trend": [],
     }
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     edit(doc[where])
