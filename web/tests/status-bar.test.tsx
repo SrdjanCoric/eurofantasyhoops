@@ -83,7 +83,7 @@ describe("the status bar", () => {
   });
 });
 
-describe("the status bar and strip built from the sample data", () => {
+describe("the status bar built from the sample data", () => {
   const sample = (name: string) => JSON.parse(readFileSync(path.resolve("sample-data", name), "utf8"));
   const status = sample("status.json");
   const players = new Map(sample("players.json").players.map((p: { code: string }) => [p.code, p]));
@@ -105,16 +105,7 @@ describe("the status bar and strip built from the sample data", () => {
     expect(chips[0].querySelector("em")?.textContent).toBe(status.leaders[0].avg_pir.toFixed(1));
   });
 
-  it("writes out the next round's games in the export's order and not the results", () => {
-    const links = [...doc.querySelectorAll(".fxstrip a.fx:not(.dup)")].map((a) => a.getAttribute("href"));
-    expect(links).toEqual(status.next_round_games.map((id: string) => `/match/${id}/`));
-  });
-
-  it("names each club by the fantasy game's abbreviation", () => {
-    const clubs = new Map(sample("clubs.json").clubs.map((c: { code: string; fantasy_code: string }) => [c.code, c.fantasy_code]));
-    const first = sample("games.json").games.find((g: { id: string }) => g.id === status.next_round_games[0]);
-    const item = doc.querySelector(".fxstrip a.fx") as Element;
-    const shown = [...item.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent);
-    expect(shown).toEqual([clubs.get(first.home), clubs.get(first.away)]);
+  it("has no fixtures strip: the dashboard's round preview card lists the games", () => {
+    expect(doc.querySelector(".fxstrip")).toBeNull();
   });
 });

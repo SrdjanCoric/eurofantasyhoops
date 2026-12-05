@@ -15,9 +15,19 @@ afterEach(() => {
   localStorage.clear();
 });
 
-/** The card's props from the sample data; a player's photo_file is served at "/<file>". */
+/**
+ * The card's props from the sample data with nobody Out, so every value-board.json row shows (the
+ * board leaves Out players off; tests/ui-fixes.test.tsx covers that); a player's photo_file is
+ * served at "/<file>".
+ */
 function props(edit?: (data: SiteData) => void): ValueBoardProps {
-  return valueBoardProps(sampleData(edit), (file) => (file === null ? null : `/${file}`));
+  return valueBoardProps(
+    sampleData((d) => {
+      d.injuries.entries = d.injuries.entries.filter((e) => e.status !== "out");
+      edit?.(d);
+    }),
+    (file) => (file === null ? null : `/${file}`),
+  );
 }
 
 const nobodyEligible = (d: SiteData) => {
@@ -143,11 +153,14 @@ describe("the Value board card in the built page", () => {
   );
   const doc = new DOMParser().parseFromString(html, "text/html");
 
-  it("contains the twelve rows of value-board.json", () => {
+  it("contains the rows of value-board.json whose player is not Out", () => {
     const card = doc.querySelector('[data-fold-id="dash-value"]')!;
-    expect(card.querySelectorAll(".list a.lr")).toHaveLength(12);
-    expect(card.querySelector(".list a.lr .nm")?.textContent).toBe("Aliou Diarra");
-    expect(card.querySelector(".list a.lr .valnum")?.textContent).toBe("1.62");
+    const sample = sampleData();
+    const out = new Set(sample.injuries.entries.filter((e) => e.status === "out").map((e) => e.player_code));
+    const kept = sample.valueBoard.rows.filter((r) => !out.has(r.player_code));
+    expect(kept.length).toBeLessThan(sample.valueBoard.rows.length);
+    expect(card.querySelectorAll(".list a.lr")).toHaveLength(kept.length);
+    expect(card.querySelector(".list a.lr .nm")?.textContent).toBe(sample.players.find((p) => p.code === kept[0].player_code)!.name);
   });
 
   it("marks the card as a collapsible section that starts closed", () => {

@@ -69,3 +69,15 @@ export const roundLabel = (round: number | null) => (round === null ? "–" : `R
 
 /** One decimal, or "–" when there is no value. */
 export const oneDecimal = (value: number | null | undefined) => (value == null ? "–" : value.toFixed(1));
+
+type Side = { abbr: string; crest: string | null };
+
+export type StripGame = {
+  /** games.json `id`, the last part of /match/<id>/. */
+  id: string;
+  home: Side;
+  away: Side;
+  date: string | null;
+  /** Home then away, when the game has been played. */
+  score: [number, number] | null;
+};

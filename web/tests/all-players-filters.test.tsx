@@ -222,7 +222,7 @@ describe("the Sort by picker", () => {
     await user.selectOptions(picker("Sort by")!, "Sort: PIR");
     expect(names()).toEqual(["P2", "P4", "P3", "P1"]);
     expect(header("PIR")).toHaveAttribute("aria-sort", "descending");
-    expect(header("Pts")).not.toHaveAttribute("aria-sort");
+    expect(header("Fantasy pts")).not.toHaveAttribute("aria-sort");
     await user.selectOptions(picker("Sort by")!, "Sort: price");
     expect(names()).toEqual(["P3", "P4", "P1", "P2"]);
     expect(header("Credits")).toHaveAttribute("aria-sort", "descending");

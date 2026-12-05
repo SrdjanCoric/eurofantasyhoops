@@ -1,8 +1,9 @@
 // The all-players table's data, columns and sorting. Every number comes from all-players.json as
-// `elfantasy site-data` computed it, with names and slugs from players.json and the shown club
-// abbreviation and crest from clubs.json; this module only looks them up, rounds them for display
-// and orders the rows.
+// `elfantasy site-data` computed it, with names and slugs from players.json, the shown club
+// abbreviation and crest from clubs.json, the status tag from injuries.json and the next game from
+// games.json; this module only looks them up, rounds them for display and orders the rows.
 import { defenceProps, type DefenceProps } from "@/lib/defence-vs-position";
+import { tableStatus, type TableStatus } from "@/lib/injury-card";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { AllPlayersRow, PlayerFixture, SiteData } from "@/lib/site-data";
@@ -29,7 +30,9 @@ type NumberColumn = {
 };
 /** The Next 5 column: a row of difficulty chips. */
 type ChipsColumn = { key: "sched"; label: string; title: string; view: "analysis" };
-export type Column = TextColumn | NumberColumn | ChipsColumn;
+/** The Next game column: his club's next opponent and the day. */
+type NextColumn = { key: "next"; label: string; title: string; view: "both" };
+export type Column = TextColumn | NumberColumn | ChipsColumn | NextColumn;
 export type ColumnKey = Column["key"];
 
 export const isNumberColumn = (c: Column): c is NumberColumn => "value" in c;
@@ -57,11 +60,12 @@ const ALL_COLUMNS: Column[] = [
   { key: "pos", label: "Pos", title: "G guard, F forward, C center", view: "both" },
   { key: "club", label: "Club", view: "both" },
   avg("cr", "Credits", "Price in the fantasy game", "credits"),
-  { ...avg("fpt", "Pts", "Fantasy points per game", "fantasy_points"), look: "hi" },
+  { ...avg("fpt", "Fantasy pts", "Fantasy points per game", "fantasy_points"), look: "hi" },
   avg("f3", "Last 3", "Fantasy points, last 3 games played", "last3"),
   avg("f5", "Last 5", "Fantasy points, last 5 games played", "last5"),
-  avg("val", "Pts/cr", "Fantasy points per credit", "points_per_credit", 2),
-  stat("own", "Own %", "Share of fantasy squads holding him", "ownership_pct"),
+  avg("val", "Fantasy pts/cr", "Fantasy points per credit", "points_per_credit", 2),
+  avg("own", "Own %", "Share of fantasy squads holding him", "ownership_pct"),
+  { key: "next", label: "Next game", title: "His club's next game: the opponent (@ away) and the day", view: "both" },
   { key: "sched", label: "Next 5", title: "Next five opponents. Green is easier, red is harder", view: "analysis" },
   {
     key: "odb",
@@ -111,6 +115,44 @@ const ALL_COLUMNS: Column[] = [
 /** The columns the table shows: Next 5 (difficulty chips) only while predictions are shown. */
 export const COLUMNS: Column[] = ALL_COLUMNS.filter((column) => SHOW_PREDICTIONS || column.key !== "sched");
 
+/** The normal view's columns before the visitor picks more. */
+export const DEFAULT_COLUMNS: ColumnKey[] = ["name", "pos", "club", "cr", "fpt", "f3", "f5", "val", "own", "next"];
+
+/** The normal view's other columns, in table order: the ones the Columns button can add. */
+export const PICKABLE_COLUMNS: Column[] = COLUMNS.filter((c) => c.view !== "analysis" && !DEFAULT_COLUMNS.includes(c.key));
+
+/**
+ * Whether `column` is on screen. The analysis view shows its own set; the normal view shows the
+ * default columns, the ones in `picked`, and the column the table is sorted by, so a sort chosen
+ * from the Sort picker or a link is never invisible.
+ */
+export function isShown(column: Column, analysis: boolean, picked: ReadonlySet<ColumnKey>, sortKey: ColumnKey): boolean {
+  if (!inView(column, analysis)) return false;
+  return analysis || DEFAULT_COLUMNS.includes(column.key) || picked.has(column.key) || column.key === sortKey;
+}
+
+/** The browser storage key for the picked columns: a JSON list of column keys. */
+export const COLUMNS_KEY = "efh-columns";
+
+/** The picked columns kept in this browser; anything unreadable, or a browser that refuses storage, counts as none. */
+export function readPickedColumns(): ColumnKey[] {
+  try {
+    const value: unknown = JSON.parse(window.localStorage.getItem(COLUMNS_KEY) ?? "[]");
+    if (!Array.isArray(value)) return [];
+    return PICKABLE_COLUMNS.map((c) => c.key).filter((key) => value.includes(key));
+  } catch {
+    return [];
+  }
+}
+
+export function writePickedColumns(keys: ColumnKey[]) {
+  try {
+    window.localStorage.setItem(COLUMNS_KEY, JSON.stringify(keys));
+  } catch {
+    // No storage: the choice holds until the page is closed.
+  }
+}
+
 /** On a phone these columns lead, in this order; the rest follow in the desktop order. */
 const PHONE_LEAD: ColumnKey[] = ["name", "cr", "fpt", "f5", "val", "f3", "pos", "club"];
 
@@ -119,13 +161,13 @@ export function phoneColumns(): Column[] {
   return [...lead, ...COLUMNS.filter((c) => !PHONE_LEAD.includes(c.key))];
 }
 
-/** The columns sorted A to Z (Next 5: easiest first) on the first click; every other column goes high to low first. */
-const LOW_FIRST: ColumnKey[] = ["name", "pos", "club", "sched"];
+/** The columns sorted A to Z (Next 5: easiest first; Next game: soonest first) on the first click; every other column goes high to low first. */
+const LOW_FIRST: ColumnKey[] = ["name", "pos", "club", "sched", "next"];
 
 export type Direction = "descending" | "ascending";
 export type Sort = { key: ColumnKey; direction: Direction };
 
-/** The first-load order: Pts high to low (the file's own order). */
+/** The first-load order: fantasy points high to low (the file's own order). */
 export const FIRST_SORT: Sort = { key: "fpt", direction: "descending" };
 
 export const firstDirection = (key: ColumnKey): Direction => (LOW_FIRST.includes(key) ? "ascending" : "descending");
@@ -153,14 +195,19 @@ export type TableRow = {
   /** The club's shown abbreviation (clubs.json fantasy_code). */
   abbr: string;
   crest: string | null;
-  status: "out" | "doubtful" | null;
-  nextTipoff: string | null;
+  /** The one tag after his name, from his injuries.json status. */
+  status: TableStatus | null;
+  /** His club's next game, or null when it has none with a tip-off. */
+  nextGame: NextGame | null;
   /** His next games from player-difficulty.json, in order; empty when he has none. */
   next5: Chip[];
   /** Opp D: conceded at his position in his club's first upcoming fixture, or null. */
   oppD: number | null;
   data: AllPlayersRow;
 };
+
+/** The opponent's shown abbreviation, whether his club is at home, and the tip-off (a UTC time). */
+export type NextGame = { opponent: string; home: boolean; tipoff: string };
 
 /** A Next 5 chip: the opponent as shown, the level 1 to 5 (or null for a plain chip) and the hover text. */
 export type Chip = { text: string; level: number | null; title: string };
@@ -190,6 +237,8 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
   const players = new Map(data.players.map((p) => [p.code, p]));
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const fixtures = new Map(data.playerDifficulty.players.map((p) => [p.code, p.fixtures]));
+  const statuses = new Map(data.injuries.entries.map((e) => [e.player_code, e.status]));
+  const next = nextGames(data);
   const abbr = (code: string) => {
     const club = clubs.get(code);
     if (!club) throw new Error(`player-difficulty.json names opponent ${code}, which clubs.json does not hold`);
@@ -210,14 +259,40 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
       role: r.role,
       abbr: club.fantasy_code,
       crest: image(club.crest_file),
-      status: r.status,
-      nextTipoff: r.next_tipoff,
+      status: tableStatus(statuses.get(r.code)),
+      nextGame: next.get(r.club) ?? null,
       next5: SHOW_PREDICTIONS ? (fixtures.get(r.code) ?? []).map((f) => chip(f, abbr(f.opponent))) : [],
       oppD: r.position === null ? null : (data.difficulty.clubs[r.club]?.[0]?.positions[r.position].conceded ?? null),
       data: r,
     };
   });
   return { rows, defence: defenceProps(data, image) };
+}
+
+/**
+ * Each club's next game: its earliest unplayed game that has a tip-off, the rule all-players.json
+ * uses for `next_tipoff`. A tie keeps the first in games.json.
+ */
+function nextGames(data: SiteData): Map<string, NextGame> {
+  const abbr = new Map(data.clubs.map((c) => [c.code, c.fantasy_code]));
+  const found = new Map<string, NextGame>();
+  for (const g of data.games) {
+    if (g.played || g.date === null) continue;
+    for (const [club, opponent, home] of [[g.home, g.away, true], [g.away, g.home, false]] as const) {
+      const known = found.get(club);
+      if (known && known.tipoff <= g.date) continue;
+      const shown = abbr.get(opponent);
+      if (!shown) throw new Error(`games.json names club ${opponent}, which clubs.json does not hold`);
+      found.set(club, { opponent: shown, home, tipoff: g.date });
+    }
+  }
+  return found;
+}
+
+/** The Next game cell: "vs OLY · Fri" at home, "@ OLY · Fri" away, the day from `weekday`; a dash with none. */
+export function nextGameText(game: NextGame | null, weekday: (iso: string) => string): string {
+  if (game === null) return "–";
+  return `${game.home ? "vs" : "@"} ${game.opponent} · ${weekday(game.tipoff)}`;
 }
 
 /**
@@ -250,6 +325,7 @@ function sortValue(row: TableRow, key: ColumnKey): number | string | null {
   if (key === "pos") return row.position;
   if (key === "club") return row.abbr;
   if (key === "sched") return averageLevel(row.next5);
+  if (key === "next") return row.nextGame?.tipoff ?? null;
   const column = COLUMNS.find((c) => c.key === key);
   return column && isNumberColumn(column) ? column.value(row) : null;
 }

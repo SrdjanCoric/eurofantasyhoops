@@ -9,13 +9,13 @@ import { text } from "./standings-helpers";
 
 const INTRO = "Every short name used in the table above. Numbers are per-game averages unless it says otherwise.";
 // No Next 5 entry and no difficulty levels while predictions are hidden.
-const OWN = "SAFE, BAL and BOOM, the roles, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
+const OWN = "The roles, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
 
 /** Each group's heading and its entries' short names, in order. */
 const GROUPS: [string, string[]][] = [
   [
     "Fantasy and price",
-    ["Pos", "Credits", "Pts", "Last 3", "Last 5", "Pts/cr", "Own %", "SAFE", "BAL", "BOOM", "Thu, Fri", "Small sample", "Role"],
+    ["Pos", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game", "Out, Doubtful, Game-time decision", "Role"],
   ],
   [
     "Box score, per game",
@@ -29,16 +29,13 @@ const GROUPS: [string, string[]][] = [
 const MUST_SAY: Record<string, string[]> = {
   Pos: ["position", "g guard", "f forward", "c center", "fantasy game's position where it has one"],
   Credits: ["costs in the fantasy game"],
-  Pts: ["fantasy points per game", "pir", "plus 10% when his club wins"],
+  "Fantasy pts": ["fantasy points per game", "pir", "plus 10% when his club wins"],
   "Last 3": ["fantasy points per game", "last three games played"],
   "Last 5": ["last five games played"],
-  "Pts/cr": ["fantasy points for each credit"],
+  "Fantasy pts/cr": ["fantasy points for each credit"],
   "Own %": ["share of fantasy squads", "this round"],
-  SAFE: ["close to his average from game to game"],
-  BAL: ["some swings up and down", "fewer than five games"],
-  BOOM: ["big swings", "great games and poor ones"],
-  "Thu, Fri": ["the day his club plays next", "squads lock day by day"],
-  "Small sample": ["fewer than eight games played", "with care"],
+  "Next game": ["next opponent", "@ means away", "the day it plays", "squads lock day by day"],
+  "Out, Doubtful, Game-time decision": ["injury list", "after his name", "out stays in the table, faded"],
   Role: ["creator", "go-to scorer", "shooter", "inside scorer", "role player"],
   GP: ["games played this season"],
   Min: ["minutes on court"],
@@ -77,14 +74,14 @@ const MUST_SAY: Record<string, string[]> = {
 
 /** The formula line under an entry, where it has one; every other entry has none. */
 const FORMULAS: Record<string, string> = {
-  "Pts/cr": "Pts ÷ Credits",
+  "Fantasy pts/cr": "Fantasy pts ÷ Credits",
   PPS: "(2 × 2PM + 3 × 3PM) ÷ (2PA + 3PA)",
   "2P%": "2PM ÷ 2PA",
   "3P%": "3PM ÷ 3PA",
   "FT%": "FTM ÷ FTA",
   "TS%": "Points ÷ (2 × (2PA + 3PA + 0.44 × FTA))",
   "eFG%": "(2PM + 1.5 × 3PM) ÷ (2PA + 3PA)",
-  Diff: "Pts − Credits",
+  Diff: "Fantasy pts − Credits",
 };
 
 /** True when neither the element nor anything around it carries `hidden`. */
@@ -140,7 +137,7 @@ describe("the Glossary block", () => {
     const lists = [...g.querySelectorAll("dl")];
     expect(lists.map((dl) => [...dl.querySelectorAll("dt")].map(text))).toEqual(GROUPS.map(([, names]) => names));
     for (const [i, dl] of lists.entries()) expect(dl.previousElementSibling).toBe(g.querySelectorAll("h3")[i]);
-    expect(v.entries()).toHaveLength(46);
+    expect(v.entries()).toHaveLength(43);
     expect(text(g.lastElementChild!)).toBe(OWN);
     expect(g.lastElementChild!.previousElementSibling).toBe(lists[3]);
   });
@@ -154,7 +151,7 @@ describe("the Glossary block", () => {
       const sentence = [...dd.childNodes].filter((n) => n.nodeName !== "CODE").map((n) => n.textContent).join("");
       expect(sentence.split(/[.!?](\s|$)/).filter((s) => s.trim()).length, name).toBeLessThanOrEqual(2);
     }
-    expect(Object.keys(MUST_SAY)).toHaveLength(46);
+    expect(Object.keys(MUST_SAY)).toHaveLength(43);
   });
 
   it("puts each formula on its own line under the sentence, and only where a number has one", () => {
@@ -185,7 +182,7 @@ describe("the Glossary block", () => {
     expect(shown(v.glossary())).toBe(false);
   });
 
-  it("is in the built page, closed, after the players table, with 46 entries and works without JavaScript", () => {
+  it("is in the built page, closed, after the players table, with 43 entries and works without JavaScript", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     const g = doc.querySelector("details.gloss")!;
@@ -193,7 +190,7 @@ describe("the Glossary block", () => {
     expect(g.hasAttribute("open")).toBe(false);
     expect(g.firstElementChild!.tagName).toBe("SUMMARY");
     expect(doc.querySelector("#players-table")!.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(g.querySelectorAll("dl > div")).toHaveLength(46);
+    expect(g.querySelectorAll("dl > div")).toHaveLength(43);
   });
 });
 
@@ -202,7 +199,7 @@ describe("no drift between the table and the glossary", () => {
     const v = renderGlossary();
     const names = new Set(v.entries().map((e) => text(e.querySelector("dt")!)));
     const headers = v.headers().map(text).filter((h) => !["Player", "Club"].includes(h));
-    expect(headers).toHaveLength(40);
+    expect(headers).toHaveLength(41);
     expect(headers.filter((h) => !names.has(h))).toEqual([]);
   });
 });

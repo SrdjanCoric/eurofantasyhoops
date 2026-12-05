@@ -1,6 +1,6 @@
-// The dashboard injury card's data and wording. The rows come from injuries.json in the file's
-// order, with names and positions from players.json and the shown abbreviation from clubs.json;
-// this module only looks them up, labels them and counts them.
+// The dashboard injury card's data and wording. The rows come from injuries.json, with names and
+// positions from players.json, the shown abbreviation from clubs.json and fantasy ownership from
+// all-players.json; this module only looks them up, orders, labels and counts them.
 import type { InjuryStatus, SiteData } from "@/lib/site-data";
 
 /** Pill label and mock-up style per status key, in the order the status picker lists them. */
@@ -12,6 +12,17 @@ export const STATUSES: { key: InjuryStatus; label: string; style: string }[] = [
   { key: "out", label: "Out", style: "st-out" },
   { key: "unknown", label: "Unknown", style: "st-unk" },
 ];
+
+/** The statuses a player table shows as the one tag after a name; every other status shows none. */
+export type TableStatus = "out" | "doubtful" | "gtd";
+const TABLE_STATUSES: ReadonlySet<InjuryStatus> = new Set(["out", "doubtful", "gtd"]);
+
+/** The tag a player table shows for an injury-list status, or null for none. */
+export const tableStatus = (status: InjuryStatus | undefined): TableStatus | null =>
+  status !== undefined && TABLE_STATUSES.has(status) ? (status as TableStatus) : null;
+
+/** A status's pill label and style. */
+export const statusPill = (status: InjuryStatus) => STATUSES.find((s) => s.key === status)!;
 
 export type InjuryRow = {
   /** The league player code; unique in the list. */
@@ -40,6 +51,9 @@ export type InjuryCardProps = {
 
 export const NOBODY_LISTED = "No players are listed.";
 
+/** The statuses the card lists first: the players a manager most needs to replace. */
+const FIRST: ReadonlySet<InjuryStatus> = new Set(["out", "doubtful"]);
+
 function count<T>(items: T[], key: (item: T) => string): Map<string, number> {
   const counts = new Map<string, number>();
   for (const item of items) counts.set(key(item), (counts.get(key(item)) ?? 0) + 1);
@@ -47,14 +61,21 @@ function count<T>(items: T[], key: (item: T) => string): Map<string, number> {
 }
 
 /**
- * Everything the card shows, from the checked data. `image` turns a `photo_file` or `crest_file`
- * into the address the page shows, or null for the placeholder. Throws, failing the build, when an
- * entry names a player or club the other files do not hold.
+ * Everything the card shows, from the checked data. Out and Doubtful players come first, then the
+ * rest; each part runs from the most owned down, unknown ownership last, ties in the file's order.
+ * `image` turns a `photo_file` or `crest_file` into the address the page shows, or null for the
+ * placeholder. Throws, failing the build, when an entry names a player or club the other files do
+ * not hold.
  */
 export function injuryCardProps(data: SiteData, image: (file: string | null) => string | null): InjuryCardProps {
   const players = new Map(data.players.map((p) => [p.code, p]));
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
-  const rows = data.injuries.entries.map((e): InjuryRow => {
+  const ownership = new Map(data.allPlayers.players.map((r) => [r.code, r.ownership_pct]));
+  const owned = (code: string) => ownership.get(code) ?? -1;
+  const entries = [...data.injuries.entries].sort(
+    (a, b) => Number(FIRST.has(b.status)) - Number(FIRST.has(a.status)) || owned(b.player_code) - owned(a.player_code),
+  );
+  const rows = entries.map((e): InjuryRow => {
     const p = players.get(e.player_code);
     if (!p) throw new Error(`injuries.json lists player ${e.player_code}, which players.json does not hold`);
     const club = clubs.get(e.club);

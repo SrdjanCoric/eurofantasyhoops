@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
 import DefenceVsPosition from "@/components/DefenceVsPosition";
@@ -12,22 +12,28 @@ import { useTipoffZone } from "@/components/TipoffTime";
 import {
   COLUMNS,
   FIRST_SORT,
+  PICKABLE_COLUMNS,
   cellText,
   firstDirection,
-  inView,
   isNumberColumn,
+  isShown,
+  nextGameText,
   phoneColumns,
+  readPickedColumns,
   sortFromAddress,
   sortRows,
   tone,
+  writePickedColumns,
   type AllPlayersProps,
   type Chip,
   type Column,
+  type ColumnKey,
   type Sort,
   type TableRow,
 } from "@/lib/all-players";
 import { NO_FILTERS, clubChoices, hasRoles, passes, sortChoice, type Filters } from "@/lib/all-players-filters";
 import { usePhone } from "@/lib/fold";
+import { statusPill } from "@/lib/injury-card";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { useFollowed, type FollowSyncer } from "@/lib/use-followed";
 import { formatWeekday } from "@/lib/fixtures";
@@ -39,13 +45,11 @@ const PHONE_ROWS = 30;
 const STATS_LINE = "per-game averages · fantasy points = PIR +10% in a win";
 const ANALYSIS_LINE = SHOW_PREDICTIONS ? "schedule, form and value measures built from fantasy points" : "form and value measures built from fantasy points";
 
-const PILLS = { out: { label: "Out", style: "st-out" }, doubtful: { label: "Doubtful", style: "st-doubt" } };
-
 type Star = { on: boolean; toggle: () => void };
 
-function PlayerCell({ row, zone, star, phone }: { row: TableRow; zone: string | undefined; star: Star; phone: boolean }) {
-  const pill = row.status ? PILLS[row.status] : null;
-  const tag = row.data.consistency;
+/** The name cell: star, photo, linked name and at most one tag, his injury status. */
+function PlayerCell({ row, star }: { row: TableRow; star: Star }) {
+  const pill = row.status ? statusPill(row.status) : null;
   return (
     <td>
       <span className="who">
@@ -54,10 +58,7 @@ function PlayerCell({ row, zone, star, phone }: { row: TableRow; zone: string | 
         </button>
         <PlayerPhoto name={row.name} src={row.photo} />
         <a href={row.href}>{row.name}</a>
-        <span className={`tag tag-${tag}`}>{tag.toUpperCase()}</span>
-        {row.data.small_sample && <span className="tag-small">{phone ? "<8 GP" : "Small sample"}</span>}
         {pill && <span className={`pill ${pill.style}`}>{pill.label}</span>}
-        {row.nextTipoff !== null && <span className="tag tag-day">{formatWeekday(row.nextTipoff, zone)}</span>}
       </span>
     </td>
   );
@@ -76,10 +77,16 @@ function Chips({ chips }: { chips: Chip[] }) {
   );
 }
 
-type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; phone: boolean; hidden: boolean };
+type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; hidden: boolean };
 
-function Cell({ column, row, zone, star, phone, hidden }: CellProps) {
-  if (column.key === "name") return <PlayerCell row={row} zone={zone} star={star} phone={phone} />;
+function Cell({ column, row, zone, star, hidden }: CellProps) {
+  if (column.key === "name") return <PlayerCell row={row} star={star} />;
+  if (column.key === "next")
+    return (
+      <td hidden={hidden} className="nextg">
+        {nextGameText(row.nextGame, (iso) => formatWeekday(iso, zone))}
+      </td>
+    );
   if (column.key === "pos") return <td>{row.position ?? "–"}</td>;
   if (column.key === "club")
     return (
@@ -98,7 +105,12 @@ function Cell({ column, row, zone, star, phone, hidden }: CellProps) {
     );
   if (!isNumberColumn(column)) return null;
   const shown = cellText(column, row);
-  if (column.look === "hi") return <td className="hi">{shown}</td>;
+  if (column.look === "hi")
+    return (
+      <td hidden={hidden} className="hi">
+        {shown}
+      </td>
+    );
   if (column.look === "bold")
     return (
       <td hidden={hidden}>
@@ -112,6 +124,61 @@ function Cell({ column, row, zone, star, phone, hidden }: CellProps) {
       </td>
     );
   return <td hidden={hidden}>{shown}</td>;
+}
+
+/**
+ * The "Columns" button and its list: a checkbox per normal-view column beyond the default ones,
+ * and Reset. Closes on a second press, Escape, or a click outside it.
+ */
+function ColumnPicker({ picked, onChange }: { picked: ReadonlySet<ColumnKey>; onChange: (keys: ColumnKey[]) => void }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  // The list hangs from the button's left edge, so on a mid-width window it would pass the right edge.
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!open || !el) return;
+    el.style.left = "0px";
+    const over = el.getBoundingClientRect().right - (window.innerWidth - 16);
+    if (over > 0) el.style.left = `${-over}px`;
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: MouseEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  const toggle = (key: ColumnKey) =>
+    onChange(PICKABLE_COLUMNS.map((c) => c.key).filter((k) => (k === key ? !picked.has(k) : picked.has(k))));
+  return (
+    <div className="colpick" ref={box}>
+      <button type="button" className="pillbtn" aria-expanded={open} aria-controls="col-list" onClick={() => setOpen(!open)}>
+        Columns
+      </button>
+      <div className="card colpick-list" id="col-list" ref={list} hidden={!open}>
+        <div className="colpick-grid">
+          {PICKABLE_COLUMNS.map((c) => (
+            <label key={c.key} title={c.title}>
+              <input type="checkbox" checked={picked.has(c.key)} onChange={() => toggle(c.key)} />
+              {c.label}
+            </label>
+          ))}
+        </div>
+        <button type="button" className="btn sm ghost" onClick={() => onChange([])}>
+          Reset columns
+        </button>
+      </div>
+    </div>
+  );
 }
 
 /** The note above the table in the analysis view: what Next 5 means, with five sample chips. */
@@ -142,7 +209,9 @@ function AnalysisNote({ hidden }: { hidden: boolean }) {
  * rows that pass show until "Show all" is tapped. The "Defence vs position" button swaps the players
  * table and its count line for the clubs table; the page always opens on the players. The "Fantasy
  * analysis" button shows the analysis columns instead of the statistic ones; both sets are in the
- * built page and the page always opens in the normal view.
+ * built page and the page always opens in the normal view. The normal view opens on ten columns;
+ * the "Columns" button adds others, and the choice is kept in the visitor's browser. A player who
+ * is Out keeps his row, dimmed.
  */
 export default function AllPlayersTable({
   rows,
@@ -158,6 +227,7 @@ export default function AllPlayersTable({
   const [dvp, setDvp] = useState(false);
   const [analysis, setAnalysis] = useState(false);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
+  const [picked, setPicked] = useState<ReadonlySet<ColumnKey>>(new Set());
   const clubs = useMemo(() => clubChoices(rows), [rows]);
   const { codes: followedCodes, toggle: toggleFollow, saveFailed } = useFollowed(followSyncer);
   const followed = useMemo(() => new Set(followedCodes), [followedCodes]);
@@ -165,6 +235,12 @@ export default function AllPlayersTable({
   // The table scrolls inside its card, its header pinned and its bottom edge faded while rows hide below.
   const box = useRef<HTMLDivElement>(null);
   useScrollEdges(box);
+
+  useEffect(() => setPicked(new Set(readPickedColumns())), []);
+  const pick = (keys: ColumnKey[]) => {
+    setPicked(new Set(keys));
+    writePickedColumns(keys);
+  };
 
   useEffect(() => {
     const asked = sortFromAddress(window.location.search);
@@ -216,6 +292,7 @@ export default function AllPlayersTable({
             <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
           </svg>
         </button>
+        {!dvp && !analysis && <ColumnPicker picked={picked} onChange={pick} />}
         <span className="cs push" hidden={dvp}>
           <b>{passing.length === rows.length ? `${rows.length} players` : `${passing.length} of ${rows.length} players`}</b> ·{" "}
           {analysis ? ANALYSIS_LINE : STATS_LINE} · click a column to sort
@@ -231,7 +308,7 @@ export default function AllPlayersTable({
                   {columns.map((c) => (
                     <th
                       key={c.key}
-                      hidden={!inView(c, analysis)}
+                      hidden={!isShown(c, analysis, picked, sort.key)}
                       title={c.title}
                       aria-sort={sort.key === c.key ? sort.direction : undefined}
                       onClick={() => press(c.key)}
@@ -243,15 +320,14 @@ export default function AllPlayersTable({
               </thead>
               <tbody>
                 {shown.map((r) => (
-                  <tr key={r.code}>
+                  <tr key={r.code} data-code={r.code} className={r.status === "out" ? "out" : undefined}>
                     {columns.map((c) => (
                       <Cell
                         key={c.key}
                         column={c}
                         row={r}
                         zone={zone}
-                        phone={phone}
-                        hidden={!inView(c, analysis)}
+                        hidden={!isShown(c, analysis, picked, sort.key)}
                         star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }}
                       />
                     ))}

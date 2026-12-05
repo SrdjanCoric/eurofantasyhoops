@@ -10,11 +10,9 @@ import { text } from "./standings-helpers";
 // These tests cover predictions, which the site hides; they keep the code tested for when they come back.
 vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
 
-const BOTH = ["Player", "Pos", "Club", "Credits", "Pts", "Last 3", "Last 5", "Pts/cr"];
-const STATS_HEADERS = [
-  ...BOTH, "Own %", "GP", "Min", "PIR", "Points", "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD", "PPS",
-  "2PM", "2PA", "2P%", "3PM", "3PA", "3P%", "FTM", "FTA", "FT%", "TS%", "eFG%",
-];
+// The columns of both views; the normal view shows only these until the visitor picks more.
+const BOTH = ["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game"];
+const STATS_HEADERS = BOTH;
 const ANALYSIS_HEADERS = [
   ...BOTH, "Next 5", "Opp D", "GP", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×",
 ];

@@ -1,5 +1,5 @@
 import type { LeaderChip } from "@/components/StatusBar";
-import type { StripGame } from "@/components/FixturesStrip";
+import type { StripGame } from "@/lib/fixtures";
 
 /** `n` leader chips, best first; only the first has a photo. */
 export function leaderChips(n: number): LeaderChip[] {

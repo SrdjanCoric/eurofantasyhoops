@@ -7,7 +7,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import AllPlayers from "@/components/AllPlayers";
 import AllPlayersTable from "@/components/AllPlayersTable";
 import FoldPage from "@/components/FoldPage";
-import { allPlayersProps, type AllPlayersProps } from "@/lib/all-players";
+import { COLUMNS_KEY, PICKABLE_COLUMNS, allPlayersProps, type AllPlayersProps } from "@/lib/all-players";
 import type { AllPlayersRow, SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData, text } from "./standings-helpers";
@@ -23,15 +23,18 @@ afterAll(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  localStorage.clear();
   window.history.replaceState(null, "", "/");
 });
 
+// Every column the normal view can show; renderTable picks them all with the Columns button's
+// storage, so these tests see the whole table (tests/ui-fixes.test.tsx covers the default ten).
 const HEADERS = [
-  "Player", "Pos", "Club", "Credits", "Pts", "Last 3", "Last 5", "Pts/cr", "Own %", "GP", "Min", "PIR", "Points",
+  "Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game", "GP", "Min", "PIR", "Points",
   "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD", "PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%",
   "FTM", "FTA", "FT%", "TS%", "eFG%",
 ];
-const PHONE_LEAD = ["Player", "Cr", "Pts", "Last 5", "Pts/cr", "Last 3", "Pos", "Club"];
+const PHONE_LEAD = ["Player", "Cr", "Fantasy pts", "Last 5", "Fantasy pts/cr", "Last 3", "Pos", "Club"];
 
 /** The table's props from the sample data; a photo_file or crest_file is served at "/<file>". */
 function props(edit?: (data: SiteData) => void): AllPlayersProps {
@@ -47,6 +50,7 @@ const nameOf = (d: SiteData, code: string) => d.players.find((p) => p.code === c
 
 function renderTable(p: AllPlayersProps = props(), width = 1280) {
   const media = fakeMedia({ width, reduce: true });
+  localStorage.setItem(COLUMNS_KEY, JSON.stringify(PICKABLE_COLUMNS.map((c) => c.key)));
   const view = render(
     <FoldPage kind="dashboard">
       <AllPlayersTable {...p} />
@@ -87,24 +91,24 @@ describe("the All players section", () => {
     );
   });
 
-  it("has the 34 column headers in order, each but Player and Club with its hover text", () => {
+  it("has the 35 column headers in order, each but Player and Club with its hover text", () => {
     const { headers, header } = renderTable();
     expect(headers().map(text)).toEqual(HEADERS);
     for (const h of headers()) {
       if (["Player", "Club"].includes(text(h))) expect(h).not.toHaveAttribute("title");
       else expect(h.getAttribute("title")).toBeTruthy();
     }
-    expect(header("Pts")).toHaveAttribute("title", "Fantasy points per game");
+    expect(header("Fantasy pts")).toHaveAttribute("title", "Fantasy points per game");
     expect(header("Credits")).toHaveAttribute("title", "Price in the fantasy game");
     expect(header("PF")).toHaveAttribute("title", "Fouls committed per game");
     expect(header("eFG%")).toHaveAttribute("title", "Effective field-goal percentage");
   });
 
-  it("has one row per player of all-players.json, in the file's order, with Pts marked as sorted", () => {
+  it("has one row per player of all-players.json, in the file's order, with Fantasy pts marked as sorted", () => {
     const { rows, names, header, headers } = renderTable();
     expect(rows()).toHaveLength(sampleRows.length);
     expect(names()).toEqual(sampleNames);
-    expect(header("Pts")).toHaveAttribute("aria-sort", "descending");
+    expect(header("Fantasy pts")).toHaveAttribute("aria-sort", "descending");
     expect(headers().filter((h) => h.hasAttribute("aria-sort"))).toHaveLength(1);
   });
 
@@ -130,7 +134,7 @@ describe("the All players section", () => {
     expect(second.cells[2].querySelector(".crest.ph")).not.toBeNull();
   });
 
-  it("rounds every number for display only, Pts emphasised and PIR in bold", () => {
+  it("rounds every number for display only, Fantasy pts emphasised and PIR in bold", () => {
     const code = sampleRows[0].code;
     const exact: Partial<AllPlayersRow> = {
       position: "F", credits: 20.1, ownership_pct: 52.44, games: 14, fantasy_points: 25.735714, last3: 28.96666,
@@ -145,11 +149,11 @@ describe("the All players section", () => {
     const cells = shownCells(rows()[0]).map(text);
     expect(cells.slice(1)).toEqual([
       "F", sample.clubs.find((c) => c.code === sampleRows[0].club)!.fantasy_code, "20.1", "25.7", "29.0", "28.7", "1.28",
-      "52.4", "14", "27.9", "23.9", "20.2", "6.1", "1.4", "4.8", "1.1", "0.7", "0.1", "1.0", "0.9", "3.3", "1.33", "5.4",
+      "52.4", expect.any(String), "14", "27.9", "23.9", "20.2", "6.1", "1.4", "4.8", "1.1", "0.7", "0.1", "1.0", "0.9", "3.3", "1.33", "5.4",
       "7.5", "71.4", "1.9", "4.9", "39.1", "3.7", "4.4", "85.2", "70.5", "66.4",
     ]);
     expect(shownCells(rows()[0])[4]).toHaveClass("hi");
-    expect(shownCells(rows()[0])[11].querySelector("b")).toHaveTextContent(/^23\.9$/);
+    expect(shownCells(rows()[0])[12].querySelector("b")).toHaveTextContent(/^23\.9$/);
   });
 
   it("shows a dash for missing credits, ownership, ratio and position, and 0.0 where nothing was tried", () => {
@@ -160,19 +164,25 @@ describe("the All players section", () => {
         Object.assign(rowOf(d, b), { credits: 0, points_per_credit: null, three_attempted: 0, three_pct: 0, points_per_shot: 0 });
       }),
     );
-    expect([column("Pos")[0], column("Credits")[0], column("Own %")[0], column("Pts/cr")[0]]).toEqual(["–", "–", "–", "–"]);
-    expect([column("Credits")[1], column("Pts/cr")[1], column("3P%")[1], column("PPS")[1]]).toEqual(["0.0", "–", "0.0", "0.00"]);
+    expect([column("Pos")[0], column("Credits")[0], column("Own %")[0], column("Fantasy pts/cr")[0]]).toEqual(["–", "–", "–", "–"]);
+    expect([column("Credits")[1], column("Fantasy pts/cr")[1], column("3P%")[1], column("PPS")[1]]).toEqual(["0.0", "–", "0.0", "0.00"]);
     expect(rows()).toHaveLength(sampleRows.length);
   });
 });
 
-describe("the status pill and the day tag", () => {
+describe("the status pill and the Next game column", () => {
   const [out, doubtful, none] = [sampleRows[0].code, sampleRows[1].code, sampleRows[2].code];
   const WINTER = "2026-12-03T17:30:00Z"; // Thu 18:30 CET, Fri 02:30 in Tokyo
+  /** Out, Doubtful and no status from the injury list; the first player's club next plays at WINTER. */
   const tagged = (d: SiteData) => {
-    Object.assign(rowOf(d, out), { status: "out", next_tipoff: WINTER });
-    Object.assign(rowOf(d, doubtful), { status: "doubtful", next_tipoff: null });
-    Object.assign(rowOf(d, none), { status: null, next_tipoff: WINTER });
+    d.injuries.entries = d.injuries.entries.filter((e) => ![out, doubtful, none].includes(e.player_code));
+    const entry = (player_code: string, status: "out" | "doubtful") =>
+      d.injuries.entries.push({ player_code, club: rowOf(d, player_code).club, status, note: "", source: { name: "Test", url: null, kind: "report" } });
+    entry(out, "out");
+    entry(doubtful, "doubtful");
+    const club = rowOf(d, out).club;
+    const own = d.games.filter((g) => !g.played && (g.home === club || g.away === club));
+    own.forEach((g, i) => (g.date = i === 0 ? WINTER : null));
   };
 
   it("shows Out or Doubtful as a pill after the name, and nothing otherwise", () => {
@@ -184,79 +194,22 @@ describe("the status pill and the day tag", () => {
     expect(pill(1)).toHaveClass("st-doubt");
     expect(pill(2)).toBeNull();
     const tags = [...rows()[0].cells[0].querySelector(".who")!.children].map((el) => el.className);
-    expect(tags.slice(-2)).toEqual(["pill st-out", "tag tag-day"]);
+    expect(tags.slice(-1)).toEqual(["pill st-out"]);
   });
 
-  it("shows the weekday in Central European time in the built page", () => {
+  it("shows the day in Central European time in the built page", () => {
     const html = renderToStaticMarkup(
       <FoldPage kind="dashboard">
         <AllPlayersTable {...props(tagged)} />
       </FoldPage>,
     );
     const doc = new DOMParser().parseFromString(html, "text/html");
-    const day = (i: number) => doc.querySelectorAll("tbody tr")[i].querySelector(".tag-day")?.textContent ?? null;
-    expect([day(0), day(1), day(2)]).toEqual(["Thu", null, "Thu"]);
+    expect(doc.querySelector("tbody tr td.nextg")?.textContent).toMatch(/ · Thu$/);
   });
 
-  it("shows the weekday in the visitor's own time zone once the page has loaded", () => {
+  it("shows the day in the visitor's own time zone once the page has loaded", () => {
     const { rows } = renderTable(props(tagged));
-    const day = (i: number) => rows()[i].querySelector(".tag-day")?.textContent ?? null;
-    expect([day(0), day(1), day(2)]).toEqual(["Fri", null, "Fri"]);
-  });
-});
-
-describe("the consistency tag and the small-sample marker", () => {
-  const [safe, bal, boom] = [sampleRows[0].code, sampleRows[1].code, sampleRows[2].code];
-  const tagged = (d: SiteData) => {
-    Object.assign(rowOf(d, safe), { consistency: "safe", small_sample: true, status: "out", next_tipoff: "2026-12-03T17:30:00Z" });
-    Object.assign(rowOf(d, bal), { consistency: "bal", small_sample: false, status: null, next_tipoff: null });
-    Object.assign(rowOf(d, boom), { consistency: "boom", small_sample: true, status: null, next_tipoff: null });
-  };
-  /** The class and text of everything after the name, in order. */
-  const after = (row: HTMLTableRowElement) => {
-    const parts = [...row.cells[0].querySelector(".who")!.children];
-    return parts.slice(parts.findIndex((el) => el.tagName === "A") + 1).map((el) => [el.className, el.textContent]);
-  };
-
-  it("shows the tag in its colour after the name, then Small sample when it applies, then the pill and the day", () => {
-    const { rows } = renderTable(props(tagged));
-    expect(after(rows()[0])).toEqual([
-      ["tag tag-safe", "SAFE"],
-      ["tag-small", "Small sample"],
-      ["pill st-out", "Out"],
-      ["tag tag-day", "Fri"], // the visitor's own time zone, Tokyo
-    ]);
-    expect(after(rows()[1])).toEqual([["tag tag-bal", "BAL"]]);
-    expect(after(rows()[2])).toEqual([
-      ["tag tag-boom", "BOOM"],
-      ["tag-small", "Small sample"],
-    ]);
-  });
-
-  it("puts a tag on every row of the sample, and Small sample exactly on the rows that carry it", () => {
-    const { rows } = renderTable();
-    const shown = rows().map((r) => [r.querySelector(".tag:not(.tag-day)")?.textContent, r.querySelector(".tag-small") !== null]);
-    expect(shown).toEqual(sampleRows.map((r) => [r.consistency.toUpperCase(), r.small_sample]));
-  });
-
-  it("reads <8 GP for Small sample on a phone", () => {
-    const { rows } = renderTable(props(tagged), 390);
-    expect(after(rows()[2])).toEqual([
-      ["tag tag-boom", "BOOM"],
-      ["tag-small", "<8 GP"],
-    ]);
-  });
-
-  it("keeps the tag and the marker in the built page", () => {
-    const html = renderToStaticMarkup(
-      <FoldPage kind="dashboard">
-        <AllPlayersTable {...props(tagged)} />
-      </FoldPage>,
-    );
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    const first = doc.querySelector("tbody tr")!;
-    expect(first.querySelector(".tag-safe")?.textContent).toBe("SAFE");
-    expect(first.querySelector(".tag-small")?.textContent).toBe("Small sample");
+    expect(rows()[0].querySelector("td.nextg")?.textContent).toMatch(/ · Fri$/);
   });
 });
 
@@ -276,7 +229,7 @@ describe("sorting the table", () => {
     await user.click(header("PIR"));
     expect(column("PIR")).toEqual(["20.0", "15.0", "10.0", "5.0"]);
     expect(header("PIR")).toHaveAttribute("aria-sort", "descending");
-    expect(header("Pts")).not.toHaveAttribute("aria-sort");
+    expect(header("Fantasy pts")).not.toHaveAttribute("aria-sort");
     await user.click(header("PIR"));
     expect(column("PIR")).toEqual(["5.0", "10.0", "15.0", "20.0"]);
     expect(header("PIR")).toHaveAttribute("aria-sort", "ascending");
@@ -349,7 +302,7 @@ describe("sorting the table", () => {
 describe("arriving with ?sort= in the address", () => {
   const cases: [string, string][] = [
     ["pir", "PIR"], ["pts", "Points"], ["reb", "Reb"], ["oreb", "OReb"], ["dreb", "DReb"], ["ast", "Ast"],
-    ["stl", "Stl"], ["blk", "Blk"], ["min", "Min"], ["fpt", "Pts"],
+    ["stl", "Stl"], ["blk", "Blk"], ["min", "Min"], ["fpt", "Fantasy pts"],
   ];
 
   it.each(cases)("sort=%s sorts by %s high to low and marks it", (key, label) => {
@@ -368,7 +321,7 @@ describe("arriving with ?sort= in the address", () => {
   it.each(["", "?sort=", "?sort=xyz", "?sort=PIR", "?order=pir"])("%s keeps the first-load order", (search) => {
     window.history.replaceState(null, "", `/${search}`);
     const { header, names } = renderTable();
-    expect(header("Pts")).toHaveAttribute("aria-sort", "descending");
+    expect(header("Fantasy pts")).toHaveAttribute("aria-sort", "descending");
     expect(names()).toEqual(sampleNames);
   });
 
@@ -381,7 +334,7 @@ describe("arriving with ?sort= in the address", () => {
     );
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect([...doc.querySelectorAll("tbody tr a")].map((a) => a.textContent)).toEqual(sampleNames);
-    expect(doc.querySelector('th[aria-sort="descending"]')?.textContent).toBe("Pts");
+    expect(doc.querySelector('th[aria-sort="descending"]')?.textContent).toBe("Fantasy pts");
   });
 });
 
@@ -390,7 +343,7 @@ describe("the table on a phone", () => {
     const { headers } = renderTable(props(), 390);
     const labels = headers().map(text);
     expect(labels.slice(0, 8)).toEqual(PHONE_LEAD);
-    expect(labels.slice(8)).toEqual(HEADERS.filter((h) => !["Player", "Pos", "Club", "Credits", "Pts", "Last 3", "Last 5", "Pts/cr"].includes(h)));
+    expect(labels.slice(8)).toEqual(HEADERS.filter((h) => !["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr"].includes(h)));
   });
 
   it("puts each row's cells in the same order as the headers", () => {
@@ -451,9 +404,9 @@ describe("the dashboard", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     expect(doc.querySelector("#all-players h2")?.textContent).toBe("All players");
-    // Both views' columns: 34 in the normal view and 8 more in the fantasy analysis view (Next 5 is
+    // Both views' columns: 35 in the normal view and 8 more in the fantasy analysis view (Next 5 is
     // hidden with the predictions).
-    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(42);
+    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(43);
     expect(doc.querySelectorAll("#players-table tbody tr")).toHaveLength(sampleRows.length);
   });
 });

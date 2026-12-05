@@ -1,6 +1,6 @@
 // The dashboard round preview card's data and wording. The round and its games, in order, come from
 // status.json; this module only looks the games and clubs up and writes the summary line.
-import type { StripGame } from "@/components/FixturesStrip";
+import type { StripGame } from "@/lib/fixtures";
 import { formatTipoff } from "@/lib/fixtures";
 import type { SiteData } from "@/lib/site-data";
 

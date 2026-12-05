@@ -14,6 +14,7 @@ import {
   type RosterRow,
 } from "@/lib/club-page";
 import { usePhone } from "@/lib/fold";
+import { statusPill } from "@/lib/injury-card";
 import { oneDecimal } from "@/lib/fixtures";
 
 function cell(key: RosterKey, row: RosterRow) {
@@ -24,16 +25,10 @@ function cell(key: RosterKey, row: RosterRow) {
           <span className="who">
             <PlayerPhoto name={row.name} src={row.photo} />
             <a href={row.href}>{row.name}</a>
-            {row.small_sample && (
+            {row.status && (
               <>
                 {" "}
-                <span className="tag-small">Small sample</span>
-              </>
-            )}
-            {row.out && (
-              <>
-                {" "}
-                <span className="pill st-out">Out</span>
+                <span className={`pill ${statusPill(row.status).style}`}>{statusPill(row.status).label}</span>
               </>
             )}
           </span>

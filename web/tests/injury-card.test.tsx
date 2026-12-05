@@ -50,16 +50,17 @@ describe("the Injury report card", () => {
     expect(badge()).toHaveTextContent(/^121$/);
   });
 
-  it("lists every entry in the file's order: photo, name and position letter, note, pill, then crest", () => {
+  it("lists every entry once: photo, name and position letter, note, pill, then crest", () => {
     const { rows } = renderCard(
       props((d) => {
         d.players.find((p) => p.code === "012879")!.photo_file = "images/players/012879.png";
         d.clubs.find((c) => c.code === "BAR")!.crest_file = "images/clubs/BAR.png";
       }),
     );
-    const order = sampleData().injuries.entries.map((e) => e.player_code);
-    expect(rows().map((r) => r.dataset.code)).toEqual(order);
-    const first = rows()[0];
+    const entries = sampleData().injuries.entries;
+    expect(rows().map((r) => r.dataset.code).sort()).toEqual(entries.map((e) => e.player_code).sort());
+    const row = (code: string) => rows().find((r) => r.dataset.code === code)!;
+    const first = row("012879");
     expect(name(first)).toBe("Abdu Kone C");
     expect(first.querySelector(".inj-name .mt")).toHaveTextContent(/^C$/);
     expect(first.querySelector(".inj-note")).toHaveTextContent(/^Coach's decision\. On the injury report for round 16\. No details given\.$/);
@@ -67,9 +68,10 @@ describe("the Injury report card", () => {
     expect(first.querySelector("img.av.lg")).toHaveAttribute("src", "/images/players/012879.png");
     expect(first.lastElementChild).toHaveClass("crest");
     expect(first.lastElementChild).toHaveAttribute("src", "/images/clubs/BAR.png");
-    expect(rows()[1].querySelector(".av.ph.lg")).toHaveTextContent("AL");
-    expect(rows()[1].lastElementChild).toHaveClass("crest", "ph");
-    expect(rows()[1].lastElementChild).toHaveTextContent("VI");
+    const second = row(entries[1].player_code);
+    expect(second.querySelector(".av.ph.lg")).toHaveTextContent("AL");
+    expect(second.lastElementChild).toHaveClass("crest", "ph");
+    expect(second.lastElementChild).toHaveTextContent("VI");
   });
 
   it("does not link the rows", () => {
@@ -79,14 +81,18 @@ describe("the Injury report card", () => {
 
   it("leaves the position letter out when players.json has no position", () => {
     const { rows } = renderCard(props((d) => (d.players.find((p) => p.code === "012879")!.position = null)));
-    expect(name(rows()[0])).toBe("Abdu Kone");
-    expect(rows()[0].querySelector(".mt")).toBeNull();
+    const kone = rows().find((r) => r.dataset.code === "012879")!;
+    expect(name(kone)).toBe("Abdu Kone");
+    expect(kone.querySelector(".mt")).toBeNull();
   });
 
   it("labels and styles each of the six statuses", () => {
     const keys: InjuryStatus[] = ["out", "doubtful", "gtd", "expected", "not_in_squad", "unknown"];
+    const data = sampleData();
+    const codes = data.injuries.entries.slice(0, 6).map((e) => e.player_code);
     const { rows } = renderCard(props((d) => keys.forEach((k, i) => (d.injuries.entries[i].status = k))));
-    expect(rows().slice(0, 6).map((r) => [pill(r).textContent, pill(r).className])).toEqual([
+    const row = (code: string) => rows().find((r) => r.dataset.code === code)!;
+    expect(codes.map((c) => [pill(row(c)).textContent, pill(row(c)).className])).toEqual([
       ["Out", "pill st-out"],
       ["Doubtful", "pill st-doubt"],
       ["Game-time decision", "pill st-gtd"],
@@ -158,7 +164,7 @@ describe("filtering the Injury report", () => {
     await user.selectOptions(status(), "out");
     const expected = sampleData().injuries.entries.filter((e) => e.club === "MAD" && e.status === "out");
     expect(expected.length).toBeGreaterThan(0);
-    expect(rows().map((r) => r.dataset.code)).toEqual(expected.map((e) => e.player_code));
+    expect(rows().map((r) => r.dataset.code).sort()).toEqual(expected.map((e) => e.player_code).sort());
     expect(badge()).toHaveTextContent(new RegExp(`^${expected.length}$`));
     expect(options(status())).toContain("Out (38)");
     expect(options(club())).toContain("BAR (8)");

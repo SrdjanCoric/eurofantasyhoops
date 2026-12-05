@@ -45,10 +45,9 @@ describe("the Roster card", () => {
     expect(faried.querySelector(".pirchip")!.textContent).toBe("13.8");
   });
 
-  it("marks a small sample, and shows GP 0 with dashes for a player with no game", () => {
+  it("shows GP 0 with dashes for a player with no game", () => {
     const { card } = roster();
     const rowOf = (name: string) => [...card().querySelectorAll("tbody tr")].find((r) => r.textContent!.includes(name))!;
-    expect(rowOf("Zacharie Perrin").querySelector(".tag-small")!.textContent).toBe("Small sample");
     expect([...rowOf("Pedro Souza").children].slice(2).map((td) => td.textContent)).toEqual(["0", "–", "–", "–", "–", "–", "–", "–", "–"]);
   });
 
@@ -89,10 +88,10 @@ describe("the Roster card", () => {
   });
 });
 
-describe("the Roster card's Out pill", () => {
+describe("the Roster card's status pill", () => {
   const rowOf = (card: HTMLElement, name: string) => [...card.querySelectorAll("tbody tr")].find((r) => r.textContent!.includes(name))!;
 
-  it("follows the name of a player whose injury-list status is Out, and no other status", () => {
+  it("follows the name of a player whose injury-list status is Out, and not one with no tagged status", () => {
     const { card } = roster();
     const pill = rowOf(card(), "Rodions Kurucs").querySelector("td:first-child .pill")!;
     expect(pill.className).toBe("pill st-out");
@@ -101,7 +100,7 @@ describe("the Roster card's Out pill", () => {
     expect(rowOf(card(), "Pedro Souza").querySelector(".pill")).toBeNull();
   });
 
-  it("comes after the Small sample marker when both show", () => {
+  it("is the only tag after the name, with no Small sample marker", () => {
     const props = clubProps("BAS", (d) => {
       const perrin = d.players.find((p) => p.name === "Zacharie Perrin")!;
       const kurucs = d.injuries.entries.find((e) => e.player_code === "005713")!;
@@ -110,6 +109,7 @@ describe("the Roster card's Out pill", () => {
     const { card } = roster(1280, props);
     const who = rowOf(card(), "Zacharie Perrin").querySelector(".who")!;
     expect(who.lastElementChild!.className).toBe("pill st-out");
-    expect(who.lastElementChild!.previousElementSibling!.className).toBe("tag-small");
+    expect(who.lastElementChild!.previousElementSibling!.tagName).toBe("A");
+    expect(card().querySelector(".tag-small")).toBeNull();
   });
 });

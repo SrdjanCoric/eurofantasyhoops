@@ -1,6 +1,6 @@
 // The standings card's data and wording. Every number comes from standings.json, games.json and
 // status.json as `elfantasy site-data` wrote them; this module only arranges and writes them out.
-import type { StripGame } from "@/components/FixturesStrip";
+import type { StripGame } from "@/lib/fixtures";
 import { formatDay } from "@/lib/fixtures";
 import type { Club, OverallRow, SiteData, VenueRow, WinLoss } from "@/lib/site-data";
 

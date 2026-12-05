@@ -12,8 +12,8 @@ export const GLOSSARY_INTRO =
   "Every short name used in the table above. Numbers are per-game averages unless it says otherwise.";
 
 export const GLOSSARY_OWN = SHOW_PREDICTIONS
-  ? "SAFE, BAL and BOOM, the roles, the difficulty levels 1 to 5, FPI and the hit rates are Euro Fantasy Hoops' own measures."
-  : "SAFE, BAL and BOOM, the roles, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
+  ? "The roles, the difficulty levels 1 to 5, FPI and the hit rates are Euro Fantasy Hoops' own measures."
+  : "The roles, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
 
 const ALL_GROUPS: GlossaryGroup[] = [
   {
@@ -21,16 +21,16 @@ const ALL_GROUPS: GlossaryGroup[] = [
     entries: [
       { name: "Pos", text: "Position: G guard, F forward, C center. It is the fantasy game's position where it has one." },
       { name: "Credits", text: "What the player costs in the fantasy game right now." },
-      { name: "Pts", text: "Fantasy points per game. It is his PIR, plus 10% when his club wins." },
+      { name: "Fantasy pts", text: "Fantasy points per game. It is his PIR, plus 10% when his club wins." },
       { name: "Last 3", text: "Fantasy points per game over his last three games played." },
       { name: "Last 5", text: "Fantasy points per game over his last five games played." },
-      { name: "Pts/cr", text: "Fantasy points for each credit you spend on him.", formula: "Pts ÷ Credits" },
+      { name: "Fantasy pts/cr", text: "Fantasy points for each credit you spend on him.", formula: "Fantasy pts ÷ Credits" },
       { name: "Own %", text: "Share of fantasy squads that hold him this round." },
-      { name: "SAFE", text: "His scores stay close to his average from game to game." },
-      { name: "BAL", text: "Some swings up and down. Also shown when he has played fewer than five games." },
-      { name: "BOOM", text: "Big swings: great games and poor ones." },
-      { name: "Thu, Fri", text: "The day his club plays next. Squads lock day by day." },
-      { name: "Small sample", text: "Fewer than eight games played, so read the averages with care." },
+      { name: "Next game", text: "His club's next opponent (@ means away) and the day it plays. Squads lock day by day." },
+      {
+        name: "Out, Doubtful, Game-time decision",
+        text: "His status on the injury list, shown after his name. A player who is Out stays in the table, faded.",
+      },
       {
         name: "Role",
         text: "The filter groups players by how they play: creator, go-to scorer, shooter, inside scorer or role player.",
@@ -108,7 +108,7 @@ const ALL_GROUPS: GlossaryGroup[] = [
       {
         name: "Diff",
         text: "Fantasy points minus price. Above zero means he returns more than he costs.",
-        formula: "Pts − Credits",
+        formula: "Fantasy pts − Credits",
       },
       { name: "Hit 1×", text: "Share of his games where his fantasy points reached his price." },
       { name: "Hit 1.5×", text: "Share of his games where his fantasy points reached one and a half times his price." },
