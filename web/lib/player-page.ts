@@ -27,6 +27,12 @@ import {
   type GamesCardProps,
   type PriceBlock,
 } from "@/lib/player-season";
+import {
+  defenceCardProps,
+  nextGamesCardProps,
+  type DefenceCardProps,
+  type NextGamesCardProps,
+} from "@/lib/player-next-games";
 import { siteDataDir, type SiteData } from "@/lib/site-data";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
@@ -172,6 +178,8 @@ export type PlayerPageProps = {
   consistency: ConsistencyCardProps;
   shooting: ShootingCardProps;
   splits: SplitsCardProps;
+  nextGames: NextGamesCardProps;
+  defence: DefenceCardProps;
 };
 
 /** The page of the player with `slug`; null when players.json has no such player. */
@@ -188,5 +196,7 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     consistency: consistencyCardProps(file.consistency, data.allPlayers.players.find((r) => r.code === player.code)?.consistency ?? null),
     shooting: shootingCardProps(file.shooting),
     splits: splitsCardProps(file.splits),
+    nextGames: nextGamesCardProps(data, player.code, image),
+    defence: defenceCardProps(data, player.code, image),
   };
 }

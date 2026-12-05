@@ -827,3 +827,34 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .tile{padding:10px 10px 9px}
   .tw>table.dt.headfix th:first-child{z-index:3}
 }
+
+/* the player page's "Next five games" and "Defence vs position" cards (components/PlayerNextGames,
+   PlayerDefence; mock-up #pl-next, #pl-dvp). Matchup is a pill: green above 0, red below, the
+   level-3 colour at 0.0; a mark with no value is a grey dash (.nd). */
+.pl-next .ch{margin-bottom:4px}
+.pl-next .clamp-ph{margin:0 0 12px}
+.fdrcol{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2)}
+.delta{display:inline-block;border-radius:99px;padding:2px 8px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--fdr-ink)}
+.delta.up{background:var(--fdr2)}.delta.dn{background:var(--fdr4)}.delta.zero{background:var(--fdr3)}
+.fdr.nd,.delta.nd{background:var(--tile);color:var(--ink2);box-shadow:var(--sh-chip)}
+.ng{display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--tile);border-radius:12px;box-shadow:var(--sh-chip);font-size:13px;font-weight:700;flex-wrap:wrap}
+.ng .rd{width:30px;color:var(--ink2);font-size:12px}
+.ng .ha{color:var(--ink2);font-size:11.5px;font-weight:600}
+.ng .marks{margin-left:auto;display:flex;gap:9px;align-items:flex-start}
+.ng .fdrcol{min-width:36px}
+.ng .delta{line-height:22px;padding:0 9px}
+.pl-dvp .sub{font-size:12.5px;font-weight:700;margin:12px 0 8px}
+.pl-dvp .sub.easy{color:var(--green);margin-top:0}
+.pl-dvp .sub.hard{color:var(--red-ink)}
+.chipv{margin-left:auto;background:var(--tile);border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700;box-shadow:var(--sh-chip);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pl-dvp .note{background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);border-radius:10px;padding:7px 12px;font-size:11.5px;font-weight:700;text-align:center;margin:12px 0 0}
+@media (max-width:720px){
+  .clamp-ph:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .clampbtn{border:0;background:none;padding:10px 0;margin:-6px 0;font-size:13px;font-weight:700;color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
+  .fdrcol{font-size:10.5px}
+  .ng{font-size:13.5px}
+  .ng .fdrcol{min-width:44px}
+  .ng .marks{width:100%;margin-left:0;justify-content:space-between;gap:6px}
+  .chipv{font-size:12px}
+  .pl-dvp .note{font-size:12.5px;text-align:left}
+}

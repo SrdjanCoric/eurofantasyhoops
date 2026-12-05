@@ -182,6 +182,8 @@ export type ClubFixture = {
   round: number;
   opponent: string;
   home: boolean;
+  /** Team difficulty 1–5 and this club's chance to win, 0 to 1. */
+  team: { level: number; win_chance: number };
   positions: Record<"G" | "F" | "C", FixturePosition>;
 };
 /** difficulty.json: each club's unplayed games in order, keyed by league club code. */
