@@ -1,5 +1,6 @@
 import StatusBar, { type LeaderChip } from "@/components/StatusBar";
 import { imageSrc } from "@/lib/images";
+import { smallPhoto } from "@/lib/player-image";
 import { readSiteData, type Player } from "@/lib/site-data";
 
 function lookup<T>(items: T[], key: (item: T) => string, what: string) {
@@ -22,7 +23,7 @@ export default function SeasonStatus() {
 
   const leaders: LeaderChip[] = status.leaders.map((l) => {
     const p = player(l.code);
-    return { slug: p.slug, name: p.name, avgPir: l.avg_pir, photo: imageSrc(p.photo_file) };
+    return { slug: p.slug, name: p.name, avgPir: l.avg_pir, photo: smallPhoto(p, imageSrc) };
   });
 
   return (

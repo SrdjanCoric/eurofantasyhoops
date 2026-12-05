@@ -3,6 +3,7 @@
 // credits from all-players.json, all joined by league player code. The page computes only
 // Pts/credit, the captain picks and the table's order.
 import { nameKey } from "@/lib/all-players";
+import { smallPhoto } from "@/lib/player-image";
 import type { AllPlayersRow, Club, ProjectionEntry, ProjectionRound, ProjectionsData, SiteData } from "@/lib/site-data";
 
 type Image = (file: string | null) => string | null;
@@ -190,7 +191,7 @@ export function projectionsPageProps(data: ProjectionsPublic, projections: Proje
         name: player.name,
         nameKey: nameKey(player.name),
         href: `/player/${player.slug}/`,
-        photo: image(player.photo_file),
+        photo: smallPhoto(player, image),
         position: player.position === null ? null : LETTER[player.position],
         club: { code: player.club, abbr: club?.fantasy_code ?? player.club, crest: image(club?.crest_file ?? null) },
         credits: price,

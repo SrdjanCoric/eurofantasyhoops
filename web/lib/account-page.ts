@@ -3,6 +3,7 @@
 // uses; everything about the visitor comes from his own session and accounts row after load.
 import type { Plan } from "./access";
 import { nameKey } from "./all-players";
+import { smallPhoto } from "./player-image";
 import { playerHref } from "./round-cards";
 import type { SiteData } from "./site-data";
 
@@ -39,7 +40,7 @@ export function followPlayers(data: SiteData, image: (file: string | null) => st
         name: player.name,
         nameKey: nameKey(player.name),
         href: playerHref(player.slug),
-        photo: image(player.photo_file),
+        photo: smallPhoto(player, image),
         position: player.position === null ? null : player.position[0],
         abbr: club.fantasy_code,
         crest: image(club.crest_file),

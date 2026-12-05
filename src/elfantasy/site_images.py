@@ -5,6 +5,10 @@ is tried once. A failed image is a warning and a ``null`` field, never an error:
 photo must not block a site update. The files come from another party and are served from
 our site, so only ``https://`` addresses and PNG, JPEG or WebP files up to 10 MB are kept
 (SVG can carry scripts). The site build reads the same ``EFH_IMAGES`` setting.
+
+Each saved player photo also gets a 128 x 128 WebP thumbnail of the head and shoulders for the
+site's small pictures (:func:`make_thumbnail`). A photo that cannot be read or cropped gets none:
+a warning and a ``null`` ``thumb_file``, and the full photo stands in.
 """
 
 from __future__ import annotations
@@ -15,6 +19,7 @@ from pathlib import Path
 from typing import Callable, Mapping
 
 import requests
+from PIL import Image
 
 from . import config, http
 from .analyze import LeagueState
@@ -25,6 +30,7 @@ SETTING = "EFH_IMAGES"
 TYPES = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}
 MAX_BYTES = 10 * 1024 * 1024
 _CHUNK = 64 * 1024
+THUMB_SIZE = 128
 
 
 class SettingError(ValueError):
@@ -91,12 +97,48 @@ def _download(url: str, folder: Path, stem: str) -> Path:
         answer.close()
 
 
+def crop_box(width: int, height: int) -> tuple[int, int, int, int]:
+    """The head-and-shoulders square of a photo: 26 %-74 % of the width, from 1 % of the height
+    down by the same length (48 % of the width). Every league photo has the same framing."""
+    left, right, top = round(width * 0.26), round(width * 0.74), round(height * 0.01)
+    return left, top, right, top + (right - left)
+
+
+def make_thumbnail(photo: Path, folder: Path, stem: str) -> Path:
+    """Save the crop of ``photo`` as ``folder/<stem>.webp``; raise :class:`_Failed` with the reason."""
+    try:
+        with Image.open(photo, formats=["PNG", "JPEG", "WEBP"]) as image:
+            image.load()
+            box = crop_box(*image.size)
+            if box[3] > image.height:
+                raise _Failed(f"the photo ({image.width} x {image.height}) is too wide for a square crop")
+            thumb = image.convert("RGBA").crop(box).resize((THUMB_SIZE, THUMB_SIZE), Image.Resampling.LANCZOS)
+    except _Failed:
+        raise
+    # Pillow raises several unrelated types for a damaged or hostile file (OSError, ValueError,
+    # SyntaxError, DecompressionBombError); none of them may stop the export.
+    except Exception as error:  # noqa: BLE001
+        raise _Failed(f"the photo could not be read ({error})") from error
+    folder.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(prefix=f".{stem}.", suffix=".part", dir=folder)
+    try:
+        with os.fdopen(handle, "wb") as file:
+            thumb.save(file, "WEBP", quality=85, method=6)
+        target = folder / f"{stem}.webp"
+        os.replace(temporary, target)
+        return target
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
 def save(
     files: dict[str, dict], state: LeagueState, out: Path, warn: Callable[[str], None]
 ) -> tuple[int, int]:
-    """Download every photo and crest into ``out/images/`` and name each saved one in ``files``.
+    """Download every photo and crest into ``out/images/`` and name each saved one in ``files``;
+    give each saved photo its thumbnail in ``out/images/players/thumbs/``.
 
-    Returns (saved, failed). An image with no address counts as neither.
+    Returns (saved, failed). An image with no address counts as neither; thumbnails are not counted.
     """
     photos = {p.code: p.photo for p in state.players}
     crests = {t.code: t.crest for t in state.teams}
@@ -119,4 +161,11 @@ def save(
             continue
         row[field] = target.relative_to(out).as_posix()
         saved += 1
+        if kind == "player":
+            try:
+                thumb = make_thumbnail(target, out / "images" / folder / "thumbs", stem)
+            except _Failed as reason:
+                warn(f"Thumbnail not made for player {row['code']}: {reason}")
+                continue
+            row["thumb_file"] = thumb.relative_to(out).as_posix()
     return saved, failed

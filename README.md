@@ -365,7 +365,11 @@ the address the league feed gives, into `<dir>/images/players/<player code>.<ext
 `<dir>/images/clubs/<club code in lower case>.<ext>`. It keeps only `https://` addresses and PNG,
 JPEG or WebP files up to 10 MB. Each image is tried once. A failed image is a warning line naming the
 player or club, never an error, and the closing line counts the images saved and failed. The data
-then names each saved file in `photo_file` or `crest_file`, or holds `null`. The site build never
+then names each saved file in `photo_file` or `crest_file`, or holds `null`. Each saved photo also gets
+a small square head-and-shoulders thumbnail in `<dir>/images/players/thumbs/<player code>.webp`, named
+in `thumb_file`. A photo that cannot be turned into a thumbnail gives one "Thumbnail not made for
+player ..." warning (not counted in the closing line) and a `null` `thumb_file`; small pictures then
+use the full photo. The site build never
 downloads anything: it copies into `web/out/images/` exactly the files the data names, and every
 place without a file shows an initials placeholder. Images are never committed: they exist only in a
 data folder made by a run and in `web/out/`.

@@ -1,5 +1,8 @@
 export type PhotoSize = "sm" | "lg" | "sq";
 
+/** The mock-up's pixel size of each picture size, given to the image so the page does not jump. */
+const PIXELS: Record<PhotoSize | "default", number> = { default: 28, sm: 22, lg: 40, sq: 40 };
+
 /** First letter of each of the first two words of the display name, upper case. */
 export function playerInitials(name: string): string {
   return name
@@ -13,7 +16,8 @@ export function playerInitials(name: string): string {
 /**
  * A player's photo, or the initials placeholder when `src` is null. The name always stands next
  * to it, so the picture has empty alternative text and the placeholder is hidden from readers.
- * `src` comes from `imageSrc(player.photo_file)` in lib/images.
+ * `src` is a small picture's thumbnail (`smallPhoto` in lib/player-image) or the player card's full
+ * photo (`imageSrc(player.photo_file)` in lib/images).
  */
 export default function PlayerPhoto({ name, src, size }: { name: string; src: string | null; size?: PhotoSize }) {
   const sized = size ? ` ${size}` : "";
@@ -24,5 +28,6 @@ export default function PlayerPhoto({ name, src, size }: { name: string; src: st
       </span>
     );
   }
-  return <img className={`av${sized}`} src={src} alt="" loading="lazy" />;
+  const px = PIXELS[size ?? "default"];
+  return <img className={`av${sized}`} src={src} alt="" loading="lazy" width={px} height={px} />;
 }

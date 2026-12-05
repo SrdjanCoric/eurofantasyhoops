@@ -3,6 +3,7 @@
 // clubs.json (short name, abbreviation, crest); this module only looks them up, formats,
 // groups and counts them.
 import { nameKey } from "@/lib/all-players";
+import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { InjuryPageRow as DataRow, InjuryStatus, SiteData } from "@/lib/site-data";
@@ -153,7 +154,7 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
       code: p.code,
       name: p.name,
       href: playerHref(p.slug),
-      photo: image(p.photo_file),
+      photo: smallPhoto(p, image),
       club: e.club,
       clubName: club.name,
       clubAbbr: club.abbr,

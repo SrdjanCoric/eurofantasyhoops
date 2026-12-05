@@ -84,7 +84,8 @@ describe("the search index", () => {
     expect(index.find((e) => e.href === `/player/${data.players[0].slug}/`)!.image).toBe("/images/players/p0.jpg");
     expect(index.find((e) => e.href === `/club/${data.clubs[0].code.toLowerCase()}/`)!.image).toBe("/images/clubs/c0.png");
     expect(index.filter((e) => e.image !== null)).toHaveLength(2);
-    expect(seen).toHaveLength(data.players.length + data.clubs.length);
+    // Each player's thumbnail is asked for first, then his photo when there is no thumbnail.
+    expect(seen).toHaveLength(2 * data.players.length + data.clubs.length);
   });
 
   it("is served at /search-index.json as a static file built from the site data", async () => {

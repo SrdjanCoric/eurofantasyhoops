@@ -1,6 +1,7 @@
 // The season leaders card's data and wording. Every list comes from leaders.json as `elfantasy
 // site-data` ranked it, with names, clubs and slugs from players.json and clubs.json; this module
 // only looks them up and writes them out.
+import { smallPhoto } from "@/lib/player-image";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
 import type { LeaderKey, SiteData } from "@/lib/site-data";
 
@@ -63,7 +64,7 @@ export function leadersProps(data: SiteData, photo: (file: string | null) => str
       if (!p) throw new Error(`The season leaders name player ${r.player_code}, which players.json does not hold`);
       const club = clubs.get(p.club);
       if (!club) throw new Error(`Player ${p.code} has club ${p.club}, which clubs.json does not hold`);
-      const row: LeaderRow = { name: p.name, href: playerHref(p.slug), photo: photo(p.photo_file), abbr: club.fantasy_code, value: oneDecimal(r.value) };
+      const row: LeaderRow = { name: p.name, href: playerHref(p.slug), photo: smallPhoto(p, photo), abbr: club.fantasy_code, value: oneDecimal(r.value) };
       return { row, surname: p.surname };
     });
     const first = listed[0];

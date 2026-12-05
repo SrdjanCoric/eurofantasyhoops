@@ -25,6 +25,7 @@ export type Player = {
   position: "Guard" | "Forward" | "Center" | null;
   shirt_number: string | null;
   photo_file: string | null;
+  thumb_file: string | null;
 };
 export type Game = {
   id: string;

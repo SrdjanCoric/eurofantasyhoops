@@ -1,6 +1,7 @@
 // The dashboard injury card's data and wording. The rows come from injuries.json, with names and
 // positions from players.json, the shown abbreviation from clubs.json and fantasy ownership from
 // all-players.json; this module only looks them up, orders, labels and counts them.
+import { smallPhoto } from "@/lib/player-image";
 import type { InjuryStatus, SiteData } from "@/lib/site-data";
 
 /** Pill label and mock-up style per status key, in the order the status picker lists them. */
@@ -87,7 +88,7 @@ export function injuryCardProps(data: SiteData, image: (file: string | null) => 
       note: e.note,
       status: e.status,
       club: club.fantasy_code,
-      photo: image(p.photo_file),
+      photo: smallPhoto(p, image),
       crest: image(club.crest_file),
     };
   });

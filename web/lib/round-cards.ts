@@ -1,6 +1,7 @@
 // The round cards' data and wording. Every pick comes from round-cards.json as `elfantasy site-data`
 // wrote it, with names, clubs and slugs from players.json and clubs.json; this module only looks them
 // up and writes them out.
+import { smallPhoto } from "@/lib/player-image";
 import type { Club, Player, SiteData } from "@/lib/site-data";
 
 export type CardPlayer = {
@@ -49,7 +50,7 @@ export function roundCardsProps(data: SiteData, photo: (file: string | null) => 
       name: p.name,
       surname: p.surname,
       href: playerHref(p.slug),
-      photo: photo(p.photo_file),
+      photo: smallPhoto(p, photo),
       clubLine: p.position === null ? club.short_name : `${club.short_name} · ${p.position[0]}`,
       abbr: club.fantasy_code,
     };

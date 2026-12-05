@@ -1,5 +1,6 @@
 // The header search: the index the build writes to /search-index.json, and the matching the box
 // runs on it in the browser.
+import { smallPhoto } from "./player-image";
 import type { SiteData } from "./site-data";
 
 export type SearchEntry = {
@@ -23,7 +24,7 @@ export function buildSearchIndex(data: SiteData, image: (file: string | null) =>
     name: p.name,
     sub: [abbreviation.get(p.club)!, p.position?.[0]].filter(Boolean).join(" · "),
     href: `/player/${p.slug}/`,
-    image: image(p.photo_file),
+    image: smallPhoto(p, image),
   }));
   const clubs = data.clubs.map<SearchEntry>((c) => ({
     kind: "club",

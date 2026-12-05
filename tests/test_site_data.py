@@ -263,7 +263,7 @@ def test_players_are_every_rostered_player_in_code_order_with_identity_and_posit
     assert list(by_code["012606"].items()) == [
         ("code", "012606"), ("slug", "mckinley-wright-iv"), ("fantasy_id", 4096),
         ("name", "Mckinley Wright IV"), ("surname", "Wright IV"), ("club", "DUB"),
-        ("position", "Guard"), ("shirt_number", "00"), ("photo_file", None),
+        ("position", "Guard"), ("shirt_number", "00"), ("photo_file", None), ("thumb_file", None),
     ]
     assert by_code["013699"]["shirt_number"] is None
     assert by_code["013699"]["surname"] == "Clark III"
@@ -444,7 +444,7 @@ def test_a_box_score_player_on_no_roster_is_listed_at_the_club_of_his_latest_lin
     assert players["000796"] == {
         "code": "000796", "slug": "nikola-mirotic", "fantasy_id": 3773, "name": "Nikola Mirotic",
         "surname": "Mirotic", "club": "ULK", "position": None, "shirt_number": None,
-        "photo_file": None,
+        "photo_file": None, "thumb_file": None,
     }
     assert players["012606"]["club"] == "DUB" and players["012606"]["shirt_number"] == "25"
     assert len(players) == len({r["person"]["code"] for r in sample_players()}) + 1

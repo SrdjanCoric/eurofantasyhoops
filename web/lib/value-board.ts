@@ -2,6 +2,7 @@
 // `elfantasy site-data` ranked them, with names, clubs and slugs from players.json and
 // clubs.json; this module only looks them up, leaves out players injuries.json has as Out, and
 // writes them out.
+import { smallPhoto } from "@/lib/player-image";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
 import type { SiteData } from "@/lib/site-data";
 
@@ -45,7 +46,7 @@ export function valueBoardProps(data: SiteData, photo: (file: string | null) => 
     const row: ValueRow = {
       name: p.name,
       href: playerHref(p.slug),
-      photo: photo(p.photo_file),
+      photo: smallPhoto(p, photo),
       credits: oneDecimal(r.credits),
       abbr: club.fantasy_code,
       ratio: r.ratio.toFixed(2),

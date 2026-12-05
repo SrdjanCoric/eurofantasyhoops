@@ -21,7 +21,7 @@ export function imagesEnabled(value: string | undefined = process.env[IMAGES_SET
 
 const isFile = (file: string) => existsSync(file) && statSync(file).isFile();
 
-/** The site address of a `photo_file` or `crest_file`, or null when the page shows the placeholder. */
+/** The site address of a `photo_file`, `thumb_file` or `crest_file`, or null when the page shows the placeholder. */
 export function imageSrc(file: string | null, dataDir: string = siteDataDir()): string | null {
   if (!imagesEnabled() || file === null || !isFile(path.join(dataDir, file))) return null;
   return `/${file}`;
@@ -30,7 +30,10 @@ export function imageSrc(file: string | null, dataDir: string = siteDataDir()): 
 /** Every image file the data names, whether or not it exists. */
 function namedImages(dataDir: string): string[] {
   const read = (name: string) => JSON.parse(readFileSync(path.join(dataDir, name), "utf8"));
-  const photos = (read("players.json").players as { photo_file: string | null }[]).map((p) => p.photo_file);
+  const photos = (read("players.json").players as { photo_file: string | null; thumb_file: string | null }[]).flatMap((p) => [
+    p.photo_file,
+    p.thumb_file,
+  ]);
   const crests = (read("clubs.json").clubs as { crest_file: string | null }[]).map((c) => c.crest_file);
   return [...photos, ...crests].filter((file): file is string => file !== null);
 }

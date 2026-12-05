@@ -14,11 +14,19 @@ from pathlib import Path
 
 import pytest
 import requests
+from PIL import Image
 
 from elfantasy import injury_list, site_data
 from test_site_data import FILES, REPO, TOP_LEVEL, League, league, read, run, snapshot, with_identity  # noqa: F401
 
-PNG = b"\x89PNG\r\n\x1a\nfake png body"
+def _small_png() -> bytes:
+    buffer = io.BytesIO()
+    Image.new("RGBA", (30, 40), (200, 50, 50, 255)).save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+#: A real photo, so each saved photo also gets its thumbnail (tests/test_player_thumbnails.py).
+PNG = _small_png()
 MB = 1024 * 1024
 
 
@@ -206,7 +214,7 @@ def test_a_failed_image_gives_null_one_warning_and_the_command_continues(
     lines = warnings(capsys)
     assert len(lines) == 1
     assert "player" in lines[0] and PLAYER in lines[0] and reason in lines[0]
-    assert sorted(p.name for p in (tmp_path / "images" / "players").iterdir()) == sorted(
+    assert sorted(p.name for p in (tmp_path / "images" / "players").iterdir() if p.is_file()) == sorted(
         f"{p['code']}.png" for p in read(tmp_path, "players")["players"] if p["photo_file"]
     )
     if address:
@@ -266,8 +274,8 @@ def test_a_failed_download_keeps_the_good_file_from_an_earlier_run_and_leaves_no
 
     assert good.read_bytes() == PNG
     assert player(tmp_path, PLAYER)["photo_file"] is None
-    folders = [tmp_path / "images" / "players", tmp_path / "images" / "clubs"]
-    left = [p.name for folder in folders for p in folder.iterdir()]
+    folders = [tmp_path / "images" / "players", tmp_path / "images" / "players" / "thumbs", tmp_path / "images" / "clubs"]
+    left = [p.name for folder in folders for p in folder.iterdir() if p.is_file()]
     assert all(name.count(".") == 1 and not name.startswith(".") for name in left), left
 
 

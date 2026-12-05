@@ -6,6 +6,7 @@
 import { clubDomesticProps, type ClubDomesticProps } from "@/lib/domestic";
 import { STATUSES, tableStatus, type TableStatus } from "@/lib/injury-card";
 import { host } from "@/lib/injury-page";
+import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
@@ -287,7 +288,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       code: player_code,
       name: p.name,
       href: playerHref(p.slug),
-      photo: image(p.photo_file),
+      photo: smallPhoto(p, image),
       position: p.position === null ? DASH : p.position[0],
       status: tableStatus(entries.get(player_code)?.status),
     };

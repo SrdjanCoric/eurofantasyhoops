@@ -1,6 +1,7 @@
 // The player page's "With and without teammates" card: member/onoff/<slug>.json turned into the
 // table rows, the "When injured" picker and its line. Every number is computed and rounded by the
 // Python export; this module only names, orders and formats.
+import { smallPhoto } from "@/lib/player-image";
 import type { OnOffFile, OnOffSide, Player, SiteData } from "@/lib/site-data";
 
 type Image = (file: string | null) => string | null;
@@ -56,7 +57,7 @@ export function teammatesProps(file: OnOffFile, data: Pick<SiteData, "players" |
       code: p.code,
       name: p.name,
       href: `/player/${p.slug}/`,
-      photo: image(p.photo_file),
+      photo: smallPhoto(p, image),
       together: sideCells(row.minutes_together, row.together),
       without: sideCells(row.minutes_without, row.without),
       change: change(row.pir_change),

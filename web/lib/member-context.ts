@@ -12,9 +12,15 @@ type Image = (file: string | null) => string | null;
 /** Photo and crest files with the address the build gave each (null where it has none). */
 export type ImageMap = Record<string, string | null>;
 
-/** Every photo of `players` and crest of `clubs`, as `image` resolves it. */
-export function imageMap(players: { photo_file: string | null }[], clubs: { crest_file: string | null }[], image: Image): ImageMap {
-  const files = [...players.map((p) => p.photo_file), ...clubs.map((c) => c.crest_file)].filter((f): f is string => f !== null);
+/** Every photo and thumbnail of `players` and crest of `clubs`, as `image` resolves it. */
+export function imageMap(
+  players: { photo_file: string | null; thumb_file: string | null }[],
+  clubs: { crest_file: string | null }[],
+  image: Image,
+): ImageMap {
+  const files = [...players.flatMap((p) => [p.photo_file, p.thumb_file]), ...clubs.map((c) => c.crest_file)].filter(
+    (f): f is string => f !== null,
+  );
   return Object.fromEntries(files.map((f) => [f, image(f)]));
 }
 

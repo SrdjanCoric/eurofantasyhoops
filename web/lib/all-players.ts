@@ -4,6 +4,7 @@
 // games.json; this module only looks them up, rounds them for display and orders the rows.
 import { defenceProps, type DefenceProps } from "@/lib/defence-vs-position";
 import { tableStatus, type TableStatus } from "@/lib/injury-card";
+import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { AllPlayersRow, PlayerFixture, SiteData } from "@/lib/site-data";
@@ -254,7 +255,7 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
       name: p.name,
       nameKey: nameKey(p.name),
       href: playerHref(p.slug),
-      photo: image(p.photo_file),
+      photo: smallPhoto(p, image),
       position: r.position,
       role: r.role,
       abbr: club.fantasy_code,

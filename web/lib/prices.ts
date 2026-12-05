@@ -4,6 +4,7 @@
 // only formats, colours and sorts. While predictions are hidden it shows only measured prices and
 // the break-even score: no expected change, no likely risers or fallers and no featured player.
 import { nameKey } from "@/lib/all-players";
+import { smallPhoto } from "@/lib/player-image";
 import { priceCardProps, signedOneDecimal, type ChartProps, type LegendItem } from "@/lib/player-season";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, PriceEntry, PricesData, SiteData } from "@/lib/site-data";
@@ -163,7 +164,7 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
   };
   const who = (code: string) => {
     const player = players.get(code)!;
-    return { code, name: player.name, href: `/player/${player.slug}/`, photo: image(player.photo_file), sub: subOf(code) };
+    return { code, name: player.name, href: `/player/${player.slug}/`, photo: smallPhoto(player, image), sub: subOf(code) };
   };
 
   const list = (codes: string[], kind: "risers" | "fallers"): PriceList => {

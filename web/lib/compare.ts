@@ -1,6 +1,7 @@
 // The player comparison page (/compare/): who can be picked, the choice in the page address, the
 // search, and the table, chart, quick-read and rank numbers for the players shown. Every number
 // comes from member/compare.json; names, slugs, clubs and photos from players.json and clubs.json.
+import { smallPhoto } from "./player-image";
 import { SHOW_PREDICTIONS } from "./predictions";
 import { seasonChip } from "./season";
 import type { CompareData, CompareEntry, CompareNext, ComparePercentileKey, SiteData } from "./site-data";
@@ -49,7 +50,7 @@ export function comparePageProps(data: Pick<SiteData, "players" | "clubs" | "met
         name: person.name,
         firstNames: stats.first_names,
         surname: stats.surname,
-        photo: image(person.photo_file),
+        photo: smallPhoto(person, image),
         href: `/player/${person.slug}/`,
         position: person.position ? person.position[0] : null,
         club: { abbreviation: club.fantasy_code, shortName: club.short_name, crest: image(club.crest_file) },

@@ -139,6 +139,7 @@ def _players(state: LeagueState, entries: dict[str, dict]) -> list[dict]:
             "position": position,
             "shirt_number": shirt,
             "photo_file": None,
+            "thumb_file": None,
         }
         for code, spelling, club, position, shirt in sorted(_people(state))
     ]
@@ -192,7 +193,7 @@ def build(
     ``member/onoff/<slug>.json`` reads. ``domestic`` holds :func:`.domestic.read`'s club reports,
     which only ``domestic.json`` reads; with none, no club's league is read.
 
-    ``photo_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
+    ``photo_file``, ``thumb_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
     the images it saves. ``say`` gets one line per injury source not read, per name that
     matched no one player, per listed player left off the injury page, and per fantasy head-coach
     row left unused or overruled (:func:`.coaches.build`).

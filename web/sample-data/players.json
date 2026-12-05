@@ -9,7 +9,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "000796",
@@ -20,7 +21,8 @@
    "club": "PAM",
    "position": "Forward",
    "shirt_number": "33",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "000898",
@@ -31,7 +33,8 @@
    "club": "ZAL",
    "position": "Center",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "001133",
@@ -42,7 +45,8 @@
    "club": "DUB",
    "position": "Forward",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "001255",
@@ -53,7 +57,8 @@
    "club": "OLY",
    "position": "Forward",
    "shirt_number": "16",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "001288",
@@ -64,7 +69,8 @@
    "club": "MUN",
    "position": "Forward",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "001518",
@@ -75,7 +81,8 @@
    "club": "MIL",
    "position": "Forward",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "001557",
@@ -86,7 +93,8 @@
    "club": "MUN",
    "position": "Forward",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "001844",
@@ -97,7 +105,8 @@
    "club": "VIR",
    "position": "Guard",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "001926",
@@ -108,7 +117,8 @@
    "club": "PAN",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "002328",
@@ -119,7 +129,8 @@
    "club": "ZAL",
    "position": "Forward",
    "shirt_number": "40",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "002329",
@@ -130,7 +141,8 @@
    "club": "ZAL",
    "position": "Forward",
    "shirt_number": "92",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "002580",
@@ -141,7 +153,8 @@
    "club": "HTA",
    "position": "Guard",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "002661",
@@ -152,7 +165,8 @@
    "club": "DUB",
    "position": "Guard",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "002676",
@@ -163,7 +177,8 @@
    "club": "ZAL",
    "position": "Forward",
    "shirt_number": "51",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "002849",
@@ -174,7 +189,8 @@
    "club": "ULK",
    "position": "Forward",
    "shirt_number": "4",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "002939",
@@ -185,7 +201,8 @@
    "club": "HTA",
    "position": "Guard",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "002968",
@@ -196,7 +213,8 @@
    "club": "ULK",
    "position": "Center",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "002969",
@@ -207,7 +225,8 @@
    "club": "ULK",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003048",
@@ -218,7 +237,8 @@
    "club": "OLY",
    "position": "Center",
    "shirt_number": "42",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003091",
@@ -229,7 +249,8 @@
    "club": "BES",
    "position": "Forward",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003112",
@@ -240,7 +261,8 @@
    "club": "IST",
    "position": "Forward",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003458",
@@ -251,7 +273,8 @@
    "club": "DUB",
    "position": "Forward",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003469",
@@ -262,7 +285,8 @@
    "club": "OLY",
    "position": "Forward",
    "shirt_number": "14",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003526",
@@ -273,7 +297,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003527",
@@ -284,7 +309,8 @@
    "club": "VIR",
    "position": "Forward",
    "shirt_number": "50",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003733",
@@ -295,7 +321,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "6",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003783",
@@ -306,7 +333,8 @@
    "club": "BES",
    "position": "Guard",
    "shirt_number": "6",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003842",
@@ -317,7 +345,8 @@
    "club": "PAN",
    "position": "Center",
    "shirt_number": "26",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003941",
@@ -328,7 +357,8 @@
    "club": "OLY",
    "position": "Center",
    "shirt_number": "33",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "003958",
@@ -339,7 +369,8 @@
    "club": "MUN",
    "position": "Center",
    "shirt_number": "32",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "004004",
@@ -350,7 +381,8 @@
    "club": "MIL",
    "position": "Guard",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "004007",
@@ -361,7 +393,8 @@
    "club": "RED",
    "position": "Forward",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "004132",
@@ -372,7 +405,8 @@
    "club": "TEL",
    "position": "Center",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "004194",
@@ -383,7 +417,8 @@
    "club": "PAR",
    "position": "Center",
    "shirt_number": "77",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "004508",
@@ -394,7 +429,8 @@
    "club": "MUN",
    "position": "Guard",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "004554",
@@ -405,7 +441,8 @@
    "club": "BES",
    "position": "Center",
    "shirt_number": "41",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "004761",
@@ -416,7 +453,8 @@
    "club": "PAR",
    "position": "Guard",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "004846",
@@ -427,7 +465,8 @@
    "club": "HTA",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "004888",
@@ -438,7 +477,8 @@
    "club": "ULK",
    "position": "Forward",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005368",
@@ -449,7 +489,8 @@
    "club": "IST",
    "position": "Forward",
    "shirt_number": "4",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005596",
@@ -460,7 +501,8 @@
    "club": "PAM",
    "position": "Center",
    "shirt_number": "77",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005637",
@@ -471,7 +513,8 @@
    "club": "PAR",
    "position": "Center",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005670",
@@ -482,7 +525,8 @@
    "club": "MIL",
    "position": "Guard",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005713",
@@ -493,7 +537,8 @@
    "club": "BAS",
    "position": "Forward",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005763",
@@ -504,7 +549,8 @@
    "club": "BES",
    "position": "Forward",
    "shirt_number": "30",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005791",
@@ -515,7 +561,8 @@
    "club": "MAD",
    "position": "Center",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005793",
@@ -526,7 +573,8 @@
    "club": "PAR",
    "position": "Forward",
    "shirt_number": null,
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005844",
@@ -537,7 +585,8 @@
    "club": "IST",
    "position": "Center",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005928",
@@ -548,7 +597,8 @@
    "club": "MAD",
    "position": "Guard",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005942",
@@ -559,7 +609,8 @@
    "club": "DUB",
    "position": "Forward",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "005985",
@@ -570,7 +621,8 @@
    "club": "IST",
    "position": "Guard",
    "shirt_number": "55",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006020",
@@ -581,7 +633,8 @@
    "club": "TEL",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006372",
@@ -592,7 +645,8 @@
    "club": "IST",
    "position": "Forward",
    "shirt_number": "33",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006482",
@@ -603,7 +657,8 @@
    "club": "RED",
    "position": "Guard",
    "shirt_number": "44",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006509",
@@ -614,7 +669,8 @@
    "club": "MIL",
    "position": "Guard",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006540",
@@ -625,7 +681,8 @@
    "club": "DUB",
    "position": "Guard",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006544",
@@ -636,7 +693,8 @@
    "club": "PAN",
    "position": "Guard",
    "shirt_number": "6",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006591",
@@ -647,7 +705,8 @@
    "club": "PRS",
    "position": "Guard",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006643",
@@ -658,7 +717,8 @@
    "club": "PAM",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006661",
@@ -669,7 +729,8 @@
    "club": "BES",
    "position": "Guard",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006707",
@@ -680,7 +741,8 @@
    "club": "VIR",
    "position": "Guard",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006739",
@@ -691,7 +753,8 @@
    "club": "PAR",
    "position": "Guard",
    "shirt_number": "66",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006760",
@@ -702,7 +765,8 @@
    "club": "PAN",
    "position": "Forward",
    "shirt_number": "32",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006832",
@@ -713,7 +777,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "35",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006833",
@@ -724,7 +789,8 @@
    "club": "MAD",
    "position": "Center",
    "shirt_number": "33",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006835",
@@ -735,7 +801,8 @@
    "club": "TEL",
    "position": "Forward",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006896",
@@ -746,7 +813,8 @@
    "club": "ULK",
    "position": "Guard",
    "shirt_number": "43",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "006904",
@@ -757,7 +825,8 @@
    "club": "PRS",
    "position": "Guard",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007027",
@@ -768,7 +837,8 @@
    "club": "MAD",
    "position": "Guard",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007029",
@@ -779,7 +849,8 @@
    "club": "ZAL",
    "position": "Guard",
    "shirt_number": "91",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007032",
@@ -790,7 +861,8 @@
    "club": "ZAL",
    "position": "Guard",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007056",
@@ -801,7 +873,8 @@
    "club": "MIL",
    "position": "Center",
    "shirt_number": "31",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007109",
@@ -812,7 +885,8 @@
    "club": "BAS",
    "position": "Center",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007200",
@@ -823,7 +897,8 @@
    "club": "ULK",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007201",
@@ -834,7 +909,8 @@
    "club": "MUN",
    "position": "Center",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007230",
@@ -845,7 +921,8 @@
    "club": "BAS",
    "position": "Forward",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007464",
@@ -856,7 +933,8 @@
    "club": "BAR",
    "position": "Forward",
    "shirt_number": "44",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007483",
@@ -867,7 +945,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007513",
@@ -878,7 +957,8 @@
    "club": "ZAL",
    "position": "Guard",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007519",
@@ -889,7 +969,8 @@
    "club": "MUN",
    "position": "Guard",
    "shirt_number": "31",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007527",
@@ -900,7 +981,8 @@
    "club": "PAN",
    "position": "Guard",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007553",
@@ -911,7 +993,8 @@
    "club": "BAR",
    "position": "Center",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007630",
@@ -922,7 +1005,8 @@
    "club": "MAD",
    "position": "Center",
    "shirt_number": "16",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007632",
@@ -933,7 +1017,8 @@
    "club": "PAR",
    "position": "Forward",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007736",
@@ -944,7 +1029,8 @@
    "club": "PAR",
    "position": "Forward",
    "shirt_number": "19",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007831",
@@ -955,7 +1041,8 @@
    "club": "ULK",
    "position": "Forward",
    "shirt_number": "31",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007866",
@@ -966,7 +1053,8 @@
    "club": "PAN",
    "position": "Forward",
    "shirt_number": "44",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007929",
@@ -977,7 +1065,8 @@
    "club": "ULK",
    "position": "Forward",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007947",
@@ -988,7 +1077,8 @@
    "club": "PAR",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007960",
@@ -999,7 +1089,8 @@
    "club": "RED",
    "position": "Forward",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007975",
@@ -1010,7 +1101,8 @@
    "club": "PAN",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007982",
@@ -1021,7 +1113,8 @@
    "club": "ZAL",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "007990",
@@ -1032,7 +1125,8 @@
    "club": "TEL",
    "position": "Guard",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008084",
@@ -1043,7 +1137,8 @@
    "club": "PAN",
    "position": "Forward",
    "shirt_number": "72",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008099",
@@ -1054,7 +1149,8 @@
    "club": "IST",
    "position": "Guard",
    "shirt_number": "32",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008161",
@@ -1065,7 +1161,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "97",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008173",
@@ -1076,7 +1173,8 @@
    "club": "BAS",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008176",
@@ -1087,7 +1185,8 @@
    "club": "IST",
    "position": "Guard",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008186",
@@ -1098,7 +1197,8 @@
    "club": "ZAL",
    "position": "Center",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008192",
@@ -1109,7 +1209,8 @@
    "club": "ZAL",
    "position": "Forward",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008325",
@@ -1120,7 +1221,8 @@
    "club": "BAS",
    "position": "Center",
    "shirt_number": "34",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008384",
@@ -1131,7 +1233,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008811",
@@ -1142,7 +1245,8 @@
    "club": "PAN",
    "position": "Center",
    "shirt_number": "93",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008829",
@@ -1153,7 +1257,8 @@
    "club": "MIL",
    "position": "Forward",
    "shirt_number": "25",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008855",
@@ -1164,7 +1269,8 @@
    "club": "DUB",
    "position": "Guard",
    "shirt_number": "44",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008912",
@@ -1175,7 +1281,8 @@
    "club": "HTA",
    "position": "Guard",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008962",
@@ -1186,7 +1293,8 @@
    "club": "PAN",
    "position": "Forward",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008985",
@@ -1197,7 +1305,8 @@
    "club": "MIL",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "008987",
@@ -1208,7 +1317,8 @@
    "club": "HTA",
    "position": "Forward",
    "shirt_number": "16",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009005",
@@ -1219,7 +1329,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "14",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009025",
@@ -1230,7 +1341,8 @@
    "club": "BES",
    "position": "Forward",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009035",
@@ -1241,7 +1353,8 @@
    "club": "ASV",
    "position": "Center",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009048",
@@ -1252,7 +1365,8 @@
    "club": "OLY",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009213",
@@ -1263,7 +1377,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "44",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009400",
@@ -1274,7 +1389,8 @@
    "club": "VIR",
    "position": "Guard",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009513",
@@ -1285,7 +1401,8 @@
    "club": "MUN",
    "position": "Guard",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009549",
@@ -1296,7 +1413,8 @@
    "club": "IST",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009661",
@@ -1307,7 +1425,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009664",
@@ -1318,7 +1437,8 @@
    "club": "PAR",
    "position": "Forward",
    "shirt_number": "35",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009680",
@@ -1329,7 +1449,8 @@
    "club": "BES",
    "position": "Forward",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009733",
@@ -1340,7 +1461,8 @@
    "club": "PAR",
    "position": "Center",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009754",
@@ -1351,7 +1473,8 @@
    "club": "IST",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009783",
@@ -1362,7 +1485,8 @@
    "club": "TEL",
    "position": "Forward",
    "shirt_number": "50",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009846",
@@ -1373,7 +1497,8 @@
    "club": "HTA",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009849",
@@ -1384,7 +1509,8 @@
    "club": "OLY",
    "position": "Guard",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009862",
@@ -1395,7 +1521,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009863",
@@ -1406,7 +1533,8 @@
    "club": "ULK",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "009992",
@@ -1417,7 +1545,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010042",
@@ -1428,7 +1557,8 @@
    "club": "OLY",
    "position": "Guard",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010062",
@@ -1439,7 +1569,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010091",
@@ -1450,7 +1581,8 @@
    "club": "OLY",
    "position": "Guard",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010106",
@@ -1461,7 +1593,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010262",
@@ -1472,7 +1605,8 @@
    "club": "RED",
    "position": "Guard",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010357",
@@ -1483,7 +1617,8 @@
    "club": "PAN",
    "position": "Forward",
    "shirt_number": "28",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010390",
@@ -1494,7 +1629,8 @@
    "club": "PAR",
    "position": "Center",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010391",
@@ -1505,7 +1641,8 @@
    "club": "RED",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010393",
@@ -1516,7 +1653,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "4",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010431",
@@ -1527,7 +1665,8 @@
    "club": "PRS",
    "position": "Forward",
    "shirt_number": "20",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010545",
@@ -1538,7 +1677,8 @@
    "club": "PAM",
    "position": "Center",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010550",
@@ -1549,7 +1689,8 @@
    "club": "HTA",
    "position": "Forward",
    "shirt_number": "41",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010568",
@@ -1560,7 +1701,8 @@
    "club": "RED",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010581",
@@ -1571,7 +1713,8 @@
    "club": "PAM",
    "position": "Forward",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010726",
@@ -1582,7 +1725,8 @@
    "club": "MUN",
    "position": "Guard",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010754",
@@ -1593,7 +1737,8 @@
    "club": "PAM",
    "position": "Guard",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "010781",
@@ -1604,7 +1749,8 @@
    "club": "TEL",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011052",
@@ -1615,7 +1761,8 @@
    "club": "TEL",
    "position": "Guard",
    "shirt_number": "26",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011078",
@@ -1626,7 +1773,8 @@
    "club": "MIL",
    "position": "Guard",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011085",
@@ -1637,7 +1785,8 @@
    "club": "PAN",
    "position": "Forward",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011157",
@@ -1648,7 +1797,8 @@
    "club": "RED",
    "position": "Center",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011193",
@@ -1659,7 +1809,8 @@
    "club": "HTA",
    "position": "Guard",
    "shirt_number": "45",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011194",
@@ -1670,7 +1821,8 @@
    "club": "DUB",
    "position": "Forward",
    "shirt_number": "30",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011196",
@@ -1681,7 +1833,8 @@
    "club": "OLY",
    "position": "Center",
    "shirt_number": "45",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011199",
@@ -1692,7 +1845,8 @@
    "club": "BAR",
    "position": "Center",
    "shirt_number": "32",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011204",
@@ -1703,7 +1857,8 @@
    "club": "PAN",
    "position": "Guard",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011205",
@@ -1714,7 +1869,8 @@
    "club": "MIL",
    "position": "Guard",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011209",
@@ -1725,7 +1881,8 @@
    "club": "PAN",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011212",
@@ -1736,7 +1893,8 @@
    "club": "DUB",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011214",
@@ -1747,7 +1905,8 @@
    "club": "PAM",
    "position": "Center",
    "shirt_number": "41",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011217",
@@ -1758,7 +1917,8 @@
    "club": "PAM",
    "position": "Forward",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011218",
@@ -1769,7 +1929,8 @@
    "club": "ZAL",
    "position": "Guard",
    "shirt_number": "34",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011219",
@@ -1780,7 +1941,8 @@
    "club": "TEL",
    "position": "Center",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011231",
@@ -1791,7 +1953,8 @@
    "club": "DUB",
    "position": "Forward",
    "shirt_number": "4",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011244",
@@ -1802,7 +1965,8 @@
    "club": "MUN",
    "position": "Forward",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011247",
@@ -1813,7 +1977,8 @@
    "club": "MAD",
    "position": "Guard",
    "shirt_number": "24",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011284",
@@ -1824,7 +1989,8 @@
    "club": "BAS",
    "position": "Center",
    "shirt_number": "35",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011286",
@@ -1835,7 +2001,8 @@
    "club": "DUB",
    "position": "Forward",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011305",
@@ -1846,7 +2013,8 @@
    "club": "RED",
    "position": "Guard",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011579",
@@ -1857,7 +2025,8 @@
    "club": "BAS",
    "position": "Center",
    "shirt_number": "52",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011706",
@@ -1868,7 +2037,8 @@
    "club": "PAM",
    "position": "Guard",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011816",
@@ -1879,7 +2049,8 @@
    "club": "MIL",
    "position": "Forward",
    "shirt_number": "45",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011823",
@@ -1890,7 +2061,8 @@
    "club": "HTA",
    "position": "Center",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011837",
@@ -1901,7 +2073,8 @@
    "club": "VIR",
    "position": "Center",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011924",
@@ -1912,7 +2085,8 @@
    "club": "PAR",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011927",
@@ -1923,7 +2097,8 @@
    "club": "ZAL",
    "position": "Forward",
    "shirt_number": "14",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011935",
@@ -1934,7 +2109,8 @@
    "club": "BAR",
    "position": "Center",
    "shirt_number": "55",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011948",
@@ -1945,7 +2121,8 @@
    "club": "BAS",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011949",
@@ -1956,7 +2133,8 @@
    "club": "PRS",
    "position": "Forward",
    "shirt_number": "34",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011980",
@@ -1967,7 +2145,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "77",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011981",
@@ -1978,7 +2157,8 @@
    "club": "OLY",
    "position": "Center",
    "shirt_number": "88",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011982",
@@ -1989,7 +2169,8 @@
    "club": "RED",
    "position": "Forward",
    "shirt_number": "37",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "011987",
@@ -2000,7 +2181,8 @@
    "club": "ZAL",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012080",
@@ -2011,7 +2193,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012096",
@@ -2022,7 +2205,8 @@
    "club": "HTA",
    "position": "Center",
    "shirt_number": "51",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012113",
@@ -2033,7 +2217,8 @@
    "club": "VIR",
    "position": "Guard",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012158",
@@ -2044,7 +2229,8 @@
    "club": "MUN",
    "position": "Guard",
    "shirt_number": "39",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012201",
@@ -2055,7 +2241,8 @@
    "club": "RED",
    "position": "Forward",
    "shirt_number": "95",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012233",
@@ -2066,7 +2253,8 @@
    "club": "BES",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012403",
@@ -2077,7 +2265,8 @@
    "club": "PRS",
    "position": "Center",
    "shirt_number": "15",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012453",
@@ -2088,7 +2277,8 @@
    "club": "PAR",
    "position": "Forward",
    "shirt_number": "44",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012515",
@@ -2099,7 +2289,8 @@
    "club": "PRS",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012597",
@@ -2110,7 +2301,8 @@
    "club": "TEL",
    "position": "Guard",
    "shirt_number": "44",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012606",
@@ -2121,7 +2313,8 @@
    "club": "DUB",
    "position": "Guard",
    "shirt_number": "25",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012608",
@@ -2132,7 +2325,8 @@
    "club": "PAM",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012609",
@@ -2143,7 +2337,8 @@
    "club": "IST",
    "position": "Forward",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012610",
@@ -2154,7 +2349,8 @@
    "club": "OLY",
    "position": "Forward",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012611",
@@ -2165,7 +2361,8 @@
    "club": "PRS",
    "position": "Guard",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012613",
@@ -2176,7 +2373,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "20",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012618",
@@ -2187,7 +2385,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012640",
@@ -2198,7 +2397,8 @@
    "club": "PRS",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012700",
@@ -2209,7 +2409,8 @@
    "club": "BAS",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012707",
@@ -2220,7 +2421,8 @@
    "club": "VIR",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012710",
@@ -2231,7 +2433,8 @@
    "club": "IST",
    "position": "Forward",
    "shirt_number": "24",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012712",
@@ -2242,7 +2445,8 @@
    "club": "PAN",
    "position": "Forward",
    "shirt_number": "41",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012720",
@@ -2253,7 +2457,8 @@
    "club": "ZAL",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012731",
@@ -2264,7 +2469,8 @@
    "club": "OLY",
    "position": "Forward",
    "shirt_number": "24",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012738",
@@ -2275,7 +2481,8 @@
    "club": "PAM",
    "position": "Forward",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012742",
@@ -2286,7 +2493,8 @@
    "club": "IST",
    "position": "Guard",
    "shirt_number": "15",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012774",
@@ -2297,7 +2505,8 @@
    "club": "PAN",
    "position": "Guard",
    "shirt_number": "25",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012788",
@@ -2308,7 +2517,8 @@
    "club": "HTA",
    "position": "Center",
    "shirt_number": "25",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012795",
@@ -2319,7 +2529,8 @@
    "club": "DUB",
    "position": "Forward",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012796",
@@ -2330,7 +2541,8 @@
    "club": "DUB",
    "position": "Center",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012806",
@@ -2341,7 +2553,8 @@
    "club": "RED",
    "position": "Guard",
    "shirt_number": "30",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012838",
@@ -2352,7 +2565,8 @@
    "club": "MUN",
    "position": "Guard",
    "shirt_number": "42",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012878",
@@ -2363,7 +2577,8 @@
    "club": "MIL",
    "position": "Center",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012879",
@@ -2374,7 +2589,8 @@
    "club": "BAR",
    "position": "Center",
    "shirt_number": "41",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "012948",
@@ -2385,7 +2601,8 @@
    "club": "RED",
    "position": "Forward",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013028",
@@ -2396,7 +2613,8 @@
    "club": "VIR",
    "position": "Guard",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013141",
@@ -2407,7 +2625,8 @@
    "club": "OLY",
    "position": "Guard",
    "shirt_number": "4",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013250",
@@ -2418,7 +2637,8 @@
    "club": "BES",
    "position": "Guard",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013269",
@@ -2429,7 +2649,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013278",
@@ -2440,7 +2661,8 @@
    "club": "MUN",
    "position": "Center",
    "shirt_number": "50",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013284",
@@ -2451,7 +2673,8 @@
    "club": "HTA",
    "position": "Forward",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013285",
@@ -2462,7 +2685,8 @@
    "club": "BES",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013289",
@@ -2473,7 +2697,8 @@
    "club": "BAS",
    "position": "Center",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013290",
@@ -2484,7 +2709,8 @@
    "club": "MUN",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013363",
@@ -2495,7 +2721,8 @@
    "club": "RED",
    "position": "Forward",
    "shirt_number": "33",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013367",
@@ -2506,7 +2733,8 @@
    "club": "ULK",
    "position": "Guard",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013369",
@@ -2517,7 +2745,8 @@
    "club": "PAR",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013370",
@@ -2528,7 +2757,8 @@
    "club": "MUN",
    "position": "Guard",
    "shirt_number": "4",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013373",
@@ -2539,7 +2769,8 @@
    "club": "PRS",
    "position": "Forward",
    "shirt_number": "4",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013374",
@@ -2550,7 +2781,8 @@
    "club": "VIR",
    "position": "Center",
    "shirt_number": "35",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013380",
@@ -2561,7 +2793,8 @@
    "club": "OLY",
    "position": "Guard",
    "shirt_number": "94",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013381",
@@ -2572,7 +2805,8 @@
    "club": "TEL",
    "position": "Forward",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013383",
@@ -2583,7 +2817,8 @@
    "club": "BES",
    "position": "Center",
    "shirt_number": "32",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013384",
@@ -2594,7 +2829,8 @@
    "club": "PAM",
    "position": "Guard",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013385",
@@ -2605,7 +2841,8 @@
    "club": "MIL",
    "position": "Center",
    "shirt_number": "6",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013389",
@@ -2616,7 +2853,8 @@
    "club": "ZAL",
    "position": "Guard",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013402",
@@ -2627,7 +2865,8 @@
    "club": "HTA",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013403",
@@ -2638,7 +2877,8 @@
    "club": "BES",
    "position": "Guard",
    "shirt_number": "4",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013422",
@@ -2649,7 +2889,8 @@
    "club": "IST",
    "position": "Guard",
    "shirt_number": "16",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013431",
@@ -2660,7 +2901,8 @@
    "club": "IST",
    "position": "Forward",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013506",
@@ -2671,7 +2913,8 @@
    "club": "ULK",
    "position": "Center",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013541",
@@ -2682,7 +2925,8 @@
    "club": "MUN",
    "position": "Guard",
    "shirt_number": "37",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013553",
@@ -2693,7 +2937,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013579",
@@ -2704,7 +2949,8 @@
    "club": "MUN",
    "position": "Forward",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013667",
@@ -2715,7 +2961,8 @@
    "club": "IST",
    "position": "Center",
    "shirt_number": "20",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013699",
@@ -2726,7 +2973,8 @@
    "club": "TEL",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013845",
@@ -2737,7 +2985,8 @@
    "club": "ZAL",
    "position": "Center",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013855",
@@ -2748,7 +2997,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013900",
@@ -2759,7 +3009,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "14",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013929",
@@ -2770,7 +3021,8 @@
    "club": "MIL",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "013943",
@@ -2781,7 +3033,8 @@
    "club": "IST",
    "position": "Guard",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014005",
@@ -2792,7 +3045,8 @@
    "club": "VIR",
    "position": "Forward",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014006",
@@ -2803,7 +3057,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014008",
@@ -2814,7 +3069,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014009",
@@ -2825,7 +3081,8 @@
    "club": "PAR",
    "position": "Forward",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014010",
@@ -2836,7 +3093,8 @@
    "club": "PRS",
    "position": "Center",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014012",
@@ -2847,7 +3105,8 @@
    "club": "TEL",
    "position": "Forward",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014015",
@@ -2858,7 +3117,8 @@
    "club": "TEL",
    "position": "Center",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014026",
@@ -2869,7 +3129,8 @@
    "club": "BAS",
    "position": "Forward",
    "shirt_number": "25",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014027",
@@ -2880,7 +3141,8 @@
    "club": "DUB",
    "position": "Center",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014029",
@@ -2891,7 +3153,8 @@
    "club": "RED",
    "position": "Center",
    "shirt_number": "15",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014031",
@@ -2902,7 +3165,8 @@
    "club": "DUB",
    "position": "Guard",
    "shirt_number": "11",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014094",
@@ -2913,7 +3177,8 @@
    "club": "RED",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014102",
@@ -2924,7 +3189,8 @@
    "club": "IST",
    "position": "Center",
    "shirt_number": "88",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014103",
@@ -2935,7 +3201,8 @@
    "club": "BAS",
    "position": "Forward",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014107",
@@ -2946,7 +3213,8 @@
    "club": "BAS",
    "position": "Forward",
    "shirt_number": "6",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014108",
@@ -2957,7 +3225,8 @@
    "club": "VIR",
    "position": "Center",
    "shirt_number": "31",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014115",
@@ -2968,7 +3237,8 @@
    "club": "PAM",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014120",
@@ -2979,7 +3249,8 @@
    "club": "TEL",
    "position": "Forward",
    "shirt_number": "4",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014122",
@@ -2990,7 +3261,8 @@
    "club": "OLY",
    "position": "Guard",
    "shirt_number": "21",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014124",
@@ -3001,7 +3273,8 @@
    "club": "ULK",
    "position": "Guard",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014127",
@@ -3012,7 +3285,8 @@
    "club": "TEL",
    "position": "Forward",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014134",
@@ -3023,7 +3297,8 @@
    "club": "MUN",
    "position": "Forward",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014152",
@@ -3034,7 +3309,8 @@
    "club": "BAS",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014163",
@@ -3045,7 +3321,8 @@
    "club": "RED",
    "position": "Guard",
    "shirt_number": "6",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014168",
@@ -3056,7 +3333,8 @@
    "club": "ULK",
    "position": "Forward",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014178",
@@ -3067,7 +3345,8 @@
    "club": "PRS",
    "position": "Guard",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014196",
@@ -3078,7 +3357,8 @@
    "club": "RED",
    "position": "Guard",
    "shirt_number": "10",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014207",
@@ -3089,7 +3369,8 @@
    "club": "BES",
    "position": "Forward",
    "shirt_number": "20",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014213",
@@ -3100,7 +3381,8 @@
    "club": "IST",
    "position": "Guard",
    "shirt_number": "22",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014219",
@@ -3111,7 +3393,8 @@
    "club": "VIR",
    "position": "Forward",
    "shirt_number": "24",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014220",
@@ -3122,7 +3405,8 @@
    "club": "PAR",
    "position": "Center",
    "shirt_number": "30",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014244",
@@ -3133,7 +3417,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014277",
@@ -3144,7 +3429,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "93",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014316",
@@ -3155,7 +3441,8 @@
    "club": "OLY",
    "position": "Guard",
    "shirt_number": "34",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014379",
@@ -3166,7 +3453,8 @@
    "club": "MAD",
    "position": "Forward",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014380",
@@ -3177,7 +3465,8 @@
    "club": "MAD",
    "position": "Guard",
    "shirt_number": "27",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014384",
@@ -3188,7 +3477,8 @@
    "club": "MAD",
    "position": "Guard",
    "shirt_number": "15",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014416",
@@ -3199,7 +3489,8 @@
    "club": "VIR",
    "position": "Forward",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014422",
@@ -3210,7 +3501,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "42",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014423",
@@ -3221,7 +3513,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "43",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014506",
@@ -3232,7 +3525,8 @@
    "club": "BAS",
    "position": "Center",
    "shirt_number": "16",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014597",
@@ -3243,7 +3537,8 @@
    "club": "ASV",
    "position": "Guard",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014635",
@@ -3254,7 +3549,8 @@
    "club": "MAD",
    "position": "Center",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014728",
@@ -3265,7 +3561,8 @@
    "club": "RED",
    "position": "Center",
    "shirt_number": "24",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014731",
@@ -3276,7 +3573,8 @@
    "club": "DUB",
    "position": "Guard",
    "shirt_number": "6",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014732",
@@ -3287,7 +3585,8 @@
    "club": "MUN",
    "position": "Forward",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014733",
@@ -3298,7 +3597,8 @@
    "club": "ULK",
    "position": "Forward",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014734",
@@ -3309,7 +3609,8 @@
    "club": "BAS",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014735",
@@ -3320,7 +3621,8 @@
    "club": "BAS",
    "position": "Guard",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014736",
@@ -3331,7 +3633,8 @@
    "club": "BAS",
    "position": "Guard",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014737",
@@ -3342,7 +3645,8 @@
    "club": "VIR",
    "position": "Guard",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014738",
@@ -3353,7 +3657,8 @@
    "club": "VIR",
    "position": "Center",
    "shirt_number": "34",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014739",
@@ -3364,7 +3669,8 @@
    "club": "PAM",
    "position": "Forward",
    "shirt_number": "16",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014740",
@@ -3375,7 +3681,8 @@
    "club": "PAM",
    "position": "Guard",
    "shirt_number": "20",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014741",
@@ -3386,7 +3693,8 @@
    "club": "PAM",
    "position": "Guard",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014742",
@@ -3397,7 +3705,8 @@
    "club": "PAR",
    "position": "Guard",
    "shirt_number": "5",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014782",
@@ -3408,7 +3717,8 @@
    "club": "MIL",
    "position": "Forward",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014783",
@@ -3419,7 +3729,8 @@
    "club": "MIL",
    "position": "Guard",
    "shirt_number": "24",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014785",
@@ -3430,7 +3741,8 @@
    "club": "BES",
    "position": "Forward",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014786",
@@ -3441,7 +3753,8 @@
    "club": "BES",
    "position": "Guard",
    "shirt_number": "24",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014801",
@@ -3452,7 +3765,8 @@
    "club": "PRS",
    "position": "Forward",
    "shirt_number": "45",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "014802",
@@ -3463,7 +3777,8 @@
    "club": "VIR",
    "position": "Guard",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015029",
@@ -3474,7 +3789,8 @@
    "club": "VIR",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015085",
@@ -3485,7 +3801,8 @@
    "club": "TEL",
    "position": "Guard",
    "shirt_number": "17",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015102",
@@ -3496,7 +3813,8 @@
    "club": "MAD",
    "position": "Guard",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015103",
@@ -3507,7 +3825,8 @@
    "club": "MAD",
    "position": "Center",
    "shirt_number": "30",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015126",
@@ -3518,7 +3837,8 @@
    "club": "OLY",
    "position": "Center",
    "shirt_number": "29",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015138",
@@ -3529,7 +3849,8 @@
    "club": "BAR",
    "position": "Forward",
    "shirt_number": "2",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015139",
@@ -3540,7 +3861,8 @@
    "club": "BAR",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015140",
@@ -3551,7 +3873,8 @@
    "club": "BAR",
    "position": "Forward",
    "shirt_number": "13",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015141",
@@ -3562,7 +3885,8 @@
    "club": "BAR",
    "position": "Forward",
    "shirt_number": "20",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015142",
@@ -3573,7 +3897,8 @@
    "club": "BAR",
    "position": "Forward",
    "shirt_number": "24",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015143",
@@ -3584,7 +3909,8 @@
    "club": "PRS",
    "position": "Guard",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015151",
@@ -3595,7 +3921,8 @@
    "club": "HTA",
    "position": "Forward",
    "shirt_number": "0",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015152",
@@ -3606,7 +3933,8 @@
    "club": "HTA",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015153",
@@ -3617,7 +3945,8 @@
    "club": "HTA",
    "position": "Forward",
    "shirt_number": "7",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015159",
@@ -3628,7 +3957,8 @@
    "club": "PAN",
    "position": "Guard",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015160",
@@ -3639,7 +3969,8 @@
    "club": "PRS",
    "position": "Forward",
    "shirt_number": "24",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015161",
@@ -3650,7 +3981,8 @@
    "club": "ASV",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015162",
@@ -3661,7 +3993,8 @@
    "club": "ASV",
    "position": "Guard",
    "shirt_number": "3",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015163",
@@ -3672,7 +4005,8 @@
    "club": "ASV",
    "position": "Guard",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015164",
@@ -3683,7 +4017,8 @@
    "club": "ASV",
    "position": "Guard",
    "shirt_number": "25",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015165",
@@ -3694,7 +4029,8 @@
    "club": "ASV",
    "position": "Guard",
    "shirt_number": "51",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015166",
@@ -3705,7 +4041,8 @@
    "club": "ASV",
    "position": "Forward",
    "shirt_number": "99",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015168",
@@ -3716,7 +4053,8 @@
    "club": "PRS",
    "position": "Forward",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015244",
@@ -3727,7 +4065,8 @@
    "club": "MAD",
    "position": "Guard",
    "shirt_number": "1",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015396",
@@ -3738,7 +4077,8 @@
    "club": "RED",
    "position": "Center",
    "shirt_number": "35",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015397",
@@ -3749,7 +4089,8 @@
    "club": "PAR",
    "position": "Guard",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015398",
@@ -3760,7 +4101,8 @@
    "club": "TEL",
    "position": "Center",
    "shirt_number": "40",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015400",
@@ -3771,7 +4113,8 @@
    "club": "PAR",
    "position": "Forward",
    "shirt_number": "8",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015402",
@@ -3782,7 +4125,8 @@
    "club": "OLY",
    "position": "Forward",
    "shirt_number": "55",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015405",
@@ -3793,7 +4137,8 @@
    "club": "ULK",
    "position": "Center",
    "shirt_number": "16",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015550",
@@ -3804,7 +4149,8 @@
    "club": "BES",
    "position": "Center",
    "shirt_number": "44",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "015557",
@@ -3815,7 +4161,8 @@
    "club": "MIL",
    "position": "Center",
    "shirt_number": "12",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "JUJ",
@@ -3826,7 +4173,8 @@
    "club": "DUB",
    "position": "Guard",
    "shirt_number": "9",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   },
   {
    "code": "TGB",
@@ -3837,7 +4185,8 @@
    "club": "MAD",
    "position": "Guard",
    "shirt_number": "23",
-   "photo_file": null
+   "photo_file": null,
+   "thumb_file": null
   }
  ]
 }
