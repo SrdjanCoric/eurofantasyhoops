@@ -188,7 +188,7 @@ def test_every_player_file_with_the_four_blocks_passes_the_schema(season, monkey
         jsonschema.Draft202012Validator(SCHEMA).validate(doc)
         assert list(doc) == [
             "code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits",
-            "role_profile", "stat_percentiles", "records", "averages", "trend",
+            "role_profile", "stat_percentiles", "records", "averages", "trend", "career", "opponents",
         ]
 
 
@@ -218,6 +218,12 @@ def empty_doc() -> dict:
         },
         "averages": dict.fromkeys(SCHEMA["properties"]["averages"]["required"]) | {"games": 0},
         "trend": [],
+        "career": {
+            "first_season": "E2023", "first_season_label": "2023-24", "seasons": 0, "clubs": 0,
+            "totals": {"games": 0, "points": 0.0, "rebounds": 0.0, "assists": 0.0},
+            "average": dict.fromkeys(SCHEMA["$defs"]["career_average"]["required"]), "rows": [],
+        },
+        "opponents": {"season_labels": [], "rows": []},
     }
 
 

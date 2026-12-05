@@ -5,7 +5,7 @@
   "description": "One player's page data, one file per player in players.json, named by his slug. Each card group of the player page has its own named block; a task adds its block and leaves the others alone.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits", "role_profile", "stat_percentiles", "records", "averages", "trend"],
+  "required": ["code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits", "role_profile", "stat_percentiles", "records", "averages", "trend", "career", "opponents"],
   "properties": {
     "code": {"type": "string", "minLength": 1, "description": "League player code, as in players.json."},
     "profile": {
@@ -277,6 +277,83 @@
           "threes_made": {"type": ["number", "null"], "description": "Three-point shots made in the game; null for a missed game."}
         }
       }
+    },
+    "career": {
+      "type": "object",
+      "description": "The card \"Career season by season\". It counts every game played (more than 0 minutes) in the loaded seasons: the current season and the earlier seasons from the first career season on, every phase.",
+      "additionalProperties": false,
+      "required": ["first_season", "first_season_label", "seasons", "clubs", "totals", "average", "rows"],
+      "properties": {
+        "first_season": {"type": "string", "description": "The oldest loaded season's code, as \"E2023\"."},
+        "first_season_label": {"type": "string", "description": "The oldest loaded season as the site shows it, as \"2023-24\"."},
+        "seasons": {"type": "integer", "minimum": 0, "description": "How many different seasons the rows hold."},
+        "clubs": {"type": "integer", "minimum": 0, "description": "How many different clubs the rows hold."},
+        "totals": {
+          "type": "object",
+          "description": "Career totals over every game played.",
+          "additionalProperties": false,
+          "required": ["games", "points", "rebounds", "assists"],
+          "properties": {
+            "games": {"type": "integer", "minimum": 0, "description": "Games played."},
+            "points": {"type": "number", "description": "Points."},
+            "rebounds": {"type": "number", "description": "Rebounds."},
+            "assists": {"type": "number", "description": "Assists."}
+          }
+        },
+        "average": {"$ref": "#/$defs/career_average", "description": "The career average over every game played."},
+        "rows": {
+          "type": "array",
+          "description": "One row per season and club with at least one game played: newest season first, and in one season the club of his latest game first. Empty with no game played.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["season", "season_label", "current", "club", "club_name", "games", "minutes", "pir", "points", "rebounds", "assists"],
+            "properties": {
+              "season": {"type": "string", "description": "The season's code, as \"E2026\"."},
+              "season_label": {"type": "string", "description": "The season as the site shows it, as \"2026-27\"."},
+              "current": {"type": "boolean", "description": "True for the current season, which is still being played."},
+              "club": {"type": "string", "description": "The club's league code."},
+              "club_name": {"type": ["string", "null"], "description": "Null for a club in clubs.json. For any other club: its name in the club list of the latest loaded season in which it played, or its code when that list does not name it."},
+              "games": {"type": "integer", "minimum": 1, "description": "Games played that season for that club."},
+              "minutes": {"type": "number", "description": "Minutes per game played."},
+              "pir": {"type": "number", "description": "PIR per game played."},
+              "points": {"type": "number", "description": "Points per game played."},
+              "rebounds": {"type": "number", "description": "Rebounds per game played."},
+              "assists": {"type": "number", "description": "Assists per game played."}
+            }
+          }
+        }
+      }
+    },
+    "opponents": {
+      "type": "object",
+      "description": "The card \"Against each opponent\": his games played in the loaded seasons, by opponent.",
+      "additionalProperties": false,
+      "required": ["season_labels", "rows"],
+      "properties": {
+        "season_labels": {"type": "array", "items": {"type": "string"}, "description": "The seasons in which he played, newest first, as \"2026-27\"."},
+        "rows": {
+          "type": "array",
+          "description": "One row per club he played against. The next opponent's row first (when he has played them), then most games, higher points average, and name A to Z (short name for a club in clubs.json). Empty with no game played.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["club", "club_name", "next", "games", "minutes", "points", "rebounds", "assists", "max_pir", "pir"],
+            "properties": {
+              "club": {"type": "string", "description": "The club's league code."},
+              "club_name": {"type": ["string", "null"], "description": "Null for a club in clubs.json. For any other club: its name in the club list of the latest loaded season in which it played, or its code when that list does not name it."},
+              "next": {"type": "boolean", "description": "True when this club is the opponent of his current club's next unplayed game, the first fixture of difficulty.json."},
+              "games": {"type": "integer", "minimum": 1, "description": "Games played against them."},
+              "minutes": {"type": "number", "description": "Minutes per game played against them."},
+              "points": {"type": "number", "description": "Points per game played against them."},
+              "rebounds": {"type": "number", "description": "Rebounds per game played against them."},
+              "assists": {"type": "number", "description": "Assists per game played against them."},
+              "max_pir": {"type": "number", "description": "His highest PIR in one game against them."},
+              "pir": {"type": "number", "description": "PIR per game played against them."}
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -309,6 +386,19 @@
         "games": {"type": "integer", "minimum": 0, "description": "His games played in this split."},
         "pir": {"type": ["number", "null"], "description": "Mean PIR over those games; null when there are none."},
         "points": {"type": ["number", "null"], "description": "Mean points over those games; null when there are none."}
+      }
+    },
+    "career_average": {
+      "type": "object",
+      "description": "Averages per game played: totals divided by games played. Null with no game played.",
+      "additionalProperties": false,
+      "required": ["minutes", "pir", "points", "rebounds", "assists"],
+      "properties": {
+        "minutes": {"type": ["number", "null"], "description": "Minutes per game played."},
+        "pir": {"type": ["number", "null"], "description": "PIR per game played."},
+        "points": {"type": ["number", "null"], "description": "Points per game played."},
+        "rebounds": {"type": ["number", "null"], "description": "Rebounds per game played."},
+        "assists": {"type": ["number", "null"], "description": "Assists per game played."}
       }
     }
   }

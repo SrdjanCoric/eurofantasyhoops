@@ -342,5 +342,82 @@
    "minutes": 14.316666666666666,
    "threes_made": 0.0
   }
- ]
+ ],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 1,
+  "clubs": 1,
+  "totals": {
+   "games": 3,
+   "points": 7.0,
+   "rebounds": 3.0,
+   "assists": 7.0
+  },
+  "average": {
+   "minutes": 7.427777777777777,
+   "pir": 4.0,
+   "points": 2.3333333333333335,
+   "rebounds": 1.0,
+   "assists": 2.3333333333333335
+  },
+  "rows": [
+   {
+    "season": "E2026",
+    "season_label": "2026-27",
+    "current": true,
+    "club": "DUB",
+    "club_name": null,
+    "games": 3,
+    "minutes": 7.427777777777777,
+    "pir": 4.0,
+    "points": 2.3333333333333335,
+    "rebounds": 1.0,
+    "assists": 2.3333333333333335
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2026-27"
+  ],
+  "rows": [
+   {
+    "club": "TEL",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 2.3666666666666667,
+    "points": 4.0,
+    "rebounds": 0.0,
+    "assists": 0.0,
+    "max_pir": 5.0,
+    "pir": 5.0
+   },
+   {
+    "club": "PAR",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 14.316666666666666,
+    "points": 2.0,
+    "rebounds": 2.0,
+    "assists": 5.0,
+    "max_pir": 6.0,
+    "pir": 6.0
+   },
+   {
+    "club": "IST",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 5.6,
+    "points": 1.0,
+    "rebounds": 1.0,
+    "assists": 2.0,
+    "max_pir": 1.0,
+    "pir": 1.0
+   }
+  ]
+ }
 }

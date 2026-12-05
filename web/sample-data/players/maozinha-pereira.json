@@ -546,5 +546,118 @@
    "minutes": null,
    "threes_made": null
   }
- ]
+ ],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 1,
+  "clubs": 1,
+  "totals": {
+   "games": 6,
+   "points": 28.0,
+   "rebounds": 11.0,
+   "assists": 3.0
+  },
+  "average": {
+   "minutes": 7.4944444444444445,
+   "pir": 6.666666666666667,
+   "points": 4.666666666666667,
+   "rebounds": 1.8333333333333333,
+   "assists": 0.5
+  },
+  "rows": [
+   {
+    "season": "E2026",
+    "season_label": "2026-27",
+    "current": true,
+    "club": "PRS",
+    "club_name": null,
+    "games": 6,
+    "minutes": 7.4944444444444445,
+    "pir": 6.666666666666667,
+    "points": 4.666666666666667,
+    "rebounds": 1.8333333333333333,
+    "assists": 0.5
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2026-27"
+  ],
+  "rows": [
+   {
+    "club": "BES",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 6.816666666666666,
+    "points": 8.0,
+    "rebounds": 1.0,
+    "assists": 0.0,
+    "max_pir": 9.0,
+    "pir": 9.0
+   },
+   {
+    "club": "IST",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 13.366666666666667,
+    "points": 8.0,
+    "rebounds": 4.0,
+    "assists": 1.0,
+    "max_pir": 14.0,
+    "pir": 14.0
+   },
+   {
+    "club": "TEL",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 8.433333333333334,
+    "points": 5.0,
+    "rebounds": 3.0,
+    "assists": 1.0,
+    "max_pir": 10.0,
+    "pir": 10.0
+   },
+   {
+    "club": "RED",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 8.25,
+    "points": 4.0,
+    "rebounds": 3.0,
+    "assists": 1.0,
+    "max_pir": 9.0,
+    "pir": 9.0
+   },
+   {
+    "club": "DUB",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 6.816666666666666,
+    "points": 3.0,
+    "rebounds": 0.0,
+    "assists": 0.0,
+    "max_pir": 0.0,
+    "pir": 0.0
+   },
+   {
+    "club": "BAR",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 1.2833333333333334,
+    "points": 0.0,
+    "rebounds": 0.0,
+    "assists": 0.0,
+    "max_pir": -2.0,
+    "pir": -2.0
+   }
+  ]
+ }
 }

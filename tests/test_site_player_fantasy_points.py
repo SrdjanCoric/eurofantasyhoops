@@ -243,6 +243,12 @@ def test_the_new_blocks_are_strict(where, edit):
         },
         "averages": dict.fromkeys(SCHEMA["properties"]["averages"]["required"]) | {"games": 0},
         "trend": [],
+        "career": {
+            "first_season": "E2023", "first_season_label": "2023-24", "seasons": 0, "clubs": 0,
+            "totals": {"games": 0, "points": 0.0, "rebounds": 0.0, "assists": 0.0},
+            "average": dict.fromkeys(SCHEMA["$defs"]["career_average"]["required"]), "rows": [],
+        },
+        "opponents": {"season_labels": [], "rows": []},
     }
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     edit(doc[where])

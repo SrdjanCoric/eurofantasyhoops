@@ -406,5 +406,58 @@
    "minutes": null,
    "threes_made": null
   }
- ]
+ ],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 1,
+  "clubs": 1,
+  "totals": {
+   "games": 1,
+   "points": 0.0,
+   "rebounds": 1.0,
+   "assists": 0.0
+  },
+  "average": {
+   "minutes": 1.1666666666666667,
+   "pir": 1.0,
+   "points": 0.0,
+   "rebounds": 1.0,
+   "assists": 0.0
+  },
+  "rows": [
+   {
+    "season": "E2026",
+    "season_label": "2026-27",
+    "current": true,
+    "club": "ASV",
+    "club_name": null,
+    "games": 1,
+    "minutes": 1.1666666666666667,
+    "pir": 1.0,
+    "points": 0.0,
+    "rebounds": 1.0,
+    "assists": 0.0
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2026-27"
+  ],
+  "rows": [
+   {
+    "club": "MAD",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 1.1666666666666667,
+    "points": 0.0,
+    "rebounds": 1.0,
+    "assists": 0.0,
+    "max_pir": 1.0,
+    "pir": 1.0
+   }
+  ]
+ }
 }

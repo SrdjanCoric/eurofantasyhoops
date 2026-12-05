@@ -209,7 +209,7 @@ def test_every_player_file_with_the_three_blocks_passes_the_schema(season, monke
     for path in (out / "players").iterdir():
         doc = json.loads(path.read_text(encoding="utf-8"))
         jsonschema.Draft202012Validator(SCHEMA).validate(doc)
-        assert list(doc)[-3:] == ["records", "averages", "trend"]
+        assert list(doc)[-5:-2] == ["records", "averages", "trend"]
 
 
 @pytest.mark.parametrize(

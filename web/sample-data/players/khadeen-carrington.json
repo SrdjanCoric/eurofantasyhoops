@@ -574,5 +574,82 @@
    "minutes": null,
    "threes_made": null
   }
- ]
+ ],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 1,
+  "clubs": 1,
+  "totals": {
+   "games": 3,
+   "points": 2.0,
+   "rebounds": 1.0,
+   "assists": 2.0
+  },
+  "average": {
+   "minutes": 3.4222222222222225,
+   "pir": 1.3333333333333333,
+   "points": 0.6666666666666666,
+   "rebounds": 0.3333333333333333,
+   "assists": 0.6666666666666666
+  },
+  "rows": [
+   {
+    "season": "E2026",
+    "season_label": "2026-27",
+    "current": true,
+    "club": "HTA",
+    "club_name": null,
+    "games": 3,
+    "minutes": 3.4222222222222225,
+    "pir": 1.3333333333333333,
+    "points": 0.6666666666666666,
+    "rebounds": 0.3333333333333333,
+    "assists": 0.6666666666666666
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2026-27"
+  ],
+  "rows": [
+   {
+    "club": "IST",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 3.533333333333333,
+    "points": 2.0,
+    "rebounds": 0.0,
+    "assists": 1.0,
+    "max_pir": 2.0,
+    "pir": 2.0
+   },
+   {
+    "club": "RED",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 1.05,
+    "points": 0.0,
+    "rebounds": 0.0,
+    "assists": 0.0,
+    "max_pir": -1.0,
+    "pir": -1.0
+   },
+   {
+    "club": "MAD",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 5.683333333333334,
+    "points": 0.0,
+    "rebounds": 1.0,
+    "assists": 1.0,
+    "max_pir": 3.0,
+    "pir": 3.0
+   }
+  ]
+ }
 }

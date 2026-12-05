@@ -892,3 +892,26 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .perf .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .perf .fact{min-width:0}
 }
+
+/* the player page's "Career season by season" and "Against each opponent" cards (components/PlayerCareer,
+   PlayerOpponents; mock-up #pl-career, #pl-opponents). A dot marks the season in progress; the next
+   opponent's row is tinted and tagged. */
+.kpis.boxed{gap:8px}
+.kpis.boxed div{background:var(--tile);border-radius:12px;padding:8px 12px;box-shadow:var(--sh-chip)}
+.kpis div span.acc{color:var(--accent-text)}
+#career-table td:first-child,#opponents-table td:first-child{font-weight:700}
+.dt .live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:2px}
+.dt tr.total td{font-weight:800;color:var(--ink)}
+.dt tr.next td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.dt .nexttag{display:block;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent-text)}
+.dt .acc{color:var(--accent-text);font-weight:800}
+.inline-meta{font-size:12px;color:var(--ink2);margin:0 0 8px}
+.pl-opponents .ch{margin-bottom:4px}
+.pl-career .note{background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);border-radius:10px;padding:7px 12px;font-size:11.5px;font-weight:700;text-align:center}
+
+@media (max-width:720px){
+  .inline-meta{font-size:12.5px}
+  .dt .nexttag{font-size:10.5px}
+  .tw>table.dt tr.next td:first-child{background:color-mix(in srgb,var(--accent) 11%,var(--card))}
+  .pl-career .note{font-size:12.5px;text-align:left}
+}

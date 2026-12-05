@@ -281,5 +281,106 @@
   "ft_pct": null,
   "effective_fg_pct": null
  },
- "trend": []
+ "trend": [],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 1,
+  "clubs": 1,
+  "totals": {
+   "games": 5,
+   "points": 31.0,
+   "rebounds": 9.0,
+   "assists": 0.0
+  },
+  "average": {
+   "minutes": 7.496666666666667,
+   "pir": 7.6,
+   "points": 6.2,
+   "rebounds": 1.8,
+   "assists": 0.0
+  },
+  "rows": [
+   {
+    "season": "E2025",
+    "season_label": "2025-26",
+    "current": false,
+    "club": "MCO",
+    "club_name": "AS Monaco",
+    "games": 5,
+    "minutes": 7.496666666666667,
+    "pir": 7.6,
+    "points": 6.2,
+    "rebounds": 1.8,
+    "assists": 0.0
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2025-26"
+  ],
+  "rows": [
+   {
+    "club": "IST",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 6.816666666666666,
+    "points": 9.0,
+    "rebounds": 1.0,
+    "assists": 0.0,
+    "max_pir": 13.0,
+    "pir": 13.0
+   },
+   {
+    "club": "ASV",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 9.2,
+    "points": 8.0,
+    "rebounds": 2.0,
+    "assists": 0.0,
+    "max_pir": 10.0,
+    "pir": 10.0
+   },
+   {
+    "club": "PRS",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 13.4,
+    "points": 8.0,
+    "rebounds": 3.0,
+    "assists": 0.0,
+    "max_pir": 8.0,
+    "pir": 8.0
+   },
+   {
+    "club": "MUN",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 5.65,
+    "points": 4.0,
+    "rebounds": 2.0,
+    "assists": 0.0,
+    "max_pir": 4.0,
+    "pir": 4.0
+   },
+   {
+    "club": "TEL",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 2.4166666666666665,
+    "points": 2.0,
+    "rebounds": 1.0,
+    "assists": 0.0,
+    "max_pir": 3.0,
+    "pir": 3.0
+   }
+  ]
+ }
 }

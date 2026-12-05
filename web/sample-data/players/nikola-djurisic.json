@@ -553,5 +553,106 @@
    "minutes": null,
    "threes_made": null
   }
- ]
+ ],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 1,
+  "clubs": 1,
+  "totals": {
+   "games": 5,
+   "points": 16.0,
+   "rebounds": 7.0,
+   "assists": 4.0
+  },
+  "average": {
+   "minutes": 11.48,
+   "pir": 2.8,
+   "points": 3.2,
+   "rebounds": 1.4,
+   "assists": 0.8
+  },
+  "rows": [
+   {
+    "season": "E2026",
+    "season_label": "2026-27",
+    "current": true,
+    "club": "RED",
+    "club_name": null,
+    "games": 5,
+    "minutes": 11.48,
+    "pir": 2.8,
+    "points": 3.2,
+    "rebounds": 1.4,
+    "assists": 0.8
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2026-27"
+  ],
+  "rows": [
+   {
+    "club": "PRS",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 14.583333333333334,
+    "points": 11.0,
+    "rebounds": 4.0,
+    "assists": 1.0,
+    "max_pir": 12.0,
+    "pir": 12.0
+   },
+   {
+    "club": "ASV",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 11.3,
+    "points": 2.0,
+    "rebounds": 0.0,
+    "assists": 0.0,
+    "max_pir": -1.0,
+    "pir": -1.0
+   },
+   {
+    "club": "PAR",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 10.8,
+    "points": 2.0,
+    "rebounds": 2.0,
+    "assists": 1.0,
+    "max_pir": 2.0,
+    "pir": 2.0
+   },
+   {
+    "club": "MIL",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 14.716666666666667,
+    "points": 1.0,
+    "rebounds": 1.0,
+    "assists": 2.0,
+    "max_pir": 2.0,
+    "pir": 2.0
+   },
+   {
+    "club": "OLY",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 6.0,
+    "points": 0.0,
+    "rebounds": 0.0,
+    "assists": 0.0,
+    "max_pir": -1.0,
+    "pir": -1.0
+   }
+  ]
+ }
 }

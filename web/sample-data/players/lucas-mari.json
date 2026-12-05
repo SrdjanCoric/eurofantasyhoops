@@ -281,5 +281,58 @@
   "ft_pct": null,
   "effective_fg_pct": null
  },
- "trend": []
+ "trend": [],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 1,
+  "clubs": 1,
+  "totals": {
+   "games": 1,
+   "points": 0.0,
+   "rebounds": 1.0,
+   "assists": 1.0
+  },
+  "average": {
+   "minutes": 2.433333333333333,
+   "pir": 2.0,
+   "points": 0.0,
+   "rebounds": 1.0,
+   "assists": 1.0
+  },
+  "rows": [
+   {
+    "season": "E2023",
+    "season_label": "2023-24",
+    "current": false,
+    "club": "PAM",
+    "club_name": null,
+    "games": 1,
+    "minutes": 2.433333333333333,
+    "pir": 2.0,
+    "points": 0.0,
+    "rebounds": 1.0,
+    "assists": 1.0
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2023-24"
+  ],
+  "rows": [
+   {
+    "club": "TEL",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 2.433333333333333,
+    "points": 0.0,
+    "rebounds": 1.0,
+    "assists": 1.0,
+    "max_pir": 2.0,
+    "pir": 2.0
+   }
+  ]
+ }
 }

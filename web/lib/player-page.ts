@@ -52,6 +52,14 @@ import {
   type TrendCardProps,
   type TrendPoint,
 } from "@/lib/player-records";
+import {
+  careerCardProps,
+  opponentsCardProps,
+  type CareerBlock,
+  type CareerCardProps,
+  type OpponentsBlock,
+  type OpponentsCardProps,
+} from "@/lib/player-career";
 import { siteDataDir, type SiteData } from "@/lib/site-data";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
@@ -85,6 +93,8 @@ export type PlayerFile = {
   records: RecordsBlock;
   averages: AveragesBlock;
   trend: TrendPoint[];
+  career: CareerBlock;
+  opponents: OpponentsBlock;
 };
 
 export type Image = (file: string | null) => string | null;
@@ -209,6 +219,8 @@ export type PlayerPageProps = {
   records: RecordsCardProps;
   averages: AveragesCardProps;
   trend: TrendCardProps;
+  career: CareerCardProps;
+  opponents: OpponentsCardProps;
 };
 
 /** The page of the player with `slug`; null when players.json has no such player. */
@@ -233,5 +245,7 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     records: recordsCardProps(file.records),
     averages: averagesCardProps(file.averages),
     trend: trendCardProps(file.trend),
+    career: careerCardProps(file.career, data.clubs, image),
+    opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
   };
 }

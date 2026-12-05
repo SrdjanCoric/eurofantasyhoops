@@ -525,5 +525,142 @@
    "minutes": 22.866666666666667,
    "threes_made": 1.0
   }
- ]
+ ],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 1,
+  "clubs": 1,
+  "totals": {
+   "games": 8,
+   "points": 62.0,
+   "rebounds": 36.0,
+   "assists": 5.0
+  },
+  "average": {
+   "minutes": 19.639583333333334,
+   "pir": 11.75,
+   "points": 7.75,
+   "rebounds": 4.5,
+   "assists": 0.625
+  },
+  "rows": [
+   {
+    "season": "E2026",
+    "season_label": "2026-27",
+    "current": true,
+    "club": "RED",
+    "club_name": null,
+    "games": 8,
+    "minutes": 19.639583333333334,
+    "pir": 11.75,
+    "points": 7.75,
+    "rebounds": 4.5,
+    "assists": 0.625
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2026-27"
+  ],
+  "rows": [
+   {
+    "club": "MUN",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 13.7,
+    "points": 12.0,
+    "rebounds": 2.0,
+    "assists": 1.0,
+    "max_pir": 19.0,
+    "pir": 19.0
+   },
+   {
+    "club": "BAR",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 30.05,
+    "points": 11.0,
+    "rebounds": 7.0,
+    "assists": 0.0,
+    "max_pir": 17.0,
+    "pir": 17.0
+   },
+   {
+    "club": "MIL",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 23.783333333333335,
+    "points": 8.0,
+    "rebounds": 9.0,
+    "assists": 0.0,
+    "max_pir": 17.0,
+    "pir": 17.0
+   },
+   {
+    "club": "VIR",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 12.25,
+    "points": 8.0,
+    "rebounds": 5.0,
+    "assists": 0.0,
+    "max_pir": 6.0,
+    "pir": 6.0
+   },
+   {
+    "club": "ULK",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 22.866666666666667,
+    "points": 7.0,
+    "rebounds": 5.0,
+    "assists": 2.0,
+    "max_pir": 11.0,
+    "pir": 11.0
+   },
+   {
+    "club": "TEL",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 16.283333333333335,
+    "points": 6.0,
+    "rebounds": 3.0,
+    "assists": 0.0,
+    "max_pir": 8.0,
+    "pir": 8.0
+   },
+   {
+    "club": "OLY",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 23.2,
+    "points": 6.0,
+    "rebounds": 3.0,
+    "assists": 0.0,
+    "max_pir": 7.0,
+    "pir": 7.0
+   },
+   {
+    "club": "MAD",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 14.983333333333333,
+    "points": 4.0,
+    "rebounds": 2.0,
+    "assists": 2.0,
+    "max_pir": 9.0,
+    "pir": 9.0
+   }
+  ]
+ }
 }

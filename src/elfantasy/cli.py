@@ -539,7 +539,7 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     from datetime import date, datetime, timezone
     from pathlib import Path
 
-    from . import identity, injury_list, overrides, site_data, site_images
+    from . import earlier_seasons, identity, injury_list, overrides, site_data, site_images
 
     try:
         images = site_images.enabled()
@@ -552,13 +552,18 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     except (RuntimeError, OSError, ValueError) as error:
         console.print(f"[red]The league data could not be read: {error}[/red]", soft_wrap=True)
         return 1
+    try:
+        earlier = earlier_seasons.load()
+    except earlier_seasons.ScheduleUnreadable as error:
+        console.print(f"[red]{error}[/red]", soft_wrap=True)
+        return 1
     injuries = injury_list.load_inputs(
         overrides.INJURIES, overrides.GAME_INJURIES,
         ttl=0 if args.no_cache else None, today=date.today(),
     )
     try:
         files = site_data.build(
-            state, identity_doc, club_table, now=datetime.now(timezone.utc), injuries=injuries,
+            state, identity_doc, club_table, now=datetime.now(timezone.utc), injuries=injuries, earlier=earlier,
             say=lambda line: console.print(line, soft_wrap=True, markup=False),
         )
         site_data.check(files)

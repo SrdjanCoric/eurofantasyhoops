@@ -658,5 +658,328 @@
    "minutes": 2.0,
    "threes_made": 0.0
   }
- ]
+ ],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 4,
+  "clubs": 1,
+  "totals": {
+   "games": 92,
+   "points": 358.0,
+   "rebounds": 212.0,
+   "assists": 53.0
+  },
+  "average": {
+   "minutes": 15.11358695652174,
+   "pir": 5.065217391304348,
+   "points": 3.891304347826087,
+   "rebounds": 2.3043478260869565,
+   "assists": 0.5760869565217391
+  },
+  "rows": [
+   {
+    "season": "E2026",
+    "season_label": "2026-27",
+    "current": true,
+    "club": "RED",
+    "club_name": null,
+    "games": 12,
+    "minutes": 11.819444444444445,
+    "pir": 5.75,
+    "points": 3.25,
+    "rebounds": 2.1666666666666665,
+    "assists": 0.8333333333333334
+   },
+   {
+    "season": "E2025",
+    "season_label": "2025-26",
+    "current": false,
+    "club": "RED",
+    "club_name": null,
+    "games": 21,
+    "minutes": 14.238095238095237,
+    "pir": 3.4761904761904763,
+    "points": 2.619047619047619,
+    "rebounds": 2.0952380952380953,
+    "assists": 0.42857142857142855
+   },
+   {
+    "season": "E2024",
+    "season_label": "2024-25",
+    "current": false,
+    "club": "RED",
+    "club_name": null,
+    "games": 28,
+    "minutes": 12.549404761904762,
+    "pir": 4.428571428571429,
+    "points": 3.8214285714285716,
+    "rebounds": 1.75,
+    "assists": 0.5357142857142857
+   },
+   {
+    "season": "E2023",
+    "season_label": "2023-24",
+    "current": false,
+    "club": "RED",
+    "club_name": null,
+    "games": 31,
+    "minutes": 19.29784946236559,
+    "pir": 6.451612903225806,
+    "points": 5.064516129032258,
+    "rebounds": 3.0,
+    "assists": 0.6129032258064516
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2026-27",
+   "2025-26",
+   "2024-25",
+   "2023-24"
+  ],
+  "rows": [
+   {
+    "club": "PAM",
+    "club_name": null,
+    "next": true,
+    "games": 4,
+    "minutes": 14.8375,
+    "points": 2.5,
+    "rebounds": 3.0,
+    "assists": 0.25,
+    "max_pir": 9.0,
+    "pir": 4.0
+   },
+   {
+    "club": "MIL",
+    "club_name": null,
+    "next": false,
+    "games": 7,
+    "minutes": 13.883333333333335,
+    "points": 5.285714285714286,
+    "rebounds": 2.2857142857142856,
+    "assists": 0.42857142857142855,
+    "max_pir": 23.0,
+    "pir": 6.285714285714286
+   },
+   {
+    "club": "VIR",
+    "club_name": null,
+    "next": false,
+    "games": 6,
+    "minutes": 15.252777777777778,
+    "points": 6.666666666666667,
+    "rebounds": 2.0,
+    "assists": 0.3333333333333333,
+    "max_pir": 18.0,
+    "pir": 7.0
+   },
+   {
+    "club": "TEL",
+    "club_name": null,
+    "next": false,
+    "games": 6,
+    "minutes": 13.841666666666667,
+    "points": 4.0,
+    "rebounds": 2.1666666666666665,
+    "assists": 0.0,
+    "max_pir": 9.0,
+    "pir": 5.333333333333333
+   },
+   {
+    "club": "MUN",
+    "club_name": null,
+    "next": false,
+    "games": 6,
+    "minutes": 13.938888888888888,
+    "points": 3.6666666666666665,
+    "rebounds": 3.1666666666666665,
+    "assists": 0.8333333333333334,
+    "max_pir": 13.0,
+    "pir": 6.5
+   },
+   {
+    "club": "MAD",
+    "club_name": null,
+    "next": false,
+    "games": 6,
+    "minutes": 15.630555555555555,
+    "points": 3.5,
+    "rebounds": 3.1666666666666665,
+    "assists": 0.6666666666666666,
+    "max_pir": 10.0,
+    "pir": 5.5
+   },
+   {
+    "club": "ULK",
+    "club_name": null,
+    "next": false,
+    "games": 6,
+    "minutes": 12.761111111111111,
+    "points": 1.0,
+    "rebounds": 1.6666666666666667,
+    "assists": 0.6666666666666666,
+    "max_pir": 8.0,
+    "pir": 1.5
+   },
+   {
+    "club": "OLY",
+    "club_name": null,
+    "next": false,
+    "games": 5,
+    "minutes": 15.353333333333333,
+    "points": 7.2,
+    "rebounds": 1.8,
+    "assists": 0.6,
+    "max_pir": 20.0,
+    "pir": 8.4
+   },
+   {
+    "club": "BAR",
+    "club_name": null,
+    "next": false,
+    "games": 5,
+    "minutes": 17.306666666666665,
+    "points": 5.4,
+    "rebounds": 1.4,
+    "assists": 1.0,
+    "max_pir": 16.0,
+    "pir": 7.0
+   },
+   {
+    "club": "ZAL",
+    "club_name": null,
+    "next": false,
+    "games": 5,
+    "minutes": 15.763333333333332,
+    "points": 3.6,
+    "rebounds": 2.4,
+    "assists": 0.0,
+    "max_pir": 8.0,
+    "pir": 3.0
+   },
+   {
+    "club": "PAR",
+    "club_name": null,
+    "next": false,
+    "games": 5,
+    "minutes": 15.393333333333334,
+    "points": 2.8,
+    "rebounds": 1.8,
+    "assists": 0.8,
+    "max_pir": 6.0,
+    "pir": 3.6
+   },
+   {
+    "club": "BAS",
+    "club_name": null,
+    "next": false,
+    "games": 5,
+    "minutes": 12.166666666666668,
+    "points": 2.6,
+    "rebounds": 1.4,
+    "assists": 0.6,
+    "max_pir": 11.0,
+    "pir": 3.4
+   },
+   {
+    "club": "ASV",
+    "club_name": null,
+    "next": false,
+    "games": 5,
+    "minutes": 13.903333333333332,
+    "points": 2.0,
+    "rebounds": 2.6,
+    "assists": 1.4,
+    "max_pir": 8.0,
+    "pir": 4.8
+   },
+   {
+    "club": "PAN",
+    "club_name": null,
+    "next": false,
+    "games": 4,
+    "minutes": 21.320833333333333,
+    "points": 7.0,
+    "rebounds": 3.25,
+    "assists": 1.25,
+    "max_pir": 17.0,
+    "pir": 6.5
+   },
+   {
+    "club": "PRS",
+    "club_name": null,
+    "next": false,
+    "games": 4,
+    "minutes": 15.495833333333334,
+    "points": 4.5,
+    "rebounds": 1.5,
+    "assists": 0.75,
+    "max_pir": 9.0,
+    "pir": 6.25
+   },
+   {
+    "club": "BER",
+    "club_name": "ALBA Berlin",
+    "next": false,
+    "games": 4,
+    "minutes": 12.1,
+    "points": 3.0,
+    "rebounds": 1.75,
+    "assists": 0.25,
+    "max_pir": 12.0,
+    "pir": 3.75
+   },
+   {
+    "club": "IST",
+    "club_name": null,
+    "next": false,
+    "games": 3,
+    "minutes": 15.072222222222223,
+    "points": 3.0,
+    "rebounds": 3.3333333333333335,
+    "assists": 0.3333333333333333,
+    "max_pir": 10.0,
+    "pir": 5.333333333333333
+   },
+   {
+    "club": "MCO",
+    "club_name": "AS Monaco",
+    "next": false,
+    "games": 3,
+    "minutes": 18.311111111111114,
+    "points": 1.6666666666666667,
+    "rebounds": 1.6666666666666667,
+    "assists": 0.3333333333333333,
+    "max_pir": 3.0,
+    "pir": 1.0
+   },
+   {
+    "club": "DUB",
+    "club_name": null,
+    "next": false,
+    "games": 2,
+    "minutes": 19.90833333333333,
+    "points": 4.0,
+    "rebounds": 4.0,
+    "assists": 0.5,
+    "max_pir": 6.0,
+    "pir": 6.0
+   },
+   {
+    "club": "HTA",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 20.3,
+    "points": 0.0,
+    "rebounds": 5.0,
+    "assists": 0.0,
+    "max_pir": 3.0,
+    "pir": 3.0
+   }
+  ]
+ }
 }

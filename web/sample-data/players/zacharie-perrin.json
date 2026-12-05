@@ -296,5 +296,70 @@
    "minutes": 24.7,
    "threes_made": 0.0
   }
- ]
+ ],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 1,
+  "clubs": 1,
+  "totals": {
+   "games": 2,
+   "points": 26.0,
+   "rebounds": 18.0,
+   "assists": 5.0
+  },
+  "average": {
+   "minutes": 24.441666666666666,
+   "pir": 21.5,
+   "points": 13.0,
+   "rebounds": 9.0,
+   "assists": 2.5
+  },
+  "rows": [
+   {
+    "season": "E2026",
+    "season_label": "2026-27",
+    "current": true,
+    "club": "BAS",
+    "club_name": null,
+    "games": 2,
+    "minutes": 24.441666666666666,
+    "pir": 21.5,
+    "points": 13.0,
+    "rebounds": 9.0,
+    "assists": 2.5
+   }
+  ]
+ },
+ "opponents": {
+  "season_labels": [
+   "2026-27"
+  ],
+  "rows": [
+   {
+    "club": "TEL",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 24.7,
+    "points": 15.0,
+    "rebounds": 6.0,
+    "assists": 4.0,
+    "max_pir": 23.0,
+    "pir": 23.0
+   },
+   {
+    "club": "IST",
+    "club_name": null,
+    "next": false,
+    "games": 1,
+    "minutes": 24.183333333333334,
+    "points": 11.0,
+    "rebounds": 12.0,
+    "assists": 1.0,
+    "max_pir": 20.0,
+    "pir": 20.0
+   }
+  ]
+ }
 }

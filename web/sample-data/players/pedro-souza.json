@@ -281,5 +281,29 @@
   "ft_pct": null,
   "effective_fg_pct": null
  },
- "trend": []
+ "trend": [],
+ "career": {
+  "first_season": "E2023",
+  "first_season_label": "2023-24",
+  "seasons": 0,
+  "clubs": 0,
+  "totals": {
+   "games": 0,
+   "points": 0.0,
+   "rebounds": 0.0,
+   "assists": 0.0
+  },
+  "average": {
+   "minutes": null,
+   "pir": null,
+   "points": null,
+   "rebounds": null,
+   "assists": null
+  },
+  "rows": []
+ },
+ "opponents": {
+  "season_labels": [],
+  "rows": []
+ }
 }
