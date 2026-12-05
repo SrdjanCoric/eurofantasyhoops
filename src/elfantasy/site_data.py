@@ -20,7 +20,7 @@ from jsonschema import Draft202012Validator
 from . import (all_players, box_scores, club_pages, compare, defence_vs_position, difficulty, fantasy_join, head_to_head, identity, injury_list,
                injury_page,
                leaders, match_clubs, match_pages, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
-               player_profile, player_records, round_awards, round_cards, round_picks, round_preview, site_status, standings,
+               player_profile, player_records, projection_rounds, round_awards, round_cards, round_picks, round_preview, site_status, standings,
                team_advanced, team_ratings, value_board)
 from .analyze import LeagueState
 from .earlier_seasons import EarlierSeason
@@ -277,6 +277,10 @@ def build(
         "team-advanced.json": team_advanced.build([c["code"] for c in clubs], state.games, state.gamelog),
         compare.FILE: compare.build(
             players, played, games, all_players_doc, difficulty_doc, player_difficulty_doc, state.players),
+        projection_rounds.FILE: projection_rounds.build(
+            projection_rounds.loaded_injuries(state, injuries), now=now, injury_entries=injuries_doc["entries"],
+            difficulty_doc=difficulty_doc, player_difficulty_doc=player_difficulty_doc, played=played,
+            codes={p["code"] for p in players}),
         "matches.json": match_pages.build(
             [g["id"] for g in games], state.games, difficulty_doc=difficulty_doc, injuries_doc=injuries_doc,
             names=names, display_name=display_name),

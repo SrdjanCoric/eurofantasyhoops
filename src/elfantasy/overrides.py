@@ -54,10 +54,15 @@ def injuries(path: Path | None = None, *, today: date | None = None) -> list[Inj
     path = path or INJURIES
     today = today or date.today()
     try:
-        rows = json.loads(path.read_text()).get("injuries", [])
+        doc = json.loads(path.read_text())
     except (OSError, ValueError) as error:
         log.warning("ignoring injury overrides: %s", error)
         return []
+    return manual_injuries(doc, today)
+
+
+def manual_injuries(doc: dict, today: date) -> list[Injury]:
+    """The entries of the manual injuries file whose ``until`` day has not passed."""
     return [
         Injury(
             player_name=row["player"],
@@ -68,7 +73,7 @@ def injuries(path: Path | None = None, *, today: date | None = None) -> list[Inj
             round_label=row.get("round", ""),
             source="manual",
         )
-        for row in rows
+        for row in doc.get("injuries", [])
         if date.fromisoformat(row["until"]) >= today
     ]
 
@@ -84,6 +89,11 @@ def game_injuries(path: Path | None = None) -> list[Injury]:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
+    return flag_injuries(data)
+
+
+def flag_injuries(data: dict) -> list[Injury]:
+    """The players of the fantasy game's flags file, as :func:`game_injuries` reads them."""
     label = f"Round {data.get('round', '')}"
     return [
         Injury(

@@ -5,9 +5,9 @@ from __future__ import annotations
 import logging
 import re
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timezone
-from typing import Iterable
+from typing import Callable, Iterable
 from zoneinfo import ZoneInfo
 
 from . import (
@@ -354,6 +354,55 @@ def _index_injuries(injuries: Iterable[Injury], players: Iterable[Player]) -> di
     return index
 
 
+def merge_injuries(
+    scraped: list[Injury], manual: list[Injury], game: list[Injury], games: list[Game]
+) -> list[Injury]:
+    """The projections' injury list from the daily report, the manual file and the game's flags.
+
+    Stale report entries go first, so a hand-checked entry for the same
+    player is not shadowed by one that is about to be dropped.
+    The fantasy game's own flags come last: they fill gaps but never
+    overrule a report that says why.
+    """
+    unplayed = [g.round_number for g in games if not g.played]
+    return _with_game(
+        _with_manual(_current_injuries(scraped, min(unplayed) if unplayed else None), manual),
+        game,
+    )
+
+
+def _explained(
+    excused: dict[tuple[str, int], str],
+    box_lines: list["gamelog.Line"],
+    players: list[Player],
+    games: list[Game],
+    scraped: list[Injury],
+    manual: list[Injury],
+) -> dict[tuple[str, int], str]:
+    """``excused`` plus the misses the report explains; the full report, stale rounds
+    included, is what explains past misses."""
+    return absences.update(
+        excused,
+        gamelog.misses(box_lines, players, games),
+        _index_injuries(_with_manual(scraped, manual), players),
+        max(line.round_number for line in box_lines),
+    )
+
+
+def with_injuries(
+    state: LeagueState, scraped: list[Injury], manual: list[Injury], game: list[Injury]
+) -> LeagueState:
+    """``state``, loaded without injuries, as :func:`load` with injuries makes it, read-only."""
+    injuries = merge_injuries(scraped, manual, game, state.games)
+    excused = (
+        _explained(state.excused, state.gamelog, state.players, state.games, scraped, manual)
+        if state.gamelog else state.excused
+    )
+    return replace(
+        state, injuries=injuries, excused=excused, _injury_index=_index_injuries(injuries, state.players)
+    )
+
+
 #: A finished season's box scores are final; a year is as good as forever.
 FINISHED_SEASON_TTL = 365 * 24 * 3600
 
@@ -410,29 +459,14 @@ def load(
 
     defence = _points_conceded(games) or _points_conceded(baseline_games)
 
-    unplayed = [g.round_number for g in games if not g.played]
     scraped = scrape.fetch_injuries(teams, ttl=ttl) if with_injuries else []
     manual = overrides.injuries() if with_injuries else []
-    # Stale report entries go first, so a hand-checked entry for the same
-    # player is not shadowed by one that is about to be dropped.
-    # The fantasy game's own flags come last: they fill gaps but never
-    # overrule a report that says why.
     game = overrides.game_injuries() if with_injuries else []
-    injuries = _with_game(
-        _with_manual(_current_injuries(scraped, min(unplayed) if unplayed else None), manual),
-        game,
-    )
+    injuries = merge_injuries(scraped, manual, game, games)
 
-    # The full report, stale rounds included, is what explains past misses.
     excused = absences.load()
     if with_injuries and box_lines:
-        last_played = max(line.round_number for line in box_lines)
-        excused = absences.update(
-            excused,
-            gamelog.misses(box_lines, players, games),
-            _index_injuries(_with_manual(scraped, manual), players),
-            last_played,
-        )
+        excused = _explained(excused, box_lines, players, games, scraped, manual)
         if not read_only:
             absences.save(excused, {p.code: p.name for p in players})
     preseason = scrape.fetch_preseason(teams, ttl=ttl) if with_preseason else []
@@ -466,12 +500,21 @@ def load(
     )
 
 
-def _teammate_out_minutes(state: LeagueState, team_code: str) -> dict[str, float]:
+def _is_out(injury: Injury | None) -> bool:
+    return injury is not None and injury.status is InjuryStatus.OUT
+
+
+def _teammate_out_minutes(
+    state: LeagueState, team_code: str, out: Callable[[Player], bool] | None = None
+) -> dict[str, float]:
     """Extra minutes per player when a regular at the position is newly out.
 
     A regular is a player averaging 15+ recent minutes who was in the squad for
-    the club's last game; "out" is the injury report's word, not a guess.
+    the club's last game; "out" is the injury report's word, not a guess, unless
+    ``out`` says who is out (for a later round).
     """
+    if out is None:
+        out = lambda player: _is_out(state.injury_for(player))
     roster = state.roster(team_code)
     last_round = max(
         (g.round_number for g in state.games if g.played and team_code in (g.home_code, g.away_code)),
@@ -485,8 +528,7 @@ def _teammate_out_minutes(state: LeagueState, team_code: str) -> dict[str, float
     }
     out_positions: list[str] = []
     for player in roster:
-        injury = state.injury_for(player)
-        if not injury or injury.status is not InjuryStatus.OUT or player.code not in in_last:
+        if not out(player) or player.code not in in_last:
             continue
         form = state.season_form(player)
         if form and fantasy.recent_minutes(form.minutes) >= config.TEAMMATE_OUT_REGULAR:
@@ -494,8 +536,7 @@ def _teammate_out_minutes(state: LeagueState, team_code: str) -> dict[str, float
     extra: dict[str, float] = {}
     for position in out_positions:
         for player in roster:
-            injury = state.injury_for(player)
-            if player.position == position and not (injury and injury.status is InjuryStatus.OUT):
+            if player.position == position and not out(player):
                 extra[player.code] = extra.get(player.code, 0.0) + config.TEAMMATE_OUT_MINUTES
     return extra
 

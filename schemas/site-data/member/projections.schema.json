@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "member/projections.schema.json",
+  "title": "member/projections.json",
+  "description": "Projected fantasy points for the next three rounds, apart from the public files so they can be locked: one entry per rostered player of players.json. Round N is the round of the next unplayed game; the file covers N, N+1 and N+2 where the schedule has them. A number is the next-game projection's PIR for that round's game plus 0.10 x win chance x its size, to one decimal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["season", "rounds", "players"],
+  "properties": {
+    "season": {"type": "string", "minLength": 1, "description": "League season code, as in meta.json."},
+    "rounds": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {"type": "integer", "minimum": 1},
+      "description": "The round numbers covered, in order; fewer than three near the end of the schedule, none when nothing is left to play."
+    },
+    "players": {
+      "type": "array",
+      "description": "Every player of players.json who is on a club's roster, by code, whether or not he has a fantasy price.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "status", "last5_points", "last5_minutes", "total", "rounds_with_number", "rounds"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1, "description": "League player code."},
+          "status": {"enum": ["available", "expected", "doubtful", "out"], "description": "His status for round N in the projection's own injury merge; available when no source lists him."},
+          "last5_points": {"type": ["number", "null"], "description": "Mean fantasy points over his last five games played this season (fewer if he has fewer), unrounded; null with none."},
+          "last5_minutes": {"type": ["number", "null"], "minimum": 0, "description": "Mean minutes over the same games, unrounded; null with none."},
+          "total": {"type": ["number", "null"], "description": "Sum of the rounds that have a number, to one decimal; null when none has."},
+          "rounds_with_number": {"type": "integer", "minimum": 0, "maximum": 3, "description": "How many rounds have a number."},
+          "rounds": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "One entry per covered round, in the order of rounds.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["round", "opponent", "home", "difficulty", "points", "minutes", "reason"],
+              "properties": {
+                "round": {"type": "integer", "minimum": 1},
+                "opponent": {"type": ["string", "null"], "minLength": 1, "description": "League club code of the opponent; null when his club has no game in the round."},
+                "home": {"type": ["boolean", "null"], "description": "Whether his club plays at home; null when it has no game in the round."},
+                "difficulty": {"type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "That fixture's level in his entry of player-difficulty.json (1 easiest, 5 hardest); null when the level is null or the fixture is not in his entry."},
+                "points": {"type": ["number", "null"], "description": "Projected fantasy points to one decimal; null when the round has no number."},
+                "minutes": {"type": ["number", "null"], "minimum": 0, "description": "Projected minutes; null when the round has no number."},
+                "reason": {"enum": [null, "out", "unknown", "no_game", "played"], "description": "Why the round has no number: out, his return is unknown, his club has no game, or its game is already played; null with a number."}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
