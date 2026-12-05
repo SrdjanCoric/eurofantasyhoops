@@ -56,4 +56,8 @@ jobs:
 
       # SITE_DATA_DIR is left unset, so the build reads web/sample-data/.
       - name: Site build from the committed sample data
+        # Node's default memory cap is too small for every player, club and match page;
+        # the runner has 7 GB.
+        env:
+          NODE_OPTIONS: --max-old-space-size=5120
         run: pnpm --dir web build
