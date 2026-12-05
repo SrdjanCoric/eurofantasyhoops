@@ -247,6 +247,43 @@ export type RoundPicksData = {
   defence: (RoundPick & { value: number; rank: number })[];
   value: (RoundPick & { value: number; price: number })[];
 };
+/** A leader of club-pages.json: a roster player and his unrounded per-game average; null when no player qualifies. */
+export type ClubLeader = { player_code: string; value: number } | null;
+/** A roster row of club-pages.json: per-game averages, each null when he has played no game. */
+export type ClubRosterRow = {
+  player_code: string;
+  games: number;
+  minutes: number | null;
+  pir: number | null;
+  points: number | null;
+  rebounds: number | null;
+  assists: number | null;
+  steals: number | null;
+  blocks: number | null;
+  true_shooting_pct: number | null;
+  small_sample: boolean;
+};
+/** One club of club-pages.json: header facts, record, next games, last ten results, leaders and roster. */
+export type ClubPageData = {
+  city: string | null;
+  website: string | null;
+  arena: string | null;
+  capacity: number | null;
+  coaches: string[];
+  record: { games: number; wins: number; losses: number; win_share: number | null };
+  /** games.json ids, soonest first, with the team difficulty 1–5 for this club or null. */
+  upcoming: { game: string; arena: string | null; hour_confirmed: boolean; level: number | null }[];
+  /** games.json ids, oldest first. */
+  last_ten: string[];
+  leaders: Record<"pir" | "points" | "rebounds" | "assists", ClubLeader>;
+  roster: ClubRosterRow[];
+};
+export type ClubPagesData = { clubs: Record<string, ClubPageData> };
+/** A team rating of team-ratings.json, unrounded; both null when the club has no value. */
+export type TeamRating = { value: number | null; rank: number | null };
+export type TeamRatingsData = {
+  clubs: { club: string; games: number; offence: TeamRating; defence: TeamRating; net: TeamRating; pace: TeamRating }[];
+};
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -266,6 +303,8 @@ export type SiteData = {
   playerDifficulty: PlayerDifficultyData;
   roundPreview: RoundPreviewData;
   roundPicks: RoundPicksData;
+  clubPages: ClubPagesData;
+  teamRatings: TeamRatingsData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -376,5 +415,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     playerDifficulty: read("player-difficulty.json") as PlayerDifficultyData,
     roundPreview: read("round-preview.json") as RoundPreviewData,
     roundPicks: read("round-picks.json") as RoundPicksData,
+    clubPages: read("club-pages.json") as ClubPagesData,
+    teamRatings: read("team-ratings.json") as TeamRatingsData,
   };
 }

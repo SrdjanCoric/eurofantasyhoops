@@ -22,6 +22,7 @@ from . import (
     scrape,
 )
 from .models import (
+    Coach,
     Game,
     Injury,
     InjuryStatus,
@@ -85,6 +86,8 @@ class LeagueState:
     baseline_log: list["gamelog.Line"] = field(default_factory=list)
     #: Missed games excused by injury or illness: (player code, round) -> reason.
     excused: dict[tuple[str, int], str] = field(default_factory=dict)
+    #: This season's head coaches, every club.
+    coaches: list[Coach] = field(default_factory=list)
     _injury_index: dict[str, Injury] = field(default_factory=dict)
 
     def team(self, code: str) -> Team | None:
@@ -458,6 +461,7 @@ def load(
         gamelog=box_lines,
         baseline_log=baseline_log,
         excused=excused,
+        coaches=api.get_coaches(season),
         _injury_index=_index_injuries(injuries, players),
     )
 

@@ -47,6 +47,17 @@ export function formatClock(iso: string, timeZone?: string): string {
   return `${part("hour")}:${part("minute")}`;
 }
 
+/** "4 Dec": day and short month in `timeZone`, or the runtime's own zone when not given. */
+export function formatDate(iso: string, timeZone?: string): string {
+  const part = parts(iso, timeZone, { day: "numeric", month: "short" });
+  return `${part("day")} ${part("month")}`;
+}
+
+/** "CET" or "CEST": the name of Central European time at that moment. */
+export function centralEuropeanName(iso: string): string {
+  return parts(iso, CET_ZONE, { timeZoneName: "short" })("timeZoneName");
+}
+
 /** "R15", or "–" when there is no such round. */
 export const roundLabel = (round: number | null) => (round === null ? "–" : `R${round}`);
 

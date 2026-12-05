@@ -53,6 +53,8 @@ class Team:
     #: The venue code is a base code the schedule may extend with digits (``AVB1`` for ``AVB11``).
     city: str | None = None
     venue_code: str | None = None
+    #: The club's website as the clubs feed writes it; ``None`` when it gives none.
+    website: str | None = None
 
 
 @dataclass
@@ -84,6 +86,17 @@ class Player:
     def positions(self) -> tuple[str, ...]:
         """Every position the player should match, primary first."""
         return (self.position, self.secondary) if self.secondary else (self.position,)
+
+
+@dataclass(frozen=True)
+class Coach:
+    """A head coach registered with a club for the season, as the people feed lists him."""
+
+    code: str
+    name: str
+    team_code: str
+    #: When the registration starts, as the feed writes it; sorts in time order.
+    start: str
 
 
 @dataclass
@@ -140,6 +153,12 @@ class Game:
     #: Where the game is played, as the schedule writes it; ``None`` when not known.
     venue_code: str | None = None
     venue_name: str | None = None
+    #: Seats at the venue; ``None`` when the feed gives none or 0.
+    venue_capacity: int | None = None
+    #: Played at a venue that is neither club's home.
+    neutral_venue: bool = False
+    #: False when the league has not confirmed the tip-off hour yet.
+    hour_confirmed: bool = True
 
     def opponent_of(self, team_code: str) -> str:
         return self.away_code if team_code == self.home_code else self.home_code

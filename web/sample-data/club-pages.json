@@ -1,0 +1,6152 @@
+{
+ "clubs": {
+  "ASV": {
+   "city": "Lyon",
+   "website": "https://ldlcasvel.com/",
+   "arena": "Ldlc Arena",
+   "capacity": 12523,
+   "coaches": [
+    "Tony Parker"
+   ],
+   "record": {
+    "games": 14,
+    "wins": 4,
+    "losses": 10,
+    "win_share": 0.2857142857142857
+   },
+   "upcoming": [
+    {
+     "game": "E2026-150",
+     "arena": "Sunel Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-151",
+     "arena": "Arena 8888 Sofia",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-163",
+     "arena": "Virtus Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-172",
+     "arena": "Astroballe",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-183",
+     "arena": "Ldlc Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-196",
+     "arena": "Ldlc Arena",
+     "hour_confirmed": true,
+     "level": 5
+    }
+   ],
+   "last_ten": [
+    "E2026-41",
+    "E2026-53",
+    "E2026-68",
+    "E2026-78",
+    "E2026-85",
+    "E2026-94",
+    "E2026-108",
+    "E2026-117",
+    "E2026-127",
+    "E2026-136"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "015163",
+     "value": 13.083333333333334
+    },
+    "points": {
+     "player_code": "015163",
+     "value": 15.166666666666666
+    },
+    "rebounds": {
+     "player_code": "009035",
+     "value": 4.416666666666667
+    },
+    "assists": {
+     "player_code": "015165",
+     "value": 3.769230769230769
+    }
+   },
+   "roster": [
+    {
+     "player_code": "015163",
+     "games": 12,
+     "minutes": 21.458333333333332,
+     "pir": 13.083333333333334,
+     "points": 15.166666666666666,
+     "rebounds": 0.6666666666666666,
+     "assists": 1.9166666666666667,
+     "steals": 0.4166666666666667,
+     "blocks": 0.0,
+     "true_shooting_pct": 69.82811540822591,
+     "small_sample": false
+    },
+    {
+     "player_code": "015162",
+     "games": 10,
+     "minutes": 20.513333333333332,
+     "pir": 10.8,
+     "points": 9.9,
+     "rebounds": 2.8,
+     "assists": 3.2,
+     "steals": 0.4,
+     "blocks": 0.3,
+     "true_shooting_pct": 64.25233644859813,
+     "small_sample": false
+    },
+    {
+     "player_code": "015164",
+     "games": 13,
+     "minutes": 18.56153846153846,
+     "pir": 10.692307692307692,
+     "points": 9.923076923076923,
+     "rebounds": 2.769230769230769,
+     "assists": 2.5384615384615383,
+     "steals": 0.15384615384615385,
+     "blocks": 0.07692307692307693,
+     "true_shooting_pct": 64.14081145584726,
+     "small_sample": false
+    },
+    {
+     "player_code": "013900",
+     "games": 14,
+     "minutes": 21.479761904761908,
+     "pir": 9.928571428571429,
+     "points": 9.428571428571429,
+     "rebounds": 2.0714285714285716,
+     "assists": 1.7857142857142858,
+     "steals": 0.5714285714285714,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 66.90997566909975,
+     "small_sample": false
+    },
+    {
+     "player_code": "015166",
+     "games": 12,
+     "minutes": 22.85138888888889,
+     "pir": 9.666666666666666,
+     "points": 9.833333333333334,
+     "rebounds": 3.75,
+     "assists": 3.5,
+     "steals": 0.8333333333333334,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 45.39858417974761,
+     "small_sample": false
+    },
+    {
+     "player_code": "007483",
+     "games": 4,
+     "minutes": 15.5625,
+     "pir": 9.25,
+     "points": 8.5,
+     "rebounds": 3.25,
+     "assists": 1.0,
+     "steals": 0.25,
+     "blocks": 0.0,
+     "true_shooting_pct": 66.09642301710731,
+     "small_sample": true
+    },
+    {
+     "player_code": "015165",
+     "games": 13,
+     "minutes": 18.0525641025641,
+     "pir": 9.153846153846153,
+     "points": 9.307692307692308,
+     "rebounds": 1.1538461538461537,
+     "assists": 3.769230769230769,
+     "steals": 1.6153846153846154,
+     "blocks": 0.07692307692307693,
+     "true_shooting_pct": 52.55385684503127,
+     "small_sample": false
+    },
+    {
+     "player_code": "009035",
+     "games": 12,
+     "minutes": 18.740277777777777,
+     "pir": 8.666666666666666,
+     "points": 6.083333333333333,
+     "rebounds": 4.416666666666667,
+     "assists": 0.8333333333333334,
+     "steals": 0.75,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 71.96372239747635,
+     "small_sample": false
+    },
+    {
+     "player_code": "000229",
+     "games": 4,
+     "minutes": 17.729166666666668,
+     "pir": 8.25,
+     "points": 7.5,
+     "rebounds": 1.5,
+     "assists": 2.75,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 61.67763157894737,
+     "small_sample": true
+    },
+    {
+     "player_code": "015161",
+     "games": 13,
+     "minutes": 14.13076923076923,
+     "pir": 5.615384615384615,
+     "points": 6.461538461538462,
+     "rebounds": 1.2307692307692308,
+     "assists": 2.1538461538461537,
+     "steals": 0.5384615384615384,
+     "blocks": 0.23076923076923078,
+     "true_shooting_pct": 59.4900849858357,
+     "small_sample": false
+    },
+    {
+     "player_code": "011980",
+     "games": 14,
+     "minutes": 14.16904761904762,
+     "pir": 4.785714285714286,
+     "points": 5.857142857142857,
+     "rebounds": 2.2857142857142856,
+     "assists": 1.0714285714285714,
+     "steals": 0.7142857142857143,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 57.00778642936596,
+     "small_sample": false
+    },
+    {
+     "player_code": "013269",
+     "games": 5,
+     "minutes": 15.856666666666666,
+     "pir": 4.6,
+     "points": 4.6,
+     "rebounds": 2.2,
+     "assists": 1.4,
+     "steals": 0.8,
+     "blocks": 0.4,
+     "true_shooting_pct": 49.313893653516296,
+     "small_sample": true
+    },
+    {
+     "player_code": "012618",
+     "games": 14,
+     "minutes": 14.64404761904762,
+     "pir": 4.571428571428571,
+     "points": 3.2142857142857144,
+     "rebounds": 2.857142857142857,
+     "assists": 0.6428571428571429,
+     "steals": 0.5714285714285714,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 58.10950413223141,
+     "small_sample": false
+    },
+    {
+     "player_code": "003526",
+     "games": 12,
+     "minutes": 11.426388888888889,
+     "pir": 4.083333333333333,
+     "points": 3.6666666666666665,
+     "rebounds": 0.9166666666666666,
+     "assists": 0.75,
+     "steals": 0.5,
+     "blocks": 0.08333333333333333,
+     "true_shooting_pct": 66.26506024096385,
+     "small_sample": false
+    },
+    {
+     "player_code": "006832",
+     "games": 9,
+     "minutes": 12.600000000000001,
+     "pir": 3.6666666666666665,
+     "points": 3.4444444444444446,
+     "rebounds": 1.8888888888888888,
+     "assists": 0.2222222222222222,
+     "steals": 0.6666666666666666,
+     "blocks": 0.4444444444444444,
+     "true_shooting_pct": 64.3687707641196,
+     "small_sample": false
+    },
+    {
+     "player_code": "014597",
+     "games": 1,
+     "minutes": 1.1666666666666667,
+     "pir": 1.0,
+     "points": 0.0,
+     "rebounds": 1.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 0.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "014277",
+     "games": 2,
+     "minutes": 5.175,
+     "pir": -2.0,
+     "points": 0.0,
+     "rebounds": 1.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 0.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "008161",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "BAR": {
+   "city": "Barcelona",
+   "website": "https://www.fcbarcelona.com/sections/basketball",
+   "arena": "Palau Blaugrana",
+   "capacity": 7585,
+   "coaches": [
+    "Aleksander Sekulic"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 8,
+    "losses": 7,
+    "win_share": 0.5333333333333333
+   },
+   "upcoming": [
+    {
+     "game": "E2026-159",
+     "arena": "Aleksandar Nikolic Hall",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-168",
+     "arena": "Buesa Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-178",
+     "arena": "Palau Blaugrana",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-183",
+     "arena": "Ldlc Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-197",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-201",
+     "arena": "Palau Blaugrana",
+     "hour_confirmed": true,
+     "level": 2
+    }
+   ],
+   "last_ten": [
+    "E2026-58",
+    "E2026-63",
+    "E2026-74",
+    "E2026-87",
+    "E2026-93",
+    "E2026-110",
+    "E2026-116",
+    "E2026-128",
+    "E2026-133",
+    "E2026-145"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "009862",
+     "value": 14.8
+    },
+    "points": {
+     "player_code": "009862",
+     "value": 15.9
+    },
+    "rebounds": {
+     "player_code": "011199",
+     "value": 7.7
+    },
+    "assists": {
+     "player_code": "014008",
+     "value": 4.2
+    }
+   },
+   "roster": [
+    {
+     "player_code": "009862",
+     "games": 10,
+     "minutes": 24.035,
+     "pir": 14.8,
+     "points": 15.9,
+     "rebounds": 2.0,
+     "assists": 2.4,
+     "steals": 0.9,
+     "blocks": 0.0,
+     "true_shooting_pct": 58.47308031774051,
+     "small_sample": false
+    },
+    {
+     "player_code": "014008",
+     "games": 15,
+     "minutes": 22.616666666666667,
+     "pir": 12.933333333333334,
+     "points": 14.6,
+     "rebounds": 1.7333333333333334,
+     "assists": 4.2,
+     "steals": 0.8,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 61.15951742627346,
+     "small_sample": false
+    },
+    {
+     "player_code": "011199",
+     "games": 10,
+     "minutes": 22.82,
+     "pir": 12.1,
+     "points": 7.7,
+     "rebounds": 7.7,
+     "assists": 0.8,
+     "steals": 0.2,
+     "blocks": 0.6,
+     "true_shooting_pct": 58.54622871046228,
+     "small_sample": false
+    },
+    {
+     "player_code": "013855",
+     "games": 9,
+     "minutes": 15.992592592592594,
+     "pir": 11.11111111111111,
+     "points": 9.333333333333334,
+     "rebounds": 2.2222222222222223,
+     "assists": 2.7777777777777777,
+     "steals": 0.5555555555555556,
+     "blocks": 0.0,
+     "true_shooting_pct": 73.32402234636871,
+     "small_sample": false
+    },
+    {
+     "player_code": "007553",
+     "games": 15,
+     "minutes": 16.34111111111111,
+     "pir": 9.066666666666666,
+     "points": 7.533333333333333,
+     "rebounds": 2.4,
+     "assists": 0.6,
+     "steals": 0.4,
+     "blocks": 0.6666666666666666,
+     "true_shooting_pct": 74.73544973544973,
+     "small_sample": false
+    },
+    {
+     "player_code": "007464",
+     "games": 14,
+     "minutes": 24.33690476190476,
+     "pir": 9.0,
+     "points": 9.285714285714286,
+     "rebounds": 3.5,
+     "assists": 1.5,
+     "steals": 0.8571428571428571,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 61.04432757325319,
+     "small_sample": false
+    },
+    {
+     "player_code": "015138",
+     "games": 15,
+     "minutes": 23.31,
+     "pir": 7.933333333333334,
+     "points": 9.066666666666666,
+     "rebounds": 4.733333333333333,
+     "assists": 1.4666666666666666,
+     "steals": 1.0,
+     "blocks": 0.26666666666666666,
+     "true_shooting_pct": 48.0225988700565,
+     "small_sample": false
+    },
+    {
+     "player_code": "009992",
+     "games": 14,
+     "minutes": 20.070238095238096,
+     "pir": 6.928571428571429,
+     "points": 9.714285714285714,
+     "rebounds": 2.2142857142857144,
+     "assists": 2.5,
+     "steals": 0.21428571428571427,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 53.29153605015674,
+     "small_sample": false
+    },
+    {
+     "player_code": "015141",
+     "games": 7,
+     "minutes": 16.038095238095238,
+     "pir": 6.142857142857143,
+     "points": 5.0,
+     "rebounds": 4.285714285714286,
+     "assists": 1.0,
+     "steals": 0.42857142857142855,
+     "blocks": 0.42857142857142855,
+     "true_shooting_pct": 46.39448568398728,
+     "small_sample": true
+    },
+    {
+     "player_code": "015140",
+     "games": 15,
+     "minutes": 14.591111111111111,
+     "pir": 6.0,
+     "points": 4.8,
+     "rebounds": 3.1333333333333333,
+     "assists": 0.8,
+     "steals": 0.5333333333333333,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 58.670143415906125,
+     "small_sample": false
+    },
+    {
+     "player_code": "015139",
+     "games": 15,
+     "minutes": 15.286666666666667,
+     "pir": 5.0,
+     "points": 5.666666666666667,
+     "rebounds": 2.3333333333333335,
+     "assists": 0.4666666666666667,
+     "steals": 1.0666666666666667,
+     "blocks": 0.2,
+     "true_shooting_pct": 60.958118187033854,
+     "small_sample": false
+    },
+    {
+     "player_code": "010106",
+     "games": 6,
+     "minutes": 10.047222222222222,
+     "pir": 4.833333333333333,
+     "points": 3.1666666666666665,
+     "rebounds": 2.6666666666666665,
+     "assists": 2.3333333333333335,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 42.562724014336915,
+     "small_sample": true
+    },
+    {
+     "player_code": "015142",
+     "games": 12,
+     "minutes": 15.454166666666666,
+     "pir": 4.5,
+     "points": 3.4166666666666665,
+     "rebounds": 2.8333333333333335,
+     "assists": 0.5,
+     "steals": 0.6666666666666666,
+     "blocks": 0.16666666666666666,
+     "true_shooting_pct": 69.44444444444444,
+     "small_sample": false
+    },
+    {
+     "player_code": "010062",
+     "games": 8,
+     "minutes": 8.13125,
+     "pir": 3.75,
+     "points": 2.0,
+     "rebounds": 1.125,
+     "assists": 0.375,
+     "steals": 0.25,
+     "blocks": 0.0,
+     "true_shooting_pct": 70.17543859649122,
+     "small_sample": false
+    },
+    {
+     "player_code": "012879",
+     "games": 1,
+     "minutes": 0.06666666666666667,
+     "pir": 0.0,
+     "points": 0.0,
+     "rebounds": 0.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 0.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "009661",
+     "games": 1,
+     "minutes": 10.516666666666667,
+     "pir": 0.0,
+     "points": 4.0,
+     "rebounds": 0.0,
+     "assists": 2.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 33.333333333333336,
+     "small_sample": true
+    },
+    {
+     "player_code": "014422",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "014423",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "011935",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "BAS": {
+   "city": "Vitoria-Gasteiz",
+   "website": "http://www.baskonia.com",
+   "arena": "Buesa Arena",
+   "capacity": 15431,
+   "coaches": [
+    "Paolo Galbiati",
+    "Velimir Perasovic"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 3,
+    "losses": 12,
+    "win_share": 0.2
+   },
+   "upcoming": [
+    {
+     "game": "E2026-152",
+     "arena": "Zalgirio Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-168",
+     "arena": "Buesa Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-177",
+     "arena": "Buesa Arena",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-186",
+     "arena": "Belgrade Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-192",
+     "arena": "Buesa Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-209",
+     "arena": "Buesa Arena",
+     "hour_confirmed": true,
+     "level": 1
+    }
+   ],
+   "last_ten": [
+    "E2026-59",
+    "E2026-67",
+    "E2026-73",
+    "E2026-85",
+    "E2026-92",
+    "E2026-102",
+    "E2026-114",
+    "E2026-124",
+    "E2026-138",
+    "E2026-148"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "011284",
+     "value": 13.818181818181818
+    },
+    "points": {
+     "player_code": "014735",
+     "value": 10.75
+    },
+    "rebounds": {
+     "player_code": "011284",
+     "value": 6.909090909090909
+    },
+    "assists": {
+     "player_code": "014736",
+     "value": 3.6923076923076925
+    }
+   },
+   "roster": [
+    {
+     "player_code": "011579",
+     "games": 2,
+     "minutes": 24.441666666666666,
+     "pir": 21.5,
+     "points": 13.0,
+     "rebounds": 9.0,
+     "assists": 2.5,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 80.84577114427861,
+     "small_sample": true
+    },
+    {
+     "player_code": "008325",
+     "games": 4,
+     "minutes": 23.5375,
+     "pir": 15.25,
+     "points": 9.75,
+     "rebounds": 8.0,
+     "assists": 1.5,
+     "steals": 1.0,
+     "blocks": 0.25,
+     "true_shooting_pct": 57.829181494661924,
+     "small_sample": true
+    },
+    {
+     "player_code": "011284",
+     "games": 11,
+     "minutes": 21.98030303030303,
+     "pir": 13.818181818181818,
+     "points": 8.727272727272727,
+     "rebounds": 6.909090909090909,
+     "assists": 1.0,
+     "steals": 0.7272727272727273,
+     "blocks": 1.1818181818181819,
+     "true_shooting_pct": 59.43536404160475,
+     "small_sample": false
+    },
+    {
+     "player_code": "007230",
+     "games": 7,
+     "minutes": 18.464285714285715,
+     "pir": 13.0,
+     "points": 10.142857142857142,
+     "rebounds": 4.714285714285714,
+     "assists": 0.2857142857142857,
+     "steals": 0.5714285714285714,
+     "blocks": 0.0,
+     "true_shooting_pct": 81.12431444241317,
+     "small_sample": true
+    },
+    {
+     "player_code": "014735",
+     "games": 12,
+     "minutes": 19.897222222222222,
+     "pir": 11.0,
+     "points": 10.75,
+     "rebounds": 3.25,
+     "assists": 1.75,
+     "steals": 0.8333333333333334,
+     "blocks": 0.25,
+     "true_shooting_pct": 61.710677382319176,
+     "small_sample": false
+    },
+    {
+     "player_code": "013289",
+     "games": 8,
+     "minutes": 16.5625,
+     "pir": 9.25,
+     "points": 8.5,
+     "rebounds": 3.75,
+     "assists": 0.875,
+     "steals": 0.75,
+     "blocks": 0.125,
+     "true_shooting_pct": 67.83719074221868,
+     "small_sample": false
+    },
+    {
+     "player_code": "012700",
+     "games": 15,
+     "minutes": 23.061111111111114,
+     "pir": 9.133333333333333,
+     "points": 9.4,
+     "rebounds": 2.6,
+     "assists": 1.0666666666666667,
+     "steals": 1.2,
+     "blocks": 0.13333333333333333,
+     "true_shooting_pct": 54.804104477611936,
+     "small_sample": false
+    },
+    {
+     "player_code": "014734",
+     "games": 15,
+     "minutes": 22.956666666666667,
+     "pir": 7.733333333333333,
+     "points": 10.066666666666666,
+     "rebounds": 2.466666666666667,
+     "assists": 1.8,
+     "steals": 0.13333333333333333,
+     "blocks": 0.2,
+     "true_shooting_pct": 50.69836153639538,
+     "small_sample": false
+    },
+    {
+     "player_code": "014152",
+     "games": 14,
+     "minutes": 22.96666666666667,
+     "pir": 7.142857142857143,
+     "points": 8.785714285714286,
+     "rebounds": 2.2857142857142856,
+     "assists": 3.5,
+     "steals": 0.21428571428571427,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 47.148114075436986,
+     "small_sample": false
+    },
+    {
+     "player_code": "005713",
+     "games": 11,
+     "minutes": 20.133333333333333,
+     "pir": 6.454545454545454,
+     "points": 4.909090909090909,
+     "rebounds": 3.909090909090909,
+     "assists": 3.0,
+     "steals": 0.7272727272727273,
+     "blocks": 0.0,
+     "true_shooting_pct": 50.48616305160808,
+     "small_sample": false
+    },
+    {
+     "player_code": "007109",
+     "games": 3,
+     "minutes": 21.372222222222224,
+     "pir": 6.333333333333333,
+     "points": 7.0,
+     "rebounds": 3.6666666666666665,
+     "assists": 1.0,
+     "steals": 0.6666666666666666,
+     "blocks": 0.0,
+     "true_shooting_pct": 63.10096153846153,
+     "small_sample": true
+    },
+    {
+     "player_code": "014736",
+     "games": 13,
+     "minutes": 17.97179487179487,
+     "pir": 6.230769230769231,
+     "points": 5.6923076923076925,
+     "rebounds": 1.6153846153846154,
+     "assists": 3.6923076923076925,
+     "steals": 0.7692307692307693,
+     "blocks": 0.07692307692307693,
+     "true_shooting_pct": 48.0269989615784,
+     "small_sample": false
+    },
+    {
+     "player_code": "014026",
+     "games": 11,
+     "minutes": 15.387878787878787,
+     "pir": 6.090909090909091,
+     "points": 5.636363636363637,
+     "rebounds": 2.090909090909091,
+     "assists": 0.9090909090909091,
+     "steals": 0.5454545454545454,
+     "blocks": 0.5454545454545454,
+     "true_shooting_pct": 59.16030534351145,
+     "small_sample": false
+    },
+    {
+     "player_code": "014107",
+     "games": 13,
+     "minutes": 14.557692307692308,
+     "pir": 4.846153846153846,
+     "points": 6.153846153846154,
+     "rebounds": 1.8461538461538463,
+     "assists": 2.076923076923077,
+     "steals": 0.6923076923076923,
+     "blocks": 0.15384615384615385,
+     "true_shooting_pct": 45.35147392290249,
+     "small_sample": false
+    },
+    {
+     "player_code": "008173",
+     "games": 14,
+     "minutes": 13.842857142857143,
+     "pir": 4.214285714285714,
+     "points": 4.857142857142857,
+     "rebounds": 1.2857142857142858,
+     "assists": 2.0,
+     "steals": 0.07142857142857142,
+     "blocks": 0.0,
+     "true_shooting_pct": 65.1840490797546,
+     "small_sample": false
+    },
+    {
+     "player_code": "014103",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "014506",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "BES": {
+   "city": "Istanbul",
+   "website": "http://www.bjk.com.tr",
+   "arena": "Turkcell Basketball Development Center",
+   "capacity": 10000,
+   "coaches": [
+    "Dusan Alimpijevic"
+   ],
+   "record": {
+    "games": 14,
+    "wins": 6,
+    "losses": 8,
+    "win_share": 0.42857142857142855
+   },
+   "upcoming": [
+    {
+     "game": "E2026-146",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-156",
+     "arena": "Coca-Cola Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-167",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-175",
+     "arena": "Belgrade Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-181",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-198",
+     "arena": "Sap Garden",
+     "hour_confirmed": true,
+     "level": 2
+    }
+   ],
+   "last_ten": [
+    "E2026-48",
+    "E2026-55",
+    "E2026-64",
+    "E2026-79",
+    "E2026-89",
+    "E2026-97",
+    "E2026-108",
+    "E2026-120",
+    "E2026-129",
+    "E2026-132"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "013403",
+     "value": 16.0
+    },
+    "points": {
+     "player_code": "013403",
+     "value": 16.571428571428573
+    },
+    "rebounds": {
+     "player_code": "004554",
+     "value": 4.538461538461538
+    },
+    "assists": {
+     "player_code": "006661",
+     "value": 3.4285714285714284
+    }
+   },
+   "roster": [
+    {
+     "player_code": "013403",
+     "games": 7,
+     "minutes": 22.95,
+     "pir": 16.0,
+     "points": 16.571428571428573,
+     "rebounds": 3.142857142857143,
+     "assists": 2.0,
+     "steals": 0.8571428571428571,
+     "blocks": 0.0,
+     "true_shooting_pct": 63.34643949322848,
+     "small_sample": true
+    },
+    {
+     "player_code": "006661",
+     "games": 14,
+     "minutes": 23.404761904761905,
+     "pir": 12.071428571428571,
+     "points": 13.571428571428571,
+     "rebounds": 2.0714285714285716,
+     "assists": 3.4285714285714284,
+     "steals": 0.8571428571428571,
+     "blocks": 0.0,
+     "true_shooting_pct": 56.02736494456239,
+     "small_sample": false
+    },
+    {
+     "player_code": "004554",
+     "games": 13,
+     "minutes": 15.928205128205128,
+     "pir": 9.846153846153847,
+     "points": 6.538461538461538,
+     "rebounds": 4.538461538461538,
+     "assists": 0.9230769230769231,
+     "steals": 0.46153846153846156,
+     "blocks": 0.3076923076923077,
+     "true_shooting_pct": 67.7182919056724,
+     "small_sample": false
+    },
+    {
+     "player_code": "014207",
+     "games": 13,
+     "minutes": 19.744871794871795,
+     "pir": 9.538461538461538,
+     "points": 9.153846153846153,
+     "rebounds": 3.3076923076923075,
+     "assists": 3.076923076923077,
+     "steals": 1.0,
+     "blocks": 0.07692307692307693,
+     "true_shooting_pct": 52.21130221130221,
+     "small_sample": false
+    },
+    {
+     "player_code": "013285",
+     "games": 12,
+     "minutes": 20.366666666666667,
+     "pir": 9.166666666666666,
+     "points": 7.5,
+     "rebounds": 2.25,
+     "assists": 3.25,
+     "steals": 0.5833333333333334,
+     "blocks": 0.08333333333333333,
+     "true_shooting_pct": 62.5,
+     "small_sample": false
+    },
+    {
+     "player_code": "014786",
+     "games": 10,
+     "minutes": 21.686666666666667,
+     "pir": 7.8,
+     "points": 11.3,
+     "rebounds": 2.7,
+     "assists": 2.2,
+     "steals": 0.6,
+     "blocks": 0.2,
+     "true_shooting_pct": 50.7910823444804,
+     "small_sample": false
+    },
+    {
+     "player_code": "013383",
+     "games": 13,
+     "minutes": 17.316666666666666,
+     "pir": 7.3076923076923075,
+     "points": 8.076923076923077,
+     "rebounds": 3.6923076923076925,
+     "assists": 0.6153846153846154,
+     "steals": 0.9230769230769231,
+     "blocks": 0.38461538461538464,
+     "true_shooting_pct": 63.31403762662807,
+     "small_sample": false
+    },
+    {
+     "player_code": "009025",
+     "games": 14,
+     "minutes": 21.14761904761905,
+     "pir": 7.285714285714286,
+     "points": 7.571428571428571,
+     "rebounds": 3.357142857142857,
+     "assists": 1.4285714285714286,
+     "steals": 0.35714285714285715,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 62.23579145138563,
+     "small_sample": false
+    },
+    {
+     "player_code": "009680",
+     "games": 14,
+     "minutes": 18.982142857142858,
+     "pir": 7.214285714285714,
+     "points": 7.0,
+     "rebounds": 2.857142857142857,
+     "assists": 1.4285714285714286,
+     "steals": 0.2857142857142857,
+     "blocks": 0.2857142857142857,
+     "true_shooting_pct": 68.13125695216908,
+     "small_sample": false
+    },
+    {
+     "player_code": "013250",
+     "games": 11,
+     "minutes": 16.734848484848484,
+     "pir": 6.090909090909091,
+     "points": 6.636363636363637,
+     "rebounds": 0.9090909090909091,
+     "assists": 2.4545454545454546,
+     "steals": 0.36363636363636365,
+     "blocks": 0.0,
+     "true_shooting_pct": 56.67701863354037,
+     "small_sample": false
+    },
+    {
+     "player_code": "014785",
+     "games": 5,
+     "minutes": 17.586666666666666,
+     "pir": 5.6,
+     "points": 6.6,
+     "rebounds": 2.4,
+     "assists": 0.4,
+     "steals": 0.4,
+     "blocks": 1.2,
+     "true_shooting_pct": 56.740027510316374,
+     "small_sample": true
+    },
+    {
+     "player_code": "005763",
+     "games": 8,
+     "minutes": 13.408333333333333,
+     "pir": 4.375,
+     "points": 4.25,
+     "rebounds": 2.125,
+     "assists": 0.375,
+     "steals": 0.25,
+     "blocks": 0.125,
+     "true_shooting_pct": 53.191489361702125,
+     "small_sample": false
+    },
+    {
+     "player_code": "003091",
+     "games": 11,
+     "minutes": 12.946969696969695,
+     "pir": 2.909090909090909,
+     "points": 3.6363636363636362,
+     "rebounds": 3.1818181818181817,
+     "assists": 1.0,
+     "steals": 0.09090909090909091,
+     "blocks": 0.0,
+     "true_shooting_pct": 45.95588235294118,
+     "small_sample": false
+    },
+    {
+     "player_code": "003783",
+     "games": 8,
+     "minutes": 12.879166666666666,
+     "pir": 1.75,
+     "points": 2.0,
+     "rebounds": 0.5,
+     "assists": 1.5,
+     "steals": 0.375,
+     "blocks": 0.0,
+     "true_shooting_pct": 50.0,
+     "small_sample": false
+    },
+    {
+     "player_code": "015550",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "012233",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "DUB": {
+   "city": "Dubai",
+   "website": "https://dubaibasketball.com/",
+   "arena": "Coca-Cola Arena",
+   "capacity": 13221,
+   "coaches": [
+    "Xavi Pascual"
+   ],
+   "record": {
+    "games": 14,
+    "wins": 9,
+    "losses": 5,
+    "win_share": 0.6428571428571429
+   },
+   "upcoming": [
+    {
+     "game": "E2026-147",
+     "arena": "Zalgirio Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-156",
+     "arena": "Coca-Cola Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-162",
+     "arena": "Roig Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-172",
+     "arena": "Astroballe",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-187",
+     "arena": "Coca-Cola Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-195",
+     "arena": "Movistar Arena",
+     "hour_confirmed": true,
+     "level": 5
+    }
+   ],
+   "last_ten": [
+    "E2026-42",
+    "E2026-51",
+    "E2026-65",
+    "E2026-72",
+    "E2026-84",
+    "E2026-98",
+    "E2026-107",
+    "E2026-111",
+    "E2026-122",
+    "E2026-137"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "012796",
+     "value": 17.714285714285715
+    },
+    "points": {
+     "player_code": "011286",
+     "value": 16.214285714285715
+    },
+    "rebounds": {
+     "player_code": "012796",
+     "value": 8.857142857142858
+    },
+    "assists": {
+     "player_code": "011212",
+     "value": 4.357142857142857
+    }
+   },
+   "roster": [
+    {
+     "player_code": "012796",
+     "games": 14,
+     "minutes": 24.22142857142857,
+     "pir": 17.714285714285715,
+     "points": 14.0,
+     "rebounds": 8.857142857142858,
+     "assists": 1.0714285714285714,
+     "steals": 0.7857142857142857,
+     "blocks": 0.6428571428571429,
+     "true_shooting_pct": 59.036144578313255,
+     "small_sample": false
+    },
+    {
+     "player_code": "011286",
+     "games": 14,
+     "minutes": 27.597619047619048,
+     "pir": 17.142857142857142,
+     "points": 16.214285714285715,
+     "rebounds": 4.142857142857143,
+     "assists": 2.642857142857143,
+     "steals": 0.42857142857142855,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 59.586308273834526,
+     "small_sample": false
+    },
+    {
+     "player_code": "011212",
+     "games": 14,
+     "minutes": 25.791666666666664,
+     "pir": 11.428571428571429,
+     "points": 9.714285714285714,
+     "rebounds": 2.0,
+     "assists": 4.357142857142857,
+     "steals": 1.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 56.36604774535809,
+     "small_sample": false
+    },
+    {
+     "player_code": "011194",
+     "games": 13,
+     "minutes": 15.54102564102564,
+     "pir": 10.615384615384615,
+     "points": 8.307692307692308,
+     "rebounds": 2.769230769230769,
+     "assists": 0.6923076923076923,
+     "steals": 0.3076923076923077,
+     "blocks": 0.23076923076923078,
+     "true_shooting_pct": 68.94790602655772,
+     "small_sample": false
+    },
+    {
+     "player_code": "006540",
+     "games": 7,
+     "minutes": 18.883333333333333,
+     "pir": 10.142857142857142,
+     "points": 7.857142857142857,
+     "rebounds": 3.142857142857143,
+     "assists": 2.857142857142857,
+     "steals": 0.5714285714285714,
+     "blocks": 0.2857142857142857,
+     "true_shooting_pct": 51.459580838323355,
+     "small_sample": true
+    },
+    {
+     "player_code": "012606",
+     "games": 14,
+     "minutes": 24.434523809523807,
+     "pir": 8.571428571428571,
+     "points": 8.428571428571429,
+     "rebounds": 2.7142857142857144,
+     "assists": 3.0714285714285716,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 54.34782608695652,
+     "small_sample": false
+    },
+    {
+     "player_code": "011231",
+     "games": 14,
+     "minutes": 17.916666666666668,
+     "pir": 7.142857142857143,
+     "points": 6.785714285714286,
+     "rebounds": 2.5,
+     "assists": 0.2857142857142857,
+     "steals": 0.07142857142857142,
+     "blocks": 0.35714285714285715,
+     "true_shooting_pct": 62.76427061310782,
+     "small_sample": false
+    },
+    {
+     "player_code": "001133",
+     "games": 13,
+     "minutes": 15.535897435897436,
+     "pir": 5.230769230769231,
+     "points": 6.153846153846154,
+     "rebounds": 2.6153846153846154,
+     "assists": 0.9230769230769231,
+     "steals": 0.23076923076923078,
+     "blocks": 0.15384615384615385,
+     "true_shooting_pct": 53.56186395286556,
+     "small_sample": false
+    },
+    {
+     "player_code": "014027",
+     "games": 13,
+     "minutes": 10.76025641025641,
+     "pir": 4.615384615384615,
+     "points": 4.538461538461538,
+     "rebounds": 1.6153846153846154,
+     "assists": 0.38461538461538464,
+     "steals": 0.23076923076923078,
+     "blocks": 0.8461538461538461,
+     "true_shooting_pct": 65.03527336860671,
+     "small_sample": false
+    },
+    {
+     "player_code": "JUJ",
+     "games": 3,
+     "minutes": 7.427777777777777,
+     "pir": 4.0,
+     "points": 2.3333333333333335,
+     "rebounds": 1.0,
+     "assists": 2.3333333333333335,
+     "steals": 0.3333333333333333,
+     "blocks": 0.0,
+     "true_shooting_pct": 65.78947368421052,
+     "small_sample": true
+    },
+    {
+     "player_code": "008855",
+     "games": 8,
+     "minutes": 13.833333333333334,
+     "pir": 3.25,
+     "points": 2.625,
+     "rebounds": 2.0,
+     "assists": 2.75,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 43.969849246231156,
+     "small_sample": false
+    },
+    {
+     "player_code": "005942",
+     "games": 6,
+     "minutes": 9.458333333333334,
+     "pir": 2.3333333333333335,
+     "points": 2.6666666666666665,
+     "rebounds": 1.6666666666666667,
+     "assists": 0.16666666666666666,
+     "steals": 0.3333333333333333,
+     "blocks": 0.0,
+     "true_shooting_pct": 68.02721088435375,
+     "small_sample": true
+    },
+    {
+     "player_code": "014031",
+     "games": 6,
+     "minutes": 7.497222222222223,
+     "pir": 2.1666666666666665,
+     "points": 2.6666666666666665,
+     "rebounds": 0.8333333333333334,
+     "assists": 0.6666666666666666,
+     "steals": 0.16666666666666666,
+     "blocks": 0.0,
+     "true_shooting_pct": 58.651026392961874,
+     "small_sample": true
+    },
+    {
+     "player_code": "003458",
+     "games": 8,
+     "minutes": 11.439583333333333,
+     "pir": 2.125,
+     "points": 3.25,
+     "rebounds": 1.375,
+     "assists": 0.375,
+     "steals": 0.5,
+     "blocks": 0.125,
+     "true_shooting_pct": 54.71380471380472,
+     "small_sample": false
+    },
+    {
+     "player_code": "014731",
+     "games": 9,
+     "minutes": 13.14074074074074,
+     "pir": 2.111111111111111,
+     "points": 2.5555555555555554,
+     "rebounds": 1.6666666666666667,
+     "assists": 1.0,
+     "steals": 0.3333333333333333,
+     "blocks": 0.2222222222222222,
+     "true_shooting_pct": 40.43600562587904,
+     "small_sample": false
+    },
+    {
+     "player_code": "002661",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "HTA": {
+   "city": "Tel Aviv",
+   "website": "https://www.hapoeluta.org/",
+   "arena": "Arena 8888 Sofia",
+   "capacity": 12373,
+   "coaches": [
+    "Dimitris Itoudis"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 7,
+    "losses": 8,
+    "win_share": 0.4666666666666667
+   },
+   "upcoming": [
+    {
+     "game": "E2026-151",
+     "arena": "Arena 8888 Sofia",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-164",
+     "arena": "Bmw Park",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-171",
+     "arena": "Arena 8888 Sofia",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-182",
+     "arena": "Arena 8888 Sofia",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-191",
+     "arena": "Arena 8888 Sofia",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-205",
+     "arena": "Unipol Forum",
+     "hour_confirmed": true,
+     "level": 3
+    }
+   ],
+   "last_ten": [
+    "E2026-60",
+    "E2026-61",
+    "E2026-77",
+    "E2026-84",
+    "E2026-93",
+    "E2026-103",
+    "E2026-114",
+    "E2026-126",
+    "E2026-140",
+    "E2026-141"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "009846",
+     "value": 20.2
+    },
+    "points": {
+     "player_code": "009846",
+     "value": 14.4
+    },
+    "rebounds": {
+     "player_code": "012788",
+     "value": 5.666666666666667
+    },
+    "assists": {
+     "player_code": "002580",
+     "value": 4.785714285714286
+    }
+   },
+   "roster": [
+    {
+     "player_code": "009846",
+     "games": 15,
+     "minutes": 29.12222222222222,
+     "pir": 20.2,
+     "points": 14.4,
+     "rebounds": 5.2,
+     "assists": 3.933333333333333,
+     "steals": 1.1333333333333333,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 58.81071661947288,
+     "small_sample": false
+    },
+    {
+     "player_code": "012788",
+     "games": 15,
+     "minutes": 21.303333333333335,
+     "pir": 13.8,
+     "points": 10.6,
+     "rebounds": 5.666666666666667,
+     "assists": 0.7333333333333333,
+     "steals": 0.8,
+     "blocks": 1.2666666666666666,
+     "true_shooting_pct": 65.72420634920634,
+     "small_sample": false
+    },
+    {
+     "player_code": "002580",
+     "games": 14,
+     "minutes": 27.198809523809523,
+     "pir": 12.642857142857142,
+     "points": 13.857142857142858,
+     "rebounds": 2.9285714285714284,
+     "assists": 4.785714285714286,
+     "steals": 0.42857142857142855,
+     "blocks": 0.0,
+     "true_shooting_pct": 53.425864727913634,
+     "small_sample": false
+    },
+    {
+     "player_code": "008987",
+     "games": 15,
+     "minutes": 20.931111111111115,
+     "pir": 12.266666666666667,
+     "points": 9.533333333333333,
+     "rebounds": 4.333333333333333,
+     "assists": 0.7333333333333333,
+     "steals": 0.4,
+     "blocks": 0.2,
+     "true_shooting_pct": 60.4089219330855,
+     "small_sample": false
+    },
+    {
+     "player_code": "013402",
+     "games": 15,
+     "minutes": 22.055555555555554,
+     "pir": 9.933333333333334,
+     "points": 13.533333333333333,
+     "rebounds": 2.0,
+     "assists": 1.0,
+     "steals": 0.4,
+     "blocks": 0.0,
+     "true_shooting_pct": 61.69462679309506,
+     "small_sample": false
+    },
+    {
+     "player_code": "002939",
+     "games": 14,
+     "minutes": 20.973809523809525,
+     "pir": 8.357142857142858,
+     "points": 4.928571428571429,
+     "rebounds": 3.2142857142857144,
+     "assists": 3.857142857142857,
+     "steals": 0.6428571428571429,
+     "blocks": 0.0,
+     "true_shooting_pct": 62.45474293989862,
+     "small_sample": false
+    },
+    {
+     "player_code": "011823",
+     "games": 14,
+     "minutes": 14.146428571428572,
+     "pir": 7.214285714285714,
+     "points": 6.928571428571429,
+     "rebounds": 1.7857142857142858,
+     "assists": 0.14285714285714285,
+     "steals": 0.2857142857142857,
+     "blocks": 0.7857142857142857,
+     "true_shooting_pct": 67.54874651810586,
+     "small_sample": false
+    },
+    {
+     "player_code": "013284",
+     "games": 15,
+     "minutes": 17.65111111111111,
+     "pir": 5.4,
+     "points": 5.533333333333333,
+     "rebounds": 2.2,
+     "assists": 0.7333333333333333,
+     "steals": 0.6666666666666666,
+     "blocks": 0.26666666666666666,
+     "true_shooting_pct": 72.9606188466948,
+     "small_sample": false
+    },
+    {
+     "player_code": "015153",
+     "games": 11,
+     "minutes": 19.07121212121212,
+     "pir": 4.909090909090909,
+     "points": 4.818181818181818,
+     "rebounds": 1.8181818181818181,
+     "assists": 0.8181818181818182,
+     "steals": 0.8181818181818182,
+     "blocks": 0.09090909090909091,
+     "true_shooting_pct": 55.02491694352159,
+     "small_sample": false
+    },
+    {
+     "player_code": "012096",
+     "games": 8,
+     "minutes": 7.0125,
+     "pir": 4.0,
+     "points": 5.0,
+     "rebounds": 1.25,
+     "assists": 0.25,
+     "steals": 0.25,
+     "blocks": 0.0,
+     "true_shooting_pct": 74.73841554559044,
+     "small_sample": false
+    },
+    {
+     "player_code": "015151",
+     "games": 8,
+     "minutes": 10.989583333333334,
+     "pir": 3.75,
+     "points": 2.875,
+     "rebounds": 1.5,
+     "assists": 0.25,
+     "steals": 0.5,
+     "blocks": 0.625,
+     "true_shooting_pct": 59.523809523809526,
+     "small_sample": false
+    },
+    {
+     "player_code": "015152",
+     "games": 11,
+     "minutes": 8.078787878787878,
+     "pir": 1.9090909090909092,
+     "points": 3.727272727272727,
+     "rebounds": 1.0,
+     "assists": 0.8181818181818182,
+     "steals": 0.09090909090909091,
+     "blocks": 0.0,
+     "true_shooting_pct": 52.72633744855967,
+     "small_sample": false
+    },
+    {
+     "player_code": "010550",
+     "games": 2,
+     "minutes": 4.325,
+     "pir": 1.5,
+     "points": 2.5,
+     "rebounds": 1.0,
+     "assists": 0.5,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 62.5,
+     "small_sample": true
+    },
+    {
+     "player_code": "008912",
+     "games": 3,
+     "minutes": 3.4222222222222225,
+     "pir": 1.3333333333333333,
+     "points": 0.6666666666666666,
+     "rebounds": 0.3333333333333333,
+     "assists": 0.6666666666666666,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 50.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "004846",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "011193",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "IST": {
+   "city": "Istanbul",
+   "website": "https://www.anadoluefessk.org/",
+   "arena": "Turkcell Basketball Development Center",
+   "capacity": 10000,
+   "coaches": [
+    "Pablo Laso"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 6,
+    "losses": 9,
+    "win_share": 0.4
+   },
+   "upcoming": [
+    {
+     "game": "E2026-155",
+     "arena": "Ulker Sports And Event Hall",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-169",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-176",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-189",
+     "arena": "Spyros Kyprianou Athletic Center",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-197",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-204",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 4
+    }
+   ],
+   "last_ten": [
+    "E2026-57",
+    "E2026-64",
+    "E2026-77",
+    "E2026-88",
+    "E2026-95",
+    "E2026-109",
+    "E2026-111",
+    "E2026-127",
+    "E2026-138",
+    "E2026-142"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "003112",
+     "value": 14.533333333333333
+    },
+    "points": {
+     "player_code": "014213",
+     "value": 13.916666666666666
+    },
+    "rebounds": {
+     "player_code": "003112",
+     "value": 6.333333333333333
+    },
+    "assists": {
+     "player_code": "014213",
+     "value": 5.0
+    }
+   },
+   "roster": [
+    {
+     "player_code": "003112",
+     "games": 15,
+     "minutes": 25.266666666666666,
+     "pir": 14.533333333333333,
+     "points": 11.6,
+     "rebounds": 6.333333333333333,
+     "assists": 2.1333333333333333,
+     "steals": 0.6,
+     "blocks": 0.0,
+     "true_shooting_pct": 56.143520908621575,
+     "small_sample": false
+    },
+    {
+     "player_code": "005985",
+     "games": 3,
+     "minutes": 28.555555555555554,
+     "pir": 14.0,
+     "points": 15.0,
+     "rebounds": 2.3333333333333335,
+     "assists": 4.333333333333333,
+     "steals": 1.0,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 49.21259842519685,
+     "small_sample": true
+    },
+    {
+     "player_code": "012609",
+     "games": 15,
+     "minutes": 25.496666666666666,
+     "pir": 13.8,
+     "points": 11.133333333333333,
+     "rebounds": 4.466666666666667,
+     "assists": 1.9333333333333333,
+     "steals": 0.8666666666666667,
+     "blocks": 0.2,
+     "true_shooting_pct": 62.27625298329355,
+     "small_sample": false
+    },
+    {
+     "player_code": "008099",
+     "games": 15,
+     "minutes": 23.136666666666667,
+     "pir": 13.6,
+     "points": 11.866666666666667,
+     "rebounds": 1.6,
+     "assists": 4.8,
+     "steals": 0.4,
+     "blocks": 0.0,
+     "true_shooting_pct": 56.05946082136558,
+     "small_sample": false
+    },
+    {
+     "player_code": "013667",
+     "games": 12,
+     "minutes": 19.40277777777778,
+     "pir": 11.583333333333334,
+     "points": 8.166666666666666,
+     "rebounds": 5.916666666666667,
+     "assists": 1.0833333333333333,
+     "steals": 0.5,
+     "blocks": 0.4166666666666667,
+     "true_shooting_pct": 70.7683419988446,
+     "small_sample": false
+    },
+    {
+     "player_code": "009754",
+     "games": 15,
+     "minutes": 24.715555555555557,
+     "pir": 11.533333333333333,
+     "points": 10.866666666666667,
+     "rebounds": 3.2666666666666666,
+     "assists": 2.1333333333333333,
+     "steals": 0.7333333333333333,
+     "blocks": 0.0,
+     "true_shooting_pct": 64.29473019880088,
+     "small_sample": false
+    },
+    {
+     "player_code": "014213",
+     "games": 12,
+     "minutes": 21.004166666666666,
+     "pir": 11.083333333333334,
+     "points": 13.916666666666666,
+     "rebounds": 1.0,
+     "assists": 5.0,
+     "steals": 1.0833333333333333,
+     "blocks": 0.25,
+     "true_shooting_pct": 59.455995442893766,
+     "small_sample": false
+    },
+    {
+     "player_code": "014102",
+     "games": 15,
+     "minutes": 15.19,
+     "pir": 7.2,
+     "points": 3.533333333333333,
+     "rebounds": 3.0,
+     "assists": 0.4,
+     "steals": 0.4666666666666667,
+     "blocks": 1.2,
+     "true_shooting_pct": 84.93589743589743,
+     "small_sample": false
+    },
+    {
+     "player_code": "005368",
+     "games": 14,
+     "minutes": 13.014285714285714,
+     "pir": 5.5,
+     "points": 6.071428571428571,
+     "rebounds": 1.7857142857142858,
+     "assists": 0.5,
+     "steals": 0.5,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 67.41751269035534,
+     "small_sample": false
+    },
+    {
+     "player_code": "012742",
+     "games": 11,
+     "minutes": 13.334848484848486,
+     "pir": 3.909090909090909,
+     "points": 5.545454545454546,
+     "rebounds": 1.9090909090909092,
+     "assists": 1.2727272727272727,
+     "steals": 0.5454545454545454,
+     "blocks": 0.18181818181818182,
+     "true_shooting_pct": 46.016898008449004,
+     "small_sample": false
+    },
+    {
+     "player_code": "005844",
+     "games": 7,
+     "minutes": 13.138095238095238,
+     "pir": 3.2857142857142856,
+     "points": 2.5714285714285716,
+     "rebounds": 2.0,
+     "assists": 1.0,
+     "steals": 0.2857142857142857,
+     "blocks": 0.42857142857142855,
+     "true_shooting_pct": 47.36842105263158,
+     "small_sample": true
+    },
+    {
+     "player_code": "012710",
+     "games": 14,
+     "minutes": 15.590476190476192,
+     "pir": 2.857142857142857,
+     "points": 3.857142857142857,
+     "rebounds": 2.0,
+     "assists": 0.5714285714285714,
+     "steals": 0.5,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 46.13807245386192,
+     "small_sample": false
+    },
+    {
+     "player_code": "006372",
+     "games": 5,
+     "minutes": 5.416666666666666,
+     "pir": 1.8,
+     "points": 1.0,
+     "rebounds": 1.0,
+     "assists": 0.8,
+     "steals": 0.6,
+     "blocks": 0.0,
+     "true_shooting_pct": 56.30630630630631,
+     "small_sample": true
+    },
+    {
+     "player_code": "013431",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "008176",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "009549",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "013422",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "MAD": {
+   "city": "Madrid",
+   "website": "https://www.realmadrid.com/baloncesto",
+   "arena": "Movistar Arena",
+   "capacity": 13109,
+   "coaches": [
+    "Pedro Martinez"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 9,
+    "losses": 6,
+    "win_share": 0.6
+   },
+   "upcoming": [
+    {
+     "game": "E2026-154",
+     "arena": "Adidas Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-166",
+     "arena": "Movistar Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-174",
+     "arena": "Movistar Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-185",
+     "arena": "Virtus Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-195",
+     "arena": "Movistar Arena",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-210",
+     "arena": "Movistar Arena",
+     "hour_confirmed": true,
+     "level": 5
+    }
+   ],
+   "last_ten": [
+    "E2026-53",
+    "E2026-62",
+    "E2026-73",
+    "E2026-83",
+    "E2026-91",
+    "E2026-106",
+    "E2026-120",
+    "E2026-130",
+    "E2026-139",
+    "E2026-145"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "007027",
+     "value": 20.916666666666668
+    },
+    "points": {
+     "player_code": "007027",
+     "value": 16.75
+    },
+    "rebounds": {
+     "player_code": "005791",
+     "value": 6.933333333333334
+    },
+    "assists": {
+     "player_code": "007027",
+     "value": 4.916666666666667
+    }
+   },
+   "roster": [
+    {
+     "player_code": "007027",
+     "games": 12,
+     "minutes": 23.037499999999998,
+     "pir": 20.916666666666668,
+     "points": 16.75,
+     "rebounds": 3.9166666666666665,
+     "assists": 4.916666666666667,
+     "steals": 0.4166666666666667,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 64.17624521072797,
+     "small_sample": false
+    },
+    {
+     "player_code": "005791",
+     "games": 15,
+     "minutes": 20.537777777777777,
+     "pir": 14.333333333333334,
+     "points": 9.266666666666667,
+     "rebounds": 6.933333333333334,
+     "assists": 0.3333333333333333,
+     "steals": 0.6,
+     "blocks": 1.0666666666666667,
+     "true_shooting_pct": 75.37960954446855,
+     "small_sample": false
+    },
+    {
+     "player_code": "011247",
+     "games": 15,
+     "minutes": 22.09777777777778,
+     "pir": 14.0,
+     "points": 13.466666666666667,
+     "rebounds": 3.6,
+     "assists": 3.7333333333333334,
+     "steals": 0.6666666666666666,
+     "blocks": 0.2,
+     "true_shooting_pct": 61.167635658914726,
+     "small_sample": false
+    },
+    {
+     "player_code": "005928",
+     "games": 10,
+     "minutes": 19.613333333333333,
+     "pir": 12.9,
+     "points": 9.2,
+     "rebounds": 2.5,
+     "assists": 4.9,
+     "steals": 0.6,
+     "blocks": 0.2,
+     "true_shooting_pct": 57.32801595214356,
+     "small_sample": false
+    },
+    {
+     "player_code": "014006",
+     "games": 14,
+     "minutes": 18.504761904761903,
+     "pir": 9.0,
+     "points": 7.071428571428571,
+     "rebounds": 3.0,
+     "assists": 1.1428571428571428,
+     "steals": 0.7857142857142857,
+     "blocks": 0.2857142857142857,
+     "true_shooting_pct": 61.90595297648824,
+     "small_sample": false
+    },
+    {
+     "player_code": "003733",
+     "games": 14,
+     "minutes": 18.926190476190477,
+     "pir": 7.642857142857143,
+     "points": 7.571428571428571,
+     "rebounds": 2.4285714285714284,
+     "assists": 1.7142857142857142,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 66.38276553106212,
+     "small_sample": false
+    },
+    {
+     "player_code": "010393",
+     "games": 15,
+     "minutes": 15.080000000000002,
+     "pir": 7.466666666666667,
+     "points": 5.133333333333334,
+     "rebounds": 3.4,
+     "assists": 1.9333333333333333,
+     "steals": 0.5333333333333333,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 55.06292906178489,
+     "small_sample": false
+    },
+    {
+     "player_code": "012613",
+     "games": 9,
+     "minutes": 17.537037037037038,
+     "pir": 7.444444444444445,
+     "points": 6.333333333333333,
+     "rebounds": 2.5555555555555554,
+     "assists": 1.0,
+     "steals": 0.2222222222222222,
+     "blocks": 0.1111111111111111,
+     "true_shooting_pct": 68.50961538461539,
+     "small_sample": false
+    },
+    {
+     "player_code": "015103",
+     "games": 15,
+     "minutes": 14.183333333333334,
+     "pir": 6.866666666666666,
+     "points": 6.866666666666666,
+     "rebounds": 3.1333333333333333,
+     "assists": 0.2,
+     "steals": 0.4,
+     "blocks": 0.26666666666666666,
+     "true_shooting_pct": 71.56753752084491,
+     "small_sample": false
+    },
+    {
+     "player_code": "008384",
+     "games": 11,
+     "minutes": 13.566666666666665,
+     "pir": 6.454545454545454,
+     "points": 6.2727272727272725,
+     "rebounds": 2.0,
+     "assists": 0.18181818181818182,
+     "steals": 0.45454545454545453,
+     "blocks": 0.09090909090909091,
+     "true_shooting_pct": 60.73943661971831,
+     "small_sample": false
+    },
+    {
+     "player_code": "TGB",
+     "games": 5,
+     "minutes": 15.280000000000001,
+     "pir": 6.2,
+     "points": 5.6,
+     "rebounds": 1.0,
+     "assists": 3.0,
+     "steals": 0.8,
+     "blocks": 0.0,
+     "true_shooting_pct": 59.523809523809526,
+     "small_sample": true
+    },
+    {
+     "player_code": "012080",
+     "games": 15,
+     "minutes": 19.407777777777778,
+     "pir": 5.8,
+     "points": 10.266666666666667,
+     "rebounds": 2.0,
+     "assists": 0.8666666666666667,
+     "steals": 0.4666666666666667,
+     "blocks": 0.0,
+     "true_shooting_pct": 51.4155982905983,
+     "small_sample": false
+    },
+    {
+     "player_code": "006833",
+     "games": 4,
+     "minutes": 9.420833333333334,
+     "pir": 4.5,
+     "points": 3.25,
+     "rebounds": 1.5,
+     "assists": 0.25,
+     "steals": 1.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 71.58590308370044,
+     "small_sample": true
+    },
+    {
+     "player_code": "015244",
+     "games": 12,
+     "minutes": 12.856944444444444,
+     "pir": 4.416666666666667,
+     "points": 6.916666666666667,
+     "rebounds": 1.5833333333333333,
+     "assists": 1.0,
+     "steals": 0.3333333333333333,
+     "blocks": 0.08333333333333333,
+     "true_shooting_pct": 58.78186968838527,
+     "small_sample": false
+    },
+    {
+     "player_code": "009213",
+     "games": 1,
+     "minutes": 11.133333333333333,
+     "pir": 1.0,
+     "points": 3.0,
+     "rebounds": 0.0,
+     "assists": 1.0,
+     "steals": 1.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 75.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "015102",
+     "games": 4,
+     "minutes": 5.229166666666667,
+     "pir": 0.25,
+     "points": 1.5,
+     "rebounds": 0.0,
+     "assists": 0.75,
+     "steals": 0.25,
+     "blocks": 0.0,
+     "true_shooting_pct": 60.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "009005",
+     "games": 3,
+     "minutes": 17.099999999999998,
+     "pir": -1.0,
+     "points": 1.0,
+     "rebounds": 1.3333333333333333,
+     "assists": 0.3333333333333333,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 30.737704918032787,
+     "small_sample": true
+    },
+    {
+     "player_code": "013553",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "014380",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "014384",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "014379",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "014635",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "014244",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "007630",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "MIL": {
+   "city": "Milan",
+   "website": "http://www.olimpiamilano.com",
+   "arena": "Unipol Forum",
+   "capacity": 12657,
+   "coaches": [
+    "Giuseppe Poeta",
+    "Luca Banchi"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 5,
+    "losses": 10,
+    "win_share": 0.3333333333333333
+   },
+   "upcoming": [
+    {
+     "game": "E2026-153",
+     "arena": "Unipol Forum",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-167",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-176",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-190",
+     "arena": "Unipol Forum",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-199",
+     "arena": "Virtus Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-205",
+     "arena": "Unipol Forum",
+     "hour_confirmed": true,
+     "level": 2
+    }
+   ],
+   "last_ten": [
+    "E2026-51",
+    "E2026-63",
+    "E2026-76",
+    "E2026-90",
+    "E2026-96",
+    "E2026-104",
+    "E2026-115",
+    "E2026-123",
+    "E2026-136",
+    "E2026-141"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "012878",
+     "value": 17.133333333333333
+    },
+    "points": {
+     "player_code": "012878",
+     "value": 13.733333333333333
+    },
+    "rebounds": {
+     "player_code": "012878",
+     "value": 5.933333333333334
+    },
+    "assists": {
+     "player_code": "011205",
+     "value": 4.133333333333334
+    }
+   },
+   "roster": [
+    {
+     "player_code": "012878",
+     "games": 15,
+     "minutes": 23.563333333333333,
+     "pir": 17.133333333333333,
+     "points": 13.733333333333333,
+     "rebounds": 5.933333333333334,
+     "assists": 1.0,
+     "steals": 0.9333333333333333,
+     "blocks": 0.6,
+     "true_shooting_pct": 65.43837357052097,
+     "small_sample": false
+    },
+    {
+     "player_code": "011205",
+     "games": 15,
+     "minutes": 25.141111111111112,
+     "pir": 10.2,
+     "points": 8.933333333333334,
+     "rebounds": 2.6666666666666665,
+     "assists": 4.133333333333334,
+     "steals": 0.6,
+     "blocks": 0.13333333333333333,
+     "true_shooting_pct": 52.39286831404442,
+     "small_sample": false
+    },
+    {
+     "player_code": "008985",
+     "games": 14,
+     "minutes": 23.180952380952384,
+     "pir": 9.0,
+     "points": 10.5,
+     "rebounds": 3.0,
+     "assists": 2.4285714285714284,
+     "steals": 0.7142857142857143,
+     "blocks": 0.5,
+     "true_shooting_pct": 55.91905051734632,
+     "small_sample": false
+    },
+    {
+     "player_code": "008829",
+     "games": 12,
+     "minutes": 22.56527777777778,
+     "pir": 8.916666666666666,
+     "points": 8.083333333333334,
+     "rebounds": 3.9166666666666665,
+     "assists": 0.8333333333333334,
+     "steals": 0.4166666666666667,
+     "blocks": 0.0,
+     "true_shooting_pct": 57.73809523809524,
+     "small_sample": false
+    },
+    {
+     "player_code": "013929",
+     "games": 15,
+     "minutes": 17.337777777777777,
+     "pir": 8.8,
+     "points": 8.2,
+     "rebounds": 1.9333333333333333,
+     "assists": 2.933333333333333,
+     "steals": 0.8666666666666667,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 58.21658462703521,
+     "small_sample": false
+    },
+    {
+     "player_code": "013385",
+     "games": 9,
+     "minutes": 11.851851851851853,
+     "pir": 7.666666666666667,
+     "points": 4.666666666666667,
+     "rebounds": 2.4444444444444446,
+     "assists": 0.8888888888888888,
+     "steals": 0.8888888888888888,
+     "blocks": 0.2222222222222222,
+     "true_shooting_pct": 71.81942544459645,
+     "small_sample": false
+    },
+    {
+     "player_code": "004004",
+     "games": 14,
+     "minutes": 21.423809523809524,
+     "pir": 7.571428571428571,
+     "points": 10.214285714285714,
+     "rebounds": 2.0,
+     "assists": 2.2857142857142856,
+     "steals": 0.6428571428571429,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 59.247596950613186,
+     "small_sample": false
+    },
+    {
+     "player_code": "011078",
+     "games": 15,
+     "minutes": 19.246666666666666,
+     "pir": 6.8,
+     "points": 6.6,
+     "rebounds": 1.3333333333333333,
+     "assists": 2.7333333333333334,
+     "steals": 1.2666666666666666,
+     "blocks": 0.4,
+     "true_shooting_pct": 55.09795191451469,
+     "small_sample": false
+    },
+    {
+     "player_code": "007056",
+     "games": 9,
+     "minutes": 15.592592592592593,
+     "pir": 6.444444444444445,
+     "points": 6.111111111111111,
+     "rebounds": 3.7777777777777777,
+     "assists": 1.1111111111111112,
+     "steals": 0.2222222222222222,
+     "blocks": 0.0,
+     "true_shooting_pct": 52.44088482074752,
+     "small_sample": false
+    },
+    {
+     "player_code": "014782",
+     "games": 15,
+     "minutes": 14.963333333333333,
+     "pir": 6.2,
+     "points": 5.466666666666667,
+     "rebounds": 2.8,
+     "assists": 1.0,
+     "steals": 0.6666666666666666,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 56.976097832128964,
+     "small_sample": false
+    },
+    {
+     "player_code": "014783",
+     "games": 14,
+     "minutes": 14.373809523809525,
+     "pir": 4.214285714285714,
+     "points": 5.785714285714286,
+     "rebounds": 1.4285714285714286,
+     "assists": 0.5714285714285714,
+     "steals": 0.5714285714285714,
+     "blocks": 0.0,
+     "true_shooting_pct": 51.57921548650026,
+     "small_sample": false
+    },
+    {
+     "player_code": "001518",
+     "games": 11,
+     "minutes": 11.831818181818182,
+     "pir": 2.5454545454545454,
+     "points": 2.909090909090909,
+     "rebounds": 2.909090909090909,
+     "assists": 0.36363636363636365,
+     "steals": 0.18181818181818182,
+     "blocks": 0.09090909090909091,
+     "true_shooting_pct": 43.38394793926247,
+     "small_sample": false
+    },
+    {
+     "player_code": "006509",
+     "games": 2,
+     "minutes": 9.475,
+     "pir": 1.5,
+     "points": 0.0,
+     "rebounds": 2.5,
+     "assists": 1.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 0.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "011816",
+     "games": 1,
+     "minutes": 0.26666666666666666,
+     "pir": 0.0,
+     "points": 0.0,
+     "rebounds": 0.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 0.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "005670",
+     "games": 1,
+     "minutes": 3.3666666666666667,
+     "pir": -1.0,
+     "points": 0.0,
+     "rebounds": 0.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 0.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "015557",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "MUN": {
+   "city": "Munich",
+   "website": "http://www.fcbayernbasketball.com/",
+   "arena": "Sap Garden",
+   "capacity": 11500,
+   "coaches": [
+    "Anton Gavel"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 4,
+    "losses": 11,
+    "win_share": 0.26666666666666666
+   },
+   "upcoming": [
+    {
+     "game": "E2026-153",
+     "arena": "Unipol Forum",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-166",
+     "arena": "Movistar Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-179",
+     "arena": "Sap Garden",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-184",
+     "arena": "Sap Garden",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-198",
+     "arena": "Sap Garden",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-208",
+     "arena": "Coca-Cola Arena",
+     "hour_confirmed": true,
+     "level": 4
+    }
+   ],
+   "last_ten": [
+    "E2026-55",
+    "E2026-65",
+    "E2026-74",
+    "E2026-81",
+    "E2026-94",
+    "E2026-105",
+    "E2026-112",
+    "E2026-124",
+    "E2026-134",
+    "E2026-143"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "003958",
+     "value": 11.866666666666667
+    },
+    "points": {
+     "player_code": "013370",
+     "value": 15.76923076923077
+    },
+    "rebounds": {
+     "player_code": "013278",
+     "value": 6.3076923076923075
+    },
+    "assists": {
+     "player_code": "007519",
+     "value": 4.071428571428571
+    }
+   },
+   "roster": [
+    {
+     "player_code": "003958",
+     "games": 15,
+     "minutes": 20.08555555555556,
+     "pir": 11.866666666666667,
+     "points": 10.333333333333334,
+     "rebounds": 4.0,
+     "assists": 1.6666666666666667,
+     "steals": 0.4,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 60.30189853719265,
+     "small_sample": false
+    },
+    {
+     "player_code": "013370",
+     "games": 13,
+     "minutes": 20.846153846153847,
+     "pir": 11.538461538461538,
+     "points": 15.76923076923077,
+     "rebounds": 1.9230769230769231,
+     "assists": 3.0,
+     "steals": 0.46153846153846156,
+     "blocks": 0.0,
+     "true_shooting_pct": 59.1118800461361,
+     "small_sample": false
+    },
+    {
+     "player_code": "013278",
+     "games": 13,
+     "minutes": 15.66025641025641,
+     "pir": 10.846153846153847,
+     "points": 7.6923076923076925,
+     "rebounds": 6.3076923076923075,
+     "assists": 0.6923076923076923,
+     "steals": 0.15384615384615385,
+     "blocks": 1.4615384615384615,
+     "true_shooting_pct": 64.49948400412796,
+     "small_sample": false
+    },
+    {
+     "player_code": "011244",
+     "games": 13,
+     "minutes": 18.32820512820513,
+     "pir": 10.076923076923077,
+     "points": 8.153846153846153,
+     "rebounds": 3.923076923076923,
+     "assists": 0.7692307692307693,
+     "steals": 0.8461538461538461,
+     "blocks": 0.6923076923076923,
+     "true_shooting_pct": 65.9532105525137,
+     "small_sample": false
+    },
+    {
+     "player_code": "001288",
+     "games": 13,
+     "minutes": 18.933333333333334,
+     "pir": 8.923076923076923,
+     "points": 6.153846153846154,
+     "rebounds": 2.5384615384615383,
+     "assists": 1.6153846153846154,
+     "steals": 0.38461538461538464,
+     "blocks": 0.07692307692307693,
+     "true_shooting_pct": 67.15916722632639,
+     "small_sample": false
+    },
+    {
+     "player_code": "007519",
+     "games": 14,
+     "minutes": 19.222619047619048,
+     "pir": 8.642857142857142,
+     "points": 7.857142857142857,
+     "rebounds": 0.9285714285714286,
+     "assists": 4.071428571428571,
+     "steals": 0.42857142857142855,
+     "blocks": 0.0,
+     "true_shooting_pct": 59.08895573700043,
+     "small_sample": false
+    },
+    {
+     "player_code": "004508",
+     "games": 15,
+     "minutes": 25.974444444444444,
+     "pir": 8.333333333333334,
+     "points": 11.266666666666667,
+     "rebounds": 1.3333333333333333,
+     "assists": 2.533333333333333,
+     "steals": 0.5333333333333333,
+     "blocks": 0.0,
+     "true_shooting_pct": 58.2437275985663,
+     "small_sample": false
+    },
+    {
+     "player_code": "013290",
+     "games": 14,
+     "minutes": 16.32261904761905,
+     "pir": 7.785714285714286,
+     "points": 8.785714285714286,
+     "rebounds": 1.8571428571428572,
+     "assists": 1.4285714285714286,
+     "steals": 0.6428571428571429,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 62.44922826969943,
+     "small_sample": false
+    },
+    {
+     "player_code": "014134",
+     "games": 12,
+     "minutes": 16.854166666666668,
+     "pir": 6.75,
+     "points": 5.75,
+     "rebounds": 3.0,
+     "assists": 1.1666666666666667,
+     "steals": 0.9166666666666666,
+     "blocks": 0.5,
+     "true_shooting_pct": 54.24528301886792,
+     "small_sample": false
+    },
+    {
+     "player_code": "007201",
+     "games": 13,
+     "minutes": 14.621794871794872,
+     "pir": 6.461538461538462,
+     "points": 3.6153846153846154,
+     "rebounds": 3.0,
+     "assists": 2.076923076923077,
+     "steals": 0.6153846153846154,
+     "blocks": 0.07692307692307693,
+     "true_shooting_pct": 62.43358129649309,
+     "small_sample": false
+    },
+    {
+     "player_code": "014732",
+     "games": 12,
+     "minutes": 20.793055555555558,
+     "pir": 6.416666666666667,
+     "points": 7.583333333333333,
+     "rebounds": 3.6666666666666665,
+     "assists": 1.4166666666666667,
+     "steals": 0.5,
+     "blocks": 0.16666666666666666,
+     "true_shooting_pct": 51.21566861773975,
+     "small_sample": false
+    },
+    {
+     "player_code": "010726",
+     "games": 7,
+     "minutes": 10.188095238095238,
+     "pir": 1.7142857142857142,
+     "points": 2.7142857142857144,
+     "rebounds": 1.0,
+     "assists": 1.4285714285714286,
+     "steals": 0.5714285714285714,
+     "blocks": 0.0,
+     "true_shooting_pct": 58.21078431372549,
+     "small_sample": true
+    },
+    {
+     "player_code": "001557",
+     "games": 5,
+     "minutes": 7.959999999999999,
+     "pir": 1.0,
+     "points": 2.2,
+     "rebounds": 0.6,
+     "assists": 0.2,
+     "steals": 0.2,
+     "blocks": 0.0,
+     "true_shooting_pct": 61.936936936936945,
+     "small_sample": true
+    },
+    {
+     "player_code": "009513",
+     "games": 6,
+     "minutes": 9.758333333333333,
+     "pir": 0.5,
+     "points": 2.0,
+     "rebounds": 0.8333333333333334,
+     "assists": 1.1666666666666667,
+     "steals": 0.3333333333333333,
+     "blocks": 0.0,
+     "true_shooting_pct": 50.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "012838",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "013541",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "013579",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "012158",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "OLY": {
+   "city": "Piraeus",
+   "website": "http://www.olympiacosbc.gr",
+   "arena": "Sunel Arena",
+   "capacity": 8300,
+   "coaches": [
+    "Georgios Bartzokas"
+   ],
+   "record": {
+    "games": 14,
+    "wins": 11,
+    "losses": 3,
+    "win_share": 0.7857142857142857
+   },
+   "upcoming": [
+    {
+     "game": "E2026-150",
+     "arena": "Sunel Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-160",
+     "arena": "Telekom Center Athens",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-165",
+     "arena": "Adidas Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-180",
+     "arena": "Sunel Arena",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-184",
+     "arena": "Sap Garden",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-196",
+     "arena": "Ldlc Arena",
+     "hour_confirmed": true,
+     "level": 1
+    }
+   ],
+   "last_ten": [
+    "E2026-45",
+    "E2026-58",
+    "E2026-70",
+    "E2026-79",
+    "E2026-90",
+    "E2026-100",
+    "E2026-107",
+    "E2026-113",
+    "E2026-130",
+    "E2026-140"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "003469",
+     "value": 23.857142857142858
+    },
+    "points": {
+     "player_code": "003469",
+     "value": 20.214285714285715
+    },
+    "rebounds": {
+     "player_code": "003469",
+     "value": 6.142857142857143
+    },
+    "assists": {
+     "player_code": "009048",
+     "value": 5.076923076923077
+    }
+   },
+   "roster": [
+    {
+     "player_code": "003469",
+     "games": 14,
+     "minutes": 27.89047619047619,
+     "pir": 23.857142857142858,
+     "points": 20.214285714285715,
+     "rebounds": 6.142857142857143,
+     "assists": 1.1428571428571428,
+     "steals": 0.7142857142857143,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 70.45409281019717,
+     "small_sample": false
+    },
+    {
+     "player_code": "010042",
+     "games": 6,
+     "minutes": 23.969444444444445,
+     "pir": 20.333333333333332,
+     "points": 15.5,
+     "rebounds": 3.5,
+     "assists": 4.5,
+     "steals": 1.1666666666666667,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 57.5780089153046,
+     "small_sample": true
+    },
+    {
+     "player_code": "009849",
+     "games": 5,
+     "minutes": 18.44,
+     "pir": 12.0,
+     "points": 12.6,
+     "rebounds": 1.6,
+     "assists": 1.4,
+     "steals": 0.8,
+     "blocks": 0.0,
+     "true_shooting_pct": 64.65517241379311,
+     "small_sample": true
+    },
+    {
+     "player_code": "013380",
+     "games": 11,
+     "minutes": 26.736363636363638,
+     "pir": 11.545454545454545,
+     "points": 14.909090909090908,
+     "rebounds": 2.0,
+     "assists": 4.090909090909091,
+     "steals": 1.2727272727272727,
+     "blocks": 0.0,
+     "true_shooting_pct": 52.99896587383661,
+     "small_sample": false
+    },
+    {
+     "player_code": "012731",
+     "games": 14,
+     "minutes": 16.197619047619046,
+     "pir": 9.571428571428571,
+     "points": 7.785714285714286,
+     "rebounds": 3.357142857142857,
+     "assists": 1.0714285714285714,
+     "steals": 0.7142857142857143,
+     "blocks": 0.8571428571428571,
+     "true_shooting_pct": 70.1957753735188,
+     "small_sample": false
+    },
+    {
+     "player_code": "012610",
+     "games": 14,
+     "minutes": 23.60238095238095,
+     "pir": 9.0,
+     "points": 8.142857142857142,
+     "rebounds": 3.7142857142857144,
+     "assists": 2.142857142857143,
+     "steals": 1.0714285714285714,
+     "blocks": 0.35714285714285715,
+     "true_shooting_pct": 51.66787527193619,
+     "small_sample": false
+    },
+    {
+     "player_code": "009048",
+     "games": 13,
+     "minutes": 22.485897435897435,
+     "pir": 8.692307692307692,
+     "points": 7.6923076923076925,
+     "rebounds": 2.769230769230769,
+     "assists": 5.076923076923077,
+     "steals": 0.46153846153846156,
+     "blocks": 0.0,
+     "true_shooting_pct": 52.03996669442132,
+     "small_sample": false
+    },
+    {
+     "player_code": "011196",
+     "games": 13,
+     "minutes": 14.18846153846154,
+     "pir": 8.461538461538462,
+     "points": 4.615384615384615,
+     "rebounds": 3.1538461538461537,
+     "assists": 0.7692307692307693,
+     "steals": 0.46153846153846156,
+     "blocks": 0.5384615384615384,
+     "true_shooting_pct": 68.80733944954129,
+     "small_sample": false
+    },
+    {
+     "player_code": "011981",
+     "games": 14,
+     "minutes": 14.117857142857144,
+     "pir": 8.357142857142858,
+     "points": 7.214285714285714,
+     "rebounds": 3.4285714285714284,
+     "assists": 1.1428571428571428,
+     "steals": 0.42857142857142855,
+     "blocks": 0.0,
+     "true_shooting_pct": 70.21690767519466,
+     "small_sample": false
+    },
+    {
+     "player_code": "003941",
+     "games": 8,
+     "minutes": 13.925,
+     "pir": 8.25,
+     "points": 3.25,
+     "rebounds": 5.5,
+     "assists": 0.875,
+     "steals": 0.125,
+     "blocks": 0.0,
+     "true_shooting_pct": 47.10144927536231,
+     "small_sample": false
+    },
+    {
+     "player_code": "014316",
+     "games": 13,
+     "minutes": 19.52307692307692,
+     "pir": 6.615384615384615,
+     "points": 7.0,
+     "rebounds": 0.7692307692307693,
+     "assists": 1.8461538461538463,
+     "steals": 0.46153846153846156,
+     "blocks": 0.0,
+     "true_shooting_pct": 63.33518930957683,
+     "small_sample": false
+    },
+    {
+     "player_code": "001255",
+     "games": 13,
+     "minutes": 15.375641025641025,
+     "pir": 3.3076923076923075,
+     "points": 3.076923076923077,
+     "rebounds": 2.1538461538461537,
+     "assists": 1.0769230769230769,
+     "steals": 0.8461538461538461,
+     "blocks": 0.15384615384615385,
+     "true_shooting_pct": 47.25897920604915,
+     "small_sample": false
+    },
+    {
+     "player_code": "003048",
+     "games": 3,
+     "minutes": 14.316666666666668,
+     "pir": 3.0,
+     "points": 3.3333333333333335,
+     "rebounds": 1.6666666666666667,
+     "assists": 1.0,
+     "steals": 0.0,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 63.45177664974619,
+     "small_sample": true
+    },
+    {
+     "player_code": "014122",
+     "games": 6,
+     "minutes": 8.841666666666667,
+     "pir": 2.0,
+     "points": 1.6666666666666667,
+     "rebounds": 1.0,
+     "assists": 1.0,
+     "steals": 0.8333333333333334,
+     "blocks": 0.16666666666666666,
+     "true_shooting_pct": 44.169611307420496,
+     "small_sample": true
+    },
+    {
+     "player_code": "010091",
+     "games": 3,
+     "minutes": 8.383333333333333,
+     "pir": 0.3333333333333333,
+     "points": 0.6666666666666666,
+     "rebounds": 0.6666666666666666,
+     "assists": 0.0,
+     "steals": 0.3333333333333333,
+     "blocks": 0.0,
+     "true_shooting_pct": 33.333333333333336,
+     "small_sample": true
+    },
+    {
+     "player_code": "015126",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "013141",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "PAM": {
+   "city": "Valencia",
+   "website": "http://www.valenciabasket.com/",
+   "arena": "Roig Arena",
+   "capacity": 15600,
+   "coaches": [
+    "Xavier Albert"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 11,
+    "losses": 4,
+    "win_share": 0.7333333333333333
+   },
+   "upcoming": [
+    {
+     "game": "E2026-157",
+     "arena": "Roig Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-162",
+     "arena": "Roig Arena",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-174",
+     "arena": "Movistar Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-188",
+     "arena": "Zalgirio Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-192",
+     "arena": "Buesa Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-206",
+     "arena": "Roig Arena",
+     "hour_confirmed": true,
+     "level": 3
+    }
+   ],
+   "last_ten": [
+    "E2026-52",
+    "E2026-69",
+    "E2026-75",
+    "E2026-87",
+    "E2026-96",
+    "E2026-105",
+    "E2026-118",
+    "E2026-125",
+    "E2026-135",
+    "E2026-142"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "012608",
+     "value": 19.733333333333334
+    },
+    "points": {
+     "player_code": "012608",
+     "value": 16.666666666666668
+    },
+    "rebounds": {
+     "player_code": "010545",
+     "value": 6.666666666666667
+    },
+    "assists": {
+     "player_code": "012608",
+     "value": 5.933333333333334
+    }
+   },
+   "roster": [
+    {
+     "player_code": "012608",
+     "games": 15,
+     "minutes": 23.491111111111113,
+     "pir": 19.733333333333334,
+     "points": 16.666666666666668,
+     "rebounds": 2.066666666666667,
+     "assists": 5.933333333333334,
+     "steals": 1.0666666666666667,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 58.09630042758877,
+     "small_sample": false
+    },
+    {
+     "player_code": "000796",
+     "games": 11,
+     "minutes": 16.849999999999998,
+     "pir": 13.363636363636363,
+     "points": 12.181818181818182,
+     "rebounds": 3.3636363636363638,
+     "assists": 0.7272727272727273,
+     "steals": 0.36363636363636365,
+     "blocks": 0.2727272727272727,
+     "true_shooting_pct": 68.2559087204564,
+     "small_sample": false
+    },
+    {
+     "player_code": "010545",
+     "games": 15,
+     "minutes": 17.84888888888889,
+     "pir": 11.8,
+     "points": 7.333333333333333,
+     "rebounds": 6.666666666666667,
+     "assists": 0.8666666666666667,
+     "steals": 0.6,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 60.54601497137825,
+     "small_sample": false
+    },
+    {
+     "player_code": "011217",
+     "games": 15,
+     "minutes": 23.76888888888889,
+     "pir": 11.6,
+     "points": 11.6,
+     "rebounds": 4.266666666666667,
+     "assists": 2.0,
+     "steals": 0.8,
+     "blocks": 0.13333333333333333,
+     "true_shooting_pct": 60.65253764640268,
+     "small_sample": false
+    },
+    {
+     "player_code": "013384",
+     "games": 15,
+     "minutes": 21.383333333333333,
+     "pir": 11.2,
+     "points": 13.8,
+     "rebounds": 3.3333333333333335,
+     "assists": 1.2666666666666666,
+     "steals": 0.4666666666666667,
+     "blocks": 0.13333333333333333,
+     "true_shooting_pct": 60.45560747663552,
+     "small_sample": false
+    },
+    {
+     "player_code": "012738",
+     "games": 7,
+     "minutes": 16.13809523809524,
+     "pir": 8.142857142857142,
+     "points": 8.428571428571429,
+     "rebounds": 2.857142857142857,
+     "assists": 0.42857142857142855,
+     "steals": 0.42857142857142855,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 63.90814558058925,
+     "small_sample": true
+    },
+    {
+     "player_code": "011214",
+     "games": 14,
+     "minutes": 15.25952380952381,
+     "pir": 7.142857142857143,
+     "points": 5.785714285714286,
+     "rebounds": 3.2857142857142856,
+     "assists": 0.5714285714285714,
+     "steals": 0.9285714285714286,
+     "blocks": 0.35714285714285715,
+     "true_shooting_pct": 59.349355216881584,
+     "small_sample": false
+    },
+    {
+     "player_code": "006643",
+     "games": 15,
+     "minutes": 14.462222222222222,
+     "pir": 5.2,
+     "points": 6.2,
+     "rebounds": 1.3333333333333333,
+     "assists": 0.5333333333333333,
+     "steals": 0.26666666666666666,
+     "blocks": 0.13333333333333333,
+     "true_shooting_pct": 69.44444444444446,
+     "small_sample": false
+    },
+    {
+     "player_code": "010581",
+     "games": 15,
+     "minutes": 20.605555555555554,
+     "pir": 4.933333333333334,
+     "points": 5.8,
+     "rebounds": 3.7333333333333334,
+     "assists": 1.0666666666666667,
+     "steals": 0.8,
+     "blocks": 0.13333333333333333,
+     "true_shooting_pct": 45.65491183879093,
+     "small_sample": false
+    },
+    {
+     "player_code": "014741",
+     "games": 13,
+     "minutes": 12.842307692307692,
+     "pir": 4.3076923076923075,
+     "points": 3.769230769230769,
+     "rebounds": 1.7692307692307692,
+     "assists": 2.8461538461538463,
+     "steals": 0.15384615384615385,
+     "blocks": 0.0,
+     "true_shooting_pct": 54.88351254480287,
+     "small_sample": false
+    },
+    {
+     "player_code": "014740",
+     "games": 13,
+     "minutes": 13.532051282051281,
+     "pir": 4.0,
+     "points": 4.076923076923077,
+     "rebounds": 2.0,
+     "assists": 1.2307692307692308,
+     "steals": 0.46153846153846156,
+     "blocks": 0.07692307692307693,
+     "true_shooting_pct": 45.129427792915536,
+     "small_sample": false
+    },
+    {
+     "player_code": "014115",
+     "games": 12,
+     "minutes": 11.180555555555555,
+     "pir": 3.0833333333333335,
+     "points": 3.1666666666666665,
+     "rebounds": 1.5833333333333333,
+     "assists": 2.0833333333333335,
+     "steals": 0.3333333333333333,
+     "blocks": 0.16666666666666666,
+     "true_shooting_pct": 36.793183578621225,
+     "small_sample": false
+    },
+    {
+     "player_code": "011706",
+     "games": 12,
+     "minutes": 13.723611111111111,
+     "pir": 2.25,
+     "points": 3.4166666666666665,
+     "rebounds": 1.25,
+     "assists": 0.9166666666666666,
+     "steals": 0.5833333333333334,
+     "blocks": 0.0,
+     "true_shooting_pct": 42.425496688741724,
+     "small_sample": false
+    },
+    {
+     "player_code": "014739",
+     "games": 7,
+     "minutes": 6.847619047619047,
+     "pir": 1.2857142857142858,
+     "points": 2.0,
+     "rebounds": 1.4285714285714286,
+     "assists": 0.0,
+     "steals": 0.2857142857142857,
+     "blocks": 0.2857142857142857,
+     "true_shooting_pct": 35.28225806451613,
+     "small_sample": true
+    },
+    {
+     "player_code": "010754",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "PAN": {
+   "city": "Athens",
+   "website": "http://www.paobc.gr",
+   "arena": "Telekom Center Athens",
+   "capacity": 18500,
+   "coaches": [
+    "Zeljko Obradovic"
+   ],
+   "record": {
+    "games": 14,
+    "wins": 10,
+    "losses": 4,
+    "win_share": 0.7142857142857143
+   },
+   "upcoming": [
+    {
+     "game": "E2026-146",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-160",
+     "arena": "Telekom Center Athens",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-170",
+     "arena": "Telekom Center Athens",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-179",
+     "arena": "Sap Garden",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-187",
+     "arena": "Coca-Cola Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-193",
+     "arena": "Ulker Sports And Event Hall",
+     "hour_confirmed": true,
+     "level": 5
+    }
+   ],
+   "last_ten": [
+    "E2026-47",
+    "E2026-60",
+    "E2026-67",
+    "E2026-76",
+    "E2026-88",
+    "E2026-91",
+    "E2026-110",
+    "E2026-119",
+    "E2026-121",
+    "E2026-135"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "012774",
+     "value": 17.75
+    },
+    "points": {
+     "player_code": "012774",
+     "value": 19.0
+    },
+    "rebounds": {
+     "player_code": "003842",
+     "value": 6.285714285714286
+    },
+    "assists": {
+     "player_code": "007975",
+     "value": 4.5
+    }
+   },
+   "roster": [
+    {
+     "player_code": "012774",
+     "games": 8,
+     "minutes": 23.820833333333333,
+     "pir": 17.75,
+     "points": 19.0,
+     "rebounds": 3.25,
+     "assists": 2.75,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 67.4715909090909,
+     "small_sample": false
+    },
+    {
+     "player_code": "003842",
+     "games": 14,
+     "minutes": 22.35238095238095,
+     "pir": 17.285714285714285,
+     "points": 11.142857142857142,
+     "rebounds": 6.285714285714286,
+     "assists": 1.5,
+     "steals": 1.2142857142857142,
+     "blocks": 0.7142857142857143,
+     "true_shooting_pct": 64.5054581541515,
+     "small_sample": false
+    },
+    {
+     "player_code": "007975",
+     "games": 14,
+     "minutes": 22.666666666666664,
+     "pir": 12.142857142857142,
+     "points": 12.5,
+     "rebounds": 2.357142857142857,
+     "assists": 4.5,
+     "steals": 0.7142857142857143,
+     "blocks": 0.21428571428571427,
+     "true_shooting_pct": 51.60415192262326,
+     "small_sample": false
+    },
+    {
+     "player_code": "008962",
+     "games": 12,
+     "minutes": 27.54444444444444,
+     "pir": 11.916666666666666,
+     "points": 11.583333333333334,
+     "rebounds": 3.4166666666666665,
+     "assists": 1.3333333333333333,
+     "steals": 0.8333333333333334,
+     "blocks": 0.16666666666666666,
+     "true_shooting_pct": 58.30536912751678,
+     "small_sample": false
+    },
+    {
+     "player_code": "010357",
+     "games": 14,
+     "minutes": 23.817857142857143,
+     "pir": 10.071428571428571,
+     "points": 8.428571428571429,
+     "rebounds": 5.0,
+     "assists": 1.1428571428571428,
+     "steals": 0.6428571428571429,
+     "blocks": 0.42857142857142855,
+     "true_shooting_pct": 52.435122644863135,
+     "small_sample": false
+    },
+    {
+     "player_code": "011085",
+     "games": 5,
+     "minutes": 12.306666666666667,
+     "pir": 9.0,
+     "points": 7.0,
+     "rebounds": 2.0,
+     "assists": 1.2,
+     "steals": 0.8,
+     "blocks": 0.2,
+     "true_shooting_pct": 84.29672447013486,
+     "small_sample": true
+    },
+    {
+     "player_code": "012712",
+     "games": 11,
+     "minutes": 15.515151515151514,
+     "pir": 7.545454545454546,
+     "points": 4.545454545454546,
+     "rebounds": 4.0,
+     "assists": 0.2727272727272727,
+     "steals": 0.7272727272727273,
+     "blocks": 0.2727272727272727,
+     "true_shooting_pct": 70.14590347923681,
+     "small_sample": false
+    },
+    {
+     "player_code": "007866",
+     "games": 12,
+     "minutes": 12.081944444444446,
+     "pir": 7.083333333333333,
+     "points": 5.916666666666667,
+     "rebounds": 2.8333333333333335,
+     "assists": 0.8333333333333334,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 61.933007676203765,
+     "small_sample": false
+    },
+    {
+     "player_code": "011204",
+     "games": 12,
+     "minutes": 15.030555555555557,
+     "pir": 6.666666666666667,
+     "points": 6.0,
+     "rebounds": 1.25,
+     "assists": 2.25,
+     "steals": 0.3333333333333333,
+     "blocks": 0.16666666666666666,
+     "true_shooting_pct": 61.64383561643836,
+     "small_sample": false
+    },
+    {
+     "player_code": "001926",
+     "games": 5,
+     "minutes": 14.866666666666665,
+     "pir": 6.6,
+     "points": 6.0,
+     "rebounds": 1.0,
+     "assists": 2.8,
+     "steals": 0.4,
+     "blocks": 0.0,
+     "true_shooting_pct": 70.09345794392524,
+     "small_sample": true
+    },
+    {
+     "player_code": "008084",
+     "games": 6,
+     "minutes": 15.275,
+     "pir": 6.5,
+     "points": 7.166666666666667,
+     "rebounds": 2.3333333333333335,
+     "assists": 0.8333333333333334,
+     "steals": 0.16666666666666666,
+     "blocks": 0.5,
+     "true_shooting_pct": 73.3287858117326,
+     "small_sample": true
+    },
+    {
+     "player_code": "006760",
+     "games": 12,
+     "minutes": 17.575,
+     "pir": 5.0,
+     "points": 5.166666666666667,
+     "rebounds": 2.3333333333333335,
+     "assists": 0.5833333333333334,
+     "steals": 0.6666666666666666,
+     "blocks": 0.5833333333333334,
+     "true_shooting_pct": 60.45241809672387,
+     "small_sample": false
+    },
+    {
+     "player_code": "008811",
+     "games": 8,
+     "minutes": 8.691666666666666,
+     "pir": 4.125,
+     "points": 3.25,
+     "rebounds": 2.5,
+     "assists": 0.5,
+     "steals": 0.0,
+     "blocks": 0.625,
+     "true_shooting_pct": 59.523809523809526,
+     "small_sample": false
+    },
+    {
+     "player_code": "007527",
+     "games": 13,
+     "minutes": 17.09102564102564,
+     "pir": 3.769230769230769,
+     "points": 4.076923076923077,
+     "rebounds": 2.230769230769231,
+     "assists": 2.230769230769231,
+     "steals": 0.38461538461538464,
+     "blocks": 0.3076923076923077,
+     "true_shooting_pct": 45.56396148555709,
+     "small_sample": false
+    },
+    {
+     "player_code": "011209",
+     "games": 9,
+     "minutes": 10.855555555555556,
+     "pir": 1.6666666666666667,
+     "points": 1.6666666666666667,
+     "rebounds": 0.8888888888888888,
+     "assists": 1.7777777777777777,
+     "steals": 0.5555555555555556,
+     "blocks": 0.0,
+     "true_shooting_pct": 37.72635814889336,
+     "small_sample": false
+    },
+    {
+     "player_code": "006544",
+     "games": 3,
+     "minutes": 5.444444444444444,
+     "pir": -1.0,
+     "points": 1.6666666666666667,
+     "rebounds": 0.0,
+     "assists": 0.6666666666666666,
+     "steals": 0.3333333333333333,
+     "blocks": 0.0,
+     "true_shooting_pct": 35.714285714285715,
+     "small_sample": true
+    },
+    {
+     "player_code": "015159",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "PAR": {
+   "city": "Belgrade",
+   "website": "http://www.kkpartizan.rs",
+   "arena": "Belgrade Arena",
+   "capacity": 21000,
+   "coaches": [
+    "Joan Penarroya"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 9,
+    "losses": 6,
+    "win_share": 0.6
+   },
+   "upcoming": [
+    {
+     "game": "E2026-159",
+     "arena": "Aleksandar Nikolic Hall",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-169",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-180",
+     "arena": "Sunel Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-182",
+     "arena": "Arena 8888 Sofia",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-194",
+     "arena": "Belgrade Arena",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-206",
+     "arena": "Roig Arena",
+     "hour_confirmed": true,
+     "level": 5
+    }
+   ],
+   "last_ten": [
+    "E2026-54",
+    "E2026-66",
+    "E2026-78",
+    "E2026-86",
+    "E2026-99",
+    "E2026-102",
+    "E2026-118",
+    "E2026-129",
+    "E2026-137",
+    "E2026-149"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "013369",
+     "value": 18.066666666666666
+    },
+    "points": {
+     "player_code": "013369",
+     "value": 15.8
+    },
+    "rebounds": {
+     "player_code": "014009",
+     "value": 4.888888888888889
+    },
+    "assists": {
+     "player_code": "013369",
+     "value": 5.8
+    }
+   },
+   "roster": [
+    {
+     "player_code": "013369",
+     "games": 15,
+     "minutes": 28.404444444444444,
+     "pir": 18.066666666666666,
+     "points": 15.8,
+     "rebounds": 3.3333333333333335,
+     "assists": 5.8,
+     "steals": 0.7333333333333333,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 56.45007621951219,
+     "small_sample": false
+    },
+    {
+     "player_code": "009733",
+     "games": 11,
+     "minutes": 18.15909090909091,
+     "pir": 13.545454545454545,
+     "points": 10.454545454545455,
+     "rebounds": 4.2727272727272725,
+     "assists": 1.0,
+     "steals": 1.0909090909090908,
+     "blocks": 0.6363636363636364,
+     "true_shooting_pct": 65.5793795620438,
+     "small_sample": false
+    },
+    {
+     "player_code": "010390",
+     "games": 12,
+     "minutes": 20.052777777777777,
+     "pir": 11.416666666666666,
+     "points": 9.583333333333334,
+     "rebounds": 4.25,
+     "assists": 0.4166666666666667,
+     "steals": 0.9166666666666666,
+     "blocks": 1.0,
+     "true_shooting_pct": 61.35296628254375,
+     "small_sample": false
+    },
+    {
+     "player_code": "014009",
+     "games": 9,
+     "minutes": 21.083333333333332,
+     "pir": 11.333333333333334,
+     "points": 10.222222222222221,
+     "rebounds": 4.888888888888889,
+     "assists": 0.7777777777777778,
+     "steals": 0.3333333333333333,
+     "blocks": 0.6666666666666666,
+     "true_shooting_pct": 59.98956703182055,
+     "small_sample": false
+    },
+    {
+     "player_code": "005637",
+     "games": 15,
+     "minutes": 19.755555555555553,
+     "pir": 7.933333333333334,
+     "points": 7.266666666666667,
+     "rebounds": 3.8,
+     "assists": 0.9333333333333333,
+     "steals": 0.5333333333333333,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 56.32492765605622,
+     "small_sample": false
+    },
+    {
+     "player_code": "011924",
+     "games": 11,
+     "minutes": 19.14848484848485,
+     "pir": 7.818181818181818,
+     "points": 7.636363636363637,
+     "rebounds": 1.9090909090909092,
+     "assists": 2.4545454545454546,
+     "steals": 0.45454545454545453,
+     "blocks": 0.2727272727272727,
+     "true_shooting_pct": 55.94033031433138,
+     "small_sample": false
+    },
+    {
+     "player_code": "006739",
+     "games": 15,
+     "minutes": 21.434444444444445,
+     "pir": 7.666666666666667,
+     "points": 5.266666666666667,
+     "rebounds": 2.4,
+     "assists": 4.066666666666666,
+     "steals": 1.4666666666666666,
+     "blocks": 0.0,
+     "true_shooting_pct": 49.42442442442442,
+     "small_sample": false
+    },
+    {
+     "player_code": "015400",
+     "games": 8,
+     "minutes": 20.575,
+     "pir": 7.625,
+     "points": 6.375,
+     "rebounds": 3.75,
+     "assists": 1.25,
+     "steals": 0.625,
+     "blocks": 0.5,
+     "true_shooting_pct": 57.58807588075881,
+     "small_sample": false
+    },
+    {
+     "player_code": "014742",
+     "games": 12,
+     "minutes": 18.822222222222223,
+     "pir": 7.25,
+     "points": 8.5,
+     "rebounds": 2.6666666666666665,
+     "assists": 1.5833333333333333,
+     "steals": 0.5833333333333334,
+     "blocks": 0.25,
+     "true_shooting_pct": 55.7742782152231,
+     "small_sample": false
+    },
+    {
+     "player_code": "007947",
+     "games": 13,
+     "minutes": 18.034615384615385,
+     "pir": 6.538461538461538,
+     "points": 6.076923076923077,
+     "rebounds": 1.4615384615384615,
+     "assists": 2.3846153846153846,
+     "steals": 1.6923076923076923,
+     "blocks": 0.15384615384615385,
+     "true_shooting_pct": 50.025329280648435,
+     "small_sample": false
+    },
+    {
+     "player_code": "009664",
+     "games": 1,
+     "minutes": 3.15,
+     "pir": 5.0,
+     "points": 3.0,
+     "rebounds": 1.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 1.0,
+     "true_shooting_pct": 150.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "004761",
+     "games": 5,
+     "minutes": 19.343333333333334,
+     "pir": 4.4,
+     "points": 6.4,
+     "rebounds": 1.8,
+     "assists": 0.6,
+     "steals": 0.6,
+     "blocks": 0.0,
+     "true_shooting_pct": 47.39336492890995,
+     "small_sample": true
+    },
+    {
+     "player_code": "015397",
+     "games": 7,
+     "minutes": 15.988095238095237,
+     "pir": 2.0,
+     "points": 4.714285714285714,
+     "rebounds": 0.8571428571428571,
+     "assists": 0.5714285714285714,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 48.87440758293839,
+     "small_sample": true
+    },
+    {
+     "player_code": "007736",
+     "games": 14,
+     "minutes": 13.80595238095238,
+     "pir": 1.7857142857142858,
+     "points": 2.7857142857142856,
+     "rebounds": 2.2142857142857144,
+     "assists": 0.7142857142857143,
+     "steals": 0.14285714285714285,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 39.99179655455291,
+     "small_sample": false
+    },
+    {
+     "player_code": "007632",
+     "games": 4,
+     "minutes": 6.104166666666666,
+     "pir": 0.25,
+     "points": 1.25,
+     "rebounds": 0.5,
+     "assists": 0.0,
+     "steals": 0.25,
+     "blocks": 0.0,
+     "true_shooting_pct": 50.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "014220",
+     "games": 7,
+     "minutes": 5.45952380952381,
+     "pir": -0.14285714285714285,
+     "points": 2.0,
+     "rebounds": 1.5714285714285714,
+     "assists": 0.0,
+     "steals": 0.14285714285714285,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 43.859649122807014,
+     "small_sample": true
+    },
+    {
+     "player_code": "012453",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "PRS": {
+   "city": "Paris",
+   "website": "https://parisbasketball.com/",
+   "arena": "Adidas Arena",
+   "capacity": 8000,
+   "coaches": [
+    "Maxime Lefevre"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 9,
+    "losses": 6,
+    "win_share": 0.6
+   },
+   "upcoming": [
+    {
+     "game": "E2026-154",
+     "arena": "Adidas Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-165",
+     "arena": "Adidas Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-177",
+     "arena": "Buesa Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-190",
+     "arena": "Unipol Forum",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-200",
+     "arena": "Accor Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-202",
+     "arena": "Zalgirio Arena",
+     "hour_confirmed": true,
+     "level": 4
+    }
+   ],
+   "last_ten": [
+    "E2026-56",
+    "E2026-69",
+    "E2026-72",
+    "E2026-82",
+    "E2026-95",
+    "E2026-101",
+    "E2026-116",
+    "E2026-126",
+    "E2026-132",
+    "E2026-143"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "012640",
+     "value": 19.666666666666668
+    },
+    "points": {
+     "player_code": "012640",
+     "value": 20.25
+    },
+    "rebounds": {
+     "player_code": "014010",
+     "value": 5.666666666666667
+    },
+    "assists": {
+     "player_code": "012640",
+     "value": 4.75
+    }
+   },
+   "roster": [
+    {
+     "player_code": "012640",
+     "games": 12,
+     "minutes": 25.447222222222223,
+     "pir": 19.666666666666668,
+     "points": 20.25,
+     "rebounds": 2.4166666666666665,
+     "assists": 4.75,
+     "steals": 1.0,
+     "blocks": 0.08333333333333333,
+     "true_shooting_pct": 53.44888263241246,
+     "small_sample": false
+    },
+    {
+     "player_code": "014010",
+     "games": 15,
+     "minutes": 18.77111111111111,
+     "pir": 11.066666666666666,
+     "points": 6.2,
+     "rebounds": 5.666666666666667,
+     "assists": 2.0,
+     "steals": 1.2,
+     "blocks": 0.5333333333333333,
+     "true_shooting_pct": 66.73363949483353,
+     "small_sample": false
+    },
+    {
+     "player_code": "014178",
+     "games": 13,
+     "minutes": 21.166666666666668,
+     "pir": 11.0,
+     "points": 14.076923076923077,
+     "rebounds": 3.230769230769231,
+     "assists": 1.6923076923076923,
+     "steals": 0.9230769230769231,
+     "blocks": 0.38461538461538464,
+     "true_shooting_pct": 55.173661360347324,
+     "small_sample": false
+    },
+    {
+     "player_code": "012403",
+     "games": 15,
+     "minutes": 17.234444444444442,
+     "pir": 10.4,
+     "points": 6.4,
+     "rebounds": 4.666666666666667,
+     "assists": 0.9333333333333333,
+     "steals": 0.3333333333333333,
+     "blocks": 1.4,
+     "true_shooting_pct": 76.82458386683739,
+     "small_sample": false
+    },
+    {
+     "player_code": "015168",
+     "games": 10,
+     "minutes": 19.828333333333333,
+     "pir": 9.9,
+     "points": 12.8,
+     "rebounds": 3.3,
+     "assists": 0.9,
+     "steals": 0.9,
+     "blocks": 0.1,
+     "true_shooting_pct": 62.695924764890286,
+     "small_sample": false
+    },
+    {
+     "player_code": "015160",
+     "games": 13,
+     "minutes": 14.583333333333334,
+     "pir": 8.0,
+     "points": 5.230769230769231,
+     "rebounds": 5.076923076923077,
+     "assists": 1.0769230769230769,
+     "steals": 0.3076923076923077,
+     "blocks": 0.15384615384615385,
+     "true_shooting_pct": 57.58807588075881,
+     "small_sample": false
+    },
+    {
+     "player_code": "012611",
+     "games": 15,
+     "minutes": 20.237777777777776,
+     "pir": 7.333333333333333,
+     "points": 8.933333333333334,
+     "rebounds": 1.5333333333333334,
+     "assists": 2.0,
+     "steals": 0.8,
+     "blocks": 0.0,
+     "true_shooting_pct": 59.43931866572037,
+     "small_sample": false
+    },
+    {
+     "player_code": "015143",
+     "games": 12,
+     "minutes": 19.68611111111111,
+     "pir": 7.083333333333333,
+     "points": 13.25,
+     "rebounds": 1.0,
+     "assists": 2.1666666666666665,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 54.39244663382595,
+     "small_sample": false
+    },
+    {
+     "player_code": "014801",
+     "games": 6,
+     "minutes": 7.4944444444444445,
+     "pir": 6.666666666666667,
+     "points": 4.666666666666667,
+     "rebounds": 1.8333333333333333,
+     "assists": 0.5,
+     "steals": 0.8333333333333334,
+     "blocks": 0.16666666666666666,
+     "true_shooting_pct": 94.8509485094851,
+     "small_sample": true
+    },
+    {
+     "player_code": "012515",
+     "games": 11,
+     "minutes": 16.533333333333335,
+     "pir": 5.454545454545454,
+     "points": 2.909090909090909,
+     "rebounds": 2.3636363636363638,
+     "assists": 1.6363636363636365,
+     "steals": 1.2727272727272727,
+     "blocks": 0.2727272727272727,
+     "true_shooting_pct": 53.19148936170213,
+     "small_sample": false
+    },
+    {
+     "player_code": "006591",
+     "games": 7,
+     "minutes": 15.185714285714285,
+     "pir": 4.714285714285714,
+     "points": 7.142857142857143,
+     "rebounds": 1.0,
+     "assists": 2.142857142857143,
+     "steals": 0.5714285714285714,
+     "blocks": 0.0,
+     "true_shooting_pct": 57.603686635944705,
+     "small_sample": true
+    },
+    {
+     "player_code": "006904",
+     "games": 11,
+     "minutes": 14.572727272727274,
+     "pir": 3.909090909090909,
+     "points": 3.909090909090909,
+     "rebounds": 2.272727272727273,
+     "assists": 2.5454545454545454,
+     "steals": 0.8181818181818182,
+     "blocks": 0.09090909090909091,
+     "true_shooting_pct": 48.03395889186774,
+     "small_sample": false
+    },
+    {
+     "player_code": "013373",
+     "games": 14,
+     "minutes": 13.432142857142859,
+     "pir": 3.7857142857142856,
+     "points": 3.4285714285714284,
+     "rebounds": 1.5714285714285714,
+     "assists": 0.7142857142857143,
+     "steals": 0.2857142857142857,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 72.63922518159806,
+     "small_sample": false
+    },
+    {
+     "player_code": "011949",
+     "games": 8,
+     "minutes": 13.204166666666666,
+     "pir": 3.375,
+     "points": 3.0,
+     "rebounds": 2.5,
+     "assists": 1.125,
+     "steals": 0.25,
+     "blocks": 0.125,
+     "true_shooting_pct": 37.546933667083856,
+     "small_sample": false
+    },
+    {
+     "player_code": "010431",
+     "games": 15,
+     "minutes": 12.639999999999999,
+     "pir": 1.7333333333333334,
+     "points": 2.2,
+     "rebounds": 1.0666666666666667,
+     "assists": 0.8,
+     "steals": 0.8,
+     "blocks": 0.0,
+     "true_shooting_pct": 37.5,
+     "small_sample": false
+    }
+   ]
+  },
+  "RED": {
+   "city": "Belgrade",
+   "website": "http://www.kkcrvenazvezda.rs/",
+   "arena": "Belgrade Arena",
+   "capacity": 21000,
+   "coaches": [
+    "Ibon Navarro"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 8,
+    "losses": 7,
+    "win_share": 0.5333333333333333
+   },
+   "upcoming": [
+    {
+     "game": "E2026-157",
+     "arena": "Roig Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-170",
+     "arena": "Telekom Center Athens",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-175",
+     "arena": "Belgrade Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-186",
+     "arena": "Belgrade Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-200",
+     "arena": "Accor Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-207",
+     "arena": "Belgrade Arena",
+     "hour_confirmed": true,
+     "level": 1
+    }
+   ],
+   "last_ten": [
+    "E2026-56",
+    "E2026-66",
+    "E2026-71",
+    "E2026-81",
+    "E2026-100",
+    "E2026-106",
+    "E2026-115",
+    "E2026-128",
+    "E2026-131",
+    "E2026-144"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "013363",
+     "value": 14.866666666666667
+    },
+    "points": {
+     "player_code": "013363",
+     "value": 13.866666666666667
+    },
+    "rebounds": {
+     "player_code": "013363",
+     "value": 5.533333333333333
+    },
+    "assists": {
+     "player_code": "010568",
+     "value": 5.071428571428571
+    }
+   },
+   "roster": [
+    {
+     "player_code": "013363",
+     "games": 15,
+     "minutes": 23.461111111111112,
+     "pir": 14.866666666666667,
+     "points": 13.866666666666667,
+     "rebounds": 5.533333333333333,
+     "assists": 1.1333333333333333,
+     "steals": 0.7333333333333333,
+     "blocks": 0.13333333333333333,
+     "true_shooting_pct": 56.374674761491754,
+     "small_sample": false
+    },
+    {
+     "player_code": "012201",
+     "games": 13,
+     "minutes": 20.642307692307693,
+     "pir": 13.384615384615385,
+     "points": 10.692307692307692,
+     "rebounds": 4.3076923076923075,
+     "assists": 1.5384615384615385,
+     "steals": 0.6153846153846154,
+     "blocks": 0.3076923076923077,
+     "true_shooting_pct": 69.27830940988835,
+     "small_sample": false
+    },
+    {
+     "player_code": "010568",
+     "games": 14,
+     "minutes": 19.575,
+     "pir": 12.0,
+     "points": 8.071428571428571,
+     "rebounds": 2.2857142857142856,
+     "assists": 5.071428571428571,
+     "steals": 0.8571428571428571,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 54.473582722715,
+     "small_sample": false
+    },
+    {
+     "player_code": "015396",
+     "games": 8,
+     "minutes": 19.639583333333334,
+     "pir": 11.75,
+     "points": 7.75,
+     "rebounds": 4.5,
+     "assists": 0.625,
+     "steals": 0.875,
+     "blocks": 1.75,
+     "true_shooting_pct": 75.68359375,
+     "small_sample": false
+    },
+    {
+     "player_code": "011305",
+     "games": 15,
+     "minutes": 19.86,
+     "pir": 9.666666666666666,
+     "points": 11.2,
+     "rebounds": 1.6,
+     "assists": 2.466666666666667,
+     "steals": 0.8,
+     "blocks": 0.13333333333333333,
+     "true_shooting_pct": 63.21493076459964,
+     "small_sample": false
+    },
+    {
+     "player_code": "011982",
+     "games": 15,
+     "minutes": 22.37222222222222,
+     "pir": 8.066666666666666,
+     "points": 8.066666666666666,
+     "rebounds": 3.1333333333333333,
+     "assists": 1.1333333333333333,
+     "steals": 0.26666666666666666,
+     "blocks": 0.26666666666666666,
+     "true_shooting_pct": 59.64116719242902,
+     "small_sample": false
+    },
+    {
+     "player_code": "014163",
+     "games": 14,
+     "minutes": 16.717857142857145,
+     "pir": 7.571428571428571,
+     "points": 10.928571428571429,
+     "rebounds": 1.4285714285714286,
+     "assists": 2.7142857142857144,
+     "steals": 0.35714285714285715,
+     "blocks": 0.21428571428571427,
+     "true_shooting_pct": 53.37705833100754,
+     "small_sample": false
+    },
+    {
+     "player_code": "007960",
+     "games": 12,
+     "minutes": 11.819444444444445,
+     "pir": 5.75,
+     "points": 3.25,
+     "rebounds": 2.1666666666666665,
+     "assists": 0.8333333333333334,
+     "steals": 0.5833333333333334,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 70.14388489208633,
+     "small_sample": false
+    },
+    {
+     "player_code": "014728",
+     "games": 8,
+     "minutes": 9.704166666666667,
+     "pir": 4.5,
+     "points": 5.125,
+     "rebounds": 1.75,
+     "assists": 0.375,
+     "steals": 0.5,
+     "blocks": 0.375,
+     "true_shooting_pct": 68.15159574468086,
+     "small_sample": false
+    },
+    {
+     "player_code": "010391",
+     "games": 15,
+     "minutes": 19.397777777777776,
+     "pir": 4.066666666666666,
+     "points": 2.6,
+     "rebounds": 3.1333333333333333,
+     "assists": 3.6,
+     "steals": 0.6666666666666666,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 33.69039391845197,
+     "small_sample": false
+    },
+    {
+     "player_code": "004007",
+     "games": 14,
+     "minutes": 11.45595238095238,
+     "pir": 3.7142857142857144,
+     "points": 4.071428571428571,
+     "rebounds": 1.5714285714285714,
+     "assists": 0.6428571428571429,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 54.723502304147466,
+     "small_sample": false
+    },
+    {
+     "player_code": "014029",
+     "games": 10,
+     "minutes": 13.226666666666668,
+     "pir": 3.5,
+     "points": 4.3,
+     "rebounds": 3.4,
+     "assists": 0.3,
+     "steals": 0.3,
+     "blocks": 0.1,
+     "true_shooting_pct": 50.09319664492078,
+     "small_sample": false
+    },
+    {
+     "player_code": "010262",
+     "games": 5,
+     "minutes": 11.48,
+     "pir": 2.8,
+     "points": 3.2,
+     "rebounds": 1.4,
+     "assists": 0.8,
+     "steals": 0.0,
+     "blocks": 0.2,
+     "true_shooting_pct": 53.763440860215056,
+     "small_sample": true
+    },
+    {
+     "player_code": "006482",
+     "games": 14,
+     "minutes": 13.986904761904762,
+     "pir": 2.5714285714285716,
+     "points": 3.9285714285714284,
+     "rebounds": 1.6428571428571428,
+     "assists": 0.35714285714285715,
+     "steals": 0.5,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 54.0912667191188,
+     "small_sample": false
+    },
+    {
+     "player_code": "014094",
+     "games": 3,
+     "minutes": 2.9555555555555557,
+     "pir": 0.0,
+     "points": 1.0,
+     "rebounds": 0.0,
+     "assists": 0.3333333333333333,
+     "steals": 0.3333333333333333,
+     "blocks": 0.0,
+     "true_shooting_pct": 75.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "011157",
+     "games": 5,
+     "minutes": 13.173333333333332,
+     "pir": -1.8,
+     "points": 1.6,
+     "rebounds": 3.0,
+     "assists": 1.0,
+     "steals": 0.0,
+     "blocks": 0.2,
+     "true_shooting_pct": 22.371364653243848,
+     "small_sample": true
+    },
+    {
+     "player_code": "012948",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "012806",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "014196",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "TEL": {
+   "city": "Tel Aviv",
+   "website": "http://www.maccabi.co.il",
+   "arena": "Aleksandar Nikolic Hall",
+   "capacity": 8000,
+   "coaches": [
+    "Oded Kattash"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 4,
+    "losses": 11,
+    "win_share": 0.26666666666666666
+   },
+   "upcoming": [
+    {
+     "game": "E2026-158",
+     "arena": "Virtus Arena",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-161",
+     "arena": "Spyros Kyprianou Athletic Center",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-173",
+     "arena": "Bmw Park",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-189",
+     "arena": "Spyros Kyprianou Athletic Center",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-191",
+     "arena": "Arena 8888 Sofia",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-203",
+     "arena": "Spyros Kyprianou Athletic Center",
+     "hour_confirmed": true,
+     "level": 4
+    }
+   ],
+   "last_ten": [
+    "E2026-52",
+    "E2026-62",
+    "E2026-71",
+    "E2026-82",
+    "E2026-99",
+    "E2026-103",
+    "E2026-113",
+    "E2026-122",
+    "E2026-134",
+    "E2026-148"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "011052",
+     "value": 13.733333333333333
+    },
+    "points": {
+     "player_code": "013699",
+     "value": 13.0
+    },
+    "rebounds": {
+     "player_code": "014127",
+     "value": 4.666666666666667
+    },
+    "assists": {
+     "player_code": "011052",
+     "value": 4.533333333333333
+    }
+   },
+   "roster": [
+    {
+     "player_code": "011052",
+     "games": 15,
+     "minutes": 21.346666666666668,
+     "pir": 13.733333333333333,
+     "points": 11.466666666666667,
+     "rebounds": 2.1333333333333333,
+     "assists": 4.533333333333333,
+     "steals": 0.6,
+     "blocks": 0.0,
+     "true_shooting_pct": 61.977515134044395,
+     "small_sample": false
+    },
+    {
+     "player_code": "006835",
+     "games": 15,
+     "minutes": 24.824444444444445,
+     "pir": 10.2,
+     "points": 7.4,
+     "rebounds": 4.266666666666667,
+     "assists": 1.2666666666666666,
+     "steals": 1.0,
+     "blocks": 0.4666666666666667,
+     "true_shooting_pct": 59.96110630942091,
+     "small_sample": false
+    },
+    {
+     "player_code": "014127",
+     "games": 15,
+     "minutes": 23.14333333333333,
+     "pir": 10.2,
+     "points": 7.0,
+     "rebounds": 4.666666666666667,
+     "assists": 0.8666666666666667,
+     "steals": 0.8,
+     "blocks": 0.6666666666666666,
+     "true_shooting_pct": 59.63198546115402,
+     "small_sample": false
+    },
+    {
+     "player_code": "009783",
+     "games": 15,
+     "minutes": 19.566666666666666,
+     "pir": 9.933333333333334,
+     "points": 9.333333333333334,
+     "rebounds": 3.2666666666666666,
+     "assists": 0.4666666666666667,
+     "steals": 0.8666666666666667,
+     "blocks": 0.26666666666666666,
+     "true_shooting_pct": 66.71749904689287,
+     "small_sample": false
+    },
+    {
+     "player_code": "013699",
+     "games": 15,
+     "minutes": 22.10111111111111,
+     "pir": 9.933333333333334,
+     "points": 13.0,
+     "rebounds": 2.2,
+     "assists": 3.7333333333333334,
+     "steals": 0.8,
+     "blocks": 0.26666666666666666,
+     "true_shooting_pct": 55.22202084277299,
+     "small_sample": false
+    },
+    {
+     "player_code": "011219",
+     "games": 15,
+     "minutes": 17.39,
+     "pir": 9.666666666666666,
+     "points": 10.266666666666667,
+     "rebounds": 2.3333333333333335,
+     "assists": 0.8,
+     "steals": 0.4666666666666667,
+     "blocks": 0.4666666666666667,
+     "true_shooting_pct": 62.66276041666667,
+     "small_sample": false
+    },
+    {
+     "player_code": "004132",
+     "games": 12,
+     "minutes": 18.623611111111114,
+     "pir": 9.25,
+     "points": 7.583333333333333,
+     "rebounds": 2.9166666666666665,
+     "assists": 1.5833333333333333,
+     "steals": 0.75,
+     "blocks": 0.4166666666666667,
+     "true_shooting_pct": 70.56451612903226,
+     "small_sample": false
+    },
+    {
+     "player_code": "010781",
+     "games": 6,
+     "minutes": 23.03611111111111,
+     "pir": 7.333333333333333,
+     "points": 7.666666666666667,
+     "rebounds": 2.5,
+     "assists": 3.0,
+     "steals": 0.8333333333333334,
+     "blocks": 0.0,
+     "true_shooting_pct": 53.290083410565344,
+     "small_sample": true
+    },
+    {
+     "player_code": "012597",
+     "games": 9,
+     "minutes": 16.716666666666665,
+     "pir": 6.0,
+     "points": 7.111111111111111,
+     "rebounds": 1.4444444444444444,
+     "assists": 1.8888888888888888,
+     "steals": 0.4444444444444444,
+     "blocks": 0.0,
+     "true_shooting_pct": 55.74912891986063,
+     "small_sample": false
+    },
+    {
+     "player_code": "014015",
+     "games": 12,
+     "minutes": 11.827777777777778,
+     "pir": 5.0,
+     "points": 3.4166666666666665,
+     "rebounds": 2.8333333333333335,
+     "assists": 0.3333333333333333,
+     "steals": 0.9166666666666666,
+     "blocks": 0.5,
+     "true_shooting_pct": 61.377245508982035,
+     "small_sample": false
+    },
+    {
+     "player_code": "014012",
+     "games": 11,
+     "minutes": 10.943939393939393,
+     "pir": 3.8181818181818183,
+     "points": 3.727272727272727,
+     "rebounds": 2.3636363636363638,
+     "assists": 0.5454545454545454,
+     "steals": 0.09090909090909091,
+     "blocks": 0.09090909090909091,
+     "true_shooting_pct": 47.4537037037037,
+     "small_sample": false
+    },
+    {
+     "player_code": "015085",
+     "games": 15,
+     "minutes": 16.371111111111112,
+     "pir": 3.6666666666666665,
+     "points": 6.266666666666667,
+     "rebounds": 1.9333333333333333,
+     "assists": 2.0,
+     "steals": 0.6666666666666666,
+     "blocks": 0.2,
+     "true_shooting_pct": 42.190305206463194,
+     "small_sample": false
+    },
+    {
+     "player_code": "014120",
+     "games": 2,
+     "minutes": 7.275,
+     "pir": 3.0,
+     "points": 2.0,
+     "rebounds": 1.0,
+     "assists": 1.0,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 50.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "007990",
+     "games": 6,
+     "minutes": 12.855555555555556,
+     "pir": 1.3333333333333333,
+     "points": 2.0,
+     "rebounds": 1.6666666666666667,
+     "assists": 0.6666666666666666,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 34.40366972477064,
+     "small_sample": true
+    },
+    {
+     "player_code": "013381",
+     "games": 10,
+     "minutes": 5.366666666666666,
+     "pir": 0.9,
+     "points": 0.5,
+     "rebounds": 1.2,
+     "assists": 0.2,
+     "steals": 0.4,
+     "blocks": 0.1,
+     "true_shooting_pct": 23.234200743494423,
+     "small_sample": false
+    },
+    {
+     "player_code": "006020",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "015398",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "ULK": {
+   "city": "Istanbul",
+   "website": "http://www.fenerbahce.org/basketbolerkek/",
+   "arena": "Ulker Sports And Event Hall",
+   "capacity": 13000,
+   "coaches": [
+    "Saras Jasikevicius"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 10,
+    "losses": 5,
+    "win_share": 0.6666666666666666
+   },
+   "upcoming": [
+    {
+     "game": "E2026-155",
+     "arena": "Ulker Sports And Event Hall",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-164",
+     "arena": "Bmw Park",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-173",
+     "arena": "Bmw Park",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-181",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-193",
+     "arena": "Ulker Sports And Event Hall",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-204",
+     "arena": "Turkcell Basketball Development Center",
+     "hour_confirmed": true,
+     "level": 3
+    }
+   ],
+   "last_ten": [
+    "E2026-54",
+    "E2026-70",
+    "E2026-75",
+    "E2026-83",
+    "E2026-92",
+    "E2026-101",
+    "E2026-117",
+    "E2026-123",
+    "E2026-133",
+    "E2026-144"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "014124",
+     "value": 13.866666666666667
+    },
+    "points": {
+     "player_code": "014124",
+     "value": 13.266666666666667
+    },
+    "rebounds": {
+     "player_code": "015405",
+     "value": 4.833333333333333
+    },
+    "assists": {
+     "player_code": "009863",
+     "value": 4.333333333333333
+    }
+   },
+   "roster": [
+    {
+     "player_code": "014124",
+     "games": 15,
+     "minutes": 20.334444444444443,
+     "pir": 13.866666666666667,
+     "points": 13.266666666666667,
+     "rebounds": 3.6,
+     "assists": 2.2,
+     "steals": 0.6,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 57.929669306008385,
+     "small_sample": false
+    },
+    {
+     "player_code": "007831",
+     "games": 15,
+     "minutes": 24.317777777777778,
+     "pir": 13.666666666666666,
+     "points": 11.4,
+     "rebounds": 4.4,
+     "assists": 1.6666666666666667,
+     "steals": 0.6666666666666666,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 64.96960486322189,
+     "small_sample": false
+    },
+    {
+     "player_code": "009863",
+     "games": 15,
+     "minutes": 23.816666666666666,
+     "pir": 13.0,
+     "points": 11.8,
+     "rebounds": 3.2666666666666666,
+     "assists": 4.333333333333333,
+     "steals": 0.8666666666666667,
+     "blocks": 0.0,
+     "true_shooting_pct": 56.04103343465045,
+     "small_sample": false
+    },
+    {
+     "player_code": "004888",
+     "games": 15,
+     "minutes": 21.45888888888889,
+     "pir": 10.8,
+     "points": 10.2,
+     "rebounds": 2.7333333333333334,
+     "assists": 1.5333333333333334,
+     "steals": 0.8,
+     "blocks": 0.26666666666666666,
+     "true_shooting_pct": 55.05181347150259,
+     "small_sample": false
+    },
+    {
+     "player_code": "007200",
+     "games": 11,
+     "minutes": 20.849999999999998,
+     "pir": 9.636363636363637,
+     "points": 10.272727272727273,
+     "rebounds": 1.4545454545454546,
+     "assists": 2.090909090909091,
+     "steals": 0.5454545454545454,
+     "blocks": 0.0,
+     "true_shooting_pct": 70.3086112493778,
+     "small_sample": false
+    },
+    {
+     "player_code": "014168",
+     "games": 11,
+     "minutes": 21.854545454545455,
+     "pir": 7.909090909090909,
+     "points": 7.818181818181818,
+     "rebounds": 4.7272727272727275,
+     "assists": 1.2727272727272727,
+     "steals": 1.1818181818181819,
+     "blocks": 0.45454545454545453,
+     "true_shooting_pct": 52.72192251103482,
+     "small_sample": false
+    },
+    {
+     "player_code": "015405",
+     "games": 6,
+     "minutes": 18.691666666666666,
+     "pir": 7.833333333333333,
+     "points": 3.8333333333333335,
+     "rebounds": 4.833333333333333,
+     "assists": 1.8333333333333333,
+     "steals": 0.6666666666666666,
+     "blocks": 0.3333333333333333,
+     "true_shooting_pct": 73.15521628498728,
+     "small_sample": true
+    },
+    {
+     "player_code": "002849",
+     "games": 10,
+     "minutes": 20.246666666666666,
+     "pir": 7.3,
+     "points": 4.8,
+     "rebounds": 4.4,
+     "assists": 1.1,
+     "steals": 0.4,
+     "blocks": 0.6,
+     "true_shooting_pct": 55.71030640668524,
+     "small_sample": false
+    },
+    {
+     "player_code": "014733",
+     "games": 9,
+     "minutes": 13.237037037037036,
+     "pir": 7.0,
+     "points": 6.111111111111111,
+     "rebounds": 3.111111111111111,
+     "assists": 0.5555555555555556,
+     "steals": 0.4444444444444444,
+     "blocks": 0.4444444444444444,
+     "true_shooting_pct": 67.27005870841487,
+     "small_sample": false
+    },
+    {
+     "player_code": "013506",
+     "games": 14,
+     "minutes": 16.216666666666665,
+     "pir": 6.857142857142857,
+     "points": 6.714285714285714,
+     "rebounds": 4.071428571428571,
+     "assists": 0.5,
+     "steals": 0.5714285714285714,
+     "blocks": 1.1428571428571428,
+     "true_shooting_pct": 60.66081569437274,
+     "small_sample": false
+    },
+    {
+     "player_code": "013367",
+     "games": 13,
+     "minutes": 17.216666666666665,
+     "pir": 5.538461538461538,
+     "points": 4.384615384615385,
+     "rebounds": 1.6923076923076923,
+     "assists": 2.3846153846153846,
+     "steals": 0.7692307692307693,
+     "blocks": 0.23076923076923078,
+     "true_shooting_pct": 51.59304851556843,
+     "small_sample": false
+    },
+    {
+     "player_code": "002969",
+     "games": 1,
+     "minutes": 10.0,
+     "pir": 4.0,
+     "points": 5.0,
+     "rebounds": 2.0,
+     "assists": 1.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 50.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "006896",
+     "games": 12,
+     "minutes": 12.299999999999999,
+     "pir": 3.3333333333333335,
+     "points": 3.5,
+     "rebounds": 1.25,
+     "assists": 1.0833333333333333,
+     "steals": 0.25,
+     "blocks": 0.0,
+     "true_shooting_pct": 58.92255892255892,
+     "small_sample": false
+    },
+    {
+     "player_code": "002968",
+     "games": 13,
+     "minutes": 10.826923076923077,
+     "pir": 0.7692307692307693,
+     "points": 3.4615384615384617,
+     "rebounds": 1.6153846153846154,
+     "assists": 0.15384615384615385,
+     "steals": 0.23076923076923078,
+     "blocks": 0.23076923076923078,
+     "true_shooting_pct": 55.201177625122675,
+     "small_sample": false
+    },
+    {
+     "player_code": "007929",
+     "games": 1,
+     "minutes": 0.13333333333333333,
+     "pir": 0.0,
+     "points": 0.0,
+     "rebounds": 0.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 0.0,
+     "small_sample": true
+    }
+   ]
+  },
+  "VIR": {
+   "city": "Bologna",
+   "website": "https://www.virtus.it/",
+   "arena": "Paladozza",
+   "capacity": 5570,
+   "coaches": [
+    "Alex Mumbru"
+   ],
+   "record": {
+    "games": 15,
+    "wins": 6,
+    "losses": 9,
+    "win_share": 0.4
+   },
+   "upcoming": [
+    {
+     "game": "E2026-158",
+     "arena": "Virtus Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-163",
+     "arena": "Virtus Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-178",
+     "arena": "Palau Blaugrana",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-185",
+     "arena": "Virtus Arena",
+     "hour_confirmed": true,
+     "level": 5
+    },
+    {
+     "game": "E2026-199",
+     "arena": "Virtus Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-209",
+     "arena": "Buesa Arena",
+     "hour_confirmed": true,
+     "level": 1
+    }
+   ],
+   "last_ten": [
+    "E2026-59",
+    "E2026-61",
+    "E2026-80",
+    "E2026-89",
+    "E2026-98",
+    "E2026-109",
+    "E2026-119",
+    "E2026-125",
+    "E2026-131",
+    "E2026-149"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "014108",
+     "value": 20.066666666666666
+    },
+    "points": {
+     "player_code": "014108",
+     "value": 12.733333333333333
+    },
+    "rebounds": {
+     "player_code": "014108",
+     "value": 7.266666666666667
+    },
+    "assists": {
+     "player_code": "012707",
+     "value": 4.533333333333333
+    }
+   },
+   "roster": [
+    {
+     "player_code": "014108",
+     "games": 15,
+     "minutes": 19.484444444444442,
+     "pir": 20.066666666666666,
+     "points": 12.733333333333333,
+     "rebounds": 7.266666666666667,
+     "assists": 0.6666666666666666,
+     "steals": 0.6666666666666666,
+     "blocks": 1.7333333333333334,
+     "true_shooting_pct": 71.97769068435333,
+     "small_sample": false
+    },
+    {
+     "player_code": "014737",
+     "games": 15,
+     "minutes": 21.90222222222222,
+     "pir": 10.4,
+     "points": 10.933333333333334,
+     "rebounds": 4.2,
+     "assists": 1.5333333333333334,
+     "steals": 1.0,
+     "blocks": 0.13333333333333333,
+     "true_shooting_pct": 54.842161583734615,
+     "small_sample": false
+    },
+    {
+     "player_code": "012707",
+     "games": 15,
+     "minutes": 20.995555555555555,
+     "pir": 9.666666666666666,
+     "points": 11.266666666666667,
+     "rebounds": 1.8666666666666667,
+     "assists": 4.533333333333333,
+     "steals": 0.6,
+     "blocks": 0.0,
+     "true_shooting_pct": 52.32846172900669,
+     "small_sample": false
+    },
+    {
+     "player_code": "014005",
+     "games": 15,
+     "minutes": 20.464444444444446,
+     "pir": 8.866666666666667,
+     "points": 11.733333333333333,
+     "rebounds": 1.8,
+     "assists": 1.1333333333333333,
+     "steals": 0.4,
+     "blocks": 0.06666666666666667,
+     "true_shooting_pct": 58.09347768682335,
+     "small_sample": false
+    },
+    {
+     "player_code": "013374",
+     "games": 15,
+     "minutes": 13.616666666666667,
+     "pir": 8.0,
+     "points": 6.133333333333334,
+     "rebounds": 3.6,
+     "assists": 0.5333333333333333,
+     "steals": 0.3333333333333333,
+     "blocks": 0.6,
+     "true_shooting_pct": 56.56665027053616,
+     "small_sample": false
+    },
+    {
+     "player_code": "015029",
+     "games": 15,
+     "minutes": 22.52,
+     "pir": 7.733333333333333,
+     "points": 9.533333333333333,
+     "rebounds": 1.4666666666666666,
+     "assists": 3.1333333333333333,
+     "steals": 1.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 49.039780521261996,
+     "small_sample": false
+    },
+    {
+     "player_code": "014738",
+     "games": 12,
+     "minutes": 18.929166666666667,
+     "pir": 7.333333333333333,
+     "points": 6.75,
+     "rebounds": 3.8333333333333335,
+     "assists": 1.5833333333333333,
+     "steals": 0.25,
+     "blocks": 0.16666666666666666,
+     "true_shooting_pct": 61.10440555220278,
+     "small_sample": false
+    },
+    {
+     "player_code": "014416",
+     "games": 15,
+     "minutes": 21.743333333333332,
+     "pir": 7.266666666666667,
+     "points": 4.866666666666666,
+     "rebounds": 5.066666666666666,
+     "assists": 0.9333333333333333,
+     "steals": 0.6,
+     "blocks": 0.5333333333333333,
+     "true_shooting_pct": 46.556122448979586,
+     "small_sample": false
+    },
+    {
+     "player_code": "003527",
+     "games": 2,
+     "minutes": 12.533333333333333,
+     "pir": 6.5,
+     "points": 5.0,
+     "rebounds": 3.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 60.09615384615385,
+     "small_sample": true
+    },
+    {
+     "player_code": "014802",
+     "games": 15,
+     "minutes": 14.393333333333334,
+     "pir": 4.8,
+     "points": 6.466666666666667,
+     "rebounds": 1.9333333333333333,
+     "assists": 2.4,
+     "steals": 0.6,
+     "blocks": 0.0,
+     "true_shooting_pct": 46.941540843979865,
+     "small_sample": false
+    },
+    {
+     "player_code": "011837",
+     "games": 12,
+     "minutes": 11.676388888888889,
+     "pir": 4.333333333333333,
+     "points": 3.75,
+     "rebounds": 2.9166666666666665,
+     "assists": 0.16666666666666666,
+     "steals": 0.16666666666666666,
+     "blocks": 0.08333333333333333,
+     "true_shooting_pct": 74.60212201591511,
+     "small_sample": false
+    },
+    {
+     "player_code": "001844",
+     "games": 13,
+     "minutes": 14.278205128205128,
+     "pir": 3.923076923076923,
+     "points": 2.923076923076923,
+     "rebounds": 2.076923076923077,
+     "assists": 1.0769230769230769,
+     "steals": 0.23076923076923078,
+     "blocks": 0.0,
+     "true_shooting_pct": 66.15598885793872,
+     "small_sample": false
+    },
+    {
+     "player_code": "006707",
+     "games": 9,
+     "minutes": 7.194444444444445,
+     "pir": 2.111111111111111,
+     "points": 2.5555555555555554,
+     "rebounds": 1.0,
+     "assists": 0.7777777777777778,
+     "steals": 0.2222222222222222,
+     "blocks": 0.0,
+     "true_shooting_pct": 47.916666666666664,
+     "small_sample": false
+    },
+    {
+     "player_code": "009400",
+     "games": 1,
+     "minutes": 5.4,
+     "pir": 2.0,
+     "points": 2.0,
+     "rebounds": 1.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 100.0,
+     "small_sample": true
+    },
+    {
+     "player_code": "014219",
+     "games": 8,
+     "minutes": 3.1375,
+     "pir": 0.125,
+     "points": 0.625,
+     "rebounds": 0.25,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 41.666666666666664,
+     "small_sample": false
+    },
+    {
+     "player_code": "012113",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    },
+    {
+     "player_code": "013028",
+     "games": 0,
+     "minutes": null,
+     "pir": null,
+     "points": null,
+     "rebounds": null,
+     "assists": null,
+     "steals": null,
+     "blocks": null,
+     "true_shooting_pct": null,
+     "small_sample": true
+    }
+   ]
+  },
+  "ZAL": {
+   "city": "Kaunas",
+   "website": "http://www.zalgiris.lt",
+   "arena": "Zalgirio Arena",
+   "capacity": 15415,
+   "coaches": [
+    "Tomas Masiulis"
+   ],
+   "record": {
+    "games": 14,
+    "wins": 8,
+    "losses": 6,
+    "win_share": 0.5714285714285714
+   },
+   "upcoming": [
+    {
+     "game": "E2026-147",
+     "arena": "Zalgirio Arena",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-152",
+     "arena": "Zalgirio Arena",
+     "hour_confirmed": true,
+     "level": 1
+    },
+    {
+     "game": "E2026-161",
+     "arena": "Spyros Kyprianou Athletic Center",
+     "hour_confirmed": true,
+     "level": 2
+    },
+    {
+     "game": "E2026-171",
+     "arena": "Arena 8888 Sofia",
+     "hour_confirmed": true,
+     "level": 3
+    },
+    {
+     "game": "E2026-188",
+     "arena": "Zalgirio Arena",
+     "hour_confirmed": true,
+     "level": 4
+    },
+    {
+     "game": "E2026-194",
+     "arena": "Belgrade Arena",
+     "hour_confirmed": true,
+     "level": 4
+    }
+   ],
+   "last_ten": [
+    "E2026-46",
+    "E2026-57",
+    "E2026-68",
+    "E2026-80",
+    "E2026-86",
+    "E2026-97",
+    "E2026-104",
+    "E2026-112",
+    "E2026-121",
+    "E2026-139"
+   ],
+   "leaders": {
+    "pir": {
+     "player_code": "000898",
+     "value": 18.642857142857142
+    },
+    "points": {
+     "player_code": "011987",
+     "value": 15.928571428571429
+    },
+    "rebounds": {
+     "player_code": "000898",
+     "value": 8.785714285714286
+    },
+    "assists": {
+     "player_code": "013389",
+     "value": 3.909090909090909
+    }
+   },
+   "roster": [
+    {
+     "player_code": "000898",
+     "games": 14,
+     "minutes": 20.86190476190476,
+     "pir": 18.642857142857142,
+     "points": 11.714285714285714,
+     "rebounds": 8.785714285714286,
+     "assists": 1.6428571428571428,
+     "steals": 0.2857142857142857,
+     "blocks": 1.0,
+     "true_shooting_pct": 59.97659449970743,
+     "small_sample": false
+    },
+    {
+     "player_code": "008192",
+     "games": 14,
+     "minutes": 24.082142857142856,
+     "pir": 16.714285714285715,
+     "points": 13.142857142857142,
+     "rebounds": 5.785714285714286,
+     "assists": 1.5,
+     "steals": 0.5714285714285714,
+     "blocks": 0.5714285714285714,
+     "true_shooting_pct": 61.36606189967982,
+     "small_sample": false
+    },
+    {
+     "player_code": "011987",
+     "games": 14,
+     "minutes": 22.984523809523807,
+     "pir": 11.5,
+     "points": 15.928571428571429,
+     "rebounds": 1.2857142857142858,
+     "assists": 2.7142857142857144,
+     "steals": 1.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 55.15433320142461,
+     "small_sample": false
+    },
+    {
+     "player_code": "002328",
+     "games": 14,
+     "minutes": 18.691666666666666,
+     "pir": 10.142857142857142,
+     "points": 9.642857142857142,
+     "rebounds": 2.0714285714285716,
+     "assists": 1.8571428571428572,
+     "steals": 0.42857142857142855,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 70.87358252834943,
+     "small_sample": false
+    },
+    {
+     "player_code": "012720",
+     "games": 14,
+     "minutes": 17.676190476190477,
+     "pir": 9.285714285714286,
+     "points": 9.428571428571429,
+     "rebounds": 2.857142857142857,
+     "assists": 1.2857142857142858,
+     "steals": 0.7857142857142857,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 65.16587677725119,
+     "small_sample": false
+    },
+    {
+     "player_code": "013389",
+     "games": 11,
+     "minutes": 19.25,
+     "pir": 6.7272727272727275,
+     "points": 6.181818181818182,
+     "rebounds": 1.3636363636363635,
+     "assists": 3.909090909090909,
+     "steals": 0.36363636363636365,
+     "blocks": 0.09090909090909091,
+     "true_shooting_pct": 50.50505050505051,
+     "small_sample": false
+    },
+    {
+     "player_code": "011927",
+     "games": 14,
+     "minutes": 17.826190476190476,
+     "pir": 6.285714285714286,
+     "points": 6.357142857142857,
+     "rebounds": 3.7857142857142856,
+     "assists": 1.0,
+     "steals": 0.6428571428571429,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 58.246073298429316,
+     "small_sample": false
+    },
+    {
+     "player_code": "002676",
+     "games": 14,
+     "minutes": 20.308333333333334,
+     "pir": 6.0,
+     "points": 4.142857142857143,
+     "rebounds": 3.857142857142857,
+     "assists": 1.0714285714285714,
+     "steals": 0.8571428571428571,
+     "blocks": 0.14285714285714285,
+     "true_shooting_pct": 58.18619582664526,
+     "small_sample": false
+    },
+    {
+     "player_code": "002329",
+     "games": 14,
+     "minutes": 15.627380952380951,
+     "pir": 5.571428571428571,
+     "points": 4.214285714285714,
+     "rebounds": 2.357142857142857,
+     "assists": 1.0714285714285714,
+     "steals": 0.21428571428571427,
+     "blocks": 0.07142857142857142,
+     "true_shooting_pct": 59.5718901453958,
+     "small_sample": false
+    },
+    {
+     "player_code": "011218",
+     "games": 7,
+     "minutes": 18.62142857142857,
+     "pir": 5.571428571428571,
+     "points": 5.714285714285714,
+     "rebounds": 1.7142857142857142,
+     "assists": 3.4285714285714284,
+     "steals": 0.2857142857142857,
+     "blocks": 0.0,
+     "true_shooting_pct": 47.16981132075472,
+     "small_sample": true
+    },
+    {
+     "player_code": "007982",
+     "games": 2,
+     "minutes": 18.591666666666665,
+     "pir": 5.5,
+     "points": 7.0,
+     "rebounds": 1.5,
+     "assists": 4.5,
+     "steals": 1.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 40.13761467889909,
+     "small_sample": true
+    },
+    {
+     "player_code": "007029",
+     "games": 3,
+     "minutes": 8.883333333333335,
+     "pir": 3.6666666666666665,
+     "points": 5.333333333333333,
+     "rebounds": 1.0,
+     "assists": 0.6666666666666666,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 88.88888888888889,
+     "small_sample": true
+    },
+    {
+     "player_code": "013845",
+     "games": 4,
+     "minutes": 5.9125,
+     "pir": 2.0,
+     "points": 1.5,
+     "rebounds": 1.5,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.5,
+     "true_shooting_pct": 77.31958762886597,
+     "small_sample": true
+    },
+    {
+     "player_code": "008186",
+     "games": 6,
+     "minutes": 8.136111111111111,
+     "pir": 1.5,
+     "points": 2.1666666666666665,
+     "rebounds": 2.1666666666666665,
+     "assists": 0.3333333333333333,
+     "steals": 0.5,
+     "blocks": 0.0,
+     "true_shooting_pct": 41.243654822335024,
+     "small_sample": true
+    },
+    {
+     "player_code": "007032",
+     "games": 8,
+     "minutes": 11.870833333333334,
+     "pir": 1.375,
+     "points": 2.625,
+     "rebounds": 1.625,
+     "assists": 2.0,
+     "steals": 0.25,
+     "blocks": 0.0,
+     "true_shooting_pct": 30.594405594405593,
+     "small_sample": false
+    },
+    {
+     "player_code": "007513",
+     "games": 5,
+     "minutes": 7.763333333333334,
+     "pir": -0.6,
+     "points": 0.4,
+     "rebounds": 0.8,
+     "assists": 0.6,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 14.285714285714286,
+     "small_sample": true
+    }
+   ]
+  }
+ }
+}

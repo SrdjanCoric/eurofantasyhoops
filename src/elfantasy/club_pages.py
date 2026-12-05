@@ -1,0 +1,191 @@
+"""``club-pages.json``: what each club page's header band and Overview tab show.
+
+Header facts come from the league feed: city and website from the club list, the arena from the
+venue of the club's played home games, the head coaches from the people list. The record counts
+final scores with overtime. Roster rows are per-game averages over every game a player was on
+court this season, for any club, with the definitions of ``all-players.json``. Facts other files
+already carry (club names and country, game dates, sides and scores, player names) are referred to
+by code and id, never copied.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from typing import Callable, Iterable, Mapping
+
+from . import tags_and_roles
+from .gamelog import Line
+from .models import Coach, Game, Player, Team
+from .round_preview import recase
+from .site_status import MIN_GAMES, _name_key
+
+
+def game_id(game: Game) -> str:
+    return f"{game.season}-{game.game_code}"
+
+
+def _when(game: Game) -> tuple:
+    return (game.date is None, game.date.timestamp() if game.date else 0.0, game.game_code)
+
+
+def _website(address: str | None) -> str | None:
+    """The address when it is a web address; a page links to it, so nothing else is kept."""
+    if address and address.lower().startswith(("http://", "https://")):
+        return address
+    return None
+
+
+def _arena(club: str, games: Iterable[Game]) -> tuple[str | None, int | None]:
+    """The venue of most played home games (neutral venues left out), a tie going to the latest."""
+    home = sorted(
+        (g for g in games if g.played and g.home_code == club and not g.neutral_venue and g.venue_name),
+        key=_when,
+    )
+    if not home:
+        return None, None
+    key = lambda g: g.venue_name.casefold()
+    counts = Counter(key(g) for g in home)
+    latest = {key(g): (i, g) for i, g in enumerate(home)}
+    chosen = max(counts, key=lambda k: (counts[k], latest[k][0]))
+    game = latest[chosen][1]
+    return recase(game.venue_name), game.venue_capacity or None
+
+
+def _coaches(club: str, coaches: Iterable[Coach], display_name: Callable[[str], str]) -> list[str]:
+    seen: set[str] = set()
+    names = []
+    for c in sorted((c for c in coaches if c.team_code == club), key=lambda c: c.start):
+        if c.code not in seen:
+            seen.add(c.code)
+            names.append(display_name(c.name))
+    return names
+
+
+def _record(club: str, games: Iterable[Game]) -> dict:
+    played = [g for g in games if g.played and club in (g.home_code, g.away_code)]
+    wins = sum(
+        1 for g in played
+        if (g.home_score > g.away_score) == (g.home_code == club)
+    )
+    return {
+        "games": len(played),
+        "wins": wins,
+        "losses": len(played) - wins,
+        "win_share": wins / len(played) if played else None,
+    }
+
+
+#: How many unplayed games the Upcoming card lists, and how many results the form card shows.
+UPCOMING = 6
+LAST = 10
+
+
+def _fixture_order(game: Game) -> tuple:
+    """The order of difficulty.json: round, then tip-off (none last in its round), then game code."""
+    return (game.round_number, *_when(game))
+
+
+def _upcoming(club: str, games: Iterable[Game], difficulty: dict) -> list[dict]:
+    fixtures = {f["game_code"]: f for f in difficulty["clubs"].get(club, [])}
+    left = sorted((g for g in games if not g.played and club in (g.home_code, g.away_code)), key=_fixture_order)
+    return [
+        {
+            "game": game_id(g),
+            "arena": recase(g.venue_name) if g.venue_name else None,
+            "hour_confirmed": g.hour_confirmed,
+            "level": fixtures[g.game_code]["team"]["level"] if g.game_code in fixtures else None,
+        }
+        for g in left[:UPCOMING]
+    ]
+
+
+def _last_ten(club: str, games: Iterable[Game]) -> list[str]:
+    played = sorted((g for g in games if g.played and club in (g.home_code, g.away_code)), key=_when)
+    return [game_id(g) for g in played[-LAST:]]
+
+
+#: Roster averages: field name -> the box-score number it averages.
+AVERAGES = {
+    "minutes": lambda l: l.minutes,
+    "pir": lambda l: l.pir,
+    "points": lambda l: l.points,
+    "rebounds": lambda l: l.rebounds,
+    "assists": lambda l: l.assists,
+    "steals": lambda l: l.steals,
+    "blocks": lambda l: l.blocks,
+}
+LEADERS = ("pir", "points", "rebounds", "assists")
+
+
+def _true_shooting(lines: list[Line]) -> float:
+    """As ``all-players.json`` works it out: 0 when he tried no shot."""
+    points = sum(l.points for l in lines)
+    tries = sum(l.two_points_attempted + l.three_points_attempted + 0.44 * l.free_throws_attempted for l in lines)
+    return 100 * points / (2 * tries) if tries else 0.0
+
+
+def _row(code: str, lines: list[Line]) -> dict:
+    count = len(lines)
+    return {
+        "player_code": code,
+        "games": count,
+        **{key: sum(number(l) for l in lines) / count if count else None for key, number in AVERAGES.items()},
+        "true_shooting_pct": _true_shooting(lines) if count else None,
+        "small_sample": tags_and_roles.small_sample(count),
+    }
+
+
+def _roster(club: str, players: Iterable[Player], played: Mapping[str, list[Line]],
+            names: Mapping[str, str]) -> list[dict]:
+    rows = [_row(p.code, played.get(p.code, [])) for p in players if p.active and p.team_code == club and p.code in names]
+    return sorted(rows, key=lambda r: (r["pir"] is None, -(r["pir"] or 0.0), _name_key(names[r["player_code"]]), r["player_code"]))
+
+
+def _leaders(roster: list[dict], club_games: int, names: Mapping[str, str]) -> dict:
+    """The best average per statistic among players with enough games; ties: more games, then name."""
+    needed = max(1, min(MIN_GAMES, club_games))
+    candidates = [r for r in roster if r["games"] >= needed]
+    leaders = {}
+    for stat in LEADERS:
+        ranked = sorted(candidates, key=lambda r: (-r[stat], -r["games"], _name_key(names[r["player_code"]]), r["player_code"]))
+        leaders[stat] = {"player_code": ranked[0]["player_code"], "value": ranked[0][stat]} if ranked else None
+    return leaders
+
+
+def _club(team: Team, games: list[Game], coaches: list[Coach], difficulty: dict,
+          display_name: Callable[[str], str], players: list[Player], played: Mapping[str, list[Line]],
+          names: Mapping[str, str]) -> dict:
+    arena, capacity = _arena(team.code, games)
+    record = _record(team.code, games)
+    roster = _roster(team.code, players, played, names)
+    return {
+        "city": recase(team.city) if team.city else None,
+        "website": _website(team.website),
+        "arena": arena,
+        "capacity": capacity,
+        "coaches": _coaches(team.code, coaches, display_name),
+        "record": record,
+        "upcoming": _upcoming(team.code, games, difficulty),
+        "last_ten": _last_ten(team.code, games),
+        "leaders": _leaders(roster, record["games"], names),
+        "roster": roster,
+    }
+
+
+def build(teams: list[Team], games: list[Game], coaches: list[Coach], *, difficulty: dict,
+          display_name: Callable[[str], str], players: list[Player], played: Mapping[str, list[Line]],
+          names: Mapping[str, str]) -> dict:
+    """The file: every club in ``teams``, keyed by league code A to Z.
+
+    ``games`` is the season's game list as the feed reader gives it, ``coaches`` its head coaches
+    and ``difficulty`` the content of ``difficulty.json``; ``display_name`` turns a league spelling
+    into the name shown. ``players`` are the feed's players (a roster row for each active one),
+    ``played`` each player's games played (:func:`.all_players.played_games`) and ``names`` the
+    display name of every player in ``players.json``, by code.
+    """
+    return {
+        "clubs": {
+            team.code: _club(team, games, coaches, difficulty, display_name, players, played, names)
+            for team in sorted(teams, key=lambda t: t.code)
+        }
+    }

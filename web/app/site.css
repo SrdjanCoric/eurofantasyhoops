@@ -935,3 +935,62 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .award small,.awkey small{font-size:12px}
   .pl-awards .note{font-size:12.5px;text-align:left}
 }
+
+/* ---------- club page (/club/<code>/: components/ClubPage, ClubHeader, ClubOverview, ClubRoster; mock-up club.html) ---------- */
+.cband{align-items:center}
+.cband .crestbox{width:92px;height:92px;flex:none;border-radius:16px;background:var(--hero-tile);display:grid;place-items:center}
+.cband .crestbox .crest{width:66px;height:66px;object-fit:contain;padding:0;border-radius:0;background:none;box-shadow:none}
+.cband .crestbox .crest.ph{border-radius:12px;background:var(--raise);box-shadow:0 0 0 1px var(--line2);font-size:20px}
+.cband h1{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.05;margin:2px 0 6px}
+.cband .eyebrow{color:var(--hero-ink);opacity:.9}
+.cband .meta{font-size:12.5px;font-weight:600;line-height:1.7}
+.cband .meta a{text-decoration:underline;text-underline-offset:2px}
+.cband .meta .note{opacity:.85;font-style:italic}
+.cband .rec{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.cband .rec .lab{color:var(--hero-ink)}
+.cband .recchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.cband .rc{display:inline-flex;align-items:baseline;gap:5px;border-radius:8px;padding:4px 10px;background:var(--hero-tile);color:var(--hero-ink);font-size:14px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.cband .rc small{font-size:10px;font-weight:700;letter-spacing:.3px}
+.cband .rc.w{background:var(--green2);color:var(--fdr-ink)}
+.cband .rc.l{background:var(--red);color:var(--on-accent)}
+.leaders .lr{font-size:13px;padding:10px 12px}
+.leaders .lr .k{font-weight:800}
+.ovgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:14px;align-items:start}
+.ovgrid .wide{grid-column:2/4}
+.ovgrid .tall{grid-row:span 2}
+.up .lr{padding:10px 2px}
+.up .who2{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.up .who2 .mt{text-transform:uppercase;letter-spacing:.3px}
+.cl-legend{margin-top:12px}
+.cl-legend i.win{background:var(--green2)}.cl-legend i.loss{background:var(--red)}
+.fbars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end}
+.fb{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;line-height:1.15;text-align:center;font-variant-numeric:tabular-nums}
+.fb i{display:block;width:100%;height:34px;border-radius:7px 7px 0 0;background:var(--red)}
+.fb.w i{height:86px;background:var(--green2)}
+.fb .rd{font-size:10.5px;color:var(--ink2)}
+.tiles.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile b.acc{color:var(--accent-text)}
+.cl-roster>.ch{padding:16px 17px 0}
+.cl-roster>.fold-sum-pre{padding:0 17px}
+.cl-roster .foot{padding:0 17px 14px}
+@media (max-width:1100px){
+  .ovgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ovgrid .wide{grid-column:1/-1}
+  .ovgrid .tall{grid-row:auto}
+}
+@media (max-width:720px){
+  .ovgrid{grid-template-columns:minmax(0,1fr)}
+  .ovgrid .wide{grid-column:auto}
+  .cband .rec{margin-left:0;text-align:left;align-items:flex-start;gap:6px;width:100%}
+  .cband .recchips{justify-content:flex-start}
+  .tiles.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cband .rc small{font-size:10.5px}
+  .leaders .lr{font-size:13.5px}
+  .cband{position:relative;gap:10px}
+  .cband .crestbox{position:absolute;right:14px;top:14px;width:62px;height:62px;border-radius:14px}
+  .cband .crestbox .crest{width:46px;height:46px}
+  .cband .crestbox .crest.ph{font-size:15px}
+  .cband h1{padding-right:72px;font-size:27px}
+  .cband .eyebrow{padding-right:72px}
+  .cband .meta{font-size:13px}
+}

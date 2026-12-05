@@ -13,7 +13,7 @@ from typing import Any, Iterable, Iterator
 
 from . import config
 from .http import get_json
-from .models import Game, Player, PlayerStats, Team, Venue
+from .models import Coach, Game, Player, PlayerStats, Team, Venue
 
 log = logging.getLogger(__name__)
 
@@ -73,6 +73,7 @@ def get_teams(season: str = config.CURRENT_SEASON) -> list[Team]:
             venue=venues.get(row["code"]),
             city=row.get("city") or None,
             venue_code=row.get("venueCode") or None,
+            website=row.get("website") or None,
         )
         for row in _paged(_v2(season, "clubs"))
     ]
@@ -148,6 +149,24 @@ def get_players(season: str = config.CURRENT_SEASON) -> list[Player]:
     return _dedupe(rows)
 
 
+def get_coaches(season: str = config.CURRENT_SEASON) -> list[Coach]:
+    """Every head coach registered with a club in ``season``, in the people feed's order.
+
+    The feed calls a head coach ``Coach``; assistants (``Assitant coach``, so spelt) and other
+    staff are left out. A coach who left during the season is still listed, as not active.
+    """
+    return [
+        Coach(
+            code=(row.get("person") or {}).get("code", ""),
+            name=(row.get("person") or {}).get("name", ""),
+            team_code=(row.get("club") or {})["code"],
+            start=row.get("startDate") or "",
+        )
+        for row in _paged(_v2(season, "people"))
+        if row.get("typeName") == "Coach" and (row.get("club") or {}).get("code")
+    ]
+
+
 def _dedupe(rows: list[tuple[str, Player]]) -> list[Player]:
     """Keep one club per player.
 
@@ -203,6 +222,9 @@ def get_games(season: str = config.CURRENT_SEASON, *, ttl: int | None = None) ->
                 away_standings_score=away.get("standingsScore") or 0,
                 venue_code=(row.get("venue") or {}).get("code") or None,
                 venue_name=(row.get("venue") or {}).get("name") or None,
+                venue_capacity=(row.get("venue") or {}).get("capacity") or None,
+                neutral_venue=bool(row.get("isNeutralVenue")),
+                hour_confirmed=row.get("confirmedHour") is not False,
             )
         )
     games.sort(key=lambda g: (g.date or datetime.max, g.game_code))

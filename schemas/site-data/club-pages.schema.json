@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "club-pages.schema.json",
+  "title": "club-pages.json",
+  "description": "What each club page's header band and Overview tab show that no other file holds: the club's facts from the league feed, its record, its next games and last ten results, its four leaders and its roster rows. Club names, country, game dates, sides and scores are read from clubs.json and games.json; player names and positions from players.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["clubs"],
+  "properties": {
+    "clubs": {
+      "type": "object",
+      "description": "Every club in clubs.json, keyed by league club code (capitals), written A to Z.",
+      "propertyNames": {"pattern": "^[A-Z0-9]+$"},
+      "additionalProperties": {"$ref": "#/$defs/club"}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^E\\d{4}-\\d+$", "description": "A game's id in games.json."},
+    "average": {"type": ["number", "null"], "description": "Per-game average over the games he played this season (minutes above zero), unrounded; null when he has played none."},
+    "leader": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["player_code", "value"],
+          "properties": {
+            "player_code": {"type": "string", "minLength": 1, "description": "The leader's league player code."},
+            "value": {"type": "number", "description": "His per-game average, unrounded."}
+          }
+        },
+        {"type": "null", "description": "No player on the roster has played enough games."}
+      ]
+    },
+    "club": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["city", "website", "arena", "capacity", "coaches", "record", "upcoming", "last_ten", "leaders", "roster"],
+      "properties": {
+        "city": {"type": ["string", "null"], "minLength": 1, "description": "The club's city from the league's club list, a name written in capitals recased to title case; null when the feed has none."},
+        "website": {"type": ["string", "null"], "pattern": "^https?://", "description": "The club's website from the league's club list; null when the feed has none or it is not an http(s) address."},
+        "arena": {"type": ["string", "null"], "minLength": 1, "description": "The venue of the club's played home games this season, neutral-venue games left out: the one used most often, a tie going to the most recent game. Title case. Null when there is no such game or it has no venue name."},
+        "capacity": {"type": ["integer", "null"], "minimum": 1, "description": "Seats at that arena, from its most recent game there; null when the feed gives 0 or none, or there is no arena."},
+        "coaches": {
+          "type": "array",
+          "description": "Every person the league's people list registers as head coach (\"Coach\", not assistant) of the club this season, by start date, each named first name first. Empty when there is none.",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "record": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["games", "wins", "losses", "win_share"],
+          "properties": {
+            "games": {"type": "integer", "minimum": 0, "description": "Games played this season, every phase."},
+            "wins": {"type": "integer", "minimum": 0, "description": "Games won, by the final score with overtime."},
+            "losses": {"type": "integer", "minimum": 0, "description": "Games lost, by the final score with overtime."},
+            "win_share": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "wins ÷ games, unrounded; null when no game has been played."}
+          }
+        },
+        "upcoming": {
+          "type": "array",
+          "maxItems": 6,
+          "description": "The club's next unplayed games, at most six, by round, then tip-off (games with no tip-off last in their round), then game code: the order of difficulty.json.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["game", "arena", "hour_confirmed", "level"],
+            "properties": {
+              "game": {"$ref": "#/$defs/id"},
+              "arena": {"type": ["string", "null"], "minLength": 1, "description": "Where the game is played, title case; null when the feed has no venue name."},
+              "hour_confirmed": {"type": "boolean", "description": "False when the league says the tip-off hour is not confirmed yet."},
+              "level": {"type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "Team difficulty of the game for this club, team.level of its fixture in difficulty.json; null when that file has no fixture for it."}
+            }
+          }
+        },
+        "last_ten": {
+          "type": "array",
+          "maxItems": 10,
+          "description": "The club's last ten played games, oldest first by tip-off, then game code.",
+          "items": {"$ref": "#/$defs/id"}
+        },
+        "leaders": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pir", "points", "rebounds", "assists"],
+          "description": "The roster player with the highest per-game average among those with at least 5 games played (or the club's games played, when fewer); ties go to more games, then name A to Z.",
+          "properties": {
+            "pir": {"$ref": "#/$defs/leader"},
+            "points": {"$ref": "#/$defs/leader"},
+            "rebounds": {"$ref": "#/$defs/leader"},
+            "assists": {"$ref": "#/$defs/leader"}
+          }
+        },
+        "roster": {
+          "type": "array",
+          "description": "Every player the league's people list has as active with the club: by PIR per game, highest first, then name A to Z; players with no game last, by name.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["player_code", "games", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks", "true_shooting_pct", "small_sample"],
+            "properties": {
+              "player_code": {"type": "string", "minLength": 1, "description": "League player code, a code in players.json."},
+              "games": {"type": "integer", "minimum": 0, "description": "Games he played this season (minutes above zero), for any club."},
+              "minutes": {"$ref": "#/$defs/average"},
+              "pir": {"$ref": "#/$defs/average"},
+              "points": {"$ref": "#/$defs/average"},
+              "rebounds": {"$ref": "#/$defs/average"},
+              "assists": {"$ref": "#/$defs/average"},
+              "steals": {"$ref": "#/$defs/average"},
+              "blocks": {"$ref": "#/$defs/average"},
+              "true_shooting_pct": {"type": ["number", "null"], "description": "points ÷ (2 × (field-goal attempts + 0.44 × free-throw attempts)) × 100 from season totals, 0 when he tried no shot; null when he has played no game."},
+              "small_sample": {"type": "boolean", "description": "True when he has played fewer than 8 games."}
+            }
+          }
+        }
+      }
+    }
+  }
+}

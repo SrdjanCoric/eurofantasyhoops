@@ -1,0 +1,404 @@
+{
+ "clubs": [
+  {
+   "club": "ASV",
+   "games": 14,
+   "offence": {
+    "value": 87.64285714285714,
+    "rank": 8
+   },
+   "defence": {
+    "value": 95.85714285714286,
+    "rank": 20
+   },
+   "net": {
+    "value": -8.214285714285722,
+    "rank": 19
+   },
+   "pace": {
+    "value": 78.66000000000005,
+    "rank": 4
+   }
+  },
+  {
+   "club": "BAR",
+   "games": 15,
+   "offence": {
+    "value": 88.4,
+    "rank": 6
+   },
+   "defence": {
+    "value": 88.33333333333333,
+    "rank": 11
+   },
+   "net": {
+    "value": 0.06666666666667709,
+    "rank": 11
+   },
+   "pace": {
+    "value": 77.22400000000007,
+    "rank": 9
+   }
+  },
+  {
+   "club": "BAS",
+   "games": 15,
+   "offence": {
+    "value": 81.13333333333334,
+    "rank": 19
+   },
+   "defence": {
+    "value": 89.4,
+    "rank": 14
+   },
+   "net": {
+    "value": -8.266666666666666,
+    "rank": 20
+   },
+   "pace": {
+    "value": 76.65866666666672,
+    "rank": 12
+   }
+  },
+  {
+   "club": "BES",
+   "games": 14,
+   "offence": {
+    "value": 87.0,
+    "rank": 11
+   },
+   "defence": {
+    "value": 89.85714285714286,
+    "rank": 16
+   },
+   "net": {
+    "value": -2.857142857142861,
+    "rank": 15
+   },
+   "pace": {
+    "value": 77.71714285714292,
+    "rank": 7
+   }
+  },
+  {
+   "club": "DUB",
+   "games": 14,
+   "offence": {
+    "value": 84.5,
+    "rank": 15
+   },
+   "defence": {
+    "value": 83.92857142857143,
+    "rank": 6
+   },
+   "net": {
+    "value": 0.5714285714285694,
+    "rank": 9
+   },
+   "pace": {
+    "value": 74.21142857142858,
+    "rank": 20
+   }
+  },
+  {
+   "club": "HTA",
+   "games": 15,
+   "offence": {
+    "value": 88.53333333333333,
+    "rank": 5
+   },
+   "defence": {
+    "value": 88.33333333333333,
+    "rank": 11
+   },
+   "net": {
+    "value": 0.20000000000000284,
+    "rank": 10
+   },
+   "pace": {
+    "value": 76.60533333333338,
+    "rank": 13
+   }
+  },
+  {
+   "club": "IST",
+   "games": 15,
+   "offence": {
+    "value": 85.73333333333333,
+    "rank": 13
+   },
+   "defence": {
+    "value": 85.86666666666666,
+    "rank": 7
+   },
+   "net": {
+    "value": -0.13333333333332575,
+    "rank": 12
+   },
+   "pace": {
+    "value": 77.39200000000005,
+    "rank": 8
+   }
+  },
+  {
+   "club": "MAD",
+   "games": 15,
+   "offence": {
+    "value": 95.66666666666667,
+    "rank": 1
+   },
+   "defence": {
+    "value": 89.06666666666666,
+    "rank": 13
+   },
+   "net": {
+    "value": 6.6000000000000085,
+    "rank": 3
+   },
+   "pace": {
+    "value": 80.07200000000009,
+    "rank": 3
+   }
+  },
+  {
+   "club": "MIL",
+   "games": 15,
+   "offence": {
+    "value": 82.73333333333333,
+    "rank": 18
+   },
+   "defence": {
+    "value": 86.26666666666667,
+    "rank": 9
+   },
+   "net": {
+    "value": -3.5333333333333314,
+    "rank": 16
+   },
+   "pace": {
+    "value": 76.32800000000003,
+    "rank": 15
+   }
+  },
+  {
+   "club": "MUN",
+   "games": 15,
+   "offence": {
+    "value": 88.33333333333333,
+    "rank": 7
+   },
+   "defence": {
+    "value": 94.6,
+    "rank": 19
+   },
+   "net": {
+    "value": -6.266666666666666,
+    "rank": 17
+   },
+   "pace": {
+    "value": 78.24533333333339,
+    "rank": 5
+   }
+  },
+  {
+   "club": "OLY",
+   "games": 14,
+   "offence": {
+    "value": 90.42857142857143,
+    "rank": 4
+   },
+   "defence": {
+    "value": 81.28571428571429,
+    "rank": 4
+   },
+   "net": {
+    "value": 9.142857142857139,
+    "rank": 1
+   },
+   "pace": {
+    "value": 76.68285714285719,
+    "rank": 11
+   }
+  },
+  {
+   "club": "PAM",
+   "games": 15,
+   "offence": {
+    "value": 92.66666666666667,
+    "rank": 2
+   },
+   "defence": {
+    "value": 86.2,
+    "rank": 8
+   },
+   "net": {
+    "value": 6.466666666666669,
+    "rank": 4
+   },
+   "pace": {
+    "value": 80.24000000000008,
+    "rank": 2
+   }
+  },
+  {
+   "club": "PAN",
+   "games": 14,
+   "offence": {
+    "value": 85.85714285714286,
+    "rank": 12
+   },
+   "defence": {
+    "value": 78.71428571428571,
+    "rank": 2
+   },
+   "net": {
+    "value": 7.142857142857153,
+    "rank": 2
+   },
+   "pace": {
+    "value": 75.20285714285717,
+    "rank": 18
+   }
+  },
+  {
+   "club": "PAR",
+   "games": 15,
+   "offence": {
+    "value": 80.13333333333334,
+    "rank": 20
+   },
+   "defence": {
+    "value": 78.13333333333334,
+    "rank": 1
+   },
+   "net": {
+    "value": 2.0,
+    "rank": 6
+   },
+   "pace": {
+    "value": 74.23733333333338,
+    "rank": 19
+   }
+  },
+  {
+   "club": "PRS",
+   "games": 15,
+   "offence": {
+    "value": 90.8,
+    "rank": 3
+   },
+   "defence": {
+    "value": 91.33333333333333,
+    "rank": 18
+   },
+   "net": {
+    "value": -0.5333333333333314,
+    "rank": 13
+   },
+   "pace": {
+    "value": 80.68800000000009,
+    "rank": 1
+   }
+  },
+  {
+   "club": "RED",
+   "games": 15,
+   "offence": {
+    "value": 84.33333333333333,
+    "rank": 16
+   },
+   "defence": {
+    "value": 83.26666666666667,
+    "rank": 5
+   },
+   "net": {
+    "value": 1.0666666666666629,
+    "rank": 7
+   },
+   "pace": {
+    "value": 76.36533333333338,
+    "rank": 14
+   }
+  },
+  {
+   "club": "TEL",
+   "games": 15,
+   "offence": {
+    "value": 83.13333333333334,
+    "rank": 17
+   },
+   "defence": {
+    "value": 90.53333333333333,
+    "rank": 17
+   },
+   "net": {
+    "value": -7.3999999999999915,
+    "rank": 18
+   },
+   "pace": {
+    "value": 75.70400000000005,
+    "rank": 16
+   }
+  },
+  {
+   "club": "ULK",
+   "games": 15,
+   "offence": {
+    "value": 85.0,
+    "rank": 14
+   },
+   "defence": {
+    "value": 79.06666666666666,
+    "rank": 3
+   },
+   "net": {
+    "value": 5.933333333333337,
+    "rank": 5
+   },
+   "pace": {
+    "value": 75.57333333333341,
+    "rank": 17
+   }
+  },
+  {
+   "club": "VIR",
+   "games": 15,
+   "offence": {
+    "value": 87.26666666666667,
+    "rank": 10
+   },
+   "defence": {
+    "value": 89.46666666666667,
+    "rank": 15
+   },
+   "net": {
+    "value": -2.200000000000003,
+    "rank": 14
+   },
+   "pace": {
+    "value": 78.1653333333334,
+    "rank": 6
+   }
+  },
+  {
+   "club": "ZAL",
+   "games": 14,
+   "offence": {
+    "value": 87.42857142857143,
+    "rank": 9
+   },
+   "defence": {
+    "value": 86.78571428571429,
+    "rank": 10
+   },
+   "net": {
+    "value": 0.6428571428571388,
+    "rank": 8
+   },
+   "pace": {
+    "value": 76.8714285714286,
+    "rank": 10
+   }
+  }
+ ]
+}

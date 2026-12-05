@@ -16,7 +16,7 @@ import jsonschema
 import pytest
 
 import test_site_data
-from elfantasy import config, difficulty, gamelog, ratings, site_status
+from elfantasy import club_pages, config, difficulty, gamelog, ratings, site_status
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 
 HOME = config.ELO_HOME_ADVANTAGE
@@ -373,10 +373,11 @@ def test_difficulty_that_breaks_its_schema_is_refused_and_nothing_is_written(lea
     def broken(*args, **kwargs):
         doc = real(*args, **kwargs)
         # Broken where the files built from this one do not read: player-difficulty.json reads no
-        # team values, and round-preview.json reads them only for the preview round.
+        # team values, round-preview.json reads them only for the preview round and
+        # club-pages.json only for each club's next six games.
         preview = site_status.next_round(args[0])
         for listed in doc["clubs"].values():
-            for f in listed:
+            for f in listed[club_pages.UPCOMING:]:
                 if f["round"] != preview:
                     f["team"] = "none"
         return doc
