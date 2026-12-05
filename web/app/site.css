@@ -1250,3 +1250,33 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .projections #proj-table td{padding-block:8px}
   .projections .filters{gap:8px}
 }
+
+/* /prices/ (price radar): heading, likely risers and fallers (two across, stacked on a phone), the
+   featured price history (8 of 12 columns) beside his numbers (4 of 12), stacked below 1100px, and
+   the price table, whose headings may wrap on a phone. */
+.prices .pagehead{padding:20px 4px 8px}
+.prices .pagehead p{margin:6px 0 0;max-width:90ch}
+.prices .pagehead p.asof{margin-top:4px}
+.prices .s8{grid-column:span 8}
+@media (max-width:1100px){.prices .s8{grid-column:span 12}}
+.prices .pr{align-items:flex-start;gap:12px}
+.prices .pr .txt{min-width:0;flex:1}
+.prices .pr .why{font-size:12.5px;font-weight:400;color:var(--ink2);white-space:normal;line-height:1.4}
+.prices .pr .now{margin-left:auto;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.prices .pr .now b{font-size:15px;font-weight:800}
+.prices .flat{color:var(--faint)}
+.prices .fh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.prices .fh .bignum{margin-left:auto}
+.prices #pr-table-head{margin-bottom:10px}
+.prices #pr-table-head .h1{color:var(--accent-text);font-size:22px}
+.prices #price-table .who .mt{font-size:11px;font-weight:600;color:var(--faint)}
+.prices #price-table .up-t,.prices #price-table .dn-t{font-weight:700}
+@media (max-width:720px){
+  .prices .pagehead{padding:14px 2px 4px}
+  .prices #price-table th{white-space:normal;line-height:1.2;vertical-align:bottom;min-width:62px}
+  .prices #price-table th:first-child{vertical-align:middle}
+  .prices #price-table td:first-child .who{flex-wrap:wrap;row-gap:3px;width:max-content;max-width:128px;white-space:normal;overflow-wrap:break-word;line-height:1.25}
+  .prices #price-table td:first-child .who>.av+a{flex:1 1 calc(100% - 35px);min-width:0}
+  .prices #price-table td:first-child .who>.mt{padding-left:35px}
+  .prices .pr .why{font-size:13px}
+}

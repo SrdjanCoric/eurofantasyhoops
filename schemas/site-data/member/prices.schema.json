@@ -5,7 +5,7 @@
   "description": "The expected next price change and the break-even score of every priced player, apart from the public price files so they can be locked. The rule: a player who played changes by slope x (fantasy points - k x price), rounded to the nearest 0.1 with a half away from zero; one who did not while his club played falls by 0.1; no price goes below 4.0. Slope and k are fitted on every build from the price history and this season's box scores.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["season", "after_round", "prices_as_of", "prices_round", "prices_current", "model", "players"],
+  "required": ["season", "after_round", "prices_as_of", "prices_round", "prices_current", "model", "players", "risers", "fallers", "featured"],
   "properties": {
     "season": {"type": "string", "minLength": 1, "description": "League season code, as in meta.json."},
     "after_round": {"type": ["integer", "null"], "minimum": 1, "description": "Round N, the round of the next unplayed game, after which the expected changes apply; null when nothing is left to play."},
@@ -47,7 +47,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["code", "fantasy_id", "credits", "out", "projected_points", "expected_change", "expected_change_raw", "break_even", "break_even_any"],
+        "required": ["code", "fantasy_id", "credits", "out", "projected_points", "expected_change", "expected_change_raw", "break_even", "break_even_any", "season_change", "last_change", "last4_average", "played_recently"],
         "properties": {
           "code": {"type": "string", "minLength": 1, "description": "League player code."},
           "fantasy_id": {"type": "integer", "description": "The fantasy game's player id."},
@@ -57,9 +57,53 @@
           "expected_change": {"type": ["number", "null"], "description": "The rule's change after round N in credits: on his projected points, or -0.1 (0.0 at 4.0) when he is Out; null without a model, a current price list, an unplayed round-N game or, unless Out, a projection."},
           "expected_change_raw": {"type": ["number", "null"], "description": "slope x (projected points - k x credits) before rounding and the floor, to four decimals; the expected change itself when he is Out; null when expected_change is."},
           "break_even": {"type": ["number", "null"], "description": "The lowest score, in steps of 0.1, that keeps his price; null at 4.0 (see break_even_any), when he is Out, or without a model, a current price list or an unplayed round-N game."},
-          "break_even_any": {"type": "boolean", "description": "True when he is at 4.0, so any score keeps his price."}
+          "break_even_any": {"type": "boolean", "description": "True when he is at 4.0, so any score keeps his price."},
+          "season_change": {"type": ["number", "null"], "description": "credits - his price in the first round he appears in the price history, one decimal; null when he appears in none."},
+          "last_change": {"type": ["number", "null"], "description": "credits - his price in the price history for round prices_round - 1, one decimal; null when he had no price then."},
+          "last4_average": {"type": ["number", "null"], "description": "Mean fantasy points over the last four games he played this season (all of them with fewer), one decimal; null with none."},
+          "played_recently": {"type": "boolean", "description": "True when he played in at least one of his club's last two played games."}
         }
       }
+    },
+    "risers": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {"type": "string", "minLength": 1},
+      "description": "Likely risers, by code: credits 9.0 or more, played_recently, not out, expected_change +0.1 or more; highest expected_change_raw first, ties by name A to Z ignoring case and accents."
+    },
+    "fallers": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {"type": "string", "minLength": 1},
+      "description": "Likely fallers, by code: as risers but expected_change -0.1 or less, lowest expected_change_raw first."
+    },
+    "featured": {
+      "description": "The player whose price history the page charts: the first riser, else the first faller; null when both lists are empty.",
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "series"],
+          "properties": {
+            "code": {"type": "string", "minLength": 1},
+            "series": {
+              "type": "array",
+              "description": "His price going into each round of his player page's price chart, oldest first.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["round", "credits", "mark"],
+                "properties": {
+                  "round": {"type": "integer", "minimum": 1},
+                  "credits": {"type": ["number", "null"], "description": "Null for a gap: no price that round."},
+                  "mark": {"enum": ["rose", "fell", "same", null], "description": "Against his previous priced round; null at a gap."}
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

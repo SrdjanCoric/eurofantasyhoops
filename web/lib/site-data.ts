@@ -460,6 +460,40 @@ export type ProjectionEntry = {
 };
 /** member/projections.json: expected fantasy points for the next three rounds, kept apart so they can be locked. */
 export type ProjectionsData = { season: string; rounds: number[]; players: ProjectionEntry[] };
+/** One priced player of member/prices.json. */
+export type PriceEntry = {
+  code: string;
+  fantasy_id: number;
+  credits: number;
+  out: boolean;
+  projected_points: number | null;
+  expected_change: number | null;
+  expected_change_raw: number | null;
+  break_even: number | null;
+  break_even_any: boolean;
+  season_change: number | null;
+  last_change: number | null;
+  last4_average: number | null;
+  played_recently: boolean;
+};
+export type PriceModel =
+  | { available: true; reason: null; slope: number; k: number; played_moves: number; exact_share: number; first_round: number; last_round: number }
+  | { available: false; reason: "too_few_moves" | "poor_fit" };
+/** One charted round of the featured player's price; credits and mark null at a gap. */
+export type PricePoint = { round: number; credits: number | null; mark: "rose" | "fell" | "same" | null };
+/** member/prices.json: the expected next price change, the likely risers and fallers, kept apart so they can be locked. */
+export type PricesData = {
+  season: string;
+  after_round: number | null;
+  prices_as_of: string | null;
+  prices_round: number | null;
+  prices_current: boolean;
+  model: PriceModel;
+  players: PriceEntry[];
+  risers: string[];
+  fallers: string[];
+  featured: { code: string; series: PricePoint[] } | null;
+};
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -487,6 +521,7 @@ export type SiteData = {
   headToHead: HeadToHeadData;
   compare: CompareData;
   projections: ProjectionsData;
+  prices: PricesData;
 };
 
 /** Folders of single files kept apart from the public ones (member/compare.json): each schema in the
@@ -618,5 +653,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     headToHead: read("head-to-head.json") as HeadToHeadData,
     compare: read("member/compare.json") as CompareData,
     projections: read("member/projections.json") as ProjectionsData,
+    prices: read("member/prices.json") as PricesData,
   };
 }

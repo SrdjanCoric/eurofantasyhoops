@@ -1,0 +1,321 @@
+"use client";
+
+import { useState } from "react";
+import CollapsibleSection from "@/components/CollapsibleSection";
+import LineChart from "@/components/LineChart";
+import PlayerPhoto from "@/components/PlayerPhoto";
+import { usePhone } from "@/lib/fold";
+import { DASH, change, type Featured, type PriceList, type PricesPageProps, type TableRow } from "@/lib/prices";
+
+type Key = "player" | "credits" | "season" | "last" | "expected" | "last4" | "breakEven";
+type Column = { key: Key; label: string };
+type Sort = { key: Key; direction: "ascending" | "descending" };
+
+const COLUMNS: Record<Key, Column> = {
+  player: { key: "player", label: "Player" },
+  credits: { key: "credits", label: "Credits now" },
+  season: { key: "season", label: "This season" },
+  last: { key: "last", label: "Last change" },
+  expected: { key: "expected", label: "Expected next" },
+  last4: { key: "last4", label: "Last-4 average" },
+  breakEven: { key: "breakEven", label: "Break-even" },
+};
+const DESKTOP: Key[] = ["player", "credits", "season", "last", "expected", "last4", "breakEven"];
+const PHONE: Key[] = ["player", "credits", "expected", "breakEven", "last", "season", "last4"];
+
+/** What a column sorts on; null ("—") sorts last in both directions, and "Any" below every break-even. */
+function sortValue(row: TableRow, key: Key): number | string | null {
+  switch (key) {
+    case "player":
+      return row.nameKey;
+    case "credits":
+      return row.credits;
+    case "season":
+      return row.season;
+    case "last":
+      return row.last;
+    case "expected":
+      return row.expectedRaw;
+    case "last4":
+      return row.last4;
+    case "breakEven":
+      return row.breakEven.kind === "number" ? row.breakEven.value : row.breakEven.kind === "any" ? -Infinity : null;
+  }
+}
+
+/** The rows in the sort's order; ties keep the base order, name A to Z. */
+function sorted(rows: TableRow[], sort: Sort): TableRow[] {
+  const sign = sort.direction === "ascending" ? 1 : -1;
+  return [...rows].sort((a, b) => {
+    const x = sortValue(a, sort.key);
+    const y = sortValue(b, sort.key);
+    if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+    if (typeof x === "string") return sign * (x < y ? -1 : x > y ? 1 : 0);
+    return x === y ? 0 : sign * (x < (y as number) ? -1 : 1);
+  });
+}
+
+function nextSort(sort: Sort, key: Key): Sort {
+  if (sort.key === key) return { key, direction: sort.direction === "descending" ? "ascending" : "descending" };
+  return { key, direction: key === "player" ? "ascending" : "descending" };
+}
+
+/** A past change in the table: bold green or red, or a muted "0.0". */
+function Moved({ value }: { value: number | null }) {
+  if (value === null) return <span className="flat">{DASH}</span>;
+  const c = change(value);
+  return <span className={c.tone === "flat" ? "flat" : `${c.tone}-t`}>{c.text}</span>;
+}
+
+/** An expected change: a green or red chip, or a muted "0.0". */
+function Expected({ value }: { value: number }) {
+  const c = change(value);
+  return <span className={c.tone === "flat" ? "flat" : `delta ${c.tone}`}>{c.text}</span>;
+}
+
+function Cell({ row, column }: { row: TableRow; column: Key }) {
+  switch (column) {
+    case "player":
+      return (
+        <td>
+          <span className="who">
+            <PlayerPhoto name={row.name} src={row.photo} />
+            <a href={row.href}>{row.name}</a> <span className="mt">{row.sub}</span>
+          </span>
+        </td>
+      );
+    case "credits":
+      return (
+        <td>
+          <b>{row.credits.toFixed(1)}</b>
+        </td>
+      );
+    case "season":
+      return (
+        <td>
+          <Moved value={row.season} />
+        </td>
+      );
+    case "last":
+      return (
+        <td>
+          <Moved value={row.last} />
+        </td>
+      );
+    case "expected":
+      return (
+        <td className="hi">
+          {row.expected === null ? (
+            <span className="flat">{DASH}</span>
+          ) : (
+            <>
+              {row.out && (
+                <>
+                  <span className="pill st-out">Out</span>{" "}
+                </>
+              )}
+              <Expected value={row.expected} />
+            </>
+          )}
+        </td>
+      );
+    case "last4":
+      return <td>{row.last4 === null ? <span className="flat">{DASH}</span> : row.last4.toFixed(1)}</td>;
+    case "breakEven":
+      return (
+        <td>
+          {row.breakEven.kind === "number" ? (
+            row.breakEven.value.toFixed(1)
+          ) : (
+            <span className="flat">{row.breakEven.kind === "any" ? "Any" : DASH}</span>
+          )}
+        </td>
+      );
+  }
+}
+
+function ListCard({ id, list }: { id: string; list: PriceList }) {
+  return (
+    <CollapsibleSection
+      id={id}
+      starts="open"
+      summary={list.summary}
+      title={
+        <>
+          {list.title} <span className="r">{list.after}</span>
+        </>
+      }
+      titleClassName="ct"
+      headClassName="ch"
+      headExtra={<span className="cs">credits now · expected change</span>}
+      className="card s6"
+    >
+      {list.rows.length === 0 ? (
+        <p className="empty-line">{list.empty}</p>
+      ) : (
+        <div className="list">
+          {list.rows.map((r) => (
+            <a key={r.code} className="lr pr" href={r.href}>
+              <PlayerPhoto name={r.name} src={r.photo} size="lg" />
+              <div className="txt">
+                <div>
+                  {r.name} <span className="mt">{r.sub}</span>
+                </div>
+                <div className="why">{r.why}</div>
+              </div>
+              <div className="now">
+                <b>{r.credits}</b>
+                <span className={`delta ${r.change.tone === "flat" ? "zero" : r.change.tone}`}>{r.change.text}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </CollapsibleSection>
+  );
+}
+
+function FeaturedCards({ featured }: { featured: Featured }) {
+  return (
+    <div className="grid">
+      <CollapsibleSection
+        id="pr-history"
+        starts="closed"
+        summary={featured.summary}
+        title={
+          <>
+            Price history{" "}
+            <span className="r">
+              {featured.name} · {featured.span}
+            </span>
+          </>
+        }
+        titleClassName="ct"
+        headClassName="ch"
+        headExtra={<span className="cs">credits going into each round</span>}
+        className="card s8"
+      >
+        <div className="fh">
+          <PlayerPhoto name={featured.name} src={featured.photo} size="sq" />
+          <div>
+            <div className="h2">
+              <a href={featured.href}>{featured.name}</a>
+            </div>
+            <div className="small muted">{featured.sub}</div>
+          </div>
+          <div className="bignum">
+            {featured.credits}
+            <small>credits now</small>
+          </div>
+        </div>
+        {featured.chart && (
+          <>
+            <div className="chartbox">
+              <LineChart {...featured.chart} />
+            </div>
+            <div className="legend chartlegend">
+              {featured.legend.map((item) => (
+                <span key={item.text}>
+                  <i style={{ background: item.color }} />
+                  {item.text}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
+      </CollapsibleSection>
+      <CollapsibleSection
+        id="pr-numbers"
+        starts="closed"
+        summary={featured.numbersSummary}
+        title={featured.numbersTitle}
+        titleClassName="ct"
+        headClassName="ch"
+        className="card s4"
+      >
+        <div className="tiles">
+          {featured.tiles.map((t) => (
+            <div key={t.label || "wide"} className={t.wide ? "tile wide" : "tile"}>
+              <b className={t.tone ?? undefined}>{t.value}</b>
+              <span>{t.label}</span>
+            </div>
+          ))}
+        </div>
+      </CollapsibleSection>
+    </div>
+  );
+}
+
+/**
+ * The /prices/ page: the heading, the likely risers and fallers, the featured player's price history
+ * and numbers, and the price table. Without an estimate one notice card replaces the lists and the
+ * featured cards. On a phone the cards fold and the table's columns change order.
+ */
+export default function PricesPage({ lead, asOf, estimate, notice, rows, opensBy, note }: PricesPageProps) {
+  const phone = usePhone();
+  const [sort, setSort] = useState<Sort>({ key: opensBy, direction: "descending" });
+  const cols = (phone ? PHONE : DESKTOP).map((k) => COLUMNS[k]);
+  const shown = sorted(rows, sort);
+
+  return (
+    <>
+      <div className="pagehead">
+        <div className="eyebrow">Tools</div>
+        <h1 className="h1">Price radar</h1>
+        <p className="small muted lead">{lead}</p>
+        {asOf && <p className="small muted asof">{asOf}</p>}
+      </div>
+
+      {estimate ? (
+        <>
+          <div className="grid">
+            <ListCard id="pr-risers" list={estimate.risers} />
+            <ListCard id="pr-fallers" list={estimate.fallers} />
+          </div>
+          {estimate.featured && <FeaturedCards featured={estimate.featured} />}
+        </>
+      ) : (
+        <section className="card" id="pr-notice">
+          <p className="empty-line">{notice}</p>
+        </section>
+      )}
+
+      <section>
+        <div className="rowbar" id="pr-table-head">
+          <div>
+            <div className="eyebrow">All price moves</div>
+            <h2 className="h1">Price table</h2>
+          </div>
+          <span className="cs push">credits · click a column to sort</span>
+        </div>
+        <div className="card flush">
+          <div className="tw">
+            <table className="dt sticky" id="price-table">
+              <thead>
+                <tr>
+                  {cols.map((c) => (
+                    <th key={c.key} aria-sort={sort.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextSort(sort, c.key))}>
+                      {c.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((row) => (
+                  <tr key={row.code}>
+                    {cols.map((c) => (
+                      <Cell key={c.key} row={row} column={c.key} />
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className="foot" id="pr-note">
+          {note}
+        </p>
+      </section>
+    </>
+  );
+}

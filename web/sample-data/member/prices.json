@@ -24,7 +24,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0384,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.6,
+   "last_change": -0.1,
+   "last4_average": 4.2,
+   "played_recently": true
   },
   {
    "code": "000796",
@@ -35,7 +39,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0262,
    "break_even": 11.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": 11.6,
+   "played_recently": true
   },
   {
    "code": "000898",
@@ -46,7 +54,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0159,
    "break_even": 17.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.2,
+   "last_change": 0.1,
+   "last4_average": 12.7,
+   "played_recently": true
   },
   {
    "code": "001133",
@@ -57,7 +69,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0978,
    "break_even": 10.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.3,
+   "last_change": 0.6,
+   "last4_average": 9.9,
+   "played_recently": true
   },
   {
    "code": "001255",
@@ -68,7 +84,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0864,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.3,
+   "last_change": 0.0,
+   "last4_average": -0.1,
+   "played_recently": true
   },
   {
    "code": "001288",
@@ -79,7 +99,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0837,
    "break_even": 8.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.2,
+   "last_change": -0.1,
+   "last4_average": 11.2,
+   "played_recently": true
   },
   {
    "code": "001518",
@@ -90,7 +114,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0151,
    "break_even": 3.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": 0.1,
+   "last4_average": 4.1,
+   "played_recently": true
   },
   {
    "code": "001557",
@@ -101,7 +129,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1344,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.4,
+   "last_change": 0.0,
+   "last4_average": 0.8,
+   "played_recently": false
   },
   {
    "code": "001844",
@@ -112,7 +144,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0082,
    "break_even": 3.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": 0.0,
+   "last4_average": 4.4,
+   "played_recently": true
   },
   {
    "code": "001926",
@@ -123,7 +159,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0717,
    "break_even": 8.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.9,
+   "last_change": -0.2,
+   "last4_average": 6.4,
+   "played_recently": true
   },
   {
    "code": "002328",
@@ -134,7 +174,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0359,
    "break_even": 7.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.5,
+   "last_change": -0.2,
+   "last4_average": 13.2,
+   "played_recently": true
   },
   {
    "code": "002329",
@@ -145,7 +189,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0176,
    "break_even": 5.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.4,
+   "last_change": 0.1,
+   "last4_average": 6.5,
+   "played_recently": true
   },
   {
    "code": "002580",
@@ -156,7 +204,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0404,
    "break_even": 12.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.1,
+   "last_change": 0.3,
+   "last4_average": 15.7,
+   "played_recently": true
   },
   {
    "code": "002661",
@@ -167,7 +219,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.5,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "002676",
@@ -178,7 +234,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.021,
    "break_even": 5.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.6,
+   "last_change": -0.2,
+   "last4_average": 4.9,
+   "played_recently": true
   },
   {
    "code": "002849",
@@ -189,7 +249,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.8,
+   "last_change": -0.1,
+   "last4_average": 5.9,
+   "played_recently": false
   },
   {
    "code": "002939",
@@ -200,7 +264,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0564,
    "break_even": 8.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.6,
+   "last_change": -0.4,
+   "last4_average": 10.8,
+   "played_recently": true
   },
   {
    "code": "002968",
@@ -211,7 +279,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0664,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.5,
+   "last_change": 0.0,
+   "last4_average": -1.7,
+   "played_recently": true
   },
   {
    "code": "002969",
@@ -222,7 +294,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1704,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": 4.4,
+   "played_recently": false
   },
   {
    "code": "003048",
@@ -233,7 +309,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0748,
    "break_even": 3.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.4,
+   "last_change": -0.1,
+   "last4_average": 3.1,
+   "played_recently": false
   },
   {
    "code": "003091",
@@ -244,7 +324,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0711,
    "break_even": 3.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.3,
+   "last_change": 0.1,
+   "last4_average": 3.0,
+   "played_recently": true
   },
   {
    "code": "003112",
@@ -255,7 +339,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1311,
    "break_even": 14.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": -0.3,
+   "last4_average": 13.9,
+   "played_recently": true
   },
   {
    "code": "003458",
@@ -266,7 +354,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1464,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -1.5,
+   "last_change": 0.0,
+   "last4_average": 4.4,
+   "played_recently": false
   },
   {
    "code": "003469",
@@ -277,7 +369,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0164,
    "break_even": 20.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 2.9,
+   "last_change": -0.2,
+   "last4_average": 25.9,
+   "played_recently": true
   },
   {
    "code": "003526",
@@ -288,7 +384,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0831,
    "break_even": 3.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.6,
+   "last_change": 0.1,
+   "last4_average": 3.2,
+   "played_recently": true
   },
   {
    "code": "003527",
@@ -299,7 +399,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0878,
    "break_even": 3.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.2,
+   "last_change": 0.2,
+   "last4_average": 6.7,
+   "played_recently": true
   },
   {
    "code": "003733",
@@ -310,7 +414,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.4,
+   "last_change": -0.1,
+   "last4_average": 6.4,
+   "played_recently": true
   },
   {
    "code": "003783",
@@ -321,7 +429,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1344,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.4,
+   "last_change": 0.0,
+   "last4_average": 2.5,
+   "played_recently": false
   },
   {
    "code": "003842",
@@ -332,7 +444,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1489,
    "break_even": 14.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.3,
+   "last_change": -0.6,
+   "last4_average": 7.3,
+   "played_recently": true
   },
   {
    "code": "003941",
@@ -343,7 +459,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1683,
    "break_even": 12.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.0,
+   "last_change": -0.2,
+   "last4_average": 6.0,
+   "played_recently": true
   },
   {
    "code": "003958",
@@ -354,7 +474,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0705,
    "break_even": 10.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.1,
+   "last_change": -0.7,
+   "last4_average": 12.6,
+   "played_recently": true
   },
   {
    "code": "004004",
@@ -365,7 +489,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0247,
    "break_even": 8.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.9,
+   "last_change": 0.1,
+   "last4_average": 12.1,
+   "played_recently": true
   },
   {
    "code": "004007",
@@ -376,7 +504,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0235,
    "break_even": 3.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.7,
+   "last_change": -0.2,
+   "last4_average": 1.9,
+   "played_recently": true
   },
   {
    "code": "004132",
@@ -387,7 +519,11 @@
    "expected_change": -0.4,
    "expected_change_raw": -0.3651,
    "break_even": 10.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.9,
+   "last_change": -0.1,
+   "last4_average": 6.4,
+   "played_recently": true
   },
   {
    "code": "004194",
@@ -398,7 +534,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.2,
+   "last_change": -0.1,
+   "last4_average": 1.6,
+   "played_recently": false
   },
   {
    "code": "004508",
@@ -409,7 +549,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0288,
    "break_even": 8.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.1,
+   "last_change": 0.1,
+   "last4_average": 9.1,
+   "played_recently": true
   },
   {
    "code": "004554",
@@ -420,7 +564,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0945,
    "break_even": 10.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.3,
+   "last_change": 0.3,
+   "last4_average": 9.6,
+   "played_recently": true
   },
   {
    "code": "004761",
@@ -431,7 +579,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0191,
    "break_even": 3.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.8,
+   "last_change": -0.1,
+   "last4_average": 5.1,
+   "played_recently": true
   },
   {
    "code": "004846",
@@ -442,7 +594,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "004888",
@@ -453,7 +609,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0174,
    "break_even": 11.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.9,
+   "last_change": 0.9,
+   "last4_average": 14.0,
+   "played_recently": true
   },
   {
    "code": "005368",
@@ -464,7 +624,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1099,
    "break_even": 6.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": 0.0,
+   "last4_average": 8.8,
+   "played_recently": true
   },
   {
    "code": "005596",
@@ -475,7 +639,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.214,
    "break_even": 4.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "005637",
@@ -486,7 +654,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0039,
    "break_even": 7.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": -0.4,
+   "last4_average": 3.3,
+   "played_recently": true
   },
   {
    "code": "005670",
@@ -497,7 +669,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1704,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": -1.0,
+   "played_recently": false
   },
   {
    "code": "005713",
@@ -508,7 +684,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.6,
+   "last_change": -0.1,
+   "last4_average": 7.3,
+   "played_recently": true
   },
   {
    "code": "005763",
@@ -519,7 +699,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1794,
    "break_even": 5.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.8,
+   "last_change": -0.1,
+   "last4_average": 3.1,
+   "played_recently": true
   },
   {
    "code": "005791",
@@ -530,7 +714,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1118,
    "break_even": 14.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": -0.1,
+   "last4_average": 12.7,
+   "played_recently": true
   },
   {
    "code": "005844",
@@ -541,7 +729,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0529,
    "break_even": 5.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.7,
+   "last_change": -0.1,
+   "last4_average": 4.6,
+   "played_recently": true
   },
   {
    "code": "005928",
@@ -552,7 +744,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1624,
    "break_even": 12.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.8,
+   "last_change": -0.2,
+   "last4_average": 18.4,
+   "played_recently": true
   },
   {
    "code": "005942",
@@ -563,7 +759,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1064,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": 3.8,
+   "played_recently": true
   },
   {
    "code": "005985",
@@ -574,7 +774,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": 14.4,
+   "played_recently": false
   },
   {
    "code": "006020",
@@ -585,7 +789,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.5,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "006372",
@@ -596,7 +804,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1304,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.4,
+   "last_change": 0.0,
+   "last4_average": 0.1,
+   "played_recently": true
   },
   {
    "code": "006482",
@@ -607,7 +819,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0966,
    "break_even": 3.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.9,
+   "last_change": -0.2,
+   "last4_average": -0.2,
+   "played_recently": true
   },
   {
    "code": "006509",
@@ -618,7 +834,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1264,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.2,
+   "last_change": 0.0,
+   "last4_average": 1.7,
+   "played_recently": true
   },
   {
    "code": "006540",
@@ -629,7 +849,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0592,
    "break_even": 11.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.3,
+   "last_change": 0.1,
+   "last4_average": 14.6,
+   "played_recently": true
   },
   {
    "code": "006544",
@@ -640,7 +864,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1424,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.1,
+   "last_change": 0.0,
+   "last4_average": -0.9,
+   "played_recently": false
   },
   {
    "code": "006591",
@@ -651,7 +879,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1438,
    "break_even": 6.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.2,
+   "last_change": -0.5,
+   "last4_average": 5.0,
+   "played_recently": true
   },
   {
    "code": "006643",
@@ -662,7 +894,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0231,
    "break_even": 4.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.2,
+   "last_change": 0.3,
+   "last4_average": 7.2,
+   "played_recently": true
   },
   {
    "code": "006661",
@@ -673,7 +909,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0062,
    "break_even": 9.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.9,
+   "last_change": -0.1,
+   "last4_average": 14.6,
+   "played_recently": true
   },
   {
    "code": "006707",
@@ -684,7 +924,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1064,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.4,
+   "last_change": 0.0,
+   "last4_average": -0.7,
+   "played_recently": true
   },
   {
    "code": "006739",
@@ -695,7 +939,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.013,
    "break_even": 7.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.2,
+   "last_change": -0.1,
+   "last4_average": 10.3,
+   "played_recently": true
   },
   {
    "code": "006760",
@@ -706,7 +954,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1051,
    "break_even": 8.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.3,
+   "last_change": 0.6,
+   "last4_average": 11.3,
+   "played_recently": true
   },
   {
    "code": "006832",
@@ -717,7 +969,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0932,
    "break_even": 5.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.6,
+   "last_change": 0.1,
+   "last4_average": 5.5,
+   "played_recently": true
   },
   {
    "code": "006833",
@@ -728,7 +984,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.2903,
    "break_even": 6.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.8,
+   "last_change": -0.1,
+   "last4_average": 4.8,
+   "played_recently": false
   },
   {
    "code": "006835",
@@ -739,7 +999,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1406,
    "break_even": 12.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.4,
+   "last_change": -0.1,
+   "last4_average": 11.9,
+   "played_recently": true
   },
   {
    "code": "006896",
@@ -750,7 +1014,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0893,
    "break_even": 4.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.3,
+   "last4_average": 2.9,
+   "played_recently": true
   },
   {
    "code": "006904",
@@ -761,7 +1029,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0555,
    "break_even": 3.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.7,
+   "last_change": 0.0,
+   "last4_average": 1.5,
+   "played_recently": true
   },
   {
    "code": "007027",
@@ -772,7 +1044,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 4.0,
+   "last_change": -0.1,
+   "last4_average": 26.8,
+   "played_recently": true
   },
   {
    "code": "007029",
@@ -783,7 +1059,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0624,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -1.0,
+   "last_change": 0.0,
+   "last4_average": 3.7,
+   "played_recently": false
   },
   {
    "code": "007032",
@@ -794,7 +1074,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1467,
    "break_even": 4.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.0,
+   "last_change": 0.2,
+   "last4_average": 5.0,
+   "played_recently": true
   },
   {
    "code": "007056",
@@ -805,7 +1089,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.9,
+   "last_change": -0.1,
+   "last4_average": 4.8,
+   "played_recently": false
   },
   {
    "code": "007109",
@@ -816,7 +1104,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.16,
    "break_even": 8.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.6,
+   "last_change": -0.4,
+   "last4_average": 6.5,
+   "played_recently": true
   },
   {
    "code": "007200",
@@ -827,7 +1119,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0388,
    "break_even": 11.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.6,
+   "last_change": 0.0,
+   "last4_average": 16.6,
+   "played_recently": true
   },
   {
    "code": "007201",
@@ -838,7 +1134,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0881,
    "break_even": 6.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.8,
+   "last_change": -0.1,
+   "last4_average": 7.0,
+   "played_recently": true
   },
   {
    "code": "007230",
@@ -849,7 +1149,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1524,
    "break_even": 9.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": -0.1,
+   "last4_average": 12.8,
+   "played_recently": false
   },
   {
    "code": "007464",
@@ -860,7 +1164,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0032,
    "break_even": 7.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.0,
+   "last_change": 0.4,
+   "last4_average": 14.0,
+   "played_recently": true
   },
   {
    "code": "007483",
@@ -871,7 +1179,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0982,
    "break_even": 8.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": -0.1,
+   "last4_average": 9.2,
+   "played_recently": true
   },
   {
    "code": "007513",
@@ -882,7 +1194,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": 0.0,
+   "last4_average": -0.8,
+   "played_recently": false
   },
   {
    "code": "007519",
@@ -893,7 +1209,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0179,
    "break_even": 7.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": 0.0,
+   "last4_average": 7.1,
+   "played_recently": true
   },
   {
    "code": "007527",
@@ -904,7 +1224,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1369,
    "break_even": 5.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.5,
+   "last_change": -0.3,
+   "last4_average": -1.2,
+   "played_recently": true
   },
   {
    "code": "007553",
@@ -915,7 +1239,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0099,
    "break_even": 7.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.3,
+   "last_change": 0.2,
+   "last4_average": 15.0,
+   "played_recently": true
   },
   {
    "code": "007630",
@@ -926,7 +1254,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "007632",
@@ -937,7 +1269,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1464,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -1.5,
+   "last_change": 0.0,
+   "last4_average": 0.5,
+   "played_recently": true
   },
   {
    "code": "007736",
@@ -948,7 +1284,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0831,
    "break_even": 3.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.2,
+   "last_change": 0.1,
+   "last4_average": 3.4,
+   "played_recently": true
   },
   {
    "code": "007831",
@@ -959,7 +1299,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0368,
    "break_even": 13.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.7,
+   "last_change": 0.3,
+   "last4_average": 16.4,
+   "played_recently": true
   },
   {
    "code": "007866",
@@ -970,7 +1314,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1169,
    "break_even": 5.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.3,
+   "last_change": -0.1,
+   "last4_average": 5.9,
+   "played_recently": false
   },
   {
    "code": "007929",
@@ -981,7 +1329,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -1.0,
+   "last_change": 0.0,
+   "last4_average": 0.0,
+   "played_recently": true
   },
   {
    "code": "007947",
@@ -992,7 +1344,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.1,
+   "last_change": -0.3,
+   "last4_average": -1.6,
+   "played_recently": true
   },
   {
    "code": "007960",
@@ -1003,7 +1359,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0809,
    "break_even": 3.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.3,
+   "last_change": -0.3,
+   "last4_average": 4.9,
+   "played_recently": true
   },
   {
    "code": "007975",
@@ -1014,7 +1374,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0922,
    "break_even": 13.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.4,
+   "last_change": 0.4,
+   "last4_average": 11.1,
+   "played_recently": true
   },
   {
    "code": "007982",
@@ -1025,7 +1389,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.2812,
    "break_even": 7.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.6,
+   "last_change": -0.1,
+   "last4_average": 6.2,
+   "played_recently": false
   },
   {
    "code": "007990",
@@ -1036,7 +1404,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1344,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.5,
+   "last_change": 0.0,
+   "last4_average": 1.7,
+   "played_recently": false
   },
   {
    "code": "008084",
@@ -1047,7 +1419,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0016,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.5,
+   "last_change": -0.1,
+   "last4_average": 2.2,
+   "played_recently": false
   },
   {
    "code": "008099",
@@ -1058,7 +1434,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0465,
    "break_even": 11.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.5,
+   "last_change": 0.1,
+   "last4_average": 18.6,
+   "played_recently": true
   },
   {
    "code": "008161",
@@ -1069,7 +1449,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.1,
+   "last_change": -0.1,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "008173",
@@ -1080,7 +1464,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0954,
    "break_even": 4.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": 0.3,
+   "last4_average": 7.4,
+   "played_recently": true
   },
   {
    "code": "008176",
@@ -1091,7 +1479,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "008186",
@@ -1102,7 +1494,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2081,
    "break_even": 6.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.8,
+   "last_change": -0.2,
+   "last4_average": 2.1,
+   "played_recently": true
   },
   {
    "code": "008192",
@@ -1113,7 +1509,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0848,
    "break_even": 13.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 2.0,
+   "last_change": -0.4,
+   "last4_average": 16.0,
+   "played_recently": true
   },
   {
    "code": "008325",
@@ -1124,7 +1524,11 @@
    "expected_change": 0.2,
    "expected_change_raw": 0.1606,
    "break_even": 5.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.6,
+   "last_change": 0.3,
+   "last4_average": 15.7,
+   "played_recently": true
   },
   {
    "code": "008384",
@@ -1135,7 +1539,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0213,
    "break_even": 4.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.1,
+   "last_change": 0.3,
+   "last4_average": 5.0,
+   "played_recently": true
   },
   {
    "code": "008811",
@@ -1146,7 +1554,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.086,
    "break_even": 5.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.1,
+   "last_change": -0.3,
+   "last4_average": 2.2,
+   "played_recently": true
   },
   {
    "code": "008829",
@@ -1157,7 +1569,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.9,
+   "last_change": -0.1,
+   "last4_average": 6.1,
+   "played_recently": false
   },
   {
    "code": "008855",
@@ -1168,7 +1584,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1027,
    "break_even": 5.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.9,
+   "last_change": -0.1,
+   "last4_average": 5.5,
+   "played_recently": false
   },
   {
    "code": "008912",
@@ -1179,7 +1599,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2318,
    "break_even": 4.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.0,
+   "last_change": -0.1,
+   "last4_average": 1.5,
+   "played_recently": false
   },
   {
    "code": "008962",
@@ -1190,7 +1614,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.073,
    "break_even": 12.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.9,
+   "last_change": 0.0,
+   "last4_average": 16.4,
+   "played_recently": true
   },
   {
    "code": "008985",
@@ -1201,7 +1629,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.008,
    "break_even": 8.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.2,
+   "last_change": 0.1,
+   "last4_average": 13.4,
+   "played_recently": true
   },
   {
    "code": "008987",
@@ -1212,7 +1644,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0326,
    "break_even": 12.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.9,
+   "last_change": -0.1,
+   "last4_average": 12.2,
+   "played_recently": true
   },
   {
    "code": "009005",
@@ -1223,7 +1659,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.4,
+   "last_change": -0.1,
+   "last4_average": -1.0,
+   "played_recently": false
   },
   {
    "code": "009025",
@@ -1234,7 +1674,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1535,
    "break_even": 7.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": 2.8,
+   "played_recently": true
   },
   {
    "code": "009035",
@@ -1245,7 +1689,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0775,
    "break_even": 8.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.1,
+   "last_change": -0.1,
+   "last4_average": 8.8,
+   "played_recently": true
   },
   {
    "code": "009048",
@@ -1256,7 +1704,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.036,
    "break_even": 9.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": 0.1,
+   "last4_average": 10.4,
+   "played_recently": true
   },
   {
    "code": "009400",
@@ -1267,7 +1719,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": 2.2,
+   "played_recently": false
   },
   {
    "code": "009513",
@@ -1278,7 +1734,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1504,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -1.1,
+   "last_change": 0.0,
+   "last4_average": 1.0,
+   "played_recently": false
   },
   {
    "code": "009549",
@@ -1289,7 +1749,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "009661",
@@ -1300,7 +1764,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.2706,
    "break_even": 8.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": -0.4,
+   "last4_average": 0.0,
+   "played_recently": true
   },
   {
    "code": "009664",
@@ -1311,7 +1779,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": 5.5,
+   "played_recently": false
   },
   {
    "code": "009680",
@@ -1322,7 +1794,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0983,
    "break_even": 6.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.2,
+   "last_change": -0.4,
+   "last4_average": 4.0,
+   "played_recently": true
   },
   {
    "code": "009733",
@@ -1333,7 +1809,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0531,
    "break_even": 9.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.4,
+   "last_change": -0.1,
+   "last4_average": 11.2,
+   "played_recently": true
   },
   {
    "code": "009754",
@@ -1344,7 +1824,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0476,
    "break_even": 10.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.8,
+   "last_change": -0.1,
+   "last4_average": 16.0,
+   "played_recently": true
   },
   {
    "code": "009783",
@@ -1355,7 +1839,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1051,
    "break_even": 10.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": -0.4,
+   "last4_average": 5.2,
+   "played_recently": true
   },
   {
    "code": "009846",
@@ -1366,7 +1854,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0734,
    "break_even": 17.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.9,
+   "last_change": 0.4,
+   "last4_average": 16.7,
+   "played_recently": true
   },
   {
    "code": "009849",
@@ -1377,7 +1869,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.3,
+   "last_change": -0.1,
+   "last4_average": 8.1,
+   "played_recently": false
   },
   {
    "code": "009862",
@@ -1388,7 +1884,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.4,
+   "last_change": -0.1,
+   "last4_average": 15.7,
+   "played_recently": false
   },
   {
    "code": "009863",
@@ -1399,7 +1899,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0201,
    "break_even": 13.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": 0.0,
+   "last4_average": 11.6,
+   "played_recently": true
   },
   {
    "code": "009992",
@@ -1410,7 +1914,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0159,
    "break_even": 6.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.3,
+   "last_change": -0.2,
+   "last4_average": 11.2,
+   "played_recently": true
   },
   {
    "code": "010042",
@@ -1421,7 +1929,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.0,
+   "last_change": -0.1,
+   "last4_average": 22.4,
+   "played_recently": false
   },
   {
    "code": "010062",
@@ -1432,7 +1944,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0936,
    "break_even": 4.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.2,
+   "last_change": 0.2,
+   "last4_average": 2.5,
+   "played_recently": true
   },
   {
    "code": "010091",
@@ -1443,7 +1959,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1624,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.4,
+   "last_change": 0.0,
+   "last4_average": 0.6,
+   "played_recently": false
   },
   {
    "code": "010106",
@@ -1454,7 +1974,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0318,
    "break_even": 3.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.2,
+   "last_change": 0.1,
+   "last4_average": 6.1,
+   "played_recently": true
   },
   {
    "code": "010262",
@@ -1465,7 +1989,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.8,
+   "last_change": 0.0,
+   "last4_average": 4.1,
+   "played_recently": false
   },
   {
    "code": "010357",
@@ -1476,7 +2004,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1614,
    "break_even": 11.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.8,
+   "last_change": -0.7,
+   "last4_average": 8.5,
+   "played_recently": true
   },
   {
    "code": "010390",
@@ -1487,7 +2019,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0283,
    "break_even": 8.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.5,
+   "last_change": 0.0,
+   "last4_average": 12.5,
+   "played_recently": true
   },
   {
    "code": "010391",
@@ -1498,7 +2034,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1379,
    "break_even": 6.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.8,
+   "last_change": -0.2,
+   "last4_average": 4.4,
+   "played_recently": true
   },
   {
    "code": "010393",
@@ -1509,7 +2049,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0462,
    "break_even": 8.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": 0.5,
+   "last4_average": 9.9,
+   "played_recently": true
   },
   {
    "code": "010431",
@@ -1520,7 +2064,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0584,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -2.3,
+   "last_change": -0.1,
+   "last4_average": 2.9,
+   "played_recently": true
   },
   {
    "code": "010545",
@@ -1531,7 +2079,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0662,
    "break_even": 10.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.7,
+   "last_change": -0.2,
+   "last4_average": 17.1,
+   "played_recently": true
   },
   {
    "code": "010550",
@@ -1542,7 +2094,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1624,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.5,
+   "last_change": 0.0,
+   "last4_average": 1.5,
+   "played_recently": false
   },
   {
    "code": "010568",
@@ -1553,7 +2109,11 @@
    "expected_change": -0.4,
    "expected_change_raw": -0.4014,
    "break_even": 11.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.6,
+   "last_change": -0.1,
+   "last4_average": 8.5,
+   "played_recently": true
   },
   {
    "code": "010581",
@@ -1564,7 +2124,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0307,
    "break_even": 5.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.7,
+   "last_change": 0.0,
+   "last4_average": 3.0,
+   "played_recently": true
   },
   {
    "code": "010726",
@@ -1575,7 +2139,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1533,
    "break_even": 4.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.0,
+   "last_change": -0.2,
+   "last4_average": -0.5,
+   "played_recently": true
   },
   {
    "code": "010754",
@@ -1586,7 +2154,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.2,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "010781",
@@ -1597,7 +2169,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.2,
+   "last_change": -0.1,
+   "last4_average": 9.3,
+   "played_recently": false
   },
   {
    "code": "011052",
@@ -1608,7 +2184,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0262,
    "break_even": 10.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.8,
+   "last_change": -0.5,
+   "last4_average": 13.1,
+   "played_recently": true
   },
   {
    "code": "011078",
@@ -1619,7 +2199,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0316,
    "break_even": 7.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.8,
+   "last_change": 0.1,
+   "last4_average": 11.9,
+   "played_recently": true
   },
   {
    "code": "011085",
@@ -1630,7 +2214,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0209,
    "break_even": 3.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.2,
+   "last_change": 0.0,
+   "last4_average": 5.0,
+   "played_recently": true
   },
   {
    "code": "011157",
@@ -1641,7 +2229,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1714,
    "break_even": 7.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.4,
+   "last_change": -0.1,
+   "last4_average": 1.2,
+   "played_recently": true
   },
   {
    "code": "011193",
@@ -1652,7 +2244,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.2703,
    "break_even": 5.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "011194",
@@ -1663,7 +2259,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0799,
    "break_even": 12.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": 0.4,
+   "last4_average": 15.0,
+   "played_recently": true
   },
   {
    "code": "011196",
@@ -1674,7 +2274,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0418,
    "break_even": 10.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.4,
+   "last_change": 0.5,
+   "last4_average": 16.2,
+   "played_recently": true
   },
   {
    "code": "011199",
@@ -1685,7 +2289,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.6,
+   "last_change": -0.1,
+   "last4_average": 11.7,
+   "played_recently": false
   },
   {
    "code": "011204",
@@ -1696,7 +2304,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1626,
    "break_even": 6.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.4,
+   "last_change": -0.1,
+   "last4_average": 5.0,
+   "played_recently": true
   },
   {
    "code": "011205",
@@ -1707,7 +2319,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0407,
    "break_even": 8.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.5,
+   "last_change": 0.1,
+   "last4_average": 10.4,
+   "played_recently": true
   },
   {
    "code": "011209",
@@ -1718,7 +2334,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1424,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": -0.5,
+   "played_recently": false
   },
   {
    "code": "011212",
@@ -1729,7 +2349,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0472,
    "break_even": 11.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.2,
+   "last_change": 0.3,
+   "last4_average": 10.7,
+   "played_recently": true
   },
   {
    "code": "011214",
@@ -1740,7 +2364,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0063,
    "break_even": 6.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.1,
+   "last_change": -0.4,
+   "last4_average": 8.6,
+   "played_recently": true
   },
   {
    "code": "011217",
@@ -1751,7 +2379,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0068,
    "break_even": 11.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": 0.1,
+   "last4_average": 13.4,
+   "played_recently": true
   },
   {
    "code": "011218",
@@ -1762,7 +2394,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.087,
    "break_even": 7.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": -0.2,
+   "last4_average": 6.3,
+   "played_recently": true
   },
   {
    "code": "011219",
@@ -1773,7 +2409,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0727,
    "break_even": 11.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.1,
+   "last_change": 0.1,
+   "last4_average": 10.9,
+   "played_recently": true
   },
   {
    "code": "011231",
@@ -1784,7 +2424,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0673,
    "break_even": 8.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.7,
+   "last_change": 0.2,
+   "last4_average": 10.1,
+   "played_recently": true
   },
   {
    "code": "011244",
@@ -1795,7 +2439,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0015,
    "break_even": 7.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.9,
+   "last_change": 0.0,
+   "last4_average": 11.8,
+   "played_recently": true
   },
   {
    "code": "011247",
@@ -1806,7 +2454,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.084,
    "break_even": 9.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 3.8,
+   "last_change": -0.1,
+   "last4_average": 12.5,
+   "played_recently": true
   },
   {
    "code": "011284",
@@ -1817,7 +2469,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1258,
    "break_even": 10.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.0,
+   "last_change": -0.1,
+   "last4_average": 19.2,
+   "played_recently": false
   },
   {
    "code": "011286",
@@ -1828,7 +2484,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0082,
    "break_even": 14.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.7,
+   "last_change": 0.0,
+   "last4_average": 13.8,
+   "played_recently": true
   },
   {
    "code": "011305",
@@ -1839,7 +2499,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0335,
    "break_even": 7.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.4,
+   "last_change": -0.3,
+   "last4_average": 12.8,
+   "played_recently": true
   },
   {
    "code": "011579",
@@ -1850,7 +2514,11 @@
    "expected_change": 0.2,
    "expected_change_raw": 0.16,
    "break_even": 8.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.7,
+   "last_change": 0.7,
+   "last4_average": 23.6,
+   "played_recently": true
   },
   {
    "code": "011706",
@@ -1861,7 +2529,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0464,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.7,
+   "last_change": 0.0,
+   "last4_average": 1.3,
+   "played_recently": true
   },
   {
    "code": "011816",
@@ -1872,7 +2544,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": 0.0,
+   "played_recently": false
   },
   {
    "code": "011823",
@@ -1883,7 +2559,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0328,
    "break_even": 6.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.6,
+   "last_change": -0.2,
+   "last4_average": 9.7,
+   "played_recently": true
   },
   {
    "code": "011837",
@@ -1894,7 +2574,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0641,
    "break_even": 6.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.2,
+   "last_change": 0.0,
+   "last4_average": 3.0,
+   "played_recently": true
   },
   {
    "code": "011924",
@@ -1905,7 +2589,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.104,
    "break_even": 8.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.2,
+   "last_change": 0.7,
+   "last4_average": 15.2,
+   "played_recently": true
   },
   {
    "code": "011927",
@@ -1916,7 +2604,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0103,
    "break_even": 5.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.1,
+   "last_change": -0.1,
+   "last4_average": 8.6,
+   "played_recently": true
   },
   {
    "code": "011935",
@@ -1927,7 +2619,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "011949",
@@ -1938,7 +2634,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1689,
    "break_even": 3.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": 4.8,
+   "played_recently": false
   },
   {
    "code": "011980",
@@ -1949,7 +2649,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.091,
    "break_even": 5.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": 0.0,
+   "last4_average": 6.2,
+   "played_recently": true
   },
   {
    "code": "011981",
@@ -1960,7 +2664,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1058,
    "break_even": 10.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": 13.8,
+   "played_recently": true
   },
   {
    "code": "011982",
@@ -1971,7 +2679,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0506,
    "break_even": 6.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.1,
+   "last_change": -0.1,
+   "last4_average": 4.1,
+   "played_recently": true
   },
   {
    "code": "011987",
@@ -1982,7 +2694,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0026,
    "break_even": 11.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.1,
+   "last_change": 0.3,
+   "last4_average": 14.5,
+   "played_recently": true
   },
   {
    "code": "012080",
@@ -1993,7 +2709,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0753,
    "break_even": 9.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.0,
+   "last_change": 0.4,
+   "last4_average": 10.3,
+   "played_recently": true
   },
   {
    "code": "012096",
@@ -2004,7 +2724,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.226,
    "break_even": 5.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.6,
+   "last_change": -0.1,
+   "last4_average": 4.7,
+   "played_recently": false
   },
   {
    "code": "012113",
@@ -2015,7 +2739,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1664,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "012158",
@@ -2026,7 +2754,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1704,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "012201",
@@ -2037,7 +2769,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2351,
    "break_even": 14.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.3,
+   "last_change": 0.1,
+   "last4_average": 11.0,
+   "played_recently": true
   },
   {
    "code": "012233",
@@ -2048,7 +2784,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "012403",
@@ -2059,7 +2799,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0043,
    "break_even": 8.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.8,
+   "last_change": 0.3,
+   "last4_average": 12.4,
+   "played_recently": true
   },
   {
    "code": "012453",
@@ -2070,7 +2814,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "012515",
@@ -2081,7 +2829,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0256,
    "break_even": 5.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": 0.1,
+   "last4_average": 5.5,
+   "played_recently": true
   },
   {
    "code": "012597",
@@ -2092,7 +2844,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.034,
    "break_even": 5.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": -0.2,
+   "last4_average": 6.4,
+   "played_recently": true
   },
   {
    "code": "012606",
@@ -2103,7 +2859,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0905,
    "break_even": 10.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.8,
+   "last_change": -0.4,
+   "last4_average": 0.9,
+   "played_recently": true
   },
   {
    "code": "012608",
@@ -2114,7 +2874,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0021,
    "break_even": 17.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 2.3,
+   "last_change": 0.1,
+   "last4_average": 18.6,
+   "played_recently": true
   },
   {
    "code": "012609",
@@ -2125,7 +2889,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0029,
    "break_even": 10.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 2.7,
+   "last_change": 0.6,
+   "last4_average": 14.1,
+   "played_recently": true
   },
   {
    "code": "012610",
@@ -2136,7 +2904,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0167,
    "break_even": 8.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.2,
+   "last_change": 0.4,
+   "last4_average": 12.1,
+   "played_recently": true
   },
   {
    "code": "012611",
@@ -2147,7 +2919,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0057,
    "break_even": 5.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.2,
+   "last_change": -0.3,
+   "last4_average": 5.8,
+   "played_recently": true
   },
   {
    "code": "012613",
@@ -2158,7 +2934,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": -0.1,
+   "last4_average": 8.8,
+   "played_recently": false
   },
   {
    "code": "012618",
@@ -2169,7 +2949,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0602,
    "break_even": 4.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.7,
+   "last_change": 0.0,
+   "last4_average": 7.2,
+   "played_recently": true
   },
   {
    "code": "012640",
@@ -2180,7 +2964,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0435,
    "break_even": 17.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 2.0,
+   "last_change": 0.2,
+   "last4_average": 24.2,
+   "played_recently": true
   },
   {
    "code": "012700",
@@ -2191,7 +2979,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0877,
    "break_even": 8.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": 0.1,
+   "last4_average": 12.8,
+   "played_recently": true
   },
   {
    "code": "012707",
@@ -2202,7 +2994,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.3298,
    "break_even": 9.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": -0.4,
+   "last4_average": 7.8,
+   "played_recently": true
   },
   {
    "code": "012710",
@@ -2213,7 +3009,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2267,
    "break_even": 5.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.3,
+   "last_change": -0.1,
+   "last4_average": 4.2,
+   "played_recently": true
   },
   {
    "code": "012712",
@@ -2224,7 +3024,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1062,
    "break_even": 9.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.9,
+   "last_change": -0.2,
+   "last4_average": 6.3,
+   "played_recently": true
   },
   {
    "code": "012720",
@@ -2235,7 +3039,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1178,
    "break_even": 9.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.2,
+   "last_change": -0.3,
+   "last4_average": 4.5,
+   "played_recently": true
   },
   {
    "code": "012731",
@@ -2246,7 +3054,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0452,
    "break_even": 7.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.6,
+   "last_change": -0.2,
+   "last4_average": 5.8,
+   "played_recently": true
   },
   {
    "code": "012738",
@@ -2257,7 +3069,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.4,
+   "last_change": -0.1,
+   "last4_average": 8.9,
+   "played_recently": false
   },
   {
    "code": "012742",
@@ -2268,7 +3084,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1169,
    "break_even": 5.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.9,
+   "last_change": -0.2,
+   "last4_average": 4.0,
+   "played_recently": true
   },
   {
    "code": "012774",
@@ -2279,7 +3099,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0493,
    "break_even": 14.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.2,
+   "last_change": -0.1,
+   "last4_average": 16.4,
+   "played_recently": true
   },
   {
    "code": "012788",
@@ -2290,7 +3114,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0354,
    "break_even": 13.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.7,
+   "last_change": 0.2,
+   "last4_average": 11.4,
+   "played_recently": true
   },
   {
    "code": "012795",
@@ -2301,7 +3129,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.182,
    "break_even": 4.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "012796",
@@ -2312,7 +3144,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0628,
    "break_even": 16.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.3,
+   "last_change": 0.0,
+   "last4_average": 17.6,
+   "played_recently": true
   },
   {
    "code": "012806",
@@ -2323,7 +3159,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1704,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "012838",
@@ -2334,7 +3174,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1704,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "012878",
@@ -2345,7 +3189,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0922,
    "break_even": 15.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.5,
+   "last_change": 0.4,
+   "last4_average": 31.1,
+   "played_recently": true
   },
   {
    "code": "012879",
@@ -2356,7 +3204,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": 0.0,
+   "played_recently": false
   },
   {
    "code": "012948",
@@ -2367,7 +3219,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "013028",
@@ -2378,7 +3234,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "013141",
@@ -2389,7 +3249,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "013250",
@@ -2400,7 +3264,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0928,
    "break_even": 7.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.9,
+   "last_change": -0.2,
+   "last4_average": 4.6,
+   "played_recently": true
   },
   {
    "code": "013278",
@@ -2411,7 +3279,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0545,
    "break_even": 10.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": 0.5,
+   "last4_average": 19.6,
+   "played_recently": true
   },
   {
    "code": "013284",
@@ -2422,7 +3294,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0336,
    "break_even": 5.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": -0.1,
+   "last4_average": 8.8,
+   "played_recently": true
   },
   {
    "code": "013285",
@@ -2433,7 +3309,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.12,
    "break_even": 8.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": 0.1,
+   "last4_average": 3.3,
+   "played_recently": true
   },
   {
    "code": "013289",
@@ -2444,7 +3324,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0917,
    "break_even": 7.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.2,
+   "last_change": 0.0,
+   "last4_average": 8.4,
+   "played_recently": true
   },
   {
    "code": "013290",
@@ -2455,7 +3339,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0237,
    "break_even": 7.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": 0.1,
+   "last4_average": 12.0,
+   "played_recently": true
   },
   {
    "code": "013363",
@@ -2466,7 +3354,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0537,
    "break_even": 13.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.8,
+   "last_change": -0.2,
+   "last4_average": 13.8,
+   "played_recently": true
   },
   {
    "code": "013367",
@@ -2477,7 +3369,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.2895,
    "break_even": 7.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.4,
+   "last_change": -0.1,
+   "last4_average": 9.9,
+   "played_recently": false
   },
   {
    "code": "013369",
@@ -2488,7 +3384,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0668,
    "break_even": 16.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 2.3,
+   "last_change": 0.6,
+   "last4_average": 27.9,
+   "played_recently": true
   },
   {
    "code": "013370",
@@ -2499,7 +3399,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0207,
    "break_even": 9.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.1,
+   "last_change": -0.6,
+   "last4_average": 16.1,
+   "played_recently": true
   },
   {
    "code": "013373",
@@ -2510,7 +3414,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0348,
    "break_even": 3.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.7,
+   "last_change": -0.1,
+   "last4_average": 3.9,
+   "played_recently": true
   },
   {
    "code": "013374",
@@ -2521,7 +3429,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0203,
    "break_even": 8.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": 0.1,
+   "last4_average": 13.8,
+   "played_recently": true
   },
   {
    "code": "013380",
@@ -2532,7 +3444,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0237,
    "break_even": 11.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.8,
+   "last_change": 0.8,
+   "last4_average": 22.3,
+   "played_recently": true
   },
   {
    "code": "013381",
@@ -2543,7 +3459,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1624,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.3,
+   "last_change": 0.0,
+   "last4_average": 1.2,
+   "played_recently": false
   },
   {
    "code": "013383",
@@ -2554,7 +3474,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": -0.1,
+   "last4_average": 13.6,
+   "played_recently": false
   },
   {
    "code": "013384",
@@ -2565,7 +3489,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0054,
    "break_even": 10.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.1,
+   "last_change": -0.5,
+   "last4_average": 5.7,
+   "played_recently": true
   },
   {
    "code": "013385",
@@ -2576,7 +3504,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0653,
    "break_even": 4.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.2,
+   "last_change": 0.0,
+   "last4_average": 8.0,
+   "played_recently": true
   },
   {
    "code": "013389",
@@ -2587,7 +3519,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0277,
    "break_even": 7.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.9,
+   "last_change": 0.1,
+   "last4_average": 7.6,
+   "played_recently": true
   },
   {
    "code": "013402",
@@ -2598,7 +3534,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0138,
    "break_even": 9.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.1,
+   "last_change": -0.4,
+   "last4_average": 10.1,
+   "played_recently": true
   },
   {
    "code": "013403",
@@ -2609,7 +3549,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0146,
    "break_even": 11.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.8,
+   "last_change": -0.4,
+   "last4_average": 16.4,
+   "played_recently": true
   },
   {
    "code": "013422",
@@ -2620,7 +3564,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "013431",
@@ -2631,7 +3579,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "013506",
@@ -2642,7 +3594,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.128,
    "break_even": 8.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.4,
+   "last_change": -0.1,
+   "last4_average": 2.6,
+   "played_recently": true
   },
   {
    "code": "013541",
@@ -2653,7 +3609,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1704,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "013579",
@@ -2664,7 +3624,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "013667",
@@ -2675,7 +3639,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0545,
    "break_even": 10.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.4,
+   "last_change": 0.1,
+   "last4_average": 21.1,
+   "played_recently": true
   },
   {
    "code": "013699",
@@ -2686,7 +3654,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0469,
    "break_even": 9.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.2,
+   "last_change": 0.1,
+   "last4_average": 12.1,
+   "played_recently": true
   },
   {
    "code": "013845",
@@ -2697,7 +3669,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1696,
    "break_even": 4.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.8,
+   "last_change": -0.1,
+   "last4_average": 2.2,
+   "played_recently": true
   },
   {
    "code": "013855",
@@ -2708,7 +3684,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": -0.1,
+   "last4_average": 10.9,
+   "played_recently": false
   },
   {
    "code": "013900",
@@ -2719,7 +3699,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0451,
    "break_even": 8.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.5,
+   "last_change": 0.0,
+   "last4_average": 11.2,
+   "played_recently": true
   },
   {
    "code": "013929",
@@ -2730,7 +3714,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.099,
    "break_even": 8.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.1,
+   "last_change": -0.3,
+   "last4_average": 7.4,
+   "played_recently": true
   },
   {
    "code": "013943",
@@ -2741,7 +3729,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.3234,
    "break_even": 7.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.1,
+   "last_change": -0.1,
+   "last4_average": 1.2,
+   "played_recently": false
   },
   {
    "code": "014005",
@@ -2752,7 +3744,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0586,
    "break_even": 8.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.1,
+   "last_change": 0.0,
+   "last4_average": 7.6,
+   "played_recently": true
   },
   {
    "code": "014006",
@@ -2763,7 +3759,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0077,
    "break_even": 8.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.2,
+   "last_change": 0.0,
+   "last4_average": 9.0,
+   "played_recently": true
   },
   {
    "code": "014008",
@@ -2774,7 +3774,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0517,
    "break_even": 12.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.1,
+   "last_change": -0.4,
+   "last4_average": 9.2,
+   "played_recently": true
   },
   {
    "code": "014009",
@@ -2785,7 +3789,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.5,
+   "last_change": -0.1,
+   "last4_average": 11.8,
+   "played_recently": false
   },
   {
    "code": "014010",
@@ -2796,7 +3804,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0062,
    "break_even": 9.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.5,
+   "last_change": 0.4,
+   "last4_average": 13.2,
+   "played_recently": true
   },
   {
    "code": "014012",
@@ -2807,7 +3819,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1921,
    "break_even": 7.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.7,
+   "last_change": 0.2,
+   "last4_average": 7.6,
+   "played_recently": true
   },
   {
    "code": "014015",
@@ -2818,7 +3834,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0929,
    "break_even": 5.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.4,
+   "last_change": -0.1,
+   "last4_average": 4.8,
+   "played_recently": true
   },
   {
    "code": "014026",
@@ -2829,7 +3849,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0784,
    "break_even": 4.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": -0.1,
+   "last4_average": 5.0,
+   "played_recently": true
   },
   {
    "code": "014027",
@@ -2840,7 +3864,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1808,
    "break_even": 6.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.2,
+   "last_change": -0.5,
+   "last4_average": -0.1,
+   "played_recently": true
   },
   {
    "code": "014029",
@@ -2851,7 +3879,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1325,
    "break_even": 6.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.6,
+   "last_change": -0.2,
+   "last4_average": 2.1,
+   "played_recently": true
   },
   {
    "code": "014031",
@@ -2862,7 +3894,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0831,
    "break_even": 3.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": 0.2,
+   "last4_average": 5.8,
+   "played_recently": true
   },
   {
    "code": "014094",
@@ -2873,7 +3909,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": 0.1,
+   "played_recently": false
   },
   {
    "code": "014102",
@@ -2884,7 +3924,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1128,
    "break_even": 7.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.8,
+   "last_change": -0.2,
+   "last4_average": 8.3,
+   "played_recently": true
   },
   {
    "code": "014103",
@@ -2895,7 +3939,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "014107",
@@ -2906,7 +3954,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0464,
    "break_even": 4.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 1.1,
+   "last_change": 0.4,
+   "last4_average": 9.1,
+   "played_recently": true
   },
   {
    "code": "014108",
@@ -2917,7 +3969,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.1456,
    "break_even": 12.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 6.4,
+   "last_change": 0.8,
+   "last4_average": 25.8,
+   "played_recently": true
   },
   {
    "code": "014115",
@@ -2928,7 +3984,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2372,
    "break_even": 5.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.6,
+   "last_change": -0.1,
+   "last4_average": -0.2,
+   "played_recently": true
   },
   {
    "code": "014120",
@@ -2939,7 +3999,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0944,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -0.5,
+   "last_change": 0.0,
+   "last4_average": 3.2,
+   "played_recently": true
   },
   {
    "code": "014122",
@@ -2950,7 +4014,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0224,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": 4.7,
+   "played_recently": true
   },
   {
    "code": "014124",
@@ -2961,7 +4029,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0045,
    "break_even": 13.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.5,
+   "last_change": 0.0,
+   "last4_average": 14.2,
+   "played_recently": true
   },
   {
    "code": "014127",
@@ -2972,7 +4044,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0873,
    "break_even": 9.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.4,
+   "last_change": -0.3,
+   "last4_average": 7.9,
+   "played_recently": true
   },
   {
    "code": "014134",
@@ -2983,7 +4059,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1074,
    "break_even": 7.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.3,
+   "last_change": 0.2,
+   "last4_average": 7.2,
+   "played_recently": true
   },
   {
    "code": "014152",
@@ -2994,7 +4074,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0513,
    "break_even": 8.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.9,
+   "last_change": 0.3,
+   "last4_average": 15.4,
+   "played_recently": true
   },
   {
    "code": "014163",
@@ -3005,7 +4089,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.084,
    "break_even": 8.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.2,
+   "last_change": 0.3,
+   "last4_average": 9.7,
+   "played_recently": true
   },
   {
    "code": "014168",
@@ -3016,7 +4104,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.8,
+   "last_change": -0.1,
+   "last4_average": 4.2,
+   "played_recently": false
   },
   {
    "code": "014178",
@@ -3027,7 +4119,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0356,
    "break_even": 9.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.9,
+   "last_change": 0.5,
+   "last4_average": 11.1,
+   "played_recently": true
   },
   {
    "code": "014207",
@@ -3038,7 +4134,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.036,
    "break_even": 9.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": 0.0,
+   "last4_average": 13.1,
+   "played_recently": true
   },
   {
    "code": "014213",
@@ -3049,7 +4149,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0589,
    "break_even": 9.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.7,
+   "last_change": -0.1,
+   "last4_average": 7.3,
+   "played_recently": true
   },
   {
    "code": "014219",
@@ -3060,7 +4164,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1624,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": -1.2,
+   "last_change": 0.0,
+   "last4_average": -1.2,
+   "played_recently": false
   },
   {
    "code": "014220",
@@ -3071,7 +4179,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1224,
    "break_even": 4.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.8,
+   "last_change": 0.1,
+   "last4_average": 0.8,
+   "played_recently": true
   },
   {
    "code": "014316",
@@ -3082,7 +4194,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0614,
    "break_even": 6.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.4,
+   "last_change": 0.2,
+   "last4_average": 16.8,
+   "played_recently": true
   },
   {
    "code": "014416",
@@ -3093,7 +4209,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0586,
    "break_even": 8.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.2,
+   "last4_average": 9.8,
+   "played_recently": true
   },
   {
    "code": "014506",
@@ -3104,7 +4224,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1744,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "014728",
@@ -3115,7 +4239,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2292,
    "break_even": 7.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.5,
+   "last_change": -0.2,
+   "last4_average": 5.0,
+   "played_recently": true
   },
   {
    "code": "014731",
@@ -3126,7 +4254,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1238,
    "break_even": 3.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.2,
+   "last_change": -0.3,
+   "last4_average": 3.1,
+   "played_recently": true
   },
   {
    "code": "014732",
@@ -3137,7 +4269,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.3,
+   "last_change": -0.1,
+   "last4_average": 9.2,
+   "played_recently": true
   },
   {
    "code": "014733",
@@ -3148,7 +4284,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0586,
    "break_even": 8.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.3,
+   "last4_average": 10.5,
+   "played_recently": true
   },
   {
    "code": "014734",
@@ -3159,7 +4299,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0754,
    "break_even": 7.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.2,
+   "last_change": -0.3,
+   "last4_average": 3.4,
+   "played_recently": true
   },
   {
    "code": "014735",
@@ -3170,7 +4314,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0396,
    "break_even": 9.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.1,
+   "last_change": 0.4,
+   "last4_average": 12.3,
+   "played_recently": true
   },
   {
    "code": "014736",
@@ -3181,7 +4329,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1928,
    "break_even": 6.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": 2.3,
+   "played_recently": true
   },
   {
    "code": "014737",
@@ -3192,7 +4344,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0378,
    "break_even": 9.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.7,
+   "last_change": -0.1,
+   "last4_average": 9.4,
+   "played_recently": true
   },
   {
    "code": "014738",
@@ -3203,7 +4359,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.307,
    "break_even": 8.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.3,
+   "last_change": -0.1,
+   "last4_average": 9.0,
+   "played_recently": false
   },
   {
    "code": "014739",
@@ -3214,7 +4374,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1943,
    "break_even": 5.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.5,
+   "last_change": -0.3,
+   "last4_average": -0.1,
+   "played_recently": true
   },
   {
    "code": "014740",
@@ -3225,7 +4389,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1321,
    "break_even": 6.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.3,
+   "last_change": -0.2,
+   "last4_average": 2.1,
+   "played_recently": true
   },
   {
    "code": "014741",
@@ -3236,7 +4404,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0202,
    "break_even": 3.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.1,
+   "last_change": 0.0,
+   "last4_average": 4.5,
+   "played_recently": true
   },
   {
    "code": "014742",
@@ -3247,7 +4419,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0953,
    "break_even": 8.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.4,
+   "last_change": 0.1,
+   "last4_average": 12.4,
+   "played_recently": true
   },
   {
    "code": "014782",
@@ -3258,7 +4434,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.059,
    "break_even": 7.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.7,
+   "last_change": -0.2,
+   "last4_average": 6.6,
+   "played_recently": true
   },
   {
    "code": "014783",
@@ -3269,7 +4449,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1314,
    "break_even": 5.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.5,
+   "last_change": -0.1,
+   "last4_average": 3.2,
+   "played_recently": true
   },
   {
    "code": "014785",
@@ -3280,7 +4464,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0801,
    "break_even": 6.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.3,
+   "last4_average": 7.8,
+   "played_recently": true
   },
   {
    "code": "014786",
@@ -3291,7 +4479,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1415,
    "break_even": 7.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.2,
+   "last4_average": 5.0,
+   "played_recently": true
   },
   {
    "code": "014801",
@@ -3302,7 +4494,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.3168,
    "break_even": 7.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.3,
+   "last_change": -0.1,
+   "last4_average": 8.6,
+   "played_recently": true
   },
   {
    "code": "014802",
@@ -3313,7 +4509,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1168,
    "break_even": 7.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.0,
+   "last_change": -0.4,
+   "last4_average": 6.8,
+   "played_recently": true
   },
   {
    "code": "015029",
@@ -3324,7 +4524,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0364,
    "break_even": 8.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.4,
+   "last4_average": 7.8,
+   "played_recently": true
   },
   {
    "code": "015085",
@@ -3335,7 +4539,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1666,
    "break_even": 6.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.4,
+   "last_change": -0.6,
+   "last4_average": 7.2,
+   "played_recently": true
   },
   {
    "code": "015102",
@@ -3346,7 +4554,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2212,
    "break_even": 5.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.1,
+   "last_change": -0.3,
+   "last4_average": 0.4,
+   "played_recently": true
   },
   {
    "code": "015103",
@@ -3357,7 +4569,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0036,
    "break_even": 7.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.2,
+   "last_change": -0.2,
+   "last4_average": 8.2,
+   "played_recently": true
   },
   {
    "code": "015126",
@@ -3368,7 +4584,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.218,
    "break_even": 4.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "015138",
@@ -3379,7 +4599,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0782,
    "break_even": 8.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.4,
+   "last_change": 0.1,
+   "last4_average": 6.2,
+   "played_recently": true
   },
   {
    "code": "015139",
@@ -3390,7 +4614,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1216,
    "break_even": 6.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.0,
+   "last_change": -0.4,
+   "last4_average": 5.5,
+   "played_recently": true
   },
   {
    "code": "015140",
@@ -3401,7 +4629,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0005,
    "break_even": 6.2,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": 0.2,
+   "last4_average": 6.5,
+   "played_recently": true
   },
   {
    "code": "015141",
@@ -3412,7 +4644,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": 6.5,
+   "played_recently": false
   },
   {
    "code": "015142",
@@ -3423,7 +4659,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0423,
    "break_even": 5.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.3,
+   "last_change": -0.3,
+   "last4_average": 8.5,
+   "played_recently": true
   },
   {
    "code": "015143",
@@ -3434,7 +4674,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2197,
    "break_even": 8.4,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.3,
+   "last_change": -0.1,
+   "last4_average": 1.6,
+   "played_recently": false
   },
   {
    "code": "015151",
@@ -3445,7 +4689,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2143,
    "break_even": 6.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.5,
+   "last_change": -0.3,
+   "last4_average": 0.3,
+   "played_recently": true
   },
   {
    "code": "015152",
@@ -3456,7 +4704,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1751,
    "break_even": 4.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.7,
+   "last_change": -0.3,
+   "last4_average": -0.8,
+   "played_recently": true
   },
   {
    "code": "015153",
@@ -3467,7 +4719,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.2248,
    "break_even": 8.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -3.4,
+   "last_change": -0.5,
+   "last4_average": -0.2,
+   "played_recently": true
   },
   {
    "code": "015159",
@@ -3478,7 +4734,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.1704,
    "break_even": null,
-   "break_even_any": true
+   "break_even_any": true,
+   "season_change": 0.0,
+   "last_change": 0.0,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "015160",
@@ -3489,7 +4749,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1131,
    "break_even": 8.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.6,
+   "last_change": -0.1,
+   "last4_average": 13.8,
+   "played_recently": true
   },
   {
    "code": "015161",
@@ -3500,7 +4764,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.026,
    "break_even": 4.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.2,
+   "last_change": -0.1,
+   "last4_average": 10.0,
+   "played_recently": true
   },
   {
    "code": "015162",
@@ -3511,7 +4779,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0575,
    "break_even": 8.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": -0.1,
+   "last4_average": 8.5,
+   "played_recently": true
   },
   {
    "code": "015163",
@@ -3522,7 +4794,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.2,
+   "last_change": -0.1,
+   "last4_average": 10.2,
+   "played_recently": true
   },
   {
    "code": "015164",
@@ -3533,7 +4809,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0746,
    "break_even": 9.3,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.8,
+   "last_change": 0.5,
+   "last4_average": 9.2,
+   "played_recently": true
   },
   {
    "code": "015165",
@@ -3544,7 +4824,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.116,
    "break_even": 8.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.0,
+   "last_change": -0.4,
+   "last4_average": 0.8,
+   "played_recently": true
   },
   {
    "code": "015166",
@@ -3555,7 +4839,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1244,
    "break_even": 8.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.5,
+   "last_change": -0.1,
+   "last4_average": 6.5,
+   "played_recently": true
   },
   {
    "code": "015168",
@@ -3566,7 +4854,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.0814,
    "break_even": 10.1,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.1,
+   "last_change": -0.1,
+   "last4_average": 8.5,
+   "played_recently": true
   },
   {
    "code": "015244",
@@ -3577,7 +4869,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1114,
    "break_even": 5.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -2.0,
+   "last_change": -0.2,
+   "last4_average": 4.4,
+   "played_recently": true
   },
   {
    "code": "015396",
@@ -3588,7 +4884,11 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0087,
    "break_even": 9.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.4,
+   "last_change": 0.0,
+   "last4_average": 13.2,
+   "played_recently": true
   },
   {
    "code": "015397",
@@ -3599,7 +4899,11 @@
    "expected_change": -0.2,
    "expected_change_raw": -0.1903,
    "break_even": 5.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.6,
+   "last_change": -0.1,
+   "last4_average": -0.6,
+   "played_recently": true
   },
   {
    "code": "015398",
@@ -3610,7 +4914,11 @@
    "expected_change": -0.1,
    "expected_change_raw": -0.1,
    "break_even": null,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -1.5,
+   "last_change": -0.1,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "015400",
@@ -3621,7 +4929,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0097,
    "break_even": 6.8,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.2,
+   "last_change": -0.3,
+   "last4_average": 6.0,
+   "played_recently": true
   },
   {
    "code": "015405",
@@ -3632,7 +4944,11 @@
    "expected_change": 0.1,
    "expected_change_raw": 0.0538,
    "break_even": 8.0,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.3,
+   "last_change": 0.2,
+   "last4_average": 9.4,
+   "played_recently": true
   },
   {
    "code": "015550",
@@ -3643,7 +4959,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.3212,
    "break_even": 7.6,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": null,
+   "last4_average": -2.0,
+   "played_recently": true
   },
   {
    "code": "015557",
@@ -3654,7 +4974,11 @@
    "expected_change": -0.3,
    "expected_change_raw": -0.3226,
    "break_even": 6.9,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.0,
+   "last_change": null,
+   "last4_average": null,
+   "played_recently": false
   },
   {
    "code": "JUJ",
@@ -3665,7 +4989,11 @@
    "expected_change": 0.0,
    "expected_change_raw": 0.0406,
    "break_even": 4.7,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": 0.1,
+   "last_change": 0.3,
+   "last4_average": 6.2,
+   "played_recently": true
   },
   {
    "code": "TGB",
@@ -3676,7 +5004,90 @@
    "expected_change": 0.0,
    "expected_change_raw": -0.0475,
    "break_even": 3.5,
-   "break_even_any": false
+   "break_even_any": false,
+   "season_change": -0.2,
+   "last_change": 0.2,
+   "last4_average": 6.0,
+   "played_recently": true
   }
- ]
+ ],
+ "risers": [
+  "014108",
+  "012878",
+  "008192",
+  "011247",
+  "009846"
+ ],
+ "fallers": [
+  "010568",
+  "004132",
+  "012707",
+  "012201",
+  "015153"
+ ],
+ "featured": {
+  "code": "014108",
+  "series": [
+   {
+    "round": 5,
+    "credits": 8.6,
+    "mark": "rose"
+   },
+   {
+    "round": 6,
+    "credits": 9.0,
+    "mark": "rose"
+   },
+   {
+    "round": 7,
+    "credits": 9.3,
+    "mark": "rose"
+   },
+   {
+    "round": 8,
+    "credits": 9.8,
+    "mark": "rose"
+   },
+   {
+    "round": 9,
+    "credits": 10.0,
+    "mark": "rose"
+   },
+   {
+    "round": 10,
+    "credits": 10.0,
+    "mark": "same"
+   },
+   {
+    "round": 11,
+    "credits": 10.8,
+    "mark": "rose"
+   },
+   {
+    "round": 12,
+    "credits": 10.8,
+    "mark": "same"
+   },
+   {
+    "round": 13,
+    "credits": 11.3,
+    "mark": "rose"
+   },
+   {
+    "round": 14,
+    "credits": 11.4,
+    "mark": "rose"
+   },
+   {
+    "round": 15,
+    "credits": 12.1,
+    "mark": "rose"
+   },
+   {
+    "round": 16,
+    "credits": 12.9,
+    "mark": "rose"
+   }
+  ]
+ }
 }
