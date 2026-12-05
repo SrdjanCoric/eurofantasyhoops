@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Card Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: the squad form on the left, laid out in the same groups as the card; the picture on the right. */
+  :root{
+    --bg:#15171b; --card:#20242a; --field:#15171b; --ink:#f1f2f4; --ink2:#a9afb9; --line:#ffffff1f;
+    --accent:#e2601f; --accent-text:#ffab78; --bad:#ff6b6b;
+    --font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px}
+  main{display:flex;flex-wrap:wrap;gap:28px;padding:24px;max-width:1440px;margin:0 auto;align-items:flex-start}
+  .editor{flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:16px}
+  .preview{flex:0 1 440px;min-width:280px;position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+  h1{font-size:22px;font-weight:800;margin:0 0 4px}
+  p{margin:0;color:var(--ink2);line-height:1.5;max-width:62ch}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .panel h2{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:800;margin:0 0 10px}
+  .panel h2 small{font-size:12px;font-weight:500;color:var(--ink2)}
+  .top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+  label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}
+  input,select{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;width:100%}
+  input::placeholder{color:#6f7682}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent-text);outline-offset:1px}
+  .grid{display:grid;grid-template-columns:minmax(150px,1.7fr) 66px 58px 70px 84px minmax(84px,.8fr) 44px 34px;gap:6px 8px;align-items:center}
+  .grid .h{font-size:11px;color:var(--ink2);padding-left:2px}
+  .grid .cap{justify-self:center;width:18px;height:18px;accent-color:var(--accent)}
+  .scroll{overflow-x:auto}
+  .scroll .grid{min-width:620px}
+  button{font:inherit;font-weight:700;color:var(--ink);background:#2b3038;border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+  button:hover{background:#343a44}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:#c2410c}
+  button.x{padding:0;width:32px;height:34px;font-weight:500;color:var(--ink2)}
+  .totals{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;font-variant-numeric:tabular-nums}
+  .totals b{display:block;font-size:22px}
+  .totals span{font-size:12px;color:var(--ink2)}
+  .totals .over b{color:var(--bad)}
+  .note{font-size:13px;color:var(--ink2)}
+  .warn{color:var(--bad)}
+  canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#000}
+  #msg{min-height:1.4em;font-size:13px;color:var(--accent-text)}
+</style>
+</head>
+<body>
+<main>
+  <section class="editor">
+    <div>
+      <h1>Team Card Maker</h1>
+      <p>Start typing a player's name and pick them from the list. Club, number, position, credits and next game fill in by themselves. You can change any of them.</p>
+    </div>
+
+    <div class="panel">
+      <div class="top">
+        <label class="f" style="flex:2 1 220px">Title on the card <input id="f-title"></label>
+        <label class="f" style="flex:1 1 130px">Round <input id="f-kicker"></label>
+        <label class="f" style="flex:0 1 150px">Budget in credits <input id="f-budget" type="number" step="0.1" min="0" placeholder="leave empty to hide"></label>
+      </div>
+    </div>
+
+    <div class="panel"><h2>Starting five <small>full points, on the court</small></h2><div class="scroll"><div class="grid" id="g-S"></div></div></div>
+    <div class="panel"><h2>Sixth man <small>full points</small></h2><div class="scroll"><div class="grid" id="g-X"></div></div></div>
+    <div class="panel"><h2>Bench <small>half points</small></h2><div class="scroll"><div class="grid" id="g-B"></div></div></div>
+    <div class="panel"><h2>Head coach</h2><div class="scroll"><div class="grid" id="g-HC"></div></div></div>
+
+    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" id="reset">Load the example team</button>
+      <button type="button" id="clear">Empty everything</button>
+    </div>
+    <p class="note">Prices in the list come from the project data of 2026-12-05. Check them against the app before you post.</p>
+  </section>
+
+  <section class="preview">
+    <div class="panel"><div class="totals" id="totals"></div><p class="note" id="checks" style="margin-top:8px"></p></div>
+    <canvas id="card" width="1080" height="1350" aria-label="Team card preview"></canvas>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="primary" id="dl">Download PNG</button>
+      <button type="button" id="copy">Copy picture</button>
+    </div>
+    <div id="msg" role="status"></div>
+  </section>
+</main>
+<datalist id="dl-players"></datalist>
+<datalist id="dl-coaches"></datalist>
+
+<script>
+"use strict";
+const DATA = {"players":[{"full":"Abdu Kone","last":"Kone","club":"BAR","no":"41","pos":"C","cr":4.0},{"full":"Agustin Ubal","last":"Ubal","club":"BAR","no":"11","pos":"G","cr":4.9},{"full":"Aj Lawson","last":"Lawson","club":"BAS","no":"00","pos":"G","cr":7.6},{"full":"Alberto Abalde","last":"Abalde","club":"MAD","no":"6","pos":"F","cr":5.9},{"full":"Alec Peters","last":"Peters","club":"MIL","no":"25","pos":"F","cr":9.8},{"full":"Aleksander Balcerowski","last":"Balcerowski","club":"BAR","no":"22","pos":"C","cr":8.3},{"full":"Alessandro Pajola","last":"Pajola","club":"PAR","no":"66","pos":"G","cr":7.5},{"full":"Aliou Diarra","last":"Diarra","club":"VIR","no":"31","pos":"C","cr":12.9},{"full":"Alize Johnson","last":"Johnson","club":"PRS","no":"24","pos":"F","cr":9.2},{"full":"Allan Dokossi","last":"Dokossi","club":"PRS","no":"13","pos":"C","cr":9.5},{"full":"Alvaro Cardenas","last":"Cardenas","club":"PAM","no":"23","pos":"G","cr":4.4},{"full":"Amir Coffey","last":"Coffey","club":"HTA","no":"7","pos":"F","cr":9.1},{"full":"Andreas Obst","last":"Obst","club":"MUN","no":"13","pos":"G","cr":9.1},{"full":"Andres Feliz","last":"Feliz","club":"MAD","no":"24","pos":"G","cr":10.0},{"full":"Ante Zizic","last":"Zizic","club":"BES","no":"41","pos":"C","cr":10.4},{"full":"Anthony Brown","last":"Brown","club":"BES","no":"21","pos":"F","cr":8.3},{"full":"Antonio Blakeney","last":"Blakeney","club":"HTA","no":"2","pos":"G","cr":9.5},{"full":"Antonio Reeves","last":"Reeves","club":"PAR","no":"12","pos":"G","cr":6.2},{"full":"Arijan Lakic","last":"Lakic","club":"PAR","no":"19","pos":"F","cr":4.2},{"full":"Armando Bacot","last":"Bacot","club":"TEL","no":"5","pos":"C","cr":5.8},{"full":"Armoni Brooks","last":"Brooks","club":"PAM","no":"12","pos":"G","cr":10.4},{"full":"Arnas Butkevicius","last":"Butkevicius","club":"ZAL","no":"51","pos":"F","cr":6.6},{"full":"Austin Wiley","last":"Wiley","club":"MUN","no":"50","pos":"C","cr":10.7},{"full":"Awudu Abass","last":"Abass","club":"VIR","no":"50","pos":"F","cr":4.4},{"full":"Azuolas Tubelis","last":"Tubelis","club":"ZAL","no":"10","pos":"F","cr":13.5},{"full":"Berk Ugurlu","last":"Ugurlu","club":"BES","no":"6","pos":"G","cr":4.0},{"full":"Bobi Klintman","last":"Klintman","club":"VIR","no":"34","pos":"C","cr":8.6},{"full":"Bodian Massa","last":"Massa","club":"ASV","no":"10","pos":"F","cr":5.6},{"full":"Bonzie Colson","last":"Colson","club":"TEL","no":"50","pos":"F","cr":10.3},{"full":"Both Gach","last":"Gach","club":"ASV","no":"14","pos":"F","cr":9.2},{"full":"Brancou Badio","last":"Badio","club":"PAN","no":"7","pos":"G","cr":6.1},{"full":"Braxton Key","last":"Key","club":"ULK","no":"12","pos":"F","cr":7.2},{"full":"Bruno Caboclo","last":"Caboclo","club":"HTA","no":"51","pos":"C","cr":6.1},{"full":"Bruno Fernando","last":"Fernando","club":"IST","no":"20","pos":"C","cr":10.7},{"full":"Bryant Dunston","last":"Dunston","club":"OLY","no":"42","pos":"C","cr":4.2},{"full":"Cameron Payne","last":"Payne","club":"IST","no":"15","pos":"G","cr":9.7},{"full":"Carlik Jones","last":"Jones","club":"PAR","no":"1","pos":"G","cr":15.9},{"full":"Carsen Edwards","last":"Edwards","club":"ZAL","no":"3","pos":"G","cr":11.2},{"full":"Chima Moneke","last":"Moneke","club":"RED","no":"95","pos":"F","cr":14.2},{"full":"Chris Duarte","last":"Duarte","club":"BAS","no":"27","pos":"G","cr":9.9},{"full":"Chris Jones","last":"Jones","club":"RED","no":"1","pos":"G","cr":11.5},{"full":"Chris Silva","last":"Silva","club":"PAR","no":"30","pos":"C","cr":5.1},{"full":"Christian Koloko","last":"Koloko","club":"RED","no":"20","pos":"C","cr":10.2},{"full":"Chuma Okeke","last":"Okeke","club":"MAD","no":"8","pos":"F","cr":8.8},{"full":"Clement Frisch","last":"Frisch","club":"BAS","no":"25","pos":"F","cr":5.1},{"full":"Codi Miller-Mcintyre","last":"Miller-Mcintyre","club":"OLY","no":"11","pos":"G","cr":9.9},{"full":"Collin Malcolm","last":"Malcolm","club":"IST","no":"17","pos":"F","cr":10.8},{"full":"Conor Morgan","last":"Morgan","club":"BES","no":"9","pos":"F","cr":7.7},{"full":"Cory Joseph","last":"Joseph","club":"OLY","no":"34","pos":"G","cr":7.2},{"full":"DaQuan Jeffries","last":"Jeffries","club":"BES","no":"2","pos":"F","cr":7.0},{"full":"Damian Jones","last":"Jones","club":"MAD","no":"30","pos":"C","cr":7.9},{"full":"Damion Baugh","last":"Baugh","club":"BAS","no":"29","pos":"G","cr":6.9},{"full":"Dan Oturu","last":"Oturu","club":"HTA","no":"25","pos":"C","cr":13.5},{"full":"Daniel Hackett","last":"Hackett","club":"VIR","no":"23","pos":"G","cr":4.5},{"full":"Daniel Theis","last":"Theis","club":"TEL","no":"23","pos":"C","cr":10.3},{"full":"Dario Brizuela","last":"Brizuela","club":"BAR","no":"8","pos":"G","cr":6.7},{"full":"Dario Saric","last":"Saric","club":"IST","no":"5","pos":"F","cr":14.2},{"full":"Darius Thompson","last":"Thompson","club":"MIL","no":"13","pos":"G","cr":7.9},{"full":"Daron Russell","last":"Russell","club":"IST","no":"11","pos":"G","cr":7.6},{"full":"Daulton Hommes","last":"Hommes","club":"PRS","no":"34","pos":"F","cr":4.7},{"full":"David Dejulius","last":"Dejulius","club":"BES","no":"5","pos":"G","cr":8.2},{"full":"David Kramer","last":"Kramer","club":"RED","no":"44","pos":"G","cr":4.6},{"full":"David Lighty","last":"Lighty","club":"ASV","no":"23","pos":"F","cr":4.1},{"full":"Davide Casarin","last":"Casarin","club":"VIR","no":"7","pos":"G","cr":4.0},{"full":"Davion Mintz","last":"Mintz","club":"DUB","no":"12","pos":"G","cr":4.7},{"full":"Davis Bertans","last":"Bertans","club":"DUB","no":"8","pos":"F","cr":4.0},{"full":"Deividas Sirvydis","last":"Sirvydis","club":"ZAL","no":"91","pos":"G","cr":4.0},{"full":"Dejan Davidovac","last":"Davidovac","club":"RED","no":"7","pos":"F","cr":4.7},{"full":"Derek  Willis","last":"Willis","club":"PAR","no":"35","pos":"F","cr":6.6},{"full":"Derrick Alston Jr.","last":"Alston Jr.","club":"VIR","no":"21","pos":"F","cr":8.5},{"full":"Devin Booker","last":"Booker","club":"MIL","no":"31","pos":"C","cr":7.8},{"full":"Devon Dotson","last":"Dotson","club":"BES","no":"1","pos":"G","cr":8.8},{"full":"Devon Hall","last":"Hall","club":"MIL","no":"22","pos":"G","cr":8.7},{"full":"Diego Flaccadori","last":"Flaccadori","club":"MIL","no":"21","pos":"G","cr":4.0},{"full":"Dimitris Moraitis","last":"Moraitis","club":"PAN","no":"6","pos":"G","cr":4.0},{"full":"Dj Stewart","last":"Stewart","club":"BAS","no":"1","pos":"G","cr":8.8},{"full":"Donta Hall","last":"Hall","club":"OLY","no":"45","pos":"C","cr":10.0},{"full":"Dovydas Giedraitis","last":"Giedraitis","club":"ZAL","no":"9","pos":"G","cr":4.0},{"full":"Duane Washington","last":"Washington","club":"MUN","no":"4","pos":"G","cr":10.2},{"full":"Dustin Sleva","last":"Sleva","club":"ZAL","no":"14","pos":"F","cr":6.3},{"full":"Dwayne Bacon","last":"Bacon","club":"DUB","no":"3","pos":"F","cr":14.4},{"full":"Dwight Powell","last":"Powell","club":"ULK","no":"7","pos":"C","cr":8.4},{"full":"Dylan Osetkowski","last":"Osetkowski","club":"PAM","no":"21","pos":"F","cr":6.3},{"full":"Dzanan Musa","last":"Musa","club":"DUB","no":"13","pos":"G","cr":11.9},{"full":"Ebuka Izundu","last":"Izundu","club":"RED","no":"15","pos":"C","cr":6.8},{"full":"Edgaras Ulanovas","last":"Ulanovas","club":"ZAL","no":"92","pos":"F","cr":5.9},{"full":"Edwin Jackson","last":"Jackson","club":"ASV","no":"11","pos":"F","cr":4.1},{"full":"Eleftherios Mantzoukas","last":"Mantzoukas","club":"PAN","no":"72","pos":"F","cr":4.1},{"full":"Elie Okobo","last":"Okobo","club":"DUB","no":"0","pos":"G","cr":11.7},{"full":"Elijah Bryant","last":"Bryant","club":"HTA","no":"3","pos":"G","cr":17.4},{"full":"Ercan Osmani","last":"Osmani","club":"IST","no":"24","pos":"F","cr":6.3},{"full":"Erkan Yilmaz","last":"Yilmaz","club":"IST","no":"33","pos":"F","cr":4.0},{"full":"Ethan Thompson","last":"Thompson","club":"PAR","no":"5","pos":"G","cr":8.7},{"full":"Eugene German","last":"German","club":"HTA","no":"1","pos":"G","cr":5.3},{"full":"Eugene Omoruyi","last":"Omoruyi","club":"BES","no":"20","pos":"F","cr":10.0},{"full":"Evan Fournier","last":"Fournier","club":"OLY","no":"94","pos":"G","cr":10.4},{"full":"Facundo Campazzo","last":"Campazzo","club":"MAD","no":"7","pos":"G","cr":12.9},{"full":"Filip Petrusev","last":"Petrusev","club":"DUB","no":"30","pos":"F","cr":11.8},{"full":"Francesco Ferrari","last":"Ferrari","club":"VIR","no":"24","pos":"F","cr":4.0},{"full":"Frank Ntilikina","last":"Ntilikina","club":"PRS","no":"3","pos":"G","cr":6.6},{"full":"Furkan Korkmaz","last":"Korkmaz","club":"BES","no":"30","pos":"F","cr":6.6},{"full":"Gabriel Deck","last":"Deck","club":"MAD","no":"14","pos":"F","cr":6.6},{"full":"Gabriele Procida","last":"Procida","club":"MAD","no":"9","pos":"F","cr":5.2},{"full":"Garrison Mathews","last":"Mathews","club":"MIL","no":"24","pos":"G","cr":6.5},{"full":"Georgios Papagiannis","last":"Papagiannis","club":"IST","no":"9","pos":"C","cr":5.8},{"full":"Giampaolo Ricci","last":"Ricci","club":"MIL","no":"17","pos":"F","cr":4.2},{"full":"Gonzalo Corbalan","last":"Corbalan","club":"PAM","no":"15","pos":"G","cr":6.7},{"full":"Guerschon Yabusele","last":"Yabusele","club":"PAN","no":"28","pos":"F","cr":12.2},{"full":"Gur Lavi","last":"Lavi","club":"TEL","no":"4","pos":"F","cr":4.0},{"full":"Hugo Besson","last":"Besson","club":"ASV","no":"25","pos":"G","cr":9.1},{"full":"Iffe Lundberg","last":"Lundberg","club":"TEL","no":"0","pos":"G","cr":7.1},{"full":"Ignas Sargiunas","last":"Sargiunas","club":"ULK","no":"43","pos":"G","cr":4.8},{"full":"Isaac Bonga","last":"Bonga","club":"PAN","no":"32","pos":"F","cr":8.6},{"full":"Ish Wainright","last":"Wainright","club":"HTA","no":"24","pos":"F","cr":6.0},{"full":"Jacob Toppin","last":"Toppin","club":"HTA","no":"0","pos":"F","cr":7.3},{"full":"Jae Crowder","last":"Crowder","club":"ASV","no":"99","pos":"F","cr":9.1},{"full":"Jaime Pradilla","last":"Pradilla","club":"MAD","no":"4","pos":"F","cr":8.4},{"full":"Jared Butler","last":"Butler","club":"RED","no":"6","pos":"G","cr":8.9},{"full":"Jared Rhoden","last":"Rhoden","club":"PRS","no":"8","pos":"G","cr":9.9},{"full":"Jaron Blossomgame","last":"Blossomgame","club":"DUB","no":"4","pos":"F","cr":8.5},{"full":"Jasiel Rivero","last":"Rivero","club":"PAM","no":"41","pos":"C","cr":7.3},{"full":"Jason Burnell","last":"Burnell","club":"MIL","no":"0","pos":"F","cr":7.5},{"full":"Jaylen Hoard","last":"Hoard","club":"TEL","no":"1","pos":"F","cr":12.4},{"full":"Jaylen Nowell","last":"Nowell","club":"BES","no":"24","pos":"G","cr":8.4},{"full":"Jean Montero","last":"Montero","club":"OLY","no":"8","pos":"G","cr":13.9},{"full":"Jeremy Morgan","last":"Morgan","club":"PRS","no":"20","pos":"F","cr":4.0},{"full":"Jerian Grant","last":"Grant","club":"PAN","no":"22","pos":"G","cr":7.5},{"full":"Jimmy Clark III","last":"Clark III","club":"TEL","no":"2","pos":"G","cr":9.7},{"full":"Joel Ayayi","last":"Ayayi","club":"PRS","no":"11","pos":"G","cr":4.3},{"full":"Joel Bolomboy","last":"Bolomboy","club":"ASV","no":"21","pos":"C","cr":9.4},{"full":"Joel Parra","last":"Parra","club":"BAR","no":"44","pos":"F","cr":8.0},{"full":"Joffrey Lauvergne","last":"Lauvergne","club":"PAR","no":"77","pos":"C","cr":5.9},{"full":"Johannes Thiemann","last":"Thiemann","club":"MUN","no":"32","pos":"C","cr":10.7},{"full":"Johannes Voigtmann","last":"Voigtmann","club":"MUN","no":"7","pos":"C","cr":6.7},{"full":"John Dibartolomeo","last":"Dibartolomeo","club":"TEL","no":"12","pos":"G","cr":4.0},{"full":"Johnathan Motley","last":"Motley","club":"RED","no":"0","pos":"C","cr":7.6},{"full":"Johnny Juzang","last":"Juzang","club":"ULK","no":"9","pos":"F","cr":8.5},{"full":"Jonas Valanciunas","last":"Valanciunas","club":"ZAL","no":"17","pos":"C","cr":16.6},{"full":"Jordan Loyd","last":"Loyd","club":"IST","no":"3","pos":"G","cr":11.0},{"full":"Jordan Nwora","last":"Nwora","club":"RED","no":"33","pos":"F","cr":13.8},{"full":"Josep Puerto","last":"Puerto","club":"PAM","no":"2","pos":"G","cr":5.3},{"full":"Josh Nebo","last":"Nebo","club":"BAR","no":"32","pos":"C","cr":11.9},{"full":"Juan Nunez","last":"Nunez","club":"BAR","no":"17","pos":"G","cr":4.4},{"full":"Juancho Hernangomez","last":"Hernangomez","club":"PAN","no":"41","pos":"F","cr":9.7},{"full":"Justin Minaya","last":"Minaya","club":"BAR","no":"15","pos":"F","cr":6.2},{"full":"Justin Robinson","last":"Robinson","club":"BAR","no":"5","pos":"G","cr":12.3},{"full":"Justinian Jessup","last":"Jessup","club":"MUN","no":"10","pos":"G","cr":7.7},{"full":"Justus Hollatz","last":"Hollatz","club":"MUN","no":"21","pos":"G","cr":4.0},{"full":"Kai Jones","last":"Jones","club":"IST","no":"88","pos":"C","cr":8.0},{"full":"Kamar Baldwin","last":"Baldwin","club":"TEL","no":"44","pos":"G","cr":6.1},{"full":"Kameron Taylor","last":"Taylor","club":"PAM","no":"1","pos":"F","cr":11.9},{"full":"Kaodirichi Akobundu-Ehiogu","last":"Akobundu-Ehiogu","club":"ZAL","no":"2","pos":"C","cr":5.0},{"full":"Keaton Wallace","last":"Wallace","club":"TEL","no":"17","pos":"G","cr":7.4},{"full":"Keenan Evans","last":"Evans","club":"ZAL","no":"34","pos":"G","cr":7.7},{"full":"Kenan Kamenjas","last":"Kamenjas","club":"BAS","no":"34","pos":"C","cr":6.5},{"full":"Kendrick Nunn","last":"Nunn","club":"PAN","no":"25","pos":"G","cr":14.9},{"full":"Kenneth Faried","last":"Faried","club":"BAS","no":"35","pos":"C","cr":10.5},{"full":"Kessler Edwards","last":"Edwards","club":"VIR","no":"9","pos":"F","cr":8.5},{"full":"Kevarrius Hayes","last":"Hayes","club":"PAR","no":"13","pos":"C","cr":8.8},{"full":"Kevin Kokila","last":"Kokila","club":"VIR","no":"3","pos":"C","cr":6.7},{"full":"Kevin Punter","last":"Punter","club":"BAR","no":"0","pos":"G","cr":13.2},{"full":"Khadeen Carrington","last":"Carrington","club":"HTA","no":"5","pos":"G","cr":5.5},{"full":"Killian Hayes","last":"Hayes","club":"BAR","no":"9","pos":"G","cr":8.5},{"full":"Kobi Simmons","last":"Simmons","club":"BAS","no":"2","pos":"G","cr":8.7},{"full":"Konstantinos Mitoglou","last":"Mitoglou","club":"PAN","no":"44","pos":"F","cr":5.9},{"full":"Kosta Kondic","last":"Kondic","club":"DUB","no":"11","pos":"G","cr":4.0},{"full":"Kostas Papanikolaou","last":"Papanikolaou","club":"OLY","no":"16","pos":"F","cr":4.0},{"full":"Kostas Sloukas","last":"Sloukas","club":"PAN","no":"10","pos":"G","cr":9.0},{"full":"Kyle Allman","last":"Allman","club":"PAR","no":"0","pos":"G","cr":8.9},{"full":"Lamar Stevens","last":"Stevens","club":"PAR","no":"8","pos":"F","cr":8.5},{"full":"Leandro Bolmaro","last":"Bolmaro","club":"MIL","no":"10","pos":"G","cr":8.9},{"full":"Leopold Cavaliere","last":"Cavaliere","club":"PRS","no":"4","pos":"F","cr":4.1},{"full":"Lonnie Walker IV","last":"Walker IV","club":"BES","no":"4","pos":"G","cr":11.9},{"full":"Luca Vildoza","last":"Vildoza","club":"PAR","no":"1","pos":"G","cr":6.6},{"full":"Mamadi Diakite","last":"Diakite","club":"DUB","no":"1","pos":"C","cr":7.4},{"full":"Maodo Lo","last":"Lo","club":"ZAL","no":"12","pos":"G","cr":5.0},{"full":"Maozinha Pereira","last":"Pereira","club":"PRS","no":"45","pos":"F","cr":8.0},{"full":"Marc-owen Fodzo Dada","last":"Fodzo Dada","club":"ASV","no":"1","pos":"G","cr":5.1},{"full":"Marcelinho Huertas","last":"Huertas","club":"DUB","no":"9","pos":"G","cr":5.1},{"full":"Marcio Santos","last":"Santos","club":"BAS","no":"21","pos":"C","cr":7.7},{"full":"Marcus Bingham","last":"Bingham","club":"ULK","no":"30","pos":"C","cr":8.9},{"full":"Marcus Carr","last":"Carr","club":"VIR","no":"2","pos":"G","cr":9.4},{"full":"Marek Blazevic","last":"Blazevic","club":"ZAL","no":"22","pos":"C","cr":6.9},{"full":"Mario Nakic","last":"Nakic","club":"PAR","no":"7","pos":"F","cr":4.0},{"full":"Mario Saint-supery","last":"Saint-supery","club":"PAM","no":"17","pos":"G","cr":4.0},{"full":"Marius Grigonis","last":"Grigonis","club":"ZAL","no":"40","pos":"F","cr":8.0},{"full":"Marjon Beauchamp","last":"Beauchamp","club":"MUN","no":"3","pos":"F","cr":9.0},{"full":"Marko Guduric","last":"Guduric","club":"MIL","no":"23","pos":"G","cr":8.7},{"full":"Mathias Lessort","last":"Lessort","club":"PAN","no":"26","pos":"C","cr":15.3},{"full":"Mathis Dossou-yovo","last":"Dossou-yovo","club":"ASV","no":"12","pos":"F","cr":8.5},{"full":"Matteo Spagnolo","last":"Spagnolo","club":"BAS","no":"10","pos":"G","cr":5.4},{"full":"Matthew Strazel","last":"Strazel","club":"IST","no":"32","pos":"G","cr":11.8},{"full":"Max Shulga","last":"Shulga","club":"MAD","no":"2","pos":"G","cr":5.9},{"full":"Mbaye Ndiaye","last":"Ndiaye","club":"OLY","no":"24","pos":"F","cr":8.3},{"full":"Mckinley Wright","last":"Wright","club":"DUB","no":"25","pos":"G","cr":11.1},{"full":"Melih Mahmutoglu","last":"Mahmutoglu","club":"ULK","no":"10","pos":"G","cr":4.0},{"full":"Metecan Birsen","last":"Birsen","club":"BES","no":"11","pos":"F","cr":4.1},{"full":"Mfiondu Kabengele","last":"Kabengele","club":"DUB","no":"17","pos":"C","cr":15.9},{"full":"Mikael Jantunen","last":"Jantunen","club":"MAD","no":"20","pos":"F","cr":5.7},{"full":"Mike James","last":"James","club":"IST","no":"55","pos":"G","cr":14.5},{"full":"Miles Norris","last":"Norris","club":"MUN","no":"0","pos":"F","cr":7.6},{"full":"Mo Gueye","last":"Gueye","club":"PAM","no":"18","pos":"F","cr":6.2},{"full":"Moses Wright","last":"Wright","club":"MIL","no":"5","pos":"C","cr":15.5},{"full":"Mouhamed Faye","last":"Faye","club":"PRS","no":"15","pos":"C","cr":8.8},{"full":"Mouhamet Diouf","last":"Diouf","club":"VIR","no":"35","pos":"C","cr":8.8},{"full":"Moustapha Fall","last":"Fall","club":"PAN","no":"93","pos":"C","cr":6.4},{"full":"Nadir Hifi","last":"Hifi","club":"PRS","no":"2","pos":"G","cr":16.8},{"full":"Nathan Reuvers","last":"Reuvers","club":"PAM","no":"3","pos":"F","cr":8.9},{"full":"Nathan Sestina","last":"Sestina","club":"ASV","no":"77","pos":"F","cr":6.4},{"full":"Neal Sako","last":"Sako","club":"PAM","no":"12","pos":"C","cr":10.5},{"full":"Nemanja Dangubic","last":"Dangubic","club":"DUB","no":"2","pos":"F","cr":4.0},{"full":"Nick Smith Jr","last":"Smith Jr","club":"MAD","no":"1","pos":"G","cr":6.5},{"full":"Nick Weiler-Babb","last":"Weiler-Babb","club":"RED","no":"3","pos":"G","cr":7.2},{"full":"Nicola Akele","last":"Akele","club":"MIL","no":"45","pos":"F","cr":4.0},{"full":"Nicolo Melli","last":"Melli","club":"ULK","no":"4","pos":"F","cr":7.4},{"full":"Niels Giffey","last":"Giffey","club":"MUN","no":"5","pos":"F","cr":4.0},{"full":"Nigel Hayes-davis","last":"Hayes-davis","club":"PAN","no":"11","pos":"F","cr":12.5},{"full":"Nigel Williams-Goss","last":"Williams-Goss","club":"ZAL","no":"1","pos":"G","cr":8.2},{"full":"Nikola Djurisic","last":"Djurisic","club":"RED","no":"23","pos":"G","cr":4.0},{"full":"Nikola Milutinov","last":"Milutinov","club":"OLY","no":"33","pos":"C","cr":12.5},{"full":"Nikola Mirotic","last":"Mirotic","club":"PAM","no":"33","pos":"F","cr":11.6},{"full":"Nikola Tanaskovic","last":"Tanaskovic","club":"PAR","no":"10","pos":"C","cr":7.8},{"full":"Nikolaos Plotas","last":"Plotas","club":"OLY","no":"5","pos":"G","cr":4.0},{"full":"Nikos Rogkavopoulos","last":"Rogkavopoulos","club":"PAN","no":"17","pos":"F","cr":4.7},{"full":"Ognjen Dobric","last":"Dobric","club":"RED","no":"13","pos":"F","cr":4.3},{"full":"Olivier Nkamhoua","last":"Nkamhoua","club":"BAR","no":"13","pos":"F","cr":6.8},{"full":"Olivier Sarr","last":"Sarr","club":"MAD","no":"33","pos":"C","cr":7.3},{"full":"Omari Moore","last":"Moore","club":"PAM","no":"10","pos":"G","cr":5.9},{"full":"Omiros Netzipoglou","last":"Netzipoglou","club":"OLY","no":"21","pos":"G","cr":4.0},{"full":"Onuralp Bitim","last":"Bitim","club":"ULK","no":"17","pos":"F","cr":4.0},{"full":"Oscar Da Silva","last":"Da Silva","club":"MUN","no":"1","pos":"F","cr":8.2},{"full":"Oshae Brissett","last":"Brissett","club":"TEL","no":"10","pos":"F","cr":9.8},{"full":"Ousmane Diop","last":"Diop","club":"MIL","no":"6","pos":"C","cr":5.2},{"full":"Panagiotis Kalaitzakis","last":"Kalaitzakis","club":"PAN","no":"0","pos":"G","cr":4.0},{"full":"Patrick Baldwin Jr","last":"Baldwin Jr","club":"RED","no":"24","pos":"C","cr":8.1},{"full":"Patty Mills","last":"Mills","club":"ASV","no":"8","pos":"G","cr":12.2},{"full":"Perry Dozier","last":"Dozier","club":"IST","no":"15","pos":"G","cr":5.8},{"full":"Rasheed Bello","last":"Bello","club":"VIR","no":"0","pos":"G","cr":8.0},{"full":"Rj Cole","last":"Cole","club":"MIL","no":"2","pos":"G","cr":8.6},{"full":"Robert Franks","last":"Franks","club":"PAR","no":"22","pos":"F","cr":7.3},{"full":"Rodions Kurucs","last":"Kurucs","club":"BAS","no":"7","pos":"F","cr":5.9},{"full":"Rokas Jokubaitis","last":"Jokubaitis","club":"MUN","no":"31","pos":"G","cr":8.3},{"full":"Rolands Smits","last":"Smits","club":"BAS","no":"11","pos":"C","cr":8.9},{"full":"Roman Sorkin","last":"Sorkin","club":"TEL","no":"9","pos":"C","cr":11.3},{"full":"Saben Lee","last":"Lee","club":"ZAL","no":"7","pos":"G","cr":7.6},{"full":"Santi Yusta","last":"Yusta","club":"IST","no":"4","pos":"F","cr":7.2},{"full":"Sasha Vezenkov","last":"Vezenkov","club":"OLY","no":"14","pos":"F","cr":20.1},{"full":"Scottie Wilbekin","last":"Wilbekin","club":"BES","no":"12","pos":"G","cr":9.5},{"full":"Sebastian Herrera","last":"Herrera","club":"PRS","no":"7","pos":"G","cr":6.2},{"full":"Semi Ojeleye","last":"Ojeleye","club":"RED","no":"37","pos":"F","cr":7.4},{"full":"Sergio Llull","last":"Llull","club":"MAD","no":"23","pos":"G","cr":4.3},{"full":"Sertac Sanli","last":"Sanli","club":"ULK","no":"21","pos":"C","cr":4.0},{"full":"Shane Larkin","last":"Larkin","club":"ULK","no":"0","pos":"G","cr":11.9},{"full":"Shavon Shields","last":"Shields","club":"ULK","no":"31","pos":"F","cr":13.1},{"full":"Stanley Umude","last":"Umude","club":"BAR","no":"17","pos":"G","cr":7.1},{"full":"Stefan Joksimovic","last":"Joksimovic","club":"BAS","no":"77","pos":"F","cr":5.1},{"full":"Stefan Miljenovic","last":"Miljenovic","club":"RED","no":"2","pos":"G","cr":4.0},{"full":"Stefano Tonut","last":"Tonut","club":"MIL","no":"7","pos":"G","cr":4.0},{"full":"Sterling Brown","last":"Brown","club":"ZAL","no":"0","pos":"G","cr":9.7},{"full":"Sylvain Francisco","last":"Francisco","club":"PAN","no":"3","pos":"G","cr":13.0},{"full":"TJ Leaf","last":"Leaf","club":"TEL","no":"22","pos":"F","cr":7.8},{"full":"TJ Shorts","last":"Shorts","club":"PAM","no":"0","pos":"G","cr":17.2},{"full":"Tadas Sedekerskis","last":"Sedekerskis","club":"BAS","no":"8","pos":"F","cr":10.1},{"full":"Tai Odiase","last":"Odiase","club":"HTA","no":"21","pos":"C","cr":6.9},{"full":"Talen Horton-Tucker","last":"Horton-Tucker","club":"ULK","no":"8","pos":"G","cr":13.2},{"full":"Terry Tarpey","last":"Tarpey","club":"PRS","no":"3","pos":"G","cr":6.0},{"full":"Theo Maledon","last":"Maledon","club":"MAD","no":"12","pos":"G","cr":13.8},{"full":"Thomas Walkup","last":"Walkup","club":"DUB","no":"0","pos":"G","cr":6.4},{"full":"Timothé Luwawu-Cabarrot","last":"Luwawu-Cabarrot","club":"MAD","no":"3","pos":"F","cr":9.8},{"full":"Tj Warren","last":"Warren","club":"PRS","no":"1","pos":"F","cr":10.4},{"full":"Tobias Jensen","last":"Jensen","club":"MUN","no":"8","pos":"G","cr":4.8},{"full":"Tomas Satoransky","last":"Satoransky","club":"HTA","no":"13","pos":"G","cr":9.0},{"full":"Tomer Ginat","last":"Ginat","club":"HTA","no":"41","pos":"F","cr":4.0},{"full":"Tommaso Baldasso","last":"Baldasso","club":"VIR","no":"11","pos":"G","cr":4.0},{"full":"Tonye Jekiri","last":"Jekiri","club":"PAR","no":"23","pos":"C","cr":9.7},{"full":"Tornike Shengelia","last":"Shengelia","club":"DUB","no":"23","pos":"F","cr":9.9},{"full":"Tosan Evbuomwan","last":"Evbuomwan","club":"BAR","no":"20","pos":"F","cr":7.9},{"full":"Tremont Waters","last":"Waters","club":"ASV","no":"51","pos":"G","cr":9.3},{"full":"Trent Forrest","last":"Forrest","club":"ULK","no":"11","pos":"G","cr":8.2},{"full":"Trent Frazier","last":"Frazier","club":"VIR","no":"1","pos":"G","cr":9.0},{"full":"Tyler Dorsey","last":"Dorsey","club":"OLY","no":"22","pos":"G","cr":11.4},{"full":"Tyrese Martin","last":"Martin","club":"BAR","no":"4","pos":"F","cr":8.4},{"full":"Tyrique Jones","last":"Jones","club":"OLY","no":"88","pos":"C","cr":10.6},{"full":"Tyson Carter","last":"Carter","club":"RED","no":"11","pos":"G","cr":8.2},{"full":"Tyson Etienne","last":"Etienne","club":"PRS","no":"9","pos":"G","cr":8.8},{"full":"Tyson Ward","last":"Ward","club":"OLY","no":"3","pos":"F","cr":8.3},{"full":"Tyty Washington","last":"Washington","club":"ASV","no":"3","pos":"G","cr":9.4},{"full":"Umoja Gibson","last":"Gibson","club":"BAR","no":"2","pos":"G","cr":9.7},{"full":"Vanja Marinkovic","last":"Marinkovic","club":"PAR","no":"9","pos":"G","cr":4.2},{"full":"Vasilije Micic","last":"Micic","club":"HTA","no":"22","pos":"G","cr":12.1},{"full":"Vladimir Lucic","last":"Lucic","club":"MUN","no":"11","pos":"F","cr":8.8},{"full":"Wade Baldwin","last":"Baldwin","club":"ULK","no":"2","pos":"G","cr":13.3},{"full":"Walter Tavares","last":"Tavares","club":"MAD","no":"22","pos":"C","cr":14.4},{"full":"Wendell Moore","last":"Moore","club":"VIR","no":"8","pos":"G","cr":9.4},{"full":"Wenyen Gabriel","last":"Gabriel","club":"BES","no":"32","pos":"C","cr":8.0},{"full":"Will Clyburn","last":"Clyburn","club":"ULK","no":"21","pos":"F","cr":11.5},{"full":"William Rayman","last":"Rayman","club":"TEL","no":"11","pos":"F","cr":4.0},{"full":"Yam Madar","last":"Madar","club":"TEL","no":"26","pos":"G","cr":10.6},{"full":"Yves Pons","last":"Pons","club":"ASV","no":"35","pos":"F","cr":5.8},{"full":"Zach Leday","last":"Leday","club":"HTA","no":"16","pos":"F","cr":12.4},{"full":"Zacharie Perrin","last":"Perrin","club":"BAS","no":"52","pos":"C","cr":8.9}],"coaches":[{"full":"T. Parker","last":"Parker","club":"ASV","cr":4.0},{"full":"A. Sekulic","last":"Sekulic","club":"BAR","cr":6.8},{"full":"V. Perasovic","last":"Perasovic","club":"BAS","cr":4.7},{"full":"D. Alimpijevic","last":"Alimpijevic","club":"BES","cr":4.0},{"full":"X. Pascual","last":"Pascual","club":"DUB","cr":7.9},{"full":"D. Itoudis","last":"Itoudis","club":"HTA","cr":6.4},{"full":"P. Laso","last":"Laso","club":"IST","cr":5.9},{"full":"P. Martinez","last":"Martinez","club":"MAD","cr":9.2},{"full":"L. Banchi","last":"Banchi","club":"MIL","cr":4.8},{"full":"A. Gavel","last":"Gavel","club":"MUN","cr":4.0},{"full":"G. Bartzokas","last":"Bartzokas","club":"OLY","cr":10.8},{"full":"X. Albert","last":"Albert","club":"PAM","cr":8.3},{"full":"Z. Obradovic","last":"Obradovic","club":"PAN","cr":10.4},{"full":"J. Penarroya","last":"Penarroya","club":"PAR","cr":6.7},{"full":"M. Lefevre","last":"Lefevre","club":"PRS","cr":5.3},{"full":"I. Navarro","last":"Navarro","club":"RED","cr":5.8},{"full":"O. Kattash","last":"Kattash","club":"TEL","cr":4.0},{"full":"S. Jasikevicius","last":"Jasikevicius","club":"ULK","cr":8.4},{"full":"A. Mumbru","last":"Mumbru","club":"VIR","cr":4.3},{"full":"T. Masiulis","last":"Masiulis","club":"ZAL","cr":6.3}],"next":{"BES":"vs PAN","PAN":"@ BES","ZAL":"vs DUB","DUB":"@ ZAL","OLY":"vs ASV","ASV":"@ OLY","ULK":"vs IST","IST":"@ ULK","BAS":"@ ZAL","HTA":"vs ASV","MIL":"vs MUN","MUN":"@ MIL","PAM":"vs RED","RED":"@ PAM","PRS":"vs MAD","MAD":"@ PRS","VIR":"vs TEL","TEL":"@ VIR","PAR":"vs BAR","BAR":"@ PAR"}};
+const EXAMPLE = {"title": "100-credit team", "kicker": "Round 16", "budget": "100", "cap": 4, "S": [{"name": "Nunn", "pos": "G", "no": "25", "club": "PAN", "cr": "14.9", "next": "@ BES"}, {"name": "Feliz", "pos": "G", "no": "24", "club": "MAD", "cr": "10.0", "next": "@ PRS"}, {"name": "Tubelis", "pos": "F", "no": "10", "club": "ZAL", "cr": "13.5", "next": "vs DUB"}, {"name": "Grigonis", "pos": "F", "no": "40", "club": "ZAL", "cr": "8.0", "next": "vs DUB"}, {"name": "Diarra", "pos": "C", "no": "31", "club": "VIR", "cr": "12.9", "next": "vs TEL"}], "X": [{"name": "Madar", "pos": "G", "no": "26", "club": "TEL", "cr": "10.6", "next": "@ VIR"}], "B": [{"name": "Wilbekin", "pos": "G", "no": "12", "club": "BES", "cr": "9.5", "next": "vs PAN"}, {"name": "Diop", "pos": "C", "no": "6", "club": "MIL", "cr": "5.2", "next": "vs MUN"}, {"name": "Procida", "pos": "F", "no": "9", "club": "MAD", "cr": "5.2", "next": "@ PRS"}, {"name": "Davidovac", "pos": "F", "no": "7", "club": "RED", "cr": "4.7", "next": "@ PAM"}], "HC": [{"name": "Lefevre", "pos": "HC", "no": "", "club": "PRS", "cr": "5.3", "next": "vs MAD"}]};
+const KEY = "efh-team-card-v2"; // layout tweak 2
+const GROUPS = {S:5, X:1, B:4, HC:1};
+const blank = (g) => ({name:"", pos: g === "HC" ? "HC" : "G", no:"", club:"", cr:"", next:""});
+function fresh(){ const s = {title:"", kicker:"", budget:"", cap:-1, S:[], X:[], B:[], HC:[]}; for (const g in GROUPS) for (let i = 0; i < GROUPS[g]; i++) s[g].push(blank(g)); return s; }
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.S && s.S.length === 5) return s; }catch(e){} return structuredClone(EXAMPLE); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+let state = load();
+const $ = id => document.getElementById(id);
+const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : 0; };
+const fmt = n => (Math.round(n*10)/10).toFixed(1);
+const everyone = () => [...state.S, ...state.X, ...state.B, ...state.HC];
+
+/* ---------- pick lists ---------- */
+const byLabel = new Map();
+function fillLists(){
+  const add = (listId, rows, isCoach) => { const dl = $(listId); rows.forEach(r => { const label = `${r.full} (${r.club})`; byLabel.set(label.toLowerCase(), {...r, isCoach});
+    const o = document.createElement("option"); o.value = label; o.label = isCoach ? `Coach · ${r.cr} cr` : `${r.pos} · ${r.cr} cr`; dl.appendChild(o); }); };
+  add("dl-players", DATA.players, false); add("dl-coaches", DATA.coaches, true);
+}
+
+/* ---------- editor ---------- */
+function buildGroup(g){
+  const box = $("g-" + g); box.textContent = ""; const isHC = g === "HC";
+  const heads = ["Name (type to search)", isHC ? "" : "Position", isHC ? "" : "No.", "Club", "Credits", "Next game", g === "S" ? "Captain" : "", ""];
+  heads.forEach(t => { const d = document.createElement("div"); d.className = "h"; d.textContent = t; box.appendChild(d); });
+  state[g].forEach((p, i) => {
+    const mk = (key, attrs) => { const e = document.createElement("input"); e.id = `${g}${i}-${key}`; e.value = p[key] ?? ""; e.setAttribute("aria-label", key); Object.assign(e, attrs || {});
+      e.addEventListener("input", () => { p[key] = e.value; if (key === "name") tryPick(g, i, e.value); changed(); }); return e; };
+    box.appendChild(mk("name", {placeholder: isHC ? "Coach name" : "Player name", autocomplete: "off"})).setAttribute("list", isHC ? "dl-coaches" : "dl-players");
+    if (isHC){ box.appendChild(document.createElement("div")); box.appendChild(document.createElement("div")); }
+    else {
+      const s = document.createElement("select"); s.id = `${g}${i}-pos`; s.setAttribute("aria-label", "position"); ["G","F","C"].forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; s.appendChild(o); });
+      s.value = p.pos; s.addEventListener("change", () => { p.pos = s.value; changed(); }); box.appendChild(s);
+      box.appendChild(mk("no", {maxLength: 2, inputMode: "numeric"}));
+    }
+    box.appendChild(mk("club", {maxLength: 4}));
+    box.appendChild(mk("cr", {inputMode: "decimal", placeholder: "0.0"}));
+    box.appendChild(mk("next", {placeholder: "vs BAR / @ BAY", maxLength: 8}));
+    if (g === "S"){ const c = document.createElement("input"); c.type = "radio"; c.name = "cap"; c.className = "cap"; c.id = `S${i}-cap`; c.checked = state.cap === i; c.setAttribute("aria-label", "captain");
+      c.addEventListener("change", () => { state.cap = i; changed(); }); box.appendChild(c); } else box.appendChild(document.createElement("div"));
+    const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "✕"; x.title = "Empty this slot"; x.setAttribute("aria-label", "Empty this slot");
+    x.addEventListener("click", () => { state[g][i] = blank(g); if (g === "S" && state.cap === i) state.cap = -1; buildGroup(g); changed(); }); box.appendChild(x);
+  });
+}
+function tryPick(g, i, value){
+  const hit = byLabel.get(String(value).trim().toLowerCase()); if (!hit) return;
+  const nx = DATA.next[hit.club];
+  state[g][i] = {name: hit.last, pos: hit.isCoach ? "HC" : hit.pos, no: hit.no || "", club: hit.club, cr: String(hit.cr), next: nx || ""};
+  buildGroup(g);
+}
+function totals(){ const cr = everyone().reduce((s,p) => s + num(p.cr), 0); const b = state.budget === "" || state.budget == null ? null : num(state.budget); return {cr, budget: b, left: b == null ? null : b - cr}; }
+function showTotals(){
+  const t = totals(), over = t.left != null && t.left < -0.001; const box = $("totals"); box.textContent = "";
+  const items = [["Credits used", fmt(t.cr), over]]; if (t.budget != null) items.push(["Credits left", fmt(t.left), over]);
+  items.push(["Slots filled", everyone().filter(p => p.name).length + " of 11", false]);
+  items.forEach(([k,v,bad]) => { const d = document.createElement("div"); if (bad) d.className = "over"; const s = document.createElement("span"); s.textContent = k; const b = document.createElement("b"); b.textContent = v; d.append(s, b); box.appendChild(d); });
+  const notes = []; if (over) notes.push("The team costs more than the budget."); if (state.cap < 0 || !state.S[state.cap]?.name) notes.push("No captain is picked.");
+  $("checks").textContent = notes.join(" "); $("checks").className = "note" + (notes.length ? " warn" : "");
+}
+function changed(){ save(); showTotals(); draw(); }
+
+/* ---------- drawing ---------- */
+const W = 1080, H = 1350, cv = $("card"), ctx = cv.getContext("2d");
+const T = {bg:"#15171b", ink:"#f1f2f4", ink2:"#a9afb9", accent:"#e2601f", accentText:"#ffab78", panel:"#1f2329", panel2:"#282d35",
+  courtA:"#e9a25e", courtB:"#c9702a", paint:"#b85a1c", line:"rgba(255,255,255,.92)", plate:"#15171b"};
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
+function font(weight,size){ ctx.font = `${weight} ${size}px Rubik, system-ui, sans-serif`; }
+function fit(text, weight, size, maxW){ font(weight,size); while (ctx.measureText(text).width > maxW && size > 12){ size -= 1; font(weight,size); } return size; }
+function ball(x,y,r){
+  ctx.save(); ctx.fillStyle = T.accent; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); ctx.clip();
+  ctx.strokeStyle = T.bg; ctx.lineWidth = r*0.11;
+  ctx.beginPath(); ctx.moveTo(x-r,y); ctx.lineTo(x+r,y); ctx.moveTo(x,y-r); ctx.lineTo(x,y+r); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x-r*1.25,y,r*0.95,-1,1); ctx.stroke(); ctx.beginPath(); ctx.arc(x+r*1.25,y,r*0.95,Math.PI-1,Math.PI+1); ctx.stroke(); ctx.restore();
+}
+function header(){
+  const t = totals(), over = t.left != null && t.left < -0.001;
+  ball(86, 78, 32); ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  ctx.fillStyle = T.ink2; font(700, 22); ctx.fillText("EURO FANTASY HOOPS" + (state.kicker ? "  ·  " + state.kicker.toUpperCase() : ""), 140, 58);
+  ctx.fillStyle = T.ink; const ts = fit(state.title || "", 800, 56, 590); font(800, ts); ctx.fillText(state.title || "", 138, 112);
+  const bw = 230, bx = W-60-bw; rr(bx, 30, bw, 92, 16); ctx.fillStyle = over ? "#c0392b" : T.accent; ctx.fill();
+  ctx.textAlign = "center"; ctx.fillStyle = "#fff"; font(800, 42); ctx.fillText(fmt(t.cr), bx+bw/2, 80);
+  font(500, 17); ctx.fillStyle = "rgba(255,255,255,.88)"; ctx.fillText(t.budget != null ? "OF " + fmt(t.budget) + " CREDITS" : "CREDITS", bx+bw/2, 107);
+}
+function footer(){
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.fillStyle = T.ink2; font(500, 22); ctx.fillText("@EFHoops", 60, H-26);
+  ctx.textAlign = "right"; ctx.fillStyle = T.accentText; font(700, 24); ctx.fillText("eurofantasyhoops.com", W-60, H-26);
+}
+function court(x, y, w, h){
+  ctx.save(); rr(x,y,w,h,26); ctx.clip();
+  const g = ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,T.courtA); g.addColorStop(1,T.courtB); ctx.fillStyle = g; ctx.fillRect(x,y,w,h);
+  ctx.globalAlpha = .06; ctx.fillStyle = "#000"; for (let i = 0; i < 16; i += 2) ctx.fillRect(x + i*w/16, y, w/16, h); ctx.globalAlpha = 1;
+  const cx = x + w/2, kw = w*0.30, kh = h*0.42;
+  ctx.fillStyle = T.paint; ctx.fillRect(cx-kw/2, y, kw, kh);
+  ctx.strokeStyle = T.line; ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.strokeRect(cx-kw/2, y-4, kw, kh+4);
+  ctx.beginPath(); ctx.arc(cx, y+kh, kw/2, 0, Math.PI); ctx.stroke();
+  ctx.setLineDash([14,14]); ctx.beginPath(); ctx.arc(cx, y+kh, kw/2, Math.PI, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(cx-54, y+26); ctx.lineTo(cx+54, y+26); ctx.stroke();
+  const tx = w*0.44, ty = h*0.14;
+  ctx.beginPath(); ctx.moveTo(cx-tx, y-4); ctx.lineTo(cx-tx, y+ty); ctx.ellipse(cx, y+ty, tx, h*0.60, 0, Math.PI, 0, true); ctx.lineTo(cx+tx, y-4); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, y+h, w*0.12, Math.PI, Math.PI*2); ctx.stroke();
+  ctx.restore(); rr(x,y,w,h,26); ctx.strokeStyle = T.line; ctx.lineWidth = 5; ctx.stroke();
+}
+function shirtPath(cx, cy, s){
+  const X = v => cx + v*s, Y = v => cy + v*s; ctx.beginPath();
+  ctx.moveTo(X(-.44), Y(-.58)); ctx.lineTo(X(-.20), Y(-.58)); ctx.quadraticCurveTo(X(0), Y(-.26), X(.20), Y(-.58)); ctx.lineTo(X(.44), Y(-.58));
+  ctx.quadraticCurveTo(X(.30), Y(-.22), X(.50), Y(-.08)); ctx.lineTo(X(.50), Y(.58)); ctx.lineTo(X(-.50), Y(.58)); ctx.lineTo(X(-.50), Y(-.08));
+  ctx.quadraticCurveTo(X(-.30), Y(-.22), X(-.44), Y(-.58)); ctx.closePath();
+}
+/* One slot, drawn like the game's own: shirt, dark name plate, white box with credits and the next game. */
+function slot(p, cx, top, opts){
+  const s = SH, cw = 224, cy = top + s*0.60, isCoach = opts.coach, empty = !p.name;
+  ctx.save(); ctx.globalAlpha = empty ? .35 : 1;
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 16; ctx.shadowOffsetY = 7;
+  shirtPath(cx, cy, s); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+  ctx.lineWidth = 5; ctx.strokeStyle = "#15171b"; shirtPath(cx, cy, s); ctx.stroke();
+  ctx.save(); shirtPath(cx, cy, s); ctx.clip();
+  if (isCoach){ ctx.fillStyle = "#15171b"; ctx.beginPath(); ctx.moveTo(cx-9, cy-s*.30); ctx.lineTo(cx+9, cy-s*.30); ctx.lineTo(cx+13, cy+s*.30); ctx.lineTo(cx, cy+s*.46); ctx.lineTo(cx-13, cy+s*.30); ctx.closePath(); ctx.fillStyle = T.accent; ctx.fill(); }
+  else { ctx.fillStyle = T.accent; ctx.fillRect(cx-s, cy+s*0.42, s*2, s*0.08); }
+  ctx.restore();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (!isCoach && !empty){ ctx.fillStyle = "#15171b"; font(800, s*0.50); ctx.fillText(String(p.no || ""), cx, cy+s*0.04); }
+  if (opts.cap){ const r = 19, bx = cx + s*0.62, by = cy - s*0.30; ctx.beginPath(); ctx.arc(bx,by,r,0,Math.PI*2); ctx.fillStyle = "#ffd23f"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#15171b"; ctx.stroke(); ctx.fillStyle = "#15171b"; font(800, 22); ctx.fillText("C", bx, by+1); }
+  // name plate
+  const py = top + s*1.20 + 4, ph = 42; ctx.beginPath(); ctx.roundRect(cx-cw/2, py, cw, ph, [9,9,0,0]); ctx.fillStyle = T.plate; ctx.fill();
+  const tag = isCoach ? "HC" : (p.pos || ""), nm = empty ? "Empty" : p.name; font(500, 22); const tw = ctx.measureText(tag + "  ").width; const ns = fit(nm, 700, 25, cw - 18 - tw);
+  font(700, ns); const nw = ctx.measureText(nm).width; let x0 = cx - (tw + nw)/2; ctx.textAlign = "left";
+  font(500, 22); ctx.fillStyle = T.accentText; ctx.fillText(tag, x0, py+ph/2+1); font(700, ns); ctx.fillStyle = "#fff"; ctx.fillText(nm, x0+tw, py+ph/2+1);
+  ctx.fillStyle = T.accent; ctx.fillRect(cx-cw/2, py+ph, cw, 4);
+  // credits and next game
+  const iy = py+ph+4, ih = 64; ctx.beginPath(); ctx.roundRect(cx-cw/2, iy, cw, ih, [0,0,9,9]); ctx.fillStyle = "#fff"; ctx.fill();
+  // credits take the wider left part in big type; the next game sits on the right
+  const hasNext = !!p.next, split = cx - cw/2 + cw*0.56, lx = hasNext ? (cx - cw/2 + split)/2 : cx, mid = iy + ih/2 + 2;
+  const crT = empty ? "–" : fmt(num(p.cr)); font(800, 38); const cwid = ctx.measureText(crT).width; font(700, 17); const uw = ctx.measureText(" CR").width;
+  ctx.textAlign = "left"; ctx.fillStyle = "#111318"; font(800, 38); ctx.fillText(crT, lx - (cwid+uw)/2, mid);
+  ctx.fillStyle = "#4b5563"; font(700, 17); ctx.fillText(" CR", lx - (cwid+uw)/2 + cwid, mid + 7);
+  if (hasNext){ ctx.fillStyle = "#d1d5db"; ctx.fillRect(split-1, iy+12, 2, ih-24); const t = String(p.next).replace(/^vs/i, "vs").toUpperCase().replace(/^VS/, "vs");
+    ctx.textAlign = "center"; ctx.fillStyle = "#374151"; const fs = fit(t, 700, 24, cw*0.44 - 16); font(700, fs); ctx.fillText(t, (split + cx + cw/2)/2, mid); }
+  ctx.restore(); ctx.textBaseline = "alphabetic";
+}
+const SH = 62, SLOT_H = SH*1.20 + 4 + 42 + 4 + 64;   // about 198
+function draw(){
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = T.bg; ctx.fillRect(0,0,W,H);
+  header();
+  const x0 = 60, y0 = 146, cw = W-120, ch = 14 + SLOT_H*3 + 32 + 14; court(x0, y0, cw, ch);
+  const order = [["C", 14], ["F", 14 + SLOT_H + 16], ["G", 14 + (SLOT_H + 16)*2]];
+  const filledPos = p => p.name ? p.pos : null; const used = new Set();
+  order.forEach(([pos, dy]) => { const g = state.S.map((p,i) => [p,i]).filter(([p]) => filledPos(p) === pos); g.forEach(([,i]) => used.add(i)); place(g, y0+dy); });
+  function place(g, top){ const n = g.length; if (!n) return; const spread = Math.min(.40, .92/n); g.forEach(([p,i],k) => slot(p, x0 + cw*(.5 + (k-(n-1)/2)*spread), top, {cap: state.cap === i})); }
+  // lower panel: sixth man and coach on the left, bench on the right, as in the game
+  const py = y0 + ch + 14, ph = 44 + SLOT_H + 36 + SLOT_H + 16; rr(x0, py, cw, ph, 22); ctx.fillStyle = T.panel; ctx.fill();
+  const leftW = 300, gx = x0 + leftW; rr(gx, py+14, cw-leftW-14, ph-28, 16); ctx.fillStyle = T.panel2; ctx.fill();
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; font(700, 17); ctx.fillStyle = T.ink2;
+  ctx.fillText("6TH MAN  ·  FULL POINTS", x0 + leftW/2, py+32); ctx.fillText("BENCH  ·  HALF POINTS", gx + (cw-leftW-14)/2, py+40);
+  ctx.fillText("HEAD COACH", x0 + leftW/2, py + 44 + SLOT_H + 26);
+  slot(state.X[0], x0 + leftW/2, py+44, {});
+  slot(state.HC[0], x0 + leftW/2, py+44+SLOT_H+36, {coach:true});
+  const bw = cw-leftW-14; state.B.forEach((p,i) => slot(p, gx + bw*(i < 2 ? .28 + i*.44 : .28 + (i-2)*.44), py + 52 + (i < 2 ? 0 : SLOT_H+20), {}));
+  footer();
+}
+
+/* ---------- wiring ---------- */
+function bindText(id, key){ const el = $(id); el.value = state[key] ?? ""; el.addEventListener("input", () => { state[key] = el.value; changed(); }); }
+function rebuild(){ ["title","kicker","budget"].forEach(k => $("f-"+k).value = state[k] ?? ""); for (const g in GROUPS) buildGroup(g); showTotals(); draw(); }
+bindText("f-title","title"); bindText("f-kicker","kicker"); bindText("f-budget","budget");
+$("reset").addEventListener("click", () => { state = structuredClone(EXAMPLE); save(); rebuild(); });
+$("clear").addEventListener("click", () => { state = fresh(); save(); rebuild(); });
+const say = m => { $("msg").textContent = m; };
+$("dl").addEventListener("click", () => cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b);
+  a.download = (((state.kicker||"") + "-" + (state.title||"")).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "team-card") + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); say("Saved to your Downloads folder."); }, "image/png"));
+$("copy").addEventListener("click", () => cv.toBlob(async b => { try { await navigator.clipboard.write([new ClipboardItem({"image/png": b})]); say("Copied. Paste it straight into a post."); } catch(e){ say("This browser blocked copying. Use Download PNG instead."); } }, "image/png"));
+
+/* #shot shows only the picture at full size with the example team (used for check screenshots). */
+if (location.hash === "#shot"){ state = structuredClone(EXAMPLE); document.querySelector(".editor").style.display = "none"; document.querySelectorAll(".preview > :not(canvas)").forEach(e => e.style.display = "none");
+  document.querySelector("main").style.padding = "0"; document.querySelector(".preview").style.cssText = "flex:0 0 1080px;position:static"; cv.style.cssText = "width:1080px;border:0;border-radius:0"; }
+fillLists(); rebuild();
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("800 40px Rubik"), document.fonts.load("700 20px Rubik"), document.fonts.load("500 20px Rubik")]).then(draw).catch(() => {});
+</script>
+</body>
+</html>
