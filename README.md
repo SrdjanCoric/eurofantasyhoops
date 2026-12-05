@@ -222,6 +222,7 @@ cannot outweigh a season of real games.
 | `elfantasy project [--round N] [--team X] [--top N] [--explain]` | Projected PIR rankings |
 | `elfantasy player NAME` | One player's baseline, status and next fixture |
 | `elfantasy onoff NAME` | How the player does with and without each current teammate on the court; changes no tracked file (see below) |
+| `elfantasy domestic` | Per club: its domestic league or "no domestic data", Liga ACB regular-season games read and rejected, unmatched and ambiguous player lines, and the latest game read; then each rejected game and why; changes no tracked file (see below) |
 | `elfantasy report [--out F]` | Standalone HTML report |
 | `elfantasy export [--out F]` | JSON snapshot behind the report |
 | `elfantasy audit` | Cross-check every box score that was read |
@@ -265,6 +266,22 @@ empty (`no-play-by-play`), a club does not have exactly five starters in the box
 anyone's rebuilt time is more than 90 seconds off his box-score minutes (`minutes-mismatch`), or
 anyone's points, rebounds or assists counted from the events differ from his box score, or his PIR
 by more than 1 (`stats-mismatch`). Only left-out games the player played in are listed.
+
+**Domestic league games (`domestic`).** The Spanish EuroLeague clubs (Real Madrid, Barcelona,
+Baskonia, Valencia) also play the Liga ACB, and `elfantasy domestic` reads their finished
+regular-season games there; every other club shows "no domestic data". It asks for the ACB season
+calendar (`acb.com/es/liga/calendario`) once, then each finished game's statistics page on
+`live.acb.com` once, about four a week; a game more than two days old is kept in the cache for a
+year. Cup, Supercup and play-off games are not read. For each game a club keeps one line per
+player (minutes, points, rebounds, assists and PIR, the page's own `Val` column) under his league
+code, matched to the club's current EuroLeague roster by surname and first initial or first name,
+ignoring accents, case, dots, hyphens and a suffix such as "Jr". A line that fits no roster player
+(a domestic-only squad member) is dropped and counted as **unmatched**; a line that fits two is
+dropped and counted as **ambiguous**, and both players are kept as "unsure" for that game. A
+zero-minute line is a player who did not play. A game is **rejected** for a club, and listed under
+the table with its reason, when its statistics page cannot be read, has no table for the club, or
+the club's lines do not add up to its calendar score within 1 point. If one of the four clubs is
+missing from the calendar, the command stops with a message naming it.
 
 **Adding a new player.** `data/player-identity.json` ties each league player code to
 his fantasy-game id and page slug. When `elfantasy identity-check` lists a new player,
@@ -452,6 +469,7 @@ src/elfantasy/
   fantasy.py   PIR projection model
   playbyplay.py who was on the court, rebuilt from the play-by-play feed
   onoff.py     a player's numbers with and without each teammate
+  domestic.py  Liga ACB regular-season games of the Spanish clubs
   analyze.py   assembles everything into one league state
   cli.py       command line interface
 ```

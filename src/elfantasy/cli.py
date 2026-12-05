@@ -262,6 +262,51 @@ def cmd_onoff(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_domestic(args: argparse.Namespace) -> int:
+    from . import domestic
+
+    state = _state(args, with_injuries=False, with_preseason=False, read_only=True)
+    try:
+        reports = domestic.read(state.teams, state.players, ttl=0 if args.no_cache else None)
+    except domestic.MissingClub as error:
+        console.print(f"[red]{error}[/red]", soft_wrap=True)
+        return 1
+
+    table = Table(title=f"Domestic league games ({args.season} clubs)", box=box.SIMPLE_HEAD)
+    table.add_column("Club", no_wrap=True)
+    table.add_column("League", no_wrap=True)
+    for column in ("Read", "Rejected", "Unmatched", "Ambiguous"):
+        table.add_column(column, justify="right")
+    table.add_column("Latest game read", no_wrap=True)
+    for code in sorted(reports):
+        report = reports[code]
+        if not report.covered:
+            table.add_row(code, "no domestic data", "", "", "", "", "")
+            continue
+        latest = max(report.games, key=lambda game: game.start, default=None)
+        table.add_row(
+            code, report.league, str(len(report.games)), str(len(report.rejected)),
+            str(sum(game.unmatched for game in report.games)),
+            str(sum(game.ambiguous for game in report.games)),
+            f"{latest.start:%Y-%m-%d} v {latest.opponent}" if latest else "",
+        )
+    # Wider than the screen rather than cut: rich would shorten headings and names to "…".
+    screen = console.width
+    console.width = max(screen, console.measure(table, options=console.options.update_width(1000)).maximum)
+    try:
+        console.print(table)
+    finally:
+        console.width = screen
+
+    rejected = [(code, game) for code in sorted(reports) for game in reports[code].rejected]
+    if rejected:
+        console.print("Rejected games")
+        for code, game in rejected:
+            console.print(f"{code}  matchday {game.matchday}, {game.start:%Y-%m-%d} v {game.opponent}: "
+                          f"{game.reason}", soft_wrap=True)
+    return 0
+
+
 def cmd_export(args: argparse.Namespace) -> int:
     from pathlib import Path
 
@@ -767,6 +812,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("onoff", help="one player's numbers with and without each teammate")
     p.add_argument("name")
     p.set_defaults(func=cmd_onoff)
+
+    p = sub.add_parser(
+        "domestic", help="each club's Liga ACB regular-season games read; changes no tracked file"
+    )
+    p.set_defaults(func=cmd_domestic)
 
     return parser
 

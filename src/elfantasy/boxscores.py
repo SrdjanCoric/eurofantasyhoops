@@ -230,6 +230,9 @@ def _column_table(
     pir_header: str,
     team_from: Callable[[list[str], str], str],
     points_header: str | None = None,
+    rebounds_header: str | None = None,
+    assists_header: str | None = None,
+    ttl: int | None = None,
 ) -> BoxScore:
     """Read box scores from tables that publish a ready-made rating column.
 
@@ -237,14 +240,14 @@ def _column_table(
     source inserting a column does not silently shift the rating.
     """
     box = BoxScore(source, url)
-    for table in _TABLE.findall(get_text(url, suffix=".html")):
+    for table in _TABLE.findall(get_text(url, ttl=ttl, suffix=".html")):
         rows = _ROW.findall(table)
         if len(rows) < 2:
             continue
 
         # Some sources put a caption row ("Domicile: Orleans") above the column
         # headings, so the header is located rather than assumed to be first.
-        header_at = name_at = minutes_at = pir_at = points_at = None
+        header_at = name_at = minutes_at = pir_at = points_at = rebounds_at = assists_at = None
         for index, row in enumerate(rows[:4]):
             lower = [h.lower() for h in _cells(row)]
 
@@ -259,6 +262,8 @@ def _column_table(
                 # Points are optional: they let the fixture's score be checked
                 # against the table, but not every source prints them.
                 points_at = find(points_header) if points_header else None
+                rebounds_at = find(rebounds_header) if rebounds_header else None
+                assists_at = find(assists_header) if assists_header else None
                 break
 
         if header_at is None:
@@ -278,6 +283,8 @@ def _column_table(
                     name=name,
                     minutes=_minutes(cells[minutes_at]),
                     points=_number(cells[points_at]) if points_at is not None else 0.0,
+                    rebounds=_number(cells[rebounds_at]) if rebounds_at is not None else 0.0,
+                    assists=_number(cells[assists_at]) if assists_at is not None else 0.0,
                     reported_pir=_number(cells[pir_at]),
                 )
             )
@@ -423,7 +430,7 @@ def _euroleague_live(url: str) -> BoxScore:
 # --- ACB live match statistics ---------------------------------------------
 
 
-def _acb_live(url: str) -> BoxScore:
+def _acb_live(url: str, *, ttl: int | None = None) -> BoxScore:
     """Read ``live.acb.com``'s statistics tab, which renders both sides' tables.
 
     The page carries two empty skeleton tables (no header, skipped), the home
@@ -434,8 +441,9 @@ def _acb_live(url: str) -> BoxScore:
     box = _column_table(
         url, "acb-live",
         name_header="Player", minutes_header="Min", pir_header="Val",
-        points_header="Pts",
+        points_header="Pts", rebounds_header="TR", assists_header="As",
         team_from=lambda header, table: f"team {next(counter) + 1}",
+        ttl=ttl,
     )
     seen: list[tuple] = []
     teams: dict[str, list[PlayerLine]] = {}

@@ -44,6 +44,13 @@ sheet and could not be recomputed without re-reading the images. The X mirror
 moved as well: `api.vxtwitter.com` now answers with a Cloudflare challenge, and
 `api.fxtwitter.com/x/status/<id>` returns the same JSON.
 
+**Update: 5 December 2026.** Liga ACB regular-season games of the four Spanish
+EuroLeague clubs (Real Madrid, Barcelona, Baskonia, Valencia) are now read
+automatically by `elfantasy.domestic` from the ACB season calendar and each
+game's `live.acb.com` statistics page; `elfantasy domestic` shows what was read
+and rejected. Nothing needs transcribing for them. Other domestic leagues are
+not read yet.
+
 The inventory below is the **13 September handoff snapshot**; the current
 checked-in directory contains 59 manual game files after the updates above.
 
