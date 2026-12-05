@@ -1343,3 +1343,36 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .pl-teammates .wo-pick .sel{flex:1 1 0;width:0;min-width:0}
   .tw>table.dt tr.pick td:first-child{background:color-mix(in srgb,var(--accent) 11%,var(--card))}
 }
+
+/* the "Domestic league" cards: player page (components/PlayerDomestic, mock-up #pl-domestic), club page
+   (ClubDomestic, mock-up #domestic) and dashboard (DomesticDashboard, mock-up #dash-domestic). The
+   mock-up shows only the empty gap; the game blocks under "Between rounds" are ours. */
+.pl-domestic .ch{margin-bottom:4px}
+#domestic-table td:first-child,#domestic-players td:first-child{font-weight:700}
+#domestic-table .dom-day{font-weight:500}
+.dom-gap{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.dom-gap .lab{color:var(--ink)}
+.dom-gap .foot{margin:0}
+.dom-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:12.5px;color:var(--ink)}
+.domgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px 26px;align-items:start}
+.domgrid h3{margin:0 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.domgrid .dom-none{margin:10px 0 0}
+.dom-game{margin-top:10px;font-size:12.5px}
+.dom-line{margin:0;font-weight:700}
+.dom-played{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.dom-played a,.dom-dnp a{font-weight:700}
+.dom-played a:hover,.dom-dnp a:hover{color:var(--accent-text)}
+.dom-dnp{margin:4px 0 0;color:var(--ink2)}
+.dom-clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px 26px}
+.dom-club-head{display:flex;align-items:center;gap:8px;font-size:13px}
+.dom-club-head b{color:var(--ink)}
+.dom-cover{margin:10px 0 0}
+.dash-domestic{margin-bottom:14px}
+.dash-domestic .dom-none{margin:0}
+
+@media (max-width:720px){
+  .domgrid,.dom-clubs{grid-template-columns:minmax(0,1fr)}
+  #domestic-table td:first-child{white-space:normal;min-width:118px}
+  .dom-game,.dom-list{font-size:13px}
+  .dash-domestic{margin-bottom:10px}
+}

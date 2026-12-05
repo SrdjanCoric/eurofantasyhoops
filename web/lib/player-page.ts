@@ -65,6 +65,7 @@ import { shotMapProps, type ShotMapProps } from "@/lib/shot-map";
 import { shotZonesProps, type ShotZonesProps } from "@/lib/shot-zones";
 import { siteDataDir, type OnOffFile, type ShotsFile, type SiteData } from "@/lib/site-data";
 import { teammatesProps, type TeammatesProps } from "@/lib/teammates";
+import { playerDomesticProps, type PlayerDomesticProps } from "@/lib/domestic";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
 export type PlayerProfile = {
@@ -236,6 +237,7 @@ export type PlayerPageProps = {
   career: CareerCardProps;
   awards: AwardsCardProps;
   opponents: OpponentsCardProps;
+  domestic: PlayerDomesticProps;
   shotMap: ShotMapProps;
   shotZones: ShotZonesProps;
   teammates: TeammatesProps;
@@ -267,6 +269,7 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     career: careerCardProps(file.career, data.clubs, image),
     awards: awardsCardProps(data.roundAwards, player.code, file.profile.surname, data.meta.season_label),
     opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
+    domestic: playerDomesticProps(data, player),
     shotMap: shotMapProps(shots, data.meta.season_label),
     shotZones: shotZonesProps(shots.zones),
     teammates: teammatesProps(readOnOffFile(slug, dataDir), data, file.profile.surname, image),

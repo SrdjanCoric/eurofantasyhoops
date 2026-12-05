@@ -639,8 +639,8 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     from datetime import date, datetime, timezone
     from pathlib import Path
 
-    from . import (box_scores, earlier_seasons, identity, injury_list, onoff_files, overrides, playbyplay, shot_map, shots,
-                   site_data, site_images)
+    from . import (box_scores, domestic, earlier_seasons, identity, injury_list, onoff_files, overrides, playbyplay,
+                   shot_map, shots, site_data, site_images)
 
     try:
         images = site_images.enabled()
@@ -665,9 +665,15 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     season_shots = shots.fetch(state.season, state.games, ttl=0 if args.no_cache else None)
     rebuilt = playbyplay.fetch(state.season, state.games, state.gamelog, ttl=0 if args.no_cache else None)
     try:
+        leagues = domestic.read(state.teams, state.players, ttl=0 if args.no_cache else None)
+    except domestic.MissingClub as error:
+        console.print(f"[red]{error}[/red]", soft_wrap=True)
+        console.print("[red]Nothing written[/red]", soft_wrap=True)
+        return 1
+    try:
         files = site_data.build(
             state, identity_doc, club_table, now=datetime.now(timezone.utc), injuries=injuries, earlier=earlier,
-            shots=season_shots, rebuilt=rebuilt, say=lambda line: console.print(line, soft_wrap=True, markup=False),
+            shots=season_shots, rebuilt=rebuilt, domestic=leagues, say=lambda line: console.print(line, soft_wrap=True, markup=False),
         )
         site_data.check(files)
     except site_data.Refusal as refusal:

@@ -1,0 +1,4467 @@
+{
+ "leagues": [
+  {
+   "code": "acb",
+   "name": "Liga ACB"
+  }
+ ],
+ "clubs": {
+  "ASV": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-04T21:15:00Z",
+    "to": "2026-12-10T18:45:00Z"
+   },
+   "games": []
+  },
+  "BAR": {
+   "league": "acb",
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T21:45:00Z",
+    "to": "2026-12-11T19:45:00Z"
+   },
+   "games": [
+    {
+     "round": 1,
+     "date": "2026-09-26T19:00:00Z",
+     "opponent": "Leyma Coruña",
+     "home": true,
+     "club_score": 119,
+     "opponent_score": 101,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "009862",
+       "minutes": 19,
+       "points": 10,
+       "rebounds": 2,
+       "assists": 3,
+       "pir": 11
+      },
+      {
+       "player_code": "013855",
+       "minutes": 13,
+       "points": 8,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 4
+      },
+      {
+       "player_code": "015138",
+       "minutes": 22,
+       "points": 16,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 17
+      },
+      {
+       "player_code": "015139",
+       "minutes": 19,
+       "points": 8,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 8
+      },
+      {
+       "player_code": "014008",
+       "minutes": 13,
+       "points": 10,
+       "rebounds": 0,
+       "assists": 2,
+       "pir": 6
+      },
+      {
+       "player_code": "009992",
+       "minutes": 18,
+       "points": 15,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 15
+      },
+      {
+       "player_code": "010062",
+       "minutes": 8,
+       "points": 4,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 4
+      },
+      {
+       "player_code": "015140",
+       "minutes": 19,
+       "points": 10,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 10
+      },
+      {
+       "player_code": "010106",
+       "minutes": 14,
+       "points": 3,
+       "rebounds": 0,
+       "assists": 6,
+       "pir": 13
+      },
+      {
+       "player_code": "007553",
+       "minutes": 21,
+       "points": 21,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 30
+      },
+      {
+       "player_code": "015142",
+       "minutes": 14,
+       "points": 2,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 3
+      },
+      {
+       "player_code": "007464",
+       "minutes": 21,
+       "points": 12,
+       "rebounds": 2,
+       "assists": 3,
+       "pir": 18
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 2,
+     "date": "2026-10-04T17:00:00Z",
+     "opponent": "UCAM Murcia",
+     "home": false,
+     "club_score": 94,
+     "opponent_score": 100,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "009862",
+       "minutes": 23,
+       "points": 18,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 18
+      },
+      {
+       "player_code": "013855",
+       "minutes": 17,
+       "points": 10,
+       "rebounds": 1,
+       "assists": 2,
+       "pir": 0
+      },
+      {
+       "player_code": "015138",
+       "minutes": 21,
+       "points": 6,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 7
+      },
+      {
+       "player_code": "015139",
+       "minutes": 16,
+       "points": 2,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "014008",
+       "minutes": 24,
+       "points": 17,
+       "rebounds": 1,
+       "assists": 3,
+       "pir": 14
+      },
+      {
+       "player_code": "009992",
+       "minutes": 20,
+       "points": 7,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 4
+      },
+      {
+       "player_code": "015140",
+       "minutes": 22,
+       "points": 14,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 19
+      },
+      {
+       "player_code": "007553",
+       "minutes": 18,
+       "points": 12,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 16
+      },
+      {
+       "player_code": "015142",
+       "minutes": 14,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "007464",
+       "minutes": 24,
+       "points": 8,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 6
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 3,
+     "date": "2026-10-11T17:00:00Z",
+     "opponent": "Valencia Basket",
+     "home": true,
+     "club_score": 89,
+     "opponent_score": 86,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "009862",
+       "minutes": 24,
+       "points": 13,
+       "rebounds": 2,
+       "assists": 4,
+       "pir": 13
+      },
+      {
+       "player_code": "013855",
+       "minutes": 15,
+       "points": 1,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -10
+      },
+      {
+       "player_code": "015138",
+       "minutes": 26,
+       "points": 10,
+       "rebounds": 13,
+       "assists": 2,
+       "pir": 14
+      },
+      {
+       "player_code": "014008",
+       "minutes": 23,
+       "points": 12,
+       "rebounds": 2,
+       "assists": 6,
+       "pir": 14
+      },
+      {
+       "player_code": "009992",
+       "minutes": 15,
+       "points": 4,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 0
+      },
+      {
+       "player_code": "010062",
+       "minutes": 15,
+       "points": 7,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 11
+      },
+      {
+       "player_code": "015140",
+       "minutes": 9,
+       "points": 6,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 6
+      },
+      {
+       "player_code": "010106",
+       "minutes": 3,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "015141",
+       "minutes": 19,
+       "points": 7,
+       "rebounds": 8,
+       "assists": 0,
+       "pir": 12
+      },
+      {
+       "player_code": "007553",
+       "minutes": 14,
+       "points": 9,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 12
+      },
+      {
+       "player_code": "011199",
+       "minutes": 17,
+       "points": 12,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 17
+      },
+      {
+       "player_code": "007464",
+       "minutes": 21,
+       "points": 8,
+       "rebounds": 5,
+       "assists": 1,
+       "pir": 12
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 4,
+     "date": "2026-10-18T17:00:00Z",
+     "opponent": "Asisa Joventut",
+     "home": false,
+     "club_score": 89,
+     "opponent_score": 113,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "009862",
+       "minutes": 26,
+       "points": 7,
+       "rebounds": 0,
+       "assists": 4,
+       "pir": 7
+      },
+      {
+       "player_code": "013855",
+       "minutes": 16,
+       "points": 5,
+       "rebounds": 3,
+       "assists": 5,
+       "pir": 8
+      },
+      {
+       "player_code": "015138",
+       "minutes": 30,
+       "points": 21,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 23
+      },
+      {
+       "player_code": "015139",
+       "minutes": 10,
+       "points": 9,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 10
+      },
+      {
+       "player_code": "014008",
+       "minutes": 23,
+       "points": 12,
+       "rebounds": 0,
+       "assists": 2,
+       "pir": 9
+      },
+      {
+       "player_code": "010062",
+       "minutes": 12,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -6
+      },
+      {
+       "player_code": "015140",
+       "minutes": 3,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "010106",
+       "minutes": 3,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "015141",
+       "minutes": 17,
+       "points": 9,
+       "rebounds": 1,
+       "assists": 2,
+       "pir": 6
+      },
+      {
+       "player_code": "007553",
+       "minutes": 20,
+       "points": 10,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 10
+      },
+      {
+       "player_code": "011199",
+       "minutes": 17,
+       "points": 9,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 10
+      },
+      {
+       "player_code": "007464",
+       "minutes": 23,
+       "points": 7,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 8
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 5,
+     "date": "2026-10-24T19:00:00Z",
+     "opponent": "Casademont Zaragoza",
+     "home": true,
+     "club_score": 99,
+     "opponent_score": 81,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "009862",
+       "minutes": 19,
+       "points": 6,
+       "rebounds": 3,
+       "assists": 3,
+       "pir": 5
+      },
+      {
+       "player_code": "013855",
+       "minutes": 22,
+       "points": 8,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 3
+      },
+      {
+       "player_code": "015138",
+       "minutes": 12,
+       "points": 2,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "015139",
+       "minutes": 9,
+       "points": 2,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 6
+      },
+      {
+       "player_code": "009992",
+       "minutes": 15,
+       "points": 14,
+       "rebounds": 0,
+       "assists": 3,
+       "pir": 11
+      },
+      {
+       "player_code": "010062",
+       "minutes": 6,
+       "points": 3,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 2
+      },
+      {
+       "player_code": "015140",
+       "minutes": 23,
+       "points": 14,
+       "rebounds": 5,
+       "assists": 2,
+       "pir": 17
+      },
+      {
+       "player_code": "010106",
+       "minutes": 18,
+       "points": 23,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 22
+      },
+      {
+       "player_code": "015141",
+       "minutes": 16,
+       "points": 4,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 0
+      },
+      {
+       "player_code": "007553",
+       "minutes": 15,
+       "points": 2,
+       "rebounds": 4,
+       "assists": 3,
+       "pir": 7
+      },
+      {
+       "player_code": "015142",
+       "minutes": 23,
+       "points": 9,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 12
+      },
+      {
+       "player_code": "011199",
+       "minutes": 22,
+       "points": 12,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 18
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 6,
+     "date": "2026-11-01T18:00:00Z",
+     "opponent": "Unicaja",
+     "home": false,
+     "club_score": 92,
+     "opponent_score": 89,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "009862",
+       "minutes": 24,
+       "points": 13,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 13
+      },
+      {
+       "player_code": "015138",
+       "minutes": 20,
+       "points": 11,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 5
+      },
+      {
+       "player_code": "015139",
+       "minutes": 14,
+       "points": 9,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 9
+      },
+      {
+       "player_code": "014008",
+       "minutes": 16,
+       "points": 6,
+       "rebounds": 1,
+       "assists": 5,
+       "pir": 3
+      },
+      {
+       "player_code": "009992",
+       "minutes": 24,
+       "points": 10,
+       "rebounds": 3,
+       "assists": 3,
+       "pir": 12
+      },
+      {
+       "player_code": "010062",
+       "minutes": 14,
+       "points": 2,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 3
+      },
+      {
+       "player_code": "015140",
+       "minutes": 18,
+       "points": 8,
+       "rebounds": 7,
+       "assists": 1,
+       "pir": 15
+      },
+      {
+       "player_code": "015141",
+       "minutes": 20,
+       "points": 8,
+       "rebounds": 5,
+       "assists": 1,
+       "pir": 9
+      },
+      {
+       "player_code": "015142",
+       "minutes": 9,
+       "points": 3,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "011199",
+       "minutes": 22,
+       "points": 5,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 7
+      },
+      {
+       "player_code": "007464",
+       "minutes": 20,
+       "points": 17,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 17
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 7,
+     "date": "2026-11-08T11:00:00Z",
+     "opponent": "Río Breogán",
+     "home": true,
+     "club_score": 99,
+     "opponent_score": 91,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "009862",
+       "minutes": 12,
+       "points": 6,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 6
+      },
+      {
+       "player_code": "015138",
+       "minutes": 19,
+       "points": 10,
+       "rebounds": 10,
+       "assists": 5,
+       "pir": 22
+      },
+      {
+       "player_code": "015139",
+       "minutes": 11,
+       "points": 1,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "014008",
+       "minutes": 21,
+       "points": 13,
+       "rebounds": 0,
+       "assists": 3,
+       "pir": 7
+      },
+      {
+       "player_code": "009992",
+       "minutes": 24,
+       "points": 16,
+       "rebounds": 2,
+       "assists": 3,
+       "pir": 11
+      },
+      {
+       "player_code": "010062",
+       "minutes": 14,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "015140",
+       "minutes": 11,
+       "points": 11,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 15
+      },
+      {
+       "player_code": "015141",
+       "minutes": 9,
+       "points": 4,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "007553",
+       "minutes": 19,
+       "points": 14,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 21
+      },
+      {
+       "player_code": "015142",
+       "minutes": 18,
+       "points": 4,
+       "rebounds": 1,
+       "assists": 2,
+       "pir": 2
+      },
+      {
+       "player_code": "011199",
+       "minutes": 16,
+       "points": 4,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 4
+      },
+      {
+       "player_code": "007464",
+       "minutes": 25,
+       "points": 16,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 16
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 8,
+     "date": "2026-11-15T16:00:00Z",
+     "opponent": "Monbus Obradoiro",
+     "home": true,
+     "club_score": 108,
+     "opponent_score": 83,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015138",
+       "minutes": 22,
+       "points": 22,
+       "rebounds": 4,
+       "assists": 4,
+       "pir": 23
+      },
+      {
+       "player_code": "015139",
+       "minutes": 21,
+       "points": 11,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 14
+      },
+      {
+       "player_code": "014008",
+       "minutes": 15,
+       "points": 7,
+       "rebounds": 2,
+       "assists": 6,
+       "pir": 9
+      },
+      {
+       "player_code": "009992",
+       "minutes": 19,
+       "points": 17,
+       "rebounds": 3,
+       "assists": 4,
+       "pir": 18
+      },
+      {
+       "player_code": "010062",
+       "minutes": 21,
+       "points": 9,
+       "rebounds": 6,
+       "assists": 2,
+       "pir": 17
+      },
+      {
+       "player_code": "015140",
+       "minutes": 16,
+       "points": 7,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 7
+      },
+      {
+       "player_code": "007553",
+       "minutes": 19,
+       "points": 7,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 8
+      },
+      {
+       "player_code": "015142",
+       "minutes": 20,
+       "points": 6,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 10
+      },
+      {
+       "player_code": "011199",
+       "minutes": 17,
+       "points": 9,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 13
+      },
+      {
+       "player_code": "012879",
+       "minutes": 3,
+       "points": 2,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": 2
+      },
+      {
+       "player_code": "007464",
+       "minutes": 26,
+       "points": 11,
+       "rebounds": 2,
+       "assists": 3,
+       "pir": 14
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 9,
+     "date": "2026-11-22T17:00:00Z",
+     "opponent": "La Laguna Tenerife",
+     "home": false,
+     "club_score": 82,
+     "opponent_score": 94,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015139",
+       "minutes": 15,
+       "points": 3,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": -1
+      },
+      {
+       "player_code": "014008",
+       "minutes": 24,
+       "points": 4,
+       "rebounds": 0,
+       "assists": 3,
+       "pir": -3
+      },
+      {
+       "player_code": "009992",
+       "minutes": 25,
+       "points": 9,
+       "rebounds": 3,
+       "assists": 5,
+       "pir": 9
+      },
+      {
+       "player_code": "010062",
+       "minutes": 19,
+       "points": 15,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 16
+      },
+      {
+       "player_code": "015140",
+       "minutes": 11,
+       "points": 4,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 5
+      },
+      {
+       "player_code": "010106",
+       "minutes": 22,
+       "points": 9,
+       "rebounds": 6,
+       "assists": 4,
+       "pir": 12
+      },
+      {
+       "player_code": "007553",
+       "minutes": 19,
+       "points": 16,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 24
+      },
+      {
+       "player_code": "015142",
+       "minutes": 27,
+       "points": 5,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": -3
+      },
+      {
+       "player_code": "012879",
+       "minutes": 8,
+       "points": 10,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 15
+      },
+      {
+       "player_code": "007464",
+       "minutes": 30,
+       "points": 7,
+       "rebounds": 7,
+       "assists": 0,
+       "pir": 10
+      }
+     ],
+     "unsure": []
+    }
+   ]
+  },
+  "BAS": {
+   "league": "acb",
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T22:00:00Z",
+    "to": "2026-12-10T18:00:00Z"
+   },
+   "games": [
+    {
+     "round": 1,
+     "date": "2026-09-27T10:30:00Z",
+     "opponent": "Recoletas Salud San Pablo Burgos",
+     "home": false,
+     "club_score": 98,
+     "opponent_score": 97,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "011948",
+       "minutes": 13,
+       "points": 8,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 7
+      },
+      {
+       "player_code": "014734",
+       "minutes": 23,
+       "points": 13,
+       "rebounds": 1,
+       "assists": 2,
+       "pir": 12
+      },
+      {
+       "player_code": "014152",
+       "minutes": 17,
+       "points": 10,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 7
+      },
+      {
+       "player_code": "012700",
+       "minutes": 20,
+       "points": 7,
+       "rebounds": 4,
+       "assists": 3,
+       "pir": 9
+      },
+      {
+       "player_code": "014735",
+       "minutes": 24,
+       "points": 13,
+       "rebounds": 1,
+       "assists": 2,
+       "pir": 14
+      },
+      {
+       "player_code": "014107",
+       "minutes": 2,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -2
+      },
+      {
+       "player_code": "005713",
+       "minutes": 20,
+       "points": 4,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": -1
+      },
+      {
+       "player_code": "007230",
+       "minutes": 17,
+       "points": 8,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 16
+      },
+      {
+       "player_code": "008173",
+       "minutes": 7,
+       "points": 2,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 2
+      },
+      {
+       "player_code": "014736",
+       "minutes": 20,
+       "points": 9,
+       "rebounds": 3,
+       "assists": 7,
+       "pir": 17
+      },
+      {
+       "player_code": "014026",
+       "minutes": 14,
+       "points": 11,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 15
+      },
+      {
+       "player_code": "011284",
+       "minutes": 22,
+       "points": 13,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 15
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 2,
+     "date": "2026-10-04T17:00:00Z",
+     "opponent": "FIATC Girona",
+     "home": true,
+     "club_score": 118,
+     "opponent_score": 78,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "014734",
+       "minutes": 18,
+       "points": 9,
+       "rebounds": 2,
+       "assists": 3,
+       "pir": 10
+      },
+      {
+       "player_code": "014152",
+       "minutes": 18,
+       "points": 9,
+       "rebounds": 1,
+       "assists": 4,
+       "pir": 12
+      },
+      {
+       "player_code": "012700",
+       "minutes": 16,
+       "points": 3,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 5
+      },
+      {
+       "player_code": "014735",
+       "minutes": 13,
+       "points": 19,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 23
+      },
+      {
+       "player_code": "014107",
+       "minutes": 19,
+       "points": 11,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 9
+      },
+      {
+       "player_code": "005713",
+       "minutes": 16,
+       "points": 13,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 14
+      },
+      {
+       "player_code": "007230",
+       "minutes": 20,
+       "points": 11,
+       "rebounds": 9,
+       "assists": 4,
+       "pir": 21
+      },
+      {
+       "player_code": "008173",
+       "minutes": 17,
+       "points": 11,
+       "rebounds": 2,
+       "assists": 4,
+       "pir": 9
+      },
+      {
+       "player_code": "014736",
+       "minutes": 18,
+       "points": 6,
+       "rebounds": 0,
+       "assists": 3,
+       "pir": 6
+      },
+      {
+       "player_code": "013289",
+       "minutes": 16,
+       "points": 11,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 13
+      },
+      {
+       "player_code": "014026",
+       "minutes": 7,
+       "points": 4,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 7
+      },
+      {
+       "player_code": "011284",
+       "minutes": 21,
+       "points": 11,
+       "rebounds": 8,
+       "assists": 2,
+       "pir": 21
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 3,
+     "date": "2026-10-11T15:00:00Z",
+     "opponent": "Asisa Joventut",
+     "home": true,
+     "club_score": 93,
+     "opponent_score": 73,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "014734",
+       "minutes": 25,
+       "points": 9,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 6
+      },
+      {
+       "player_code": "014152",
+       "minutes": 25,
+       "points": 14,
+       "rebounds": 4,
+       "assists": 5,
+       "pir": 18
+      },
+      {
+       "player_code": "012700",
+       "minutes": 16,
+       "points": 7,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 4
+      },
+      {
+       "player_code": "014735",
+       "minutes": 23,
+       "points": 13,
+       "rebounds": 5,
+       "assists": 5,
+       "pir": 22
+      },
+      {
+       "player_code": "014107",
+       "minutes": 8,
+       "points": 6,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 4
+      },
+      {
+       "player_code": "005713",
+       "minutes": 25,
+       "points": 12,
+       "rebounds": 5,
+       "assists": 4,
+       "pir": 22
+      },
+      {
+       "player_code": "007230",
+       "minutes": 13,
+       "points": 7,
+       "rebounds": 6,
+       "assists": 0,
+       "pir": 14
+      },
+      {
+       "player_code": "008173",
+       "minutes": 11,
+       "points": 2,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 2
+      },
+      {
+       "player_code": "014736",
+       "minutes": 17,
+       "points": 8,
+       "rebounds": 2,
+       "assists": 4,
+       "pir": 12
+      },
+      {
+       "player_code": "013289",
+       "minutes": 15,
+       "points": 3,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": -1
+      },
+      {
+       "player_code": "011284",
+       "minutes": 22,
+       "points": 12,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 17
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 4,
+     "date": "2026-10-18T16:00:00Z",
+     "opponent": "La Laguna Tenerife",
+     "home": false,
+     "club_score": 77,
+     "opponent_score": 82,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "014734",
+       "minutes": 29,
+       "points": 11,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 11
+      },
+      {
+       "player_code": "012700",
+       "minutes": 27,
+       "points": 11,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 4
+      },
+      {
+       "player_code": "014107",
+       "minutes": 5,
+       "points": 2,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 5
+      },
+      {
+       "player_code": "005713",
+       "minutes": 13,
+       "points": 9,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 6
+      },
+      {
+       "player_code": "007230",
+       "minutes": 22,
+       "points": 7,
+       "rebounds": 7,
+       "assists": 1,
+       "pir": 16
+      },
+      {
+       "player_code": "008173",
+       "minutes": 21,
+       "points": 15,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 13
+      },
+      {
+       "player_code": "014736",
+       "minutes": 29,
+       "points": 5,
+       "rebounds": 1,
+       "assists": 7,
+       "pir": 11
+      },
+      {
+       "player_code": "013289",
+       "minutes": 5,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "014026",
+       "minutes": 24,
+       "points": 8,
+       "rebounds": 5,
+       "assists": 2,
+       "pir": 13
+      },
+      {
+       "player_code": "011284",
+       "minutes": 24,
+       "points": 9,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 5
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 5,
+     "date": "2026-10-25T16:00:00Z",
+     "opponent": "Valencia Basket",
+     "home": false,
+     "club_score": 75,
+     "opponent_score": 84,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "014734",
+       "minutes": 27,
+       "points": 11,
+       "rebounds": 8,
+       "assists": 2,
+       "pir": 10
+      },
+      {
+       "player_code": "012700",
+       "minutes": 23,
+       "points": 19,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 18
+      },
+      {
+       "player_code": "014107",
+       "minutes": 32,
+       "points": 10,
+       "rebounds": 4,
+       "assists": 4,
+       "pir": 9
+      },
+      {
+       "player_code": "008173",
+       "minutes": 23,
+       "points": 3,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 4
+      },
+      {
+       "player_code": "014736",
+       "minutes": 32,
+       "points": 9,
+       "rebounds": 3,
+       "assists": 5,
+       "pir": 11
+      },
+      {
+       "player_code": "013289",
+       "minutes": 14,
+       "points": 2,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 5
+      },
+      {
+       "player_code": "014026",
+       "minutes": 23,
+       "points": 12,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 11
+      },
+      {
+       "player_code": "011284",
+       "minutes": 26,
+       "points": 9,
+       "rebounds": 8,
+       "assists": 1,
+       "pir": 16
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 6,
+     "date": "2026-11-01T16:00:00Z",
+     "opponent": "Kids&Us Manresa",
+     "home": true,
+     "club_score": 106,
+     "opponent_score": 83,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "014734",
+       "minutes": 25,
+       "points": 16,
+       "rebounds": 0,
+       "assists": 2,
+       "pir": 11
+      },
+      {
+       "player_code": "014152",
+       "minutes": 23,
+       "points": 22,
+       "rebounds": 1,
+       "assists": 5,
+       "pir": 27
+      },
+      {
+       "player_code": "012700",
+       "minutes": 26,
+       "points": 17,
+       "rebounds": 4,
+       "assists": 3,
+       "pir": 19
+      },
+      {
+       "player_code": "014107",
+       "minutes": 23,
+       "points": 15,
+       "rebounds": 6,
+       "assists": 3,
+       "pir": 20
+      },
+      {
+       "player_code": "008173",
+       "minutes": 22,
+       "points": 10,
+       "rebounds": 2,
+       "assists": 5,
+       "pir": 11
+      },
+      {
+       "player_code": "014736",
+       "minutes": 12,
+       "points": 2,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "013289",
+       "minutes": 20,
+       "points": 5,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 12
+      },
+      {
+       "player_code": "014026",
+       "minutes": 28,
+       "points": 10,
+       "rebounds": 7,
+       "assists": 0,
+       "pir": 19
+      },
+      {
+       "player_code": "011284",
+       "minutes": 21,
+       "points": 9,
+       "rebounds": 7,
+       "assists": 2,
+       "pir": 19
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 7,
+     "date": "2026-11-07T20:00:00Z",
+     "opponent": "iLERNA Lleida",
+     "home": false,
+     "club_score": 98,
+     "opponent_score": 93,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "014734",
+       "minutes": 18,
+       "points": 12,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 7
+      },
+      {
+       "player_code": "014152",
+       "minutes": 29,
+       "points": 25,
+       "rebounds": 2,
+       "assists": 8,
+       "pir": 28
+      },
+      {
+       "player_code": "012700",
+       "minutes": 26,
+       "points": 12,
+       "rebounds": 3,
+       "assists": 3,
+       "pir": 21
+      },
+      {
+       "player_code": "014735",
+       "minutes": 23,
+       "points": 11,
+       "rebounds": 6,
+       "assists": 3,
+       "pir": 11
+      },
+      {
+       "player_code": "014107",
+       "minutes": 26,
+       "points": 15,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 11
+      },
+      {
+       "player_code": "008173",
+       "minutes": 17,
+       "points": 6,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 5
+      },
+      {
+       "player_code": "014736",
+       "minutes": 7,
+       "points": 3,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 2
+      },
+      {
+       "player_code": "014026",
+       "minutes": 27,
+       "points": 11,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 13
+      },
+      {
+       "player_code": "011284",
+       "minutes": 26,
+       "points": 3,
+       "rebounds": 5,
+       "assists": 2,
+       "pir": 7
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 8,
+     "date": "2026-11-15T18:00:00Z",
+     "opponent": "Real Madrid",
+     "home": true,
+     "club_score": 84,
+     "opponent_score": 98,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "014734",
+       "minutes": 20,
+       "points": 7,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 4
+      },
+      {
+       "player_code": "014152",
+       "minutes": 22,
+       "points": 6,
+       "rebounds": 3,
+       "assists": 4,
+       "pir": 4
+      },
+      {
+       "player_code": "012700",
+       "minutes": 18,
+       "points": 5,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 6
+      },
+      {
+       "player_code": "014735",
+       "minutes": 21,
+       "points": 13,
+       "rebounds": 2,
+       "assists": 5,
+       "pir": 15
+      },
+      {
+       "player_code": "014107",
+       "minutes": 15,
+       "points": 4,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 4
+      },
+      {
+       "player_code": "005713",
+       "minutes": 25,
+       "points": 9,
+       "rebounds": 7,
+       "assists": 2,
+       "pir": 7
+      },
+      {
+       "player_code": "008173",
+       "minutes": 8,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -6
+      },
+      {
+       "player_code": "007109",
+       "minutes": 21,
+       "points": 11,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 8
+      },
+      {
+       "player_code": "014736",
+       "minutes": 14,
+       "points": 12,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 11
+      },
+      {
+       "player_code": "014026",
+       "minutes": 13,
+       "points": 2,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": -2
+      },
+      {
+       "player_code": "008325",
+       "minutes": 24,
+       "points": 15,
+       "rebounds": 8,
+       "assists": 2,
+       "pir": 22
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 9,
+     "date": "2026-11-22T11:00:00Z",
+     "opponent": "Surne Bilbao",
+     "home": false,
+     "club_score": 80,
+     "opponent_score": 84,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "014152",
+       "minutes": 33,
+       "points": 20,
+       "rebounds": 2,
+       "assists": 5,
+       "pir": 19
+      },
+      {
+       "player_code": "012700",
+       "minutes": 28,
+       "points": 8,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 2
+      },
+      {
+       "player_code": "014735",
+       "minutes": 23,
+       "points": 6,
+       "rebounds": 3,
+       "assists": 5,
+       "pir": 6
+      },
+      {
+       "player_code": "014107",
+       "minutes": 7,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 2,
+       "pir": 3
+      },
+      {
+       "player_code": "005713",
+       "minutes": 12,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": -3
+      },
+      {
+       "player_code": "008173",
+       "minutes": 10,
+       "points": 3,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 2
+      },
+      {
+       "player_code": "007109",
+       "minutes": 14,
+       "points": 5,
+       "rebounds": 1,
+       "assists": 2,
+       "pir": -1
+      },
+      {
+       "player_code": "014736",
+       "minutes": 20,
+       "points": 3,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 2
+      },
+      {
+       "player_code": "014026",
+       "minutes": 20,
+       "points": 11,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 10
+      },
+      {
+       "player_code": "008325",
+       "minutes": 33,
+       "points": 24,
+       "rebounds": 12,
+       "assists": 1,
+       "pir": 39
+      }
+     ],
+     "unsure": []
+    }
+   ]
+  },
+  "BES": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-04T19:00:00Z",
+    "to": "2026-12-11T16:00:00Z"
+   },
+   "games": []
+  },
+  "DUB": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-04T20:00:00Z",
+    "to": "2026-12-11T16:00:00Z"
+   },
+   "games": []
+  },
+  "HTA": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T20:45:00Z",
+    "to": "2026-12-10T18:45:00Z"
+   },
+   "games": []
+  },
+  "IST": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T19:30:00Z",
+    "to": "2026-12-10T17:45:00Z"
+   },
+   "games": []
+  },
+  "MAD": {
+   "league": "acb",
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T21:45:00Z",
+    "to": "2026-12-10T19:45:00Z"
+   },
+   "games": [
+    {
+     "round": 1,
+     "date": "2026-09-27T17:00:00Z",
+     "opponent": "Unicaja",
+     "home": true,
+     "club_score": 89,
+     "opponent_score": 87,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015102",
+       "minutes": 14,
+       "points": 4,
+       "rebounds": 2,
+       "assists": 3,
+       "pir": 4
+      },
+      {
+       "player_code": "012080",
+       "minutes": 24,
+       "points": 14,
+       "rebounds": 5,
+       "assists": 1,
+       "pir": 12
+      },
+      {
+       "player_code": "010393",
+       "minutes": 20,
+       "points": 7,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 4
+      },
+      {
+       "player_code": "003733",
+       "minutes": 15,
+       "points": 9,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 8
+      },
+      {
+       "player_code": "005928",
+       "minutes": 21,
+       "points": 15,
+       "rebounds": 2,
+       "assists": 5,
+       "pir": 15
+      },
+      {
+       "player_code": "014006",
+       "minutes": 13,
+       "points": 2,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 4
+      },
+      {
+       "player_code": "007027",
+       "minutes": 24,
+       "points": 17,
+       "rebounds": 2,
+       "assists": 7,
+       "pir": 23
+      },
+      {
+       "player_code": "009005",
+       "minutes": 24,
+       "points": 9,
+       "rebounds": 8,
+       "assists": 0,
+       "pir": 8
+      },
+      {
+       "player_code": "005791",
+       "minutes": 20,
+       "points": 4,
+       "rebounds": 11,
+       "assists": 0,
+       "pir": 9
+      },
+      {
+       "player_code": "TGB",
+       "minutes": 5,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 0
+      },
+      {
+       "player_code": "015103",
+       "minutes": 16,
+       "points": 8,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 11
+      },
+      {
+       "player_code": "006833",
+       "minutes": 4,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": -2
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 2,
+     "date": "2026-10-04T10:30:00Z",
+     "opponent": "Monbus Obradoiro",
+     "home": false,
+     "club_score": 114,
+     "opponent_score": 107,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015244",
+       "minutes": 19,
+       "points": 10,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 2
+      },
+      {
+       "player_code": "015102",
+       "minutes": 4,
+       "points": 3,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "012080",
+       "minutes": 31,
+       "points": 25,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 20
+      },
+      {
+       "player_code": "010393",
+       "minutes": 20,
+       "points": 8,
+       "rebounds": 7,
+       "assists": 1,
+       "pir": 18
+      },
+      {
+       "player_code": "014006",
+       "minutes": 19,
+       "points": 8,
+       "rebounds": 5,
+       "assists": 4,
+       "pir": 13
+      },
+      {
+       "player_code": "008384",
+       "minutes": 14,
+       "points": 6,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 5
+      },
+      {
+       "player_code": "007027",
+       "minutes": 28,
+       "points": 25,
+       "rebounds": 3,
+       "assists": 7,
+       "pir": 38
+      },
+      {
+       "player_code": "012613",
+       "minutes": 19,
+       "points": 13,
+       "rebounds": 7,
+       "assists": 0,
+       "pir": 15
+      },
+      {
+       "player_code": "005791",
+       "minutes": 23,
+       "points": 8,
+       "rebounds": 8,
+       "assists": 0,
+       "pir": 11
+      },
+      {
+       "player_code": "TGB",
+       "minutes": 12,
+       "points": 2,
+       "rebounds": 1,
+       "assists": 4,
+       "pir": 4
+      },
+      {
+       "player_code": "011247",
+       "minutes": 27,
+       "points": 6,
+       "rebounds": 5,
+       "assists": 5,
+       "pir": 14
+      },
+      {
+       "player_code": "006833",
+       "minutes": 8,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -3
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 3,
+     "date": "2026-10-11T10:00:00Z",
+     "opponent": "Kids&Us Manresa",
+     "home": true,
+     "club_score": 120,
+     "opponent_score": 83,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015244",
+       "minutes": 17,
+       "points": 14,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 14
+      },
+      {
+       "player_code": "010393",
+       "minutes": 18,
+       "points": 10,
+       "rebounds": 9,
+       "assists": 1,
+       "pir": 16
+      },
+      {
+       "player_code": "003733",
+       "minutes": 16,
+       "points": 7,
+       "rebounds": 5,
+       "assists": 3,
+       "pir": 14
+      },
+      {
+       "player_code": "005928",
+       "minutes": 21,
+       "points": 8,
+       "rebounds": 5,
+       "assists": 8,
+       "pir": 11
+      },
+      {
+       "player_code": "014006",
+       "minutes": 19,
+       "points": 11,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 9
+      },
+      {
+       "player_code": "008384",
+       "minutes": 24,
+       "points": 15,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 13
+      },
+      {
+       "player_code": "007027",
+       "minutes": 13,
+       "points": 10,
+       "rebounds": 1,
+       "assists": 3,
+       "pir": 13
+      },
+      {
+       "player_code": "012613",
+       "minutes": 18,
+       "points": 9,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 14
+      },
+      {
+       "player_code": "005791",
+       "minutes": 12,
+       "points": 4,
+       "rebounds": 6,
+       "assists": 0,
+       "pir": 7
+      },
+      {
+       "player_code": "TGB",
+       "minutes": 12,
+       "points": 7,
+       "rebounds": 0,
+       "assists": 2,
+       "pir": 6
+      },
+      {
+       "player_code": "011247",
+       "minutes": 17,
+       "points": 9,
+       "rebounds": 5,
+       "assists": 4,
+       "pir": 16
+      },
+      {
+       "player_code": "006833",
+       "minutes": 14,
+       "points": 16,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 24
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 4,
+     "date": "2026-10-18T10:30:00Z",
+     "opponent": "Surne Bilbao",
+     "home": true,
+     "club_score": 119,
+     "opponent_score": 84,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015244",
+       "minutes": 17,
+       "points": 7,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 5
+      },
+      {
+       "player_code": "010393",
+       "minutes": 22,
+       "points": 7,
+       "rebounds": 9,
+       "assists": 0,
+       "pir": 14
+      },
+      {
+       "player_code": "003733",
+       "minutes": 17,
+       "points": 9,
+       "rebounds": 4,
+       "assists": 3,
+       "pir": 11
+      },
+      {
+       "player_code": "005928",
+       "minutes": 22,
+       "points": 6,
+       "rebounds": 1,
+       "assists": 14,
+       "pir": 14
+      },
+      {
+       "player_code": "008384",
+       "minutes": 20,
+       "points": 5,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 8
+      },
+      {
+       "player_code": "007027",
+       "minutes": 18,
+       "points": 13,
+       "rebounds": 7,
+       "assists": 3,
+       "pir": 24
+      },
+      {
+       "player_code": "012613",
+       "minutes": 18,
+       "points": 12,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 18
+      },
+      {
+       "player_code": "005791",
+       "minutes": 10,
+       "points": 3,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 5
+      },
+      {
+       "player_code": "TGB",
+       "minutes": 13,
+       "points": 19,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 17
+      },
+      {
+       "player_code": "011247",
+       "minutes": 13,
+       "points": 14,
+       "rebounds": 3,
+       "assists": 4,
+       "pir": 18
+      },
+      {
+       "player_code": "015103",
+       "minutes": 15,
+       "points": 13,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 14
+      },
+      {
+       "player_code": "006833",
+       "minutes": 14,
+       "points": 11,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 8
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 5,
+     "date": "2026-10-25T18:00:00Z",
+     "opponent": "iLERNA Lleida",
+     "home": false,
+     "club_score": 122,
+     "opponent_score": 86,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015244",
+       "minutes": 15,
+       "points": 7,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": -3
+      },
+      {
+       "player_code": "012080",
+       "minutes": 24,
+       "points": 31,
+       "rebounds": 5,
+       "assists": 2,
+       "pir": 35
+      },
+      {
+       "player_code": "010393",
+       "minutes": 16,
+       "points": 7,
+       "rebounds": 5,
+       "assists": 2,
+       "pir": 10
+      },
+      {
+       "player_code": "003733",
+       "minutes": 16,
+       "points": 9,
+       "rebounds": 7,
+       "assists": 0,
+       "pir": 13
+      },
+      {
+       "player_code": "005928",
+       "minutes": 18,
+       "points": 6,
+       "rebounds": 2,
+       "assists": 7,
+       "pir": 14
+      },
+      {
+       "player_code": "014006",
+       "minutes": 24,
+       "points": 2,
+       "rebounds": 2,
+       "assists": 4,
+       "pir": -1
+      },
+      {
+       "player_code": "007027",
+       "minutes": 20,
+       "points": 27,
+       "rebounds": 2,
+       "assists": 6,
+       "pir": 31
+      },
+      {
+       "player_code": "012613",
+       "minutes": 14,
+       "points": 8,
+       "rebounds": 7,
+       "assists": 2,
+       "pir": 12
+      },
+      {
+       "player_code": "005791",
+       "minutes": 16,
+       "points": 2,
+       "rebounds": 11,
+       "assists": 0,
+       "pir": 15
+      },
+      {
+       "player_code": "TGB",
+       "minutes": 11,
+       "points": 6,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 5
+      },
+      {
+       "player_code": "011247",
+       "minutes": 17,
+       "points": 15,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 16
+      },
+      {
+       "player_code": "006833",
+       "minutes": 11,
+       "points": 2,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 6
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 6,
+     "date": "2026-11-01T11:30:00Z",
+     "opponent": "Recoletas Salud San Pablo Burgos",
+     "home": true,
+     "club_score": 90,
+     "opponent_score": 79,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015102",
+       "minutes": 15,
+       "points": 14,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 15
+      },
+      {
+       "player_code": "012080",
+       "minutes": 20,
+       "points": 17,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 11
+      },
+      {
+       "player_code": "010393",
+       "minutes": 21,
+       "points": 9,
+       "rebounds": 9,
+       "assists": 3,
+       "pir": 23
+      },
+      {
+       "player_code": "003733",
+       "minutes": 16,
+       "points": 4,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 4
+      },
+      {
+       "player_code": "005928",
+       "minutes": 12,
+       "points": 7,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 10
+      },
+      {
+       "player_code": "014006",
+       "minutes": 19,
+       "points": 6,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 4
+      },
+      {
+       "player_code": "008384",
+       "minutes": 15,
+       "points": 0,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 1
+      },
+      {
+       "player_code": "005791",
+       "minutes": 14,
+       "points": 6,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 15
+      },
+      {
+       "player_code": "TGB",
+       "minutes": 19,
+       "points": 10,
+       "rebounds": 2,
+       "assists": 3,
+       "pir": 8
+      },
+      {
+       "player_code": "011247",
+       "minutes": 22,
+       "points": 4,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 0
+      },
+      {
+       "player_code": "015103",
+       "minutes": 10,
+       "points": 2,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 3
+      },
+      {
+       "player_code": "006833",
+       "minutes": 16,
+       "points": 11,
+       "rebounds": 9,
+       "assists": 0,
+       "pir": 17
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 7,
+     "date": "2026-11-08T18:00:00Z",
+     "opponent": "UCAM Murcia",
+     "home": true,
+     "club_score": 90,
+     "opponent_score": 71,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015102",
+       "minutes": 14,
+       "points": 2,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": -2
+      },
+      {
+       "player_code": "012080",
+       "minutes": 20,
+       "points": 10,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 4
+      },
+      {
+       "player_code": "010393",
+       "minutes": 25,
+       "points": 15,
+       "rebounds": 7,
+       "assists": 0,
+       "pir": 24
+      },
+      {
+       "player_code": "003733",
+       "minutes": 23,
+       "points": 12,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 12
+      },
+      {
+       "player_code": "008384",
+       "minutes": 22,
+       "points": 7,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 4
+      },
+      {
+       "player_code": "014384",
+       "minutes": 1,
+       "points": 3,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": 3
+      },
+      {
+       "player_code": "005791",
+       "minutes": 20,
+       "points": 10,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 17
+      },
+      {
+       "player_code": "TGB",
+       "minutes": 22,
+       "points": 3,
+       "rebounds": 4,
+       "assists": 6,
+       "pir": 6
+      },
+      {
+       "player_code": "011247",
+       "minutes": 21,
+       "points": 11,
+       "rebounds": 5,
+       "assists": 5,
+       "pir": 15
+      },
+      {
+       "player_code": "015103",
+       "minutes": 15,
+       "points": 13,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 12
+      },
+      {
+       "player_code": "006833",
+       "minutes": 18,
+       "points": 4,
+       "rebounds": 6,
+       "assists": 0,
+       "pir": 7
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 8,
+     "date": "2026-11-15T18:00:00Z",
+     "opponent": "Kosner Baskonia",
+     "home": false,
+     "club_score": 98,
+     "opponent_score": 84,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015102",
+       "minutes": 8,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -4
+      },
+      {
+       "player_code": "012080",
+       "minutes": 22,
+       "points": 14,
+       "rebounds": 2,
+       "assists": 4,
+       "pir": 15
+      },
+      {
+       "player_code": "010393",
+       "minutes": 16,
+       "points": 4,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 9
+      },
+      {
+       "player_code": "003733",
+       "minutes": 18,
+       "points": 6,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 7
+      },
+      {
+       "player_code": "014006",
+       "minutes": 16,
+       "points": 0,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "008384",
+       "minutes": 18,
+       "points": 8,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "007027",
+       "minutes": 16,
+       "points": 18,
+       "rebounds": 3,
+       "assists": 6,
+       "pir": 29
+      },
+      {
+       "player_code": "005791",
+       "minutes": 19,
+       "points": 10,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 15
+      },
+      {
+       "player_code": "TGB",
+       "minutes": 15,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": -5
+      },
+      {
+       "player_code": "011247",
+       "minutes": 24,
+       "points": 18,
+       "rebounds": 5,
+       "assists": 3,
+       "pir": 27
+      },
+      {
+       "player_code": "015103",
+       "minutes": 19,
+       "points": 18,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 21
+      },
+      {
+       "player_code": "006833",
+       "minutes": 9,
+       "points": 2,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 6
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 9,
+     "date": "2026-11-22T18:00:00Z",
+     "opponent": "Asisa Joventut",
+     "home": true,
+     "club_score": 91,
+     "opponent_score": 88,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "015102",
+       "minutes": 5,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -3
+      },
+      {
+       "player_code": "012080",
+       "minutes": 23,
+       "points": 12,
+       "rebounds": 1,
+       "assists": 2,
+       "pir": 8
+      },
+      {
+       "player_code": "010393",
+       "minutes": 28,
+       "points": 11,
+       "rebounds": 8,
+       "assists": 3,
+       "pir": 16
+      },
+      {
+       "player_code": "003733",
+       "minutes": 25,
+       "points": 12,
+       "rebounds": 5,
+       "assists": 4,
+       "pir": 11
+      },
+      {
+       "player_code": "008384",
+       "minutes": 11,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": -3
+      },
+      {
+       "player_code": "007027",
+       "minutes": 20,
+       "points": 10,
+       "rebounds": 4,
+       "assists": 5,
+       "pir": 15
+      },
+      {
+       "player_code": "005791",
+       "minutes": 20,
+       "points": 10,
+       "rebounds": 5,
+       "assists": 1,
+       "pir": 9
+      },
+      {
+       "player_code": "TGB",
+       "minutes": 11,
+       "points": 8,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 11
+      },
+      {
+       "player_code": "011247",
+       "minutes": 27,
+       "points": 23,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 22
+      },
+      {
+       "player_code": "015103",
+       "minutes": 20,
+       "points": 5,
+       "rebounds": 7,
+       "assists": 0,
+       "pir": 11
+      },
+      {
+       "player_code": "006833",
+       "minutes": 4,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -1
+      },
+      {
+       "player_code": "009213",
+       "minutes": 8,
+       "points": 0,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 2
+      }
+     ],
+     "unsure": []
+    }
+   ]
+  },
+  "MIL": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T20:45:00Z",
+    "to": "2026-12-10T19:30:00Z"
+   },
+   "games": []
+  },
+  "MUN": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T21:00:00Z",
+    "to": "2026-12-10T19:30:00Z"
+   },
+   "games": []
+  },
+  "OLY": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-04T21:15:00Z",
+    "to": "2026-12-11T19:15:00Z"
+   },
+   "games": []
+  },
+  "PAM": {
+   "league": "acb",
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T19:30:00Z",
+    "to": "2026-12-10T19:30:00Z"
+   },
+   "games": [
+    {
+     "round": 1,
+     "date": "2026-09-27T16:00:00Z",
+     "opponent": "iLERNA Lleida",
+     "home": true,
+     "club_score": 100,
+     "opponent_score": 105,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "012608",
+       "minutes": 22,
+       "points": 13,
+       "rebounds": 4,
+       "assists": 6,
+       "pir": 12
+      },
+      {
+       "player_code": "011217",
+       "minutes": 26,
+       "points": 13,
+       "rebounds": 5,
+       "assists": 6,
+       "pir": 18
+      },
+      {
+       "player_code": "006643",
+       "minutes": 12,
+       "points": 9,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 6
+      },
+      {
+       "player_code": "012738",
+       "minutes": 21,
+       "points": 8,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 3
+      },
+      {
+       "player_code": "011706",
+       "minutes": 19,
+       "points": 5,
+       "rebounds": 5,
+       "assists": 2,
+       "pir": 5
+      },
+      {
+       "player_code": "014741",
+       "minutes": 16,
+       "points": 7,
+       "rebounds": 0,
+       "assists": 5,
+       "pir": 4
+      },
+      {
+       "player_code": "013384",
+       "minutes": 17,
+       "points": 11,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "010545",
+       "minutes": 16,
+       "points": 7,
+       "rebounds": 5,
+       "assists": 1,
+       "pir": 14
+      },
+      {
+       "player_code": "014739",
+       "minutes": 6,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 0
+      },
+      {
+       "player_code": "014740",
+       "minutes": 16,
+       "points": 7,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 10
+      },
+      {
+       "player_code": "000796",
+       "minutes": 14,
+       "points": 14,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 14
+      },
+      {
+       "player_code": "011214",
+       "minutes": 17,
+       "points": 6,
+       "rebounds": 6,
+       "assists": 0,
+       "pir": 5
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 2,
+     "date": "2026-10-04T15:00:00Z",
+     "opponent": "Casademont Zaragoza",
+     "home": false,
+     "club_score": 97,
+     "opponent_score": 82,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "012608",
+       "minutes": 21,
+       "points": 21,
+       "rebounds": 2,
+       "assists": 5,
+       "pir": 26
+      },
+      {
+       "player_code": "011217",
+       "minutes": 20,
+       "points": 9,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 11
+      },
+      {
+       "player_code": "006643",
+       "minutes": 13,
+       "points": 16,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 20
+      },
+      {
+       "player_code": "012738",
+       "minutes": 17,
+       "points": 5,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "011706",
+       "minutes": 14,
+       "points": 6,
+       "rebounds": 0,
+       "assists": 2,
+       "pir": 1
+      },
+      {
+       "player_code": "014741",
+       "minutes": 19,
+       "points": 9,
+       "rebounds": 0,
+       "assists": 5,
+       "pir": 14
+      },
+      {
+       "player_code": "013384",
+       "minutes": 23,
+       "points": 4,
+       "rebounds": 4,
+       "assists": 4,
+       "pir": 3
+      },
+      {
+       "player_code": "010545",
+       "minutes": 18,
+       "points": 4,
+       "rebounds": 5,
+       "assists": 0,
+       "pir": 8
+      },
+      {
+       "player_code": "014739",
+       "minutes": 8,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -5
+      },
+      {
+       "player_code": "014740",
+       "minutes": 14,
+       "points": 5,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 3
+      },
+      {
+       "player_code": "000796",
+       "minutes": 21,
+       "points": 17,
+       "rebounds": 5,
+       "assists": 1,
+       "pir": 17
+      },
+      {
+       "player_code": "011214",
+       "minutes": 12,
+       "points": 1,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 1
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 3,
+     "date": "2026-10-11T17:00:00Z",
+     "opponent": "Barça",
+     "home": false,
+     "club_score": 86,
+     "opponent_score": 89,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "012608",
+       "minutes": 23,
+       "points": 19,
+       "rebounds": 1,
+       "assists": 4,
+       "pir": 22
+      },
+      {
+       "player_code": "011217",
+       "minutes": 24,
+       "points": 4,
+       "rebounds": 6,
+       "assists": 5,
+       "pir": 6
+      },
+      {
+       "player_code": "006643",
+       "minutes": 16,
+       "points": 5,
+       "rebounds": 7,
+       "assists": 3,
+       "pir": 15
+      },
+      {
+       "player_code": "012738",
+       "minutes": 13,
+       "points": 8,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 7
+      },
+      {
+       "player_code": "011706",
+       "minutes": 3,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 1
+      },
+      {
+       "player_code": "014741",
+       "minutes": 16,
+       "points": 4,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 7
+      },
+      {
+       "player_code": "010581",
+       "minutes": 22,
+       "points": 3,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 0
+      },
+      {
+       "player_code": "014115",
+       "minutes": 16,
+       "points": 9,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 5
+      },
+      {
+       "player_code": "013384",
+       "minutes": 22,
+       "points": 11,
+       "rebounds": 4,
+       "assists": 1,
+       "pir": 13
+      },
+      {
+       "player_code": "010545",
+       "minutes": 13,
+       "points": 6,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 6
+      },
+      {
+       "player_code": "000796",
+       "minutes": 20,
+       "points": 10,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 1
+      },
+      {
+       "player_code": "011214",
+       "minutes": 13,
+       "points": 7,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 7
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 4,
+     "date": "2026-10-18T15:00:00Z",
+     "opponent": "UCAM Murcia",
+     "home": true,
+     "club_score": 116,
+     "opponent_score": 93,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "012608",
+       "minutes": 20,
+       "points": 16,
+       "rebounds": 3,
+       "assists": 4,
+       "pir": 23
+      },
+      {
+       "player_code": "011217",
+       "minutes": 19,
+       "points": 4,
+       "rebounds": 5,
+       "assists": 4,
+       "pir": 9
+      },
+      {
+       "player_code": "006643",
+       "minutes": 19,
+       "points": 3,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 6
+      },
+      {
+       "player_code": "012738",
+       "minutes": 12,
+       "points": 3,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 2
+      },
+      {
+       "player_code": "011706",
+       "minutes": 13,
+       "points": 6,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 2
+      },
+      {
+       "player_code": "014741",
+       "minutes": 19,
+       "points": 12,
+       "rebounds": 3,
+       "assists": 4,
+       "pir": 10
+      },
+      {
+       "player_code": "010581",
+       "minutes": 16,
+       "points": 3,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 5
+      },
+      {
+       "player_code": "013384",
+       "minutes": 16,
+       "points": 16,
+       "rebounds": 4,
+       "assists": 3,
+       "pir": 21
+      },
+      {
+       "player_code": "010545",
+       "minutes": 19,
+       "points": 12,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 14
+      },
+      {
+       "player_code": "014740",
+       "minutes": 14,
+       "points": 6,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 4
+      },
+      {
+       "player_code": "000796",
+       "minutes": 13,
+       "points": 15,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 18
+      },
+      {
+       "player_code": "011214",
+       "minutes": 19,
+       "points": 20,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 25
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 5,
+     "date": "2026-10-25T16:00:00Z",
+     "opponent": "Kosner Baskonia",
+     "home": true,
+     "club_score": 84,
+     "opponent_score": 75,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "012608",
+       "minutes": 23,
+       "points": 18,
+       "rebounds": 5,
+       "assists": 4,
+       "pir": 25
+      },
+      {
+       "player_code": "011217",
+       "minutes": 24,
+       "points": 8,
+       "rebounds": 6,
+       "assists": 1,
+       "pir": 8
+      },
+      {
+       "player_code": "006643",
+       "minutes": 16,
+       "points": 0,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": -3
+      },
+      {
+       "player_code": "011706",
+       "minutes": 7,
+       "points": 2,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 0
+      },
+      {
+       "player_code": "014741",
+       "minutes": 17,
+       "points": 5,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 4
+      },
+      {
+       "player_code": "010581",
+       "minutes": 20,
+       "points": 6,
+       "rebounds": 6,
+       "assists": 0,
+       "pir": 7
+      },
+      {
+       "player_code": "013384",
+       "minutes": 18,
+       "points": 13,
+       "rebounds": 3,
+       "assists": 2,
+       "pir": 9
+      },
+      {
+       "player_code": "010545",
+       "minutes": 20,
+       "points": 15,
+       "rebounds": 10,
+       "assists": 0,
+       "pir": 25
+      },
+      {
+       "player_code": "014739",
+       "minutes": 9,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "014740",
+       "minutes": 15,
+       "points": 2,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": -6
+      },
+      {
+       "player_code": "000796",
+       "minutes": 15,
+       "points": 5,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": -3
+      },
+      {
+       "player_code": "011214",
+       "minutes": 15,
+       "points": 10,
+       "rebounds": 5,
+       "assists": 1,
+       "pir": 16
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 6,
+     "date": "2026-11-01T17:00:00Z",
+     "opponent": "MoraBanc Andorra",
+     "home": false,
+     "club_score": 111,
+     "opponent_score": 79,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "012608",
+       "minutes": 19,
+       "points": 8,
+       "rebounds": 1,
+       "assists": 5,
+       "pir": 15
+      },
+      {
+       "player_code": "011217",
+       "minutes": 19,
+       "points": 11,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 15
+      },
+      {
+       "player_code": "006643",
+       "minutes": 24,
+       "points": 13,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 14
+      },
+      {
+       "player_code": "011706",
+       "minutes": 16,
+       "points": 17,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 22
+      },
+      {
+       "player_code": "014741",
+       "minutes": 14,
+       "points": 0,
+       "rebounds": 1,
+       "assists": 5,
+       "pir": 2
+      },
+      {
+       "player_code": "010581",
+       "minutes": 21,
+       "points": 6,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 3
+      },
+      {
+       "player_code": "014115",
+       "minutes": 13,
+       "points": 8,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 7
+      },
+      {
+       "player_code": "013384",
+       "minutes": 16,
+       "points": 23,
+       "rebounds": 1,
+       "assists": 1,
+       "pir": 19
+      },
+      {
+       "player_code": "010545",
+       "minutes": 21,
+       "points": 8,
+       "rebounds": 11,
+       "assists": 0,
+       "pir": 16
+      },
+      {
+       "player_code": "014740",
+       "minutes": 17,
+       "points": 8,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 17
+      },
+      {
+       "player_code": "010754",
+       "minutes": 6,
+       "points": 2,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 1
+      },
+      {
+       "player_code": "011214",
+       "minutes": 15,
+       "points": 7,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 8
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 7,
+     "date": "2026-11-08T11:30:00Z",
+     "opponent": "Recoletas Salud San Pablo Burgos",
+     "home": false,
+     "club_score": 100,
+     "opponent_score": 93,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "012608",
+       "minutes": 23,
+       "points": 14,
+       "rebounds": 4,
+       "assists": 10,
+       "pir": 22
+      },
+      {
+       "player_code": "011217",
+       "minutes": 24,
+       "points": 11,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 8
+      },
+      {
+       "player_code": "006643",
+       "minutes": 20,
+       "points": 8,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 7
+      },
+      {
+       "player_code": "011706",
+       "minutes": 14,
+       "points": 9,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 13
+      },
+      {
+       "player_code": "014741",
+       "minutes": 13,
+       "points": 5,
+       "rebounds": 2,
+       "assists": 3,
+       "pir": 5
+      },
+      {
+       "player_code": "010581",
+       "minutes": 25,
+       "points": 15,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 18
+      },
+      {
+       "player_code": "014115",
+       "minutes": 5,
+       "points": 3,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 2
+      },
+      {
+       "player_code": "013384",
+       "minutes": 25,
+       "points": 15,
+       "rebounds": 5,
+       "assists": 2,
+       "pir": 16
+      },
+      {
+       "player_code": "010545",
+       "minutes": 16,
+       "points": 6,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 6
+      },
+      {
+       "player_code": "014740",
+       "minutes": 16,
+       "points": 4,
+       "rebounds": 2,
+       "assists": 1,
+       "pir": 2
+      },
+      {
+       "player_code": "010754",
+       "minutes": 2,
+       "points": 0,
+       "rebounds": 0,
+       "assists": 0,
+       "pir": -2
+      },
+      {
+       "player_code": "011214",
+       "minutes": 17,
+       "points": 10,
+       "rebounds": 5,
+       "assists": 2,
+       "pir": 16
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 8,
+     "date": "2026-11-15T11:00:00Z",
+     "opponent": "Leyma Coruña",
+     "home": true,
+     "club_score": 111,
+     "opponent_score": 97,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "012608",
+       "minutes": 18,
+       "points": 15,
+       "rebounds": 2,
+       "assists": 6,
+       "pir": 22
+      },
+      {
+       "player_code": "011217",
+       "minutes": 15,
+       "points": 10,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 11
+      },
+      {
+       "player_code": "006643",
+       "minutes": 17,
+       "points": 7,
+       "rebounds": 0,
+       "assists": 1,
+       "pir": 5
+      },
+      {
+       "player_code": "011706",
+       "minutes": 18,
+       "points": 6,
+       "rebounds": 1,
+       "assists": 5,
+       "pir": 5
+      },
+      {
+       "player_code": "014741",
+       "minutes": 18,
+       "points": 7,
+       "rebounds": 2,
+       "assists": 4,
+       "pir": 10
+      },
+      {
+       "player_code": "010581",
+       "minutes": 20,
+       "points": 9,
+       "rebounds": 5,
+       "assists": 1,
+       "pir": 12
+      },
+      {
+       "player_code": "014115",
+       "minutes": 17,
+       "points": 5,
+       "rebounds": 7,
+       "assists": 2,
+       "pir": 14
+      },
+      {
+       "player_code": "013384",
+       "minutes": 19,
+       "points": 25,
+       "rebounds": 1,
+       "assists": 0,
+       "pir": 19
+      },
+      {
+       "player_code": "010545",
+       "minutes": 20,
+       "points": 7,
+       "rebounds": 14,
+       "assists": 1,
+       "pir": 13
+      },
+      {
+       "player_code": "014739",
+       "minutes": 13,
+       "points": 11,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 10
+      },
+      {
+       "player_code": "010754",
+       "minutes": 11,
+       "points": 4,
+       "rebounds": 2,
+       "assists": 2,
+       "pir": 2
+      },
+      {
+       "player_code": "011214",
+       "minutes": 14,
+       "points": 5,
+       "rebounds": 4,
+       "assists": 0,
+       "pir": 5
+      }
+     ],
+     "unsure": []
+    },
+    {
+     "round": 9,
+     "date": "2026-11-22T16:00:00Z",
+     "opponent": "Río Breogán",
+     "home": true,
+     "club_score": 129,
+     "opponent_score": 111,
+     "in_gap": false,
+     "lines": [
+      {
+       "player_code": "012608",
+       "minutes": 18,
+       "points": 17,
+       "rebounds": 2,
+       "assists": 7,
+       "pir": 20
+      },
+      {
+       "player_code": "011217",
+       "minutes": 19,
+       "points": 13,
+       "rebounds": 3,
+       "assists": 3,
+       "pir": 16
+      },
+      {
+       "player_code": "006643",
+       "minutes": 19,
+       "points": 3,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 3
+      },
+      {
+       "player_code": "011706",
+       "minutes": 16,
+       "points": 13,
+       "rebounds": 3,
+       "assists": 4,
+       "pir": 15
+      },
+      {
+       "player_code": "014741",
+       "minutes": 15,
+       "points": 3,
+       "rebounds": 0,
+       "assists": 4,
+       "pir": 3
+      },
+      {
+       "player_code": "010581",
+       "minutes": 19,
+       "points": 11,
+       "rebounds": 3,
+       "assists": 1,
+       "pir": 16
+      },
+      {
+       "player_code": "014115",
+       "minutes": 14,
+       "points": 8,
+       "rebounds": 4,
+       "assists": 2,
+       "pir": 15
+      },
+      {
+       "player_code": "013384",
+       "minutes": 20,
+       "points": 21,
+       "rebounds": 0,
+       "assists": 2,
+       "pir": 21
+      },
+      {
+       "player_code": "010545",
+       "minutes": 20,
+       "points": 2,
+       "rebounds": 8,
+       "assists": 0,
+       "pir": 4
+      },
+      {
+       "player_code": "014739",
+       "minutes": 12,
+       "points": 6,
+       "rebounds": 2,
+       "assists": 0,
+       "pir": 6
+      },
+      {
+       "player_code": "014740",
+       "minutes": 17,
+       "points": 17,
+       "rebounds": 0,
+       "assists": 2,
+       "pir": 16
+      },
+      {
+       "player_code": "000796",
+       "minutes": 12,
+       "points": 15,
+       "rebounds": 3,
+       "assists": 0,
+       "pir": 10
+      }
+     ],
+     "unsure": []
+    }
+   ]
+  },
+  "PAN": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-04T19:00:00Z",
+    "to": "2026-12-11T19:15:00Z"
+   },
+   "games": []
+  },
+  "PAR": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T22:00:00Z",
+    "to": "2026-12-11T19:45:00Z"
+   },
+   "games": []
+  },
+  "PRS": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T21:00:00Z",
+    "to": "2026-12-10T19:45:00Z"
+   },
+   "games": []
+  },
+  "RED": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T19:45:00Z",
+    "to": "2026-12-10T19:30:00Z"
+   },
+   "games": []
+  },
+  "TEL": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T22:00:00Z",
+    "to": "2026-12-11T19:30:00Z"
+   },
+   "games": []
+  },
+  "ULK": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T19:45:00Z",
+    "to": "2026-12-10T17:45:00Z"
+   },
+   "games": []
+  },
+  "VIR": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-03T22:00:00Z",
+    "to": "2026-12-11T19:30:00Z"
+   },
+   "games": []
+  },
+  "ZAL": {
+   "league": null,
+   "gap": {
+    "next_round": 16,
+    "from": "2026-12-04T20:00:00Z",
+    "to": "2026-12-10T18:00:00Z"
+   },
+   "games": []
+  }
+ },
+ "players": {
+  "000796": {
+   "games": 6,
+   "minutes": 15.9,
+   "points": 12.7,
+   "rebounds": 3.2,
+   "assists": 0.3,
+   "pir": 9.5,
+   "euroleague_minutes": 16.8
+  },
+  "003733": {
+   "games": 8,
+   "minutes": 18.1,
+   "points": 8.5,
+   "rebounds": 3.8,
+   "assists": 1.8,
+   "pir": 10.0,
+   "euroleague_minutes": 18.9
+  },
+  "005713": {
+   "games": 6,
+   "minutes": 18.7,
+   "points": 7.8,
+   "rebounds": 2.8,
+   "assists": 1.7,
+   "pir": 7.5,
+   "euroleague_minutes": 20.1
+  },
+  "005791": {
+   "games": 9,
+   "minutes": 17.1,
+   "points": 6.3,
+   "rebounds": 6.7,
+   "assists": 0.3,
+   "pir": 11.4,
+   "euroleague_minutes": 20.5
+  },
+  "005928": {
+   "games": 5,
+   "minutes": 18.7,
+   "points": 8.4,
+   "rebounds": 2.4,
+   "assists": 7.2,
+   "pir": 12.8,
+   "euroleague_minutes": 19.6
+  },
+  "006643": {
+   "games": 9,
+   "minutes": 17.3,
+   "points": 7.1,
+   "rebounds": 2.2,
+   "assists": 0.8,
+   "pir": 8.1,
+   "euroleague_minutes": 14.5
+  },
+  "006833": {
+   "games": 9,
+   "minutes": 10.8,
+   "points": 5.1,
+   "rebounds": 3.2,
+   "assists": 0.4,
+   "pir": 6.9,
+   "euroleague_minutes": 9.4
+  },
+  "007027": {
+   "games": 7,
+   "minutes": 19.8,
+   "points": 17.1,
+   "rebounds": 3.1,
+   "assists": 5.3,
+   "pir": 24.7,
+   "euroleague_minutes": 23.0
+  },
+  "007109": {
+   "games": 2,
+   "minutes": 17.3,
+   "points": 8.0,
+   "rebounds": 3.0,
+   "assists": 1.0,
+   "pir": 3.5,
+   "euroleague_minutes": 21.4
+  },
+  "007230": {
+   "games": 4,
+   "minutes": 17.9,
+   "points": 8.2,
+   "rebounds": 6.2,
+   "assists": 1.8,
+   "pir": 16.8,
+   "euroleague_minutes": 18.5
+  },
+  "007464": {
+   "games": 8,
+   "minutes": 23.8,
+   "points": 10.8,
+   "rebounds": 4.0,
+   "assists": 1.2,
+   "pir": 12.6,
+   "euroleague_minutes": 24.3
+  },
+  "007553": {
+   "games": 8,
+   "minutes": 18.2,
+   "points": 11.4,
+   "rebounds": 4.0,
+   "assists": 1.2,
+   "pir": 16.0,
+   "euroleague_minutes": 16.3
+  },
+  "008173": {
+   "games": 9,
+   "minutes": 15.2,
+   "points": 5.8,
+   "rebounds": 2.0,
+   "assists": 1.8,
+   "pir": 4.7,
+   "euroleague_minutes": 13.8
+  },
+  "008325": {
+   "games": 2,
+   "minutes": 28.4,
+   "points": 19.5,
+   "rebounds": 10.0,
+   "assists": 1.5,
+   "pir": 30.5,
+   "euroleague_minutes": 23.5
+  },
+  "008384": {
+   "games": 7,
+   "minutes": 17.6,
+   "points": 5.9,
+   "rebounds": 1.3,
+   "assists": 0.6,
+   "pir": 4.0,
+   "euroleague_minutes": 13.6
+  },
+  "009005": {
+   "games": 1,
+   "minutes": 23.9,
+   "points": 9.0,
+   "rebounds": 8.0,
+   "assists": 0.0,
+   "pir": 8.0,
+   "euroleague_minutes": 17.1
+  },
+  "009213": {
+   "games": 1,
+   "minutes": 7.8,
+   "points": 0.0,
+   "rebounds": 3.0,
+   "assists": 0.0,
+   "pir": 2.0,
+   "euroleague_minutes": 11.1
+  },
+  "009862": {
+   "games": 7,
+   "minutes": 21.0,
+   "points": 10.4,
+   "rebounds": 2.0,
+   "assists": 2.9,
+   "pir": 10.4,
+   "euroleague_minutes": 24.0
+  },
+  "009992": {
+   "games": 8,
+   "minutes": 20.0,
+   "points": 11.5,
+   "rebounds": 1.9,
+   "assists": 2.8,
+   "pir": 10.0,
+   "euroleague_minutes": 20.1
+  },
+  "010062": {
+   "games": 8,
+   "minutes": 13.7,
+   "points": 5.0,
+   "rebounds": 2.4,
+   "assists": 0.4,
+   "pir": 5.9,
+   "euroleague_minutes": 8.1
+  },
+  "010106": {
+   "games": 5,
+   "minutes": 11.8,
+   "points": 7.0,
+   "rebounds": 1.8,
+   "assists": 2.0,
+   "pir": 9.6,
+   "euroleague_minutes": 10.0
+  },
+  "010393": {
+   "games": 9,
+   "minutes": 20.8,
+   "points": 8.7,
+   "rebounds": 6.8,
+   "assists": 1.4,
+   "pir": 14.9,
+   "euroleague_minutes": 15.1
+  },
+  "010545": {
+   "games": 9,
+   "minutes": 18.1,
+   "points": 7.4,
+   "rebounds": 7.4,
+   "assists": 0.3,
+   "pir": 11.8,
+   "euroleague_minutes": 17.8
+  },
+  "010581": {
+   "games": 7,
+   "minutes": 20.4,
+   "points": 7.6,
+   "rebounds": 3.4,
+   "assists": 0.7,
+   "pir": 8.7,
+   "euroleague_minutes": 20.6
+  },
+  "010754": {
+   "games": 3,
+   "minutes": 6.2,
+   "points": 2.0,
+   "rebounds": 1.0,
+   "assists": 0.7,
+   "pir": 0.3,
+   "euroleague_minutes": null
+  },
+  "011199": {
+   "games": 6,
+   "minutes": 18.4,
+   "points": 8.5,
+   "rebounds": 4.2,
+   "assists": 0.5,
+   "pir": 11.5,
+   "euroleague_minutes": 22.8
+  },
+  "011214": {
+   "games": 8,
+   "minutes": 15.2,
+   "points": 8.2,
+   "rebounds": 3.5,
+   "assists": 0.9,
+   "pir": 10.4,
+   "euroleague_minutes": 15.3
+  },
+  "011217": {
+   "games": 9,
+   "minutes": 21.2,
+   "points": 9.2,
+   "rebounds": 4.0,
+   "assists": 3.0,
+   "pir": 11.3,
+   "euroleague_minutes": 23.8
+  },
+  "011247": {
+   "games": 8,
+   "minutes": 20.9,
+   "points": 12.5,
+   "rebounds": 3.8,
+   "assists": 3.1,
+   "pir": 16.0,
+   "euroleague_minutes": 22.1
+  },
+  "011284": {
+   "games": 7,
+   "minutes": 23.2,
+   "points": 9.4,
+   "rebounds": 6.4,
+   "assists": 1.3,
+   "pir": 14.3,
+   "euroleague_minutes": 22.0
+  },
+  "011706": {
+   "games": 9,
+   "minutes": 13.3,
+   "points": 7.1,
+   "rebounds": 1.9,
+   "assists": 1.9,
+   "pir": 7.1,
+   "euroleague_minutes": 13.7
+  },
+  "011948": {
+   "games": 1,
+   "minutes": 13.4,
+   "points": 8.0,
+   "rebounds": 1.0,
+   "assists": 0.0,
+   "pir": 7.0,
+   "euroleague_minutes": 10.4
+  },
+  "012080": {
+   "games": 7,
+   "minutes": 23.5,
+   "points": 17.6,
+   "rebounds": 3.4,
+   "assists": 1.7,
+   "pir": 15.0,
+   "euroleague_minutes": 19.4
+  },
+  "012608": {
+   "games": 9,
+   "minutes": 20.8,
+   "points": 15.7,
+   "rebounds": 2.7,
+   "assists": 5.7,
+   "pir": 20.8,
+   "euroleague_minutes": 23.5
+  },
+  "012613": {
+   "games": 4,
+   "minutes": 17.2,
+   "points": 10.5,
+   "rebounds": 4.8,
+   "assists": 1.2,
+   "pir": 14.8,
+   "euroleague_minutes": 17.5
+  },
+  "012700": {
+   "games": 9,
+   "minutes": 22.2,
+   "points": 9.9,
+   "rebounds": 2.1,
+   "assists": 1.3,
+   "pir": 9.8,
+   "euroleague_minutes": 23.1
+  },
+  "012738": {
+   "games": 4,
+   "minutes": 15.5,
+   "points": 6.0,
+   "rebounds": 3.2,
+   "assists": 0.0,
+   "pir": 3.2,
+   "euroleague_minutes": 16.1
+  },
+  "012879": {
+   "games": 2,
+   "minutes": 5.7,
+   "points": 6.0,
+   "rebounds": 2.0,
+   "assists": 0.0,
+   "pir": 8.5,
+   "euroleague_minutes": 0.1
+  },
+  "013289": {
+   "games": 5,
+   "minutes": 13.9,
+   "points": 4.2,
+   "rebounds": 2.8,
+   "assists": 0.4,
+   "pir": 5.8,
+   "euroleague_minutes": 16.6
+  },
+  "013384": {
+   "games": 9,
+   "minutes": 19.5,
+   "points": 15.4,
+   "rebounds": 2.7,
+   "assists": 1.7,
+   "pir": 13.6,
+   "euroleague_minutes": 21.4
+  },
+  "013855": {
+   "games": 5,
+   "minutes": 16.5,
+   "points": 6.4,
+   "rebounds": 1.2,
+   "assists": 1.8,
+   "pir": 1.0,
+   "euroleague_minutes": 16.0
+  },
+  "014006": {
+   "games": 6,
+   "minutes": 18.3,
+   "points": 4.8,
+   "rebounds": 2.5,
+   "assists": 1.5,
+   "pir": 4.8,
+   "euroleague_minutes": 18.5
+  },
+  "014008": {
+   "games": 8,
+   "minutes": 19.7,
+   "points": 10.1,
+   "rebounds": 0.8,
+   "assists": 3.8,
+   "pir": 7.4,
+   "euroleague_minutes": 22.6
+  },
+  "014026": {
+   "games": 8,
+   "minutes": 19.5,
+   "points": 8.6,
+   "rebounds": 3.2,
+   "assists": 0.8,
+   "pir": 10.8,
+   "euroleague_minutes": 15.4
+  },
+  "014107": {
+   "games": 9,
+   "minutes": 15.2,
+   "points": 7.0,
+   "rebounds": 2.1,
+   "assists": 1.6,
+   "pir": 7.0,
+   "euroleague_minutes": 14.6
+  },
+  "014115": {
+   "games": 5,
+   "minutes": 13.2,
+   "points": 6.6,
+   "rebounds": 3.0,
+   "assists": 1.0,
+   "pir": 8.6,
+   "euroleague_minutes": 11.2
+  },
+  "014152": {
+   "games": 7,
+   "minutes": 23.9,
+   "points": 15.1,
+   "rebounds": 2.1,
+   "assists": 4.7,
+   "pir": 16.4,
+   "euroleague_minutes": 23.0
+  },
+  "014384": {
+   "games": 1,
+   "minutes": 1.4,
+   "points": 3.0,
+   "rebounds": 0.0,
+   "assists": 0.0,
+   "pir": 3.0,
+   "euroleague_minutes": null
+  },
+  "014734": {
+   "games": 8,
+   "minutes": 23.2,
+   "points": 11.0,
+   "rebounds": 2.5,
+   "assists": 1.6,
+   "pir": 8.9,
+   "euroleague_minutes": 23.0
+  },
+  "014735": {
+   "games": 6,
+   "minutes": 21.3,
+   "points": 12.5,
+   "rebounds": 3.3,
+   "assists": 3.7,
+   "pir": 15.2,
+   "euroleague_minutes": 19.9
+  },
+  "014736": {
+   "games": 9,
+   "minutes": 18.9,
+   "points": 6.3,
+   "rebounds": 1.8,
+   "assists": 3.1,
+   "pir": 8.1,
+   "euroleague_minutes": 18.0
+  },
+  "014739": {
+   "games": 5,
+   "minutes": 9.7,
+   "points": 3.4,
+   "rebounds": 1.2,
+   "assists": 0.2,
+   "pir": 2.4,
+   "euroleague_minutes": 6.8
+  },
+  "014740": {
+   "games": 7,
+   "minutes": 15.6,
+   "points": 7.0,
+   "rebounds": 1.9,
+   "assists": 0.9,
+   "pir": 6.6,
+   "euroleague_minutes": 13.5
+  },
+  "014741": {
+   "games": 9,
+   "minutes": 16.1,
+   "points": 5.8,
+   "rebounds": 1.4,
+   "assists": 3.7,
+   "pir": 6.6,
+   "euroleague_minutes": 12.8
+  },
+  "015102": {
+   "games": 6,
+   "minutes": 10.0,
+   "points": 3.8,
+   "rebounds": 0.8,
+   "assists": 0.7,
+   "pir": 1.8,
+   "euroleague_minutes": 5.2
+  },
+  "015103": {
+   "games": 6,
+   "minutes": 15.9,
+   "points": 9.8,
+   "rebounds": 3.7,
+   "assists": 0.2,
+   "pir": 12.0,
+   "euroleague_minutes": 14.2
+  },
+  "015138": {
+   "games": 8,
+   "minutes": 21.6,
+   "points": 12.2,
+   "rebounds": 6.0,
+   "assists": 1.8,
+   "pir": 13.9,
+   "euroleague_minutes": 23.3
+  },
+  "015139": {
+   "games": 8,
+   "minutes": 14.3,
+   "points": 5.6,
+   "rebounds": 2.8,
+   "assists": 0.8,
+   "pir": 5.8,
+   "euroleague_minutes": 15.3
+  },
+  "015140": {
+   "games": 9,
+   "minutes": 14.6,
+   "points": 8.2,
+   "rebounds": 2.8,
+   "assists": 0.9,
+   "pir": 10.4,
+   "euroleague_minutes": 14.6
+  },
+  "015141": {
+   "games": 5,
+   "minutes": 16.3,
+   "points": 6.4,
+   "rebounds": 3.6,
+   "assists": 0.8,
+   "pir": 5.6,
+   "euroleague_minutes": 16.0
+  },
+  "015142": {
+   "games": 7,
+   "minutes": 18.0,
+   "points": 4.1,
+   "rebounds": 1.7,
+   "assists": 0.9,
+   "pir": 3.7,
+   "euroleague_minutes": 15.5
+  },
+  "015244": {
+   "games": 4,
+   "minutes": 16.8,
+   "points": 9.5,
+   "rebounds": 2.5,
+   "assists": 1.2,
+   "pir": 4.5,
+   "euroleague_minutes": 12.9
+  },
+  "TGB": {
+   "games": 9,
+   "minutes": 13.3,
+   "points": 6.1,
+   "rebounds": 1.6,
+   "assists": 2.0,
+   "pir": 5.8,
+   "euroleague_minutes": 15.3
+  }
+ }
+}

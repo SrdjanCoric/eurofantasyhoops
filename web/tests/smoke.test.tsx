@@ -89,7 +89,7 @@ describe("the home page", () => {
   it("carries each card's summary line in the built HTML, hidden above 720px by the stylesheet", () => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const lines = new Map([...doc.querySelectorAll("[data-fold-id]")].map((el) => [el.getAttribute("data-fold-id"), el.querySelector(":scope > .fold-sum")?.textContent ?? ""]));
-    expect([...lines.keys()].sort()).toEqual(["dash-leaders", "dash-preview", "dash-round", "dash-value", "inj-card", "standings-card"]);
+    expect([...lines.keys()].sort()).toEqual(["dash-domestic", "dash-leaders", "dash-preview", "dash-round", "dash-value", "inj-card", "standings-card"]);
     for (const [id, line] of lines) expect(line, String(id)).not.toBe("");
   });
 

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "domestic.schema.json",
+  "title": "domestic.json",
+  "description": "What EuroLeague clubs and their players did in their national league: the covered leagues, every club's league, gap between EuroLeague games and domestic games read, and the season averages of every roster player with a domestic game played. Games the reader rejected are in no list and no average.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["leagues", "clubs", "players"],
+  "properties": {
+    "leagues": {
+      "type": "array",
+      "description": "The leagues read, in a fixed order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "name"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1, "description": "Our short code for the league, such as acb."},
+          "name": {"type": "string", "minLength": 1, "description": "The league's name as the site shows it, such as Liga ACB."}
+        }
+      }
+    },
+    "clubs": {
+      "type": "object",
+      "description": "One entry per club in clubs.json, keyed by league club code.",
+      "propertyNames": {"pattern": "^[A-Z0-9]+$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["league", "gap", "games"],
+        "properties": {
+          "league": {"type": ["string", "null"], "minLength": 1, "description": "The code of the club's league in leagues, or null when its league is not read."},
+          "gap": {
+            "description": "The time between the club's EuroLeague games: from two hours after the tip-off of its most recent played game to the tip-off of its next scheduled game. Null when it has no next game with a tip-off or no played game.",
+            "oneOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["next_round", "from", "to"],
+                "properties": {
+                  "next_round": {"type": "integer", "minimum": 1, "description": "The round of the club's next scheduled EuroLeague game."},
+                  "from": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "description": "UTC: two hours after the tip-off of the club's most recent played game."},
+                  "to": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "description": "UTC: the tip-off of the club's next scheduled game."}
+                }
+              }
+            ]
+          },
+          "games": {
+            "type": "array",
+            "description": "The club's domestic games read, oldest first; empty for a club whose league is not read or with no game read yet.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["round", "date", "opponent", "home", "club_score", "opponent_score", "in_gap", "lines", "unsure"],
+              "properties": {
+                "round": {"type": "integer", "minimum": 1, "description": "The domestic league's matchday."},
+                "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "description": "The tip-off in UTC."},
+                "opponent": {"type": "string", "minLength": 1, "description": "The opponent's name as the league's calendar prints it."},
+                "home": {"type": "boolean"},
+                "club_score": {"type": "integer", "minimum": 0},
+                "opponent_score": {"type": "integer", "minimum": 0},
+                "in_gap": {"type": "boolean", "description": "Whether the tip-off falls in the club's gap: at or after its start and before its end."},
+                "lines": {
+                  "type": "array",
+                  "description": "One line per roster player who played (minutes above zero), in the page's order. Whole numbers; minutes rounded to the nearest whole minute, half up.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["player_code", "minutes", "points", "rebounds", "assists", "pir"],
+                    "properties": {
+                      "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+                      "minutes": {"type": "integer", "minimum": 0},
+                      "points": {"type": "integer", "minimum": 0},
+                      "rebounds": {"type": "integer", "minimum": 0},
+                      "assists": {"type": "integer", "minimum": 0},
+                      "pir": {"type": "integer"}
+                    }
+                  }
+                },
+                "unsure": {
+                  "type": "array",
+                  "description": "League codes of roster players whose line the reader dropped as ambiguous in this game: they are neither played nor did not play.",
+                  "items": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "players": {
+      "type": "object",
+      "description": "Keyed by league player code: each roster player of a covered club with at least one domestic game played. Averages over games played, one decimal.",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["games", "minutes", "points", "rebounds", "assists", "pir", "euroleague_minutes"],
+        "properties": {
+          "games": {"type": "integer", "minimum": 1, "description": "Domestic games played."},
+          "minutes": {"type": "number", "minimum": 0},
+          "points": {"type": "number", "minimum": 0},
+          "rebounds": {"type": "number", "minimum": 0},
+          "assists": {"type": "number", "minimum": 0},
+          "pir": {"type": "number"},
+          "euroleague_minutes": {"type": ["number", "null"], "minimum": 0, "description": "His minutes per EuroLeague game played this season, one decimal; null when he has played none."}
+        }
+      }
+    }
+  }
+}

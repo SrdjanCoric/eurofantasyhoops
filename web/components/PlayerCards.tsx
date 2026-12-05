@@ -2,6 +2,7 @@ import PlayerAverages from "@/components/PlayerAverages";
 import PlayerAwards from "@/components/PlayerAwards";
 import PlayerCareer from "@/components/PlayerCareer";
 import PlayerConsistency from "@/components/PlayerConsistency";
+import PlayerDomestic from "@/components/PlayerDomestic";
 import PlayerDefence from "@/components/PlayerDefence";
 import PlayerFantasyPoints from "@/components/PlayerFantasyPoints";
 import PlayerGames from "@/components/PlayerGames";
@@ -43,6 +44,7 @@ export function playerCards(props: PlayerPageProps): PlacedCard[] {
     { slot: "pl-career", card: <PlayerCareer {...props.career} /> },
     { slot: "pl-awards", card: <PlayerAwards {...props.awards} /> },
     { slot: "pl-opponents", card: <PlayerOpponents {...props.opponents} /> },
+    { slot: "pl-domestic", card: <PlayerDomestic {...props.domestic} /> },
     { slot: "pl-teammates", card: <PlayerTeammates {...props.teammates} /> },
   ];
 }

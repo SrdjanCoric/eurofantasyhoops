@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
 import DefenceVsPosition from "@/components/DefenceVsPosition";
@@ -141,7 +141,7 @@ function AnalysisNote({ hidden }: { hidden: boolean }) {
  * analysis" button shows the analysis columns instead of the statistic ones; both sets are in the
  * built page and the page always opens in the normal view.
  */
-export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
+export default function AllPlayersTable({ rows, defence, belowFilters }: AllPlayersProps & { belowFilters?: ReactNode }) {
   const zone = useTipoffZone();
   const phone = usePhone();
   const [sort, setSort] = useState<Sort>(FIRST_SORT);
@@ -200,6 +200,7 @@ export default function AllPlayersTable({ rows, defence }: AllPlayersProps) {
         analysis={analysis}
         onAnalysis={pressAnalysis}
       />
+      {belowFilters}
       <div className="rowbar players-head">
         <div>
           <div className="eyebrow">{dvp ? "Matchups" : "Player statistics"}</div>

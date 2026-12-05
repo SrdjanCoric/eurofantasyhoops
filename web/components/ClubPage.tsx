@@ -1,4 +1,5 @@
 import type { ClubPageProps } from "@/lib/club-page";
+import ClubDomestic from "./ClubDomestic";
 import ClubFactors from "./ClubFactors";
 import ClubHeader from "./ClubHeader";
 import ClubInjuries from "./ClubInjuries";
@@ -10,8 +11,8 @@ import ClubTabs from "./ClubTabs";
 import ClubTeamRatings from "./ClubTeamRatings";
 import FoldPage from "./FoldPage";
 
-/** One club's page: the back link, the header band, then the tab bar over the Overview, Standings and Ratings tabs. */
-export default function ClubPage({ header, upcoming, form, leaders, ratings, roster, standings, teamRatings, factors, schedule, injuries }: ClubPageProps) {
+/** One club's page: the back link, the header band, the tab bar over the Overview, Standings and Ratings tabs, then the domestic league card under every tab. */
+export default function ClubPage({ header, upcoming, form, leaders, ratings, roster, standings, teamRatings, factors, schedule, injuries, domestic }: ClubPageProps) {
   return (
     <FoldPage
       kind="club"
@@ -43,6 +44,7 @@ export default function ClubPage({ header, upcoming, form, leaders, ratings, ros
           </>
         }
       />
+      <ClubDomestic {...domestic} />
     </FoldPage>
   );
 }

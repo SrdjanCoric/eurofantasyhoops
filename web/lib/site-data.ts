@@ -545,6 +545,41 @@ export type PricesData = {
   fallers: string[];
   featured: { code: string; series: PricePoint[] } | null;
 };
+/** One player's line in a domestic game of domestic.json: whole numbers; a line means he played. */
+export type DomesticLine = { player_code: string; minutes: number; points: number; rebounds: number; assists: number; pir: number };
+/** One domestic game of a club in domestic.json; `date` is the UTC tip-off. */
+export type DomesticGame = {
+  round: number;
+  date: string;
+  opponent: string;
+  home: boolean;
+  club_score: number;
+  opponent_score: number;
+  in_gap: boolean;
+  lines: DomesticLine[];
+  /** Roster players whose line was dropped as ambiguous: neither played nor did not play. */
+  unsure: string[];
+};
+/** A club's time between EuroLeague games, UTC. */
+export type DomesticGap = { next_round: number; from: string; to: string };
+/** One club of domestic.json: its league code (null when not read), gap and games read, oldest first. */
+export type DomesticClub = { league: string | null; gap: DomesticGap | null; games: DomesticGame[] };
+/** A roster player's domestic averages over games played, one decimal. */
+export type DomesticPlayer = {
+  games: number;
+  minutes: number;
+  points: number;
+  rebounds: number;
+  assists: number;
+  pir: number;
+  euroleague_minutes: number | null;
+};
+/** domestic.json: what EuroLeague clubs and their players did in their national league. */
+export type DomesticData = {
+  leagues: { code: string; name: string }[];
+  clubs: Record<string, DomesticClub>;
+  players: Record<string, DomesticPlayer>;
+};
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -573,6 +608,7 @@ export type SiteData = {
   compare: CompareData;
   projections: ProjectionsData;
   prices: PricesData;
+  domestic: DomesticData;
 };
 
 /** Folders of single files kept apart from the public ones (member/compare.json): each schema in the
@@ -707,5 +743,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     compare: read("member/compare.json") as CompareData,
     projections: read("member/projections.json") as ProjectionsData,
     prices: read("member/prices.json") as PricesData,
+    domestic: read("domestic.json") as DomesticData,
   };
 }

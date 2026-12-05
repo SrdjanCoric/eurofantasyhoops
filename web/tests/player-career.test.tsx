@@ -187,7 +187,7 @@ describe("the Career table on a phone", () => {
 });
 
 describe("the Career and opponents cards on the player page", () => {
-  it("sit in their rows: Career alone at full width in row 8, the opponents card alone in row 10 until the domestic card exists", async () => {
+  it("sit in their rows: Career alone at full width in row 8, the opponents card beside the domestic card in row 10", async () => {
     const doc = await route("moses-wright");
     const grids = [...doc.querySelectorAll("main .grid")];
     const rowOf = (id: string) => doc.querySelector(`[data-fold-id="${id}"]`)!.closest(".grid")!;
@@ -195,8 +195,8 @@ describe("the Career and opponents cards on the player page", () => {
     expect([...career.children].map((s) => s.className)).toEqual(["slot s12"]);
     expect(grids.indexOf(career)).toBe(grids.indexOf(rowOf("pl-averages")) + 1);
     const opponents = rowOf("pl-opponents");
-    expect(opponents.children).toHaveLength(1);
-    expect(opponents.className).toBe("grid eq part");
+    expect([...opponents.children].map((s) => s.className)).toEqual(["slot s6", "slot s6"]);
+    expect(opponents.children[1].querySelector('[data-fold-id="pl-domestic"]')).not.toBeNull();
     expect(grids.indexOf(opponents)).toBeGreaterThan(grids.indexOf(career));
   });
 
