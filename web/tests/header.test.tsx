@@ -27,16 +27,17 @@ describe("site header", () => {
     expect(brand.querySelector(".mark svg")).not.toBeNull();
   });
 
-  it("shows the search box as a placeholder that suggests nothing", () => {
+  it("shows the search box with its closed list, as the mock-up marks it up", () => {
     render(<SiteHeader season="E2026" />);
     const search = screen.getByRole("searchbox", { name: "Search players and clubs" });
     expect(search).toHaveAttribute("placeholder", "Search players, clubs…");
+    expect(search).toHaveAttribute("autocomplete", "off");
     expect(search.closest("form")).toBeNull();
-    fireEvent.change(search, { target: { value: "vezenkov" } });
-    fireEvent.keyDown(search, { key: "Enter" });
-    expect(screen.queryByRole("listbox")).toBeNull();
-    expect(screen.queryByText(/vezenkov/i)).toBeNull();
-    expect(search.closest("header")!.querySelector(".sugg")).toBeNull();
+    expect(search).toHaveAttribute("aria-controls", "site-sugg");
+    expect(search).toHaveAttribute("aria-expanded", "false");
+    const list = search.closest("header")!.querySelector("#site-sugg")!;
+    expect(list).toHaveClass("sugg");
+    expect(list).not.toBeVisible();
   });
 
   it("lists the seven pills in order with their addresses", () => {

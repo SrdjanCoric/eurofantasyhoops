@@ -1,5 +1,6 @@
 import { seasonChip } from "@/lib/season";
-import { BallIcon, CalendarIcon, SearchIcon, UserIcon } from "./icons";
+import HeaderSearch from "./HeaderSearch";
+import { BallIcon, CalendarIcon, UserIcon } from "./icons";
 import ModeToggle from "./ModeToggle";
 import NavPills from "./NavPills";
 
@@ -21,16 +22,7 @@ export default function SiteHeader({ season }: { season: string }) {
             <span className="sub">EuroLeague dashboard</span>
           </span>
         </a>
-        <label className="search">
-          <SearchIcon />
-          <input
-            id="site-search"
-            type="search"
-            placeholder="Search players, clubs…"
-            aria-label="Search players and clubs"
-            autoComplete="off"
-          />
-        </label>
+        <HeaderSearch />
         <span className="season">
           <CalendarIcon /> {seasonChip(season)}
         </span>
