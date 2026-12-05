@@ -472,6 +472,28 @@ preview). Google's only authorised redirect address is
   twice shows "That sign-in link has expired or was already used."
 - Compare `/login/` with `design/mockup/login.html` at full width and at 390px, dark and light.
 
+**Accounts and plans.** Each person who signs in has one row in the table `accounts`: his Supabase
+user id, his plan (`free` or `paid`, `free` at launch) and when the row was made. The database adds
+the row itself when the user is created; the site never adds or changes one. A signed-in visitor
+can read only his own row; the public key alone reads nothing. The site asks once per page load
+(`web/lib/account-plan.ts`); signed out, no row or a failed read all count as no plan, which keeps
+member blocks locked.
+
+The table comes from `supabase/migrations/20261205120000_accounts.sql`. It is applied by hand, once:
+Supabase dashboard → the `eurofantasyhoops` project (check the name) → "SQL Editor" → paste the
+whole file → "Run". Running it again changes nothing. Afterwards "Table Editor → accounts" shows
+one `free` row per existing user. No database password or service role key is needed on this
+machine for it.
+
+Adding payments later takes three steps; none is built:
+
+1. A checkout page or link at a payment provider.
+2. One webhook (a small server function the provider calls after a payment) that runs with the
+   service role key and sets `plan` to `paid` for the paying user's id. This project does not give
+   new tables to the data API automatically, so the same change grants the service role the right
+   to update `accounts`.
+3. Raising the right blocks to `paid` in `access-levels.json`.
+
 #### Email sender
 
 Sign-in emails are sent by an email-sending service on the site's own domain, not by Supabase's

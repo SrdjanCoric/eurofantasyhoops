@@ -32,7 +32,7 @@ const RANK: Record<Level, number> = { public: 0, member: 1, paid: 2 };
 /** The highest level each plan reaches. */
 const REACH: Record<Plan, Level> = { free: "member", paid: "paid" };
 
-const isPlan = (plan: unknown): plan is Plan => plan === "free" || plan === "paid";
+export const isPlan = (plan: unknown): plan is Plan => plan === "free" || plan === "paid";
 
 /** Whether the visitor may see a part with this level. A missing or unknown plan counts as signed out. */
 export function canSee(level: Level, visitor: Visitor): boolean {
