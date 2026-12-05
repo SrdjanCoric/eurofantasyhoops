@@ -78,6 +78,10 @@ export type RoundCardsData = {
   surprise: { player_code: string; pir: number; season_avg: number; delta: number } | null;
   season_best: { player_code: string; pir_avg: number; games: number; min_games: number } | null;
 };
+export type AwardKey = "mvp" | "on_fire" | "guardian" | "conductor" | "rebounder" | "best_value";
+export type RoundAwardsData = {
+  rounds: { round: number; awards: { key: AwardKey; winners: string[]; value: number | null }[] }[];
+};
 export type LeaderKey = "pir" | "pts" | "reb" | "oreb" | "dreb" | "ast" | "stl" | "blk" | "min" | "fpt";
 export type LeadersData = {
   min_games: number;
@@ -251,6 +255,7 @@ export type SiteData = {
   status: Status;
   standings: Standings;
   roundCards: RoundCardsData;
+  roundAwards: RoundAwardsData;
   leaders: LeadersData;
   valueBoard: ValueBoardData;
   injuries: InjuriesData;
@@ -360,6 +365,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     status: read("status.json") as Status,
     standings: read("standings.json") as Standings,
     roundCards: read("round-cards.json") as RoundCardsData,
+    roundAwards: read("round-awards.json") as RoundAwardsData,
     leaders: read("leaders.json") as LeadersData,
     valueBoard: read("value-board.json") as ValueBoardData,
     injuries: read("injuries.json") as InjuriesData,

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "round-awards.schema.json",
+  "title": "round-awards.json",
+  "description": "The six round awards of every finished round of this season, decided over the round's played games from the box scores. The meanings are the site's own.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rounds"],
+  "properties": {
+    "rounds": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/round"},
+      "description": "Every finished round in round order: every game of it played, or a game of a later round played, and every played game of it with box-score lines. Empty when no round is finished."
+    }
+  },
+  "$defs": {
+    "code": {"type": "string", "minLength": 1, "description": "League player code."},
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["round", "awards"],
+      "properties": {
+        "round": {"type": "integer", "minimum": 1},
+        "awards": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {"$ref": "#/$defs/award"},
+          "description": "The six awards in their fixed order: mvp (highest PIR; then more points, then name A to Z, never shared), on_fire (most points), guardian (most steals plus blocks), conductor (most assists), rebounder (most total rebounds), best_value (most PIR per credit at that round's price, 15 minutes or more). Ties in the last five go to the higher PIR, then fewer minutes, then are shared."
+        }
+      }
+    },
+    "award": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "winners", "value"],
+      "properties": {
+        "key": {"enum": ["mvp", "on_fire", "guardian", "conductor", "rebounder", "best_value"]},
+        "winners": {"type": "array", "items": {"$ref": "#/$defs/code"}, "uniqueItems": true, "description": "The winners' league player codes in code order; more than one after a full tie, empty when the highest value is 0 or below or nobody can win."},
+        "value": {"type": ["number", "null"], "description": "The winning value: a whole number for the first five, PIR per credit to two decimals for best_value. Null when the award has no winner."}
+      }
+    }
+  }
+}

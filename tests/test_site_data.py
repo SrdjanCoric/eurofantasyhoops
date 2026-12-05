@@ -26,7 +26,7 @@ from elfantasy.models import Game
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["all-players.json", "clubs.json", "defence-vs-position.json", "difficulty.json", "games.json", "injuries.json", "injury-page.json", "leaders.json", "meta.json", "player-difficulty.json", "players.json", "round-cards.json", "round-picks.json", "round-preview.json", "standings.json", "status.json", "value-board.json"]
+FILES = ["all-players.json", "clubs.json", "defence-vs-position.json", "difficulty.json", "games.json", "injuries.json", "injury-page.json", "leaders.json", "meta.json", "player-difficulty.json", "players.json", "round-awards.json", "round-cards.json", "round-picks.json", "round-preview.json", "standings.json", "status.json", "value-board.json"]
 FEED = {
     name: json.loads((SAMPLES / f"E2026-{name}.json").read_text(encoding="utf-8"))
     for name in ("clubs", "people", "games")
@@ -376,7 +376,7 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"defence-vs-position.schema.json": 3, "player.schema.json": 27, "difficulty.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6}
+OBJECT_SCHEMAS = {"defence-vs-position.schema.json": 3, "player.schema.json": 27, "difficulty.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():

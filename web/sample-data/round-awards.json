@@ -1,0 +1,662 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "013369"
+     ],
+     "value": 33
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "012608"
+     ],
+     "value": 26
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "003842"
+     ],
+     "value": 5
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "013369"
+     ],
+     "value": 10
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "012788"
+     ],
+     "value": 12
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "015161"
+     ],
+     "value": 3.54
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "009846"
+     ],
+     "value": 31
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "009862"
+     ],
+     "value": 25
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "007947"
+     ],
+     "value": 7
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "012608"
+     ],
+     "value": 10
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "009846"
+     ],
+     "value": 10
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "011085"
+     ],
+     "value": 4.09
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "007027"
+     ],
+     "value": 40
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "007027"
+     ],
+     "value": 26
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "014168"
+     ],
+     "value": 4
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "011205"
+     ],
+     "value": 12
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "014108"
+     ],
+     "value": 14
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "014108"
+     ],
+     "value": 4.17
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "012878"
+     ],
+     "value": 32
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "013402"
+     ],
+     "value": 30
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "014737"
+     ],
+     "value": 4
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "002939"
+     ],
+     "value": 9
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "011284"
+     ],
+     "value": 10
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "013900"
+     ],
+     "value": 3.25
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "010042"
+     ],
+     "value": 35
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "010042"
+     ],
+     "value": 26
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "014108"
+     ],
+     "value": 4
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "010568"
+     ],
+     "value": 9
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "013667"
+     ],
+     "value": 12
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "011247"
+     ],
+     "value": 3.75
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "003469"
+     ],
+     "value": 38
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "011286"
+     ],
+     "value": 29
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "013506"
+     ],
+     "value": 6
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "007027"
+     ],
+     "value": 9
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "011199"
+     ],
+     "value": 10
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "011247"
+     ],
+     "value": 4.17
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "012608"
+     ],
+     "value": 34
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "013369"
+     ],
+     "value": 26
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "014127"
+     ],
+     "value": 6
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "007975"
+     ],
+     "value": 11
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "003941"
+     ],
+     "value": 13
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "003733"
+     ],
+     "value": 4.09
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "013402"
+     ],
+     "value": 35
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "013402"
+     ],
+     "value": 35
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "009783"
+     ],
+     "value": 5
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "009846"
+     ],
+     "value": 12
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "012796"
+     ],
+     "value": 13
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "011305"
+     ],
+     "value": 4.06
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "013403"
+     ],
+     "value": 36
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "013403"
+     ],
+     "value": 30
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "015396"
+     ],
+     "value": 7
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "005928"
+     ],
+     "value": 10
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "003112"
+     ],
+     "value": 12
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "013403"
+     ],
+     "value": 3.5
+    }
+   ]
+  },
+  {
+   "round": 10,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "012640"
+     ],
+     "value": 39
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "012774"
+     ],
+     "value": 33
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "012788"
+     ],
+     "value": 5
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "012640"
+     ],
+     "value": 9
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "011284"
+     ],
+     "value": 15
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "013385"
+     ],
+     "value": 4.5
+    }
+   ]
+  },
+  {
+   "round": 11,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "000898"
+     ],
+     "value": 36
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "014124"
+     ],
+     "value": 32
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "013506"
+     ],
+     "value": 7
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "012608"
+     ],
+     "value": 10
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "000898"
+     ],
+     "value": 20
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "008384"
+     ],
+     "value": 4.89
+    }
+   ]
+  },
+  {
+   "round": 12,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "003469"
+     ],
+     "value": 41
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "003469"
+     ],
+     "value": 37
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "012878"
+     ],
+     "value": 5
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "009992"
+     ],
+     "value": 9
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "012796"
+     ],
+     "value": 18
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "000229"
+     ],
+     "value": 5.0
+    }
+   ]
+  },
+  {
+   "round": 13,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "012878"
+     ],
+     "value": 36
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "011305"
+     ],
+     "value": 31
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "015396"
+     ],
+     "value": 4
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "006661"
+     ],
+     "value": 10
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "008325"
+     ],
+     "value": 13
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "009992"
+     ],
+     "value": 5.0
+    }
+   ]
+  },
+  {
+   "round": 14,
+   "awards": [
+    {
+     "key": "mvp",
+     "winners": [
+      "012878"
+     ],
+     "value": 35
+    },
+    {
+     "key": "on_fire",
+     "winners": [
+      "012878"
+     ],
+     "value": 29
+    },
+    {
+     "key": "guardian",
+     "winners": [
+      "012878"
+     ],
+     "value": 4
+    },
+    {
+     "key": "conductor",
+     "winners": [
+      "013380"
+     ],
+     "value": 11
+    },
+    {
+     "key": "rebounder",
+     "winners": [
+      "015160"
+     ],
+     "value": 15
+    },
+    {
+     "key": "best_value",
+     "winners": [
+      "014316"
+     ],
+     "value": 5.08
+    }
+   ]
+  }
+ ]
+}

@@ -14,6 +14,7 @@ on either side stops the build.
 | `status.json` | the latest and next round with their games, Avg PIR and the PIR leaders | `status.schema.json` |
 | `standings.json` | the league table after the latest round: overall, home and away | `standings.schema.json` |
 | `round-cards.json` | player of the round, the round's top five and surprise, and the highest PIR per game this season | `round-cards.schema.json` |
+| `round-awards.json` | the six round awards (MVP of the round, On fire, Guardian, Conductor, Rebounder, Best value) of every finished round: each award's winners and winning value | `round-awards.schema.json` |
 | `leaders.json` | the season leaders card: the top five per game for each of its ten statistics | `leaders.schema.json` |
 | `value-board.json` | the value board: the twelve players with the most fantasy points per credit | `value-board.schema.json` |
 | `injuries.json` | the injury list: one entry per listed player, and a report row per source | `injuries.schema.json` |

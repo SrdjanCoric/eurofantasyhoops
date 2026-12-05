@@ -915,3 +915,23 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .tw>table.dt tr.next td:first-child{background:color-mix(in srgb,var(--accent) 11%,var(--card))}
   .pl-career .note{font-size:12.5px;text-align:left}
 }
+
+/* the player page's "Round awards" card (components/PlayerAwards; mock-up #pl-awards). The won list sits
+   left of the key to all six; a tile he has won is outlined in the accent colour. */
+.awards{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 28px;align-items:start}
+.pl-awards .sub{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+.award{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.award:last-of-type{border-bottom:0}
+.award small,.awkey small{display:block;font-size:11.5px;font-weight:500;color:var(--ink2);line-height:1.35}
+.awkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.awkey div{background:var(--tile);border-radius:12px;padding:9px 11px;box-shadow:var(--sh-chip);font-size:12.5px;font-weight:700}
+.awkey div.won{box-shadow:var(--sh-chip),inset 0 0 0 1.5px var(--accent)}
+.pl-awards .note{background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);border-radius:10px;padding:7px 12px;font-size:11.5px;font-weight:700;text-align:center;margin:12px 0 0}
+
+@media (max-width:720px){
+  .awards{grid-template-columns:1fr}
+  .awkey{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .award{font-size:13.5px}
+  .award small,.awkey small{font-size:12px}
+  .pl-awards .note{font-size:12.5px;text-align:left}
+}

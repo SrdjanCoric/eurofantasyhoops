@@ -19,8 +19,8 @@ SURPRISE_MIN_GAMES = 5
 SEASON_MIN_GAMES = 8
 
 
-def last_completed_round(games: list[dict]) -> int | None:
-    """The highest round whose games have all been played, or that a later round has started past.
+def completed_rounds(games: list[dict]) -> set[int]:
+    """The rounds whose games have all been played, or that a later round has started past.
 
     So one postponed game does not hold the round back once the next round has a played game.
     """
@@ -28,11 +28,15 @@ def last_completed_round(games: list[dict]) -> int | None:
     for g in games:
         rounds[g["round"]].append(g["played"])
     latest_played = max((r for r, played in rounds.items() if any(played)), default=None)
-    complete = [
+    return {
         r for r, played in rounds.items()
         if all(played) or (latest_played is not None and latest_played > r)
-    ]
-    return max(complete, default=None)
+    }
+
+
+def last_completed_round(games: list[dict]) -> int | None:
+    """The highest of :func:`completed_rounds`."""
+    return max(completed_rounds(games), default=None)
 
 
 def _by_player(lines: list[Line]) -> dict[str, list[Line]]:

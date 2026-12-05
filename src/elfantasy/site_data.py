@@ -19,7 +19,7 @@ from jsonschema import Draft202012Validator
 
 from . import (all_players, defence_vs_position, difficulty, fantasy_join, identity, injury_list, injury_page,
                leaders, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
-               player_profile, player_records, round_cards, round_picks, round_preview, site_status, standings,
+               player_profile, player_records, round_awards, round_cards, round_picks, round_preview, site_status, standings,
                value_board)
 from .analyze import LeagueState
 from .earlier_seasons import EarlierSeason
@@ -252,6 +252,8 @@ def build(
         "status.json": site_status.build(games, state.gamelog, names),
         "standings.json": standings_doc,
         "round-cards.json": round_cards.build(games, state.gamelog, names),
+        "round-awards.json": round_awards.build(
+            games, state.gamelog, names, {c: v.price_log for c, v in fantasy.items()}),
         "leaders.json": leaders.build(state.gamelog, names),
         "value-board.json": value_board.build(state.gamelog, prices, names),
         "injuries.json": injuries_doc,

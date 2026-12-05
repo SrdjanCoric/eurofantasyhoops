@@ -60,6 +60,7 @@ import {
   type OpponentsBlock,
   type OpponentsCardProps,
 } from "@/lib/player-career";
+import { awardsCardProps, type AwardsCardProps } from "@/lib/round-awards";
 import { siteDataDir, type SiteData } from "@/lib/site-data";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
@@ -220,6 +221,7 @@ export type PlayerPageProps = {
   averages: AveragesCardProps;
   trend: TrendCardProps;
   career: CareerCardProps;
+  awards: AwardsCardProps;
   opponents: OpponentsCardProps;
 };
 
@@ -246,6 +248,7 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     averages: averagesCardProps(file.averages),
     trend: trendCardProps(file.trend),
     career: careerCardProps(file.career, data.clubs, image),
+    awards: awardsCardProps(data.roundAwards, player.code, file.profile.surname, data.meta.season_label),
     opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
   };
 }
