@@ -24,7 +24,8 @@ type PageType = "dashboard" | "player" | "club" | "match" | "round" | "round-pre
 
 /**
  * Every page type the check knows, by file. A file matching none fails, so a new page cannot skip
- * the rules. /compare/ is checked as a text page (its heading and lead) until its locked block exists.
+ * the rules. /about/ and /privacy/ are text pages; /compare/ is checked as one (its heading and lead)
+ * until its locked block exists.
  */
 const TYPES: [RegExp, PageType][] = [
   [/^index\.html$/, "dashboard"],
@@ -34,7 +35,7 @@ const TYPES: [RegExp, PageType][] = [
   [/^round\/\d+\/index\.html$/, "round"],
   [/^round-preview\/index\.html$/, "round-preview"],
   [/^(injuries|projections|prices)\/index\.html$/, "list"],
-  [/^compare\/index\.html$/, "text"],
+  [/^(compare|about|privacy)\/index\.html$/, "text"],
   // Next writes the not-found page three times; 404.html is the one the host serves.
   [/^(404\.html|404\/index\.html|_not-found\/index\.html)$/, "not-found"],
 ];

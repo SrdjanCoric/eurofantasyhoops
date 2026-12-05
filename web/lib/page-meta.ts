@@ -57,6 +57,16 @@ export const PRICES: PageMeta = {
   description: "Which EuroLeague fantasy prices are likely to rise or fall after the round.",
   path: "/prices/",
 };
+export const ABOUT: PageMeta = {
+  title: "About the numbers",
+  description: "Where the numbers on Euro Fantasy Hoops come from and how our own ratings are worked out, in plain English.",
+  path: "/about/",
+};
+export const PRIVACY: PageMeta = {
+  title: "Privacy",
+  description: "What Euro Fantasy Hoops stores about you, where it is kept and how to delete it.",
+  path: "/privacy/",
+};
 
 /** /player/<slug>/, or null when no player has the slug. */
 export function playerMeta(data: SiteData, slug: string): PageMeta | null {

@@ -220,7 +220,7 @@ describe("check:html fails, naming the file and the rule", () => {
     ],
     ["a list page with no data row or card", withPage("injuries/index.html", { main: "<p>Nothing here.</p>" }), "injuries/index.html", "main content"],
     ["a round page with no data row or card", withPage("round/16/index.html", { main: "" }), "round/16/index.html", "main content"],
-    ["a page type the check does not know", { ...goodPages(), "about/index.html": publicPage("/about/", "About", ["About"], "<p>Text.</p>") }, "about/index.html", "page type"],
+    ["a page type the check does not know", { ...goodPages(), "terms/index.html": publicPage("/terms/", "Terms", ["Terms"], "<p>Text.</p>") }, "terms/index.html", "page type"],
   ])("%s", (_, pages, file, rule) => {
     expect(failures(build(pages))).toContainEqual([file, rule]);
   });
