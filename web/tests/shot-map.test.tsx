@@ -255,8 +255,9 @@ describe("the Shot map card on the built player page", () => {
     const row = map.closest(".grid")!;
     expect([...row.children].map((slot) => slot.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-shotmap", "pl-stats", "pl-shotchoice"]);
     expect(map.textContent).toContain("Shot map");
-    expect(map.querySelector(".locked")).not.toBeNull();
-    expect(doc.querySelector("svg.court")).toBeNull();
+    // Accounts are switched off: the built card draws his shots, with no lock.
+    expect(map.querySelector(".locked")).toBeNull();
+    expect(map.querySelector("svg.court")).not.toBeNull();
   });
 
   it("draws the sample player's own shots from member/shots/<slug>.json when handed it", () => {

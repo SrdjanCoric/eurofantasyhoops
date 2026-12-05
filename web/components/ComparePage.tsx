@@ -6,7 +6,7 @@ import CompareChart from "@/components/CompareChart";
 import CompareRanks, { QuickRead } from "@/components/CompareRanks";
 import CompareSearch from "@/components/CompareSearch";
 import CompareTable from "@/components/CompareTable";
-import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { LockTag, MemberLock, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import {
@@ -61,25 +61,29 @@ function FilledSlot({ slot, player: p, onRemove }: { slot: number; player: Compa
 const BACKDROP: Backdrop = { headings: ["Per game", null, null, null, null] };
 
 /**
- * The player comparison page: its heading, then the comparison, which draws its numbers only from
- * `data` handed to it in the browser; without them `view` says what stands for it.
+ * The player comparison page: its heading, then the comparison. Without `lock` (accounts off) it is
+ * open to everyone and `data` is drawn in the built page. With `lock` the comparison draws its numbers
+ * only from `data` handed to it in the browser; without them `view` says what stands for it.
  */
-export default function ComparePage({ lock, data, view = SIGNED_OUT_VIEW }: { lock: LockProps; data: ComparePageProps | null; view?: MemberView }) {
+export default function ComparePage({ lock, data, view = SIGNED_OUT_VIEW }: { lock?: LockProps; data: ComparePageProps | null; view?: MemberView }) {
   return (
     <>
       <div className="pagehead">
         <div className="eyebrow">Tools</div>
         <h1 className="h1">
-          Player comparison <AccessTag level={lock.access.level} />
+          Player comparison
+          <LockTag lock={lock} />
         </h1>
         <p className="small muted">Pick up to four players and see them side by side. The best value in each row is highlighted.</p>
       </div>
       {data ? (
-        <div className="access-open" data-access={lock.access.level}>
+        <div className="access-open" data-access={lock?.access.level}>
           <CompareBody {...data} />
         </div>
-      ) : (
+      ) : lock ? (
         <MemberLock {...lock} backdrop={BACKDROP} standalone view={view} />
+      ) : (
+        <p className="empty-line">{NO_DATA}</p>
       )}
     </>
   );

@@ -3,7 +3,7 @@
 import { Fragment, useState, type ChangeEvent } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
-import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { LockTag, MemberLock, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { usePhone } from "@/lib/fold";
@@ -217,8 +217,10 @@ function How() {
 const BACKDROP: Backdrop = { headings: ["Player", "Pos", "Club", "Credits", null, null, null, "Total", "Pts/credit"] };
 
 /**
- * The /projections/ page: the heading and its lead `intro`, then the projections, which draw their
- * numbers only from `data` handed to them in the browser; without them `view` says what stands for them.
+ * The /projections/ page: the heading and its lead `intro`, then the projections. Without `lock`
+ * (accounts off) they are open to everyone and `data` is drawn in the built page. With `lock` they
+ * draw their numbers only from `data` handed to them in the browser; without them `view` says what
+ * stands for them.
  */
 export default function ProjectionsPage({
   lock,
@@ -226,7 +228,7 @@ export default function ProjectionsPage({
   data,
   view = SIGNED_OUT_VIEW,
 }: {
-  lock: LockProps;
+  lock?: LockProps;
   intro: string;
   data: ProjectionsPageProps | null;
   view?: MemberView;
@@ -236,16 +238,19 @@ export default function ProjectionsPage({
       <div className="pagehead">
         <div className="eyebrow">Tools</div>
         <h1 className="h1">
-          Expected points <AccessTag level={lock.access.level} />
+          Expected points
+          <LockTag lock={lock} />
         </h1>
         <p className="small muted">{intro}</p>
       </div>
       {data ? (
-        <div className="access-open" data-access={lock.access.level}>
+        <div className="access-open" data-access={lock?.access.level}>
           <ProjectionsBody {...data} />
         </div>
-      ) : (
+      ) : lock ? (
         <MemberLock {...lock} backdrop={BACKDROP} standalone view={view} />
+      ) : (
+        <p className="empty-line">{NO_DATA}</p>
       )}
     </>
   );

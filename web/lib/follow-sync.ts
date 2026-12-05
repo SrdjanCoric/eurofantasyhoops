@@ -5,6 +5,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { FOLLOW_KEY, readFollowed, writeFollowed } from "./follow";
 import { getSupabase } from "./supabase";
+import type { FollowSyncer } from "./use-followed";
 
 /** Set while the browser's list still has to be joined to the account's after a sign-in. */
 export const UNMERGED_KEY = "efh-follow-unmerged";
@@ -161,6 +162,9 @@ export async function saveFollow(code: string, following: boolean): Promise<bool
   if (user === null) return true;
   return (following ? addToAccount(user, [code]) : removeFromAccount(user, code)).catch(failed);
 }
+
+/** Stars that keep a signed-in visitor's account in step: what the account page hands useFollowed. */
+export const ACCOUNT_SYNC: FollowSyncer = { syncFollowed, saveFollow };
 
 /** Empties the browser's list on sign-out, so the next person on this browser does not inherit it. */
 export function clearFollowed() {

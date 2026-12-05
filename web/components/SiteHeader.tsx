@@ -1,5 +1,4 @@
 import { seasonChip } from "@/lib/season";
-import AccountButton from "./AccountButton";
 import HeaderSearch from "./HeaderSearch";
 import { BallIcon, CalendarIcon } from "./icons";
 import ModeToggle from "./ModeToggle";
@@ -9,6 +8,8 @@ import NavPills from "./NavPills";
  * The nav row sits outside <header> so that on a phone only the slim header sticks while the pills
  * scroll away. On a wider screen the wrapper's grid places the header's items in this order and puts
  * the pills either on their own row below them or, when everything fits, between search and the chip.
+ * Accounts are switched off, so the header has no sign-in button (components/AccountButton.tsx is kept
+ * for when they come back).
  */
 export default function SiteHeader({ season }: { season: string }) {
   return (
@@ -28,7 +29,6 @@ export default function SiteHeader({ season }: { season: string }) {
           <CalendarIcon /> {seasonChip(season)}
         </span>
         <ModeToggle />
-        <AccountButton />
       </header>
       <NavPills />
     </div>

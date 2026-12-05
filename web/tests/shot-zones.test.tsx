@@ -217,8 +217,9 @@ describe("the Shot choice card on the built player page", () => {
       ["slot s3", "pl-shotchoice"],
     ]);
     expect(zones.textContent).toContain("Shot choice");
-    expect(zones.querySelector(".locked")).not.toBeNull();
-    expect(zones.querySelectorAll(".zone")).toHaveLength(0);
+    // Accounts are switched off: the built card draws his zones, with no lock.
+    expect(zones.querySelector(".locked")).toBeNull();
+    expect(zones.querySelectorAll(".zone")).toHaveLength(5);
   });
 
   it("reads the sample player's zones from member/shots/<slug>.json when handed it", () => {

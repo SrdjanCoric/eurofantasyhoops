@@ -7,6 +7,7 @@ import FollowSaveError from "@/components/FollowSaveError";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { currentSession, deleteAccount, readAccountRow, signInSteps, signOutHere, type AccountRow } from "@/lib/account-actions";
 import { creditsText, followedRows, memberSince, planLine, signInMethod, type FollowPlayer } from "@/lib/account-page";
+import { ACCOUNT_SYNC } from "@/lib/follow-sync";
 import { leavePage } from "@/lib/login";
 import { currentMode, setMode, type Mode } from "@/lib/theme";
 import { useFollowed } from "@/lib/use-followed";
@@ -212,7 +213,7 @@ function DeleteAccount({ supabase }: { supabase: SupabaseClient }) {
 export default function AccountView({ players }: { players: FollowPlayer[] }) {
   const [visitor, setVisitor] = useState<Visitor | null>(null);
   const [rows, setRows] = useState<FollowPlayer[] | null>(null);
-  const follows = useFollowed();
+  const follows = useFollowed(ACCOUNT_SYNC);
 
   useEffect(() => {
     let live = true;

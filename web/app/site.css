@@ -11,18 +11,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- top bar ----------
    The nav row is a sibling of <header>, not a child, so only the slim header sticks on a phone.
-   Above 720px the header's box is dropped and the wrapper's grid places all six items.
+   Above 720px the header's box is dropped and the wrapper's grid places all five items (six with the
+   sign-in button, which is off while accounts are: add one auto column to each grid below to bring it back).
    The mock-up's single wrapping flex row needs about 1410px; narrower, it breaks into two or three
    ragged rows. So from 721px to 1439px the brand, search and buttons share one row and the pills
    get a centred row of their own; from 1440px everything sits on one row, pills in the middle. */
 .masthead>.topbar{display:contents}
 @media (min-width:721px){
-  .masthead{display:grid;grid-template-columns:auto minmax(150px,1fr) auto auto auto;align-items:center;gap:12px}
+  .masthead{display:grid;grid-template-columns:auto minmax(150px,1fr) auto auto;align-items:center;gap:12px}
   .masthead .search{max-width:230px}
   .masthead>.navpills{grid-row:2;grid-column:1/-1}
 }
 @media (min-width:1440px){
-  .masthead{grid-template-columns:auto minmax(150px,230px) minmax(0,1fr) auto auto auto}
+  .masthead{grid-template-columns:auto minmax(150px,230px) minmax(0,1fr) auto auto}
   .masthead>.navpills{grid-row:1;grid-column:3}
 }
 .brand{display:flex;align-items:center;gap:10px}

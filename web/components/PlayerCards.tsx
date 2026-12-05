@@ -20,37 +20,22 @@ import PlayerStatistics from "@/components/PlayerStatistics";
 import PlayerTeammates from "@/components/PlayerTeammates";
 import PlayerTrend from "@/components/PlayerTrend";
 import type { LockProps } from "@/components/LockedBlock";
-import { ShotMapBlock, ShotZonesBlock, TeammatesBlock } from "@/components/MemberBlocks";
 import type { PlacedCard } from "@/components/PlayerSlots";
-import type { PlayerSources } from "@/lib/member-context";
 import type { PlayerPageProps } from "@/lib/player-page";
 
-/** Where the page's three locked cards sit and their access settings. */
+/** Where the page's shot map, shot choice and on/off cards sit and their access settings, when they are locked. */
 export type PlayerLocks = { shotMap: LockProps; shotZones: LockProps; withWithout: LockProps };
 
 /**
- * The cards below the header band, each with the slot it fills. A locked card without its numbers
- * asks for its member file in the browser when `sources` names it; without `sources` it stays locked.
+ * The cards below the header band, each with the slot it fills. Without `locks` (accounts off) the
+ * shot map, shot choice and on/off cards are open to everyone and drawn from `props`; with `locks`
+ * they are locked blocks that show only the numbers `props` hands them.
  */
-export function playerCards(props: PlayerPageProps, locks: PlayerLocks, sources: PlayerSources | null = null): PlacedCard[] {
-  const shotMap =
-    props.shotMap === null && sources ? (
-      <ShotMapBlock lock={locks.shotMap} source={sources.shots} />
-    ) : (
-      <PlayerShotMap lock={locks.shotMap} season={props.header.card.season} data={props.shotMap} />
-    );
-  const shotZones =
-    props.shotZones === null && sources ? (
-      <ShotZonesBlock lock={locks.shotZones} source={sources.shots} />
-    ) : (
-      <PlayerShotZones lock={locks.shotZones} data={props.shotZones} />
-    );
-  const teammates =
-    props.teammates === null && sources ? (
-      <TeammatesBlock lock={locks.withWithout} source={sources.teammates} />
-    ) : (
-      <PlayerTeammates lock={locks.withWithout} data={props.teammates} />
-    );
+export function playerCards(props: PlayerPageProps, locks: PlayerLocks | null = null): PlacedCard[] {
+  const { surname, season } = props.header.card;
+  const shotMap = <PlayerShotMap lock={locks?.shotMap} season={season} data={props.shotMap} />;
+  const shotZones = <PlayerShotZones lock={locks?.shotZones} data={props.shotZones} />;
+  const teammates = <PlayerTeammates lock={locks?.withWithout} data={props.teammates} surname={surname} />;
   return [
     { slot: "pl-fpts", card: <PlayerFantasyPoints {...props.fantasyPoints} /> },
     { slot: "pl-price", card: <PlayerPrice {...props.price} /> },

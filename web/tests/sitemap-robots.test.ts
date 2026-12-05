@@ -41,9 +41,9 @@ describe("the sitemap", () => {
 });
 
 describe("the robots rules", () => {
-  it("allow everything for every crawler except the account, sign-in and locked-data paths, and name the sitemap", () => {
+  it("allow everything for every crawler except the locked-data path, and name the sitemap", () => {
     expect(robots()).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: ["/account/", "/login/", "/api/"] },
+      rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
       sitemap: `${SITE}/sitemap.xml`,
     });
   });

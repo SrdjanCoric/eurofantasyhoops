@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { LockTag, MemberLock, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import type { LockLevel } from "@/lib/access";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
@@ -14,9 +14,11 @@ const BACKDROP: Backdrop = { headings: ["Teammate", ...HEADS, ...HEADS, "PIR cha
 
 /**
  * The player page's "With and without teammates" card: his numbers per 40 minutes with and without
- * each teammate, and the "When injured" picker that marks a teammate's row. Never folded. Its numbers
- * come only from `data` handed to it in the browser; without them `view` says what shows, and
- * `surname` words its "no data" line.
+ * each teammate, and the "When injured" picker that marks a teammate's row. Never folded. Without
+ * `lock` (accounts off) it is open to everyone: `data` is drawn in the built page, and null means the
+ * export has no on/off file for him. With `lock` it is a locked block: its numbers come only from
+ * `data` handed to it in the browser, and without them `view` says what shows. `surname` words the
+ * "no data" line.
  */
 export default function PlayerTeammates({
   lock,
@@ -24,25 +26,28 @@ export default function PlayerTeammates({
   view = SIGNED_OUT_VIEW,
   surname,
 }: {
-  lock: LockProps;
+  lock?: LockProps;
   data: TeammatesProps | null;
   view?: MemberView;
   surname?: string;
 }) {
+  const level = lock?.access.level;
   const title = (
     <h2 className="ct">
-      With and without teammates <AccessTag level={lock.access.level} />
+      With and without teammates
+      <LockTag lock={lock} />
     </h2>
   );
   if (!data) {
+    const empty = surname ? <p className="empty-line">{emptyLine(surname)}</p> : undefined;
     return (
-      <section className="card pl-teammates" data-access={lock.access.level}>
+      <section className="card pl-teammates" data-access={level}>
         <div className="ch">{title}</div>
-        <MemberLock {...lock} backdrop={BACKDROP} view={view} empty={surname && <p className="empty-line">{emptyLine(surname)}</p>} />
+        {lock ? <MemberLock {...lock} backdrop={BACKDROP} view={view} empty={empty} /> : (empty ?? <p className="empty-line">{NO_DATA}</p>)}
       </section>
     );
   }
-  return <TeammatesBody title={title} level={lock.access.level} {...data} />;
+  return <TeammatesBody title={title} level={level} {...data} />;
 }
 
 function TeammatesBody({
@@ -53,7 +58,7 @@ function TeammatesBody({
   rows,
   options,
   footnote,
-}: TeammatesProps & { title: ReactNode; level: LockLevel }) {
+}: TeammatesProps & { title: ReactNode; level: LockLevel | undefined }) {
   const [picked, setPicked] = useState("");
   const option = options.find((o) => o.code === picked) ?? null;
   return (

@@ -6,9 +6,10 @@ export const metadata: Metadata = pageMetadata(PRIVACY);
 const CONTACT = "privacy@eurofantasyhoops.com";
 
 /**
- * /privacy/: what the site stores and who processes it, for the sign-in, account and email-sender
- * behaviour as planned. A change to what is stored or who processes it updates this page and its
- * "Last changed" date, which is written by hand so a rebuild does not make the policy look new.
+ * /privacy/: what the site keeps and who else is involved, for the site as it runs with accounts
+ * switched off: no sign-in, nothing collected, three choices kept in the visitor's own browser. A
+ * change to what is kept or who is involved updates this page and its "Last changed" date, which is
+ * written by hand so a rebuild does not make the policy look new.
  */
 export default function PrivacyRoute() {
   return (
@@ -24,70 +25,43 @@ export default function PrivacyRoute() {
       <section className="card">
         <h2 className="h2">Short version</h2>
         <p>No ads, no newsletters, no tracking and no analytics.</p>
-        <p>You can read every public page without an account. An account only unlocks some tools.</p>
-      </section>
-
-      <section className="card">
-        <h2 className="h2">What an account stores</h2>
-        <p>
-          Your email address, the date the account was made, your plan (everyone is on the free plan) and the players you
-          follow.
-        </p>
-        <p>
-          If you sign in with Google, our sign-in service also keeps what Google sends it: your email, your name, a link to
-          your profile picture and your Google account id. The site shows none of these except your email.
-        </p>
-        <p>Nothing else. There is no password: you sign in with a link sent to your email, or with Google.</p>
+        <p>There are no accounts and no sign-in. We do not collect your email address or anything else about you.</p>
+        <p>Every page and every number is open to everyone.</p>
       </section>
 
       <section className="card">
         <h2 className="h2">What stays in your browser</h2>
         <p>
-          Some things are kept in your browser&apos;s local storage, on your device, and are never sent to us: your light or
-          dark choice, which sections you opened or closed on a phone, and the players you follow while you are not signed
-          in.
+          Three things are kept in your browser&apos;s local storage, on your device, and are never sent to us: your light or
+          dark choice, the players you follow, and which sections you opened or closed on a phone.
         </p>
-        <p>When you sign in, our sign-in service keeps your sign-in session there too, so you stay signed in.</p>
         <p>The site sets no cookies of its own.</p>
       </section>
 
       <section className="card">
         <h2 className="h2">Who else is involved</h2>
         <p>
-          <b>Supabase</b> runs our sign-in service and the database that holds accounts, in the EU.
+          <b>Cloudflare</b> hosts the site. Like any web host, it sees your IP address and the pages you ask for, and handles
+          them only to serve the site.
         </p>
-        <p>
-          <b>Cloudflare</b> hosts the site and runs the check that serves locked numbers. Like any web host, it sees your IP
-          address and the pages you ask for.
-        </p>
-        <p>
-          <b>Google</b> is involved only if you choose to sign in with Google.
-        </p>
-        <p>
-          An <b>email-sending service</b> delivers your sign-in links, so it sees your email address.
-        </p>
-        <p>Each of them handles your data only to provide that service.</p>
       </section>
 
       <section className="card">
         <h2 className="h2">How long we keep it</h2>
-        <p>We keep your account until you delete it. Cloudflare keeps its hosting logs under its own policy.</p>
+        <p>We keep nothing about you. Cloudflare keeps its hosting logs under its own policy.</p>
+        <p>What is kept in your browser stays there until you clear it.</p>
       </section>
 
       <section className="card">
-        <h2 className="h2">Deleting your account</h2>
-        <p>
-          On the <a href="/account/">Your account</a> page, press &ldquo;Delete account&rdquo;. That removes your email, your
-          followed players and your settings for good.
-        </p>
-        <p>Or write to the address below and we delete it for you.</p>
-        <p>To remove what is kept on your device, clear your browser&apos;s site data for this site.</p>
+        <h2 className="h2">Removing what is kept</h2>
+        <p>Press a filled star again to stop following that player.</p>
+        <p>To remove everything kept on your device, clear your browser&apos;s site data for this site.</p>
       </section>
 
       <section className="card">
         <h2 className="h2">Contact</h2>
         <p>
-          Questions about your data, or a request to delete your account: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+          Questions about privacy: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
         </p>
       </section>
     </main>

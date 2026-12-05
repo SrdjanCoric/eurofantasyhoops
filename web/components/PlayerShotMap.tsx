@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
-import { AccessTag, MemberLock, memberSummary, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { LockTag, MemberLock, memberSummary, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import {
   NO_SHOTS_SEASON,
@@ -101,9 +101,13 @@ function ShotMapBody({ empty, marks, situations, unplacedLine }: ShotMapProps) {
   );
 }
 
+const NO_SHOTS = <p className="empty-line">{NO_SHOTS_SEASON}</p>;
+
 /**
  * The player page's "Shot map · points by situation" card. A collapsible section on a phone, closed
- * at first. Its numbers come only from `data` handed to it in the browser; without them `view` says what shows.
+ * at first. Without `lock` (accounts off) it is open to everyone: `data` is drawn in the built page,
+ * and null means the export has no shots file for him. With `lock` it is a locked block: its numbers
+ * come only from `data` handed to it in the browser, and without them `view` says what shows.
  */
 export default function PlayerShotMap({
   lock,
@@ -111,7 +115,7 @@ export default function PlayerShotMap({
   data,
   view = SIGNED_OUT_VIEW,
 }: {
-  lock: LockProps;
+  lock?: LockProps;
   season: string;
   data: ShotMapProps | null;
   view?: MemberView;
@@ -120,19 +124,20 @@ export default function PlayerShotMap({
     <CollapsibleSection
       id="pl-shotmap"
       starts="closed"
-      summary={data ? data.foldSummary : memberSummary(lock.access, view)}
+      summary={data ? data.foldSummary : lock ? memberSummary(lock.access, view) : NO_SHOTS_SEASON}
       title={
         <>
-          Shot map <span className="r">points by situation</span> <AccessTag level={lock.access.level} />
+          Shot map <span className="r">points by situation</span>
+          <LockTag lock={lock} />
         </>
       }
       titleClassName="ct"
       headClassName="ch"
       headExtra={<span className="cs">{season}</span>}
       className="card pl-shotmap"
-      access={lock.access.level}
+      access={lock?.access.level}
     >
-      {data ? <ShotMapBody {...data} /> : <MemberLock {...lock} backdrop={BACKDROP} view={view} empty={<p className="empty-line">{NO_SHOTS_SEASON}</p>} />}
+      {data ? <ShotMapBody {...data} /> : lock ? <MemberLock {...lock} backdrop={BACKDROP} view={view} empty={NO_SHOTS} /> : NO_SHOTS}
     </CollapsibleSection>
   );
 }

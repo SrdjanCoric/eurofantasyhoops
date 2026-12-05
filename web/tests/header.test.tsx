@@ -91,12 +91,10 @@ describe("site header", () => {
     expect(chip.querySelector("svg")).not.toBeNull();
   });
 
-  it("shows the light/dark button and the Sign in link", () => {
+  it("shows the light/dark button and, with accounts switched off, no Sign in link", () => {
     render(<SiteHeader season="E2026" />);
     expect(screen.getByRole("button", { name: "Switch between light and dark" })).toBeInTheDocument();
-    const signIn = screen.getByRole("link", { name: "Sign in" });
-    expect(signIn).toHaveAttribute("href", "/login/");
-    expect(signIn).toHaveTextContent("Sign in");
+    expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
   });
 
   // The stylesheet's grid places the header's items in source order and lifts the pill row out of
@@ -113,15 +111,7 @@ describe("site header", () => {
     const slots = Array.from(header.children).map(
       (el) => (el.id ? `#${el.id}` : `.${el.classList[0]}`),
     );
-    expect(slots).toEqual([".brand", ".search", ".season", "#mode-toggle", ".btn"]);
-  });
-
-  it("can shrink Sign in to its icon and keep its name", () => {
-    render(<SiteHeader season="E2026" />);
-    const signIn = screen.getByRole("link", { name: "Sign in" });
-    expect(signIn.parentElement).toHaveClass("topbar");
-    expect(signIn.querySelector("svg")).not.toBeNull();
-    expect(signIn.querySelector(".lbl")).toHaveTextContent(/^Sign in$/);
+    expect(slots).toEqual([".brand", ".search", ".season", "#mode-toggle"]);
   });
 });
 

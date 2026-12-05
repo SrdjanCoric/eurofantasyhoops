@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import SiteHeader from "@/components/SiteHeader";
+import AccountButton from "@/components/AccountButton";
 import { fakeClient } from "./login-helpers";
 import { parse } from "./text-page-helpers";
 
@@ -12,12 +12,20 @@ vi.mock("@/lib/supabase", async (importOriginal) => ({
   getSupabase: () => state.client,
 }));
 
+// Accounts are switched off, so the site header leaves this button out; it is kept, and tested here
+// inside a bare header, for when they come back.
+const Bar = () => (
+  <header>
+    <AccountButton />
+  </header>
+);
+
 beforeEach(() => {
   state.client = null;
 });
 
 async function header() {
-  const view = render(<SiteHeader season="E2026" />);
+  const view = render(<Bar />);
   await act(async () => {});
   return view.container.querySelector("header")!;
 }
@@ -27,10 +35,10 @@ const signIn = (el: Element) => {
   return [link.getAttribute("aria-label"), link.textContent, link.getAttribute("href")];
 };
 
-describe("the header's sign-in button", () => {
+describe("the sign-in button kept for when accounts come back", () => {
   it("is Sign in in the built HTML, whatever the browser holds", () => {
     state.client = Promise.resolve(fakeClient({ access_token: "t" }));
-    const doc = parse(renderToStaticMarkup(<SiteHeader season="E2026" />));
+    const doc = parse(renderToStaticMarkup(<Bar />));
     expect(signIn(doc.querySelector("header")!)).toEqual(["Sign in", "Sign in", "/login/"]);
   });
 
@@ -68,7 +76,7 @@ describe("the header's sign-in button", () => {
   it("stops listening when the header goes away", async () => {
     const client = fakeClient(null);
     state.client = Promise.resolve(client);
-    const view = render(<SiteHeader season="E2026" />);
+    const view = render(<Bar />);
     await act(async () => {});
     view.unmount();
     const { subscription } = client.auth.onAuthStateChange.mock.results[0].value.data;

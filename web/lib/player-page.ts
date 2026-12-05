@@ -228,16 +228,16 @@ export type PlayerPageProps = {
   awards: AwardsCardProps;
   opponents: OpponentsCardProps;
   domestic: PlayerDomesticProps;
-  /** The three locked cards' numbers: null unless `member` was handed in, so a built page has none. */
+  /** The shot map, shot choice and on/off cards' numbers: null when `member` holds no file for them. */
   shotMap: ShotMapProps | null;
   shotZones: ShotZonesProps | null;
   teammates: TeammatesProps | null;
 };
 
-/** His member/shots/<slug>.json and member/onoff/<slug>.json, which the build never reads. */
-export type PlayerMemberFiles = { shots: ShotsFile; onoff: OnOffFile };
+/** His member/shots/<slug>.json and member/onoff/<slug>.json (lib/open-data.ts), each null when the export has none for him. */
+export type PlayerMemberFiles = { shots: ShotsFile | null; onoff: OnOffFile | null };
 
-/** The page of the player with `slug`; null when players.json has no such player. Without `member` the locked cards have no numbers. */
+/** The page of the player with `slug`; null when players.json has no such player. Without `member` the shot and on/off cards have no numbers. */
 export function playerPageProps(
   data: SiteData,
   slug: string,
@@ -269,8 +269,8 @@ export function playerPageProps(
     awards: awardsCardProps(data.roundAwards, player.code, file.profile.surname, data.meta.season_label),
     opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
     domestic: playerDomesticProps(data, player),
-    shotMap: member && shotMapProps(member.shots, data.meta.season_label),
-    shotZones: member && shotZonesProps(member.shots.zones),
-    teammates: member && teammatesProps(member.onoff, data, file.profile.surname, image),
+    shotMap: member?.shots ? shotMapProps(member.shots, data.meta.season_label) : null,
+    shotZones: member?.shots ? shotZonesProps(member.shots.zones) : null,
+    teammates: member?.onoff ? teammatesProps(member.onoff, data, file.profile.surname, image) : null,
   };
 }

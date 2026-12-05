@@ -44,81 +44,58 @@ describe("the privacy page", () => {
     expect(doc.querySelector('.statusbar, [aria-label="Fixtures"]')).toBeNull();
   });
 
-  it("has the seven sections in order", () => {
+  it("has the six sections in order", () => {
     expect(sections().map(([h]) => h)).toEqual([
       "Short version",
-      "What an account stores",
       "What stays in your browser",
       "Who else is involved",
       "How long we keep it",
-      "Deleting your account",
+      "Removing what is kept",
       "Contact",
     ]);
   });
 
-  it("gives the short version: no ads, newsletters, tracking or analytics; no account needed to read", () => {
+  it("gives the short version: no ads, newsletters, tracking or analytics; no accounts, no sign-in, no email; everything open", () => {
     const text = section("Short version");
-    for (const phrase of ["No ads", "no newsletters", "no tracking", "no analytics", "without an account", "only unlocks some tools"]) {
+    for (const phrase of ["No ads", "no newsletters", "no tracking", "no analytics", "no accounts and no sign-in", "do not collect your email address", "open to everyone"]) {
       expect(text).toContain(phrase);
     }
   });
 
-  it("lists what an account stores, Google's identity fields, and no password", () => {
-    const text = section("What an account stores");
-    for (const phrase of [
-      "email address",
-      "the date the account was made",
-      "your plan",
-      "free plan",
-      "the players you follow",
-      "Google",
-      "your name",
-      "profile picture",
-      "Google account id",
-      "shows none of these except your email",
-      "Nothing else",
-      "no password",
-    ]) {
-      expect(text).toContain(phrase);
-    }
-  });
-
-  it("lists what stays in the browser and says the site sets no cookies of its own", () => {
+  it("lists only the browser's followed players, theme and open sections, kept on the device, and no cookies", () => {
     const text = section("What stays in your browser");
-    for (const phrase of [
-      "local storage",
-      "never sent to us",
-      "light or dark",
-      "opened or closed on a phone",
-      "players you follow while you are not signed in",
-      "sign-in session",
-      "no cookies of its own",
-    ]) {
+    for (const phrase of ["local storage", "on your device", "never sent to us", "light or dark", "the players you follow", "opened or closed on a phone", "no cookies of its own"]) {
       expect(text).toContain(phrase);
     }
   });
 
-  it("names Supabase, Cloudflare and Google, and the email sender by its role", () => {
+  it("names only Cloudflare, as the host", () => {
     const text = section("Who else is involved");
-    for (const phrase of ["Supabase", "in the EU", "Cloudflare", "locked numbers", "IP address", "Google", "only if you choose", "email-sending service", "sign-in links", "only to provide that service"]) {
+    for (const phrase of ["Cloudflare hosts the site", "IP address", "the pages you ask for"]) {
       expect(text).toContain(phrase);
     }
+    expect(main().textContent).not.toMatch(/Supabase|Google|email-sending|Resend/);
   });
 
-  it("keeps data until the account is deleted, and leaves hosting logs to Cloudflare's policy", () => {
+  it("keeps nothing about the visitor, and leaves hosting logs to Cloudflare's policy", () => {
     const text = section("How long we keep it");
-    expect(text).toContain("until you delete");
+    expect(text).toContain("We keep nothing about you");
     expect(text).toContain("Cloudflare");
     expect(text).toContain("its own policy");
+    expect(text).toContain("until you clear it");
   });
 
-  it("explains deleting the account on /account/, by mail, and clearing site data", () => {
-    const text = section("Deleting your account");
-    for (const phrase of ["Delete account", "your email, your followed players and your settings for good", "write to", "clear", "site data"]) {
+  it("explains removing what is kept: a second star press, or clearing site data", () => {
+    const text = section("Removing what is kept");
+    for (const phrase of ["star", "clear", "site data"]) {
       expect(text).toContain(phrase);
     }
-    const links = [...main().querySelectorAll("section")].find((s) => squash(s.querySelector("h2")?.textContent) === "Deleting your account")!.querySelectorAll("a");
-    expect([...links].map((a) => a.getAttribute("href"))).toContain("/account/");
+  });
+
+  it("never mentions an account, signing in, an emailed link, a plan or locked numbers except to say there are none", () => {
+    const text = squash(main().textContent);
+    expect(text.replace("There are no accounts and no sign-in.", "")).not.toMatch(/account|sign[ -]?in|signed|password|plan\b|locked|member|unlock/i);
+    expect(main().querySelector('a[href^="/account"], a[href^="/login"]')).toBeNull();
   });
 
   it("gives the contact address as a mail link and no other address", () => {

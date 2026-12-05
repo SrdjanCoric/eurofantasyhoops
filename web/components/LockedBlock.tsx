@@ -20,6 +20,17 @@ export function AccessTag({ level }: { level: LockLevel }) {
   return <span className="tag-small">{tagText(level)}</span>;
 }
 
+/** A space and the access tag of a locked block; nothing for a block open to everyone (no `lock`). */
+export function LockTag({ lock }: { lock?: LockProps }) {
+  if (!lock) return null;
+  return (
+    <>
+      {" "}
+      <AccessTag level={lock.access.level} />
+    </>
+  );
+}
+
 /**
  * A block the visitor may not see, as the mock-up's `.locked` blocks draw it: a blurred, dimmed
  * placeholder behind a centred box that says why and, for a signed-out visitor, links to sign-in.

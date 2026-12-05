@@ -4,9 +4,7 @@ import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { LockProps } from "@/components/LockedBlock";
-import { PicksBlock } from "@/components/MemberBlocks";
 import { AbsencesCard, PicksCard } from "@/components/RoundPreviewCards";
-import type { PicksSource } from "@/lib/member-context";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
@@ -137,8 +135,8 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
 /**
  * The round preview page's sections: the title card, "Games of the round", "Opponent difficulty by
  * team", "For players", "Absences" and "Key games" (left out when no game qualifies). With no
- * preview round only the title card shows, with a line saying so. `picksLock` places the locked
- * "For players" card; without `picks` it asks for them in the browser when `picksSource` is given.
+ * preview round only the title card shows, with a line saying so. "For players" draws `picks` in the
+ * built page, open to everyone, unless `picksLock` makes it a locked block (accounts on).
  * While predictions are hidden only the title card, "Games of the round" and "Absences" show.
  */
 export default function RoundPreviewPage({
@@ -151,8 +149,7 @@ export default function RoundPreviewPage({
   injuriesUpdatedAt,
   keyGames,
   picksLock,
-  picksSource,
-}: RoundPreviewPageProps & { picksLock: LockProps; picksSource?: PicksSource }) {
+}: RoundPreviewPageProps & { picksLock?: LockProps }) {
   const zone = useTipoffZone();
   if (round === null) return <TitleCard round={null} />;
   return (
@@ -192,8 +189,7 @@ export default function RoundPreviewPage({
           <DifficultyTable rows={difficulty} />
         </CollapsibleSection>
       )}
-      {SHOW_PREDICTIONS &&
-        (picks === null && picksSource ? <PicksBlock lock={picksLock} source={picksSource} /> : <PicksCard lock={picksLock} lists={picks} />)}
+      {SHOW_PREDICTIONS && <PicksCard lock={picksLock} lists={picks} />}
       <AbsencesCard clubs={absences} summary={absencesSummary} updatedAt={injuriesUpdatedAt} />
       {SHOW_PREDICTIONS && keyGames.length > 0 && (
         <CollapsibleSection

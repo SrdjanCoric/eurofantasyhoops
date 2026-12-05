@@ -1,7 +1,7 @@
 "use client";
 
 import CollapsibleSection from "@/components/CollapsibleSection";
-import { AccessTag, MemberLock, memberSummary, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { LockTag, MemberLock, memberSummary, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { DASH, type CmpRow, type CmpValue, type ComparisonProps } from "@/lib/match-page";
 import ClubCrest from "./ClubCrest";
@@ -34,7 +34,8 @@ const PROJECTION_BACKDROP: Backdrop = { headings: [null, null, null] };
 
 /**
  * The Comparison tab: the two clubs' crests, then Basics, Advanced stats, Defence vs position and,
- * before the game, Game projection, whose numbers come only from data handed to it in the browser.
+ * before the game, Game projection. Without `projectionLock` (accounts off) the projection is open to
+ * everyone and drawn in the built page; with it, its numbers come only from data handed to it in the browser.
  */
 export default function MatchComparison({
   home,
@@ -45,7 +46,7 @@ export default function MatchComparison({
   projection,
   projectionLock,
   projectionView = SIGNED_OUT_VIEW,
-}: ComparisonProps & { projectionLock: LockProps; projectionView?: MemberView }) {
+}: ComparisonProps & { projectionLock?: LockProps; projectionView?: MemberView }) {
   return (
     <>
       <div className="cmphead">
@@ -106,16 +107,17 @@ export default function MatchComparison({
         <CollapsibleSection
           id="mt-projection"
           starts="closed"
-          summary={projection.numbers ? projection.numbers.summary : memberSummary(projectionLock.access, projectionView)}
+          summary={projection.numbers ? projection.numbers.summary : projectionLock ? memberSummary(projectionLock.access, projectionView) : NO_DATA}
           title={
             <>
-              Game projection <AccessTag level={projectionLock.access.level} />
+              Game projection
+              <LockTag lock={projectionLock} />
             </>
           }
           titleClassName="ct"
           headClassName="ch"
           className="card"
-          access={projectionLock.access.level}
+          access={projectionLock?.access.level}
         >
           {projection.numbers ? (
             <>
@@ -124,8 +126,10 @@ export default function MatchComparison({
                 <Row key={r.label} row={r} />
               ))}
             </>
-          ) : (
+          ) : projectionLock ? (
             <MemberLock {...projectionLock} backdrop={PROJECTION_BACKDROP} view={projectionView} />
+          ) : (
+            <p className="empty-line">{NO_DATA}</p>
           )}
         </CollapsibleSection>
       )}

@@ -96,9 +96,8 @@ describe("the two routes", () => {
       expect(doc.querySelectorAll('[data-fold-id="pv-games"] a.gm')).toHaveLength(10);
       expect(doc.querySelectorAll("#difficulty-table tbody tr")).toHaveLength(20);
     }
-    // Only the locked "For players" card's sign-in link differs: it sends the visitor back to the page he was on.
-    expect(round.body.innerHTML.replace("next=%2Fround%2F16%2F", "next=%2Fround-preview%2F")).toBe(preview.body.innerHTML);
-    expect(round.querySelector('a[href="/login/?next=%2Fround%2F16%2F"]')).not.toBeNull();
+    // With accounts off no card carries a sign-in link back to its own page, so the two are the same.
+    expect(round.body.innerHTML).toBe(preview.body.innerHTML);
   });
 
   it("names /round/<n>/ as the canonical address of /round-preview/", async () => {

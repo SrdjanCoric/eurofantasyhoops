@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AllPlayersTable from "@/components/AllPlayersTable";
 import FollowSync from "@/components/FollowSync";
 import LoginCard from "@/components/LoginCard";
-import { forgetFollowSync, saveFollow, syncFollowed, UNMERGED_KEY } from "@/lib/follow-sync";
+import { ACCOUNT_SYNC, forgetFollowSync, saveFollow, syncFollowed, UNMERGED_KEY } from "@/lib/follow-sync";
 import { SAVE_ERROR_MS } from "@/lib/use-followed";
 import { small } from "./all-players-helpers";
 import { calls, followRows, json, network, PROJECT, realClient, saveSession, session, STORAGE_KEY, USER_ID, type Req } from "./supabase-helpers";
@@ -66,13 +66,13 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
 });
 
-/** Four table rows P1–P4 with the league codes C1–C4. */
+/** Four table rows P1–P4 with the league codes C1–C4, their stars kept in step with the account as when accounts are on. */
 function renderTable() {
   const props = small(4, (r, i, d) => {
     const p = d.players.find((x) => x.code === r.code)!;
     r.code = p.code = `C${i + 1}`;
   });
-  const view = render(createElement(AllPlayersTable, props));
+  const view = render(createElement(AllPlayersTable, { ...props, followSyncer: ACCOUNT_SYNC }));
   const star = (name: string) => within(view.container).getByRole("button", { name: `Follow ${name}` });
   const pressed = () => ["P1", "P2", "P3", "P4"].filter((n) => star(n).getAttribute("aria-pressed") === "true");
   const followedButton = () => within(view.container).getByRole("button", { name: /Followed \(/ });

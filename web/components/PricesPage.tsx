@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
-import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { LockTag, MemberLock, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import LineChart from "@/components/LineChart";
 import PlayerPhoto from "@/components/PlayerPhoto";
@@ -255,9 +255,10 @@ function FeaturedCards({ featured }: { featured: Featured }) {
 const BACKDROP: Backdrop = { headings: DESKTOP.map((k) => COLUMNS[k].label) };
 
 /**
- * The /prices/ page: the heading and its `lead`, then the price radar, which draws its numbers only
- * from `data` handed to it in the browser; without them `view` says what stands for it. The
- * "Prices as of" line comes from the same data, so it shows only with them.
+ * The /prices/ page: the heading and its `lead`, then the price radar. Without `lock` (accounts off)
+ * it is open to everyone and `data` is drawn in the built page. With `lock` the radar draws its
+ * numbers only from `data` handed to it in the browser; without them `view` says what stands for it.
+ * The "Prices as of" line comes from the same data, so it shows only with them.
  */
 export default function PricesPage({
   lock,
@@ -265,7 +266,7 @@ export default function PricesPage({
   data,
   view = SIGNED_OUT_VIEW,
 }: {
-  lock: LockProps;
+  lock?: LockProps;
   lead: string;
   data: PricesPageProps | null;
   view?: MemberView;
@@ -275,17 +276,20 @@ export default function PricesPage({
       <div className="pagehead">
         <div className="eyebrow">Tools</div>
         <h1 className="h1">
-          Price radar <AccessTag level={lock.access.level} />
+          Price radar
+          <LockTag lock={lock} />
         </h1>
         <p className="small muted lead">{lead}</p>
         {data?.asOf && <p className="small muted asof">{data.asOf}</p>}
       </div>
       {data ? (
-        <div className="access-open" data-access={lock.access.level}>
+        <div className="access-open" data-access={lock?.access.level}>
           <PricesBody {...data} />
         </div>
-      ) : (
+      ) : lock ? (
         <MemberLock {...lock} backdrop={BACKDROP} standalone view={view} />
+      ) : (
+        <p className="empty-line">{NO_DATA}</p>
       )}
     </>
   );

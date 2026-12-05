@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
+import ComparePage from "@/components/ComparePage";
 import FoldPage from "@/components/FoldPage";
-import { CompareBlock } from "@/components/MemberBlocks";
-import { blockAccess } from "@/lib/access-levels";
+import { comparePageProps } from "@/lib/compare";
 import { imageSrc } from "@/lib/images";
-import { compareSource } from "@/lib/member-context";
+import { readMemberFile } from "@/lib/open-data";
 import { COMPARE, pageMetadata } from "@/lib/page-meta";
-import { readSiteData } from "@/lib/site-data";
+import { readSiteData, type CompareData } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata(COMPARE);
 
-/** /compare/: up to four players side by side, built locked: member/compare.json is never read here, only fetched in the browser. */
+/** /compare/: up to four players side by side, open to everyone: member/compare.json is drawn into the built page. */
 export default function CompareRoute() {
+  const data = readSiteData();
+  const compare = readMemberFile<CompareData>("compare.json");
   return (
     <FoldPage kind="compare" className="stack compare">
-      <CompareBlock lock={{ access: blockAccess("compare"), path: "/compare/" }} source={compareSource(readSiteData(), (file) => imageSrc(file))} />
+      <ComparePage data={compare && comparePageProps(data, compare, (file) => imageSrc(file))} />
     </FoldPage>
   );
 }

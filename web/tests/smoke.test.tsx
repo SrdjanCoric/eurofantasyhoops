@@ -81,7 +81,7 @@ describe("the home page", () => {
     expect(html).toMatch(/<html lang="en"/);
     expect(html).toContain("26/27");
     expect(html).toContain('aria-current="page">Dashboard</a>');
-    expect(html).toContain("Sign in");
+    expect(html).toContain("Switch between light and dark");
     expect(html).toContain('<footer class="footer">');
     expect(html).toMatch(/<main[^>]*><h1 class="sr-only">EuroLeague Fantasy Dashboard<\/h1><div class="grid topgrid"><section[^>]*data-fold-id="dash-preview"[\s\S]*?<\/section><div class="stack s3"><a class="hero"/);
     expect(html).toMatch(/<\/div><section[^>]*data-fold-id="inj-card"[\s\S]*<\/section><section[^>]*data-fold-id="standings-card"[\s\S]*<section[^>]*data-fold-id="dash-round"/);

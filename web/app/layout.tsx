@@ -1,6 +1,5 @@
 import type { Viewport } from "next";
 import type { ReactNode } from "react";
-import FollowSync from "@/components/FollowSync";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { readSiteData } from "@/lib/site-data";
@@ -29,7 +28,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <SiteFooter />
         </div>
-        <FollowSync />
       </body>
     </html>
   );

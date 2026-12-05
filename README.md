@@ -378,6 +378,29 @@ One setting, `EFH_IMAGES`, is read by both the export and the site build:
 | `off` | downloads nothing and writes `null` everywhere | shows placeholders everywhere and copies no image |
 | anything else | stops and names the two allowed values | stops the same way |
 
+### Accounts are switched off
+
+The site has no sign-in for now, and every number is open to everyone. The header and footer have
+no sign-in or account link, `/login/` and `/account/` are not built, and no page talks to Supabase
+or to the locked-data function. The pages read the export's `member/` files at build time
+(`web/lib/open-data.ts`) and draw them into the HTML. Followed players stay in the visitor's
+browser only (`useFollowed()` with no argument).
+
+The account code is hidden, not deleted, so it can come back. Everything below this section
+describes how it works when it is on. To switch accounts back on:
+
+1. rename `web/app/_login` and `web/app/_account` back to `login` and `account`;
+2. put `<AccountButton />` back as the header's last item (`web/components/SiteHeader.tsx`), add
+   one `auto` column to each `.masthead` grid in `web/app/site.css`, and put the "Sign in" and
+   "Your account" links back in the footer;
+3. put `<FollowSync />` back in `web/app/layout.tsx`, and give the stars the account sync
+   (`ACCOUNT_SYNC` from `web/lib/follow-sync.ts`) through a client component;
+4. in each route that shows a block of `access-levels.json`, stop reading its `member/` file and
+   hand the block its `lock` again, with the browser fetch of `web/components/MemberBlocks.tsx`;
+5. put `/login/` and `/account/` back in `web/app/robots.ts`, and rewrite `/privacy/` for accounts.
+
+The Supabase project, the email sender and the Google sign-in client stay set up but unused.
+
 ### Access levels
 
 Some parts of the site need an account. Every page or block has one of three **levels**:

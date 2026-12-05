@@ -1,5 +1,5 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
-import { AccessTag, MemberLock, memberSummary, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { LockTag, MemberLock, memberSummary, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { NO_SHOTS_SEASON, ZONES_NOTE, type ShotZonesProps, type ZoneBlock } from "@/lib/shot-zones";
 
@@ -59,28 +59,33 @@ function ShotZonesBody({ empty, intro, zones }: ShotZonesProps) {
   );
 }
 
+const NO_SHOTS = <p className="empty-line">{NO_SHOTS_SEASON}</p>;
+
 /**
  * The player page's "Shot choice · by zone" card. A collapsible section on a phone, closed at first.
- * Its numbers come only from `data` handed to it in the browser; without them `view` says what shows.
+ * Without `lock` (accounts off) it is open to everyone: `data` is drawn in the built page, and null
+ * means the export has no shots file for him. With `lock` it is a locked block: its numbers come only
+ * from `data` handed to it in the browser, and without them `view` says what shows.
  */
-export default function PlayerShotZones({ lock, data, view = SIGNED_OUT_VIEW }: { lock: LockProps; data: ShotZonesProps | null; view?: MemberView }) {
+export default function PlayerShotZones({ lock, data, view = SIGNED_OUT_VIEW }: { lock?: LockProps; data: ShotZonesProps | null; view?: MemberView }) {
   return (
     <CollapsibleSection
       id="pl-shotchoice"
       starts="closed"
-      summary={data ? data.foldSummary : memberSummary(lock.access, view)}
+      summary={data ? data.foldSummary : lock ? memberSummary(lock.access, view) : NO_SHOTS_SEASON}
       title={
         <>
-          Shot choice <span className="r">by zone</span> <AccessTag level={lock.access.level} />
+          Shot choice <span className="r">by zone</span>
+          <LockTag lock={lock} />
         </>
       }
       titleClassName="ct"
       headClassName="ch"
       headExtra={data?.headline && <span className="cs">{data.headline}</span>}
       className="card pl-shotchoice"
-      access={lock.access.level}
+      access={lock?.access.level}
     >
-      {data ? <ShotZonesBody {...data} /> : <MemberLock {...lock} backdrop={BACKDROP} view={view} empty={<p className="empty-line">{NO_SHOTS_SEASON}</p>} />}
+      {data ? <ShotZonesBody {...data} /> : lock ? <MemberLock {...lock} backdrop={BACKDROP} view={view} empty={NO_SHOTS} /> : NO_SHOTS}
     </CollapsibleSection>
   );
 }

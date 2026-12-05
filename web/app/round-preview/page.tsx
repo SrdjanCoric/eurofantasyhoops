@@ -7,5 +7,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** /round-preview/: the latest round preview; its canonical address is /round/<n>/. */
 export default function RoundPreviewRoute() {
-  return <RoundPreview path="/round-preview/" />;
+  return <RoundPreview />;
 }

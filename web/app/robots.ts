@@ -3,10 +3,10 @@ import { SITE_URL } from "@/lib/page-meta";
 
 export const dynamic = "force-static";
 
-/** /robots.txt: everything is open except the account and sign-in pages and /api/, where locked data is served. */
+/** /robots.txt: everything is open except /api/, where the unused locked-data function still answers. */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/account/", "/login/", "/api/"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

@@ -9,12 +9,15 @@ import PricesRoute from "@/app/prices/page";
 import ProjectionsRoute from "@/app/_projections/page";
 import RoundRoute from "@/app/round/[n]/page";
 import RoundPreviewRoute from "@/app/round-preview/page";
+import ComparePage from "@/components/ComparePage";
 import FoldPage from "@/components/FoldPage";
+import type { LockProps } from "@/components/LockedBlock";
 import PlayerPage from "@/components/PlayerPage";
 import { playerCards } from "@/components/PlayerCards";
 import PlayerShotMap from "@/components/PlayerShotMap";
 import PlayerShotZones from "@/components/PlayerShotZones";
 import PlayerTeammates from "@/components/PlayerTeammates";
+import PricesPage from "@/components/PricesPage";
 import ProjectionsPage from "@/components/ProjectionsPage";
 import { playerPageProps } from "@/lib/player-page";
 import { coveredRounds, projectionsIntro } from "@/lib/projections";
@@ -59,25 +62,36 @@ function lockOf(block: Element | null) {
 }
 
 describe("the three tool pages as built", () => {
+  // Accounts are switched off: the built pages show their numbers to everyone, with no lock.
   it.each([
-    ["/compare/", built.compare, "Player comparison", "the player comparison"],
-    ["/projections/", built.projections, "Expected points", "projections"],
-    ["/prices/", built.prices, "Price radar", "the price radar"],
-  ])("%s shows its heading with the Login tag, its lead and one locked block that carries the access marker", (path, page, heading, label) => {
+    ["/compare/", built.compare, "Player comparison", "#slots"],
+    ["/projections/", built.projections, "Expected points", "#proj-table tbody tr"],
+    ["/prices/", built.prices, "Price radar", "#price-table tbody tr"],
+  ])("%s shows its heading with no tag, its lead and its numbers open to everyone", (_, page, heading, numbers) => {
     const doc = page();
     const main = doc.querySelector("main")!;
-    expect(main.querySelector(".pagehead h1")!.textContent).toBe(`${heading} Login`);
-    expect(main.querySelector(".pagehead h1 .tag-small")!.textContent).toBe("Login");
+    expect(main.querySelector(".pagehead h1")!.textContent).toBe(heading);
+    expect(main.querySelector(".pagehead h1 .tag-small")).toBeNull();
     expect(main.querySelector(".pagehead p")!.textContent).not.toBe("");
-    const blocks = main.querySelectorAll("[data-access]");
+    expect(main.querySelector("[data-access], .locked")).toBeNull();
+    expect([...main.children].map((el) => el.className)).toEqual(["pagehead", "access-open"]);
+    expect(main.querySelector(numbers)).not.toBeNull();
+    expect(lockOf(main)).toBeNull();
+  });
+
+  it.each([
+    ["the player comparison", (lock: LockProps) => <ComparePage lock={lock} data={null} />, "compare", "/compare/"],
+    ["projections", (lock: LockProps) => <ProjectionsPage lock={lock} intro="x" data={null} />, "projections", "/projections/"],
+    ["the price radar", (lock: LockProps) => <PricesPage lock={lock} lead="x" data={null} />, "price-radar", "/prices/"],
+  ] as const)("with a lock (accounts on) and no numbers, %s is one locked block with the Login tag and the access marker", (label, page, id, path) => {
+    const doc = parse(renderToStaticMarkup(<FoldPage kind="compare">{page(lockFor(id, path))}</FoldPage>));
+    expect(doc.querySelector(".pagehead h1 .tag-small")!.textContent).toBe("Login");
+    const blocks = doc.querySelectorAll("[data-access]");
     expect(blocks).toHaveLength(1);
     expect(blocks[0].className).toBe("locked");
     expect(blocks[0].getAttribute("data-access")).toBe("member");
-    expect([...main.children].map((el) => el.className)).toEqual(["pagehead", "locked"]);
-    expect(lockOf(main)).toEqual([`Sign in to see ${label}`, "Free account. No payment.", `/login/?next=${encodeURIComponent(path)}`]);
-    expect(main.querySelector(".locked > .content > .card.flush > table")).not.toBeNull();
-    expect(doc.body.textContent).not.toMatch(/What you see before you sign in|example of the locked state/);
-    expect(doc.querySelector('[data-fold-id="pj-locked"]')).toBeNull();
+    expect(lockOf(doc.body)).toEqual([`Sign in to see ${label}`, "Free account. No payment.", `/login/?next=${encodeURIComponent(path)}`]);
+    expect(doc.querySelector(".locked > .content > .card.flush > table")).not.toBeNull();
   });
 
   it("keeps the lead text of /projections/ and /prices/, worked out from the public data", () => {
@@ -87,7 +101,7 @@ describe("the three tool pages as built", () => {
     expect(built.projections().querySelector(".pagehead p")!.textContent).toBe(projectionsProps().intro);
     expect(built.prices().querySelector(".pagehead .lead")!.textContent).toBe(pricesLead(data.prices.after_round));
     expect(built.prices().querySelector(".pagehead .lead")!.textContent).toBe(pricesProps().lead);
-    expect(built.prices().querySelector(".pagehead .asof")).toBeNull();
+    expect(built.prices().querySelector(".pagehead .asof")!.textContent).toBe("Prices as of 4 Dec 2026");
   });
 
   it("works the covered rounds out as the export does: the first game not played and not yet started, and the two rounds after it that the schedule has", () => {
@@ -138,17 +152,29 @@ describe("the three tool pages handed their numbers", () => {
 describe("the round preview's 'For players' card", () => {
   const card = (doc: Document) => [...doc.querySelectorAll("h2")].find((h) => h.textContent === "For players")!.closest("section")!;
 
-  it("is built locked on /round-preview/ and /round/<n>/, with its tag, the marker and a sign-in link back to the page", async () => {
-    for (const [doc, path] of [
-      [built.preview(), "/round-preview/"],
-      [await built.round(), "/round/16/"],
-    ] as const) {
+  it("is built open on /round-preview/ and /round/<n>/: its three lists, no tag, no marker and no lock", async () => {
+    for (const doc of [built.preview(), await built.round()]) {
       const c = card(doc);
-      expect(c.getAttribute("data-access")).toBe("member");
-      expect(c.querySelector(".ch .tag-small")!.textContent).toBe("Login");
-      expect(lockOf(c)).toEqual(["Sign in to see the picks", "Free account. No payment.", `/login/?next=${encodeURIComponent(path)}`]);
-      expect(c.querySelector(".picks, a.pk")).toBeNull();
+      expect(c.getAttribute("data-access")).toBeNull();
+      expect(c.querySelector(".tag-small")).toBeNull();
+      expect(lockOf(c)).toBeNull();
+      expect(c.querySelectorAll(".picks a.pk")).toHaveLength(9);
     }
+  });
+
+  it("with a lock (accounts on) and no picks, is locked with its tag, the marker and a sign-in link back to the page", () => {
+    const doc = parse(
+      renderToStaticMarkup(
+        <FoldPage kind="round" foldAll>
+          <RoundPreviewPage {...previewProps()} picks={null} picksLock={PICKS_LOCK} />
+        </FoldPage>,
+      ),
+    );
+    const c = card(doc);
+    expect(c.getAttribute("data-access")).toBe("member");
+    expect(c.querySelector(".ch .tag-small")!.textContent).toBe("Login");
+    expect(lockOf(c)).toEqual(["Sign in to see the picks", "Free account. No payment.", "/login/?next=%2Fround-preview%2F"]);
+    expect(c.querySelector(".picks, a.pk")).toBeNull();
   });
 
   it("keeps the public cards of the page with their numbers", () => {
@@ -178,8 +204,31 @@ describe("the player page's three locked cards", () => {
     ["pl-shotchoice", "Shot choice by zone Login", "shot choice by zone"],
   ] as const;
 
-  it("are built locked with their headings, tags and markers, and every other card keeps its numbers", async () => {
+  it("are built open with their headings and numbers, no tags, markers or locks, and every other card keeps its numbers", async () => {
     const doc = await built.player();
+    for (const [id, heading] of [
+      ["pl-shotmap", "Shot map points by situation"],
+      ["pl-shotchoice", "Shot choice by zone"],
+    ]) {
+      const c = doc.querySelector(`[data-fold-id="${id}"]`)!;
+      expect(c.getAttribute("data-access")).toBeNull();
+      expect(c.querySelector(".ch .ct")!.textContent).toBe(heading);
+      expect(lockOf(c)).toBeNull();
+    }
+    expect(doc.querySelector('[data-fold-id="pl-shotmap"] svg.court')).not.toBeNull();
+    expect(doc.querySelectorAll('[data-fold-id="pl-shotchoice"] .zone')).toHaveLength(5);
+    const teammates = doc.querySelector("section.pl-teammates")!;
+    expect(teammates.getAttribute("data-access")).toBeNull();
+    expect(teammates.querySelector("h2")!.textContent).toBe("With and without teammates");
+    expect(teammates.querySelector("select")).not.toBeNull();
+    expect(doc.querySelectorAll("[data-access], .locked")).toHaveLength(0);
+    expect(doc.querySelectorAll("#games-table tbody tr").length).toBeGreaterThan(0);
+    expect(doc.querySelector('[data-fold-id="pl-fpts"]')!.textContent).toMatch(/\d/);
+  });
+
+  it("with locks (accounts on) and no files, are locked with their headings, tags and markers", () => {
+    const props = playerPageProps(sampleData(), SLUG, image, SAMPLE)!;
+    const doc = parse(renderToStaticMarkup(<PlayerPage {...props} cards={playerCards(props, playerLocks(SLUG))} />));
     for (const [id, heading, label] of CARDS) {
       const c = doc.querySelector(`[data-fold-id="${id}"]`)!;
       expect(c.getAttribute("data-access")).toBe("member");
@@ -193,8 +242,6 @@ describe("the player page's three locked cards", () => {
     expect(teammates.querySelector("select")).toBeNull();
     expect(lockOf(teammates)).toEqual(["Sign in to see on/off numbers", "Free account. No payment.", "/login/?next=%2Fplayer%2Fmoses-wright%2F"]);
     expect(doc.querySelectorAll("[data-access]")).toHaveLength(3);
-    expect(doc.querySelectorAll("#games-table tbody tr").length).toBeGreaterThan(0);
-    expect(doc.querySelector('[data-fold-id="pl-fpts"]')!.textContent).toMatch(/\d/);
   });
 
   it("show their full content when handed the member files, still marked and tagged", () => {
@@ -205,13 +252,13 @@ describe("the player page's three locked cards", () => {
     expect([...container.querySelectorAll("[data-access]")].map((el) => el.getAttribute("data-access"))).toEqual(["member", "member", "member"]);
     expect(container.querySelector('[data-fold-id="pl-shotmap"] svg.court')).not.toBeNull();
     expect(container.querySelectorAll('[data-fold-id="pl-shotchoice"] .zone')).toHaveLength(5);
-    expect(container.querySelectorAll("section.pl-teammates tbody tr").length).toBe(files.onoff.rows.length);
+    expect(container.querySelectorAll("section.pl-teammates tbody tr").length).toBe(files.onoff!.rows.length);
     expect(container.querySelectorAll(".tag-small")).toHaveLength(3);
   });
 
   it("each draw the lock without data and the card with it, on their own", () => {
     const lock = lockFor("shot-map", "/player/x/");
-    const shots = readPlayerMemberFiles(SAMPLE, SLUG).shots;
+    const shots = readPlayerMemberFiles(SAMPLE, SLUG).shots!;
     const inPage = (card: ReactNode) => render(<FoldPage kind="player">{card}</FoldPage>).container;
     const locked = inPage(<PlayerShotMap lock={lock} season="2026-27" data={null} />);
     expect(locked.querySelector(".locked")).not.toBeNull();
@@ -228,17 +275,27 @@ describe("the player page's three locked cards", () => {
 });
 
 describe("the match page's Game projection card", () => {
-  it("is built locked on an unplayed game, last on the Comparison tab, with its tag and marker", async () => {
+  it("is built open on an unplayed game, last on the Comparison tab, with its numbers and no tag, marker or lock", async () => {
     const doc = await built.match();
     const tab = [...doc.querySelectorAll("#tab-compare [data-fold-id]")];
     const card = tab[tab.length - 1];
     expect(card.getAttribute("data-fold-id")).toBe("mt-projection");
-    expect(card.getAttribute("data-access")).toBe("member");
-    expect(card.querySelector(".ct")!.textContent).toBe("Game projection Login");
-    expect(lockOf(card)).toEqual(["Sign in to see the game projection", "Free account. No payment.", `/login/?next=%2Fmatch%2F${SCHEDULED}%2F`]);
-    expect(doc.querySelectorAll("[data-access]")).toHaveLength(1);
+    expect(card.getAttribute("data-access")).toBeNull();
+    expect(card.querySelector(".ct")!.textContent).toBe("Game projection");
+    expect(lockOf(card)).toBeNull();
+    expect(card.querySelectorAll(".cmp")).toHaveLength(4);
+    expect(doc.querySelectorAll("[data-access]")).toHaveLength(0);
     expect(doc.querySelector('[data-fold-id="mt-basics"] .cmp')).not.toBeNull();
     expect(doc.querySelector('[data-fold-id="mt-basics"]')!.textContent).toMatch(/\d/);
+  });
+
+  it("with a lock (accounts on) and no numbers, is locked with its tag and marker", () => {
+    const props = matchProps(SCHEDULED);
+    const doc = builtMatch({ ...props, comparison: { ...props.comparison, projection: { numbers: null } } });
+    const card = doc.querySelector('[data-fold-id="mt-projection"]')!;
+    expect(card.getAttribute("data-access")).toBe("member");
+    expect(card.querySelector(".ct")!.textContent).toBe("Game projection Login");
+    expect(lockOf(card)).toEqual(["Sign in to see the game projection", "Free account. No payment.", "/login/?next=%2Fmatch%2FE2026-150%2F"]);
   });
 
   it("is not on a finished game's page", async () => {

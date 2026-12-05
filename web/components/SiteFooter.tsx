@@ -10,8 +10,6 @@ const PAGES = [
   ["Price radar", "/prices/"],
 ].filter(([, href]) => SHOW_PREDICTIONS || href !== "/projections/");
 const SITE = [
-  ["Sign in", "/login/"],
-  ["Your account", "/account/"],
   ["About the numbers", "/about/"],
   ["Privacy", "/privacy/"],
 ];

@@ -724,8 +724,7 @@ export class SiteDataError extends Error {}
 
 /**
  * Checks the data folder and returns what the pages need; throws when any file fails. The files under
- * member/ are checked but never read here: the locked blocks draw their numbers only from data handed
- * to them in the browser, so none of it reaches the built site.
+ * member/ are checked but not read here: the routes that show them read them with lib/open-data.ts.
  */
 export function readSiteData(dataDir: string = siteDataDir()): SiteData {
   const problems = checkSiteData(dataDir);

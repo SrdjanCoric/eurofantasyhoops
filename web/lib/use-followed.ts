@@ -2,7 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import { readFollowed, toggleFollowed, writeFollowed } from "./follow";
-import { saveFollow, syncFollowed } from "./follow-sync";
+
+/**
+ * How the browser's followed list is kept in step with an account: once per page load, and on every
+ * star press (true when saved, "full" at the account's cap, false when refused). Accounts are switched
+ * off, so the site uses BROWSER_ONLY; the account page hands in lib/follow-sync.ts's ACCOUNT_SYNC.
+ */
+export type FollowSyncer = {
+  syncFollowed: () => Promise<void>;
+  saveFollow: (code: string, following: boolean) => Promise<boolean | "full">;
+};
+
+/** The list lives in the browser alone: nothing is read or sent anywhere. */
+export const BROWSER_ONLY: FollowSyncer = {
+  syncFollowed: async () => {},
+  saveFollow: async () => true,
+};
 
 /** How long "Could not save. Try again." stays after a star press the account refused. */
 export const SAVE_ERROR_MS = 4000;
@@ -13,11 +28,11 @@ export const LIMIT_ERROR = "You can follow up to 100 players.";
 
 /**
  * The followed codes for a component with stars. The browser's list shows at once; once the page
- * load's sync with the account is done (`synced`), its result shows. `toggle` changes a star at
- * once, writes the browser's list and, when signed in, the account; a refused write puts the star
- * back and sets `saveFailed` (the message to show) for a few seconds.
+ * load's sync with `syncer` is done (`synced`), its result shows. `toggle` changes a star at once,
+ * writes the browser's list and hands the press to `syncer`; a refused write puts the star back and
+ * sets `saveFailed` (the message to show) for a few seconds. With BROWSER_ONLY nothing is refused.
  */
-export function useFollowed() {
+export function useFollowed(syncer: FollowSyncer = BROWSER_ONLY) {
   const [codes, setCodes] = useState<string[]>([]);
   const [synced, setSynced] = useState(false);
   const [saveFailed, setSaveFailed] = useState<string | null>(null);
@@ -35,7 +50,7 @@ export function useFollowed() {
   useEffect(() => {
     let live = true;
     show(readFollowed());
-    syncFollowed().then(() => {
+    syncer.syncFollowed().then(() => {
       if (!live) return;
       let next = readFollowed();
       for (const [code, following] of early.current) {
@@ -60,7 +75,7 @@ export function useFollowed() {
     show(next);
     writeFollowed(next);
     if (!settled.current) early.current.set(code, following);
-    const saved = await saveFollow(code, following);
+    const saved = await syncer.saveFollow(code, following);
     if (saved === true) return;
     early.current.delete(code);
     // Put this star back, keeping any other press made while the write was out.

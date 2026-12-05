@@ -34,8 +34,6 @@ describe("site footer", () => {
   it("lists the Site column", () => {
     render(<SiteFooter />);
     expect(column("Site")).toEqual([
-      ["Sign in", "/login/"],
-      ["Your account", "/account/"],
       ["About the numbers", "/about/"],
       ["Privacy", "/privacy/"],
     ]);

@@ -29,7 +29,7 @@ import {
 import { NO_FILTERS, clubChoices, hasRoles, passes, sortChoice, type Filters } from "@/lib/all-players-filters";
 import { usePhone } from "@/lib/fold";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
-import { useFollowed } from "@/lib/use-followed";
+import { useFollowed, type FollowSyncer } from "@/lib/use-followed";
 import { formatWeekday } from "@/lib/fixtures";
 
 /** Rows a phone shows before "Show all" is tapped. */
@@ -144,7 +144,12 @@ function AnalysisNote({ hidden }: { hidden: boolean }) {
  * analysis" button shows the analysis columns instead of the statistic ones; both sets are in the
  * built page and the page always opens in the normal view.
  */
-export default function AllPlayersTable({ rows, defence, belowFilters }: AllPlayersProps & { belowFilters?: ReactNode }) {
+export default function AllPlayersTable({
+  rows,
+  defence,
+  belowFilters,
+  followSyncer,
+}: AllPlayersProps & { belowFilters?: ReactNode; followSyncer?: FollowSyncer }) {
   const zone = useTipoffZone();
   const phone = usePhone();
   const [sort, setSort] = useState<Sort>(FIRST_SORT);
@@ -154,7 +159,7 @@ export default function AllPlayersTable({ rows, defence, belowFilters }: AllPlay
   const [analysis, setAnalysis] = useState(false);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const clubs = useMemo(() => clubChoices(rows), [rows]);
-  const { codes: followedCodes, toggle: toggleFollow, saveFailed } = useFollowed();
+  const { codes: followedCodes, toggle: toggleFollow, saveFailed } = useFollowed(followSyncer);
   const followed = useMemo(() => new Set(followedCodes), [followedCodes]);
 
   // The table scrolls inside its card, its header pinned and its bottom edge faded while rows hide below.

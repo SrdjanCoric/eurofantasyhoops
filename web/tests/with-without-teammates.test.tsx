@@ -203,13 +203,13 @@ describe("the When injured picker", () => {
 });
 
 describe("the card on the built player page", () => {
-  it("is the last card, built locked, and shows the sample player's rows from member/onoff/<slug>.json when handed it", async () => {
+  it("is the last card, built open (accounts are off), and shows the sample player's rows from member/onoff/<slug>.json", async () => {
     const doc = await route("moses-wright");
     const slots = [...doc.querySelectorAll("main .grid > .slot")];
     const last = slots[slots.length - 1].querySelector("section")!;
-    expect(last.querySelector("h2")!.textContent).toBe("With and without teammates Login");
-    expect(last.querySelector(".locked")).not.toBeNull();
-    expect(last.textContent).toContain("Sign in to see on/off numbers");
+    expect(last.querySelector("h2")!.textContent).toBe("With and without teammates");
+    expect(last.querySelector(".locked")).toBeNull();
+    expect(last.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
 
     const sample = JSON.parse(readFileSync(path.join(SAMPLE, "member", "onoff", "moses-wright.json"), "utf8")) as OnOffFile;
     const data = sampleData();

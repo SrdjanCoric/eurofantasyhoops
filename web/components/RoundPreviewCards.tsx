@@ -35,17 +35,20 @@ function PickRow({ pick }: { pick: Pick }) {
 const PICKS_BACKDROP: Backdrop = { headings: ["Best player difficulty", "Softest defence vs position", "Value for credits"] };
 
 /**
- * The card "For players": three pick lists side by side, each a collapsible section on a phone. Its
- * lists come only from `lists` handed to it in the browser; without them `view` says what shows.
+ * The card "For players": three pick lists side by side, each a collapsible section on a phone.
+ * Without `lock` (accounts off) it is open to everyone: `lists` are drawn in the built page, and null
+ * means there are no picks. With `lock` its lists come only from `lists` handed to it in the browser;
+ * without them `view` says what shows.
  */
-export function PicksCard({ lock, lists, view = SIGNED_OUT_VIEW }: { lock: LockProps; lists: PickList[] | null; view?: MemberView }) {
+export function PicksCard({ lock, lists, view = SIGNED_OUT_VIEW }: { lock?: LockProps; lists: PickList[] | null; view?: MemberView }) {
+  const none = <p className="pk-none">{NO_PICKS}</p>;
   return (
-    <section className="card" data-access={lock.access.level}>
+    <section className="card" data-access={lock?.access.level}>
       <div className="ch">
         <h2 className="ct">For players</h2>
-        <AccessTag level={lock.access.level} />
+        {lock && <AccessTag level={lock.access.level} />}
       </div>
-      {lists ? <PickLists lists={lists} /> : <MemberLock {...lock} backdrop={PICKS_BACKDROP} view={view} empty={<p className="pk-none">{NO_PICKS}</p>} />}
+      {lists ? <PickLists lists={lists} /> : lock ? <MemberLock {...lock} backdrop={PICKS_BACKDROP} view={view} empty={none} /> : none}
     </section>
   );
 }

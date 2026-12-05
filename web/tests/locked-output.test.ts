@@ -33,7 +33,7 @@ const editJson = (file: string, edit: (value: any) => void) => {
   writeFileSync(file, JSON.stringify(value));
 };
 
-/** A copy of the sample data whose member files carry the canary in the numbers each locked block shows. */
+/** A copy of the sample data whose member files carry the canary in the numbers each block that was locked shows. */
 function canaryData(): string {
   const dir = mkdtempSync(path.join(tmpdir(), "efh-canary-"));
   cpSync(SAMPLE, dir, { recursive: true });
@@ -57,7 +57,7 @@ function canaryData(): string {
   return dir;
 }
 
-describe("the built pages of the eight locked blocks", () => {
+describe("the built pages of the eight blocks that were locked", () => {
   let dir: string;
   let pages: Record<string, string>;
 
@@ -82,27 +82,26 @@ describe("the built pages of the eight locked blocks", () => {
     expect(readFileSync(path.join(dir, "member", "prices.json"), "utf8")).toContain(String(CANARY));
   });
 
-  it("hold no number taken from a member file", () => {
+  // Accounts are switched off, so every block that was locked is open: its numbers are in the built page.
+  it("show the numbers taken from every member file, with no lock", () => {
     for (const [page, text] of Object.entries(pages)) {
-      expect(text, page).toContain("Sign in to see");
-      expect(text.includes(String(CANARY)), page).toBe(false);
+      expect(text, page).not.toContain("Sign in to see");
+      expect(text, page).not.toContain('class="locked');
+      // The comparison draws its numbers once the browser reads the players from the address.
+      if (page !== "/compare/") expect(text.includes(String(CANARY)), page).toBe(true);
     }
   });
 
-  it("hold no row of a member file: no pick, teammate or projection rows, only the placeholder", () => {
+  it("show the rows of each member file: picks, teammates, shots, projections, prices and the comparison's slots", () => {
     const doc = (page: string) => new DOMParser().parseFromString(pages[page], "text/html");
-    for (const page of Object.keys(pages)) {
-      for (const locked of doc(page).querySelectorAll(".locked")) {
-        expect(locked.querySelector(".content")!.textContent, page).not.toMatch(/\d/);
-        expect(locked.querySelectorAll("a"), page).toHaveLength(1);
-      }
-    }
-    expect(doc("/round-preview/").querySelector("a.pk")).toBeNull();
-    expect(doc("/player/moses-wright/").querySelector("section.pl-teammates select")).toBeNull();
-    expect(doc("/player/moses-wright/").querySelector("svg.court")).toBeNull();
-    expect(doc("/projections/").querySelector("#proj-table, #pj-picks")).toBeNull();
-    expect(doc("/prices/").querySelector("#price-table, #pr-risers")).toBeNull();
-    expect(doc("/compare/").querySelector("#slots, #compare-table")).toBeNull();
+    expect(doc("/round-preview/").querySelectorAll("a.pk").length).toBeGreaterThan(0);
+    expect(doc("/round/16/").querySelectorAll("a.pk").length).toBeGreaterThan(0);
+    expect(doc("/player/moses-wright/").querySelector("section.pl-teammates select")).not.toBeNull();
+    expect(doc("/player/moses-wright/").querySelector("svg.court")).not.toBeNull();
+    expect(doc("/projections/").querySelectorAll("#proj-table tbody tr").length).toBeGreaterThan(0);
+    expect(doc("/prices/").querySelectorAll("#price-table tbody tr").length).toBeGreaterThan(0);
+    expect(doc("/compare/").querySelector("#slots")).not.toBeNull();
+    expect(doc("/match/E2026-150/").querySelector('[data-fold-id="mt-projection"]')!.textContent).toContain(String(CANARY));
   });
 
   it("keep the numbers of the public cards on the same pages", () => {

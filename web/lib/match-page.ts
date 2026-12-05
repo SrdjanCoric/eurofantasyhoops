@@ -179,8 +179,8 @@ export type ComparisonProps = {
   defence: CmpRow[];
   /**
    * The "Game projection" card of an unplayed game, null on a finished one. Its `numbers` are null
-   * until member/game-projections.json is handed in, which the build never does: it is then drawn
-   * locked. A handed-in file with no entry for the game shows no card.
+   * when member/game-projections.json is not handed in (a locked card then waits for the browser).
+   * A handed-in file with no entry for the game shows no card.
    */
   projection: { numbers: { rows: CmpRow[]; summary: string } | null } | null;
 };
@@ -608,7 +608,7 @@ function finalScoreProps(match: MatchData, home: MatchClub, away: MatchClub, sco
 /**
  * Everything the page of game `id` shows, or null when games.json has no such game. `boxScore`
  * reads a final game's box-score file (`readBoxScore` of lib/box-scores). `gameProjections` is
- * member/game-projections.json, or null as on every built page, where the card is drawn locked.
+ * member/game-projections.json, which the built page reads (lib/open-data.ts), or null, when the card has no numbers.
  * While predictions are hidden there is no "Game projection" card and `gameProjections` is not read.
  */
 export function matchPageProps(

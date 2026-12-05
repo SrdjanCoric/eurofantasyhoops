@@ -1,5 +1,5 @@
-// The member files the locked blocks draw from. The site never reads them at build time; the tests
-// read them here to hand a block its data, as the browser will once a visitor may see it.
+// The member files the blocks that were locked draw from. With accounts off the build reads them
+// (lib/open-data.ts); the tests read them here to hand a block its data directly.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { LockProps } from "@/components/LockedBlock";

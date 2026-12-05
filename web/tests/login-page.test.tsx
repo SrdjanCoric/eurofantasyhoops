@@ -2,7 +2,7 @@ import { rmSync } from "node:fs";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createClient } from "@supabase/supabase-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import LoginRoute, { metadata } from "@/app/login/page";
+import LoginRoute, { metadata } from "@/app/_login/page";
 import LoginCard from "@/components/LoginCard";
 import { checkHtml } from "@/lib/check-html";
 import { AUTH_OPTIONS } from "@/lib/supabase";
