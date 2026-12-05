@@ -1,0 +1,120 @@
+"use client";
+
+import CollapsibleSection from "@/components/CollapsibleSection";
+import type { AbsenceHalf, MatchClub, MatchOverviewProps, OutlookHalf } from "@/lib/match-page";
+import { updatedText } from "@/lib/match-page";
+import ClubCrest from "./ClubCrest";
+import { useTipoffZone } from "./TipoffTime";
+
+function ClubTitle({ club }: { club: MatchClub }) {
+  return (
+    <h3>
+      <ClubCrest abbreviation={club.abbr} src={club.crest} />
+      {club.name}
+    </h3>
+  );
+}
+
+function Outlook({ half }: { half: OutlookHalf }) {
+  return (
+    <div>
+      <ClubTitle club={half.club} />
+      <div className="wc">
+        {half.level !== null && <span className={`fdr f${half.level}`}>{half.level}</span>}
+        <span>
+          <b>{half.winChance}</b>
+          <span>win chance</span>
+        </span>
+        <span>
+          <b className="acc">{half.margin}</b>
+          <span>expected margin</span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function Absences({ half }: { half: AbsenceHalf }) {
+  return (
+    <div>
+      <ClubTitle club={half.club} />
+      {half.rows === null ? (
+        <p className="ab-none">Absences are listed when this is the club&apos;s next game.</p>
+      ) : half.rows.length === 0 ? (
+        <p className="ab-none">No absences listed.</p>
+      ) : (
+        half.rows.map((r) => (
+          <div className="ab" key={r.code}>
+            <a href={r.href}>{r.name}</a>
+            {r.position !== "" && <span className="mt">{r.position}</span>}
+            <span className={`pill soft ${r.pill.style}`}>{r.pill.label}</span>
+            <span className="mt">{r.applies}</span>
+          </div>
+        ))
+      )}
+    </div>
+  );
+}
+
+/** The Overview tab: the three cards before the game, or the Final card once it is final. */
+export default function MatchOverview(props: MatchOverviewProps) {
+  const zone = useTipoffZone();
+  if (props.state === "final") {
+    return (
+      <section className="card">
+        <div className="ch">
+          <h2 className="ct">Final</h2>
+        </div>
+        <p className="small muted mt-note">{props.finalText}</p>
+      </section>
+    );
+  }
+  const { outlook, absences, updatedAt } = props;
+  const updated = updatedText(updatedAt, zone);
+  return (
+    <>
+      <CollapsibleSection id="mt-before" starts="open" summary="Not played yet" title="Before the game" titleClassName="ct" headClassName="ch" className="card">
+        <p className="small muted mt-note">
+          This game has not been played yet. The score and box scores appear here after it ends and the data arrives.
+        </p>
+      </CollapsibleSection>
+      <CollapsibleSection
+        id="mt-difficulty"
+        starts="open"
+        summary={outlook.summary}
+        title="Difficulty and win chance"
+        titleClassName="ct"
+        headClassName="ch"
+        headExtra={<span className="cs">difficulty: 1 easiest · 5 hardest</span>}
+        className="card"
+      >
+        <div className="two">
+          <Outlook half={outlook.home} />
+          <Outlook half={outlook.away} />
+        </div>
+      </CollapsibleSection>
+      <CollapsibleSection
+        id="mt-absences"
+        starts="closed"
+        summary={absences.summary}
+        title="Absences"
+        titleClassName="ct"
+        headClassName="ch"
+        headExtra={
+          <a className="backlink" href="/injuries/">
+            Full injury report →
+          </a>
+        }
+        className="card"
+      >
+        <div className="two">
+          <Absences half={absences.home} />
+          <Absences half={absences.away} />
+        </div>
+        <p className="foot">
+          Collected from club announcements and press reports.{updated !== null && ` Updated ${updated}.`}
+        </p>
+      </CollapsibleSection>
+    </>
+  );
+}

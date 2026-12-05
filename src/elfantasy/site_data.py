@@ -18,7 +18,7 @@ from typing import Callable
 from jsonschema import Draft202012Validator
 
 from . import (all_players, club_pages, defence_vs_position, difficulty, fantasy_join, identity, injury_list, injury_page,
-               leaders, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
+               leaders, match_pages, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
                player_profile, player_records, round_awards, round_cards, round_picks, round_preview, site_status, standings,
                team_ratings, value_board)
 from .analyze import LeagueState
@@ -272,6 +272,9 @@ def build(
             state.teams, state.games, state.coaches, difficulty=difficulty_doc, display_name=display_name,
             players=state.players, played=played, names=names, standings_doc=standings_doc, injuries_doc=injuries_doc),
         "team-ratings.json": team_ratings.build([c["code"] for c in clubs], state.games, state.gamelog),
+        "matches.json": match_pages.build(
+            [g["id"] for g in games], state.games, difficulty_doc=difficulty_doc, injuries_doc=injuries_doc,
+            names=names, display_name=display_name),
         **player_profile.build(state.players, players, all_players_doc, fantasy, blocks),
     }
 

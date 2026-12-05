@@ -372,21 +372,21 @@ def test_difficulty_that_breaks_its_schema_is_refused_and_nothing_is_written(lea
 
     def broken(*args, **kwargs):
         doc = real(*args, **kwargs)
-        # Broken where the files built from this one do not read: player-difficulty.json reads no
-        # team values, round-preview.json reads them only for the preview round and
-        # club-pages.json only for each club's next six games.
+        # Broken so the files built from this one still build: matches.json reads every team
+        # value, so the level is broken rather than the shape, outside the preview round and
+        # each club's next six games, which round-preview.json and club-pages.json read.
         preview = site_status.next_round(args[0])
         for listed in doc["clubs"].values():
             for f in listed[club_pages.UPCOMING:]:
                 if f["round"] != preview:
-                    f["team"] = "none"
+                    f["team"]["level"] = 0
         return doc
 
     monkeypatch.setattr(difficulty, "build", broken)
 
     said = test_site_data.refused(tmp_path / "out", capsys)
 
-    assert "difficulty.json $.clubs." in said and "].team: 'none' is not of type 'object'" in said
+    assert "difficulty.json $.clubs." in said and "].team.level: 0 is less than the minimum of 1" in said
 
 
 def test_the_committed_sample_has_every_sample_club_and_its_unplayed_games_with_whole_levels():

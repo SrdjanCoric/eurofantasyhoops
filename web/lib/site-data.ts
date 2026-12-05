@@ -290,6 +290,27 @@ export type TeamRating = { value: number | null; rank: number | null };
 export type TeamRatingsData = {
   clubs: { club: string; games: number; offence: TeamRating; defence: TeamRating; net: TeamRating; pace: TeamRating }[];
 };
+/** One side of a game in matches.json: form oldest first, the model's rounded numbers, and the absences
+ * (player code and applies-to text) when this is the club's next game, else null. */
+export type MatchSide = {
+  form: GameResult[];
+  level: number | null;
+  win_chance: number | null;
+  expected_margin: number | null;
+  absences: { player_code: string; applies: string }[] | null;
+};
+/** One game of matches.json; clubs, tip-off and scores stay in games.json. */
+export type MatchData = {
+  state: "final" | "scheduled";
+  label: string;
+  hour_confirmed: boolean;
+  arena: string | null;
+  referees: string[] | null;
+  home: MatchSide;
+  away: MatchSide;
+};
+/** `updated_at` is the merged injury list's: a UTC time, a plain date, or null. */
+export type MatchesData = { updated_at: string | null; matches: Record<string, MatchData> };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -311,6 +332,7 @@ export type SiteData = {
   roundPicks: RoundPicksData;
   clubPages: ClubPagesData;
   teamRatings: TeamRatingsData;
+  matches: MatchesData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -423,5 +445,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     roundPicks: read("round-picks.json") as RoundPicksData,
     clubPages: read("club-pages.json") as ClubPagesData,
     teamRatings: read("team-ratings.json") as TeamRatingsData,
+    matches: read("matches.json") as MatchesData,
   };
 }

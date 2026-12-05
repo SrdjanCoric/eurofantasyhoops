@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matches.schema.json",
+  "title": "matches.json",
+  "description": "What each match page shows beyond games.json: the game's state and label, arena, referees, and per side the form, the match difficulty model's numbers and the absences. Clubs, tip-off and scores stay in games.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["updated_at", "matches"],
+  "properties": {
+    "updated_at": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)?$",
+      "description": "The merged injury list's updated_at as injuries.json holds it: a UTC time, or a plain date; null when no source was read."
+    },
+    "matches": {
+      "type": "object",
+      "description": "Every game of games.json, keyed by its id, in the order of games.json.",
+      "propertyNames": {"pattern": "^E[0-9]{4}-[0-9]+$"},
+      "additionalProperties": {"$ref": "#/$defs/match"}
+    }
+  },
+  "$defs": {
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "label", "hour_confirmed", "arena", "referees", "home", "away"],
+      "properties": {
+        "state": {"enum": ["final", "scheduled"], "description": "final when the game is played and both scores are present, else scheduled."},
+        "label": {"type": "string", "minLength": 1, "description": "\"Round <n>\" in the regular season (RS), else the phase name: Play-in (PI), Playoffs (PO), Final Four (FF), or the phase code as the feed writes it."},
+        "hour_confirmed": {"type": "boolean", "description": "False when the league has not confirmed the tip-off hour."},
+        "arena": {"type": ["string", "null"], "minLength": 1, "description": "The venue of this game, or null when the feed gives none."},
+        "referees": {
+          "type": ["array", "null"],
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1},
+          "description": "The referees as \"First Last\", in the feed's order; null when the feed names none."
+        },
+        "home": {"$ref": "#/$defs/side"},
+        "away": {"$ref": "#/$defs/side"}
+      }
+    },
+    "side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["form", "level", "win_chance", "expected_margin", "absences"],
+      "properties": {
+        "form": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {"enum": ["W", "L"]},
+          "description": "The club's last five results before this game's tip-off, oldest first; with no tip-off, its last five played games of the season leaving this game out."
+        },
+        "level": {"type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "Team difficulty of this game for the club (difficulty.json), or null with no fixture there."},
+        "win_chance": {"type": ["integer", "null"], "minimum": 0, "maximum": 100, "description": "Whole per cent: the home side's win_chance rounded half up, the away side 100 minus it; null when neither club has a value."},
+        "expected_margin": {"type": ["number", "null"], "description": "Expected point margin for the club, one decimal; the two sides are equal with opposite signs; null when neither club has a value."},
+        "absences": {
+          "type": ["array", "null"],
+          "description": "The club's injury-list entries, most serious status first, then name A to Z, when this game is the club's next game; null when it is not.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["player_code", "applies"],
+            "properties": {
+              "player_code": {"type": "string", "minLength": 1},
+              "applies": {"type": "string", "minLength": 1, "description": "\"Rest of the season\", \"Expected in round <n>\" or \"Applies to R<n>\", n being this game's round."}
+            }
+          }
+        }
+      }
+    }
+  }
+}

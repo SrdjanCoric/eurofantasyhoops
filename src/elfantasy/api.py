@@ -198,6 +198,12 @@ def club_names(season: str, *, ttl: int | None = None) -> dict[str, str]:
     return {row["code"]: row["name"] for row in _paged(_v2(season, "clubs"), ttl=ttl) if row.get("code")}
 
 
+def _referees(row: dict) -> tuple[str, ...]:
+    """The named referees of a game row, ``referee1`` to ``referee4`` in that order."""
+    found = ((row.get(f"referee{n}") or {}).get("name") for n in range(1, 5))
+    return tuple(name.strip() for name in found if name and name.strip())
+
+
 def get_games(season: str = config.CURRENT_SEASON, *, ttl: int | None = None) -> list[Game]:
     """Full schedule for ``season``, played and unplayed."""
     games: list[Game] = []
@@ -225,6 +231,8 @@ def get_games(season: str = config.CURRENT_SEASON, *, ttl: int | None = None) ->
                 venue_capacity=(row.get("venue") or {}).get("capacity") or None,
                 neutral_venue=bool(row.get("isNeutralVenue")),
                 hour_confirmed=row.get("confirmedHour") is not False,
+                scores_known=home.get("score") is not None and away.get("score") is not None,
+                referees=_referees(row),
             )
         )
     games.sort(key=lambda g: (g.date or datetime.max, g.game_code))

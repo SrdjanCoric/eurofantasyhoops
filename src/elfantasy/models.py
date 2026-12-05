@@ -159,6 +159,10 @@ class Game:
     neutral_venue: bool = False
     #: False when the league has not confirmed the tip-off hour yet.
     hour_confirmed: bool = True
+    #: False when the feed leaves a side's score out (null), which it otherwise reads as 0.
+    scores_known: bool = True
+    #: The referees as the feed spells them ("PEREZ, EMILIO"), in its order; empty when none is named.
+    referees: tuple[str, ...] = ()
 
     def opponent_of(self, team_code: str) -> str:
         return self.away_code if team_code == self.home_code else self.home_code
