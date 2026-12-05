@@ -2,8 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
-import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
-import { lockMessage, SIGNED_OUT } from "@/lib/access";
+import { AccessTag, MemberLock, memberSummary, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import {
   NO_SHOTS_SEASON,
   SHOT_FILTERS,
@@ -103,14 +103,24 @@ function ShotMapBody({ empty, marks, situations, unplacedLine }: ShotMapProps) {
 
 /**
  * The player page's "Shot map · points by situation" card. A collapsible section on a phone, closed
- * at first. Its numbers come only from `data` handed to it in the browser; without them it is locked.
+ * at first. Its numbers come only from `data` handed to it in the browser; without them `view` says what shows.
  */
-export default function PlayerShotMap({ lock, season, data }: { lock: LockProps; season: string; data: ShotMapProps | null }) {
+export default function PlayerShotMap({
+  lock,
+  season,
+  data,
+  view = SIGNED_OUT_VIEW,
+}: {
+  lock: LockProps;
+  season: string;
+  data: ShotMapProps | null;
+  view?: MemberView;
+}) {
   return (
     <CollapsibleSection
       id="pl-shotmap"
       starts="closed"
-      summary={data ? data.foldSummary : lockMessage(lock.access, SIGNED_OUT).heading}
+      summary={data ? data.foldSummary : memberSummary(lock.access, view)}
       title={
         <>
           Shot map <span className="r">points by situation</span> <AccessTag level={lock.access.level} />
@@ -122,7 +132,7 @@ export default function PlayerShotMap({ lock, season, data }: { lock: LockProps;
       className="card pl-shotmap"
       access={lock.access.level}
     >
-      {data ? <ShotMapBody {...data} /> : <LockedBlock {...lock} backdrop={BACKDROP} />}
+      {data ? <ShotMapBody {...data} /> : <MemberLock {...lock} backdrop={BACKDROP} view={view} empty={<p className="empty-line">{NO_SHOTS_SEASON}</p>} />}
     </CollapsibleSection>
   );
 }

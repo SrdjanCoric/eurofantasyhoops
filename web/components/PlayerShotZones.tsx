@@ -1,6 +1,6 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
-import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
-import { lockMessage, SIGNED_OUT } from "@/lib/access";
+import { AccessTag, MemberLock, memberSummary, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { NO_SHOTS_SEASON, ZONES_NOTE, type ShotZonesProps, type ZoneBlock } from "@/lib/shot-zones";
 
 const TONE_CLASS = { up: "pps up-t", down: "pps dn-t" } as const;
@@ -61,14 +61,14 @@ function ShotZonesBody({ empty, intro, zones }: ShotZonesProps) {
 
 /**
  * The player page's "Shot choice · by zone" card. A collapsible section on a phone, closed at first.
- * Its numbers come only from `data` handed to it in the browser; without them it is locked.
+ * Its numbers come only from `data` handed to it in the browser; without them `view` says what shows.
  */
-export default function PlayerShotZones({ lock, data }: { lock: LockProps; data: ShotZonesProps | null }) {
+export default function PlayerShotZones({ lock, data, view = SIGNED_OUT_VIEW }: { lock: LockProps; data: ShotZonesProps | null; view?: MemberView }) {
   return (
     <CollapsibleSection
       id="pl-shotchoice"
       starts="closed"
-      summary={data ? data.foldSummary : lockMessage(lock.access, SIGNED_OUT).heading}
+      summary={data ? data.foldSummary : memberSummary(lock.access, view)}
       title={
         <>
           Shot choice <span className="r">by zone</span> <AccessTag level={lock.access.level} />
@@ -80,7 +80,7 @@ export default function PlayerShotZones({ lock, data }: { lock: LockProps; data:
       className="card pl-shotchoice"
       access={lock.access.level}
     >
-      {data ? <ShotZonesBody {...data} /> : <LockedBlock {...lock} backdrop={BACKDROP} />}
+      {data ? <ShotZonesBody {...data} /> : <MemberLock {...lock} backdrop={BACKDROP} view={view} empty={<p className="empty-line">{NO_SHOTS_SEASON}</p>} />}
     </CollapsibleSection>
   );
 }

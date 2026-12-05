@@ -3,7 +3,7 @@
 // credits from all-players.json, all joined by league player code. The page computes only
 // Pts/credit, the captain picks and the table's order.
 import { nameKey } from "@/lib/all-players";
-import type { Club, ProjectionEntry, ProjectionRound, ProjectionsData, SiteData } from "@/lib/site-data";
+import type { AllPlayersRow, Club, ProjectionEntry, ProjectionRound, ProjectionsData, SiteData } from "@/lib/site-data";
 
 type Image = (file: string | null) => string | null;
 type Letter = "G" | "F" | "C";
@@ -168,8 +168,11 @@ function captainPicks(rows: ProjectionRow[], entries: Map<string, ProjectionEntr
     });
 }
 
+/** The public data the projections page needs: people, clubs and each player's credits. */
+export type ProjectionsPublic = Pick<SiteData, "players" | "clubs"> & { allPlayers: { players: Pick<AllPlayersRow, "code" | "credits">[] } };
+
 /** Everything the page shows: numbers from `projections` (member/projections.json, never read at build time), people and clubs from the public data. */
-export function projectionsPageProps(data: SiteData, projections: ProjectionsData, image: Image): ProjectionsPageProps {
+export function projectionsPageProps(data: ProjectionsPublic, projections: ProjectionsData, image: Image): ProjectionsPageProps {
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const players = new Map(data.players.map((p) => [p.code, p]));
   const credits = new Map(data.allPlayers.players.map((p) => [p.code, p.credits]));

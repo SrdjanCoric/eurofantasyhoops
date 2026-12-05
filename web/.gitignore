@@ -7,3 +7,10 @@ next-env.d.ts
 
 # local sign-in settings (the two public Supabase values); never committed
 .env.local
+
+# the member files the build packs into the function (functions/); never committed, never in out/
+.locked-data
+# the function's local settings for `pnpm preview` (SUPABASE_URL, SUPABASE_ANON_KEY); never committed
+.dev.vars
+# Cloudflare's local runner state
+.wrangler/

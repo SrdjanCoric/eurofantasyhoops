@@ -72,8 +72,15 @@ describe("the Supabase client", () => {
         .filter((f) => /\.tsx?$/.test(f))
         .map((f) => path.join(WEB, dir, f)),
     );
-    const offenders = files.filter((f) => /\b(setSession|access_token|refresh_token|getSessionFromUrl|exchangeCodeForSession)\b/.test(readFileSync(f, "utf8")));
+    const offenders = files.filter((f) => /\b(setSession|refresh_token|getSessionFromUrl|exchangeCodeForSession)\b/.test(readFileSync(f, "utf8")));
     expect(offenders.map((f) => path.relative(WEB, f))).toEqual([]);
+    // Only the member-file fetch reads the session's token, to send it to /api/locked/ as its Authorization header.
+    const tokenReaders = files.filter((f) => /\baccess_token\b/.test(readFileSync(f, "utf8")));
+    expect(tokenReaders.map((f) => path.relative(WEB, f))).toEqual(["lib/member-file.ts"]);
+    expect(readFileSync(path.join(WEB, "lib", "member-file.ts"), "utf8").match(/\baccess_token\b[^\n]*/g)).toEqual([
+      "access_token);",
+      "access_token);",
+    ]);
   });
 });
 

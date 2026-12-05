@@ -13,12 +13,13 @@ const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const EXACT = /^\d+\.\d+\.\d+$/;
 
 describe("the web project", () => {
-  it("has the six commands, and the build ends with check:html", () => {
+  it("has its commands, the build packs the member files before Next.js and ends with check:html, and preview serves out/ with the function", () => {
     expect(pkg.scripts).toEqual({
       dev: "next dev",
       build:
-        "node scripts/check-data.ts && next build && node scripts/copy-images.ts && node scripts/drop-unscheduled-round.ts && node scripts/check-html.ts",
+        "node scripts/check-data.ts && node scripts/pack-locked-data.ts && next build && node scripts/copy-images.ts && node scripts/drop-unscheduled-round.ts && node scripts/check-html.ts",
       "check:html": "node scripts/check-html.ts",
+      preview: "wrangler pages dev out --port 8788 --compatibility-date 2026-11-01",
       test: "vitest run",
       typecheck: "tsc --noEmit --incremental false",
     });
@@ -42,6 +43,7 @@ describe("the web project", () => {
   it("ignores the build output, the packages folder and the build caches", () => {
     const ignored = readFileSync(".gitignore", "utf8").split("\n");
     expect(ignored).toEqual(expect.arrayContaining(["node_modules/", ".next/", "out/", "*.tsbuildinfo", "next-env.d.ts"]));
+    expect(ignored).toEqual(expect.arrayContaining([".locked-data", ".dev.vars", ".wrangler/"]));
   });
 
   it("builds plain HTML files with addresses that end in a slash", () => {

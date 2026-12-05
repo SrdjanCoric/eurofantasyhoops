@@ -131,8 +131,11 @@ export function pricesLead(n: number | null): string {
     : `Who is likely to cost more or less after round ${n}. Buy the risers before they go up. Sell the fallers before they drop.`;
 }
 
+/** The public data the price radar needs: people, clubs and the schedule. */
+export type PricesPublic = Pick<SiteData, "players" | "clubs" | "games">;
+
 /** Everything the page shows: numbers from `prices` (member/prices.json, never read at build time), people and clubs from the public data. */
-export function pricesPageProps(data: SiteData, prices: PricesData, image: Image): PricesPageProps {
+export function pricesPageProps(data: PricesPublic, prices: PricesData, image: Image): PricesPageProps {
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const players = new Map(data.players.map((p) => [p.code, p]));
   const entries = new Map(prices.players.map((p) => [p.code, p]));
@@ -209,7 +212,7 @@ export function pricesPageProps(data: SiteData, prices: PricesData, image: Image
 }
 
 function featuredProps(
-  data: SiteData,
+  data: PricesPublic,
   prices: PricesData,
   featured: NonNullable<PricesData["featured"]>,
   clubs: Map<string, Club>,

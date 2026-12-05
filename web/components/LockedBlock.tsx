@@ -1,4 +1,6 @@
-import { lockMessage, loginHref, SIGNED_OUT, tagText, type BlockAccess, type LockLevel, type Visitor } from "@/lib/access";
+import type { ReactNode } from "react";
+import { lockMessage, loginHref, SIGNED_OUT, tagText, type BlockAccess, type LockLevel, type LockMessage, type Visitor } from "@/lib/access";
+import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 
 /**
  * What the blurred backdrop shows: the block's column headings, null where a heading would carry a
@@ -30,8 +32,37 @@ export default function LockedBlock({
   backdrop,
   visitor = SIGNED_OUT,
   standalone = false,
-}: LockProps & { backdrop: Backdrop; visitor?: Visitor; standalone?: boolean }) {
-  const message = lockMessage(access, visitor);
+  message = lockMessage(access, visitor),
+}: LockProps & { backdrop: Backdrop; visitor?: Visitor; standalone?: boolean; message?: LockMessage }) {
+  return (
+    <Frame access={access} backdrop={backdrop} standalone={standalone}>
+      <h3>{message.heading}</h3>
+      <p>{message.line}</p>
+      {message.signIn && (
+        <a className="btn" href={loginHref(path)}>
+          Sign in
+        </a>
+      )}
+    </Frame>
+  );
+}
+
+/** The frame of a locked block: the placeholder backdrop, blurred unless `wait`, under a centred box holding `children`. */
+function Frame({
+  access,
+  backdrop,
+  standalone,
+  wait = false,
+  busy = false,
+  children,
+}: {
+  access: BlockAccess;
+  backdrop: Backdrop;
+  standalone: boolean;
+  wait?: boolean;
+  busy?: boolean;
+  children: ReactNode;
+}) {
   const headings = backdrop.headings.map((h) => (h === null || /\d/.test(h) ? null : h));
   const table = (
     <table className="dt plain lk-fake">
@@ -54,21 +85,85 @@ export default function LockedBlock({
     </table>
   );
   return (
-    <div className="locked" data-access={standalone ? access.level : undefined}>
+    <div className={wait ? "locked wait" : "locked"} data-access={standalone ? access.level : undefined} aria-busy={busy || undefined}>
       <div className="content" aria-hidden="true" inert>
         {standalone ? <div className="card flush">{table}</div> : table}
       </div>
       <div className="lockmsg">
-        <div className="lockbox">
-          <h3>{message.heading}</h3>
-          <p>{message.line}</p>
-          {message.signIn && (
-            <a className="btn" href={loginHref(path)}>
-              Sign in
-            </a>
-          )}
-        </div>
+        <div className="lockbox">{children}</div>
       </div>
     </div>
   );
+}
+
+export const LOADING = "Loading…";
+export const NO_DATA = "No data for this yet.";
+export const loadFailed = (label: string) => `Couldn't load ${label}.`;
+
+/** The lock box of a visitor whose session ran out and could not be refreshed. */
+export function sessionEnded({ label }: BlockAccess): LockMessage {
+  return { heading: "Your session has ended", line: `Sign in again to see ${label}.`, signIn: true };
+}
+
+/** The words a folded phone section shows for a block without its numbers. */
+export function memberSummary(access: BlockAccess, { state }: MemberView): string {
+  switch (state.kind) {
+    case "loading":
+      return LOADING;
+    case "failed":
+      return loadFailed(access.label);
+    case "empty":
+      return NO_DATA;
+    case "ended":
+      return sessionEnded(access).heading;
+    case "not-in-plan":
+      return lockMessage(access, { signedIn: true, plan: null }).heading;
+    default:
+      return lockMessage(access, SIGNED_OUT).heading;
+  }
+}
+
+/**
+ * A locked block without its numbers, as `view` says: the lock for a signed-out visitor, a plan
+ * that does not reach the level or an ended session; "Loading…" on an unblurred backdrop while the
+ * plan is read or the file fetched; the block's `empty` state (or "No data for this yet.") when
+ * the file is not in this build; and "Couldn't load" with a "Try again" button otherwise.
+ */
+export function MemberLock({
+  view = SIGNED_OUT_VIEW,
+  empty,
+  ...props
+}: LockProps & { backdrop: Backdrop; standalone?: boolean; view?: MemberView; empty?: ReactNode }) {
+  const { access, backdrop, standalone = false } = props;
+  switch (view.state.kind) {
+    case "not-in-plan":
+      return <LockedBlock {...props} visitor={{ signedIn: true, plan: null }} />;
+    case "ended":
+      return <LockedBlock {...props} message={sessionEnded(access)} />;
+    case "loading":
+      return (
+        <Frame access={access} backdrop={backdrop} standalone={standalone} wait busy>
+          <p role="status">{LOADING}</p>
+        </Frame>
+      );
+    case "empty":
+      return empty ? (
+        <div data-access={standalone ? access.level : undefined}>{empty}</div>
+      ) : (
+        <Frame access={access} backdrop={backdrop} standalone={standalone} wait>
+          <p>{NO_DATA}</p>
+        </Frame>
+      );
+    case "failed":
+      return (
+        <Frame access={access} backdrop={backdrop} standalone={standalone} wait>
+          <p role="alert">{loadFailed(access.label)}</p>
+          <button type="button" className="btn" onClick={view.retry}>
+            Try again
+          </button>
+        </Frame>
+      );
+    default:
+      return <LockedBlock {...props} />;
+  }
 }

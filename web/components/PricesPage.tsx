@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
-import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import LineChart from "@/components/LineChart";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { usePhone } from "@/lib/fold";
@@ -252,10 +253,20 @@ const BACKDROP: Backdrop = { headings: DESKTOP.map((k) => COLUMNS[k].label) };
 
 /**
  * The /prices/ page: the heading and its `lead`, then the price radar, which draws its numbers only
- * from `data` handed to it in the browser; without them one locked block stands for it. The
+ * from `data` handed to it in the browser; without them `view` says what stands for it. The
  * "Prices as of" line comes from the same data, so it shows only with them.
  */
-export default function PricesPage({ lock, lead, data }: { lock: LockProps; lead: string; data: PricesPageProps | null }) {
+export default function PricesPage({
+  lock,
+  lead,
+  data,
+  view = SIGNED_OUT_VIEW,
+}: {
+  lock: LockProps;
+  lead: string;
+  data: PricesPageProps | null;
+  view?: MemberView;
+}) {
   return (
     <>
       <div className="pagehead">
@@ -271,7 +282,7 @@ export default function PricesPage({ lock, lead, data }: { lock: LockProps; lead
           <PricesBody {...data} />
         </div>
       ) : (
-        <LockedBlock {...lock} backdrop={BACKDROP} standalone />
+        <MemberLock {...lock} backdrop={BACKDROP} standalone view={view} />
       )}
     </>
   );

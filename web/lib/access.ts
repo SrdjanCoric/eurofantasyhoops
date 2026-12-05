@@ -46,6 +46,24 @@ export function higherLevel<L extends Level>(a: L, b: L): L {
   return RANK[a] >= RANK[b] ? a : b;
 }
 
+/** Which member files a block's numbers come from, as access-levels.json lists them. */
+export type BlockFiles = { level: LockLevel; files: string[] };
+
+/** Whether a path under the export ("member/shots/x.json") matches a file or pattern; * stays within one name. */
+export function matchesFile(pattern: string, file: string): boolean {
+  const source = pattern
+    .split("*")
+    .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
+    .join("[^/]*");
+  return new RegExp(`^${source}$`).test(file);
+}
+
+/** The level a member file needs: the highest of the blocks that claim it, or null when none does. */
+export function claimedLevel(file: string, blocks: Record<string, BlockFiles>): LockLevel | null {
+  const claiming = Object.values(blocks).filter((b) => b.files.some((p) => matchesFile(p, file)));
+  return claiming.reduce<LockLevel | null>((level, b) => (level === null ? b.level : higherLevel(level, b.level)), null);
+}
+
 /** The small tag beside a locked block's heading. */
 export function tagText(level: LockLevel): string {
   return level === "paid" ? "Paid" : "Login";

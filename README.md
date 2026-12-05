@@ -301,12 +301,15 @@ on first install and uses it for every command below.
 pnpm --dir web install     # install the packages
 pnpm --dir web test        # run all site tests once
 pnpm --dir web typecheck   # check the TypeScript types; writes nothing
-pnpm --dir web build       # check the data files, write the site to web/out/, copy its images
+pnpm --dir web build       # check the data files, pack the member files, write the site to web/out/, copy its images
 pnpm --dir web dev         # serve the site locally while you work
+pnpm --dir web preview     # serve the last build with the locked-data function at http://localhost:8788
 ```
 
-To look at a finished build, serve `web/out/`, for example with
-`python3 -m http.server 4173 --directory web/out`.
+To look at a finished build, run `pnpm --dir web preview`: it serves `web/out/` and the function
+that hands out locked numbers (see "Locked data" below) with Cloudflare's own local runner
+(`wrangler`). A plain file server such as `python3 -m http.server 4173 --directory web/out` shows
+the pages, but every locked block then shows "Couldn't load", because there is no function.
 
 **The check on built pages.** The last step of every build is `check:html`. It reads each HTML file
 in `web/out/` as plain text, without running any script, so it sees what a search engine or a link
@@ -392,7 +395,7 @@ or a plan the site does not know, sees only `public` parts. This rule lives in o
 `schemas/access-levels.schema.json`. It lists the locked blocks; anything it does not list is
 `public`. Each block has a `level` (`member` or `paid`), a `label` (the words after "Sign in to
 see") and `files`: the exported files under `member/` that hold its numbers (`*` stands for any
-file name, as in `member/shots/*.json`). The site build and the function that will serve locked
+file name, as in `member/shots/*.json`). The site build and the function that serves locked
 numbers read this same file. The eight locked blocks are the player comparison, projections, the
 price radar, the round preview's picks, the player page's shot map, shot choice and on/off numbers,
 and a match page's game projection.
@@ -404,9 +407,65 @@ not `member` or `paid`, or a field is missing or unknown; or one of the eight bl
 needs the higher of their levels.
 
 The locked numbers are never in the public site. The pages of the eight blocks are built without
-reading the member files, so every visitor gets the locked state: a blurred placeholder with
+reading the member files, so the built HTML always holds the locked state: a blurred placeholder with
 "Sign in to see …". The build's last step, `check:html`, fails if `web/out/` holds a member file or a
-copy of one.
+copy of one. A signed-in visitor's browser then asks the locked-data function for the numbers.
+
+### Locked data
+
+The member files are served by one small server function (a Cloudflare Pages Function: code
+Cloudflare runs for one address of the site), at `GET /api/locked/<path>`, where `<path>` is the
+file's path under the export's `member/` folder: `/api/locked/projections.json`,
+`/api/locked/shots/<page slug>.json`, `/api/locked/onoff/<page slug>.json`. The caller sends his
+Supabase session token as `Authorization: Bearer <token>`.
+
+The function trusts nothing the caller says about himself. It asks Supabase for the caller's own
+`accounts` row with his token and the public key, on every request, and reads the plan only from
+that answer. It holds no secret and never has the service role key. Its answers, checked in this
+order:
+
+| Case | Status | Body |
+| --- | --- | --- |
+| not GET or HEAD | 405 | `{"error":"method_not_allowed"}` |
+| no `Authorization: Bearer <token>` header | 401 | `{"error":"sign_in_required"}` |
+| Supabase rejects the token | 401 | `{"error":"sign_in_required"}` |
+| Supabase unreachable, slower than 5 seconds, a server error, or the settings missing | 503 | `{"error":"try_again"}` |
+| the token is fine but there is no account row | 403 | `{"error":"plan_required"}` |
+| no block of `access-levels.json` claims the path | 404 | `{"error":"not_found"}` |
+| the plan does not reach the file's level | 403 | `{"error":"plan_required"}` |
+| a claimed file not in this build | 404 | `{"error":"not_found"}` |
+| otherwise | 200 | the file, byte for byte as exported |
+
+Every answer carries `Cache-Control: private, no-store`, `Vary: Authorization`,
+`X-Content-Type-Options: nosniff` and `Content-Type: application/json; charset=utf-8`, and no
+`Access-Control-…` header, so scripts on other sites cannot read it.
+
+**Where the files are.** `pnpm --dir web build` packs every file under `member/` into
+`web/.locked-data/index.js` (git-ignored), which the function's source in
+`web/functions/api/locked/[[path]].ts` imports, so Cloudflare's tool bundles them into the function
+on upload. They are never written to `web/out/`. The build bundles the function the way Cloudflare
+does and fails, naming the size, when it is over Cloudflare's limit for one function (64 MiB
+uncompressed, the same on the free plan), and warns from 80% of it.
+
+**The function's two settings**, set where Cloudflare runs it and, for `pnpm --dir web preview`, in
+`web/.dev.vars` (the local settings file Cloudflare's local runner reads; git-ignored), one
+`NAME=value` per line:
+
+| Name | Value |
+| --- | --- |
+| `SUPABASE_URL` | the project's address, the same value as `NEXT_PUBLIC_SUPABASE_URL` |
+| `SUPABASE_ANON_KEY` | the project's public key, the same value as `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
+
+Without them the function answers 503 to every request that gets as far as asking Supabase.
+`pnpm --dir web dev` does not run the function; there the locked blocks of a signed-in visitor show
+"Couldn't load".
+
+**What a locked block shows.** Signed out: the locked block with "Sign in to see …". While the plan
+is read or the file fetched: "Loading…" on the placeholder. A plan that does not reach the level, or
+a 403: "Not included in your plan". 200: the numbers. 401: the session is refreshed once and the
+request repeated once; a second 401 shows "Your session has ended" with "Sign in". 404: the block's
+own "no data" line. Anything else: "Couldn't load …" with a "Try again" button. Two blocks that
+need the same file (the shot map and shot choice) make one request.
 
 **Adding payments later** takes three steps; no payment code exists today:
 
@@ -476,8 +535,8 @@ preview). Google's only authorised redirect address is
 user id, his plan (`free` or `paid`, `free` at launch) and when the row was made. The database adds
 the row itself when the user is created; the site never adds or changes one. A signed-in visitor
 can read only his own row; the public key alone reads nothing. The site asks once per page load
-(`web/lib/account-plan.ts`); signed out, no row or a failed read all count as no plan, which keeps
-member blocks locked.
+(`web/lib/account-plan.ts`); signed out or no row counts as no plan, which keeps member blocks
+locked, and a failed read shows "Couldn't load" with "Try again" on them.
 
 The table comes from `supabase/migrations/20261205120000_accounts.sql`. It is applied by hand, once:
 Supabase dashboard → the `eurofantasyhoops` project (check the name) → "SQL Editor" → paste the

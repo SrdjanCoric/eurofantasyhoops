@@ -4,7 +4,9 @@ import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { LockProps } from "@/components/LockedBlock";
+import { PicksBlock } from "@/components/MemberBlocks";
 import { AbsencesCard, PicksCard } from "@/components/RoundPreviewCards";
+import type { PicksSource } from "@/lib/member-context";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
   DASH,
@@ -135,7 +137,7 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
  * The round preview page's sections: the title card, "Games of the round", "Opponent difficulty by
  * team", "For players", "Absences" and "Key games" (left out when no game qualifies). With no
  * preview round only the title card shows, with a line saying so. `picksLock` places the locked
- * "For players" card.
+ * "For players" card; without `picks` it asks for them in the browser when `picksSource` is given.
  */
 export default function RoundPreviewPage({
   round,
@@ -147,7 +149,8 @@ export default function RoundPreviewPage({
   injuriesUpdatedAt,
   keyGames,
   picksLock,
-}: RoundPreviewPageProps & { picksLock: LockProps }) {
+  picksSource,
+}: RoundPreviewPageProps & { picksLock: LockProps; picksSource?: PicksSource }) {
   const zone = useTipoffZone();
   if (round === null) return <TitleCard round={null} />;
   return (
@@ -185,7 +188,7 @@ export default function RoundPreviewPage({
         </p>
         <DifficultyTable rows={difficulty} />
       </CollapsibleSection>
-      <PicksCard lock={picksLock} lists={picks} />
+      {picks === null && picksSource ? <PicksBlock lock={picksLock} source={picksSource} /> : <PicksCard lock={picksLock} lists={picks} />}
       <AbsencesCard clubs={absences} summary={absencesSummary} updatedAt={injuriesUpdatedAt} />
       {keyGames.length > 0 && (
         <CollapsibleSection

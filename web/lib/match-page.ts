@@ -369,7 +369,7 @@ function advancedRow(label: string, home: TeamRating | null, away: TeamRating | 
 }
 
 /** The "Game projection" rows: one decimal, no ranks, the higher value (the positive margin) highlighted; a dash stops the highlight. */
-function projectionProps(p: GameProjection): { rows: CmpRow[]; summary: string } {
+export function projectionProps(p: GameProjection): { rows: CmpRow[]; summary: string } {
   const higherRow = (label: string, h: number | null, a: number | null): CmpRow => {
     const side = (x: number | null, y: number | null): CmpValue => (x === null ? NONE : { text: x.toFixed(1), rank: null, best: y !== null && x > y });
     return { label, home: side(h, a), away: side(a, h), form: false };

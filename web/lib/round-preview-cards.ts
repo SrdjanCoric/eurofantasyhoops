@@ -56,17 +56,22 @@ function appliesText(applies: RoundPreviewAbsence["applies"], round: number): st
 const outCount = (statuses: InjuryStatus[]) => statuses.filter((s) => s === "out").length;
 const withOut = (text: string, out: number) => (out > 0 ? `${text} · ${out} out` : text);
 
-/** The three cards' contents, from the checked data and `picks` (member/round-picks.json, never read at build time). `club` looks a league code up as the page shows it. */
-export function previewCards(data: SiteData, picks: RoundPicksData | null, club: (code: string) => CardClub): PreviewCards {
-  const players = new Map(data.players.map((p) => [p.code, p]));
-  const player = (code: string) => {
-    const p = players.get(code);
+/** The people the pick lists name. */
+export type PickPerson = { code: string; slug: string; name: string; surname: string };
+
+/** Looks a player up by league code; the round preview never names one players.json does not hold. */
+function lookUp<P extends PickPerson>(people: P[]): (code: string) => P {
+  const byCode = new Map(people.map((p) => [p.code, p]));
+  return (code) => {
+    const p = byCode.get(code);
     if (!p) throw new Error(`the round preview names player ${code}, whom players.json does not hold`);
     return p;
   };
-  const { round, key_games, absences } = data.roundPreview;
-  const ranked = data.clubs.length;
+}
 
+/** The card "For players": its three lists from `picks` (member/round-picks.json). `ranked` is the number of clubs. */
+export function pickLists(people: PickPerson[], picks: RoundPicksData, club: (code: string) => CardClub, ranked: number): PickList[] {
+  const player = lookUp(people);
   const pick = (row: RoundPick, value: string, caption: string, extra: Partial<Pick> = {}): Pick => {
     const p = player(row.player_code);
     const opponent = club(row.opponent).name;
@@ -86,7 +91,7 @@ export function previewCards(data: SiteData, picks: RoundPicksData | null, club:
   const summary = (rows: RoundPick[], shown: (i: number) => string) =>
     rows.length === 0 ? "No picks yet" : `${player(rows[0].player_code).surname} ${shown(0)}`;
 
-  const lists: PickList[] | null = picks && [
+  return [
     {
       id: "pv-pick-difficulty",
       title: "Best player difficulty",
@@ -111,6 +116,13 @@ export function previewCards(data: SiteData, picks: RoundPicksData | null, club:
       summary: summary(picks.value, (i) => picks.value[i].value.toFixed(2)),
     },
   ];
+}
+
+/** The three cards' contents, from the checked data and `picks` (member/round-picks.json, never read at build time). `club` looks a league code up as the page shows it. */
+export function previewCards(data: SiteData, picks: RoundPicksData | null, club: (code: string) => CardClub): PreviewCards {
+  const player = lookUp(data.players);
+  const { round, key_games, absences } = data.roundPreview;
+  const lists = picks && pickLists(data.players, picks, club, data.clubs.length);
 
   const cards = absences.map((c): AbsenceClub => {
     const listed = c.players.map((a): AbsenceLine => {

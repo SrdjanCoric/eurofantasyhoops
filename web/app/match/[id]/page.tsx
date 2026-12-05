@@ -31,8 +31,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return pageMetadata(meta);
 }
 
-/** /match/<season>-<game code>/: one game's page, built from the site data at build time with the game projection locked. */
+/** /match/<season>-<game code>/: one game's page, built from the site data at build time with the game projection locked until the browser fetches it. */
 export default async function MatchRoute(route: Params) {
-  const path = `/match/${(await route.params).id}/`;
-  return <MatchPage {...await props(route)} projectionLock={{ access: blockAccess("game-projection"), path }} />;
+  const { id } = await route.params;
+  const path = `/match/${id}/`;
+  return <MatchPage {...await props(route)} projectionLock={{ access: blockAccess("game-projection"), path }} gameId={id} />;
 }

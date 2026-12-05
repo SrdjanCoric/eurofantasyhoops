@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import type { LockLevel } from "@/lib/access";
+import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { PICK_PROMPT, emptyLine, pickedLine, type TeammatesProps } from "@/lib/teammates";
 
 const TONE = { up: "up-t", down: "dn-t" } as const;
@@ -14,9 +15,20 @@ const BACKDROP: Backdrop = { headings: ["Teammate", ...HEADS, ...HEADS, "PIR cha
 /**
  * The player page's "With and without teammates" card: his numbers per 40 minutes with and without
  * each teammate, and the "When injured" picker that marks a teammate's row. Never folded. Its numbers
- * come only from `data` handed to it in the browser; without them it is locked.
+ * come only from `data` handed to it in the browser; without them `view` says what shows, and
+ * `surname` words its "no data" line.
  */
-export default function PlayerTeammates({ lock, data }: { lock: LockProps; data: TeammatesProps | null }) {
+export default function PlayerTeammates({
+  lock,
+  data,
+  view = SIGNED_OUT_VIEW,
+  surname,
+}: {
+  lock: LockProps;
+  data: TeammatesProps | null;
+  view?: MemberView;
+  surname?: string;
+}) {
   const title = (
     <h2 className="ct">
       With and without teammates <AccessTag level={lock.access.level} />
@@ -26,7 +38,7 @@ export default function PlayerTeammates({ lock, data }: { lock: LockProps; data:
     return (
       <section className="card pl-teammates" data-access={lock.access.level}>
         <div className="ch">{title}</div>
-        <LockedBlock {...lock} backdrop={BACKDROP} />
+        <MemberLock {...lock} backdrop={BACKDROP} view={view} empty={surname && <p className="empty-line">{emptyLine(surname)}</p>} />
       </section>
     );
   }

@@ -3,7 +3,8 @@
 import { Fragment, useState, type ChangeEvent } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
-import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { usePhone } from "@/lib/fold";
 import {
@@ -217,9 +218,19 @@ const BACKDROP: Backdrop = { headings: ["Player", "Pos", "Club", "Credits", null
 
 /**
  * The /projections/ page: the heading and its lead `intro`, then the projections, which draw their
- * numbers only from `data` handed to them in the browser; without them one locked block stands for them.
+ * numbers only from `data` handed to them in the browser; without them `view` says what stands for them.
  */
-export default function ProjectionsPage({ lock, intro, data }: { lock: LockProps; intro: string; data: ProjectionsPageProps | null }) {
+export default function ProjectionsPage({
+  lock,
+  intro,
+  data,
+  view = SIGNED_OUT_VIEW,
+}: {
+  lock: LockProps;
+  intro: string;
+  data: ProjectionsPageProps | null;
+  view?: MemberView;
+}) {
   return (
     <>
       <div className="pagehead">
@@ -234,7 +245,7 @@ export default function ProjectionsPage({ lock, intro, data }: { lock: LockProps
           <ProjectionsBody {...data} />
         </div>
       ) : (
-        <LockedBlock {...lock} backdrop={BACKDROP} standalone />
+        <MemberLock {...lock} backdrop={BACKDROP} standalone view={view} />
       )}
     </>
   );

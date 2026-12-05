@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
-import { BLOCK_IDS, higherLevel, type BlockAccess, type BlockId, type LockLevel } from "./access.ts";
+import { BLOCK_IDS, claimedLevel, matchesFile, type BlockAccess, type BlockId, type LockLevel } from "./access.ts";
 
 export type AccessBlock = BlockAccess & { files: string[] };
 export type AccessLevels = { blocks: Record<string, AccessBlock> };
@@ -60,19 +60,9 @@ export function blockAccess(id: BlockId, file: string = accessLevelsFile()): Blo
   return { level, label };
 }
 
-/** Whether a path under the export ("member/shots/x.json") matches a file or pattern; * stays within one name. */
-function matches(pattern: string, file: string): boolean {
-  const source = pattern
-    .split("*")
-    .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
-    .join("[^/]*");
-  return new RegExp(`^${source}$`).test(file);
-}
-
 /** The level a member file needs: the highest of the blocks that claim it, or null when none does. */
 export function fileLevel(file: string, settingsFile: string = accessLevelsFile()): LockLevel | null {
-  const claiming = Object.values(readAccessLevels(settingsFile).blocks).filter((b) => b.files.some((p) => matches(p, file)));
-  return claiming.reduce<LockLevel | null>((level, b) => (level === null ? b.level : higherLevel(level, b.level)), null);
+  return claimedLevel(file, readAccessLevels(settingsFile).blocks);
 }
 
 /** Every file under the export's member/ folder, as "member/<path>", in name order. */
@@ -101,8 +91,8 @@ export function checkAccessLevels(dataDir: string, file: string = accessLevelsFi
   return [
     ...problems,
     ...patterns
-      .filter(({ pattern }) => !files.some((f) => matches(pattern, f)))
+      .filter(({ pattern }) => !files.some((f) => matchesFile(pattern, f)))
       .map(({ id, pattern }) => `${NAME}: block ${id}: ${pattern} matches no file in the export`),
-    ...files.filter((f) => !patterns.some(({ pattern }) => matches(pattern, f))).map((f) => `${f}: no block of ${NAME} claims this file`),
+    ...files.filter((f) => !patterns.some(({ pattern }) => matchesFile(pattern, f))).map((f) => `${f}: no block of ${NAME} claims this file`),
   ];
 }

@@ -6,7 +6,8 @@ import CompareChart from "@/components/CompareChart";
 import CompareRanks, { QuickRead } from "@/components/CompareRanks";
 import CompareSearch from "@/components/CompareSearch";
 import CompareTable from "@/components/CompareTable";
-import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import {
   addressFor,
@@ -61,9 +62,9 @@ const BACKDROP: Backdrop = { headings: ["Per game", null, null, null, null] };
 
 /**
  * The player comparison page: its heading, then the comparison, which draws its numbers only from
- * `data` handed to it in the browser; without them one locked block stands for it.
+ * `data` handed to it in the browser; without them `view` says what stands for it.
  */
-export default function ComparePage({ lock, data }: { lock: LockProps; data: ComparePageProps | null }) {
+export default function ComparePage({ lock, data, view = SIGNED_OUT_VIEW }: { lock: LockProps; data: ComparePageProps | null; view?: MemberView }) {
   return (
     <>
       <div className="pagehead">
@@ -78,7 +79,7 @@ export default function ComparePage({ lock, data }: { lock: LockProps; data: Com
           <CompareBody {...data} />
         </div>
       ) : (
-        <LockedBlock {...lock} backdrop={BACKDROP} standalone />
+        <MemberLock {...lock} backdrop={BACKDROP} standalone view={view} />
       )}
     </>
   );

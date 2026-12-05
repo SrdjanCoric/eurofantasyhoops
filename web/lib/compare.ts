@@ -34,7 +34,7 @@ export type ComparePageProps = {
 };
 
 /** The page's numbers from `compare` (member/compare.json, never read at build time), people and clubs from the public data. */
-export function comparePageProps(data: SiteData, compare: CompareData, image: (file: string | null) => string | null): ComparePageProps {
+export function comparePageProps(data: Pick<SiteData, "players" | "clubs" | "meta">, compare: CompareData, image: (file: string | null) => string | null): ComparePageProps {
   const people = new Map(data.players.map((p) => [p.code, p]));
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const players = compare.players.flatMap((stats): ComparePlayer[] => {

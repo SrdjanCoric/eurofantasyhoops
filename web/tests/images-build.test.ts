@@ -175,7 +175,7 @@ describe("the build steps", () => {
   it("runs after the Next.js build in pnpm build", () => {
     const scripts = JSON.parse(readFileSync(path.resolve("package.json"), "utf8")).scripts;
     expect(scripts.build).toBe(
-      "node scripts/check-data.ts && next build && node scripts/copy-images.ts && node scripts/drop-unscheduled-round.ts && node scripts/check-html.ts",
+      "node scripts/check-data.ts && node scripts/pack-locked-data.ts && next build && node scripts/copy-images.ts && node scripts/drop-unscheduled-round.ts && node scripts/check-html.ts",
     );
   });
 });

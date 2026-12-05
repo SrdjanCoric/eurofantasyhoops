@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import FoldPage from "@/components/FoldPage";
-import PricesPage from "@/components/PricesPage";
+import { PricesBlock } from "@/components/MemberBlocks";
 import { blockAccess } from "@/lib/access-levels";
+import { imageSrc } from "@/lib/images";
+import { pricesSource } from "@/lib/member-context";
 import { pricesLead } from "@/lib/prices";
 import { coveredRounds } from "@/lib/projections";
 import { PRICES, pageMetadata } from "@/lib/page-meta";
@@ -9,14 +11,15 @@ import { readSiteData } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata(PRICES);
 
-/** /prices/: who is likely to cost more or less after the next round, built locked: member/prices.json is never read here. */
+/** /prices/: who is likely to cost more or less after the next round, built locked: member/prices.json is never read here, only fetched in the browser. */
 export default function PricesRoute() {
+  const data = readSiteData();
   return (
     <FoldPage kind="prices" className="stack prices">
-      <PricesPage
+      <PricesBlock
         lock={{ access: blockAccess("price-radar"), path: "/prices/" }}
-        lead={pricesLead(coveredRounds(readSiteData())[0] ?? null)}
-        data={null}
+        lead={pricesLead(coveredRounds(data)[0] ?? null)}
+        source={pricesSource(data, (file) => imageSrc(file))}
       />
     </FoldPage>
   );

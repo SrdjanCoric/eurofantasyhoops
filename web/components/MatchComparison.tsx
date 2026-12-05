@@ -1,8 +1,8 @@
 "use client";
 
 import CollapsibleSection from "@/components/CollapsibleSection";
-import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
-import { lockMessage, SIGNED_OUT } from "@/lib/access";
+import { AccessTag, MemberLock, memberSummary, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { DASH, type CmpRow, type CmpValue, type ComparisonProps } from "@/lib/match-page";
 import ClubCrest from "./ClubCrest";
 
@@ -44,7 +44,8 @@ export default function MatchComparison({
   defence,
   projection,
   projectionLock,
-}: ComparisonProps & { projectionLock: LockProps }) {
+  projectionView = SIGNED_OUT_VIEW,
+}: ComparisonProps & { projectionLock: LockProps; projectionView?: MemberView }) {
   return (
     <>
       <div className="cmphead">
@@ -105,7 +106,7 @@ export default function MatchComparison({
         <CollapsibleSection
           id="mt-projection"
           starts="closed"
-          summary={projection.numbers ? projection.numbers.summary : lockMessage(projectionLock.access, SIGNED_OUT).heading}
+          summary={projection.numbers ? projection.numbers.summary : memberSummary(projectionLock.access, projectionView)}
           title={
             <>
               Game projection <AccessTag level={projectionLock.access.level} />
@@ -124,7 +125,7 @@ export default function MatchComparison({
               ))}
             </>
           ) : (
-            <LockedBlock {...projectionLock} backdrop={PROJECTION_BACKDROP} />
+            <MemberLock {...projectionLock} backdrop={PROJECTION_BACKDROP} view={projectionView} />
           )}
         </CollapsibleSection>
       )}
