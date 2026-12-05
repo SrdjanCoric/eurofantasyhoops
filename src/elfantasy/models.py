@@ -163,6 +163,10 @@ class Game:
     scores_known: bool = True
     #: The referees as the feed spells them ("PEREZ, EMILIO"), in its order; empty when none is named.
     referees: tuple[str, ...] = ()
+    #: Points per period as the feed gives them: Q1 to Q4, then each extra period in number order;
+    #: ``None`` when the feed gives none.
+    home_periods: tuple[int, ...] | None = None
+    away_periods: tuple[int, ...] | None = None
 
     def opponent_of(self, team_code: str) -> str:
         return self.away_code if team_code == self.home_code else self.home_code

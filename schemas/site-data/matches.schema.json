@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "matches.schema.json",
   "title": "matches.json",
-  "description": "What each match page shows beyond games.json: the game's state and label, arena, referees, and per side the form, the match difficulty model's numbers and the absences. Clubs, tip-off and scores stay in games.json.",
+  "description": "What each match page shows beyond games.json: the game's state and label, arena, referees, a final game's points per period and overtime flag, and per side the form, the match difficulty model's numbers and the absences. Clubs, tip-off and scores stay in games.json.",
   "type": "object",
   "additionalProperties": false,
   "required": ["updated_at", "matches"],
@@ -23,7 +23,7 @@
     "match": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["state", "label", "hour_confirmed", "arena", "referees", "home", "away"],
+      "required": ["state", "label", "hour_confirmed", "arena", "referees", "periods", "overtime", "home", "away"],
       "properties": {
         "state": {"enum": ["final", "scheduled"], "description": "final when the game is played and both scores are present, else scheduled."},
         "label": {"type": "string", "minLength": 1, "description": "\"Round <n>\" in the regular season (RS), else the phase name: Play-in (PI), Playoffs (PO), Final Four (FF), or the phase code as the feed writes it."},
@@ -35,9 +35,29 @@
           "items": {"type": "string", "minLength": 1},
           "description": "The referees as \"First Last\", in the feed's order; null when the feed names none."
         },
+        "periods": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/score_periods"}],
+          "description": "A final game's points per period for each club, as the feed gives them; null before the game is final, when the feed gives none, or when either club's periods do not add up to its final score."
+        },
+        "overtime": {"type": "boolean", "description": "True when the game is final and the feed has points in an extra period for either club."},
         "home": {"$ref": "#/$defs/side"},
         "away": {"$ref": "#/$defs/side"}
       }
+    },
+    "score_periods": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["home", "away"],
+      "properties": {
+        "home": {"$ref": "#/$defs/periods"},
+        "away": {"$ref": "#/$defs/periods"}
+      }
+    },
+    "periods": {
+      "type": "array",
+      "minItems": 4,
+      "items": {"type": "integer", "minimum": 0},
+      "description": "Q1, Q2, Q3, Q4, then each extra period in order (OT1, OT2, ...)."
     },
     "side": {
       "type": "object",

@@ -1,11 +1,12 @@
 import { render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import MatchPage from "@/components/MatchPage";
+import { readBoxScore } from "@/lib/box-scores";
 import { matchPageProps, type MatchPageProps } from "@/lib/match-page";
-import type { SiteData } from "@/lib/site-data";
+import type { BoxScoreFile, SiteData } from "@/lib/site-data";
 import { image } from "./club-helpers";
 import { fakeMedia } from "./fold-helpers";
-import { sampleData } from "./standings-helpers";
+import { SAMPLE, sampleData } from "./standings-helpers";
 
 export { text } from "./club-helpers";
 
@@ -15,10 +16,20 @@ export const SCHEDULED = "E2026-150";
 export const FINAL = "E2026-149";
 /** Round 16, Hapoel v ASVEL: Hapoel's next game, not ASVEL's. */
 export const HALF = "E2026-151";
+/** Round 12, Maccabi 95 Olympiacos 97 after one extra period. */
+export const OVERTIME = "E2026-113";
 
-/** The match page's props for game `id` from the sample data, with `edit` applied to a copy. */
-export function matchProps(id = SCHEDULED, edit?: (data: SiteData) => void): MatchPageProps {
-  const props = matchPageProps(sampleData(edit), id, image);
+/**
+ * The match page's props for game `id` from the sample data, with `edit` applied to a copy and
+ * `editBox` to a copy of the game's box-score file.
+ */
+export function matchProps(id = SCHEDULED, edit?: (data: SiteData) => void, editBox?: (box: BoxScoreFile) => void): MatchPageProps {
+  const box = (gid: string) => {
+    const found = readBoxScore(gid, SAMPLE);
+    if (found !== null) editBox?.(found);
+    return found;
+  };
+  const props = matchPageProps(sampleData(edit), id, image, box);
   if (props === null) throw new Error(`no game ${id} in the sample`);
   return props;
 }

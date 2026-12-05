@@ -18,8 +18,8 @@ function Side({ club, right }: { club: MatchHeaderProps["home"]; right?: boolean
   );
 }
 
-/** The match page's header card: round and season, both clubs with their form, VS or the final score, and the info line. */
-export default function MatchHeader({ title, heading, home, away, score, date, hourConfirmed, arena, referees }: MatchHeaderProps) {
+/** The match page's header card: round and season, both clubs with their form, VS or the final score with "Final" under it, and the info line. */
+export default function MatchHeader({ title, heading, home, away, score, result, date, hourConfirmed, arena, referees }: MatchHeaderProps) {
   const zone = useTipoffZone();
   const info = [matchTime(date, hourConfirmed, zone), arena, referees].filter((part): part is string => part !== null);
   return (
@@ -33,10 +33,13 @@ export default function MatchHeader({ title, heading, home, away, score, date, h
         {score === null ? (
           <span className="vs">VS</span>
         ) : (
-          <span className="score">
-            <span className={score.home > score.away ? "win" : ""}>{score.home}</span>
-            {" : "}
-            <span className={score.away > score.home ? "win" : ""}>{score.away}</span>
+          <span className="res">
+            <span className="score">
+              <span className={score.home > score.away ? "win" : ""}>{score.home}</span>
+              {" : "}
+              <span className={score.away > score.home ? "win" : ""}>{score.away}</span>
+            </span>
+            {result !== null && <span className="fin">{result}</span>}
           </span>
         )}
         <Side club={away} right />

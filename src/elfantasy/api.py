@@ -204,6 +204,17 @@ def _referees(row: dict) -> tuple[str, ...]:
     return tuple(name.strip() for name in found if name and name.strip())
 
 
+def _periods(side: dict) -> tuple[int, ...] | None:
+    """A side's points per quarter, then per extra period in number order (``extraPeriods`` is
+    keyed by the period's number as text); ``None`` when the feed gives no partials."""
+    partials = side.get("partials")
+    if not isinstance(partials, dict):
+        return None
+    extra = partials.get("extraPeriods") or {}
+    quarters = [partials.get(f"partials{n}") or 0 for n in range(1, 5)]
+    return tuple([*quarters, *(extra[k] or 0 for k in sorted(extra, key=int))])
+
+
 def get_games(season: str = config.CURRENT_SEASON, *, ttl: int | None = None) -> list[Game]:
     """Full schedule for ``season``, played and unplayed."""
     games: list[Game] = []
@@ -233,6 +244,8 @@ def get_games(season: str = config.CURRENT_SEASON, *, ttl: int | None = None) ->
                 hour_confirmed=row.get("confirmedHour") is not False,
                 scores_known=home.get("score") is not None and away.get("score") is not None,
                 referees=_referees(row),
+                home_periods=_periods(home),
+                away_periods=_periods(away),
             )
         )
     games.sort(key=lambda g: (g.date or datetime.max, g.game_code))

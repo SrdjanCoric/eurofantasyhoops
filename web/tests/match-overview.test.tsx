@@ -1,5 +1,5 @@
 import { fireEvent } from "@testing-library/react";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { InjuryStatus, SiteData } from "@/lib/site-data";
 import { builtMatch, FINAL, HALF, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
 
@@ -11,7 +11,14 @@ beforeAll(() => {
 afterAll(() => {
   process.env.TZ = before;
 });
-beforeEach(() => localStorage.clear());
+// The visitor's clock is before the sample game's tip-off (19:15 UTC on 4 December 2026), so the
+// loaded page shows the before view rather than the in-progress note.
+beforeEach(() => {
+  localStorage.clear();
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-04T12:00:00Z"));
+});
+afterEach(() => vi.useRealTimers());
 
 const KARAGIANNIDIS = "015126";
 const edit = (id: string, change: (d: SiteData) => void) => matchProps(id, change);
@@ -151,13 +158,11 @@ describe("the Absences card", () => {
 });
 
 describe("the Overview of a final game", () => {
-  it("shows only the Final card with the final score", () => {
+  it("shows the Final score card and both box scores in place of the cards before the game", () => {
     const doc = builtMatch(matchProps(FINAL));
-    expect(cards(doc)).toEqual(["Final"]);
-    const card = doc.querySelector("#tab-overview > section")!;
-    expect(card.hasAttribute("data-fold")).toBe(false);
-    expect(text(card.querySelector("p"))).toBe("Final score: Virtus 83, Partizan 89.");
+    expect(cards(doc)).toEqual(["mt-final", "mt-box-vir", "mt-box-par"]);
     expect(doc.body.textContent).not.toContain("Before the game");
+    expect(doc.body.textContent).not.toContain("Difficulty and win chance");
   });
 });
 

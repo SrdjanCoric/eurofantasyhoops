@@ -539,7 +539,7 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     from datetime import date, datetime, timezone
     from pathlib import Path
 
-    from . import earlier_seasons, identity, injury_list, overrides, site_data, site_images
+    from . import box_scores, earlier_seasons, identity, injury_list, overrides, site_data, site_images
 
     try:
         images = site_images.enabled()
@@ -576,9 +576,12 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     if images:
         saved, failed = site_images.save(files, state, out, lambda line: print(line, file=sys.stderr))
     site_data.write(files, out)
-    shared = [name for name in files if not name.startswith(site_data.PLAYER_FOLDER)]
+    per_player = [name for name in files if name.startswith(site_data.PLAYER_FOLDER)]
+    per_game = [name for name in files if name.startswith(box_scores.FOLDER)]
+    shared = [name for name in files if name not in per_player and name not in per_game]
     console.print(
-        f"Wrote {', '.join(shared)} and {len(files) - len(shared)} player files to [bold]{out}[/bold] — "
+        f"Wrote {', '.join(shared)} and {len(per_player)} player files and {len(per_game)} box scores "
+        f"to [bold]{out}[/bold] — "
         f"{len(files['clubs.json']['clubs'])} clubs, "
         f"{len(files['players.json']['players'])} players, {len(files['games.json']['games'])} games",
         soft_wrap=True,

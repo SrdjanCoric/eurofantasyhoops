@@ -76,6 +76,23 @@ def _absences(game: Game, club: str, difficulty_doc: dict, injuries_doc: dict,
     return injuries(club, injuries_doc, game.round_number, names)
 
 
+def _periods(game: Game) -> dict | None:
+    """Both clubs' points per period, when the game is final and each club's periods add up to its
+    final score; otherwise ``None`` for both."""
+    home, away = game.home_periods, game.away_periods
+    if state(game) != "final" or home is None or away is None:
+        return None
+    if sum(home) != game.home_score or sum(away) != game.away_score:
+        return None
+    return {"home": list(home), "away": list(away)}
+
+
+def _overtime(game: Game) -> bool:
+    """A final game with points in an extra period for either club."""
+    return state(game) == "final" and any(
+        sum(periods[4:]) > 0 for periods in (game.home_periods, game.away_periods) if periods is not None)
+
+
 def _side(game: Game, club: str, games: list[Game], outlook: tuple, absences: list[dict] | None) -> dict:
     level, chance, margin = outlook
     return {"form": _form(game, club, games), "level": level, "win_chance": chance, "expected_margin": margin,
@@ -93,6 +110,8 @@ def _match(game: Game, games: list[Game], difficulty_doc: dict, injuries_doc: di
         "hour_confirmed": game.hour_confirmed,
         "arena": recase(game.venue_name) if game.venue_name else None,
         "referees": [display_name(r) for r in game.referees] or None,
+        "periods": _periods(game),
+        "overtime": _overtime(game),
         "home": side("home", game.home_code),
         "away": side("away", game.away_code),
     }

@@ -324,7 +324,7 @@ def test_the_export_with_images_changes_no_file_in_the_repository(server, league
     assert run(tmp_path / "out") == 0
 
     assert snapshot(REPO) == before
-    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted([*FILES, "images", "players"])
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted([*FILES, "images", "players", "box-scores"])
 
 
 # --- The EFH_IMAGES setting ----------------------------------------------------------

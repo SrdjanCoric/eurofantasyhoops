@@ -1,9 +1,12 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { AbsenceHalf, MatchClub, MatchOverviewProps, OutlookHalf } from "@/lib/match-page";
 import { updatedText } from "@/lib/match-page";
 import ClubCrest from "./ClubCrest";
+import MatchBoxScore from "./MatchBoxScore";
+import MatchFinalScore from "./MatchFinalScore";
 import { useTipoffZone } from "./TipoffTime";
 
 function ClubTitle({ club }: { club: MatchClub }) {
@@ -56,28 +59,57 @@ function Absences({ half }: { half: AbsenceHalf }) {
   );
 }
 
-/** The Overview tab: the three cards before the game, or the Final card once it is final. */
+const never = () => () => {};
+
+/**
+ * Whether the visitor's clock has reached `tipoff`. False in the built page and during hydration:
+ * only the visitor's clock can tell, so the built page always shows the before view.
+ */
+function useStarted(tipoff: string | null): boolean {
+  const at = tipoff === null ? null : Date.parse(tipoff);
+  return useSyncExternalStore(never, () => at !== null && Date.now() >= at, () => false);
+}
+
+/** The first card before the game: "Before the game", or "Game in progress" from the tip-off on. */
+function FirstCard({ started }: { started: boolean }) {
+  // Both take the same id, so the visitor's open or closed choice carries over.
+  return started ? (
+    <CollapsibleSection id="mt-before" starts="open" summary="Game in progress" title="Game in progress" titleClassName="ct" headClassName="ch" className="card">
+      <p className="small muted mt-note">
+        This game has started or has just ended. There are no live scores here. The final score and box scores appear after the next data update.
+      </p>
+    </CollapsibleSection>
+  ) : (
+    <CollapsibleSection id="mt-before" starts="open" summary="Not played yet" title="Before the game" titleClassName="ct" headClassName="ch" className="card">
+      <p className="small muted mt-note">
+        This game has not been played yet. The score and box scores appear here after it ends and the data arrives.
+      </p>
+    </CollapsibleSection>
+  );
+}
+
+/** The after view: the Final score card, then each club's box score (home first) and the footnote. */
+function AfterView({ finalScore, boxScores }: Extract<MatchOverviewProps, { state: "final" }>) {
+  return (
+    <>
+      <MatchFinalScore {...finalScore} />
+      <MatchBoxScore card={boxScores.home} />
+      <MatchBoxScore card={boxScores.away} />
+      <p className="foot">S = starter. FPT = fantasy points: PIR, plus 10% of its size in a win. Players who did not play are not listed.</p>
+    </>
+  );
+}
+
+/** The Overview tab: the three cards before the game (the first one the in-progress note from the tip-off on), or the after view once it is final. */
 export default function MatchOverview(props: MatchOverviewProps) {
   const zone = useTipoffZone();
-  if (props.state === "final") {
-    return (
-      <section className="card">
-        <div className="ch">
-          <h2 className="ct">Final</h2>
-        </div>
-        <p className="small muted mt-note">{props.finalText}</p>
-      </section>
-    );
-  }
+  const started = useStarted(props.state === "scheduled" ? props.tipoff : null);
+  if (props.state === "final") return <AfterView {...props} />;
   const { outlook, absences, updatedAt } = props;
   const updated = updatedText(updatedAt, zone);
   return (
     <>
-      <CollapsibleSection id="mt-before" starts="open" summary="Not played yet" title="Before the game" titleClassName="ct" headClassName="ch" className="card">
-        <p className="small muted mt-note">
-          This game has not been played yet. The score and box scores appear here after it ends and the data arrives.
-        </p>
-      </CollapsibleSection>
+      <FirstCard started={started} />
       <CollapsibleSection
         id="mt-difficulty"
         starts="open"

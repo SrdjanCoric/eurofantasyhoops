@@ -306,9 +306,35 @@ export type MatchData = {
   hour_confirmed: boolean;
   arena: string | null;
   referees: string[] | null;
+  /** A final game's points per period (Q1 to Q4, then OT1, OT2, ...); null when not final or they do not add up. */
+  periods: { home: number[]; away: number[] } | null;
+  /** A final game with points in an extra period. */
+  overtime: boolean;
   home: MatchSide;
   away: MatchSide;
 };
+/** The numbers a box-score row and the "Team" row share, as the box-score line gives them. */
+export type BoxScoreCounts = {
+  points: number;
+  two_made: number;
+  two_attempted: number;
+  three_made: number;
+  three_attempted: number;
+  free_throws_made: number;
+  free_throws_attempted: number;
+  rebounds: number;
+  assists: number;
+  steals: number;
+  turnovers: number;
+  blocks: number;
+  pir: number;
+};
+/** A player who played: time in whole seconds, and his fantasy points to one decimal. */
+export type BoxScoreRow = BoxScoreCounts & { player: string; starter: boolean; seconds: number; fantasy_points: number };
+/** One club of a box score; `players` (in the page's first order) and `team` are null when none has been read yet. */
+export type BoxScoreSide = { club: string; players: BoxScoreRow[] | null; team: BoxScoreCounts | null };
+/** box-scores/<game id>.json: one final game's box score (see box-score.schema.json). */
+export type BoxScoreFile = { game: string; home: BoxScoreSide; away: BoxScoreSide };
 /** `updated_at` is the merged injury list's: a UTC time, a plain date, or null. */
 export type MatchesData = { updated_at: string | null; matches: Record<string, MatchData> };
 /** A player row of head-to-head.json: his games against the other club and his averages in them, unrounded. */
@@ -388,9 +414,11 @@ export type SiteData = {
   headToHead: HeadToHeadData;
 };
 
-/** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
-const PER_PLAYER_SCHEMA = "player.schema.json";
-const PER_PLAYER_FOLDER = "players";
+/** Per-item schemas: each checks every .json file in its folder, and is not a top-level file. */
+const PER_ITEM = [
+  { folder: "players", schema: "player.schema.json" },
+  { folder: "box-scores", schema: "box-score.schema.json" },
+];
 const SCHEMA_SUFFIX = ".schema.json";
 
 /** The folder named by SITE_DATA_DIR, or the committed sample data. Relative paths resolve from
@@ -450,17 +478,17 @@ export function checkSiteData(dataDir: string, schemas: string = schemaDir()): s
     if (!validate(value)) problems.push([shown, describeError(validate.errors?.[0])]);
   };
 
-  const required = schemaNames.filter((name) => name !== PER_PLAYER_SCHEMA).map((name) => name.slice(0, -SCHEMA_SUFFIX.length) + ".json");
+  const perItem = new Set(PER_ITEM.map((item) => item.schema));
+  const required = schemaNames.filter((name) => !perItem.has(name)).map((name) => name.slice(0, -SCHEMA_SUFFIX.length) + ".json");
   const topLevel = new Set([...required, ...jsonFiles(dataDir)]);
   for (const name of topLevel) {
     checkFile(name, path.join(dataDir, name), name.replace(/\.json$/, SCHEMA_SUFFIX));
   }
 
-  const playersDir = path.join(dataDir, PER_PLAYER_FOLDER);
-  if (existsSync(playersDir) && statSync(playersDir).isDirectory()) {
-    for (const name of jsonFiles(playersDir)) {
-      checkFile(`${PER_PLAYER_FOLDER}/${name}`, path.join(playersDir, name), PER_PLAYER_SCHEMA);
-    }
+  for (const { folder, schema } of PER_ITEM) {
+    const dir = path.join(dataDir, folder);
+    if (!existsSync(dir) || !statSync(dir).isDirectory()) continue;
+    for (const name of jsonFiles(dir)) checkFile(`${folder}/${name}`, path.join(dir, name), schema);
   }
 
   return problems

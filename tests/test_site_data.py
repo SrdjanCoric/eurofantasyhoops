@@ -183,7 +183,7 @@ def test_the_command_writes_exactly_the_four_files_into_a_folder_it_creates(leag
 
     assert run(out) == 0
 
-    assert sorted(p.name for p in out.iterdir()) == sorted([*FILES, "players"])
+    assert sorted(p.name for p in out.iterdir()) == sorted([*FILES, "players", "box-scores"])
 
 
 def test_meta_holds_the_season_its_label_and_the_build_time_in_utc(league, tmp_path):
@@ -376,13 +376,13 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"club-pages.schema.json": 9, "defence-vs-position.schema.json": 3, "player.schema.json": 27, "difficulty.schema.json": 6, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "match-clubs.schema.json": 7, "matches.schema.json": 5, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-ratings.schema.json": 3}
+OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 3, "player.schema.json": 27, "difficulty.schema.json": 6, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "match-clubs.schema.json": 7, "matches.schema.json": 6, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-ratings.schema.json": 3}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
-    # player.schema.json checks every file in players/, the one per-player layout.
+    # player.schema.json checks every file in players/ and box-score.schema.json every file in box-scores/.
     assert sorted(p.name for p in SCHEMAS.glob("*.schema.json")) == sorted(
-        [name.replace(".json", ".schema.json") for name in FILES] + ["player.schema.json"]
+        [name.replace(".json", ".schema.json") for name in FILES] + ["player.schema.json", "box-score.schema.json"]
     )
     for path in SCHEMAS.glob("*.schema.json"):
         schema = json.loads(path.read_text(encoding="utf-8"))
@@ -639,4 +639,4 @@ def test_the_export_creates_changes_or_deletes_no_file_in_the_repository(league,
     assert run(tmp_path / "out") == 0
 
     assert snapshot(REPO) == before
-    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted([*FILES, "players"])
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted([*FILES, "players", "box-scores"])

@@ -1,5 +1,5 @@
-// The match page's data: matches.json read with the shared files and turned into what the header
-// card and the Overview show. Clubs, tip-off and scores come from games.json, injury statuses from
+// The match page's data: matches.json read with the shared files (and, once the game is final, its
+// box-scores/<game id>.json) and turned into what the header card and the Overview show. Clubs, tip-off and scores come from games.json, injury statuses from
 // injuries.json, names and positions from players.json. Every number is computed by the Python
 // package; this module only joins, formats and words it. Times are formatted by the components,
 // which know whether the page has loaded.
@@ -7,10 +7,14 @@ import { STATUSES } from "@/lib/injury-card";
 import { CET_ZONE, centralEuropeanName } from "@/lib/fixtures";
 import { formatGameTime } from "@/lib/round-preview-page";
 import type {
+  BoxScoreCounts,
+  BoxScoreFile,
+  BoxScoreSide,
   GameResult,
   HeadToHeadPair,
   HeadToHeadPlayer,
   MatchClubAllowed,
+  MatchData,
   MatchClubEntry,
   MatchClubRecord,
   MatchSide,
@@ -39,6 +43,8 @@ export type MatchHeaderProps = {
   away: MatchClub & { form: GameResult[] };
   /** The final score once the game is final; null before. */
   score: { home: number; away: number } | null;
+  /** "Final" or "Final · after overtime" under the score; null before the game is final. */
+  result: string | null;
   date: string | null;
   hourConfirmed: boolean;
   arena: string | null;
@@ -61,10 +67,52 @@ export type AbsenceRow = {
 /** `rows` is null when the game is not the club's next one. */
 export type AbsenceHalf = { club: MatchClub; rows: AbsenceRow[] | null };
 
+/** A club's row of the "Final score" table; `periods` is null when the table shows totals only. */
+export type FinalScoreRow = { club: MatchClub; periods: number[] | null; total: number };
+
+export type FinalScoreProps = {
+  /** "Q1" to "Q4", then "OT1", "OT2", ...; null when the data has no period scores for the game. */
+  columns: string[] | null;
+  home: FinalScoreRow;
+  away: FinalScoreRow;
+  /** "VIR 83 – 89 PAR", with " · after overtime" after an extra period. */
+  summary: string;
+};
+
+export type MadeAttempted = { made: number; attempted: number };
+
+/** The numbers a box-score row and the "Team" row share. */
+export type BoxCounts = {
+  points: number;
+  two: MadeAttempted;
+  three: MadeAttempted;
+  ft: MadeAttempted;
+  rebounds: number;
+  assists: number;
+  steals: number;
+  turnovers: number;
+  blocks: number;
+  pir: number;
+};
+
+export type BoxRow = BoxCounts & { code: string; name: string; href: string; starter: boolean; seconds: number; fpt: number };
+
+/** One club's box score; `rows` (in the first order) and `team` are null when it has not arrived yet. */
+export type BoxScoreCard = {
+  id: string;
+  club: MatchClub;
+  starts: "open" | "closed";
+  summary: string;
+  rows: BoxRow[] | null;
+  team: BoxCounts | null;
+};
+
 export type MatchOverviewProps =
-  | { state: "final"; finalText: string }
+  | { state: "final"; finalScore: FinalScoreProps; boxScores: { home: BoxScoreCard; away: BoxScoreCard } }
   | {
       state: "scheduled";
+      /** The tip-off the visitor's clock is compared with; null with no date or an unconfirmed hour. */
+      tipoff: string | null;
       outlook: { home: OutlookHalf; away: OutlookHalf; summary: string };
       absences: { home: AbsenceHalf; away: AbsenceHalf; summary: string };
       /** matches.json updated_at: a UTC time, a plain date, or null. */
@@ -400,8 +448,58 @@ export function updatedText(at: string | null, timeZone: string | undefined): st
   return timeZone === CET_ZONE ? `${shown} ${centralEuropeanName(at)}` : shown;
 }
 
-/** Everything the page of game `id` shows, or null when games.json has no such game. */
-export function matchPageProps(data: SiteData, id: string, image: Image): MatchPageProps | null {
+const pair = (made: number, attempted: number): MadeAttempted => ({ made, attempted });
+
+function boxCounts(c: BoxScoreCounts): BoxCounts {
+  return {
+    points: c.points,
+    two: pair(c.two_made, c.two_attempted),
+    three: pair(c.three_made, c.three_attempted),
+    ft: pair(c.free_throws_made, c.free_throws_attempted),
+    rebounds: c.rebounds,
+    assists: c.assists,
+    steals: c.steals,
+    turnovers: c.turnovers,
+    blocks: c.blocks,
+    pir: c.pir,
+  };
+}
+
+/** One club's box-score card: rows joined with players.json; the summary names the first row. */
+function boxScoreCard(data: SiteData, side: BoxScoreSide, club: MatchClub, starts: "open" | "closed"): BoxScoreCard {
+  const id = `mt-box-${club.abbr.toLowerCase()}`;
+  if (side.players === null || side.team === null) {
+    return { id, club, starts, summary: "Box score not arrived yet", rows: null, team: null };
+  }
+  const players = new Map(data.players.map((p) => [p.code, p]));
+  const rows = side.players.flatMap((r): BoxRow[] => {
+    const p = players.get(r.player);
+    if (!p) return [];
+    return [{ ...boxCounts(r), code: r.player, name: p.name, href: `/player/${p.slug}/`, starter: r.starter, seconds: r.seconds, fpt: r.fantasy_points }];
+  });
+  const top = rows[0];
+  const summary = top ? `${players.get(top.code)!.surname} ${top.fpt.toFixed(1)} FPT · ${top.pir} PIR` : "No players listed";
+  return { id, club, starts, summary, rows, team: boxCounts(side.team) };
+}
+
+/** The "Final score" card: period columns when matches.json has them, else totals only. */
+function finalScoreProps(match: MatchData, home: MatchClub, away: MatchClub, score: { home: number; away: number }): FinalScoreProps {
+  const periods = match.periods;
+  const columns = periods && periods.home.map((_, i) => (i < 4 ? `Q${i + 1}` : `OT${i - 3}`));
+  const overtime = match.overtime ? " · after overtime" : "";
+  return {
+    columns,
+    home: { club: home, periods: periods && periods.home, total: score.home },
+    away: { club: away, periods: periods && periods.away, total: score.away },
+    summary: `${home.abbr} ${score.home} – ${score.away} ${away.abbr}${overtime}`,
+  };
+}
+
+/**
+ * Everything the page of game `id` shows, or null when games.json has no such game. `boxScore`
+ * reads a final game's box-score file (`readBoxScore` of lib/box-scores).
+ */
+export function matchPageProps(data: SiteData, id: string, image: Image, boxScore: (id: string) => BoxScoreFile | null): MatchPageProps | null {
   const game = data.games.find((g) => g.id === id);
   const match = data.matches.matches[id];
   if (!game || !match) return null;
@@ -423,18 +521,25 @@ export function matchPageProps(data: SiteData, id: string, image: Image): MatchP
     home: { ...home, form: match.home.form },
     away: { ...away, form: match.away.form },
     score: final ? { home: game.home_score!, away: game.away_score! } : null,
+    result: final ? (match.overtime ? "Final · after overtime" : "Final") : null,
     date: game.date,
     hourConfirmed: match.hour_confirmed,
     arena: match.arena,
     referees: match.referees === null ? null : `Referees: ${match.referees.join(", ")}`,
   };
   if (final) {
+    const box = boxScore(id);
+    if (box === null) throw new Error(`box-scores/${id}.json is missing for final game ${id}`);
     return {
       header,
       headToHead,
       comparison,
       fantasy: null,
-      overview: { state: "final", finalText: `Final score: ${home.name} ${game.home_score}, ${away.name} ${game.away_score}.` },
+      overview: {
+        state: "final",
+        finalScore: finalScoreProps(match, home, away, header.score!),
+        boxScores: { home: boxScoreCard(data, box.home, home, "open"), away: boxScoreCard(data, box.away, away, "closed") },
+      },
     };
   }
 
@@ -477,6 +582,7 @@ export function matchPageProps(data: SiteData, id: string, image: Image): MatchP
     fantasy: match.state === "final" ? null : fantasyProps(data, game.game_code, game, home, away),
     overview: {
       state: "scheduled",
+      tipoff: match.hour_confirmed ? game.date : null,
       outlook: {
         home: outlook(home, match.home),
         away: outlook(away, match.away),

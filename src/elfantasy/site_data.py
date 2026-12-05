@@ -17,7 +17,7 @@ from typing import Callable
 
 from jsonschema import Draft202012Validator
 
-from . import (all_players, club_pages, defence_vs_position, difficulty, fantasy_join, head_to_head, identity, injury_list,
+from . import (all_players, box_scores, club_pages, defence_vs_position, difficulty, fantasy_join, head_to_head, identity, injury_list,
                injury_page,
                leaders, match_clubs, match_pages, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
                player_profile, player_records, round_awards, round_cards, round_picks, round_preview, site_status, standings,
@@ -175,7 +175,8 @@ def build(
     earlier: list[EarlierSeason],
     say: Callable[[str], None] = lambda line: None,
 ) -> dict[str, dict]:
-    """The data files, as ``file name -> content``; per-player files are ``players/<slug>.json``.
+    """The data files, as ``file name -> content``; per-player files are ``players/<slug>.json`` and
+    per-game box scores ``box-scores/<game id>.json``.
 
     ``earlier`` holds the earlier seasons (:func:`.earlier_seasons.load`), which only the career and
     opponents blocks of the player files and ``head-to-head.json`` read.
@@ -283,6 +284,7 @@ def build(
             [c["code"] for c in clubs], state.season, state.games, state.gamelog, earlier, state.players, names,
             label=season_label, utc=_utc),
         **player_profile.build(state.players, players, all_players_doc, fantasy, blocks),
+        **box_scores.build(state.games, state.gamelog, names),
     }
 
 
@@ -291,7 +293,11 @@ PLAYER_FOLDER = "players/"
 
 
 def _schema_name(name: str) -> str:
-    return "player.schema.json" if name.startswith(PLAYER_FOLDER) else name.replace(".json", ".schema.json")
+    if name.startswith(PLAYER_FOLDER):
+        return "player.schema.json"
+    if name.startswith(box_scores.FOLDER):
+        return "box-score.schema.json"
+    return name.replace(".json", ".schema.json")
 
 
 def _schema_problems(files: dict[str, dict]) -> list[str]:

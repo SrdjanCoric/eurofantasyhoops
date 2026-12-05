@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "box-score.schema.json",
+  "title": "box-scores/<game id>.json",
+  "description": "The box score of one final game for its match page: per club, the players who played (minutes above zero) with the box-score line's own numbers and their fantasy points, in the page's first order, and the sums of those rows. Clubs, tip-off and scores stay in games.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["game", "home", "away"],
+  "properties": {
+    "game": {"type": "string", "pattern": "^E[0-9]{4}-[0-9]+$", "description": "The game's id in games.json; the file is named after it."},
+    "home": {"$ref": "#/$defs/side"},
+    "away": {"$ref": "#/$defs/side"}
+  },
+  "$defs": {
+    "side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["club", "players", "team"],
+      "properties": {
+        "club": {"type": "string", "minLength": 1, "description": "The club's league code."},
+        "players": {
+          "type": ["array", "null"],
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/row"},
+          "description": "Every player of the club with minutes above zero, by fantasy points, then PIR, then seconds played, highest first, then display name A to Z without case or accents; null when the package has no such line for the club yet."
+        },
+        "team": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/team"}],
+          "description": "The sums of the listed players' rows; null when players is null."
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player", "starter", "seconds", "points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir", "fantasy_points"],
+      "properties": {
+        "player": {"type": "string", "minLength": 1, "description": "League player code."},
+        "starter": {"type": "boolean", "description": "In the starting five."},
+        "seconds": {"type": "integer", "minimum": 1, "description": "Time played, rounded to the second."},
+        "points": {"type": "integer", "minimum": 0},
+        "two_made": {"type": "integer", "minimum": 0},
+        "two_attempted": {"type": "integer", "minimum": 0},
+        "three_made": {"type": "integer", "minimum": 0},
+        "three_attempted": {"type": "integer", "minimum": 0},
+        "free_throws_made": {"type": "integer", "minimum": 0},
+        "free_throws_attempted": {"type": "integer", "minimum": 0},
+        "rebounds": {"type": "integer", "minimum": 0},
+        "assists": {"type": "integer", "minimum": 0},
+        "steals": {"type": "integer", "minimum": 0},
+        "turnovers": {"type": "integer", "minimum": 0},
+        "blocks": {"type": "integer", "minimum": 0},
+        "pir": {"type": "integer", "description": "The league's PIR for the game."},
+        "fantasy_points": {"type": "number", "description": "PIR, plus 10% of its size when his club won, one decimal."}
+      }
+    },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir"],
+      "properties": {
+        "points": {"type": "integer", "minimum": 0},
+        "two_made": {"type": "integer", "minimum": 0},
+        "two_attempted": {"type": "integer", "minimum": 0},
+        "three_made": {"type": "integer", "minimum": 0},
+        "three_attempted": {"type": "integer", "minimum": 0},
+        "free_throws_made": {"type": "integer", "minimum": 0},
+        "free_throws_attempted": {"type": "integer", "minimum": 0},
+        "rebounds": {"type": "integer", "minimum": 0},
+        "assists": {"type": "integer", "minimum": 0},
+        "steals": {"type": "integer", "minimum": 0},
+        "turnovers": {"type": "integer", "minimum": 0},
+        "blocks": {"type": "integer", "minimum": 0},
+        "pir": {"type": "integer"}
+      }
+    }
+  }
+}

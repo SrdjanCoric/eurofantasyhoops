@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import MatchPage from "@/components/MatchPage";
+import { readBoxScore } from "@/lib/box-scores";
 import { imageSrc } from "@/lib/images";
 import { matchPageProps } from "@/lib/match-page";
 import { readSiteData } from "@/lib/site-data";
@@ -17,7 +18,7 @@ export async function generateStaticParams(): Promise<{ id: string }[]> {
 
 async function props({ params }: Params) {
   const { id } = await params;
-  const found = matchPageProps(readSiteData(), id, (file) => imageSrc(file));
+  const found = matchPageProps(readSiteData(), id, (file) => imageSrc(file), (gid) => readBoxScore(gid));
   if (!found) notFound();
   return found;
 }

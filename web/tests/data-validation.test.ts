@@ -162,6 +162,19 @@ describe("checking the data files against the committed schemas", () => {
     expect(checkSiteData(dir, schemas)).toEqual(["players/x.json: no schema player.schema.json checks this file"]);
   });
 
+  it("checks every file in box-scores/ with box-score.schema.json and does not ask for a box-score.json", () => {
+    const dir = copyOfSample();
+    expect(checkSiteData(dir)).toEqual([]);
+    editJson(path.join(dir, "box-scores", "E2026-149.json"), (doc) => (doc.home.players[0].seconds = "20:36"));
+    expect(checkSiteData(dir)).toEqual(["box-scores/E2026-149.json: at /home/players/0/seconds must be integer"]);
+  });
+
+  it("rejects files in box-scores/ when there is no box-score.schema.json", () => {
+    const schemas = copyOfSchemas();
+    rmSync(path.join(schemas, "box-score.schema.json"));
+    expect(checkSiteData(SAMPLE, schemas)).toContain("box-scores/E2026-149.json: no schema box-score.schema.json checks this file");
+  });
+
   it("lists every file that fails, each with its first fault", () => {
     const dir = copyOfSample();
     rmSync(path.join(dir, "clubs.json"));

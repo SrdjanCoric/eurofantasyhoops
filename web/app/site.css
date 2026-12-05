@@ -1028,6 +1028,8 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .match .mhead .vs{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--faint)}
 .match .mhead .score{font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .match .mhead .score .win{color:var(--accent-text)}
+.match .mhead .res{display:flex;flex-direction:column;align-items:center;gap:4px}
+.match .mhead .fin{font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap}
 .match .mhead .info{border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center}
 .match .seg.wide{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;background:var(--card);box-shadow:var(--sh-cell)}
 .match .seg.wide button{padding:10px 6px;font-size:13px}
@@ -1076,6 +1078,16 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .match .dt.fan td .pct{display:inline-block;min-width:38px;text-align:right;font-size:11.5px;font-weight:700}
 .match .dt.fan td small{color:var(--faint);font-size:11px;margin-left:2px}
 .match #tab-fantasy>.foot{margin:0}
+/* After the game: the Final score table (bold totals) and the box scores, flush cards like the
+   Fantasy tab's with a small starter mark and a bold "Team" row fixed at the bottom. */
+.match .card.flush.box>.ch{padding:16px 17px 0}
+.match .card.flush.box>.fold-sum-pre{padding:0 17px}
+.match .card.box .ct{display:flex;align-items:center;gap:8px}
+.match .dt.periods td b{font-weight:800;color:var(--ink)}
+.match .dt.box td,.match .dt.box th{white-space:nowrap}
+.match .dt.box .starter{font-size:10px;font-weight:800;color:var(--faint)}
+.match .dt.box tfoot td{font-weight:800;border-top:1px solid var(--line2)}
+.match #tab-overview>.foot{margin:0}
 @media (max-width:720px){
   .match .two{grid-template-columns:minmax(0,1fr)}
   .page .match .seg.wide{display:flex;padding:3px}
