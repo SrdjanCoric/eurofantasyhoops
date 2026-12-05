@@ -437,6 +437,29 @@ export type CompareEntry = {
 };
 /** member/compare.json: the comparison page's numbers, kept apart from the public files so they can be locked. */
 export type CompareData = { ranked_players: number; players: CompareEntry[] };
+/** Why a round of member/projections.json has no number; null when it has one. */
+export type ProjectionReason = "out" | "unknown" | "no_game" | "played" | null;
+/** One covered round of a player's projection; opponent is a league club code, null with no game. */
+export type ProjectionRound = {
+  round: number;
+  opponent: string | null;
+  home: boolean | null;
+  difficulty: number | null;
+  points: number | null;
+  minutes: number | null;
+  reason: ProjectionReason;
+};
+export type ProjectionEntry = {
+  code: string;
+  status: "available" | "expected" | "doubtful" | "out";
+  last5_points: number | null;
+  last5_minutes: number | null;
+  total: number | null;
+  rounds_with_number: number;
+  rounds: ProjectionRound[];
+};
+/** member/projections.json: expected fantasy points for the next three rounds, kept apart so they can be locked. */
+export type ProjectionsData = { season: string; rounds: number[]; players: ProjectionEntry[] };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -463,6 +486,7 @@ export type SiteData = {
   matchClubs: MatchClubsData;
   headToHead: HeadToHeadData;
   compare: CompareData;
+  projections: ProjectionsData;
 };
 
 /** Folders of single files kept apart from the public ones (member/compare.json): each schema in the
@@ -593,5 +617,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     matchClubs: read("match-clubs.json") as MatchClubsData,
     headToHead: read("head-to-head.json") as HeadToHeadData,
     compare: read("member/compare.json") as CompareData,
+    projections: read("member/projections.json") as ProjectionsData,
   };
 }

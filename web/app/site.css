@@ -1204,3 +1204,49 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .compare .pc-head .fold-tt{display:flex;align-items:center;gap:9px}
   .compare .pc-head .fold-sum{margin-left:37px}
 }
+
+/* /projections/: heading, method card, captain picks (five across, wrapping below 1250px), filter
+   bar and the expected points table. The round preview owns .picks, so the pick grid is .cpicks.
+   On a phone the captain picks sit above the method card; `order` does it from first paint, before
+   the page script moves them. */
+.projections .pagehead{padding:20px 4px 8px}
+.projections .pagehead p{margin:6px 0 0;max-width:90ch}
+.projections #pj-picks>.rowbar,.projections #pj-table-head{margin-bottom:10px}
+.projections #pj-table-head .h1{color:var(--accent-text);font-size:22px}
+.projections .cpicks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media (max-width:1250px){.projections .cpicks{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+.projections .pick{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.projections .pick .ch{margin-bottom:0;align-items:center}
+.projections .pick .body{display:flex;align-items:center;gap:12px}
+.projections .pick .body .big,.projections .pick .body .bignum{flex:none;margin-left:auto}
+.projections .pick .who2{min-width:0}
+.projections .pick .foot{margin:0}
+.projections .pick.hero .foot{color:inherit;opacity:.9}
+.projections .pick .nm,.projections .pick .h2{overflow-wrap:anywhere}
+.projections .opp{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.projections .pj{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}
+.projections .pj .op{font-size:11.5px;font-weight:600;color:var(--faint)}
+.projections .pj b{min-width:36px;text-align:right;font-size:14px}
+.projections .pj .fdr{min-width:24px;height:22px;font-size:12px;border-radius:7px}
+.projections .pj .none{color:var(--faint);font-weight:600}
+.projections .pj-club{justify-content:flex-end}
+.projections #proj-count{margin-left:auto}
+.projections .how{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.projections .how p{margin:0;flex:1 1 420px}
+.projections .how .steps{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 420px}
+.projections .how .steps .tile{flex:1 1 150px}
+.projections .how .steps .tile b{font-size:13px;letter-spacing:0;margin-bottom:2px}
+.projections .how .steps .tile span{text-transform:none;letter-spacing:0;font-weight:500;font-size:11.5px}
+@media (max-width:720px){
+  .projections .pagehead{padding:14px 2px 4px}
+  .projections>.how{order:1}
+  .projections>.how~section{order:2}
+  .projections .how.foldsec{display:block}
+  .projections .how>.fold-body>p{margin-bottom:12px}
+  .projections .how .steps .tile span{font-size:12.5px}
+  .projections .how .steps .tile{flex:1 1 40%}
+  .projections .pick{gap:9px}
+  .projections .pj{gap:5px}
+  .projections #proj-table td{padding-block:8px}
+  .projections .filters{gap:8px}
+}
