@@ -115,16 +115,6 @@ export function readPlayerFile(slug: string, dataDir: string = siteDataDir()): P
   return JSON.parse(readFileSync(path.join(dataDir, "players", `${slug}.json`), "utf8")) as PlayerFile;
 }
 
-/** A member/shots/<slug>.json file. The build's data check has already checked it against its schema. */
-export function readShotsFile(slug: string, dataDir: string = siteDataDir()): ShotsFile {
-  return JSON.parse(readFileSync(path.join(dataDir, "member", "shots", `${slug}.json`), "utf8")) as ShotsFile;
-}
-
-/** A member/onoff/<slug>.json file. The build's data check has already checked it against its schema. */
-export function readOnOffFile(slug: string, dataDir: string = siteDataDir()): OnOffFile {
-  return JSON.parse(readFileSync(path.join(dataDir, "member", "onoff", `${slug}.json`), "utf8")) as OnOffFile;
-}
-
 export type CardStat = { label: string; value: string };
 
 export type PlayerCardProps = {
@@ -238,17 +228,26 @@ export type PlayerPageProps = {
   awards: AwardsCardProps;
   opponents: OpponentsCardProps;
   domestic: PlayerDomesticProps;
-  shotMap: ShotMapProps;
-  shotZones: ShotZonesProps;
-  teammates: TeammatesProps;
+  /** The three locked cards' numbers: null unless `member` was handed in, so a built page has none. */
+  shotMap: ShotMapProps | null;
+  shotZones: ShotZonesProps | null;
+  teammates: TeammatesProps | null;
 };
 
-/** The page of the player with `slug`; null when players.json has no such player. */
-export function playerPageProps(data: SiteData, slug: string, image: Image, dataDir: string = siteDataDir()): PlayerPageProps | null {
+/** His member/shots/<slug>.json and member/onoff/<slug>.json, which the build never reads. */
+export type PlayerMemberFiles = { shots: ShotsFile; onoff: OnOffFile };
+
+/** The page of the player with `slug`; null when players.json has no such player. Without `member` the locked cards have no numbers. */
+export function playerPageProps(
+  data: SiteData,
+  slug: string,
+  image: Image,
+  dataDir: string = siteDataDir(),
+  member: PlayerMemberFiles | null = null,
+): PlayerPageProps | null {
   const player = data.players.find((p) => p.slug === slug);
   if (!player) return null;
   const file = readPlayerFile(slug, dataDir);
-  const shots = readShotsFile(slug, dataDir);
   const header = playerHeaderProps(data, file, image);
   return {
     header,
@@ -270,8 +269,8 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     awards: awardsCardProps(data.roundAwards, player.code, file.profile.surname, data.meta.season_label),
     opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
     domestic: playerDomesticProps(data, player),
-    shotMap: shotMapProps(shots, data.meta.season_label),
-    shotZones: shotZonesProps(shots.zones),
-    teammates: teammatesProps(readOnOffFile(slug, dataDir), data, file.profile.surname, image),
+    shotMap: member && shotMapProps(member.shots, data.meta.season_label),
+    shotZones: member && shotZonesProps(member.shots.zones),
+    teammates: member && teammatesProps(member.onoff, data, file.profile.surname, image),
   };
 }

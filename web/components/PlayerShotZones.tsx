@@ -1,4 +1,6 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
+import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { lockMessage, SIGNED_OUT } from "@/lib/access";
 import { NO_SHOTS_SEASON, ZONES_NOTE, type ShotZonesProps, type ZoneBlock } from "@/lib/shot-zones";
 
 const TONE_CLASS = { up: "pps up-t", down: "pps dn-t" } as const;
@@ -40,34 +42,45 @@ function Zone({ zone }: { zone: ZoneBlock }) {
   );
 }
 
-/** The player page's "Shot choice · by zone" card. A collapsible section on a phone, closed at first. */
-export default function PlayerShotZones({ empty, headline, intro, zones, foldSummary }: ShotZonesProps) {
+const BACKDROP: Backdrop = { headings: ["Zone", "Points per shot", "How often", "Payoff"] };
+
+/** The card's numbers: the intro line and one block per zone. */
+function ShotZonesBody({ empty, intro, zones }: ShotZonesProps) {
+  return empty ? (
+    <p className="empty-line">{NO_SHOTS_SEASON}</p>
+  ) : (
+    <>
+      <p className="foot intro">{intro}</p>
+      {zones.map((zone) => (
+        <Zone key={zone.name} zone={zone} />
+      ))}
+      <p className="foot">{ZONES_NOTE}</p>
+    </>
+  );
+}
+
+/**
+ * The player page's "Shot choice · by zone" card. A collapsible section on a phone, closed at first.
+ * Its numbers come only from `data` handed to it in the browser; without them it is locked.
+ */
+export default function PlayerShotZones({ lock, data }: { lock: LockProps; data: ShotZonesProps | null }) {
   return (
     <CollapsibleSection
       id="pl-shotchoice"
       starts="closed"
-      summary={foldSummary}
+      summary={data ? data.foldSummary : lockMessage(lock.access, SIGNED_OUT).heading}
       title={
         <>
-          Shot choice <span className="r">by zone</span>
+          Shot choice <span className="r">by zone</span> <AccessTag level={lock.access.level} />
         </>
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={headline && <span className="cs">{headline}</span>}
+      headExtra={data?.headline && <span className="cs">{data.headline}</span>}
       className="card pl-shotchoice"
+      access={lock.access.level}
     >
-      {empty ? (
-        <p className="empty-line">{NO_SHOTS_SEASON}</p>
-      ) : (
-        <>
-          <p className="foot intro">{intro}</p>
-          {zones.map((zone) => (
-            <Zone key={zone.name} zone={zone} />
-          ))}
-          <p className="foot">{ZONES_NOTE}</p>
-        </>
-      )}
+      {data ? <ShotZonesBody {...data} /> : <LockedBlock {...lock} backdrop={BACKDROP} />}
     </CollapsibleSection>
   );
 }

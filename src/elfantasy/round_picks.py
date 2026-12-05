@@ -1,4 +1,4 @@
-"""``round-picks.json``: the round preview page's three pick lists, our own rules.
+"""``member/round-picks.json``: the round preview page's three pick lists, our own rules.
 
 The preview round is the status bar's next round (:func:`.site_status.next_round`), so none of its
 games has been played. Who can be picked: a player of a club with a game in the round, with a
@@ -8,7 +8,7 @@ other files hold: his own difficulty from ``player-difficulty.json``, the oppone
 his position from ``defence-vs-position.json``, and his recent fantasy points per credit in games
 whose team difficulty in ``difficulty.json`` is 3 or lower.
 
-The picks are a file of their own so that a later lock can keep them out of the public files.
+The picks are a file of their own under ``member/`` so the lock keeps them out of the public files.
 """
 
 from __future__ import annotations
@@ -23,6 +23,8 @@ from .gamelog import Line
 from .round_preview import one_decimal
 from .site_status import _name_key
 
+#: Where the file sits in the export.
+FILE = "member/round-picks.json"
 #: Players each list shows at most.
 TOP = 3
 #: Games he must have played this season.

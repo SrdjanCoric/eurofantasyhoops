@@ -2,6 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { lockMessage, SIGNED_OUT } from "@/lib/access";
 import {
   NO_SHOTS_SEASON,
   SHOT_FILTERS,
@@ -35,81 +37,92 @@ function Court({ children }: { children: ReactNode }) {
   );
 }
 
-/** The player page's "Shot map · points by situation" card. A collapsible section on a phone, closed at first. */
-export default function PlayerShotMap({ season, empty, marks, situations, unplacedLine, foldSummary }: ShotMapProps) {
+const BACKDROP: Backdrop = { headings: ["Situation", "Baskets", "Points"] };
+
+/** The card's numbers: the filters, the court with every shot, and points by situation. */
+function ShotMapBody({ empty, marks, situations, unplacedLine }: ShotMapProps) {
   const [filter, setFilter] = useState<ShotFilter>("all");
   const shown = marks.filter((m) => passes(m, filter));
+  return empty ? (
+    <p className="empty-line">{NO_SHOTS_SEASON}</p>
+  ) : (
+    <>
+      <div className="seg" role="group" aria-label="Filter shots">
+        {SHOT_FILTERS.map((f) => (
+          <button key={f.id} type="button" aria-pressed={f.id === filter} onClick={() => setFilter(f.id)}>
+            {f.label}
+          </button>
+        ))}
+      </div>
+      <p className="h2 shot-sum">{shotSummary(shown)}</p>
+      <Court>
+        {shown.map((m, i) => (
+          <circle key={i} className={m.made ? "made" : "miss"} cx={m.cx} cy={m.cy} r={m.r} />
+        ))}
+      </Court>
+      <div className="legend">
+        <span>
+          <i className="dot" />
+          made
+        </span>
+        <span>
+          <i className="ring" />
+          missed
+        </span>
+        <span>
+          <i className="ring big" />
+          bigger circle = three
+        </span>
+        <span className="legend-end">{SHOT_LEGEND_NOTE}</span>
+      </div>
+      <div className="tw">
+        <table className="dt plain" data-nosort="">
+          <thead>
+            <tr>
+              <th>Situation</th>
+              <th>Baskets</th>
+              <th>Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            {situations.map((r) => (
+              <tr key={r.label}>
+                <td>{r.label}</td>
+                <td>{r.baskets}</td>
+                <td>{r.points}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">{SITUATION_NOTE}</p>
+      {unplacedLine && <p className="unplaced">{unplacedLine}</p>}
+    </>
+  );
+}
+
+/**
+ * The player page's "Shot map · points by situation" card. A collapsible section on a phone, closed
+ * at first. Its numbers come only from `data` handed to it in the browser; without them it is locked.
+ */
+export default function PlayerShotMap({ lock, season, data }: { lock: LockProps; season: string; data: ShotMapProps | null }) {
   return (
     <CollapsibleSection
       id="pl-shotmap"
       starts="closed"
-      summary={foldSummary}
+      summary={data ? data.foldSummary : lockMessage(lock.access, SIGNED_OUT).heading}
       title={
         <>
-          Shot map <span className="r">points by situation</span>
+          Shot map <span className="r">points by situation</span> <AccessTag level={lock.access.level} />
         </>
       }
       titleClassName="ct"
       headClassName="ch"
       headExtra={<span className="cs">{season}</span>}
       className="card pl-shotmap"
+      access={lock.access.level}
     >
-      {empty ? (
-        <p className="empty-line">{NO_SHOTS_SEASON}</p>
-      ) : (
-        <>
-          <div className="seg" role="group" aria-label="Filter shots">
-            {SHOT_FILTERS.map((f) => (
-              <button key={f.id} type="button" aria-pressed={f.id === filter} onClick={() => setFilter(f.id)}>
-                {f.label}
-              </button>
-            ))}
-          </div>
-          <p className="h2 shot-sum">{shotSummary(shown)}</p>
-          <Court>
-            {shown.map((m, i) => (
-              <circle key={i} className={m.made ? "made" : "miss"} cx={m.cx} cy={m.cy} r={m.r} />
-            ))}
-          </Court>
-          <div className="legend">
-            <span>
-              <i className="dot" />
-              made
-            </span>
-            <span>
-              <i className="ring" />
-              missed
-            </span>
-            <span>
-              <i className="ring big" />
-              bigger circle = three
-            </span>
-            <span className="legend-end">{SHOT_LEGEND_NOTE}</span>
-          </div>
-          <div className="tw">
-            <table className="dt plain" data-nosort="">
-              <thead>
-                <tr>
-                  <th>Situation</th>
-                  <th>Baskets</th>
-                  <th>Points</th>
-                </tr>
-              </thead>
-              <tbody>
-                {situations.map((r) => (
-                  <tr key={r.label}>
-                    <td>{r.label}</td>
-                    <td>{r.baskets}</td>
-                    <td>{r.points}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="note">{SITUATION_NOTE}</p>
-          {unplacedLine && <p className="unplaced">{unplacedLine}</p>}
-        </>
-      )}
+      {data ? <ShotMapBody {...data} /> : <LockedBlock {...lock} backdrop={BACKDROP} />}
     </CollapsibleSection>
   );
 }

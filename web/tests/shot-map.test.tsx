@@ -14,6 +14,7 @@ import { shotMapProps } from "@/lib/shot-map";
 import type { ShotsFile } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
+import { lockFor, playerLocks, readPlayerMemberFiles } from "./member-helpers";
 
 vi.mock("next/navigation", async (actual) => ({
   ...(await actual<typeof import("next/navigation")>()),
@@ -62,7 +63,7 @@ const parse = (html: string) => new DOMParser().parseFromString(html, "text/html
 const route = async (slug: string) => parse(renderToStaticMarkup(await PlayerRoute({ params: Promise.resolve({ slug }) })));
 
 function card(file: ShotsFile = FILE) {
-  const { container } = render(<FoldPage kind="player">{<PlayerShotMap {...shotMapProps(file, "2026-27")} /> as ReactNode}</FoldPage>);
+  const { container } = render(<FoldPage kind="player">{<PlayerShotMap lock={lockFor("shot-map", "/player/moses-wright/")} season="2026-27" data={shotMapProps(file, "2026-27")} /> as ReactNode}</FoldPage>);
   const section = container.querySelector("section")!;
   const marks = () =>
     [...section.querySelectorAll("svg.court circle.made, svg.court circle.miss")].map((c) => [
@@ -190,14 +191,14 @@ describe("the Shot map card: under the court", () => {
 describe("the Shot map card: header and no shots", () => {
   it("is headed 'Shot map' with 'points by situation' and the season on the right", () => {
     const { section } = card();
-    expect(section.querySelector(".ch .ct")!.textContent).toBe("Shot map points by situation");
+    expect(section.querySelector(".ch .ct")!.textContent).toBe("Shot map points by situation Login");
     expect(section.querySelector(".ch .ct .r")!.textContent).toBe("points by situation");
     expect(section.querySelector(".ch .cs")!.textContent).toBe("2026-27");
   });
 
   it("shows only its header and 'No shots recorded this season.' for a player with no shots", () => {
     const { section } = card({ ...FILE, shots: [], unplaced: 0, situations: ZERO });
-    expect(section.querySelector(".ch .ct")!.textContent).toBe("Shot map points by situation");
+    expect(section.querySelector(".ch .ct")!.textContent).toBe("Shot map points by situation Login");
     expect(section.textContent).toContain("No shots recorded this season.");
     expect(section.querySelector(".seg")).toBeNull();
     expect(section.querySelector("svg.court")).toBeNull();
@@ -234,14 +235,14 @@ describe("the Shot map card on a phone", () => {
 
   it("remembers the visitor's choice on the player page", () => {
     fakeMedia({ width: 390 });
-    const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE)!;
+    const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE, readPlayerMemberFiles(SAMPLE, "moses-wright"))!;
     const toggle = (c: HTMLElement) => c.querySelector('[data-fold-id="pl-shotmap"] .fold-tg') as HTMLButtonElement;
-    const first = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const first = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(toggle(first.container).getAttribute("aria-expanded")).toBe("false");
-    expect(toggle(first.container).querySelector(".fold-sum")!.textContent).toBe(props.shotMap.foldSummary);
+    expect(toggle(first.container).querySelector(".fold-sum")!.textContent).toBe(props.shotMap!.foldSummary);
     toggle(first.container).click();
     first.unmount();
-    const again = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const again = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(toggle(again.container).getAttribute("aria-expanded")).toBe("true");
   });
 });
@@ -254,12 +255,13 @@ describe("the Shot map card on the built player page", () => {
     const row = map.closest(".grid")!;
     expect([...row.children].map((slot) => slot.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-shotmap", "pl-stats", "pl-shotchoice"]);
     expect(map.textContent).toContain("Shot map");
-    expect(doc.querySelector("svg.court")).not.toBeNull();
+    expect(map.querySelector(".locked")).not.toBeNull();
+    expect(doc.querySelector("svg.court")).toBeNull();
   });
 
-  it("draws the sample player's own shots from member/shots/<slug>.json", () => {
+  it("draws the sample player's own shots from member/shots/<slug>.json when handed it", () => {
     const file = JSON.parse(readFileSync(path.join(SAMPLE, "member", "shots", "moses-wright.json"), "utf8")) as ShotsFile;
-    const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE)!;
+    const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE, readPlayerMemberFiles(SAMPLE, "moses-wright"))!;
     expect(file.shots.length).toBeGreaterThan(0);
     expect(props.shotMap).toEqual(shotMapProps(file, sampleData().meta.season_label));
   });

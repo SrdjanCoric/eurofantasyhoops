@@ -325,6 +325,9 @@ preview sees. It fails the build and names the file and the rule when a page bre
   a player row on the dashboard, a data row or card on the other pages. A block marked
   `data-access="member"` or `data-access="paid"` counts as main content.
 
+The same step also fails when `web/out/` holds a member file, or a copy of one under any name (see
+[Access levels](#access-levels)).
+
 `/round-preview/` may share its title and description with the round page it mirrors. The
 not-found page (`404.html`) needs only a title, the heading, the language and the footer line. A
 page type the check does not know fails, so a new page must teach `web/lib/check-html.ts` its rules.
@@ -371,6 +374,45 @@ One setting, `EFH_IMAGES`, is read by both the export and the site build:
 | not set, or `on` | downloads photos and crests | shows pictures where a file exists |
 | `off` | downloads nothing and writes `null` everywhere | shows placeholders everywhere and copies no image |
 | anything else | stops and names the two allowed values | stops the same way |
+
+### Access levels
+
+Some parts of the site need an account. Every page or block has one of three **levels**:
+
+- `public`: anyone sees it;
+- `member`: any signed-in visitor sees it (a free account is enough);
+- `paid`: only a visitor whose account has the paid plan sees it.
+
+Every account has a **plan**: `free` (what everyone gets at launch) or `paid`. Plan `free` reaches
+`member`; plan `paid` reaches `member` and `paid`. A signed-out visitor, or an account with no plan
+or a plan the site does not know, sees only `public` parts. This rule lives in one place,
+`web/lib/access.ts`.
+
+**The settings file** is `access-levels.json` at the top of the repository, checked by
+`schemas/access-levels.schema.json`. It lists the locked blocks; anything it does not list is
+`public`. Each block has a `level` (`member` or `paid`), a `label` (the words after "Sign in to
+see") and `files`: the exported files under `member/` that hold its numbers (`*` stands for any
+file name, as in `member/shots/*.json`). The site build and the function that will serve locked
+numbers read this same file. The eight locked blocks are the player comparison, projections, the
+price radar, the round preview's picks, the player page's shot map, shot choice and on/off numbers,
+and a match page's game projection.
+
+The first step of every build checks the file with the export and stops, naming the problem, when:
+a file under `member/` is claimed by no block; a block's file or pattern matches nothing; a level is
+not `member` or `paid`, or a field is missing or unknown; or one of the eight blocks is missing
+(deleting a block's entry cannot make it public). Two blocks may claim the same file; the file then
+needs the higher of their levels.
+
+The locked numbers are never in the public site. The pages of the eight blocks are built without
+reading the member files, so every visitor gets the locked state: a blurred placeholder with
+"Sign in to see …". The build's last step, `check:html`, fails if `web/out/` holds a member file or a
+copy of one.
+
+**Adding payments later** takes three steps; no payment code exists today:
+
+1. add a checkout where a visitor buys the paid plan;
+2. add one webhook that sets the account's plan to `paid` when a payment goes through;
+3. change the `level` of the blocks that should need it to `paid` in `access-levels.json`.
 
 ### The site's injury list
 

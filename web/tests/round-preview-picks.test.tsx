@@ -1,10 +1,11 @@
 import { fireEvent, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import RoundPreviewRoute from "@/app/round-preview/page";
+import FoldPage from "@/components/FoldPage";
+import RoundPreviewPage from "@/components/RoundPreviewPage";
 import { foldKey } from "@/lib/fold";
-import type { SiteData } from "@/lib/site-data";
-import { props, renderPage } from "./round-preview-helpers";
+import { PICKS_LOCK, props, renderPage } from "./round-preview-helpers";
+import type { SampleData } from "./standings-helpers";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -33,12 +34,14 @@ function rows(section: HTMLElement) {
 }
 
 describe("the card 'For players'", () => {
-  it("has its heading, no Login tag, and the three lists with their headings and explanations", () => {
+  it("has its heading, the Login tag beside it, and the three lists with their headings and explanations", () => {
     const { container } = renderPage();
     const card = forPlayers(container);
     expect(card).toHaveClass("card");
-    expect(card.querySelector(".tag-small")).toBeNull();
-    expect(card).not.toHaveTextContent(/login/i);
+    expect([...card.querySelector(".ch")!.children].map((el) => [el.tagName, el.textContent])).toEqual([
+      ["H2", "For players"],
+      ["SPAN", "Login"],
+    ]);
     expect(card.hasAttribute("data-fold-id")).toBe(false);
     expect([...card.querySelectorAll(".picks > *")].map((el) => [el.getAttribute("data-fold-id"), el.querySelector("h3")!.textContent, el.querySelector("p")!.textContent])).toEqual([
       ["pv-pick-difficulty", "Best player difficulty", "How hard the game is for this player: the opponent by stat category, plus home or away (1 is easiest)."],
@@ -109,15 +112,21 @@ describe("the card 'For players'", () => {
 });
 
 describe("the pick lists on a phone", () => {
-  it("are collapsible sections that start closed in the built page, with summary lines", () => {
-    const doc = parse(renderToStaticMarkup(<RoundPreviewRoute />));
+  it("are collapsible sections that start closed before any script runs, with summary lines", () => {
+    const doc = parse(
+      renderToStaticMarkup(
+        <FoldPage kind="round" foldAll>
+          <RoundPreviewPage {...props()} picksLock={PICKS_LOCK} />
+        </FoldPage>,
+      ),
+    );
     expect(LISTS.map((id) => doc.querySelector(`[data-fold-id="${id}"]`)?.getAttribute("data-fold"))).toEqual(["closed", "closed", "closed"]);
     expect(LISTS.map((id) => doc.querySelector(`[data-fold-id="${id}"] .fold-sum`)?.textContent)).toEqual(["Bryant 1", "Wright 28.1", "Grigonis 1.82"]);
     expect(doc.querySelectorAll(".picks a.pk")).toHaveLength(9);
   });
 
   it("start closed with the first pick's surname and value, or 'No picks yet'", () => {
-    const { container } = renderPage(props((d: SiteData) => (d.roundPicks.defence = [])), 390);
+    const { container } = renderPage(props((d: SampleData) => (d.roundPicks.defence = [])), 390);
     for (const id of LISTS) {
       expect(within(list(container, id)).getByRole("button")).toHaveAttribute("aria-expanded", "false");
     }

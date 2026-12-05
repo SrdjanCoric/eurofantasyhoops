@@ -3,6 +3,7 @@
 import { Fragment, useState, type ChangeEvent } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { usePhone } from "@/lib/fold";
 import {
@@ -211,13 +212,41 @@ function How() {
   );
 }
 
+/** The table's own headings; the round columns carry numbers, so they are grey bars. */
+const BACKDROP: Backdrop = { headings: ["Player", "Pos", "Club", "Credits", null, null, null, "Total", "Pts/credit"] };
+
 /**
- * The /projections/ page: the heading, the method card, the top five captain picks for the first
+ * The /projections/ page: the heading and its lead `intro`, then the projections, which draw their
+ * numbers only from `data` handed to them in the browser; without them one locked block stands for them.
+ */
+export default function ProjectionsPage({ lock, intro, data }: { lock: LockProps; intro: string; data: ProjectionsPageProps | null }) {
+  return (
+    <>
+      <div className="pagehead">
+        <div className="eyebrow">Tools</div>
+        <h1 className="h1">
+          Expected points <AccessTag level={lock.access.level} />
+        </h1>
+        <p className="small muted">{intro}</p>
+      </div>
+      {data ? (
+        <div className="access-open" data-access={lock.access.level}>
+          <ProjectionsBody {...data} />
+        </div>
+      ) : (
+        <LockedBlock {...lock} backdrop={BACKDROP} standalone />
+      )}
+    </>
+  );
+}
+
+/**
+ * The projections below the heading: the method card, the top five captain picks for the first
  * round, the filter bar and the expected fantasy points table. On a phone the captain picks come
  * before the method card, which folds, and the table's columns change order. Filters act on the
  * table only.
  */
-export default function ProjectionsPage({ rounds, intro, span, picks, rows, clubs }: ProjectionsPageProps) {
+function ProjectionsBody({ rounds, span, picks, rows, clubs }: ProjectionsPageProps) {
   const phone = usePhone();
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [sort, setSort] = useState<Sort>(rounds.length > 0 ? { key: "r0", direction: "descending" } : null);
@@ -230,12 +259,6 @@ export default function ProjectionsPage({ rounds, intro, span, picks, rows, club
 
   return (
     <>
-      <div className="pagehead">
-        <div className="eyebrow">Tools</div>
-        <h1 className="h1">Expected points</h1>
-        <p className="small muted">{intro}</p>
-      </div>
-
       {phone ? [pickList, how] : [how, pickList]}
 
       <section className="card">

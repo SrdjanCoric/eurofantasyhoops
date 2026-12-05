@@ -2,7 +2,7 @@
 // search, and the table, chart, quick-read and rank numbers for the players shown. Every number
 // comes from member/compare.json; names, slugs, clubs and photos from players.json and clubs.json.
 import { seasonChip } from "./season";
-import type { CompareEntry, CompareNext, ComparePercentileKey, SiteData } from "./site-data";
+import type { CompareData, CompareEntry, CompareNext, ComparePercentileKey, SiteData } from "./site-data";
 
 export const SLOTS = 4;
 export const SEARCH_LIMIT = 8;
@@ -33,10 +33,11 @@ export type ComparePageProps = {
   players: ComparePlayer[];
 };
 
-export function comparePageProps(data: SiteData, image: (file: string | null) => string | null): ComparePageProps {
+/** The page's numbers from `compare` (member/compare.json, never read at build time), people and clubs from the public data. */
+export function comparePageProps(data: SiteData, compare: CompareData, image: (file: string | null) => string | null): ComparePageProps {
   const people = new Map(data.players.map((p) => [p.code, p]));
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
-  const players = data.compare.players.flatMap((stats): ComparePlayer[] => {
+  const players = compare.players.flatMap((stats): ComparePlayer[] => {
     const person = people.get(stats.code);
     const club = person && clubs.get(person.club);
     if (!person || !club) return [];
@@ -56,7 +57,7 @@ export function comparePageProps(data: SiteData, image: (file: string | null) =>
       },
     ];
   });
-  return { season: seasonChip(data.meta.season), rankedPlayers: data.compare.ranked_players, players };
+  return { season: seasonChip(data.meta.season), rankedPlayers: compare.ranked_players, players };
 }
 
 /** The slots as codes, or null for an empty slot. */

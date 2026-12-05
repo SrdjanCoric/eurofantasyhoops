@@ -240,7 +240,7 @@ export type RoundPreviewData = {
 };
 /** Who a pick is: league codes, his club's side and his position letter. */
 export type RoundPick = { player_code: string; club: string; opponent: string; home: boolean; position: "G" | "F" | "C" };
-/** round-picks.json: the round preview's three pick lists, each in its stated order, at most three rows. */
+/** member/round-picks.json: the round preview's three pick lists, each in its stated order, at most three rows; kept apart so they can be locked. */
 export type RoundPicksData = {
   round: number | null;
   difficulty: (RoundPick & { level: number; pct: number })[];
@@ -613,7 +613,6 @@ export type SiteData = {
   difficulty: DifficultyData;
   playerDifficulty: PlayerDifficultyData;
   roundPreview: RoundPreviewData;
-  roundPicks: RoundPicksData;
   clubPages: ClubPagesData;
   teamRatings: TeamRatingsData;
   teamAdvanced: TeamAdvancedData;
@@ -621,10 +620,6 @@ export type SiteData = {
   matchClubs: MatchClubsData;
   coaches: CoachEntry[];
   headToHead: HeadToHeadData;
-  compare: CompareData;
-  projections: ProjectionsData;
-  gameProjections: GameProjectionsData;
-  prices: PricesData;
   domestic: DomesticData;
 };
 
@@ -725,7 +720,11 @@ export function checkSiteData(dataDir: string, schemas: string = schemaDir()): s
 
 export class SiteDataError extends Error {}
 
-/** Checks the data folder and returns what the pages need; throws when any file fails. */
+/**
+ * Checks the data folder and returns what the pages need; throws when any file fails. The files under
+ * member/ are checked but never read here: the locked blocks draw their numbers only from data handed
+ * to them in the browser, so none of it reaches the built site.
+ */
 export function readSiteData(dataDir: string = siteDataDir()): SiteData {
   const problems = checkSiteData(dataDir);
   if (problems.length > 0) {
@@ -750,7 +749,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     difficulty: read("difficulty.json") as DifficultyData,
     playerDifficulty: read("player-difficulty.json") as PlayerDifficultyData,
     roundPreview: read("round-preview.json") as RoundPreviewData,
-    roundPicks: read("round-picks.json") as RoundPicksData,
     clubPages: read("club-pages.json") as ClubPagesData,
     teamRatings: read("team-ratings.json") as TeamRatingsData,
     teamAdvanced: read("team-advanced.json") as TeamAdvancedData,
@@ -758,10 +756,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     matchClubs: read("match-clubs.json") as MatchClubsData,
     coaches: read("coaches.json").coaches as CoachEntry[],
     headToHead: read("head-to-head.json") as HeadToHeadData,
-    compare: read("member/compare.json") as CompareData,
-    projections: read("member/projections.json") as ProjectionsData,
-    gameProjections: read("member/game-projections.json") as GameProjectionsData,
-    prices: read("member/prices.json") as PricesData,
     domestic: read("domestic.json") as DomesticData,
   };
 }

@@ -6,7 +6,8 @@ import { projectionsPageProps, type ProjectionsPageProps } from "@/lib/projectio
 import type { ProjectionEntry, ProjectionReason, ProjectionRound, SiteData } from "@/lib/site-data";
 import { image, text } from "./club-helpers";
 import { fakeMedia } from "./fold-helpers";
-import { sampleData } from "./standings-helpers";
+import { lockFor } from "./member-helpers";
+import { sampleData, type SampleData } from "./standings-helpers";
 
 export { text };
 
@@ -54,27 +55,28 @@ export function entry(code: string, rounds: ProjectionRound[], extra: Partial<Pr
 }
 
 /** Replaces member/projections.json with these rounds and entries. */
-export const projections = (rounds: number[], players: ProjectionEntry[]) => (d: SiteData) => {
+export const projections = (rounds: number[], players: ProjectionEntry[]) => (d: SampleData) => {
   d.projections = { season: d.meta.season, rounds, players };
 };
 
 /** Sets a player's credits in all-players.json. */
-export const price = (code: string, credits: number | null) => (d: SiteData) => {
+export const price = (code: string, credits: number | null) => (d: SampleData) => {
   d.allPlayers.players.find((p) => p.code === code)!.credits = credits;
 };
 
 /** Renames a player in players.json. */
-export const rename = (code: string, name: string) => (d: SiteData) => {
+export const rename = (code: string, name: string) => (d: SampleData) => {
   d.players.find((p) => p.code === code)!.name = name;
 };
 
 /** The page's props from the sample data, with every edit applied to a copy. */
-export function projectionsProps(...edits: ((data: SiteData) => void)[]): ProjectionsPageProps {
-  return projectionsPageProps(
-    sampleData((d) => edits.forEach((e) => e(d))),
-    image,
-  );
+export function projectionsProps(...edits: ((data: SampleData) => void)[]): ProjectionsPageProps {
+  const data = sampleData((d) => edits.forEach((e) => e(d)));
+  return projectionsPageProps(data, data.projections, image);
 }
+
+/** The page handed its numbers, as a visitor who may see them gets it. */
+const page = (props: ProjectionsPageProps) => <ProjectionsPage lock={lockFor("projections", "/projections/")} intro={props.intro} data={props} />;
 
 /** The page `width` pixels wide (desktop unless said), with helpers to read and drive it. */
 export function renderProjections({ width = 1280, props = projectionsProps() }: { width?: number; props?: ProjectionsPageProps } = {}) {
@@ -82,7 +84,7 @@ export function renderProjections({ width = 1280, props = projectionsProps() }: 
   const media = fakeMedia({ width, reduce: true });
   const view = render(
     <FoldPage kind="projections" className="stack projections">
-      <ProjectionsPage {...props} />
+      {page(props)}
     </FoldPage>,
   );
   const $ = (selector: string) => view.container.querySelector(selector) as HTMLElement | null;
@@ -103,7 +105,7 @@ export function renderProjections({ width = 1280, props = projectionsProps() }: 
 export function builtProjections(props: ProjectionsPageProps = projectionsProps()): Document {
   const html = renderToStaticMarkup(
     <FoldPage kind="projections" className="stack projections">
-      <ProjectionsPage {...props} />
+      {page(props)}
     </FoldPage>,
   );
   return new DOMParser().parseFromString(html, "text/html");

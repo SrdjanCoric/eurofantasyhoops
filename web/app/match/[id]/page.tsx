@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import MatchPage from "@/components/MatchPage";
+import { blockAccess } from "@/lib/access-levels";
 import { readBoxScore } from "@/lib/box-scores";
 import { imageSrc } from "@/lib/images";
 import { matchPageProps } from "@/lib/match-page";
@@ -19,7 +20,7 @@ export async function generateStaticParams(): Promise<{ id: string }[]> {
 
 async function props({ params }: Params) {
   const { id } = await params;
-  const found = matchPageProps(readSiteData(), id, (file) => imageSrc(file), (gid) => readBoxScore(gid));
+  const found = matchPageProps(readSiteData(), id, (file) => imageSrc(file), (gid) => readBoxScore(gid), null);
   if (!found) notFound();
   return found;
 }
@@ -30,7 +31,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return pageMetadata(meta);
 }
 
-/** /match/<season>-<game code>/: one game's page, built from the site data at build time. */
+/** /match/<season>-<game code>/: one game's page, built from the site data at build time with the game projection locked. */
 export default async function MatchRoute(route: Params) {
-  return <MatchPage {...await props(route)} />;
+  const path = `/match/${(await route.params).id}/`;
+  return <MatchPage {...await props(route)} projectionLock={{ access: blockAccess("game-projection"), path }} />;
 }

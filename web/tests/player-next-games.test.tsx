@@ -14,6 +14,7 @@ import { nextGamesCardProps } from "@/lib/player-next-games";
 import type { SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
+import { playerLocks } from "./member-helpers";
 
 vi.mock("next/navigation", async (actual) => ({
   ...(await actual<typeof import("next/navigation")>()),
@@ -243,7 +244,7 @@ describe("the Next five games and Defence vs position cards on the player page",
   it("start closed on a phone with their summary lines from the live data, and remember the visitor's choice", () => {
     fakeMedia({ width: 390 });
     const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE)!;
-    const first = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const first = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     const toggle = (c: HTMLElement, id: string) => c.querySelector(`[data-fold-id="${id}"] .fold-tg`) as HTMLButtonElement;
     expect(["pl-next", "pl-dvp"].map((id) => toggle(first.container, id).getAttribute("aria-expanded"))).toEqual(["false", "false"]);
     const sum = (id: string) => toggle(first.container, id).querySelector(".fold-sum")!.textContent;
@@ -252,7 +253,7 @@ describe("the Next five games and Defence vs position cards on the player page",
     expect(sum("pl-dvp")).toMatch(/^Centers · softest [A-Z]{3} \d+\.\d, toughest [A-Z]{3} \d+\.\d$/);
     toggle(first.container, "pl-next").click();
     first.unmount();
-    const again = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const again = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(toggle(again.container, "pl-next").getAttribute("aria-expanded")).toBe("true");
   });
 

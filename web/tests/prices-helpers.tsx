@@ -3,10 +3,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import FoldPage from "@/components/FoldPage";
 import PricesPage from "@/components/PricesPage";
 import { pricesPageProps, type PricesPageProps } from "@/lib/prices";
-import type { PriceEntry, PricesData, SiteData } from "@/lib/site-data";
+import type { PriceEntry, PricesData } from "@/lib/site-data";
 import { image, text } from "./club-helpers";
 import { fakeMedia } from "./fold-helpers";
-import { sampleData } from "./standings-helpers";
+import { lockFor } from "./member-helpers";
+import { sampleData, type SampleData } from "./standings-helpers";
 
 export { text };
 
@@ -23,31 +24,29 @@ export const MONEKE = "012201"; // Chima Moneke, CZV, Forward, 14.2, −0.2
 export const COFFEY = "015153"; // Amir Coffey, HTA, Forward, 9.1, −0.2
 
 /** Changes one player's row of member/prices.json. */
-export const player = (code: string, changes: Partial<PriceEntry>) => (d: SiteData) => {
+export const player = (code: string, changes: Partial<PriceEntry>) => (d: SampleData) => {
   Object.assign(d.prices.players.find((p) => p.code === code)!, changes);
 };
 
 /** Changes top-level fields of member/prices.json. */
-export const file = (changes: Partial<PricesData>) => (d: SiteData) => {
+export const file = (changes: Partial<PricesData>) => (d: SampleData) => {
   Object.assign(d.prices, changes);
 };
 
 /** Renames a player in players.json. */
-export const rename = (code: string, name: string, surname = name.split(" ").slice(-1)[0]) => (d: SiteData) => {
+export const rename = (code: string, name: string, surname = name.split(" ").slice(-1)[0]) => (d: SampleData) => {
   Object.assign(d.players.find((p) => p.code === code)!, { name, surname });
 };
 
 /** The page's props from the sample data, with every edit applied to a copy. */
-export function pricesProps(...edits: ((data: SiteData) => void)[]): PricesPageProps {
-  return pricesPageProps(
-    sampleData((d) => edits.forEach((e) => e(d))),
-    image,
-  );
+export function pricesProps(...edits: ((data: SampleData) => void)[]): PricesPageProps {
+  const data = sampleData((d) => edits.forEach((e) => e(d)));
+  return pricesPageProps(data, data.prices, image);
 }
 
 const page = (props: PricesPageProps) => (
   <FoldPage kind="prices" className="stack prices">
-    <PricesPage {...props} />
+    <PricesPage lock={lockFor("price-radar", "/prices/")} lead={props.lead} data={props} />
   </FoldPage>
 );
 

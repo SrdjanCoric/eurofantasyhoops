@@ -3,10 +3,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ComparePage from "@/components/ComparePage";
 import FoldPage from "@/components/FoldPage";
 import { comparePageProps, type ComparePageProps } from "@/lib/compare";
-import type { CompareEntry, SiteData } from "@/lib/site-data";
+import type { CompareEntry } from "@/lib/site-data";
 import { image, text } from "./club-helpers";
 import { fakeMedia } from "./fold-helpers";
-import { sampleData } from "./standings-helpers";
+import { lockFor } from "./member-helpers";
+import { sampleData, type SampleData } from "./standings-helpers";
 
 export { text };
 
@@ -19,18 +20,19 @@ export const LLULL = "sergio-llull";
 export const FOUR = [VEZENKOV, WRIGHT, HIFI, DIARRA];
 
 /** Changes one player's member/compare.json entry, by slug. */
-export const editEntry = (slug: string, edit: (entry: CompareEntry) => void) => (data: SiteData) => {
+export const editEntry = (slug: string, edit: (entry: CompareEntry) => void) => (data: SampleData) => {
   const code = data.players.find((p) => p.slug === slug)!.code;
   edit(data.compare.players.find((p) => p.code === code)!);
 };
 
 /** The page's props from the sample data, with every edit applied to a copy. */
-export function compareProps(...edits: ((data: SiteData) => void)[]): ComparePageProps {
-  return comparePageProps(
-    sampleData((d) => edits.forEach((e) => e(d))),
-    image,
-  );
+export function compareProps(...edits: ((data: SampleData) => void)[]): ComparePageProps {
+  const data = sampleData((d) => edits.forEach((e) => e(d)));
+  return comparePageProps(data, data.compare, image);
 }
+
+/** The page handed its numbers, as a visitor who may see them gets it. */
+const page = (props: ComparePageProps) => <ComparePage lock={lockFor("compare", "/compare/")} data={props} />;
 
 /** The page at /compare/?players=<slugs>, or at `search` when given, `width` pixels wide. */
 export function renderCompare({
@@ -43,7 +45,7 @@ export function renderCompare({
   const media = fakeMedia({ width, reduce: true });
   const view = render(
     <FoldPage kind="compare">
-      <ComparePage {...props} />
+      {page(props)}
     </FoldPage>,
   );
   const $ = (selector: string) => view.container.querySelector(selector) as HTMLElement | null;
@@ -92,7 +94,7 @@ export function renderCompare({
 export function builtCompare(props: ComparePageProps = compareProps()): Document {
   const html = renderToStaticMarkup(
     <FoldPage kind="compare">
-      <ComparePage {...props} />
+      {page(props)}
     </FoldPage>,
   );
   return new DOMParser().parseFromString(html, "text/html");

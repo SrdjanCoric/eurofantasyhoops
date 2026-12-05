@@ -1,6 +1,8 @@
 "use client";
 
 import CollapsibleSection from "@/components/CollapsibleSection";
+import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { lockMessage, SIGNED_OUT } from "@/lib/access";
 import { DASH, type CmpRow, type CmpValue, type ComparisonProps } from "@/lib/match-page";
 import ClubCrest from "./ClubCrest";
 
@@ -27,8 +29,22 @@ function Row({ row }: { row: CmpRow }) {
   );
 }
 
-/** The Comparison tab: the two clubs' crests, then Basics, Advanced stats, Defence vs position and, before the game, Game projection. */
-export default function MatchComparison({ home, away, basics, advanced, defence, projection }: ComparisonProps) {
+/** The game projection has no column headings: its backdrop is grey bars only. */
+const PROJECTION_BACKDROP: Backdrop = { headings: [null, null, null] };
+
+/**
+ * The Comparison tab: the two clubs' crests, then Basics, Advanced stats, Defence vs position and,
+ * before the game, Game projection, whose numbers come only from data handed to it in the browser.
+ */
+export default function MatchComparison({
+  home,
+  away,
+  basics,
+  advanced,
+  defence,
+  projection,
+  projectionLock,
+}: ComparisonProps & { projectionLock: LockProps }) {
   return (
     <>
       <div className="cmphead">
@@ -86,11 +102,30 @@ export default function MatchComparison({ home, away, basics, advanced, defence,
         ))}
       </CollapsibleSection>
       {projection && (
-        <CollapsibleSection id="mt-projection" starts="closed" summary={projection.summary} title="Game projection" titleClassName="ct" headClassName="ch" className="card">
-          <p className="small muted cmp-note">A model estimate from the rounds played so far. It does not guarantee the result.</p>
-          {projection.rows.map((r) => (
-            <Row key={r.label} row={r} />
-          ))}
+        <CollapsibleSection
+          id="mt-projection"
+          starts="closed"
+          summary={projection.numbers ? projection.numbers.summary : lockMessage(projectionLock.access, SIGNED_OUT).heading}
+          title={
+            <>
+              Game projection <AccessTag level={projectionLock.access.level} />
+            </>
+          }
+          titleClassName="ct"
+          headClassName="ch"
+          className="card"
+          access={projectionLock.access.level}
+        >
+          {projection.numbers ? (
+            <>
+              <p className="small muted cmp-note">A model estimate from the rounds played so far. It does not guarantee the result.</p>
+              {projection.numbers.rows.map((r) => (
+                <Row key={r.label} row={r} />
+              ))}
+            </>
+          ) : (
+            <LockedBlock {...projectionLock} backdrop={PROJECTION_BACKDROP} />
+          )}
         </CollapsibleSection>
       )}
     </>

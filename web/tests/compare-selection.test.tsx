@@ -5,10 +5,11 @@ import { compareProps, DIARRA, editEntry, FOUR, HIFI, LLULL, renderCompare, text
 beforeEach(() => localStorage.clear());
 
 describe("/compare/: the four slots and the page address", () => {
-  it("has the page heading and line, without the Login tag", () => {
+  it("has the page heading with its Login tag, and the line", () => {
     const { $ } = renderCompare();
     expect(text($(".pagehead .eyebrow"))).toBe("Tools");
-    expect(text($(".pagehead h1"))).toBe("Player comparison");
+    expect(text($(".pagehead h1"))).toBe("Player comparison Login");
+    expect(text($(".pagehead h1 .tag-small"))).toBe("Login");
     expect(text($(".pagehead p"))).toBe("Pick up to four players and see them side by side. The best value in each row is highlighted.");
   });
 

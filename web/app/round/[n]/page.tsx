@@ -26,5 +26,5 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
 /** /round/<n>/: the preview of round n, the same page /round-preview/ shows. */
 export default async function RoundRoute(props: Params) {
   await checked(props);
-  return <RoundPreview />;
+  return <RoundPreview path={`/round/${(await props.params).n}/`} />;
 }

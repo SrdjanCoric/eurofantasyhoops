@@ -11,6 +11,7 @@ import { playerPageProps, readPlayerFile } from "@/lib/player-page";
 import { recordsCardProps, type RecordsBlock } from "@/lib/player-records";
 import { fakeMedia } from "./fold-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
+import { playerLocks } from "./member-helpers";
 
 vi.mock("next/navigation", async (actual) => ({
   ...(await actual<typeof import("next/navigation")>()),
@@ -157,7 +158,7 @@ describe("the three cards on the player page", () => {
   it("start closed on a phone, each with its summary line from the live data, and remember the visitor's choice", () => {
     fakeMedia({ width: 390 });
     const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE)!;
-    const first = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const first = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     const toggle = (c: HTMLElement, id: string) => c.querySelector(`[data-fold-id="${id}"] .fold-tg`) as HTMLButtonElement;
     const ids = ["pl-records", "pl-averages", "pl-trend"];
     expect(ids.map((id) => toggle(first.container, id).getAttribute("aria-expanded"))).toEqual(Array(3).fill("false"));
@@ -168,7 +169,7 @@ describe("the three cards on the player page", () => {
     expect(sum("pl-trend")).toMatch(/^PIR -?\d+, -?\d+, -?\d+ in his last 3 games$/);
     toggle(first.container, "pl-trend").click();
     first.unmount();
-    const again = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const again = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(toggle(again.container, "pl-trend").getAttribute("aria-expanded")).toBe("true");
   });
 });

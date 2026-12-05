@@ -9,6 +9,7 @@ import PlayerTeammates from "@/components/PlayerTeammates";
 import { playerPageProps } from "@/lib/player-page";
 import { checkSiteData, type OnOffFile, type SiteData } from "@/lib/site-data";
 import { teammatesProps } from "@/lib/teammates";
+import { lockFor, readPlayerMemberFiles } from "./member-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
 
 vi.mock("next/navigation", async (actual) => ({
@@ -57,7 +58,7 @@ function file(data: SiteData, edit?: (f: OnOffFile) => void): OnOffFile {
 function card(edit?: (f: OnOffFile) => void) {
   const data = sampleData();
   const props = teammatesProps(file(data, edit), data, "Wright", image);
-  const { container } = render(<PlayerTeammates {...props} />);
+  const { container } = render(<PlayerTeammates lock={lockFor("with-without", "/player/moses-wright/")} data={props} />);
   const section = container.querySelector("section")!;
   const rows = () => [...section.querySelectorAll("table tbody tr")];
   const cells = (tr: Element) => [...tr.children].map((td) => td.textContent);
@@ -71,10 +72,10 @@ function card(edit?: (f: OnOffFile) => void) {
 describe("the With and without teammates card", () => {
   it("has the heading, the picker labelled 'When injured:' and the count line", () => {
     const { section } = card();
-    expect(section.querySelector("h2")!.textContent).toBe("With and without teammates");
+    expect(section.querySelector("h2")!.textContent).toBe("With and without teammates Login");
     expect(section.querySelector("label")!.textContent).toMatch(/^When injured:/);
     expect(section.querySelector("label select")).not.toBeNull();
-    expect(section.querySelector("h2 .tag-small")).toBeNull();
+    expect(section.querySelector("h2 .tag-small")!.textContent).toBe("Login");
     expect([...section.querySelectorAll(".inline-meta")][0].textContent).toBe("3 teammates · season 2026-27");
   });
 
@@ -202,18 +203,17 @@ describe("the When injured picker", () => {
 });
 
 describe("the card on the built player page", () => {
-  it("is the last card, open to everyone, with the sample player's rows from member/onoff/<slug>.json", async () => {
+  it("is the last card, built locked, and shows the sample player's rows from member/onoff/<slug>.json when handed it", async () => {
     const doc = await route("moses-wright");
     const slots = [...doc.querySelectorAll("main .grid > .slot")];
     const last = slots[slots.length - 1].querySelector("section")!;
-    expect(last.querySelector("h2")!.textContent).toBe("With and without teammates");
-    expect(last.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
-    expect(doc.querySelector(".locked, .lockmsg")).toBeNull();
-    expect(doc.body.textContent).not.toContain("Sign in to see on/off numbers");
+    expect(last.querySelector("h2")!.textContent).toBe("With and without teammates Login");
+    expect(last.querySelector(".locked")).not.toBeNull();
+    expect(last.textContent).toContain("Sign in to see on/off numbers");
 
     const sample = JSON.parse(readFileSync(path.join(SAMPLE, "member", "onoff", "moses-wright.json"), "utf8")) as OnOffFile;
     const data = sampleData();
-    const props = playerPageProps(data, "moses-wright", image, SAMPLE)!;
+    const props = playerPageProps(data, "moses-wright", image, SAMPLE, readPlayerMemberFiles(SAMPLE, "moses-wright"))!;
     expect(props.teammates).toEqual(teammatesProps(sample, data, "Wright", image));
   });
 });

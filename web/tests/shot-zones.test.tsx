@@ -14,6 +14,7 @@ import { shotZonesProps } from "@/lib/shot-zones";
 import type { ShotZoneRow, ShotZones, ShotsFile } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
+import { lockFor, playerLocks, readPlayerMemberFiles } from "./member-helpers";
 
 vi.mock("next/navigation", async (actual) => ({
   ...(await actual<typeof import("next/navigation")>()),
@@ -65,7 +66,7 @@ const parse = (html: string) => new DOMParser().parseFromString(html, "text/html
 const route = async (slug: string) => parse(renderToStaticMarkup(await PlayerRoute({ params: Promise.resolve({ slug }) })));
 
 function card(zones: ShotZones = ZONES) {
-  const { container } = render(<FoldPage kind="player">{<PlayerShotZones {...shotZonesProps(zones)} /> as ReactNode}</FoldPage>);
+  const { container } = render(<FoldPage kind="player">{<PlayerShotZones lock={lockFor("shot-zones", "/player/moses-wright/")} data={shotZonesProps(zones)} /> as ReactNode}</FoldPage>);
   const section = container.querySelector("section")!;
   const blocks = () =>
     [...section.querySelectorAll(".zone")].map((z) => ({
@@ -88,10 +89,10 @@ function card(zones: ShotZones = ZONES) {
 describe("the Shot choice card", () => {
   it("is headed 'Shot choice' with 'by zone' and his points per shot on the right", () => {
     const { section } = card();
-    expect(section.querySelector(".ch .ct")!.textContent).toBe("Shot choice by zone");
+    expect(section.querySelector(".ch .ct")!.textContent).toBe("Shot choice by zone Login");
     expect(section.querySelector(".ch .ct .r")!.textContent).toBe("by zone");
     expect(section.querySelector(".ch .cs")!.textContent).toBe("1.21 points per shot");
-    expect(section.querySelector(".tag-small")).toBeNull();
+    expect(section.querySelector(".ch .ct .tag-small")!.textContent).toBe("Login");
   });
 
   it("opens with the intro line naming the shots with no court position", () => {
@@ -154,7 +155,7 @@ describe("the Shot choice card", () => {
 
   it("shows only its header without the figure and 'No shots recorded this season.' for a player with no shots", () => {
     const { section } = card(NO_SHOTS);
-    expect(section.querySelector(".ch .ct")!.textContent).toBe("Shot choice by zone");
+    expect(section.querySelector(".ch .ct")!.textContent).toBe("Shot choice by zone Login");
     expect(section.querySelector(".ch .cs")).toBeNull();
     expect(section.textContent).toContain("No shots recorded this season.");
     expect(section.querySelector(".zone")).toBeNull();
@@ -191,14 +192,14 @@ describe("the Shot choice card on a phone", () => {
 
   it("remembers the visitor's choice on the player page", () => {
     fakeMedia({ width: 390 });
-    const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE)!;
+    const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE, readPlayerMemberFiles(SAMPLE, "moses-wright"))!;
     const toggle = (c: HTMLElement) => c.querySelector('[data-fold-id="pl-shotchoice"] .fold-tg') as HTMLButtonElement;
-    const first = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const first = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(toggle(first.container).getAttribute("aria-expanded")).toBe("false");
-    expect(toggle(first.container).querySelector(".fold-sum")!.textContent).toBe(props.shotZones.foldSummary);
+    expect(toggle(first.container).querySelector(".fold-sum")!.textContent).toBe(props.shotZones!.foldSummary);
     toggle(first.container).click();
     first.unmount();
-    const again = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const again = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(toggle(again.container).getAttribute("aria-expanded")).toBe("true");
   });
 });
@@ -216,12 +217,13 @@ describe("the Shot choice card on the built player page", () => {
       ["slot s3", "pl-shotchoice"],
     ]);
     expect(zones.textContent).toContain("Shot choice");
-    expect(zones.querySelectorAll(".zone")).toHaveLength(5);
+    expect(zones.querySelector(".locked")).not.toBeNull();
+    expect(zones.querySelectorAll(".zone")).toHaveLength(0);
   });
 
-  it("reads the sample player's zones from member/shots/<slug>.json", () => {
+  it("reads the sample player's zones from member/shots/<slug>.json when handed it", () => {
     const file = JSON.parse(readFileSync(path.join(SAMPLE, "member", "shots", "moses-wright.json"), "utf8")) as ShotsFile;
-    const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE)!;
+    const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE, readPlayerMemberFiles(SAMPLE, "moses-wright"))!;
     expect(file.zones.total_shots).toBeGreaterThan(0);
     expect(props.shotZones).toEqual(shotZonesProps(file.zones));
   });

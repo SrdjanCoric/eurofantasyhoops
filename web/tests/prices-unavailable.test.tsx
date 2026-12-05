@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
-import type { PricesData, SiteData } from "@/lib/site-data";
+import type { PricesData } from "@/lib/site-data";
 import { builtPrices, pricesProps, renderPrices, text } from "./prices-helpers";
+import type { SampleData } from "./standings-helpers";
 
 afterEach(() => {
   cleanup();
@@ -9,7 +10,7 @@ afterEach(() => {
 });
 
 /** member/prices.json as the export writes it with no estimate: every expected change and break-even null, no lists. */
-const noEstimate = (changes: Partial<PricesData>) => (d: SiteData) => {
+const noEstimate = (changes: Partial<PricesData>) => (d: SampleData) => {
   Object.assign(d.prices, changes, { risers: [], fallers: [], featured: null });
   for (const p of d.prices.players) Object.assign(p, { expected_change: null, expected_change_raw: null, break_even: null, break_even_any: false });
 };

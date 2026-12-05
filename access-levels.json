@@ -1,0 +1,12 @@
+{
+  "blocks": {
+    "compare": { "level": "member", "label": "the player comparison", "files": ["member/compare.json"] },
+    "projections": { "level": "member", "label": "projections", "files": ["member/projections.json"] },
+    "price-radar": { "level": "member", "label": "the price radar", "files": ["member/prices.json"] },
+    "round-picks": { "level": "member", "label": "the picks", "files": ["member/round-picks.json"] },
+    "shot-map": { "level": "member", "label": "the shot map", "files": ["member/shots/*.json"] },
+    "shot-zones": { "level": "member", "label": "shot choice by zone", "files": ["member/shots/*.json"] },
+    "with-without": { "level": "member", "label": "on/off numbers", "files": ["member/onoff/*.json"] },
+    "game-projection": { "level": "member", "label": "the game projection", "files": ["member/game-projections.json"] }
+  }
+}

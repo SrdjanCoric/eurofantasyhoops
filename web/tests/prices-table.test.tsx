@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 import type { SiteData } from "@/lib/site-data";
 import { DIARRA, JONES, WRIGHT, file, player, pricesProps, rename, renderPrices, text } from "./prices-helpers";
+import type { SampleData } from "./standings-helpers";
 
 afterEach(() => {
   cleanup();
@@ -12,7 +13,7 @@ const DESKTOP = ["Player", "Credits now", "This season", "Last change", "Expecte
 const PHONE = ["Player", "Credits now", "Expected next", "Break-even", "Last change", "This season", "Last-4 average"];
 
 /** Keeps only these players in member/prices.json, listing and featuring none. */
-const only = (...codes: string[]) => (d: SiteData) => {
+const only = (...codes: string[]) => (d: SampleData) => {
   d.prices.players = d.prices.players.filter((p) => codes.includes(p.code));
   Object.assign(d.prices, { risers: [], fallers: [], featured: null });
 };

@@ -25,6 +25,7 @@ import {
 import { playerPageProps, readPlayerFile } from "@/lib/player-page";
 import { fakeMedia } from "./fold-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
+import { playerLocks } from "./member-helpers";
 
 vi.mock("next/navigation", async (actual) => ({
   ...(await actual<typeof import("next/navigation")>()),
@@ -272,7 +273,7 @@ describe("the four cards on the player page", () => {
   it("start closed on a phone, each with its summary line from the live data, and remember the visitor's choice", () => {
     fakeMedia({ width: 390 });
     const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE)!;
-    const first = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const first = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     const toggle = (c: HTMLElement, id: string) => c.querySelector(`[data-fold-id="${id}"] .fold-tg`) as HTMLButtonElement;
     const ids = ["pl-minutes", "pl-consistency", "pl-shooting", "pl-splits"];
     expect(ids.map((id) => toggle(first.container, id).getAttribute("aria-expanded"))).toEqual(Array(4).fill("false"));
@@ -284,7 +285,7 @@ describe("the four cards on the player page", () => {
     expect(sum("pl-splits")).toMatch(/^(Home|Away) -?\d+\.\d PIR · (home|away) -?\d+\.\d$/);
     toggle(first.container, "pl-splits").click();
     first.unmount();
-    const again = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const again = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(toggle(again.container, "pl-splits").getAttribute("aria-expanded")).toBe("true");
   });
 

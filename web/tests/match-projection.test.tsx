@@ -1,7 +1,8 @@
 import { fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
-import type { GameProjection, SiteData } from "@/lib/site-data";
+import type { GameProjection } from "@/lib/site-data";
 import { builtMatch, FINAL, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
+import type { SampleData } from "./standings-helpers";
 
 beforeEach(() => localStorage.clear());
 
@@ -28,7 +29,7 @@ const summary = (doc: ParentNode) => card(doc)?.querySelector(".fold-sum-pre")?.
 /** Sets the scheduled game's entry of member/game-projections.json to `numbers`. */
 const projected =
   (numbers: Partial<GameProjection>) =>
-  (d: SiteData): void => {
+  (d: SampleData): void => {
     const entry = d.gameProjections.games.find((g) => g.id === SCHEDULED)!;
     Object.assign(entry, numbers);
   };
@@ -41,7 +42,7 @@ describe("the Comparison tab's Game projection card", () => {
     const cards = [...doc.querySelectorAll("#tab-compare [data-fold-id]")].map((c) => c.getAttribute("data-fold-id"));
     expect(cards.at(-1)).toBe("mt-projection");
     expect(cards.at(-2)).toBe("mt-dvp");
-    expect(text(card(doc)!.querySelector(".ct"))).toBe("Game projection");
+    expect(text(card(doc)!.querySelector(".ct"))).toBe("Game projection Login");
     expect(text(card(doc)!.querySelector("p"))).toBe("A model estimate from the rounds played so far. It does not guarantee the result.");
   });
 

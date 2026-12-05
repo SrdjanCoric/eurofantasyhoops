@@ -4,7 +4,7 @@
 import { nameKey } from "@/lib/all-players";
 import { CET_ZONE, formatTipoff } from "@/lib/fixtures";
 import { previewCards, type AbsenceClub, type PickList } from "@/lib/round-preview-cards";
-import type { SiteData } from "@/lib/site-data";
+import type { RoundPicksData, SiteData } from "@/lib/site-data";
 
 export type PreviewClub = {
   /** League club code, lower case in /club/<code>/. */
@@ -42,8 +42,8 @@ export type RoundPreviewPageProps = {
   games: PreviewGame[];
   /** In the file's starting order: difficulty, then win chance, then short_name. */
   difficulty: DifficultyRow[];
-  /** The three lists of "For players", in the page's order. */
-  picks: PickList[];
+  /** The three lists of "For players", in the page's order; null when the card is drawn locked. */
+  picks: PickList[] | null;
   /** One card per club of the round, in the file's order. */
   absences: AbsenceClub[];
   absencesSummary: string;
@@ -57,8 +57,12 @@ export type RoundPreviewPageProps = {
 export const DASH = "—";
 export const NO_ROUND = "No round is scheduled.";
 
-/** Everything the page shows, from the checked data. `image` turns a `crest_file` into an address or null. */
-export function roundPreviewPageProps(data: SiteData, image: (file: string | null) => string | null): RoundPreviewPageProps {
+/** Everything the page shows, from the checked data and `picks` (member/round-picks.json, null at build time). `image` turns a `crest_file` into an address or null. */
+export function roundPreviewPageProps(
+  data: SiteData,
+  image: (file: string | null) => string | null,
+  picks: RoundPicksData | null,
+): RoundPreviewPageProps {
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const club = (code: string): PreviewClub => {
     const c = clubs.get(code);
@@ -74,7 +78,7 @@ export function roundPreviewPageProps(data: SiteData, image: (file: string | nul
     venue: [g.arena, g.city].filter((part) => part !== null).join(", ") || null,
   }));
   const byId = new Map(shown.map((g) => [g.id, g]));
-  const cards = previewCards(data, club);
+  const cards = previewCards(data, picks, club);
   return {
     round,
     games: shown,

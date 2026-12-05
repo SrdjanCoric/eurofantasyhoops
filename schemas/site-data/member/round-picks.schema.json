@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "round-picks.schema.json",
-  "title": "round-picks.json",
+  "$id": "member/round-picks.schema.json",
+  "title": "member/round-picks.json",
   "description": "The round preview page's three pick lists for the preview round, kept apart from the public round data so they can be locked. A player can be picked when his club plays in the round, he has a position, he has played at least 5 games this season and at least 3 of his club's last 5, and the injury list does not have him as Out or Not in squad.",
   "type": "object",
   "additionalProperties": false,

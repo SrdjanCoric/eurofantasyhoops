@@ -6,6 +6,7 @@ import CompareChart from "@/components/CompareChart";
 import CompareRanks, { QuickRead } from "@/components/CompareRanks";
 import CompareSearch from "@/components/CompareSearch";
 import CompareTable from "@/components/CompareTable";
+import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import {
   addressFor,
@@ -55,12 +56,40 @@ function FilledSlot({ slot, player: p, onRemove }: { slot: number; player: Compa
   );
 }
 
+/** The table's first heading carries the season and the other four are players: all grey bars but one. */
+const BACKDROP: Backdrop = { headings: ["Per game", null, null, null, null] };
+
 /**
- * The player comparison page below its heading. The choice of up to four players lives in the page
- * address (`?players=<slug>,…`), read once the page has loaded and rewritten on every change, so the
- * built page is the empty state.
+ * The player comparison page: its heading, then the comparison, which draws its numbers only from
+ * `data` handed to it in the browser; without them one locked block stands for it.
  */
-export default function ComparePage({ season, rankedPlayers, players }: ComparePageProps) {
+export default function ComparePage({ lock, data }: { lock: LockProps; data: ComparePageProps | null }) {
+  return (
+    <>
+      <div className="pagehead">
+        <div className="eyebrow">Tools</div>
+        <h1 className="h1">
+          Player comparison <AccessTag level={lock.access.level} />
+        </h1>
+        <p className="small muted">Pick up to four players and see them side by side. The best value in each row is highlighted.</p>
+      </div>
+      {data ? (
+        <div className="access-open" data-access={lock.access.level}>
+          <CompareBody {...data} />
+        </div>
+      ) : (
+        <LockedBlock {...lock} backdrop={BACKDROP} standalone />
+      )}
+    </>
+  );
+}
+
+/**
+ * The comparison below the heading. The choice of up to four players lives in the page address
+ * (`?players=<slug>,…`), read once the page has loaded and rewritten on every change, so it starts
+ * as the empty state.
+ */
+function CompareBody({ season, rankedPlayers, players }: ComparePageProps) {
   const [slots, setSlots] = useState<Slots>(emptySlots);
   useEffect(() => setSlots(slotsFromAddress(window.location.search, players)), [players]);
 
@@ -75,12 +104,6 @@ export default function ComparePage({ season, rankedPlayers, players }: CompareP
 
   return (
     <>
-      <div className="pagehead">
-        <div className="eyebrow">Tools</div>
-        <h1 className="h1">Player comparison</h1>
-        <p className="small muted">Pick up to four players and see them side by side. The best value in each row is highlighted.</p>
-      </div>
-
       <div className="slots" id="slots">
         {slots.map((code, i) => {
           const player = shown.find((s) => s.slot === i + 1)?.player;

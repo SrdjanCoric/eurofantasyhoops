@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "round-preview.schema.json",
   "title": "round-preview.json",
-  "description": "The round preview page: the preview round's games with tip-off and venue, each playing club's opponent difficulty with win chance and expected margin, the key games, and each playing club's absences. The pick lists are in round-picks.json.",
+  "description": "The round preview page: the preview round's games with tip-off and venue, each playing club's opponent difficulty with win chance and expected margin, the key games, and each playing club's absences. The pick lists are in member/round-picks.json.",
   "type": "object",
   "additionalProperties": false,
   "required": ["round", "games", "difficulty", "key_games", "absences"],

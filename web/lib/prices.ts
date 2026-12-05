@@ -121,9 +121,18 @@ function noticeText(prices: PricesData): string | null {
   return null;
 }
 
-/** Everything the page shows, from the checked data. */
-export function pricesPageProps(data: SiteData, image: Image): PricesPageProps {
-  const prices = data.prices;
+/**
+ * The words under the heading, about round `n`: the round member/prices.json estimates. The built page
+ * works `n` out from the public data (see `coveredRounds`), so the heading and lead show without it.
+ */
+export function pricesLead(n: number | null): string {
+  return n === null
+    ? NO_ROUNDS
+    : `Who is likely to cost more or less after round ${n}. Buy the risers before they go up. Sell the fallers before they drop.`;
+}
+
+/** Everything the page shows: numbers from `prices` (member/prices.json, never read at build time), people and clubs from the public data. */
+export function pricesPageProps(data: SiteData, prices: PricesData, image: Image): PricesPageProps {
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const players = new Map(data.players.map((p) => [p.code, p]));
   const entries = new Map(prices.players.map((p) => [p.code, p]));
@@ -178,10 +187,7 @@ export function pricesPageProps(data: SiteData, image: Image): PricesPageProps {
     .sort((a, b) => (a.nameKey < b.nameKey ? -1 : a.nameKey > b.nameKey ? 1 : 0));
 
   return {
-    lead:
-      n === null
-        ? NO_ROUNDS
-        : `Who is likely to cost more or less after round ${n}. Buy the risers before they go up. Sell the fallers before they drop.`,
+    lead: pricesLead(n),
     asOf: prices.prices_as_of === null ? null : `Prices as of ${shortDate(prices.prices_as_of)}`,
     estimate: estimated
       ? {

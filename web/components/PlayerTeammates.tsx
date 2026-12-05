@@ -1,21 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import PlayerPhoto from "@/components/PlayerPhoto";
+import type { LockLevel } from "@/lib/access";
 import { PICK_PROMPT, emptyLine, pickedLine, type TeammatesProps } from "@/lib/teammates";
 
 const TONE = { up: "up-t", down: "dn-t" } as const;
 const HEADS = ["Min", "PTS", "REB", "AST", "PIR"];
 
-/** The player page's "With and without teammates" card: his numbers per 40 minutes with and without
- * each teammate, and the "When injured" picker that marks a teammate's row. Shown open to everyone. */
-export default function PlayerTeammates({ surname, countLine, rows, options, footnote }: TeammatesProps) {
+const BACKDROP: Backdrop = { headings: ["Teammate", ...HEADS, ...HEADS, "PIR change"] };
+
+/**
+ * The player page's "With and without teammates" card: his numbers per 40 minutes with and without
+ * each teammate, and the "When injured" picker that marks a teammate's row. Never folded. Its numbers
+ * come only from `data` handed to it in the browser; without them it is locked.
+ */
+export default function PlayerTeammates({ lock, data }: { lock: LockProps; data: TeammatesProps | null }) {
+  const title = (
+    <h2 className="ct">
+      With and without teammates <AccessTag level={lock.access.level} />
+    </h2>
+  );
+  if (!data) {
+    return (
+      <section className="card pl-teammates" data-access={lock.access.level}>
+        <div className="ch">{title}</div>
+        <LockedBlock {...lock} backdrop={BACKDROP} />
+      </section>
+    );
+  }
+  return <TeammatesBody title={title} level={lock.access.level} {...data} />;
+}
+
+function TeammatesBody({
+  title,
+  level,
+  surname,
+  countLine,
+  rows,
+  options,
+  footnote,
+}: TeammatesProps & { title: ReactNode; level: LockLevel }) {
   const [picked, setPicked] = useState("");
   const option = options.find((o) => o.code === picked) ?? null;
   return (
-    <section className="card pl-teammates">
+    <section className="card pl-teammates" data-access={level}>
       <div className="ch">
-        <h2 className="ct">With and without teammates</h2>
+        {title}
         <label className="lab wo-pick">
           When injured:
           <select className="sel" value={picked} onChange={(e) => setPicked(e.target.value)}>

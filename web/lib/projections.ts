@@ -3,7 +3,7 @@
 // credits from all-players.json, all joined by league player code. The page computes only
 // Pts/credit, the captain picks and the table's order.
 import { nameKey } from "@/lib/all-players";
-import type { Club, ProjectionEntry, ProjectionRound, SiteData } from "@/lib/site-data";
+import type { Club, ProjectionEntry, ProjectionRound, ProjectionsData, SiteData } from "@/lib/site-data";
 
 type Image = (file: string | null) => string | null;
 type Letter = "G" | "F" | "C";
@@ -91,7 +91,23 @@ function listRounds(labels: string[]): string {
   return labels.length < 2 ? labels.join("") : `${labels.slice(0, -1).join(", ")} and ${labels[labels.length - 1]}`;
 }
 
-function introLine(labels: string[]): string {
+/**
+ * The rounds member/projections.json covers, worked out from the public games.json the way the export
+ * does (`projection_rounds.covered_rounds`): N, the round of the first game in games.json order that is
+ * not played and has no tip-off before the data was built, then N+1 and N+2 where the schedule has
+ * them. The built page needs them for its lead text without reading the member file.
+ */
+export function coveredRounds(data: SiteData): number[] {
+  const built = Date.parse(data.meta.generated_at);
+  const first = data.games.find((g) => !g.played && (g.date === null || Date.parse(g.date) >= built));
+  if (!first) return [];
+  const scheduled = new Set(data.games.map((g) => g.round));
+  return [first.round, first.round + 1, first.round + 2].filter((r) => scheduled.has(r));
+}
+
+/** The words under the heading, naming the rounds covered. */
+export function projectionsIntro(rounds: number[]): string {
+  const labels = rounds.map((r) => `R${r}`);
   if (labels.length === 0) return "No rounds are left to play this season.";
   const span = labels.length === 1 ? "the next round" : `the next ${COUNT_WORDS[labels.length]} rounds`;
   return `How many fantasy points each player is likely to score in ${span}: ${listRounds(labels)}.`;
@@ -152,15 +168,15 @@ function captainPicks(rows: ProjectionRow[], entries: Map<string, ProjectionEntr
     });
 }
 
-/** Everything the page shows, from the checked data. */
-export function projectionsPageProps(data: SiteData, image: Image): ProjectionsPageProps {
+/** Everything the page shows: numbers from `projections` (member/projections.json, never read at build time), people and clubs from the public data. */
+export function projectionsPageProps(data: SiteData, projections: ProjectionsData, image: Image): ProjectionsPageProps {
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const players = new Map(data.players.map((p) => [p.code, p]));
   const credits = new Map(data.allPlayers.players.map((p) => [p.code, p.credits]));
-  const entries = new Map(data.projections.players.map((e) => [e.code, e]));
-  const labels = data.projections.rounds.map((r) => `R${r}`);
+  const entries = new Map(projections.players.map((e) => [e.code, e]));
+  const labels = projections.rounds.map((r) => `R${r}`);
 
-  const rows: ProjectionRow[] = data.projections.players
+  const rows: ProjectionRow[] = projections.players
     .flatMap((entry) => {
       const player = players.get(entry.code);
       const price = credits.get(entry.code);
@@ -188,7 +204,7 @@ export function projectionsPageProps(data: SiteData, image: Image): ProjectionsP
 
   return {
     rounds: labels,
-    intro: introLine(labels),
+    intro: projectionsIntro(projections.rounds),
     span: spanLine(labels.length),
     picks: cards.length > 0 ? { round: labels[0], cards } : null,
     rows,

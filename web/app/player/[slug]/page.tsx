@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { playerCards } from "@/components/PlayerCards";
 import PlayerPage from "@/components/PlayerPage";
+import { blockAccess } from "@/lib/access-levels";
 import { imageSrc } from "@/lib/images";
 import { pageMetadata, playerMeta } from "@/lib/page-meta";
 import { playerPageProps } from "@/lib/player-page";
@@ -29,8 +30,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return pageMetadata(meta);
 }
 
-/** /player/<slug>/: one player's page, built from the site data at build time. */
+/** /player/<slug>/: one player's page, built from the site data at build time; its three locked cards are built locked. */
 export default async function PlayerRoute(route: Params) {
   const page = await props(route);
-  return <PlayerPage {...page} cards={playerCards(page)} />;
+  const path = `/player/${(await route.params).slug}/`;
+  const locks = {
+    shotMap: { access: blockAccess("shot-map"), path },
+    shotZones: { access: blockAccess("shot-zones"), path },
+    withWithout: { access: blockAccess("with-without"), path },
+  };
+  return <PlayerPage {...page} cards={playerCards(page, locks)} />;
 }

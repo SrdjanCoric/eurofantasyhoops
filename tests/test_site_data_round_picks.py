@@ -1,4 +1,4 @@
-"""``elfantasy site-data`` writes ``round-picks.json``: the round preview's three pick lists.
+"""``elfantasy site-data`` writes ``member/round-picks.json``: the round preview's three pick lists.
 
 The rules are tested on the builder with real ``gamelog.Line`` objects and rows shaped as the
 site's own files hold them (``games.json``, ``players.json``, ``injuries.json``, ``difficulty.json``,
@@ -21,7 +21,7 @@ from test_difficulty import game, player
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 from test_standings import SEASON_FEED
 
-SCHEMA = json.loads((test_site_data.SCHEMAS / "round-picks.schema.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((test_site_data.SCHEMAS / "member" / "round-picks.schema.json").read_text(encoding="utf-8"))
 #: The preview round of :class:`World`: rounds 1 to 8 are played.
 ROUND = 9
 #: The round's games: MAD hosts BAR, ASV hosts OLY. ZAL and PAN have no game in it.
@@ -330,7 +330,7 @@ def test_the_command_writes_the_picks_in_a_file_of_their_own_with_list_one_from_
 
     assert test_site_data.run(tmp_path) == 0
 
-    doc = test_site_data.read(tmp_path, "round-picks")
+    doc = test_site_data.read(tmp_path, "member/round-picks")
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     assert doc["round"] == 16
     assert all(len(doc[name]) == 3 for name in ("difficulty", "defence", "value"))
@@ -378,7 +378,7 @@ def test_the_round_picks_schema_is_strict(edit, where):
 def test_the_committed_sample_picks_fit_the_sample_round_and_player_difficulty():
     sample = test_site_data.REPO / "web" / "sample-data"
     read = lambda name: json.loads((sample / f"{name}.json").read_text(encoding="utf-8"))  # noqa: E731
-    committed = read("round-picks")
+    committed = read("member/round-picks")
 
     jsonschema.Draft202012Validator(SCHEMA).validate(committed)
     assert committed["round"] == read("round-preview")["round"]

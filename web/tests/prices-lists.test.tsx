@@ -21,15 +21,16 @@ afterEach(() => {
 });
 
 describe("the price radar heading", () => {
-  it("names the page, the round and the price list's date, with no Login tag and no example wording", () => {
+  it("names the page with its Login tag, the round and the price list's date, with no example wording", () => {
     const page = renderPrices();
     expect(text(page.$(".pagehead .eyebrow"))).toBe("Tools");
-    expect(text(page.$("h1"))).toBe("Price radar");
+    expect(text(page.$("h1"))).toBe("Price radar Login");
+    expect(text(page.$("h1 .tag-small"))).toBe("Login");
     expect(text(page.$(".pagehead .lead"))).toBe(
       "Who is likely to cost more or less after round 16. Buy the risers before they go up. Sell the fallers before they drop.",
     );
     expect(text(page.$(".pagehead .asof"))).toBe("Prices as of 4 Dec 2026");
-    expect(page.container.textContent).not.toMatch(/login|example/i);
+    expect(page.container.textContent).not.toMatch(/example/i);
   });
 
   it("writes the date with the month's short name and no leading zero", () => {

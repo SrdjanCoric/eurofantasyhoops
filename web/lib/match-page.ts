@@ -12,6 +12,7 @@ import type {
   BoxScoreFile,
   BoxScoreSide,
   GameProjection,
+  GameProjectionsData,
   GameResult,
   HeadToHeadPair,
   HeadToHeadPlayer,
@@ -174,8 +175,12 @@ export type ComparisonProps = {
   basics: { rows: CmpRow[]; summary: string };
   advanced: { rows: CmpRow[]; summary: string };
   defence: CmpRow[];
-  /** The "Game projection" card; null on a finished game or a game member/game-projections.json has no entry for. */
-  projection: { rows: CmpRow[]; summary: string } | null;
+  /**
+   * The "Game projection" card of an unplayed game, null on a finished one. Its `numbers` are null
+   * until member/game-projections.json is handed in, which the build never does: it is then drawn
+   * locked. A handed-in file with no entry for the game shows no card.
+   */
+  projection: { numbers: { rows: CmpRow[]; summary: string } | null } | null;
 };
 
 /** A Fantasy row, joined and ready to show; numbers stay unrounded so the table can sort on them. */
@@ -382,13 +387,13 @@ function projectionProps(p: GameProjection): { rows: CmpRow[]; summary: string }
   };
 }
 
-/** The Comparison tab: wins and losses from club-pages.json, points from team-ratings.json, advanced stats from team-advanced.json, the rest from match-clubs.json; `projection` is the game's member/game-projections.json entry when the card is shown. */
+/** The Comparison tab: wins and losses from club-pages.json, points from team-ratings.json, advanced stats from team-advanced.json, the rest from match-clubs.json; `projection` is the "Game projection" card as `ComparisonProps` describes it. */
 function comparisonProps(
   data: SiteData,
   codes: { home: string; away: string },
   home: MatchClub,
   away: MatchClub,
-  projection: GameProjection | null,
+  projection: ComparisonProps["projection"],
 ): ComparisonProps {
   const entry = (code: string): MatchClubEntry => {
     const e = data.matchClubs.clubs[code];
@@ -433,7 +438,7 @@ function comparisonProps(
       summary: `Net rating ${net(hAdv)} vs ${net(aAdv)}`,
     },
     defence: POSITIONS.map((p) => numberRow(`Fantasy points allowed to ${POSITION_NAMES[p]}`, h.defence[p], a.defence[p], false)),
-    projection: projection === null ? null : projectionProps(projection),
+    projection,
   };
 }
 
@@ -600,9 +605,16 @@ function finalScoreProps(match: MatchData, home: MatchClub, away: MatchClub, sco
 
 /**
  * Everything the page of game `id` shows, or null when games.json has no such game. `boxScore`
- * reads a final game's box-score file (`readBoxScore` of lib/box-scores).
+ * reads a final game's box-score file (`readBoxScore` of lib/box-scores). `gameProjections` is
+ * member/game-projections.json, or null as on every built page, where the card is drawn locked.
  */
-export function matchPageProps(data: SiteData, id: string, image: Image, boxScore: (id: string) => BoxScoreFile | null): MatchPageProps | null {
+export function matchPageProps(
+  data: SiteData,
+  id: string,
+  image: Image,
+  boxScore: (id: string) => BoxScoreFile | null,
+  gameProjections: GameProjectionsData | null,
+): MatchPageProps | null {
   const game = data.games.find((g) => g.id === id);
   const match = data.matches.matches[id];
   if (!game || !match) return null;
@@ -616,7 +628,8 @@ export function matchPageProps(data: SiteData, id: string, image: Image, boxScor
   const away = club(game.away);
   const final = match.state === "final" && game.home_score !== null && game.away_score !== null;
   const headToHead = headToHeadProps(data, game, club);
-  const projection = match.state === "scheduled" ? (data.gameProjections.games.find((g) => g.id === id) ?? null) : null;
+  const entry = gameProjections?.games.find((g) => g.id === id);
+  const projection = match.state !== "scheduled" ? null : gameProjections === null ? { numbers: null } : entry ? { numbers: projectionProps(entry) } : null;
   const comparison = comparisonProps(data, game, home, away, projection);
 
   const header: MatchHeaderProps = {

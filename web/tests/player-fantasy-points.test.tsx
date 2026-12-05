@@ -10,6 +10,7 @@ import { playerPageProps, readPlayerFile } from "@/lib/player-page";
 import { fantasyPointsCardProps, type FantasyPointsBlock } from "@/lib/player-season";
 import { fakeMedia } from "./fold-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
+import { playerLocks } from "./member-helpers";
 
 vi.mock("next/navigation", async (actual) => ({
   ...(await actual<typeof import("next/navigation")>()),
@@ -143,7 +144,7 @@ describe("the three season cards on the player page", () => {
   it("start open, closed and closed on a phone, each with its summary line from the live data", () => {
     fakeMedia({ width: 390 });
     const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE)!;
-    const { container } = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const { container } = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     const toggle = (id: string) => container.querySelector(`[data-fold-id="${id}"] .fold-tg`)!;
     expect(["pl-fpts", "pl-price", "pl-games"].map((id) => toggle(id).getAttribute("aria-expanded"))).toEqual(["true", "false", "false"]);
     const sum = (id: string) => toggle(id).querySelector(".fold-sum")!.textContent;
@@ -156,10 +157,10 @@ describe("the three season cards on the player page", () => {
   it("remember the visitor's choice on a phone", () => {
     fakeMedia({ width: 390 });
     const props = playerPageProps(sampleData(), "moses-wright", image, SAMPLE)!;
-    const first = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const first = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     (first.container.querySelector('[data-fold-id="pl-price"] .fold-tg') as HTMLButtonElement).click();
     first.unmount();
-    const again = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const again = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(again.container.querySelector('[data-fold-id="pl-price"] .fold-tg')!.getAttribute("aria-expanded")).toBe("true");
   });
 });

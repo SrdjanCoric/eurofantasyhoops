@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { timeAgo } from "@/lib/injury-page";
 import { NO_ABSENCES, NO_PICKS, type AbsenceClub, type Pick, type PickList } from "@/lib/round-preview-cards";
 
@@ -30,30 +31,42 @@ function PickRow({ pick }: { pick: Pick }) {
   );
 }
 
-/** The card "For players": three pick lists side by side, each a collapsible section on a phone. */
-export function PicksCard({ lists }: { lists: PickList[] }) {
+const PICKS_BACKDROP: Backdrop = { headings: ["Best player difficulty", "Softest defence vs position", "Value for credits"] };
+
+/**
+ * The card "For players": three pick lists side by side, each a collapsible section on a phone. Its
+ * lists come only from `lists` handed to it in the browser; without them it is locked.
+ */
+export function PicksCard({ lock, lists }: { lock: LockProps; lists: PickList[] | null }) {
   return (
-    <section className="card">
+    <section className="card" data-access={lock.access.level}>
       <div className="ch">
         <h2 className="ct">For players</h2>
+        <AccessTag level={lock.access.level} />
       </div>
-      <div className="picks">
-        {lists.map((list) => (
-          <CollapsibleSection key={list.id} id={list.id} as="div" starts="closed" summary={list.summary} title={list.title} titleLevel={3}>
-            <p>{list.about}</p>
-            {list.picks.length === 0 ? (
-              <p className="pk-none">{NO_PICKS}</p>
-            ) : (
-              <div className="list gap">
-                {list.picks.map((p) => (
-                  <PickRow key={p.code} pick={p} />
-                ))}
-              </div>
-            )}
-          </CollapsibleSection>
-        ))}
-      </div>
+      {lists ? <PickLists lists={lists} /> : <LockedBlock {...lock} backdrop={PICKS_BACKDROP} />}
     </section>
+  );
+}
+
+function PickLists({ lists }: { lists: PickList[] }) {
+  return (
+    <div className="picks">
+      {lists.map((list) => (
+        <CollapsibleSection key={list.id} id={list.id} as="div" starts="closed" summary={list.summary} title={list.title} titleLevel={3}>
+          <p>{list.about}</p>
+          {list.picks.length === 0 ? (
+            <p className="pk-none">{NO_PICKS}</p>
+          ) : (
+            <div className="list gap">
+              {list.picks.map((p) => (
+                <PickRow key={p.code} pick={p} />
+              ))}
+            </div>
+          )}
+        </CollapsibleSection>
+      ))}
+    </div>
   );
 }
 

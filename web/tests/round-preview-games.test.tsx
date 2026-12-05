@@ -11,7 +11,7 @@ import RoundPreviewPage from "@/components/RoundPreviewPage";
 import { foldKey } from "@/lib/fold";
 import { dropUnscheduledRound, NO_ROUND_PARAM } from "@/lib/round-pages";
 import type { SiteData } from "@/lib/site-data";
-import { noRound, props, renderPage } from "./round-preview-helpers";
+import { noRound, PICKS_LOCK, props, renderPage } from "./round-preview-helpers";
 import { SAMPLE, sampleData, text } from "./standings-helpers";
 
 // The visitor's own time zone for this file: far from Central Europe, so the two cannot agree.
@@ -93,7 +93,9 @@ describe("the two routes", () => {
       expect(doc.querySelectorAll('[data-fold-id="pv-games"] a.gm')).toHaveLength(10);
       expect(doc.querySelectorAll("#difficulty-table tbody tr")).toHaveLength(20);
     }
-    expect(round.body.innerHTML).toBe(preview.body.innerHTML);
+    // Only the locked "For players" card's sign-in link differs: it sends the visitor back to the page he was on.
+    expect(round.body.innerHTML.replace("next=%2Fround%2F16%2F", "next=%2Fround-preview%2F")).toBe(preview.body.innerHTML);
+    expect(round.querySelector('a[href="/login/?next=%2Fround%2F16%2F"]')).not.toBeNull();
   });
 
   it("names /round/<n>/ as the canonical address of /round-preview/", async () => {
@@ -188,7 +190,7 @@ describe("tip-off times", () => {
     parse(
       renderToStaticMarkup(
         <FoldPage kind="round" foldAll>
-          <RoundPreviewPage {...props(edit)} />
+          <RoundPreviewPage {...props(edit)} picksLock={PICKS_LOCK} />
         </FoldPage>,
       ),
     );

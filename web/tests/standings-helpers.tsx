@@ -5,12 +5,16 @@ import StandingsCard from "@/components/StandingsCard";
 import { readSiteData, type SiteData } from "@/lib/site-data";
 import { standingsCardProps, type StandingsCardProps } from "@/lib/standings";
 import { fakeMedia } from "./fold-helpers";
+import { readMemberData, type MemberData } from "./member-helpers";
 
 export const SAMPLE = path.resolve("sample-data");
 
-/** The committed sample data, with `edit` applied to a copy. */
-export function sampleData(edit?: (data: SiteData) => void): SiteData {
-  const data = structuredClone(readSiteData(SAMPLE));
+/** The public site data with the member files beside it, as a test hands a locked block its data. */
+export type SampleData = SiteData & MemberData;
+
+/** The committed sample data and member files, with `edit` applied to a copy. */
+export function sampleData(edit?: (data: SampleData) => void): SampleData {
+  const data = { ...structuredClone(readSiteData(SAMPLE)), ...readMemberData(SAMPLE) };
   edit?.(data);
   return data;
 }

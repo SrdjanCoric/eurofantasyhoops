@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import LockedBlock, { AccessTag, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import LineChart from "@/components/LineChart";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { usePhone } from "@/lib/fold";
@@ -246,12 +247,42 @@ function FeaturedCards({ featured }: { featured: Featured }) {
   );
 }
 
+/** The price table's own headings ("Last-4 average" carries a digit, so it is a grey bar). */
+const BACKDROP: Backdrop = { headings: DESKTOP.map((k) => COLUMNS[k].label) };
+
 /**
- * The /prices/ page: the heading, the likely risers and fallers, the featured player's price history
+ * The /prices/ page: the heading and its `lead`, then the price radar, which draws its numbers only
+ * from `data` handed to it in the browser; without them one locked block stands for it. The
+ * "Prices as of" line comes from the same data, so it shows only with them.
+ */
+export default function PricesPage({ lock, lead, data }: { lock: LockProps; lead: string; data: PricesPageProps | null }) {
+  return (
+    <>
+      <div className="pagehead">
+        <div className="eyebrow">Tools</div>
+        <h1 className="h1">
+          Price radar <AccessTag level={lock.access.level} />
+        </h1>
+        <p className="small muted lead">{lead}</p>
+        {data?.asOf && <p className="small muted asof">{data.asOf}</p>}
+      </div>
+      {data ? (
+        <div className="access-open" data-access={lock.access.level}>
+          <PricesBody {...data} />
+        </div>
+      ) : (
+        <LockedBlock {...lock} backdrop={BACKDROP} standalone />
+      )}
+    </>
+  );
+}
+
+/**
+ * The price radar below the heading: the likely risers and fallers, the featured player's price history
  * and numbers, and the price table. Without an estimate one notice card replaces the lists and the
  * featured cards. On a phone the cards fold and the table's columns change order.
  */
-export default function PricesPage({ lead, asOf, estimate, notice, rows, opensBy, note }: PricesPageProps) {
+function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) {
   const phone = usePhone();
   const [sort, setSort] = useState<Sort>({ key: opensBy, direction: "descending" });
   const cols = (phone ? PHONE : DESKTOP).map((k) => COLUMNS[k]);
@@ -259,13 +290,6 @@ export default function PricesPage({ lead, asOf, estimate, notice, rows, opensBy
 
   return (
     <>
-      <div className="pagehead">
-        <div className="eyebrow">Tools</div>
-        <h1 className="h1">Price radar</h1>
-        <p className="small muted lead">{lead}</p>
-        {asOf && <p className="small muted asof">{asOf}</p>}
-      </div>
-
       {estimate ? (
         <>
           <div className="grid">

@@ -11,6 +11,7 @@ import { playerPageProps, readPlayerFile } from "@/lib/player-page";
 import { statsCardProps, type StatPercentilesBlock } from "@/lib/player-percentiles";
 import { fakeMedia } from "./fold-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
+import { playerLocks } from "./member-helpers";
 
 vi.mock("next/navigation", async (actual) => ({
   ...(await actual<typeof import("next/navigation")>()),
@@ -219,7 +220,7 @@ describe("the two percentile cards on the player page", () => {
     fakeMedia({ width: 390 });
     const data = sampleData();
     const props = playerPageProps(data, "moses-wright", image, SAMPLE)!;
-    const first = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const first = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     const toggle = (c: HTMLElement, id: string) => c.querySelector(`[data-fold-id="${id}"] .fold-tg`) as HTMLButtonElement;
     expect(["pl-role", "pl-stats"].map((id) => toggle(first.container, id).getAttribute("aria-expanded"))).toEqual(["false", "false"]);
     const sum = (id: string) => toggle(first.container, id).querySelector(".fold-sum")!.textContent;
@@ -229,7 +230,7 @@ describe("the two percentile cards on the player page", () => {
     expect(sum("pl-stats")).toMatch(/^-?\d+\.\d PIR · \d+\.\d PTS · \d+\.\d REB$/);
     toggle(first.container, "pl-role").click();
     first.unmount();
-    const again = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const again = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(toggle(again.container, "pl-role").getAttribute("aria-expanded")).toBe("true");
   });
 

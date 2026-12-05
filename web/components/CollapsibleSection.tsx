@@ -12,6 +12,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import type { LockLevel } from "@/lib/access";
 import { readFold, reducedMotion, usePhone, writeFold } from "@/lib/fold";
 import { useFoldPage } from "./FoldPage";
 
@@ -55,6 +56,7 @@ export default function CollapsibleSection({
   headExtra,
   as: Tag = "section",
   className,
+  access,
   children,
 }: {
   /** Stable and unique on the page; keys the stored choice. */
@@ -72,6 +74,8 @@ export default function CollapsibleSection({
   headExtra?: ReactNode;
   as?: "section" | "div";
   className?: string;
+  /** A locked block's level, written as its access marker (`data-access`) on the outer element. */
+  access?: LockLevel;
   children?: ReactNode;
 }) {
   const { kind, registry } = useFoldPage();
@@ -204,6 +208,7 @@ export default function CollapsibleSection({
       className={cx(className, phone && "foldsec", sub && "fold-sub", phone && !open && "is-shut")}
       data-fold={starts}
       data-fold-id={id}
+      data-access={access}
     >
       {head}
       {!phone && summary && <span className="fold-sum fold-sum-pre">{summary}</span>}

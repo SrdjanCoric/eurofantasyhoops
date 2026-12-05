@@ -32,7 +32,7 @@ describe("the projections page heading and method card", () => {
   it("names the page and the rounds the file covers", () => {
     const page = renderProjections();
     expect(text(page.$(".pagehead .eyebrow"))).toBe("Tools");
-    expect(text(page.$("h1"))).toBe("Expected points");
+    expect(text(page.$("h1"))).toBe("Expected points Login");
     expect(text(page.$(".pagehead p"))).toBe(
       "How many fantasy points each player is likely to score in the next three rounds: R16, R17 and R18.",
     );
@@ -57,13 +57,12 @@ describe("the projections page heading and method card", () => {
     ]);
   });
 
-  it("builds the method card as a collapsible section that starts closed, with no example wording and no Login tag", () => {
+  it("builds the method card as a collapsible section that starts closed, with no example wording", () => {
     const doc = builtProjections();
     const how = doc.querySelector('[data-fold-id="pj-how"]')!;
     expect(how.getAttribute("data-fold")).toBe("closed");
     expect(doc.body.textContent).toContain("How we get the number");
     expect(doc.body.textContent).not.toContain("example values");
-    expect(doc.body.textContent).not.toContain("Login");
     expect(how.querySelector(".fold-sum-pre")!.textContent).toBe("Minutes × points per minute, then the win chance");
   });
 });

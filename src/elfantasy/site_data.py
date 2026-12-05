@@ -286,7 +286,7 @@ def build(
         "round-preview.json": round_preview.build(
             games, venues, homes, short_names, difficulty_doc,
             standings=standings_doc, injuries=injuries_doc, players=players),
-        "round-picks.json": round_picks.build(
+        round_picks.FILE: round_picks.build(
             games, state.gamelog, players, prices, injuries_doc, difficulty_doc, player_difficulty_doc, defence_doc),
         "defence-vs-position.json": defence_doc,
         "club-pages.json": club_pages.build(

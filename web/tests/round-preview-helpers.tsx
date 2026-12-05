@@ -2,17 +2,21 @@ import { render } from "@testing-library/react";
 import FoldPage from "@/components/FoldPage";
 import RoundPreviewPage from "@/components/RoundPreviewPage";
 import { roundPreviewPageProps, type RoundPreviewPageProps } from "@/lib/round-preview-page";
-import type { SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
-import { sampleData } from "./standings-helpers";
+import { lockFor } from "./member-helpers";
+import { sampleData, type SampleData } from "./standings-helpers";
 
 /** The page's props from the sample data; a crest_file is served at "/<file>". */
-export function props(edit?: (data: SiteData) => void): RoundPreviewPageProps {
-  return roundPreviewPageProps(sampleData(edit), (file) => (file === null ? null : `/${file}`));
+export function props(edit?: (data: SampleData) => void): RoundPreviewPageProps {
+  const data = sampleData(edit);
+  return roundPreviewPageProps(data, (file) => (file === null ? null : `/${file}`), data.roundPicks);
 }
 
+/** The "For players" lock as /round-preview/ draws it. */
+export const PICKS_LOCK = lockFor("round-picks", "/round-preview/");
+
 /** No preview round: the season's last round has started. */
-export const noRound = (d: SiteData) => {
+export const noRound = (d: SampleData) => {
   d.roundPreview = { round: null, games: [], difficulty: [], key_games: [], absences: [] };
   d.roundPicks = { round: null, difficulty: [], defence: [], value: [] };
 };
@@ -22,7 +26,7 @@ export function renderPage(p: RoundPreviewPageProps = props(), width = 1280) {
   const media = fakeMedia({ width, reduce: true });
   const view = render(
     <FoldPage kind="round" foldAll>
-      <RoundPreviewPage {...p} />
+      <RoundPreviewPage {...p} picksLock={PICKS_LOCK} />
     </FoldPage>,
   );
   const q = (sel: string) => view.container.querySelector(sel) as HTMLElement | null;

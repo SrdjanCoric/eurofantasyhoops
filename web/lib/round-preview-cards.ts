@@ -1,9 +1,9 @@
 // The round preview's cards "For players", "Absences" and "Key games": data, wording and phone
 // summaries. Who is picked, which clubs and players are listed, which games are key and every order
-// come from round-picks.json and round-preview.json as `elfantasy site-data` computed them; this
+// come from member/round-picks.json and round-preview.json as `elfantasy site-data` computed them; this
 // module only looks players and clubs up and writes values out.
 import { STATUSES } from "@/lib/injury-card";
-import type { InjuryStatus, RoundPick, RoundPreviewAbsence, SiteData } from "@/lib/site-data";
+import type { InjuryStatus, RoundPick, RoundPicksData, RoundPreviewAbsence, SiteData } from "@/lib/site-data";
 
 /** A club as the cards show it; the same shape as the page's other clubs. */
 export type CardClub = { code: string; name: string; abbr: string; crest: string | null };
@@ -31,7 +31,8 @@ export type AbsenceClub = { club: CardClub; players: AbsenceLine[]; summary: str
 export type KeyGame = { id: string; note: string };
 
 export type PreviewCards = {
-  picks: PickList[];
+  /** Null without `picks`: the card is then drawn locked. */
+  picks: PickList[] | null;
   absences: AbsenceClub[];
   absencesSummary: string;
   /** injuries.json updated_at; the card says how long ago in the browser. */
@@ -55,8 +56,8 @@ function appliesText(applies: RoundPreviewAbsence["applies"], round: number): st
 const outCount = (statuses: InjuryStatus[]) => statuses.filter((s) => s === "out").length;
 const withOut = (text: string, out: number) => (out > 0 ? `${text} · ${out} out` : text);
 
-/** The three cards' contents, from the checked data. `club` looks a league code up as the page shows it. */
-export function previewCards(data: SiteData, club: (code: string) => CardClub): PreviewCards {
+/** The three cards' contents, from the checked data and `picks` (member/round-picks.json, never read at build time). `club` looks a league code up as the page shows it. */
+export function previewCards(data: SiteData, picks: RoundPicksData | null, club: (code: string) => CardClub): PreviewCards {
   const players = new Map(data.players.map((p) => [p.code, p]));
   const player = (code: string) => {
     const p = players.get(code);
@@ -64,7 +65,6 @@ export function previewCards(data: SiteData, club: (code: string) => CardClub): 
     return p;
   };
   const { round, key_games, absences } = data.roundPreview;
-  const picks = data.roundPicks;
   const ranked = data.clubs.length;
 
   const pick = (row: RoundPick, value: string, caption: string, extra: Partial<Pick> = {}): Pick => {
@@ -86,7 +86,7 @@ export function previewCards(data: SiteData, club: (code: string) => CardClub): 
   const summary = (rows: RoundPick[], shown: (i: number) => string) =>
     rows.length === 0 ? "No picks yet" : `${player(rows[0].player_code).surname} ${shown(0)}`;
 
-  const lists: PickList[] = [
+  const lists: PickList[] | null = picks && [
     {
       id: "pv-pick-difficulty",
       title: "Best player difficulty",

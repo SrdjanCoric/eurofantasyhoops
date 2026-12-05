@@ -12,6 +12,7 @@ import { awardsCardProps, type AwardKey, type RoundAwardsData } from "@/lib/roun
 import { fakeMedia } from "./fold-helpers";
 import { card, image } from "./player-career-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
+import { playerLocks } from "./member-helpers";
 
 vi.mock("next/navigation", async (actual) => ({
   ...(await actual<typeof import("next/navigation")>()),
@@ -159,7 +160,7 @@ describe("the Round awards card on the player page", () => {
     fakeMedia({ width: 390 });
     const data = sampleData();
     const props = playerPageProps(data, "moses-wright", image, SAMPLE)!;
-    const first = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const first = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     const toggle = (c: HTMLElement) => c.querySelector('[data-fold-id="pl-awards"] .fold-tg') as HTMLButtonElement;
 
     expect(toggle(first.container).getAttribute("aria-expanded")).toBe("false");
@@ -168,7 +169,7 @@ describe("the Round awards card on the player page", () => {
     expect(summary).toMatch(/^(MVP of the round|On fire|Guardian|Conductor|Rebounder|Best value) \d+×( · .+ \d+×)*$/);
     toggle(first.container).click();
     first.unmount();
-    const again = render(<PlayerPage {...props} cards={playerCards(props)} />);
+    const again = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     expect(toggle(again.container).getAttribute("aria-expanded")).toBe("true");
   });
 
