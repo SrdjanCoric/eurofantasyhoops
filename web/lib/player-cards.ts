@@ -1,7 +1,6 @@
-// The player page's four small cards: "Role minutes trend", "Consistency captain", "Shooting
+// The player page's four small cards: "Role minutes trend", "Consistency", "Shooting
 // percentages" and "Splits". The minutes_trend, consistency, shooting and splits blocks of
 // players/<slug>.json hold every number; this module only rounds, formats and colours them.
-import type { AllPlayersRow } from "@/lib/site-data";
 import { NO_GAMES, signedOneDecimal } from "@/lib/player-season";
 
 export type MinutesTrendBlock = {
@@ -32,8 +31,7 @@ export type SplitsBlock = { home: Split; away: Split; wins: Split; losses: Split
 export type Tile = { label: string; value: string; tone?: "pos" | "neg"; wide?: boolean };
 export type TrendChip = { text: string; tone: "up" | "down" | null };
 export type MinutesCardProps = { tiles: Tile[]; chip: TrendChip | null; summary: string };
-export type Tag = AllPlayersRow["consistency"];
-export type ConsistencyCardProps = { tag: { text: string; className: string } | null; tiles: Tile[]; summary: string };
+export type ConsistencyCardProps = { tiles: Tile[]; summary: string };
 export type ShootingCardProps = { tiles: Tile[]; summary: string };
 export type SplitRow = { label: string; games: string; pir: string | null; points: string };
 export type SplitsCardProps = { rows: SplitRow[]; summary: string };
@@ -71,32 +69,25 @@ export function minutesCardProps(block: MinutesTrendBlock): MinutesCardProps {
   };
 }
 
-// ---- Consistency captain ----
+// ---- Consistency ----
 
-const TAG_WORDS: Record<Tag, string> = { safe: "Safe", bal: "Balanced", boom: "Boom" };
-
-/** `tag` is the consistency value of his all-players.json row; null when he has no row. */
-export function consistencyCardProps(block: ConsistencyBlock, tag: Tag | null): ConsistencyCardProps {
-  const score = oneDecimal(block.captain_score);
-  const parts = [
-    ...(tag === null ? [] : [TAG_WORDS[tag]]),
-    ...(block.captain_score === null ? [] : [`captain score ${score}`]),
+/** Only measured numbers; the spread and the above-average share need 5 games, so a shorter season sums up by its range. */
+export function consistencyCardProps(block: ConsistencyBlock): ConsistencyCardProps {
+  const tiles: Tile[] = [
+    { label: "Min PIR", value: whole(block.min_pir) },
+    { label: "Max PIR", value: whole(block.max_pir) },
+    { label: "Spread", value: block.spread === null ? MISSING : `±${block.spread.toFixed(1)}` },
+    { label: "Above average", value: percent(block.above_average_pct) },
   ];
-  const summary = parts.length === 0 ? NONE : parts.join(" · ");
-  return {
-    tag: tag === null ? null : { text: tag.toUpperCase(), className: `tag tag-${tag}` },
-    tiles: [
-      { label: "Captain score", value: score },
-      { label: "Min PIR", value: whole(block.min_pir) },
-      { label: "Max PIR", value: whole(block.max_pir) },
-      { label: "Spread", value: block.spread === null ? MISSING : `±${block.spread.toFixed(1)}` },
-      { label: "Above average", value: percent(block.above_average_pct), wide: true },
-    ],
-    summary: summary[0].toUpperCase() + summary.slice(1),
-  };
+  const [min, max, spread, above] = tiles.map((t) => t.value);
+  const summary =
+    block.spread !== null
+      ? `Spread ${spread} · ${above} above average`
+      : block.min_pir !== null && block.max_pir !== null
+        ? `Min PIR ${min} · max PIR ${max}`
+        : NONE;
+  return { tiles, summary };
 }
-
-export const CAPTAIN_NOTE = "Captain score is our own: average fantasy points minus half the spread.";
 
 // ---- Shooting percentages ----
 

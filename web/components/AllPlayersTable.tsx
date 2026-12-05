@@ -47,8 +47,8 @@ const ANALYSIS_LINE = SHOW_PREDICTIONS ? "schedule, form and value measures buil
 
 type Star = { on: boolean; toggle: () => void };
 
-/** The name cell: star, photo, linked name and at most one tag, his injury status. */
-function PlayerCell({ row, star }: { row: TableRow; star: Star }) {
+/** The name cell: star, photo, linked name, the small-sample tag (shorter on a phone) and at most one injury-status tag. */
+function PlayerCell({ row, star, phone }: { row: TableRow; star: Star; phone: boolean }) {
   const pill = row.status ? statusPill(row.status) : null;
   return (
     <td>
@@ -58,6 +58,7 @@ function PlayerCell({ row, star }: { row: TableRow; star: Star }) {
         </button>
         <PlayerPhoto name={row.name} src={row.photo} />
         <a href={row.href}>{row.name}</a>
+        {row.data.small_sample && <span className="tag-small">{phone ? "<8 GP" : "Small sample"}</span>}
         {pill && <span className={`pill ${pill.style}`}>{pill.label}</span>}
       </span>
     </td>
@@ -77,10 +78,10 @@ function Chips({ chips }: { chips: Chip[] }) {
   );
 }
 
-type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; hidden: boolean };
+type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; phone: boolean; hidden: boolean };
 
-function Cell({ column, row, zone, star, hidden }: CellProps) {
-  if (column.key === "name") return <PlayerCell row={row} star={star} />;
+function Cell({ column, row, zone, star, phone, hidden }: CellProps) {
+  if (column.key === "name") return <PlayerCell row={row} star={star} phone={phone} />;
   if (column.key === "next")
     return (
       <td hidden={hidden} className="nextg">
@@ -327,6 +328,7 @@ export default function AllPlayersTable({
                         column={c}
                         row={r}
                         zone={zone}
+                        phone={phone}
                         hidden={!isShown(c, analysis, picked, sort.key)}
                         star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }}
                       />

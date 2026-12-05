@@ -25,6 +25,12 @@ function cell(key: RosterKey, row: RosterRow) {
           <span className="who">
             <PlayerPhoto name={row.name} src={row.photo} />
             <a href={row.href}>{row.name}</a>
+            {row.small_sample && (
+              <>
+                {" "}
+                <span className="tag-small">Small sample</span>
+              </>
+            )}
             {row.status && (
               <>
                 {" "}

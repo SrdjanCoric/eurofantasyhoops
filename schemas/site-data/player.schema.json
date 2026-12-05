@@ -123,7 +123,7 @@
     },
     "consistency": {
       "type": "object",
-      "description": "The card \"Consistency captain\". The consistency tag is read from his all-players.json row, not repeated here. Every value is null with no game played.",
+      "description": "The card \"Consistency\", which shows min_pir, max_pir, spread and above_average_pct; captain_score is exported but not shown. Every value is null with no game played.",
       "additionalProperties": false,
       "required": ["captain_score", "min_pir", "max_pir", "spread", "above_average_pct"],
       "properties": {

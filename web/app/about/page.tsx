@@ -117,12 +117,13 @@ export default function AboutRoute() {
           </p>
         </Formula>
 
-        <Formula title="Consistency tags">
+        <Formula title="Consistency numbers">
           <p>
-            How much his fantasy points swing from game to game: the spread of his scores (their standard deviation)
-            divided by his average. Under 0.7 is SAFE, from 0.7 up to 1.0 is BAL, and 1.0 or more is BOOM. With fewer than 5
-            games he is BAL, and an average of 0 or below is BOOM. &ldquo;Small sample&rdquo; marks a player with fewer
-            than 8 games.
+            Measured from his PIR in each game he played this season. <b>Min PIR</b> and <b>Max PIR</b> are his lowest and
+            highest single game. <b>Spread</b> (±) is how far his PIR swings from game to game: its standard deviation
+            over his games. <b>Above average</b> is the share of his games with a PIR above his season average. Spread and
+            Above average need 5 games; with fewer than 5 games they show a dash. &ldquo;Small sample&rdquo; after a name
+            marks a player with fewer than 8 games, whose averages can still move a lot.
           </p>
         </Formula>
 

@@ -14,7 +14,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["code", "first_names", "surname", "height_cm", "weight_kg", "credits", "ownership_pct", "games", "fantasy_points", "last3", "last5", "points_per_credit", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks", "turnovers", "consistency", "next", "by_round", "percentiles"],
+        "required": ["code", "first_names", "surname", "height_cm", "weight_kg", "credits", "ownership_pct", "games", "fantasy_points", "last3", "last5", "points_per_credit", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks", "turnovers", "consistency", "spread", "next", "by_round", "percentiles"],
         "properties": {
           "code": {"type": "string", "minLength": 1, "description": "League player code."},
           "first_names": {"type": ["string", "null"], "minLength": 1, "description": "His display name without the surname, as the player page header splits it; null when the name is the surname alone."},
@@ -37,6 +37,7 @@
           "blocks": {"type": "number", "description": "His all-players.json blocks per game."},
           "turnovers": {"type": "number", "description": "His all-players.json turnovers per game."},
           "consistency": {"enum": ["safe", "bal", "boom"], "description": "His all-players.json consistency tag."},
+          "spread": {"type": ["number", "null"], "description": "Standard deviation of his PIR over games played, dividing by the number of games, as consistency.spread in his players/<slug>.json; null with fewer than 5 games played."},
           "next": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/next"}], "description": "His current club's next unplayed game, the first fixture of his club in difficulty.json; null when it has none."},
           "by_round": {
             "type": "array",

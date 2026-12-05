@@ -255,7 +255,7 @@ export function playerPageProps(
     price: priceCardProps(file.price, player.fantasy_id),
     games: gamesCardProps(file.games, data.clubs),
     minutes: minutesCardProps(file.minutes_trend),
-    consistency: consistencyCardProps(file.consistency, data.allPlayers.players.find((r) => r.code === player.code)?.consistency ?? null),
+    consistency: consistencyCardProps(file.consistency),
     shooting: shootingCardProps(file.shooting),
     splits: splitsCardProps(file.splits),
     nextGames: nextGamesCardProps(data, player.code, image),

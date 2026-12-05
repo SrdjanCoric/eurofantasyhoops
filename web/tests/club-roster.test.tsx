@@ -100,16 +100,18 @@ describe("the Roster card's status pill", () => {
     expect(rowOf(card(), "Pedro Souza").querySelector(".pill")).toBeNull();
   });
 
-  it("is the only tag after the name, with no Small sample marker", () => {
+  it("comes after the Small sample tag of a player with fewer than 8 games", () => {
     const props = clubProps("BAS", (d) => {
       const perrin = d.players.find((p) => p.name === "Zacharie Perrin")!;
       const kurucs = d.injuries.entries.find((e) => e.player_code === "005713")!;
       d.injuries.entries.push({ ...kurucs, player_code: perrin.code });
+      d.clubPages.clubs.BAS.roster.find((r) => r.player_code === perrin.code)!.small_sample = true;
     });
     const { card } = roster(1280, props);
     const who = rowOf(card(), "Zacharie Perrin").querySelector(".who")!;
     expect(who.lastElementChild!.className).toBe("pill st-out");
-    expect(who.lastElementChild!.previousElementSibling!.tagName).toBe("A");
-    expect(card().querySelector(".tag-small")).toBeNull();
+    const small = who.lastElementChild!.previousElementSibling!;
+    expect([small.className, small.textContent]).toEqual(["tag-small", "Small sample"]);
+    expect(small.previousElementSibling!.tagName).toBe("A");
   });
 });

@@ -143,8 +143,7 @@ export function bestCells(values: (number | null)[], best: Best): boolean[] {
 
 export type TableCell =
   | { kind: "text"; text: string }
-  | { kind: "next"; text: string; level: number | null }
-  | { kind: "tag"; tag: CompareEntry["consistency"] };
+  | { kind: "next"; text: string; level: number | null };
 export type TableRow = { label: string; cells: TableCell[]; best: boolean[] };
 export type TableGroup = { title: string; rows: TableRow[] };
 
@@ -202,7 +201,7 @@ export function tableGroups(shown: Shown[]): TableGroup[] {
   };
   const consistency: TableRow = {
     label: "Consistency",
-    cells: shown.map((s) => ({ kind: "tag", tag: s.player.stats.consistency })),
+    cells: shown.map((s) => ({ kind: "text", text: s.player.stats.spread === null ? DASH : `±${one(s.player.stats.spread)}` })),
     best: shown.map(() => false),
   };
   return [

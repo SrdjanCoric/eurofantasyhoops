@@ -6,7 +6,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import PlayerRoute from "@/app/player/[slug]/page";
 import FoldPage from "@/components/FoldPage";
-import PlayerConsistency from "@/components/PlayerConsistency";
 import PlayerMinutes from "@/components/PlayerMinutes";
 import PlayerPage from "@/components/PlayerPage";
 import { playerCards } from "@/components/PlayerCards";
@@ -38,7 +37,6 @@ afterEach(() => {
 });
 
 const MINUTES: MinutesTrendBlock = { last5: 25.04, season: 23.52, started_pct: 100, plus_minus: -6.43, trend: 25.04 - 23.52 };
-const CONSISTENCY: ConsistencyBlock = { captain_score: 11.96, min_pir: -2, max_pir: 36, spread: 10.7, above_average_pct: 42.857 };
 const SHOOTING: ShootingBlock = {
   points_per_shot: 1.2149,
   two_pct: 67.04,
@@ -134,43 +132,9 @@ describe("the Role minutes trend card", () => {
   });
 });
 
-describe("the Consistency captain card", () => {
-  it("is headed as the mock-up with the tag pill, five tiles (the last full width) and the note line", () => {
-    const { section, tiles } = card(<PlayerConsistency {...consistencyCardProps(CONSISTENCY, "safe")} />);
-    expect(section.querySelector("h2")!.textContent).toBe("Consistency captain");
-    const pill = section.querySelector(".ch .tag")!;
-    expect([pill.textContent, pill.className]).toEqual(["SAFE", "tag tag-safe"]);
-    expect(tiles()).toEqual(["Captain score=12.0", "Min PIR=-2", "Max PIR=36", "Spread=±10.7", "Above average=43%"]);
-    expect(section.querySelector(".tile.wide span")!.textContent).toBe("Above average");
-    expect(section.querySelector("p.foot")!.textContent).toBe("Captain score is our own: average fantasy points minus half the spread.");
-  });
-
-  it("shows BAL and BOOM pills in their colours and no pill without an all-players row", () => {
-    const pill = (tag: "bal" | "boom" | null) => card(<PlayerConsistency {...consistencyCardProps(CONSISTENCY, tag)} />).section.querySelector(".ch .tag");
-    expect([pill("bal")!.textContent, pill("bal")!.className]).toEqual(["BAL", "tag tag-bal"]);
-    expect([pill("boom")!.textContent, pill("boom")!.className]).toEqual(["BOOM", "tag tag-boom"]);
-    expect(pill(null)).toBeNull();
-  });
-
-  it("shows dashes for what needs 5 games, and for everything with no game played", () => {
-    const few = consistencyCardProps({ ...NO_CONSISTENCY, min_pir: 3, max_pir: 12 }, "bal");
-    expect(tileValues(few.tiles)).toEqual(["Captain score=—", "Min PIR=3", "Max PIR=12", "Spread=—", "Above average=—"]);
-    expect(tileValues(consistencyCardProps(NO_CONSISTENCY, null).tiles)).toEqual([
-      "Captain score=—",
-      "Min PIR=—",
-      "Max PIR=—",
-      "Spread=—",
-      "Above average=—",
-    ]);
-  });
-
-  it("has the summary line: tag in words and captain score, the part that exists, or no games", () => {
-    expect(consistencyCardProps(CONSISTENCY, "safe").summary).toBe("Safe · captain score 12.0");
-    expect(consistencyCardProps(CONSISTENCY, "bal").summary).toBe("Balanced · captain score 12.0");
-    expect(consistencyCardProps(CONSISTENCY, "boom").summary).toBe("Boom · captain score 12.0");
-    expect(consistencyCardProps({ ...CONSISTENCY, captain_score: null }, "bal").summary).toBe("Balanced");
-    expect(consistencyCardProps(CONSISTENCY, null).summary).toBe("Captain score 12.0");
-    expect(consistencyCardProps(NO_CONSISTENCY, null).summary).toBe("No games played this season");
+describe("the Consistency card", () => {
+  it("shows dashes for everything with no game played", () => {
+    expect(tileValues(consistencyCardProps(NO_CONSISTENCY).tiles)).toEqual(["Min PIR=—", "Max PIR=—", "Spread=—", "Above average=—"]);
   });
 });
 
@@ -241,20 +205,11 @@ describe("the four cards on the player page", () => {
     expect(rows.indexOf(row)).toBe(rows.indexOf(fpts) + 1);
   });
 
-  it("show the labels and the note line in the built HTML of a player with 5 games or more", async () => {
+  it("show the labels in the built HTML of a player with 5 games or more", async () => {
     const file = readPlayerFile("moses-wright", SAMPLE);
-    expect(file.consistency.captain_score).not.toBeNull();
+    expect(file.consistency.spread).not.toBeNull();
     const text = (await route("moses-wright")).body.textContent!;
-    for (const label of ["Captain score", "Games started", "Points per shot", "eFG%", "In losses"]) expect(text).toContain(label);
-    expect(text).toContain("Captain score is our own: average fantasy points minus half the spread.");
-  });
-
-  it("take the consistency tag from his all-players row", () => {
-    const { active } = samplePlayers();
-    const data = sampleData();
-    const tag = data.allPlayers.players.find((r) => r.code === active.code)!.consistency;
-    const props = playerPageProps(data, active.slug, image, SAMPLE)!;
-    expect(props.consistency.tag!.text).toBe(tag.toUpperCase());
+    for (const label of ["Above average", "Games started", "Points per shot", "eFG%", "In losses"]) expect(text).toContain(label);
   });
 
   it("show dashes, 0 games and no pill or chip for a player with no game played", async () => {
@@ -280,7 +235,7 @@ describe("the four cards on the player page", () => {
     const sum = (id: string) => toggle(first.container, id).querySelector(".fold-sum")!.textContent;
     expect(sum("pl-minutes")).toBe(props.minutes.summary);
     expect(sum("pl-minutes")).toMatch(/^\d+\.\d min over the last 5 · (up \d+\.\d|down \d+\.\d|no change)$/);
-    expect(sum("pl-consistency")).toMatch(/^(Safe|Balanced|Boom) · captain score -?\d+\.\d$/);
+    expect(sum("pl-consistency")).toMatch(/^Spread ±\d+\.\d · \d+% above average$/);
     expect(sum("pl-shooting")).toMatch(/^TS% \d+\.\d · \d\.\d\d points per shot$/);
     expect(sum("pl-splits")).toMatch(/^(Home|Away) -?\d+\.\d PIR · (home|away) -?\d+\.\d$/);
     toggle(first.container, "pl-splits").click();

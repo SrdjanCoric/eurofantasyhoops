@@ -1,6 +1,7 @@
 """``member/compare.json``: the player comparison page's numbers, one entry per all-players.json row.
 
-Season values are copied from his ``all-players.json`` row, so both pages show one computation. The
+Season values are copied from his ``all-players.json`` row, and the spread of his PIR is the player
+page's (:func:`.player_cards.spread`), so the pages show one computation. The
 league ranks use the player page's rule (:mod:`.player_percentiles`) with every ranked player as the
 group, because the page compares players across positions. The file sits in ``member/``, apart
 from the public files, so it can later be served only to signed-in visitors.
@@ -11,7 +12,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Callable
 
-from . import player_percentiles, player_profile
+from . import player_cards, player_percentiles, player_profile
 from .gamelog import Line
 from .models import Player
 
@@ -98,6 +99,7 @@ def build(players: list[dict], played: dict[str, list[Line]], games: list[dict],
             "height_cm": (bio.height or None) if bio else None,
             "weight_kg": (bio.weight or None) if bio else None,
             **{key: row[key] for key in ROW_FIELDS},
+            "spread": player_cards.spread(played.get(code, [])),
             "next": _next(person["club"], difficulty["clubs"], levels.get(code, {})),
             "by_round": _by_round(rounds, played.get(code, [])),
             "percentiles": _percentiles(code, groups),

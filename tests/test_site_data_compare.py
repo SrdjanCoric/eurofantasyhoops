@@ -109,6 +109,19 @@ def test_by_round_holds_his_fantasy_points_with_the_tenth_for_a_win_and_fewer_ro
     ]
 
 
+# ---- the spread ----
+
+
+def test_spread_is_the_standard_deviation_of_his_pir_over_games_played_and_null_under_5_games():
+    lines = [line("A", r, pir=p) for r, p in enumerate([10.0, 20.0, 30.0, 10.0, 30.0], start=1)]
+    lines += [line("B", r, pir=12.0) for r in range(1, 5)]
+
+    doc = build(lines)
+
+    assert entry(doc, "A")["spread"] == pytest.approx(8.94427191)
+    assert entry(doc, "B")["spread"] is None
+
+
 # ---- the next game ----
 
 
@@ -237,6 +250,7 @@ def test_the_command_writes_the_file_with_the_all_players_values_and_it_passes_t
     difficulty = {p["code"]: p for p in test_site_data.read(out, "player-difficulty")["players"]}
     for p in doc["players"]:
         assert {k: p[k] for k in ROW} == {k: rows[p["code"]][k] for k in ROW}
+        assert p["spread"] == player_file(out, slugs(out)[p["code"]])["consistency"]["spread"]
         profile = profiles[p["code"]]
         assert [p[k] for k in ("first_names", "surname", "height_cm", "weight_kg")] == [
             profile[k] for k in ("first_names", "surname", "height_cm", "weight_kg")]
@@ -260,6 +274,8 @@ def test_the_command_writes_the_file_with_the_all_players_values_and_it_passes_t
         lambda d: d["players"][0]["by_round"][0].update(extra=1),
         lambda d: d["players"][0].update(next={"round": 1, "opponent": "BAR", "home": True}),
         lambda d: d["players"][0].update(consistency="SAFE"),
+        lambda d: d["players"][0].pop("spread"),
+        lambda d: d["players"][0].update(spread="8.9"),
     ],
 )
 def test_the_compare_schema_is_strict(edit):
@@ -280,3 +296,12 @@ def test_the_committed_sample_has_one_entry_per_sample_player_by_code_and_passes
     assert codes == sorted(codes) and set(codes) <= players
     assert doc["ranked_players"] > 100
     assert any(p["next"] is not None for p in doc["players"])
+
+
+def test_the_committed_sample_spread_is_the_one_on_each_sample_player_file():
+    doc = json.loads((SAMPLE / "member" / "compare.json").read_text(encoding="utf-8"))
+    files = [json.loads(f.read_text(encoding="utf-8")) for f in (SAMPLE / "players").glob("*.json")]
+    spreads = {f["code"]: f["consistency"]["spread"] for f in files}
+
+    assert {p["code"]: p["spread"] for p in doc["players"]} == {p["code"]: spreads[p["code"]] for p in doc["players"]}
+    assert any(p["spread"] is not None for p in doc["players"])

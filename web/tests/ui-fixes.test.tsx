@@ -106,7 +106,7 @@ describe("the all-players table's status tags", () => {
     expect(css).toMatch(/#players-table tbody tr\.out[^{]*\{[^}]*opacity:/);
   });
 
-  it("shows at most one tag after the name: Out, Doubtful or Game-time decision from the injury list, or none", () => {
+  it("shows at most one status tag after the name: Out, Doubtful or Game-time decision from the injury list, or none", () => {
     const view = renderTable(
       tableProps((data) => {
         noInjuries(data);
@@ -116,27 +116,26 @@ describe("the all-players table's status tags", () => {
         setStatus(data, d, "expected");
       }),
     );
-    const tags = (code: string) =>
-      [...view.nameCell(code).querySelectorAll(".who > span:not(.av)")].map((el) => el.textContent);
+    const tags = (code: string) => [...view.nameCell(code).querySelectorAll(".who > .pill")].map((el) => el.textContent);
     expect(tags(a)).toEqual(["Out"]);
     expect(tags(b)).toEqual(["Doubtful"]);
     expect(tags(c)).toEqual(["Game-time decision"]);
     expect(tags(d)).toEqual([]);
   });
 
-  it("never shows the consistency, small-sample or game-day tag in the name cell", () => {
+  it("never shows the consistency or game-day tag in the name cell", () => {
     const view = renderTable(
       tableProps((data) => {
         noInjuries(data);
         setStatus(data, a, "out");
         const row = data.allPlayers.players[0];
         row.consistency = "safe";
-        row.small_sample = true;
+        row.small_sample = false;
       }),
     );
     const cell = view.nameCell(a);
-    expect(cell.querySelector(".tag, .tag-small, .tag-day")).toBeNull();
-    expect(cell.textContent).not.toMatch(/SAFE|BAL|BOOM|Small sample|<8 GP/);
+    expect(cell.querySelector(".tag, .tag-day")).toBeNull();
+    expect(cell.textContent).not.toMatch(/SAFE|BAL|BOOM/);
   });
 
   it("puts the opponent and day of his club's next game in a Next game column", () => {
@@ -163,14 +162,13 @@ describe("the all-players table's status tags", () => {
 });
 
 describe("the club roster's status tag", () => {
-  it("shows at most one status tag and no small-sample tag", () => {
+  it("shows at most one status tag", () => {
     const base = clubProps("BAS");
     const [first, second, third] = base.roster.rows.map((r) => r.code);
     const props = clubProps("BAS", (data) => {
       noInjuries(data);
       setStatus(data, first, "out");
       setStatus(data, second, "gtd");
-      data.clubPages.clubs.BAS.roster.forEach((r) => (r.small_sample = true));
     });
     const view = renderClub(props);
     const card = view.section("cl-roster");
@@ -178,11 +176,10 @@ describe("the club roster's status tag", () => {
       const row = props.roster.rows.find((r) => r.code === code)!;
       return [...card.querySelectorAll("tbody tr")].find((tr) => tr.querySelector("a")?.textContent === row.name)!.children[0];
     };
-    const tags = (code: string) => [...nameCell(code).querySelectorAll(".who > span:not(.av)")].map((el) => el.textContent);
+    const tags = (code: string) => [...nameCell(code).querySelectorAll(".who > .pill")].map((el) => el.textContent);
     expect(tags(first)).toEqual(["Out"]);
     expect(tags(second)).toEqual(["Game-time decision"]);
     expect(tags(third)).toEqual([]);
-    expect(card.querySelector(".tag-small")).toBeNull();
   });
 });
 

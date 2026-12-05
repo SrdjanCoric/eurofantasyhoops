@@ -23,6 +23,7 @@
    "blocks": 0.0,
    "turnovers": 1.4,
    "consistency": "boom",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -111,6 +112,7 @@
    "blocks": 0.2727272727272727,
    "turnovers": 0.45454545454545453,
    "consistency": "safe",
+   "spread": 5.43177063501442,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -199,6 +201,7 @@
    "blocks": 0.9333333333333333,
    "turnovers": 1.8,
    "consistency": "safe",
+   "spread": 7.723869707944725,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -287,6 +290,7 @@
    "blocks": 0.14285714285714285,
    "turnovers": 1.3571428571428572,
    "consistency": "boom",
+   "spread": 6.326426213831412,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -375,6 +379,7 @@
    "blocks": 0.14285714285714285,
    "turnovers": 1.0,
    "consistency": "boom",
+   "spread": 4.825965274264037,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -463,6 +468,7 @@
    "blocks": 0.07692307692307693,
    "turnovers": 0.38461538461538464,
    "consistency": "boom",
+   "spread": 9.879750374155275,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -551,6 +557,7 @@
    "blocks": 0.09090909090909091,
    "turnovers": 0.2727272727272727,
    "consistency": "boom",
+   "spread": 3.2575405213034396,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -639,6 +646,7 @@
    "blocks": 0.0,
    "turnovers": 0.4,
    "consistency": "safe",
+   "spread": 0.6324555320336759,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -727,6 +735,7 @@
    "blocks": 0.0,
    "turnovers": 0.46153846153846156,
    "consistency": "boom",
+   "spread": 4.393378557321118,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -815,6 +824,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "safe",
+   "spread": 4.079215610874228,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -903,6 +913,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 1.2666666666666666,
    "consistency": "safe",
+   "spread": 6.610134457862443,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -991,6 +1002,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 0.6,
    "consistency": "safe",
+   "spread": 2.638026473231341,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -1079,6 +1091,7 @@
    "blocks": 0.0,
    "turnovers": 2.5,
    "consistency": "safe",
+   "spread": 7.751563370951537,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -1167,6 +1180,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 0.5333333333333333,
    "consistency": "safe",
+   "spread": 3.2513733362117265,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -1255,6 +1269,7 @@
    "blocks": 0.6,
    "turnovers": 1.1,
    "consistency": "safe",
+   "spread": 3.661966684720111,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -1343,6 +1358,7 @@
    "blocks": 0.0,
    "turnovers": 0.9285714285714286,
    "consistency": "safe",
+   "spread": 5.231868593494282,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -1431,6 +1447,7 @@
    "blocks": 0.23076923076923078,
    "turnovers": 0.5384615384615384,
    "consistency": "boom",
+   "spread": 4.370422372720551,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -1519,6 +1536,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -1607,6 +1625,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 0.6666666666666666,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -1695,6 +1714,7 @@
    "blocks": 0.0,
    "turnovers": 0.9166666666666666,
    "consistency": "boom",
+   "spread": 4.813891743590446,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -1783,6 +1803,7 @@
    "blocks": 0.0,
    "turnovers": 1.7333333333333334,
    "consistency": "safe",
+   "spread": 7.85592486952081,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -1871,6 +1892,7 @@
    "blocks": 0.125,
    "turnovers": 0.125,
    "consistency": "boom",
+   "spread": 5.509934210133547,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -1959,6 +1981,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 1.0,
    "consistency": "safe",
+   "spread": 8.559515530825852,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -2047,6 +2070,7 @@
    "blocks": 0.07692307692307693,
    "turnovers": 0.3076923076923077,
    "consistency": "bal",
+   "spread": 4.112143263825109,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -2135,6 +2159,7 @@
    "blocks": 0.0,
    "turnovers": 0.5,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -2223,6 +2248,7 @@
    "blocks": 0.0,
    "turnovers": 0.5714285714285714,
    "consistency": "bal",
+   "spread": 6.4874289740911655,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -2311,6 +2337,7 @@
    "blocks": 0.0,
    "turnovers": 0.875,
    "consistency": "boom",
+   "spread": 3.491060010942235,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -2399,6 +2426,7 @@
    "blocks": 0.7333333333333333,
    "turnovers": 1.2666666666666666,
    "consistency": "safe",
+   "spread": 8.819042476600373,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -2487,6 +2515,7 @@
    "blocks": 0.0,
    "turnovers": 0.5555555555555556,
    "consistency": "bal",
+   "spread": 7.327175444876422,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -2575,6 +2604,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 1.2666666666666666,
    "consistency": "bal",
+   "spread": 9.16418148130111,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -2663,6 +2693,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 2.5714285714285716,
    "consistency": "bal",
+   "spread": 6.554325569688264,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -2751,6 +2782,7 @@
    "blocks": 0.0,
    "turnovers": 0.5,
    "consistency": "boom",
+   "spread": 4.712120714991612,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -2839,6 +2871,7 @@
    "blocks": 0.4166666666666667,
    "turnovers": 1.4166666666666667,
    "consistency": "safe",
+   "spread": 5.3870987862979955,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -2927,6 +2960,7 @@
    "blocks": 0.125,
    "turnovers": 0.625,
    "consistency": "boom",
+   "spread": 2.9973947020704497,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -3015,6 +3049,7 @@
    "blocks": 0.0,
    "turnovers": 1.7333333333333334,
    "consistency": "bal",
+   "spread": 6.487595000374861,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -3103,6 +3138,7 @@
    "blocks": 0.35714285714285715,
    "turnovers": 1.0714285714285714,
    "consistency": "bal",
+   "spread": 9.214087490577874,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -3191,6 +3227,7 @@
    "blocks": 0.0,
    "turnovers": 0.2,
    "consistency": "safe",
+   "spread": 2.5768197453450252,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -3279,6 +3316,7 @@
    "blocks": 0.26666666666666666,
    "turnovers": 0.8666666666666667,
    "consistency": "safe",
+   "spread": 6.803920438492306,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -3367,6 +3405,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 1.0,
    "consistency": "boom",
+   "spread": 6.11496992166414,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -3455,6 +3494,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 0.5333333333333333,
    "consistency": "bal",
+   "spread": 6.454627969311804,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -3543,6 +3583,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -3631,6 +3672,7 @@
    "blocks": 0.0,
    "turnovers": 1.9090909090909092,
    "consistency": "safe",
+   "spread": 3.7986513483229416,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -3719,6 +3761,7 @@
    "blocks": 0.125,
    "turnovers": 0.375,
    "consistency": "bal",
+   "spread": 3.6033838263498934,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -3807,6 +3850,7 @@
    "blocks": 1.0666666666666667,
    "turnovers": 1.2,
    "consistency": "safe",
+   "spread": 6.857275130999355,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -3895,6 +3939,7 @@
    "blocks": 0.2,
    "turnovers": 0.0,
    "consistency": "boom",
+   "spread": 2.870540018881465,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -3983,6 +4028,7 @@
    "blocks": 0.42857142857142855,
    "turnovers": 0.42857142857142855,
    "consistency": "bal",
+   "spread": 3.010186786529354,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -4071,6 +4117,7 @@
    "blocks": 0.2,
    "turnovers": 1.6,
    "consistency": "safe",
+   "spread": 8.055432949258531,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -4159,6 +4206,7 @@
    "blocks": 0.0,
    "turnovers": 0.5,
    "consistency": "boom",
+   "spread": 2.748737083745107,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -4247,6 +4295,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 2.6666666666666665,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -4335,6 +4384,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "boom",
+   "spread": 3.7629775444453557,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -4423,6 +4473,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 0.5714285714285714,
    "consistency": "boom",
+   "spread": 5.703561365050608,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -4511,6 +4562,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -4599,6 +4651,7 @@
    "blocks": 0.375,
    "turnovers": 1.125,
    "consistency": "bal",
+   "spread": 8.692008997243576,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -4687,6 +4740,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -4775,6 +4829,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "boom",
+   "spread": 9.23834069384271,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -4863,6 +4918,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 0.4666666666666667,
    "consistency": "bal",
+   "spread": 4.735680169380811,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -4951,6 +5007,7 @@
    "blocks": 0.0,
    "turnovers": 1.1333333333333333,
    "consistency": "safe",
+   "spread": 7.685462024537773,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -5039,6 +5096,7 @@
    "blocks": 0.0,
    "turnovers": 0.3333333333333333,
    "consistency": "boom",
+   "spread": 4.175176495123542,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -5127,6 +5185,7 @@
    "blocks": 0.0,
    "turnovers": 1.4,
    "consistency": "bal",
+   "spread": 5.605552802554109,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -5215,6 +5274,7 @@
    "blocks": 0.6153846153846154,
    "turnovers": 0.5384615384615384,
    "consistency": "boom",
+   "spread": 4.281744192888376,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -5303,6 +5363,7 @@
    "blocks": 0.4,
    "turnovers": 0.3,
    "consistency": "boom",
+   "spread": 4.853406592853679,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -5391,6 +5452,7 @@
    "blocks": 0.0,
    "turnovers": 0.25,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -5479,6 +5541,7 @@
    "blocks": 0.4666666666666667,
    "turnovers": 0.7333333333333333,
    "consistency": "safe",
+   "spread": 6.046486583132389,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -5567,6 +5630,7 @@
    "blocks": 0.0,
    "turnovers": 0.9166666666666666,
    "consistency": "boom",
+   "spread": 4.440970864824743,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -5655,6 +5719,7 @@
    "blocks": 0.09090909090909091,
    "turnovers": 1.3636363636363635,
    "consistency": "boom",
+   "spread": 4.50160669205089,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -5743,6 +5808,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 2.6666666666666665,
    "consistency": "safe",
+   "spread": 9.733604448278939,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -5831,6 +5897,7 @@
    "blocks": 0.0,
    "turnovers": 1.3333333333333333,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -5919,6 +5986,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "boom",
+   "spread": 3.461845606031557,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -6007,6 +6075,7 @@
    "blocks": 0.0,
    "turnovers": 1.2222222222222223,
    "consistency": "safe",
+   "spread": 3.402976184691901,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -6095,6 +6164,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -6183,6 +6253,7 @@
    "blocks": 0.0,
    "turnovers": 1.6363636363636365,
    "consistency": "bal",
+   "spread": 7.113019142552201,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -6271,6 +6342,7 @@
    "blocks": 0.07692307692307693,
    "turnovers": 0.7692307692307693,
    "consistency": "bal",
+   "spread": 6.033437400346947,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -6359,6 +6431,7 @@
    "blocks": 0.0,
    "turnovers": 0.2857142857142857,
    "consistency": "safe",
+   "spread": 6.094494002200441,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -6447,6 +6520,7 @@
    "blocks": 0.14285714285714285,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": 8.211490207542807,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -6535,6 +6609,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -6623,6 +6698,7 @@
    "blocks": 0.0,
    "turnovers": 0.8,
    "consistency": "boom",
+   "spread": 0.8,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -6711,6 +6787,7 @@
    "blocks": 0.0,
    "turnovers": 1.8571428571428572,
    "consistency": "safe",
+   "spread": 5.959471966747472,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -6799,6 +6876,7 @@
    "blocks": 0.2857142857142857,
    "turnovers": 1.5,
    "consistency": "boom",
+   "spread": 4.626908689791558,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -6887,6 +6965,7 @@
    "blocks": 0.6666666666666666,
    "turnovers": 0.6666666666666666,
    "consistency": "bal",
+   "spread": 7.469642264228961,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -6975,6 +7054,7 @@
    "blocks": 0.0,
    "turnovers": 0.5,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -7063,6 +7143,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 0.14285714285714285,
    "consistency": "boom",
+   "spread": 3.1208646107076397,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -7151,6 +7232,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 0.9333333333333333,
    "consistency": "safe",
+   "spread": 8.315981935740094,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -7239,6 +7321,7 @@
    "blocks": 0.0,
    "turnovers": 0.6666666666666666,
    "consistency": "safe",
+   "spread": 4.590902840279774,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -7327,6 +7410,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -7415,6 +7499,7 @@
    "blocks": 0.15384615384615385,
    "turnovers": 1.1538461538461537,
    "consistency": "boom",
+   "spread": 8.251949742710083,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -7503,6 +7588,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 0.08333333333333333,
    "consistency": "bal",
+   "spread": 4.968651728587948,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -7591,6 +7677,7 @@
    "blocks": 0.2,
    "turnovers": 2.7333333333333334,
    "consistency": "safe",
+   "spread": 7.8272157324587,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -7679,6 +7766,7 @@
    "blocks": 0.0,
    "turnovers": 2.5,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -7767,6 +7855,7 @@
    "blocks": 0.0,
    "turnovers": 0.5,
    "consistency": "boom",
+   "spread": 4.6785562825394,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -7855,6 +7944,7 @@
    "blocks": 0.5,
    "turnovers": 0.6666666666666666,
    "consistency": "boom",
+   "spread": 7.088723439378913,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -7943,6 +8033,7 @@
    "blocks": 0.0,
    "turnovers": 1.9333333333333333,
    "consistency": "safe",
+   "spread": 6.499230723708768,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -8031,6 +8122,7 @@
    "blocks": 0.0,
    "turnovers": 1.4285714285714286,
    "consistency": "boom",
+   "spread": 6.326571757601555,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -8119,6 +8211,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": 1.5,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -8207,6 +8300,7 @@
    "blocks": 0.6,
    "turnovers": 0.4,
    "consistency": "safe",
+   "spread": 6.518419740885619,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -8295,6 +8389,7 @@
    "blocks": 0.25,
    "turnovers": 1.25,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -8383,6 +8478,7 @@
    "blocks": 0.09090909090909091,
    "turnovers": 0.2727272727272727,
    "consistency": "boom",
+   "spread": 6.513812406426493,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -8471,6 +8567,7 @@
    "blocks": 0.5555555555555556,
    "turnovers": 0.8888888888888888,
    "consistency": "boom",
+   "spread": 4.428247395979588,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -8559,6 +8656,7 @@
    "blocks": 0.0,
    "turnovers": 0.75,
    "consistency": "bal",
+   "spread": 7.088233599110257,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -8647,6 +8745,7 @@
    "blocks": 0.0,
    "turnovers": 1.125,
    "consistency": "boom",
+   "spread": 5.2141634036535525,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -8735,6 +8834,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -8823,6 +8923,7 @@
    "blocks": 0.15384615384615385,
    "turnovers": 1.0769230769230769,
    "consistency": "safe",
+   "spread": 8.179836320014125,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -8911,6 +9012,7 @@
    "blocks": 0.5,
    "turnovers": 1.7142857142857142,
    "consistency": "safe",
+   "spread": 6.0592314458424275,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -8999,6 +9101,7 @@
    "blocks": 0.2,
    "turnovers": 0.8666666666666667,
    "consistency": "bal",
+   "spread": 8.488947062046165,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -9087,6 +9190,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -9175,6 +9279,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 0.8571428571428571,
    "consistency": "boom",
+   "spread": 7.254836528911213,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -9263,6 +9368,7 @@
    "blocks": 0.3076923076923077,
    "turnovers": 1.4615384615384615,
    "consistency": "safe",
+   "spread": 4.552166761249221,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -9351,6 +9457,7 @@
    "blocks": 0.0,
    "turnovers": 2.0714285714285716,
    "consistency": "safe",
+   "spread": 6.231244046485734,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -9439,6 +9546,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -9527,6 +9635,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -9615,6 +9724,7 @@
    "blocks": 0.0,
    "turnovers": 0.3333333333333333,
    "consistency": "boom",
+   "spread": 4.031128874149275,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -9703,6 +9813,7 @@
    "blocks": 0.0,
    "turnovers": 2.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -9791,6 +9902,7 @@
    "blocks": 1.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -9879,6 +9991,7 @@
    "blocks": 0.26666666666666666,
    "turnovers": 1.0666666666666667,
    "consistency": "bal",
+   "spread": 5.531449970442669,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -9967,6 +10080,7 @@
    "blocks": 0.6363636363636364,
    "turnovers": 0.9090909090909091,
    "consistency": "safe",
+   "spread": 6.61078507734467,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -10055,6 +10169,7 @@
    "blocks": 0.0,
    "turnovers": 1.1333333333333333,
    "consistency": "bal",
+   "spread": 9.98576764978815,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -10143,6 +10258,7 @@
    "blocks": 0.26666666666666666,
    "turnovers": 0.8,
    "consistency": "safe",
+   "spread": 6.607739569794062,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -10231,6 +10347,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 2.1333333333333333,
    "consistency": "safe",
+   "spread": 11.7824728587282,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -10319,6 +10436,7 @@
    "blocks": 0.0,
    "turnovers": 1.2,
    "consistency": "bal",
+   "spread": 10.69579356569675,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -10407,6 +10525,7 @@
    "blocks": 0.0,
    "turnovers": 1.6,
    "consistency": "safe",
+   "spread": 9.21737489744233,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -10495,6 +10614,7 @@
    "blocks": 0.0,
    "turnovers": 2.0,
    "consistency": "safe",
+   "spread": 6.21825270205921,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -10583,6 +10703,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 1.4285714285714286,
    "consistency": "boom",
+   "spread": 9.953206846570216,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -10671,6 +10792,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 2.1666666666666665,
    "consistency": "safe",
+   "spread": 7.909207011803114,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -10759,6 +10881,7 @@
    "blocks": 0.0,
    "turnovers": 0.125,
    "consistency": "boom",
+   "spread": 5.2141634036535525,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -10847,6 +10970,7 @@
    "blocks": 0.0,
    "turnovers": 0.3333333333333333,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -10935,6 +11059,7 @@
    "blocks": 0.0,
    "turnovers": 1.6666666666666667,
    "consistency": "bal",
+   "spread": 4.13991411612474,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -11023,6 +11148,7 @@
    "blocks": 0.2,
    "turnovers": 0.2,
    "consistency": "boom",
+   "spread": 4.791659420284375,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -11111,6 +11237,7 @@
    "blocks": 0.4,
    "turnovers": 0.6,
    "consistency": "safe",
+   "spread": 3.9544601530475454,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -11199,6 +11326,7 @@
    "blocks": 1.0,
    "turnovers": 1.0833333333333333,
    "consistency": "safe",
+   "spread": 6.713895209853137,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -11287,6 +11415,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 1.5333333333333334,
    "consistency": "bal",
+   "spread": 3.714236873915765,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -11375,6 +11504,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 1.1333333333333333,
    "consistency": "bal",
+   "spread": 5.239168721170267,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -11463,6 +11593,7 @@
    "blocks": 0.0,
    "turnovers": 0.2,
    "consistency": "boom",
+   "spread": 4.567518168789504,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -11551,6 +11682,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 0.8666666666666667,
    "consistency": "safe",
+   "spread": 6.2311047709588925,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -11639,6 +11771,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -11727,6 +11860,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 1.7857142857142858,
    "consistency": "safe",
+   "spread": 7.030545599636733,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -11815,6 +11949,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 0.2,
    "consistency": "boom",
+   "spread": 4.999555535800713,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -11903,6 +12038,7 @@
    "blocks": 0.0,
    "turnovers": 1.4285714285714286,
    "consistency": "boom",
+   "spread": 3.0572763655760995,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -11991,6 +12127,7 @@
    "blocks": 0.0,
    "turnovers": 2.0,
    "consistency": "bal",
+   "spread": 6.073622386096199,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -12079,6 +12216,7 @@
    "blocks": 0.0,
    "turnovers": 2.1333333333333333,
    "consistency": "safe",
+   "spread": 8.201354901613648,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -12167,6 +12305,7 @@
    "blocks": 0.4,
    "turnovers": 1.2666666666666666,
    "consistency": "boom",
+   "spread": 7.054076835419359,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -12255,6 +12394,7 @@
    "blocks": 0.16666666666666666,
    "turnovers": 0.6666666666666666,
    "consistency": "bal",
+   "spread": 7.92464510246358,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -12343,6 +12483,7 @@
    "blocks": 0.2,
    "turnovers": 2.4,
    "consistency": "boom",
+   "spread": 6.241794613730894,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -12431,6 +12572,7 @@
    "blocks": 0.21428571428571427,
    "turnovers": 0.42857142857142855,
    "consistency": "safe",
+   "spread": 6.76573336224493,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -12519,6 +12661,7 @@
    "blocks": 0.5,
    "turnovers": 0.14285714285714285,
    "consistency": "bal",
+   "spread": 6.912812904203376,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -12607,6 +12750,7 @@
    "blocks": 0.6,
    "turnovers": 1.5,
    "consistency": "safe",
+   "spread": 6.10655385630881,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -12695,6 +12839,7 @@
    "blocks": 0.15384615384615385,
    "turnovers": 0.7692307692307693,
    "consistency": "bal",
+   "spread": 5.312459150169742,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -12783,6 +12928,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 1.8,
    "consistency": "safe",
+   "spread": 4.166533331199932,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -12871,6 +13017,7 @@
    "blocks": 0.0,
    "turnovers": 0.4444444444444444,
    "consistency": "boom",
+   "spread": 3.3333333333333335,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -12959,6 +13106,7 @@
    "blocks": 0.0,
    "turnovers": 1.3333333333333333,
    "consistency": "safe",
+   "spread": 7.509178057686528,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -13047,6 +13195,7 @@
    "blocks": 0.35714285714285715,
    "turnovers": 0.5714285714285714,
    "consistency": "bal",
+   "spread": 6.544977822260176,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -13135,6 +13284,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 1.6666666666666667,
    "consistency": "safe",
+   "spread": 7.097417370659086,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -13223,6 +13373,7 @@
    "blocks": 0.0,
    "turnovers": 1.375,
    "consistency": "bal",
+   "spread": 4.655477353371521,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -13311,6 +13462,7 @@
    "blocks": 0.4666666666666667,
    "turnovers": 1.0666666666666667,
    "consistency": "safe",
+   "spread": 6.007402840570032,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -13399,6 +13551,7 @@
    "blocks": 0.4,
    "turnovers": 0.26666666666666666,
    "consistency": "safe",
+   "spread": 5.082984821330627,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -13487,6 +13640,7 @@
    "blocks": 0.6923076923076923,
    "turnovers": 0.8461538461538461,
    "consistency": "safe",
+   "spread": 6.933325747226922,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -13575,6 +13729,7 @@
    "blocks": 0.2,
    "turnovers": 2.066666666666667,
    "consistency": "safe",
+   "spread": 9.136009340333812,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -13663,6 +13818,7 @@
    "blocks": 1.1818181818181819,
    "turnovers": 1.6363636363636365,
    "consistency": "safe",
+   "spread": 7.755563185905877,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -13751,6 +13907,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 1.8,
    "consistency": "safe",
+   "spread": 6.967856227575542,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -13839,6 +13996,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 1.4666666666666666,
    "consistency": "bal",
+   "spread": 8.866917289691058,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -13927,6 +14085,7 @@
    "blocks": 0.0,
    "turnovers": 1.5,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -14015,6 +14174,7 @@
    "blocks": 0.0,
    "turnovers": 0.9166666666666666,
    "consistency": "boom",
+   "spread": 3.875671984744495,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -14103,6 +14263,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -14191,6 +14352,7 @@
    "blocks": 0.7857142857142857,
    "turnovers": 0.5,
    "consistency": "bal",
+   "spread": 5.557216305059979,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -14279,6 +14441,7 @@
    "blocks": 0.08333333333333333,
    "turnovers": 1.0,
    "consistency": "boom",
+   "spread": 5.005552472560402,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -14367,6 +14530,7 @@
    "blocks": 0.2727272727272727,
    "turnovers": 1.5454545454545454,
    "consistency": "boom",
+   "spread": 8.922068470098399,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -14455,6 +14619,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 0.4,
    "consistency": "bal",
+   "spread": 5.469768491164756,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -14543,6 +14708,7 @@
    "blocks": 0.0,
    "turnovers": 0.6666666666666666,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -14631,6 +14797,7 @@
    "blocks": 0.125,
    "turnovers": 1.0,
    "consistency": "boom",
+   "spread": 3.4977671449083054,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -14719,6 +14886,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 0.5333333333333333,
    "consistency": "boom",
+   "spread": 5.143353150684198,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -14807,6 +14975,7 @@
    "blocks": 0.0,
    "turnovers": 0.8,
    "consistency": "boom",
+   "spread": 9.185447674424575,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -14895,6 +15064,7 @@
    "blocks": 0.26666666666666666,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": 5.926962872238098,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -14983,6 +15153,7 @@
    "blocks": 0.0,
    "turnovers": 2.2,
    "consistency": "safe",
+   "spread": 6.253570408745939,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -15071,6 +15242,7 @@
    "blocks": 0.0,
    "turnovers": 0.9333333333333333,
    "consistency": "boom",
+   "spread": 9.267865629870414,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -15159,6 +15331,7 @@
    "blocks": 0.0,
    "turnovers": 0.125,
    "consistency": "boom",
+   "spread": 5.809475019311125,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -15247,6 +15420,7 @@
    "blocks": 0.3076923076923077,
    "turnovers": 0.8461538461538461,
    "consistency": "bal",
+   "spread": 9.152876483870745,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -15335,6 +15509,7 @@
    "blocks": 1.4,
    "turnovers": 0.9333333333333333,
    "consistency": "safe",
+   "spread": 6.478682993736716,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -15423,6 +15598,7 @@
    "blocks": 0.2727272727272727,
    "turnovers": 0.8181818181818182,
    "consistency": "bal",
+   "spread": 4.418219229171951,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -15511,6 +15687,7 @@
    "blocks": 0.0,
    "turnovers": 1.3333333333333333,
    "consistency": "bal",
+   "spread": 4.988876515698588,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -15599,6 +15776,7 @@
    "blocks": 0.0,
    "turnovers": 0.8,
    "consistency": "bal",
+   "spread": 7.490129559381902,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -15687,6 +15865,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 2.0,
    "consistency": "safe",
+   "spread": 5.259488779550939,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -15775,6 +15954,7 @@
    "blocks": 0.2,
    "turnovers": 0.8,
    "consistency": "safe",
+   "spread": 6.872166082587547,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -15863,6 +16043,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 1.1333333333333333,
    "consistency": "safe",
+   "spread": 5.669467095138408,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -15951,6 +16132,7 @@
    "blocks": 0.0,
    "turnovers": 0.2,
    "consistency": "safe",
+   "spread": 4.346134936801766,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -16039,6 +16221,7 @@
    "blocks": 0.1111111111111111,
    "turnovers": 0.6666666666666666,
    "consistency": "safe",
+   "spread": 4.139541335599368,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -16127,6 +16310,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 0.6,
    "consistency": "bal",
+   "spread": 4.499433070863892,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -16215,6 +16399,7 @@
    "blocks": 0.08333333333333333,
    "turnovers": 3.0,
    "consistency": "safe",
+   "spread": 9.366014212151411,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -16303,6 +16488,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 0.8,
    "consistency": "bal",
+   "spread": 6.965310872858121,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -16391,6 +16577,7 @@
    "blocks": 0.0,
    "turnovers": 1.8666666666666667,
    "consistency": "bal",
+   "spread": 7.656515018088989,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -16479,6 +16666,7 @@
    "blocks": 0.14285714285714285,
    "turnovers": 0.8571428571428571,
    "consistency": "boom",
+   "spread": 4.15515416349971,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -16567,6 +16755,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 0.4166666666666667,
    "consistency": "safe",
+   "spread": 5.051797814345384,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -16655,6 +16844,7 @@
    "blocks": 0.2,
    "turnovers": 0.9333333333333333,
    "consistency": "safe",
+   "spread": 5.521756597167911,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -16743,6 +16933,7 @@
    "blocks": 1.0,
    "turnovers": 1.3333333333333333,
    "consistency": "bal",
+   "spread": 9.225076737693108,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -16831,6 +17022,7 @@
    "blocks": 0.14285714285714285,
    "turnovers": 0.8571428571428571,
    "consistency": "safe",
+   "spread": 4.015276949301485,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -16919,6 +17111,7 @@
    "blocks": 0.18181818181818182,
    "turnovers": 0.9090909090909091,
    "consistency": "boom",
+   "spread": 6.515081042606879,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -17007,6 +17200,7 @@
    "blocks": 0.0,
    "turnovers": 3.0,
    "consistency": "safe",
+   "spread": 8.089344843681719,
    "next": {
     "round": 16,
     "opponent": "OLY",
@@ -17095,6 +17289,7 @@
    "blocks": 1.2666666666666666,
    "turnovers": 1.3333333333333333,
    "consistency": "safe",
+   "spread": 8.328265125462806,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -17183,6 +17378,7 @@
    "blocks": 0.6,
    "turnovers": 1.8666666666666667,
    "consistency": "safe",
+   "spread": 6.540298938434056,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -17271,6 +17467,7 @@
    "blocks": 0.6,
    "turnovers": 2.2666666666666666,
    "consistency": "safe",
+   "spread": 10.588463323615734,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -17359,6 +17556,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -17447,6 +17645,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "boom",
+   "spread": 6.215150776413531,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -17535,6 +17734,7 @@
    "blocks": 0.4,
    "turnovers": 1.2,
    "consistency": "bal",
+   "spread": 3.97994974842648,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -17623,6 +17823,7 @@
    "blocks": 1.4615384615384615,
    "turnovers": 1.8461538461538463,
    "consistency": "bal",
+   "spread": 9.371365173073803,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -17711,6 +17912,7 @@
    "blocks": 0.26666666666666666,
    "turnovers": 0.6666666666666666,
    "consistency": "bal",
+   "spread": 5.2,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -17799,6 +18001,7 @@
    "blocks": 0.07692307692307693,
    "turnovers": 1.0769230769230769,
    "consistency": "bal",
+   "spread": 7.592027982620249,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -17887,6 +18090,7 @@
    "blocks": 0.125,
    "turnovers": 1.25,
    "consistency": "safe",
+   "spread": 5.11737237261468,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -17975,6 +18179,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 0.7142857142857143,
    "consistency": "bal",
+   "spread": 5.440306864094175,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -18063,6 +18268,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 1.6666666666666667,
    "consistency": "safe",
+   "spread": 4.318435930853773,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -18151,6 +18357,7 @@
    "blocks": 0.23076923076923078,
    "turnovers": 0.7692307692307693,
    "consistency": "bal",
+   "spread": 4.180824074369598,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -18239,6 +18446,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 1.8666666666666667,
    "consistency": "safe",
+   "spread": 10.642472561497268,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -18327,6 +18535,7 @@
    "blocks": 0.0,
    "turnovers": 1.9230769230769231,
    "consistency": "bal",
+   "spread": 10.36722190081935,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -18415,6 +18624,7 @@
    "blocks": 0.14285714285714285,
    "turnovers": 0.35714285714285715,
    "consistency": "boom",
+   "spread": 4.056363104143053,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -18503,6 +18713,7 @@
    "blocks": 0.6,
    "turnovers": 0.7333333333333333,
    "consistency": "bal",
+   "spread": 6.207522318391883,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -18591,6 +18802,7 @@
    "blocks": 0.0,
    "turnovers": 2.0833333333333335,
    "consistency": "bal",
+   "spread": 9.413371885139453,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -18679,6 +18891,7 @@
    "blocks": 0.1,
    "turnovers": 0.2,
    "consistency": "boom",
+   "spread": 2.5079872407968904,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -18767,6 +18980,7 @@
    "blocks": 0.38461538461538464,
    "turnovers": 1.2307692307692308,
    "consistency": "boom",
+   "spread": 7.331540035350065,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -18855,6 +19069,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 1.2666666666666666,
    "consistency": "safe",
+   "spread": 7.072953178599917,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -18943,6 +19158,7 @@
    "blocks": 0.2222222222222222,
    "turnovers": 0.3333333333333333,
    "consistency": "safe",
+   "spread": 5.517648452415616,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -19031,6 +19247,7 @@
    "blocks": 0.08333333333333333,
    "turnovers": 1.4166666666666667,
    "consistency": "bal",
+   "spread": 6.4960254854363075,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -19119,6 +19336,7 @@
    "blocks": 0.0,
    "turnovers": 1.4,
    "consistency": "boom",
+   "spread": 11.584280536811752,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -19207,6 +19425,7 @@
    "blocks": 0.125,
    "turnovers": 1.25,
    "consistency": "bal",
+   "spread": 11.551128578133456,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -19295,6 +19514,7 @@
    "blocks": 1.1428571428571428,
    "turnovers": 1.5,
    "consistency": "boom",
+   "spread": 9.006800152084637,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -19383,6 +19603,7 @@
    "blocks": 0.4166666666666667,
    "turnovers": 1.5833333333333333,
    "consistency": "bal",
+   "spread": 8.391050126308519,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -19471,6 +19692,7 @@
    "blocks": 0.26666666666666666,
    "turnovers": 3.066666666666667,
    "consistency": "safe",
+   "spread": 6.1478090044792015,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -19559,6 +19781,7 @@
    "blocks": 0.5,
    "turnovers": 0.5,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "BAS",
@@ -19647,6 +19870,7 @@
    "blocks": 0.0,
    "turnovers": 1.3333333333333333,
    "consistency": "safe",
+   "spread": 7.279261935181867,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -19735,6 +19959,7 @@
    "blocks": 0.26666666666666666,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": 7.136068202291448,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -19823,6 +20048,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 1.2,
    "consistency": "bal",
+   "spread": 7.485096303099024,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -19911,6 +20137,7 @@
    "blocks": 0.0,
    "turnovers": 0.42857142857142855,
    "consistency": "boom",
+   "spread": 2.602981022612657,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -19999,6 +20226,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 1.3333333333333333,
    "consistency": "bal",
+   "spread": 7.779174477767905,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -20087,6 +20315,7 @@
    "blocks": 0.2857142857142857,
    "turnovers": 0.35714285714285715,
    "consistency": "safe",
+   "spread": 4.423960733486292,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -20175,6 +20404,7 @@
    "blocks": 0.06666666666666667,
    "turnovers": 2.466666666666667,
    "consistency": "safe",
+   "spread": 6.392356546862997,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -20263,6 +20493,7 @@
    "blocks": 0.6666666666666666,
    "turnovers": 1.3333333333333333,
    "consistency": "safe",
+   "spread": 4.988876515698588,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -20351,6 +20582,7 @@
    "blocks": 0.5333333333333333,
    "turnovers": 1.4,
    "consistency": "safe",
+   "spread": 5.012872319228657,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -20439,6 +20671,7 @@
    "blocks": 0.09090909090909091,
    "turnovers": 0.45454545454545453,
    "consistency": "boom",
+   "spread": 4.4887370529558215,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -20527,6 +20760,7 @@
    "blocks": 0.5,
    "turnovers": 0.4166666666666667,
    "consistency": "bal",
+   "spread": 4.760952285695233,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -20615,6 +20849,7 @@
    "blocks": 0.5454545454545454,
    "turnovers": 0.7272727272727273,
    "consistency": "safe",
+   "spread": 4.09998992137443,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -20703,6 +20938,7 @@
    "blocks": 0.8571428571428571,
    "turnovers": 0.5,
    "consistency": "boom",
+   "spread": 4.891727106333737,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -20791,6 +21027,7 @@
    "blocks": 0.1,
    "turnovers": 0.7,
    "consistency": "bal",
+   "spread": 3.556683848755748,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -20879,6 +21116,7 @@
    "blocks": 0.0,
    "turnovers": 0.42857142857142855,
    "consistency": "boom",
+   "spread": 3.890872509976251,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -20967,6 +21205,7 @@
    "blocks": 0.0,
    "turnovers": 0.3333333333333333,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -21055,6 +21294,7 @@
    "blocks": 1.2,
    "turnovers": 0.2,
    "consistency": "bal",
+   "spread": 5.74108003776293,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -21143,6 +21383,7 @@
    "blocks": 0.15384615384615385,
    "turnovers": 1.0769230769230769,
    "consistency": "boom",
+   "spread": 6.573210828181002,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -21231,6 +21472,7 @@
    "blocks": 1.7333333333333334,
    "turnovers": 0.6666666666666666,
    "consistency": "safe",
+   "spread": 6.913432979031152,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -21319,6 +21561,7 @@
    "blocks": 0.16666666666666666,
    "turnovers": 0.9166666666666666,
    "consistency": "boom",
+   "spread": 4.386690729417285,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -21407,6 +21650,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -21495,6 +21739,7 @@
    "blocks": 0.14285714285714285,
    "turnovers": 0.2857142857142857,
    "consistency": "boom",
+   "spread": 2.581988897471611,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -21583,6 +21828,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 1.9333333333333333,
    "consistency": "safe",
+   "spread": 8.040453276332677,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -21671,6 +21917,7 @@
    "blocks": 0.6666666666666666,
    "turnovers": 0.9333333333333333,
    "consistency": "safe",
+   "spread": 4.150501977672901,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -21759,6 +22006,7 @@
    "blocks": 0.5,
    "turnovers": 0.75,
    "consistency": "bal",
+   "spread": 6.5590268587141285,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -21847,6 +22095,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 2.0,
    "consistency": "boom",
+   "spread": 7.317856271351827,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -21935,6 +22184,7 @@
    "blocks": 0.21428571428571427,
    "turnovers": 1.4285714285714286,
    "consistency": "boom",
+   "spread": 8.086269541762803,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -22023,6 +22273,7 @@
    "blocks": 0.45454545454545453,
    "turnovers": 1.4545454545454546,
    "consistency": "bal",
+   "spread": 7.561319575246656,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -22111,6 +22362,7 @@
    "blocks": 0.38461538461538464,
    "turnovers": 2.1538461538461537,
    "consistency": "safe",
+   "spread": 7.168306312136457,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -22199,6 +22451,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 1.7142857142857142,
    "consistency": "bal",
+   "spread": 7.099462434854158,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -22287,6 +22540,7 @@
    "blocks": 0.25,
    "turnovers": 2.4166666666666665,
    "consistency": "safe",
+   "spread": 7.410109460879928,
    "next": {
     "round": 16,
     "opponent": "ULK",
@@ -22375,6 +22629,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "boom",
+   "spread": 1.8328597873268975,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -22463,6 +22718,7 @@
    "blocks": 0.14285714285714285,
    "turnovers": 0.8571428571428571,
    "consistency": "boom",
+   "spread": 3.6421567954234177,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -22551,6 +22807,7 @@
    "blocks": 0.0,
    "turnovers": 0.3333333333333333,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -22639,6 +22896,7 @@
    "blocks": 0.0,
    "turnovers": 1.0714285714285714,
    "consistency": "boom",
+   "spread": 8.580285646477506,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -22727,6 +22985,7 @@
    "blocks": 0.5333333333333333,
    "turnovers": 0.6,
    "consistency": "safe",
+   "spread": 4.668571040003092,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -22815,6 +23074,7 @@
    "blocks": 0.0,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -22903,6 +23163,7 @@
    "blocks": 0.375,
    "turnovers": 0.25,
    "consistency": "bal",
+   "spread": 3.7416573867739413,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -22991,6 +23252,7 @@
    "blocks": 0.2,
    "turnovers": 0.5,
    "consistency": "boom",
+   "spread": 5.020943790086668,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -23079,6 +23341,7 @@
    "blocks": 0.16666666666666666,
    "turnovers": 1.4166666666666667,
    "consistency": "boom",
+   "spread": 6.751028728193125,
    "next": {
     "round": 16,
     "opponent": "MIL",
@@ -23167,6 +23430,7 @@
    "blocks": 0.4444444444444444,
    "turnovers": 0.5555555555555556,
    "consistency": "boom",
+   "spread": 7.453559924999299,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -23255,6 +23519,7 @@
    "blocks": 0.2,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": 6.1042790092051185,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -23343,6 +23608,7 @@
    "blocks": 0.25,
    "turnovers": 1.75,
    "consistency": "bal",
+   "spread": 9.591663046625438,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -23431,6 +23697,7 @@
    "blocks": 0.07692307692307693,
    "turnovers": 2.0,
    "consistency": "safe",
+   "spread": 4.172323576098651,
    "next": {
     "round": 16,
     "opponent": "ZAL",
@@ -23519,6 +23786,7 @@
    "blocks": 0.13333333333333333,
    "turnovers": 1.6,
    "consistency": "safe",
+   "spread": 6.205374015050718,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -23607,6 +23875,7 @@
    "blocks": 0.16666666666666666,
    "turnovers": 0.8333333333333334,
    "consistency": "bal",
+   "spread": 5.497474167490214,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -23695,6 +23964,7 @@
    "blocks": 0.2857142857142857,
    "turnovers": 0.0,
    "consistency": "boom",
+   "spread": 3.4106675389466634,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -23783,6 +24053,7 @@
    "blocks": 0.07692307692307693,
    "turnovers": 0.6923076923076923,
    "consistency": "boom",
+   "spread": 6.644836051690527,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -23871,6 +24142,7 @@
    "blocks": 0.0,
    "turnovers": 0.9230769230769231,
    "consistency": "safe",
+   "spread": 2.8116410588457024,
    "next": {
     "round": 16,
     "opponent": "RED",
@@ -23959,6 +24231,7 @@
    "blocks": 0.25,
    "turnovers": 0.5,
    "consistency": "bal",
+   "spread": 7.327175444876422,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -24047,6 +24320,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 0.6,
    "consistency": "bal",
+   "spread": 5.74108003776293,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -24135,6 +24409,7 @@
    "blocks": 0.0,
    "turnovers": 0.5,
    "consistency": "boom",
+   "spread": 7.654863733307746,
    "next": {
     "round": 16,
     "opponent": "MUN",
@@ -24223,6 +24498,7 @@
    "blocks": 1.0,
    "turnovers": 1.3333333333333333,
    "consistency": "boom",
+   "spread": 10.05186549850325,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -24311,6 +24587,7 @@
    "blocks": 0.18181818181818182,
    "turnovers": 1.3636363636363635,
    "consistency": "bal",
+   "spread": 7.467261881037787,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -24399,6 +24676,7 @@
    "blocks": 0.16666666666666666,
    "turnovers": 0.0,
    "consistency": "bal",
+   "spread": 5.70574758954123,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -24487,6 +24765,7 @@
    "blocks": 0.0,
    "turnovers": 1.4,
    "consistency": "boom",
+   "spread": 5.140687372975201,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -24575,6 +24854,7 @@
    "blocks": 0.0,
    "turnovers": 1.4,
    "consistency": "safe",
+   "spread": 5.322488974989886,
    "next": {
     "round": 16,
     "opponent": "TEL",
@@ -24663,6 +24943,7 @@
    "blocks": 0.2,
    "turnovers": 0.9333333333333333,
    "consistency": "boom",
+   "spread": 6.699917080747261,
    "next": {
     "round": 16,
     "opponent": "VIR",
@@ -24751,6 +25032,7 @@
    "blocks": 0.0,
    "turnovers": 0.25,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -24839,6 +25121,7 @@
    "blocks": 0.26666666666666666,
    "turnovers": 0.8666666666666667,
    "consistency": "bal",
+   "spread": 6.530611678004511,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -24927,6 +25210,7 @@
    "blocks": 0.26666666666666666,
    "turnovers": 1.7333333333333334,
    "consistency": "bal",
+   "spread": 7.169069364677368,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -25015,6 +25299,7 @@
    "blocks": 0.2,
    "turnovers": 0.4666666666666667,
    "consistency": "boom",
+   "spread": 5.585696017507576,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -25103,6 +25388,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 0.9333333333333333,
    "consistency": "bal",
+   "spread": 4.531372124791048,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -25191,6 +25477,7 @@
    "blocks": 0.42857142857142855,
    "turnovers": 1.1428571428571428,
    "consistency": "bal",
+   "spread": 5.667666978536392,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -25279,6 +25566,7 @@
    "blocks": 0.16666666666666666,
    "turnovers": 0.4166666666666667,
    "consistency": "boom",
+   "spread": 5.880759588125783,
    "next": {
     "round": 16,
     "opponent": "PAR",
@@ -25367,6 +25655,7 @@
    "blocks": 0.0,
    "turnovers": 1.4166666666666667,
    "consistency": "boom",
+   "spread": 9.682099749308286,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -25455,6 +25744,7 @@
    "blocks": 0.625,
    "turnovers": 0.125,
    "consistency": "boom",
+   "spread": 5.165994579942956,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -25543,6 +25833,7 @@
    "blocks": 0.0,
    "turnovers": 0.2727272727272727,
    "consistency": "boom",
+   "spread": 4.58167387940151,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -25631,6 +25922,7 @@
    "blocks": 0.09090909090909091,
    "turnovers": 0.7272727272727273,
    "consistency": "boom",
+   "spread": 6.74812493087114,
    "next": {
     "round": 16,
     "opponent": "ASV",
@@ -25719,6 +26011,7 @@
    "blocks": 0.15384615384615385,
    "turnovers": 0.5384615384615384,
    "consistency": "boom",
+   "spread": 8.430713082350927,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -25807,6 +26100,7 @@
    "blocks": 0.21428571428571427,
    "turnovers": 2.142857142857143,
    "consistency": "boom",
+   "spread": 6.799756347879867,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -25895,6 +26189,7 @@
    "blocks": 0.2727272727272727,
    "turnovers": 1.7272727272727273,
    "consistency": "bal",
+   "spread": 9.421252570651102,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -25983,6 +26278,7 @@
    "blocks": 0.0,
    "turnovers": 1.5833333333333333,
    "consistency": "safe",
+   "spread": 5.922532303743804,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -26071,6 +26367,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 1.2142857142857142,
    "consistency": "safe",
+   "spread": 6.268168857681035,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -26159,6 +26456,7 @@
    "blocks": 0.07142857142857142,
    "turnovers": 1.9285714285714286,
    "consistency": "boom",
+   "spread": 9.8045998141073,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -26247,6 +26545,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 1.75,
    "consistency": "safe",
+   "spread": 5.720334100576838,
    "next": {
     "round": 16,
     "opponent": "HTA",
@@ -26335,6 +26634,7 @@
    "blocks": 0.1,
    "turnovers": 1.5,
    "consistency": "safe",
+   "spread": 5.412023651093923,
    "next": {
     "round": 16,
     "opponent": "MAD",
@@ -26423,6 +26723,7 @@
    "blocks": 0.08333333333333333,
    "turnovers": 1.25,
    "consistency": "bal",
+   "spread": 4.44331582892276,
    "next": {
     "round": 16,
     "opponent": "PRS",
@@ -26511,6 +26812,7 @@
    "blocks": 1.75,
    "turnovers": 1.0,
    "consistency": "safe",
+   "spread": 4.815340071064556,
    "next": {
     "round": 16,
     "opponent": "PAM",
@@ -26599,6 +26901,7 @@
    "blocks": 0.0,
    "turnovers": 0.8571428571428571,
    "consistency": "boom",
+   "spread": 4.9856938190329,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -26687,6 +26990,7 @@
    "blocks": 0.5,
    "turnovers": 0.5,
    "consistency": "safe",
+   "spread": 5.266343608235224,
    "next": {
     "round": 16,
     "opponent": "BAR",
@@ -26775,6 +27079,7 @@
    "blocks": 1.0,
    "turnovers": 0.5,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "PAN",
@@ -26863,6 +27168,7 @@
    "blocks": 0.3333333333333333,
    "turnovers": 1.3333333333333333,
    "consistency": "bal",
+   "spread": 5.871304984602846,
    "next": {
     "round": 16,
     "opponent": "IST",
@@ -26951,6 +27257,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "DUB",
@@ -27039,6 +27346,7 @@
    "blocks": 0.0,
    "turnovers": 1.0,
    "consistency": "bal",
+   "spread": null,
    "next": {
     "round": 16,
     "opponent": "BES",
@@ -27127,6 +27435,7 @@
    "blocks": 0.0,
    "turnovers": 1.4,
    "consistency": "safe",
+   "spread": 2.4819347291981715,
    "next": {
     "round": 16,
     "opponent": "PRS",

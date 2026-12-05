@@ -193,7 +193,7 @@ describe("no page shows a prediction", () => {
     expect(sections).toEqual([
       "Defence vs position",
       "Player roles",
-      "Consistency tags",
+      "Consistency numbers",
       "Round awards",
       "Price radar: break-even",
       "Team advanced numbers",

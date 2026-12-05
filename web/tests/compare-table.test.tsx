@@ -51,12 +51,11 @@ describe("/compare/: the comparison table", () => {
     expect(cells("Turnovers")).toEqual(["1.0", "2.3", "3.0", "0.7"]);
   });
 
-  it("shows the next opponent by the fantasy game's abbreviation with the difficulty chip, and the consistency tag", () => {
+  it("shows the next opponent by the fantasy game's abbreviation with the difficulty chip, and the spread as consistency", () => {
     const { cells, row } = renderCompare({ players: FOUR });
     expect(cells("Next opponent")).toEqual(["at PAO 5", "vs BAY 1", "vs RMB 3", "vs MTA 2"]);
     expect(row("Next opponent").querySelector(".fdr.f5")).not.toBeNull();
-    expect(cells("Consistency")).toEqual(["SAFE", "SAFE", "SAFE", "SAFE"]);
-    expect(row("Consistency").querySelectorAll(".tag.tag-safe")).toHaveLength(4);
+    expect(cells("Consistency")).toEqual(["±8.6", "±10.6", "±9.4", "±6.9"]);
   });
 
   it("highlights the best value per row: the highest, the lowest for credits, turnovers and difficulty, none for consistency", () => {

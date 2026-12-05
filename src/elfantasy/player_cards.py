@@ -49,17 +49,23 @@ def _minutes_trend(played: list[Line], row: dict | None) -> dict:
     }
 
 
+def spread(played: list[Line]) -> float | None:
+    """Standard deviation of his PIR over his games played; None with fewer than :data:`MIN_GAMES`."""
+    pirs = [line.pir for line in played]
+    return statistics.pstdev(pirs) if len(pirs) >= MIN_GAMES else None
+
+
 def _consistency(played: list[Line], row: dict | None) -> dict:
     if row is None:
         return dict.fromkeys(("captain_score", "min_pir", "max_pir", "spread", "above_average_pct"))
     pirs = [line.pir for line in played]
     enough = len(pirs) >= MIN_GAMES
-    spread = statistics.pstdev(pirs) if enough else None
+    sd = spread(played)
     return {
-        "captain_score": row["fantasy_points"] - spread / 2 if enough else None,
+        "captain_score": row["fantasy_points"] - sd / 2 if enough else None,
         "min_pir": min(pirs),
         "max_pir": max(pirs),
-        "spread": spread,
+        "spread": sd,
         "above_average_pct": 100 * sum(p > row["pir"] for p in pirs) / len(pirs) if enough else None,
     }
 

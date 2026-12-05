@@ -92,7 +92,7 @@ describe("the about page", () => {
       "Player difficulty and “vs average”",
       "Defence vs position",
       "Player roles",
-      "Consistency tags",
+      "Consistency numbers",
       "Round awards",
       "Expected points for the next three rounds",
       "Price radar: expected price changes",
@@ -128,8 +128,8 @@ describe("the about page", () => {
       expect(roles).toContain(phrase);
     }
     for (const label of ["Go-to scorer", "Creator", "Inside scorer", "Shooter", "Role player"]) expect(roles).toContain(label);
-    const tags = formula("Consistency tags");
-    for (const phrase of ["SAFE", "BAL", "BOOM", "0.7", "1.0", "fewer than 5 games", "fewer than 8 games", "Small sample"]) expect(tags).toContain(phrase);
+    const consistency = formula("Consistency numbers");
+    for (const phrase of ["standard deviation", "fewer than 5 games", "fewer than 8 games", "Small sample"]) expect(consistency).toContain(phrase);
   });
 
   it("explains the six round awards and Best value's 15 minutes", () => {

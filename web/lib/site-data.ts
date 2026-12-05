@@ -436,6 +436,8 @@ export type CompareEntry = {
   blocks: number;
   turnovers: number;
   consistency: "safe" | "bal" | "boom";
+  /** Standard deviation of his PIR over games played; null with fewer than 5. */
+  spread: number | null;
   next: CompareNext | null;
   by_round: { round: number; points: number | null }[];
   percentiles: Record<ComparePercentileKey, number | null>;
