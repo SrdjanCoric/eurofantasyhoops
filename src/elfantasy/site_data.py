@@ -18,8 +18,8 @@ from typing import Callable
 from jsonschema import Draft202012Validator
 
 from . import (all_players, defence_vs_position, difficulty, fantasy_join, identity, injury_list, injury_page,
-               leaders, player_cards, player_difficulty, player_fantasy, player_price, player_profile, round_cards,
-               round_picks, round_preview, site_status, standings, value_board)
+               leaders, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
+               player_profile, round_cards, round_picks, round_preview, site_status, standings, value_board)
 from .analyze import LeagueState
 from .models import Game, Player
 
@@ -216,6 +216,7 @@ def build(
     played = all_players.played_games(state.gamelog, players, games)
     fantasy_blocks = player_fantasy.build(players, played, games, all_players_doc, fantasy)
     card_blocks = player_cards.build(players, played, all_players_doc)
+    percentile_blocks = player_percentiles.build(players, played, all_players_doc)
     history_rounds = fantasy_join.history_rounds()
     blocks = {
         code: {
@@ -223,6 +224,7 @@ def build(
             "price": player_price.block(fantasy.get(code, fantasy_join.FantasyValues()), history_rounds),
             "games": fantasy_blocks[code]["games"],
             **card_blocks[code],
+            **percentile_blocks[code],
         }
         for code in fantasy_blocks
     }

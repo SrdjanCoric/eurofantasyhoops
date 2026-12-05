@@ -5,7 +5,7 @@
   "description": "One player's page data, one file per player in players.json, named by his slug. Each card group of the player page has its own named block; a task adds its block and leaves the others alone.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits"],
+  "required": ["code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits", "role_profile", "stat_percentiles"],
   "properties": {
     "code": {"type": "string", "minLength": 1, "description": "League player code, as in players.json."},
     "profile": {
@@ -159,9 +159,65 @@
         "wins": {"$ref": "#/$defs/split"},
         "losses": {"$ref": "#/$defs/split"}
       }
+    },
+    "role_profile": {
+      "type": "object",
+      "description": "The card \"Role what he does on court\". Our own profile scores: each is his percentile among all ranked players (at least 5 games played and at least 10 minutes a game) of one rate per 40 minutes, his season total / his season minutes x 40. A percentile is 100 x (others lower + half the others equal) / others, on unrounded numbers, rounded to a whole number with a half rounded up.",
+      "additionalProperties": false,
+      "required": ["ranked", "scores", "chips"],
+      "properties": {
+        "ranked": {"type": "boolean", "description": "He has at least 5 games played and at least 10 minutes a game."},
+        "scores": {
+          "type": "object",
+          "description": "Offence: inside_scorer (two-point shots made), go_to_scorer (2PA + 3PA + 0.44 x FTA), creator (assists), shooter (three-point shots made). Defence: shot_blocker (blocks), defensive_rebounder (defensive rebounds), ball_thief (steals). Each null when he is not ranked or no other player is.",
+          "additionalProperties": false,
+          "required": ["inside_scorer", "go_to_scorer", "creator", "shooter", "shot_blocker", "defensive_rebounder", "ball_thief"],
+          "properties": {"inside_scorer": {"$ref": "#/$defs/score"}, "go_to_scorer": {"$ref": "#/$defs/score"}, "creator": {"$ref": "#/$defs/score"}, "shooter": {"$ref": "#/$defs/score"}, "shot_blocker": {"$ref": "#/$defs/score"}, "defensive_rebounder": {"$ref": "#/$defs/score"}, "ball_thief": {"$ref": "#/$defs/score"}}
+        },
+        "chips": {
+          "type": "array",
+          "maxItems": 3,
+          "description": "Up to two offence profiles scoring 80 or more, highest first, then the highest defence profile if it scores 80 or more; equal scores keep the order of scores.",
+          "items": {"enum": ["inside_scorer", "go_to_scorer", "creator", "shooter", "shot_blocker", "defensive_rebounder", "ball_thief"]}
+        }
+      }
+    },
+    "stat_percentiles": {
+      "type": "object",
+      "description": "The card \"Player statistics\": each statistic's value and his percentile among the ranked players at his players.json position (all ranked players when it is not known) who also meet the statistic's own minimum. Values also on his all-players.json row are the same unrounded values. Every value is null with no game played.",
+      "additionalProperties": false,
+      "required": ["points", "threes_made", "free_throws_made", "three_pct", "rebounds", "off_rebounds", "def_rebounds", "assists", "assists_per_turnover", "steals", "blocks", "pir", "true_shooting_pct", "effective_fg_pct", "plus_minus"],
+      "properties": {
+        "points": {"$ref": "#/$defs/stat", "description": "Points per game."},
+        "threes_made": {"$ref": "#/$defs/stat", "description": "Three-point shots made per game."},
+        "free_throws_made": {"$ref": "#/$defs/stat", "description": "Free throws made per game."},
+        "three_pct": {"$ref": "#/$defs/stat", "description": "100 x 3PM / 3PA over the season, 0 with no attempt; own minimum 10 three-point attempts."},
+        "rebounds": {"$ref": "#/$defs/stat", "description": "Rebounds per game."},
+        "off_rebounds": {"$ref": "#/$defs/stat", "description": "Offensive rebounds per game."},
+        "def_rebounds": {"$ref": "#/$defs/stat", "description": "Defensive rebounds per game."},
+        "assists": {"$ref": "#/$defs/stat", "description": "Assists per game."},
+        "assists_per_turnover": {"$ref": "#/$defs/stat", "description": "Season assists / season turnovers; null with no turnover; own minimum 1 turnover."},
+        "steals": {"$ref": "#/$defs/stat", "description": "Steals per game."},
+        "blocks": {"$ref": "#/$defs/stat", "description": "Blocks per game."},
+        "pir": {"$ref": "#/$defs/stat", "description": "PIR per game."},
+        "true_shooting_pct": {"$ref": "#/$defs/stat", "description": "100 x PTS / (2 x (FGA + 0.44 x FTA)), 0 with no attempt; own minimum 20 field-goal attempts."},
+        "effective_fg_pct": {"$ref": "#/$defs/stat", "description": "100 x (2PM + 1.5 x 3PM) / FGA, 0 with no attempt; own minimum 20 field-goal attempts."},
+        "plus_minus": {"$ref": "#/$defs/stat", "description": "Mean plus-minus over his games played that have one; null when none has one; own minimum 1 game with a plus-minus."}
+      }
     }
   },
   "$defs": {
+    "score": {"type": ["integer", "null"], "minimum": 0, "maximum": 100, "description": "A percentile, 0 to 100; null when there is none."},
+    "stat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "percentile", "grade"],
+      "properties": {
+        "value": {"type": ["number", "null"], "description": "The statistic, unrounded."},
+        "percentile": {"$ref": "#/$defs/score", "description": "Null when he is not ranked, does not meet the statistic's own minimum, or no other player in the group does."},
+        "grade": {"enum": ["league_best", "very_good", "average", "weak", null], "description": "From the percentile: 90 to 100 league_best, 67 to 89 very_good, 34 to 66 average, 0 to 33 weak; null with no percentile."}
+      }
+    },
     "split": {
       "type": "object",
       "additionalProperties": false,

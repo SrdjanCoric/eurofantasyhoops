@@ -28,6 +28,14 @@ import {
   type PriceBlock,
 } from "@/lib/player-season";
 import {
+  roleCardProps,
+  statsCardProps,
+  type RoleCardProps,
+  type RoleProfileBlock,
+  type StatPercentilesBlock,
+  type StatsCardProps,
+} from "@/lib/player-percentiles";
+import {
   defenceCardProps,
   nextGamesCardProps,
   type DefenceCardProps,
@@ -61,6 +69,8 @@ export type PlayerFile = {
   consistency: ConsistencyBlock;
   shooting: ShootingBlock;
   splits: SplitsBlock;
+  role_profile: RoleProfileBlock;
+  stat_percentiles: StatPercentilesBlock;
 };
 
 export type Image = (file: string | null) => string | null;
@@ -180,6 +190,8 @@ export type PlayerPageProps = {
   splits: SplitsCardProps;
   nextGames: NextGamesCardProps;
   defence: DefenceCardProps;
+  role: RoleCardProps;
+  statistics: StatsCardProps;
 };
 
 /** The page of the player with `slug`; null when players.json has no such player. */
@@ -187,8 +199,9 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
   const player = data.players.find((p) => p.slug === slug);
   if (!player) return null;
   const file = readPlayerFile(slug, dataDir);
+  const header = playerHeaderProps(data, file, image);
   return {
-    header: playerHeaderProps(data, file, image),
+    header,
     fantasyPoints: fantasyPointsCardProps(file.fantasy_points),
     price: priceCardProps(file.price, player.fantasy_id),
     games: gamesCardProps(file.games, data.clubs),
@@ -198,5 +211,7 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     splits: splitsCardProps(file.splits),
     nextGames: nextGamesCardProps(data, player.code, image),
     defence: defenceCardProps(data, player.code, image),
+    role: roleCardProps(file.role_profile),
+    statistics: statsCardProps(file.stat_percentiles, header.card.back, player.position, file.profile.games),
   };
 }

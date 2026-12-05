@@ -5,8 +5,10 @@ import PlayerGames from "@/components/PlayerGames";
 import PlayerMinutes from "@/components/PlayerMinutes";
 import PlayerNextGames from "@/components/PlayerNextGames";
 import PlayerPrice from "@/components/PlayerPrice";
+import PlayerRole from "@/components/PlayerRole";
 import PlayerShooting from "@/components/PlayerShooting";
 import PlayerSplits from "@/components/PlayerSplits";
+import PlayerStatistics from "@/components/PlayerStatistics";
 import type { PlacedCard } from "@/components/PlayerSlots";
 import type { PlayerPageProps } from "@/lib/player-page";
 
@@ -21,6 +23,8 @@ export function playerCards(props: PlayerPageProps): PlacedCard[] {
     { slot: "pl-splits", card: <PlayerSplits {...props.splits} /> },
     { slot: "pl-next", card: <PlayerNextGames {...props.nextGames} /> },
     { slot: "pl-dvp", card: <PlayerDefence {...props.defence} /> },
+    { slot: "pl-role", card: <PlayerRole {...props.role} /> },
     { slot: "pl-games", card: <PlayerGames {...props.games} /> },
+    { slot: "pl-stats", card: <PlayerStatistics {...props.statistics} /> },
   ];
 }

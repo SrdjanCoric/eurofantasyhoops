@@ -228,6 +228,15 @@ def test_the_new_blocks_are_strict(where, edit):
             for name in ("minutes_trend", "consistency", "shooting")
         },
         "splits": {s: {"games": 0, "pir": None, "points": None} for s in ("home", "away", "wins", "losses")},
+        "role_profile": {
+            "ranked": False,
+            "scores": dict.fromkeys(SCHEMA["properties"]["role_profile"]["properties"]["scores"]["required"]),
+            "chips": [],
+        },
+        "stat_percentiles": {
+            k: {"value": None, "percentile": None, "grade": None}
+            for k in SCHEMA["properties"]["stat_percentiles"]["required"]
+        },
     }
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     edit(doc[where])

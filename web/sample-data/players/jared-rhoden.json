@@ -367,5 +367,98 @@
    "pir": 8.6,
    "points": 12.6
   }
+ },
+ "role_profile": {
+  "ranked": true,
+  "scores": {
+   "inside_scorer": 99,
+   "go_to_scorer": 98,
+   "creator": 54,
+   "shooter": 39,
+   "shot_blocker": 76,
+   "defensive_rebounder": 43,
+   "ball_thief": 78
+  },
+  "chips": [
+   "inside_scorer",
+   "go_to_scorer"
+  ]
+ },
+ "stat_percentiles": {
+  "points": {
+   "value": 14.076923076923077,
+   "percentile": 87,
+   "grade": "very_good"
+  },
+  "threes_made": {
+   "value": 0.7692307692307693,
+   "percentile": 31,
+   "grade": "weak"
+  },
+  "free_throws_made": {
+   "value": 2.076923076923077,
+   "percentile": 77,
+   "grade": "very_good"
+  },
+  "three_pct": {
+   "value": 27.027027027027028,
+   "percentile": 18,
+   "grade": "weak"
+  },
+  "rebounds": {
+   "value": 3.230769230769231,
+   "percentile": 89,
+   "grade": "very_good"
+  },
+  "off_rebounds": {
+   "value": 1.2307692307692308,
+   "percentile": 99,
+   "grade": "league_best"
+  },
+  "def_rebounds": {
+   "value": 2.0,
+   "percentile": 75,
+   "grade": "very_good"
+  },
+  "assists": {
+   "value": 1.6923076923076923,
+   "percentile": 24,
+   "grade": "weak"
+  },
+  "assists_per_turnover": {
+   "value": 0.7857142857142857,
+   "percentile": 3,
+   "grade": "weak"
+  },
+  "steals": {
+   "value": 0.9230769230769231,
+   "percentile": 85,
+   "grade": "very_good"
+  },
+  "blocks": {
+   "value": 0.38461538461538464,
+   "percentile": 98,
+   "grade": "league_best"
+  },
+  "pir": {
+   "value": 11.0,
+   "percentile": 72,
+   "grade": "very_good"
+  },
+  "true_shooting_pct": {
+   "value": 55.173661360347324,
+   "percentile": 46,
+   "grade": "average"
+  },
+  "effective_fg_pct": {
+   "value": 52.0,
+   "percentile": 52,
+   "grade": "average"
+  },
+  "plus_minus": {
+   "value": -2.0,
+   "percentile": 25,
+   "grade": "weak"
+  }
  }
 }

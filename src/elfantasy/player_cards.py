@@ -31,6 +31,11 @@ def _mean(values: list[float]) -> float | None:
     return sum(values) / len(values) if values else None
 
 
+def mean_plus_minus(played: list[Line]) -> float | None:
+    """Mean plus-minus over his games played that have one; None when none has one."""
+    return _mean([line.plus_minus for line in played if line.plus_minus is not None])
+
+
 def _minutes_trend(played: list[Line], row: dict | None) -> dict:
     if row is None:
         return dict.fromkeys(("last5", "season", "started_pct", "plus_minus", "trend"))
@@ -39,7 +44,7 @@ def _minutes_trend(played: list[Line], row: dict | None) -> dict:
         "last5": last5,
         "season": row["minutes"],
         "started_pct": 100 * sum(line.started for line in played) / len(played),
-        "plus_minus": _mean([line.plus_minus for line in played if line.plus_minus is not None]),
+        "plus_minus": mean_plus_minus(played),
         "trend": last5 - row["minutes"],
     }
 

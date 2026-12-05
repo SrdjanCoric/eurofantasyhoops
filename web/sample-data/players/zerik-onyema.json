@@ -82,5 +82,95 @@
    "pir": null,
    "points": null
   }
+ },
+ "role_profile": {
+  "ranked": false,
+  "scores": {
+   "inside_scorer": null,
+   "go_to_scorer": null,
+   "creator": null,
+   "shooter": null,
+   "shot_blocker": null,
+   "defensive_rebounder": null,
+   "ball_thief": null
+  },
+  "chips": []
+ },
+ "stat_percentiles": {
+  "points": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "threes_made": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "free_throws_made": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "three_pct": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "rebounds": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "off_rebounds": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "def_rebounds": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "assists": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "assists_per_turnover": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "steals": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "blocks": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "pir": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "true_shooting_pct": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "effective_fg_pct": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  },
+  "plus_minus": {
+   "value": null,
+   "percentile": null,
+   "grade": null
+  }
  }
 }

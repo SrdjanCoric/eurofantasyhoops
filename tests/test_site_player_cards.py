@@ -188,6 +188,7 @@ def test_every_player_file_with_the_four_blocks_passes_the_schema(season, monkey
         jsonschema.Draft202012Validator(SCHEMA).validate(doc)
         assert list(doc) == [
             "code", "profile", "fantasy_points", "price", "games", "minutes_trend", "consistency", "shooting", "splits",
+            "role_profile", "stat_percentiles",
         ]
 
 
@@ -202,6 +203,15 @@ def empty_doc() -> dict:
         "consistency": dict.fromkeys(CONSISTENCY),
         "shooting": dict.fromkeys(SHOOTING),
         "splits": {s: {"games": 0, "pir": None, "points": None} for s in SPLITS},
+        "role_profile": {
+            "ranked": False,
+            "scores": dict.fromkeys(SCHEMA["properties"]["role_profile"]["properties"]["scores"]["required"]),
+            "chips": [],
+        },
+        "stat_percentiles": {
+            k: {"value": None, "percentile": None, "grade": None}
+            for k in SCHEMA["properties"]["stat_percentiles"]["required"]
+        },
     }
 
 

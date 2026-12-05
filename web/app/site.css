@@ -858,3 +858,34 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .chipv{font-size:12px}
   .pl-dvp .note{font-size:12.5px;text-align:left}
 }
+
+/* the player page's "Role what he does on court" and "Player statistics" cards (components/PlayerRole,
+   PlayerStatistics; mock-up #pl-role, #pl-stats). Bars and grade colours come from the design tokens;
+   a row with no percentile keeps an empty track. */
+.role-chips{display:flex;gap:6px;flex-wrap:wrap}
+.tag-role{background:var(--role-bg);color:var(--role-ink);font-size:11px;font-weight:700;border-radius:7px;padding:3px 8px}
+.tag-role.def{background:var(--role-def-bg);color:var(--role-def-ink)}
+.pl-role .sub{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2);margin:12px 0 8px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 34px;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--ink2)}
+.bar .track{height:5px;border-radius:99px;background:var(--line2);overflow:hidden}
+.bar .track i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar.def .track i{background:var(--green2)}
+.bar b{color:var(--ink);font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.perf{padding:14px 15px;gap:10px;margin-bottom:12px;box-shadow:var(--sh-chip)}
+.perf .fact{min-width:86px;padding:9px 12px}.perf .fact b{font-size:19px}
+.pl-stats .rowbar{margin:14px 0 4px;justify-content:space-between}
+.prow{display:grid;grid-template-columns:minmax(96px,1.3fr) minmax(60px,1fr) 44px 76px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700}
+.prow:last-child{border-bottom:0}
+.prow .track{height:5px;border-radius:99px;background:var(--line2);overflow:hidden}
+.prow .track i{display:block;height:100%;border-radius:99px}
+.prow b{text-align:right;font-variant-numeric:tabular-nums}
+.prow .tag{justify-self:start}
+.g-best .track i{background:var(--accent)}.g-good .track i{background:var(--green2)}.g-mid .track i{background:var(--amber)}.g-weak .track i{background:var(--red)}
+.tag-best{color:var(--accent-text);background:color-mix(in srgb,var(--accent) 20%,transparent)}
+@media (max-width:720px){
+  .bar{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 30px;font-size:12.5px}
+  .prow{grid-template-columns:minmax(90px,1.2fr) minmax(40px,1fr) 40px 70px;gap:8px}
+  .perf .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .perf .fact{min-width:0}
+}

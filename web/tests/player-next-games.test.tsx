@@ -221,8 +221,9 @@ describe("the Next five games and Defence vs position cards on the player page",
     const row = next.closest(".grid")!;
     expect(dvp.closest(".grid")).toBe(row);
     const slots = [...row.children] as HTMLElement[];
-    expect(slots.map((s) => s.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-next", "pl-dvp"]);
-    expect(slots.map((s) => s.style.getPropertyValue("--w"))).toEqual(["5", "3"]);
+    // The role card fills the row's third slot, so the row uses the shared width classes.
+    expect(slots.map((s) => s.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-next", "pl-dvp", "pl-role"]);
+    expect(slots.map((s) => s.className)).toEqual(["slot s5", "slot s3", "slot s4"]);
     // Row 4: the header band, the two charts, the four small cards, then this row.
     expect(row.previousElementSibling!.querySelector('[data-fold-id="pl-minutes"]')).not.toBeNull();
   });
