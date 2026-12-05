@@ -472,6 +472,74 @@ preview). Google's only authorised redirect address is
   twice shows "That sign-in link has expired or was already used."
 - Compare `/login/` with `design/mockup/login.html` at full width and at 390px, dark and light.
 
+#### Email sender
+
+Sign-in emails are sent by an email-sending service on the site's own domain, not by Supabase's
+built-in sender. The built-in sender allows only a few emails an hour for the whole project and is
+meant for testing. With the service, a link arrives from
+`Euro Fantasy Hoops <login@eurofantasyhoops.com>`, quickly and outside the spam folder, and up to
+100 links an hour can go out.
+
+No code reads these settings. Supabase uses them when it sends an email. Every step is done by
+hand, once, in three dashboards: the email service, Cloudflare and Supabase.
+
+| Setting | Value | Where it goes |
+| --- | --- | --- |
+| Email service | Resend (recommended) or Postmark | — |
+| Sending domain | `eurofantasyhoops.com` | the email service's "Domains" page |
+| Sender email | `login@eurofantasyhoops.com` | Supabase SMTP settings, "Sender email" |
+| Sender name | `Euro Fantasy Hoops` | Supabase SMTP settings, "Sender name" |
+| Host, port, username | Resend: `smtp.resend.com`, `465`, `resend` | Supabase SMTP settings |
+| Sending key | made in the email service in step 6 | Supabase SMTP settings, "Password" field only |
+| Emails sent per hour | `100` | Supabase "Authentication → Rate Limits" |
+
+Nobody reads the `login@` mailbox. Replies are not expected, and the domain does not receive mail
+through this service.
+
+**The eight steps.**
+
+1. **Choose the service.** Resend is recommended: a hosted email-sending service with plain SMTP
+   (the standard way to hand an email to a mail server), a free tier large enough for sign-in
+   links, and a written Supabase guide. Postmark works the same way; only some field names differ.
+2. **Create the account** with your own email address. Turn on two-step sign-in for it.
+3. **Add the domain** `eurofantasyhoops.com` ("Domains → Add domain"; pick an EU region if offered;
+   this site uses eu-west-1, Ireland). The service then lists the DNS records it needs: SPF (says
+   which servers may send for the domain) and DKIM (a signature key, such as `resend._domainkey`).
+4. **Add the DNS records** in Cloudflare, "DNS → Records". Copy each record's type, name and value
+   exactly as the service shows them, and set each one to "DNS only" (grey cloud). Resend can add
+   them for you on Cloudflare. A domain may have only one SPF record: if a record the service asks
+   for is a second SPF record on the same name, merge its `include:` part into the existing one
+   instead. Cloudflare Email Routing already has an SPF record on the root domain
+   (`v=spf1 include:_spf.mx.cloudflare.net ~all`) and its own DKIM record
+   (`cf2024-1._domainkey`); leave both in place. If the domain has no DMARC record, add one: type
+   TXT, name `_dmarc`, value `v=DMARC1; p=none;` (report only, so a mistake elsewhere cannot block
+   sign-in emails; it can be tightened later).
+5. **Wait for verification.** Press "Verify" in the service until every record shows as verified.
+   This takes minutes to a few hours.
+6. **Create the sending key** (Resend: an API key with "Sending access", limited to this one
+   domain). It is the SMTP password. Copy it once, straight into step 7, and do not save it
+   anywhere else.
+7. **Paste into Supabase.** The project from the set-up checklist → "Authentication → Emails →
+   SMTP Settings" → turn on custom SMTP. Fill in the sender email, sender name, host, port and
+   username from the table above, and paste the key from step 6 into the "Password" field. Save.
+8. **Raise the rate limit.** Supabase "Authentication → Rate Limits" → emails sent per hour, `100`.
+   Leave the other limits as they are, including the 60-second wait between two link emails to
+   the same address.
+
+**What a visitor sees.** A visitor who asks again for the same address within 60 seconds sees "Too
+many tries. Wait a minute and try again." Spaced requests, and requests from other visitors, go
+through, up to 100 emails an hour for the whole site.
+
+**Where the sending key lives.** Only in the email service and in Supabase's SMTP settings. It is
+never written to the repository, `web/.env.local`, GitHub, Cloudflare settings, this README, logs
+or chat. If it leaks, delete it in the email service, make a new one, and paste the new one into
+Supabase.
+
+**Check by hand.** Run `pnpm --dir web dev` and ask for a link on `/login/` with a Gmail address
+and one at another provider. Each email should arrive within two minutes, in the inbox, from
+"Euro Fantasy Hoops <login@eurofantasyhoops.com>", and its headers should show SPF, DKIM and DMARC
+as "pass".
+
 ### The site's injury list
 
 `elfantasy site-data` writes `injuries.json`: one list of injured or missing players, with each
