@@ -16,7 +16,7 @@ import jsonschema
 import pytest
 
 import test_site_data
-from elfantasy import analyze, identity, site_data
+from elfantasy import analyze, identity, shot_zones, site_data
 from elfantasy import shots as shot_reader
 from elfantasy.models import Game
 from elfantasy.shots import Shot
@@ -133,7 +133,13 @@ def test_a_player_with_no_attempts_gets_empty_shots_and_four_zero_rows(league, t
     other = next(p for p in players(tmp_path) if p["code"] != VALANCIUNAS)
     doc = shots_file(tmp_path, other["slug"])
 
+    zones = doc.pop("zones")
     assert doc == {"code": other["code"], "season": "E2026", "shots": [], "unplaced": 0, "situations": ZERO_ROWS}
+    assert (zones["total_shots"], zones["placed_shots"], zones["points_per_shot"]) == (0, 0, None)
+    assert [z["zone"] for z in zones["by_zone"]] == list(shot_zones.ZONES)
+    assert all(z["shots"] == 0 and z["points_per_shot"] is None for z in zones["by_zone"])
+    # The league value still comes from everyone's attempts: his one made shot at the rim.
+    assert zones["by_zone"][0]["league_points_per_shot"] == 2.0
 
 
 # --- Points by situation --------------------------------------------------------------
@@ -171,6 +177,61 @@ def test_situation_rows_of_the_real_feed_count_every_unflagged_basket_as_half_co
     flagged = [s for s in mine if s.fast_break or s.second_chance or s.off_turnover]
     assert rows[0]["baskets"] == len(mine) - len(flagged)
     assert sum(r["baskets"] for r in rows) >= len(mine)
+
+
+# --- Shot choice by zone ---------------------------------------------------------------
+
+
+def test_every_file_carries_the_zones_block_of_its_player_from_the_real_feed(league, tmp_path):
+    read = sample_game_shots()
+    league.shots = read
+
+    assert test_site_data.run(tmp_path) == 0
+
+    expected = shot_zones.ShotZones(read)
+    for player in players(tmp_path):
+        doc = shots_file(tmp_path, player["slug"])
+        zones = doc["zones"]
+        assert zones == expected.block(player["code"])
+        assert zones["placed_shots"] == len(doc["shots"])
+        assert zones["total_shots"] == len(doc["shots"]) + doc["unplaced"]
+        assert sum(z["shots"] for z in zones["by_zone"]) == zones["placed_shots"]
+    his = shots_file(tmp_path, slug_of(tmp_path, VALANCIUNAS))["zones"]
+    assert his["total_shots"] > 5
+    assert sum(z["shots"] for z in his["by_zone"] if z["zone"] in ("at_the_rim", "paint")) > 0
+
+
+def test_the_zones_block_counts_attempts_for_any_club_and_those_with_no_position(league, tmp_path):
+    league.shots = [
+        shot(VALANCIUNAS, made=True, x=0, y=50, team="ZAL", game_code=1),                  # rim, 2
+        shot(VALANCIUNAS, made=True, three=True, x=600, y=300, team="MAD", game_code=9),   # three, 3
+        shot(VALANCIUNAS, made=True, three=True, x=None),                                  # no zone, 3
+        shot(VALANCIUNAS, made=False, x=0, y=440),                                         # mid-range
+    ]
+
+    assert test_site_data.run(tmp_path) == 0
+    zones = shots_file(tmp_path, slug_of(tmp_path, VALANCIUNAS))["zones"]
+
+    assert (zones["total_shots"], zones["placed_shots"], zones["points_per_shot"]) == (4, 3, 2.0)
+    assert [(z["zone"], z["shots"], z["share"]) for z in zones["by_zone"]] == [
+        ("at_the_rim", 1, 33.3), ("paint", 0, 0.0), ("mid_range", 1, 33.3), ("long_two", 0, 0.0), ("three", 1, 33.3),
+    ]
+
+
+def test_a_zones_block_that_breaks_the_schema_is_refused(league):
+    state = analyze.load(with_injuries=False, with_preseason=False, read_only=True)
+    files = site_data.build(
+        state, identity.load_identity(), site_data.load_club_table(), now=datetime.now(timezone.utc),
+        injuries=test_site_data.NO_INJURY_SOURCES, earlier=[], shots=[shot(VALANCIUNAS, made=True)],
+    )
+    slug = next(p["slug"] for p in files["players.json"]["players"] if p["code"] == VALANCIUNAS)
+    name = f"member/shots/{slug}.json"
+    files[name]["zones"]["by_zone"][0]["versus_league"] = "higher"
+
+    with pytest.raises(site_data.Refusal) as refusal:
+        site_data.check(files)
+
+    assert any(p.startswith(f"{name} $.zones.by_zone[0].versus_league") for p in refusal.value.problems), refusal.value.problems
 
 
 # --- The command ----------------------------------------------------------------------
@@ -237,3 +298,18 @@ def test_the_sample_data_holds_a_valid_shots_file_for_every_sample_player():
                 placed_threes += s["x"] ** 2 + s["y"] ** 2 >= 650 ** 2
     assert threes > 1000
     assert placed_threes >= 0.99 * threes
+
+
+def test_the_sample_data_zones_add_up_and_rank_only_zones_with_20_or_more_shots():
+    folder = SAMPLE / "member" / "shots"
+    ranked = 0
+    for path in folder.iterdir():
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        zones = doc["zones"]
+        assert zones["placed_shots"] == len(doc["shots"])
+        assert sum(z["shots"] for z in zones["by_zone"]) == zones["placed_shots"]
+        for z in zones["by_zone"]:
+            if z["shots"] < shot_zones.MIN_ATTEMPTS:
+                assert (z["frequency_percentile"], z["payoff_percentile"]) == (None, None), path.name
+            ranked += z["frequency_percentile"] is not None
+    assert ranked > 100

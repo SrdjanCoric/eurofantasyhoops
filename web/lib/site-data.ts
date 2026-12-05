@@ -467,8 +467,30 @@ export type ShotSituation = {
   baskets: number;
   points: number;
 };
+/** One zone row of the zones block of member/shots/<slug>.json, in the card's order. */
+export type ShotZoneRow = {
+  zone: "at_the_rim" | "paint" | "mid_range" | "long_two" | "three";
+  shots: number;
+  made: number;
+  share: number | null;
+  made_pct: number | null;
+  points_per_shot: number | null;
+  league_points_per_shot: number | null;
+  versus_league: "above" | "below" | "level" | null;
+  frequency_percentile: number | null;
+  payoff_percentile: number | null;
+};
+/** Shot choice by zone: every attempt, those with a court position, and the five zones. */
+export type ShotZones = { total_shots: number; placed_shots: number; points_per_shot: number | null; by_zone: ShotZoneRow[] };
 /** member/shots/<slug>.json: one player's shots this season, kept apart from the public player files so they can be locked. */
-export type ShotsFile = { code: string; season: string; shots: ShotEntry[]; unplaced: number; situations: ShotSituation[] };
+export type ShotsFile = {
+  code: string;
+  season: string;
+  shots: ShotEntry[];
+  unplaced: number;
+  situations: ShotSituation[];
+  zones: ShotZones;
+};
 /** One priced player of member/prices.json. */
 export type PriceEntry = {
   code: string;

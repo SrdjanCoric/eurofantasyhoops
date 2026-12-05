@@ -188,7 +188,8 @@ describe("checking the data files against the committed schemas", () => {
     mkdirSync(path.join(dir, "member", "shots"), { recursive: true });
     const file = path.join(dir, "member", "shots", "x.json");
     const situations = ["half_court", "fast_break", "second_chance", "off_turnover"].map((situation) => ({ situation, baskets: 0, points: 0 }));
-    writeFileSync(file, JSON.stringify({ code: "000001", season: "E2026", shots: [{ x: 10, y: 20, made: true, three: false }], unplaced: 0, situations }));
+    const zones = JSON.parse(readFileSync(path.join(SAMPLE, "member", "shots", "moses-wright.json"), "utf8")).zones;
+    writeFileSync(file, JSON.stringify({ code: "000001", season: "E2026", shots: [{ x: 10, y: 20, made: true, three: false }], unplaced: 0, situations, zones }));
     expect(checkSiteData(dir)).toEqual([]);
     editJson(file, (doc) => (doc.shots[0].x = 1.5));
     expect(checkSiteData(dir)).toEqual(["member/shots/x.json: at /shots/0/x must be integer"]);

@@ -62,6 +62,7 @@ import {
 } from "@/lib/player-career";
 import { awardsCardProps, type AwardsCardProps } from "@/lib/round-awards";
 import { shotMapProps, type ShotMapProps } from "@/lib/shot-map";
+import { shotZonesProps, type ShotZonesProps } from "@/lib/shot-zones";
 import { siteDataDir, type ShotsFile, type SiteData } from "@/lib/site-data";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
@@ -230,6 +231,7 @@ export type PlayerPageProps = {
   awards: AwardsCardProps;
   opponents: OpponentsCardProps;
   shotMap: ShotMapProps;
+  shotZones: ShotZonesProps;
 };
 
 /** The page of the player with `slug`; null when players.json has no such player. */
@@ -237,6 +239,7 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
   const player = data.players.find((p) => p.slug === slug);
   if (!player) return null;
   const file = readPlayerFile(slug, dataDir);
+  const shots = readShotsFile(slug, dataDir);
   const header = playerHeaderProps(data, file, image);
   return {
     header,
@@ -257,6 +260,7 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     career: careerCardProps(file.career, data.clubs, image),
     awards: awardsCardProps(data.roundAwards, player.code, file.profile.surname, data.meta.season_label),
     opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
-    shotMap: shotMapProps(readShotsFile(slug, dataDir), data.meta.season_label),
+    shotMap: shotMapProps(shots, data.meta.season_label),
+    shotZones: shotZonesProps(shots.zones),
   };
 }

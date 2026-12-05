@@ -307,5 +307,72 @@
    "baskets": 5,
    "points": 12
   }
- ]
+ ],
+ "zones": {
+  "total_shots": 47,
+  "placed_shots": 47,
+  "points_per_shot": 0.81,
+  "by_zone": [
+   {
+    "zone": "at_the_rim",
+    "shots": 5,
+    "made": 3,
+    "share": 10.6,
+    "made_pct": 60.0,
+    "points_per_shot": 1.2,
+    "league_points_per_shot": 1.58,
+    "versus_league": "below",
+    "frequency_percentile": null,
+    "payoff_percentile": null
+   },
+   {
+    "zone": "paint",
+    "shots": 16,
+    "made": 6,
+    "share": 34.0,
+    "made_pct": 37.5,
+    "points_per_shot": 0.75,
+    "league_points_per_shot": 0.94,
+    "versus_league": "below",
+    "frequency_percentile": null,
+    "payoff_percentile": null
+   },
+   {
+    "zone": "mid_range",
+    "shots": 1,
+    "made": 0,
+    "share": 2.1,
+    "made_pct": 0.0,
+    "points_per_shot": 0.0,
+    "league_points_per_shot": 0.76,
+    "versus_league": "below",
+    "frequency_percentile": null,
+    "payoff_percentile": null
+   },
+   {
+    "zone": "long_two",
+    "shots": 4,
+    "made": 1,
+    "share": 8.5,
+    "made_pct": 25.0,
+    "points_per_shot": 0.5,
+    "league_points_per_shot": 0.87,
+    "versus_league": "below",
+    "frequency_percentile": null,
+    "payoff_percentile": null
+   },
+   {
+    "zone": "three",
+    "shots": 21,
+    "made": 6,
+    "share": 44.7,
+    "made_pct": 28.6,
+    "points_per_shot": 0.86,
+    "league_points_per_shot": 1.07,
+    "versus_league": "below",
+    "frequency_percentile": 37,
+    "payoff_percentile": 25
+   }
+  ]
+ }
 }

@@ -53,6 +53,8 @@ const FILE: ShotsFile = {
     { situation: "second_chance", baskets: 10, points: 20 },
     { situation: "off_turnover", baskets: 10, points: 21 },
   ],
+  // The shot map does not read the zones block (the Shot choice card does).
+  zones: { total_shots: 0, placed_shots: 0, points_per_shot: null, by_zone: [] },
 };
 
 const image = (file: string | null) => (file === null ? null : `/${file}`);
@@ -245,12 +247,12 @@ describe("the Shot map card on a phone", () => {
 });
 
 describe("the Shot map card on the built player page", () => {
-  it("sits left of the player statistics card in their row, marked as a collapsible section that starts closed", async () => {
+  it("sits left of the player statistics card at the start of their row, marked as a collapsible section that starts closed", async () => {
     const doc = await route("moses-wright");
     const map = doc.querySelector('[data-fold-id="pl-shotmap"]')!;
     expect(map.getAttribute("data-fold")).toBe("closed");
     const row = map.closest(".grid")!;
-    expect([...row.children].map((slot) => slot.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-shotmap", "pl-stats"]);
+    expect([...row.children].map((slot) => slot.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-shotmap", "pl-stats", "pl-shotchoice"]);
     expect(map.textContent).toContain("Shot map");
     expect(doc.querySelector("svg.court")).not.toBeNull();
   });

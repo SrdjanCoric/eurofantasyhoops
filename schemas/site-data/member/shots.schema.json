@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "member/shots.schema.json",
   "title": "member/shots/<page slug>.json",
-  "description": "One player's shot map, apart from the public player files so it can be locked: every field-goal attempt he took this season, for any club, as the league's scoring events record it. Free throws are never in it. One file per player in players.json, named by his page slug; a player with no attempts has empty shots, unplaced 0 and four zero rows.",
+  "description": "One player's shot map and shot choice by zone, apart from the public player files so it can be locked: every field-goal attempt he took this season, for any club, as the league's scoring events record it. Free throws are never in it. One file per player in players.json, named by his page slug; a player with no attempts has empty shots, unplaced 0, four zero rows and a zones block of zeros and nulls.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["code", "season", "shots", "unplaced", "situations"],
+  "required": ["code", "season", "shots", "unplaced", "situations", "zones"],
   "properties": {
     "code": {"type": "string", "minLength": 1, "description": "League player code."},
     "season": {"type": "string", "minLength": 1, "description": "League season code, as in meta.json."},
@@ -38,6 +38,40 @@
           "situation": {"enum": ["half_court", "fast_break", "second_chance", "off_turnover"], "description": "Which row."},
           "baskets": {"type": "integer", "minimum": 0, "description": "Made field goals in this row."},
           "points": {"type": "integer", "minimum": 0, "description": "Their points."}
+        }
+      }
+    },
+    "zones": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Shot choice by zone. Points are 3 for a made three and 2 for any other made field goal.",
+      "required": ["total_shots", "placed_shots", "points_per_shot", "by_zone"],
+      "properties": {
+        "total_shots": {"type": "integer", "minimum": 0, "description": "All his field-goal attempts this season, with or without a court position."},
+        "placed_shots": {"type": "integer", "minimum": 0, "description": "Those with a court position; the five zones' shots add up to it."},
+        "points_per_shot": {"type": ["number", "null"], "minimum": 0, "maximum": 3, "description": "Points from all his field goals / total_shots, two decimals; null with no shots."},
+        "by_zone": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "One row per zone in the card's order: at_the_rim, paint, mid_range, long_two, three.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["zone", "shots", "made", "share", "made_pct", "points_per_shot", "league_points_per_shot", "versus_league", "frequency_percentile", "payoff_percentile"],
+            "properties": {
+        "zone": {"enum": ["at_the_rim", "paint", "mid_range", "long_two", "three"], "description": "Which zone: a three by its shot type wherever it was taken; otherwise a two within 125 cm of the centre of the basket is at_the_rim, one with x from -245 to 245 and y 422 or less is paint, one 450 cm or more away is long_two, and every other two is mid_range."},
+        "shots": {"type": "integer", "minimum": 0, "description": "His attempts in the zone."},
+        "made": {"type": "integer", "minimum": 0, "description": "His makes in the zone."},
+        "share": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "shots / placed_shots x 100, one decimal; null when placed_shots is 0."},
+        "made_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "made / shots x 100, one decimal; null with no shots in the zone."},
+        "points_per_shot": {"type": ["number", "null"], "minimum": 0, "maximum": 3, "description": "His points in the zone / shots, two decimals; null with no shots in the zone."},
+        "league_points_per_shot": {"type": ["number", "null"], "minimum": 0, "maximum": 3, "description": "All players' points in the zone this season / all players' attempts there, two decimals; null when the league has none."},
+        "versus_league": {"enum": ["above", "below", "level", null], "description": "above when his unrounded points per shot is 0.05 or more over the league's, below when 0.05 or more under, level when closer; null when he has no shots there or the league value is missing."},
+        "frequency_percentile": {"type": ["integer", "null"], "minimum": 0, "maximum": 100, "description": "The share of the pool (every player with 20 or more attempts in the zone) whose share there is the same as his or lower, x 100, rounded; null when he has fewer than 20 attempts there or the pool has fewer than 10 players."},
+        "payoff_percentile": {"type": ["integer", "null"], "minimum": 0, "maximum": 100, "description": "As frequency_percentile, ranking (points in the zone + 20 x the league's points per shot there) / (attempts there + 20); null in the same cases."}
+            }
+          }
         }
       }
     }

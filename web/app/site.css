@@ -956,6 +956,31 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .pl-shotmap .note{font-size:12.5px;text-align:left}
 }
 
+/* the player page's "Shot choice" card (components/PlayerShotZones; mock-up player.html #pl-shotchoice) */
+.pl-shotchoice .foot.intro{margin:0}
+.zone{padding:11px 0;border-bottom:1px solid var(--line)}
+.zone:last-of-type{border-bottom:0}
+.zone .zh{display:flex;align-items:baseline;gap:8px;font-size:11px;color:var(--ink2);font-weight:500}
+.zone .zh b{font-size:13px;color:var(--ink);font-weight:700;margin-right:7px}
+.zone .zh .zt{flex:1;min-width:0}
+.zone .zh .pps{white-space:nowrap;font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.zone .zh .pps.up-t{color:var(--green)}.zone .zh .pps.dn-t{color:var(--red-ink)}
+.zone .zh .pps small{font-size:10.5px;font-weight:600;color:var(--ink2);margin-left:4px}
+.zone .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.zone .mini{display:grid;grid-template-columns:1fr 26px;gap:4px 8px;align-items:center;font-size:10.5px;color:var(--ink2)}
+.zone .mini span{grid-column:1/-1}
+.zone .mini .track{height:5px;border-radius:99px;background:var(--line2);overflow:hidden}
+.zone .mini .track i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.zone .mini.freq .track i{background:var(--ink2)}
+.zone .mini b{color:var(--ink);font-size:11.5px;text-align:right}
+.zone .none{font-size:11px;color:var(--faint);margin-top:4px}
+
+@media (max-width:720px){
+  .zone .zh{font-size:12px;flex-wrap:wrap}
+  .zone .mini{font-size:11px}
+  .zone .none{font-size:12px}
+}
+
 /* ---------- club page (/club/<code>/: components/ClubPage, ClubHeader, ClubOverview, ClubRoster; mock-up club.html) ---------- */
 .cband{align-items:center}
 .cband .crestbox{width:92px;height:92px;flex:none;border-radius:16px;background:var(--hero-tile);display:grid;place-items:center}
