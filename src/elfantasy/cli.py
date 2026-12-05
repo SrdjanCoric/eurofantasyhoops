@@ -6,6 +6,7 @@ import argparse
 import logging
 import sys
 
+from rich import box
 from rich.console import Console
 from rich.table import Table
 
@@ -204,6 +205,60 @@ def cmd_player(args: argparse.Namespace) -> int:
             console.print(f"[dim]{fantasy.explain(projection)}[/dim]")
             for note in projection.notes:
                 console.print(f"[dim]· {note}[/dim]")
+    return 0
+
+
+def cmd_onoff(args: argparse.Namespace) -> int:
+    from . import onoff, playbyplay
+    from .names import best_match
+    from .site_data import display_name
+
+    state = _state(args, with_injuries=False, with_preseason=False, read_only=True)
+    player = best_match(args.name, state.players, key=lambda p: p.name, threshold=0.5)
+    if player is None:
+        console.print(f"[red]No player matching {args.name!r}.[/red]")
+        return 1
+
+    club = player.team_code
+    played = {line.game_code for line in state.gamelog
+              if line.player_code == player.code and line.team_code == club and line.minutes > 0}
+    games = playbyplay.fetch(
+        args.season, [g for g in state.games if g.game_code in played], state.gamelog,
+        ttl=0 if args.no_cache else None,
+    )
+    names = {p.code: display_name(p.name) for p in state.roster(club) if p.code != player.code}
+    result = onoff.on_off(player.code, club, names, games, state.gamelog)
+
+    if result.teammates:
+        table = Table(
+            title=f"{display_name(player.name)} with and without each teammate ({club}, {args.season})",
+            caption="Per 40 minutes. With: both on the court. Without: he is on, the teammate is not.",
+            box=box.SIMPLE_HEAD, collapse_padding=True,
+        )
+        table.add_column("Teammate", no_wrap=True)
+        for column in ("Min\nwith", "Pts\nwith", "Reb\nwith", "Ast\nwith", "PIR\nwith",
+                       "Min\nwithout", "Pts\nwithout", "Reb\nwithout", "Ast\nwithout", "PIR\nwithout",
+                       "PIR\nchange"):
+            table.add_column(column, justify="right", no_wrap=True)
+        for row in result.teammates:
+            sides = [f"{value:.1f}" for side in (row.together, row.without)
+                     for value in (side.points, side.rebounds, side.assists, side.pir)]
+            table.add_row(names[row.player_code], f"{row.minutes_together:.0f}", *sides[:4],
+                          f"{row.minutes_without:.0f}", *sides[4:], f"{row.pir_change:+.1f}")
+        # Wider than the screen rather than cut: rich would shorten names and numbers to "…".
+        screen = console.width
+        console.width = max(screen, console.measure(table, options=console.options.update_width(1000)).maximum)
+        try:
+            console.print(table)
+        finally:
+            console.width = screen
+    else:
+        console.print("No teammate with at least 40 minutes on both sides yet.")
+
+    left_out = ", ".join(f"game {game.game_code} ({game.reason})" for game in result.games_excluded)
+    used = f"{result.games_used} game{'' if result.games_used == 1 else 's'} used"
+    console.print(f"{used}, {len(result.games_excluded)} left out{': ' + left_out if left_out else ''}.",
+                  soft_wrap=True)
     return 0
 
 
@@ -704,6 +759,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("player", help="one player's baseline, status and projection")
     p.add_argument("name")
     p.set_defaults(func=cmd_player)
+
+    p = sub.add_parser("onoff", help="one player's numbers with and without each teammate")
+    p.add_argument("name")
+    p.set_defaults(func=cmd_onoff)
 
     return parser
 

@@ -221,6 +221,7 @@ cannot outweigh a season of real games.
 | `elfantasy schedule [--limit N] [--team X]` | Fixtures with win probability |
 | `elfantasy project [--round N] [--team X] [--top N] [--explain]` | Projected PIR rankings |
 | `elfantasy player NAME` | One player's baseline, status and next fixture |
+| `elfantasy onoff NAME` | How the player does with and without each current teammate on the court; changes no tracked file (see below) |
 | `elfantasy report [--out F]` | Standalone HTML report |
 | `elfantasy export [--out F]` | JSON snapshot behind the report |
 | `elfantasy audit` | Cross-check every box score that was read |
@@ -247,6 +248,23 @@ again within the year; a request that got no answer is asked again next time. Me
 for `E2024`, 404 for `E2025`) and 52 MB of cache for the three seasons. With the cache that
 the everyday commands have already filled, which holds `E2025`, the first run asks about 665
 times; a second run asks nothing and takes under a second.
+
+**With and without teammates (`onoff`).** `elfantasy onoff "Moses Wright"` reads the league's
+play-by-play feed (every event of a game, in order) for each game the player played for his current
+club, one request per game; a game more than two days old is kept in the cache for a year. Each
+club starts with the five players its box score marks as starters, and the feed's substitutions
+move players on and off from there. For each teammate on the current roster the table shows the
+minutes they were on the court together, the minutes the player was on without him (a game the
+teammate missed counts fully here), and points, rebounds, assists and PIR per 40 minutes on each
+side, plus the PIR change between the two. A teammate needs at least 40 minutes on both sides to
+get a row; rows run by minutes together. The last line says how many games were used and how many
+were **left out**. A game is left out whole, never repaired, when the feed cannot be read or is
+empty (`no-play-by-play`), a club does not have exactly five starters in the box score
+(`no-starters`), a substitution brings on a player already on or takes off one who is not
+(`bad-substitution`), a club does not have five on the court at the end of a period (`not-five`),
+anyone's rebuilt time is more than 90 seconds off his box-score minutes (`minutes-mismatch`), or
+anyone's points, rebounds or assists counted from the events differ from his box score, or his PIR
+by more than 1 (`stats-mismatch`). Only left-out games the player played in are listed.
 
 **Adding a new player.** `data/player-identity.json` ties each league player code to
 his fantasy-game id and page slug. When `elfantasy identity-check` lists a new player,
@@ -432,6 +450,8 @@ src/elfantasy/
   names.py     matching player names across sources
   ratings.py   Elo and win probability
   fantasy.py   PIR projection model
+  playbyplay.py who was on the court, rebuilt from the play-by-play feed
+  onoff.py     a player's numbers with and without each teammate
   analyze.py   assembles everything into one league state
   cli.py       command line interface
 ```
