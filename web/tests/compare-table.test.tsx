@@ -1,5 +1,8 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { compareProps, DIARRA, editEntry, FOUR, HIFI, renderCompare, text, VEZENKOV, WRIGHT } from "./compare-helpers";
+
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
 
 beforeEach(() => localStorage.clear());
 

@@ -3,6 +3,7 @@
 // abbreviation and crest from clubs.json; this module only looks them up, rounds them for display
 // and orders the rows.
 import { defenceProps, type DefenceProps } from "@/lib/defence-vs-position";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { AllPlayersRow, PlayerFixture, SiteData } from "@/lib/site-data";
 
@@ -50,8 +51,8 @@ const stat = (key: string, label: string, title: string, field: NumberField, dec
 const analysis = (key: string, label: string, title: string, field: NumberField) =>
   avg(key, label, title, field, 1, "analysis");
 
-/** The columns of both views in their desktop order, with the mock-up's keys, headers and hover texts. */
-export const COLUMNS: Column[] = [
+/** Every column of both views in its desktop order, with the mock-up's keys, headers and hover texts. */
+const ALL_COLUMNS: Column[] = [
   { key: "name", label: "Player", view: "both" },
   { key: "pos", label: "Pos", title: "G guard, F forward, C center", view: "both" },
   { key: "club", label: "Club", view: "both" },
@@ -106,6 +107,9 @@ export const COLUMNS: Column[] = [
     format: "percent",
   },
 ];
+
+/** The columns the table shows: Next 5 (difficulty chips) only while predictions are shown. */
+export const COLUMNS: Column[] = ALL_COLUMNS.filter((column) => SHOW_PREDICTIONS || column.key !== "sched");
 
 /** On a phone these columns lead, in this order; the rest follow in the desktop order. */
 const PHONE_LEAD: ColumnKey[] = ["name", "cr", "fpt", "f5", "val", "f3", "pos", "club"];
@@ -208,7 +212,7 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
       crest: image(club.crest_file),
       status: r.status,
       nextTipoff: r.next_tipoff,
-      next5: (fixtures.get(r.code) ?? []).map((f) => chip(f, abbr(f.opponent))),
+      next5: SHOW_PREDICTIONS ? (fixtures.get(r.code) ?? []).map((f) => chip(f, abbr(f.opponent))) : [],
       oppD: r.position === null ? null : (data.difficulty.clubs[r.club]?.[0]?.positions[r.position].conceded ?? null),
       data: r,
     };

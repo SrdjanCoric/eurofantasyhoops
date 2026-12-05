@@ -2,6 +2,7 @@
 // already on the page; the state lives only while the page is open.
 import { nameKey } from "@/lib/all-players";
 import { COLUMNS, OUT_NEXT_ROUND, QUESTIONABLE, type InjuryPageRow } from "@/lib/injury-page";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { InjuryStatus } from "@/lib/site-data";
 
 export type QuickView = "" | "next" | "q" | "long";
@@ -109,7 +110,8 @@ export function sortValue(row: InjuryPageRow, col: number): string | number | nu
     case "Misses":
       return shownNumber(row.misses);
     case "Next game":
-      return row.next?.level ?? null;
+      // By difficulty while predictions are shown, otherwise by tip-off (ISO times sort as text).
+      return SHOW_PREDICTIONS ? (row.next?.level ?? null) : (row.next?.date ?? null);
     case "PIR":
       return shownNumber(row.pir);
     default:
@@ -142,7 +144,7 @@ export const PHONE_SORTS: { value: string; label: string; sort: InjurySort }[] =
   { value: "price-down", label: "Sort: price, high to low", sort: { col: col("Price"), dir: "descending" } },
   { value: "price-up", label: "Sort: price, low to high", sort: { col: col("Price"), dir: "ascending" } },
   { value: "pir-down", label: "Sort: PIR, high to low", sort: { col: col("PIR"), dir: "descending" } },
-  { value: "next-up", label: "Sort: easiest next game", sort: { col: col("Next game"), dir: "ascending" } },
+  { value: "next-up", label: SHOW_PREDICTIONS ? "Sort: easiest next game" : "Sort: next game, soonest first", sort: { col: col("Next game"), dir: "ascending" } },
 ];
 
 /** The Sort menu's choice for a sort, or "" when the menu has no such choice. */

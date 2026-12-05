@@ -3,6 +3,7 @@
 // clubs.json (short name, abbreviation, crest); this module only looks them up, formats,
 // groups and counts them.
 import { nameKey } from "@/lib/all-players";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { InjuryPageRow as DataRow, InjuryStatus, SiteData } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
@@ -18,8 +19,9 @@ export const INTRO =
 export const SOURCES_LINE = "From club announcements and press reports, each with a source link.";
 export const NOBODY_LISTED = "No players are listed right now.";
 export const NO_REASON = "Reason not disclosed.";
-export const FOOTNOTE =
-  'Price is in credits. Next game shows the opponent, home (H) or away (A), and difficulty from 1 (easiest) to 5 (hardest). Misses is the number of rounds the player is expected to sit out; "?" means nobody has said. Click a column heading to sort.';
+export const FOOTNOTE = SHOW_PREDICTIONS
+  ? 'Price is in credits. Next game shows the opponent, home (H) or away (A), and difficulty from 1 (easiest) to 5 (hardest). Misses is the number of rounds the player is expected to sit out; "?" means nobody has said. Click a column heading to sort.'
+  : 'Price is in credits. Next game shows the opponent, home (H) or away (A). Misses is the number of rounds the player is expected to sit out; "?" means nobody has said. Click a column heading to sort.';
 export const COLLAPSED_TITLE = "Not in the last squad, no injury reported";
 export const COLUMNS = ["Player", "Club", "Pos", "Price", "Status", "Injury", "Return", "Misses", "Next game", "PIR"];
 
@@ -60,7 +62,8 @@ export type InjuryPageRow = {
   source: { href: string; host: string } | null;
   back: string;
   misses: string;
-  next: { label: string; href: string; level: number | null } | null;
+  /** `level` is the difficulty chip, null while predictions are hidden; `date` the tip-off from games.json, null when not set. */
+  next: { label: string; href: string; level: number | null; date: string | null } | null;
   pir: string;
 };
 
@@ -126,6 +129,7 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
   const players = new Map(data.players.map((p) => [p.code, p]));
   const entries = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
   const abbr = new Map(data.clubs.map((c) => [c.code, c.fantasy_code]));
+  const tipoffs = new Map(data.games.map((g) => [g.id, g.date]));
   const clubs = new Map(
     data.clubs.map((c) => [c.code, { code: c.code, name: c.short_name, abbr: c.fantasy_code, href: clubHref(c.code), crest: image(c.crest_file), rows: [] }]),
   );
@@ -168,7 +172,8 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
           : {
               label: `${opponent} (${next.home ? "H" : "A"})`,
               href: `/match/${data.meta.season}-${next.game_code}/`,
-              level: next.level,
+              level: SHOW_PREDICTIONS ? next.level : null,
+              date: tipoffs.get(`${data.meta.season}-${next.game_code}`) ?? null,
             },
       pir: oneDecimal(r.pir),
     });

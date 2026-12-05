@@ -14,7 +14,12 @@ const SHENGELIA = "001133"; // Tornike Shengelia, DUB (Dubai)
 const MICIC = "002580"; // Vasilije Micic, HTA (Hapoel TLV)
 const PARRA = "007464"; // Joel Parra, BAR (Barcelona)
 
-const level = (n: number) => ({ game_code: 159, opponent: "PAR", home: false, level: n });
+/**
+ * A next game at difficulty `n` in a sample game whose tip-off comes in the same order as `n`: Next game
+ * sorts by tip-off while predictions are hidden, and the order is the same either way.
+ */
+const GAME_BY_LEVEL: Record<number, number> = { 1: 155, 2: 156, 3: 158, 4: 159, 5: 168 };
+const level = (n: number) => ({ game_code: GAME_BY_LEVEL[n], opponent: "PAR", home: false, level: n });
 
 /** Grouped order: ASVEL (Jackson), Barcelona (Kone, Parra), Real Madrid (Abalde), Valencia (Mirotic); collapsed Dubai, Hapoel. */
 const ROWS: Spec[] = [

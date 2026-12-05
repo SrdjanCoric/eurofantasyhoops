@@ -2,7 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 
+/** The pills; Projections only while predictions are shown. */
 const NAV = [
   { label: "Dashboard", href: "/" },
   { label: "Players", href: "/#all-players" },
@@ -11,7 +13,7 @@ const NAV = [
   { label: "Compare", href: "/compare/" },
   { label: "Projections", href: "/projections/" },
   { label: "Price radar", href: "/prices/" },
-];
+].filter((pill) => SHOW_PREDICTIONS || pill.href !== "/projections/");
 
 /** A round page (/round/<n>/) shows the same preview as /round-preview/, so it marks that pill; a player page marks Players. */
 const isCurrent = (href: string, pathname: string) =>

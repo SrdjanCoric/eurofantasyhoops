@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ABOUT, pageMetadata } from "@/lib/page-meta";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 
 export const metadata: Metadata = pageMetadata(ABOUT);
 
@@ -19,6 +20,8 @@ function Formula({ title, children }: { title: string; children: ReactNode }) {
 /**
  * /about/: where the data comes from and, in plain English, each rule of ours. Every threshold and
  * scale named here is the one the package uses; a change to a rule changes its paragraph here too.
+ * The sections on difficulty, expected points, expected price changes and the game projection show
+ * only while predictions are shown; otherwise the price rule is explained for the break-even alone.
  */
 export default function AboutRoute() {
   return (
@@ -57,40 +60,42 @@ export default function AboutRoute() {
           played this season unless it says otherwise.
         </p>
 
-        <Formula title="Difficulty for a club">
-          <p>
-            How hard a game is for a club, from 1 (easiest) to 5 (hardest). Each club has an Elo rating: a strength score
-            that goes up after a win and down after a loss, more after an upset. We take the opponent&apos;s rating, add 100
-            rating points when the opponent plays at home, and place it in a list of every club&apos;s rating both with and
-            without those 100 points. Against the weakest fifth of that list the level is 1, against the strongest fifth it
-            is 5. Beside it the site shows the club&apos;s chance to
-            win from the same ratings, and the expected margin, counting 29 rating points as one point on the scoreboard.
-          </p>
-        </Formula>
-
-        <Formula title="Difficulty for a position">
-          <p>
-            How many fantasy points a regular guard, forward or center can expect against an opponent, as a level from 1
-            (easiest) to 5 (hardest). A regular is a player with 10 minutes or more in a game. We take the average fantasy
-            points such players at that position have scored against the opponent, then add a home bonus at home or take it
-            off away: half the league-wide gap between home and away games at that position. Every club&apos;s next five
-            games at all three positions are put in order; the easiest fifth is 1 and the hardest fifth is 5. While no regular
-            at that position has played the opponent yet, there is no level.
-          </p>
-        </Formula>
-
-        <Formula title={"Player difficulty and “vs average”"}>
-          <p>
-            The level shown next to a player for each of his club&apos;s next five games. We measure how generous the
-            opponent is: the fantasy points its opponents score per game, against what an average side scores in a game.
-            &ldquo;vs average&rdquo; is that difference times 0.62, as a per cent: &ldquo;+12% vs average&rdquo; means the
-            game should lift him about 12% above his own average. The 0.62 was measured on this season&apos;s games; venue,
-            position and win chance were tested and did not help. Levels: 1 is +8% or more, 2 is +2% up to +8%, 3 is between
-            &minus;3.5% and +2%, 4 is &minus;3.5% down to &minus;9%, and 5 is &minus;9% or lower. Where the site shows it in
-            points, that per cent is applied to his own average for his current club. An opponent that has played fewer than
-            3 games gets no level, and a player needs 3 games for his club before he gets the points.
-          </p>
-        </Formula>
+        {SHOW_PREDICTIONS && (
+          <>
+            <Formula title="Difficulty for a club">
+              <p>
+                How hard a game is for a club, from 1 (easiest) to 5 (hardest). Each club has an Elo rating: a strength score
+                that goes up after a win and down after a loss, more after an upset. We take the opponent&apos;s rating, add 100
+                rating points when the opponent plays at home, and place it in a list of every club&apos;s rating both with and
+                without those 100 points. Against the weakest fifth of that list the level is 1, against the strongest fifth it
+                is 5. Beside it the site shows the club&apos;s chance to
+                win from the same ratings, and the expected margin, counting 29 rating points as one point on the scoreboard.
+              </p>
+            </Formula>
+            <Formula title="Difficulty for a position">
+              <p>
+                How many fantasy points a regular guard, forward or center can expect against an opponent, as a level from 1
+                (easiest) to 5 (hardest). A regular is a player with 10 minutes or more in a game. We take the average fantasy
+                points such players at that position have scored against the opponent, then add a home bonus at home or take it
+                off away: half the league-wide gap between home and away games at that position. Every club&apos;s next five
+                games at all three positions are put in order; the easiest fifth is 1 and the hardest fifth is 5. While no regular
+                at that position has played the opponent yet, there is no level.
+              </p>
+            </Formula>
+            <Formula title={"Player difficulty and “vs average”"}>
+              <p>
+                The level shown next to a player for each of his club&apos;s next five games. We measure how generous the
+                opponent is: the fantasy points its opponents score per game, against what an average side scores in a game.
+                &ldquo;vs average&rdquo; is that difference times 0.62, as a per cent: &ldquo;+12% vs average&rdquo; means the
+                game should lift him about 12% above his own average. The 0.62 was measured on this season&apos;s games; venue,
+                position and win chance were tested and did not help. Levels: 1 is +8% or more, 2 is +2% up to +8%, 3 is between
+                &minus;3.5% and +2%, 4 is &minus;3.5% down to &minus;9%, and 5 is &minus;9% or lower. Where the site shows it in
+                points, that per cent is applied to his own average for his current club. An opponent that has played fewer than
+                3 games gets no level, and a player needs 3 games for his club before he gets the points.
+              </p>
+            </Formula>
+          </>
+        )}
 
         <Formula title="Defence vs position">
           <p>
@@ -132,33 +137,47 @@ export default function AboutRoute() {
           </p>
         </Formula>
 
-        <Formula title="Expected points for the next three rounds">
-          <p>
-            For each of the next three rounds: his recent minutes (each older game counts 0.7 times as much as the one after
-            it) times his PIR per minute this season (pulled towards last season&apos;s rate, or his position&apos;s
-            average, so a short hot streak is not taken for skill), times a factor for his team&apos;s chance to win, times
-            his chance of being in the squad. Then the 10% win bonus is added, weighted by that chance to win. The opponent
-            counts only through the win chance: on last season&apos;s games its defence predicted nothing more.
-          </p>
-          <p>
-            Injuries: for the next game only, Doubtful counts as a 40% chance to play with 40% fewer minutes, and Expected
-            as an 85% chance to play with 15% fewer minutes. When a regular (15 minutes or more) is newly Out, each fit
-            player at his position gets 2 extra minutes. A player who is Out gets no
-            number until his expected return; when the return is not known, the later rounds have no number either.
-          </p>
-        </Formula>
-
-        <Formula title="Price radar: expected price changes">
-          <p>
-            The rule the fantasy game appears to use after a round: change = slope &times; (fantasy points &minus; k &times;
-            price), rounded to 0.1 credits. A player who does not play while his club plays loses 0.1, and no price goes
-            below 4.0. On every update we try every slope from 0.030 to 0.050 and every k from 0.90 to 1.30 against this
-            season&apos;s real price changes, and keep the pair that gets the most of them exactly right. The radar shows
-            numbers only when at least 300 changes are there to learn from and the rule gets at least 90% of them exactly
-            right. The expected change uses his expected points for the next game; the break-even is the lowest score, in
-            steps of 0.1, that keeps his price from falling.
-          </p>
-        </Formula>
+        {SHOW_PREDICTIONS ? (
+          <>
+            <Formula title="Expected points for the next three rounds">
+              <p>
+                For each of the next three rounds: his recent minutes (each older game counts 0.7 times as much as the one after
+                it) times his PIR per minute this season (pulled towards last season&apos;s rate, or his position&apos;s
+                average, so a short hot streak is not taken for skill), times a factor for his team&apos;s chance to win, times
+                his chance of being in the squad. Then the 10% win bonus is added, weighted by that chance to win. The opponent
+                counts only through the win chance: on last season&apos;s games its defence predicted nothing more.
+              </p>
+              <p>
+                Injuries: for the next game only, Doubtful counts as a 40% chance to play with 40% fewer minutes, and Expected
+                as an 85% chance to play with 15% fewer minutes. When a regular (15 minutes or more) is newly Out, each fit
+                player at his position gets 2 extra minutes. A player who is Out gets no
+                number until his expected return; when the return is not known, the later rounds have no number either.
+              </p>
+            </Formula>
+            <Formula title="Price radar: expected price changes">
+              <p>
+                The rule the fantasy game appears to use after a round: change = slope &times; (fantasy points &minus; k &times;
+                price), rounded to 0.1 credits. A player who does not play while his club plays loses 0.1, and no price goes
+                below 4.0. On every update we try every slope from 0.030 to 0.050 and every k from 0.90 to 1.30 against this
+                season&apos;s real price changes, and keep the pair that gets the most of them exactly right. The radar shows
+                numbers only when at least 300 changes are there to learn from and the rule gets at least 90% of them exactly
+                right. The expected change uses his expected points for the next game; the break-even is the lowest score, in
+                steps of 0.1, that keeps his price from falling.
+              </p>
+            </Formula>
+          </>
+        ) : (
+          <Formula title="Price radar: break-even">
+            <p>
+              The rule the fantasy game appears to use after a round: change = slope &times; (fantasy points &minus; k &times;
+              price), rounded to 0.1 credits. A player who does not play while his club plays loses 0.1, and no price goes
+              below 4.0. On every update we try every slope from 0.030 to 0.050 and every k from 0.90 to 1.30 against this
+              season&apos;s real price changes, and keep the pair that gets the most of them exactly right. The radar shows
+              break-even scores only when at least 300 changes are there to learn from and the rule gets at least 90% of them
+              exactly right. The break-even is the lowest score, in steps of 0.1, that keeps his price from falling.
+            </p>
+          </Formula>
+        )}
 
         <Formula title="Team advanced numbers">
           <p>
@@ -174,23 +193,32 @@ export default function AboutRoute() {
           </p>
         </Formula>
 
-        <Formula title="Game projection">
-          <p>
-            For a game not yet played. Expected possessions are the average of the two clubs&apos; pace. Each side&apos;s
-            points per 100 possessions are the average of its offensive rating and the other side&apos;s defensive rating,
-            which gives the expected total. The expected margin is the one from the club difficulty above, so the score
-            always agrees with the win chance on the page, and the total is split by that margin. Each side&apos;s expected
-            fantasy points are the sum of its players&apos; expected points for this game.
-          </p>
-        </Formula>
+        {SHOW_PREDICTIONS && (
+          <Formula title="Game projection">
+            <p>
+              For a game not yet played. Expected possessions are the average of the two clubs&apos; pace. Each side&apos;s
+              points per 100 possessions are the average of its offensive rating and the other side&apos;s defensive rating,
+              which gives the expected total. The expected margin is the one from the club difficulty above, so the score
+              always agrees with the win chance on the page, and the total is split by that margin. Each side&apos;s expected
+              fantasy points are the sum of its players&apos; expected points for this game.
+            </p>
+          </Formula>
+        )}
       </section>
 
       <section className="card">
         <h2 className="h2">What these numbers are not</h2>
-        <p>
-          They are estimates from the games played so far this season. They do not guarantee results: injuries, rotations
-          and luck move every game.
-        </p>
+        {SHOW_PREDICTIONS ? (
+          <p>
+            They are estimates from the games played so far this season. They do not guarantee results: injuries, rotations
+            and luck move every game.
+          </p>
+        ) : (
+          <p>
+            They describe the games played so far this season. They are not forecasts: injuries, rotations and luck move
+            every game.
+          </p>
+        )}
       </section>
     </main>
   );

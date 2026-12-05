@@ -28,6 +28,7 @@ import {
 } from "@/lib/all-players";
 import { NO_FILTERS, clubChoices, hasRoles, passes, sortChoice, type Filters } from "@/lib/all-players-filters";
 import { usePhone } from "@/lib/fold";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { useFollowed } from "@/lib/use-followed";
 import { formatWeekday } from "@/lib/fixtures";
 
@@ -36,7 +37,7 @@ const PHONE_ROWS = 30;
 
 /** The middle of the line beside the heading, per view. */
 const STATS_LINE = "per-game averages · fantasy points = PIR +10% in a win";
-const ANALYSIS_LINE = "schedule, form and value measures built from fantasy points";
+const ANALYSIS_LINE = SHOW_PREDICTIONS ? "schedule, form and value measures built from fantasy points" : "form and value measures built from fantasy points";
 
 const PILLS = { out: { label: "Out", style: "st-out" }, doubtful: { label: "Doubtful", style: "st-doubt" } };
 
@@ -216,7 +217,7 @@ export default function AllPlayersTable({ rows, defence, belowFilters }: AllPlay
         </span>
       </div>
       <div id="p-players" hidden={dvp}>
-        <AnalysisNote hidden={!analysis} />
+        {SHOW_PREDICTIONS && <AnalysisNote hidden={!analysis} />}
         <div className="card flush">
           <div className="tw scroll players-scroll" ref={box}>
             <table className="dt sticky" id="players-table">

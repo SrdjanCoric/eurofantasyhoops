@@ -75,7 +75,7 @@ describe("the /login/ page as built", () => {
     expect(parts(doc)).toEqual([
       ["a.brand", "Euro Fantasy Hoops EuroLeague dashboard"],
       ["div", "Free account Sign in to Euro Fantasy Hoops"],
-      ["p.lead", "Free account. No payment. Unlocks comparison, projections, price radar, round picks, shot maps and on/off numbers."],
+      ["p.lead", "Free account. No payment. Unlocks comparison, price radar, shot maps and on/off numbers."],
       ["button.btn.ghost.wide", "Continue with Google"],
       ["div.or", "or"],
       ["form", "Email Email me a sign-in link"],

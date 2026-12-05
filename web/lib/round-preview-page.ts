@@ -3,6 +3,7 @@
 // module only looks clubs up, writes values out and reorders the table when a heading is clicked.
 import { nameKey } from "@/lib/all-players";
 import { CET_ZONE, formatTipoff } from "@/lib/fixtures";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { previewCards, type AbsenceClub, type PickList } from "@/lib/round-preview-cards";
 import type { RoundPicksData, SiteData } from "@/lib/site-data";
 
@@ -57,7 +58,7 @@ export type RoundPreviewPageProps = {
 export const DASH = "—";
 export const NO_ROUND = "No round is scheduled.";
 
-/** Everything the page shows, from the checked data and `picks` (member/round-picks.json, null at build time). `image` turns a `crest_file` into an address or null. */
+/** Everything the page shows, from the checked data and `picks` (member/round-picks.json, null at build time). `image` turns a `crest_file` into an address or null. While predictions are hidden there are no picks, key games or difficulty rows. */
 export function roundPreviewPageProps(
   data: SiteData,
   image: (file: string | null) => string | null,
@@ -78,7 +79,7 @@ export function roundPreviewPageProps(
     venue: [g.arena, g.city].filter((part) => part !== null).join(", ") || null,
   }));
   const byId = new Map(shown.map((g) => [g.id, g]));
-  const cards = previewCards(data, picks, club);
+  const cards = previewCards(data, SHOW_PREDICTIONS ? picks : null, club);
   return {
     round,
     games: shown,
@@ -86,12 +87,12 @@ export function roundPreviewPageProps(
     absences: cards.absences,
     absencesSummary: cards.absencesSummary,
     injuriesUpdatedAt: cards.injuriesUpdatedAt,
-    keyGames: cards.keyGames.map((k) => {
+    keyGames: (SHOW_PREDICTIONS ? cards.keyGames : []).map((k) => {
       const game = byId.get(k.id);
       if (!game) throw new Error(`round-preview.json names key game ${k.id}, which is not one of its games`);
       return { game, note: k.note };
     }),
-    difficulty: difficulty.map((r) => ({
+    difficulty: (SHOW_PREDICTIONS ? difficulty : []).map((r) => ({
       team: club(r.club),
       opponent: club(r.opponent),
       home: r.home,

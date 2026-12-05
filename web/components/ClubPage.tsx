@@ -1,4 +1,5 @@
 import type { ClubPageProps } from "@/lib/club-page";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import ClubDomestic from "./ClubDomestic";
 import ClubFactors from "./ClubFactors";
 import ClubHeader from "./ClubHeader";
@@ -11,7 +12,7 @@ import ClubTabs from "./ClubTabs";
 import ClubTeamRatings from "./ClubTeamRatings";
 import FoldPage from "./FoldPage";
 
-/** One club's page: the back link, the header band, the tab bar over the Overview, Standings and Ratings tabs, then the domestic league card under every tab. */
+/** One club's page: the back link, the header band, the tab bar over the Overview, Standings and Ratings tabs, then the domestic league card under every tab. "Schedule strength" shows only while predictions are shown. */
 export default function ClubPage({ header, upcoming, form, leaders, ratings, roster, standings, teamRatings, factors, schedule, injuries, domestic }: ClubPageProps) {
   return (
     <FoldPage
@@ -38,7 +39,7 @@ export default function ClubPage({ header, upcoming, form, leaders, ratings, ros
           <>
             <div className="grid cl-rgrid">
               <ClubTeamRatings {...teamRatings} />
-              <ClubSchedule {...schedule} />
+              {SHOW_PREDICTIONS && <ClubSchedule {...schedule} />}
             </div>
             <ClubFactors {...factors} />
           </>

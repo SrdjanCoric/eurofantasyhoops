@@ -1,3 +1,4 @@
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { BallIcon } from "./icons";
 
 const PAGES = [
@@ -7,7 +8,7 @@ const PAGES = [
   ["Player comparison", "/compare/"],
   ["Projections", "/projections/"],
   ["Price radar", "/prices/"],
-];
+].filter(([, href]) => SHOW_PREDICTIONS || href !== "/projections/");
 const SITE = [
   ["Sign in", "/login/"],
   ["Your account", "/account/"],

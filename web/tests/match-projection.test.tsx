@@ -1,8 +1,11 @@
 import { fireEvent } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { GameProjection } from "@/lib/site-data";
 import { builtMatch, FINAL, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
 import type { SampleData } from "./standings-helpers";
+
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
 
 beforeEach(() => localStorage.clear());
 

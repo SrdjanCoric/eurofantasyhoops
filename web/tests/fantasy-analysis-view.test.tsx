@@ -1,11 +1,14 @@
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import AllPlayers from "@/components/AllPlayers";
 import type { AllPlayersProps } from "@/lib/all-players";
 import type { SiteData } from "@/lib/site-data";
 import { props, renderTable, small } from "./all-players-helpers";
 import { text } from "./standings-helpers";
+
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
 
 const BOTH = ["Player", "Pos", "Club", "Credits", "Pts", "Last 3", "Last 5", "Pts/cr"];
 const STATS_HEADERS = [

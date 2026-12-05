@@ -3,6 +3,7 @@
 // this module imports only Node-safe modules.
 import type { Metadata } from "next";
 import { CET_ZONE } from "./fixtures.ts";
+import { SHOW_PREDICTIONS } from "./predictions.ts";
 import type { SiteData } from "./site-data.ts";
 
 /** The site's address: a fixed constant, not a setting, because there is one site. */
@@ -54,7 +55,9 @@ export const PROJECTIONS: PageMeta = {
 };
 export const PRICES: PageMeta = {
   title: "Price Radar",
-  description: "Which EuroLeague fantasy prices are likely to rise or fall after the round.",
+  description: SHOW_PREDICTIONS
+    ? "Which EuroLeague fantasy prices are likely to rise or fall after the round."
+    : "EuroLeague fantasy prices now, their real changes this season, and the score each player needs to hold his price.",
   path: "/prices/",
 };
 export const ABOUT: PageMeta = {
@@ -99,7 +102,9 @@ export function clubMeta(data: SiteData, code: string): PageMeta | null {
   if (!club) return null;
   return {
     title: `${club.short_name}: EuroLeague club profile`,
-    description: `${club.name}: roster, fantasy numbers, schedule difficulty, standings and injuries.`,
+    description: SHOW_PREDICTIONS
+      ? `${club.name}: roster, fantasy numbers, schedule difficulty, standings and injuries.`
+      : `${club.name}: roster, fantasy numbers, schedule, standings and injuries.`,
     path: `/club/${club.code.toLowerCase()}/`,
   };
 }
@@ -130,13 +135,17 @@ export function roundMeta(data: SiteData): PageMeta {
   if (round === null) {
     return {
       title: "Round preview",
-      description: "The next EuroLeague round's games, difficulty and fantasy picks, once a round is scheduled.",
+      description: SHOW_PREDICTIONS
+        ? "The next EuroLeague round's games, difficulty and fantasy picks, once a round is scheduled."
+        : "The next EuroLeague round's games, tip-off times and absences, once a round is scheduled.",
       path: "/round-preview/",
     };
   }
   return {
     title: `Round ${round} preview: EuroLeague fantasy`,
-    description: `EuroLeague round ${round}: games, difficulty for every club, fantasy picks and absences.`,
+    description: SHOW_PREDICTIONS
+      ? `EuroLeague round ${round}: games, difficulty for every club, fantasy picks and absences.`
+      : `EuroLeague round ${round}: games, tip-off times and absences.`,
     path: `/round/${round}/`,
   };
 }

@@ -10,7 +10,7 @@ import { generateMetadata as matchMetadata } from "@/app/match/[id]/page";
 import { metadata as homeMetadata } from "@/app/page";
 import { generateMetadata as playerMetadata } from "@/app/player/[slug]/page";
 import { metadata as pricesMetadata } from "@/app/prices/page";
-import { metadata as projectionsMetadata } from "@/app/projections/page";
+import { metadata as projectionsMetadata } from "@/app/_projections/page";
 import { generateMetadata as roundMetadata } from "@/app/round/[n]/page";
 import { generateMetadata as previewMetadata } from "@/app/round-preview/page";
 import { clubMeta, matchMeta, playerMeta, SITE_URL } from "@/lib/page-meta";
@@ -72,7 +72,7 @@ describe("titles, descriptions and canonical addresses", () => {
       "the price radar",
       pricesMetadata,
       "Price Radar | Euro Fantasy Hoops",
-      "Which EuroLeague fantasy prices are likely to rise or fall after the round.",
+      "EuroLeague fantasy prices now, their real changes this season, and the score each player needs to hold his price.",
       "/prices/",
     ],
   ])("gives %s its own title, description and address", (_, meta, title, description, route) => {
@@ -105,7 +105,7 @@ describe("titles, descriptions and canonical addresses", () => {
     expect(await clubMetadata({ params: Promise.resolve({ code: "bas" }) })).toEqual(
       expected(
         "Baskonia: EuroLeague club profile | Euro Fantasy Hoops",
-        "Kosner Baskonia Vitoria-Gasteiz: roster, fantasy numbers, schedule difficulty, standings and injuries.",
+        "Kosner Baskonia Vitoria-Gasteiz: roster, fantasy numbers, schedule, standings and injuries.",
         "/club/bas/",
       ),
     );
@@ -136,7 +136,7 @@ describe("titles, descriptions and canonical addresses", () => {
   it("gives /round-preview/ and /round/<n>/ the round page's title, description and address", async () => {
     const round = expected(
       "Round 16 preview: EuroLeague fantasy | Euro Fantasy Hoops",
-      "EuroLeague round 16: games, difficulty for every club, fantasy picks and absences.",
+      "EuroLeague round 16: games, tip-off times and absences.",
       "/round/16/",
     );
     expect(await previewMetadata()).toEqual(round);
@@ -154,7 +154,7 @@ describe("titles, descriptions and canonical addresses", () => {
       expect(await previewMetadata()).toEqual(
         expected(
           "Round preview | Euro Fantasy Hoops",
-          "The next EuroLeague round's games, difficulty and fantasy picks, once a round is scheduled.",
+          "The next EuroLeague round's games, tip-off times and absences, once a round is scheduled.",
           "/round-preview/",
         ),
       );

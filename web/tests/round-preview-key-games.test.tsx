@@ -5,6 +5,9 @@ import RoundPreviewRoute from "@/app/round-preview/page";
 import { foldKey } from "@/lib/fold";
 import { noRound, props, renderPage } from "./round-preview-helpers";
 
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
+
 // The visitor's own time zone for this file: far from Central Europe, so the two cannot agree.
 const before = process.env.TZ;
 beforeAll(() => {

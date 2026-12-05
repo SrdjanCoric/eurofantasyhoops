@@ -7,6 +7,7 @@ import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import LineChart from "@/components/LineChart";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { usePhone } from "@/lib/fold";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { DASH, change, type Featured, type PriceList, type PricesPageProps, type TableRow } from "@/lib/prices";
 
 type Key = "player" | "credits" | "season" | "last" | "expected" | "last4" | "breakEven";
@@ -22,8 +23,10 @@ const COLUMNS: Record<Key, Column> = {
   last4: { key: "last4", label: "Last-4 average" },
   breakEven: { key: "breakEven", label: "Break-even" },
 };
-const DESKTOP: Key[] = ["player", "credits", "season", "last", "expected", "last4", "breakEven"];
-const PHONE: Key[] = ["player", "credits", "expected", "breakEven", "last", "season", "last4"];
+/** Expected next only while predictions are shown. */
+const shownColumn = (key: Key) => SHOW_PREDICTIONS || key !== "expected";
+const DESKTOP = (["player", "credits", "season", "last", "expected", "last4", "breakEven"] as Key[]).filter(shownColumn);
+const PHONE = (["player", "credits", "expected", "breakEven", "last", "season", "last4"] as Key[]).filter(shownColumn);
 
 /** What a column sorts on; null ("—") sorts last in both directions, and "Any" below every break-even. */
 function sortValue(row: TableRow, key: Key): number | string | null {
@@ -291,7 +294,9 @@ export default function PricesPage({
 /**
  * The price radar below the heading: the likely risers and fallers, the featured player's price history
  * and numbers, and the price table. Without an estimate one notice card replaces the lists and the
- * featured cards. On a phone the cards fold and the table's columns change order.
+ * featured cards; while predictions are hidden there are no lists or featured cards, and the notice
+ * shows only when the break-even cannot be worked out. On a phone the cards fold and the table's
+ * columns change order.
  */
 function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) {
   const phone = usePhone();
@@ -310,9 +315,11 @@ function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) 
           {estimate.featured && <FeaturedCards featured={estimate.featured} />}
         </>
       ) : (
-        <section className="card" id="pr-notice">
-          <p className="empty-line">{notice}</p>
-        </section>
+        notice !== null && (
+          <section className="card" id="pr-notice">
+            <p className="empty-line">{notice}</p>
+          </section>
+        )
       )}
 
       <section>

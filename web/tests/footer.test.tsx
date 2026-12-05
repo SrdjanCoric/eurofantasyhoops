@@ -27,7 +27,6 @@ describe("site footer", () => {
       ["Round preview", "/round-preview/"],
       ["Injury report", "/injuries/"],
       ["Player comparison", "/compare/"],
-      ["Projections", "/projections/"],
       ["Price radar", "/prices/"],
     ]);
   });

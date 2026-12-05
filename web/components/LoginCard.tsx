@@ -14,6 +14,7 @@ import {
   sendErrorLine,
 } from "@/lib/login";
 import { mergeAfterSignIn } from "@/lib/follow-sync";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { getSupabase } from "@/lib/supabase";
 import { BallIcon, GoogleIcon } from "./icons";
 
@@ -157,7 +158,9 @@ export default function LoginCard({ configured }: { configured: boolean }) {
         </h1>
       </div>
       <p className="lead">
-        Free account. No payment. Unlocks comparison, projections, price radar, round picks, shot maps and on/off numbers.
+        {SHOW_PREDICTIONS
+          ? "Free account. No payment. Unlocks comparison, projections, price radar, round picks, shot maps and on/off numbers."
+          : "Free account. No payment. Unlocks comparison, price radar, shot maps and on/off numbers."}
       </p>
       {notice && (
         <p className="alert" role="alert">

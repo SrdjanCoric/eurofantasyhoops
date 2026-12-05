@@ -5,20 +5,23 @@ import CollapsibleSection from "@/components/CollapsibleSection";
 import { usePhone } from "@/lib/fold";
 import { type CoachLine, DASH, type FantasyCard, type FantasyRow } from "@/lib/match-page";
 import { nextSort, ordered, type Sort } from "@/lib/player-career";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import ClubCrest from "./ClubCrest";
 
 type Key = "name" | "position" | "price" | "last5" | "season" | "difficulty" | "dvp";
 
+/** Player difficulty only while predictions are shown. */
+const shown = (key: Key) => SHOW_PREDICTIONS || key !== "difficulty";
 const COLUMNS: { key: Key; label: string }[] = [
-  { key: "name", label: "Player" },
-  { key: "position", label: "Pos" },
-  { key: "price", label: "Price" },
-  { key: "last5", label: "FPT last 5" },
-  { key: "season", label: "FPT season" },
-  { key: "difficulty", label: "Player difficulty" },
-  { key: "dvp", label: "Defence vs position" },
-];
-const PHONE_ORDER: Key[] = ["name", "price", "last5", "season", "difficulty", "dvp", "position"];
+  { key: "name" as const, label: "Player" },
+  { key: "position" as const, label: "Pos" },
+  { key: "price" as const, label: "Price" },
+  { key: "last5" as const, label: "FPT last 5" },
+  { key: "season" as const, label: "FPT season" },
+  { key: "difficulty" as const, label: "Player difficulty" },
+  { key: "dvp" as const, label: "Defence vs position" },
+].filter((c) => shown(c.key));
+const PHONE_ORDER: Key[] = (["name", "price", "last5", "season", "difficulty", "dvp", "position"] as Key[]).filter(shown);
 
 /** The export's order is FPT last 5, highest first, so the table opens marked as sorted by it. */
 const FIRST: Sort<Key> = { key: "last5", direction: "descending" };
@@ -206,11 +209,17 @@ export default function MatchFantasy({ home, away }: { home: FantasyCard; away: 
     <>
       <Card card={home} />
       <Card card={away} />
-      <p className="foot">
-        FPT = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared
-        with an average opponent (1 is easiest); the % is the expected gap to his average. Defence vs position: fantasy points the opponent allows to
-        that position (#1 is the weakest defence).
-      </p>
+      {SHOW_PREDICTIONS ? (
+        <p className="foot">
+          FPT = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared
+          with an average opponent (1 is easiest); the % is the expected gap to his average. Defence vs position: fantasy points the opponent allows to
+          that position (#1 is the weakest defence).
+        </p>
+      ) : (
+        <p className="foot">
+          FPT = fantasy points per game. Defence vs position: fantasy points the opponent allows to that position (#1 is the weakest defence).
+        </p>
+      )}
     </>
   );
 }

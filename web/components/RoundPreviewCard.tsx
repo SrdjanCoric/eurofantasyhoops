@@ -5,6 +5,7 @@ import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import TipoffTime, { useTipoffZone } from "@/components/TipoffTime";
 import { usePhone } from "@/lib/fold";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { NO_GAMES, roundPreviewSummary, type RoundPreviewCardProps } from "@/lib/round-preview";
 
 /** Rows a phone shows before "Show all N games" is tapped. */
@@ -43,7 +44,7 @@ export default function RoundPreviewCard(props: RoundPreviewCardProps) {
       headClassName="ch"
       className="card s3 fillcard pvcard"
     >
-      <p className="h2 pv-sub">Win chances, absences and difficulty for every game</p>
+      <p className="h2 pv-sub">{SHOW_PREDICTIONS ? "Win chances, absences and difficulty for every game" : "Tip-off times for every game of the round"}</p>
       {round === null ? (
         <p className="empty">{NO_GAMES}</p>
       ) : (

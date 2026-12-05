@@ -900,6 +900,13 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .ng .marks{margin-left:auto;display:flex;gap:9px;align-items:flex-start}
 .ng .fdrcol{min-width:36px}
 .ng .delta{line-height:22px;padding:0 9px}
+.ng .when{margin-left:auto;color:var(--ink2);font-size:12px;font-weight:600;white-space:nowrap}
+/* With no marks the rows are short: they share the card's height so no gap is left under them. */
+.pl-next.dates{display:flex;flex-direction:column}
+.pl-next.dates .list{flex:1}
+.pl-next.dates .ng{flex:1;flex-wrap:nowrap;gap:8px}
+.pl-next.dates .ng .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-next.dates .ng .ha{white-space:nowrap}
 .pl-dvp .sub{font-size:12.5px;font-weight:700;margin:12px 0 8px}
 .pl-dvp .sub.easy{color:var(--green);margin-top:0}
 .pl-dvp .sub.hard{color:var(--red-ink)}
@@ -912,6 +919,7 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .ng{font-size:13.5px}
   .ng .fdrcol{min-width:44px}
   .ng .marks{width:100%;margin-left:0;justify-content:space-between;gap:6px}
+  .pl-next.dates .ng .when{font-size:11.5px}
   .chipv{font-size:12px}
   .pl-dvp .note{font-size:12.5px;text-align:left}
 }

@@ -383,7 +383,7 @@ describe("on a phone", () => {
       "Sort: price, high to low",
       "Sort: price, low to high",
       "Sort: PIR, high to low",
-      "Sort: easiest next game",
+      "Sort: next game, soonest first",
     ]);
     await userEvent.selectOptions(menu, "Sort: price, high to low");
     expect(page.playerRows(page.mainTable()).map((r) => r.dataset.code)).toEqual([SHENGELIA, MIROTIC, ABALDE, KONE, JACKSON, VALANCIUNAS]);

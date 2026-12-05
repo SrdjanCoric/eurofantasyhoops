@@ -10,17 +10,17 @@ describe("the sitemap", () => {
   it("lists the canonical address of every built page of the sample data", () => {
     const data = sampleData();
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls.slice(0, 8)).toEqual([
+    // No /projections/: the page is not built while predictions are hidden.
+    expect(urls.slice(0, 7)).toEqual([
       `${SITE}/`,
       `${SITE}/round/16/`,
       `${SITE}/injuries/`,
       `${SITE}/compare/`,
-      `${SITE}/projections/`,
       `${SITE}/prices/`,
       `${SITE}/about/`,
       `${SITE}/privacy/`,
     ]);
-    expect(urls).toHaveLength(8 + data.players.length + data.clubs.length + data.games.length);
+    expect(urls).toHaveLength(7 + data.players.length + data.clubs.length + data.games.length);
     expect(urls).toContain(`${SITE}/player/moses-wright/`);
     expect(urls).toContain(`${SITE}/club/bas/`);
     expect(urls).toContain(`${SITE}/match/E2026-2/`);

@@ -184,6 +184,8 @@ export type FixturePosition = { level: number | null; conceded: number | null };
 export type ClubFixture = {
   game_code: number;
   round: number;
+  /** The tip-off, or null when not set. */
+  date: string | null;
   opponent: string;
   home: boolean;
   /** Team difficulty 1–5, this club's chance to win (0 to 1) and its expected margin, positive when favoured. */

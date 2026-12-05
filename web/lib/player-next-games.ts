@@ -1,8 +1,10 @@
 // The player page's "Next five games" and "Defence vs position" cards. Every level, value and rank
 // comes from difficulty.json, player-difficulty.json and defence-vs-position.json as
 // `elfantasy site-data` wrote them; this module only looks them up, bands a rank and formats.
+// While predictions are hidden the next games card keeps opponent, home or away and tip-off only.
 import { rankBand, type Position } from "@/lib/defence-vs-position";
 import { signedOneDecimal } from "@/lib/player-season";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, Player, SiteData } from "@/lib/site-data";
 
 type Image = (file: string | null) => string | null;
@@ -28,6 +30,8 @@ export type NextGameRow = {
   abbr: string;
   crest: string | null;
   venue: "(home)" | "(away)";
+  /** The tip-off from difficulty.json; null when not set. */
+  date: string | null;
   /** null shows a dash. */
   matchup: Matchup | null;
   team: { level: number; label: string };
@@ -36,7 +40,8 @@ export type NextGameRow = {
 };
 
 export type NextGamesCardProps = {
-  explanation: string;
+  /** What the four marks mean; null while predictions are hidden, when the rows carry no marks. */
+  explanation: string | null;
   rows: NextGameRow[];
   /** The line shown instead of rows, or null when there are rows. */
   empty: string | null;
@@ -78,11 +83,12 @@ function matchup(points: number | null): Matchup | null {
 export function nextGamesCardProps(data: SiteData, code: string, image: Image): NextGamesCardProps {
   const { player, clubOf, position } = lookups(data, code);
   const own = clubOf(player.club);
-  const explanation =
-    "Matchup = fantasy points he gains or loses against this opponent. Difficulty = how strong the " +
-    `opponent is, 1 (easy) to 5 (hard), with ${own.short_name}'s win chance. Defence = how well the opponent ` +
-    "defends his position, 1 to 5. Personal = how hard the game is for him: how many fantasy points this " +
-    "opponent gives up compared with an average opponent, 1 to 5.";
+  const explanation = SHOW_PREDICTIONS
+    ? "Matchup = fantasy points he gains or loses against this opponent. Difficulty = how strong the " +
+      `opponent is, 1 (easy) to 5 (hard), with ${own.short_name}'s win chance. Defence = how well the opponent ` +
+      "defends his position, 1 to 5. Personal = how hard the game is for him: how many fantasy points this " +
+      "opponent gives up compared with an average opponent, 1 to 5."
+    : null;
   const fixtures = (data.difficulty.clubs[player.club] ?? []).slice(0, NEXT_GAMES);
   if (fixtures.length === 0) return { explanation, rows: [], empty: NO_GAMES_LEFT, summary: noStop(NO_GAMES_LEFT) };
 
@@ -102,6 +108,7 @@ export function nextGamesCardProps(data: SiteData, code: string, image: Image): 
       abbr: opponent.fantasy_code,
       crest: image(opponent.crest_file),
       venue: f.home ? "(home)" : "(away)",
+      date: f.date,
       matchup: known ? matchup(mine.points) : null,
       team: { level: f.team.level, label: `${Math.round(f.team.win_chance * 100)}% win` },
       defence: rank === null ? null : rankBand(rank, ranked),
@@ -110,7 +117,7 @@ export function nextGamesCardProps(data: SiteData, code: string, image: Image): 
   });
   const mean = fixtures.reduce((sum, f) => sum + f.team.level, 0) / fixtures.length;
   const next = `${fixtures[0].home ? "vs" : "at"} ${rows[0].opponent}`;
-  return { explanation, rows, empty: null, summary: `Next: ${next} · avg difficulty ${mean.toFixed(1)}` };
+  return { explanation, rows, empty: null, summary: SHOW_PREDICTIONS ? `Next: ${next} · avg difficulty ${mean.toFixed(1)}` : `Next: ${next}` };
 }
 
 /** The three clubs that give up the most and the three that give up the fewest to his position, his own club left out. */

@@ -1,9 +1,11 @@
 // The /prices/ page (price radar). Every price number, the lists and the featured player come from
 // member/prices.json; names, slugs, surnames, positions and clubs from players.json and clubs.json,
 // and the featured player's next game from games.json, all joined by league player code. The page
-// only formats, colours and sorts.
+// only formats, colours and sorts. While predictions are hidden it shows only measured prices and
+// the break-even score: no expected change, no likely risers or fallers and no featured player.
 import { nameKey } from "@/lib/all-players";
 import { priceCardProps, signedOneDecimal, type ChartProps, type LegendItem } from "@/lib/player-season";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, PriceEntry, PricesData, SiteData } from "@/lib/site-data";
 
 type Image = (file: string | null) => string | null;
@@ -73,8 +75,9 @@ export type PricesPageProps = {
   lead: string;
   /** "Prices as of 4 Dec 2026", or null when the price list gives no date. */
   asOf: string | null;
-  /** The lists and the featured cards, or null when the notice replaces them. */
+  /** The lists and the featured cards, or null: always while predictions are hidden, else when the notice replaces them. */
   estimate: { risers: PriceList; fallers: PriceList; featured: Featured | null } | null;
+  /** Why the radar shows no estimate (no break-even while predictions are hidden), or null. */
   notice: string | null;
   /** In the table's base order, name A to Z; the page sorts from here. */
   rows: TableRow[];
@@ -84,10 +87,17 @@ export type PricesPageProps = {
 };
 
 export const NO_ROUNDS = "No rounds are left to play this season.";
-const NOTICES = {
-  too_few_moves: "Not enough price changes yet to estimate the next move.",
-  poor_fit: "This season's price changes no longer follow one rule, so we show no estimate.",
-};
+const NOTICES = SHOW_PREDICTIONS
+  ? {
+      too_few_moves: "Not enough price changes yet to estimate the next move.",
+      poor_fit: "This season's price changes no longer follow one rule, so we show no estimate.",
+    }
+  : {
+      too_few_moves: "Not enough price changes yet to work out break-even scores.",
+      poor_fit: "This season's price changes no longer follow one rule, so we show no break-even scores.",
+    };
+/** How a notice ends: what the radar leaves out. */
+const LEFT_OUT = SHOW_PREDICTIONS ? "so we show no estimate" : "so we show no break-even scores";
 
 /** "2026-11-26" -> "26 Nov 2026". */
 export function shortDate(iso: string): string {
@@ -116,8 +126,8 @@ function why(p: PriceEntry, word: "only" | "about"): string {
 
 function noticeText(prices: PricesData): string | null {
   if (!prices.model.available) return NOTICES[prices.model.reason];
-  if (prices.after_round === null) return `${NO_ROUNDS.replace(/\.$/, "")}, so we show no estimate.`;
-  if (!prices.prices_current) return `The prices for round ${prices.after_round} are not out yet, so we show no estimate.`;
+  if (prices.after_round === null) return `${NO_ROUNDS.replace(/\.$/, "")}, ${LEFT_OUT}.`;
+  if (!prices.prices_current) return `The prices for round ${prices.after_round} are not out yet, ${LEFT_OUT}.`;
   return null;
 }
 
@@ -126,9 +136,10 @@ function noticeText(prices: PricesData): string | null {
  * works `n` out from the public data (see `coveredRounds`), so the heading and lead show without it.
  */
 export function pricesLead(n: number | null): string {
-  return n === null
-    ? NO_ROUNDS
-    : `Who is likely to cost more or less after round ${n}. Buy the risers before they go up. Sell the fallers before they drop.`;
+  if (n === null) return NO_ROUNDS;
+  return SHOW_PREDICTIONS
+    ? `Who is likely to cost more or less after round ${n}. Buy the risers before they go up. Sell the fallers before they drop.`
+    : "Credits now, the real price changes so far this season, and the break-even: the fantasy points each player needs in his next game to hold his price.";
 }
 
 /** The public data the price radar needs: people, clubs and the schedule. */
@@ -141,7 +152,9 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
   const entries = new Map(prices.players.map((p) => [p.code, p]));
   const n = prices.after_round;
   const notice = noticeText(prices);
+  // The fitted price rule holds: break-even scores can be shown, and expected changes while predictions are.
   const estimated = notice === null;
+  const forecast = SHOW_PREDICTIONS && estimated;
 
   const subOf = (code: string) => {
     const player = players.get(code)!;
@@ -176,8 +189,8 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
       season: p.season_change,
       last: p.last_change,
       out: p.out,
-      expected: estimated ? p.expected_change : null,
-      expectedRaw: estimated ? p.expected_change_raw : null,
+      expected: forecast ? p.expected_change : null,
+      expectedRaw: forecast ? p.expected_change_raw : null,
       last4: p.last4_average,
       breakEven: !estimated
         ? { kind: "none" as const }
@@ -192,7 +205,7 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
   return {
     lead: pricesLead(n),
     asOf: prices.prices_as_of === null ? null : `Prices as of ${shortDate(prices.prices_as_of)}`,
-    estimate: estimated
+    estimate: forecast
       ? {
           risers: list(prices.risers, "risers"),
           fallers: list(prices.fallers, "fallers"),
@@ -201,9 +214,12 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
       : null,
     notice,
     rows,
-    opensBy: estimated ? "expected" : "credits",
-    note:
-      "Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. " +
+    opensBy: forecast ? "expected" : "credits",
+    note: !SHOW_PREDICTIONS
+      ? "Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. " +
+        "Score less and it goes down. Any = he is at the lowest price, 4.0 credits, so he holds it whatever he does. " +
+        "Last-4 average = his average fantasy points over his last four games."
+      : "Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. " +
       "Score less and it goes down. Any = he is at the lowest price, 4.0 credits, so he holds it whatever he does. " +
       `Last-4 average = his average fantasy points over his last four games. Out = ruled out of ${n === null ? "the next round" : `round ${n}`}; ` +
       "a player who does not play loses 0.1. The expected change uses our projection for his next game and the price rule " +

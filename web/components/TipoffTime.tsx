@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CET_ZONE, formatTipoff } from "@/lib/fixtures";
+import { CET_ZONE, formatClock, formatDay, formatTipoff } from "@/lib/fixtures";
 
 const never = () => () => {};
 
@@ -20,4 +20,11 @@ export default function TipoffTime({ date }: { date: string | null }) {
   const zone = useTipoffZone();
   if (date === null) return <>TBC</>;
   return <>{formatTipoff(date, zone)}</>;
+}
+
+/** A tip-off with its date, "Thu 10 Dec 20:30": Central European time in the built page, the visitor's own zone once loaded. */
+export function TipoffDate({ date }: { date: string | null }) {
+  const zone = useTipoffZone();
+  if (date === null) return <>TBC</>;
+  return <>{`${formatDay(date, zone)} ${formatClock(date, zone)}`}</>;
 }

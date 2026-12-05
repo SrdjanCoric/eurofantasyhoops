@@ -40,7 +40,7 @@ describe("site header", () => {
     expect(list).not.toBeVisible();
   });
 
-  it("lists the seven pills in order with their addresses", () => {
+  it("lists the six pills in order with their addresses (no Projections while predictions are hidden)", () => {
     render(<SiteHeader season="E2026" />);
     const pills = within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link");
     expect(pills.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
@@ -49,7 +49,6 @@ describe("site header", () => {
       ["Round preview", "/round-preview/"],
       ["Injuries", "/injuries/"],
       ["Compare", "/compare/"],
-      ["Projections", "/projections/"],
       ["Price radar", "/prices/"],
     ]);
   });

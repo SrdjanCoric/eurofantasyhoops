@@ -7,6 +7,7 @@ import type { LockProps } from "@/components/LockedBlock";
 import { PicksBlock } from "@/components/MemberBlocks";
 import { AbsencesCard, PicksCard } from "@/components/RoundPreviewCards";
 import type { PicksSource } from "@/lib/member-context";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
   DASH,
@@ -138,6 +139,7 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
  * team", "For players", "Absences" and "Key games" (left out when no game qualifies). With no
  * preview round only the title card shows, with a line saying so. `picksLock` places the locked
  * "For players" card; without `picks` it asks for them in the browser when `picksSource` is given.
+ * While predictions are hidden only the title card, "Games of the round" and "Absences" show.
  */
 export default function RoundPreviewPage({
   round,
@@ -172,25 +174,28 @@ export default function RoundPreviewPage({
           ))}
         </div>
       </CollapsibleSection>
-      <CollapsibleSection
-        id="pv-difficulty"
-        starts="closed"
-        summary={difficultySummary(difficulty)}
-        title="Opponent difficulty by team"
-        titleClassName="ct"
-        headClassName="ch"
-        headExtra={<span className="cs">click a column to sort</span>}
-        className="card pv-difficulty"
-      >
-        <p className="small muted pv-intro">
-          Difficulty runs from 1 to 5 (1 is the easiest opponent). Win chance and expected margin in points are from each
-          team&apos;s side. Sorted from the easiest opponent.
-        </p>
-        <DifficultyTable rows={difficulty} />
-      </CollapsibleSection>
-      {picks === null && picksSource ? <PicksBlock lock={picksLock} source={picksSource} /> : <PicksCard lock={picksLock} lists={picks} />}
+      {SHOW_PREDICTIONS && (
+        <CollapsibleSection
+          id="pv-difficulty"
+          starts="closed"
+          summary={difficultySummary(difficulty)}
+          title="Opponent difficulty by team"
+          titleClassName="ct"
+          headClassName="ch"
+          headExtra={<span className="cs">click a column to sort</span>}
+          className="card pv-difficulty"
+        >
+          <p className="small muted pv-intro">
+            Difficulty runs from 1 to 5 (1 is the easiest opponent). Win chance and expected margin in points are from each
+            team&apos;s side. Sorted from the easiest opponent.
+          </p>
+          <DifficultyTable rows={difficulty} />
+        </CollapsibleSection>
+      )}
+      {SHOW_PREDICTIONS &&
+        (picks === null && picksSource ? <PicksBlock lock={picksLock} source={picksSource} /> : <PicksCard lock={picksLock} lists={picks} />)}
       <AbsencesCard clubs={absences} summary={absencesSummary} updatedAt={injuriesUpdatedAt} />
-      {keyGames.length > 0 && (
+      {SHOW_PREDICTIONS && keyGames.length > 0 && (
         <CollapsibleSection
           id="pv-key"
           starts="closed"

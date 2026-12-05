@@ -16,6 +16,9 @@ import { fakeMedia } from "./fold-helpers";
 import { lockFor } from "./member-helpers";
 import { SCHEDULED } from "./match-helpers";
 
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
+
 const SAMPLE = path.resolve("sample-data");
 const PROJECT = "https://testref.supabase.co";
 const USER_ID = "8d0f4c1e-2b7a-4f7e-9c3a-5e6d7f8a9b0c";

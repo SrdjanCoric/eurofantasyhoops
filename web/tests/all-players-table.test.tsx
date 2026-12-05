@@ -451,8 +451,9 @@ describe("the dashboard", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     expect(doc.querySelector("#all-players h2")?.textContent).toBe("All players");
-    // Both views' columns: 34 in the normal view and 9 more in the fantasy analysis view.
-    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(43);
+    // Both views' columns: 34 in the normal view and 8 more in the fantasy analysis view (Next 5 is
+    // hidden with the predictions).
+    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(42);
     expect(doc.querySelectorAll("#players-table tbody tr")).toHaveLength(sampleRows.length);
   });
 });

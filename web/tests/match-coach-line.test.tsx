@@ -1,6 +1,9 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CoachEntry, SiteData } from "@/lib/site-data";
 import { builtMatch, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
+
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
 
 beforeEach(() => localStorage.clear());
 

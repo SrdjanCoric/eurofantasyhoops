@@ -11,7 +11,7 @@ import { readSiteData } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata(PRICES);
 
-/** /prices/: who is likely to cost more or less after the next round, built locked: member/prices.json is never read here, only fetched in the browser. */
+/** /prices/: the price radar (likely price moves while predictions are shown, else measured prices and the break-even), built locked: member/prices.json is never read here, only fetched in the browser. */
 export default function PricesRoute() {
   const data = readSiteData();
   return (

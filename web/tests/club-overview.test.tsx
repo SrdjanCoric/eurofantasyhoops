@@ -30,7 +30,7 @@ describe("the Overview cards", () => {
 });
 
 describe("Upcoming games", () => {
-  it("lists the next games with crest, opponent, round and arena, tip-off and difficulty, each linked to its match", () => {
+  it("lists the next games with crest, opponent, round and arena and tip-off, each linked to its match, with no difficulty chip while predictions are hidden", () => {
     const { section } = renderClub();
     const list = rows(section("cl-upcoming"));
     expect(list).toHaveLength(6);
@@ -41,10 +41,9 @@ describe("Upcoming games", () => {
     expect(text(first.querySelector(".nm"))).toBe("@ Zalgiris");
     expect(text(first.querySelector(".mt"))).toBe("R16 · Zalgirio Arena");
     expect(first.querySelector(".crest.md")).not.toBeNull();
-    expect(first.querySelector(".fdr")).toHaveClass("f4");
-    expect(first.querySelector(".fdr")!.textContent).toBe("4");
+    expect(first.querySelector(".fdr")).toBeNull();
     expect(text(list[1].querySelector(".nm"))).toBe("Barcelona");
-    expect(list[1].querySelector(".fdr")).toHaveClass("f2");
+    expect(list[1].querySelector(".fdr")).toBeNull();
   });
 
   it("shows tip-offs in Central European time in the built page and says so", () => {
@@ -85,12 +84,8 @@ describe("Upcoming games", () => {
     expect(first.querySelector(".fdr")).toBeNull();
   });
 
-  it("has the difficulty legend under the list", () => {
-    const legend = renderClub().section("cl-upcoming").querySelector(".legend")!;
-    expect([...legend.querySelectorAll(".fdr.round")].map((c) => [c.className, c.textContent])).toEqual(
-      [1, 2, 3, 4, 5].map((n) => [`fdr round f${n}`, String(n)]),
-    );
-    expect(legend.textContent).toBe("Difficulty123451 easiest · 5 hardest");
+  it("has no difficulty legend under the list while predictions are hidden", () => {
+    expect(renderClub().section("cl-upcoming").querySelector(".legend")).toBeNull();
   });
 
   it("says when no games are left", () => {

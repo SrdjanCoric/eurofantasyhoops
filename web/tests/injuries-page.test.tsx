@@ -149,8 +149,8 @@ describe("the main table", () => {
     expect(back).toHaveTextContent(/^R18$/);
     expect(misses).toHaveTextContent(/^2$/);
     expect(within(next).getByRole("link", { name: "PAR (A)" })).toHaveAttribute("href", "/match/E2026-159/");
-    expect(next.querySelector(".fdr")).toHaveClass("fdr", "f4");
-    expect(next.querySelector(".fdr")).toHaveTextContent(/^4$/);
+    // No difficulty chip while predictions are hidden.
+    expect(next.querySelector(".fdr")).toBeNull();
     expect(pir).toHaveTextContent(/^11\.0$/);
   });
 
@@ -237,7 +237,7 @@ describe("the collapsed list", () => {
   it("is followed in the main card by the footnote", () => {
     const { q } = renderPage();
     expect(q(".card.flush > p.foot:last-child")).toHaveTextContent(
-      /^Price is in credits\. Next game shows the opponent, home \(H\) or away \(A\), and difficulty from 1 \(easiest\) to 5 \(hardest\)\. Misses is the number of rounds the player is expected to sit out; "\?" means nobody has said\. Click a column heading to sort\.$/,
+      /^Price is in credits\. Next game shows the opponent, home \(H\) or away \(A\)\. Misses is the number of rounds the player is expected to sit out; "\?" means nobody has said\. Click a column heading to sort\.$/,
     );
   });
 });

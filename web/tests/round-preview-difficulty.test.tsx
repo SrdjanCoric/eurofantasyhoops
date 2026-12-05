@@ -4,6 +4,9 @@ import type { SiteData } from "@/lib/site-data";
 import { props, renderPage } from "./round-preview-helpers";
 import { text } from "./standings-helpers";
 
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
+
 afterEach(() => {
   vi.unstubAllGlobals();
   localStorage.clear();

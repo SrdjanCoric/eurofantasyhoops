@@ -1,5 +1,8 @@
 // The dashboard glossary under the all-players table: every short name the table uses in both of
-// its views, in our own words. The text lives here, not in the data files.
+// its views, in our own words. The text lives here, not in the data files. Next 5 and the difficulty
+// levels are described only while predictions are shown.
+
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 
 /** One entry: the short name as the table shows it, one or two sentences, and its formula if any. */
 export type GlossaryEntry = { name: string; text: string; formula?: string };
@@ -8,10 +11,11 @@ export type GlossaryGroup = { heading: string; entries: GlossaryEntry[] };
 export const GLOSSARY_INTRO =
   "Every short name used in the table above. Numbers are per-game averages unless it says otherwise.";
 
-export const GLOSSARY_OWN =
-  "SAFE, BAL and BOOM, the roles, the difficulty levels 1 to 5, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
+export const GLOSSARY_OWN = SHOW_PREDICTIONS
+  ? "SAFE, BAL and BOOM, the roles, the difficulty levels 1 to 5, FPI and the hit rates are Euro Fantasy Hoops' own measures."
+  : "SAFE, BAL and BOOM, the roles, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
 
-export const GLOSSARY: GlossaryGroup[] = [
+const ALL_GROUPS: GlossaryGroup[] = [
   {
     heading: "Fantasy and price",
     entries: [
@@ -111,3 +115,9 @@ export const GLOSSARY: GlossaryGroup[] = [
     ],
   },
 ];
+
+/** The glossary as shown: without Next 5 while predictions are hidden. */
+export const GLOSSARY: GlossaryGroup[] = ALL_GROUPS.map((group) => ({
+  ...group,
+  entries: group.entries.filter((entry) => SHOW_PREDICTIONS || entry.name !== "Next 5"),
+}));

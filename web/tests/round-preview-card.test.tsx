@@ -63,7 +63,7 @@ describe("the Round preview card", () => {
     const heading = within(card()).getByRole("heading", { level: 2 });
     expect(text(heading)).toBe("Round preview R16");
     expect(heading.querySelector(".r")).toHaveTextContent(/^R16$/);
-    expect(card()).toHaveTextContent("Win chances, absences and difficulty for every game");
+    expect(card()).toHaveTextContent("Tip-off times for every game of the round");
   });
 
   it("has one row per game of the next round, in the exported order, each linking to its match page", () => {
@@ -235,7 +235,7 @@ describe("the dashboard's Round preview card as built from the sample data", () 
   it("has the heading, chip, subtitle and one match link per game of the next round", () => {
     const { status } = sampleData();
     expect(card.querySelector("h2")?.textContent).toBe(`Round preview R${status.next_round}`);
-    expect(card.textContent).toContain("Win chances, absences and difficulty for every game");
+    expect(card.textContent).toContain("Tip-off times for every game of the round");
     const links = [...card.querySelectorAll('a[href^="/match/"]')].map((a) => a.getAttribute("href"));
     expect(links).toEqual(status.next_round_games.map((id) => `/match/${id}/`));
     expect(card.querySelector('a[href="/round-preview/"]')?.textContent).toBe("Open round preview →");

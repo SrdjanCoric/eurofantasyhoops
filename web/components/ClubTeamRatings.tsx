@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import {
   RATINGS_FIRST_SORT,
   RATING_COLUMNS,
@@ -22,7 +23,7 @@ function Net({ value }: { value: number | null }) {
   return <b className={shown > 0 ? "up-t" : shown < 0 ? "dn-t" : undefined}>{signed(value)}</b>;
 }
 
-/** The Ratings tab's "Team ratings" card: offence, defence, net and pace of every club, sortable. */
+/** The Ratings tab's "Team ratings" card: offence, defence, net and pace of every club, sortable. Full width while "Schedule strength" is hidden with the predictions. */
 export default function ClubTeamRatings({ rows, summary }: ClubPageProps["teamRatings"]) {
   const [sort, setSort] = useState(RATINGS_FIRST_SORT);
   const sorted = sortColumn(rows, sort.direction, (r) => ratingValue(r, sort.key));
@@ -39,7 +40,7 @@ export default function ClubTeamRatings({ rows, summary }: ClubPageProps["teamRa
       titleClassName="ct"
       headClassName="ch"
       headExtra={<span className="cs">points per game, overtime included</span>}
-      className="card s6"
+      className={SHOW_PREDICTIONS ? "card s6" : "card s12"}
     >
       <div className="tw">
         <table className="dt plain tight" id="ratings-table">

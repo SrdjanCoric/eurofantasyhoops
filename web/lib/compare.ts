@@ -1,6 +1,7 @@
 // The player comparison page (/compare/): who can be picked, the choice in the page address, the
 // search, and the table, chart, quick-read and rank numbers for the players shown. Every number
 // comes from member/compare.json; names, slugs, clubs and photos from players.json and clubs.json.
+import { SHOW_PREDICTIONS } from "./predictions";
 import { seasonChip } from "./season";
 import type { CompareData, CompareEntry, CompareNext, ComparePercentileKey, SiteData } from "./site-data";
 
@@ -193,9 +194,10 @@ export function tableGroups(shown: Shown[]): TableGroup[] {
     label: "Next opponent",
     cells: shown.map((s, i) => {
       const n = next[i];
-      return n ? { kind: "next", text: nextText(n, s.player.nextOpponent!), level: n.difficulty } : { kind: "text", text: DASH };
+      return n ? { kind: "next", text: nextText(n, s.player.nextOpponent!), level: SHOW_PREDICTIONS ? n.difficulty : null } : { kind: "text", text: DASH };
     }),
-    best: bestCells(next.map((n) => n?.difficulty ?? null), "min"),
+    // The easiest game is highlighted only while difficulty is shown.
+    best: bestCells(next.map((n) => n?.difficulty ?? null), SHOW_PREDICTIONS ? "min" : null),
   };
   const consistency: TableRow = {
     label: "Consistency",
@@ -234,16 +236,20 @@ export function chartSummary(shown: Shown[]): string {
 
 export type Tile = { label: string; surname: string };
 
+type QuickTile = { label: string; best: "max" | "min"; value: (p: ComparePlayer) => number | null };
+
 /** The quick-read tiles: the shown player with the best value for each, the lower slot on a tie; a
- * tile with no value for any shown player is left out. Values compare as the table prints them. */
+ * tile with no value for any shown player is left out. Values compare as the table prints them.
+ * "Easiest next opponent" only while predictions are shown. */
 export function quickRead(shown: Shown[]): Tile[] {
   const round = compareRound(shown);
-  const tiles: { label: string; best: "max" | "min"; value: (p: ComparePlayer) => number | null }[] = [
+  const all: QuickTile[] = [
     { label: "Most fantasy points per game", best: "max", value: (p) => shownValue(FANTASY[1], p) },
     { label: "Most points per credit", best: "max", value: (p) => shownValue(FANTASY[4], p) },
     { label: "Hottest last 3 games", best: "max", value: (p) => shownValue(FANTASY[2], p) },
     { label: "Easiest next opponent", best: "min", value: (p) => nextIn(p, round)?.difficulty ?? null },
   ];
+  const tiles = all.filter((t) => SHOW_PREDICTIONS || t.label !== "Easiest next opponent");
   return tiles.flatMap((t) => {
     const winner = bestCells(
       shown.map((s) => t.value(s.player)),

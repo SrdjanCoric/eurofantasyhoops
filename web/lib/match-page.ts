@@ -6,6 +6,7 @@
 import { signed } from "@/lib/club-page";
 import { STATUSES } from "@/lib/injury-card";
 import { CET_ZONE, centralEuropeanName } from "@/lib/fixtures";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { formatGameTime } from "@/lib/round-preview-page";
 import type {
   BoxScoreCounts,
@@ -117,7 +118,8 @@ export type MatchOverviewProps =
       state: "scheduled";
       /** The tip-off the visitor's clock is compared with; null with no date or an unconfirmed hour. */
       tipoff: string | null;
-      outlook: { home: OutlookHalf; away: OutlookHalf; summary: string };
+      /** The "Difficulty and win chance" card; null while predictions are hidden. */
+      outlook: { home: OutlookHalf; away: OutlookHalf; summary: string } | null;
       absences: { home: AbsenceHalf; away: AbsenceHalf; summary: string };
       /** matches.json updated_at: a UTC time, a plain date, or null. */
       updatedAt: string | null;
@@ -459,11 +461,11 @@ function minusDecimal(value: number): string {
   return value < 0 && shown !== "0.0" ? `${MINUS}${shown}` : shown;
 }
 
-/** Club `code`'s coach from coaches.json, with its win chance and expected margin for game `gameCode` from difficulty.json. */
+/** Club `code`'s coach from coaches.json, with its win chance and expected margin for game `gameCode` from difficulty.json while predictions are shown. */
 function coachLine(data: SiteData, code: string, gameCode: number): CoachLine {
   const coach = data.coaches.find((c) => c.club === code);
   if (coach === undefined || coach.name === null) return null;
-  const team = data.difficulty.clubs[code]?.find((f) => f.game_code === gameCode)?.team;
+  const team = SHOW_PREDICTIONS ? data.difficulty.clubs[code]?.find((f) => f.game_code === gameCode)?.team : undefined;
   return {
     name: coach.name,
     credits: coach.credits === null ? null : coach.credits.toFixed(1),
@@ -498,7 +500,7 @@ function fantasyProps(data: SiteData, gameCode: number, codes: { home: string; a
           price: r.price,
           last5: r.last5,
           season: r.season,
-          difficulty: fixture && fixture.level !== null && fixture.pct !== null ? { level: fixture.level, pct: fixture.pct } : null,
+          difficulty: SHOW_PREDICTIONS && fixture && fixture.level !== null && fixture.pct !== null ? { level: fixture.level, pct: fixture.pct } : null,
           dvp:
             against && against.conceded !== null && against.weakest_rank !== null && letter !== null
               ? { value: against.conceded, rank: against.weakest_rank, of: ranked[letter] }
@@ -607,6 +609,7 @@ function finalScoreProps(match: MatchData, home: MatchClub, away: MatchClub, sco
  * Everything the page of game `id` shows, or null when games.json has no such game. `boxScore`
  * reads a final game's box-score file (`readBoxScore` of lib/box-scores). `gameProjections` is
  * member/game-projections.json, or null as on every built page, where the card is drawn locked.
+ * While predictions are hidden there is no "Game projection" card and `gameProjections` is not read.
  */
 export function matchPageProps(
   data: SiteData,
@@ -629,7 +632,7 @@ export function matchPageProps(
   const final = match.state === "final" && game.home_score !== null && game.away_score !== null;
   const headToHead = headToHeadProps(data, game, club);
   const entry = gameProjections?.games.find((g) => g.id === id);
-  const projection = match.state !== "scheduled" ? null : gameProjections === null ? { numbers: null } : entry ? { numbers: projectionProps(entry) } : null;
+  const projection = !SHOW_PREDICTIONS || match.state !== "scheduled" ? null : gameProjections === null ? { numbers: null } : entry ? { numbers: projectionProps(entry) } : null;
   const comparison = comparisonProps(data, game, home, away, projection);
 
   const header: MatchHeaderProps = {
@@ -700,11 +703,13 @@ export function matchPageProps(
     overview: {
       state: "scheduled",
       tipoff: match.hour_confirmed ? game.date : null,
-      outlook: {
-        home: outlook(home, match.home),
-        away: outlook(away, match.away),
-        summary: chances ? "Not available yet" : `${home.name} ${match.home.win_chance}% · ${away.name} ${match.away.win_chance}%`,
-      },
+      outlook: SHOW_PREDICTIONS
+        ? {
+            home: outlook(home, match.home),
+            away: outlook(away, match.away),
+            summary: chances ? "Not available yet" : `${home.name} ${match.home.win_chance}% · ${away.name} ${match.away.win_chance}%`,
+          }
+        : null,
       absences: { ...halves, summary: `${listed(halves.home)} · ${listed(halves.away)}` },
       updatedAt: data.matches.updated_at,
     },

@@ -8,8 +8,8 @@ import { renderTable } from "./all-players-helpers";
 import { text } from "./standings-helpers";
 
 const INTRO = "Every short name used in the table above. Numbers are per-game averages unless it says otherwise.";
-const OWN =
-  "SAFE, BAL and BOOM, the roles, the difficulty levels 1 to 5, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
+// No Next 5 entry and no difficulty levels while predictions are hidden.
+const OWN = "SAFE, BAL and BOOM, the roles, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
 
 /** Each group's heading and its entries' short names, in order. */
 const GROUPS: [string, string[]][] = [
@@ -22,7 +22,7 @@ const GROUPS: [string, string[]][] = [
     ["GP", "Min", "PIR", "Points", "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD"],
   ],
   ["Shooting", ["PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%", "FTM", "FTA", "FT%", "TS%", "eFG%"]],
-  ["Fantasy analysis view", ["Next 5", "Opp D", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×"]],
+  ["Fantasy analysis view", ["Opp D", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×"]],
 ];
 
 /** The words each entry must carry (compared without capitals), from the task's "must say" lists. */
@@ -65,13 +65,6 @@ const MUST_SAY: Record<string, string[]> = {
   "FT%": ["share of free throws made"],
   "TS%": ["true shooting", "twos, threes and free throws together"],
   "eFG%": ["field-goal percentage", "a three counts as one and a half twos"],
-  "Next 5": [
-    "his club's next five opponents",
-    "1 (easiest, green) to 5 (hardest, red) for this player",
-    "how many fantasy points the opponent gives up compared with an average opponent",
-    "capitals are home games",
-    "sorting puts the easiest run first",
-  ],
   "Opp D": ["regular player (10 minutes or more) at his position", "next opponent", "lower means a harder game"],
   "Min L3": ["minutes per game over his last three games"],
   "Δ L3": ["last-three fantasy points minus his season average", "plus means he is heating up"],
@@ -147,7 +140,7 @@ describe("the Glossary block", () => {
     const lists = [...g.querySelectorAll("dl")];
     expect(lists.map((dl) => [...dl.querySelectorAll("dt")].map(text))).toEqual(GROUPS.map(([, names]) => names));
     for (const [i, dl] of lists.entries()) expect(dl.previousElementSibling).toBe(g.querySelectorAll("h3")[i]);
-    expect(v.entries()).toHaveLength(47);
+    expect(v.entries()).toHaveLength(46);
     expect(text(g.lastElementChild!)).toBe(OWN);
     expect(g.lastElementChild!.previousElementSibling).toBe(lists[3]);
   });
@@ -161,7 +154,7 @@ describe("the Glossary block", () => {
       const sentence = [...dd.childNodes].filter((n) => n.nodeName !== "CODE").map((n) => n.textContent).join("");
       expect(sentence.split(/[.!?](\s|$)/).filter((s) => s.trim()).length, name).toBeLessThanOrEqual(2);
     }
-    expect(Object.keys(MUST_SAY)).toHaveLength(47);
+    expect(Object.keys(MUST_SAY)).toHaveLength(46);
   });
 
   it("puts each formula on its own line under the sentence, and only where a number has one", () => {
@@ -192,7 +185,7 @@ describe("the Glossary block", () => {
     expect(shown(v.glossary())).toBe(false);
   });
 
-  it("is in the built page, closed, after the players table, with 47 entries and works without JavaScript", () => {
+  it("is in the built page, closed, after the players table, with 46 entries and works without JavaScript", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     const g = doc.querySelector("details.gloss")!;
@@ -200,7 +193,7 @@ describe("the Glossary block", () => {
     expect(g.hasAttribute("open")).toBe(false);
     expect(g.firstElementChild!.tagName).toBe("SUMMARY");
     expect(doc.querySelector("#players-table")!.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(g.querySelectorAll("dl > div")).toHaveLength(47);
+    expect(g.querySelectorAll("dl > div")).toHaveLength(46);
   });
 });
 
@@ -209,7 +202,7 @@ describe("no drift between the table and the glossary", () => {
     const v = renderGlossary();
     const names = new Set(v.entries().map((e) => text(e.querySelector("dt")!)));
     const headers = v.headers().map(text).filter((h) => !["Player", "Club"].includes(h));
-    expect(headers).toHaveLength(41);
+    expect(headers).toHaveLength(40);
     expect(headers.filter((h) => !names.has(h))).toEqual([]);
   });
 });

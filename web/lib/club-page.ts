@@ -6,6 +6,7 @@
 import { clubDomesticProps, type ClubDomesticProps } from "@/lib/domestic";
 import { STATUSES } from "@/lib/injury-card";
 import { host } from "@/lib/injury-page";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 
@@ -239,7 +240,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       arena: u.arena,
       date: g.date,
       hourConfirmed: u.hour_confirmed,
-      level: u.level,
+      level: SHOW_PREDICTIONS ? u.level : null,
     };
   });
 

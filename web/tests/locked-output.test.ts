@@ -9,11 +9,14 @@ import CompareRoute from "@/app/compare/page";
 import MatchRoute from "@/app/match/[id]/page";
 import PlayerRoute from "@/app/player/[slug]/page";
 import PricesRoute from "@/app/prices/page";
-import ProjectionsRoute from "@/app/projections/page";
+import ProjectionsRoute from "@/app/_projections/page";
 import RoundRoute from "@/app/round/[n]/page";
 import RoundPreviewRoute from "@/app/round-preview/page";
 import { memberFilesInOutput } from "@/lib/locked-output";
 import { checkSiteData } from "@/lib/site-data";
+
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
 
 vi.mock("next/navigation", async (actual) => ({
   ...(await actual<typeof import("next/navigation")>()),

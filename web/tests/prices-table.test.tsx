@@ -4,6 +4,9 @@ import type { SiteData } from "@/lib/site-data";
 import { DIARRA, JONES, WRIGHT, file, player, pricesProps, rename, renderPrices, text } from "./prices-helpers";
 import type { SampleData } from "./standings-helpers";
 
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();

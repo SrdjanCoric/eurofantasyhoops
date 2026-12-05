@@ -1,7 +1,8 @@
 // The routes /sitemap.xml lists: the canonical address of every page the build makes, except pages
 // kept out of search engines (sign-in, account, not found) and /round-preview/ while it mirrors a
-// round page.
+// round page, and /projections/ while predictions are hidden (the page is then not built).
 import { ABOUT, clubMeta, COMPARE, DASHBOARD, INJURIES, matchMeta, PRICES, PRIVACY, PROJECTIONS, playerMeta, roundMeta } from "./page-meta";
+import { SHOW_PREDICTIONS } from "./predictions";
 import type { SiteData } from "./site-data";
 
 export function sitemapPaths(data: SiteData): string[] {
@@ -10,7 +11,7 @@ export function sitemapPaths(data: SiteData): string[] {
     roundMeta(data).path,
     INJURIES.path,
     COMPARE.path,
-    PROJECTIONS.path,
+    ...(SHOW_PREDICTIONS ? [PROJECTIONS.path] : []),
     PRICES.path,
     ABOUT.path,
     PRIVACY.path,

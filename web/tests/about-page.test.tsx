@@ -6,6 +6,9 @@ import { sitemapPaths } from "@/lib/sitemap";
 import { sampleData } from "./standings-helpers";
 import { builtTextPage, layoutHtml, parse, squash } from "./text-page-helpers";
 
+// These tests cover predictions, which the site hides; they keep the code tested for when they come back.
+vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
+
 vi.mock("next/navigation", () => ({ usePathname: () => "/about/" }));
 
 const SITE = "https://eurofantasyhoops.com";

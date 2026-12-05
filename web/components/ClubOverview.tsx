@@ -5,6 +5,7 @@ import CollapsibleSection from "@/components/CollapsibleSection";
 import { useTipoffZone } from "@/components/TipoffTime";
 import type { ClubPageProps, UpcomingRow } from "@/lib/club-page";
 import { CET_ZONE, centralEuropeanName, formatClock, formatDate } from "@/lib/fixtures";
+import { SHOW_PREDICTIONS } from "@/lib/predictions";
 
 const matchHref = (id: string) => `/match/${id}/`;
 
@@ -53,20 +54,22 @@ function Upcoming({ rows }: { rows: UpcomingRow[] }) {
                 <span className="mt">{r.arena === null ? `R${r.round}` : `R${r.round} · ${r.arena}`}</span>
               </span>
               <span className="val">{tipoff(r, zone)}</span>
-              {r.level !== null && <span className={`fdr f${r.level}`}>{r.level}</span>}
+              {SHOW_PREDICTIONS && r.level !== null && <span className={`fdr f${r.level}`}>{r.level}</span>}
             </a>
           ))}
         </div>
       )}
-      <div className="legend cl-legend">
-        Difficulty
-        {[1, 2, 3, 4, 5].map((n) => (
-          <span key={n} className={`fdr round f${n}`}>
-            {n}
-          </span>
-        ))}
-        <span>1 easiest · 5 hardest</span>
-      </div>
+      {SHOW_PREDICTIONS && (
+        <div className="legend cl-legend">
+          Difficulty
+          {[1, 2, 3, 4, 5].map((n) => (
+            <span key={n} className={`fdr round f${n}`}>
+              {n}
+            </span>
+          ))}
+          <span>1 easiest · 5 hardest</span>
+        </div>
+      )}
     </CollapsibleSection>
   );
 }

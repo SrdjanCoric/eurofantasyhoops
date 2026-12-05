@@ -31,7 +31,8 @@ describe("which view the Overview shows", () => {
     for (const offset of [0, 3 * 3600 * 1000, 30 * 24 * 3600 * 1000]) {
       at(TIPOFF, offset);
       const { container, head, unmount } = renderMatch();
-      expect(cards(container)).toEqual(["mt-before", "mt-difficulty", "mt-absences"]);
+      // "Difficulty and win chance" is hidden with the predictions.
+      expect(cards(container)).toEqual(["mt-before", "mt-absences"]);
       expect(text(first(container).querySelector("h2"))).toBe("Game in progress");
       expect(text(first(container).querySelector("p"))).toBe(PROGRESS_TEXT);
       expect(container.textContent).not.toContain("has not been played yet");

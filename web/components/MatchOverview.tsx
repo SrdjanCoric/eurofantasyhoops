@@ -100,7 +100,7 @@ function AfterView({ finalScore, boxScores }: Extract<MatchOverviewProps, { stat
   );
 }
 
-/** The Overview tab: the three cards before the game (the first one the in-progress note from the tip-off on), or the after view once it is final. */
+/** The Overview tab: the three cards before the game (the first one the in-progress note from the tip-off on; "Difficulty and win chance" only while predictions are shown, when `outlook` is given), or the after view once it is final. */
 export default function MatchOverview(props: MatchOverviewProps) {
   const zone = useTipoffZone();
   const started = useStarted(props.state === "scheduled" ? props.tipoff : null);
@@ -110,21 +110,23 @@ export default function MatchOverview(props: MatchOverviewProps) {
   return (
     <>
       <FirstCard started={started} />
-      <CollapsibleSection
-        id="mt-difficulty"
-        starts="open"
-        summary={outlook.summary}
-        title="Difficulty and win chance"
-        titleClassName="ct"
-        headClassName="ch"
-        headExtra={<span className="cs">difficulty: 1 easiest · 5 hardest</span>}
-        className="card"
-      >
-        <div className="two">
-          <Outlook half={outlook.home} />
-          <Outlook half={outlook.away} />
-        </div>
-      </CollapsibleSection>
+      {outlook !== null && (
+        <CollapsibleSection
+          id="mt-difficulty"
+          starts="open"
+          summary={outlook.summary}
+          title="Difficulty and win chance"
+          titleClassName="ct"
+          headClassName="ch"
+          headExtra={<span className="cs">difficulty: 1 easiest · 5 hardest</span>}
+          className="card"
+        >
+          <div className="two">
+            <Outlook half={outlook.home} />
+            <Outlook half={outlook.away} />
+          </div>
+        </CollapsibleSection>
+      )}
       <CollapsibleSection
         id="mt-absences"
         starts="closed"
