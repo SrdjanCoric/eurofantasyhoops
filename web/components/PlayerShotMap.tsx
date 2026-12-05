@@ -1,0 +1,115 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import CollapsibleSection from "@/components/CollapsibleSection";
+import {
+  NO_SHOTS_SEASON,
+  SHOT_FILTERS,
+  SHOT_LEGEND_NOTE,
+  SITUATION_NOTE,
+  passes,
+  shotSummary,
+  type ShotFilter,
+  type ShotMapProps,
+} from "@/lib/shot-map";
+
+/** The mock-up's half court: 100 units for the 15 m width, baseline at the top, basket at (50, 10.5). */
+function Court({ children }: { children: ReactNode }) {
+  return (
+    <svg className="court" viewBox="-2 -2.5 104 81" role="img" aria-label="Half court with every shot: filled dots are makes, rings are misses">
+      <rect className="floor" x="-2" y="-2.5" width="104" height="81" />
+      {[9.1, 31.3, 53.5, 75.7].map((x) => (
+        <rect key={x} className="plank" x={x} y="-2.5" width="11.1" height="81" />
+      ))}
+      <rect className="plank" x="97.9" y="-2.5" width="4.1" height="81" />
+      <rect className="paint" x="33.7" y="0" width="32.6" height="38.7" />
+      <path className="ln" d="M0 78.5V0H100V78.5" />
+      <rect className="ln" x="33.7" y="0" width="32.6" height="38.7" />
+      <circle className="ln" cx="50" cy="38.7" r="12" />
+      <path className="ln" d="M6 0V19.9A45 45 0 0 0 94 19.9V0" />
+      <path className="ln" d="M41.7 10.5A8.3 8.3 0 0 0 58.3 10.5" />
+      <path className="ln" d="M44 8H56" />
+      <circle className="ln" cx="50" cy="10.5" r="1.5" />
+      <g>{children}</g>
+    </svg>
+  );
+}
+
+/** The player page's "Shot map · points by situation" card. A collapsible section on a phone, closed at first. */
+export default function PlayerShotMap({ season, empty, marks, situations, unplacedLine, foldSummary }: ShotMapProps) {
+  const [filter, setFilter] = useState<ShotFilter>("all");
+  const shown = marks.filter((m) => passes(m, filter));
+  return (
+    <CollapsibleSection
+      id="pl-shotmap"
+      starts="closed"
+      summary={foldSummary}
+      title={
+        <>
+          Shot map <span className="r">points by situation</span>
+        </>
+      }
+      titleClassName="ct"
+      headClassName="ch"
+      headExtra={<span className="cs">{season}</span>}
+      className="card pl-shotmap"
+    >
+      {empty ? (
+        <p className="empty-line">{NO_SHOTS_SEASON}</p>
+      ) : (
+        <>
+          <div className="seg" role="group" aria-label="Filter shots">
+            {SHOT_FILTERS.map((f) => (
+              <button key={f.id} type="button" aria-pressed={f.id === filter} onClick={() => setFilter(f.id)}>
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <p className="h2 shot-sum">{shotSummary(shown)}</p>
+          <Court>
+            {shown.map((m, i) => (
+              <circle key={i} className={m.made ? "made" : "miss"} cx={m.cx} cy={m.cy} r={m.r} />
+            ))}
+          </Court>
+          <div className="legend">
+            <span>
+              <i className="dot" />
+              made
+            </span>
+            <span>
+              <i className="ring" />
+              missed
+            </span>
+            <span>
+              <i className="ring big" />
+              bigger circle = three
+            </span>
+            <span className="legend-end">{SHOT_LEGEND_NOTE}</span>
+          </div>
+          <div className="tw">
+            <table className="dt plain" data-nosort="">
+              <thead>
+                <tr>
+                  <th>Situation</th>
+                  <th>Baskets</th>
+                  <th>Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                {situations.map((r) => (
+                  <tr key={r.label}>
+                    <td>{r.label}</td>
+                    <td>{r.baskets}</td>
+                    <td>{r.points}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">{SITUATION_NOTE}</p>
+          {unplacedLine && <p className="unplaced">{unplacedLine}</p>}
+        </>
+      )}
+    </CollapsibleSection>
+  );
+}

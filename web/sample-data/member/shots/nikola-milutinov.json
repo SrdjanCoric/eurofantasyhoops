@@ -1,0 +1,161 @@
+{
+ "code": "003941",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": -138,
+   "y": 87,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 106,
+   "y": 69,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 25,
+   "y": 188,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -50,
+   "y": 6,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 112,
+   "y": 31,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -131,
+   "y": 81,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -81,
+   "y": 81,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -426,
+   "y": 112,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 69,
+   "y": 119,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 81,
+   "y": 313,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -106,
+   "y": 37,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -119,
+   "y": 94,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 25,
+   "y": 169,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -131,
+   "y": 188,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 156,
+   "y": 62,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -150,
+   "y": 150,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 94,
+   "y": 43,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 470,
+   "y": 43,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -18,
+   "y": 18,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 439,
+   "y": 50,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -18,
+   "y": 257,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -6,
+   "y": 25,
+   "made": true,
+   "three": false
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 4,
+   "points": 8
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 3,
+   "points": 6
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 2,
+   "points": 4
+  }
+ ]
+}

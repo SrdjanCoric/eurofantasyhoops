@@ -169,7 +169,7 @@ def test_the_command_says_how_many_box_scores_it_wrote(league, tmp_path, capsys)
     assert test_site_data.run(tmp_path) == 0
 
     said = " ".join(capsys.readouterr().out.split())
-    assert "head-to-head.json and 70 player files and 22 box scores to" in said
+    assert "head-to-head.json and 70 player files, 70 shot files and 22 box scores to" in said
 
 
 def test_the_committed_sample_has_a_checked_box_score_per_final_game_and_its_points_add_up():

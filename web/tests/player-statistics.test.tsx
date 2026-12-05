@@ -190,7 +190,7 @@ describe("the Player statistics card", () => {
 });
 
 describe("the two percentile cards on the player page", () => {
-  it("sit in their slots: role in row 3 right (width 4), statistics in row 5 middle, alone and full width until its neighbours land", async () => {
+  it("sit in their slots: role in row 3 right (width 4), statistics in row 5 middle, beside the shot map until shot choice lands", async () => {
     const doc = await route("moses-wright");
     const role = doc.querySelector('[data-fold-id="pl-role"]')!;
     const roleRow = role.closest(".grid")!;
@@ -198,7 +198,7 @@ describe("the two percentile cards on the player page", () => {
     expect([...roleRow.children].map((slot) => slot.className)).toEqual(["slot s5", "slot s3", "slot s4"]);
     const stats = doc.querySelector('[data-fold-id="pl-stats"]')!;
     const statsRow = stats.closest(".grid")!;
-    expect([...statsRow.children]).toHaveLength(1);
+    expect([...statsRow.children].map((slot) => slot.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-shotmap", "pl-stats"]);
     expect(statsRow.className).toBe("grid eq part");
     const rows = [...doc.querySelectorAll("main .grid.eq")];
     const games = doc.querySelector('[data-fold-id="pl-games"]')!.closest(".grid")!;

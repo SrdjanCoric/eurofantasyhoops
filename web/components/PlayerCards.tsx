@@ -12,6 +12,7 @@ import PlayerPrice from "@/components/PlayerPrice";
 import PlayerRecords from "@/components/PlayerRecords";
 import PlayerRole from "@/components/PlayerRole";
 import PlayerShooting from "@/components/PlayerShooting";
+import PlayerShotMap from "@/components/PlayerShotMap";
 import PlayerSplits from "@/components/PlayerSplits";
 import PlayerStatistics from "@/components/PlayerStatistics";
 import PlayerTrend from "@/components/PlayerTrend";
@@ -32,6 +33,7 @@ export function playerCards(props: PlayerPageProps): PlacedCard[] {
     { slot: "pl-role", card: <PlayerRole {...props.role} /> },
     { slot: "pl-games", card: <PlayerGames {...props.games} /> },
     { slot: "pl-records", card: <PlayerRecords {...props.records} /> },
+    { slot: "pl-shotmap", card: <PlayerShotMap {...props.shotMap} /> },
     { slot: "pl-stats", card: <PlayerStatistics {...props.statistics} /> },
     { slot: "pl-averages", card: <PlayerAverages {...props.averages} /> },
     { slot: "pl-trend", card: <PlayerTrend {...props.trend} /> },

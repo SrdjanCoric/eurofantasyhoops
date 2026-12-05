@@ -1,0 +1,35 @@
+{
+ "code": "009400",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": -25,
+   "y": 188,
+   "made": true,
+   "three": false
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 1,
+   "points": 2
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 1,
+   "points": 2
+  }
+ ]
+}

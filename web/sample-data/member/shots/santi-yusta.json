@@ -1,0 +1,365 @@
+{
+ "code": "005368",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": -112,
+   "y": -6,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -144,
+   "y": 43,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -188,
+   "y": 81,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -100,
+   "y": 0,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -690,
+   "y": 0,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 652,
+   "y": 225,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -87,
+   "y": 150,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 621,
+   "y": 363,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 125,
+   "y": 87,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -119,
+   "y": 31,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -426,
+   "y": 734,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -43,
+   "y": 238,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -106,
+   "y": 69,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 445,
+   "y": 558,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -432,
+   "y": 539,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 25,
+   "y": 87,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -608,
+   "y": 363,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -62,
+   "y": 62,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -539,
+   "y": 539,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 276,
+   "y": 112,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -225,
+   "y": 232,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -94,
+   "y": 269,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 313,
+   "y": 69,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -106,
+   "y": 288,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -87,
+   "y": 81,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 583,
+   "y": 382,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 94,
+   "y": 69,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 577,
+   "y": 464,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -100,
+   "y": 62,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 81,
+   "y": 6,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -100,
+   "y": 31,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 382,
+   "y": 69,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 12,
+   "y": 483,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -250,
+   "y": 50,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -181,
+   "y": -25,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 106,
+   "y": 188,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -81,
+   "y": 25,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -100,
+   "y": 25,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 445,
+   "y": 526,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -175,
+   "y": 62,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -213,
+   "y": -18,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -144,
+   "y": 12,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -508,
+   "y": 483,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -62,
+   "y": 25,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -100,
+   "y": 43,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -31,
+   "y": 112,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 81,
+   "y": 43,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -207,
+   "y": 112,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -50,
+   "y": 144,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -213,
+   "y": 301,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 106,
+   "y": 56,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 125,
+   "y": 100,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -577,
+   "y": 495,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 100,
+   "y": 94,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -451,
+   "y": 552,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -12,
+   "y": 250,
+   "made": true,
+   "three": false
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 14,
+   "points": 33
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 10,
+   "points": 20
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 3,
+   "points": 6
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 7,
+   "points": 17
+  }
+ ]
+}

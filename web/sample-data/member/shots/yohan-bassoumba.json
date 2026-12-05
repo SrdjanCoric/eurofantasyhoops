@@ -1,0 +1,47 @@
+{
+ "code": "014277",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": 181,
+   "y": 125,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 589,
+   "y": 432,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -363,
+   "y": 589,
+   "made": false,
+   "three": true
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 0,
+   "points": 0
+  }
+ ]
+}

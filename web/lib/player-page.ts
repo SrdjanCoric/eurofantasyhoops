@@ -61,7 +61,8 @@ import {
   type OpponentsCardProps,
 } from "@/lib/player-career";
 import { awardsCardProps, type AwardsCardProps } from "@/lib/round-awards";
-import { siteDataDir, type SiteData } from "@/lib/site-data";
+import { shotMapProps, type ShotMapProps } from "@/lib/shot-map";
+import { siteDataDir, type ShotsFile, type SiteData } from "@/lib/site-data";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
 export type PlayerProfile = {
@@ -109,6 +110,11 @@ const oneDecimal = (value: number | null) => (value === null ? MISSING : value.t
 /** A players/<slug>.json file. The build's data check has already checked it against its schema. */
 export function readPlayerFile(slug: string, dataDir: string = siteDataDir()): PlayerFile {
   return JSON.parse(readFileSync(path.join(dataDir, "players", `${slug}.json`), "utf8")) as PlayerFile;
+}
+
+/** A member/shots/<slug>.json file. The build's data check has already checked it against its schema. */
+export function readShotsFile(slug: string, dataDir: string = siteDataDir()): ShotsFile {
+  return JSON.parse(readFileSync(path.join(dataDir, "member", "shots", `${slug}.json`), "utf8")) as ShotsFile;
 }
 
 export type CardStat = { label: string; value: string };
@@ -223,6 +229,7 @@ export type PlayerPageProps = {
   career: CareerCardProps;
   awards: AwardsCardProps;
   opponents: OpponentsCardProps;
+  shotMap: ShotMapProps;
 };
 
 /** The page of the player with `slug`; null when players.json has no such player. */
@@ -250,5 +257,6 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     career: careerCardProps(file.career, data.clubs, image),
     awards: awardsCardProps(data.roundAwards, player.code, file.profile.surname, data.meta.season_label),
     opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
+    shotMap: shotMapProps(readShotsFile(slug, dataDir), data.meta.season_label),
   };
 }

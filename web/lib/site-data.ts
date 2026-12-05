@@ -460,6 +460,15 @@ export type ProjectionEntry = {
 };
 /** member/projections.json: expected fantasy points for the next three rounds, kept apart so they can be locked. */
 export type ProjectionsData = { season: string; rounds: number[]; players: ProjectionEntry[] };
+/** One placed attempt of member/shots/<slug>.json: whole centimetres from the centre of the basket. */
+export type ShotEntry = { x: number; y: number; made: boolean; three: boolean };
+export type ShotSituation = {
+  situation: "half_court" | "fast_break" | "second_chance" | "off_turnover";
+  baskets: number;
+  points: number;
+};
+/** member/shots/<slug>.json: one player's shots this season, kept apart from the public player files so they can be locked. */
+export type ShotsFile = { code: string; season: string; shots: ShotEntry[]; unplaced: number; situations: ShotSituation[] };
 /** One priced player of member/prices.json. */
 export type PriceEntry = {
   code: string;
@@ -531,6 +540,7 @@ const LEVEL_FOLDERS = ["member"];
 const PER_ITEM = [
   { folder: "players", schema: "player.schema.json" },
   { folder: "box-scores", schema: "box-score.schema.json" },
+  { folder: "member/shots", schema: "member/shots.schema.json" },
 ];
 const SCHEMA_SUFFIX = ".schema.json";
 
@@ -601,7 +611,7 @@ export function checkSiteData(dataDir: string, schemas: string = schemaDir()): s
     checkFile(name, path.join(dataDir, name), name.replace(/\.json$/, SCHEMA_SUFFIX));
   }
 
-  for (const name of schemaNames.filter((n) => n.includes("/"))) {
+  for (const name of schemaNames.filter((n) => n.includes("/") && !perItem.has(n))) {
     const file = name.slice(0, -SCHEMA_SUFFIX.length) + ".json";
     checkFile(file, path.join(dataDir, file), name);
   }

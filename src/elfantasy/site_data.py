@@ -13,18 +13,19 @@ import re
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterable
 
 from jsonschema import Draft202012Validator
 
 from . import (all_players, box_scores, club_pages, compare, defence_vs_position, difficulty, fantasy_join, head_to_head, identity, injury_list,
                injury_page,
                leaders, match_clubs, match_pages, overrides, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
-               player_profile, player_records, price_model, price_radar, projection_rounds, round_awards, round_cards, round_picks, round_preview, site_status, standings,
+               player_profile, player_records, price_model, price_radar, projection_rounds, round_awards, round_cards, round_picks, round_preview, shot_map, site_status, standings,
                team_advanced, team_ratings, value_board)
 from .analyze import LeagueState
 from .earlier_seasons import EarlierSeason
 from .models import Game, Player
+from .shots import Shot
 
 SCHEMAS = Path(__file__).resolve().parents[2] / "schemas" / "site-data"
 
@@ -173,13 +174,15 @@ def build(
     now: datetime,
     injuries: injury_list.Inputs,
     earlier: list[EarlierSeason],
+    shots: Iterable[Shot] = (),
     say: Callable[[str], None] = lambda line: None,
 ) -> dict[str, dict]:
     """The data files, as ``file name -> content``; per-player files are ``players/<slug>.json`` and
     per-game box scores ``box-scores/<game id>.json``.
 
     ``earlier`` holds the earlier seasons (:func:`.earlier_seasons.load`), which only the career and
-    opponents blocks of the player files and ``head-to-head.json`` read.
+    opponents blocks of the player files and ``head-to-head.json`` read. ``shots`` holds the season's
+    field-goal attempts (:func:`.shots.fetch`), which only ``member/shots/<slug>.json`` reads.
 
     ``photo_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
     the images it saves. ``say`` gets one line per injury source not read, per name that
@@ -300,6 +303,7 @@ def build(
             label=season_label, utc=_utc),
         **player_profile.build(state.players, players, all_players_doc, fantasy, blocks),
         **box_scores.build(state.games, state.gamelog, names),
+        **shot_map.build(players, state.season, shots),
     }
 
 
@@ -312,6 +316,8 @@ def _schema_name(name: str) -> str:
         return "player.schema.json"
     if name.startswith(box_scores.FOLDER):
         return "box-score.schema.json"
+    if name.startswith(shot_map.FOLDER):
+        return shot_map.SCHEMA
     return name.replace(".json", ".schema.json")
 
 

@@ -1,0 +1,155 @@
+{
+ "code": "001926",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": -464,
+   "y": 552,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -6,
+   "y": 765,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -514,
+   "y": 595,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 451,
+   "y": 144,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -520,
+   "y": 508,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -514,
+   "y": 533,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -100,
+   "y": 796,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -131,
+   "y": 708,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 250,
+   "y": 175,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 131,
+   "y": 62,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 577,
+   "y": 0,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 533,
+   "y": 1022,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 94,
+   "y": 112,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 501,
+   "y": 570,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 533,
+   "y": 608,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 194,
+   "y": 690,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 12,
+   "y": 715,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -338,
+   "y": 18,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 75,
+   "y": 81,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 6,
+   "y": 131,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -69,
+   "y": 702,
+   "made": false,
+   "three": true
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 6,
+   "points": 16
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 1,
+   "points": 2
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 2,
+   "points": 5
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 1,
+   "points": 2
+  }
+ ]
+}

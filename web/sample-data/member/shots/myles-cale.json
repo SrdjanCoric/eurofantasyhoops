@@ -1,0 +1,161 @@
+{
+ "code": "013269",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": -100,
+   "y": 56,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -94,
+   "y": 803,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 577,
+   "y": 514,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -69,
+   "y": 94,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 677,
+   "y": 250,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -31,
+   "y": 25,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -257,
+   "y": 708,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -119,
+   "y": 75,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -69,
+   "y": 119,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 25,
+   "y": 31,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 445,
+   "y": 533,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -690,
+   "y": 31,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 219,
+   "y": 87,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 671,
+   "y": 12,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -194,
+   "y": 119,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -169,
+   "y": 420,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 501,
+   "y": 633,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -526,
+   "y": 608,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 288,
+   "y": 727,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -664,
+   "y": 370,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 94,
+   "y": 56,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "made": true,
+   "three": false
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 4,
+   "points": 10
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 4,
+   "points": 8
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 1,
+   "points": 2
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 4,
+   "points": 9
+  }
+ ]
+}

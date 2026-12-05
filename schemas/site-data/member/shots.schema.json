@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "member/shots.schema.json",
+  "title": "member/shots/<page slug>.json",
+  "description": "One player's shot map, apart from the public player files so it can be locked: every field-goal attempt he took this season, for any club, as the league's scoring events record it. Free throws are never in it. One file per player in players.json, named by his page slug; a player with no attempts has empty shots, unplaced 0 and four zero rows.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "season", "shots", "unplaced", "situations"],
+  "properties": {
+    "code": {"type": "string", "minLength": 1, "description": "League player code."},
+    "season": {"type": "string", "minLength": 1, "description": "League season code, as in meta.json."},
+    "shots": {
+      "type": "array",
+      "description": "One entry per attempt that has a court position, oldest game first and in the feed's order within a game.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["x", "y", "made", "three"],
+        "properties": {
+          "x": {"type": "integer", "description": "Whole centimetres across the court from the centre of the basket, as the feed gives them (its left and right, not mirrored)."},
+          "y": {"type": "integer", "description": "Whole centimetres up the court from the centre of the basket, as the feed gives them; negative behind the basket."},
+          "made": {"type": "boolean", "description": "Whether the shot went in."},
+          "three": {"type": "boolean", "description": "Whether it was a three-point attempt."}
+        }
+      }
+    },
+    "unplaced": {"type": "integer", "minimum": 0, "description": "How many of his attempts have no court position and so are not in shots."},
+    "situations": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "His made field goals, with or without a court position, by play situation, in the order half_court, fast_break, second_chance, off_turnover. A basket counts in each flagged row, so one basket can count in more than one; half_court holds the baskets with none of the three flags. Points are 3 for a made three and 2 for any other made field goal.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["situation", "baskets", "points"],
+        "properties": {
+          "situation": {"enum": ["half_court", "fast_break", "second_chance", "off_turnover"], "description": "Which row."},
+          "baskets": {"type": "integer", "minimum": 0, "description": "Made field goals in this row."},
+          "points": {"type": "integer", "minimum": 0, "description": "Their points."}
+        }
+      }
+    }
+  }
+}

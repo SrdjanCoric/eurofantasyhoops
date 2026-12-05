@@ -1,0 +1,83 @@
+{
+ "code": "013381",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": 106,
+   "y": 112,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 75,
+   "y": 112,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -69,
+   "y": 169,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 307,
+   "y": 752,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -696,
+   "y": 62,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -664,
+   "y": 238,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -432,
+   "y": 69,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 94,
+   "y": 696,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 257,
+   "y": 232,
+   "made": false,
+   "three": false
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 1,
+   "points": 2
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 0,
+   "points": 0
+  }
+ ]
+}

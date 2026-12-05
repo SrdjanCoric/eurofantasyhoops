@@ -1,0 +1,167 @@
+{
+ "code": "001844",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": -420,
+   "y": 570,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -37,
+   "y": 401,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -589,
+   "y": 489,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -100,
+   "y": 131,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 238,
+   "y": 690,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -12,
+   "y": 307,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -81,
+   "y": 100,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -313,
+   "y": 734,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -175,
+   "y": 18,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -457,
+   "y": 18,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 345,
+   "y": 301,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -595,
+   "y": 533,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -652,
+   "y": 370,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -31,
+   "y": 175,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -583,
+   "y": 464,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -627,
+   "y": 370,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -514,
+   "y": 526,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -125,
+   "y": 138,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -62,
+   "y": 175,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 0,
+   "y": 784,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 56,
+   "y": 934,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": -696,
+   "y": -62,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 100,
+   "y": 106,
+   "made": true,
+   "three": false
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 7,
+   "points": 15
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 1,
+   "points": 2
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 2,
+   "points": 5
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 4,
+   "points": 9
+  }
+ ]
+}

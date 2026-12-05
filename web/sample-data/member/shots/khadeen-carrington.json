@@ -1,0 +1,41 @@
+{
+ "code": "008912",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": -276,
+   "y": 370,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -301,
+   "y": 269,
+   "made": true,
+   "three": false
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 1,
+   "points": 2
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 0,
+   "points": 0
+  }
+ ]
+}

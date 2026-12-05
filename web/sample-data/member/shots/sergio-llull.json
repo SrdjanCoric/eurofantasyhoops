@@ -1,0 +1,149 @@
+{
+ "code": "TGB",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": 75,
+   "y": 169,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 319,
+   "y": 746,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 445,
+   "y": 790,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 31,
+   "y": 414,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -382,
+   "y": 62,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 514,
+   "y": 727,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -18,
+   "y": 345,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -100,
+   "y": 834,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 483,
+   "y": 966,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 119,
+   "y": 915,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 570,
+   "y": 464,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 702,
+   "y": 43,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 6,
+   "y": 928,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 432,
+   "y": 583,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": 150,
+   "y": 112,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 225,
+   "y": 169,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 395,
+   "y": 708,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 357,
+   "y": 746,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -163,
+   "y": 439,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 564,
+   "y": 702,
+   "made": true,
+   "three": true
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 5,
+   "points": 13
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 1,
+   "points": 3
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 2,
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "code": "JUJ",
+ "season": "E2026",
+ "shots": [
+  {
+   "x": -263,
+   "y": 721,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -213,
+   "y": 94,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -18,
+   "y": 1116,
+   "made": false,
+   "three": true
+  },
+  {
+   "x": -238,
+   "y": 338,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -37,
+   "y": 715,
+   "made": true,
+   "three": true
+  },
+  {
+   "x": 351,
+   "y": 319,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": -294,
+   "y": 407,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": -100,
+   "y": 106,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 81,
+   "y": 175,
+   "made": true,
+   "three": false
+  },
+  {
+   "x": 345,
+   "y": 288,
+   "made": false,
+   "three": false
+  },
+  {
+   "x": 94,
+   "y": 69,
+   "made": false,
+   "three": false
+  }
+ ],
+ "unplaced": 0,
+ "situations": [
+  {
+   "situation": "half_court",
+   "baskets": 5,
+   "points": 11
+  },
+  {
+   "situation": "fast_break",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "second_chance",
+   "baskets": 0,
+   "points": 0
+  },
+  {
+   "situation": "off_turnover",
+   "baskets": 0,
+   "points": 0
+  }
+ ]
+}
