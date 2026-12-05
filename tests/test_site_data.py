@@ -26,7 +26,9 @@ from elfantasy.models import Game
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["all-players.json", "club-pages.json", "clubs.json", "defence-vs-position.json", "difficulty.json", "games.json", "head-to-head.json", "injuries.json", "injury-page.json", "leaders.json", "match-clubs.json", "matches.json", "meta.json", "player-difficulty.json", "players.json", "round-awards.json", "round-cards.json", "round-picks.json", "round-preview.json", "standings.json", "status.json", "team-advanced.json", "team-ratings.json", "value-board.json"]
+FILES = ["all-players.json", "club-pages.json", "clubs.json", "defence-vs-position.json", "difficulty.json", "games.json", "head-to-head.json", "injuries.json", "injury-page.json", "leaders.json", "match-clubs.json", "matches.json", "member/compare.json", "meta.json", "player-difficulty.json", "players.json", "round-awards.json", "round-cards.json", "round-picks.json", "round-preview.json", "standings.json", "status.json", "team-advanced.json", "team-ratings.json", "value-board.json"]
+#: The top-level entries of the output folder: each file of FILES or its folder, and the per-item folders.
+TOP_LEVEL = sorted({name.split("/")[0] for name in FILES} | {"players", "box-scores"})
 FEED = {
     name: json.loads((SAMPLES / f"E2026-{name}.json").read_text(encoding="utf-8"))
     for name in ("clubs", "people", "games")
@@ -183,7 +185,7 @@ def test_the_command_writes_exactly_the_four_files_into_a_folder_it_creates(leag
 
     assert run(out) == 0
 
-    assert sorted(p.name for p in out.iterdir()) == sorted([*FILES, "players", "box-scores"])
+    assert sorted(p.name for p in out.iterdir()) == TOP_LEVEL
 
 
 def test_meta_holds_the_season_its_label_and_the_build_time_in_utc(league, tmp_path):
@@ -376,21 +378,23 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 3, "player.schema.json": 27, "difficulty.schema.json": 6, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "match-clubs.schema.json": 7, "matches.schema.json": 6, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
+OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 3, "player.schema.json": 27, "difficulty.schema.json": 6, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
     # player.schema.json checks every file in players/ and box-score.schema.json every file in box-scores/.
-    assert sorted(p.name for p in SCHEMAS.glob("*.schema.json")) == sorted(
+    schemas = sorted(SCHEMAS.rglob("*.schema.json"))
+    assert [p.relative_to(SCHEMAS).as_posix() for p in schemas] == sorted(
         [name.replace(".json", ".schema.json") for name in FILES] + ["player.schema.json", "box-score.schema.json"]
     )
-    for path in SCHEMAS.glob("*.schema.json"):
+    for path in schemas:
         schema = json.loads(path.read_text(encoding="utf-8"))
         assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
         jsonschema.Draft202012Validator.check_schema(schema)
         assert schema["type"] == "object"
         objects = list(_object_schemas(schema))
-        assert len(objects) == OBJECT_SCHEMAS.get(path.name, 2), path.name
+        name = path.relative_to(SCHEMAS).as_posix()
+        assert len(objects) == OBJECT_SCHEMAS.get(name, 2), name
         for obj in objects:
             if "propertyNames" in obj:
                 # A map keyed by codes lists no fields: every value has one schema instead.
@@ -639,4 +643,4 @@ def test_the_export_creates_changes_or_deletes_no_file_in_the_repository(league,
     assert run(tmp_path / "out") == 0
 
     assert snapshot(REPO) == before
-    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted([*FILES, "players", "box-scores"])
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == TOP_LEVEL

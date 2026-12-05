@@ -109,6 +109,14 @@ describe("checking the data files against the committed schemas", () => {
     expect(checkSiteData(dir)).toEqual(["all-players.json: the file is missing"]);
   });
 
+  it("checks member/compare.json with member/compare.schema.json and names it when missing", () => {
+    const dir = copyOfSample();
+    editJson(path.join(dir, "member", "compare.json"), (data) => (data.players[0].percentiles.minutes = 101));
+    expect(checkSiteData(dir)).toEqual(["member/compare.json: at /players/0/percentiles/minutes must be <= 100"]);
+    rmSync(path.join(dir, "member", "compare.json"));
+    expect(checkSiteData(dir)).toEqual(["member/compare.json: the file is missing"]);
+  });
+
   it("rejects a top-level .json file that has no schema of the same name", () => {
     const dir = copyOfSample();
     writeFileSync(path.join(dir, "extra.json"), "{}");

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "member/compare.schema.json",
+  "title": "member/compare.json",
+  "description": "The player comparison page's numbers, apart from the public files so they can be locked: one entry per row of all-players.json. Season values are the same values as his all-players.json row, from the same computation, unrounded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ranked_players", "players"],
+  "properties": {
+    "ranked_players": {"type": "integer", "minimum": 0, "description": "How many players are ranked: at least 5 games played and at least 10 minutes a game over them."},
+    "players": {
+      "type": "array",
+      "description": "Every player in all-players.json, by code.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "first_names", "surname", "height_cm", "weight_kg", "credits", "ownership_pct", "games", "fantasy_points", "last3", "last5", "points_per_credit", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks", "turnovers", "consistency", "next", "by_round", "percentiles"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1, "description": "League player code."},
+          "first_names": {"type": ["string", "null"], "minLength": 1, "description": "His display name without the surname, as the player page header splits it; null when the name is the surname alone."},
+          "surname": {"type": "string", "minLength": 1, "description": "The players.json surname."},
+          "height_cm": {"type": ["integer", "null"], "exclusiveMinimum": 0, "description": "Height in centimetres from the league feed; null when the feed has none."},
+          "weight_kg": {"type": ["integer", "null"], "exclusiveMinimum": 0, "description": "Weight in kilograms from the league feed; null when the feed has none."},
+          "credits": {"type": ["number", "null"], "minimum": 0, "description": "His all-players.json credits."},
+          "ownership_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "His all-players.json ownership_pct."},
+          "games": {"type": "integer", "minimum": 1, "description": "His all-players.json games."},
+          "fantasy_points": {"type": "number", "description": "His all-players.json fantasy_points: mean fantasy points per game."},
+          "last3": {"type": "number", "description": "His all-players.json last3."},
+          "last5": {"type": "number", "description": "His all-players.json last5."},
+          "points_per_credit": {"type": ["number", "null"], "description": "His all-players.json points_per_credit."},
+          "minutes": {"type": "number", "description": "His all-players.json minutes per game."},
+          "pir": {"type": "number", "description": "His all-players.json PIR per game."},
+          "points": {"type": "number", "description": "His all-players.json points per game."},
+          "rebounds": {"type": "number", "description": "His all-players.json rebounds per game."},
+          "assists": {"type": "number", "description": "His all-players.json assists per game."},
+          "steals": {"type": "number", "description": "His all-players.json steals per game."},
+          "blocks": {"type": "number", "description": "His all-players.json blocks per game."},
+          "turnovers": {"type": "number", "description": "His all-players.json turnovers per game."},
+          "consistency": {"enum": ["safe", "bal", "boom"], "description": "His all-players.json consistency tag."},
+          "next": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/next"}], "description": "His current club's next unplayed game, the first fixture of his club in difficulty.json; null when it has none."},
+          "by_round": {
+            "type": "array",
+            "maxItems": 12,
+            "description": "The last 12 rounds in which any game has been played (games.json played), oldest first.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["round", "points"],
+              "properties": {
+                "round": {"type": "integer", "description": "Round number."},
+                "points": {"type": ["number", "null"], "description": "His fantasy points in that round, unrounded; null when he did not play in it."}
+              }
+            }
+          },
+          "percentiles": {
+            "type": "object",
+            "description": "His league ranks against every ranked player (at least 5 games and 10 minutes a game): 100 × (other ranked players with a lower value + half of those with the same value) ÷ other ranked players with a value, rounded to a whole number with a half rounded up. All null when he is not ranked or no other ranked player has the value; one null when his value is missing.",
+            "additionalProperties": false,
+            "required": ["fantasy_points", "points_per_credit", "points", "rebounds", "assists", "steals_blocks", "minutes"],
+            "properties": {
+              "fantasy_points": {"$ref": "#/$defs/percentile"},
+              "points_per_credit": {"$ref": "#/$defs/percentile"},
+              "points": {"$ref": "#/$defs/percentile"},
+              "rebounds": {"$ref": "#/$defs/percentile"},
+              "assists": {"$ref": "#/$defs/percentile"},
+              "steals_blocks": {"$ref": "#/$defs/percentile"},
+              "minutes": {"$ref": "#/$defs/percentile"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "next": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["round", "opponent", "home", "difficulty"],
+      "properties": {
+        "round": {"type": "integer", "description": "Round number."},
+        "opponent": {"type": "string", "minLength": 1, "description": "The opponent's league club code."},
+        "home": {"type": "boolean", "description": "True when his club is the home side."},
+        "difficulty": {"type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "That fixture's level in his entry of player-difficulty.json, 1 (easiest) to 5 (hardest); null when that level is null or he has no entry."}
+      }
+    },
+    "percentile": {"type": ["integer", "null"], "minimum": 0, "maximum": 100, "description": "A whole number 0-100, or null."}
+  }
+}

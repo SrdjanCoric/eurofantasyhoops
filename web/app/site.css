@@ -1110,3 +1110,97 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .match .cmp .c{font-size:11.5px}
   .match .cmp .ftxt{letter-spacing:1.5px}
 }
+
+/* compare page (/compare/; mock-up compare.html). Scoped to .compare: the shared .slot rule above lays out the player page's cards. */
+.bar.low .track i{background:var(--red)}
+.compare .pagehead{padding:20px 4px 8px}
+.compare .pagehead p{margin:6px 0 0;max-width:90ch}
+.compare .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.compare .slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.compare .slot{position:relative;display:flex;flex-direction:column;gap:10px;min-height:172px}
+.compare .slot>*{flex:none}
+.compare .slot .x{position:absolute;top:12px;right:12px;width:28px;height:28px;border:0;border-radius:9px;background:var(--tile);box-shadow:var(--sh-chip);color:var(--ink2);font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.compare .slot .x:hover{color:var(--ink)}
+.compare .slot>a>.av{width:60px;height:60px;border-radius:14px;font-size:17px}
+.compare .slot>a{align-self:flex-start}
+.compare .slot .nm{font-size:16px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
+.compare .slot .nm small{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--ink2)}
+.compare .slot .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--ink2)}
+.compare .slot .bot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto}
+.compare .slot .bignum{font-size:28px}
+.compare .swatch{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.compare .slot.empty{background:transparent;box-shadow:none;border:1.5px dashed var(--line2);justify-content:center}
+.compare .slot.empty .search{flex:none;min-width:0}
+.compare .addbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.compare .addbar .search{flex:1 1 240px}
+.compare .addbar .search input{background:var(--tile)}
+.compare .addbar .search input:disabled{opacity:.55}
+.compare .addbar #slot-count b{color:var(--ink)}
+.compare #compare-clear{margin-left:auto}
+.compare .addbar .foot{flex-basis:100%;margin:0}
+.compare .sugg{position:absolute;left:0;top:calc(100% + 6px);width:max(100%,270px);max-width:calc(100vw - 32px);margin:0;list-style:none;background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--sh-card);padding:6px;z-index:30}
+.compare .sugg li{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:10px;font-size:12.5px;font-weight:700;line-height:1.25;cursor:pointer}
+.compare .sugg li:hover,.compare .sugg li.on{background:var(--tile)}
+.compare .sugg li small{display:block;font-size:10.5px;font-weight:600;color:var(--faint)}
+.compare .cmp th{cursor:default}
+.compare .cmp th .who{justify-content:flex-end;font-size:11.5px}
+.compare .cmp td.hi{color:var(--accent-text);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.compare .cmp tr.grp td{padding:14px 16px 6px;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);border-bottom:0;background:var(--card)}
+.compare .cmp .cellrow{display:inline-flex;align-items:center;gap:7px}
+.compare #cmp-legend{margin-bottom:8px}
+.compare #cmp-legend .num{color:var(--faint);font-variant-numeric:tabular-nums}
+.compare #cmp-chart{height:360px}
+.compare #cmp-chart .gl.zero{stroke:var(--faint)}
+.compare #cmp-chart .ln{stroke-width:2.2;stroke-linecap:round}
+.compare #cmp-chart .dot{stroke-width:2}
+@media (max-width:1100px){.compare #cmp-chart{height:280px}}
+.compare .cmp-side{grid-column:span 5}
+@media (max-width:1100px){.compare .cmp-side{grid-column:span 12}}
+.compare #cmp-ranks .rowbar{margin-bottom:10px}
+.compare .pc-head{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:13px;font-weight:700}
+.compare .pc-head h3{display:flex;align-items:center;gap:9px;margin:0;font:inherit}
+.compare .pc-head .cs{margin-left:auto}
+.compare .slots .bar{grid-template-columns:minmax(84px,1fr) minmax(40px,1.2fr) 26px}
+.compare .slots.pc{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.compare .slots.pc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){
+  .compare .pagehead{padding:14px 2px 4px}
+  .compare .slots{gap:10px}
+  .compare .slots.pc{grid-template-columns:minmax(0,1fr)}
+  /* player slots: small photo beside the name, so four slots take about a third of a screen */
+  .compare .slot:not(.empty){min-height:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 8px;align-items:center;padding:12px}
+  .compare .slot:not(.empty)>a{grid-row:1/3}
+  .compare .slot>a>.av{width:40px;height:40px;border-radius:11px;font-size:12px}
+  .compare .slot .nm{grid-column:2;font-size:14.5px;padding-right:22px;min-width:0}
+  .compare .slot .nm a{overflow-wrap:anywhere;display:inline-block;padding-block:11px;margin-block:-11px}
+  .compare .slot .nm small{font-size:12px}
+  .compare .slot>.meta{grid-column:2;font-size:12.5px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .compare .slot>.meta .crest{width:18px;height:18px}
+  .compare .slot .bot{grid-column:1/-1;align-items:center;margin-top:2px}
+  .compare .slot .bot .meta{font-size:12px;gap:5px}
+  .compare .slot .bignum{font-size:22px}
+  .compare .slot .bignum small{display:inline;margin-left:4px}
+  .compare .slot .x{width:40px;height:40px;top:0;right:0;background:none;box-shadow:none}
+  .compare .slot.empty{min-height:118px;padding:12px}
+  .compare .addbar{gap:10px}
+  .compare .addbar .search{flex:1 1 100%}
+  .compare .addbar .search input{height:44px;font-size:16px}
+  .compare .slot.empty .search input{font-size:16px}
+  /* table: all four players stay on screen, their names stick under the site header while the rows scroll */
+  .compare .cmpcard,.compare .cmpcard .tw{overflow:visible}
+  .compare .cmp{font-size:13px;table-layout:fixed;width:100%}
+  .compare .cmp td,.compare .cmp th{padding:10px 6px}
+  .compare .tw>table.cmp td:first-child,.compare .tw>table.cmp th:first-child{white-space:normal;width:30%;max-width:none;padding-left:12px;line-height:1.25;overflow:visible}
+  .compare .tw>table.cmp thead th{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:4;overflow:hidden}
+  .compare .tw>table.cmp thead th:first-child{z-index:5;font-size:10.5px}
+  .compare .tw>table.cmp th:not(:first-child){padding-inline:3px}
+  /* surnames: one line when they fit, else two lines (no ellipsis) */
+  .compare .cmp th .who{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-align:right;font-size:10.5px;letter-spacing:-.15px;line-height:1.2;text-transform:none;white-space:normal;overflow-wrap:anywhere;overflow:hidden}
+  .compare .cmp th .who .av{display:block;margin:0 0 3px auto}
+  .compare .cmp .cellrow{flex-direction:column;align-items:flex-end;gap:3px;font-size:11.5px}
+  .compare .cmp tr.grp td{padding:12px 12px 4px}
+  .compare #cmp-chart{height:250px}
+  /* percentile cards fold to their header row */
+  .compare .pc-head .fold-tt{display:flex;align-items:center;gap:9px}
+  .compare .pc-head .fold-sum{margin-left:37px}
+}

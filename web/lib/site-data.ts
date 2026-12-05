@@ -406,6 +406,37 @@ export type MatchClubEntry = {
 };
 /** match-clubs.json: the Comparison and Fantasy tabs' numbers, keyed by league club code. */
 export type MatchClubsData = { clubs: Record<string, MatchClubEntry> };
+/** One player's numbers in member/compare.json: his all-players.json season values and the page's extras. */
+export type CompareNext = { round: number; opponent: string; home: boolean; difficulty: number | null };
+export type ComparePercentileKey = "fantasy_points" | "points_per_credit" | "points" | "rebounds" | "assists" | "steals_blocks" | "minutes";
+export type CompareEntry = {
+  code: string;
+  first_names: string | null;
+  surname: string;
+  height_cm: number | null;
+  weight_kg: number | null;
+  credits: number | null;
+  ownership_pct: number | null;
+  games: number;
+  fantasy_points: number;
+  last3: number;
+  last5: number;
+  points_per_credit: number | null;
+  minutes: number;
+  pir: number;
+  points: number;
+  rebounds: number;
+  assists: number;
+  steals: number;
+  blocks: number;
+  turnovers: number;
+  consistency: "safe" | "bal" | "boom";
+  next: CompareNext | null;
+  by_round: { round: number; points: number | null }[];
+  percentiles: Record<ComparePercentileKey, number | null>;
+};
+/** member/compare.json: the comparison page's numbers, kept apart from the public files so they can be locked. */
+export type CompareData = { ranked_players: number; players: CompareEntry[] };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -431,8 +462,12 @@ export type SiteData = {
   matches: MatchesData;
   matchClubs: MatchClubsData;
   headToHead: HeadToHeadData;
+  compare: CompareData;
 };
 
+/** Folders of single files kept apart from the public ones (member/compare.json): each schema in the
+ * schema folder's subfolder of that name checks the file of the same base name there. */
+const LEVEL_FOLDERS = ["member"];
 /** Per-item schemas: each checks every .json file in its folder, and is not a top-level file. */
 const PER_ITEM = [
   { folder: "players", schema: "player.schema.json" },
@@ -476,9 +511,12 @@ export function checkSiteData(dataDir: string, schemas: string = schemaDir()): s
     return [`${dataDir}: the data folder does not exist`];
   }
   const ajv = new Ajv2020({ allErrors: false });
-  const schemaNames = readdirSync(schemas)
-    .filter((name) => name.endsWith(SCHEMA_SUFFIX))
-    .sort();
+  const schemaFiles = (dir: string) =>
+    existsSync(dir) ? readdirSync(dir).filter((name) => name.endsWith(SCHEMA_SUFFIX)).sort() : [];
+  const schemaNames = [
+    ...schemaFiles(schemas),
+    ...LEVEL_FOLDERS.flatMap((folder) => schemaFiles(path.join(schemas, folder)).map((name) => `${folder}/${name}`)),
+  ];
   const validators = new Map(
     schemaNames.map((name) => [name, ajv.compile(JSON.parse(readFileSync(path.join(schemas, name), "utf8")))]),
   );
@@ -498,10 +536,15 @@ export function checkSiteData(dataDir: string, schemas: string = schemaDir()): s
   };
 
   const perItem = new Set(PER_ITEM.map((item) => item.schema));
-  const required = schemaNames.filter((name) => !perItem.has(name)).map((name) => name.slice(0, -SCHEMA_SUFFIX.length) + ".json");
+  const required = schemaNames.filter((name) => !perItem.has(name) && !name.includes("/")).map((name) => name.slice(0, -SCHEMA_SUFFIX.length) + ".json");
   const topLevel = new Set([...required, ...jsonFiles(dataDir)]);
   for (const name of topLevel) {
     checkFile(name, path.join(dataDir, name), name.replace(/\.json$/, SCHEMA_SUFFIX));
+  }
+
+  for (const name of schemaNames.filter((n) => n.includes("/"))) {
+    const file = name.slice(0, -SCHEMA_SUFFIX.length) + ".json";
+    checkFile(file, path.join(dataDir, file), name);
   }
 
   for (const { folder, schema } of PER_ITEM) {
@@ -549,5 +592,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     matches: read("matches.json") as MatchesData,
     matchClubs: read("match-clubs.json") as MatchClubsData,
     headToHead: read("head-to-head.json") as HeadToHeadData,
+    compare: read("member/compare.json") as CompareData,
   };
 }

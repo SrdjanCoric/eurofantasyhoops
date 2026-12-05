@@ -1,0 +1,294 @@
+// The player comparison page (/compare/): who can be picked, the choice in the page address, the
+// search, and the table, chart, quick-read and rank numbers for the players shown. Every number
+// comes from member/compare.json; names, slugs, clubs and photos from players.json and clubs.json.
+import { seasonChip } from "./season";
+import type { CompareEntry, CompareNext, ComparePercentileKey, SiteData } from "./site-data";
+
+export const SLOTS = 4;
+export const SEARCH_LIMIT = 8;
+
+/** The fixed colour of each slot, 1 to 4, as a design token. */
+export const SLOT_COLOURS = ["var(--accent)", "var(--green)", "var(--blue)", "var(--violet)"];
+
+export type ComparePlayer = {
+  code: string;
+  slug: string;
+  name: string;
+  firstNames: string | null;
+  surname: string;
+  photo: string | null;
+  href: string;
+  position: string | null;
+  club: { abbreviation: string; shortName: string; crest: string | null };
+  /** The fantasy game's abbreviation of his next opponent, or null with no next game. */
+  nextOpponent: string | null;
+  stats: CompareEntry;
+};
+
+export type ComparePageProps = {
+  /** "26/27". */
+  season: string;
+  rankedPlayers: number;
+  /** Everyone who can be picked, in member/compare.json order (by code). */
+  players: ComparePlayer[];
+};
+
+export function comparePageProps(data: SiteData, image: (file: string | null) => string | null): ComparePageProps {
+  const people = new Map(data.players.map((p) => [p.code, p]));
+  const clubs = new Map(data.clubs.map((c) => [c.code, c]));
+  const players = data.compare.players.flatMap((stats): ComparePlayer[] => {
+    const person = people.get(stats.code);
+    const club = person && clubs.get(person.club);
+    if (!person || !club) return [];
+    return [
+      {
+        code: stats.code,
+        slug: person.slug,
+        name: person.name,
+        firstNames: stats.first_names,
+        surname: stats.surname,
+        photo: image(person.photo_file),
+        href: `/player/${person.slug}/`,
+        position: person.position ? person.position[0] : null,
+        club: { abbreviation: club.fantasy_code, shortName: club.short_name, crest: image(club.crest_file) },
+        nextOpponent: stats.next ? (clubs.get(stats.next.opponent)?.fantasy_code ?? stats.next.opponent) : null,
+        stats,
+      },
+    ];
+  });
+  return { season: seasonChip(data.meta.season), rankedPlayers: data.compare.ranked_players, players };
+}
+
+/** The slots as codes, or null for an empty slot. */
+export type Slots = (string | null)[];
+
+export const emptySlots = (): Slots => Array.from({ length: SLOTS }, () => null);
+
+/** The slots an address asks for: its `players` slugs in order, filled from the left; unknown slugs
+ * and repeats are dropped and only the first four count. */
+export function slotsFromAddress(search: string, players: ComparePlayer[]): Slots {
+  const bySlug = new Map(players.map((p) => [p.slug, p.code]));
+  const asked = new URLSearchParams(search).get("players");
+  const codes: string[] = [];
+  for (const slug of (asked ?? "").split(",")) {
+    const code = bySlug.get(slug.trim());
+    if (code && !codes.includes(code) && codes.length < SLOTS) codes.push(code);
+  }
+  return [...codes, ...emptySlots()].slice(0, SLOTS);
+}
+
+/** The address query for the slots: `?players=<slug>,…` in slot order, or nothing when all are empty. */
+export function addressFor(slots: Slots, players: ComparePlayer[]): string {
+  const slugs = new Map(players.map((p) => [p.code, p.slug]));
+  const chosen = slots.flatMap((code) => (code ? [slugs.get(code)!] : []));
+  return chosen.length ? `?players=${chosen.join(",")}` : "";
+}
+
+/** Lower case without accents: "Šarić" and "SARIC" both give "saric". */
+export const foldText = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** Up to eight players whose display name contains the query, ignoring case and accents, highest
+ * fantasy points first (then name A to Z), leaving out the codes already picked. */
+export function searchPlayers(query: string, players: ComparePlayer[], picked: Slots): ComparePlayer[] {
+  const q = foldText(query.trim());
+  if (!q) return [];
+  return players
+    .filter((p) => !picked.includes(p.code) && foldText(p.name).includes(q))
+    .sort((a, b) => b.stats.fantasy_points - a.stats.fantasy_points || foldText(a.name).localeCompare(foldText(b.name)) || a.code.localeCompare(b.code))
+    .slice(0, SEARCH_LIMIT);
+}
+
+/** A filled slot: its number (1 to 4) and its player. */
+export type Shown = { slot: number; player: ComparePlayer };
+
+export function shownPlayers(slots: Slots, players: ComparePlayer[]): Shown[] {
+  const byCode = new Map(players.map((p) => [p.code, p]));
+  return slots.flatMap((code, i) => (code && byCode.has(code) ? [{ slot: i + 1, player: byCode.get(code)! }] : []));
+}
+
+export const DASH = "—";
+const fixed = (digits: number) => (v: number | null) => (v === null ? DASH : v.toFixed(digits));
+const one = fixed(1);
+
+/** "206 cm · 102 kg"; an unknown part is left out. */
+export function bioLine(p: ComparePlayer): string {
+  const parts = [p.stats.height_cm === null ? null : `${p.stats.height_cm} cm`, p.stats.weight_kg === null ? null : `${p.stats.weight_kg} kg`];
+  return parts.filter(Boolean).join(" · ");
+}
+
+export const creditsText = (p: ComparePlayer) => one(p.stats.credits);
+
+/** The round the "Round N" rows compare: the lowest next round among the shown players. */
+export function compareRound(shown: Shown[]): number | null {
+  const rounds = shown.flatMap((s) => (s.player.stats.next ? [s.player.stats.next.round] : []));
+  return rounds.length ? Math.min(...rounds) : null;
+}
+
+/** His next game when it is in round N; a later game, or none, does not count in the Round N rows. */
+const nextIn = (p: ComparePlayer, round: number | null): CompareNext | null =>
+  p.stats.next && p.stats.next.round === round ? p.stats.next : null;
+
+export type Best = "max" | "min" | null;
+
+/** The shown cells of a row that hold the best value: every tie; none with one player or no values. */
+export function bestCells(values: (number | null)[], best: Best): boolean[] {
+  const known = values.filter((v): v is number => v !== null);
+  if (best === null || values.length < 2 || known.length === 0) return values.map(() => false);
+  const top = best === "max" ? Math.max(...known) : Math.min(...known);
+  return values.map((v) => v === top);
+}
+
+export type TableCell =
+  | { kind: "text"; text: string }
+  | { kind: "next"; text: string; level: number | null }
+  | { kind: "tag"; tag: CompareEntry["consistency"] };
+export type TableRow = { label: string; cells: TableCell[]; best: boolean[] };
+export type TableGroup = { title: string; rows: TableRow[] };
+
+type Stat = { label: string; best: Best; value: (p: ComparePlayer) => number | null; text: (v: number | null) => string };
+
+const pct = (v: number | null) => (v === null ? DASH : `${v.toFixed(1)}%`);
+const FANTASY: Stat[] = [
+  { label: "Credits", best: "min", value: (p) => p.stats.credits, text: one },
+  { label: "Fantasy points per game", best: "max", value: (p) => p.stats.fantasy_points, text: one },
+  { label: "Last 3 games", best: "max", value: (p) => p.stats.last3, text: one },
+  { label: "Last 5 games", best: "max", value: (p) => p.stats.last5, text: one },
+  { label: "Fantasy points per credit", best: "max", value: (p) => p.stats.points_per_credit, text: fixed(2) },
+  { label: "Picked by", best: "max", value: (p) => p.stats.ownership_pct, text: pct },
+];
+const PER_GAME: Stat[] = [
+  { label: "Minutes", best: "max", value: (p) => p.stats.minutes, text: one },
+  { label: "PIR", best: "max", value: (p) => p.stats.pir, text: one },
+  { label: "Points", best: "max", value: (p) => p.stats.points, text: one },
+  { label: "Rebounds", best: "max", value: (p) => p.stats.rebounds, text: one },
+  { label: "Assists", best: "max", value: (p) => p.stats.assists, text: one },
+  { label: "Steals", best: "max", value: (p) => p.stats.steals, text: one },
+  { label: "Blocks", best: "max", value: (p) => p.stats.blocks, text: one },
+  { label: "Turnovers", best: "min", value: (p) => p.stats.turnovers, text: one },
+];
+
+/** A shown value as the table prints it, so a highlight and a tie follow what the visitor reads. */
+const shownValue = (stat: Stat, p: ComparePlayer): number | null => {
+  const v = stat.value(p);
+  return v === null ? null : Number(stat.text(v).replace("%", ""));
+};
+
+function statRow(stat: Stat, shown: Shown[]): TableRow {
+  const values = shown.map((s) => shownValue(stat, s.player));
+  return {
+    label: stat.label,
+    cells: values.map((v) => ({ kind: "text", text: stat.text(v) })),
+    best: bestCells(values, stat.best),
+  };
+}
+
+export const nextText = (next: CompareNext, opponent: string) => `${next.home ? "vs" : "at"} ${opponent}`;
+
+/** The comparison table's groups and rows for the shown players, in slot order. */
+export function tableGroups(shown: Shown[]): TableGroup[] {
+  const round = compareRound(shown);
+  const next = shown.map((s) => nextIn(s.player, round));
+  const nextRow: TableRow = {
+    label: "Next opponent",
+    cells: shown.map((s, i) => {
+      const n = next[i];
+      return n ? { kind: "next", text: nextText(n, s.player.nextOpponent!), level: n.difficulty } : { kind: "text", text: DASH };
+    }),
+    best: bestCells(next.map((n) => n?.difficulty ?? null), "min"),
+  };
+  const consistency: TableRow = {
+    label: "Consistency",
+    cells: shown.map((s) => ({ kind: "tag", tag: s.player.stats.consistency })),
+    best: shown.map(() => false),
+  };
+  return [
+    { title: "Fantasy", rows: FANTASY.map((stat) => statRow(stat, shown)) },
+    { title: "Per game", rows: PER_GAME.map((stat) => statRow(stat, shown)) },
+    { title: round === null ? "Next round" : `Round ${round}`, rows: [nextRow, consistency] },
+  ];
+}
+
+/** The chart's rounds, oldest first (the same for every player), and "R3–R14" for the heading. */
+export function chartRounds(shown: Shown[]): number[] {
+  return shown.length ? shown[0].player.stats.by_round.map((r) => r.round) : [];
+}
+
+export function roundRange(rounds: number[]): string {
+  if (rounds.length === 0) return "";
+  const first = rounds[0];
+  const last = rounds[rounds.length - 1];
+  return first === last ? `R${first}` : `R${first}–R${last}`;
+}
+
+/** "<Surname> best at <score>": the highest single-round score among the shown players, the lower slot on a tie. */
+export function chartSummary(shown: Shown[]): string {
+  let best: { surname: string; points: number } | null = null;
+  for (const s of shown) {
+    for (const r of s.player.stats.by_round) {
+      if (r.points !== null && (best === null || r.points > best.points)) best = { surname: s.player.surname, points: r.points };
+    }
+  }
+  return best ? `${best.surname} best at ${best.points.toFixed(1)}` : "";
+}
+
+export type Tile = { label: string; surname: string };
+
+/** The quick-read tiles: the shown player with the best value for each, the lower slot on a tie; a
+ * tile with no value for any shown player is left out. Values compare as the table prints them. */
+export function quickRead(shown: Shown[]): Tile[] {
+  const round = compareRound(shown);
+  const tiles: { label: string; best: "max" | "min"; value: (p: ComparePlayer) => number | null }[] = [
+    { label: "Most fantasy points per game", best: "max", value: (p) => shownValue(FANTASY[1], p) },
+    { label: "Most points per credit", best: "max", value: (p) => shownValue(FANTASY[4], p) },
+    { label: "Hottest last 3 games", best: "max", value: (p) => shownValue(FANTASY[2], p) },
+    { label: "Easiest next opponent", best: "min", value: (p) => nextIn(p, round)?.difficulty ?? null },
+  ];
+  return tiles.flatMap((t) => {
+    const winner = bestCells(
+      shown.map((s) => t.value(s.player)),
+      t.best,
+    ).indexOf(true);
+    return winner === -1 ? [] : [{ label: t.label, surname: shown[winner].player.surname }];
+  });
+}
+
+export type RankBar = { label: string; value: number | null; low: boolean; defence: boolean };
+
+const RANK_BARS: { key: ComparePercentileKey; label: string }[] = [
+  { key: "fantasy_points", label: "Fantasy points" },
+  { key: "points_per_credit", label: "Points per credit" },
+  { key: "points", label: "Scoring" },
+  { key: "rebounds", label: "Rebounds" },
+  { key: "assists", label: "Assists" },
+  { key: "steals_blocks", label: "Steals + blocks" },
+  { key: "minutes", label: "Minutes" },
+];
+
+/** A bar under this uses the mock-up's "low" style. */
+export const LOW_BAR = 30;
+
+export const NOT_RANKED = "Not enough games for a league rank yet.";
+
+/** His seven bars, or null when he has no league rank (not ranked, or no other ranked player). */
+export function rankBars(p: ComparePlayer): RankBar[] | null {
+  const values = RANK_BARS.map((b) => p.stats.percentiles[b.key]);
+  if (values.every((v) => v === null)) return null;
+  return RANK_BARS.map((b, i) => ({
+    label: b.label,
+    value: values[i],
+    low: values[i] !== null && values[i]! < LOW_BAR,
+    defence: b.key === "steals_blocks",
+  }));
+}
+
+const pctText = (v: number | null) => (v === null ? DASH : String(v));
+
+export const rankSummary = (p: ComparePlayer) =>
+  `Fantasy points ${pctText(p.stats.percentiles.fantasy_points)} · per credit ${pctText(p.stats.percentiles.points_per_credit)}`;
+
+export const rankHeading = (ranked: number) =>
+  `0 = lowest, 100 = highest · against the ${ranked} players with at least five games and ten minutes a game`;
+
+/** "Remove a player (×) to free a slot." when full, else "Search to fill an empty slot." */
+export const slotCount = (used: number) =>
+  used === SLOTS ? "Remove a player (×) to free a slot." : "Search to fill an empty slot.";

@@ -17,7 +17,7 @@ from typing import Callable
 
 from jsonschema import Draft202012Validator
 
-from . import (all_players, box_scores, club_pages, defence_vs_position, difficulty, fantasy_join, head_to_head, identity, injury_list,
+from . import (all_players, box_scores, club_pages, compare, defence_vs_position, difficulty, fantasy_join, head_to_head, identity, injury_list,
                injury_page,
                leaders, match_clubs, match_pages, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
                player_profile, player_records, round_awards, round_cards, round_picks, round_preview, site_status, standings,
@@ -275,6 +275,8 @@ def build(
             players=state.players, played=played, names=names, standings_doc=standings_doc, injuries_doc=injuries_doc),
         "team-ratings.json": team_ratings.build([c["code"] for c in clubs], state.games, state.gamelog),
         "team-advanced.json": team_advanced.build([c["code"] for c in clubs], state.games, state.gamelog),
+        compare.FILE: compare.build(
+            players, played, games, all_players_doc, difficulty_doc, player_difficulty_doc, state.players),
         "matches.json": match_pages.build(
             [g["id"] for g in games], state.games, difficulty_doc=difficulty_doc, injuries_doc=injuries_doc,
             names=names, display_name=display_name),

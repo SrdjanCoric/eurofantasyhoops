@@ -16,7 +16,7 @@ import pytest
 import requests
 
 from elfantasy import injury_list, site_data
-from test_site_data import FILES, REPO, League, league, read, run, snapshot, with_identity  # noqa: F401
+from test_site_data import FILES, REPO, TOP_LEVEL, League, league, read, run, snapshot, with_identity  # noqa: F401
 
 PNG = b"\x89PNG\r\n\x1a\nfake png body"
 MB = 1024 * 1024
@@ -324,7 +324,7 @@ def test_the_export_with_images_changes_no_file_in_the_repository(server, league
     assert run(tmp_path / "out") == 0
 
     assert snapshot(REPO) == before
-    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted([*FILES, "images", "players", "box-scores"])
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted([*TOP_LEVEL, "images"])
 
 
 # --- The EFH_IMAGES setting ----------------------------------------------------------

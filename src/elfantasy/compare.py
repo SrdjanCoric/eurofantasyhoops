@@ -1,0 +1,105 @@
+"""``member/compare.json``: the player comparison page's numbers, one entry per all-players.json row.
+
+Season values are copied from his ``all-players.json`` row, so both pages show one computation. The
+league ranks use the player page's rule (:mod:`.player_percentiles`) with every ranked player as the
+group, because the page compares players across positions. The file sits in ``member/``, apart
+from the public files, so it can later be served only to signed-in visitors.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from typing import Callable
+
+from . import player_percentiles, player_profile
+from .gamelog import Line
+from .models import Player
+
+FILE = "member/compare.json"
+
+#: How many of the latest rounds with a played game the chart covers.
+CHART_ROUNDS = 12
+
+#: The fields copied from his all-players.json row, in the file's order.
+ROW_FIELDS = (
+    "credits", "ownership_pct", "games", "fantasy_points", "last3", "last5", "points_per_credit", "minutes",
+    "pir", "points", "rebounds", "assists", "steals", "blocks", "turnovers", "consistency",
+)
+
+
+#: The league-rank bars, each read from his all-players.json row; a missing value is None.
+RANKS: dict[str, Callable[[dict], float | None]] = {
+    "fantasy_points": lambda row: row["fantasy_points"],
+    "points_per_credit": lambda row: row["points_per_credit"],
+    "points": lambda row: row["points"],
+    "rebounds": lambda row: row["rebounds"],
+    "assists": lambda row: row["assists"],
+    "steals_blocks": lambda row: row["steals"] + row["blocks"],
+    "minutes": lambda row: row["minutes"],
+}
+
+
+def _next(club: str, fixtures: dict[str, list[dict]], levels: dict[int, int | None]) -> dict | None:
+    listed = fixtures.get(club) or []
+    if not listed:
+        return None
+    first = listed[0]
+    return {"round": first["round"], "opponent": first["opponent"], "home": first["home"],
+            "difficulty": levels.get(first["game_code"])}
+
+
+def _by_round(rounds: list[int], played: list[Line]) -> list[dict]:
+    scored: dict[int, float] = defaultdict(float)
+    for line in played:
+        scored[line.round_number] += line.game_points
+    return [{"round": r, "points": scored[r] if r in scored else None} for r in rounds]
+
+
+def _percentiles(code: str, groups: dict[str, dict[str, float]]) -> dict[str, int | None]:
+    """His rank in each group of ranked players with a value; None when he is not in the group."""
+    return {
+        name: player_percentiles.percentile(group[code], [v for other, v in group.items() if other != code])
+        if code in group else None
+        for name, group in groups.items()
+    }
+
+
+def build(players: list[dict], played: dict[str, list[Line]], games: list[dict], all_players: dict,
+          difficulty: dict, player_difficulty: dict, roster: list[Player]) -> dict:
+    """The file's content.
+
+    ``players`` and ``games`` are the lists of ``players.json`` and ``games.json``, ``played`` each
+    player's games played (:func:`.all_players.played_games`), ``all_players``, ``difficulty`` and
+    ``player_difficulty`` the contents of those files, and ``roster`` the league feed's players
+    (height and weight).
+    """
+    people = {p["code"]: p for p in players}
+    bios = {p.code: p for p in roster}
+    # Rows name players.json codes only; the filter lets a malformed all-players.json reach the schema check.
+    rows = sorted((r for r in all_players["players"] if r["code"] in people), key=lambda r: r["code"])
+    rounds = sorted({g["round"] for g in games if g["played"]})[-CHART_ROUNDS:]
+    levels = {
+        p["code"]: {f["game_code"]: f["level"] for f in p["fixtures"]} for p in player_difficulty["players"]
+    }
+    ranked = {r["code"] for r in rows if player_percentiles.is_ranked(played.get(r["code"], []))}
+    groups = {
+        name: {r["code"]: value(r) for r in rows if r["code"] in ranked and value(r) is not None}
+        for name, value in RANKS.items()
+    }
+
+    out = []
+    for row in rows:
+        code = row["code"]
+        person, bio = people[code], bios.get(code)
+        out.append({
+            "code": code,
+            "first_names": player_profile.first_names(person["name"], person["surname"]),
+            "surname": person["surname"],
+            "height_cm": (bio.height or None) if bio else None,
+            "weight_kg": (bio.weight or None) if bio else None,
+            **{key: row[key] for key in ROW_FIELDS},
+            "next": _next(person["club"], difficulty["clubs"], levels.get(code, {})),
+            "by_round": _by_round(rounds, played.get(code, [])),
+            "percentiles": _percentiles(code, groups),
+        })
+    return {"ranked_players": len(ranked), "players": out}

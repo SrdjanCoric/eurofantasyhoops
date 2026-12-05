@@ -16,7 +16,7 @@ from .models import Player
 _SEASON = ("pir", "points", "rebounds", "assists", "minutes")
 
 
-def _first_names(name: str, surname: str) -> str | None:
+def first_names(name: str, surname: str) -> str | None:
     """The display name without the surname at its end; ``None`` when nothing is left."""
     rest = name[: -len(surname)] if name.endswith(surname) else name
     return rest.strip() or None
@@ -24,7 +24,7 @@ def _first_names(name: str, surname: str) -> str | None:
 
 def _profile(player: dict, bio: Player | None, row: dict | None, values: FantasyValues) -> dict:
     return {
-        "first_names": _first_names(player["name"], player["surname"]),
+        "first_names": first_names(player["name"], player["surname"]),
         "surname": player["surname"],
         "age": bio.age if bio else None,
         "height_cm": (bio.height or None) if bio else None,
