@@ -2,7 +2,10 @@
 
 import { useState, type ReactNode } from "react";
 
-const TABS = [{ id: "overview", label: "Overview" }] as const;
+const TABS = [
+  { id: "overview", label: "Overview" },
+  { id: "h2h", label: "Head to head" },
+] as const;
 
 type Tab = (typeof TABS)[number]["id"];
 

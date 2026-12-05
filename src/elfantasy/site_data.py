@@ -17,7 +17,8 @@ from typing import Callable
 
 from jsonschema import Draft202012Validator
 
-from . import (all_players, club_pages, defence_vs_position, difficulty, fantasy_join, identity, injury_list, injury_page,
+from . import (all_players, club_pages, defence_vs_position, difficulty, fantasy_join, head_to_head, identity, injury_list,
+               injury_page,
                leaders, match_pages, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
                player_profile, player_records, round_awards, round_cards, round_picks, round_preview, site_status, standings,
                team_ratings, value_board)
@@ -177,7 +178,7 @@ def build(
     """The data files, as ``file name -> content``; per-player files are ``players/<slug>.json``.
 
     ``earlier`` holds the earlier seasons (:func:`.earlier_seasons.load`), which only the career and
-    opponents blocks of the player files read.
+    opponents blocks of the player files and ``head-to-head.json`` read.
 
     ``photo_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
     the images it saves. ``say`` gets one line per injury source not read, per name that
@@ -275,6 +276,9 @@ def build(
         "matches.json": match_pages.build(
             [g["id"] for g in games], state.games, difficulty_doc=difficulty_doc, injuries_doc=injuries_doc,
             names=names, display_name=display_name),
+        "head-to-head.json": head_to_head.build(
+            [c["code"] for c in clubs], state.season, state.games, state.gamelog, earlier, state.players, names,
+            label=season_label, utc=_utc),
         **player_profile.build(state.players, players, all_players_doc, fantasy, blocks),
     }
 

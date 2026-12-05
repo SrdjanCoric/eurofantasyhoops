@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "head-to-head.schema.json",
+  "title": "head-to-head.json",
+  "description": "The match page's Head to head tab, once per pair of clubs of this season: the record and averages over every played meeting in the loaded seasons (this season and the earlier seasons the package loads, every phase), the meetings newest first, and per club the players on its current roster who have played against the other club.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["first_season", "first_season_label", "last_season", "last_season_label", "pairs"],
+  "properties": {
+    "first_season": {"type": "string", "pattern": "^E[0-9]{4}$", "description": "The first loaded season's code."},
+    "first_season_label": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$", "description": "The first loaded season as the site shows it: 2023-24."},
+    "last_season": {"type": "string", "pattern": "^E[0-9]{4}$", "description": "The current season's code."},
+    "last_season_label": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$", "description": "The current season as the site shows it: 2026-27."},
+    "pairs": {
+      "type": "object",
+      "description": "Every pair of clubs in clubs.json, keyed by the two league codes in alphabetical order joined by a hyphen (BAR-MAD), in key order.",
+      "propertyNames": {"pattern": "^[A-Z0-9]+-[A-Z0-9]+$"},
+      "additionalProperties": {"$ref": "#/$defs/pair"}
+    }
+  },
+  "$defs": {
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["games", "clubs", "meetings"],
+      "properties": {
+        "games": {"type": "integer", "minimum": 0, "description": "The number of played meetings."},
+        "clubs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"$ref": "#/$defs/side"},
+          "description": "The two clubs in the order of the key."
+        },
+        "meetings": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/meeting"},
+          "description": "Every played meeting, newest first: by season, then tip-off, then game code."
+        }
+      }
+    },
+    "side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["club", "wins", "average_points", "average_margin", "players"],
+      "properties": {
+        "club": {"type": "string", "minLength": 1, "description": "The club's league code."},
+        "wins": {"type": "integer", "minimum": 0, "description": "Meetings this club won, at home or away."},
+        "average_points": {"type": ["number", "null"], "description": "This club's final score (with overtime) per meeting, unrounded; null with no meetings."},
+        "average_margin": {"type": ["number", "null"], "description": "This club's score minus the other club's, averaged over the meetings, unrounded; null with no meetings."},
+        "players": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/player"},
+          "description": "Players on this club's current roster (active on the league's roster this season) with at least one game played (minutes above 0) against the other club in the loaded seasons, for any club. Ordered by games, most first; then PIR, highest first; then display name A to Z without case or accents."
+        }
+      }
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player", "games", "pir", "fantasy_points"],
+      "properties": {
+        "player": {"type": "string", "minLength": 1, "description": "The player's league code (players.json)."},
+        "games": {"type": "integer", "minimum": 1, "description": "Games played against the other club."},
+        "pir": {"type": "number", "description": "His PIR per game in those games, unrounded."},
+        "fantasy_points": {"type": "number", "description": "His fantasy points per game in those games (PIR, plus a tenth of its size in a win), unrounded."}
+      }
+    },
+    "meeting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "season", "season_label", "game_code", "date", "round", "phase", "stage", "home", "away", "home_score", "away_score"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^E[0-9]{4}-[0-9]+$", "description": "<season>-<game code>; for a game of this season, its id in games.json."},
+        "season": {"type": "string", "pattern": "^E[0-9]{4}$"},
+        "season_label": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$"},
+        "game_code": {"type": "integer"},
+        "date": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "The tip-off in UTC, or null when the schedule gives none."
+        },
+        "round": {"type": "integer"},
+        "phase": {"type": "string", "minLength": 1, "description": "The league's phase code: RS regular season, PI, PO, FF."},
+        "stage": {"type": "string", "minLength": 1, "description": "R<round> in the regular season, else the phase name: Play-in (PI), Playoffs (PO), Final Four (FF), or the phase code as the feed writes it."},
+        "home": {"type": "string", "minLength": 1, "description": "The home club of this meeting, by league code."},
+        "away": {"type": "string", "minLength": 1},
+        "home_score": {"type": "integer", "description": "Final score with overtime."},
+        "away_score": {"type": "integer"}
+      }
+    }
+  }
+}

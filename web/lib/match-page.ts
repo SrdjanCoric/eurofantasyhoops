@@ -6,7 +6,7 @@
 import { STATUSES } from "@/lib/injury-card";
 import { CET_ZONE, centralEuropeanName } from "@/lib/fixtures";
 import { formatGameTime } from "@/lib/round-preview-page";
-import type { GameResult, MatchSide, SiteData } from "@/lib/site-data";
+import type { GameResult, HeadToHeadPair, HeadToHeadPlayer, MatchSide, SiteData } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 
 type Image = (file: string | null) => string | null;
@@ -61,7 +61,49 @@ export type MatchOverviewProps =
       updatedAt: string | null;
     };
 
-export type MatchPageProps = { header: MatchHeaderProps; overview: MatchOverviewProps };
+/** A row of "Last meetings": that meeting's home club on the left. */
+export type MeetingRow = {
+  id: string;
+  home: { abbr: string; crest: string | null };
+  away: { abbr: string; crest: string | null };
+  homeScore: number;
+  awayScore: number;
+  /** The tip-off in UTC, or null with none; the component writes it as a date. */
+  date: string | null;
+  /** "2025-26 · R22" or "2023-24 · Final Four". */
+  context: string;
+  /** The winner's short name and "80–61", for the card's summary line. */
+  result: string;
+  /** The meeting's match page for a game of this season; null for an earlier season. */
+  href: string | null;
+};
+
+export type VsRow = { code: string; name: string; surname: string; href: string; games: number; pir: number; fpt: number };
+
+/** One "Players against this opponent" card: the players of `club`. */
+export type VsCard = { id: string; club: MatchClub; rows: VsRow[]; summary: string };
+
+export type HeadToHeadProps = {
+  /** "seasons 2023-24 to 2026-27". */
+  span: string;
+  /** Null when the clubs have not met in the loaded seasons. */
+  record: null | {
+    home: MatchClub;
+    away: MatchClub;
+    /** "22–18": the page's home club's wins first. */
+    score: string;
+    games: string;
+    marginLabel: string;
+    margin: string;
+    points: string;
+  };
+  summary: string;
+  /** The ten newest meetings, newest first. */
+  meetings: MeetingRow[];
+  players: { home: VsCard; away: VsCard };
+};
+
+export type MatchPageProps = { header: MatchHeaderProps; overview: MatchOverviewProps; headToHead: HeadToHeadProps };
 
 /** What the page shows for a value the model does not give. */
 export const DASH = "–";
@@ -76,6 +118,93 @@ export function marginText(abbr: string, margin: number | null): string {
   const shown = Math.abs(margin).toFixed(1);
   if (shown === "0.0") return `${abbr} 0.0`;
   return `${abbr} ${margin > 0 ? "+" : MINUS}${shown}`;
+}
+
+/** Meetings "Last meetings" shows at most. */
+export const MEETINGS_SHOWN = 10;
+
+const games = (n: number) => `${n} ${n === 1 ? "game" : "games"}`;
+
+/** "+3.3", "−3.3", or "0.0" when it rounds to nothing. */
+export function signedMargin(margin: number): string {
+  const shown = Math.abs(margin).toFixed(1);
+  if (shown === "0.0") return shown;
+  return `${margin > 0 ? "+" : MINUS}${shown}`;
+}
+
+/** "16 Jan 2026": the day of `iso` in `timeZone`, or the runtime's own zone when not given. */
+export function meetingDate(iso: string, timeZone: string | undefined): string {
+  const list = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone }).formatToParts(new Date(iso));
+  const part = (type: Intl.DateTimeFormatPartTypes) => list.find((p) => p.type === type)?.value ?? "";
+  return `${part("day")} ${part("month")} ${part("year")}`;
+}
+
+/** "Robinson 14.3 FPT · Punter 12.8" (the two best fantasy averages), "Tavares 18.1 FPT in 6 games", or a line for none. */
+function vsSummary(rows: VsRow[]): string {
+  if (rows.length === 0) return "No player has faced this opponent";
+  if (rows.length === 1) return `${rows[0].surname} ${rows[0].fpt.toFixed(1)} FPT in ${games(rows[0].games)}`;
+  const [a, b] = [...rows].sort((x, y) => y.fpt - x.fpt);
+  return `${a.surname} ${a.fpt.toFixed(1)} FPT · ${b.surname} ${b.fpt.toFixed(1)}`;
+}
+
+/** The Head to head tab of the game between `home` and `away`; the pair is the same on both clubs' pages. */
+function headToHeadProps(data: SiteData, codes: { home: string; away: string }, clubOf: (code: string) => MatchClub): HeadToHeadProps {
+  const h2h = data.headToHead;
+  const home = clubOf(codes.home);
+  const away = clubOf(codes.away);
+  const key = [codes.home, codes.away].sort().join("-");
+  const pair: HeadToHeadPair | undefined = h2h.pairs[key];
+  if (!pair) throw new Error(`head-to-head.json has no pair ${key}`);
+  const side = (code: string) => pair.clubs.find((c) => c.club === code)!;
+  const ours = side(codes.home);
+  const theirs = side(codes.away);
+  const players = new Map(data.players.map((p) => [p.code, p]));
+  const vsRows = (list: HeadToHeadPlayer[]): VsRow[] =>
+    list.flatMap((r) => {
+      const p = players.get(r.player);
+      if (!p) return [];
+      return [{ code: r.player, name: p.name, surname: p.surname, href: `/player/${p.slug}/`, games: r.games, pir: r.pir, fpt: r.fantasy_points }];
+    });
+  const card = (club: MatchClub, list: HeadToHeadPlayer[]): VsCard => {
+    const rows = vsRows(list);
+    return { id: `mt-vs-${club.abbr.toLowerCase()}`, club, rows, summary: vsSummary(rows) };
+  };
+  const meetings = pair.meetings.slice(0, MEETINGS_SHOWN).map((m): MeetingRow => {
+    const mHome = clubOf(m.home);
+    const mAway = clubOf(m.away);
+    const homeWon = m.home_score > m.away_score;
+    const [winner, high, low] = homeWon ? [mHome, m.home_score, m.away_score] : [mAway, m.away_score, m.home_score];
+    return {
+      id: m.id,
+      home: { abbr: mHome.abbr, crest: mHome.crest },
+      away: { abbr: mAway.abbr, crest: mAway.crest },
+      homeScore: m.home_score,
+      awayScore: m.away_score,
+      date: m.date,
+      context: `${m.season_label} · ${m.stage}`,
+      result: `${winner.name} ${high}–${low}`,
+      href: m.season === data.meta.season ? `/match/${m.id}/` : null,
+    };
+  });
+  const [leader, won, lost] = ours.wins >= theirs.wins ? [home.name, ours.wins, theirs.wins] : [away.name, theirs.wins, ours.wins];
+  const met = pair.games > 0 && ours.average_points !== null && theirs.average_points !== null && ours.average_margin !== null;
+  return {
+    span: `seasons ${h2h.first_season_label} to ${h2h.last_season_label}`,
+    record: met
+      ? {
+          home,
+          away,
+          score: `${ours.wins}–${theirs.wins}`,
+          games: games(pair.games),
+          marginLabel: `Average margin (${home.abbr})`,
+          margin: signedMargin(ours.average_margin!),
+          points: `${ours.average_points!.toFixed(1)}–${theirs.average_points!.toFixed(1)}`,
+        }
+      : null,
+    summary: met ? `${leader} ${won}–${lost} in ${games(pair.games)}` : "No meetings in the loaded seasons",
+    meetings: met ? meetings : [],
+    players: { home: card(home, ours.players), away: card(away, theirs.players) },
+  };
 }
 
 /**
@@ -129,6 +258,7 @@ export function matchPageProps(data: SiteData, id: string, image: Image): MatchP
   const home = club(game.home);
   const away = club(game.away);
   const final = match.state === "final" && game.home_score !== null && game.away_score !== null;
+  const headToHead = headToHeadProps(data, game, club);
 
   const header: MatchHeaderProps = {
     title: `${match.label} · ${data.meta.season_label}`,
@@ -144,6 +274,7 @@ export function matchPageProps(data: SiteData, id: string, image: Image): MatchP
   if (final) {
     return {
       header,
+      headToHead,
       overview: { state: "final", finalText: `Final score: ${home.name} ${game.home_score}, ${away.name} ${game.away_score}.` },
     };
   }
@@ -182,6 +313,7 @@ export function matchPageProps(data: SiteData, id: string, image: Image): MatchP
   const chances = match.home.win_chance === null || match.away.win_chance === null;
   return {
     header,
+    headToHead,
     overview: {
       state: "scheduled",
       outlook: {

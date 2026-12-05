@@ -311,6 +311,41 @@ export type MatchData = {
 };
 /** `updated_at` is the merged injury list's: a UTC time, a plain date, or null. */
 export type MatchesData = { updated_at: string | null; matches: Record<string, MatchData> };
+/** A player row of head-to-head.json: his games against the other club and his averages in them, unrounded. */
+export type HeadToHeadPlayer = { player: string; games: number; pir: number; fantasy_points: number };
+/** One club of a head-to-head.json pair; the averages are null with no meetings. */
+export type HeadToHeadSide = {
+  club: string;
+  wins: number;
+  average_points: number | null;
+  average_margin: number | null;
+  players: HeadToHeadPlayer[];
+};
+/** A played meeting of two clubs in a loaded season; `stage` is "R22" or the phase name. */
+export type HeadToHeadMeeting = {
+  id: string;
+  season: string;
+  season_label: string;
+  game_code: number;
+  date: string | null;
+  round: number;
+  phase: string;
+  stage: string;
+  home: string;
+  away: string;
+  home_score: number;
+  away_score: number;
+};
+/** One pair of clubs; `clubs` in the order of its key, meetings newest first. */
+export type HeadToHeadPair = { games: number; clubs: [HeadToHeadSide, HeadToHeadSide]; meetings: HeadToHeadMeeting[] };
+/** Pairs are keyed by the two league codes in alphabetical order: "BAR-MAD". */
+export type HeadToHeadData = {
+  first_season: string;
+  first_season_label: string;
+  last_season: string;
+  last_season_label: string;
+  pairs: Record<string, HeadToHeadPair>;
+};
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -333,6 +368,7 @@ export type SiteData = {
   clubPages: ClubPagesData;
   teamRatings: TeamRatingsData;
   matches: MatchesData;
+  headToHead: HeadToHeadData;
 };
 
 /** Per-item schema: checks every .json file in the players/ folder, not a top-level file. */
@@ -446,5 +482,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     clubPages: read("club-pages.json") as ClubPagesData,
     teamRatings: read("team-ratings.json") as TeamRatingsData,
     matches: read("matches.json") as MatchesData,
+    headToHead: read("head-to-head.json") as HeadToHeadData,
   };
 }

@@ -1042,6 +1042,20 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .match .ab:last-child{border-bottom:0}
 .match .ab .mt{font-size:11px;font-weight:600;color:var(--faint)}
 .match .ab-none{margin:0;font-size:12.5px;color:var(--ink2)}
+/* Head to head: the record line, meeting rows (one line at every width, unlike the round preview's)
+   and the player tables with PIR as the bold column. */
+.match .h2h{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;font-weight:700;margin-bottom:12px}
+.match .h2h .side{display:flex;align-items:center;gap:10px;min-width:0}
+.match .h2h .side.r{justify-content:flex-end;text-align:right}
+.match .h2h .big{text-align:center;font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.match .h2h .big small{display:block;font-size:11px;font-weight:600;color:var(--ink2);letter-spacing:0}
+.match .gm{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:8px 14px;font-size:13px}
+.match .gm .mid{grid-column:auto;grid-row:auto;font-size:14px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.match .gm .mid small{font-size:11px;font-weight:500;color:var(--faint)}
+.match .gm .mid .win{color:var(--accent-text)}
+.match .dt.vs td b{color:var(--ink);font-weight:800}
+.match .dt.vs th:first-child,.match .dt.vs td:first-child{width:55%}
+.match #tab-h2h>.foot{margin:0}
 @media (max-width:720px){
   .match .two{grid-template-columns:minmax(0,1fr)}
   .page .match .seg.wide{display:flex;padding:3px}
@@ -1050,4 +1064,5 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 @media (max-width:560px){
   .match .mhead .tm,.match .mhead .tm.r{flex-direction:column;text-align:center;gap:8px}
   .match .mhead .tm .crest.lg{width:44px;height:44px}
+  .match .gm{padding:8px 10px;gap:8px}
 }
