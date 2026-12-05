@@ -84,6 +84,12 @@ class _Positions:
         return conceded + (self.boost[position] if home else -self.boost[position])
 
 
+def conceded(lines: list[Line], players: list[dict]) -> dict[tuple[str, str], float]:
+    """The fantasy points a regular player of each position scores against each club on average,
+    keyed by (club, position letter): the ``conceded`` number of this file's fixtures."""
+    return _Positions(lines, players).conceded
+
+
 def _fixture(elo: Mapping[str, float], reference: list[float], game: dict, club: str) -> dict:
     home = club == game["home"]
     return {

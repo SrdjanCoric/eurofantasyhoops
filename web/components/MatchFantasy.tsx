@@ -1,0 +1,182 @@
+"use client";
+
+import { useState } from "react";
+import CollapsibleSection from "@/components/CollapsibleSection";
+import { usePhone } from "@/lib/fold";
+import { DASH, type FantasyCard, type FantasyRow } from "@/lib/match-page";
+import { nextSort, ordered, type Sort } from "@/lib/player-career";
+import ClubCrest from "./ClubCrest";
+
+type Key = "name" | "position" | "price" | "last5" | "season" | "difficulty" | "dvp";
+
+const COLUMNS: { key: Key; label: string }[] = [
+  { key: "name", label: "Player" },
+  { key: "position", label: "Pos" },
+  { key: "price", label: "Price" },
+  { key: "last5", label: "FPT last 5" },
+  { key: "season", label: "FPT season" },
+  { key: "difficulty", label: "Player difficulty" },
+  { key: "dvp", label: "Defence vs position" },
+];
+const PHONE_ORDER: Key[] = ["name", "price", "last5", "season", "difficulty", "dvp", "position"];
+
+/** The export's order is FPT last 5, highest first, so the table opens marked as sorted by it. */
+const FIRST: Sort<Key> = { key: "last5", direction: "descending" };
+
+const MINUS = "−";
+const collator = new Intl.Collator("en", { sensitivity: "base" });
+
+/** What a column sorts on; null is a dash, which sorts last both ways. */
+function sortValue(row: FantasyRow, key: Key): number[] | string | null {
+  switch (key) {
+    case "name":
+      return row.name;
+    case "position":
+      return row.position;
+    case "difficulty":
+      return row.difficulty && [row.difficulty.level, row.difficulty.pct];
+    case "dvp":
+      return row.dvp && [row.dvp.value];
+    default:
+      return row[key] === null ? null : [row[key]];
+  }
+}
+
+function compare(x: number[] | string, y: number[] | string): number {
+  if (typeof x === "string" || typeof y === "string") return collator.compare(String(x), String(y));
+  for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i];
+  return 0;
+}
+
+/** The rows in the sort's order; ties keep the export's order. */
+function sorted(rows: FantasyRow[], sort: Sort<Key>): FantasyRow[] {
+  if (sort === null) return rows;
+  const sign = sort.direction === "ascending" ? 1 : -1;
+  return [...rows].sort((a, b) => {
+    const x = sortValue(a, sort.key);
+    const y = sortValue(b, sort.key);
+    if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+    return sign * compare(x, y);
+  });
+}
+
+const decimal = (n: number | null) => (n === null ? DASH : n.toFixed(1));
+
+/** "+14%", "0%", "−4%" with the up, muted or down colour. */
+function Pct({ pct }: { pct: number }) {
+  const [shown, style] = pct > 0 ? [`+${pct}%`, "up-t"] : pct < 0 ? [`${MINUS}${-pct}%`, "dn-t"] : ["0%", "muted"];
+  return <span className={`pct ${style}`}>{shown}</span>;
+}
+
+function Cell({ row, column }: { row: FantasyRow; column: Key }) {
+  switch (column) {
+    case "name":
+      return (
+        <td>
+          <span className="who">
+            <a href={row.href}>{row.name}</a>
+            {row.pill && (
+              <>
+                {" "}
+                <span className={`pill soft ${row.pill.style}`}>{row.pill.label}</span>
+              </>
+            )}
+          </span>
+        </td>
+      );
+    case "position":
+      return <td>{row.position ?? DASH}</td>;
+    case "price":
+      return <td>{decimal(row.price)}</td>;
+    case "last5":
+      return <td>{row.last5 === null ? DASH : <b>{decimal(row.last5)}</b>}</td>;
+    case "season":
+      return <td>{decimal(row.season)}</td>;
+    case "difficulty":
+      return (
+        <td>
+          {row.difficulty === null ? (
+            DASH
+          ) : (
+            <>
+              <span className={`fdr round f${row.difficulty.level}`}>{row.difficulty.level}</span> <Pct pct={row.difficulty.pct} />
+            </>
+          )}
+        </td>
+      );
+    case "dvp":
+      return (
+        <td>
+          {row.dvp === null ? (
+            DASH
+          ) : (
+            <>
+              <b>{decimal(row.dvp.value)}</b>{" "}
+              <small>
+                #{row.dvp.rank} of {row.dvp.of}
+              </small>
+            </>
+          )}
+        </td>
+      );
+  }
+}
+
+function Card({ card }: { card: FantasyCard }) {
+  const [sort, setSort] = useState<Sort<Key>>(FIRST);
+  const columns = ordered(COLUMNS, PHONE_ORDER, usePhone());
+  return (
+    <CollapsibleSection
+      id={card.id}
+      starts={card.starts}
+      summary={card.summary}
+      title={
+        <>
+          <ClubCrest abbreviation={card.club.abbr} src={card.club.crest} />
+          {card.club.name}
+        </>
+      }
+      titleClassName="ct"
+      headClassName="ch"
+      className="card flush fan"
+    >
+      <div className="tw">
+        <table className="dt plain fan">
+          <thead>
+            <tr>
+              {columns.map((c) => (
+                <th key={c.key} aria-sort={sort?.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextSort(sort, c.key, "name"))}>
+                  {c.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {sorted(card.rows, sort).map((r) => (
+              <tr key={r.code}>
+                {columns.map((c) => (
+                  <Cell key={c.key} row={r} column={c.key} />
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </CollapsibleSection>
+  );
+}
+
+/** The Fantasy tab: one table per club, the home club first, then the footnote. */
+export default function MatchFantasy({ home, away }: { home: FantasyCard; away: FantasyCard }) {
+  return (
+    <>
+      <Card card={home} />
+      <Card card={away} />
+      <p className="foot">
+        FPT = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared
+        with an average opponent (1 is easiest); the % is the expected gap to his average. Defence vs position: fantasy points the opponent allows to
+        that position (#1 is the weakest defence).
+      </p>
+    </>
+  );
+}

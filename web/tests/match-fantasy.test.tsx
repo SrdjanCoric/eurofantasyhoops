@@ -1,0 +1,149 @@
+import { fireEvent } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
+import type { MatchClubRow, PlayerFixture, SiteData } from "@/lib/site-data";
+import { builtMatch, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
+import { sampleData } from "./standings-helpers";
+
+/** His fixture for game `code` in the committed sample's player-difficulty.json. */
+const sampleFixture = (player: string, code: number) =>
+  sampleData().playerDifficulty.players.find((p) => p.code === player)!.fixtures.find((f) => f.game_code === code)!;
+
+beforeEach(() => localStorage.clear());
+
+// The scheduled page is Olympiacos (OLY, home) v ASVEL (ASV, away), game 150.
+const VEZENKOV = "003469";
+const MONTERO = "010042";
+const FOURNIER = "013380";
+const JOSEPH = "014316";
+const KARAGIANNIDIS = "015126";
+const DORSEY = "009849";
+
+const HEADERS = ["Player", "Pos", "Price", "FPT last 5", "FPT season", "Player difficulty", "Defence vs position"];
+
+const row = (player: string, price: number | null, last5: number | null, season: number | null, status: MatchClubRow["status"] = null): MatchClubRow => ({
+  player,
+  price,
+  last5,
+  season,
+  status,
+});
+
+function fixture(game_code: number, level: number | null, pct: number | null): PlayerFixture {
+  return { game_code, round: 15, opponent: "ASV", home: true, level, pct, points: null, reason: level === null ? "no_opponent_data" : null };
+}
+
+/** Sets a player's fixtures in player-difficulty.json, adding him when he is not listed. */
+function difficulty(data: SiteData, code: string, fixtures: PlayerFixture[]) {
+  const found = data.playerDifficulty.players.find((p) => p.code === code);
+  if (found) found.fixtures = fixtures;
+  else data.playerDifficulty.players.push({ code, average: 10, fixtures });
+}
+
+/** Olympiacos' rows and the numbers they join, all known. */
+function known(data: SiteData) {
+  data.matchClubs.clubs.OLY.players = [
+    row(MONTERO, 13.9, 22.5, 22.23, "out"),
+    row(FOURNIER, null, 18.04, 12.7),
+    row(JOSEPH, 7.2, 15.4, 7.22, "gtd"),
+    row(DORSEY, 11.4, 12.86, 12.86, "not_in_squad"),
+    row(KARAGIANNIDIS, 5.1, null, null, "doubtful"),
+  ];
+  difficulty(data, MONTERO, [fixture(150, 1, 14), fixture(151, 2, 3)]);
+  difficulty(data, FOURNIER, [fixture(150, 3, 0)]);
+  difficulty(data, JOSEPH, [fixture(150, 4, -4)]);
+  difficulty(data, DORSEY, [fixture(150, null, null)]);
+  difficulty(data, KARAGIANNIDIS, [fixture(160, 2, 5)]);
+  data.players.find((p) => p.code === KARAGIANNIDIS)!.position = null;
+  const asv = data.matchClubs.clubs.ASV.defence;
+  asv.G = { conceded: 12.84, best_rank: 10, weakest_rank: 11 };
+  asv.F = { conceded: null, best_rank: null, weakest_rank: null };
+  // One club with no guard value: guards are ranked among 19 clubs.
+  data.matchClubs.clubs.BAR.defence.G = { conceded: null, best_rank: null, weakest_rank: null };
+}
+
+const table = (doc: ParentNode, club: string) => doc.querySelector(`[data-fold-id="mt-fan-${club}"] table`)!;
+const headers = (t: Element) => [...t.querySelectorAll("thead th")].map((th) => text(th));
+const cells = (t: Element) => [...t.querySelectorAll("tbody tr")].map((tr) => [...tr.querySelectorAll("td")].map((td) => text(td)));
+const names = (t: Element) => [...t.querySelectorAll("tbody tr")].map((tr) => text(tr.querySelector("td a")));
+
+describe("the Fantasy tab", () => {
+  it("has one card per club, home first, each headed by crest and short name, then the footnote", () => {
+    const panel = builtMatch().getElementById("tab-fantasy")!;
+    const cards = [...panel.querySelectorAll("[data-fold-id]")];
+    expect(cards.map((c) => c.getAttribute("data-fold-id"))).toEqual(["mt-fan-oly", "mt-fan-asv"]);
+    expect(cards.map((c) => text(c.querySelector(".ct")))).toEqual(["Olympiacos", "ASVEL"]);
+    expect(cards.every((c) => c.querySelector(".ct .crest") !== null)).toBe(true);
+    expect(cards.map((c) => headers(c.querySelector("table")!))).toEqual([HEADERS, HEADERS]);
+    expect(text(panel.querySelector(":scope > .foot"))).toBe(
+      "FPT = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared with an average opponent (1 is easiest); the % is the expected gap to his average. Defence vs position: fantasy points the opponent allows to that position (#1 is the weakest defence).",
+    );
+  });
+
+  it("lists the export's rows in its order with pills, position, price, form, difficulty and defence vs position", () => {
+    const doc = builtMatch(matchProps(SCHEDULED, known));
+    const t = table(doc, "oly");
+    expect(cells(t)).toEqual([
+      ["Jean Montero Out", "G", "13.9", "22.5", "22.2", "1 +14%", "12.8 #11 of 19"],
+      ["Evan Fournier", "G", "–", "18.0", "12.7", "3 0%", "12.8 #11 of 19"],
+      ["Cory Joseph Game-time decision", "G", "7.2", "15.4", "7.2", "4 −4%", "12.8 #11 of 19"],
+      ["Tyler Dorsey Not in squad", "G", "11.4", "12.9", "12.9", "–", "12.8 #11 of 19"],
+      ["Antonis Karagiannidis Doubtful", "–", "5.1", "–", "–", "–", "–"],
+    ]);
+    const first = t.querySelector("tbody tr")!;
+    expect(first.querySelector("a")!.getAttribute("href")).toMatch(/^\/player\/[a-z-]+\/$/);
+    expect(first.querySelector(".pill")!.className).toBe("pill soft st-out");
+    expect(first.querySelectorAll("td")[3].querySelector("b")?.textContent).toBe("22.5");
+    expect(first.querySelectorAll("td")[6].querySelector("b")?.textContent).toBe("12.8");
+    const pcts = [...t.querySelectorAll("tbody tr")].slice(0, 3).map((tr) => tr.querySelector(".pct")!.className);
+    expect(pcts).toEqual(["pct up-t", "pct muted", "pct dn-t"]);
+    expect(first.querySelector(".fdr")!.className).toBe("fdr round f1");
+  });
+
+  it("shows the level and signed percentage the sample's player-difficulty.json gives for this game", () => {
+    const doc = builtMatch();
+    const listed = doc.querySelector(`[data-fold-id="mt-fan-oly"] tbody tr a[href="/player/sasha-vezenkov/"]`)!.closest("tr")!;
+    expect(text(listed.querySelectorAll("td")[5])).toBe("1 +12%");
+    expect(listed.querySelector(".fdr.round.f1")).not.toBeNull();
+    const fixture = sampleFixture(VEZENKOV, 150);
+    expect([fixture.level, fixture.pct]).toEqual([1, 12]);
+  });
+
+  it("sorts by a clicked column highest first, then lowest first, with dashes last both ways", () => {
+    const { container } = renderMatch(matchProps(SCHEDULED, known));
+    const t = table(container, "oly");
+    const header = (label: string) => [...t.querySelectorAll("thead th")].find((th) => text(th) === label)!;
+
+    expect(header("FPT last 5").getAttribute("aria-sort")).toBe("descending");
+    fireEvent.click(header("Price"));
+    expect(names(t)).toEqual(["Jean Montero", "Tyler Dorsey", "Cory Joseph", "Antonis Karagiannidis", "Evan Fournier"]);
+    expect(header("Price").getAttribute("aria-sort")).toBe("descending");
+    fireEvent.click(header("Price"));
+    expect(names(t)).toEqual(["Antonis Karagiannidis", "Cory Joseph", "Tyler Dorsey", "Jean Montero", "Evan Fournier"]);
+
+    fireEvent.click(header("Player difficulty"));
+    expect(names(t)).toEqual(["Cory Joseph", "Evan Fournier", "Jean Montero", "Tyler Dorsey", "Antonis Karagiannidis"]);
+    fireEvent.click(header("FPT last 5"));
+    expect(names(t)).toEqual(["Jean Montero", "Evan Fournier", "Cory Joseph", "Tyler Dorsey", "Antonis Karagiannidis"]);
+    fireEvent.click(header("Player"));
+    expect(names(t)).toEqual(["Antonis Karagiannidis", "Cory Joseph", "Evan Fournier", "Jean Montero", "Tyler Dorsey"]);
+  });
+
+  it("sorts Player difficulty by level, then percentage", () => {
+    const { container } = renderMatch(
+      matchProps(SCHEDULED, (data) => {
+        known(data);
+        difficulty(data, MONTERO, [fixture(150, 4, -9)]);
+      }),
+    );
+    const t = table(container, "oly");
+    fireEvent.click([...t.querySelectorAll("thead th")].find((th) => text(th) === "Player difficulty")!);
+    expect(names(t).slice(0, 3)).toEqual(["Cory Joseph", "Jean Montero", "Evan Fournier"]);
+  });
+
+  it("puts the columns after Player in the phone order on a phone", () => {
+    const { container } = renderMatch(matchProps(SCHEDULED, known), 400);
+    const t = table(container, "oly");
+    expect(headers(t)).toEqual(["Player", "Price", "FPT last 5", "FPT season", "Player difficulty", "Defence vs position", "Pos"]);
+    expect(cells(t)[0]).toEqual(["Jean Montero Out", "13.9", "22.5", "22.2", "1 +14%", "12.8 #11 of 19", "G"]);
+  });
+});

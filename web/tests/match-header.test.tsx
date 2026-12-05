@@ -149,13 +149,15 @@ describe("the header card", () => {
 });
 
 describe("the tab bar", () => {
-  it("has Overview selected, then Head to head, and no Our preview tab", () => {
+  it("has Overview selected, then Head to head, Comparison and Fantasy, and no Our preview tab", () => {
     const doc = builtMatch();
     const bar = doc.querySelector(".seg.wide")!;
     expect(bar.getAttribute("role")).toBe("group");
     expect([...bar.querySelectorAll("button")].map((b) => [b.textContent, b.getAttribute("aria-pressed")])).toEqual([
       ["Overview", "true"],
       ["Head to head", "false"],
+      ["Comparison", "false"],
+      ["Fantasy", "false"],
     ]);
     expect(doc.querySelector("#tab-overview")).not.toBeNull();
     expect(doc.body.textContent).not.toContain("Our preview");

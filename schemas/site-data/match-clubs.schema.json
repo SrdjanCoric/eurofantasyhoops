@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "match-clubs.schema.json",
+  "title": "match-clubs.json",
+  "description": "The match page's Comparison and Fantasy tabs, once per club: the club's home and away records with ranks, its last five results, the fantasy points it allows per position with ranks in both directions, and its Fantasy rows. A match page joins its two clubs' entries. Wins and losses overall come from club-pages.json, and points scored and allowed per game with their ranks from team-ratings.json; they are not copied here. Values are unrounded; ranks run over the clubs with a value, on unrounded values, and clubs with the same value share the better rank.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["clubs"],
+  "properties": {
+    "clubs": {
+      "type": "object",
+      "description": "Every club in clubs.json, keyed by league code A to Z.",
+      "propertyNames": {"pattern": "^[A-Z0-9]+$"},
+      "additionalProperties": {"$ref": "#/$defs/club"}
+    }
+  },
+  "$defs": {
+    "club": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["home", "away", "form", "defence", "players"],
+      "properties": {
+        "home": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/record"}], "description": "The club's record in its played home games, ranked by share of home games won (1 = highest share); null with no played home game."},
+        "away": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/record"}], "description": "The club's record in its played away games, ranked by share of away games won (1 = highest share); null with no played away game."},
+        "form": {
+          "type": ["array", "null"],
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {"enum": ["W", "L"]},
+          "description": "The results of its last five played games (fewer when it has played fewer), oldest first by tip-off; null with no played game."
+        },
+        "defence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["G", "F", "C"],
+          "description": "Per position letter: the fantasy points it allows.",
+          "properties": {
+            "G": {"$ref": "#/$defs/allowed"},
+            "F": {"$ref": "#/$defs/allowed"},
+            "C": {"$ref": "#/$defs/allowed"}
+          }
+        },
+        "players": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/row"},
+          "description": "Players on the club's current roster (active on the league's roster this season) who have played this season (minutes above 0) or have a price. Ordered by last5, highest first, then season, highest first, both with null last, then display name A to Z without case or accents."
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wins", "losses", "rank"],
+      "properties": {
+        "wins": {"type": "integer", "minimum": 0},
+        "losses": {"type": "integer", "minimum": 0},
+        "rank": {"type": "integer", "minimum": 1, "description": "Among the clubs with such a game, by share won; 1 is the highest share."}
+      }
+    },
+    "allowed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conceded", "best_rank", "weakest_rank"],
+      "properties": {
+        "conceded": {"type": ["number", "null"], "description": "The average fantasy points of a regular player (10 minutes or more) of this position against the club this season, unrounded: the conceded number of difficulty.json. Null with no such line."},
+        "best_rank": {"type": ["integer", "null"], "minimum": 1, "description": "1 is the club that allows the fewest; null when conceded is null."},
+        "weakest_rank": {"type": ["integer", "null"], "minimum": 1, "description": "1 is the club that allows the most; null when conceded is null."}
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player", "price", "last5", "season", "status"],
+      "properties": {
+        "player": {"type": "string", "minLength": 1, "description": "League player code; name, position and page come from players.json."},
+        "price": {"type": ["number", "null"], "description": "His current price in credits, looked up by his fantasy id; null with none."},
+        "last5": {"type": ["number", "null"], "description": "Average fantasy points over his last five games played this season (fewer when he has fewer), unrounded; null with no game played."},
+        "season": {"type": ["number", "null"], "description": "Average fantasy points over all his games played this season, unrounded; null with no game played."},
+        "status": {"enum": ["out", "doubtful", "gtd", "expected", "not_in_squad", "unknown", null], "description": "His status on the merged injury list (injuries.json); null when he is not on it."}
+      }
+    }
+  }
+}

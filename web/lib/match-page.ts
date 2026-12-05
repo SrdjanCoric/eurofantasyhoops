@@ -6,7 +6,17 @@
 import { STATUSES } from "@/lib/injury-card";
 import { CET_ZONE, centralEuropeanName } from "@/lib/fixtures";
 import { formatGameTime } from "@/lib/round-preview-page";
-import type { GameResult, HeadToHeadPair, HeadToHeadPlayer, MatchSide, SiteData } from "@/lib/site-data";
+import type {
+  GameResult,
+  HeadToHeadPair,
+  HeadToHeadPlayer,
+  MatchClubAllowed,
+  MatchClubEntry,
+  MatchClubRecord,
+  MatchSide,
+  SiteData,
+  TeamRating,
+} from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 
 type Image = (file: string | null) => string | null;
@@ -103,7 +113,44 @@ export type HeadToHeadProps = {
   players: { home: VsCard; away: VsCard };
 };
 
-export type MatchPageProps = { header: MatchHeaderProps; overview: MatchOverviewProps; headToHead: HeadToHeadProps };
+/** One side of a comparison row: the shown value, its rank in the league, and whether it is the better one. */
+export type CmpValue = { text: string; rank: number | null; best: boolean };
+export type CmpRow = { label: string; home: CmpValue; away: CmpValue; form: boolean };
+
+export type ComparisonProps = {
+  home: MatchClub;
+  away: MatchClub;
+  basics: { rows: CmpRow[]; summary: string };
+  defence: CmpRow[];
+};
+
+/** A Fantasy row, joined and ready to show; numbers stay unrounded so the table can sort on them. */
+export type FantasyRow = {
+  code: string;
+  name: string;
+  href: string;
+  pill: { label: string; style: string } | null;
+  /** G, F or C; null with no position. */
+  position: string | null;
+  price: number | null;
+  last5: number | null;
+  season: number | null;
+  /** His player difficulty for this game; null with none. */
+  difficulty: { level: number; pct: number } | null;
+  /** What the opponent allows to his position: `rank` of `of`, #1 the weakest defence. */
+  dvp: { value: number; rank: number; of: number } | null;
+};
+
+export type FantasyCard = { id: string; club: MatchClub; starts: "open" | "closed"; summary: string; rows: FantasyRow[] };
+
+export type MatchPageProps = {
+  header: MatchHeaderProps;
+  overview: MatchOverviewProps;
+  headToHead: HeadToHeadProps;
+  comparison: ComparisonProps;
+  /** Null once the game is final: prices, form and status describe today. */
+  fantasy: { home: FantasyCard; away: FantasyCard } | null;
+};
 
 /** What the page shows for a value the model does not give. */
 export const DASH = "–";
@@ -207,6 +254,115 @@ function headToHeadProps(data: SiteData, codes: { home: string; away: string }, 
   };
 }
 
+const POSITIONS = ["G", "F", "C"] as const;
+const POSITION_NAMES = { G: "guards", F: "forwards", C: "centers" };
+
+const NONE: CmpValue = { text: DASH, rank: null, best: false };
+
+/** Both sides of a numeric row: one decimal, its rank, and the better value (`higher` or lower) highlighted; equal values highlight neither. */
+function numberRow(label: string, home: TeamRating | MatchClubAllowed | null, away: TeamRating | MatchClubAllowed | null, higher: boolean): CmpRow {
+  const parts = (r: TeamRating | MatchClubAllowed | null): [number | null, number | null] =>
+    r === null ? [null, null] : "value" in r ? [r.value, r.rank] : [r.conceded, r.best_rank];
+  const [hv, hr] = parts(home);
+  const [av, ar] = parts(away);
+  const better = (x: number | null, y: number | null) => x !== null && y !== null && (higher ? x > y : x < y);
+  const side = (v: number | null, rank: number | null, best: boolean): CmpValue => (v === null ? NONE : { text: v.toFixed(1), rank, best });
+  return { label, home: side(hv, hr, better(hv, av)), away: side(av, ar, better(av, hv)), form: false };
+}
+
+const recordText = (r: { wins: number; losses: number }) => `${r.wins}–${r.losses}`;
+
+/** The Comparison tab: wins and losses from club-pages.json, points from team-ratings.json, the rest from match-clubs.json. */
+function comparisonProps(data: SiteData, codes: { home: string; away: string }, home: MatchClub, away: MatchClub): ComparisonProps {
+  const entry = (code: string): MatchClubEntry => {
+    const e = data.matchClubs.clubs[code];
+    if (!e) throw new Error(`match-clubs.json has no club ${code}`);
+    return e;
+  };
+  const rating = (code: string) => data.teamRatings.clubs.find((c) => c.club === code) ?? null;
+  const record = (code: string) => {
+    const r = data.clubPages.clubs[code]?.record;
+    return r && r.games > 0 ? r : null;
+  };
+  const [h, a] = [entry(codes.home), entry(codes.away)];
+  const [hRec, aRec] = [record(codes.home), record(codes.away)];
+  const [hRate, aRate] = [rating(codes.home), rating(codes.away)];
+  const plain = (text: string | null, rank: number | null = null): CmpValue => (text === null ? NONE : { text, rank, best: false });
+  const side = (r: MatchClubRecord | null) => plain(r && recordText(r), r && r.rank);
+  const rows: CmpRow[] = [
+    { label: "Wins–losses", home: plain(hRec && recordText(hRec)), away: plain(aRec && recordText(aRec)), form: false },
+    numberRow("Points per game", hRate && hRate.offence, aRate && aRate.offence, true),
+    numberRow("Points allowed", hRate && hRate.defence, aRate && aRate.defence, false),
+    { label: "Home record / away record", home: side(h.home), away: side(a.away), form: false },
+    { label: "Form (last 5)", home: plain(h.form && h.form.join("")), away: plain(a.form && a.form.join("")), form: true },
+  ];
+  let summary = "No games played yet";
+  if (hRec && aRec) {
+    const [hText, aText] = [recordText(hRec), recordText(aRec)];
+    summary = hText === aText ? `Both ${hText}` : `${home.name} ${hText} · ${away.name} ${aText}`;
+    const [hp, ap] = [hRate?.offence.value ?? null, aRate?.offence.value ?? null];
+    if (hp !== null && ap !== null) {
+      summary += hp === ap ? ` · Both score ${hp.toFixed(1)}` : hp > ap ? ` · ${home.name} score ${hp.toFixed(1)}` : ` · ${away.name} score ${ap.toFixed(1)}`;
+    }
+  }
+  return {
+    home,
+    away,
+    basics: { rows, summary },
+    defence: POSITIONS.map((p) => numberRow(`Fantasy points allowed to ${POSITION_NAMES[p]}`, h.defence[p], a.defence[p], false)),
+  };
+}
+
+/** "Feliz 18.0 FPT over the last 5 · Maledon out", or the line for an empty, all-out or unplayed table. */
+function fantasySummary(rows: FantasyRow[], surname: (code: string) => string): string {
+  if (rows.length === 0) return "No players listed";
+  const out = (r: FantasyRow) => r.pill?.label === "Out";
+  const lead = rows.find((r) => !out(r));
+  if (lead === undefined) return `All ${rows.length} players out`;
+  if (lead.last5 === null) return "No games played yet";
+  const line = `${surname(lead.code)} ${lead.last5.toFixed(1)} FPT over the last 5`;
+  return out(rows[0]) ? `${line} · ${surname(rows[0].code)} out` : line;
+}
+
+/** The Fantasy tab of game `gameCode`: each club's rows joined with players.json, injuries, player difficulty and the opponent's defence. */
+function fantasyProps(data: SiteData, gameCode: number, codes: { home: string; away: string }, home: MatchClub, away: MatchClub) {
+  const players = new Map(data.players.map((p) => [p.code, p]));
+  const fixtures = new Map(data.playerDifficulty.players.map((p) => [p.code, p.fixtures]));
+  const ranked = Object.fromEntries(
+    POSITIONS.map((p) => [p, Object.values(data.matchClubs.clubs).filter((c) => c.defence[p].conceded !== null).length]),
+  ) as Record<(typeof POSITIONS)[number], number>;
+  const card = (code: string, club: MatchClub, opponent: string, starts: "open" | "closed"): FantasyCard => {
+    const allowed = data.matchClubs.clubs[opponent].defence;
+    const rows = data.matchClubs.clubs[code].players.flatMap((r): FantasyRow[] => {
+      const p = players.get(r.player);
+      if (!p) return [];
+      const letter = p.position === null ? null : (p.position[0] as (typeof POSITIONS)[number]);
+      const fixture = fixtures.get(r.player)?.find((f) => f.game_code === gameCode);
+      const against = letter === null ? null : allowed[letter];
+      return [
+        {
+          code: r.player,
+          name: p.name,
+          href: `/player/${p.slug}/`,
+          pill: r.status === null ? null : (PILLS.get(r.status) ?? UNKNOWN),
+          position: letter,
+          price: r.price,
+          last5: r.last5,
+          season: r.season,
+          difficulty: fixture && fixture.level !== null && fixture.pct !== null ? { level: fixture.level, pct: fixture.pct } : null,
+          dvp:
+            against && against.conceded !== null && against.weakest_rank !== null && letter !== null
+              ? { value: against.conceded, rank: against.weakest_rank, of: ranked[letter] }
+              : null,
+        },
+      ];
+    });
+    const surname = (c: string) => players.get(c)!.surname;
+    return { id: `mt-fan-${club.abbr.toLowerCase()}`, club, starts, rows, summary: fantasySummary(rows, surname) };
+  };
+  return { home: card(codes.home, home, codes.away, "open"), away: card(codes.away, away, codes.home, "closed") };
+}
+
 /**
  * The tip-off: "Thu 3 Dec 2026, 20:45" followed by "CET" or "CEST" in the built page (`timeZone` is
  * Central European time), with no label in the visitor's own zone; the date only when the hour is
@@ -259,6 +415,7 @@ export function matchPageProps(data: SiteData, id: string, image: Image): MatchP
   const away = club(game.away);
   const final = match.state === "final" && game.home_score !== null && game.away_score !== null;
   const headToHead = headToHeadProps(data, game, club);
+  const comparison = comparisonProps(data, game, home, away);
 
   const header: MatchHeaderProps = {
     title: `${match.label} · ${data.meta.season_label}`,
@@ -275,6 +432,8 @@ export function matchPageProps(data: SiteData, id: string, image: Image): MatchP
     return {
       header,
       headToHead,
+      comparison,
+      fantasy: null,
       overview: { state: "final", finalText: `Final score: ${home.name} ${game.home_score}, ${away.name} ${game.away_score}.` },
     };
   }
@@ -314,6 +473,8 @@ export function matchPageProps(data: SiteData, id: string, image: Image): MatchP
   return {
     header,
     headToHead,
+    comparison,
+    fantasy: match.state === "final" ? null : fantasyProps(data, game.game_code, game, home, away),
     overview: {
       state: "scheduled",
       outlook: {

@@ -1,0 +1,3095 @@
+{
+ "clubs": {
+  "ASV": {
+   "home": {
+    "wins": 3,
+    "losses": 5,
+    "rank": 14
+   },
+   "away": {
+    "wins": 1,
+    "losses": 5,
+    "rank": 18
+   },
+   "form": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 10.35625,
+     "best_rank": 13,
+     "weakest_rank": 8
+    },
+    "F": {
+     "conceded": 12.15,
+     "best_rank": 20,
+     "weakest_rank": 1
+    },
+    "C": {
+     "conceded": 14.380769230769232,
+     "best_rank": 19,
+     "weakest_rank": 2
+    }
+   },
+   "players": [
+    {
+     "player": "015163",
+     "price": 12.2,
+     "last5": 13.040000000000001,
+     "season": 13.65,
+     "status": "doubtful"
+    },
+    {
+     "player": "013900",
+     "price": 9.2,
+     "last5": 13.0,
+     "season": 10.25,
+     "status": null
+    },
+    {
+     "player": "009035",
+     "price": 9.4,
+     "last5": 11.559999999999999,
+     "season": 8.975,
+     "status": null
+    },
+    {
+     "player": "007483",
+     "price": 8.5,
+     "last5": 9.25,
+     "season": 9.25,
+     "status": null
+    },
+    {
+     "player": "000229",
+     "price": 4.1,
+     "last5": 8.25,
+     "season": 8.25,
+     "status": null
+    },
+    {
+     "player": "015162",
+     "price": 9.4,
+     "last5": 8.2,
+     "season": 11.1,
+     "status": null
+    },
+    {
+     "player": "015164",
+     "price": 9.1,
+     "last5": 7.8,
+     "season": 11.061538461538463,
+     "status": null
+    },
+    {
+     "player": "015161",
+     "price": 5.1,
+     "last5": 7.8,
+     "season": 5.753846153846154,
+     "status": null
+    },
+    {
+     "player": "015165",
+     "price": 9.3,
+     "last5": 7.0,
+     "season": 9.553846153846154,
+     "status": null
+    },
+    {
+     "player": "015166",
+     "price": 9.1,
+     "last5": 6.74,
+     "season": 10.116666666666667,
+     "status": null
+    },
+    {
+     "player": "012618",
+     "price": 5.6,
+     "last5": 6.4,
+     "season": 4.714285714285714,
+     "status": null
+    },
+    {
+     "player": "011980",
+     "price": 6.4,
+     "last5": 6.0,
+     "season": 4.821428571428571,
+     "status": null
+    },
+    {
+     "player": "006832",
+     "price": 5.8,
+     "last5": 5.36,
+     "season": 3.8777777777777778,
+     "status": "unknown"
+    },
+    {
+     "player": "013269",
+     "price": null,
+     "last5": 4.64,
+     "season": 4.64,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "003526",
+     "price": 4.1,
+     "last5": 1.92,
+     "season": 4.233333333333333,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "014597",
+     "price": null,
+     "last5": 1.0,
+     "season": 1.0,
+     "status": "unknown"
+    },
+    {
+     "player": "014277",
+     "price": null,
+     "last5": -2.0,
+     "season": -2.0,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "008161",
+     "price": 5.1,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    }
+   ]
+  },
+  "BAR": {
+   "home": {
+    "wins": 3,
+    "losses": 5,
+    "rank": 14
+   },
+   "away": {
+    "wins": 5,
+    "losses": 2,
+    "rank": 4
+   },
+   "form": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 9.4375,
+     "best_rank": 6,
+     "weakest_rank": 15
+    },
+    "F": {
+     "conceded": 10.670588235294119,
+     "best_rank": 18,
+     "weakest_rank": 3
+    },
+    "C": {
+     "conceded": 11.246153846153845,
+     "best_rank": 10,
+     "weakest_rank": 11
+    }
+   },
+   "players": [
+    {
+     "player": "007553",
+     "price": 8.3,
+     "last5": 13.76,
+     "season": 9.46,
+     "status": null
+    },
+    {
+     "player": "009862",
+     "price": 13.2,
+     "last5": 12.34,
+     "season": 15.99,
+     "status": "out"
+    },
+    {
+     "player": "007464",
+     "price": 8.0,
+     "last5": 12.3,
+     "season": 9.457142857142857,
+     "status": null
+    },
+    {
+     "player": "014008",
+     "price": 12.3,
+     "last5": 11.8,
+     "season": 13.66,
+     "status": null
+    },
+    {
+     "player": "011199",
+     "price": 11.9,
+     "last5": 11.32,
+     "season": 12.830000000000002,
+     "status": "out"
+    },
+    {
+     "player": "013855",
+     "price": 9.7,
+     "last5": 10.7,
+     "season": 12.0,
+     "status": "out"
+    },
+    {
+     "player": "009992",
+     "price": 6.7,
+     "last5": 9.0,
+     "season": 7.3428571428571425,
+     "status": null
+    },
+    {
+     "player": "015138",
+     "price": 8.4,
+     "last5": 8.3,
+     "season": 8.466666666666667,
+     "status": null
+    },
+    {
+     "player": "015140",
+     "price": 6.8,
+     "last5": 8.059999999999999,
+     "season": 6.3933333333333335,
+     "status": null
+    },
+    {
+     "player": "015142",
+     "price": 6.2,
+     "last5": 7.68,
+     "season": 4.691666666666667,
+     "status": null
+    },
+    {
+     "player": "015139",
+     "price": 7.1,
+     "last5": 6.82,
+     "season": 5.260000000000001,
+     "status": null
+    },
+    {
+     "player": "010106",
+     "price": 4.4,
+     "last5": 6.1,
+     "season": 4.933333333333334,
+     "status": null
+    },
+    {
+     "player": "015141",
+     "price": 7.9,
+     "last5": 5.62,
+     "season": 6.685714285714285,
+     "status": "out"
+    },
+    {
+     "player": "010062",
+     "price": 4.9,
+     "last5": 2.0,
+     "season": 4.0125,
+     "status": null
+    },
+    {
+     "player": "012879",
+     "price": 4.0,
+     "last5": 0.0,
+     "season": 0.0,
+     "status": "unknown"
+    },
+    {
+     "player": "009661",
+     "price": 8.5,
+     "last5": 0.0,
+     "season": 0.0,
+     "status": null
+    },
+    {
+     "player": "011935",
+     "price": 5.5,
+     "last5": null,
+     "season": null,
+     "status": "out"
+    }
+   ]
+  },
+  "BAS": {
+   "home": {
+    "wins": 3,
+    "losses": 5,
+    "rank": 14
+   },
+   "away": {
+    "wins": 0,
+    "losses": 7,
+    "rank": 20
+   },
+   "form": [
+    "L",
+    "L",
+    "L",
+    "W",
+    "W"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 10.416666666666666,
+     "best_rank": 14,
+     "weakest_rank": 7
+    },
+    "F": {
+     "conceded": 9.362264150943396,
+     "best_rank": 9,
+     "weakest_rank": 12
+    },
+    "C": {
+     "conceded": 13.833333333333334,
+     "best_rank": 18,
+     "weakest_rank": 3
+    }
+   },
+   "players": [
+    {
+     "player": "011579",
+     "price": 8.9,
+     "last5": 23.65,
+     "season": 23.65,
+     "status": null
+    },
+    {
+     "player": "011284",
+     "price": 10.5,
+     "last5": 17.2,
+     "season": 13.9,
+     "status": "expected"
+    },
+    {
+     "player": "008325",
+     "price": 6.5,
+     "last5": 15.675,
+     "season": 15.675,
+     "status": null
+    },
+    {
+     "player": "014735",
+     "price": 9.9,
+     "last5": 13.48,
+     "season": 11.341666666666667,
+     "status": null
+    },
+    {
+     "player": "014152",
+     "price": 8.7,
+     "last5": 11.940000000000001,
+     "season": 7.378571428571428,
+     "status": null
+    },
+    {
+     "player": "007230",
+     "price": 10.1,
+     "last5": 11.74,
+     "season": 13.1,
+     "status": "expected"
+    },
+    {
+     "player": "012700",
+     "price": 8.8,
+     "last5": 11.040000000000001,
+     "season": 9.286666666666667,
+     "status": null
+    },
+    {
+     "player": "013289",
+     "price": 7.7,
+     "last5": 8.74,
+     "season": 9.5,
+     "status": null
+    },
+    {
+     "player": "014107",
+     "price": 5.1,
+     "last5": 7.640000000000001,
+     "season": 5.123076923076923,
+     "status": null
+    },
+    {
+     "player": "008173",
+     "price": 5.4,
+     "last5": 6.9,
+     "season": 4.435714285714286,
+     "status": null
+    },
+    {
+     "player": "014026",
+     "price": 5.1,
+     "last5": 6.6,
+     "season": 6.090909090909091,
+     "status": null
+    },
+    {
+     "player": "007109",
+     "price": 8.9,
+     "last5": 6.5,
+     "season": 6.5,
+     "status": null
+    },
+    {
+     "player": "005713",
+     "price": 5.9,
+     "last5": 6.0200000000000005,
+     "season": 6.527272727272727,
+     "status": "out"
+    },
+    {
+     "player": "014734",
+     "price": 7.6,
+     "last5": 3.3200000000000003,
+     "season": 7.873333333333333,
+     "status": null
+    },
+    {
+     "player": "014736",
+     "price": 6.9,
+     "last5": 2.02,
+     "season": 6.323076923076924,
+     "status": null
+    },
+    {
+     "player": "014103",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "014506",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "not_in_squad"
+    }
+   ]
+  },
+  "BES": {
+   "home": {
+    "wins": 2,
+    "losses": 5,
+    "rank": 18
+   },
+   "away": {
+    "wins": 4,
+    "losses": 3,
+    "rank": 8
+   },
+   "form": [
+    "L",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 11.613559322033899,
+     "best_rank": 18,
+     "weakest_rank": 3
+    },
+    "F": {
+     "conceded": 10.03061224489796,
+     "best_rank": 13,
+     "weakest_rank": 8
+    },
+    "C": {
+     "conceded": 12.107407407407406,
+     "best_rank": 12,
+     "weakest_rank": 9
+    }
+   },
+   "players": [
+    {
+     "player": "013403",
+     "price": 11.9,
+     "last5": 14.819999999999999,
+     "season": 16.814285714285713,
+     "status": null
+    },
+    {
+     "player": "013383",
+     "price": 8.0,
+     "last5": 14.819999999999999,
+     "season": 7.823076923076924,
+     "status": "out"
+    },
+    {
+     "player": "014207",
+     "price": 10.0,
+     "last5": 12.98,
+     "season": 9.892307692307693,
+     "status": "unknown"
+    },
+    {
+     "player": "006661",
+     "price": 9.5,
+     "last5": 11.52,
+     "season": 12.742857142857144,
+     "status": null
+    },
+    {
+     "player": "014786",
+     "price": 8.4,
+     "last5": 10.02,
+     "season": 8.28,
+     "status": "expected"
+    },
+    {
+     "player": "013250",
+     "price": 8.2,
+     "last5": 8.0,
+     "season": 6.381818181818182,
+     "status": null
+    },
+    {
+     "player": "014785",
+     "price": 7.0,
+     "last5": 6.119999999999999,
+     "season": 6.119999999999999,
+     "status": null
+    },
+    {
+     "player": "009025",
+     "price": 8.3,
+     "last5": 5.66,
+     "season": 7.635714285714285,
+     "status": null
+    },
+    {
+     "player": "009680",
+     "price": 7.7,
+     "last5": 5.58,
+     "season": 7.621428571428572,
+     "status": null
+    },
+    {
+     "player": "013285",
+     "price": 8.8,
+     "last5": 4.14,
+     "season": 9.625,
+     "status": null
+    },
+    {
+     "player": "004554",
+     "price": 10.4,
+     "last5": 3.7399999999999998,
+     "season": 10.207692307692307,
+     "status": null
+    },
+    {
+     "player": "005763",
+     "price": 6.6,
+     "last5": 3.7,
+     "season": 4.6125,
+     "status": null
+    },
+    {
+     "player": "003783",
+     "price": 4.0,
+     "last5": 1.8,
+     "season": 1.8875,
+     "status": "out"
+    },
+    {
+     "player": "003091",
+     "price": 4.1,
+     "last5": 1.72,
+     "season": 3.027272727272727,
+     "status": null
+    },
+    {
+     "player": "015550",
+     "price": 8.6,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    },
+    {
+     "player": "012233",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    }
+   ]
+  },
+  "DUB": {
+   "home": {
+    "wins": 4,
+    "losses": 3,
+    "rank": 8
+   },
+   "away": {
+    "wins": 5,
+    "losses": 2,
+    "rank": 4
+   },
+   "form": [
+    "W",
+    "L",
+    "W",
+    "W",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 9.693650793650795,
+     "best_rank": 8,
+     "weakest_rank": 13
+    },
+    "F": {
+     "conceded": 7.447727272727272,
+     "best_rank": 2,
+     "weakest_rank": 19
+    },
+    "C": {
+     "conceded": 10.582142857142857,
+     "best_rank": 6,
+     "weakest_rank": 15
+    }
+   },
+   "players": [
+    {
+     "player": "012796",
+     "price": 15.9,
+     "last5": 18.54,
+     "season": 18.935714285714287,
+     "status": null
+    },
+    {
+     "player": "011286",
+     "price": 14.4,
+     "last5": 14.4,
+     "season": 18.292857142857144,
+     "status": null
+    },
+    {
+     "player": "006540",
+     "price": 11.9,
+     "last5": 13.540000000000001,
+     "season": 10.87142857142857,
+     "status": null
+    },
+    {
+     "player": "011194",
+     "price": 11.8,
+     "last5": 10.02,
+     "season": 11.392307692307693,
+     "status": null
+    },
+    {
+     "player": "011231",
+     "price": 8.5,
+     "last5": 8.02,
+     "season": 7.692857142857143,
+     "status": null
+    },
+    {
+     "player": "011212",
+     "price": 11.7,
+     "last5": 7.540000000000001,
+     "season": 12.364285714285714,
+     "status": null
+    },
+    {
+     "player": "001133",
+     "price": 9.9,
+     "last5": 6.1,
+     "season": 5.592307692307693,
+     "status": null
+    },
+    {
+     "player": "JUJ",
+     "price": 5.1,
+     "last5": 4.2,
+     "season": 4.2,
+     "status": null
+    },
+    {
+     "player": "012606",
+     "price": 11.1,
+     "last5": 4.18,
+     "season": 9.285714285714286,
+     "status": null
+    },
+    {
+     "player": "008855",
+     "price": 6.4,
+     "last5": 4.0,
+     "season": 3.65,
+     "status": "gtd"
+    },
+    {
+     "player": "014031",
+     "price": 4.0,
+     "last5": 3.28,
+     "season": 2.4,
+     "status": null
+    },
+    {
+     "player": "003458",
+     "price": 4.0,
+     "last5": 2.9800000000000004,
+     "season": 2.5375,
+     "status": "out"
+    },
+    {
+     "player": "005942",
+     "price": 4.0,
+     "last5": 2.8600000000000003,
+     "season": 2.5500000000000003,
+     "status": null
+    },
+    {
+     "player": "014731",
+     "price": 4.7,
+     "last5": 2.6599999999999997,
+     "season": 2.4000000000000004,
+     "status": "gtd"
+    },
+    {
+     "player": "014027",
+     "price": 7.4,
+     "last5": 0.48,
+     "season": 4.923076923076923,
+     "status": null
+    },
+    {
+     "player": "002661",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "gtd"
+    }
+   ]
+  },
+  "HTA": {
+   "home": {
+    "wins": 4,
+    "losses": 3,
+    "rank": 8
+   },
+   "away": {
+    "wins": 3,
+    "losses": 5,
+    "rank": 11
+   },
+   "form": [
+    "L",
+    "W",
+    "L",
+    "L",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 10.338095238095237,
+     "best_rank": 12,
+     "weakest_rank": 9
+    },
+    "F": {
+     "conceded": 8.362499999999999,
+     "best_rank": 5,
+     "weakest_rank": 16
+    },
+    "C": {
+     "conceded": 12.87857142857143,
+     "best_rank": 16,
+     "weakest_rank": 5
+    }
+   },
+   "players": [
+    {
+     "player": "009846",
+     "price": 17.4,
+     "last5": 16.740000000000002,
+     "season": 21.353333333333335,
+     "status": null
+    },
+    {
+     "player": "002580",
+     "price": 12.1,
+     "last5": 13.580000000000002,
+     "season": 13.221428571428572,
+     "status": null
+    },
+    {
+     "player": "012788",
+     "price": 13.5,
+     "last5": 13.1,
+     "season": 14.313333333333333,
+     "status": null
+    },
+    {
+     "player": "008987",
+     "price": 12.4,
+     "last5": 10.120000000000001,
+     "season": 13.113333333333333,
+     "status": null
+    },
+    {
+     "player": "011823",
+     "price": 6.9,
+     "last5": 9.98,
+     "season": 7.614285714285714,
+     "status": null
+    },
+    {
+     "player": "002939",
+     "price": 9.0,
+     "last5": 9.8,
+     "season": 8.778571428571428,
+     "status": null
+    },
+    {
+     "player": "013402",
+     "price": 9.5,
+     "last5": 8.040000000000001,
+     "season": 10.479999999999999,
+     "status": null
+    },
+    {
+     "player": "013284",
+     "price": 6.0,
+     "last5": 7.220000000000001,
+     "season": 5.573333333333333,
+     "status": null
+    },
+    {
+     "player": "012096",
+     "price": 6.1,
+     "last5": 5.0600000000000005,
+     "season": 4.425,
+     "status": "unknown"
+    },
+    {
+     "player": "015153",
+     "price": 9.1,
+     "last5": 2.82,
+     "season": 5.263636363636364,
+     "status": null
+    },
+    {
+     "player": "008912",
+     "price": 5.5,
+     "last5": 1.5333333333333332,
+     "season": 1.5333333333333332,
+     "status": "unknown"
+    },
+    {
+     "player": "010550",
+     "price": 4.0,
+     "last5": 1.5,
+     "season": 1.5,
+     "status": null
+    },
+    {
+     "player": "015151",
+     "price": 7.3,
+     "last5": 1.34,
+     "season": 3.8375,
+     "status": null
+    },
+    {
+     "player": "015152",
+     "price": 5.3,
+     "last5": 0.8,
+     "season": 2.127272727272727,
+     "status": null
+    },
+    {
+     "player": "004846",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    },
+    {
+     "player": "011193",
+     "price": 6.2,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    }
+   ]
+  },
+  "IST": {
+   "home": {
+    "wins": 5,
+    "losses": 3,
+    "rank": 6
+   },
+   "away": {
+    "wins": 1,
+    "losses": 6,
+    "rank": 19
+   },
+   "form": [
+    "W",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 11.1953125,
+     "best_rank": 17,
+     "weakest_rank": 4
+    },
+    "F": {
+     "conceded": 7.573684210526316,
+     "best_rank": 4,
+     "weakest_rank": 17
+    },
+    "C": {
+     "conceded": 10.052,
+     "best_rank": 4,
+     "weakest_rank": 17
+    }
+   },
+   "players": [
+    {
+     "player": "008099",
+     "price": 11.8,
+     "last5": 19.740000000000002,
+     "season": 14.266666666666667,
+     "status": null
+    },
+    {
+     "player": "009754",
+     "price": 11.0,
+     "last5": 18.98,
+     "season": 11.986666666666668,
+     "status": null
+    },
+    {
+     "player": "013667",
+     "price": 10.7,
+     "last5": 18.080000000000002,
+     "season": 12.133333333333333,
+     "status": null
+    },
+    {
+     "player": "012609",
+     "price": 10.8,
+     "last5": 16.080000000000002,
+     "season": 14.379999999999999,
+     "status": null
+    },
+    {
+     "player": "003112",
+     "price": 14.2,
+     "last5": 14.459999999999999,
+     "season": 15.18,
+     "status": null
+    },
+    {
+     "player": "005985",
+     "price": 14.5,
+     "last5": 14.433333333333332,
+     "season": 14.433333333333332,
+     "status": "out"
+    },
+    {
+     "player": "005368",
+     "price": 7.2,
+     "last5": 8.1,
+     "season": 5.835714285714286,
+     "status": null
+    },
+    {
+     "player": "014213",
+     "price": 9.7,
+     "last5": 7.859999999999999,
+     "season": 11.666666666666666,
+     "status": null
+    },
+    {
+     "player": "014102",
+     "price": 8.0,
+     "last5": 6.62,
+     "season": 7.64,
+     "status": null
+    },
+    {
+     "player": "005844",
+     "price": 5.8,
+     "last5": 4.34,
+     "season": 3.3857142857142857,
+     "status": null
+    },
+    {
+     "player": "012710",
+     "price": 6.3,
+     "last5": 4.0,
+     "season": 3.064285714285714,
+     "status": "unknown"
+    },
+    {
+     "player": "012742",
+     "price": 5.8,
+     "last5": 2.1599999999999997,
+     "season": 4.190909090909091,
+     "status": null
+    },
+    {
+     "player": "006372",
+     "price": 4.0,
+     "last5": 1.86,
+     "season": 1.86,
+     "status": null
+    },
+    {
+     "player": "013431",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    },
+    {
+     "player": "008176",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "009549",
+     "price": 7.6,
+     "last5": null,
+     "season": null,
+     "status": "out"
+    },
+    {
+     "player": "013422",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    }
+   ]
+  },
+  "MAD": {
+   "home": {
+    "wins": 6,
+    "losses": 1,
+    "rank": 2
+   },
+   "away": {
+    "wins": 3,
+    "losses": 5,
+    "rank": 11
+   },
+   "form": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "W"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 10.077049180327869,
+     "best_rank": 11,
+     "weakest_rank": 10
+    },
+    "F": {
+     "conceded": 9.322222222222221,
+     "best_rank": 8,
+     "weakest_rank": 13
+    },
+    "C": {
+     "conceded": 10.885185185185184,
+     "best_rank": 7,
+     "weakest_rank": 14
+    }
+   },
+   "players": [
+    {
+     "player": "007027",
+     "price": 13.8,
+     "last5": 24.96,
+     "season": 22.025000000000002,
+     "status": "out"
+    },
+    {
+     "player": "005928",
+     "price": 12.9,
+     "last5": 15.180000000000001,
+     "season": 13.88,
+     "status": null
+    },
+    {
+     "player": "011247",
+     "price": 10.0,
+     "last5": 14.16,
+     "season": 14.966666666666667,
+     "status": null
+    },
+    {
+     "player": "012080",
+     "price": 9.8,
+     "last5": 13.52,
+     "season": 6.446666666666667,
+     "status": null
+    },
+    {
+     "player": "005791",
+     "price": 14.4,
+     "last5": 11.9,
+     "season": 15.286666666666667,
+     "status": null
+    },
+    {
+     "player": "010393",
+     "price": 8.4,
+     "last5": 11.26,
+     "season": 8.066666666666666,
+     "status": null
+    },
+    {
+     "player": "003733",
+     "price": 5.9,
+     "last5": 9.72,
+     "season": 8.135714285714286,
+     "status": "out"
+    },
+    {
+     "player": "014006",
+     "price": 8.8,
+     "last5": 9.16,
+     "season": 9.6,
+     "status": null
+    },
+    {
+     "player": "012613",
+     "price": 5.7,
+     "last5": 9.02,
+     "season": 7.911111111111111,
+     "status": "out"
+    },
+    {
+     "player": "008384",
+     "price": 5.2,
+     "last5": 8.82,
+     "season": 7.0,
+     "status": null
+    },
+    {
+     "player": "TGB",
+     "price": 4.3,
+     "last5": 6.58,
+     "season": 6.58,
+     "status": null
+    },
+    {
+     "player": "015103",
+     "price": 7.9,
+     "last5": 5.86,
+     "season": 7.239999999999999,
+     "status": null
+    },
+    {
+     "player": "015244",
+     "price": 6.5,
+     "last5": 5.48,
+     "season": 4.65,
+     "status": null
+    },
+    {
+     "player": "006833",
+     "price": 7.3,
+     "last5": 4.775,
+     "season": 4.775,
+     "status": "unknown"
+    },
+    {
+     "player": "009213",
+     "price": null,
+     "last5": 1.0,
+     "season": 1.0,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "015102",
+     "price": 5.9,
+     "last5": 0.3999999999999999,
+     "season": 0.3999999999999999,
+     "status": null
+    },
+    {
+     "player": "009005",
+     "price": 6.6,
+     "last5": -1.0,
+     "season": -1.0,
+     "status": "out"
+    },
+    {
+     "player": "007630",
+     "price": 4.6,
+     "last5": null,
+     "season": null,
+     "status": "out"
+    }
+   ]
+  },
+  "MIL": {
+   "home": {
+    "wins": 3,
+    "losses": 5,
+    "rank": 14
+   },
+   "away": {
+    "wins": 2,
+    "losses": 5,
+    "rank": 15
+   },
+   "form": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 10.8625,
+     "best_rank": 16,
+     "weakest_rank": 5
+    },
+    "F": {
+     "conceded": 9.798,
+     "best_rank": 12,
+     "weakest_rank": 9
+    },
+    "C": {
+     "conceded": 11.303448275862069,
+     "best_rank": 11,
+     "weakest_rank": 10
+    }
+   },
+   "players": [
+    {
+     "player": "012878",
+     "price": 15.5,
+     "last5": 24.46,
+     "season": 17.993333333333332,
+     "status": null
+    },
+    {
+     "player": "008985",
+     "price": 8.9,
+     "last5": 13.940000000000001,
+     "season": 9.278571428571428,
+     "status": null
+    },
+    {
+     "player": "004004",
+     "price": 8.7,
+     "last5": 12.68,
+     "season": 7.978571428571429,
+     "status": null
+    },
+    {
+     "player": "011078",
+     "price": 7.9,
+     "last5": 12.3,
+     "season": 7.180000000000001,
+     "status": null
+    },
+    {
+     "player": "011205",
+     "price": 8.7,
+     "last5": 10.16,
+     "season": 10.520000000000001,
+     "status": null
+    },
+    {
+     "player": "013385",
+     "price": 5.2,
+     "last5": 8.78,
+     "season": 7.98888888888889,
+     "status": null
+    },
+    {
+     "player": "013929",
+     "price": 8.6,
+     "last5": 7.74,
+     "season": 9.033333333333333,
+     "status": null
+    },
+    {
+     "player": "007056",
+     "price": 7.8,
+     "last5": 6.0,
+     "season": 6.522222222222222,
+     "status": "out"
+    },
+    {
+     "player": "008829",
+     "price": 9.8,
+     "last5": 5.08,
+     "season": 9.066666666666666,
+     "status": "out"
+    },
+    {
+     "player": "014782",
+     "price": 7.5,
+     "last5": 5.08,
+     "season": 6.4399999999999995,
+     "status": null
+    },
+    {
+     "player": "001518",
+     "price": 4.2,
+     "last5": 3.5,
+     "season": 2.6818181818181817,
+     "status": null
+    },
+    {
+     "player": "014783",
+     "price": 6.5,
+     "last5": 3.38,
+     "season": 4.371428571428572,
+     "status": null
+    },
+    {
+     "player": "006509",
+     "price": 4.0,
+     "last5": 1.6500000000000001,
+     "season": 1.6500000000000001,
+     "status": null
+    },
+    {
+     "player": "011816",
+     "price": 4.0,
+     "last5": 0.0,
+     "season": 0.0,
+     "status": "unknown"
+    },
+    {
+     "player": "005670",
+     "price": 4.0,
+     "last5": -1.0,
+     "season": -1.0,
+     "status": "unknown"
+    },
+    {
+     "player": "015557",
+     "price": 7.4,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    }
+   ]
+  },
+  "MUN": {
+   "home": {
+    "wins": 1,
+    "losses": 6,
+    "rank": 20
+   },
+   "away": {
+    "wins": 3,
+    "losses": 5,
+    "rank": 11
+   },
+   "form": [
+    "L",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 11.700000000000001,
+     "best_rank": 19,
+     "weakest_rank": 2
+    },
+    "F": {
+     "conceded": 9.582,
+     "best_rank": 10,
+     "weakest_rank": 11
+    },
+    "C": {
+     "conceded": 15.88076923076923,
+     "best_rank": 20,
+     "weakest_rank": 1
+    }
+   },
+   "players": [
+    {
+     "player": "013278",
+     "price": 10.7,
+     "last5": 15.040000000000001,
+     "season": 11.130769230769232,
+     "status": null
+    },
+    {
+     "player": "013370",
+     "price": 10.2,
+     "last5": 13.459999999999999,
+     "season": 11.938461538461537,
+     "status": null
+    },
+    {
+     "player": "003958",
+     "price": 10.7,
+     "last5": 12.459999999999999,
+     "season": 12.193333333333333,
+     "status": null
+    },
+    {
+     "player": "011244",
+     "price": 8.2,
+     "last5": 11.68,
+     "season": 10.207692307692307,
+     "status": null
+    },
+    {
+     "player": "001288",
+     "price": 8.8,
+     "last5": 11.58,
+     "season": 9.23076923076923,
+     "status": null
+    },
+    {
+     "player": "004508",
+     "price": 9.1,
+     "last5": 10.48,
+     "season": 8.66,
+     "status": null
+    },
+    {
+     "player": "013290",
+     "price": 7.7,
+     "last5": 9.2,
+     "season": 8.05,
+     "status": null
+    },
+    {
+     "player": "014732",
+     "price": 9.0,
+     "last5": 8.879999999999999,
+     "season": 6.7,
+     "status": "out"
+    },
+    {
+     "player": "007519",
+     "price": 8.3,
+     "last5": 8.08,
+     "season": 8.942857142857143,
+     "status": null
+    },
+    {
+     "player": "007201",
+     "price": 6.7,
+     "last5": 6.459999999999999,
+     "season": 6.738461538461538,
+     "status": "expected"
+    },
+    {
+     "player": "014134",
+     "price": 7.6,
+     "last5": 5.4399999999999995,
+     "season": 6.8999999999999995,
+     "status": null
+    },
+    {
+     "player": "001557",
+     "price": 4.0,
+     "last5": 1.02,
+     "season": 1.02,
+     "status": null
+    },
+    {
+     "player": "010726",
+     "price": 4.8,
+     "last5": 0.8,
+     "season": 1.8,
+     "status": null
+    },
+    {
+     "player": "009513",
+     "price": 4.0,
+     "last5": 0.8,
+     "season": 0.5166666666666667,
+     "status": "expected"
+    },
+    {
+     "player": "012838",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "013541",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "013579",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    },
+    {
+     "player": "012158",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "not_in_squad"
+    }
+   ]
+  },
+  "OLY": {
+   "home": {
+    "wins": 5,
+    "losses": 2,
+    "rank": 4
+   },
+   "away": {
+    "wins": 6,
+    "losses": 1,
+    "rank": 1
+   },
+   "form": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 8.67741935483871,
+     "best_rank": 4,
+     "weakest_rank": 17
+    },
+    "F": {
+     "conceded": 8.429166666666667,
+     "best_rank": 6,
+     "weakest_rank": 15
+    },
+    "C": {
+     "conceded": 7.232142857142857,
+     "best_rank": 1,
+     "weakest_rank": 20
+    }
+   },
+   "players": [
+    {
+     "player": "003469",
+     "price": 20.1,
+     "last5": 28.7,
+     "season": 25.735714285714288,
+     "status": null
+    },
+    {
+     "player": "010042",
+     "price": 13.9,
+     "last5": 22.5,
+     "season": 22.233333333333334,
+     "status": "out"
+    },
+    {
+     "player": "013380",
+     "price": 10.4,
+     "last5": 18.02,
+     "season": 12.7,
+     "status": null
+    },
+    {
+     "player": "014316",
+     "price": 7.2,
+     "last5": 15.440000000000001,
+     "season": 7.223076923076923,
+     "status": null
+    },
+    {
+     "player": "009849",
+     "price": 11.4,
+     "last5": 12.86,
+     "season": 12.86,
+     "status": "out"
+    },
+    {
+     "player": "011981",
+     "price": 10.6,
+     "last5": 12.0,
+     "season": 9.192857142857141,
+     "status": null
+    },
+    {
+     "player": "011196",
+     "price": 10.0,
+     "last5": 9.959999999999999,
+     "season": 9.215384615384615,
+     "status": null
+    },
+    {
+     "player": "009048",
+     "price": 9.9,
+     "last5": 9.5,
+     "season": 9.476923076923077,
+     "status": "expected"
+    },
+    {
+     "player": "012731",
+     "price": 8.3,
+     "last5": 7.640000000000001,
+     "season": 10.342857142857143,
+     "status": null
+    },
+    {
+     "player": "012610",
+     "price": 8.3,
+     "last5": 7.5200000000000005,
+     "season": 9.828571428571427,
+     "status": null
+    },
+    {
+     "player": "003941",
+     "price": 12.5,
+     "last5": 6.4799999999999995,
+     "season": 8.8625,
+     "status": null
+    },
+    {
+     "player": "003048",
+     "price": 4.2,
+     "last5": 3.0666666666666664,
+     "season": 3.0666666666666664,
+     "status": null
+    },
+    {
+     "player": "001255",
+     "price": 4.0,
+     "last5": 2.86,
+     "season": 3.7384615384615385,
+     "status": null
+    },
+    {
+     "player": "014122",
+     "price": 4.0,
+     "last5": 2.2800000000000002,
+     "season": 2.2333333333333334,
+     "status": null
+    },
+    {
+     "player": "010091",
+     "price": 4.0,
+     "last5": 0.6333333333333333,
+     "season": 0.6333333333333333,
+     "status": null
+    },
+    {
+     "player": "015126",
+     "price": 5.1,
+     "last5": null,
+     "season": null,
+     "status": "out"
+    },
+    {
+     "player": "013141",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "doubtful"
+    }
+   ]
+  },
+  "PAM": {
+   "home": {
+    "wins": 5,
+    "losses": 3,
+    "rank": 6
+   },
+   "away": {
+    "wins": 6,
+    "losses": 1,
+    "rank": 1
+   },
+   "form": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "W"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 9.8609375,
+     "best_rank": 9,
+     "weakest_rank": 12
+    },
+    "F": {
+     "conceded": 10.323404255319149,
+     "best_rank": 14,
+     "weakest_rank": 7
+    },
+    "C": {
+     "conceded": 9.972413793103447,
+     "best_rank": 3,
+     "weakest_rank": 18
+    }
+   },
+   "players": [
+    {
+     "player": "012608",
+     "price": 17.2,
+     "last5": 19.919999999999998,
+     "season": 21.279999999999998,
+     "status": null
+    },
+    {
+     "player": "010545",
+     "price": 10.5,
+     "last5": 16.98,
+     "season": 12.713333333333333,
+     "status": null
+    },
+    {
+     "player": "011217",
+     "price": 11.9,
+     "last5": 11.8,
+     "season": 12.646666666666667,
+     "status": null
+    },
+    {
+     "player": "000796",
+     "price": 11.6,
+     "last5": 10.620000000000001,
+     "season": 14.345454545454546,
+     "status": null
+    },
+    {
+     "player": "012738",
+     "price": 8.9,
+     "last5": 10.0,
+     "season": 8.714285714285714,
+     "status": "out"
+    },
+    {
+     "player": "011214",
+     "price": 7.3,
+     "last5": 8.440000000000001,
+     "season": 7.742857142857143,
+     "status": null
+    },
+    {
+     "player": "013384",
+     "price": 10.4,
+     "last5": 7.220000000000001,
+     "season": 12.046666666666665,
+     "status": null
+    },
+    {
+     "player": "006643",
+     "price": 5.3,
+     "last5": 6.6,
+     "season": 5.6466666666666665,
+     "status": null
+    },
+    {
+     "player": "014740",
+     "price": 6.7,
+     "last5": 5.220000000000001,
+     "season": 4.276923076923077,
+     "status": null
+    },
+    {
+     "player": "014741",
+     "price": 4.4,
+     "last5": 5.18,
+     "season": 4.592307692307693,
+     "status": null
+    },
+    {
+     "player": "010581",
+     "price": 6.3,
+     "last5": 3.2600000000000002,
+     "season": 5.34,
+     "status": null
+    },
+    {
+     "player": "011706",
+     "price": 4.0,
+     "last5": 3.04,
+     "season": 2.5,
+     "status": null
+    },
+    {
+     "player": "014115",
+     "price": 5.9,
+     "last5": 1.02,
+     "season": 3.375,
+     "status": "unknown"
+    },
+    {
+     "player": "014739",
+     "price": 6.2,
+     "last5": 0.34,
+     "season": 1.3857142857142857,
+     "status": null
+    },
+    {
+     "player": "010754",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    }
+   ]
+  },
+  "PAN": {
+   "home": {
+    "wins": 6,
+    "losses": 2,
+    "rank": 3
+   },
+   "away": {
+    "wins": 4,
+    "losses": 2,
+    "rank": 6
+   },
+   "form": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "W"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 7.217543859649123,
+     "best_rank": 1,
+     "weakest_rank": 20
+    },
+    "F": {
+     "conceded": 7.486538461538462,
+     "best_rank": 3,
+     "weakest_rank": 18
+    },
+    "C": {
+     "conceded": 10.992307692307692,
+     "best_rank": 8,
+     "weakest_rank": 13
+    }
+   },
+   "players": [
+    {
+     "player": "012774",
+     "price": 14.9,
+     "last5": 20.880000000000003,
+     "season": 18.975,
+     "status": null
+    },
+    {
+     "player": "003842",
+     "price": 15.3,
+     "last5": 13.64,
+     "season": 18.7,
+     "status": null
+    },
+    {
+     "player": "008962",
+     "price": 12.5,
+     "last5": 13.059999999999999,
+     "season": 12.799999999999999,
+     "status": null
+    },
+    {
+     "player": "010357",
+     "price": 12.2,
+     "last5": 10.6,
+     "season": 10.885714285714286,
+     "status": null
+    },
+    {
+     "player": "011085",
+     "price": 4.7,
+     "last5": 9.92,
+     "season": 9.92,
+     "status": null
+    },
+    {
+     "player": "007975",
+     "price": 13.0,
+     "last5": 9.7,
+     "season": 12.971428571428572,
+     "status": null
+    },
+    {
+     "player": "006760",
+     "price": 8.6,
+     "last5": 8.64,
+     "season": 5.333333333333333,
+     "status": null
+    },
+    {
+     "player": "001926",
+     "price": 9.0,
+     "last5": 7.08,
+     "season": 7.08,
+     "status": "expected"
+    },
+    {
+     "player": "012712",
+     "price": 9.7,
+     "last5": 6.459999999999999,
+     "season": 8.10909090909091,
+     "status": null
+    },
+    {
+     "player": "008084",
+     "price": 4.1,
+     "last5": 5.9399999999999995,
+     "season": 7.1499999999999995,
+     "status": "out"
+    },
+    {
+     "player": "007866",
+     "price": 5.9,
+     "last5": 5.1,
+     "season": 7.658333333333334,
+     "status": "out"
+    },
+    {
+     "player": "011204",
+     "price": 7.5,
+     "last5": 4.12,
+     "season": 7.208333333333333,
+     "status": null
+    },
+    {
+     "player": "008811",
+     "price": 6.4,
+     "last5": 3.08,
+     "season": 4.5125,
+     "status": null
+    },
+    {
+     "player": "007527",
+     "price": 6.1,
+     "last5": 2.8,
+     "season": 4.046153846153846,
+     "status": null
+    },
+    {
+     "player": "011209",
+     "price": 4.0,
+     "last5": -0.18,
+     "season": 1.8555555555555554,
+     "status": "unknown"
+    },
+    {
+     "player": "006544",
+     "price": 4.0,
+     "last5": -0.9,
+     "season": -0.9,
+     "status": "unknown"
+    },
+    {
+     "player": "015159",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    }
+   ]
+  },
+  "PAR": {
+   "home": {
+    "wins": 5,
+    "losses": 2,
+    "rank": 4
+   },
+   "away": {
+    "wins": 4,
+    "losses": 4,
+    "rank": 9
+   },
+   "form": [
+    "W",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 7.950746268656717,
+     "best_rank": 3,
+     "weakest_rank": 18
+    },
+    "F": {
+     "conceded": 8.919607843137255,
+     "best_rank": 7,
+     "weakest_rank": 14
+    },
+    "C": {
+     "conceded": 12.420833333333334,
+     "best_rank": 14,
+     "weakest_rank": 7
+    }
+   },
+   "players": [
+    {
+     "player": "013369",
+     "price": 15.9,
+     "last5": 26.080000000000002,
+     "season": 19.4,
+     "status": null
+    },
+    {
+     "player": "009733",
+     "price": 9.7,
+     "last5": 14.419999999999998,
+     "season": 14.52727272727273,
+     "status": null
+    },
+    {
+     "player": "010390",
+     "price": 8.8,
+     "last5": 14.219999999999999,
+     "season": 12.1,
+     "status": null
+    },
+    {
+     "player": "011924",
+     "price": 8.9,
+     "last5": 12.639999999999999,
+     "season": 8.58181818181818,
+     "status": null
+    },
+    {
+     "player": "014009",
+     "price": 8.5,
+     "last5": 12.52,
+     "season": 12.0,
+     "status": "out"
+    },
+    {
+     "player": "014742",
+     "price": 8.7,
+     "last5": 11.559999999999999,
+     "season": 7.533333333333334,
+     "status": null
+    },
+    {
+     "player": "006739",
+     "price": 7.5,
+     "last5": 11.36,
+     "season": 8.32,
+     "status": null
+    },
+    {
+     "player": "005637",
+     "price": 7.8,
+     "last5": 5.9799999999999995,
+     "season": 8.44,
+     "status": null
+    },
+    {
+     "player": "015400",
+     "price": 7.3,
+     "last5": 5.66,
+     "season": 8.0,
+     "status": null
+    },
+    {
+     "player": "009664",
+     "price": 6.6,
+     "last5": 5.5,
+     "season": 5.5,
+     "status": "out"
+    },
+    {
+     "player": "004761",
+     "price": 4.2,
+     "last5": 4.720000000000001,
+     "season": 4.720000000000001,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "007736",
+     "price": 4.2,
+     "last5": 3.3600000000000003,
+     "season": 2.007142857142857,
+     "status": null
+    },
+    {
+     "player": "015397",
+     "price": 6.2,
+     "last5": 2.4,
+     "season": 2.2857142857142856,
+     "status": null
+    },
+    {
+     "player": "007947",
+     "price": 6.6,
+     "last5": 2.08,
+     "season": 7.0,
+     "status": null
+    },
+    {
+     "player": "014220",
+     "price": 5.1,
+     "last5": 0.6400000000000001,
+     "season": 0.0714285714285715,
+     "status": null
+    },
+    {
+     "player": "007632",
+     "price": 4.0,
+     "last5": 0.5249999999999999,
+     "season": 0.5249999999999999,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "012453",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    }
+   ]
+  },
+  "PRS": {
+   "home": {
+    "wins": 3,
+    "losses": 4,
+    "rank": 12
+   },
+   "away": {
+    "wins": 6,
+    "losses": 2,
+    "rank": 3
+   },
+   "form": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 12.276271186440677,
+     "best_rank": 20,
+     "weakest_rank": 1
+    },
+    "F": {
+     "conceded": 9.685185185185185,
+     "best_rank": 11,
+     "weakest_rank": 10
+    },
+    "C": {
+     "conceded": 13.215384615384616,
+     "best_rank": 17,
+     "weakest_rank": 4
+    }
+   },
+   "players": [
+    {
+     "player": "012640",
+     "price": 16.8,
+     "last5": 20.240000000000002,
+     "season": 21.283333333333335,
+     "status": null
+    },
+    {
+     "player": "014010",
+     "price": 9.5,
+     "last5": 14.3,
+     "season": 11.8,
+     "status": null
+    },
+    {
+     "player": "012403",
+     "price": 8.8,
+     "last5": 14.080000000000002,
+     "season": 11.04,
+     "status": null
+    },
+    {
+     "player": "014178",
+     "price": 9.9,
+     "last5": 11.260000000000002,
+     "season": 11.784615384615384,
+     "status": null
+    },
+    {
+     "player": "015160",
+     "price": 9.2,
+     "last5": 10.28,
+     "season": 8.753846153846153,
+     "status": null
+    },
+    {
+     "player": "015168",
+     "price": 10.4,
+     "last5": 9.24,
+     "season": 10.39,
+     "status": null
+    },
+    {
+     "player": "006591",
+     "price": 6.6,
+     "last5": 8.6,
+     "season": 5.485714285714286,
+     "status": null
+    },
+    {
+     "player": "012611",
+     "price": 6.2,
+     "last5": 7.959999999999999,
+     "season": 7.8133333333333335,
+     "status": null
+    },
+    {
+     "player": "014801",
+     "price": 8.0,
+     "last5": 6.9,
+     "season": 7.25,
+     "status": "unknown"
+    },
+    {
+     "player": "012515",
+     "price": 6.0,
+     "last5": 6.859999999999999,
+     "season": 5.754545454545454,
+     "status": null
+    },
+    {
+     "player": "011949",
+     "price": 4.7,
+     "last5": 4.4,
+     "season": 3.4375,
+     "status": "unknown"
+    },
+    {
+     "player": "013373",
+     "price": 4.1,
+     "last5": 3.7800000000000002,
+     "season": 4.014285714285714,
+     "status": null
+    },
+    {
+     "player": "010431",
+     "price": 4.0,
+     "last5": 2.72,
+     "season": 1.8866666666666667,
+     "status": null
+    },
+    {
+     "player": "006904",
+     "price": 4.3,
+     "last5": 2.3,
+     "season": 4.263636363636364,
+     "status": null
+    },
+    {
+     "player": "015143",
+     "price": 8.8,
+     "last5": 1.48,
+     "season": 7.25,
+     "status": "not_in_squad"
+    }
+   ]
+  },
+  "RED": {
+   "home": {
+    "wins": 4,
+    "losses": 3,
+    "rank": 8
+   },
+   "away": {
+    "wins": 4,
+    "losses": 4,
+    "rank": 9
+   },
+   "form": [
+    "L",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 8.804918032786885,
+     "best_rank": 5,
+     "weakest_rank": 16
+    },
+    "F": {
+     "conceded": 10.507692307692308,
+     "best_rank": 15,
+     "weakest_rank": 6
+    },
+    "C": {
+     "conceded": 10.110344827586207,
+     "best_rank": 5,
+     "weakest_rank": 16
+    }
+   },
+   "players": [
+    {
+     "player": "012201",
+     "price": 14.2,
+     "last5": 15.2,
+     "season": 14.207692307692307,
+     "status": null
+    },
+    {
+     "player": "013363",
+     "price": 13.8,
+     "last5": 14.680000000000001,
+     "season": 15.68,
+     "status": null
+    },
+    {
+     "player": "011305",
+     "price": 8.2,
+     "last5": 13.0,
+     "season": 10.306666666666667,
+     "status": null
+    },
+    {
+     "player": "015396",
+     "price": 10.2,
+     "last5": 12.34,
+     "season": 12.3875,
+     "status": null
+    },
+    {
+     "player": "010568",
+     "price": 11.5,
+     "last5": 9.459999999999999,
+     "season": 12.578571428571427,
+     "status": "unknown"
+    },
+    {
+     "player": "014163",
+     "price": 8.9,
+     "last5": 8.620000000000001,
+     "season": 8.078571428571427,
+     "status": null
+    },
+    {
+     "player": "007960",
+     "price": 4.7,
+     "last5": 5.5200000000000005,
+     "season": 6.25,
+     "status": null
+    },
+    {
+     "player": "011982",
+     "price": 7.4,
+     "last5": 3.8600000000000003,
+     "season": 8.546666666666665,
+     "status": null
+    },
+    {
+     "player": "014728",
+     "price": 8.1,
+     "last5": 3.84,
+     "season": 4.7375,
+     "status": null
+    },
+    {
+     "player": "010391",
+     "price": 7.2,
+     "last5": 3.1399999999999997,
+     "season": 4.373333333333333,
+     "status": null
+    },
+    {
+     "player": "010262",
+     "price": 4.0,
+     "last5": 3.0799999999999996,
+     "season": 3.0799999999999996,
+     "status": "out"
+    },
+    {
+     "player": "014029",
+     "price": 6.8,
+     "last5": 3.04,
+     "season": 3.69,
+     "status": null
+    },
+    {
+     "player": "004007",
+     "price": 4.3,
+     "last5": 2.88,
+     "season": 4.042857142857143,
+     "status": null
+    },
+    {
+     "player": "006482",
+     "price": 4.6,
+     "last5": 0.48,
+     "season": 2.807142857142857,
+     "status": null
+    },
+    {
+     "player": "014094",
+     "price": 4.0,
+     "last5": 0.06666666666666672,
+     "season": 0.06666666666666672,
+     "status": "out"
+    },
+    {
+     "player": "011157",
+     "price": 7.6,
+     "last5": -1.6600000000000001,
+     "season": -1.6600000000000001,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "012948",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "out"
+    },
+    {
+     "player": "012806",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "not_in_squad"
+    }
+   ]
+  },
+  "TEL": {
+   "home": {
+    "wins": 2,
+    "losses": 5,
+    "rank": 18
+   },
+   "away": {
+    "wins": 2,
+    "losses": 6,
+    "rank": 17
+   },
+   "form": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 10.690909090909091,
+     "best_rank": 15,
+     "weakest_rank": 6
+    },
+    "F": {
+     "conceded": 10.653846153846153,
+     "best_rank": 17,
+     "weakest_rank": 4
+    },
+    "C": {
+     "conceded": 11.151851851851852,
+     "best_rank": 9,
+     "weakest_rank": 12
+    }
+   },
+   "players": [
+    {
+     "player": "011052",
+     "price": 10.6,
+     "last5": 12.9,
+     "season": 14.146666666666667,
+     "status": null
+    },
+    {
+     "player": "006835",
+     "price": 12.4,
+     "last5": 11.06,
+     "season": 10.566666666666666,
+     "status": null
+    },
+    {
+     "player": "013699",
+     "price": 9.7,
+     "last5": 10.36,
+     "season": 10.253333333333334,
+     "status": null
+    },
+    {
+     "player": "011219",
+     "price": 11.3,
+     "last5": 10.02,
+     "season": 9.94,
+     "status": null
+    },
+    {
+     "player": "010781",
+     "price": 7.1,
+     "last5": 9.66,
+     "season": 7.55,
+     "status": "out"
+    },
+    {
+     "player": "004132",
+     "price": 10.3,
+     "last5": 8.14,
+     "season": 9.533333333333333,
+     "status": "unknown"
+    },
+    {
+     "player": "009783",
+     "price": 10.3,
+     "last5": 7.4799999999999995,
+     "season": 10.293333333333333,
+     "status": null
+    },
+    {
+     "player": "014127",
+     "price": 9.8,
+     "last5": 7.42,
+     "season": 10.473333333333333,
+     "status": null
+    },
+    {
+     "player": "015085",
+     "price": 7.4,
+     "last5": 7.3,
+     "season": 3.8466666666666667,
+     "status": null
+    },
+    {
+     "player": "014012",
+     "price": 7.8,
+     "last5": 6.7,
+     "season": 3.872727272727273,
+     "status": null
+    },
+    {
+     "player": "012597",
+     "price": 6.1,
+     "last5": 4.9399999999999995,
+     "season": 6.155555555555555,
+     "status": null
+    },
+    {
+     "player": "014015",
+     "price": 5.8,
+     "last5": 4.2,
+     "season": 5.041666666666667,
+     "status": null
+    },
+    {
+     "player": "014120",
+     "price": 4.0,
+     "last5": 3.25,
+     "season": 3.25,
+     "status": null
+    },
+    {
+     "player": "007990",
+     "price": 4.0,
+     "last5": 2.38,
+     "season": 1.4833333333333334,
+     "status": null
+    },
+    {
+     "player": "013381",
+     "price": 4.0,
+     "last5": 1.0,
+     "season": 0.9,
+     "status": "unknown"
+    },
+    {
+     "player": "006020",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    },
+    {
+     "player": "015398",
+     "price": 4.4,
+     "last5": null,
+     "season": null,
+     "status": "out"
+    }
+   ]
+  },
+  "ULK": {
+   "home": {
+    "wins": 8,
+    "losses": 0,
+    "rank": 1
+   },
+   "away": {
+    "wins": 2,
+    "losses": 5,
+    "rank": 15
+   },
+   "form": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 7.395522388059701,
+     "best_rank": 2,
+     "weakest_rank": 19
+    },
+    "F": {
+     "conceded": 7.398076923076923,
+     "best_rank": 1,
+     "weakest_rank": 20
+    },
+    "C": {
+     "conceded": 12.824000000000002,
+     "best_rank": 15,
+     "weakest_rank": 6
+    }
+   },
+   "players": [
+    {
+     "player": "014124",
+     "price": 13.2,
+     "last5": 17.94,
+     "season": 14.76,
+     "status": null
+    },
+    {
+     "player": "007831",
+     "price": 13.1,
+     "last5": 14.959999999999999,
+     "season": 14.7,
+     "status": null
+    },
+    {
+     "player": "007200",
+     "price": 11.9,
+     "last5": 14.9,
+     "season": 10.427272727272728,
+     "status": null
+    },
+    {
+     "player": "009863",
+     "price": 13.3,
+     "last5": 14.059999999999999,
+     "season": 13.813333333333333,
+     "status": null
+    },
+    {
+     "player": "004888",
+     "price": 11.5,
+     "last5": 13.36,
+     "season": 11.493333333333334,
+     "status": null
+    },
+    {
+     "player": "014733",
+     "price": 8.5,
+     "last5": 9.3,
+     "season": 7.48888888888889,
+     "status": null
+    },
+    {
+     "player": "013367",
+     "price": 8.2,
+     "last5": 9.14,
+     "season": 5.869230769230769,
+     "status": "unknown"
+    },
+    {
+     "player": "015405",
+     "price": 8.4,
+     "last5": 7.340000000000001,
+     "season": 8.5,
+     "status": null
+    },
+    {
+     "player": "013506",
+     "price": 8.9,
+     "last5": 7.1,
+     "season": 7.435714285714285,
+     "status": null
+    },
+    {
+     "player": "002849",
+     "price": 7.4,
+     "last5": 5.82,
+     "season": 7.8,
+     "status": "out"
+    },
+    {
+     "player": "002969",
+     "price": 4.0,
+     "last5": 4.4,
+     "season": 4.4,
+     "status": "unknown"
+    },
+    {
+     "player": "014168",
+     "price": 7.2,
+     "last5": 3.84,
+     "season": 8.509090909090908,
+     "status": "out"
+    },
+    {
+     "player": "006896",
+     "price": 4.8,
+     "last5": 2.32,
+     "season": 3.716666666666667,
+     "status": null
+    },
+    {
+     "player": "007929",
+     "price": 4.0,
+     "last5": 0.0,
+     "season": 0.0,
+     "status": "unknown"
+    },
+    {
+     "player": "002968",
+     "price": 4.0,
+     "last5": -2.7199999999999998,
+     "season": 0.9923076923076923,
+     "status": null
+    }
+   ]
+  },
+  "VIR": {
+   "home": {
+    "wins": 3,
+    "losses": 4,
+    "rank": 12
+   },
+   "away": {
+    "wins": 3,
+    "losses": 5,
+    "rank": 11
+   },
+   "form": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 10.007692307692308,
+     "best_rank": 10,
+     "weakest_rank": 11
+    },
+    "F": {
+     "conceded": 10.74423076923077,
+     "best_rank": 19,
+     "weakest_rank": 2
+    },
+    "C": {
+     "conceded": 12.158333333333333,
+     "best_rank": 13,
+     "weakest_rank": 8
+    }
+   },
+   "players": [
+    {
+     "player": "014108",
+     "price": 12.9,
+     "last5": 22.82,
+     "season": 20.946666666666665,
+     "status": null
+    },
+    {
+     "player": "013374",
+     "price": 8.8,
+     "last5": 14.280000000000001,
+     "season": 8.453333333333333,
+     "status": null
+    },
+    {
+     "player": "014005",
+     "price": 8.5,
+     "last5": 9.08,
+     "season": 9.34,
+     "status": null
+    },
+    {
+     "player": "015029",
+     "price": 9.0,
+     "last5": 8.82,
+     "season": 7.986666666666666,
+     "status": null
+    },
+    {
+     "player": "012707",
+     "price": 9.4,
+     "last5": 8.4,
+     "season": 10.306666666666667,
+     "status": "unknown"
+    },
+    {
+     "player": "014737",
+     "price": 9.4,
+     "last5": 8.16,
+     "season": 11.006666666666666,
+     "status": null
+    },
+    {
+     "player": "014416",
+     "price": 8.5,
+     "last5": 7.840000000000001,
+     "season": 7.553333333333333,
+     "status": null
+    },
+    {
+     "player": "014802",
+     "price": 8.0,
+     "last5": 7.62,
+     "season": 5.006666666666666,
+     "status": null
+    },
+    {
+     "player": "014738",
+     "price": 8.6,
+     "last5": 7.0,
+     "season": 7.566666666666666,
+     "status": "unknown"
+    },
+    {
+     "player": "003527",
+     "price": 4.4,
+     "last5": 6.65,
+     "season": 6.65,
+     "status": null
+    },
+    {
+     "player": "011837",
+     "price": 6.7,
+     "last5": 4.64,
+     "season": 4.516666666666667,
+     "status": null
+    },
+    {
+     "player": "001844",
+     "price": 4.5,
+     "last5": 4.12,
+     "season": 4.107692307692307,
+     "status": null
+    },
+    {
+     "player": "009400",
+     "price": 4.0,
+     "last5": 2.2,
+     "season": 2.2,
+     "status": "out"
+    },
+    {
+     "player": "006707",
+     "price": 4.0,
+     "last5": 0.82,
+     "season": 2.2666666666666666,
+     "status": null
+    },
+    {
+     "player": "014219",
+     "price": 4.0,
+     "last5": -0.32,
+     "season": 0.175,
+     "status": "unknown"
+    },
+    {
+     "player": "012113",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "not_in_squad"
+    },
+    {
+     "player": "013028",
+     "price": 4.0,
+     "last5": null,
+     "season": null,
+     "status": "unknown"
+    }
+   ]
+  },
+  "ZAL": {
+   "home": {
+    "wins": 3,
+    "losses": 3,
+    "rank": 11
+   },
+   "away": {
+    "wins": 5,
+    "losses": 3,
+    "rank": 7
+   },
+   "form": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "defence": {
+    "G": {
+     "conceded": 9.5703125,
+     "best_rank": 7,
+     "weakest_rank": 14
+    },
+    "F": {
+     "conceded": 10.6,
+     "best_rank": 16,
+     "weakest_rank": 5
+    },
+    "C": {
+     "conceded": 8.366666666666667,
+     "best_rank": 2,
+     "weakest_rank": 19
+    }
+   },
+   "players": [
+    {
+     "player": "008192",
+     "price": 13.5,
+     "last5": 19.919999999999998,
+     "season": 17.728571428571428,
+     "status": null
+    },
+    {
+     "player": "000898",
+     "price": 16.6,
+     "last5": 18.94,
+     "season": 19.964285714285715,
+     "status": null
+    },
+    {
+     "player": "002328",
+     "price": 8.0,
+     "last5": 14.580000000000002,
+     "season": 10.714285714285714,
+     "status": null
+    },
+    {
+     "player": "011987",
+     "price": 11.2,
+     "last5": 11.34,
+     "season": 12.171428571428573,
+     "status": null
+    },
+    {
+     "player": "011927",
+     "price": 6.3,
+     "last5": 7.82,
+     "season": 6.75,
+     "status": null
+    },
+    {
+     "player": "002676",
+     "price": 6.6,
+     "last5": 7.08,
+     "season": 6.385714285714286,
+     "status": null
+    },
+    {
+     "player": "012720",
+     "price": 9.7,
+     "last5": 6.779999999999999,
+     "season": 9.857142857142858,
+     "status": null
+    },
+    {
+     "player": "013389",
+     "price": 7.6,
+     "last5": 6.279999999999999,
+     "season": 7.163636363636363,
+     "status": null
+    },
+    {
+     "player": "007982",
+     "price": 8.2,
+     "last5": 6.2,
+     "season": 6.2,
+     "status": "unknown"
+    },
+    {
+     "player": "011218",
+     "price": 7.7,
+     "last5": 5.1,
+     "season": 6.0,
+     "status": null
+    },
+    {
+     "player": "002329",
+     "price": 5.9,
+     "last5": 4.9,
+     "season": 5.885714285714286,
+     "status": null
+    },
+    {
+     "player": "007029",
+     "price": 4.0,
+     "last5": 3.6666666666666665,
+     "season": 3.6666666666666665,
+     "status": "unknown"
+    },
+    {
+     "player": "007032",
+     "price": 5.0,
+     "last5": 2.48,
+     "season": 1.6,
+     "status": null
+    },
+    {
+     "player": "013845",
+     "price": 5.0,
+     "last5": 2.2,
+     "season": 2.2,
+     "status": null
+    },
+    {
+     "player": "008186",
+     "price": 6.9,
+     "last5": 1.86,
+     "season": 1.55,
+     "status": "unknown"
+    },
+    {
+     "player": "007513",
+     "price": 4.0,
+     "last5": -0.6,
+     "season": -0.6,
+     "status": "out"
+    }
+   ]
+  }
+ }
+}

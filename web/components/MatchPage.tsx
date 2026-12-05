@@ -1,12 +1,14 @@
 import type { MatchPageProps } from "@/lib/match-page";
 import FoldPage from "./FoldPage";
+import MatchComparison from "./MatchComparison";
+import MatchFantasy from "./MatchFantasy";
 import MatchHeadToHead from "./MatchHeadToHead";
 import MatchHeader from "./MatchHeader";
 import MatchOverview from "./MatchOverview";
 import MatchTabs from "./MatchTabs";
 
-/** One game's page: the back link, the header card, then the tab bar over the Overview and Head to head tabs. */
-export default function MatchPage({ header, overview, headToHead }: MatchPageProps) {
+/** One game's page: the back link, the header card, then the tab bar over the Overview, Head to head, Comparison and (before the game) Fantasy tabs. */
+export default function MatchPage({ header, overview, headToHead, comparison, fantasy }: MatchPageProps) {
   return (
     <FoldPage
       kind="match"
@@ -18,7 +20,12 @@ export default function MatchPage({ header, overview, headToHead }: MatchPagePro
       }
     >
       <MatchHeader {...header} />
-      <MatchTabs overview={<MatchOverview {...overview} />} h2h={<MatchHeadToHead {...headToHead} />} />
+      <MatchTabs
+        overview={<MatchOverview {...overview} />}
+        h2h={<MatchHeadToHead {...headToHead} />}
+        compare={<MatchComparison {...comparison} />}
+        fantasy={fantasy === null ? undefined : <MatchFantasy {...fantasy} />}
+      />
     </FoldPage>
   );
 }

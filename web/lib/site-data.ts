@@ -346,6 +346,22 @@ export type HeadToHeadData = {
   last_season_label: string;
   pairs: Record<string, HeadToHeadPair>;
 };
+/** A club's record in its home or away games, ranked by share won (1 = highest share). */
+export type MatchClubRecord = { wins: number; losses: number; rank: number };
+/** Fantasy points a regular player of a position scores against the club, unrounded, with both rank directions. */
+export type MatchClubAllowed = { conceded: number | null; best_rank: number | null; weakest_rank: number | null };
+/** A Fantasy row of match-clubs.json: unrounded averages, null when he has played no game. */
+export type MatchClubRow = { player: string; price: number | null; last5: number | null; season: number | null; status: InjuryStatus | null };
+export type MatchClubEntry = {
+  home: MatchClubRecord | null;
+  away: MatchClubRecord | null;
+  /** The last five results, oldest first; null with no played game. */
+  form: GameResult[] | null;
+  defence: Record<"G" | "F" | "C", MatchClubAllowed>;
+  players: MatchClubRow[];
+};
+/** match-clubs.json: the Comparison and Fantasy tabs' numbers, keyed by league club code. */
+export type MatchClubsData = { clubs: Record<string, MatchClubEntry> };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -368,6 +384,7 @@ export type SiteData = {
   clubPages: ClubPagesData;
   teamRatings: TeamRatingsData;
   matches: MatchesData;
+  matchClubs: MatchClubsData;
   headToHead: HeadToHeadData;
 };
 
@@ -482,6 +499,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     clubPages: read("club-pages.json") as ClubPagesData,
     teamRatings: read("team-ratings.json") as TeamRatingsData,
     matches: read("matches.json") as MatchesData,
+    matchClubs: read("match-clubs.json") as MatchClubsData,
     headToHead: read("head-to-head.json") as HeadToHeadData,
   };
 }

@@ -1056,13 +1056,39 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .match .dt.vs td b{color:var(--ink);font-weight:800}
 .match .dt.vs th:first-child,.match .dt.vs td:first-child{width:55%}
 .match #tab-h2h>.foot{margin:0}
+/* Comparison: three-part rows with both values by the centre label and each rank on the outer side
+   (the home side is right-aligned, unlike the mock-up's, per the review note); form as plain letters. */
+.match .cmphead{display:flex;justify-content:space-between;font-size:13px;font-weight:800;padding:0 4px}
+.match .cmphead span{display:flex;align-items:center;gap:8px}
+.match .cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.match .cmp:last-child{border-bottom:0}
+.match .cmp .l{text-align:right}
+.match .cmp .r{text-align:left}
+.match .cmp .c{text-align:center;font-size:12.5px;color:var(--ink2);font-weight:600}
+.match .cmp .ftxt{letter-spacing:3px;font-weight:800}
+.match .cmp small{font-size:11px;font-weight:600;color:var(--faint);margin:0 5px}
+.match .cmp .best{color:var(--accent-text)}
+.match .cmp-note{margin:-4px 0 6px}
+/* Fantasy: flush cards with a crest title; the difficulty circle, its percentage and "#k of 20". */
+.match .card.fan>.ch{padding:16px 17px 0}
+.match .card.fan>.fold-sum-pre{padding:0 17px}
+.match .card.fan .ct{display:flex;align-items:center;gap:8px}
+.match .dt.fan td .pct{display:inline-block;min-width:38px;text-align:right;font-size:11.5px;font-weight:700}
+.match .dt.fan td small{color:var(--faint);font-size:11px;margin-left:2px}
+.match #tab-fantasy>.foot{margin:0}
 @media (max-width:720px){
   .match .two{grid-template-columns:minmax(0,1fr)}
   .page .match .seg.wide{display:flex;padding:3px}
   .page .match .seg.wide button{flex:1 0 auto;font-size:13px;padding:0 13px;min-height:40px}
+  /* The pinned name column wraps a status pill under the name instead of cutting it off. */
+  .match .dt.fan td:first-child .who{flex-wrap:wrap;row-gap:3px;max-width:128px}
+  .match .dt.fan .who>.pill{flex:none;font-size:10.5px;line-height:1.45;padding:0 5px;letter-spacing:.1px}
 }
 @media (max-width:560px){
   .match .mhead .tm,.match .mhead .tm.r{flex-direction:column;text-align:center;gap:8px}
   .match .mhead .tm .crest.lg{width:44px;height:44px}
   .match .gm{padding:8px 10px;gap:8px}
+  .match .cmp{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);font-size:12.5px}
+  .match .cmp .c{font-size:11.5px}
+  .match .cmp .ftxt{letter-spacing:1.5px}
 }
