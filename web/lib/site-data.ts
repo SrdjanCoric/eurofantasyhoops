@@ -460,6 +460,19 @@ export type ProjectionEntry = {
 };
 /** member/projections.json: expected fantasy points for the next three rounds, kept apart so they can be locked. */
 export type ProjectionsData = { season: string; rounds: number[]; players: ProjectionEntry[] };
+/** One unplayed game of member/game-projections.json, every number to one decimal; margin is the home side's. */
+export type GameProjection = {
+  id: string;
+  round: number;
+  possessions: number | null;
+  home_points: number | null;
+  away_points: number | null;
+  margin: number;
+  home_fantasy: number | null;
+  away_fantasy: number | null;
+};
+/** member/game-projections.json: the match page's game projection, kept apart so it can be locked. */
+export type GameProjectionsData = { games: GameProjection[] };
 /** One placed attempt of member/shots/<slug>.json: whole centimetres from the centre of the basket. */
 export type ShotEntry = { x: number; y: number; made: boolean; three: boolean };
 export type ShotSituation = {
@@ -607,6 +620,7 @@ export type SiteData = {
   headToHead: HeadToHeadData;
   compare: CompareData;
   projections: ProjectionsData;
+  gameProjections: GameProjectionsData;
   prices: PricesData;
   domestic: DomesticData;
 };
@@ -742,6 +756,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     headToHead: read("head-to-head.json") as HeadToHeadData,
     compare: read("member/compare.json") as CompareData,
     projections: read("member/projections.json") as ProjectionsData,
+    gameProjections: read("member/game-projections.json") as GameProjectionsData,
     prices: read("member/prices.json") as PricesData,
     domestic: read("domestic.json") as DomesticData,
   };

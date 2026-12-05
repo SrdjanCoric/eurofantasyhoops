@@ -17,7 +17,8 @@ from typing import Callable, Iterable, Mapping
 
 from jsonschema import Draft202012Validator
 
-from . import (all_players, box_scores, club_pages, compare, defence_vs_position, difficulty, domestic_file, fantasy_join, head_to_head, identity, injury_list,
+from . import (all_players, box_scores, club_pages, compare, defence_vs_position, difficulty, domestic_file, fantasy_join, game_projections,
+               head_to_head, identity, injury_list,
                injury_page,
                leaders, match_clubs, match_pages, onoff_files, overrides, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
                player_profile, player_records, price_model, price_radar, projection_rounds, round_awards, round_cards, round_picks, round_preview, shot_map, site_status, standings,
@@ -245,6 +246,7 @@ def build(
         projection_rounds.loaded_injuries(state, injuries), now=now, injury_entries=injuries_doc["entries"],
         difficulty_doc=difficulty_doc, player_difficulty_doc=player_difficulty_doc, played=played,
         codes={p["code"] for p in players})
+    team_advanced_doc = team_advanced.build([c["code"] for c in clubs], state.games, state.gamelog)
     blocks = {
         code: {
             "fantasy_points": fantasy_blocks[code]["fantasy_points"],
@@ -289,10 +291,12 @@ def build(
             state.teams, state.games, state.coaches, difficulty=difficulty_doc, display_name=display_name,
             players=state.players, played=played, names=names, standings_doc=standings_doc, injuries_doc=injuries_doc),
         "team-ratings.json": team_ratings.build([c["code"] for c in clubs], state.games, state.gamelog),
-        "team-advanced.json": team_advanced.build([c["code"] for c in clubs], state.games, state.gamelog),
+        "team-advanced.json": team_advanced_doc,
         compare.FILE: compare.build(
             players, played, games, all_players_doc, difficulty_doc, player_difficulty_doc, state.players),
         projection_rounds.FILE: projections_doc,
+        game_projections.FILE: game_projections.build(
+            games, players, team_advanced_doc, difficulty_doc, projections_doc),
         price_model.FILE: price_radar.add(
             price_model.build(
                 season=state.season, history=price_history, identity_doc=identity_doc, lines=state.gamelog,

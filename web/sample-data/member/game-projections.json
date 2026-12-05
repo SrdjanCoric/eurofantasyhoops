@@ -1,0 +1,2334 @@
+{
+ "games": [
+  {
+   "id": "E2026-146",
+   "round": 15,
+   "possessions": 76.5,
+   "home_points": 84.1,
+   "away_points": 86.4,
+   "margin": -2.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-147",
+   "round": 15,
+   "possessions": 75.5,
+   "home_points": 87.4,
+   "away_points": 84.0,
+   "margin": 3.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-150",
+   "round": 15,
+   "possessions": 77.7,
+   "home_points": 98.6,
+   "away_points": 79.2,
+   "margin": 19.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-155",
+   "round": 16,
+   "possessions": 76.5,
+   "home_points": 88.3,
+   "away_points": 79.5,
+   "margin": 8.8,
+   "home_fantasy": 101.1,
+   "away_fantasy": 87.7
+  },
+  {
+   "id": "E2026-152",
+   "round": 16,
+   "possessions": 76.8,
+   "home_points": 91.3,
+   "away_points": 80.7,
+   "margin": 10.6,
+   "home_fantasy": 107.9,
+   "away_fantasy": 100.7
+  },
+  {
+   "id": "E2026-151",
+   "round": 16,
+   "possessions": 77.6,
+   "home_points": 95.0,
+   "away_points": 84.8,
+   "margin": 10.2,
+   "home_fantasy": 104.6,
+   "away_fantasy": 84.1
+  },
+  {
+   "id": "E2026-153",
+   "round": 16,
+   "possessions": 77.3,
+   "home_points": 91.2,
+   "away_points": 85.4,
+   "margin": 5.7,
+   "home_fantasy": 88.9,
+   "away_fantasy": 86.8
+  },
+  {
+   "id": "E2026-157",
+   "round": 16,
+   "possessions": 78.3,
+   "home_points": 91.3,
+   "away_points": 82.4,
+   "margin": 8.9,
+   "home_fantasy": 103.3,
+   "away_fantasy": 84.7
+  },
+  {
+   "id": "E2026-154",
+   "round": 16,
+   "possessions": 80.4,
+   "home_points": 92.0,
+   "away_points": 92.0,
+   "margin": 0.0,
+   "home_fantasy": 97.7,
+   "away_fantasy": 88.3
+  },
+  {
+   "id": "E2026-156",
+   "round": 16,
+   "possessions": 76.0,
+   "home_points": 90.1,
+   "away_points": 83.3,
+   "margin": 6.8,
+   "home_fantasy": 117.5,
+   "away_fantasy": 84.2
+  },
+  {
+   "id": "E2026-160",
+   "round": 16,
+   "possessions": 75.9,
+   "home_points": 83.1,
+   "away_points": 84.6,
+   "margin": -1.5,
+   "home_fantasy": 108.2,
+   "away_fantasy": 111.6
+  },
+  {
+   "id": "E2026-158",
+   "round": 16,
+   "possessions": 76.9,
+   "home_points": 89.6,
+   "away_points": 85.1,
+   "margin": 4.5,
+   "home_fantasy": 86.3,
+   "away_fantasy": 82.4
+  },
+  {
+   "id": "E2026-159",
+   "round": 16,
+   "possessions": 75.7,
+   "home_points": 85.5,
+   "away_points": 81.1,
+   "margin": 4.4,
+   "home_fantasy": 94.2,
+   "away_fantasy": 74.7
+  },
+  {
+   "id": "E2026-161",
+   "round": 17,
+   "possessions": 76.3,
+   "home_points": 85.0,
+   "away_points": 87.7,
+   "margin": -2.6,
+   "home_fantasy": 92.5,
+   "away_fantasy": 106.4
+  },
+  {
+   "id": "E2026-169",
+   "round": 17,
+   "possessions": 75.8,
+   "home_points": 82.5,
+   "away_points": 82.2,
+   "margin": 0.4,
+   "home_fantasy": 99.8,
+   "away_fantasy": 89.8
+  },
+  {
+   "id": "E2026-164",
+   "round": 17,
+   "possessions": 76.1,
+   "home_points": 88.6,
+   "away_points": 81.1,
+   "margin": 7.5,
+   "home_fantasy": 105.9,
+   "away_fantasy": 92.1
+  },
+  {
+   "id": "E2026-162",
+   "round": 17,
+   "possessions": 77.2,
+   "home_points": 91.3,
+   "away_points": 84.3,
+   "margin": 7.1,
+   "home_fantasy": 102.8,
+   "away_fantasy": 104.4
+  },
+  {
+   "id": "E2026-163",
+   "round": 17,
+   "possessions": 78.4,
+   "home_points": 93.7,
+   "away_points": 86.7,
+   "margin": 7.0,
+   "home_fantasy": 100.9,
+   "away_fantasy": 85.9
+  },
+  {
+   "id": "E2026-165",
+   "round": 17,
+   "possessions": 78.7,
+   "home_points": 86.8,
+   "away_points": 90.0,
+   "margin": -3.2,
+   "home_fantasy": 99.7,
+   "away_fantasy": 114.4
+  },
+  {
+   "id": "E2026-166",
+   "round": 17,
+   "possessions": 79.2,
+   "home_points": 98.8,
+   "away_points": 85.2,
+   "margin": 13.5,
+   "home_fantasy": 100.1,
+   "away_fantasy": 84.6
+  },
+  {
+   "id": "E2026-167",
+   "round": 17,
+   "possessions": 77.0,
+   "home_points": 89.0,
+   "away_points": 85.2,
+   "margin": 3.8,
+   "home_fantasy": 94.7,
+   "away_fantasy": 81.3
+  },
+  {
+   "id": "E2026-170",
+   "round": 17,
+   "possessions": 75.8,
+   "home_points": 86.3,
+   "away_points": 78.8,
+   "margin": 7.6,
+   "home_fantasy": 118.0,
+   "away_fantasy": 93.1
+  },
+  {
+   "id": "E2026-168",
+   "round": 17,
+   "possessions": 76.9,
+   "home_points": 85.4,
+   "away_points": 88.1,
+   "margin": -2.7,
+   "home_fantasy": 113.3,
+   "away_fantasy": 80.6
+  },
+  {
+   "id": "E2026-171",
+   "round": 18,
+   "possessions": 76.7,
+   "home_points": 87.9,
+   "away_points": 86.4,
+   "margin": 1.5,
+   "home_fantasy": 102.3,
+   "away_fantasy": 101.7
+  },
+  {
+   "id": "E2026-172",
+   "round": 18,
+   "possessions": 76.4,
+   "home_points": 85.8,
+   "away_points": 91.0,
+   "margin": -5.3,
+   "home_fantasy": 86.2,
+   "away_fantasy": 118.1
+  },
+  {
+   "id": "E2026-173",
+   "round": 18,
+   "possessions": 75.6,
+   "home_points": 89.9,
+   "away_points": 78.2,
+   "margin": 11.7,
+   "home_fantasy": 108.3,
+   "away_fantasy": 84.8
+  },
+  {
+   "id": "E2026-174",
+   "round": 18,
+   "possessions": 80.2,
+   "home_points": 93.7,
+   "away_points": 89.8,
+   "margin": 3.9,
+   "home_fantasy": 94.0,
+   "away_fantasy": 93.2
+  },
+  {
+   "id": "E2026-176",
+   "round": 18,
+   "possessions": 76.9,
+   "home_points": 87.7,
+   "away_points": 83.8,
+   "margin": 3.9,
+   "home_fantasy": 103.7,
+   "away_fantasy": 80.8
+  },
+  {
+   "id": "E2026-180",
+   "round": 18,
+   "possessions": 75.5,
+   "home_points": 87.7,
+   "away_points": 76.8,
+   "margin": 10.9,
+   "home_fantasy": 120.8,
+   "away_fantasy": 81.6
+  },
+  {
+   "id": "E2026-179",
+   "round": 18,
+   "possessions": 76.7,
+   "home_points": 84.0,
+   "away_points": 88.9,
+   "margin": -4.9,
+   "home_fantasy": 89.2,
+   "away_fantasy": 115.7
+  },
+  {
+   "id": "E2026-175",
+   "round": 18,
+   "possessions": 77.0,
+   "home_points": 88.4,
+   "away_points": 83.3,
+   "margin": 5.0,
+   "home_fantasy": 106.6,
+   "away_fantasy": 86.3
+  },
+  {
+   "id": "E2026-177",
+   "round": 18,
+   "possessions": 78.7,
+   "home_points": 86.1,
+   "away_points": 90.5,
+   "margin": -4.4,
+   "home_fantasy": 111.2,
+   "away_fantasy": 108.1
+  },
+  {
+   "id": "E2026-178",
+   "round": 18,
+   "possessions": 77.7,
+   "home_points": 91.9,
+   "away_points": 84.5,
+   "margin": 7.4,
+   "home_fantasy": 84.0,
+   "away_fantasy": 87.5
+  },
+  {
+   "id": "E2026-181",
+   "round": 19,
+   "possessions": 76.6,
+   "home_points": 84.2,
+   "away_points": 86.2,
+   "margin": -2.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-182",
+   "round": 19,
+   "possessions": 75.4,
+   "home_points": 84.1,
+   "away_points": 82.4,
+   "margin": 1.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-183",
+   "round": 19,
+   "possessions": 77.9,
+   "home_points": 87.9,
+   "away_points": 92.0,
+   "margin": -4.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-184",
+   "round": 19,
+   "possessions": 77.5,
+   "home_points": 83.5,
+   "away_points": 93.4,
+   "margin": -9.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-185",
+   "round": 19,
+   "possessions": 79.1,
+   "home_points": 87.7,
+   "away_points": 93.5,
+   "margin": -5.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-187",
+   "round": 19,
+   "possessions": 74.7,
+   "home_points": 84.0,
+   "away_points": 82.9,
+   "margin": 1.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-188",
+   "round": 19,
+   "possessions": 78.6,
+   "home_points": 88.5,
+   "away_points": 88.7,
+   "margin": -0.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-186",
+   "round": 19,
+   "possessions": 76.5,
+   "home_points": 88.8,
+   "away_points": 79.9,
+   "margin": 8.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-189",
+   "round": 19,
+   "possessions": 76.5,
+   "home_points": 86.4,
+   "away_points": 85.8,
+   "margin": 0.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-190",
+   "round": 19,
+   "possessions": 78.5,
+   "home_points": 87.8,
+   "away_points": 88.8,
+   "margin": -0.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-193",
+   "round": 20,
+   "possessions": 75.4,
+   "home_points": 83.5,
+   "away_points": 80.3,
+   "margin": 3.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-191",
+   "round": 20,
+   "possessions": 76.2,
+   "home_points": 90.8,
+   "away_points": 83.2,
+   "margin": 7.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-192",
+   "round": 20,
+   "possessions": 78.4,
+   "home_points": 84.4,
+   "away_points": 91.8,
+   "margin": -7.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-194",
+   "round": 20,
+   "possessions": 75.6,
+   "home_points": 84.3,
+   "away_points": 80.9,
+   "margin": 3.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-195",
+   "round": 20,
+   "possessions": 77.1,
+   "home_points": 92.6,
+   "away_points": 85.1,
+   "margin": 7.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-197",
+   "round": 20,
+   "possessions": 77.3,
+   "home_points": 87.6,
+   "away_points": 86.3,
+   "margin": 1.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-196",
+   "round": 20,
+   "possessions": 77.7,
+   "home_points": 82.6,
+   "away_points": 95.1,
+   "margin": -12.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-198",
+   "round": 20,
+   "possessions": 78.0,
+   "home_points": 90.3,
+   "away_points": 89.5,
+   "margin": 0.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-199",
+   "round": 20,
+   "possessions": 77.2,
+   "home_points": 88.0,
+   "away_points": 85.9,
+   "margin": 2.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-200",
+   "round": 20,
+   "possessions": 78.5,
+   "home_points": 90.0,
+   "away_points": 84.1,
+   "margin": 5.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-201",
+   "round": 21,
+   "possessions": 77.5,
+   "home_points": 91.1,
+   "away_points": 85.4,
+   "margin": 5.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-203",
+   "round": 21,
+   "possessions": 75.5,
+   "home_points": 81.5,
+   "away_points": 86.6,
+   "margin": -5.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-204",
+   "round": 21,
+   "possessions": 76.5,
+   "home_points": 83.0,
+   "away_points": 84.8,
+   "margin": -1.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-202",
+   "round": 21,
+   "possessions": 78.8,
+   "home_points": 90.2,
+   "away_points": 87.4,
+   "margin": 2.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-205",
+   "round": 21,
+   "possessions": 76.5,
+   "home_points": 87.5,
+   "away_points": 85.8,
+   "margin": 1.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-206",
+   "round": 21,
+   "possessions": 77.2,
+   "home_points": 88.3,
+   "away_points": 81.0,
+   "margin": 7.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-210",
+   "round": 21,
+   "possessions": 78.4,
+   "home_points": 89.4,
+   "away_points": 89.2,
+   "margin": 0.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-208",
+   "round": 21,
+   "possessions": 76.2,
+   "home_points": 92.7,
+   "away_points": 83.2,
+   "margin": 9.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-207",
+   "round": 21,
+   "possessions": 77.5,
+   "home_points": 92.7,
+   "away_points": 82.4,
+   "margin": 10.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-209",
+   "round": 21,
+   "possessions": 77.4,
+   "home_points": 87.6,
+   "away_points": 86.3,
+   "margin": 1.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-217",
+   "round": 22,
+   "possessions": 74.9,
+   "home_points": 84.1,
+   "away_points": 82.7,
+   "margin": 1.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-212",
+   "round": 22,
+   "possessions": 78.6,
+   "home_points": 89.9,
+   "away_points": 89.1,
+   "margin": 0.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-211",
+   "round": 22,
+   "possessions": 78.2,
+   "home_points": 86.7,
+   "away_points": 89.2,
+   "margin": -2.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-213",
+   "round": 22,
+   "possessions": 77.8,
+   "home_points": 86.6,
+   "away_points": 91.8,
+   "margin": -5.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-214",
+   "round": 22,
+   "possessions": 77.0,
+   "home_points": 90.3,
+   "away_points": 87.0,
+   "margin": 3.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-218",
+   "round": 22,
+   "possessions": 77.7,
+   "home_points": 87.3,
+   "away_points": 85.2,
+   "margin": 2.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-215",
+   "round": 22,
+   "possessions": 76.8,
+   "home_points": 89.8,
+   "away_points": 83.7,
+   "margin": 6.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-216",
+   "round": 22,
+   "possessions": 77.8,
+   "home_points": 88.0,
+   "away_points": 86.4,
+   "margin": 1.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-219",
+   "round": 22,
+   "possessions": 76.0,
+   "home_points": 83.7,
+   "away_points": 83.5,
+   "margin": 0.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-220",
+   "round": 22,
+   "possessions": 76.7,
+   "home_points": 94.6,
+   "away_points": 76.7,
+   "margin": 18.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-222",
+   "round": 23,
+   "possessions": 76.6,
+   "home_points": 87.4,
+   "away_points": 82.2,
+   "margin": 5.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-221",
+   "round": 23,
+   "possessions": 78.4,
+   "home_points": 88.2,
+   "away_points": 90.3,
+   "margin": -2.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-225",
+   "round": 23,
+   "possessions": 76.7,
+   "home_points": 92.4,
+   "away_points": 80.6,
+   "margin": 11.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-223",
+   "round": 23,
+   "possessions": 77.5,
+   "home_points": 93.0,
+   "away_points": 84.5,
+   "margin": 8.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-224",
+   "round": 23,
+   "possessions": 78.7,
+   "home_points": 94.8,
+   "away_points": 84.0,
+   "margin": 10.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-227",
+   "round": 23,
+   "possessions": 75.0,
+   "home_points": 90.3,
+   "away_points": 80.7,
+   "margin": 9.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-226",
+   "round": 23,
+   "possessions": 77.2,
+   "home_points": 90.7,
+   "away_points": 83.4,
+   "margin": 7.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-228",
+   "round": 23,
+   "possessions": 77.7,
+   "home_points": 87.9,
+   "away_points": 88.5,
+   "margin": -0.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-229",
+   "round": 23,
+   "possessions": 74.9,
+   "home_points": 80.9,
+   "away_points": 79.7,
+   "margin": 1.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-231",
+   "round": 24,
+   "possessions": 75.9,
+   "home_points": 84.4,
+   "away_points": 85.3,
+   "margin": -0.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-233",
+   "round": 24,
+   "possessions": 76.6,
+   "home_points": 89.6,
+   "away_points": 80.8,
+   "margin": 8.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-232",
+   "round": 24,
+   "possessions": 77.3,
+   "home_points": 88.9,
+   "away_points": 87.7,
+   "margin": 1.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-240",
+   "round": 24,
+   "possessions": 79.5,
+   "home_points": 99.3,
+   "away_points": 83.5,
+   "margin": 15.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-234",
+   "round": 24,
+   "possessions": 78.7,
+   "home_points": 94.0,
+   "away_points": 82.6,
+   "margin": 11.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-235",
+   "round": 24,
+   "possessions": 75.5,
+   "home_points": 80.3,
+   "away_points": 84.3,
+   "margin": -4.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-236",
+   "round": 24,
+   "possessions": 77.9,
+   "home_points": 96.4,
+   "away_points": 82.7,
+   "margin": 13.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-239",
+   "round": 24,
+   "possessions": 75.8,
+   "home_points": 85.5,
+   "away_points": 85.3,
+   "margin": 0.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-238",
+   "round": 24,
+   "possessions": 77.5,
+   "home_points": 91.7,
+   "away_points": 83.2,
+   "margin": 8.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-237",
+   "round": 24,
+   "possessions": 76.8,
+   "home_points": 86.9,
+   "away_points": 84.2,
+   "margin": 2.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-230",
+   "round": 23,
+   "possessions": 78.7,
+   "home_points": 93.5,
+   "away_points": 83.4,
+   "margin": 10.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-241",
+   "round": 25,
+   "possessions": 77.0,
+   "home_points": 86.8,
+   "away_points": 84.9,
+   "margin": 1.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-243",
+   "round": 25,
+   "possessions": 79.2,
+   "home_points": 87.8,
+   "away_points": 94.0,
+   "margin": -6.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-245",
+   "round": 25,
+   "possessions": 76.2,
+   "home_points": 94.4,
+   "away_points": 77.5,
+   "margin": 16.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-242",
+   "round": 25,
+   "possessions": 76.8,
+   "home_points": 84.1,
+   "away_points": 87.9,
+   "margin": -3.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-244",
+   "round": 25,
+   "possessions": 79.4,
+   "home_points": 88.6,
+   "away_points": 90.9,
+   "margin": -2.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-249",
+   "round": 25,
+   "possessions": 77.8,
+   "home_points": 88.0,
+   "away_points": 86.6,
+   "margin": 1.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-246",
+   "round": 25,
+   "possessions": 77.6,
+   "home_points": 88.3,
+   "away_points": 91.5,
+   "margin": -3.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-250",
+   "round": 25,
+   "possessions": 76.3,
+   "home_points": 88.5,
+   "away_points": 79.4,
+   "margin": 9.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-247",
+   "round": 25,
+   "possessions": 75.3,
+   "home_points": 82.1,
+   "away_points": 82.2,
+   "margin": -0.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-248",
+   "round": 25,
+   "possessions": 75.7,
+   "home_points": 87.6,
+   "away_points": 85.3,
+   "margin": 2.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-252",
+   "round": 26,
+   "possessions": 77.1,
+   "home_points": 86.4,
+   "away_points": 86.1,
+   "margin": 0.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-251",
+   "round": 26,
+   "possessions": 76.9,
+   "home_points": 88.5,
+   "away_points": 86.1,
+   "margin": 2.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-256",
+   "round": 26,
+   "possessions": 74.7,
+   "home_points": 86.3,
+   "away_points": 80.5,
+   "margin": 5.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-253",
+   "round": 26,
+   "possessions": 76.1,
+   "home_points": 80.7,
+   "away_points": 86.6,
+   "margin": -5.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-254",
+   "round": 26,
+   "possessions": 79.2,
+   "home_points": 93.6,
+   "away_points": 86.1,
+   "margin": 7.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-255",
+   "round": 26,
+   "possessions": 77.2,
+   "home_points": 85.3,
+   "away_points": 86.1,
+   "margin": -0.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-257",
+   "round": 26,
+   "possessions": 76.6,
+   "home_points": 83.9,
+   "away_points": 89.7,
+   "margin": -5.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-259",
+   "round": 26,
+   "possessions": 77.3,
+   "home_points": 86.7,
+   "away_points": 87.5,
+   "margin": -0.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-258",
+   "round": 26,
+   "possessions": 77.9,
+   "home_points": 95.5,
+   "away_points": 84.5,
+   "margin": 11.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-260",
+   "round": 26,
+   "possessions": 78.3,
+   "home_points": 93.5,
+   "away_points": 82.7,
+   "margin": 10.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-261",
+   "round": 27,
+   "possessions": 76.2,
+   "home_points": 90.9,
+   "away_points": 82.3,
+   "margin": 8.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-263",
+   "round": 27,
+   "possessions": 76.5,
+   "home_points": 89.3,
+   "away_points": 82.9,
+   "margin": 6.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-262",
+   "round": 27,
+   "possessions": 77.3,
+   "home_points": 90.9,
+   "away_points": 84.2,
+   "margin": 6.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-264",
+   "round": 27,
+   "possessions": 80.4,
+   "home_points": 95.4,
+   "away_points": 88.5,
+   "margin": 6.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-270",
+   "round": 27,
+   "possessions": 77.5,
+   "home_points": 96.8,
+   "away_points": 80.1,
+   "margin": 16.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-265",
+   "round": 27,
+   "possessions": 77.1,
+   "home_points": 83.2,
+   "away_points": 90.5,
+   "margin": -7.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-266",
+   "round": 27,
+   "possessions": 76.5,
+   "home_points": 83.3,
+   "away_points": 85.3,
+   "margin": -2.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-267",
+   "round": 27,
+   "possessions": 75.8,
+   "home_points": 82.4,
+   "away_points": 85.0,
+   "margin": -2.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-268",
+   "round": 27,
+   "possessions": 78.7,
+   "home_points": 93.4,
+   "away_points": 85.2,
+   "margin": 8.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-269",
+   "round": 27,
+   "possessions": 75.4,
+   "home_points": 85.9,
+   "away_points": 80.6,
+   "margin": 5.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-271",
+   "round": 28,
+   "possessions": 76.6,
+   "home_points": 91.0,
+   "away_points": 82.3,
+   "margin": 8.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-272",
+   "round": 28,
+   "possessions": 78.0,
+   "home_points": 88.0,
+   "away_points": 90.0,
+   "margin": -2.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-273",
+   "round": 28,
+   "possessions": 76.0,
+   "home_points": 86.8,
+   "away_points": 86.7,
+   "margin": 0.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-274",
+   "round": 28,
+   "possessions": 75.3,
+   "home_points": 81.9,
+   "away_points": 80.0,
+   "margin": 1.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-275",
+   "round": 28,
+   "possessions": 76.5,
+   "home_points": 86.3,
+   "away_points": 87.9,
+   "margin": -1.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-276",
+   "round": 28,
+   "possessions": 80.5,
+   "home_points": 94.1,
+   "away_points": 87.7,
+   "margin": 6.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-277",
+   "round": 28,
+   "possessions": 78.2,
+   "home_points": 91.9,
+   "away_points": 87.6,
+   "margin": 4.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-279",
+   "round": 28,
+   "possessions": 76.0,
+   "home_points": 88.3,
+   "away_points": 79.1,
+   "margin": 9.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-278",
+   "round": 28,
+   "possessions": 78.5,
+   "home_points": 89.3,
+   "away_points": 90.0,
+   "margin": -0.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-280",
+   "round": 28,
+   "possessions": 75.9,
+   "home_points": 88.0,
+   "away_points": 79.7,
+   "margin": 8.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-285",
+   "round": 29,
+   "possessions": 76.5,
+   "home_points": 89.8,
+   "away_points": 80.6,
+   "margin": 9.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-282",
+   "round": 29,
+   "possessions": 78.6,
+   "home_points": 92.2,
+   "away_points": 85.0,
+   "margin": 7.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-283",
+   "round": 29,
+   "possessions": 77.4,
+   "home_points": 88.3,
+   "away_points": 88.0,
+   "margin": 0.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-281",
+   "round": 29,
+   "possessions": 75.4,
+   "home_points": 80.3,
+   "away_points": 83.9,
+   "margin": -3.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-284",
+   "round": 29,
+   "possessions": 78.2,
+   "home_points": 93.8,
+   "away_points": 83.5,
+   "margin": 10.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-287",
+   "round": 29,
+   "possessions": 75.4,
+   "home_points": 83.4,
+   "away_points": 87.2,
+   "margin": -3.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-286",
+   "round": 29,
+   "possessions": 76.0,
+   "home_points": 82.3,
+   "away_points": 82.7,
+   "margin": -0.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-290",
+   "round": 29,
+   "possessions": 78.5,
+   "home_points": 94.7,
+   "away_points": 88.5,
+   "margin": 6.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-288",
+   "round": 29,
+   "possessions": 76.9,
+   "home_points": 87.2,
+   "away_points": 84.3,
+   "margin": 3.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-289",
+   "round": 29,
+   "possessions": 78.6,
+   "home_points": 89.5,
+   "away_points": 91.3,
+   "margin": -1.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-291",
+   "round": 30,
+   "possessions": 78.2,
+   "home_points": 94.7,
+   "away_points": 85.9,
+   "margin": 8.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-292",
+   "round": 30,
+   "possessions": 77.0,
+   "home_points": 89.5,
+   "away_points": 85.0,
+   "margin": 4.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-295",
+   "round": 30,
+   "possessions": 77.8,
+   "home_points": 88.9,
+   "away_points": 88.2,
+   "margin": 0.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-293",
+   "round": 30,
+   "possessions": 76.0,
+   "home_points": 84.2,
+   "away_points": 85.2,
+   "margin": -0.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-294",
+   "round": 30,
+   "possessions": 75.9,
+   "home_points": 80.6,
+   "away_points": 86.8,
+   "margin": -6.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-296",
+   "round": 30,
+   "possessions": 76.9,
+   "home_points": 83.2,
+   "away_points": 87.0,
+   "margin": -3.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-297",
+   "round": 30,
+   "possessions": 77.5,
+   "home_points": 86.2,
+   "away_points": 83.5,
+   "margin": 2.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-298",
+   "round": 30,
+   "possessions": 78.3,
+   "home_points": 95.1,
+   "away_points": 85.6,
+   "margin": 9.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-299",
+   "round": 30,
+   "possessions": 77.2,
+   "home_points": 87.7,
+   "away_points": 87.9,
+   "margin": -0.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-300",
+   "round": 30,
+   "possessions": 76.5,
+   "home_points": 81.9,
+   "away_points": 89.4,
+   "margin": -7.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-303",
+   "round": 31,
+   "possessions": 77.4,
+   "home_points": 89.2,
+   "away_points": 89.7,
+   "margin": -0.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-301",
+   "round": 31,
+   "possessions": 77.2,
+   "home_points": 92.1,
+   "away_points": 86.1,
+   "margin": 6.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-302",
+   "round": 31,
+   "possessions": 75.8,
+   "home_points": 85.6,
+   "away_points": 79.1,
+   "margin": 6.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-304",
+   "round": 31,
+   "possessions": 77.9,
+   "home_points": 87.3,
+   "away_points": 85.6,
+   "margin": 1.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-305",
+   "round": 31,
+   "possessions": 79.1,
+   "home_points": 96.9,
+   "away_points": 84.3,
+   "margin": 12.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-309",
+   "round": 31,
+   "possessions": 77.9,
+   "home_points": 87.2,
+   "away_points": 85.3,
+   "margin": 1.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-307",
+   "round": 31,
+   "possessions": 76.6,
+   "home_points": 89.6,
+   "away_points": 82.5,
+   "margin": 7.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-306",
+   "round": 31,
+   "possessions": 75.3,
+   "home_points": 84.9,
+   "away_points": 83.2,
+   "margin": 1.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-310",
+   "round": 31,
+   "possessions": 77.2,
+   "home_points": 94.2,
+   "away_points": 80.1,
+   "margin": 14.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-308",
+   "round": 31,
+   "possessions": 76.9,
+   "home_points": 91.5,
+   "away_points": 81.9,
+   "margin": 9.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-313",
+   "round": 32,
+   "possessions": 78.1,
+   "home_points": 88.8,
+   "away_points": 84.0,
+   "margin": 4.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-311",
+   "round": 32,
+   "possessions": 78.0,
+   "home_points": 85.3,
+   "away_points": 91.6,
+   "margin": -6.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-315",
+   "round": 32,
+   "possessions": 76.0,
+   "home_points": 87.1,
+   "away_points": 81.3,
+   "margin": 5.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-312",
+   "round": 32,
+   "possessions": 76.2,
+   "home_points": 89.5,
+   "away_points": 80.2,
+   "margin": 9.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-314",
+   "round": 32,
+   "possessions": 78.4,
+   "home_points": 96.5,
+   "away_points": 81.8,
+   "margin": 14.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-318",
+   "round": 32,
+   "possessions": 75.3,
+   "home_points": 88.8,
+   "away_points": 81.6,
+   "margin": 7.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-316",
+   "round": 32,
+   "possessions": 77.6,
+   "home_points": 88.9,
+   "away_points": 85.6,
+   "margin": 3.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-317",
+   "round": 32,
+   "possessions": 76.5,
+   "home_points": 81.7,
+   "away_points": 87.3,
+   "margin": -5.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-319",
+   "round": 32,
+   "possessions": 78.4,
+   "home_points": 90.1,
+   "away_points": 90.3,
+   "margin": -0.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-320",
+   "round": 32,
+   "possessions": 76.9,
+   "home_points": 90.0,
+   "away_points": 85.7,
+   "margin": 4.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-321",
+   "round": 33,
+   "possessions": 75.4,
+   "home_points": 90.6,
+   "away_points": 79.8,
+   "margin": 10.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-324",
+   "round": 33,
+   "possessions": 76.9,
+   "home_points": 85.5,
+   "away_points": 83.6,
+   "margin": 2.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-322",
+   "round": 33,
+   "possessions": 76.1,
+   "home_points": 84.5,
+   "away_points": 85.1,
+   "margin": -0.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-323",
+   "round": 33,
+   "possessions": 76.9,
+   "home_points": 83.1,
+   "away_points": 90.7,
+   "margin": -7.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-325",
+   "round": 33,
+   "possessions": 78.5,
+   "home_points": 92.2,
+   "away_points": 84.4,
+   "margin": 7.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-326",
+   "round": 33,
+   "possessions": 76.2,
+   "home_points": 87.7,
+   "away_points": 79.3,
+   "margin": 8.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-327",
+   "round": 33,
+   "possessions": 76.3,
+   "home_points": 91.1,
+   "away_points": 81.6,
+   "margin": 9.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-328",
+   "round": 33,
+   "possessions": 79.2,
+   "home_points": 88.7,
+   "away_points": 95.3,
+   "margin": -6.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-330",
+   "round": 33,
+   "possessions": 77.0,
+   "home_points": 92.8,
+   "away_points": 80.9,
+   "margin": 11.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-329",
+   "round": 33,
+   "possessions": 79.0,
+   "home_points": 94.9,
+   "away_points": 84.4,
+   "margin": 10.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-333",
+   "round": 34,
+   "possessions": 77.0,
+   "home_points": 89.5,
+   "away_points": 82.0,
+   "margin": 7.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-331",
+   "round": 34,
+   "possessions": 75.4,
+   "home_points": 87.0,
+   "away_points": 85.6,
+   "margin": 1.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-332",
+   "round": 34,
+   "possessions": 79.7,
+   "home_points": 88.6,
+   "away_points": 94.5,
+   "margin": -5.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-334",
+   "round": 34,
+   "possessions": 74.7,
+   "home_points": 83.3,
+   "away_points": 77.4,
+   "margin": 6.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-338",
+   "round": 34,
+   "possessions": 76.4,
+   "home_points": 88.2,
+   "away_points": 81.6,
+   "margin": 6.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-335",
+   "round": 34,
+   "possessions": 78.3,
+   "home_points": 85.9,
+   "away_points": 87.9,
+   "margin": -2.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-337",
+   "round": 34,
+   "possessions": 77.6,
+   "home_points": 87.6,
+   "away_points": 90.0,
+   "margin": -2.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-340",
+   "round": 34,
+   "possessions": 77.4,
+   "home_points": 95.0,
+   "away_points": 79.2,
+   "margin": 15.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-336",
+   "round": 34,
+   "possessions": 76.0,
+   "home_points": 88.8,
+   "away_points": 82.9,
+   "margin": 5.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-339",
+   "round": 34,
+   "possessions": 78.9,
+   "home_points": 96.2,
+   "away_points": 85.3,
+   "margin": 10.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-343",
+   "round": 35,
+   "possessions": 77.0,
+   "home_points": 82.3,
+   "away_points": 89.4,
+   "margin": -7.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-341",
+   "round": 35,
+   "possessions": 76.7,
+   "home_points": 89.8,
+   "away_points": 84.5,
+   "margin": 5.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-342",
+   "round": 35,
+   "possessions": 77.3,
+   "home_points": 85.8,
+   "away_points": 85.7,
+   "margin": 0.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-344",
+   "round": 35,
+   "possessions": 75.6,
+   "home_points": 81.6,
+   "away_points": 86.4,
+   "margin": -4.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-345",
+   "round": 35,
+   "possessions": 77.0,
+   "home_points": 88.6,
+   "away_points": 85.5,
+   "margin": 3.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-346",
+   "round": 35,
+   "possessions": 80.2,
+   "home_points": 93.3,
+   "away_points": 90.3,
+   "margin": 3.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-347",
+   "round": 35,
+   "possessions": 77.4,
+   "home_points": 90.0,
+   "away_points": 86.0,
+   "margin": 4.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-348",
+   "round": 35,
+   "possessions": 77.5,
+   "home_points": 89.4,
+   "away_points": 87.2,
+   "margin": 2.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-349",
+   "round": 35,
+   "possessions": 76.2,
+   "home_points": 84.9,
+   "away_points": 84.9,
+   "margin": 0.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-350",
+   "round": 35,
+   "possessions": 76.4,
+   "home_points": 91.3,
+   "away_points": 79.3,
+   "margin": 12.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-351",
+   "round": 36,
+   "possessions": 77.2,
+   "home_points": 89.2,
+   "away_points": 87.2,
+   "margin": 2.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-356",
+   "round": 36,
+   "possessions": 76.1,
+   "home_points": 82.9,
+   "away_points": 84.7,
+   "margin": -1.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-352",
+   "round": 36,
+   "possessions": 75.8,
+   "home_points": 82.2,
+   "away_points": 82.9,
+   "margin": -0.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-353",
+   "round": 36,
+   "possessions": 77.7,
+   "home_points": 91.2,
+   "away_points": 86.3,
+   "margin": 4.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-355",
+   "round": 36,
+   "possessions": 79.2,
+   "home_points": 86.9,
+   "away_points": 92.2,
+   "margin": -5.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-354",
+   "round": 36,
+   "possessions": 77.7,
+   "home_points": 93.7,
+   "away_points": 85.4,
+   "margin": 8.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-358",
+   "round": 36,
+   "possessions": 78.2,
+   "home_points": 94.8,
+   "away_points": 83.5,
+   "margin": 11.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-357",
+   "round": 36,
+   "possessions": 79.0,
+   "home_points": 92.2,
+   "away_points": 84.8,
+   "margin": 7.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-359",
+   "round": 36,
+   "possessions": 75.5,
+   "home_points": 87.5,
+   "away_points": 83.9,
+   "margin": 3.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-360",
+   "round": 36,
+   "possessions": 75.0,
+   "home_points": 81.2,
+   "away_points": 83.7,
+   "margin": -2.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-361",
+   "round": 37,
+   "possessions": 76.5,
+   "home_points": 87.1,
+   "away_points": 83.9,
+   "margin": 3.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-362",
+   "round": 37,
+   "possessions": 79.4,
+   "home_points": 87.8,
+   "away_points": 97.1,
+   "margin": -9.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-364",
+   "round": 37,
+   "possessions": 76.9,
+   "home_points": 84.1,
+   "away_points": 88.7,
+   "margin": -4.6,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-367",
+   "round": 37,
+   "possessions": 76.7,
+   "home_points": 90.6,
+   "away_points": 79.7,
+   "margin": 10.9,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-363",
+   "round": 37,
+   "possessions": 76.5,
+   "home_points": 89.0,
+   "away_points": 82.0,
+   "margin": 7.0,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-365",
+   "round": 37,
+   "possessions": 78.8,
+   "home_points": 93.5,
+   "away_points": 83.1,
+   "margin": 10.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-366",
+   "round": 37,
+   "possessions": 79.0,
+   "home_points": 92.1,
+   "away_points": 86.9,
+   "margin": 5.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-368",
+   "round": 37,
+   "possessions": 76.7,
+   "home_points": 90.5,
+   "away_points": 84.3,
+   "margin": 6.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-370",
+   "round": 37,
+   "possessions": 76.8,
+   "home_points": 91.5,
+   "away_points": 80.7,
+   "margin": 10.8,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-369",
+   "round": 37,
+   "possessions": 74.2,
+   "home_points": 83.4,
+   "away_points": 80.2,
+   "margin": 3.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-371",
+   "round": 38,
+   "possessions": 76.2,
+   "home_points": 84.8,
+   "away_points": 83.5,
+   "margin": 1.3,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-374",
+   "round": 38,
+   "possessions": 77.0,
+   "home_points": 88.0,
+   "away_points": 85.8,
+   "margin": 2.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-372",
+   "round": 38,
+   "possessions": 76.3,
+   "home_points": 87.0,
+   "away_points": 81.7,
+   "margin": 5.4,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-373",
+   "round": 38,
+   "possessions": 76.2,
+   "home_points": 88.1,
+   "away_points": 83.6,
+   "margin": 4.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-376",
+   "round": 38,
+   "possessions": 77.6,
+   "home_points": 88.2,
+   "away_points": 86.4,
+   "margin": 1.7,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-375",
+   "round": 38,
+   "possessions": 79.5,
+   "home_points": 96.2,
+   "away_points": 86.1,
+   "margin": 10.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-378",
+   "round": 38,
+   "possessions": 76.4,
+   "home_points": 94.5,
+   "away_points": 82.3,
+   "margin": 12.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-377",
+   "round": 38,
+   "possessions": 77.9,
+   "home_points": 91.1,
+   "away_points": 85.9,
+   "margin": 5.2,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-380",
+   "round": 38,
+   "possessions": 78.5,
+   "home_points": 91.8,
+   "away_points": 84.7,
+   "margin": 7.1,
+   "home_fantasy": null,
+   "away_fantasy": null
+  },
+  {
+   "id": "E2026-379",
+   "round": 38,
+   "possessions": 75.7,
+   "home_points": 84.6,
+   "away_points": 82.1,
+   "margin": 2.5,
+   "home_fantasy": null,
+   "away_fantasy": null
+  }
+ ]
+}

@@ -27,8 +27,8 @@ function Row({ row }: { row: CmpRow }) {
   );
 }
 
-/** The Comparison tab: the two clubs' crests, then Basics, Advanced stats and Defence vs position. */
-export default function MatchComparison({ home, away, basics, advanced, defence }: ComparisonProps) {
+/** The Comparison tab: the two clubs' crests, then Basics, Advanced stats, Defence vs position and, before the game, Game projection. */
+export default function MatchComparison({ home, away, basics, advanced, defence, projection }: ComparisonProps) {
   return (
     <>
       <div className="cmphead">
@@ -85,6 +85,14 @@ export default function MatchComparison({ home, away, basics, advanced, defence 
           <Row key={r.label} row={r} />
         ))}
       </CollapsibleSection>
+      {projection && (
+        <CollapsibleSection id="mt-projection" starts="closed" summary={projection.summary} title="Game projection" titleClassName="ct" headClassName="ch" className="card">
+          <p className="small muted cmp-note">A model estimate from the rounds played so far. It does not guarantee the result.</p>
+          {projection.rows.map((r) => (
+            <Row key={r.label} row={r} />
+          ))}
+        </CollapsibleSection>
+      )}
     </>
   );
 }

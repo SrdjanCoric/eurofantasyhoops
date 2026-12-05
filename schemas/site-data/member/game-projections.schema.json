@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "member/game-projections.schema.json",
+  "title": "member/game-projections.json",
+  "description": "The match page's game projection, apart from the public files so it can be locked: one entry per unplayed game of games.json, in that file's order. Our own rules: possessions are the mean of the two clubs' pace in team-advanced.json; each club's points per 100 possessions are the mean of its offensive rating and the opponent's defensive rating; the expected total is possessions x the sum of the two per-100 figures / 100; the margin is the home club's expected margin for this game in difficulty.json; each score is half the total plus or minus half the margin. Every number is to one decimal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["games"],
+  "properties": {
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "round", "possessions", "home_points", "away_points", "margin", "home_fantasy", "away_fantasy"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z]+[0-9]+-[0-9]+$", "description": "The game id of games.json (<season>-<game code>)."},
+          "round": {"type": "integer", "minimum": 1, "description": "The game's round, as in games.json."},
+          "possessions": {"type": ["number", "null"], "minimum": 0, "description": "Expected possessions per side; null when either club has a null pace, offensive or defensive rating."},
+          "home_points": {"type": ["number", "null"], "description": "The home club's expected points; null with possessions null."},
+          "away_points": {"type": ["number", "null"], "description": "The away club's expected points; null with possessions null."},
+          "margin": {"type": "number", "description": "Expected home margin (positive when the home club is favoured): team.expected_margin of the home club's fixture in difficulty.json."},
+          "home_fantasy": {"type": ["number", "null"], "description": "Sum of the home club's players' points in member/projections.json for this game's round, counting only entries for this game; null when the round is not covered or no player has a number."},
+          "away_fantasy": {"type": ["number", "null"], "description": "The same for the away club."}
+        }
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ import type {
   BoxScoreCounts,
   BoxScoreFile,
   BoxScoreSide,
+  GameProjection,
   GameResult,
   HeadToHeadPair,
   HeadToHeadPlayer,
@@ -173,6 +174,8 @@ export type ComparisonProps = {
   basics: { rows: CmpRow[]; summary: string };
   advanced: { rows: CmpRow[]; summary: string };
   defence: CmpRow[];
+  /** The "Game projection" card; null on a finished game or a game member/game-projections.json has no entry for. */
+  projection: { rows: CmpRow[]; summary: string } | null;
 };
 
 /** A Fantasy row, joined and ready to show; numbers stay unrounded so the table can sort on them. */
@@ -353,8 +356,33 @@ function advancedRow(label: string, home: TeamRating | null, away: TeamRating | 
   return { label, home: side(home, better(hv, av)), away: side(away, better(av, hv)), form: false };
 }
 
-/** The Comparison tab: wins and losses from club-pages.json, points from team-ratings.json, advanced stats from team-advanced.json, the rest from match-clubs.json. */
-function comparisonProps(data: SiteData, codes: { home: string; away: string }, home: MatchClub, away: MatchClub): ComparisonProps {
+/** The "Game projection" rows: one decimal, no ranks, the higher value (the positive margin) highlighted; a dash stops the highlight. */
+function projectionProps(p: GameProjection): { rows: CmpRow[]; summary: string } {
+  const higherRow = (label: string, h: number | null, a: number | null): CmpRow => {
+    const side = (x: number | null, y: number | null): CmpValue => (x === null ? NONE : { text: x.toFixed(1), rank: null, best: y !== null && x > y });
+    return { label, home: side(h, a), away: side(a, h), form: false };
+  };
+  const plainSide = (x: number | null): CmpValue => (x === null ? NONE : { text: x.toFixed(1), rank: null, best: false });
+  const margin = (m: number): CmpValue => ({ text: signedMargin(m), rank: null, best: m > 0 });
+  return {
+    rows: [
+      higherRow("Expected points", p.home_points, p.away_points),
+      { label: "Expected margin", home: margin(p.margin), away: margin(-p.margin), form: false },
+      { label: "Expected possessions (pace)", home: plainSide(p.possessions), away: plainSide(p.possessions), form: false },
+      higherRow("Expected fantasy points", p.home_fantasy, p.away_fantasy),
+    ],
+    summary: p.home_points === null || p.away_points === null ? DASH : `${p.home_points.toFixed(1)} – ${p.away_points.toFixed(1)}`,
+  };
+}
+
+/** The Comparison tab: wins and losses from club-pages.json, points from team-ratings.json, advanced stats from team-advanced.json, the rest from match-clubs.json; `projection` is the game's member/game-projections.json entry when the card is shown. */
+function comparisonProps(
+  data: SiteData,
+  codes: { home: string; away: string },
+  home: MatchClub,
+  away: MatchClub,
+  projection: GameProjection | null,
+): ComparisonProps {
   const entry = (code: string): MatchClubEntry => {
     const e = data.matchClubs.clubs[code];
     if (!e) throw new Error(`match-clubs.json has no club ${code}`);
@@ -398,6 +426,7 @@ function comparisonProps(data: SiteData, codes: { home: string; away: string }, 
       summary: `Net rating ${net(hAdv)} vs ${net(aAdv)}`,
     },
     defence: POSITIONS.map((p) => numberRow(`Fantasy points allowed to ${POSITION_NAMES[p]}`, h.defence[p], a.defence[p], false)),
+    projection: projection === null ? null : projectionProps(projection),
   };
 }
 
@@ -553,7 +582,8 @@ export function matchPageProps(data: SiteData, id: string, image: Image, boxScor
   const away = club(game.away);
   const final = match.state === "final" && game.home_score !== null && game.away_score !== null;
   const headToHead = headToHeadProps(data, game, club);
-  const comparison = comparisonProps(data, game, home, away);
+  const projection = match.state === "scheduled" ? (data.gameProjections.games.find((g) => g.id === id) ?? null) : null;
+  const comparison = comparisonProps(data, game, home, away, projection);
 
   const header: MatchHeaderProps = {
     title: `${match.label} · ${data.meta.season_label}`,
