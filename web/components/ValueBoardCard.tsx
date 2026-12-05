@@ -1,5 +1,6 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
+import ScrollFade from "@/components/ScrollFade";
 import type { ValueBoardProps } from "@/lib/value-board";
 
 /** The dashboard's "Value board" card: fantasy points per credit, best first. A collapsible section on a phone. */
@@ -22,7 +23,7 @@ export default function ValueBoardCard({ rows, summary, empty }: ValueBoardProps
       {rows.length === 0 ? (
         <p className="empty-line">{empty}</p>
       ) : (
-        <div className="list scroll value-list">
+        <ScrollFade className="list scroll value-list">
           {rows.map((r) => (
             <a key={r.href} className="lr" href={r.href}>
               <PlayerPhoto name={r.name} src={r.photo} />
@@ -33,7 +34,7 @@ export default function ValueBoardCard({ rows, summary, empty }: ValueBoardProps
               <span className="valnum">{r.ratio}</span>
             </a>
           ))}
-        </div>
+        </ScrollFade>
       )}
     </CollapsibleSection>
   );

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
 import DefenceVsPosition from "@/components/DefenceVsPosition";
 import Glossary from "@/components/Glossary";
 import PlayerPhoto from "@/components/PlayerPhoto";
+import { useScrollEdges } from "@/components/ScrollFade";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
   COLUMNS,
@@ -155,6 +156,9 @@ export default function AllPlayersTable({ rows, defence, belowFilters }: AllPlay
   const followed = useMemo(() => new Set(followedCodes), [followedCodes]);
 
   useEffect(() => setFollowedCodes(readFollowed()), []);
+  // The table scrolls inside its card, its header pinned and its bottom edge faded while rows hide below.
+  const box = useRef<HTMLDivElement>(null);
+  useScrollEdges(box);
 
   const toggleFollow = (code: string) => {
     const next = toggleFollowed(followedCodes, code);
@@ -220,7 +224,7 @@ export default function AllPlayersTable({ rows, defence, belowFilters }: AllPlay
       <div id="p-players" hidden={dvp}>
         <AnalysisNote hidden={!analysis} />
         <div className="card flush">
-          <div className="tw">
+          <div className="tw scroll players-scroll" ref={box}>
             <table className="dt sticky" id="players-table">
               <thead>
                 <tr>

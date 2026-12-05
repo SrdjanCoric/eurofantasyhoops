@@ -45,7 +45,7 @@ export default function SeasonLeadersCard({ stats, empty }: LeadersProps) {
         </div>
       )}
       <p className="leaders-more">
-        <a className="btn sm" href={fullListHref(key)}>
+        <a className="backlink" href={fullListHref(key)}>
           Full list →
         </a>
       </p>

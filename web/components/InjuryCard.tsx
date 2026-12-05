@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
+import { useScrollEdges } from "@/components/ScrollFade";
 import { NOBODY_LISTED, STATUSES, type InjuryCardProps, type InjuryOption } from "@/lib/injury-card";
 
 const PILL = new Map(STATUSES.map((s) => [s.key, s]));
@@ -28,6 +29,7 @@ export default function InjuryCard({ rows, statusOptions, clubOptions, summary }
   const [status, setStatus] = useState("");
   const [club, setClub] = useState("");
   const list = useRef<HTMLDivElement>(null);
+  useScrollEdges(list);
   const shown = rows.filter((r) => (!status || r.status === status) && (!club || r.club === club));
 
   const choose = (set: (v: string) => void) => (v: string) => {

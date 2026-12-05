@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import FormSquares from "@/components/FormSquares";
+import { useScrollEdges } from "@/components/ScrollFade";
 import StandingsFullTable from "@/components/StandingsFullTable";
 import StandingsSchedule from "@/components/StandingsSchedule";
 import { AwayIcon, HomeIcon } from "@/components/icons";
@@ -61,6 +62,8 @@ export default function StandingsCard({ afterRound, tables, rounds, firstRound, 
   const [schedule, setSchedule] = useState(false);
   const [round, setRound] = useState(firstRound);
   const [fullOpen, setFullOpen] = useState(false);
+  const table = useRef<HTMLDivElement>(null);
+  useScrollEdges(table);
 
   const title = schedule ? (
     <span className="st-title">
@@ -111,23 +114,23 @@ export default function StandingsCard({ afterRound, tables, rounds, firstRound, 
         headExtra={tools}
         className="card s3 fillcard standings"
       >
-        <div className="fill scroll st-table" hidden={schedule}>
+        <div className="fill scroll st-table" hidden={schedule} ref={table}>
           <CompactTable rows={tables[venue]} />
         </div>
         <StandingsSchedule rounds={rounds} round={round} onRound={setRound} shown={schedule} />
+        <div className="legend st-legend" style={schedule ? { visibility: "hidden" } : undefined}>
+          Form <FormSquares results={["W", "L"]} />
+          <span>
+            <i className="z1" />
+            Playoffs (1–6)
+          </span>
+          <span>
+            <i className="z2" />
+            Play-in (7–10)
+          </span>
+        </div>
         <div className="cardfoot">
-          <div className="legend" style={schedule ? { visibility: "hidden" } : undefined}>
-            Form <FormSquares results={["W", "L"]} />
-            <span>
-              <i className="z1" />
-              Playoffs (1–6)
-            </span>
-            <span>
-              <i className="z2" />
-              Play-in (7–10)
-            </span>
-          </div>
-          <button className="btn sm gold" type="button" onClick={() => setFullOpen(true)}>
+          <button className="backlink as-btn" type="button" onClick={() => setFullOpen(true)}>
             Full table
           </button>
         </div>

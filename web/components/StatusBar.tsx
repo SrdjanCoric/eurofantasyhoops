@@ -26,7 +26,7 @@ export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir,
         <span className="k">Round</span>
         <span className="v">{roundLabel(latestRound)}</span>
       </div>
-      <div className="cell">
+      <div className="cell cd">
         <span className="k">{counting ? `Until round ${nextRound}` : "Until next round"}</span>
         {counting ? <Countdown target={firstTipoff} /> : <span className="v">–</span>}
       </div>

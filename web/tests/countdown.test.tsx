@@ -40,9 +40,19 @@ describe("the countdown to the next round", () => {
     expect(value()).toHaveTextContent(/^00:29:59$/);
   });
 
-  it("lets hours grow past 99, with no days part", () => {
-    const { value } = shown(later(121 * 3600 + 5 * 60 + 9));
-    expect(value()).toHaveTextContent(/^121:05:09$/);
+  it("shows days, hours and minutes once a day or more is left", () => {
+    const { value } = shown(later(117 * 3600 + 55 * 60 + 38));
+    expect(value()).toHaveTextContent(/^4d 21h 55m$/);
+    expect(value().querySelector("small")).toHaveTextContent(/^55m$/);
+  });
+
+  it("switches to hours, minutes and seconds when the last day starts", () => {
+    const { value, tick } = shown(later(24 * 3600 + 1));
+    expect(value()).toHaveTextContent(/^1d 0h 0m$/);
+    tick();
+    expect(value()).toHaveTextContent(/^1d 0h 0m$/);
+    tick();
+    expect(value()).toHaveTextContent(/^23:59:59$/);
   });
 
   it("stops at zero and stays there", () => {
@@ -63,8 +73,10 @@ describe("the countdown to the next round", () => {
     [0, "00:00", ":00"],
     [-5000, "00:00", ":00"],
     [59_999, "00:00", ":59"],
-    [(99 * 3600 + 59 * 60 + 59) * 1000, "99:59", ":59"],
-    [100 * 3600 * 1000, "100:00", ":00"],
+    [(23 * 3600 + 59 * 60 + 59) * 1000 + 999, "23:59", ":59"],
+    [24 * 3600 * 1000, "1d 0h", " 0m"],
+    [(117 * 3600 + 55 * 60 + 38) * 1000, "4d 21h", " 55m"],
+    [(30 * 24 * 3600 + 59) * 1000, "30d 0h", " 0m"],
   ])("formats %i ms as %s%s", (ms, hm, s) => {
     expect(countdownParts(ms)).toEqual({ hm, s });
   });

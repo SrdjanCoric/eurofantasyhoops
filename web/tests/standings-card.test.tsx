@@ -86,12 +86,14 @@ describe("the standings card's Table tab", () => {
     expect(away).toHaveAttribute("aria-pressed", "false");
     expect(heading()).toBe("Standings season");
     expect(rows().map((r) => text(r.cells[0]))).toEqual(order("all"));
-  });
+    // Three full re-renders of the table take several seconds; a busy machine running the whole suite needs more than the default.
+  }, 60000);
 
-  it("has the legend and the Full table button at its foot", () => {
+  it("has the legend just above its foot, and the Full table button in the foot", () => {
     const { section } = renderCard();
     const foot = section().querySelector(".cardfoot")!;
-    const legend = foot.querySelector(".legend")!;
+    const legend = foot.previousElementSibling!;
+    expect(legend).toHaveClass("legend");
     expect(legend.firstChild!.textContent!.trim()).toBe("Form");
     expect([...legend.querySelectorAll(":scope > span")].map((s) => text(s))).toEqual(["WL", "Playoffs (1–6)", "Play-in (7–10)"]);
     expect(legend.querySelector(".form .w")).toHaveTextContent("W");

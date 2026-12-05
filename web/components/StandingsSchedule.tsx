@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import ClubCrest from "@/components/ClubCrest";
+import { useScrollEdges } from "@/components/ScrollFade";
 import { useTipoffZone } from "@/components/TipoffTime";
 import { formatClock } from "@/lib/fixtures";
 import { scheduleDays, type ScheduleRound } from "@/lib/standings";
@@ -24,6 +25,8 @@ export default function StandingsSchedule({
 }) {
   const zone = useTipoffZone();
   const list = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useScrollEdges(box);
   const at = rounds.findIndex((r) => r.round === round);
   const step = (by: number) => {
     const next = rounds[Math.min(Math.max(at + by, 0), rounds.length - 1)];
@@ -40,7 +43,7 @@ export default function StandingsSchedule({
 
   const days = scheduleDays(rounds[at]?.games ?? [], zone);
   return (
-    <div className="fill scroll st-sched" hidden={!shown}>
+    <div className="fill scroll st-sched" hidden={!shown} ref={box}>
       <div className="rpick">
         <button type="button" aria-label="Earlier round" onClick={() => step(-1)}>
           ‹

@@ -177,7 +177,7 @@ describe("the Season leaders card in the built page", () => {
     const card = doc.querySelector('[data-fold-id="dash-leaders"]')!;
     expect(card.querySelectorAll(".list a.lr")).toHaveLength(5);
     expect(card.querySelector(".list a.lr .nm")?.textContent).toBe("Mfiondu Kabengele");
-    expect(card.querySelector("a.btn.sm")?.getAttribute("href")).toMatch(/#all-players$/);
+    expect(card.querySelector(".leaders-more a.backlink")?.getAttribute("href")).toMatch(/#all-players$/);
   });
 
   it("marks the card as a collapsible section that starts closed", () => {

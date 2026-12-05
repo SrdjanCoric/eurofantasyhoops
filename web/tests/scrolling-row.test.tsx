@@ -72,16 +72,27 @@ describe.each(rows())("the $name", ({ ui, row, item }) => {
     const html = renderToStaticMarkup(ui);
     expect(html.match(/ dup"/g)).toHaveLength(3);
     const calm = SITE_CSS.slice(SITE_CSS.indexOf("@media (prefers-reduced-motion:reduce){\n  .marq"));
-    expect(calm).toMatch(/^@media \(prefers-reduced-motion:reduce\)\{\n {2}\.marq\{animation:none\}\n {2}\.marq \.dup\{display:none\}/);
+    expect(calm).toMatch(/^@media \(prefers-reduced-motion:reduce\)\{\n {2}\.marq\{animation:none;will-change:auto\}\n {2}\.marq \.dup\{display:none\}/);
   });
 });
 
 describe("the scrolling rows' stylesheet", () => {
   it("scrolls slowly in an endless loop and pauses under the pointer or keyboard focus, as the mock-up", () => {
-    expect(SITE_CSS).toContain(".marq{--mg:5px;display:flex;gap:10px;width:max-content;animation:efh-marq 75s linear infinite}");
     expect(SITE_CSS).toContain(
-      ".ticker .run:hover .marq,.ticker .run:focus-within .marq,.fxstrip:hover .marq,.fxstrip:focus-within .marq{animation-play-state:paused}",
+      ".marq{--mg:5px;flex:none;display:flex;gap:10px;width:max-content;animation:efh-marq 75s linear infinite;will-change:transform}",
     );
-    expect(SITE_CSS).toContain("@keyframes efh-marq{to{transform:translateX(calc(-50% - var(--mg)))}}");
+    expect(SITE_CSS).toContain(
+      ".ticker:hover .marq,.ticker .run:focus-within .marq,.fxstrip:hover .marq,.fxstrip:focus-within .marq{animation-play-state:paused}",
+    );
+    expect(SITE_CSS).toContain("@keyframes efh-marq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - var(--mg)))}}");
+  });
+
+  it("fades both ends of a moving row instead of cutting a chip, and only the far end of a still one", () => {
+    const fade = "linear-gradient(to right,transparent,var(--ink) 28px,var(--ink) calc(100% - 28px),transparent)";
+    expect(SITE_CSS).toContain(`.ticker .run,.fxstrip{-webkit-mask-image:${fade};mask-image:${fade}}`);
+    const calm = SITE_CSS.slice(SITE_CSS.indexOf("@media (prefers-reduced-motion:reduce){\n  .marq"));
+    expect(calm.slice(0, calm.indexOf("\n}"))).toContain(
+      ".ticker .run,.fxstrip{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 28px),transparent)",
+    );
   });
 });
