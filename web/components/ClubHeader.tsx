@@ -63,7 +63,10 @@ export default function ClubHeader({ name, abbreviation, crest, season, facts, w
             {record.share}
           </span>
         </div>
-        <span className="lab">{record.games === 1 ? "1 game" : `${record.games} games`}</span>
+        <span className="lab">
+          {record.games === 1 ? "1 game" : `${record.games} games`}
+          {record.pointDifference !== null && ` · ${record.pointDifference} point difference (without overtime)`}
+        </span>
       </div>
     </section>
   );

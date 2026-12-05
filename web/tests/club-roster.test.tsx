@@ -88,3 +88,28 @@ describe("the Roster card", () => {
     expect(card().querySelector("table")).toHaveClass("dt plain sticky");
   });
 });
+
+describe("the Roster card's Out pill", () => {
+  const rowOf = (card: HTMLElement, name: string) => [...card.querySelectorAll("tbody tr")].find((r) => r.textContent!.includes(name))!;
+
+  it("follows the name of a player whose injury-list status is Out, and no other status", () => {
+    const { card } = roster();
+    const pill = rowOf(card(), "Rodions Kurucs").querySelector("td:first-child .pill")!;
+    expect(pill.className).toBe("pill st-out");
+    expect(pill.textContent).toBe("Out");
+    expect(rowOf(card(), "Kenneth Faried").querySelector(".pill")).toBeNull();
+    expect(rowOf(card(), "Pedro Souza").querySelector(".pill")).toBeNull();
+  });
+
+  it("comes after the Small sample marker when both show", () => {
+    const props = clubProps("BAS", (d) => {
+      const perrin = d.players.find((p) => p.name === "Zacharie Perrin")!;
+      const kurucs = d.injuries.entries.find((e) => e.player_code === "005713")!;
+      d.injuries.entries.push({ ...kurucs, player_code: perrin.code });
+    });
+    const { card } = roster(1280, props);
+    const who = rowOf(card(), "Zacharie Perrin").querySelector(".who")!;
+    expect(who.lastElementChild!.className).toBe("pill st-out");
+    expect(who.lastElementChild!.previousElementSibling!.className).toBe("tag-small");
+  });
+});

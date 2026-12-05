@@ -1,8 +1,12 @@
 // The club page's data: club-pages.json and team-ratings.json read with the shared files and turned
-// into what the header band and the Overview cards show. Every number is computed by the Python
+// into what the header band and the three tabs show. Standings order, places and records come from
+// standings.json, injury statuses, notes and sources from injuries.json. Every number is computed by the Python
 // package; this module only joins, formats and words it. Tip-off times are formatted by the
 // components, which know whether the page has loaded.
-import type { ClubRosterRow, SiteData, TeamRating } from "@/lib/site-data";
+import { STATUSES } from "@/lib/injury-card";
+import { host } from "@/lib/injury-page";
+import type { ClubRosterRow, InjuryStatus, SiteData, TeamRating } from "@/lib/site-data";
+import { clubHref } from "@/lib/standings";
 
 type Image = (file: string | null) => string | null;
 
@@ -13,13 +17,13 @@ export type ClubHeaderProps = {
   name: string;
   abbreviation: string;
   crest: string | null;
-  /** "Season 2026-27". */
+  /** "Season 2026-27", with " · 20th in the standings" when the club has a place. */
   season: string;
   /** Line 2 without the link: "Vitoria-Gasteiz, Spain", "Buesa Arena", "15,431 seats". */
   facts: string[];
   website: string | null;
   coaches: string[];
-  record: { wins: number; losses: number; share: string; games: number };
+  record: { wins: number; losses: number; share: string; games: number; pointDifference: string | null };
 };
 
 export type UpcomingRow = {
@@ -56,6 +60,48 @@ export type RosterRow = Omit<ClubRosterRow, "player_code"> & {
   href: string;
   photo: string | null;
   position: string;
+  /** His injury-list status is Out. */
+  out: boolean;
+};
+
+/** A row of the Standings tab: everything but `diff` from standings.json. */
+export type StandingsRow = {
+  code: string;
+  place: number;
+  club: ClubSide & { href: string };
+  games: number;
+  wins: number;
+  losses: number;
+  /** Share won as a number for sorting and as text (".786"). */
+  share: number | null;
+  shareText: string;
+  diff: number;
+  me: boolean;
+  /** Play-off (1–6) or play-in (7–10) marker. */
+  zone: "po" | "pi" | null;
+};
+
+export type TeamRatingRow = {
+  code: string;
+  club: ClubSide & { href: string; fullName: string };
+  offence: number | null;
+  defence: number | null;
+  net: number | null;
+  pace: number | null;
+  me: boolean;
+};
+
+export type ClubInjuryRow = {
+  code: string;
+  name: string;
+  href: string;
+  /** The first letter of his position; empty with none. */
+  position: string;
+  pill: { label: string; style: string };
+  out: boolean;
+  applies: string | null;
+  note: string | null;
+  source: { href: string; host: string } | null;
 };
 
 export type ClubPageProps = {
@@ -65,6 +111,10 @@ export type ClubPageProps = {
   leaders: { rows: LeaderRow[]; summary: string };
   ratings: { tiles: RatingTile[]; summary: string };
   roster: { club: string; rows: RosterRow[]; summary: string };
+  /** `rows` is empty when no regular-season game has been played. */
+  standings: { club: string; rows: StandingsRow[]; summary: string };
+  teamRatings: { rows: TeamRatingRow[]; summary: string };
+  injuries: { rows: ClubInjuryRow[]; summary: string };
 };
 
 const DASH = "–";
@@ -94,6 +144,14 @@ export function signed(value: number): string {
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/** A whole number with a sign in front of anything but zero: "+116", "−149", "0". */
+export function signedWhole(value: number): string {
+  return value > 0 ? `+${value}` : value < 0 ? `${MINUS}${-value}` : "0";
+}
+
+const PILLS = new Map(STATUSES.map((s) => [s.key, s]));
+const UNKNOWN = PILLS.get("unknown")!;
 
 const LEADERS = [
   ["pir", "PIR"],
@@ -182,6 +240,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       ? "No games played yet"
       : `Net ${signed(rating.net.value)}${rating.net.rank === null ? "" : ` · ${ordinal(rating.net.rank)} of ${data.teamRatings.clubs.length}`}`;
 
+  const entries = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
   const rows = page.roster.map(({ player_code, ...numbers }): RosterRow => {
     const p = players.get(player_code)!;
     return {
@@ -191,9 +250,71 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       href: playerHref(p.slug),
       photo: image(p.photo_file),
       position: p.position === null ? DASH : p.position[0],
+      out: entries.get(player_code)?.status === "out",
     };
   });
   const pirLeader = page.leaders.pir;
+
+  const table = data.standings.tables.all;
+  const own = table.find((r) => r.club === code);
+  const anyPlayed = table.some((r) => r.wins + r.losses > 0);
+  const clubLink = (other: string) => ({ ...side(other), href: clubHref(other) });
+  const standingsRows = anyPlayed
+    ? table.map(
+        (r): StandingsRow => ({
+          code: r.club,
+          place: r.position,
+          club: clubLink(r.club),
+          games: r.wins + r.losses,
+          wins: r.wins,
+          losses: r.losses,
+          share: r.pct,
+          shareText: winShare(r.pct),
+          diff: data.clubPages.clubs[r.club]?.point_difference ?? 0,
+          me: r.club === code,
+          zone: r.position <= 6 ? "po" : r.position <= 10 ? "pi" : null,
+        }),
+      )
+    : [];
+  const standingsSummary = !anyPlayed
+    ? "No games played yet"
+    : own
+      ? `${club.short_name} ${ordinal(own.position)} · ${own.wins}–${own.losses}`
+      : club.short_name;
+
+  const ratingRows = data.teamRatings.clubs
+    .map((r): TeamRatingRow => ({
+      code: r.club,
+      club: { ...clubLink(r.club), fullName: clubs.get(r.club)!.name },
+      offence: r.offence.value,
+      defence: r.defence.value,
+      net: r.net.value,
+      pace: r.pace.value,
+      me: r.club === code,
+    }))
+    .sort((a, b) => collator.compare(a.club.name, b.club.name));
+
+  const injuryRows = page.injuries.flatMap(({ player_code, applies }): ClubInjuryRow[] => {
+    const entry = entries.get(player_code);
+    const p = players.get(player_code);
+    if (!entry || !p) return [];
+    return [
+      {
+        code: player_code,
+        name: p.name,
+        href: playerHref(p.slug),
+        position: p.position === null ? "" : p.position[0],
+        pill: PILLS.get(entry.status) ?? UNKNOWN,
+        out: entry.status === "out",
+        applies,
+        note: entry.note === "" ? null : entry.note,
+        source: entry.source.url === null ? null : { href: entry.source.url, host: host(entry.source.url) },
+      },
+    ];
+  });
+  const outCount = injuryRows.filter((r) => r.out).length;
+  const injurySummary =
+    injuryRows.length === 0 ? "No players listed" : `${injuryRows.length} listed${outCount > 0 ? ` · ${outCount} out` : ""}`;
   const rosterCount = plural(rows.length, "player", "players");
 
   return {
@@ -201,11 +322,17 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       name: club.short_name,
       abbreviation: club.fantasy_code,
       crest: image(club.crest_file),
-      season: `Season ${data.meta.season_label}`,
+      season: `Season ${data.meta.season_label}${page.place === null ? "" : ` · ${ordinal(page.place)} in the standings`}`,
       facts: facts.filter((f): f is string => f !== null && f !== ""),
       website: page.website,
       coaches: page.coaches,
-      record: { wins: page.record.wins, losses: page.record.losses, share: winShare(page.record.win_share), games: page.record.games },
+      record: {
+        wins: page.record.wins,
+        losses: page.record.losses,
+        share: winShare(page.record.win_share),
+        games: page.record.games,
+        pointDifference: own && own.wins + own.losses > 0 ? signedWhole(page.point_difference) : null,
+      },
     },
     upcoming,
     form: {
@@ -222,6 +349,9 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
           ? rosterCount
           : `${rosterCount} · ${players.get(pirLeader.player_code)?.surname} leads with ${decimal(pirLeader.value)} PIR`,
     },
+    standings: { club: club.short_name, rows: standingsRows, summary: standingsSummary },
+    teamRatings: { rows: ratingRows, summary: `All ${ratingRows.length} teams · offence, defence, pace` },
+    injuries: { rows: injuryRows, summary: injurySummary },
   };
 }
 
@@ -270,3 +400,48 @@ export function sortRoster(rows: RosterRow[], sort: RosterSort): RosterRow[] {
     return sign * order;
   });
 }
+
+/** A table's sort: a column and its direction. */
+export type ColumnSort<K extends string> = { key: K; direction: "descending" | "ascending" };
+
+/** A click on a column: a new text column sorts A to Z, a number column highest first; the same column again reverses. */
+export function nextColumnSort<K extends string>(sort: ColumnSort<K> | null, key: K, text: readonly K[]): ColumnSort<K> {
+  if (sort?.key === key) return { key, direction: sort.direction === "descending" ? "ascending" : "descending" };
+  return { key, direction: text.includes(key) ? "ascending" : "descending" };
+}
+
+/** `rows` in the sort's order by `value`; a missing value always last, ties keep the given order. */
+export function sortColumn<R>(rows: R[], direction: ColumnSort<string>["direction"], value: (row: R) => string | number | null): R[] {
+  const sign = direction === "ascending" ? 1 : -1;
+  return [...rows].sort((a, b) => {
+    const x = value(a);
+    const y = value(b);
+    if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+    const order = typeof x === "string" && typeof y === "string" ? collator.compare(x, y) : x < y ? -1 : x > y ? 1 : 0;
+    return sign * order;
+  });
+}
+
+export type StandingsKey = "place" | "name" | "games" | "wins" | "losses" | "share" | "diff";
+export const STANDINGS_COLUMNS: { key: StandingsKey; label: string }[] = [
+  { key: "place", label: "#" },
+  { key: "name", label: "Team" },
+  { key: "games", label: "GP" },
+  { key: "wins", label: "W" },
+  { key: "losses", label: "L" },
+  { key: "share", label: "%" },
+  { key: "diff", label: "+/−" },
+];
+export const standingsValue = (row: StandingsRow, key: StandingsKey) => (key === "name" ? row.club.name : row[key]);
+
+export type RatingKey = "name" | "offence" | "defence" | "net" | "pace";
+export const RATING_COLUMNS: { key: RatingKey; label: string }[] = [
+  { key: "name", label: "Team" },
+  { key: "offence", label: "Off" },
+  { key: "defence", label: "Def" },
+  { key: "net", label: "Net" },
+  { key: "pace", label: "Pace" },
+];
+/** The ratings table opens by Net, highest first; rows arrive A to Z, so ties stay A to Z. */
+export const RATINGS_FIRST_SORT: ColumnSort<RatingKey> = { key: "net", direction: "descending" };
+export const ratingValue = (row: TeamRatingRow, key: RatingKey) => (key === "name" ? row.club.fullName : row[key]);

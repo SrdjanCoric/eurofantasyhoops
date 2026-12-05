@@ -87,7 +87,8 @@ export function timeAgo(iso: string, now: number): string {
   return say.format(-Math.floor(hours / 24), "day");
 }
 
-function host(url: string): string {
+/** The host a source link names: "basketnews.com"; a site page names the site. */
+export function host(url: string): string {
   return new URL(url, SITE).hostname.replace(/^www\./, "");
 }
 

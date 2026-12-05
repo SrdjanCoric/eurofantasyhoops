@@ -973,10 +973,28 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .cl-roster>.ch{padding:16px 17px 0}
 .cl-roster>.fold-sum-pre{padding:0 17px}
 .cl-roster .foot{padding:0 17px 14px}
+.pill.soft{text-transform:none;letter-spacing:0;border:0;padding:2px 9px;font-size:11.5px;font-weight:700;background:color-mix(in srgb,currentColor 18%,transparent)}
+.irgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
+.ir{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 8px;font-size:12.5px}
+.ir .ps{font-size:11px;font-weight:700;color:var(--ink2);padding-top:2px}
+.ir .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.ir .top .pill{margin-left:auto}
+.ir .mt{font-size:11px;font-weight:600;color:var(--faint)}
+.ir p{margin:2px 0 0;color:var(--ink2);line-height:1.4}
+.ir a.mt{text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cl-standings .legend{margin-bottom:10px}
+.dt.stand th:nth-child(2),.dt.stand td:nth-child(2){text-align:left}
+.dt.stand th:first-child{text-align:center}
+#tab-standings .dt.tight th,#tab-standings .dt.tight td,#tab-ratings .dt.tight th,#tab-ratings .dt.tight td{padding:7px 10px}
+.dt tr.me td{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink);font-weight:700}
+.dt td.rk{width:34px;text-align:center;color:var(--ink2);font-weight:700}
+.dt td.po{box-shadow:inset 3px 0 0 var(--accent)}
+.dt td.pi{box-shadow:inset 3px 0 0 var(--green)}
 @media (max-width:1100px){
   .ovgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .ovgrid .wide{grid-column:1/-1}
   .ovgrid .tall{grid-row:auto}
+  .irgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:720px){
   .ovgrid{grid-template-columns:minmax(0,1fr)}
@@ -993,4 +1011,8 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .cband h1{padding-right:72px;font-size:27px}
   .cband .eyebrow{padding-right:72px}
   .cband .meta{font-size:13px}
+  .irgrid{grid-template-columns:minmax(0,1fr)}
+  .ir,.ir p{font-size:13px}
+  .ir .top a{display:inline-block;padding-block:11px;margin-block:-11px}
+  .tw>table.dt tr.me td:first-child{background:color-mix(in srgb,var(--accent) 11%,var(--card))}
 }

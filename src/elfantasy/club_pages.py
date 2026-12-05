@@ -3,9 +3,11 @@
 Header facts come from the league feed: city and website from the club list, the arena from the
 venue of the club's played home games, the head coaches from the people list. The record counts
 final scores with overtime. Roster rows are per-game averages over every game a player was on
-court this season, for any club, with the definitions of ``all-players.json``. Facts other files
-already carry (club names and country, game dates, sides and scores, player names) are referred to
-by code and id, never copied.
+court this season, for any club, with the definitions of ``all-players.json``. The place is the
+club's row in the all-games table of ``standings.json``; the point difference is the season total
+behind that table's per-game average. Facts other files already carry (club names and country,
+game dates, sides and scores, player names, standings rows, injury notes and sources) are referred
+to by code and id, never copied.
 """
 
 from __future__ import annotations
@@ -13,10 +15,10 @@ from __future__ import annotations
 from collections import Counter
 from typing import Callable, Iterable, Mapping
 
-from . import tags_and_roles
+from . import injury_list, standings, tags_and_roles
 from .gamelog import Line
 from .models import Coach, Game, Player, Team
-from .round_preview import recase
+from .round_preview import STATUS_ORDER, recase
 from .site_status import MIN_GAMES, _name_key
 
 
@@ -152,9 +154,39 @@ def _leaders(roster: list[dict], club_games: int, names: Mapping[str, str]) -> d
     return leaders
 
 
+def place(club: str, standings_doc: dict) -> int | None:
+    """The club's row in the all-games table; ``None`` with no row, or before any regular-season game,
+    when that table is an A-to-Z list rather than a ranking."""
+    table = standings_doc["tables"]["all"]
+    if all(r["wins"] == 0 and r["losses"] == 0 for r in table):
+        return None
+    return next((r["position"] for r in table if r["club"] == club), None)
+
+
+def _applies(entry: dict, next_round: int | None) -> str | None:
+    if next_round is None:
+        return None
+    back = entry["expected_return"]
+    if back is not None and back["season_over"]:
+        return "Rest of the season"
+    if entry["status"] == "expected":
+        return f"Expected in round {next_round}"
+    return f"Applies to R{next_round}"
+
+
+def injuries(club: str, injuries_doc: dict, next_round: int | None, names: Mapping[str, str]) -> list[dict]:
+    """The club's entries of the injury list, most serious status first, then name A to Z, each with the
+    text saying which round it applies to; ``next_round`` is the club's next round, ``None`` with no game
+    left. A player not in ``names`` (``players.json``) is left out."""
+    own = [e for e in injuries_doc["entries"] if e["club"] == club and e["player_code"] in names]
+    own.sort(key=lambda e: (STATUS_ORDER.index(e["status"]), _name_key(names[e["player_code"]]), e["player_code"]))
+    return [{"player_code": e["player_code"], "applies": _applies(e, next_round)} for e in own]
+
+
 def _club(team: Team, games: list[Game], coaches: list[Coach], difficulty: dict,
           display_name: Callable[[str], str], players: list[Player], played: Mapping[str, list[Line]],
-          names: Mapping[str, str]) -> dict:
+          names: Mapping[str, str], standings_doc: dict, differences: Mapping[str, int],
+          injuries_doc: dict, next_rounds: Mapping[str, int]) -> dict:
     arena, capacity = _arena(team.code, games)
     record = _record(team.code, games)
     roster = _roster(team.code, players, played, names)
@@ -165,27 +197,34 @@ def _club(team: Team, games: list[Game], coaches: list[Coach], difficulty: dict,
         "capacity": capacity,
         "coaches": _coaches(team.code, coaches, display_name),
         "record": record,
+        "place": place(team.code, standings_doc),
+        "point_difference": differences.get(team.code, 0),
         "upcoming": _upcoming(team.code, games, difficulty),
         "last_ten": _last_ten(team.code, games),
         "leaders": _leaders(roster, record["games"], names),
+        "injuries": injuries(team.code, injuries_doc, next_rounds.get(team.code), names),
         "roster": roster,
     }
 
 
 def build(teams: list[Team], games: list[Game], coaches: list[Coach], *, difficulty: dict,
           display_name: Callable[[str], str], players: list[Player], played: Mapping[str, list[Line]],
-          names: Mapping[str, str]) -> dict:
+          names: Mapping[str, str], standings_doc: dict, injuries_doc: dict) -> dict:
     """The file: every club in ``teams``, keyed by league code A to Z.
 
     ``games`` is the season's game list as the feed reader gives it, ``coaches`` its head coaches
     and ``difficulty`` the content of ``difficulty.json``; ``display_name`` turns a league spelling
     into the name shown. ``players`` are the feed's players (a roster row for each active one),
     ``played`` each player's games played (:func:`.all_players.played_games`) and ``names`` the
-    display name of every player in ``players.json``, by code.
+    display name of every player in ``players.json``, by code. ``standings_doc`` and ``injuries_doc``
+    are the contents of ``standings.json`` and ``injuries.json``.
     """
+    differences = standings.point_differences(games)
+    next_rounds = injury_list.next_rounds(games)
     return {
         "clubs": {
-            team.code: _club(team, games, coaches, difficulty, display_name, players, played, names)
+            team.code: _club(team, games, coaches, difficulty, display_name, players, played, names,
+                             standings_doc, differences, injuries_doc, next_rounds)
             for team in sorted(teams, key=lambda t: t.code)
         }
     }

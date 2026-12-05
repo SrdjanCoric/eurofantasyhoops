@@ -263,7 +263,7 @@ export type ClubRosterRow = {
   true_shooting_pct: number | null;
   small_sample: boolean;
 };
-/** One club of club-pages.json: header facts, record, next games, last ten results, leaders and roster. */
+/** One club of club-pages.json: header facts, record, place, next games, last ten results, leaders, injury entries and roster. */
 export type ClubPageData = {
   city: string | null;
   website: string | null;
@@ -271,11 +271,17 @@ export type ClubPageData = {
   capacity: number | null;
   coaches: string[];
   record: { games: number; wins: number; losses: number; win_share: number | null };
+  /** The club's row in the all-games standings; null with no row or before any regular-season game. */
+  place: number | null;
+  /** Season total of standings score for minus against (overtime left out), regular season only. */
+  point_difference: number;
   /** games.json ids, soonest first, with the team difficulty 1–5 for this club or null. */
   upcoming: { game: string; arena: string | null; hour_confirmed: boolean; level: number | null }[];
   /** games.json ids, oldest first. */
   last_ten: string[];
   leaders: Record<"pir" | "points" | "rebounds" | "assists", ClubLeader>;
+  /** The club's injuries.json entries in display order, each with its applies-to text or null. */
+  injuries: { player_code: string; applies: string | null }[];
   roster: ClubRosterRow[];
 };
 export type ClubPagesData = { clubs: Record<string, ClubPageData> };

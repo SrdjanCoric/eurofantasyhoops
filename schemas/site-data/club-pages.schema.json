@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "club-pages.schema.json",
   "title": "club-pages.json",
-  "description": "What each club page's header band and Overview tab show that no other file holds: the club's facts from the league feed, its record, its next games and last ten results, its four leaders and its roster rows. Club names, country, game dates, sides and scores are read from clubs.json and games.json; player names and positions from players.json.",
+  "description": "What each club page's header band and tabs show that no other file holds: the club's facts from the league feed, its record, its place in the table and season point difference, its next games and last ten results, its four leaders, its injury entries and its roster rows. Club names, country, game dates, sides and scores are read from clubs.json and games.json; player names and positions from players.json; standings rows from standings.json; injury statuses, notes and sources from injuries.json.",
   "type": "object",
   "additionalProperties": false,
   "required": ["clubs"],
@@ -34,7 +34,7 @@
     "club": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["city", "website", "arena", "capacity", "coaches", "record", "upcoming", "last_ten", "leaders", "roster"],
+      "required": ["city", "website", "arena", "capacity", "coaches", "record", "place", "point_difference", "upcoming", "last_ten", "leaders", "injuries", "roster"],
       "properties": {
         "city": {"type": ["string", "null"], "minLength": 1, "description": "The club's city from the league's club list, a name written in capitals recased to title case; null when the feed has none."},
         "website": {"type": ["string", "null"], "pattern": "^https?://", "description": "The club's website from the league's club list; null when the feed has none or it is not an http(s) address."},
@@ -56,6 +56,8 @@
             "win_share": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "wins ÷ games, unrounded; null when no game has been played."}
           }
         },
+        "place": {"type": ["integer", "null"], "minimum": 1, "description": "The club's position in the all-games table of standings.json; null when it has no row there, or when no regular-season game has been played yet (every row 0 wins and 0 losses), since that table is then listed A to Z."},
+        "point_difference": {"type": "integer", "description": "The sum over the club's played regular-season games of its standings score minus the opponent's (overtime points left out): the games and score behind diff_avg in standings.json. 0 when it has played none."},
         "upcoming": {
           "type": "array",
           "maxItems": 6,
@@ -88,6 +90,19 @@
             "points": {"$ref": "#/$defs/leader"},
             "rebounds": {"$ref": "#/$defs/leader"},
             "assists": {"$ref": "#/$defs/leader"}
+          }
+        },
+        "injuries": {
+          "type": "array",
+          "description": "Every entry of injuries.json whose club is this club and whose player is in players.json: by status (out, doubtful, not in squad, game-time decision, unknown, expected), then display name A to Z ignoring capitals and accents, then player code. Status, note and source are read from injuries.json.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["player_code", "applies"],
+            "properties": {
+              "player_code": {"type": "string", "minLength": 1, "description": "League player code of an injuries.json entry."},
+              "applies": {"type": ["string", "null"], "minLength": 1, "description": "Which round the entry applies to, n being the club's next round (its earliest unplayed game by tip-off), the first that matches: \"Rest of the season\" when the expected return says the season is over, \"Expected in round <n>\" when the status is expected, \"Applies to R<n>\" otherwise. Null when the club has no unplayed game."}
+            }
           }
         },
         "roster": {

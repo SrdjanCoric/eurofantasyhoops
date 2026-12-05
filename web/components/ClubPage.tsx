@@ -1,11 +1,15 @@
 import type { ClubPageProps } from "@/lib/club-page";
 import ClubHeader from "./ClubHeader";
+import ClubInjuries from "./ClubInjuries";
 import ClubOverview from "./ClubOverview";
 import ClubRoster from "./ClubRoster";
+import ClubStandings from "./ClubStandings";
+import ClubTabs from "./ClubTabs";
+import ClubTeamRatings from "./ClubTeamRatings";
 import FoldPage from "./FoldPage";
 
-/** One club's page: the back link, the header band, the tab bar, then the Overview tab's cards. */
-export default function ClubPage({ header, upcoming, form, leaders, ratings, roster }: ClubPageProps) {
+/** One club's page: the back link, the header band, then the tab bar over the Overview, Standings and Ratings tabs. */
+export default function ClubPage({ header, upcoming, form, leaders, ratings, roster, standings, teamRatings, injuries }: ClubPageProps) {
   return (
     <FoldPage
       kind="club"
@@ -18,17 +22,22 @@ export default function ClubPage({ header, upcoming, form, leaders, ratings, ros
       }
     >
       <ClubHeader {...header} />
-      <div className="rowbar">
-        <div className="seg" role="group" aria-label="Club sections">
-          <button type="button" aria-pressed="true">
-            Overview
-          </button>
-        </div>
-      </div>
-      <div className="stack" id="tab-overview">
-        <ClubOverview upcoming={upcoming} form={form} leaders={leaders} ratings={ratings} />
-        <ClubRoster {...roster} />
-      </div>
+      <ClubTabs
+        overview={
+          <>
+            <ClubOverview upcoming={upcoming} form={form} leaders={leaders} ratings={ratings} />
+            <ClubInjuries {...injuries} />
+            <ClubRoster {...roster} />
+          </>
+        }
+        standings={<ClubStandings {...standings} />}
+        ratings={
+          // Later cards of the Ratings tab follow Team ratings in this grid.
+          <div className="grid">
+            <ClubTeamRatings {...teamRatings} />
+          </div>
+        }
+      />
     </FoldPage>
   );
 }

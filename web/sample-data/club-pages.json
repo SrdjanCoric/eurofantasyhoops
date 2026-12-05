@@ -14,6 +14,8 @@
     "losses": 10,
     "win_share": 0.2857142857142857
    },
+   "place": 17,
+   "point_difference": -115,
    "upcoming": [
     {
      "game": "E2026-150",
@@ -82,6 +84,36 @@
      "value": 3.769230769230769
     }
    },
+   "injuries": [
+    {
+     "player_code": "015163",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "003526",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "013269",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "014277",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "008161",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "014597",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "006832",
+     "applies": "Applies to R15"
+    }
+   ],
    "roster": [
     {
      "player_code": "015163",
@@ -333,6 +365,8 @@
     "losses": 7,
     "win_share": 0.5333333333333333
    },
+   "place": 11,
+   "point_difference": 9,
    "upcoming": [
     {
      "game": "E2026-159",
@@ -401,6 +435,40 @@
      "value": 4.2
     }
    },
+   "injuries": [
+    {
+     "player_code": "011199",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "009862",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "015141",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013855",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "011935",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014422",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014423",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012879",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "009862",
@@ -666,6 +734,8 @@
     "losses": 12,
     "win_share": 0.2
    },
+   "place": 20,
+   "point_difference": -124,
    "upcoming": [
     {
      "game": "E2026-152",
@@ -734,6 +804,32 @@
      "value": 3.6923076923076925
     }
    },
+   "injuries": [
+    {
+     "player_code": "005713",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "011948",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014103",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014506",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "011284",
+     "applies": "Expected in round 16"
+    },
+    {
+     "player_code": "007230",
+     "applies": "Expected in round 16"
+    }
+   ],
    "roster": [
     {
      "player_code": "011579",
@@ -972,6 +1068,8 @@
     "losses": 8,
     "win_share": 0.42857142857142855
    },
+   "place": 13,
+   "point_difference": -36,
    "upcoming": [
     {
      "game": "E2026-146",
@@ -1040,6 +1138,32 @@
      "value": 3.4285714285714284
     }
    },
+   "injuries": [
+    {
+     "player_code": "003783",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "013383",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "014207",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "015550",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "012233",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "014786",
+     "applies": "Expected in round 15"
+    }
+   ],
    "roster": [
     {
      "player_code": "013403",
@@ -1265,6 +1389,8 @@
     "losses": 5,
     "win_share": 0.6428571428571429
    },
+   "place": 5,
+   "point_difference": 8,
    "upcoming": [
     {
      "game": "E2026-147",
@@ -1333,6 +1459,28 @@
      "value": 4.357142857142857
     }
    },
+   "injuries": [
+    {
+     "player_code": "003458",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "012795",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "014731",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "002661",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "008855",
+     "applies": "Applies to R15"
+    }
+   ],
    "roster": [
     {
      "player_code": "012796",
@@ -1558,6 +1706,8 @@
     "losses": 8,
     "win_share": 0.4666666666666667
    },
+   "place": 12,
+   "point_difference": 3,
    "upcoming": [
     {
      "game": "E2026-151",
@@ -1626,6 +1776,24 @@
      "value": 4.785714285714286
     }
    },
+   "injuries": [
+    {
+     "player_code": "004846",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012096",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "008912",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "011193",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "009846",
@@ -1851,6 +2019,8 @@
     "losses": 9,
     "win_share": 0.4
    },
+   "place": 14,
+   "point_difference": -2,
    "upcoming": [
     {
      "game": "E2026-155",
@@ -1919,6 +2089,36 @@
      "value": 5.0
     }
    },
+   "injuries": [
+    {
+     "player_code": "009549",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "005985",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013943",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "008176",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013431",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012710",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013422",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "003112",
@@ -2157,6 +2357,8 @@
     "losses": 6,
     "win_share": 0.6
    },
+   "place": 6,
+   "point_difference": 102,
    "upcoming": [
     {
      "game": "E2026-154",
@@ -2225,6 +2427,60 @@
      "value": 4.916666666666667
     }
    },
+   "injuries": [
+    {
+     "player_code": "003733",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "009005",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012613",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "007027",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "007630",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "009213",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013553",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014380",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014384",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014379",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014635",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014244",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "006833",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "007027",
@@ -2555,6 +2811,8 @@
     "losses": 10,
     "win_share": 0.3333333333333333
    },
+   "place": 16,
+   "point_difference": -53,
    "upcoming": [
     {
      "game": "E2026-153",
@@ -2623,6 +2881,28 @@
      "value": 4.133333333333334
     }
    },
+   "injuries": [
+    {
+     "player_code": "008829",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "007056",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "005670",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "011816",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "015557",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "012878",
@@ -2848,6 +3128,8 @@
     "losses": 11,
     "win_share": 0.26666666666666666
    },
+   "place": 18,
+   "point_difference": -91,
    "upcoming": [
     {
      "game": "E2026-153",
@@ -2916,6 +3198,36 @@
      "value": 4.071428571428571
     }
    },
+   "injuries": [
+    {
+     "player_code": "014732",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012838",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013541",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012158",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013579",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "007201",
+     "applies": "Expected in round 16"
+    },
+    {
+     "player_code": "009513",
+     "applies": "Expected in round 16"
+    }
+   ],
    "roster": [
     {
      "player_code": "003958",
@@ -3167,6 +3479,8 @@
     "losses": 3,
     "win_share": 0.7857142857142857
    },
+   "place": 1,
+   "point_difference": 116,
    "upcoming": [
     {
      "game": "E2026-150",
@@ -3235,6 +3549,32 @@
      "value": 5.076923076923077
     }
    },
+   "injuries": [
+    {
+     "player_code": "015126",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "010042",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "009849",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "013141",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "015402",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "009048",
+     "applies": "Expected in round 15"
+    }
+   ],
    "roster": [
     {
      "player_code": "003469",
@@ -3473,6 +3813,8 @@
     "losses": 4,
     "win_share": 0.7333333333333333
    },
+   "place": 2,
+   "point_difference": 102,
    "upcoming": [
     {
      "game": "E2026-157",
@@ -3541,6 +3883,24 @@
      "value": 5.933333333333334
     }
    },
+   "injuries": [
+    {
+     "player_code": "012738",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "005596",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "010754",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014115",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "012608",
@@ -3753,6 +4113,8 @@
     "losses": 4,
     "win_share": 0.7142857142857143
    },
+   "place": 3,
+   "point_difference": 97,
    "upcoming": [
     {
      "game": "E2026-146",
@@ -3821,6 +4183,32 @@
      "value": 4.5
     }
    },
+   "injuries": [
+    {
+     "player_code": "008084",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "007866",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "006544",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "015159",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "011209",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "001926",
+     "applies": "Expected in round 15"
+    }
+   ],
    "roster": [
     {
      "player_code": "012774",
@@ -4059,6 +4447,8 @@
     "losses": 6,
     "win_share": 0.6
    },
+   "place": 7,
+   "point_difference": 23,
    "upcoming": [
     {
      "game": "E2026-159",
@@ -4127,6 +4517,36 @@
      "value": 5.8
     }
    },
+   "injuries": [
+    {
+     "player_code": "009664",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "004194",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014009",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "005793",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "007632",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "004761",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012453",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "013369",
@@ -4365,6 +4785,8 @@
     "losses": 6,
     "win_share": 0.6
    },
+   "place": 8,
+   "point_difference": -10,
    "upcoming": [
     {
      "game": "E2026-154",
@@ -4433,6 +4855,20 @@
      "value": 4.75
     }
    },
+   "injuries": [
+    {
+     "player_code": "015143",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "011949",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014801",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "012640",
@@ -4645,6 +5081,8 @@
     "losses": 7,
     "win_share": 0.5333333333333333
    },
+   "place": 10,
+   "point_difference": 16,
    "upcoming": [
     {
      "game": "E2026-157",
@@ -4713,6 +5151,36 @@
      "value": 5.071428571428571
     }
    },
+   "injuries": [
+    {
+     "player_code": "012948",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "010262",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014196",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014094",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012806",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "011157",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "010568",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "013363",
@@ -4977,6 +5445,8 @@
     "losses": 11,
     "win_share": 0.26666666666666666
    },
+   "place": 19,
+   "point_difference": -109,
    "upcoming": [
     {
      "game": "E2026-158",
@@ -5045,6 +5515,28 @@
      "value": 4.533333333333333
     }
    },
+   "injuries": [
+    {
+     "player_code": "010781",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "015398",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "006020",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "004132",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013381",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "011052",
@@ -5283,6 +5775,8 @@
     "losses": 5,
     "win_share": 0.6666666666666666
    },
+   "place": 4,
+   "point_difference": 91,
    "upcoming": [
     {
      "game": "E2026-155",
@@ -5351,6 +5845,28 @@
      "value": 4.333333333333333
     }
    },
+   "injuries": [
+    {
+     "player_code": "014168",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "002849",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "002969",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "007929",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013367",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "014124",
@@ -5563,6 +6079,8 @@
     "losses": 9,
     "win_share": 0.4
    },
+   "place": 15,
+   "point_difference": -33,
    "upcoming": [
     {
      "game": "E2026-158",
@@ -5631,6 +6149,32 @@
      "value": 4.533333333333333
     }
    },
+   "injuries": [
+    {
+     "player_code": "009400",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012113",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014738",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "014219",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "012707",
+     "applies": "Applies to R16"
+    },
+    {
+     "player_code": "013028",
+     "applies": "Applies to R16"
+    }
+   ],
    "roster": [
     {
      "player_code": "014108",
@@ -5869,6 +6413,8 @@
     "losses": 6,
     "win_share": 0.5714285714285714
    },
+   "place": 9,
+   "point_difference": 6,
    "upcoming": [
     {
      "game": "E2026-147",
@@ -5937,6 +6483,24 @@
      "value": 3.909090909090909
     }
    },
+   "injuries": [
+    {
+     "player_code": "007513",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "007029",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "008186",
+     "applies": "Applies to R15"
+    },
+    {
+     "player_code": "007982",
+     "applies": "Applies to R15"
+    }
+   ],
    "roster": [
     {
      "player_code": "000898",

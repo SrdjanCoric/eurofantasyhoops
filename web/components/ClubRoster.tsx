@@ -30,6 +30,12 @@ function cell(key: RosterKey, row: RosterRow) {
                 <span className="tag-small">Small sample</span>
               </>
             )}
+            {row.out && (
+              <>
+                {" "}
+                <span className="pill st-out">Out</span>
+              </>
+            )}
           </span>
         </td>
       );

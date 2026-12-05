@@ -184,6 +184,14 @@ def _overall_row(club: str, position: int, results: list[_Result]) -> dict:
     }
 
 
+def point_differences(games: Iterable[Game]) -> dict[str, int]:
+    """Each club's season total of standings score for minus against, over the games ``build`` counts."""
+    totals: dict[str, int] = defaultdict(int)
+    for result in _results(games):
+        totals[result.club] += result.points_for - result.points_against
+    return dict(totals)
+
+
 def build(games: Iterable[Game], short_names: dict[str, str]) -> dict:
     """The content of ``standings.json`` for the clubs of ``short_names`` (league code -> short name)."""
     games = list(games)

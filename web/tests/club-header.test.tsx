@@ -37,13 +37,10 @@ describe("the back link and tab bar", () => {
     expect(back.getAttribute("href")).toBe("/");
   });
 
-  it("shows a tab bar under the band with Overview alone, selected", () => {
+  it("shows a tab bar under the band, labelled Club sections", () => {
     const doc = builtClub();
-    const band = doc.querySelector("section.phero.cband")!;
-    const bar = band.nextElementSibling!;
+    const bar = doc.querySelector("section.phero.cband")!.nextElementSibling!;
     expect(bar.getAttribute("class")).toBe("rowbar");
-    const buttons = [...bar.querySelectorAll(".seg button")];
-    expect(buttons.map((b) => [b.textContent, b.getAttribute("aria-pressed")])).toEqual([["Overview", "true"]]);
     expect(bar.querySelector(".seg")!.getAttribute("aria-label")).toBe("Club sections");
   });
 
@@ -62,7 +59,7 @@ describe("the header band", () => {
     expect(band().querySelector("h1")!.textContent).toBe("Baskonia");
     const lines = band().querySelector(".meta")!.innerHTML.split("<br>").map((l) => text(Object.assign(document.createElement("div"), { innerHTML: l })));
     expect(lines).toEqual([
-      "Season 2026-27",
+      "Season 2026-27 · 20th in the standings",
       "Vitoria-Gasteiz, Spain · Buesa Arena · 15,431 seats · official site",
       "Coach: Paolo Galbiati, Velimir Perasovic (more than one coach this season)",
     ]);
@@ -90,7 +87,7 @@ describe("the header band", () => {
     });
     const { band } = renderClub(props);
     expect(band().querySelector(".meta")!.innerHTML.split("<br>")).toHaveLength(2);
-    expect(text(band().querySelector(".meta"))).toBe("Season 2026-27Spain · Buesa Arena");
+    expect(text(band().querySelector(".meta"))).toBe("Season 2026-27 · 20th in the standingsSpain · Buesa Arena");
     expect(band().querySelector(".meta a")).toBeNull();
 
     const bare = clubProps("BAS", (d) => {
@@ -98,7 +95,7 @@ describe("the header band", () => {
       d.clubs.find((c) => c.code === "BAS")!.country = null;
     });
     const second = renderClub(bare);
-    expect(second.band().querySelector(".meta")!.innerHTML).toBe("Season 2026-27");
+    expect(second.band().querySelector(".meta")!.innerHTML).toBe("Season 2026-27 · 20th in the standings");
   });
 
   it("shows the city alone when there is no country, and the capacity only with an arena", () => {
@@ -119,7 +116,7 @@ describe("the header band", () => {
       ["rc l", "12 L"],
       ["rc", ".200"],
     ]);
-    expect(rec.querySelectorAll(".lab")[1].textContent).toBe("15 games");
+    expect(rec.querySelectorAll(".lab")[1].textContent).toBe("15 games · −124 point difference (without overtime)");
   });
 
   it("writes a perfect record as 1.000 and no games as a dash", () => {
@@ -130,11 +127,37 @@ describe("the header band", () => {
     const none = clubProps("BAS", (d) => (d.clubPages.clubs.BAS.record = { games: 0, wins: 0, losses: 0, win_share: null }));
     const rec = renderClub(none).band().querySelector(".rec")!;
     expect([...rec.querySelectorAll(".recchips .rc")].map((c) => c.textContent)).toEqual(["0 W", "0 L", "–"]);
-    expect(rec.querySelectorAll(".lab")[1].textContent).toBe("0 games");
+    expect(rec.querySelectorAll(".lab")[1].textContent).toMatch(/^0 games/);
   });
 
   it("rounds the share of games won to three decimals with no leading zero", () => {
     const props = clubProps("BAS", (d) => (d.clubPages.clubs.BAS.record = { games: 14, wins: 2, losses: 12, win_share: 2 / 14 }));
     expect(renderClub(props).band().querySelectorAll(".recchips .rc")[2].textContent).toBe(".143");
+  });
+});
+
+describe("the header band's place and point difference", () => {
+  const lab = (props: ReturnType<typeof clubProps>) => renderClub(props).band().querySelectorAll(".rec .lab")[1].textContent;
+  const first = (props: ReturnType<typeof clubProps>) => renderClub(props).band().querySelector(".meta")!.innerHTML.split("<br>")[0];
+
+  it("writes the place as an ordinal and the point difference with a sign, zero without one", () => {
+    expect(first(clubProps("OLY"))).toBe("Season 2026-27 · 1st in the standings");
+    expect(lab(clubProps("OLY"))).toMatch(/ · \+116 point difference \(without overtime\)$/);
+    const ordinals = [2, 3, 11, 12, 13, 21, 22].map((n) => first(clubProps("BAS", (d) => (d.clubPages.clubs.BAS.place = n))));
+    expect(ordinals.map((l) => l.replace("Season 2026-27 · ", ""))).toEqual(
+      ["2nd", "3rd", "11th", "12th", "13th", "21st", "22nd"].map((o) => `${o} in the standings`),
+    );
+    expect(lab(clubProps("BAS", (d) => (d.clubPages.clubs.BAS.point_difference = 0)))).toBe("15 games · 0 point difference (without overtime)");
+  });
+
+  it("leaves the place out when the export has none", () => {
+    expect(first(clubProps("BAS", (d) => (d.clubPages.clubs.BAS.place = null)))).toBe("Season 2026-27");
+  });
+
+  it("shows the games part only before the club's first regular-season game, or with no standings row", () => {
+    const unplayed = clubProps("BAS", (d) => Object.assign(d.standings.tables.all.find((r) => r.club === "BAS")!, { wins: 0, losses: 0 }));
+    expect(lab(unplayed)).toBe("15 games");
+    const missing = clubProps("BAS", (d) => (d.standings.tables.all = d.standings.tables.all.filter((r) => r.club !== "BAS")));
+    expect(lab(missing)).toBe("15 games");
   });
 });

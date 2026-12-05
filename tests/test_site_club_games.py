@@ -16,6 +16,8 @@ from test_site_club_profile import season, written  # noqa: F401  (fixture)
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 
 TEAMS = [Team(code="BAS", name="Baskonia", alias="Baskonia", country="Spain")]
+NO_STANDINGS = {"after_round": None, "tables": {"all": [], "home": [], "away": []}}
+NO_INJURIES = {"updated_at": None, "sources": [], "entries": []}
 
 
 def club_games(season, code: str, played: bool) -> list[dict]:  # noqa: F811
@@ -47,7 +49,7 @@ def test_a_game_with_no_tipoff_comes_after_the_dated_games_of_its_round():
         for code, rnd, date in ((3, 16, None), (8, 16, when), (2, 17, when), (5, 16, when))
     ]
 
-    doc = club_pages.build(TEAMS, games, [], display_name=str, players=[], played={}, names={}, difficulty={"clubs": {}})
+    doc = club_pages.build(TEAMS, games, [], display_name=str, players=[], played={}, names={}, standings_doc=NO_STANDINGS, injuries_doc=NO_INJURIES, difficulty={"clubs": {}})
 
     assert [u["game"] for u in doc["clubs"]["BAS"]["upcoming"]] == ["E2026-5", "E2026-8", "E2026-3", "E2026-2"]
 
@@ -82,7 +84,7 @@ def test_with_no_game_left_the_list_is_empty(season, tmp_path):  # noqa: F811
 
 def test_a_game_difficulty_has_no_fixture_for_has_no_level():
     game = Game(game_code=7, season="E2026", round_number=3, phase="RS", date=None, home_code="BAS", away_code="MAD")
-    doc = club_pages.build(TEAMS, [game], [], display_name=str, players=[], played={}, names={}, difficulty={"clubs": {"BAS": []}})
+    doc = club_pages.build(TEAMS, [game], [], display_name=str, players=[], played={}, names={}, standings_doc=NO_STANDINGS, injuries_doc=NO_INJURIES, difficulty={"clubs": {"BAS": []}})
 
     assert doc["clubs"]["BAS"]["upcoming"] == [{"game": "E2026-7", "arena": None, "hour_confirmed": True, "level": None}]
 
@@ -119,6 +121,6 @@ def test_games_at_the_same_time_go_by_game_code():
              away_code="MAD", played=True, home_score=80, away_score=70)
         for code in (9, 4)
     ]
-    doc = club_pages.build(TEAMS, games, [], display_name=str, players=[], played={}, names={}, difficulty={"clubs": {}})
+    doc = club_pages.build(TEAMS, games, [], display_name=str, players=[], played={}, names={}, standings_doc=NO_STANDINGS, injuries_doc=NO_INJURIES, difficulty={"clubs": {}})
 
     assert doc["clubs"]["BAS"]["last_ten"] == ["E2026-4", "E2026-9"]

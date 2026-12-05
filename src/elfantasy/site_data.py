@@ -270,7 +270,7 @@ def build(
         "defence-vs-position.json": defence_doc,
         "club-pages.json": club_pages.build(
             state.teams, state.games, state.coaches, difficulty=difficulty_doc, display_name=display_name,
-            players=state.players, played=played, names=names),
+            players=state.players, played=played, names=names, standings_doc=standings_doc, injuries_doc=injuries_doc),
         "team-ratings.json": team_ratings.build([c["code"] for c in clubs], state.games, state.gamelog),
         **player_profile.build(state.players, players, all_players_doc, fantasy, blocks),
     }

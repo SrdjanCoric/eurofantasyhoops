@@ -15,7 +15,7 @@ beforeEach(() => localStorage.clear());
 const rows = (section: HTMLElement) => [...section.querySelectorAll<HTMLAnchorElement>(".list a.lr")];
 
 describe("the Overview cards", () => {
-  it("come in the mock-up's grid order, Roster full width after them", () => {
+  it("come in the mock-up's grid order, Injury report and Roster full width after them", () => {
     const doc = builtClub();
     const grid = doc.querySelector("#tab-overview .ovgrid")!;
     expect([...grid.children].map((c) => [c.getAttribute("data-fold-id"), c.className])).toEqual([
@@ -24,7 +24,8 @@ describe("the Overview cards", () => {
       ["cl-leaders", "card"],
       ["cl-ratings", "card wide"],
     ]);
-    expect(grid.nextElementSibling!.getAttribute("data-fold-id")).toBe("cl-roster");
+    expect(grid.nextElementSibling!.getAttribute("data-fold-id")).toBe("cl-injuries");
+    expect(grid.nextElementSibling!.nextElementSibling!.getAttribute("data-fold-id")).toBe("cl-roster");
   });
 });
 
@@ -202,12 +203,13 @@ describe("on a phone", () => {
 
   it("marks the five cards as collapsible sections with the mock-up's start states in the built page", () => {
     const doc = builtClub();
-    const marked = [...doc.querySelectorAll("[data-fold]")].map((s) => [s.getAttribute("data-fold-id"), s.getAttribute("data-fold")]);
+    const marked = [...doc.querySelectorAll("#tab-overview [data-fold]")].map((s) => [s.getAttribute("data-fold-id"), s.getAttribute("data-fold")]);
     expect(marked).toEqual([
       ["cl-upcoming", "open"],
       ["cl-form", "closed"],
       ["cl-leaders", "closed"],
       ["cl-ratings", "closed"],
+      ["cl-injuries", "closed"],
       ["cl-roster", "closed"],
     ]);
   });
