@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "member/prices.schema.json",
+  "title": "member/prices.json",
+  "description": "The expected next price change and the break-even score of every priced player, apart from the public price files so they can be locked. The rule: a player who played changes by slope x (fantasy points - k x price), rounded to the nearest 0.1 with a half away from zero; one who did not while his club played falls by 0.1; no price goes below 4.0. Slope and k are fitted on every build from the price history and this season's box scores.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["season", "after_round", "prices_as_of", "prices_round", "prices_current", "model", "players"],
+  "properties": {
+    "season": {"type": "string", "minLength": 1, "description": "League season code, as in meta.json."},
+    "after_round": {"type": ["integer", "null"], "minimum": 1, "description": "Round N, the round of the next unplayed game, after which the expected changes apply; null when nothing is left to play."},
+    "prices_as_of": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The fetched date of the price list the credits come from; null when the list gives none."},
+    "prices_round": {"type": ["integer", "null"], "minimum": 1, "description": "The round the price list's prices go into; null when the list gives none."},
+    "prices_current": {"type": "boolean", "description": "True when prices_round is round N; when false every expected change and break-even is null."},
+    "model": {
+      "description": "The fitted rule, or why there is none.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["available", "reason", "slope", "k", "played_moves", "exact_share", "first_round", "last_round"],
+          "properties": {
+            "available": {"const": true},
+            "reason": {"type": "null"},
+            "slope": {"type": "number", "minimum": 0.03, "maximum": 0.05, "description": "Credits per fantasy point."},
+            "k": {"type": "number", "minimum": 0.9, "maximum": 1.3, "description": "Fantasy points per credit of price that keep a price where it is."},
+            "played_moves": {"type": "integer", "minimum": 1, "description": "Round-to-round moves of players who played, which the fit used."},
+            "exact_share": {"type": "number", "minimum": 0.9, "maximum": 1, "description": "Share of those moves the rule gives exactly, to three decimals."},
+            "first_round": {"type": "integer", "minimum": 1, "description": "The earliest round played in a move the fit used."},
+            "last_round": {"type": "integer", "minimum": 1, "description": "The latest round played in a move the fit used."}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["available", "reason"],
+          "properties": {
+            "available": {"const": false},
+            "reason": {"enum": ["too_few_moves", "poor_fit"], "description": "Fewer than 300 played moves, or an exact share under 0.90."}
+          }
+        }
+      ]
+    },
+    "players": {
+      "type": "array",
+      "description": "Every row of the fantasy price list with a price whose fantasy id the identity file pins to a league player, by code.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "fantasy_id", "credits", "out", "projected_points", "expected_change", "expected_change_raw", "break_even", "break_even_any"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1, "description": "League player code."},
+          "fantasy_id": {"type": "integer", "description": "The fantasy game's player id."},
+          "credits": {"type": "number", "minimum": 0, "description": "His price going into round N, as in all-players.json."},
+          "out": {"type": "boolean", "description": "True when member/projections.json lists him Out for round N."},
+          "projected_points": {"type": ["number", "null"], "description": "His round-N projected fantasy points in member/projections.json, to one decimal; null when it has none."},
+          "expected_change": {"type": ["number", "null"], "description": "The rule's change after round N in credits: on his projected points, or -0.1 (0.0 at 4.0) when he is Out; null without a model, a current price list, an unplayed round-N game or, unless Out, a projection."},
+          "expected_change_raw": {"type": ["number", "null"], "description": "slope x (projected points - k x credits) before rounding and the floor, to four decimals; the expected change itself when he is Out; null when expected_change is."},
+          "break_even": {"type": ["number", "null"], "description": "The lowest score, in steps of 0.1, that keeps his price; null at 4.0 (see break_even_any), when he is Out, or without a model, a current price list or an unplayed round-N game."},
+          "break_even_any": {"type": "boolean", "description": "True when he is at 4.0, so any score keeps his price."}
+        }
+      }
+    }
+  }
+}

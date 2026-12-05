@@ -19,8 +19,8 @@ from jsonschema import Draft202012Validator
 
 from . import (all_players, box_scores, club_pages, compare, defence_vs_position, difficulty, fantasy_join, head_to_head, identity, injury_list,
                injury_page,
-               leaders, match_clubs, match_pages, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
-               player_profile, player_records, projection_rounds, round_awards, round_cards, round_picks, round_preview, site_status, standings,
+               leaders, match_clubs, match_pages, overrides, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
+               player_profile, player_records, price_model, projection_rounds, round_awards, round_cards, round_picks, round_preview, site_status, standings,
                team_advanced, team_ratings, value_board)
 from .analyze import LeagueState
 from .earlier_seasons import EarlierSeason
@@ -230,6 +230,10 @@ def build(
     next_opponents = {club: fixtures[0]["opponent"] for club, fixtures in difficulty_doc["clubs"].items() if fixtures}
     career_blocks = player_career.build(
         players, state.season, state.gamelog, earlier, short_names, next_opponents, season_label)
+    projections_doc = projection_rounds.build(
+        projection_rounds.loaded_injuries(state, injuries), now=now, injury_entries=injuries_doc["entries"],
+        difficulty_doc=difficulty_doc, player_difficulty_doc=player_difficulty_doc, played=played,
+        codes={p["code"] for p in players})
     blocks = {
         code: {
             "fantasy_points": fantasy_blocks[code]["fantasy_points"],
@@ -277,10 +281,11 @@ def build(
         "team-advanced.json": team_advanced.build([c["code"] for c in clubs], state.games, state.gamelog),
         compare.FILE: compare.build(
             players, played, games, all_players_doc, difficulty_doc, player_difficulty_doc, state.players),
-        projection_rounds.FILE: projection_rounds.build(
-            projection_rounds.loaded_injuries(state, injuries), now=now, injury_entries=injuries_doc["entries"],
-            difficulty_doc=difficulty_doc, player_difficulty_doc=player_difficulty_doc, played=played,
-            codes={p["code"] for p in players}),
+        projection_rounds.FILE: projections_doc,
+        price_model.FILE: price_model.build(
+            season=state.season, history=fantasy_join._history(), identity_doc=identity_doc, lines=state.gamelog,
+            positions=overrides.fantasy(), projections_doc=projections_doc, games=state.games,
+            clubs={p["code"]: p["club"] for p in players}, say=say),
         "matches.json": match_pages.build(
             [g["id"] for g in games], state.games, difficulty_doc=difficulty_doc, injuries_doc=injuries_doc,
             names=names, display_name=display_name),
