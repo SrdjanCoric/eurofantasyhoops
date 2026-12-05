@@ -1325,3 +1325,21 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .prices #price-table td:first-child .who>.mt{padding-left:35px}
   .prices .pr .why{font-size:13px}
 }
+
+/* the player page's "With and without teammates" card (components/PlayerTeammates; mock-up "With and
+   without teammates"). Two column groups split by a line, the picked teammate's row tinted; on a phone
+   the picker drops under the heading and the table scrolls inside the card, Teammate pinned. */
+.pl-teammates .ch{margin-bottom:4px}
+.pl-teammates .wo-pick{display:flex;align-items:center;gap:8px}
+.pl-teammates .wo-note{min-height:1.5em}
+.dt thead td.grp{text-align:center;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);padding:4px 10px;border-bottom:0}
+.dt .split{border-left:1px solid var(--line2)}
+/* tr.pick is a table row, not the flex row of the round cards' .pick */
+.dt tr.pick{display:table-row}
+.dt tr.pick td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+
+@media (max-width:720px){
+  .pl-teammates .wo-pick{flex-basis:100%;min-width:0;white-space:nowrap}
+  .pl-teammates .wo-pick .sel{flex:1 1 0;width:0;min-width:0}
+  .tw>table.dt tr.pick td:first-child{background:color-mix(in srgb,var(--accent) 11%,var(--card))}
+}

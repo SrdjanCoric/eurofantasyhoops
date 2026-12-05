@@ -16,6 +16,7 @@ import PlayerShotMap from "@/components/PlayerShotMap";
 import PlayerShotZones from "@/components/PlayerShotZones";
 import PlayerSplits from "@/components/PlayerSplits";
 import PlayerStatistics from "@/components/PlayerStatistics";
+import PlayerTeammates from "@/components/PlayerTeammates";
 import PlayerTrend from "@/components/PlayerTrend";
 import type { PlacedCard } from "@/components/PlayerSlots";
 import type { PlayerPageProps } from "@/lib/player-page";
@@ -42,5 +43,6 @@ export function playerCards(props: PlayerPageProps): PlacedCard[] {
     { slot: "pl-career", card: <PlayerCareer {...props.career} /> },
     { slot: "pl-awards", card: <PlayerAwards {...props.awards} /> },
     { slot: "pl-opponents", card: <PlayerOpponents {...props.opponents} /> },
+    { slot: "pl-teammates", card: <PlayerTeammates {...props.teammates} /> },
   ];
 }

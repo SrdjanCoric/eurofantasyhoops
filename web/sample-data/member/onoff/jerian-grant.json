@@ -1,0 +1,236 @@
+{
+ "player_code": "011204",
+ "season": "E2026",
+ "games_used": 13,
+ "games_excluded": 0,
+ "rows": [
+  {
+   "player_code": "010357",
+   "minutes_together": 139,
+   "together": {
+    "points": 13.8,
+    "rebounds": 3.2,
+    "assists": 6.3,
+    "pir": 17.6
+   },
+   "minutes_without": 46,
+   "without": {
+    "points": 22.8,
+    "rebounds": 4.4,
+    "assists": 5.3,
+    "pir": 21.1
+   },
+   "pir_change": -3.5
+  },
+  {
+   "player_code": "007866",
+   "minutes_together": 81,
+   "together": {
+    "points": 16.8,
+    "rebounds": 3.0,
+    "assists": 7.4,
+    "pir": 22.8
+   },
+   "minutes_without": 104,
+   "without": {
+    "points": 15.5,
+    "rebounds": 3.9,
+    "assists": 5.0,
+    "pir": 15.1
+   },
+   "pir_change": 7.7
+  },
+  {
+   "player_code": "012774",
+   "minutes_together": 74,
+   "together": {
+    "points": 12.9,
+    "rebounds": 3.8,
+    "assists": 5.4,
+    "pir": 12.4
+   },
+   "minutes_without": 110,
+   "without": {
+    "points": 18.2,
+    "rebounds": 3.3,
+    "assists": 6.6,
+    "pir": 22.6
+   },
+   "pir_change": -10.2
+  },
+  {
+   "player_code": "011209",
+   "minutes_together": 73,
+   "together": {
+    "points": 20.3,
+    "rebounds": 3.8,
+    "assists": 7.1,
+    "pir": 25.3
+   },
+   "minutes_without": 112,
+   "without": {
+    "points": 13.3,
+    "rebounds": 3.2,
+    "assists": 5.4,
+    "pir": 14.0
+   },
+   "pir_change": 11.3
+  },
+  {
+   "player_code": "008084",
+   "minutes_together": 68,
+   "together": {
+    "points": 17.1,
+    "rebounds": 3.5,
+    "assists": 7.7,
+    "pir": 24.2
+   },
+   "minutes_without": 116,
+   "without": {
+    "points": 15.5,
+    "rebounds": 3.4,
+    "assists": 5.2,
+    "pir": 15.1
+   },
+   "pir_change": 9.0
+  },
+  {
+   "player_code": "003842",
+   "minutes_together": 65,
+   "together": {
+    "points": 11.1,
+    "rebounds": 4.3,
+    "assists": 6.8,
+    "pir": 13.6
+   },
+   "minutes_without": 119,
+   "without": {
+    "points": 18.8,
+    "rebounds": 3.0,
+    "assists": 5.7,
+    "pir": 21.1
+   },
+   "pir_change": -7.5
+  },
+  {
+   "player_code": "008962",
+   "minutes_together": 60,
+   "together": {
+    "points": 9.3,
+    "rebounds": 3.3,
+    "assists": 2.7,
+    "pir": 4.7
+   },
+   "minutes_without": 124,
+   "without": {
+    "points": 19.3,
+    "rebounds": 3.5,
+    "assists": 7.7,
+    "pir": 25.1
+   },
+   "pir_change": -20.4
+  },
+  {
+   "player_code": "012712",
+   "minutes_together": 42,
+   "together": {
+    "points": 23.8,
+    "rebounds": 4.8,
+    "assists": 5.7,
+    "pir": 22.8
+   },
+   "minutes_without": 142,
+   "without": {
+    "points": 13.8,
+    "rebounds": 3.1,
+    "assists": 6.2,
+    "pir": 17.1
+   },
+   "pir_change": 5.7
+  },
+  {
+   "player_code": "006760",
+   "minutes_together": 40,
+   "together": {
+    "points": 21.8,
+    "rebounds": 3.0,
+    "assists": 8.9,
+    "pir": 25.7
+   },
+   "minutes_without": 144,
+   "without": {
+    "points": 14.5,
+    "rebounds": 3.6,
+    "assists": 5.3,
+    "pir": 16.4
+   },
+   "pir_change": 9.3
+  }
+ ],
+ "teammates": [
+  {
+   "player_code": "001926",
+   "games_missed": 9
+  },
+  {
+   "player_code": "003842",
+   "games_missed": 0
+  },
+  {
+   "player_code": "006544",
+   "games_missed": 12
+  },
+  {
+   "player_code": "006760",
+   "games_missed": 2
+  },
+  {
+   "player_code": "007527",
+   "games_missed": 1
+  },
+  {
+   "player_code": "007866",
+   "games_missed": 3
+  },
+  {
+   "player_code": "007975",
+   "games_missed": 0
+  },
+  {
+   "player_code": "008084",
+   "games_missed": 9
+  },
+  {
+   "player_code": "008811",
+   "games_missed": 6
+  },
+  {
+   "player_code": "008962",
+   "games_missed": 2
+  },
+  {
+   "player_code": "010357",
+   "games_missed": 0
+  },
+  {
+   "player_code": "011085",
+   "games_missed": 9
+  },
+  {
+   "player_code": "011209",
+   "games_missed": 6
+  },
+  {
+   "player_code": "012712",
+   "games_missed": 3
+  },
+  {
+   "player_code": "012774",
+   "games_missed": 6
+  },
+  {
+   "player_code": "015159",
+   "games_missed": 15
+  }
+ ]
+}

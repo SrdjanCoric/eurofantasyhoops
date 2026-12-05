@@ -1,0 +1,124 @@
+{
+ "player_code": "003783",
+ "season": "E2026",
+ "games_used": 8,
+ "games_excluded": 0,
+ "rows": [
+  {
+   "player_code": "014786",
+   "minutes_together": 57,
+   "together": {
+    "points": 4.2,
+    "rebounds": 2.8,
+    "assists": 6.3,
+    "pir": 7.7
+   },
+   "minutes_without": 46,
+   "without": {
+    "points": 8.8,
+    "rebounds": 0.0,
+    "assists": 2.6,
+    "pir": 2.6
+   },
+   "pir_change": 5.0
+  },
+  {
+   "player_code": "004554",
+   "minutes_together": 48,
+   "together": {
+    "points": 5.8,
+    "rebounds": 2.5,
+    "assists": 5.8,
+    "pir": 2.5
+   },
+   "minutes_without": 55,
+   "without": {
+    "points": 6.6,
+    "rebounds": 0.7,
+    "assists": 3.7,
+    "pir": 8.0
+   },
+   "pir_change": -5.6
+  },
+  {
+   "player_code": "006661",
+   "minutes_together": 43,
+   "together": {
+    "points": 7.4,
+    "rebounds": 0.0,
+    "assists": 3.7,
+    "pir": 5.6
+   },
+   "minutes_without": 60,
+   "without": {
+    "points": 5.3,
+    "rebounds": 2.7,
+    "assists": 5.3,
+    "pir": 5.3
+   },
+   "pir_change": 0.2
+  }
+ ],
+ "teammates": [
+  {
+   "player_code": "003091",
+   "games_missed": 3
+  },
+  {
+   "player_code": "004554",
+   "games_missed": 1
+  },
+  {
+   "player_code": "005763",
+   "games_missed": 7
+  },
+  {
+   "player_code": "006661",
+   "games_missed": 0
+  },
+  {
+   "player_code": "009025",
+   "games_missed": 1
+  },
+  {
+   "player_code": "009680",
+   "games_missed": 0
+  },
+  {
+   "player_code": "012233",
+   "games_missed": 15
+  },
+  {
+   "player_code": "013250",
+   "games_missed": 3
+  },
+  {
+   "player_code": "013285",
+   "games_missed": 2
+  },
+  {
+   "player_code": "013383",
+   "games_missed": 2
+  },
+  {
+   "player_code": "013403",
+   "games_missed": 7
+  },
+  {
+   "player_code": "014207",
+   "games_missed": 1
+  },
+  {
+   "player_code": "014785",
+   "games_missed": 9
+  },
+  {
+   "player_code": "014786",
+   "games_missed": 4
+  },
+  {
+   "player_code": "015550",
+   "games_missed": 14
+  }
+ ]
+}

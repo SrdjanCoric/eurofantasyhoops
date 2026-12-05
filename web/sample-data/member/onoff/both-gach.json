@@ -1,0 +1,258 @@
+{
+ "player_code": "013900",
+ "season": "E2026",
+ "games_used": 15,
+ "games_excluded": 0,
+ "rows": [
+  {
+   "player_code": "015166",
+   "minutes_together": 186,
+   "together": {
+    "points": 18.1,
+    "rebounds": 4.7,
+    "assists": 3.0,
+    "pir": 20.2
+   },
+   "minutes_without": 136,
+   "without": {
+    "points": 15.6,
+    "rebounds": 2.6,
+    "assists": 4.1,
+    "pir": 15.9
+   },
+   "pir_change": 4.3
+  },
+  {
+   "player_code": "009035",
+   "minutes_together": 154,
+   "together": {
+    "points": 18.7,
+    "rebounds": 2.1,
+    "assists": 4.4,
+    "pir": 20.3
+   },
+   "minutes_without": 168,
+   "without": {
+    "points": 15.5,
+    "rebounds": 5.5,
+    "assists": 2.6,
+    "pir": 16.7
+   },
+   "pir_change": 3.6
+  },
+  {
+   "player_code": "015165",
+   "minutes_together": 148,
+   "together": {
+    "points": 15.4,
+    "rebounds": 3.5,
+    "assists": 3.5,
+    "pir": 16.0
+   },
+   "minutes_without": 174,
+   "without": {
+    "points": 18.4,
+    "rebounds": 4.1,
+    "assists": 3.4,
+    "pir": 20.4
+   },
+   "pir_change": -4.5
+  },
+  {
+   "player_code": "015163",
+   "minutes_together": 122,
+   "together": {
+    "points": 19.6,
+    "rebounds": 5.2,
+    "assists": 2.0,
+    "pir": 20.3
+   },
+   "minutes_without": 200,
+   "without": {
+    "points": 15.4,
+    "rebounds": 3.0,
+    "assists": 4.4,
+    "pir": 17.2
+   },
+   "pir_change": 3.1
+  },
+  {
+   "player_code": "015164",
+   "minutes_together": 121,
+   "together": {
+    "points": 16.5,
+    "rebounds": 2.3,
+    "assists": 4.6,
+    "pir": 18.2
+   },
+   "minutes_without": 201,
+   "without": {
+    "points": 17.3,
+    "rebounds": 4.8,
+    "assists": 2.8,
+    "pir": 18.5
+   },
+   "pir_change": -0.4
+  },
+  {
+   "player_code": "015162",
+   "minutes_together": 120,
+   "together": {
+    "points": 17.7,
+    "rebounds": 5.0,
+    "assists": 3.0,
+    "pir": 22.0
+   },
+   "minutes_without": 202,
+   "without": {
+    "points": 16.6,
+    "rebounds": 3.2,
+    "assists": 3.8,
+    "pir": 16.2
+   },
+   "pir_change": 5.7
+  },
+  {
+   "player_code": "011980",
+   "minutes_together": 103,
+   "together": {
+    "points": 17.1,
+    "rebounds": 4.7,
+    "assists": 3.5,
+    "pir": 18.2
+   },
+   "minutes_without": 219,
+   "without": {
+    "points": 17.0,
+    "rebounds": 3.5,
+    "assists": 3.5,
+    "pir": 18.5
+   },
+   "pir_change": -0.2
+  },
+  {
+   "player_code": "012618",
+   "minutes_together": 99,
+   "together": {
+    "points": 17.4,
+    "rebounds": 5.7,
+    "assists": 3.2,
+    "pir": 19.8
+   },
+   "minutes_without": 223,
+   "without": {
+    "points": 16.9,
+    "rebounds": 3.0,
+    "assists": 3.6,
+    "pir": 17.8
+   },
+   "pir_change": 2.1
+  },
+  {
+   "player_code": "015161",
+   "minutes_together": 92,
+   "together": {
+    "points": 17.8,
+    "rebounds": 4.8,
+    "assists": 4.8,
+    "pir": 19.1
+   },
+   "minutes_without": 230,
+   "without": {
+    "points": 16.7,
+    "rebounds": 3.5,
+    "assists": 3.0,
+    "pir": 18.1
+   },
+   "pir_change": 1.0
+  },
+  {
+   "player_code": "006832",
+   "minutes_together": 42,
+   "together": {
+    "points": 10.5,
+    "rebounds": 0.0,
+    "assists": 2.9,
+    "pir": 3.8
+   },
+   "minutes_without": 280,
+   "without": {
+    "points": 18.0,
+    "rebounds": 4.4,
+    "assists": 3.6,
+    "pir": 20.6
+   },
+   "pir_change": -16.8
+  }
+ ],
+ "teammates": [
+  {
+   "player_code": "000229",
+   "games_missed": 10
+  },
+  {
+   "player_code": "003526",
+   "games_missed": 2
+  },
+  {
+   "player_code": "006832",
+   "games_missed": 5
+  },
+  {
+   "player_code": "007483",
+   "games_missed": 11
+  },
+  {
+   "player_code": "008161",
+   "games_missed": 15
+  },
+  {
+   "player_code": "009035",
+   "games_missed": 2
+  },
+  {
+   "player_code": "011980",
+   "games_missed": 0
+  },
+  {
+   "player_code": "012618",
+   "games_missed": 0
+  },
+  {
+   "player_code": "013269",
+   "games_missed": 10
+  },
+  {
+   "player_code": "014277",
+   "games_missed": 12
+  },
+  {
+   "player_code": "014597",
+   "games_missed": 14
+  },
+  {
+   "player_code": "015161",
+   "games_missed": 1
+  },
+  {
+   "player_code": "015162",
+   "games_missed": 4
+  },
+  {
+   "player_code": "015163",
+   "games_missed": 3
+  },
+  {
+   "player_code": "015164",
+   "games_missed": 1
+  },
+  {
+   "player_code": "015165",
+   "games_missed": 1
+  },
+  {
+   "player_code": "015166",
+   "games_missed": 3
+  }
+ ]
+}

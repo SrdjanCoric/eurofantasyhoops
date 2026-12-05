@@ -63,7 +63,8 @@ import {
 import { awardsCardProps, type AwardsCardProps } from "@/lib/round-awards";
 import { shotMapProps, type ShotMapProps } from "@/lib/shot-map";
 import { shotZonesProps, type ShotZonesProps } from "@/lib/shot-zones";
-import { siteDataDir, type ShotsFile, type SiteData } from "@/lib/site-data";
+import { siteDataDir, type OnOffFile, type ShotsFile, type SiteData } from "@/lib/site-data";
+import { teammatesProps, type TeammatesProps } from "@/lib/teammates";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
 export type PlayerProfile = {
@@ -116,6 +117,11 @@ export function readPlayerFile(slug: string, dataDir: string = siteDataDir()): P
 /** A member/shots/<slug>.json file. The build's data check has already checked it against its schema. */
 export function readShotsFile(slug: string, dataDir: string = siteDataDir()): ShotsFile {
   return JSON.parse(readFileSync(path.join(dataDir, "member", "shots", `${slug}.json`), "utf8")) as ShotsFile;
+}
+
+/** A member/onoff/<slug>.json file. The build's data check has already checked it against its schema. */
+export function readOnOffFile(slug: string, dataDir: string = siteDataDir()): OnOffFile {
+  return JSON.parse(readFileSync(path.join(dataDir, "member", "onoff", `${slug}.json`), "utf8")) as OnOffFile;
 }
 
 export type CardStat = { label: string; value: string };
@@ -232,6 +238,7 @@ export type PlayerPageProps = {
   opponents: OpponentsCardProps;
   shotMap: ShotMapProps;
   shotZones: ShotZonesProps;
+  teammates: TeammatesProps;
 };
 
 /** The page of the player with `slug`; null when players.json has no such player. */
@@ -262,5 +269,6 @@ export function playerPageProps(data: SiteData, slug: string, image: Image, data
     opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
     shotMap: shotMapProps(shots, data.meta.season_label),
     shotZones: shotZonesProps(shots.zones),
+    teammates: teammatesProps(readOnOffFile(slug, dataDir), data, file.profile.surname, image),
   };
 }

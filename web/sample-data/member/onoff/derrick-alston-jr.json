@@ -1,0 +1,236 @@
+{
+ "player_code": "014005",
+ "season": "E2026",
+ "games_used": 14,
+ "games_excluded": 1,
+ "rows": [
+  {
+   "player_code": "012707",
+   "minutes_together": 193,
+   "together": {
+    "points": 21.8,
+    "rebounds": 4.6,
+    "assists": 2.9,
+    "pir": 18.9
+   },
+   "minutes_without": 104,
+   "without": {
+    "points": 24.3,
+    "rebounds": 1.9,
+    "assists": 1.2,
+    "pir": 13.9
+   },
+   "pir_change": 5.0
+  },
+  {
+   "player_code": "014737",
+   "minutes_together": 169,
+   "together": {
+    "points": 21.8,
+    "rebounds": 2.8,
+    "assists": 3.1,
+    "pir": 14.0
+   },
+   "minutes_without": 128,
+   "without": {
+    "points": 23.8,
+    "rebounds": 4.7,
+    "assists": 1.3,
+    "pir": 21.3
+   },
+   "pir_change": -7.4
+  },
+  {
+   "player_code": "014416",
+   "minutes_together": 165,
+   "together": {
+    "points": 22.7,
+    "rebounds": 3.1,
+    "assists": 2.2,
+    "pir": 16.5
+   },
+   "minutes_without": 131,
+   "without": {
+    "points": 22.5,
+    "rebounds": 4.3,
+    "assists": 2.4,
+    "pir": 18.0
+   },
+   "pir_change": -1.5
+  },
+  {
+   "player_code": "014108",
+   "minutes_together": 135,
+   "together": {
+    "points": 29.1,
+    "rebounds": 2.4,
+    "assists": 2.4,
+    "pir": 22.9
+   },
+   "minutes_without": 162,
+   "without": {
+    "points": 17.3,
+    "rebounds": 4.7,
+    "assists": 2.2,
+    "pir": 12.3
+   },
+   "pir_change": 10.5
+  },
+  {
+   "player_code": "015029",
+   "minutes_together": 132,
+   "together": {
+    "points": 21.8,
+    "rebounds": 5.2,
+    "assists": 1.2,
+    "pir": 15.5
+   },
+   "minutes_without": 165,
+   "without": {
+    "points": 23.3,
+    "rebounds": 2.4,
+    "assists": 3.2,
+    "pir": 18.5
+   },
+   "pir_change": -3.0
+  },
+  {
+   "player_code": "013374",
+   "minutes_together": 129,
+   "together": {
+    "points": 15.8,
+    "rebounds": 5.0,
+    "assists": 2.8,
+    "pir": 10.2
+   },
+   "minutes_without": 168,
+   "without": {
+    "points": 27.9,
+    "rebounds": 2.6,
+    "assists": 1.9,
+    "pir": 22.4
+   },
+   "pir_change": -12.2
+  },
+  {
+   "player_code": "014738",
+   "minutes_together": 93,
+   "together": {
+    "points": 29.3,
+    "rebounds": 3.9,
+    "assists": 2.2,
+    "pir": 25.9
+   },
+   "minutes_without": 204,
+   "without": {
+    "points": 19.6,
+    "rebounds": 3.5,
+    "assists": 2.4,
+    "pir": 13.1
+   },
+   "pir_change": 12.7
+  },
+  {
+   "player_code": "011837",
+   "minutes_together": 60,
+   "together": {
+    "points": 15.4,
+    "rebounds": 4.7,
+    "assists": 2.0,
+    "pir": 11.4
+   },
+   "minutes_without": 237,
+   "without": {
+    "points": 24.5,
+    "rebounds": 3.4,
+    "assists": 2.4,
+    "pir": 18.6
+   },
+   "pir_change": -7.1
+  },
+  {
+   "player_code": "014802",
+   "minutes_together": 58,
+   "together": {
+    "points": 32.1,
+    "rebounds": 1.4,
+    "assists": 1.4,
+    "pir": 26.7
+   },
+   "minutes_without": 238,
+   "without": {
+    "points": 20.3,
+    "rebounds": 4.2,
+    "assists": 2.5,
+    "pir": 14.8
+   },
+   "pir_change": 11.9
+  }
+ ],
+ "teammates": [
+  {
+   "player_code": "001844",
+   "games_missed": 2
+  },
+  {
+   "player_code": "003527",
+   "games_missed": 13
+  },
+  {
+   "player_code": "006707",
+   "games_missed": 6
+  },
+  {
+   "player_code": "009400",
+   "games_missed": 14
+  },
+  {
+   "player_code": "011837",
+   "games_missed": 3
+  },
+  {
+   "player_code": "012113",
+   "games_missed": 15
+  },
+  {
+   "player_code": "012707",
+   "games_missed": 0
+  },
+  {
+   "player_code": "013028",
+   "games_missed": 15
+  },
+  {
+   "player_code": "013374",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014108",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014219",
+   "games_missed": 7
+  },
+  {
+   "player_code": "014416",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014737",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014738",
+   "games_missed": 3
+  },
+  {
+   "player_code": "014802",
+   "games_missed": 0
+  },
+  {
+   "player_code": "015029",
+   "games_missed": 0
+  }
+ ]
+}

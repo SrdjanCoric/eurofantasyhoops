@@ -1,0 +1,306 @@
+"""``elfantasy site-data`` writes ``member/onoff/<page slug>.json`` for every player page.
+
+The command runs on the captured season feed as in ``test_site_data``. The end-to-end tests add six
+copies of the captured game 1 (Crvena Zvezda against Zalgiris) to the schedule, read its box score
+(``samples/E2026-game-1-stats.json``) and rebuild its play-by-play (``samples/playbyplay-E2026-0001.json``)
+with the reader's own check, and put its Zalgiris players on the Zalgiris roster. The rule tests call
+the builder with small rebuilt games made by hand. Nothing reaches the network.
+"""
+
+from __future__ import annotations
+
+import copy
+import dataclasses
+import json
+from pathlib import Path
+
+import jsonschema
+import pytest
+
+import test_site_data
+from elfantasy import gamelog, onoff, onoff_files, playbyplay
+from elfantasy.models import Game
+from elfantasy.playbyplay import Event, LeftOut, Play, Stint, UsedGame
+from test_site_data import league, no_network  # noqa: F401  (fixtures)
+
+SCHEMA = json.loads((test_site_data.SCHEMAS / "member" / "onoff.schema.json").read_text(encoding="utf-8"))
+SAMPLE = Path(__file__).resolve().parents[1] / "web" / "sample-data"
+PLAY_BY_PLAY = (test_site_data.SAMPLES / "playbyplay-E2026-0001.json").read_text(encoding="utf-8")
+BOX = json.loads((test_site_data.SAMPLES / "E2026-game-1-stats.json").read_text(encoding="utf-8"))
+VALANCIUNAS = "000898"
+#: In the identity file, but on no sample roster and in no sample box score.
+MIROTIC = "000796"
+CODES = (901, 902, 903, 904, 905, 906)
+#: Keys only the on/off files carry.
+ONOFF_KEYS = ("minutes_together", "minutes_without", "pir_change", "games_missed", "games_excluded")
+
+
+def players(out: Path) -> list[dict]:
+    return json.loads((out / "players.json").read_text(encoding="utf-8"))["players"]
+
+
+def onoff_file(out: Path, code: str) -> dict:
+    slug = next(p["slug"] for p in players(out) if p["code"] == code)
+    return json.loads((out / "member" / "onoff" / f"{slug}.json").read_text(encoding="utf-8"))
+
+
+def _club(feed: dict, code: str) -> dict:
+    return next(
+        side["club"] for row in feed["games"]["data"] for side in (row["local"], row["road"])
+        if side["club"]["code"] == code
+    )
+
+
+def sample_season(league, codes=CODES) -> tuple[list[Game], list[gamelog.Line]]:
+    """Games ``codes`` as played copies of the captured game 1, Zvezda at home to Zalgiris, in the
+    schedule; their box-score lines served; their play-by-play rebuilt and served; and every
+    Zalgiris player of the box score on the Zalgiris roster."""
+    rows = league.feed["games"]["data"]
+    template = next(row for row in rows if row["gameCode"] == 80)
+    red, zal = _club(league.feed, "RED"), _club(league.feed, "ZAL")
+    games = []
+    for code in codes:
+        row = copy.deepcopy(template)
+        row.update(id=f"copy-{code}", identifier=f"E2026_{code}", gameCode=code, played=True)
+        row["local"]["club"], row["road"]["club"] = copy.deepcopy(red), copy.deepcopy(zal)
+        row["local"]["score"] = row["local"]["standingsScore"] = 77
+        row["road"]["score"] = row["road"]["standingsScore"] = 83
+        rows.append(row)
+        games.append(Game(game_code=code, season="E2026", round_number=row["round"], phase="RS", date=None,
+                          home_code="RED", away_code="ZAL", played=True, home_score=77, away_score=83))
+    lines = [line for game in games for line in gamelog._lines(game, BOX)]
+    events = playbyplay.parse(PLAY_BY_PLAY)
+    league.playbyplay = [playbyplay.check(game, events, lines) for game in games]
+    people = league.feed["people"]["data"]
+    template_person = people[0]
+    for line in lines:
+        if line.team_code == "ZAL" and line.game_code == codes[0]:
+            person = copy.deepcopy(template_person)
+            person["person"]["code"], person["person"]["name"] = line.player_code, line.player_name
+            person["club"] = copy.deepcopy(zal)
+            people.append(person)
+    league.lines = lines
+    return games, lines
+
+
+# --- One file per player page ---------------------------------------------------------
+
+
+def test_every_player_page_gets_an_onoff_file_that_passes_the_schema(league, tmp_path):
+    sample_season(league)
+
+    assert test_site_data.run(tmp_path) == 0
+
+    folder = tmp_path / "member" / "onoff"
+    assert sorted(p.name for p in folder.iterdir()) == sorted(f"{p['slug']}.json" for p in players(tmp_path))
+    for path in folder.iterdir():
+        jsonschema.Draft202012Validator(SCHEMA).validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def test_a_file_holds_the_rows_of_the_real_play_by_play_rounded_in_the_reader_order(league, tmp_path):
+    games, lines = sample_season(league)
+
+    assert test_site_data.run(tmp_path) == 0
+    doc = onoff_file(tmp_path, VALANCIUNAS)
+
+    names = {p["code"]: p["name"] for p in players(tmp_path)
+             if p["club"] == "ZAL" and p["code"] != VALANCIUNAS}
+    expected = onoff.on_off(VALANCIUNAS, "ZAL", names, league.playbyplay, lines)
+    assert all(isinstance(g, UsedGame) for g in league.playbyplay)
+    assert (doc["player_code"], doc["season"]) == (VALANCIUNAS, "E2026")
+    assert (doc["games_used"], doc["games_excluded"]) == (6, 0)
+    assert len(doc["rows"]) == len(expected.teammates) == 3
+    for row, mate in zip(doc["rows"], expected.teammates):
+        assert row == {
+            "player_code": mate.player_code,
+            "minutes_together": round(mate.minutes_together),
+            "together": {k: round(getattr(mate.together, k), 1) for k in ("points", "rebounds", "assists", "pir")},
+            "minutes_without": round(mate.minutes_without),
+            "without": {k: round(getattr(mate.without, k), 1) for k in ("points", "rebounds", "assists", "pir")},
+            "pir_change": round(mate.pir_change, 1),
+        }
+    assert isinstance(doc["rows"][0]["minutes_together"], int)
+
+
+def test_teammates_are_every_other_player_on_his_clubs_current_roster_with_games_missed(league, tmp_path):
+    games, lines = sample_season(league)
+    zalgiris = sorted({l.player_code for l in lines if l.team_code == "ZAL"} - {VALANCIUNAS})
+    # One of them sat out game 903 with no line at all, another has a line of zero minutes in game 904.
+    gone, benched = zalgiris[0], zalgiris[1]
+    league.lines = [
+        dataclasses.replace(l, minutes=0.0) if (l.player_code, l.game_code) == (benched, 904) else l
+        for l in lines if (l.player_code, l.game_code) != (gone, 903)
+    ]
+
+    assert test_site_data.run(tmp_path) == 0
+    doc = onoff_file(tmp_path, VALANCIUNAS)
+
+    missed = {t["player_code"]: t["games_missed"] for t in doc["teammates"]}
+    assert sorted(missed) == zalgiris  # a Zvezda player of the same games is not his teammate
+    # Game 80 against Virtus is played in the schedule but has no lines here, so all of them missed it.
+    assert missed[gone] == 2 and missed[benched] == 2
+    assert all(missed[code] == 1 for code in zalgiris if code not in (gone, benched))
+
+
+def test_a_rostered_teammate_with_no_line_has_missed_every_played_game_of_the_club(league, tmp_path):
+    sample_season(league)
+    zal = _club(league.feed, "ZAL")
+    person = copy.deepcopy(league.feed["people"]["data"][0])
+    person["person"]["code"], person["person"]["name"] = MIROTIC, "MIROTIC, NIKOLA"
+    person["club"] = zal
+    league.feed["people"]["data"].append(person)
+
+    assert test_site_data.run(tmp_path) == 0
+    doc = onoff_file(tmp_path, VALANCIUNAS)
+
+    played = [g for g in json.loads((tmp_path / "games.json").read_text(encoding="utf-8"))["games"]
+              if g["played"] and "ZAL" in (g["home"], g["away"])]
+    missed = {t["player_code"]: t["games_missed"] for t in doc["teammates"]}
+    assert missed[MIROTIC] == len(played) == 6 + 1  # the six copies and game 80
+
+
+def test_left_out_games_are_counted(league, tmp_path):
+    sample_season(league)
+    league.playbyplay[5] = LeftOut(906, "no-play-by-play")
+
+    assert test_site_data.run(tmp_path) == 0
+    doc = onoff_file(tmp_path, VALANCIUNAS)
+
+    assert (doc["games_used"], doc["games_excluded"]) == (5, 1)
+
+
+def test_nothing_of_the_onoff_files_appears_outside_member(league, tmp_path):
+    sample_season(league)
+
+    assert test_site_data.run(tmp_path) == 0
+
+    assert onoff_file(tmp_path, VALANCIUNAS)["rows"]
+    for path in tmp_path.rglob("*.json"):
+        if path.relative_to(tmp_path).parts[0] == "member":
+            continue
+        text = path.read_text(encoding="utf-8")
+        assert not any(f'"{key}"' in text for key in ONOFF_KEYS), path
+
+
+def test_the_command_reads_the_play_by_play_of_the_season_and_says_how_many_files_it_wrote(league, tmp_path, capsys):
+    sample_season(league)
+
+    assert test_site_data.run(tmp_path, "--no-cache") == 0
+
+    [(season, games, lines, ttl)] = league.playbyplay_reads
+    assert season == "E2026" and ttl == 0
+    assert {g.game_code for g in games} >= set(CODES)
+    assert lines == league.lines
+    said = " ".join(capsys.readouterr().out.split())
+    count = len(players(tmp_path))
+    assert f"{count} player files, {count} shot files, {count} on/off files and" in said
+
+
+# --- The rules, on games made by hand -------------------------------------------------
+
+A, B, C = "A", "B", "C"
+PLAYERS = [
+    {"code": A, "slug": "a", "club": "RED", "name": "Al Able"},
+    {"code": B, "slug": "b", "club": "RED", "name": "Bo Baker"},
+    {"code": C, "slug": "c", "club": "RED", "name": "Cy Cole"},
+    {"code": "Z", "slug": "z", "club": "ZAL", "name": "Zed Zane"},
+]
+
+
+def _game(code: int, home: str = "RED", away: str = "ZAL", played: bool = True) -> Game:
+    return Game(game_code=code, season="E2026", round_number=code, phase="RS", date=None,
+                home_code=home, away_code=away, played=played)
+
+
+def _line(code: str, game: int, minutes: float = 30.0, team: str = "RED") -> gamelog.Line:
+    return gamelog.Line(
+        player_code=code, player_name=code, team_code=team, game_code=game, round_number=game,
+        opponent="ZAL", home=True, won=True, started=False, minutes=minutes, pir=0, points=0,
+        rebounds=0, assists=0, steals=0, turnovers=0, blocks=0, fouls_drawn=0, fouls_committed=0,
+    )
+
+
+def _steals(n: int, court: set[str]) -> tuple[Play, ...]:
+    return tuple(Play(Event(1, 100, "RED", A, "ST"), frozenset(court)) for _ in range(n))
+
+
+def test_pir_change_is_rounded_from_the_unrounded_difference():
+    # 41 minutes each side: 1 PIR together is 0.976 per 40, 3 without is 2.927; the change is -1.951.
+    game = UsedGame(1, (Stint(2460, frozenset({A, B})), Stint(2460, frozenset({A}))),
+                    _steals(1, {A, B}) + _steals(3, {A}))
+    files = onoff_files.build(PLAYERS, "E2026", {A, B, C}, [_game(1)], [game], [_line(A, 1), _line(B, 1)])
+
+    [row] = files["member/onoff/a.json"]["rows"]
+    assert (row["together"]["pir"], row["without"]["pir"]) == (1.0, 2.9)
+    assert row["pir_change"] == -2.0
+    assert (row["minutes_together"], row["minutes_without"]) == (41, 41)
+
+
+def test_a_change_that_rounds_to_zero_is_written_as_plain_zero():
+    game = UsedGame(1, (Stint(2400, frozenset({A, B})), Stint(2400, frozenset({A}))),
+                    _steals(1, {A, B}) + _steals(1, {A}))
+    files = onoff_files.build(PLAYERS, "E2026", {A, B, C}, [_game(1)], [game], [_line(A, 1), _line(B, 1)])
+
+    [row] = files["member/onoff/a.json"]["rows"]
+    assert row["pir_change"] == 0.0
+    assert json.dumps(row["pir_change"]) == "0.0"
+
+
+def test_games_missed_counts_the_clubs_played_games_without_minutes_above_zero():
+    games = [_game(1), _game(2, home="ZAL", away="RED"), _game(3), _game(4, played=False), _game(5, "ZAL", "BAR")]
+    lines = [_line(A, 1), _line(A, 2), _line(A, 3),
+             _line(B, 1), _line(B, 2, minutes=0.0),
+             _line(C, 5, team="ZAL")]  # a game of other clubs does not count
+    files = onoff_files.build(PLAYERS, "E2026", {A, B, C}, games, [], lines)
+
+    doc = files["member/onoff/a.json"]
+    assert doc["teammates"] == [{"player_code": B, "games_missed": 2}, {"player_code": C, "games_missed": 3}]
+    assert doc["rows"] == [] and doc["games_used"] == 0
+
+
+def test_only_players_on_the_current_roster_are_teammates():
+    files = onoff_files.build(PLAYERS, "E2026", {A, C}, [_game(1)], [], [_line(A, 1)])
+
+    assert [t["player_code"] for t in files["member/onoff/a.json"]["teammates"]] == [C]
+    assert [t["player_code"] for t in files["member/onoff/z.json"]["teammates"]] == []
+
+
+# --- The committed sample data --------------------------------------------------------
+
+
+def test_the_sample_data_holds_a_valid_onoff_file_for_every_sample_player():
+    folder = SAMPLE / "member" / "onoff"
+    sample_players = json.loads((SAMPLE / "players.json").read_text(encoding="utf-8"))["players"]
+    codes = {p["code"] for p in sample_players}
+
+    assert sorted(p.name for p in folder.iterdir()) == sorted(f"{p['slug']}.json" for p in sample_players)
+    rows = 0
+    for player in sample_players:
+        doc = json.loads((folder / f"{player['slug']}.json").read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator(SCHEMA).validate(doc)
+        assert doc["player_code"] == player["code"]
+        assert {t["player_code"] for t in doc["teammates"]} <= codes
+        assert {r["player_code"] for r in doc["rows"]} <= {t["player_code"] for t in doc["teammates"]}
+        rows += len(doc["rows"])
+    assert rows > 1000
+
+
+def test_no_sample_file_outside_member_holds_an_onoff_key():
+    for path in SAMPLE.rglob("*.json"):
+        if path.relative_to(SAMPLE).parts[0] == "member":
+            continue
+        text = path.read_text(encoding="utf-8")
+        assert not any(f'"{key}"' in text for key in ONOFF_KEYS), path
+
+
+@pytest.fixture(autouse=True)
+def _reads(league, monkeypatch):
+    """Record every play-by-play read the command makes."""
+    league.playbyplay_reads = []
+    served = playbyplay.fetch
+
+    def fetch(season, games, lines, **kwargs):
+        league.playbyplay_reads.append((season, list(games), list(lines), kwargs.get("ttl")))
+        return served(season, games, lines, **kwargs)
+
+    monkeypatch.setattr(playbyplay, "fetch", fetch)

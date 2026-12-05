@@ -594,7 +594,8 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     from datetime import date, datetime, timezone
     from pathlib import Path
 
-    from . import box_scores, earlier_seasons, identity, injury_list, overrides, shot_map, shots, site_data, site_images
+    from . import (box_scores, earlier_seasons, identity, injury_list, onoff_files, overrides, playbyplay, shot_map, shots,
+                   site_data, site_images)
 
     try:
         images = site_images.enabled()
@@ -617,10 +618,11 @@ def cmd_site_data(args: argparse.Namespace) -> int:
         ttl=0 if args.no_cache else None, today=date.today(),
     )
     season_shots = shots.fetch(state.season, state.games, ttl=0 if args.no_cache else None)
+    rebuilt = playbyplay.fetch(state.season, state.games, state.gamelog, ttl=0 if args.no_cache else None)
     try:
         files = site_data.build(
             state, identity_doc, club_table, now=datetime.now(timezone.utc), injuries=injuries, earlier=earlier,
-            shots=season_shots, say=lambda line: console.print(line, soft_wrap=True, markup=False),
+            shots=season_shots, rebuilt=rebuilt, say=lambda line: console.print(line, soft_wrap=True, markup=False),
         )
         site_data.check(files)
     except site_data.Refusal as refusal:
@@ -635,9 +637,11 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     per_player = [name for name in files if name.startswith(site_data.PLAYER_FOLDER)]
     per_game = [name for name in files if name.startswith(box_scores.FOLDER)]
     per_shots = [name for name in files if name.startswith(shot_map.FOLDER)]
-    shared = [name for name in files if name not in {*per_player, *per_game, *per_shots}]
+    per_onoff = [name for name in files if name.startswith(onoff_files.FOLDER)]
+    shared = [name for name in files if name not in {*per_player, *per_game, *per_shots, *per_onoff}]
     console.print(
-        f"Wrote {', '.join(shared)} and {len(per_player)} player files, {len(per_shots)} shot files and "
+        f"Wrote {', '.join(shared)} and {len(per_player)} player files, {len(per_shots)} shot files, "
+        f"{len(per_onoff)} on/off files and "
         f"{len(per_game)} box scores "
         f"to [bold]{out}[/bold] — "
         f"{len(files['clubs.json']['clubs'])} clubs, "

@@ -1,0 +1,69 @@
+{
+ "player_code": "010754",
+ "season": "E2026",
+ "games_used": 0,
+ "games_excluded": 0,
+ "rows": [],
+ "teammates": [
+  {
+   "player_code": "000796",
+   "games_missed": 4
+  },
+  {
+   "player_code": "005596",
+   "games_missed": 15
+  },
+  {
+   "player_code": "006643",
+   "games_missed": 0
+  },
+  {
+   "player_code": "010545",
+   "games_missed": 0
+  },
+  {
+   "player_code": "010581",
+   "games_missed": 0
+  },
+  {
+   "player_code": "011214",
+   "games_missed": 1
+  },
+  {
+   "player_code": "011217",
+   "games_missed": 0
+  },
+  {
+   "player_code": "011706",
+   "games_missed": 3
+  },
+  {
+   "player_code": "012608",
+   "games_missed": 0
+  },
+  {
+   "player_code": "012738",
+   "games_missed": 8
+  },
+  {
+   "player_code": "013384",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014115",
+   "games_missed": 3
+  },
+  {
+   "player_code": "014739",
+   "games_missed": 8
+  },
+  {
+   "player_code": "014740",
+   "games_missed": 2
+  },
+  {
+   "player_code": "014741",
+   "games_missed": 2
+  }
+ ]
+}

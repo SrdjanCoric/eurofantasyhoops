@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "member/onoff.schema.json",
+  "title": "member/onoff/<page slug>.json",
+  "description": "One player's numbers per 40 minutes with and without each teammate on the court, apart from the public player files so it can be locked. Worked out from the play-by-play of the games he played for his current club that the reader could use. One file per player in players.json, named by his page slug.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["player_code", "season", "games_used", "games_excluded", "rows", "teammates"],
+  "properties": {
+    "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+    "season": {"type": "string", "minLength": 1, "description": "League season code, as in meta.json."},
+    "games_used": {"type": "integer", "minimum": 0, "description": "Games he played for his current club whose play-by-play was used."},
+    "games_excluded": {"type": "integer", "minimum": 0, "description": "Games he played for his current club that were left out because the play-by-play record is incomplete or does not agree with the box score."},
+    "rows": {
+      "type": "array",
+      "description": "One row per teammate with at least 40 minutes on the court with him and 40 without, most minutes together first, ties by name. Minutes are whole; every other number has one decimal.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["player_code", "minutes_together", "together", "minutes_without", "without", "pir_change"],
+        "properties": {
+          "player_code": {"type": "string", "minLength": 1, "description": "The teammate's league player code."},
+          "minutes_together": {"type": "integer", "minimum": 0, "description": "Minutes both were on the court."},
+          "together": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["points", "rebounds", "assists", "pir"],
+            "description": "His numbers per 40 minutes while the teammate was on the court.",
+            "properties": {
+              "points": {"type": "number"},
+              "rebounds": {"type": "number"},
+              "assists": {"type": "number"},
+              "pir": {"type": "number"}
+            }
+          },
+          "minutes_without": {"type": "integer", "minimum": 0, "description": "Minutes he was on the court and the teammate was not."},
+          "without": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["points", "rebounds", "assists", "pir"],
+            "description": "His numbers per 40 minutes while the teammate was off the court.",
+            "properties": {
+              "points": {"type": "number"},
+              "rebounds": {"type": "number"},
+              "assists": {"type": "number"},
+              "pir": {"type": "number"}
+            }
+          },
+          "pir_change": {"type": "number", "description": "PIR together minus PIR without, rounded from the unrounded difference."}
+        }
+      }
+    },
+    "teammates": {
+      "type": "array",
+      "description": "Every other player on his club's current roster, in players.json order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["player_code", "games_missed"],
+        "properties": {
+          "player_code": {"type": "string", "minLength": 1, "description": "The teammate's league player code."},
+          "games_missed": {"type": "integer", "minimum": 0, "description": "The club's played EuroLeague games this season in which the teammate has no box-score line with minutes above zero, for any reason."}
+        }
+      }
+    }
+  }
+}

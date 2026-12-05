@@ -491,6 +491,26 @@ export type ShotsFile = {
   situations: ShotSituation[];
   zones: ShotZones;
 };
+/** One player's numbers per 40 minutes on one side of member/onoff/<slug>.json, one decimal. */
+export type OnOffSide = { points: number; rebounds: number; assists: number; pir: number };
+/** One teammate row of member/onoff/<slug>.json: whole minutes, per-40 numbers and the PIR change. */
+export type OnOffRow = {
+  player_code: string;
+  minutes_together: number;
+  together: OnOffSide;
+  minutes_without: number;
+  without: OnOffSide;
+  pir_change: number;
+};
+/** member/onoff/<slug>.json: one player's numbers with and without each teammate, kept apart from the public player files so they can be locked. */
+export type OnOffFile = {
+  player_code: string;
+  season: string;
+  games_used: number;
+  games_excluded: number;
+  rows: OnOffRow[];
+  teammates: { player_code: string; games_missed: number }[];
+};
 /** One priced player of member/prices.json. */
 export type PriceEntry = {
   code: string;
@@ -563,6 +583,7 @@ const PER_ITEM = [
   { folder: "players", schema: "player.schema.json" },
   { folder: "box-scores", schema: "box-score.schema.json" },
   { folder: "member/shots", schema: "member/shots.schema.json" },
+  { folder: "member/onoff", schema: "member/onoff.schema.json" },
 ];
 const SCHEMA_SUFFIX = ".schema.json";
 

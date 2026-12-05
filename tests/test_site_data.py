@@ -20,7 +20,7 @@ import jsonschema
 import pytest
 import requests
 
-from elfantasy import analyze, api, cli, config, gamelog, identity, injury_list, shots, site_data
+from elfantasy import analyze, api, cli, config, gamelog, identity, injury_list, playbyplay, shots, site_data
 from elfantasy.models import Game
 
 SAMPLES = Path(__file__).parent / "samples"
@@ -60,6 +60,8 @@ class League:
         self.lines: list[gamelog.Line] = []
         #: The shot records the shot reader returns for the season.
         self.shots: list[shots.Shot] = []
+        #: The rebuilt or left-out games the play-by-play reader returns for the season.
+        self.playbyplay: list[playbyplay.UsedGame | playbyplay.LeftOut] = []
         self.season = "E2026"
         #: The cache lifetime each box-score read was asked for.
         self.ttls: list[int | None] = []
@@ -92,6 +94,10 @@ def league(monkeypatch) -> League:
     monkeypatch.setattr(gamelog, "fetch", fetch)
     monkeypatch.setattr(
         shots, "fetch", lambda season, games, **kwargs: list(served.shots) if season == served.season else []
+    )
+    monkeypatch.setattr(
+        playbyplay, "fetch",
+        lambda season, games, lines, **kwargs: list(served.playbyplay) if season == served.season else [],
     )
     return served
 
@@ -383,16 +389,16 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 3, "player.schema.json": 27, "difficulty.schema.json": 6, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/projections.schema.json": 3, "member/shots.schema.json": 5, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
+OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 3, "player.schema.json": 27, "difficulty.schema.json": 6, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 5, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
     # player.schema.json checks every file in players/, box-score.schema.json every file in box-scores/
-    # and member/shots.schema.json every file in member/shots/.
+    # member/shots.schema.json every file in member/shots/ and member/onoff.schema.json every file in member/onoff/.
     schemas = sorted(SCHEMAS.rglob("*.schema.json"))
     assert [p.relative_to(SCHEMAS).as_posix() for p in schemas] == sorted(
         [name.replace(".json", ".schema.json") for name in FILES]
-        + ["player.schema.json", "box-score.schema.json", "member/shots.schema.json"]
+        + ["player.schema.json", "box-score.schema.json", "member/shots.schema.json", "member/onoff.schema.json"]
     )
     for path in schemas:
         schema = json.loads(path.read_text(encoding="utf-8"))

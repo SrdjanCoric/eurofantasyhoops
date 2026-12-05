@@ -1,0 +1,236 @@
+{
+ "player_code": "012707",
+ "season": "E2026",
+ "games_used": 14,
+ "games_excluded": 1,
+ "rows": [
+  {
+   "player_code": "014005",
+   "minutes_together": 193,
+   "together": {
+    "points": 21.2,
+    "rebounds": 3.7,
+    "assists": 10.2,
+    "pir": 21.8
+   },
+   "minutes_without": 97,
+   "without": {
+    "points": 22.4,
+    "rebounds": 3.3,
+    "assists": 7.5,
+    "pir": 12.8
+   },
+   "pir_change": 8.9
+  },
+  {
+   "player_code": "014737",
+   "minutes_together": 185,
+   "together": {
+    "points": 23.0,
+    "rebounds": 3.0,
+    "assists": 9.8,
+    "pir": 22.8
+   },
+   "minutes_without": 105,
+   "without": {
+    "points": 19.1,
+    "rebounds": 4.6,
+    "assists": 8.4,
+    "pir": 11.8
+   },
+   "pir_change": 10.9
+  },
+  {
+   "player_code": "014416",
+   "minutes_together": 183,
+   "together": {
+    "points": 20.8,
+    "rebounds": 3.3,
+    "assists": 10.1,
+    "pir": 19.9
+   },
+   "minutes_without": 107,
+   "without": {
+    "points": 22.9,
+    "rebounds": 4.1,
+    "assists": 7.9,
+    "pir": 16.9
+   },
+   "pir_change": 3.1
+  },
+  {
+   "player_code": "014108",
+   "minutes_together": 131,
+   "together": {
+    "points": 19.8,
+    "rebounds": 4.6,
+    "assists": 11.0,
+    "pir": 18.3
+   },
+   "minutes_without": 158,
+   "without": {
+    "points": 23.0,
+    "rebounds": 2.8,
+    "assists": 7.8,
+    "pir": 19.2
+   },
+   "pir_change": -0.9
+  },
+  {
+   "player_code": "015029",
+   "minutes_together": 126,
+   "together": {
+    "points": 24.1,
+    "rebounds": 4.1,
+    "assists": 8.2,
+    "pir": 18.0
+   },
+   "minutes_without": 163,
+   "without": {
+    "points": 19.6,
+    "rebounds": 3.2,
+    "assists": 10.1,
+    "pir": 19.4
+   },
+   "pir_change": -1.3
+  },
+  {
+   "player_code": "013374",
+   "minutes_together": 113,
+   "together": {
+    "points": 23.7,
+    "rebounds": 2.8,
+    "assists": 8.5,
+    "pir": 24.8
+   },
+   "minutes_without": 176,
+   "without": {
+    "points": 20.2,
+    "rebounds": 4.1,
+    "assists": 9.8,
+    "pir": 15.0
+   },
+   "pir_change": 9.8
+  },
+  {
+   "player_code": "014738",
+   "minutes_together": 77,
+   "together": {
+    "points": 18.7,
+    "rebounds": 3.6,
+    "assists": 7.8,
+    "pir": 4.7
+   },
+   "minutes_without": 212,
+   "without": {
+    "points": 22.6,
+    "rebounds": 3.6,
+    "assists": 9.8,
+    "pir": 23.9
+   },
+   "pir_change": -19.3
+  },
+  {
+   "player_code": "011837",
+   "minutes_together": 70,
+   "together": {
+    "points": 19.5,
+    "rebounds": 2.9,
+    "assists": 6.3,
+    "pir": 14.3
+   },
+   "minutes_without": 220,
+   "without": {
+    "points": 22.2,
+    "rebounds": 3.8,
+    "assists": 10.2,
+    "pir": 20.2
+   },
+   "pir_change": -5.9
+  },
+  {
+   "player_code": "001844",
+   "minutes_together": 46,
+   "together": {
+    "points": 18.5,
+    "rebounds": 4.4,
+    "assists": 6.2,
+    "pir": 7.0
+   },
+   "minutes_without": 244,
+   "without": {
+    "points": 22.1,
+    "rebounds": 3.4,
+    "assists": 9.8,
+    "pir": 21.0
+   },
+   "pir_change": -14.0
+  }
+ ],
+ "teammates": [
+  {
+   "player_code": "001844",
+   "games_missed": 2
+  },
+  {
+   "player_code": "003527",
+   "games_missed": 13
+  },
+  {
+   "player_code": "006707",
+   "games_missed": 6
+  },
+  {
+   "player_code": "009400",
+   "games_missed": 14
+  },
+  {
+   "player_code": "011837",
+   "games_missed": 3
+  },
+  {
+   "player_code": "012113",
+   "games_missed": 15
+  },
+  {
+   "player_code": "013028",
+   "games_missed": 15
+  },
+  {
+   "player_code": "013374",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014005",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014108",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014219",
+   "games_missed": 7
+  },
+  {
+   "player_code": "014416",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014737",
+   "games_missed": 0
+  },
+  {
+   "player_code": "014738",
+   "games_missed": 3
+  },
+  {
+   "player_code": "014802",
+   "games_missed": 0
+  },
+  {
+   "player_code": "015029",
+   "games_missed": 0
+  }
+ ]
+}
