@@ -583,6 +583,31 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_earlier_seasons(args: argparse.Namespace) -> int:
+    """Load the earlier seasons' box scores (filling the cache) and count what was read."""
+    from . import earlier_seasons
+
+    try:
+        seasons = earlier_seasons.load()
+    except earlier_seasons.ScheduleUnreadable as error:
+        console.print(f"[red]{error}[/red]", soft_wrap=True)
+        return 1
+    if not seasons:
+        console.print("no earlier seasons", soft_wrap=True)
+        return 0
+    table = Table(title="Earlier seasons: games, and box scores read and missing")
+    for heading in ("Season", "Games", "Played", "Read", "Missing", "Player lines"):
+        table.add_column(heading, justify="left" if heading == "Season" else "right")
+    for season in seasons:
+        played = sum(game.played for game in season.games)
+        table.add_row(
+            season.season, str(len(season.games)), str(played),
+            str(played - len(season.missing)), str(len(season.missing)), str(len(season.lines)),
+        )
+    console.print(table)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="elfantasy", description=__doc__)
     parser.add_argument("--season", default=config.CURRENT_SEASON)
@@ -659,6 +684,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("site-data", help="write the public site's data files (changes no tracked file)")
     p.add_argument("--out", required=True, help="folder to write into; created when missing")
     p.set_defaults(func=cmd_site_data)
+
+    p = sub.add_parser(
+        "earlier-seasons", help="load earlier seasons' box scores into the cache (changes no tracked file)"
+    )
+    p.set_defaults(func=cmd_earlier_seasons)
 
     p = sub.add_parser("player", help="one player's baseline, status and projection")
     p.add_argument("name")

@@ -227,8 +227,22 @@ cannot outweigh a season of real games.
 | `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
 | `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file |
 | `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; writes nothing when a check fails; changes no tracked file |
+| `elfantasy earlier-seasons` | Loads the box scores of the earlier seasons into the cache and prints, per season, games, games played, box scores read and missing, and player lines; changes no tracked file |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
+
+**Earlier seasons.** A player's career on the site starts in 2023-24. Every season from
+`FIRST_CAREER_SEASON` (`E2023`, in `src/elfantasy/config.py`, next to the current and baseline
+season) up to the season before the current one is an earlier season: today `E2023`, `E2024` and
+`E2025`, every phase. They are read only on request, by `elfantasy earlier-seasons` and later by
+the site build; no other command reads them. A finished season does not change, so its schedule,
+club list and box scores stay in the disk cache for a year, also with `--no-cache`. A box score
+the league answers empty in both its feeds is recorded as missing in the cache and not asked for
+again within the year; a request that got no answer is asked again next time. Measured on
+5 December 2026 from an empty cache: 1,069 requests in about nine minutes (333 for `E2023`, 332
+for `E2024`, 404 for `E2025`) and 52 MB of cache for the three seasons. With the cache that
+the everyday commands have already filled, which holds `E2025`, the first run asks about 665
+times; a second run asks nothing and takes under a second.
 
 **Adding a new player.** `data/player-identity.json` ties each league player code to
 his fantasy-game id and page slug. When `elfantasy identity-check` lists a new player,

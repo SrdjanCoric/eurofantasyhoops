@@ -11,6 +11,9 @@ COMPETITION = "E"  # E = EuroLeague, U = EuroCup
 CURRENT_SEASON = "E2026"
 #: Season used as the statistical baseline until the current one has enough games.
 BASELINE_SEASON = "E2025"
+#: Oldest season of a player's career on the site. Every season from it up to the one before
+#: the current season is an "earlier season", loaded only on request (``earlier_seasons``).
+FIRST_CAREER_SEASON = "E2023"
 
 API_BASE = "https://api-live.euroleague.net"
 LIVE_BASE = "https://live.euroleague.net/api"

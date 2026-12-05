@@ -34,14 +34,16 @@ def _v3_stats(kind: str, endpoint: str) -> str:
     )
 
 
-def _paged(url: str, params: dict[str, Any] | None = None) -> Iterator[dict]:
+def _paged(
+    url: str, params: dict[str, Any] | None = None, *, ttl: int | None = None
+) -> Iterator[dict]:
     """Yield every row of a paginated ``{"total": n, "data": [...]}`` response."""
     params = dict(params or {})
     params.setdefault("limit", 500)
     offset = 0
     while True:
         params["offset"] = offset
-        payload = get_json(url, params)
+        payload = get_json(url, params, ttl=ttl)
         rows = payload.get("data") or []
         yield from rows
         offset += len(rows)
@@ -172,10 +174,15 @@ def _age_from(birth: str | None) -> int | None:
     return today.year - parsed.year - ((today.month, today.day) < (parsed.month, parsed.day))
 
 
-def get_games(season: str = config.CURRENT_SEASON) -> list[Game]:
+def club_names(season: str, *, ttl: int | None = None) -> dict[str, str]:
+    """League club code to club name, for every club in ``season``'s club list."""
+    return {row["code"]: row["name"] for row in _paged(_v2(season, "clubs"), ttl=ttl) if row.get("code")}
+
+
+def get_games(season: str = config.CURRENT_SEASON, *, ttl: int | None = None) -> list[Game]:
     """Full schedule for ``season``, played and unplayed."""
     games: list[Game] = []
-    for row in _paged(_v2(season, "games")):
+    for row in _paged(_v2(season, "games"), ttl=ttl):
         home, away = row.get("local") or {}, row.get("road") or {}
         home_club, away_club = home.get("club") or {}, away.get("club") or {}
         if not home_club.get("code") or not away_club.get("code"):
