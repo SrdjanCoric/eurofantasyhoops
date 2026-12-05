@@ -290,6 +290,24 @@ export type TeamRating = { value: number | null; rank: number | null };
 export type TeamRatingsData = {
   clubs: { club: string; games: number; offence: TeamRating; defence: TeamRating; net: TeamRating; pace: TeamRating }[];
 };
+/** The stats of team-advanced.json, each unrounded with its rank (1 is the better end). */
+export type TeamAdvancedKey =
+  | "pace"
+  | "off_rating"
+  | "def_rating"
+  | "net_rating"
+  | "efg_pct"
+  | "tov_pct"
+  | "oreb_pct"
+  | "dreb_pct"
+  | "opp_oreb"
+  | "opp_oreb_pct"
+  | "fouls"
+  | "fouls_drawn"
+  | "ft_rate"
+  | "opp_ft_rate"
+  | "opp_tov_pct";
+export type TeamAdvancedData = { clubs: ({ club: string; games: number } & Record<TeamAdvancedKey, TeamRating>)[] };
 /** One side of a game in matches.json: form oldest first, the model's rounded numbers, and the absences
  * (player code and applies-to text) when this is the club's next game, else null. */
 export type MatchSide = {
@@ -409,6 +427,7 @@ export type SiteData = {
   roundPicks: RoundPicksData;
   clubPages: ClubPagesData;
   teamRatings: TeamRatingsData;
+  teamAdvanced: TeamAdvancedData;
   matches: MatchesData;
   matchClubs: MatchClubsData;
   headToHead: HeadToHeadData;
@@ -526,6 +545,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     roundPicks: read("round-picks.json") as RoundPicksData,
     clubPages: read("club-pages.json") as ClubPagesData,
     teamRatings: read("team-ratings.json") as TeamRatingsData,
+    teamAdvanced: read("team-advanced.json") as TeamAdvancedData,
     matches: read("matches.json") as MatchesData,
     matchClubs: read("match-clubs.json") as MatchClubsData,
     headToHead: read("head-to-head.json") as HeadToHeadData,

@@ -27,8 +27,8 @@ function Row({ row }: { row: CmpRow }) {
   );
 }
 
-/** The Comparison tab: the two clubs' crests, then Basics and Defence vs position. */
-export default function MatchComparison({ home, away, basics, defence }: ComparisonProps) {
+/** The Comparison tab: the two clubs' crests, then Basics, Advanced stats and Defence vs position. */
+export default function MatchComparison({ home, away, basics, advanced, defence }: ComparisonProps) {
   return (
     <>
       <div className="cmphead">
@@ -54,6 +54,15 @@ export default function MatchComparison({ home, away, basics, defence }: Compari
         {basics.rows.map((r) => (
           <Row key={r.label} row={r} />
         ))}
+      </CollapsibleSection>
+      <CollapsibleSection id="mt-advanced" starts="closed" summary={advanced.summary} title="Advanced stats" titleClassName="ct" headClassName="ch" className="card">
+        {advanced.rows.map((r) => (
+          <Row key={r.label} row={r} />
+        ))}
+        <p className="foot">
+          Ratings are points per 100 possessions. eFG% gives extra weight to threes. TOV% is the share of possessions lost to turnovers. OREB% and
+          DREB% are the share of available rebounds taken.
+        </p>
       </CollapsibleSection>
       <CollapsibleSection
         id="mt-dvp"

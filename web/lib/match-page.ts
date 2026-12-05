@@ -3,6 +3,7 @@
 // injuries.json, names and positions from players.json. Every number is computed by the Python
 // package; this module only joins, formats and words it. Times are formatted by the components,
 // which know whether the page has loaded.
+import { signed } from "@/lib/club-page";
 import { STATUSES } from "@/lib/injury-card";
 import { CET_ZONE, centralEuropeanName } from "@/lib/fixtures";
 import { formatGameTime } from "@/lib/round-preview-page";
@@ -19,6 +20,7 @@ import type {
   MatchClubRecord,
   MatchSide,
   SiteData,
+  TeamAdvancedKey,
   TeamRating,
 } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
@@ -169,6 +171,7 @@ export type ComparisonProps = {
   home: MatchClub;
   away: MatchClub;
   basics: { rows: CmpRow[]; summary: string };
+  advanced: { rows: CmpRow[]; summary: string };
   defence: CmpRow[];
 };
 
@@ -320,7 +323,37 @@ function numberRow(label: string, home: TeamRating | MatchClubAllowed | null, aw
 
 const recordText = (r: { wins: number; losses: number }) => `${r.wins}–${r.losses}`;
 
-/** The Comparison tab: wins and losses from club-pages.json, points from team-ratings.json, the rest from match-clubs.json. */
+const oneDecimal = (v: number) => v.toFixed(1);
+const percent = (v: number) => `${v.toFixed(1)}%`;
+
+/** The "Advanced stats" rows: label, team-advanced.json key, format, and which end is better (null: no rank, no highlight). */
+const ADVANCED: [label: string, key: TeamAdvancedKey, format: (v: number) => string, higher: boolean | null][] = [
+  ["Pace (possessions)", "pace", oneDecimal, null],
+  ["Offensive rating", "off_rating", oneDecimal, true],
+  ["Defensive rating", "def_rating", oneDecimal, false],
+  ["Net rating", "net_rating", signed, true],
+  ["eFG%", "efg_pct", percent, true],
+  ["TOV%", "tov_pct", percent, false],
+  ["OREB%", "oreb_pct", percent, true],
+  ["DREB%", "dreb_pct", percent, true],
+  ["Opponent offensive rebounds", "opp_oreb", oneDecimal, false],
+  ["Free-throw rate", "ft_rate", percent, true],
+  ["Opponent free-throw rate", "opp_ft_rate", percent, false],
+  ["Fouls per game", "fouls", oneDecimal, false],
+  ["Fouls drawn", "fouls_drawn", oneDecimal, true],
+  ["Forced TOV%", "opp_tov_pct", percent, true],
+];
+
+/** An "Advanced stats" row: the file's value and rank on each side, the better value highlighted; a missing value shows a dash and stops the highlight. */
+function advancedRow(label: string, home: TeamRating | null, away: TeamRating | null, format: (v: number) => string, higher: boolean | null): CmpRow {
+  const [hv, av] = [home?.value ?? null, away?.value ?? null];
+  const better = (x: number | null, y: number | null) => higher !== null && x !== null && y !== null && (higher ? x > y : x < y);
+  const side = (r: TeamRating | null, best: boolean): CmpValue =>
+    r === null || r.value === null ? NONE : { text: format(r.value), rank: higher === null ? null : r.rank, best };
+  return { label, home: side(home, better(hv, av)), away: side(away, better(av, hv)), form: false };
+}
+
+/** The Comparison tab: wins and losses from club-pages.json, points from team-ratings.json, advanced stats from team-advanced.json, the rest from match-clubs.json. */
 function comparisonProps(data: SiteData, codes: { home: string; away: string }, home: MatchClub, away: MatchClub): ComparisonProps {
   const entry = (code: string): MatchClubEntry => {
     const e = data.matchClubs.clubs[code];
@@ -353,10 +386,17 @@ function comparisonProps(data: SiteData, codes: { home: string; away: string }, 
       summary += hp === ap ? ` · Both score ${hp.toFixed(1)}` : hp > ap ? ` · ${home.name} score ${hp.toFixed(1)}` : ` · ${away.name} score ${ap.toFixed(1)}`;
     }
   }
+  const advanced = (code: string) => data.teamAdvanced.clubs.find((c) => c.club === code) ?? null;
+  const [hAdv, aAdv] = [advanced(codes.home), advanced(codes.away)];
+  const net = (r: typeof hAdv) => (r === null || r.net_rating.value === null ? DASH : signed(r.net_rating.value));
   return {
     home,
     away,
     basics: { rows, summary },
+    advanced: {
+      rows: ADVANCED.map(([label, key, format, higher]) => advancedRow(label, hAdv && hAdv[key], aAdv && aAdv[key], format, higher)),
+      summary: `Net rating ${net(hAdv)} vs ${net(aAdv)}`,
+    },
     defence: POSITIONS.map((p) => numberRow(`Fantasy points allowed to ${POSITION_NAMES[p]}`, h.defence[p], a.defence[p], false)),
   };
 }

@@ -1,11 +1,11 @@
-// The club page's data: club-pages.json and team-ratings.json read with the shared files and turned
+// The club page's data: club-pages.json, team-ratings.json and team-advanced.json read with the shared files and turned
 // into what the header band and the three tabs show. Standings order, places and records come from
 // standings.json, injury statuses, notes and sources from injuries.json. Every number is computed by the Python
 // package; this module only joins, formats and words it. Tip-off times are formatted by the
 // components, which know whether the page has loaded.
 import { STATUSES } from "@/lib/injury-card";
 import { host } from "@/lib/injury-page";
-import type { ClubRosterRow, InjuryStatus, SiteData, TeamRating } from "@/lib/site-data";
+import type { ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 
 type Image = (file: string | null) => string | null;
@@ -91,6 +91,30 @@ export type TeamRatingRow = {
   me: boolean;
 };
 
+/** The stats of the "Rebounds, fouls and free throws" table, in column order. */
+export const FACTOR_STATS = [
+  "efg_pct",
+  "tov_pct",
+  "oreb_pct",
+  "dreb_pct",
+  "opp_oreb",
+  "opp_oreb_pct",
+  "fouls",
+  "fouls_drawn",
+  "ft_rate",
+  "opp_ft_rate",
+  "opp_tov_pct",
+] as const satisfies readonly TeamAdvancedKey[];
+export type FactorStat = (typeof FACTOR_STATS)[number];
+
+export type FactorRow = {
+  code: string;
+  club: ClubSide & { href: string; fullName: string };
+  /** Unrounded; null shows a dash. */
+  values: Record<FactorStat, number | null>;
+  me: boolean;
+};
+
 export type ClubInjuryRow = {
   code: string;
   name: string;
@@ -114,6 +138,7 @@ export type ClubPageProps = {
   /** `rows` is empty when no regular-season game has been played. */
   standings: { club: string; rows: StandingsRow[]; summary: string };
   teamRatings: { rows: TeamRatingRow[]; summary: string };
+  factors: { rows: FactorRow[]; summary: string };
   injuries: { rows: ClubInjuryRow[]; summary: string };
 };
 
@@ -294,6 +319,15 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
     }))
     .sort((a, b) => collator.compare(a.club.name, b.club.name));
 
+  const factorRows = data.teamAdvanced.clubs
+    .map((r): FactorRow => ({
+      code: r.club,
+      club: { ...clubLink(r.club), fullName: clubs.get(r.club)!.name },
+      values: Object.fromEntries(FACTOR_STATS.map((key) => [key, r[key].value])) as Record<FactorStat, number | null>,
+      me: r.club === code,
+    }))
+    .sort((a, b) => collator.compare(a.club.name, b.club.name));
+
   const injuryRows = page.injuries.flatMap(({ player_code, applies }): ClubInjuryRow[] => {
     const entry = entries.get(player_code);
     const p = players.get(player_code);
@@ -351,6 +385,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
     },
     standings: { club: club.short_name, rows: standingsRows, summary: standingsSummary },
     teamRatings: { rows: ratingRows, summary: `All ${ratingRows.length} teams · offence, defence, pace` },
+    factors: { rows: factorRows, summary: `All ${factorRows.length} teams · eFG%, turnovers, rebounds, fouls` },
     injuries: { rows: injuryRows, summary: injurySummary },
   };
 }
@@ -445,3 +480,22 @@ export const RATING_COLUMNS: { key: RatingKey; label: string }[] = [
 /** The ratings table opens by Net, highest first; rows arrive A to Z, so ties stay A to Z. */
 export const RATINGS_FIRST_SORT: ColumnSort<RatingKey> = { key: "net", direction: "descending" };
 export const ratingValue = (row: TeamRatingRow, key: RatingKey) => (key === "name" ? row.club.fullName : row[key]);
+
+export type FactorKey = "name" | FactorStat;
+export const FACTOR_COLUMNS: { key: FactorKey; label: string }[] = [
+  { key: "name", label: "Team" },
+  { key: "efg_pct", label: "eFG%" },
+  { key: "tov_pct", label: "TOV%" },
+  { key: "oreb_pct", label: "OREB%" },
+  { key: "dreb_pct", label: "DREB%" },
+  { key: "opp_oreb", label: "Opp. OREB" },
+  { key: "opp_oreb_pct", label: "Opp. OREB%" },
+  { key: "fouls", label: "Fouls" },
+  { key: "fouls_drawn", label: "Fouls drawn" },
+  { key: "ft_rate", label: "FT rate" },
+  { key: "opp_ft_rate", label: "Opp. FT rate" },
+  { key: "opp_tov_pct", label: "Opp. TOV%" },
+];
+/** The table opens by eFG%, highest first; rows arrive A to Z, so ties stay A to Z. */
+export const FACTORS_FIRST_SORT: ColumnSort<FactorKey> = { key: "efg_pct", direction: "descending" };
+export const factorValue = (row: FactorRow, key: FactorKey) => (key === "name" ? row.club.fullName : row.values[key]);

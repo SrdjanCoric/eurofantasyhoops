@@ -21,7 +21,7 @@ from . import (all_players, box_scores, club_pages, defence_vs_position, difficu
                injury_page,
                leaders, match_clubs, match_pages, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
                player_profile, player_records, round_awards, round_cards, round_picks, round_preview, site_status, standings,
-               team_ratings, value_board)
+               team_advanced, team_ratings, value_board)
 from .analyze import LeagueState
 from .earlier_seasons import EarlierSeason
 from .models import Game, Player
@@ -274,6 +274,7 @@ def build(
             state.teams, state.games, state.coaches, difficulty=difficulty_doc, display_name=display_name,
             players=state.players, played=played, names=names, standings_doc=standings_doc, injuries_doc=injuries_doc),
         "team-ratings.json": team_ratings.build([c["code"] for c in clubs], state.games, state.gamelog),
+        "team-advanced.json": team_advanced.build([c["code"] for c in clubs], state.games, state.gamelog),
         "matches.json": match_pages.build(
             [g["id"] for g in games], state.games, difficulty_doc=difficulty_doc, injuries_doc=injuries_doc,
             names=names, display_name=display_name),

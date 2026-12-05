@@ -1,0 +1,1284 @@
+{
+ "clubs": [
+  {
+   "club": "ASV",
+   "games": 14,
+   "pace": {
+    "value": 78.66000000000005,
+    "rank": 4
+   },
+   "off_rating": {
+    "value": 111.41985398278297,
+    "rank": 14
+   },
+   "def_rating": {
+    "value": 122.54364818467378,
+    "rank": 20
+   },
+   "net_rating": {
+    "value": -11.123794201890817,
+    "rank": 19
+   },
+   "efg_pct": {
+    "value": 56.90423162583519,
+    "rank": 2
+   },
+   "tov_pct": {
+    "value": 17.52569830373033,
+    "rank": 18
+   },
+   "oreb_pct": {
+    "value": 26.52068126520681,
+    "rank": 18
+   },
+   "dreb_pct": {
+    "value": 62.40786240786241,
+    "rank": 20
+   },
+   "opp_oreb": {
+    "value": 10.928571428571429,
+    "rank": 17
+   },
+   "opp_oreb_pct": {
+    "value": 37.59213759213759,
+    "rank": 20
+   },
+   "fouls": {
+    "value": 22.0,
+    "rank": 13
+   },
+   "fouls_drawn": {
+    "value": 21.571428571428573,
+    "rank": 7
+   },
+   "ft_rate": {
+    "value": 30.178173719376392,
+    "rank": 12
+   },
+   "opp_ft_rate": {
+    "value": 32.28602383531961,
+    "rank": 17
+   },
+   "opp_tov_pct": {
+    "value": 17.714953612389504,
+    "rank": 4
+   }
+  },
+  {
+   "club": "BAR",
+   "games": 15,
+   "pace": {
+    "value": 77.22400000000007,
+    "rank": 9
+   },
+   "off_rating": {
+    "value": 114.4721848130114,
+    "rank": 5
+   },
+   "def_rating": {
+    "value": 113.35637533365262,
+    "rank": 11
+   },
+   "net_rating": {
+    "value": 1.1158094793587736,
+    "rank": 10
+   },
+   "efg_pct": {
+    "value": 56.04558969276511,
+    "rank": 5
+   },
+   "tov_pct": {
+    "value": 17.00680272108842,
+    "rank": 14
+   },
+   "oreb_pct": {
+    "value": 33.739837398373986,
+    "rank": 2
+   },
+   "dreb_pct": {
+    "value": 69.79166666666667,
+    "rank": 14
+   },
+   "opp_oreb": {
+    "value": 9.666666666666666,
+    "rank": 10
+   },
+   "opp_oreb_pct": {
+    "value": 30.208333333333332,
+    "rank": 14
+   },
+   "fouls": {
+    "value": 22.266666666666666,
+    "rank": 16
+   },
+   "fouls_drawn": {
+    "value": 20.4,
+    "rank": 15
+   },
+   "ft_rate": {
+    "value": 26.66005946481665,
+    "rank": 16
+   },
+   "opp_ft_rate": {
+    "value": 30.75356415478615,
+    "rank": 13
+   },
+   "opp_tov_pct": {
+    "value": 17.024844295393866,
+    "rank": 7
+   }
+  },
+  {
+   "club": "BAS",
+   "games": 15,
+   "pace": {
+    "value": 76.65866666666672,
+    "rank": 12
+   },
+   "off_rating": {
+    "value": 105.83713083104317,
+    "rank": 20
+   },
+   "def_rating": {
+    "value": 117.26948369945427,
+    "rank": 17
+   },
+   "net_rating": {
+    "value": -11.432352868411101,
+    "rank": 20
+   },
+   "efg_pct": {
+    "value": 51.824817518248175,
+    "rank": 18
+   },
+   "tov_pct": {
+    "value": 18.088844053292505,
+    "rank": 20
+   },
+   "oreb_pct": {
+    "value": 30.303030303030305,
+    "rank": 12
+   },
+   "dreb_pct": {
+    "value": 70.53763440860214,
+    "rank": 7
+   },
+   "opp_oreb": {
+    "value": 9.133333333333333,
+    "rank": 5
+   },
+   "opp_oreb_pct": {
+    "value": 29.462365591397848,
+    "rank": 7
+   },
+   "fouls": {
+    "value": 20.733333333333334,
+    "rank": 6
+   },
+   "fouls_drawn": {
+    "value": 20.8,
+    "rank": 11
+   },
+   "ft_rate": {
+    "value": 31.49113660062565,
+    "rank": 6
+   },
+   "opp_ft_rate": {
+    "value": 28.643724696356276,
+    "rank": 8
+   },
+   "opp_tov_pct": {
+    "value": 14.69147894221351,
+    "rank": 15
+   }
+  },
+  {
+   "club": "BES",
+   "games": 14,
+   "pace": {
+    "value": 77.71714285714292,
+    "rank": 7
+   },
+   "off_rating": {
+    "value": 111.94441380831579,
+    "rank": 12
+   },
+   "def_rating": {
+    "value": 116.05594302372774,
+    "rank": 16
+   },
+   "net_rating": {
+    "value": -4.111529215411949,
+    "rank": 15
+   },
+   "efg_pct": {
+    "value": 55.0,
+    "rank": 8
+   },
+   "tov_pct": {
+    "value": 15.348700415425892,
+    "rank": 6
+   },
+   "oreb_pct": {
+    "value": 27.412280701754387,
+    "rank": 16
+   },
+   "dreb_pct": {
+    "value": 70.23809523809524,
+    "rank": 10
+   },
+   "opp_oreb": {
+    "value": 8.928571428571429,
+    "rank": 4
+   },
+   "opp_oreb_pct": {
+    "value": 29.761904761904763,
+    "rank": 10
+   },
+   "fouls": {
+    "value": 25.214285714285715,
+    "rank": 20
+   },
+   "fouls_drawn": {
+    "value": 20.285714285714285,
+    "rank": 17
+   },
+   "ft_rate": {
+    "value": 25.638297872340427,
+    "rank": 18
+   },
+   "opp_ft_rate": {
+    "value": 40.74914869466515,
+    "rank": 20
+   },
+   "opp_tov_pct": {
+    "value": 15.683235543746992,
+    "rank": 13
+   }
+  },
+  {
+   "club": "DUB",
+   "games": 14,
+   "pace": {
+    "value": 74.21142857142858,
+    "rank": 20
+   },
+   "off_rating": {
+    "value": 113.86386386386384,
+    "rank": 7
+   },
+   "def_rating": {
+    "value": 114.79990620603405,
+    "rank": 14
+   },
+   "net_rating": {
+    "value": -0.9360423421702109,
+    "rank": 13
+   },
+   "efg_pct": {
+    "value": 53.16742081447964,
+    "rank": 16
+   },
+   "tov_pct": {
+    "value": 14.630014630014626,
+    "rank": 4
+   },
+   "oreb_pct": {
+    "value": 31.666666666666668,
+    "rank": 8
+   },
+   "dreb_pct": {
+    "value": 70.21739130434783,
+    "rank": 11
+   },
+   "opp_oreb": {
+    "value": 9.785714285714286,
+    "rank": 12
+   },
+   "opp_oreb_pct": {
+    "value": 29.782608695652176,
+    "rank": 11
+   },
+   "fouls": {
+    "value": 19.214285714285715,
+    "rank": 2
+   },
+   "fouls_drawn": {
+    "value": 21.571428571428573,
+    "rank": 7
+   },
+   "ft_rate": {
+    "value": 34.95475113122172,
+    "rank": 2
+   },
+   "opp_ft_rate": {
+    "value": 24.919786096256683,
+    "rank": 2
+   },
+   "opp_tov_pct": {
+    "value": 12.01735188369548,
+    "rank": 20
+   }
+  },
+  {
+   "club": "HTA",
+   "games": 15,
+   "pace": {
+    "value": 76.60533333333338,
+    "rank": 13
+   },
+   "off_rating": {
+    "value": 115.57071744351997,
+    "rank": 3
+   },
+   "def_rating": {
+    "value": 113.67145945574953,
+    "rank": 12
+   },
+   "net_rating": {
+    "value": 1.89925798777044,
+    "rank": 9
+   },
+   "efg_pct": {
+    "value": 56.68756530825496,
+    "rank": 3
+   },
+   "tov_pct": {
+    "value": 14.27228739513349,
+    "rank": 3
+   },
+   "oreb_pct": {
+    "value": 23.26086956521739,
+    "rank": 20
+   },
+   "dreb_pct": {
+    "value": 70.62374245472837,
+    "rank": 6
+   },
+   "opp_oreb": {
+    "value": 9.733333333333333,
+    "rank": 11
+   },
+   "opp_oreb_pct": {
+    "value": 29.37625754527163,
+    "rank": 6
+   },
+   "fouls": {
+    "value": 20.8,
+    "rank": 8
+   },
+   "fouls_drawn": {
+    "value": 23.266666666666666,
+    "rank": 1
+   },
+   "ft_rate": {
+    "value": 32.079414838035525,
+    "rank": 5
+   },
+   "opp_ft_rate": {
+    "value": 30.297029702970296,
+    "rank": 12
+   },
+   "opp_tov_pct": {
+    "value": 14.326893380460508,
+    "rank": 17
+   }
+  },
+  {
+   "club": "IST",
+   "games": 15,
+   "pace": {
+    "value": 77.39200000000005,
+    "rank": 8
+   },
+   "off_rating": {
+    "value": 110.77803045965122,
+    "rank": 15
+   },
+   "def_rating": {
+    "value": 111.36088535362256,
+    "rank": 8
+   },
+   "net_rating": {
+    "value": -0.5828548939713443,
+    "rank": 11
+   },
+   "efg_pct": {
+    "value": 53.45360824742268,
+    "rank": 15
+   },
+   "tov_pct": {
+    "value": 15.936186341396171,
+    "rank": 10
+   },
+   "oreb_pct": {
+    "value": 26.736842105263158,
+    "rank": 17
+   },
+   "dreb_pct": {
+    "value": 70.69672131147541,
+    "rank": 5
+   },
+   "opp_oreb": {
+    "value": 9.533333333333333,
+    "rank": 8
+   },
+   "opp_oreb_pct": {
+    "value": 29.30327868852459,
+    "rank": 5
+   },
+   "fouls": {
+    "value": 20.4,
+    "rank": 4
+   },
+   "fouls_drawn": {
+    "value": 21.666666666666668,
+    "rank": 6
+   },
+   "ft_rate": {
+    "value": 31.1340206185567,
+    "rank": 7
+   },
+   "opp_ft_rate": {
+    "value": 26.79474216380182,
+    "rank": 5
+   },
+   "opp_tov_pct": {
+    "value": 16.77330105481582,
+    "rank": 8
+   }
+  },
+  {
+   "club": "MAD",
+   "games": 15,
+   "pace": {
+    "value": 80.07200000000009,
+    "rank": 3
+   },
+   "off_rating": {
+    "value": 119.47580510873534,
+    "rank": 1
+   },
+   "def_rating": {
+    "value": 112.46927299053765,
+    "rank": 9
+   },
+   "net_rating": {
+    "value": 7.006532118197697,
+    "rank": 4
+   },
+   "efg_pct": {
+    "value": 57.255676209279365,
+    "rank": 1
+   },
+   "tov_pct": {
+    "value": 15.819096146801195,
+    "rank": 9
+   },
+   "oreb_pct": {
+    "value": 31.35593220338983,
+    "rank": 9
+   },
+   "dreb_pct": {
+    "value": 71.2890625,
+    "rank": 3
+   },
+   "opp_oreb": {
+    "value": 9.8,
+    "rank": 13
+   },
+   "opp_oreb_pct": {
+    "value": 28.7109375,
+    "rank": 3
+   },
+   "fouls": {
+    "value": 21.4,
+    "rank": 11
+   },
+   "fouls_drawn": {
+    "value": 22.133333333333333,
+    "rank": 2
+   },
+   "ft_rate": {
+    "value": 32.77393879565646,
+    "rank": 4
+   },
+   "opp_ft_rate": {
+    "value": 29.549902152641877,
+    "rank": 10
+   },
+   "opp_tov_pct": {
+    "value": 15.153045762198186,
+    "rank": 14
+   }
+  },
+  {
+   "club": "MIL",
+   "games": 15,
+   "pace": {
+    "value": 76.32800000000003,
+    "rank": 15
+   },
+   "off_rating": {
+    "value": 108.39185270586586,
+    "rank": 18
+   },
+   "def_rating": {
+    "value": 115.71755615967945,
+    "rank": 15
+   },
+   "net_rating": {
+    "value": -7.325703453813588,
+    "rank": 17
+   },
+   "efg_pct": {
+    "value": 52.24425887265136,
+    "rank": 17
+   },
+   "tov_pct": {
+    "value": 17.5558117597736,
+    "rank": 19
+   },
+   "oreb_pct": {
+    "value": 29.606625258799173,
+    "rank": 14
+   },
+   "dreb_pct": {
+    "value": 69.14414414414415,
+    "rank": 15
+   },
+   "opp_oreb": {
+    "value": 9.133333333333333,
+    "rank": 5
+   },
+   "opp_oreb_pct": {
+    "value": 30.855855855855857,
+    "rank": 15
+   },
+   "fouls": {
+    "value": 22.066666666666666,
+    "rank": 14
+   },
+   "fouls_drawn": {
+    "value": 21.333333333333332,
+    "rank": 10
+   },
+   "ft_rate": {
+    "value": 30.58455114822547,
+    "rank": 9
+   },
+   "opp_ft_rate": {
+    "value": 31.827956989247312,
+    "rank": 14
+   },
+   "opp_tov_pct": {
+    "value": 17.438117041064523,
+    "rank": 6
+   }
+  },
+  {
+   "club": "MUN",
+   "games": 15,
+   "pace": {
+    "value": 78.24533333333339,
+    "rank": 5
+   },
+   "off_rating": {
+    "value": 112.89278167814045,
+    "rank": 9
+   },
+   "def_rating": {
+    "value": 120.05076142131973,
+    "rank": 19
+   },
+   "net_rating": {
+    "value": -7.157979743179283,
+    "rank": 16
+   },
+   "efg_pct": {
+    "value": 55.93654042988741,
+    "rank": 6
+   },
+   "tov_pct": {
+    "value": 17.210824074705187,
+    "rank": 16
+   },
+   "oreb_pct": {
+    "value": 29.759299781181618,
+    "rank": 13
+   },
+   "dreb_pct": {
+    "value": 70.3125,
+    "rank": 9
+   },
+   "opp_oreb": {
+    "value": 8.866666666666667,
+    "rank": 3
+   },
+   "opp_oreb_pct": {
+    "value": 29.6875,
+    "rank": 9
+   },
+   "fouls": {
+    "value": 20.733333333333334,
+    "rank": 6
+   },
+   "fouls_drawn": {
+    "value": 19.733333333333334,
+    "rank": 19
+   },
+   "ft_rate": {
+    "value": 30.399181166837256,
+    "rank": 10
+   },
+   "opp_ft_rate": {
+    "value": 26.595744680851062,
+    "rank": 4
+   },
+   "opp_tov_pct": {
+    "value": 13.536379018612513,
+    "rank": 18
+   }
+  },
+  {
+   "club": "OLY",
+   "games": 14,
+   "pace": {
+    "value": 76.68285714285719,
+    "rank": 11
+   },
+   "off_rating": {
+    "value": 117.92540705689474,
+    "rank": 2
+   },
+   "def_rating": {
+    "value": 105.83289933784687,
+    "rank": 4
+   },
+   "net_rating": {
+    "value": 12.092507719047873,
+    "rank": 1
+   },
+   "efg_pct": {
+    "value": 56.53104925053533,
+    "rank": 4
+   },
+   "tov_pct": {
+    "value": 15.742017213756093,
+    "rank": 8
+   },
+   "oreb_pct": {
+    "value": 34.72222222222222,
+    "rank": 1
+   },
+   "dreb_pct": {
+    "value": 67.98245614035088,
+    "rank": 16
+   },
+   "opp_oreb": {
+    "value": 10.428571428571429,
+    "rank": 16
+   },
+   "opp_oreb_pct": {
+    "value": 32.01754385964912,
+    "rank": 16
+   },
+   "fouls": {
+    "value": 18.357142857142858,
+    "rank": 1
+   },
+   "fouls_drawn": {
+    "value": 20.5,
+    "rank": 14
+   },
+   "ft_rate": {
+    "value": 29.336188436830835,
+    "rank": 14
+   },
+   "opp_ft_rate": {
+    "value": 22.820236813778255,
+    "rank": 1
+   },
+   "opp_tov_pct": {
+    "value": 18.506807529201694,
+    "rank": 1
+   }
+  },
+  {
+   "club": "PAM",
+   "games": 15,
+   "pace": {
+    "value": 80.24000000000008,
+    "rank": 2
+   },
+   "off_rating": {
+    "value": 115.48687271518764,
+    "rank": 4
+   },
+   "def_rating": {
+    "value": 110.54683492356615,
+    "rank": 6
+   },
+   "net_rating": {
+    "value": 4.940037791621492,
+    "rank": 5
+   },
+   "efg_pct": {
+    "value": 53.941338221814846,
+    "rank": 12
+   },
+   "tov_pct": {
+    "value": 13.210368893320027,
+    "rank": 1
+   },
+   "oreb_pct": {
+    "value": 33.26959847036329,
+    "rank": 3
+   },
+   "dreb_pct": {
+    "value": 71.01449275362319,
+    "rank": 4
+   },
+   "opp_oreb": {
+    "value": 9.333333333333334,
+    "rank": 7
+   },
+   "opp_oreb_pct": {
+    "value": 28.985507246376812,
+    "rank": 4
+   },
+   "fouls": {
+    "value": 20.666666666666668,
+    "rank": 5
+   },
+   "fouls_drawn": {
+    "value": 21.533333333333335,
+    "rank": 9
+   },
+   "ft_rate": {
+    "value": 26.581118240146655,
+    "rank": 17
+   },
+   "opp_ft_rate": {
+    "value": 28.269617706237426,
+    "rank": 7
+   },
+   "opp_tov_pct": {
+    "value": 16.415307274033026,
+    "rank": 11
+   }
+  },
+  {
+   "club": "PAN",
+   "games": 14,
+   "pace": {
+    "value": 75.20285714285717,
+    "rank": 18
+   },
+   "off_rating": {
+    "value": 114.16739485581851,
+    "rank": 6
+   },
+   "def_rating": {
+    "value": 103.74303358939592,
+    "rank": 1
+   },
+   "net_rating": {
+    "value": 10.424361266422594,
+    "rank": 2
+   },
+   "efg_pct": {
+    "value": 55.233219567690554,
+    "rank": 7
+   },
+   "tov_pct": {
+    "value": 16.526727707913828,
+    "rank": 13
+   },
+   "oreb_pct": {
+    "value": 32.159624413145536,
+    "rank": 7
+   },
+   "dreb_pct": {
+    "value": 70.3862660944206,
+    "rank": 8
+   },
+   "opp_oreb": {
+    "value": 9.857142857142858,
+    "rank": 14
+   },
+   "opp_oreb_pct": {
+    "value": 29.613733905579398,
+    "rank": 8
+   },
+   "fouls": {
+    "value": 19.642857142857142,
+    "rank": 3
+   },
+   "fouls_drawn": {
+    "value": 22.0,
+    "rank": 3
+   },
+   "ft_rate": {
+    "value": 35.381114903299206,
+    "rank": 1
+   },
+   "opp_ft_rate": {
+    "value": 26.914660831509845,
+    "rank": 6
+   },
+   "opp_tov_pct": {
+    "value": 16.757041723151065,
+    "rank": 9
+   }
+  },
+  {
+   "club": "PAR",
+   "games": 15,
+   "pace": {
+    "value": 74.23733333333338,
+    "rank": 19
+   },
+   "off_rating": {
+    "value": 107.9420956212507,
+    "rank": 19
+   },
+   "def_rating": {
+    "value": 104.30386956676506,
+    "rank": 3
+   },
+   "net_rating": {
+    "value": 3.638226054485642,
+    "rank": 6
+   },
+   "efg_pct": {
+    "value": 51.352757544224765,
+    "rank": 20
+   },
+   "tov_pct": {
+    "value": 13.56011350982434,
+    "rank": 2
+   },
+   "oreb_pct": {
+    "value": 26.156941649899398,
+    "rank": 19
+   },
+   "dreb_pct": {
+    "value": 70.0836820083682,
+    "rank": 13
+   },
+   "opp_oreb": {
+    "value": 9.533333333333333,
+    "rank": 8
+   },
+   "opp_oreb_pct": {
+    "value": 29.9163179916318,
+    "rank": 13
+   },
+   "fouls": {
+    "value": 21.733333333333334,
+    "rank": 12
+   },
+   "fouls_drawn": {
+    "value": 20.8,
+    "rank": 11
+   },
+   "ft_rate": {
+    "value": 31.113423517169615,
+    "rank": 8
+   },
+   "opp_ft_rate": {
+    "value": 29.92545260915868,
+    "rank": 11
+   },
+   "opp_tov_pct": {
+    "value": 18.155281050870368,
+    "rank": 2
+   }
+  },
+  {
+   "club": "PRS",
+   "games": 15,
+   "pace": {
+    "value": 80.68800000000009,
+    "rank": 1
+   },
+   "off_rating": {
+    "value": 112.53222288320433,
+    "rank": 10
+   },
+   "def_rating": {
+    "value": 113.23437035077845,
+    "rank": 10
+   },
+   "net_rating": {
+    "value": -0.7021474675741217,
+    "rank": 12
+   },
+   "efg_pct": {
+    "value": 54.693308550185876,
+    "rank": 9
+   },
+   "tov_pct": {
+    "value": 15.533082160089878,
+    "rank": 7
+   },
+   "oreb_pct": {
+    "value": 32.35294117647059,
+    "rank": 6
+   },
+   "dreb_pct": {
+    "value": 65.98360655737704,
+    "rank": 19
+   },
+   "opp_oreb": {
+    "value": 11.066666666666666,
+    "rank": 18
+   },
+   "opp_oreb_pct": {
+    "value": 34.01639344262295,
+    "rank": 19
+   },
+   "fouls": {
+    "value": 23.466666666666665,
+    "rank": 19
+   },
+   "fouls_drawn": {
+    "value": 20.0,
+    "rank": 18
+   },
+   "ft_rate": {
+    "value": 23.513011152416357,
+    "rank": 20
+   },
+   "opp_ft_rate": {
+    "value": 32.216748768472904,
+    "rank": 15
+   },
+   "opp_tov_pct": {
+    "value": 17.93566304096272,
+    "rank": 3
+   }
+  },
+  {
+   "club": "RED",
+   "games": 15,
+   "pace": {
+    "value": 76.36533333333338,
+    "rank": 14
+   },
+   "off_rating": {
+    "value": 110.43405384642239,
+    "rank": 16
+   },
+   "def_rating": {
+    "value": 107.36143584101214,
+    "rank": 5
+   },
+   "net_rating": {
+    "value": 3.0726180054102485,
+    "rank": 7
+   },
+   "efg_pct": {
+    "value": 53.70182555780933,
+    "rank": 14
+   },
+   "tov_pct": {
+    "value": 16.412333694171867,
+    "rank": 12
+   },
+   "oreb_pct": {
+    "value": 29.31726907630522,
+    "rank": 15
+   },
+   "dreb_pct": {
+    "value": 66.66666666666667,
+    "rank": 18
+   },
+   "opp_oreb": {
+    "value": 11.333333333333334,
+    "rank": 19
+   },
+   "opp_oreb_pct": {
+    "value": 33.333333333333336,
+    "rank": 18
+   },
+   "fouls": {
+    "value": 23.2,
+    "rank": 18
+   },
+   "fouls_drawn": {
+    "value": 20.4,
+    "rank": 15
+   },
+   "ft_rate": {
+    "value": 27.079107505070994,
+    "rank": 15
+   },
+   "opp_ft_rate": {
+    "value": 32.22222222222222,
+    "rank": 16
+   },
+   "opp_tov_pct": {
+    "value": 17.449456745977155,
+    "rank": 5
+   }
+  },
+  {
+   "club": "TEL",
+   "games": 15,
+   "pace": {
+    "value": 75.70400000000005,
+    "rank": 16
+   },
+   "off_rating": {
+    "value": 109.81366022050786,
+    "rank": 17
+   },
+   "def_rating": {
+    "value": 117.89831921100145,
+    "rank": 18
+   },
+   "net_rating": {
+    "value": -8.084658990493594,
+    "rank": 18
+   },
+   "efg_pct": {
+    "value": 54.0,
+    "rank": 11
+   },
+   "tov_pct": {
+    "value": 17.172144140336034,
+    "rank": 15
+   },
+   "oreb_pct": {
+    "value": 31.16883116883117,
+    "rank": 10
+   },
+   "dreb_pct": {
+    "value": 73.15914489311164,
+    "rank": 2
+   },
+   "opp_oreb": {
+    "value": 7.533333333333333,
+    "rank": 1
+   },
+   "opp_oreb_pct": {
+    "value": 26.840855106888363,
+    "rank": 2
+   },
+   "fouls": {
+    "value": 21.066666666666666,
+    "rank": 9
+   },
+   "fouls_drawn": {
+    "value": 19.6,
+    "rank": 20
+   },
+   "ft_rate": {
+    "value": 25.53846153846154,
+    "rank": 19
+   },
+   "opp_ft_rate": {
+    "value": 33.15565031982943,
+    "rank": 18
+   },
+   "opp_tov_pct": {
+    "value": 16.49534657591331,
+    "rank": 10
+   }
+  },
+  {
+   "club": "ULK",
+   "games": 15,
+   "pace": {
+    "value": 75.57333333333341,
+    "rank": 17
+   },
+   "off_rating": {
+    "value": 112.47353563867316,
+    "rank": 11
+   },
+   "def_rating": {
+    "value": 104.13739814554643,
+    "rank": 2
+   },
+   "net_rating": {
+    "value": 8.336137493126728,
+    "rank": 3
+   },
+   "efg_pct": {
+    "value": 54.54545454545455,
+    "rank": 10
+   },
+   "tov_pct": {
+    "value": 17.46647847565277,
+    "rank": 17
+   },
+   "oreb_pct": {
+    "value": 31.106471816283925,
+    "rank": 11
+   },
+   "dreb_pct": {
+    "value": 70.11952191235059,
+    "rank": 12
+   },
+   "opp_oreb": {
+    "value": 10.0,
+    "rank": 15
+   },
+   "opp_oreb_pct": {
+    "value": 29.8804780876494,
+    "rank": 12
+   },
+   "fouls": {
+    "value": 22.533333333333335,
+    "rank": 17
+   },
+   "fouls_drawn": {
+    "value": 20.6,
+    "rank": 13
+   },
+   "ft_rate": {
+    "value": 30.303030303030305,
+    "rank": 11
+   },
+   "opp_ft_rate": {
+    "value": 34.0625,
+    "rank": 19
+   },
+   "opp_tov_pct": {
+    "value": 16.244029221691473,
+    "rank": 12
+   }
+  },
+  {
+   "club": "VIR",
+   "games": 15,
+   "pace": {
+    "value": 78.1653333333334,
+    "rank": 6
+   },
+   "off_rating": {
+    "value": 111.64369541484707,
+    "rank": 13
+   },
+   "def_rating": {
+    "value": 114.55203496312474,
+    "rank": 13
+   },
+   "net_rating": {
+    "value": -2.9083395482776666,
+    "rank": 14
+   },
+   "efg_pct": {
+    "value": 51.42436149312377,
+    "rank": 19
+   },
+   "tov_pct": {
+    "value": 15.010917030567674,
+    "rank": 5
+   },
+   "oreb_pct": {
+    "value": 33.204633204633204,
+    "rank": 5
+   },
+   "dreb_pct": {
+    "value": 67.53731343283582,
+    "rank": 17
+   },
+   "opp_oreb": {
+    "value": 11.6,
+    "rank": 20
+   },
+   "opp_oreb_pct": {
+    "value": 32.46268656716418,
+    "rank": 17
+   },
+   "fouls": {
+    "value": 22.066666666666666,
+    "rank": 14
+   },
+   "fouls_drawn": {
+    "value": 21.733333333333334,
+    "rank": 5
+   },
+   "ft_rate": {
+    "value": 33.59528487229863,
+    "rank": 3
+   },
+   "opp_ft_rate": {
+    "value": 26.522961574507967,
+    "rank": 3
+   },
+   "opp_tov_pct": {
+    "value": 13.145315487571692,
+    "rank": 19
+   }
+  },
+  {
+   "club": "ZAL",
+   "games": 14,
+   "pace": {
+    "value": 76.8714285714286,
+    "rank": 10
+   },
+   "off_rating": {
+    "value": 113.73350678312579,
+    "rank": 8
+   },
+   "def_rating": {
+    "value": 111.29635057892418,
+    "rank": 7
+   },
+   "net_rating": {
+    "value": 2.4371562042016137,
+    "rank": 8
+   },
+   "efg_pct": {
+    "value": 53.74331550802139,
+    "rank": 13
+   },
+   "tov_pct": {
+    "value": 15.982159449916368,
+    "rank": 11
+   },
+   "oreb_pct": {
+    "value": 33.26133909287257,
+    "rank": 4
+   },
+   "dreb_pct": {
+    "value": 73.93162393162393,
+    "rank": 1
+   },
+   "opp_oreb": {
+    "value": 8.714285714285714,
+    "rank": 2
+   },
+   "opp_oreb_pct": {
+    "value": 26.068376068376068,
+    "rank": 1
+   },
+   "fouls": {
+    "value": 21.142857142857142,
+    "rank": 10
+   },
+   "fouls_drawn": {
+    "value": 21.928571428571427,
+    "rank": 4
+   },
+   "ft_rate": {
+    "value": 29.946524064171122,
+    "rank": 13
+   },
+   "opp_ft_rate": {
+    "value": 29.028815368196373,
+    "rank": 9
+   },
+   "opp_tov_pct": {
+    "value": 14.381503737358926,
+    "rank": 16
+   }
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "team-advanced.schema.json",
+  "title": "team-advanced.json",
+  "description": "Every club's per-possession and share numbers for its own play and its opponents' play, from this season's played games that have a box score for the club, every phase, overtime included. Totals are sums of player box-score lines (team-only rebounds and turnovers are left out); points are final scores. Field-goal attempts are two- plus three-point attempts; possessions of one side in one game are field-goal attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers. Every ratio is a season sum divided once. Values are unrounded; ranks run over the clubs with a value, on the unrounded values, rank 1 is the better end, and clubs with the same value share the better rank.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "clubs"
+  ],
+  "$defs": {
+    "stat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "rank"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "The unrounded value; null when the club has no game with a box score or the formula's divisor is 0."
+        },
+        "rank": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "1 is the better end; null when the value is null."
+        }
+      }
+    }
+  },
+  "properties": {
+    "clubs": {
+      "type": "array",
+      "description": "Every club in clubs.json, by club code A to Z.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "club",
+          "games",
+          "pace",
+          "off_rating",
+          "def_rating",
+          "net_rating",
+          "efg_pct",
+          "tov_pct",
+          "oreb_pct",
+          "dreb_pct",
+          "opp_oreb",
+          "opp_oreb_pct",
+          "fouls",
+          "fouls_drawn",
+          "ft_rate",
+          "opp_ft_rate",
+          "opp_tov_pct"
+        ],
+        "properties": {
+          "club": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The league club code."
+          },
+          "games": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The club's played games this season that have a box score."
+          },
+          "pace": {
+            "$ref": "#/$defs/stat",
+            "description": "The club's own possessions ÷ games; equals pace in team-ratings.json. Rank 1 has the most possessions."
+          },
+          "off_rating": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × points scored ÷ own possessions; rank 1 is the highest."
+          },
+          "def_rating": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × points allowed ÷ opponent possessions; rank 1 is the lowest."
+          },
+          "net_rating": {
+            "$ref": "#/$defs/stat",
+            "description": "off_rating − def_rating on the unrounded values; rank 1 is the highest."
+          },
+          "efg_pct": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × (field goals made + 0.5 × three-pointers made) ÷ field-goal attempts; rank 1 is the highest."
+          },
+          "tov_pct": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × turnovers ÷ own possessions; rank 1 is the lowest."
+          },
+          "oreb_pct": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × offensive rebounds ÷ (offensive rebounds + opponent defensive rebounds); rank 1 is the highest."
+          },
+          "dreb_pct": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × defensive rebounds ÷ (defensive rebounds + opponent offensive rebounds); rank 1 is the highest."
+          },
+          "opp_oreb": {
+            "$ref": "#/$defs/stat",
+            "description": "Opponent offensive rebounds ÷ games; rank 1 is the lowest."
+          },
+          "opp_oreb_pct": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × opponent offensive rebounds ÷ (opponent offensive rebounds + defensive rebounds); rank 1 is the lowest."
+          },
+          "fouls": {
+            "$ref": "#/$defs/stat",
+            "description": "Fouls committed ÷ games; rank 1 is the lowest."
+          },
+          "fouls_drawn": {
+            "$ref": "#/$defs/stat",
+            "description": "Fouls drawn ÷ games; rank 1 is the highest."
+          },
+          "ft_rate": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × free-throw attempts ÷ field-goal attempts; rank 1 is the highest."
+          },
+          "opp_ft_rate": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × opponent free-throw attempts ÷ opponent field-goal attempts; rank 1 is the lowest."
+          },
+          "opp_tov_pct": {
+            "$ref": "#/$defs/stat",
+            "description": "100 × opponent turnovers ÷ opponent possessions; rank 1 is the highest."
+          }
+        }
+      }
+    }
+  }
+}
