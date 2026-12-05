@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import type { ReactNode } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -7,10 +7,6 @@ import { MODE_INIT_SCRIPT } from "@/lib/theme";
 import "./tokens.css";
 import "./fonts.css";
 import "./site.css";
-
-export const metadata: Metadata = {
-  title: "EuroLeague Fantasy Dashboard | Euro Fantasy Hoops",
-};
 
 export const viewport: Viewport = {
   width: "device-width",

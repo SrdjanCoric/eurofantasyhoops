@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { playerCards } from "@/components/PlayerCards";
 import PlayerPage from "@/components/PlayerPage";
 import { imageSrc } from "@/lib/images";
+import { pageMetadata, playerMeta } from "@/lib/page-meta";
 import { playerPageProps } from "@/lib/player-page";
 import { readSiteData } from "@/lib/site-data";
 
@@ -22,9 +23,10 @@ async function props({ params }: Params) {
   return found;
 }
 
-export async function generateMetadata(route: Params): Promise<Metadata> {
-  const { header } = await props(route);
-  return { title: `${header.name} fantasy stats, price and form | Euro Fantasy Hoops` };
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const meta = playerMeta(readSiteData(), (await params).slug);
+  if (!meta) notFound();
+  return pageMetadata(meta);
 }
 
 /** /player/<slug>/: one player's page, built from the site data at build time. */

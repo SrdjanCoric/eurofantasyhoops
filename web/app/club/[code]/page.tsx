@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ClubPage from "@/components/ClubPage";
 import { clubPageProps } from "@/lib/club-page";
 import { imageSrc } from "@/lib/images";
+import { clubMeta, pageMetadata } from "@/lib/page-meta";
 import { readSiteData } from "@/lib/site-data";
 
 type Params = { params: Promise<{ code: string }> };
@@ -23,8 +24,8 @@ async function props({ params }: Params) {
 }
 
 export async function generateMetadata(route: Params): Promise<Metadata> {
-  const { header } = await props(route);
-  return { title: `${header.name}: EuroLeague club profile | Euro Fantasy Hoops` };
+  await props(route);
+  return pageMetadata(clubMeta(readSiteData(), (await route.params).code.toUpperCase())!);
 }
 
 /** /club/<code>/: one club's page, built from the site data at build time. */

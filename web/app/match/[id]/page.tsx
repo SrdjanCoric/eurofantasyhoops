@@ -4,6 +4,7 @@ import MatchPage from "@/components/MatchPage";
 import { readBoxScore } from "@/lib/box-scores";
 import { imageSrc } from "@/lib/images";
 import { matchPageProps } from "@/lib/match-page";
+import { matchMeta, pageMetadata } from "@/lib/page-meta";
 import { readSiteData } from "@/lib/site-data";
 
 type Params = { params: Promise<{ id: string }> };
@@ -23,9 +24,10 @@ async function props({ params }: Params) {
   return found;
 }
 
-export async function generateMetadata(route: Params): Promise<Metadata> {
-  const { header } = await props(route);
-  return { title: `${header.heading}: ${header.title.split(" · ")[0]} | Euro Fantasy Hoops` };
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const meta = matchMeta(readSiteData(), (await params).id);
+  if (!meta) notFound();
+  return pageMetadata(meta);
 }
 
 /** /match/<season>-<game code>/: one game's page, built from the site data at build time. */

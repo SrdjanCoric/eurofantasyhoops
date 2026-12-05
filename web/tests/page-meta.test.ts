@@ -1,0 +1,183 @@
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { generateMetadata as clubMetadata } from "@/app/club/[code]/page";
+import { metadata as compareMetadata } from "@/app/compare/page";
+import { metadata as injuriesMetadata } from "@/app/injuries/page";
+import * as layout from "@/app/layout";
+import { generateMetadata as matchMetadata } from "@/app/match/[id]/page";
+import { metadata as homeMetadata } from "@/app/page";
+import { generateMetadata as playerMetadata } from "@/app/player/[slug]/page";
+import { metadata as pricesMetadata } from "@/app/prices/page";
+import { metadata as projectionsMetadata } from "@/app/projections/page";
+import { generateMetadata as roundMetadata } from "@/app/round/[n]/page";
+import { generateMetadata as previewMetadata } from "@/app/round-preview/page";
+import { clubMeta, matchMeta, playerMeta, SITE_URL } from "@/lib/page-meta";
+import { SAMPLE, sampleData } from "./standings-helpers";
+
+afterEach(() => {
+  delete process.env.SITE_DATA_DIR;
+});
+
+const SHARE = { url: "https://eurofantasyhoops.com/share.png", width: 1200, height: 630 };
+
+/** Every tag a page's metadata must carry for a title, description and route. */
+function expected(title: string, description: string, route: string) {
+  const url = `https://eurofantasyhoops.com${route}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "website", siteName: "Euro Fantasy Hoops", images: [SHARE] },
+    twitter: { card: "summary_large_image" },
+  };
+}
+
+describe("titles, descriptions and canonical addresses", () => {
+  it("names the one site address", () => {
+    expect(SITE_URL).toBe("https://eurofantasyhoops.com");
+  });
+
+  it.each([
+    [
+      "the dashboard",
+      homeMetadata,
+      "EuroLeague Fantasy Dashboard | Euro Fantasy Hoops",
+      "Stats, form, prices and injuries for EuroLeague fantasy managers. Updated after every game.",
+      "/",
+    ],
+    [
+      "the injury report",
+      injuriesMetadata,
+      "EuroLeague injury report | Euro Fantasy Hoops",
+      "Who is out, doubtful or back for every EuroLeague club, with sources.",
+      "/injuries/",
+    ],
+    [
+      "the comparison",
+      compareMetadata,
+      "Player Comparison | Euro Fantasy Hoops",
+      "Compare EuroLeague players side by side on fantasy points, price and form.",
+      "/compare/",
+    ],
+    [
+      "the projections",
+      projectionsMetadata,
+      "Expected Points | Euro Fantasy Hoops",
+      "Expected fantasy points for the next three EuroLeague rounds.",
+      "/projections/",
+    ],
+    [
+      "the price radar",
+      pricesMetadata,
+      "Price Radar | Euro Fantasy Hoops",
+      "Which EuroLeague fantasy prices are likely to rise or fall after the round.",
+      "/prices/",
+    ],
+  ])("gives %s its own title, description and address", (_, meta, title, description, route) => {
+    expect(meta).toEqual(expected(title, description, route));
+  });
+
+  it("leaves titles and share tags to the pages: the layout sets none", () => {
+    expect("metadata" in layout).toBe(false);
+  });
+
+  it("gives a player page his name in First Last order, his club's full name and his position", async () => {
+    expect(await playerMetadata({ params: Promise.resolve({ slug: "moses-wright" }) })).toEqual(
+      expected(
+        "Moses Wright fantasy stats, price and form | Euro Fantasy Hoops",
+        "Moses Wright (Armani Olimpia Milan, Center): fantasy points, price, form, game log and upcoming games in the EuroLeague.",
+        "/player/moses-wright/",
+      ),
+    );
+  });
+
+  it("leaves the position out of a player's description when players.json has none", () => {
+    const data = sampleData((d) => (d.players.find((p) => p.slug === "moses-wright")!.position = null));
+    expect(playerMeta(data, "moses-wright")!.description).toBe(
+      "Moses Wright (Armani Olimpia Milan): fantasy points, price, form, game log and upcoming games in the EuroLeague.",
+    );
+    expect(playerMeta(data, "nobody")).toBeNull();
+  });
+
+  it("titles a club page with the short name and describes it with the full name", async () => {
+    expect(await clubMetadata({ params: Promise.resolve({ code: "bas" }) })).toEqual(
+      expected(
+        "Baskonia: EuroLeague club profile | Euro Fantasy Hoops",
+        "Kosner Baskonia Vitoria-Gasteiz: roster, fantasy numbers, schedule difficulty, standings and injuries.",
+        "/club/bas/",
+      ),
+    );
+    expect(clubMeta(sampleData(), "XXX")).toBeNull();
+  });
+
+  it("titles a match page with both short names and the round, and dates it in Central European time", async () => {
+    expect(await matchMetadata({ params: Promise.resolve({ id: "E2026-2" }) })).toEqual(
+      expected(
+        "Dubai v Real Madrid: Round 1 | Euro Fantasy Hoops",
+        "Dubai v Real Madrid, EuroLeague round 1, 24 September 2026: line-ups, injuries, head to head and fantasy picks.",
+        "/match/E2026-2/",
+      ),
+    );
+    // 23:30 UTC on 1 October is already 2 October in Central Europe.
+    const late = sampleData((d) => (d.games.find((g) => g.id === "E2026-2")!.date = "2026-10-01T23:30:00Z"));
+    expect(matchMeta(late, "E2026-2")!.description).toContain("round 1, 2 October 2026:");
+    expect(matchMeta(sampleData(), "E2026-999999")).toBeNull();
+  });
+
+  it("leaves the date out of a match description when the game has no date yet (agent's choice)", () => {
+    const undated = sampleData((d) => (d.games.find((g) => g.id === "E2026-2")!.date = null));
+    expect(matchMeta(undated, "E2026-2")!.description).toBe(
+      "Dubai v Real Madrid, EuroLeague round 1: line-ups, injuries, head to head and fantasy picks.",
+    );
+  });
+
+  it("gives /round-preview/ and /round/<n>/ the round page's title, description and address", async () => {
+    const round = expected(
+      "Round 16 preview: EuroLeague fantasy | Euro Fantasy Hoops",
+      "EuroLeague round 16: games, difficulty for every club, fantasy picks and absences.",
+      "/round/16/",
+    );
+    expect(await previewMetadata()).toEqual(round);
+    expect(await roundMetadata({ params: Promise.resolve({ n: "16" }) })).toEqual(round);
+  });
+
+  it("with no round scheduled, gives /round-preview/ its own title, description and address", async () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "efh-meta-"));
+    try {
+      cpSync(SAMPLE, dir, { recursive: true });
+      const file = path.join(dir, "round-preview.json");
+      const doc = JSON.parse(readFileSync(file, "utf8"));
+      writeFileSync(file, JSON.stringify({ ...doc, round: null, games: [], difficulty: [], key_games: [], absences: [] }));
+      process.env.SITE_DATA_DIR = dir;
+      expect(await previewMetadata()).toEqual(
+        expected(
+          "Round preview | Euro Fantasy Hoops",
+          "The next EuroLeague round's games, difficulty and fantasy picks, once a round is scheduled.",
+          "/round-preview/",
+        ),
+      );
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps every description of the sample data within 160 characters", () => {
+    const data = sampleData();
+    const all = [
+      ...data.players.map((p) => playerMeta(data, p.slug)!.description),
+      ...data.clubs.map((c) => clubMeta(data, c.code)!.description),
+      ...data.games.map((g) => matchMeta(data, g.id)!.description),
+    ];
+    expect(all.filter((d) => d.length > 160)).toEqual([]);
+  });
+});
+
+describe("the share picture", () => {
+  it("is a 1200 by 630 PNG served from the site", () => {
+    const png = readFileSync(path.resolve("public", "share.png"));
+    expect(png.subarray(1, 4).toString("latin1")).toBe("PNG");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  });
+});

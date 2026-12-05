@@ -308,6 +308,35 @@ pnpm --dir web dev         # serve the site locally while you work
 To look at a finished build, serve `web/out/`, for example with
 `python3 -m http.server 4173 --directory web/out`.
 
+**The check on built pages.** The last step of every build is `check:html`. It reads each HTML file
+in `web/out/` as plain text, without running any script, so it sees what a search engine or a link
+preview sees. It fails the build and names the file and the rule when a page breaks one of these:
+
+- it has a title, and no other page has the same one;
+- it has a description of at most 160 characters, and no other page has the same one;
+- it names its address on `https://eurofantasyhoops.com`, ending in a slash;
+- it has the seven share tags (`og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`,
+  `og:image`, `twitter:card`);
+- it has exactly one top-level heading with text, and `lang="en"`;
+- it shows the footer's "Unofficial fan site…" line word for word;
+- it is listed in `sitemap.xml`, and the sitemap lists only pages that were built;
+- its main content is in the HTML: a player's name and a game row (or "No games played this
+  season."), five roster names on a club page, both club names on a match page, a standings row and
+  a player row on the dashboard, a data row or card on the other pages. A block marked
+  `data-access="member"` or `data-access="paid"` counts as main content.
+
+`/round-preview/` may share its title and description with the round page it mirrors. The
+not-found page (`404.html`) needs only a title, the heading, the language and the footer line. A
+page type the check does not know fails, so a new page must teach `web/lib/check-html.ts` its rules.
+To run the check alone on an existing build:
+
+```sh
+pnpm --dir web check:html
+```
+
+The build also writes `sitemap.xml`, `robots.txt` and `404.html`. The share picture,
+`web/public/share.png`, is made from `design/share-image.html`; that file says how to remake it.
+
 **Which data the site reads.** By default the site reads the sample data committed in
 `web/sample-data/`, so tests and builds work with no network and no secrets. Set `SITE_DATA_DIR` to
 build from another folder, for example fresh output of `elfantasy site-data`:

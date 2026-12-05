@@ -97,8 +97,8 @@ describe("the two routes", () => {
   });
 
   it("names /round/<n>/ as the canonical address of /round-preview/", async () => {
-    expect((await previewMetadata()).alternates?.canonical).toBe("/round/16/");
-    expect((await roundMetadata({ params: Promise.resolve({ n: "16" }) })).alternates?.canonical).toBe("/round/16/");
+    expect((await previewMetadata()).alternates?.canonical).toBe("https://eurofantasyhoops.com/round/16/");
+    expect((await roundMetadata({ params: Promise.resolve({ n: "16" }) })).alternates?.canonical).toBe("https://eurofantasyhoops.com/round/16/");
   });
 
   it("with no round scheduled, /round-preview/ shows only the title card with its line and is its own address", async () => {
@@ -111,7 +111,7 @@ describe("the two routes", () => {
       expect(main.querySelector("h1")!.textContent).toBe("Round preview");
       expect([...main.querySelector(".card")!.children].map((el) => el.textContent)).toEqual(["EuroLeague · Preview", "Round preview", "No round is scheduled."]);
       expect(doc.querySelector("[data-fold-id]")).toBeNull();
-      expect((await previewMetadata()).alternates?.canonical).toBe("/round-preview/");
+      expect((await previewMetadata()).alternates?.canonical).toBe("https://eurofantasyhoops.com/round-preview/");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

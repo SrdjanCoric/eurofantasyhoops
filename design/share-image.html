@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  Source of web/public/share.png, the site-wide share picture (1200 by 630).
+  The brand mark and colours are the site's (web/components/icons.tsx BallIcon, web/app/tokens.css, dark theme).
+  Remake the picture after changing this file, from the repository root, after `pnpm --dir web install`:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+      --window-size=1200,630 --screenshot="$PWD/web/public/share.png" "file://$PWD/design/share-image.html"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Euro Fantasy Hoops share picture</title>
+<style>
+  @font-face{font-family:"Rubik";font-weight:400;src:url("../web/node_modules/@fontsource/rubik/files/rubik-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"Rubik";font-weight:700;src:url("../web/node_modules/@fontsource/rubik/files/rubik-latin-700-normal.woff2") format("woff2")}
+  @font-face{font-family:"Rubik";font-weight:800;src:url("../web/node_modules/@fontsource/rubik/files/rubik-latin-800-normal.woff2") format("woff2")}
+  :root{
+    --bg:#15171b; --card:#20242a; --ink:#f1f2f4; --ink2:#b4b9c2; --line2:#ffffff1a;
+    --accent-text:#ffab78; --btn-a:#e2601f; --btn-b:#c2410c; --on-accent:#ffffff;
+    --font:"Rubik",system-ui,sans-serif;
+  }
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--bg)}
+  body{font-family:var(--font);color:var(--ink);display:grid;place-items:center}
+  .card{width:1080px;height:510px;border-radius:36px;background:var(--card);border:2px solid var(--line2);
+    display:flex;flex-direction:column;justify-content:center;padding:0 88px;box-sizing:border-box}
+  .brand{display:flex;align-items:center;gap:36px}
+  .mark{width:168px;height:168px;border-radius:44px;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));
+    display:grid;place-items:center;flex:none}
+  .mark svg{width:104px;height:104px;color:var(--on-accent)}
+  .eyebrow{font-size:30px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-text)}
+  h1{margin:6px 0 0;font-size:86px;font-weight:800;letter-spacing:-2px;line-height:1}
+  p{margin:56px 0 0;font-size:36px;font-weight:400;line-height:1.35;color:var(--ink2)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3v18M5.6 5.6c3 2.6 3 10.200 0 12.800M18.400 5.600c-3 2.600-3 10.200 0 12.800"/>
+        </svg>
+      </span>
+      <div>
+        <div class="eyebrow">EuroLeague fantasy</div>
+        <h1>Euro Fantasy Hoops</h1>
+      </div>
+    </div>
+    <p>Stats, form, prices and injuries for EuroLeague fantasy managers. Updated after every game.</p>
+  </div>
+</body>
+</html>

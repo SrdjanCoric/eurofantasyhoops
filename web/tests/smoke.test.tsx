@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import RootLayout, { metadata } from "@/app/layout";
-import Home from "@/app/page";
+import RootLayout from "@/app/layout";
+import Home, { metadata } from "@/app/page";
 import nextConfig from "@/next.config";
 import { MODE_INIT_SCRIPT } from "@/lib/theme";
 
@@ -13,10 +13,12 @@ const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const EXACT = /^\d+\.\d+\.\d+$/;
 
 describe("the web project", () => {
-  it("has the five commands", () => {
+  it("has the six commands, and the build ends with check:html", () => {
     expect(pkg.scripts).toEqual({
       dev: "next dev",
-      build: "node scripts/check-data.ts && next build && node scripts/copy-images.ts && node scripts/drop-unscheduled-round.ts",
+      build:
+        "node scripts/check-data.ts && next build && node scripts/copy-images.ts && node scripts/drop-unscheduled-round.ts && node scripts/check-html.ts",
+      "check:html": "node scripts/check-html.ts",
       test: "vitest run",
       typecheck: "tsc --noEmit --incremental false",
     });
@@ -59,6 +61,14 @@ describe("the home page", () => {
     expect(metadata.title).toBe("EuroLeague Fantasy Dashboard | Euro Fantasy Hoops");
   });
 
+  it("starts its main content with one visually hidden top-level heading", () => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const headings = [...doc.querySelectorAll("h1")];
+    expect(headings.map((h) => [h.textContent, h.className])).toEqual([["EuroLeague Fantasy Dashboard", "sr-only"]]);
+    expect(doc.querySelector("main h1")).toBe(headings[0]);
+    expect(doc.querySelector("main > :not(.foldall)")).toBe(headings[0]);
+  });
+
   it("restores the light/dark choice in <head>, before the body is drawn", () => {
     const head = html.slice(0, html.indexOf("<body"));
     expect(head).toContain(MODE_INIT_SCRIPT);
@@ -71,7 +81,7 @@ describe("the home page", () => {
     expect(html).toContain('aria-current="page">Dashboard</a>');
     expect(html).toContain("Sign in");
     expect(html).toContain('<footer class="footer">');
-    expect(html).toMatch(/<main[^>]*><div class="grid topgrid"><section[^>]*data-fold-id="dash-preview"[\s\S]*?<\/section><div class="stack s3"><a class="hero"/);
+    expect(html).toMatch(/<main[^>]*><h1 class="sr-only">EuroLeague Fantasy Dashboard<\/h1><div class="grid topgrid"><section[^>]*data-fold-id="dash-preview"[\s\S]*?<\/section><div class="stack s3"><a class="hero"/);
     expect(html).toMatch(/<\/div><section[^>]*data-fold-id="inj-card"[\s\S]*<\/section><section[^>]*data-fold-id="standings-card"[\s\S]*<section[^>]*data-fold-id="dash-round"/);
   });
 

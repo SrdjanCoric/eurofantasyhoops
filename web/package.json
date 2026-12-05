@@ -12,7 +12,8 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/check-data.ts && next build && node scripts/copy-images.ts && node scripts/drop-unscheduled-round.ts",
+    "build": "node scripts/check-data.ts && next build && node scripts/copy-images.ts && node scripts/drop-unscheduled-round.ts && node scripts/check-html.ts",
+    "check:html": "node scripts/check-html.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit --incremental false"
   },
