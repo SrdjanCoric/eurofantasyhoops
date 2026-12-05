@@ -13,10 +13,17 @@ import {
   returnedErrorLine,
   sendErrorLine,
 } from "@/lib/login";
+import { mergeAfterSignIn } from "@/lib/follow-sync";
 import { getSupabase } from "@/lib/supabase";
 import { BallIcon, GoogleIcon } from "./icons";
 
 const nextParam = () => new URLSearchParams(window.location.search).get("next");
+const hasParam = (name: string, value?: string) => {
+  const params = new URLSearchParams(window.location.search);
+  return value === undefined ? params.has(name) : params.get(name) === value;
+};
+
+export const DELETED_LINE = "Your account was deleted.";
 const backHere = () => returnAddress(window.location.origin, nextParam());
 
 /**
@@ -30,8 +37,13 @@ export default function LoginCard({ configured }: { configured: boolean }) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<{ line: string; invalid: boolean } | null>(null);
+  const [deleted, setDeleted] = useState(false);
+
+  useEffect(() => setDeleted(hasParam("deleted", "1")), []);
 
   useEffect(() => {
+    // Read before the client starts: it removes the one-time code from the address once used.
+    const returned = hasParam("code");
     const client = getSupabase();
     if (client === null) return;
     let live = true;
@@ -45,7 +57,12 @@ export default function LoginCard({ configured }: { configured: boolean }) {
       if (error) return setNotice(returnedErrorLine(error, codeLeft));
       const { data } = await supabase.auth.getSession();
       if (!live) return;
-      if (data.session) return leavePage(landingPath(nextParam()));
+      if (data.session) {
+        // A sign-in that completed here joins the browser's followed players to the account once;
+        // a saved session that was only restored does not.
+        if (returned) await mergeAfterSignIn();
+        return leavePage(landingPath(nextParam()));
+      }
       if (codeLeft) setNotice(LINES.elsewhere);
     })().catch(() => {});
     return () => {
@@ -92,6 +109,7 @@ export default function LoginCard({ configured }: { configured: boolean }) {
       const supabase = await getSupabase()!;
       const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
       if (error) return setFieldError({ line: codeErrorLine(error), invalid: false });
+      await mergeAfterSignIn();
       leavePage(landingPath(nextParam()));
     } catch {
       setFieldError({ line: LINES.other, invalid: false });
@@ -118,6 +136,11 @@ export default function LoginCard({ configured }: { configured: boolean }) {
 
   return (
     <section className="card signin" aria-labelledby="signin-title">
+      {deleted && (
+        <p className="note" role="status">
+          {DELETED_LINE}
+        </p>
+      )}
       <a className="brand" href="/">
         <span className="mark">
           <BallIcon />

@@ -1,0 +1,78 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { readFollowed, toggleFollowed, writeFollowed } from "./follow";
+import { saveFollow, syncFollowed } from "./follow-sync";
+
+/** How long "Could not save. Try again." stays after a star press the account refused. */
+export const SAVE_ERROR_MS = 4000;
+
+export const SAVE_ERROR = "Could not save. Try again.";
+
+export const LIMIT_ERROR = "You can follow up to 100 players.";
+
+/**
+ * The followed codes for a component with stars. The browser's list shows at once; once the page
+ * load's sync with the account is done (`synced`), its result shows. `toggle` changes a star at
+ * once, writes the browser's list and, when signed in, the account; a refused write puts the star
+ * back and sets `saveFailed` (the message to show) for a few seconds.
+ */
+export function useFollowed() {
+  const [codes, setCodes] = useState<string[]>([]);
+  const [synced, setSynced] = useState(false);
+  const [saveFailed, setSaveFailed] = useState<string | null>(null);
+  const current = useRef<string[]>([]);
+  const settled = useRef(false);
+  // Presses made before the sync's read is answered; that read is older than they are.
+  const early = useRef(new Map<string, boolean>());
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  const show = (next: string[]) => {
+    current.current = next;
+    setCodes(next);
+  };
+
+  useEffect(() => {
+    let live = true;
+    show(readFollowed());
+    syncFollowed().then(() => {
+      if (!live) return;
+      let next = readFollowed();
+      for (const [code, following] of early.current) {
+        next = next.filter((c) => c !== code);
+        if (following) next.push(code);
+      }
+      if (early.current.size > 0) writeFollowed(next);
+      settled.current = true;
+      early.current.clear();
+      show(next);
+      setSynced(true);
+    });
+    return () => {
+      live = false;
+      clearTimeout(timer.current);
+    };
+  }, []);
+
+  const toggle = async (code: string) => {
+    const following = !current.current.includes(code);
+    const next = toggleFollowed(current.current, code);
+    show(next);
+    writeFollowed(next);
+    if (!settled.current) early.current.set(code, following);
+    const saved = await saveFollow(code, following);
+    if (saved === true) return;
+    early.current.delete(code);
+    // Put this star back, keeping any other press made while the write was out.
+    if (current.current.includes(code) === following) {
+      const back = toggleFollowed(current.current, code);
+      show(back);
+      writeFollowed(back);
+    }
+    setSaveFailed(saved === "full" ? LIMIT_ERROR : SAVE_ERROR);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setSaveFailed(null), SAVE_ERROR_MS);
+  };
+
+  return { codes, synced, toggle, saveFailed };
+}

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
 import DefenceVsPosition from "@/components/DefenceVsPosition";
+import FollowSaveError from "@/components/FollowSaveError";
 import Glossary from "@/components/Glossary";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { useScrollEdges } from "@/components/ScrollFade";
@@ -26,8 +27,8 @@ import {
   type TableRow,
 } from "@/lib/all-players";
 import { NO_FILTERS, clubChoices, hasRoles, passes, sortChoice, type Filters } from "@/lib/all-players-filters";
-import { readFollowed, toggleFollowed, writeFollowed } from "@/lib/follow";
 import { usePhone } from "@/lib/fold";
+import { useFollowed } from "@/lib/use-followed";
 import { formatWeekday } from "@/lib/fixtures";
 
 /** Rows a phone shows before "Show all" is tapped. */
@@ -136,7 +137,7 @@ function AnalysisNote({ hidden }: { hidden: boolean }) {
  * The dashboard's "All players" section: one row per player with his season numbers, sortable by
  * any column. The built page holds the first-load order; `?sort=` in the address is read after
  * load. The filter bar hides the rows that fail a chosen filter; followed players are read from
- * the visitor's browser after load. On a phone the leading columns change order and 30 of the
+ * the visitor's browser after load, and from his account once it is read when he is signed in. On a phone the leading columns change order and 30 of the
  * rows that pass show until "Show all" is tapped. The "Defence vs position" button swaps the players
  * table and its count line for the clubs table; the page always opens on the players. The "Fantasy
  * analysis" button shows the analysis columns instead of the statistic ones; both sets are in the
@@ -152,19 +153,12 @@ export default function AllPlayersTable({ rows, defence, belowFilters }: AllPlay
   const [analysis, setAnalysis] = useState(false);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const clubs = useMemo(() => clubChoices(rows), [rows]);
-  const [followedCodes, setFollowedCodes] = useState<string[]>([]);
+  const { codes: followedCodes, toggle: toggleFollow, saveFailed } = useFollowed();
   const followed = useMemo(() => new Set(followedCodes), [followedCodes]);
 
-  useEffect(() => setFollowedCodes(readFollowed()), []);
   // The table scrolls inside its card, its header pinned and its bottom edge faded while rows hide below.
   const box = useRef<HTMLDivElement>(null);
   useScrollEdges(box);
-
-  const toggleFollow = (code: string) => {
-    const next = toggleFollowed(followedCodes, code);
-    setFollowedCodes(next);
-    writeFollowed(next);
-  };
 
   useEffect(() => {
     const asked = sortFromAddress(window.location.search);
@@ -276,6 +270,7 @@ export default function AllPlayersTable({ rows, defence, belowFilters }: AllPlay
         <Glossary />
       </div>
       <DefenceVsPosition {...defence} hidden={!dvp} />
+      <FollowSaveError message={saveFailed} />
     </section>
   );
 }

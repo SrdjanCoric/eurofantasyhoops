@@ -544,6 +544,29 @@ whole file → "Run". Running it again changes nothing. Afterwards "Table Editor
 one `free` row per existing user. No database password or service role key is needed on this
 machine for it.
 
+**Followed players and deleting an account.** A signed-in visitor's followed players live in the
+table `followed_players`: one row per user and league player code, with the time it was added. He
+can read, add and delete only his own rows; nobody can change a row, and the public key alone can
+do nothing. Signed out, the list stays in the browser (`efh-follow`) as before. When a sign-in
+completes on `/login/`, the browser's list is added to the account once; after that, every page
+load copies the account's list into the browser, so the account is the truth and the list is the
+same on every device (`web/lib/follow-sync.ts`). Signing out on `/account/` ends the session in that
+browser only and empties its list.
+
+Deleting an account on `/account/` calls the database function `delete_my_account()`. It takes no
+argument, removes only the user whose session called it, and refuses a call with no signed-in user.
+Removing the user removes his Google and email sign-in links, his `accounts` row and his
+`followed_players` rows with him. No service role key is used for this.
+
+Both come from the second migration, `supabase/migrations/20261205201500_followed_players.sql`,
+applied the same way as the first, after it: SQL Editor → paste the whole file → "Run". Running it
+again changes nothing.
+
+An account may follow at most 100 players. The third migration,
+`supabase/migrations/20261205213000_followed_players_limit.sql`, enforces it in the database and
+is applied the same way, after the second. Past the cap the site shows "You can follow up to 100
+players." and the star goes back.
+
 Adding payments later takes three steps; none is built:
 
 1. A checkout page or link at a payment provider.

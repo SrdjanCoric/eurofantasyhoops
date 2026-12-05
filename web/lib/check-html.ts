@@ -20,7 +20,7 @@ const MIN_ROSTER_NAMES = 5;
 /** One broken rule: the file (relative to the output folder), the rule's name and what is wrong. */
 export type HtmlFailure = { file: string; rule: string; problem: string };
 
-type PageType = "dashboard" | "player" | "club" | "match" | "round" | "round-preview" | "list" | "text" | "login" | "not-found";
+type PageType = "dashboard" | "player" | "club" | "match" | "round" | "round-preview" | "list" | "text" | "login" | "account" | "not-found";
 
 /**
  * Every page type the check knows, by file. A file matching none fails, so a new page cannot skip
@@ -37,6 +37,7 @@ const TYPES: [RegExp, PageType][] = [
   [/^(injuries|projections|prices)\/index\.html$/, "list"],
   [/^(compare|about|privacy)\/index\.html$/, "text"],
   [/^login\/index\.html$/, "login"],
+  [/^account\/index\.html$/, "account"],
   // Next writes the not-found page three times; 404.html is the one the host serves.
   [/^(404\.html|404\/index\.html|_not-found\/index\.html)$/, "not-found"],
 ];
@@ -83,7 +84,7 @@ function mirroredRoute(page: Page): string | null {
 }
 
 /** Pages kept out of search engines: a "do not index" tag, and no sitemap entry. */
-const UNINDEXED: PageType[] = ["login", "not-found"];
+const UNINDEXED: PageType[] = ["login", "account", "not-found"];
 
 /** Pages that must be listed in the sitemap: all but the unindexed ones and the round preview while it mirrors a round page. */
 const belongsInSitemap = (page: Page) => page.type !== null && !UNINDEXED.includes(page.type) && mirroredRoute(page) === null;
@@ -137,6 +138,8 @@ function mainContentProblem(page: Page): string | null {
     case "list":
       return hasRowOrCard(main) ? null : "has no data row or card";
     case "text":
+    case "account":
+      // The account page's built HTML is its page head and the card asking to sign in.
       return hasTextSection(main) ? null : "has no heading with a paragraph of text under it";
     case "login":
       // The sign-in card puts its heading in a block of its own, with the lead under that block.
@@ -171,7 +174,7 @@ function pageFailures(page: Page): HtmlFailure[] {
   }
   const missing = SHARE_TAGS.filter((tag) => metaContent(doc, tag.startsWith("og:") ? `meta[property="${tag}"]` : `meta[name="${tag}"]`) === "");
   if (missing.length > 0) fail("share tags", `has no ${missing.join(", ")}`);
-  if (type === "login" && !/\bnoindex\b/.test(metaContent(doc, 'meta[name="robots"]'))) fail("do not index", 'has no "noindex" robots tag');
+  if (UNINDEXED.includes(type) && !/\bnoindex\b/.test(metaContent(doc, 'meta[name="robots"]'))) fail("do not index", 'has no "noindex" robots tag');
   const problem = mainContentProblem(page);
   if (problem !== null) fail("main content", problem);
   return failures;

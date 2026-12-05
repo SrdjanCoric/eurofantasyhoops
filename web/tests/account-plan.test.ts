@@ -134,15 +134,25 @@ describe("the site and the accounts table", () => {
     expect(rest.map((r) => r.method)).toEqual(rest.map(() => "GET"));
   });
 
-  it("has no code that adds, changes or deletes a row of any table", () => {
+  it("has no code that adds, changes or deletes an accounts row; the only writes are followed players and deleting one's own account", () => {
     const files = ["app", "components", "lib"].flatMap((dir) =>
       readdirSync(path.join(WEB, dir), { recursive: true, encoding: "utf8" })
         .filter((f) => /\.tsx?$/.test(f))
         .map((f) => path.join(WEB, dir, f)),
     );
-    const reads = files.flatMap((f) => [...readFileSync(f, "utf8").matchAll(/\.from\(\s*["'`](\w+)["'`]\s*\)\s*\.(\w+)\(/g)]);
-    expect(reads.map((m) => `${m[1]}.${m[2]}`)).toEqual(["accounts.select"]);
+    const uses = files.flatMap((f) =>
+      [...readFileSync(f, "utf8").matchAll(/\.from\(\s*["'`](\w+)["'`]\s*\)\s*\.(\w+)\(/g)].map((m) => `${path.relative(WEB, f)}: ${m[1]}.${m[2]}`),
+    );
+    expect(uses.sort()).toEqual([
+      "lib/account-actions.ts: accounts.select",
+      "lib/account-plan.ts: accounts.select",
+      "lib/follow-sync.ts: followed_players.delete",
+      "lib/follow-sync.ts: followed_players.select",
+      "lib/follow-sync.ts: followed_players.upsert",
+    ]);
     const writes = files.filter((f) => /\.(insert|upsert|rpc)\(/.test(readFileSync(f, "utf8")));
-    expect(writes.map((f) => path.relative(WEB, f))).toEqual([]);
+    expect(writes.map((f) => path.relative(WEB, f)).sort()).toEqual(["lib/account-actions.ts", "lib/follow-sync.ts"]);
+    const rpcs = files.flatMap((f) => [...readFileSync(f, "utf8").matchAll(/\.rpc\(([^)]*)\)/g)].map((m) => m[1]));
+    expect(rpcs).toEqual(['"delete_my_account"']);
   });
 });

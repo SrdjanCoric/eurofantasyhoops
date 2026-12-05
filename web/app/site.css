@@ -1457,7 +1457,7 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 @media (max-width:720px){.topbar>.btn.acct{padding-left:5px}}
 @media (max-width:480px){.topbar>.btn.acct{padding:0}}
 
-.masthead + .loginpage{margin-top:10px}
+.masthead + .loginpage,.masthead + .accountpage{margin-top:10px}
 .signin{width:100%;max-width:440px;margin:clamp(12px,6vh,64px) auto;padding:26px 24px;display:flex;flex-direction:column;gap:16px}
 .signin .brand{justify-content:center}
 .signin .eyebrow{text-align:center}
@@ -1480,8 +1480,50 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .signin .another{align-self:center;font-size:12.5px;font-weight:600;color:var(--ink2);text-decoration:underline}
 @media (max-width:720px){
   /* On a phone the mock-up's pill row ends the header, so its header-to-page gap does not apply there. */
-  .masthead + .loginpage{margin-top:0}
+  .masthead + .loginpage,.masthead + .accountpage{margin-top:0}
   .signin{padding:20px 16px;margin-block:8px}
   .signin .field{font-size:16px}
   .signin .note,.signin .alert{font-size:12.5px;text-align:left}
 }
+
+/* ---------- account page (/account/: components/AccountView; mock-up account.html) ---------- */
+.accountpage .pagehead{padding:20px 4px 8px}
+.accountpage .pagehead p{margin:6px 0 0;max-width:90ch}
+.accountpage .kv{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:13.5px;flex-wrap:wrap}
+.accountpage .kv:last-child{border-bottom:0}
+.accountpage .kv .k{flex:0 0 130px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2)}
+.accountpage .kv .v{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.accountpage .kv .act{margin-left:auto}
+.accountpage .kv.device{padding-top:0}
+.accountpage .starbtn{border:0;background:none;padding:0 2px;font-size:17px;line-height:1;color:var(--accent-text);cursor:pointer}
+.accountpage .lr.off{opacity:.45}
+.accountpage .lr.off .starbtn{color:var(--faint)}
+.accountpage .empty{padding:10px 2px;margin:0}
+.accountpage .empty a{color:var(--accent-text);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.accountpage .danger{box-shadow:var(--sh-card),inset 0 0 0 1px color-mix(in srgb,var(--red-ink) 45%,transparent)}
+.accountpage .danger .ct{color:var(--red-ink)}
+.accountpage .danger .lead{margin:0 0 12px}
+.accountpage .confirm{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.accountpage .confirm .btn{margin-left:auto}
+.accountpage .btn.danger-btn{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red-ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red-ink) 45%,transparent)}
+.accountpage .btn.danger-btn:disabled{opacity:.45;cursor:not-allowed}
+.accountpage .btn:disabled{cursor:not-allowed}
+.accountpage .check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2)}
+.accountpage .check input{width:16px;height:16px;accent-color:var(--red)}
+.accountpage .alert{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--red-ink)}
+.accountpage .sep{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--faint)}
+.accountpage .sep::after{content:"";flex:1;height:1px;background:var(--line2)}
+.acct-gate{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.acct-gate p{margin:0;font-size:13.5px;font-weight:600}
+.acct-gate .btn{margin-left:auto}
+@media (max-width:720px){
+  .accountpage .pagehead{padding:14px 2px 4px}
+  .accountpage .starbtn{width:40px;height:40px;font-size:19px;margin:-6px -8px -6px 0}
+  .accountpage .check{min-height:40px;font-size:13px}
+  .accountpage .check input{width:20px;height:20px}
+  .accountpage .kv{gap:6px 12px;font-size:14px}
+  .accountpage .kv .k{flex:1 1 100%}
+}
+
+/* A star press the account refused (components/FollowSaveError): at the bottom of the screen, wherever the star was. */
+.save-toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;margin:0;max-width:calc(100vw - 32px);background:var(--card);color:var(--red-ink);box-shadow:var(--sh-card),inset 0 0 0 1px color-mix(in srgb,var(--red-ink) 45%,transparent);border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:700}

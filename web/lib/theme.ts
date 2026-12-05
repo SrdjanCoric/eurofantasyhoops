@@ -17,3 +17,26 @@ export function toggleMode(root: HTMLElement = document.documentElement): Mode {
   }
   return next;
 }
+
+/** The page's current mode: light when the page says so, otherwise the default dark. */
+export const currentMode = (root: HTMLElement = document.documentElement): Mode =>
+  root.getAttribute("data-mode") === "light" ? "light" : "dark";
+
+/** Sets the mode the header's button switches, on this page and for the next ones. */
+export function setMode(mode: Mode, root: HTMLElement = document.documentElement) {
+  root.setAttribute("data-mode", mode);
+  try {
+    localStorage.setItem(MODE_KEY, mode);
+  } catch {
+    // No storage: the choice still applies to this page.
+  }
+}
+
+/** Forgets the remembered mode, so the next page opens in the default. */
+export function forgetMode() {
+  try {
+    localStorage.removeItem(MODE_KEY);
+  } catch {
+    // No storage: nothing was kept.
+  }
+}

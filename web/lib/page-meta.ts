@@ -74,6 +74,12 @@ export const LOGIN: PageMeta = {
   path: "/login/",
 };
 
+export const ACCOUNT: PageMeta = {
+  title: "Your Account",
+  description: "Your Euro Fantasy Hoops account: sign-in details, followed players, theme, signing out and deleting the account.",
+  path: "/account/",
+};
+
 /** /player/<slug>/, or null when no player has the slug. */
 export function playerMeta(data: SiteData, slug: string): PageMeta | null {
   const player = data.players.find((p) => p.slug === slug);
