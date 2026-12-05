@@ -68,6 +68,12 @@ export const PRIVACY: PageMeta = {
   path: "/privacy/",
 };
 
+export const LOGIN: PageMeta = {
+  title: "Sign In",
+  description: "Sign in to Euro Fantasy Hoops with Google or a link sent to your email. Free account, no password.",
+  path: "/login/",
+};
+
 /** /player/<slug>/, or null when no player has the slug. */
 export function playerMeta(data: SiteData, slug: string): PageMeta | null {
   const player = data.players.find((p) => p.slug === slug);

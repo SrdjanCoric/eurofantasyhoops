@@ -4,3 +4,6 @@ out/
 *.tsbuildinfo
 # written by `next build` and `next dev`; points into .next/
 next-env.d.ts
+
+# local sign-in settings (the two public Supabase values); never committed
+.env.local

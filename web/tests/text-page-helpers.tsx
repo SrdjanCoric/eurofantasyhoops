@@ -37,21 +37,23 @@ function headTags(metadata: Metadata): string {
     `<link rel="canonical" href="${attr(metadata.alternates?.canonical)}"/>`,
     ...ogTags.filter(([, v]) => v !== undefined).map(([k, v]) => `<meta property="${k}" content="${attr(v)}"/>`),
     twitter.card === undefined ? "" : `<meta name="twitter:card" content="${attr(twitter.card)}"/>`,
+    (metadata.robots as { index?: boolean } | undefined)?.index === false ? '<meta name="robots" content="noindex"/>' : "",
   ].join("");
 }
 
 /**
- * An output folder holding one built page at `route` and a sitemap listing it, for check:html.
- * The layout's markup has the head tags of `metadata` added, as Next adds them in the build.
+ * An output folder holding one built page at `route` and a sitemap listing it (unless `listed` is
+ * false), for check:html. The layout's markup has the head tags of `metadata` added, as Next adds
+ * them in the build.
  */
-export function builtTextPage(route: string, metadata: Metadata, page: ReactNode): string {
+export function builtTextPage(route: string, metadata: Metadata, page: ReactNode, { listed = true } = {}): string {
   const dir = mkdtempSync(path.join(tmpdir(), "efh-text-"));
   const file = path.join(dir, route.slice(1), "index.html");
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, `<!DOCTYPE html>${layoutHtml(page).replace("<head>", `<head>${headTags(metadata)}`)}`);
   writeFileSync(
     path.join(dir, "sitemap.xml"),
-    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE_URL}${route}</loc></url></urlset>`,
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${listed ? `<url><loc>${SITE_URL}${route}</loc></url>` : ""}</urlset>`,
   );
   return dir;
 }

@@ -60,3 +60,12 @@ export function AwayIcon() {
     </svg>
   );
 }
+
+/** The mock-up's "G" on the Google sign-in button. */
+export function GoogleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M19.2 7.2A8.5 8.5 0 1 0 20.5 12H12.4" />
+    </svg>
+  );
+}

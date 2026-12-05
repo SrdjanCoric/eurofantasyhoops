@@ -414,6 +414,64 @@ copy of one.
 2. add one webhook that sets the account's plan to `paid` when a payment goes through;
 3. change the `level` of the blocks that should need it to `paid` in `access-levels.json`.
 
+### Sign-in setup
+
+Visitors sign in on `/login/` with Google or with a link sent to their email. There are no
+passwords. The sign-in service is a Supabase project (a hosted sign-in and database service) used
+only by this site.
+
+**The two settings.** The build reads them and writes them into the site's scripts. Both are public
+by design: anyone can read them in the page source.
+
+| Name | What it is |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | the project's address, `https://<project ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the project's public key (Supabase calls it "anon" or "publishable") |
+
+Locally they go in `web/.env.local`, which git ignores. Without them the build still passes:
+`/login/` then shows "Sign-in is not set up on this build." and the header keeps "Sign in".
+
+**Where each secret lives.** None of these is ever written to the repository, to
+`web/.env.local`, to GitHub or to Cloudflare.
+
+| Secret | Lives only in |
+| --- | --- |
+| Supabase "service role" (or "secret") key | the Supabase dashboard; no code uses it |
+| Supabase database password | the password manager |
+| Google OAuth client secret | the Google Cloud console and Supabase's Google provider form |
+| Email sender (SMTP) password | Supabase's email settings |
+
+**How the sign-in works.** Both ways send the visitor back to `/login/?next=<page>` on the site he
+started from. The sign-in uses Supabase's PKCE flow (a proof-key exchange): the returned address
+carries only a one-time code, never a session, and the client library turns that code into a
+session using a secret the same browser kept. So the emailed link works only in the browser that
+asked for it; the same email carries a 6-digit code that works in any browser. `next` must be a
+path on this site; anything else lands on `/`.
+
+**Redirect addresses.** In Supabase, "Authentication → URL Configuration": Site URL
+`https://eurofantasyhoops.com`; the redirect allow-list is exactly `https://eurofantasyhoops.com/**`,
+`http://localhost:3000/**` (`pnpm --dir web dev`) and `http://localhost:8788/**` (the local
+preview). Google's only authorised redirect address is
+`https://<project ref>.supabase.co/auth/v1/callback`.
+
+**Set-up checklist.** Each step is done by hand, once:
+
+- Create the Supabase project: a new one, in an EU region, with the database password saved in the
+  password manager. Copy the project address and the public key into `web/.env.local`. Copy the
+  service role key nowhere.
+- Create the Google sign-in client: a Google Cloud project; an external consent screen named "Euro
+  Fantasy Hoops" with only the email, profile and openid scopes, published; a "Web application"
+  OAuth client whose redirect address is the Supabase callback above. Paste its client ID and secret
+  into Supabase's Google provider and switch the provider on.
+- Set Supabase's URL Configuration as above, and the "Magic Link" email template: subject "Your Euro
+  Fantasy Hoops sign-in", with the link (`{{ .ConfirmationURL }}`) and the 6-digit code
+  (`{{ .Token }}`) in the body.
+- Check by hand: run `pnpm --dir web dev`, open `/login/?next=/projections/`, and sign in with
+  Google, with an emailed link in the same browser, and with the 6-digit code after opening the
+  link in another browser. Each ends on `/projections/` with "Account" in the header; a link used
+  twice shows "That sign-in link has expired or was already used."
+- Compare `/login/` with `design/mockup/login.html` at full width and at 390px, dark and light.
+
 ### The site's injury list
 
 `elfantasy site-data` writes `injuries.json`: one list of injured or missing players, with each

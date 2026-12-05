@@ -20,7 +20,7 @@ const MIN_ROSTER_NAMES = 5;
 /** One broken rule: the file (relative to the output folder), the rule's name and what is wrong. */
 export type HtmlFailure = { file: string; rule: string; problem: string };
 
-type PageType = "dashboard" | "player" | "club" | "match" | "round" | "round-preview" | "list" | "text" | "not-found";
+type PageType = "dashboard" | "player" | "club" | "match" | "round" | "round-preview" | "list" | "text" | "login" | "not-found";
 
 /**
  * Every page type the check knows, by file. A file matching none fails, so a new page cannot skip
@@ -36,6 +36,7 @@ const TYPES: [RegExp, PageType][] = [
   [/^round-preview\/index\.html$/, "round-preview"],
   [/^(injuries|projections|prices)\/index\.html$/, "list"],
   [/^(compare|about|privacy)\/index\.html$/, "text"],
+  [/^login\/index\.html$/, "login"],
   // Next writes the not-found page three times; 404.html is the one the host serves.
   [/^(404\.html|404\/index\.html|_not-found\/index\.html)$/, "not-found"],
 ];
@@ -81,8 +82,11 @@ function mirroredRoute(page: Page): string | null {
   return canonical.startsWith(`${SITE_URL}/`) && canonical !== own ? canonical.slice(SITE_URL.length) : null;
 }
 
-/** Pages that must be listed in the sitemap: all but not-found and the round preview while it mirrors a round page. */
-const belongsInSitemap = (page: Page) => page.type !== null && page.type !== "not-found" && mirroredRoute(page) === null;
+/** Pages kept out of search engines: a "do not index" tag, and no sitemap entry. */
+const UNINDEXED: PageType[] = ["login", "not-found"];
+
+/** Pages that must be listed in the sitemap: all but the unindexed ones and the round preview while it mirrors a round page. */
+const belongsInSitemap = (page: Page) => page.type !== null && !UNINDEXED.includes(page.type) && mirroredRoute(page) === null;
 
 /** A table-body row with a filled cell inside `scope`. */
 const hasDataRow = (scope: Element | null) =>
@@ -91,12 +95,12 @@ const hasDataRow = (scope: Element | null) =>
 /** A data row, or a card with text. */
 const hasRowOrCard = (main: Element) => hasDataRow(main) || [...main.querySelectorAll(".card")].some((card) => textOf(card) !== "");
 
-/** The heading and at least one paragraph of text under it. */
-function hasTextSection(main: Element): boolean {
+/** The heading and at least one paragraph of text under it, inside `scope` (by default the heading's own block). */
+function hasTextSection(main: Element, scope = (heading: Element) => heading.parentElement): boolean {
   const heading = main.querySelector("h1");
   if (heading === null || textOf(heading) === "") return false;
   const after = (p: Element) => (heading.compareDocumentPosition(p) & 4) !== 0;
-  return [...(heading.parentElement?.querySelectorAll("p") ?? [])].some((p) => after(p) && textOf(p) !== "");
+  return [...(scope(heading)?.querySelectorAll("p") ?? [])].some((p) => after(p) && textOf(p) !== "");
 }
 
 /** Why the page's main content is not in its HTML, or null when it is. */
@@ -134,6 +138,9 @@ function mainContentProblem(page: Page): string | null {
       return hasRowOrCard(main) ? null : "has no data row or card";
     case "text":
       return hasTextSection(main) ? null : "has no heading with a paragraph of text under it";
+    case "login":
+      // The sign-in card puts its heading in a block of its own, with the lead under that block.
+      return hasTextSection(main, (heading) => heading.closest(".card")) ? null : "has no heading with a paragraph of text under it";
     default:
       return null;
   }
@@ -164,6 +171,7 @@ function pageFailures(page: Page): HtmlFailure[] {
   }
   const missing = SHARE_TAGS.filter((tag) => metaContent(doc, tag.startsWith("og:") ? `meta[property="${tag}"]` : `meta[name="${tag}"]`) === "");
   if (missing.length > 0) fail("share tags", `has no ${missing.join(", ")}`);
+  if (type === "login" && !/\bnoindex\b/.test(metaContent(doc, 'meta[name="robots"]'))) fail("do not index", 'has no "noindex" robots tag');
   const problem = mainContentProblem(page);
   if (problem !== null) fail("main content", problem);
   return failures;

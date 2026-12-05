@@ -1,6 +1,7 @@
 import { seasonChip } from "@/lib/season";
+import AccountButton from "./AccountButton";
 import HeaderSearch from "./HeaderSearch";
-import { BallIcon, CalendarIcon, UserIcon } from "./icons";
+import { BallIcon, CalendarIcon } from "./icons";
 import ModeToggle from "./ModeToggle";
 import NavPills from "./NavPills";
 
@@ -27,10 +28,7 @@ export default function SiteHeader({ season }: { season: string }) {
           <CalendarIcon /> {seasonChip(season)}
         </span>
         <ModeToggle />
-        <a className="btn" href="/login/" aria-label="Sign in">
-          <UserIcon />
-          <span className="lbl">Sign in</span>
-        </a>
+        <AccountButton />
       </header>
       <NavPills />
     </div>
