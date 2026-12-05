@@ -4,13 +4,14 @@ import ClubHeader from "./ClubHeader";
 import ClubInjuries from "./ClubInjuries";
 import ClubOverview from "./ClubOverview";
 import ClubRoster from "./ClubRoster";
+import ClubSchedule from "./ClubSchedule";
 import ClubStandings from "./ClubStandings";
 import ClubTabs from "./ClubTabs";
 import ClubTeamRatings from "./ClubTeamRatings";
 import FoldPage from "./FoldPage";
 
 /** One club's page: the back link, the header band, then the tab bar over the Overview, Standings and Ratings tabs. */
-export default function ClubPage({ header, upcoming, form, leaders, ratings, roster, standings, teamRatings, factors, injuries }: ClubPageProps) {
+export default function ClubPage({ header, upcoming, form, leaders, ratings, roster, standings, teamRatings, factors, schedule, injuries }: ClubPageProps) {
   return (
     <FoldPage
       kind="club"
@@ -34,9 +35,9 @@ export default function ClubPage({ header, upcoming, form, leaders, ratings, ros
         standings={<ClubStandings {...standings} />}
         ratings={
           <>
-            {/* Later half-width cards of the Ratings tab follow Team ratings in this grid. */}
-            <div className="grid">
+            <div className="grid cl-rgrid">
               <ClubTeamRatings {...teamRatings} />
+              <ClubSchedule {...schedule} />
             </div>
             <ClubFactors {...factors} />
           </>

@@ -45,10 +45,13 @@ describe("the tab bar", () => {
     expect(container.querySelector("section.cband")).not.toBeNull();
   });
 
-  it("puts the Team ratings card first in a grid on the Ratings tab, so later cards can follow it", () => {
+  it("puts the Team ratings card first in a grid on the Ratings tab, with Schedule strength beside it", () => {
     const doc = builtClub();
     const grid = doc.querySelector("#tab-ratings > .grid")!;
-    expect([...grid.children].map((c) => [c.getAttribute("data-fold-id"), c.className])).toEqual([["cl-team-ratings", "card s6"]]);
+    expect([...grid.children].map((c) => [c.getAttribute("data-fold-id"), c.className])).toEqual([
+      ["cl-team-ratings", "card s6"],
+      ["cl-schedule", "card s6 cl-schedule"],
+    ]);
     expect(doc.querySelector("#tab-standings > [data-fold-id]")!.getAttribute("data-fold-id")).toBe("cl-standings");
   });
 });
