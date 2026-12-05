@@ -91,6 +91,7 @@ def league(monkeypatch):
         api, "get_games", lambda season: list(GAMES if season == "E2026" else BASELINE_GAMES)
     )
     monkeypatch.setattr(api, "get_player_stats", lambda season, *a, **k: [])
+    monkeypatch.setattr(api, "get_coaches", lambda season: [])
     monkeypatch.setattr(
         gamelog, "fetch", lambda season, games, **k: list(LINES) if season == "E2026" else []
     )
