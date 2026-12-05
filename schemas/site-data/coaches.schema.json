@@ -1,0 +1,27 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "coaches.schema.json",
+ "title": "coaches.json",
+ "description": "Each club's head coach as the fantasy game sells him: the game's head-coach row linked to the club through the club table's fantasy_code, or, for a club with no such row with an id, the fantasy file's older coach list matched on the league code.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["coaches"],
+ "properties": {
+  "coaches": {
+   "type": "array",
+   "description": "One entry per club in clubs.json, by league club code A to Z.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["club", "fantasy_id", "name", "credits", "points"],
+    "properties": {
+     "club": {"type": "string", "minLength": 1, "description": "League club code."},
+     "fantasy_id": {"type": ["integer", "null"], "description": "The coach row's fantasy id, or null when the row has none or there is no row."},
+     "name": {"type": ["string", "null"], "minLength": 1, "description": "The coach's name as the fantasy game writes it, or null with no row."},
+     "credits": {"type": ["number", "null"], "description": "His current price in credits, or null when the row gives none."},
+     "points": {"type": ["number", "null"], "description": "The fantasy game's own points per game for him, or null when the row gives none."}
+    }
+   }
+  }
+ }
+}

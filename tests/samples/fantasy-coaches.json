@@ -1,0 +1,342 @@
+{
+ "_comment": [
+  "The head-coach rows and the older coach list of data/fantasy-positions.json as captured",
+  "on 5 December 2026, with every name replaced. One guard row shows that player rows are not coaches."
+ ],
+ "players": [],
+ "coaches": [
+  {
+   "name": "O. Coach01",
+   "club": "PAN",
+   "price": "10"
+  },
+  {
+   "name": "O. Coach02",
+   "club": "OLY",
+   "price": "10"
+  },
+  {
+   "name": "O. Coach03",
+   "club": "MAD",
+   "price": "9"
+  },
+  {
+   "name": "O. Coach04",
+   "club": "ULK",
+   "price": "9"
+  },
+  {
+   "name": "O. Coach05",
+   "club": "HTA",
+   "price": "8.5"
+  },
+  {
+   "name": "O. Coach06",
+   "club": "BAR",
+   "price": "8"
+  },
+  {
+   "name": "O. Coach07",
+   "club": "DUB",
+   "price": "8"
+  },
+  {
+   "name": "O. Coach08",
+   "club": "IST",
+   "price": "7.5"
+  },
+  {
+   "name": "O. Coach09",
+   "club": "ZAL",
+   "price": "7.5"
+  },
+  {
+   "name": "O. Coach10",
+   "club": "MIL",
+   "price": "7"
+  },
+  {
+   "name": "O. Coach11",
+   "club": "RED",
+   "price": "7"
+  },
+  {
+   "name": "O. Coach12",
+   "club": "PAM",
+   "price": "7"
+  },
+  {
+   "name": "O. Coach13",
+   "club": "PAR",
+   "price": "6.5"
+  },
+  {
+   "name": "O. Coach14",
+   "club": "TEL",
+   "price": "6.5"
+  },
+  {
+   "name": "O. Coach15",
+   "club": "ASV",
+   "price": "6"
+  },
+  {
+   "name": "O. Coach16",
+   "club": "BES",
+   "price": "6"
+  },
+  {
+   "name": "O. Coach17",
+   "club": "BAS",
+   "price": "5"
+  },
+  {
+   "name": "O. Coach18",
+   "club": "VIR",
+   "price": "5"
+  },
+  {
+   "name": "O. Coach19",
+   "club": "MUN",
+   "price": "5"
+  },
+  {
+   "name": "O. Coach20",
+   "club": "PRS",
+   "price": "5"
+  }
+ ],
+ "unmatched": [
+  {
+   "id": 99001,
+   "name": "P. Player01",
+   "club": "ASV",
+   "position": "Guard",
+   "price": "12.1",
+   "our_club": "ASV",
+   "candidates": [],
+   "points": 13.7,
+   "owned": 1.4
+  },
+  {
+   "id": 3868,
+   "name": "C. Coach01",
+   "club": "PAO",
+   "position": "Head Coach",
+   "price": 10.4,
+   "our_club": "PAN",
+   "candidates": [],
+   "points": 11.0,
+   "owned": 7.5
+  },
+  {
+   "id": 3943,
+   "name": "C. Coach02",
+   "club": "PAR",
+   "position": "Head Coach",
+   "price": 6.7,
+   "our_club": "PAR",
+   "candidates": [],
+   "points": 7.0,
+   "owned": 7.7
+  },
+  {
+   "id": 3897,
+   "name": "C. Coach03",
+   "club": "FBT",
+   "position": "Head Coach",
+   "price": 8.4,
+   "our_club": "ULK",
+   "candidates": [],
+   "points": 7.7,
+   "owned": 6.6
+  },
+  {
+   "id": 4255,
+   "name": "C. Coach04",
+   "club": "VBC",
+   "position": "Head Coach",
+   "price": 8.3,
+   "our_club": "PAM",
+   "candidates": [],
+   "points": 11.0,
+   "owned": 3.9
+  },
+  {
+   "id": 3885,
+   "name": "C. Coach05",
+   "club": "OLY",
+   "position": "Head Coach",
+   "price": 10.8,
+   "our_club": "OLY",
+   "candidates": [],
+   "points": 12.0,
+   "owned": 13.4
+  },
+  {
+   "id": 7235,
+   "name": "C. Coach06",
+   "club": "DUB",
+   "position": "Head Coach",
+   "price": 7.9,
+   "our_club": "DUB",
+   "candidates": [],
+   "points": 6.7,
+   "owned": 2.0
+  },
+  {
+   "id": 4086,
+   "name": "C. Coach07",
+   "club": "BJK",
+   "position": "Head Coach",
+   "price": 4.0,
+   "our_club": "BES",
+   "candidates": [],
+   "points": 0.0,
+   "owned": 2.8
+  },
+  {
+   "id": 4172,
+   "name": "C. Coach08",
+   "club": "HTA",
+   "position": "Head Coach",
+   "price": 6.4,
+   "our_club": "HTA",
+   "candidates": [],
+   "points": 2.0,
+   "owned": 7.9
+  },
+  {
+   "id": 3909,
+   "name": "C. Coach09",
+   "club": "BAR",
+   "position": "Head Coach",
+   "price": 6.8,
+   "our_club": "BAR",
+   "candidates": [],
+   "points": 3.3,
+   "owned": 0.6
+  },
+  {
+   "id": 3921,
+   "name": "C. Coach10",
+   "club": "EFS",
+   "position": "Head Coach",
+   "price": 5.9,
+   "our_club": "IST",
+   "candidates": [],
+   "points": 2.0,
+   "owned": 3.5
+  },
+  {
+   "id": 4006,
+   "name": "C. Coach11",
+   "club": "ZAL",
+   "position": "Head Coach",
+   "price": 6.3,
+   "our_club": "ZAL",
+   "candidates": [],
+   "points": 3.3,
+   "owned": 5.2
+  },
+  {
+   "id": 3924,
+   "name": "C. Coach12",
+   "club": "MIL",
+   "position": "Head Coach",
+   "price": 4.8,
+   "our_club": "MIL",
+   "candidates": [],
+   "points": -0.3,
+   "owned": 2.2
+  },
+  {
+   "id": 3872,
+   "name": "C. Coach13",
+   "club": "RMB",
+   "position": "Head Coach",
+   "price": 9.2,
+   "our_club": "MAD",
+   "candidates": [],
+   "points": 8.7,
+   "owned": 3.1
+  },
+  {
+   "id": 3938,
+   "name": "C. Coach14",
+   "club": "CZV",
+   "position": "Head Coach",
+   "price": 5.8,
+   "our_club": "RED",
+   "candidates": [],
+   "points": 3.3,
+   "owned": 7.3
+  },
+  {
+   "id": 4014,
+   "name": "C. Coach15",
+   "club": "ASV",
+   "position": "Head Coach",
+   "price": 4.0,
+   "our_club": "ASV",
+   "candidates": [],
+   "points": -4.7,
+   "owned": 1.7
+  },
+  {
+   "id": 3964,
+   "name": "C. Coach16",
+   "club": "VIR",
+   "position": "Head Coach",
+   "price": 4.3,
+   "our_club": "VIR",
+   "candidates": [],
+   "points": 1.0,
+   "owned": 4.8
+  },
+  {
+   "id": 3974,
+   "name": "C. Coach17",
+   "club": "BAY",
+   "position": "Head Coach",
+   "price": 4.0,
+   "our_club": "MUN",
+   "candidates": [],
+   "points": -3.0,
+   "owned": 3.4
+  },
+  {
+   "id": 3961,
+   "name": "C. Coach18",
+   "club": "MTA",
+   "position": "Head Coach",
+   "price": 4.0,
+   "our_club": "TEL",
+   "candidates": [],
+   "points": -5.0,
+   "owned": 5.6
+  },
+  {
+   "id": 3995,
+   "name": "C. Coach19",
+   "club": "PBB",
+   "position": "Head Coach",
+   "price": 5.3,
+   "our_club": "PRS",
+   "candidates": [],
+   "points": 3.7,
+   "owned": 8.9
+  },
+  {
+   "id": 3955,
+   "name": "C. Coach20",
+   "club": "KBA",
+   "position": "Head Coach",
+   "price": 4.7,
+   "our_club": "BAS",
+   "candidates": [],
+   "points": -4.3,
+   "owned": 2.1
+  }
+ ]
+}

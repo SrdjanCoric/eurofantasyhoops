@@ -9,6 +9,7 @@ on either side stops the build.
 | --- | --- | --- |
 | `meta.json` | the season and when the data was built | `meta.schema.json` |
 | `clubs.json` | every club of the season | `clubs.schema.json` |
+| `coaches.json` | each club's head coach as the fantasy game sells him, by club code A to Z: his fantasy id, the game's spelling of his name, his price in credits and the game's points per game, from the game's head-coach row linked through the club table's `fantasy_code` or, with no such row, the older coach list (no id or points); every field null for a club with neither | `coaches.schema.json` |
 | `players.json` | every player, with identity | `players.schema.json` |
 | `games.json` | every game of the season, played or not | `games.schema.json` |
 | `status.json` | the latest and next round with their games, Avg PIR and the PIR leaders | `status.schema.json` |

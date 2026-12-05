@@ -1137,6 +1137,8 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .match .dt.fan td .pct{display:inline-block;min-width:38px;text-align:right;font-size:11.5px;font-weight:700}
 .match .dt.fan td small{color:var(--faint);font-size:11px;margin-left:2px}
 .match #tab-fantasy>.foot{margin:0}
+.match .coach{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 17px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.match .coach b{color:var(--ink)}
 /* After the game: the Final score table (bold totals) and the box scores, flush cards like the
    Fantasy tab's with a small starter mark and a bold "Team" row fixed at the bottom. */
 .match .card.flush.box>.ch{padding:16px 17px 0}

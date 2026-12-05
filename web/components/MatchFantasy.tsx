@@ -3,7 +3,7 @@
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { usePhone } from "@/lib/fold";
-import { DASH, type FantasyCard, type FantasyRow } from "@/lib/match-page";
+import { type CoachLine, DASH, type FantasyCard, type FantasyRow } from "@/lib/match-page";
 import { nextSort, ordered, type Sort } from "@/lib/player-career";
 import ClubCrest from "./ClubCrest";
 
@@ -122,6 +122,39 @@ function Cell({ row, column }: { row: FantasyRow; column: Key }) {
   }
 }
 
+/** "Coach", the name, credits, fantasy points per game, then win chance and margin when known; "Coach –" with no name. */
+function Coach({ coach }: { coach: CoachLine }) {
+  if (coach === null) {
+    return (
+      <div className="coach">
+        <span>Coach</span> <span>{DASH}</span>
+      </div>
+    );
+  }
+  const value = (shown: string | null) => (shown === null ? DASH : <b>{shown}</b>);
+  return (
+    <div className="coach">
+      <span>Coach</span> <b>{coach.name}</b> <span>{value(coach.credits)} cr</span> <span>{value(coach.points)} fantasy points per game</span>
+      {coach.winChance !== null && (
+        <>
+          {" "}
+          <span>
+            <b>{coach.winChance}</b> win chance
+          </span>
+        </>
+      )}
+      {coach.margin !== null && (
+        <>
+          {" "}
+          <span>
+            <b>{coach.margin}</b> expected margin
+          </span>
+        </>
+      )}
+    </div>
+  );
+}
+
 function Card({ card }: { card: FantasyCard }) {
   const [sort, setSort] = useState<Sort<Key>>(FIRST);
   const columns = ordered(COLUMNS, PHONE_ORDER, usePhone());
@@ -162,6 +195,7 @@ function Card({ card }: { card: FantasyCard }) {
           </tbody>
         </table>
       </div>
+      <Coach coach={card.coach} />
     </CollapsibleSection>
   );
 }

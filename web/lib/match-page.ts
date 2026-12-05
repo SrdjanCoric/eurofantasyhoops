@@ -195,7 +195,14 @@ export type FantasyRow = {
   dvp: { value: number; rank: number; of: number } | null;
 };
 
-export type FantasyCard = { id: string; club: MatchClub; starts: "open" | "closed"; summary: string; rows: FantasyRow[] };
+/**
+ * The coach line under a club's Fantasy table, as shown text: credits and fantasy points null when
+ * coaches.json has none, win chance and margin null when difficulty.json has no entry for the game.
+ * The whole line is null when the coach has no name.
+ */
+export type CoachLine = { name: string; credits: string | null; points: string | null; winChance: string | null; margin: string | null } | null;
+
+export type FantasyCard = { id: string; club: MatchClub; starts: "open" | "closed"; summary: string; rows: FantasyRow[]; coach: CoachLine };
 
 export type MatchPageProps = {
   header: MatchHeaderProps;
@@ -441,6 +448,26 @@ function fantasySummary(rows: FantasyRow[], surname: (code: string) => string): 
   return out(rows[0]) ? `${line} · ${surname(rows[0].code)} out` : line;
 }
 
+/** "4.7", "−4.7", or "0.0" when it rounds to nothing. */
+function minusDecimal(value: number): string {
+  const shown = Math.abs(value).toFixed(1);
+  return value < 0 && shown !== "0.0" ? `${MINUS}${shown}` : shown;
+}
+
+/** Club `code`'s coach from coaches.json, with its win chance and expected margin for game `gameCode` from difficulty.json. */
+function coachLine(data: SiteData, code: string, gameCode: number): CoachLine {
+  const coach = data.coaches.find((c) => c.club === code);
+  if (coach === undefined || coach.name === null) return null;
+  const team = data.difficulty.clubs[code]?.find((f) => f.game_code === gameCode)?.team;
+  return {
+    name: coach.name,
+    credits: coach.credits === null ? null : coach.credits.toFixed(1),
+    points: coach.points === null ? null : minusDecimal(coach.points),
+    winChance: team ? `${Math.round(team.win_chance * 100)}%` : null,
+    margin: team ? signedMargin(team.expected_margin) : null,
+  };
+}
+
 /** The Fantasy tab of game `gameCode`: each club's rows joined with players.json, injuries, player difficulty and the opponent's defence. */
 function fantasyProps(data: SiteData, gameCode: number, codes: { home: string; away: string }, home: MatchClub, away: MatchClub) {
   const players = new Map(data.players.map((p) => [p.code, p]));
@@ -475,7 +502,14 @@ function fantasyProps(data: SiteData, gameCode: number, codes: { home: string; a
       ];
     });
     const surname = (c: string) => players.get(c)!.surname;
-    return { id: `mt-fan-${club.abbr.toLowerCase()}`, club, starts, rows, summary: fantasySummary(rows, surname) };
+    return {
+      id: `mt-fan-${club.abbr.toLowerCase()}`,
+      club,
+      starts,
+      rows,
+      summary: fantasySummary(rows, surname),
+      coach: coachLine(data, code, gameCode),
+    };
   };
   return { home: card(codes.home, home, codes.away, "open"), away: card(codes.away, away, codes.home, "closed") };
 }

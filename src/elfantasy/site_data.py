@@ -17,7 +17,7 @@ from typing import Callable, Iterable, Mapping
 
 from jsonschema import Draft202012Validator
 
-from . import (all_players, box_scores, club_pages, compare, defence_vs_position, difficulty, domestic_file, fantasy_join, game_projections,
+from . import (all_players, box_scores, club_pages, coaches, compare, defence_vs_position, difficulty, domestic_file, fantasy_join, game_projections,
                head_to_head, identity, injury_list,
                injury_page,
                leaders, match_clubs, match_pages, onoff_files, overrides, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
@@ -194,7 +194,8 @@ def build(
 
     ``photo_file`` and ``crest_file`` are ``None`` here; :mod:`.site_images` fills them in for
     the images it saves. ``say`` gets one line per injury source not read, per name that
-    matched no one player, and per listed player left off the injury page.
+    matched no one player, per listed player left off the injury page, and per fantasy head-coach
+    row left unused or overruled (:func:`.coaches.build`).
     """
     entries = {entry["code"]: entry for entry in identity_doc["players"]}
     tabled = {row["code"] for row in club_table}
@@ -266,6 +267,7 @@ def build(
             "generated_at": _utc(now.replace(microsecond=0)),
         },
         "clubs.json": {"clubs": clubs},
+        coaches.FILE: coaches.build(clubs, overrides.fantasy(), say=say),
         "players.json": {"players": players},
         "games.json": {"games": games},
         "status.json": site_status.build(games, state.gamelog, names),

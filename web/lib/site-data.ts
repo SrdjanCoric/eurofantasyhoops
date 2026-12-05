@@ -186,8 +186,8 @@ export type ClubFixture = {
   round: number;
   opponent: string;
   home: boolean;
-  /** Team difficulty 1–5 and this club's chance to win, 0 to 1. */
-  team: { level: number; win_chance: number };
+  /** Team difficulty 1–5, this club's chance to win (0 to 1) and its expected margin, positive when favoured. */
+  team: { level: number; win_chance: number; expected_margin: number };
   positions: Record<"G" | "F" | "C", FixturePosition>;
 };
 /** difficulty.json: each club's unplayed games in order, keyed by league club code. */
@@ -406,6 +406,8 @@ export type MatchClubEntry = {
 };
 /** match-clubs.json: the Comparison and Fantasy tabs' numbers, keyed by league club code. */
 export type MatchClubsData = { clubs: Record<string, MatchClubEntry> };
+/** One club's head coach in coaches.json, as the fantasy game sells him; null where the game gives nothing. */
+export type CoachEntry = { club: string; fantasy_id: number | null; name: string | null; credits: number | null; points: number | null };
 /** One player's numbers in member/compare.json: his all-players.json season values and the page's extras. */
 export type CompareNext = { round: number; opponent: string; home: boolean; difficulty: number | null };
 export type ComparePercentileKey = "fantasy_points" | "points_per_credit" | "points" | "rebounds" | "assists" | "steals_blocks" | "minutes";
@@ -617,6 +619,7 @@ export type SiteData = {
   teamAdvanced: TeamAdvancedData;
   matches: MatchesData;
   matchClubs: MatchClubsData;
+  coaches: CoachEntry[];
   headToHead: HeadToHeadData;
   compare: CompareData;
   projections: ProjectionsData;
@@ -753,6 +756,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     teamAdvanced: read("team-advanced.json") as TeamAdvancedData,
     matches: read("matches.json") as MatchesData,
     matchClubs: read("match-clubs.json") as MatchClubsData,
+    coaches: read("coaches.json").coaches as CoachEntry[],
     headToHead: read("head-to-head.json") as HeadToHeadData,
     compare: read("member/compare.json") as CompareData,
     projections: read("member/projections.json") as ProjectionsData,

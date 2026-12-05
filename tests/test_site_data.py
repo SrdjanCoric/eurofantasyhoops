@@ -26,7 +26,7 @@ from elfantasy.models import Game
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["all-players.json", "club-pages.json", "clubs.json", "defence-vs-position.json", "difficulty.json", "domestic.json", "games.json", "head-to-head.json", "injuries.json", "injury-page.json", "leaders.json", "match-clubs.json", "matches.json", "member/compare.json", "member/game-projections.json", "member/prices.json", "member/projections.json", "meta.json", "player-difficulty.json", "players.json", "round-awards.json", "round-cards.json", "round-picks.json", "round-preview.json", "standings.json", "status.json", "team-advanced.json", "team-ratings.json", "value-board.json"]
+FILES = ["all-players.json", "club-pages.json", "clubs.json", "coaches.json", "defence-vs-position.json", "difficulty.json", "domestic.json", "games.json", "head-to-head.json", "injuries.json", "injury-page.json", "leaders.json", "match-clubs.json", "matches.json", "member/compare.json", "member/game-projections.json", "member/prices.json", "member/projections.json", "meta.json", "player-difficulty.json", "players.json", "round-awards.json", "round-cards.json", "round-picks.json", "round-preview.json", "standings.json", "status.json", "team-advanced.json", "team-ratings.json", "value-board.json"]
 #: The top-level entries of the output folder: each file of FILES or its folder, and the per-item folders.
 TOP_LEVEL = sorted({name.split("/")[0] for name in FILES} | {"players", "box-scores"})
 FEED = {
