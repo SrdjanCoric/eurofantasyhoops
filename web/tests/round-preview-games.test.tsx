@@ -174,7 +174,7 @@ describe("Games of the round", () => {
   it("shows the tip-off and the venue as '<arena>, <city>', the arena alone without a city", () => {
     const { gameRows } = renderPage();
     const rows = gameRows();
-    expect(lines(rows[0])).toEqual(["Fri 11 Dec 2026, 02:45", "Ulker Sports And Event Hall, Istanbul"]);
+    expect(lines(rows[0])).toEqual(["Fri 11 Dec 2026, 02:45", "Ulker Sports and Event Hall, Istanbul"]);
     expect(lines(rows[2])).toEqual(["Fri 11 Dec 2026, 03:45", "Arena 8888 Sofia"]);
   });
 

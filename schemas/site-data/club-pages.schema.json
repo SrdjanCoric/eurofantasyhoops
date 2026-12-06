@@ -38,7 +38,7 @@
       "properties": {
         "city": {"type": ["string", "null"], "minLength": 1, "description": "The club's city from the league's club list, a name written in capitals recased to title case; null when the feed has none."},
         "website": {"type": ["string", "null"], "pattern": "^https?://", "description": "The club's website from the league's club list; null when the feed has none or it is not an http(s) address."},
-        "arena": {"type": ["string", "null"], "minLength": 1, "description": "The venue of most of the club's home games this season in the league schedule, played or still to come, neutral-venue games left out; a tie goes to the venue of the latest game. Title case. Null when there is no such game or it has no venue name."},
+        "arena": {"type": ["string", "null"], "minLength": 1, "description": "The venue of most of the club's home games this season in the league schedule, played or still to come, neutral-venue games left out; a tie goes to the venue of the latest game. Title case, initials such as LDLC, SAP and BMW kept in capitals and joining words such as \"and\" kept small. Null when there is no such game or it has no venue name."},
         "capacity": {"type": ["integer", "null"], "minimum": 1, "description": "Seats at that arena as the schedule lists them, from its latest game there; null when the feed gives 0 or none, or there is no arena."},
         "coaches": {
           "type": "array",

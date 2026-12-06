@@ -56,7 +56,7 @@ def test_the_preview_round_is_the_next_round_with_every_game_its_clubs_tipoff_an
     assert [
         (g["id"], g["home"], g["away"], g["date"], g["arena"], g["city"]) for g in doc["games"]
     ] == [
-        ("E2026-155", "ULK", "IST", "2026-12-10T17:45:00Z", "Ulker Sports And Event Hall", "Istanbul"),
+        ("E2026-155", "ULK", "IST", "2026-12-10T17:45:00Z", "Ulker Sports and Event Hall", "Istanbul"),
         ("E2026-152", "ZAL", "BAS", "2026-12-10T18:00:00Z", "Zalgirio Arena", "Kaunas"),
         # Hapoel's home games are in Sofia, not at the Tel Aviv arena the clubs feed names.
         ("E2026-151", "HTA", "ASV", "2026-12-10T18:45:00Z", "Arena 8888 Sofia", None),
@@ -125,6 +125,15 @@ def test_a_missing_venue_or_city_is_null(season, tmp_path):
         ("OAKA Altion", "OAKA Altion"),
         ("Kaunas", "Kaunas"),
         ("PalaDozza", "PalaDozza"),
+        # Initials keep their capitals; joining words stay small after the first word.
+        ("LDLC ARENA", "LDLC Arena"),
+        ("SAP GARDEN", "SAP Garden"),
+        ("BMW PARK", "BMW Park"),
+        ("PEACE AND FRIENDSHIP STADIUM", "Peace and Friendship Stadium"),
+        ("ULKER SPORTS AND EVENT HALL", "Ulker Sports and Event Hall"),
+        ("PABELLON FUENTE DE SAN LUIS", "Pabellon Fuente de San Luis"),
+        ("AND ARENA", "And Arena"),
+        ("SAPPORO HALL", "Sapporo Hall"),
     ],
 )
 def test_a_name_in_capitals_only_is_recased_and_any_other_is_kept(given, shown):

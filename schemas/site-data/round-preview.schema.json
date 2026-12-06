@@ -25,7 +25,7 @@
         "home": {"$ref": "#/$defs/club"},
         "away": {"$ref": "#/$defs/club"},
         "date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "description": "Tip-off in UTC; null when not known."},
-        "arena": {"$ref": "#/$defs/name", "description": "The name of the league feed's venue for the game, recased when written in capitals only; null when not known."},
+        "arena": {"$ref": "#/$defs/name", "description": "The name of the league feed's venue for the game, recased when written in capitals only (initials such as LDLC, SAP and BMW kept in capitals, joining words such as \"and\" kept small); null when not known."},
         "city": {"$ref": "#/$defs/name", "description": "The home club's city from the clubs feed, recased when written in capitals only, given only when the venue's own address in the schedule names that city; null otherwise, as for an arena outside the club's city."}
       }
     },

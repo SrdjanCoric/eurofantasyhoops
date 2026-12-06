@@ -22,11 +22,29 @@ Venues = Mapping[str, tuple[str | None, str | None]]
 Homes = Mapping[str, str | None]
 
 
+#: Words the league writes in capitals that are initials in the official name (LDLC Arena, SAP
+#: Garden, BMW Park), so they keep their capitals when a name is recased.
+INITIALS = frozenset({"LDLC", "SAP", "BMW"})
+#: Joining words written in small letters inside a name (Peace and Friendship Stadium).
+SMALL_WORDS = frozenset({"and", "of", "de"})
+
+
 def recase(text: str) -> str:
-    """A name with no lower-case letter gets a capital on each word, also after a hyphen; any other is kept."""
+    """A name with no lower-case letter gets a capital on each word, also after a hyphen, except
+    initials (:data:`INITIALS`), kept in capitals, and joining words (:data:`SMALL_WORDS`) after
+    the first word, kept small; a name with any lower-case letter is kept as written."""
     if any(c.islower() for c in text):
         return text
-    return re.sub(r"(^|[\s-])(\w)", lambda m: m.group(1) + m.group(2).upper(), text.lower())
+
+    def word(m: re.Match) -> str:
+        sep, w = m.group(1), m.group(2)
+        if w in INITIALS:
+            return sep + w
+        if sep and w.lower() in SMALL_WORDS:
+            return sep + w.lower()
+        return sep + w[:1].upper() + w[1:].lower()
+
+    return re.sub(r"(^|[\s-])([^\s-]+)", word, text)
 
 
 def venue_city(city: str | None, address: str | None) -> str | None:

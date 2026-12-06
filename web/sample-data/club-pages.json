@@ -3,7 +3,7 @@
   "ASV": {
    "city": "Lyon",
    "website": "https://ldlcasvel.com/",
-   "arena": "Ldlc Arena",
+   "arena": "LDLC Arena",
    "capacity": 12523,
    "coaches": [
     "Tony Parker"
@@ -43,13 +43,13 @@
     },
     {
      "game": "E2026-183",
-     "arena": "Ldlc Arena",
+     "arena": "LDLC Arena",
      "hour_confirmed": true,
      "level": 2
     },
     {
      "game": "E2026-196",
-     "arena": "Ldlc Arena",
+     "arena": "LDLC Arena",
      "hour_confirmed": true,
      "level": 5
     }
@@ -389,7 +389,7 @@
     },
     {
      "game": "E2026-183",
-     "arena": "Ldlc Arena",
+     "arena": "LDLC Arena",
      "hour_confirmed": true,
      "level": 1
     },
@@ -1106,7 +1106,7 @@
     },
     {
      "game": "E2026-198",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 2
     }
@@ -1722,7 +1722,7 @@
     },
     {
      "game": "E2026-164",
-     "arena": "Bmw Park",
+     "arena": "BMW Park",
      "hour_confirmed": true,
      "level": 5
     },
@@ -2030,7 +2030,7 @@
    "upcoming": [
     {
      "game": "E2026-155",
-     "arena": "Ulker Sports And Event Hall",
+     "arena": "Ulker Sports and Event Hall",
      "hour_confirmed": true,
      "level": 5
     },
@@ -3126,7 +3126,7 @@
   "MUN": {
    "city": "Munich",
    "website": "http://www.fcbayernbasketball.com/",
-   "arena": "Sap Garden",
+   "arena": "SAP Garden",
    "capacity": 11500,
    "coaches": [
     "Anton Gavel"
@@ -3154,19 +3154,19 @@
     },
     {
      "game": "E2026-179",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 4
     },
     {
      "game": "E2026-184",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 5
     },
     {
      "game": "E2026-198",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 2
     },
@@ -3478,7 +3478,7 @@
   "OLY": {
    "city": "Piraeus",
    "website": "http://www.olympiacosbc.gr",
-   "arena": "Peace And Friendship Stadium",
+   "arena": "Peace and Friendship Stadium",
    "capacity": 12700,
    "coaches": [
     "Georgios Bartzokas"
@@ -3518,13 +3518,13 @@
     },
     {
      "game": "E2026-184",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 2
     },
     {
      "game": "E2026-196",
-     "arena": "Ldlc Arena",
+     "arena": "LDLC Arena",
      "hour_confirmed": true,
      "level": 1
     }
@@ -4148,7 +4148,7 @@
     },
     {
      "game": "E2026-179",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 2
     },
@@ -4160,7 +4160,7 @@
     },
     {
      "game": "E2026-193",
-     "arena": "Ulker Sports And Event Hall",
+     "arena": "Ulker Sports and Event Hall",
      "hour_confirmed": true,
      "level": 5
     }
@@ -5478,7 +5478,7 @@
     },
     {
      "game": "E2026-173",
-     "arena": "Bmw Park",
+     "arena": "BMW Park",
      "hour_confirmed": true,
      "level": 5
     },
@@ -5781,7 +5781,7 @@
   "ULK": {
    "city": "Istanbul",
    "website": "http://www.fenerbahce.org/basketbolerkek/",
-   "arena": "Ulker Sports And Event Hall",
+   "arena": "Ulker Sports and Event Hall",
    "capacity": 13000,
    "coaches": [
     "Saras Jasikevicius"
@@ -5797,19 +5797,19 @@
    "upcoming": [
     {
      "game": "E2026-155",
-     "arena": "Ulker Sports And Event Hall",
+     "arena": "Ulker Sports and Event Hall",
      "hour_confirmed": true,
      "level": 2
     },
     {
      "game": "E2026-164",
-     "arena": "Bmw Park",
+     "arena": "BMW Park",
      "hour_confirmed": true,
      "level": 2
     },
     {
      "game": "E2026-173",
-     "arena": "Bmw Park",
+     "arena": "BMW Park",
      "hour_confirmed": true,
      "level": 1
     },
@@ -5821,7 +5821,7 @@
     },
     {
      "game": "E2026-193",
-     "arena": "Ulker Sports And Event Hall",
+     "arena": "Ulker Sports and Event Hall",
      "hour_confirmed": true,
      "level": 4
     },
