@@ -315,7 +315,8 @@ export type ClubPageData = {
   upcoming: { game: string; arena: string | null; hour_confirmed: boolean; level: number | null }[];
   /** games.json ids, oldest first. */
   last_ten: string[];
-  leaders: Record<"pir" | "points" | "rebounds" | "assists", ClubLeader>;
+  /** min_games: the games a player needs to lead, which the card states. */
+  leaders: Record<"pir" | "points" | "rebounds" | "assists", ClubLeader> & { min_games: number };
   /** The club's injuries.json entries in display order, each with its applies-to text or null. */
   injuries: { player_code: string; applies: string | null }[];
   roster: ClubRosterRow[];

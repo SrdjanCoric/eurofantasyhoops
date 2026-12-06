@@ -144,10 +144,11 @@ def _roster(club: str, players: Iterable[Player], played: Mapping[str, list[Line
 
 
 def _leaders(roster: list[dict], club_games: int, names: Mapping[str, str]) -> dict:
-    """The best average per statistic among players with enough games; ties: more games, then name."""
+    """The best average per statistic among players with enough games; ties: more games, then name.
+    ``min_games`` is the games a player needs, which the card states."""
     needed = max(1, min(MIN_GAMES, club_games))
     candidates = [r for r in roster if r["games"] >= needed]
-    leaders = {}
+    leaders: dict = {"min_games": needed}
     for stat in LEADERS:
         ranked = sorted(candidates, key=lambda r: (-r[stat], -r["games"], _name_key(names[r["player_code"]]), r["player_code"]))
         leaders[stat] = {"player_code": ranked[0]["player_code"], "value": ranked[0][stat]} if ranked else None

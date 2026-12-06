@@ -149,7 +149,8 @@ export type ClubPageProps = {
   header: ClubHeaderProps;
   upcoming: UpcomingRow[];
   form: { bars: FormBar[]; summary: string };
-  leaders: { rows: LeaderRow[]; summary: string };
+  /** `minimum`: "min 5 games", the games a player needs to lead, shown on the card. */
+  leaders: { rows: LeaderRow[]; summary: string; minimum: string };
   ratings: { tiles: RatingTile[]; summary: string };
   /** PIR scored, PIR allowed and allowed to G, F and C per game, each ranked among the clubs that have played. */
   teamPir: { tiles: RatingTile[]; summary: string };
@@ -434,7 +435,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       bars,
       summary: bars.length === 0 ? "No games played yet" : `${plural(wins, "win", "wins")}, ${plural(bars.length - wins, "loss", "losses")} in the last ${bars.length}`,
     },
-    leaders: { rows: leaderRows, summary: leaderSummary },
+    leaders: { rows: leaderRows, summary: leaderSummary, minimum: `min ${plural(page.leaders.min_games, "game", "games")}` },
     ratings: { tiles, summary: ratingSummary },
     teamPir: teamPirProps(data, code),
     roster: {
@@ -443,7 +444,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       summary:
         pirLeader === null
           ? rosterCount
-          : `${rosterCount} · ${players.get(pirLeader.player_code)?.surname} leads with ${decimal(pirLeader.value)} PIR`,
+          : `${rosterCount} · ${players.get(pirLeader.player_code)?.surname} leads with ${decimal(pirLeader.value)} PIR (min ${plural(page.leaders.min_games, "game", "games")})`,
     },
     standings: { club: club.short_name, rows: standingsRows, summary: standingsSummary },
     teamRatings: { rows: ratingRows, summary: `All ${ratingRows.length} teams · offence, defence, pace` },

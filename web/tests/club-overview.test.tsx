@@ -138,6 +138,12 @@ describe("Club leaders", () => {
     expect(card.querySelector("img, .av")).toBeNull();
   });
 
+  it("states the games a player needs to lead, which the export gives", () => {
+    expect(text(renderClub().section("cl-leaders").querySelector(".cs"))).toBe("min 5 games");
+    const early = clubProps("BAS", (d) => (d.clubPages.clubs.BAS.leaders.min_games = 1));
+    expect(text(renderClub(early).section("cl-leaders").querySelector(".cs"))).toBe("min 1 game");
+  });
+
   it("shows a dash for a statistic with no leader", () => {
     const props = clubProps("BAS", (d) => (d.clubPages.clubs.BAS.leaders.points = null));
     const card = renderClub(props).section("cl-leaders");
@@ -226,7 +232,7 @@ describe("on a phone", () => {
     expect(sum("cl-form")).toBe("2 wins, 8 losses in the last 10");
     expect(sum("cl-leaders")).toBe("PIR · Faried 13.8 · points · Duarte 10.8");
     expect(sum("cl-ratings")).toBe("Net −8.3 · 20th of 20");
-    expect(sum("cl-roster")).toBe("17 players · Faried leads with 13.8 PIR");
+    expect(sum("cl-roster")).toBe("17 players · Faried leads with 13.8 PIR (min 5 games)");
     fireEvent.click(section("cl-upcoming").querySelector("button.fold-tg")!);
     expect(shut("cl-upcoming")).toBe(true);
     expect(sum("cl-upcoming")).toBe("Next: at Zalgiris, 11 Dec 03:00");
@@ -244,7 +250,7 @@ describe("on a phone", () => {
       const page = d.clubPages.clubs.BAS;
       page.upcoming = [];
       page.last_ten = [];
-      page.leaders = { pir: null, points: null, rebounds: null, assists: null };
+      page.leaders = { min_games: 5, pir: null, points: null, rebounds: null, assists: null };
       const bas = d.teamRatings.clubs.find((c) => c.club === "BAS")!;
       for (const key of ["offence", "defence", "net", "pace"] as const) bas[key] = { value: null, rank: null };
     });

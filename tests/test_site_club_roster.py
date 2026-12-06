@@ -127,6 +127,7 @@ def test_each_leader_is_the_highest_average_among_players_with_five_games(season
     leaders = written(tmp_path)["clubs"]["VIR"]["leaders"]
 
     assert leaders == {
+        "min_games": 5,
         "pir": {"player_code": LONATI, "value": 12.0},
         "points": {"player_code": ABASS, "value": 20.0},
         "rebounds": {"player_code": LONATI, "value": 8.0},
@@ -159,6 +160,8 @@ def test_with_fewer_club_games_than_five_the_minimum_is_the_clubs_games(season, 
 
     leaders = written(tmp_path)["clubs"]["VIR"]["leaders"]
 
+    # The minimum the card states is the club's two games.
+    assert leaders["min_games"] == 2
     assert leaders["pir"] == {"player_code": LONATI, "value": 6.0}
 
 
@@ -167,8 +170,8 @@ def test_with_no_candidate_a_leader_is_null(season, tmp_path):  # noqa: F811
 
     clubs = written(tmp_path)["clubs"]
 
-    assert clubs["VIR"]["leaders"] == {"pir": None, "points": None, "rebounds": None, "assists": None}
-    assert clubs["MAD"]["leaders"] == {"pir": None, "points": None, "rebounds": None, "assists": None}
+    assert clubs["VIR"]["leaders"] == {"min_games": 5, "pir": None, "points": None, "rebounds": None, "assists": None}
+    assert clubs["MAD"]["leaders"] == {"min_games": 5, "pir": None, "points": None, "rebounds": None, "assists": None}
 
 
 # --- The committed sample --------------------------------------------------------------
@@ -185,4 +188,6 @@ def test_the_committed_sample_has_club_pages_and_team_ratings_for_every_club_and
     for club in pages["clubs"].values():
         assert {r["player_code"] for r in club["roster"]} <= players
         assert {u["game"] for u in club["upcoming"]} | set(club["last_ten"]) <= games
-        assert all(leader is None or leader["player_code"] in players for leader in club["leaders"].values())
+        assert all(leader is None or leader["player_code"] in players
+                   for key, leader in club["leaders"].items() if key != "min_games")
+        assert club["leaders"]["min_games"] == max(1, min(5, club["record"]["games"]))

@@ -83,9 +83,10 @@
         "leaders": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["pir", "points", "rebounds", "assists"],
-          "description": "The roster player with the highest per-game average among those with at least 5 games played (or the club's games played, when fewer); ties go to more games, then name A to Z.",
+          "required": ["min_games", "pir", "points", "rebounds", "assists"],
+          "description": "The roster player with the highest per-game average among those with at least min_games games played; ties go to more games, then name A to Z.",
           "properties": {
+            "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to lead: 5, or the club's games played when fewer (at least 1). The card states it."},
             "pir": {"$ref": "#/$defs/leader"},
             "points": {"$ref": "#/$defs/leader"},
             "rebounds": {"$ref": "#/$defs/leader"},

@@ -67,6 +67,7 @@
     "E2026-136"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "015163",
      "value": 13.083333333333334
@@ -418,6 +419,7 @@
     "E2026-145"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "009862",
      "value": 14.8
@@ -787,6 +789,7 @@
     "E2026-148"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "011284",
      "value": 13.818181818181818
@@ -1121,6 +1124,7 @@
     "E2026-132"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "013403",
      "value": 16.0
@@ -1442,6 +1446,7 @@
     "E2026-137"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "012796",
      "value": 17.714285714285715
@@ -1759,6 +1764,7 @@
     "E2026-141"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "009846",
      "value": 20.2
@@ -2072,6 +2078,7 @@
     "E2026-142"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "003112",
      "value": 14.533333333333333
@@ -2410,6 +2417,7 @@
     "E2026-145"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "007027",
      "value": 20.916666666666668
@@ -2864,6 +2872,7 @@
     "E2026-141"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "012878",
      "value": 17.133333333333333
@@ -3181,6 +3190,7 @@
     "E2026-143"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "003958",
      "value": 11.866666666666667
@@ -3532,6 +3542,7 @@
     "E2026-140"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "003469",
      "value": 23.857142857142858
@@ -3866,6 +3877,7 @@
     "E2026-142"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "012608",
      "value": 19.733333333333334
@@ -4166,6 +4178,7 @@
     "E2026-135"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "012774",
      "value": 17.75
@@ -4500,6 +4513,7 @@
     "E2026-149"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "013369",
      "value": 18.066666666666666
@@ -4838,6 +4852,7 @@
     "E2026-143"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "012640",
      "value": 19.666666666666668
@@ -5134,6 +5149,7 @@
     "E2026-144"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "013363",
      "value": 14.866666666666667
@@ -5498,6 +5514,7 @@
     "E2026-148"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "011052",
      "value": 13.733333333333333
@@ -5828,6 +5845,7 @@
     "E2026-144"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "014124",
      "value": 13.866666666666667
@@ -6132,6 +6150,7 @@
     "E2026-149"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "014108",
      "value": 20.066666666666666
@@ -6466,6 +6485,7 @@
     "E2026-139"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
      "player_code": "000898",
      "value": 18.642857142857142

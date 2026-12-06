@@ -122,9 +122,18 @@ function Form({ bars, summary }: ClubPageProps["form"]) {
   );
 }
 
-function Leaders({ rows, summary }: ClubPageProps["leaders"]) {
+function Leaders({ rows, summary, minimum }: ClubPageProps["leaders"]) {
   return (
-    <CollapsibleSection id="cl-leaders" starts="closed" summary={summary} title="Club leaders" titleClassName="ct" headClassName="ch" className="card">
+    <CollapsibleSection
+      id="cl-leaders"
+      starts="closed"
+      summary={summary}
+      title="Club leaders"
+      titleClassName="ct"
+      headClassName="ch"
+      headExtra={<span className="cs">{minimum}</span>}
+      className="card"
+    >
       <div className="list gap leaders">
         {rows.map((r) => {
           const name = (
