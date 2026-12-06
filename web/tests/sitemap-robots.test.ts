@@ -41,9 +41,9 @@ describe("the sitemap", () => {
 });
 
 describe("the robots rules", () => {
-  it("allow everything for every crawler except the locked-data path, and name the sitemap", () => {
+  it("allow everything for every crawler except the locked-data path and the admin pages, and name the sitemap", () => {
     expect(robots()).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
       sitemap: `${SITE}/sitemap.xml`,
     });
   });

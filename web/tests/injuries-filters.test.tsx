@@ -2,7 +2,7 @@ import { within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import InjuriesRoute from "@/app/injuries/page";
+import InjuriesRoute from "@/app/(site)/injuries/page";
 import { fakeMedia } from "./fold-helpers";
 import { ABALDE, KONE, nums, only, props, renderPage, type Spec } from "./injuries-helpers";
 

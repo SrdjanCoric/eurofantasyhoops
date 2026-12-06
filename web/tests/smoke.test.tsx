@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import RootLayout from "@/app/layout";
-import Home, { metadata } from "@/app/page";
+import RootLayout from "@/app/(site)/layout";
+import Home, { metadata } from "@/app/(site)/page";
 import nextConfig from "@/next.config";
 import { MODE_INIT_SCRIPT } from "@/lib/theme";
 

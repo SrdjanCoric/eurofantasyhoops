@@ -2,14 +2,14 @@ import { render } from "@testing-library/react";
 import { existsSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import AboutRoute from "@/app/about/page";
-import ClubRoute from "@/app/club/[code]/page";
-import InjuriesRoute from "@/app/injuries/page";
-import MatchRoute from "@/app/match/[id]/page";
-import Home from "@/app/page";
-import PlayerRoute from "@/app/player/[slug]/page";
-import PricesRoute from "@/app/prices/page";
-import RoundPreviewRoute from "@/app/round-preview/page";
+import AboutRoute from "@/app/(site)/about/page";
+import ClubRoute from "@/app/(site)/club/[code]/page";
+import InjuriesRoute from "@/app/(site)/injuries/page";
+import MatchRoute from "@/app/(site)/match/[id]/page";
+import Home from "@/app/(site)/page";
+import PlayerRoute from "@/app/(site)/player/[slug]/page";
+import PricesRoute from "@/app/(site)/prices/page";
+import RoundPreviewRoute from "@/app/(site)/round-preview/page";
 import sitemap from "@/app/sitemap";
 import CompareTable from "@/components/CompareTable";
 import LoginCard from "@/components/LoginCard";
@@ -230,8 +230,8 @@ describe("no prediction reaches the page's data either", () => {
 
 describe("the projections page is gone", () => {
   it("has no route, so the build makes no projections/index.html", () => {
-    expect(existsSync("app/projections/page.tsx")).toBe(false);
-    expect(existsSync("app/_projections/page.tsx")).toBe(true);
+    expect(existsSync("app/(site)/projections/page.tsx")).toBe(false);
+    expect(existsSync("app/(site)/_projections/page.tsx")).toBe(true);
   });
 
   it("has no nav pill and no footer link", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { generateStaticParams as clubParams } from "@/app/club/[code]/page";
-import { generateStaticParams as playerParams } from "@/app/player/[slug]/page";
+import { generateStaticParams as clubParams } from "@/app/(site)/club/[code]/page";
+import { generateStaticParams as playerParams } from "@/app/(site)/player/[slug]/page";
 import { dynamic, GET } from "@/app/search-index.json/route";
 import { buildSearchIndex, type SearchEntry } from "@/lib/search";
 import { readSiteData, type SiteData } from "@/lib/site-data";

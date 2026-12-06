@@ -2,7 +2,7 @@ import { rmSync } from "node:fs";
 import { createElement } from "react";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import AccountRoute, { metadata } from "@/app/_account/page";
+import AccountRoute, { metadata } from "@/app/(site)/_account/page";
 import AccountView from "@/components/AccountView";
 import AllPlayersTable from "@/components/AllPlayersTable";
 import ModeToggle from "@/components/ModeToggle";

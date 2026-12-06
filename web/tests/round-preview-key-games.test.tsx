@@ -1,7 +1,7 @@
 import { fireEvent, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import RoundPreviewRoute from "@/app/round-preview/page";
+import RoundPreviewRoute from "@/app/(site)/round-preview/page";
 import { foldKey } from "@/lib/fold";
 import { noRound, props, renderPage } from "./round-preview-helpers";
 

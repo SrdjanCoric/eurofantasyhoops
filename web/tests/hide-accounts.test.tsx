@@ -3,17 +3,17 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import AboutRoute from "@/app/about/page";
-import ClubRoute from "@/app/club/[code]/page";
-import CompareRoute from "@/app/compare/page";
-import InjuriesRoute from "@/app/injuries/page";
-import MatchRoute from "@/app/match/[id]/page";
-import Home from "@/app/page";
-import PlayerRoute from "@/app/player/[slug]/page";
-import PricesRoute from "@/app/prices/page";
-import PrivacyRoute from "@/app/privacy/page";
+import AboutRoute from "@/app/(site)/about/page";
+import ClubRoute from "@/app/(site)/club/[code]/page";
+import CompareRoute from "@/app/(site)/compare/page";
+import InjuriesRoute from "@/app/(site)/injuries/page";
+import MatchRoute from "@/app/(site)/match/[id]/page";
+import Home from "@/app/(site)/page";
+import PlayerRoute from "@/app/(site)/player/[slug]/page";
+import PricesRoute from "@/app/(site)/prices/page";
+import PrivacyRoute from "@/app/(site)/privacy/page";
 import robots from "@/app/robots";
-import RoundPreviewRoute from "@/app/round-preview/page";
+import RoundPreviewRoute from "@/app/(site)/round-preview/page";
 import AllPlayersTable from "@/components/AllPlayersTable";
 import FoldPage from "@/components/FoldPage";
 import PlayerShotMap from "@/components/PlayerShotMap";
@@ -96,8 +96,8 @@ describe("no sign-in or account entry", () => {
 
   it("builds neither /login/ nor /account/, while their code stays in hidden folders", () => {
     for (const route of ["login", "account"]) {
-      expect(existsSync(path.join(WEB, "app", route))).toBe(false);
-      expect(existsSync(path.join(WEB, "app", `_${route}`, "page.tsx"))).toBe(true);
+      expect(existsSync(path.join(WEB, "app", "(site)", route))).toBe(false);
+      expect(existsSync(path.join(WEB, "app", "(site)", `_${route}`, "page.tsx"))).toBe(true);
     }
   });
 

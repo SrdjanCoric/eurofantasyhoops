@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import Home from "@/app/page";
+import Home from "@/app/(site)/page";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import FoldPage from "@/components/FoldPage";
 import { fakeMedia } from "./fold-helpers";

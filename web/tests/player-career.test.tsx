@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import PlayerRoute from "@/app/player/[slug]/page";
+import PlayerRoute from "@/app/(site)/player/[slug]/page";
 import PlayerCareer from "@/components/PlayerCareer";
 import PlayerPage from "@/components/PlayerPage";
 import { playerCards } from "@/components/PlayerCards";

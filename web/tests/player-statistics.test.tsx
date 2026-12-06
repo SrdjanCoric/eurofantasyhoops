@@ -4,7 +4,7 @@ import { fireEvent, render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import PlayerRoute from "@/app/player/[slug]/page";
+import PlayerRoute from "@/app/(site)/player/[slug]/page";
 import FoldPage from "@/components/FoldPage";
 import PlayerPage from "@/components/PlayerPage";
 import { playerCards } from "@/components/PlayerCards";

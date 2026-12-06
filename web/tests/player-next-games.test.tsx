@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import PlayerRoute from "@/app/player/[slug]/page";
+import PlayerRoute from "@/app/(site)/player/[slug]/page";
 import FoldPage from "@/components/FoldPage";
 import PlayerNextGames from "@/components/PlayerNextGames";
 import PlayerPage from "@/components/PlayerPage";

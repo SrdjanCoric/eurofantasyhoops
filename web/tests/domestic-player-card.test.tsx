@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import PlayerRoute from "@/app/player/[slug]/page";
+import PlayerRoute from "@/app/(site)/player/[slug]/page";
 import FoldPage from "@/components/FoldPage";
 import PlayerDomestic from "@/components/PlayerDomestic";
 import { playerDomesticProps } from "@/lib/domestic";

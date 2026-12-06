@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import MatchRoute, { dynamicParams, generateMetadata, generateStaticParams } from "@/app/match/[id]/page";
+import MatchRoute, { dynamicParams, generateMetadata, generateStaticParams } from "@/app/(site)/match/[id]/page";
 import { builtMatch, FINAL, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
 
 describe("which games the form strips cover", () => {

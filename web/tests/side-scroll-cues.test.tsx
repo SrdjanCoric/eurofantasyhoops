@@ -75,7 +75,7 @@ describe("the sideways scroll cue", () => {
   });
 
   it("is on every page, and the stylesheet fades the marked right edge", () => {
-    expect(readFileSync(path.resolve("app", "layout.tsx"), "utf8")).toMatch(/<SideScrollCues \/>/);
+    expect(readFileSync(path.resolve("app", "(site)", "layout.tsx"), "utf8")).toMatch(/<SideScrollCues \/>/);
     const css = readFileSync(path.resolve("app", "site.css"), "utf8");
     expect(css).toMatch(/\.tw\.more-r,\.chartbox\.more-r\{-webkit-mask-image:linear-gradient\(to right,var\(--ink\) calc\(100% - 30px\),transparent\)/);
   });

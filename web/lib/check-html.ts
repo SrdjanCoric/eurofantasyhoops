@@ -20,7 +20,7 @@ const MIN_ROSTER_NAMES = 5;
 /** One broken rule: the file (relative to the output folder), the rule's name and what is wrong. */
 export type HtmlFailure = { file: string; rule: string; problem: string };
 
-type PageType = "dashboard" | "player" | "club" | "match" | "round" | "round-preview" | "list" | "text" | "login" | "account" | "not-found";
+type PageType = "dashboard" | "player" | "club" | "match" | "round" | "round-preview" | "list" | "text" | "login" | "account" | "not-found" | "admin";
 
 /**
  * Every page type the check knows, by file. A file matching none fails, so a new page cannot skip
@@ -38,6 +38,8 @@ const TYPES: [RegExp, PageType][] = [
   [/^(compare|about|privacy)\/index\.html$/, "text"],
   [/^login\/index\.html$/, "login"],
   [/^account\/index\.html$/, "account"],
+  // The owner's tools: standalone pages with no site footer, kept out of search engines.
+  [/^admin\/(.+\/)?index\.html$/, "admin"],
   // Next writes the not-found page three times; 404.html is the one the host serves.
   [/^(404\.html|404\/index\.html|_not-found\/index\.html)$/, "not-found"],
 ];
@@ -84,7 +86,7 @@ function mirroredRoute(page: Page): string | null {
 }
 
 /** Pages kept out of search engines: a "do not index" tag, and no sitemap entry. */
-const UNINDEXED: PageType[] = ["login", "account", "not-found"];
+const UNINDEXED: PageType[] = ["login", "account", "not-found", "admin"];
 
 /** Pages that must be listed in the sitemap: all but the unindexed ones and the round preview while it mirrors a round page. */
 const belongsInSitemap = (page: Page) => page.type !== null && !UNINDEXED.includes(page.type) && mirroredRoute(page) === null;
@@ -162,6 +164,12 @@ function pageFailures(page: Page): HtmlFailure[] {
   const headings = [...doc.querySelectorAll("h1")];
   if (headings.length !== 1 || textOf(headings[0]) === "") fail("heading", `has ${headings.length} top-level headings; needs exactly one, with text`);
   if (doc.documentElement.getAttribute("lang") !== "en") fail("lang", 'does not say lang="en"');
+  const noindexMissing = () => UNINDEXED.includes(type) && !/\bnoindex\b/.test(metaContent(doc, 'meta[name="robots"]'));
+  // An admin page is a bare tool: no footer, description, canonical address or share tags to check.
+  if (type === "admin") {
+    if (noindexMissing()) fail("do not index", 'has no "noindex" robots tag');
+    return failures;
+  }
   if (!textOf(doc.body).includes(FOOTER_LINE)) fail("footer line", "does not show the footer line word for word");
   if (type === "not-found") return failures;
 
@@ -174,7 +182,7 @@ function pageFailures(page: Page): HtmlFailure[] {
   }
   const missing = SHARE_TAGS.filter((tag) => metaContent(doc, tag.startsWith("og:") ? `meta[property="${tag}"]` : `meta[name="${tag}"]`) === "");
   if (missing.length > 0) fail("share tags", `has no ${missing.join(", ")}`);
-  if (UNINDEXED.includes(type) && !/\bnoindex\b/.test(metaContent(doc, 'meta[name="robots"]'))) fail("do not index", 'has no "noindex" robots tag');
+  if (noindexMissing()) fail("do not index", 'has no "noindex" robots tag');
   const problem = mainContentProblem(page);
   if (problem !== null) fail("main content", problem);
   return failures;

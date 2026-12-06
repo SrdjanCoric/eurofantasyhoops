@@ -2,17 +2,17 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { generateMetadata as clubMetadata } from "@/app/club/[code]/page";
-import { metadata as compareMetadata } from "@/app/compare/page";
-import { metadata as injuriesMetadata } from "@/app/injuries/page";
-import * as layout from "@/app/layout";
-import { generateMetadata as matchMetadata } from "@/app/match/[id]/page";
-import { metadata as homeMetadata } from "@/app/page";
-import { generateMetadata as playerMetadata } from "@/app/player/[slug]/page";
-import { metadata as pricesMetadata } from "@/app/prices/page";
-import { metadata as projectionsMetadata } from "@/app/_projections/page";
-import { generateMetadata as roundMetadata } from "@/app/round/[n]/page";
-import { generateMetadata as previewMetadata } from "@/app/round-preview/page";
+import { generateMetadata as clubMetadata } from "@/app/(site)/club/[code]/page";
+import { metadata as compareMetadata } from "@/app/(site)/compare/page";
+import { metadata as injuriesMetadata } from "@/app/(site)/injuries/page";
+import * as layout from "@/app/(site)/layout";
+import { generateMetadata as matchMetadata } from "@/app/(site)/match/[id]/page";
+import { metadata as homeMetadata } from "@/app/(site)/page";
+import { generateMetadata as playerMetadata } from "@/app/(site)/player/[slug]/page";
+import { metadata as pricesMetadata } from "@/app/(site)/prices/page";
+import { metadata as projectionsMetadata } from "@/app/(site)/_projections/page";
+import { generateMetadata as roundMetadata } from "@/app/(site)/round/[n]/page";
+import { generateMetadata as previewMetadata } from "@/app/(site)/round-preview/page";
 import { clubMeta, matchMeta, playerMeta, SITE_URL } from "@/lib/page-meta";
 import { SAMPLE, sampleData } from "./standings-helpers";
 

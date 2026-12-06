@@ -1,6 +1,6 @@
 import { rmSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import AboutRoute, { metadata } from "@/app/about/page";
+import AboutRoute, { metadata } from "@/app/(site)/about/page";
 import { checkHtml } from "@/lib/check-html";
 import { sitemapPaths } from "@/lib/sitemap";
 import { sampleData } from "./standings-helpers";

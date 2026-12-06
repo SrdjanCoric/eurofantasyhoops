@@ -4,7 +4,7 @@ import path from "node:path";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import RootLayout from "@/app/layout";
+import RootLayout from "@/app/(site)/layout";
 import { SITE_URL } from "@/lib/page-meta";
 
 /** A route's page inside the site layout, as static HTML. */

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import PlayerRoute from "@/app/player/[slug]/page";
+import PlayerRoute from "@/app/(site)/player/[slug]/page";
 import PlayerTeammates from "@/components/PlayerTeammates";
 import { playerPageProps } from "@/lib/player-page";
 import { checkSiteData, type OnOffFile, type SiteData } from "@/lib/site-data";

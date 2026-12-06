@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import RootLayout from "@/app/layout";
-import NotFound, { metadata } from "@/app/not-found";
+import RootLayout from "@/app/(site)/layout";
+import NotFound, { metadata } from "@/app/(site)/not-found";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/nowhere/" }));
 

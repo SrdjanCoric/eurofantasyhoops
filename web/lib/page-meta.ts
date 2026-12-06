@@ -33,6 +33,9 @@ export function pageMetadata({ title, description, path }: PageMeta): Metadata {
 /** The not-found page: a title and a "do not index" tag, nothing for sharing. */
 export const NOT_FOUND_METADATA: Metadata = { title: titled("Page not found"), robots: { index: false } };
 
+/** The owner's Team Card Maker under /admin/: a title and a "do not index" tag, nothing for sharing. */
+export const TEAM_CARD_METADATA: Metadata = { title: titled("Team Card Maker"), robots: { index: false } };
+
 export const DASHBOARD: PageMeta = {
   title: "EuroLeague Fantasy Dashboard",
   description: "Stats, form, prices and injuries for EuroLeague fantasy managers. Updated after every game.",

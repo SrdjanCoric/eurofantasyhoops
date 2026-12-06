@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import PlayerRoute, { dynamicParams, generateMetadata, generateStaticParams } from "@/app/player/[slug]/page";
+import PlayerRoute, { dynamicParams, generateMetadata, generateStaticParams } from "@/app/(site)/player/[slug]/page";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPage from "@/components/PlayerPage";
 import SiteHeader from "@/components/SiteHeader";

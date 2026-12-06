@@ -333,6 +333,8 @@ The same step also fails when `web/out/` holds a member file, or a copy of one u
 
 `/round-preview/` may share its title and description with the round page it mirrors. The
 not-found page (`404.html`) needs only a title, the heading, the language and the footer line. A
+page under `/admin/` needs only a title, the heading, the language and a "do not index" tag, and must
+not be in the sitemap. A
 page type the check does not know fails, so a new page must teach `web/lib/check-html.ts` its rules.
 To run the check alone on an existing build:
 
@@ -382,6 +384,25 @@ One setting, `EFH_IMAGES`, is read by both the export and the site build:
 | `off` | downloads nothing and writes `null` everywhere | shows placeholders everywhere and copies no image |
 | anything else | stops and names the two allowed values | stops the same way |
 
+### The admin page: Team Card Maker
+
+`/admin/team-card/` is the owner's tool for making team pictures for X posts. Pick a starting five,
+a sixth man, four bench players and a head coach by name; club, shirt number, position, credits and
+next game fill in from the site data, and every field stays editable. The page draws a 1080 by 1350
+picture to download as a PNG or copy straight into a post, and keeps the form in the browser between
+visits. Its look is the approved reference in `design/team-card/team-card-maker.html`.
+
+The page reads the same data files as every other page, at build time, so its prices and next
+games are those of the last build; the note under the form gives that date. It has a frame of its
+own (`web/app/(admin)/layout.tsx`): dark, no site header, footer or menu. The site pages sit in
+`web/app/(site)/`, and `web/app/global-not-found.tsx` wraps the 404 page in the site layout.
+
+The page is hidden, not secret: no link points to it, it is not in the sitemap, it carries a "do
+not index" tag and `robots.txt` disallows `/admin/`. Access is enforced at the edge: Cloudflare
+Access guards `/admin/*` on the live domain, with an allow-list holding only the owner's email
+address and a one-time PIN sign-in. The site code adds no sign-in check of its own; everything on
+the page is public data anyway.
+
 ### Accounts are switched off
 
 The site has no sign-in for now, and every number is open to everyone. The header and footer have
@@ -393,11 +414,11 @@ browser only (`useFollowed()` with no argument).
 The account code is hidden, not deleted, so it can come back. Everything below this section
 describes how it works when it is on. To switch accounts back on:
 
-1. rename `web/app/_login` and `web/app/_account` back to `login` and `account`;
+1. rename `web/app/(site)/_login` and `web/app/(site)/_account` back to `login` and `account`;
 2. put `<AccountButton />` back as the header's last item (`web/components/SiteHeader.tsx`), add
    one `auto` column to each `.masthead` grid in `web/app/site.css`, and put the "Sign in" and
    "Your account" links back in the footer;
-3. put `<FollowSync />` back in `web/app/layout.tsx`, and give the stars the account sync
+3. put `<FollowSync />` back in `web/app/(site)/layout.tsx`, and give the stars the account sync
    (`ACCOUNT_SYNC` from `web/lib/follow-sync.ts`) through a client component;
 4. in each route that shows a block of `access-levels.json`, stop reading its `member/` file and
    hand the block its `lock` again, with the browser fetch of `web/components/MemberBlocks.tsx`;

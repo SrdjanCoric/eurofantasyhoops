@@ -5,9 +5,9 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { readSiteData } from "@/lib/site-data";
 import { MODE_INIT_SCRIPT } from "@/lib/theme";
-import "./tokens.css";
-import "./fonts.css";
-import "./site.css";
+import "../tokens.css";
+import "../fonts.css";
+import "../site.css";
 
 export const viewport: Viewport = {
   width: "device-width",

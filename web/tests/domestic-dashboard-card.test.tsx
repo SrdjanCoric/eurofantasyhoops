@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import Home from "@/app/page";
+import Home from "@/app/(site)/page";
 import FoldPage from "@/components/FoldPage";
 import DomesticDashboard from "@/components/DomesticDashboard";
 import { dashboardDomesticProps } from "@/lib/domestic";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import ClubRoute, { dynamicParams, generateMetadata, generateStaticParams } from "@/app/club/[code]/page";
+import ClubRoute, { dynamicParams, generateMetadata, generateStaticParams } from "@/app/(site)/club/[code]/page";
 import { builtClub, clubProps, renderClub, text } from "./club-helpers";
 import { renderToStaticMarkup } from "react-dom/server";
 

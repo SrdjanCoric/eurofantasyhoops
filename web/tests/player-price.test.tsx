@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import PlayerRoute from "@/app/player/[slug]/page";
+import PlayerRoute from "@/app/(site)/player/[slug]/page";
 import FoldPage from "@/components/FoldPage";
 import PlayerPrice from "@/components/PlayerPrice";
 import { priceCardProps, signedOneDecimal, type PriceBlock } from "@/lib/player-season";

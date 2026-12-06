@@ -1,0 +1,42 @@
+/* The Team Card Maker's own look, moved from design/team-card/team-card-maker.html: always dark,
+   the squad form on the left, laid out in the same groups as the card, and the picture on the right.
+   Only the admin layout loads this file. */
+:root{
+  --bg:#15171b; --card:#20242a; --field:#15171b; --ink:#f1f2f4; --ink2:#a9afb9; --line:#ffffff1f;
+  --accent:#e2601f; --accent-text:#ffab78; --bad:#ff6b6b;
+  --font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px}
+main{display:flex;flex-wrap:wrap;gap:28px;padding:24px;max-width:1440px;margin:0 auto;align-items:flex-start}
+.editor{flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.preview{flex:0 1 440px;min-width:280px;position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:22px;font-weight:800;margin:0 0 4px}
+p{margin:0;color:var(--ink2);line-height:1.5;max-width:62ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.panel h2{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:800;margin:0 0 10px}
+.panel h2 small{font-size:12px;font-weight:500;color:var(--ink2)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}
+input,select{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;width:100%}
+input::placeholder{color:#6f7682}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent-text);outline-offset:1px}
+.grid{display:grid;grid-template-columns:minmax(150px,1.7fr) 66px 58px 70px 84px minmax(84px,.8fr) 44px 34px;gap:6px 8px;align-items:center}
+.grid .h{font-size:11px;color:var(--ink2);padding-left:2px}
+.grid .cap{justify-self:center;width:18px;height:18px;accent-color:var(--accent)}
+.scroll{overflow-x:auto}
+.scroll .grid{min-width:620px}
+button{font:inherit;font-weight:700;color:var(--ink);background:#2b3038;border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+button:hover{background:#343a44}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#c2410c}
+button.x{padding:0;width:32px;height:34px;font-weight:500;color:var(--ink2)}
+.totals{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;font-variant-numeric:tabular-nums}
+.totals b{display:block;font-size:22px}
+.totals span{font-size:12px;color:var(--ink2)}
+.totals .over b{color:var(--bad)}
+.note{font-size:13px;color:var(--ink2)}
+.warn{color:var(--bad)}
+canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#000}
+#msg{min-height:1.4em;font-size:13px;color:var(--accent-text)}

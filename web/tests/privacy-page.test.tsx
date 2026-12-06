@@ -1,6 +1,6 @@
 import { rmSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import PrivacyRoute, { metadata } from "@/app/privacy/page";
+import PrivacyRoute, { metadata } from "@/app/(site)/privacy/page";
 import { checkHtml } from "@/lib/check-html";
 import { sitemapPaths } from "@/lib/sitemap";
 import { sampleData } from "./standings-helpers";
