@@ -1776,8 +1776,8 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .ft-follow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0}
 .footer .ft-follow a{display:inline-flex;align-items:center;gap:8px;padding:2px 0;color:var(--ink2);font-weight:600}
 .footer .ft-follow a b{color:var(--ink)}
-.footer .ft-follow .fl-ic{width:26px;height:26px;border-radius:8px;background:var(--tile);box-shadow:var(--sh-chip);display:inline-grid;place-items:center;flex:none;color:var(--ink)}
-.ft-follow .fl-ic svg{width:13px;height:13px}
+.footer .ft-follow .fl-ic,.follow .fl-ic{width:26px;height:26px;border-radius:8px;background:var(--tile);box-shadow:var(--sh-chip);display:inline-grid;place-items:center;flex:none;color:var(--ink)}
+.ft-follow .fl-ic svg,.follow .fl-ic svg{width:13px;height:13px}
 @media (max-width:720px){.footer .ft-follow a{padding:8px 0}}
 
 /* ================= "Buy me a coffee" link (header and footer), as in the approved mock-up =================
@@ -1920,7 +1920,8 @@ a.ni-name:hover{color:var(--accent-text)}
 
   .news .news-row{display:none}
   .news.open .news-row{display:flex;flex-direction:column;gap:8px;padding:2px 10px 0}
-  .news.open .news-foot{display:flex;padding:10px 14px 12px;margin-top:10px;border-top:1px solid var(--line)}
+  .news.open .news-foot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 14px 12px;margin-top:10px;border-top:1px solid var(--line)}
+  .news-foot .follow{min-height:40px}
   .ni-more{display:none}
 
   .ni{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who top" "chg chg" "why why";gap:8px 10px;padding:10px 12px 11px 13px;border-radius:12px}
@@ -1931,3 +1932,62 @@ a.ni-name:hover{color:var(--accent-text)}
   .ni-rd{font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){.live:after,.nb-dot:after{animation:none}.nb-chev svg{transition:none}}
+
+/* "Also posted on X" line: under the Changes list and in the dashboard strip's opened phone list */
+.follow{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;font-weight:600;color:var(--ink2)}
+.follow .fl-x{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.follow .fl-x b{color:var(--ink);font-weight:700}
+.follow a:hover .fl-ic{color:var(--accent-text)}
+
+/* ================= Changes tab on the injury report, as in the approved mock-up ================= */
+.inj-tabs .seg button .tn{margin-left:6px;font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
+.chg-hd{padding:16px 17px 0;align-items:center}
+.chg-hd .ct .r{margin-left:6px}
+.chg-filters{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 17px 14px}
+.chg-filters .fc{font-size:11px;opacity:.75;margin-left:4px;font-variant-numeric:tabular-nums}
+.chg-filters button:disabled{opacity:.45;cursor:default}
+
+.chg-dh{margin:0;display:flex;align-items:baseline;gap:10px;padding:9px 17px;background:var(--tile);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:1px;text-transform:uppercase}
+.chg-dh b{font-weight:800;color:var(--ink)}
+.chg-dh>span{color:var(--faint);font-weight:600;letter-spacing:.4px;text-transform:none;font-size:12px}
+.chg-list{list-style:none;margin:0;padding:0}
+
+.cr{position:relative;display:grid;grid-template-columns:64px minmax(200px,1.1fr) minmax(250px,auto) minmax(0,2fr) 76px;align-items:center;gap:16px;padding:11px 17px;border-bottom:1px solid var(--line)}
+.chg-list .cr:last-child{border-bottom:0}
+.cr.big:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--red-ink)}
+.cr.big.k-back:before{background:var(--green)}
+.cr.big.k-newout{background:linear-gradient(90deg,color-mix(in srgb,var(--red-ink) 7%,transparent),transparent 45%)}
+.cr.big.k-back{background:linear-gradient(90deg,color-mix(in srgb,var(--green) 8%,transparent),transparent 45%)}
+.cr-time{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.cr-time time{font-size:13px;font-weight:700}
+.cr-rel{font-size:11px;color:var(--faint);font-weight:600}
+.cr-who{display:flex;align-items:center;gap:10px;min-width:0}
+.cr-who .av.lg{width:36px;height:36px;flex:none}
+.cr-why{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.45}
+.cr-why .mt{color:var(--faint);font-size:11px;font-weight:600}
+.cr-why a.mt:hover{color:var(--accent-text)}
+.cr-rd{text-align:right}
+.chg-empty{border-top:1px solid var(--line)}
+.chg-foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 17px 16px;border-top:1px solid var(--line)}
+.chg-foot>p.small{margin:0}
+.inj-rule{margin:0 0 12px}
+
+@media (max-width:1100px){
+  .cr{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"time who rd" "time chg chg" "time why why";row-gap:6px}
+  .cr-time{grid-area:time;align-self:start;padding-top:8px}
+  .cr-who{grid-area:who}
+  .cr-chg{grid-area:chg}
+  .cr-why{grid-area:why}
+  .cr-rd{grid-area:rd}
+}
+@media (max-width:720px){
+  .chg{border-radius:18px}
+  .chg-hd{padding:14px 14px 0;flex-direction:column;align-items:flex-start;gap:8px}
+  .chg-filters{padding:2px 14px 12px}
+  .chg-filters .chips{display:flex;width:100%}
+  .page .chg-filters .chips button{flex:1 1 auto;padding:0 8px}
+  .chg-dh{padding:9px 14px}
+  .cr{grid-template-columns:44px minmax(0,1fr) auto;gap:6px 10px;padding:11px 14px}
+  .cr-time time{font-size:12.5px}
+  .chg-foot{padding:12px 14px 14px}
+}

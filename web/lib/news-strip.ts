@@ -18,16 +18,19 @@ export const NEWS_URL = "/data/news.json";
 /** The part of news.json the strip reads. */
 export type NewsFeed = Pick<NewsData, "generated_at" | "items">;
 
-/** Player code → his name, page and small photo; league club code → its shown code and crest. */
+/** Player code → his name, page and small photo; league club code → its shown code, crest and short name. */
 export type NewsLookups = {
   players: Record<string, { name: string; href: string; photo: string | null }>;
-  clubs: Record<string, { code: string; crest: string | null }>;
+  clubs: Record<string, NewsClub>;
 };
+
+/** `name` is the club's short name; null for a club clubs.json does not hold. */
+export type NewsClub = { code: string; crest: string | null; name: string | null };
 
 export function newsLookups(data: { players: Player[]; clubs: Club[] }, image: (file: string | null) => string | null): NewsLookups {
   return {
     players: Object.fromEntries(data.players.map((p) => [p.code, { name: p.name, href: playerHref(p.slug), photo: smallPhoto(p, image) }])),
-    clubs: Object.fromEntries(data.clubs.map((c) => [c.code, { code: c.fantasy_code, crest: image(c.crest_file) }])),
+    clubs: Object.fromEntries(data.clubs.map((c) => [c.code, { code: c.fantasy_code, crest: image(c.crest_file), name: c.short_name }])),
   };
 }
 
@@ -57,7 +60,7 @@ export type StripItem = {
   /** His page; null when he is no longer in players.json. */
   href: string | null;
   photo: string | null;
-  club: { code: string; crest: string | null };
+  club: NewsClub;
   from: Tag;
   to: Tag;
   note: string | null;
@@ -76,7 +79,7 @@ export function stripItem(item: NewsItem, lookups: NewsLookups): StripItem {
     name: player?.name ?? item.player_name,
     href: player?.href ?? null,
     photo: player?.photo ?? null,
-    club: lookups.clubs[item.club] ?? { code: item.club, crest: null },
+    club: lookups.clubs[item.club] ?? { code: item.club, crest: null, name: null },
     from: oldTag(item.from),
     to: back ? BACK_TAG : statusPill(item.to as Exclude<NewsStatus, "fit">),
     note: item.note ?? (back ? BACK_NOTE : null),

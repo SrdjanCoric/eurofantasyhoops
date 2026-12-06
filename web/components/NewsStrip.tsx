@@ -1,22 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
+import { ChangeTags, FollowX } from "@/components/NewsParts";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { CET_ZONE, formatClock, formatDay } from "@/lib/fixtures";
 import { timeAgo } from "@/lib/injury-page";
-import {
-  CHANGES_HREF,
-  NEWS_URL,
-  STRIP_MAX,
-  changesCount,
-  newerFeed,
-  recentItems,
-  stripItem,
-  type NewsFeed,
-  type NewsLookups,
-  type StripItem,
-} from "@/lib/news-strip";
+import { CHANGES_HREF, STRIP_MAX, changesCount, recentItems, stripItem, type NewsFeed, type NewsLookups, type StripItem } from "@/lib/news-strip";
+import { useLiveNews } from "@/lib/use-live-news";
 
 const exact = (iso: string, zone?: string) => `${formatDay(iso, zone)} ${formatClock(iso, zone)}`;
 
@@ -36,14 +27,6 @@ function NewsTime({ iso, now, className }: { iso: string; now: number | null; cl
     <time className={className} dateTime={iso} title={exact(iso)}>
       {timeAgo(iso, now)}
     </time>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg className="ni-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h13M13 6l6 6-6 6" />
-    </svg>
   );
 }
 
@@ -71,11 +54,7 @@ function Item({ item, now }: { item: StripItem; now: number | null }) {
           </span>
         </div>
       </div>
-      <span className="ni-chg" aria-label={`${item.from.label} to ${item.to.label}`}>
-        <span className={`pill ${item.from.style} was`}>{item.from.label}</span>
-        <Arrow />
-        <span className={`pill ${item.to.style}`}>{item.to.label}</span>
-      </span>
+      <ChangeTags item={item} />
       <p className="ni-why">
         {item.note && (
           <>
@@ -107,27 +86,8 @@ const allChanges = (
  * refresh between full builds) redraws it. On a phone it folds to one line.
  */
 export default function NewsStrip({ feed, builtAt, lookups }: { feed: NewsFeed; builtAt: number; lookups: NewsLookups }) {
-  const [shown, setShown] = useState(feed);
-  const [now, setNow] = useState<number | null>(null);
+  const { shown, now } = useLiveNews(feed);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setNow(Date.now());
-    let live = true;
-    fetch(NEWS_URL, { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((value) => {
-        const newer = newerFeed(value, feed.generated_at);
-        if (newer && live) {
-          setShown(newer);
-          setNow(Date.now());
-        }
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, [feed.generated_at]);
 
   const items = recentItems(shown.items, now ?? builtAt).map((item) => stripItem(item, lookups));
   const heading = (
@@ -199,7 +159,10 @@ export default function NewsStrip({ feed, builtAt, lookups }: { feed: NewsFeed; 
           </li>
         )}
       </ol>
-      <div className="news-foot">{allChanges}</div>
+      <div className="news-foot">
+        {allChanges}
+        <FollowX />
+      </div>
     </section>
   );
 }

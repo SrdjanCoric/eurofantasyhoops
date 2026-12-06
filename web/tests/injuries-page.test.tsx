@@ -15,15 +15,14 @@ afterEach(() => {
 });
 
 describe("the header band", () => {
-  it("shows the eyebrow, heading, intro, sources line and three counts from every row of both lists", () => {
+  it("shows the eyebrow, heading, the short intro and three counts from every row of both lists", () => {
     const { container, q } = renderPage();
     const band = q(".card.band")!;
     expect(band.querySelector(".eyebrow")).toHaveTextContent(/^EuroLeague · Availability$/);
     expect(within(band).getByRole("heading", { level: 1 })).toHaveTextContent(/^Injury report$/);
-    expect(band).toHaveTextContent(
-      "Every player whose next game is in doubt, with price, next game and expected return. A player drops off the list when his return date passes. A player who is fit is not on it.",
-    );
-    expect(band).toHaveTextContent("From club announcements and press reports, each with a source link.");
+    expect(band.querySelector(".fold-body > p")).toHaveTextContent(/^Players who may miss their next game\. Each line links to its source\.$/);
+    expect(band).not.toHaveTextContent("drops off the list");
+    expect(band).not.toHaveTextContent("From club announcements and press reports");
     // Sample: 121 listed; out 38 + doubtful 2 + not in squad 30; expected 7 + game-time decision 3.
     expect(nums(container)).toEqual([
       ["Listed", "121"],
@@ -65,12 +64,12 @@ describe("the header band", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-04T15:29:50Z"));
     const { q } = renderPage();
-    expect(q(".band")).toHaveTextContent("From club announcements and press reports, each with a source link. Updated 5 minutes ago.");
+    expect(q(".band p.src")).toHaveTextContent(/^Updated 5 minutes ago\.$/);
   });
 
   it("leaves the updated sentence out when the list has no last-updated time", () => {
     const { q } = renderPage(props((d) => (d.injuries.updated_at = null)));
-    expect(q(".band p.src")).toHaveTextContent(/^From club announcements and press reports, each with a source link\.$/);
+    expect(q(".band p.src")).toBeNull();
   });
 });
 
@@ -299,6 +298,9 @@ describe("the two cards below", () => {
     const { q } = renderPage();
     const card = q('[data-fold-id="inj-statuses"]')!;
     expect(within(card).getByRole("heading", { level: 2 })).toHaveTextContent(/^What each status means$/);
+    expect(card.querySelector(".fold-body > p:first-child")).toHaveTextContent(
+      /^A player drops off the list when his return date passes\. A player who is fit is not on it\.$/,
+    );
     expect([...card.querySelectorAll(".defs > div")].map((d) => [d.querySelector(".pill")!.className, d.textContent])).toEqual([
       ["pill st-exp", "ExpectedExpected to play, but not confirmed."],
       ["pill st-gtd", "Game-time decisionThe call is made just before the game."],

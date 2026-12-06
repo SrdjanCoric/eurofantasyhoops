@@ -4,6 +4,7 @@
 // groups and counts them.
 import { nameKey } from "@/lib/all-players";
 import { statusPill } from "@/lib/injury-card";
+import { newsLookups, type NewsFeed, type NewsLookups } from "@/lib/news-strip";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
@@ -17,9 +18,9 @@ const DASH = "—";
 /** On a phone the main list shows this many players until "Show all" is pressed. */
 export const PHONE_CAP = 20;
 
-export const INTRO =
-  "Every player whose next game is in doubt, with price, next game and expected return. A player drops off the list when his return date passes. A player who is fit is not on it.";
-export const SOURCES_LINE = "From club announcements and press reports, each with a source link.";
+export const INTRO = "Players who may miss their next game. Each line links to its source.";
+/** Opens the "What each status means" card. */
+export const LIST_RULE = "A player drops off the list when his return date passes. A player who is fit is not on it.";
 export const NOBODY_LISTED = "No players are listed right now.";
 export const NO_REASON = "Reason not disclosed.";
 /** What Return and Misses mean, counted only from what the linked source says. */
@@ -91,6 +92,8 @@ export type InjuryPageProps = {
   /** Phone summary lines of the two cards, passed in so the built HTML carries them. */
   statusesSummary: string;
   aboutSummary: string;
+  /** news.json for the Changes tab: every item, with the players and clubs they name. */
+  news: { feed: NewsFeed; lookups: NewsLookups };
 };
 
 /** "5 minutes ago", "2 hours ago", "3 days ago"; under a minute counts as one minute. */
@@ -220,5 +223,6 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
     updatedAt: data.injuries.updated_at,
     statusesSummary: STATUSES_SUMMARY,
     aboutSummary: ABOUT_SUMMARY,
+    news: { feed: { generated_at: data.news.generated_at, items: data.news.items }, lookups: newsLookups(data, image) },
   };
 }

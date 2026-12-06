@@ -4,6 +4,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import InjuryFilterRow from "@/components/InjuryFilterRow";
+import NewsChanges from "@/components/NewsChanges";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { nameKey } from "@/lib/all-players";
 import { STATUSES } from "@/lib/injury-card";
@@ -25,16 +26,17 @@ import {
   FOOTNOTE,
   GROUPS_LINE,
   INTRO,
+  LIST_RULE,
   MEANINGS,
   NOBODY_LISTED,
   PHONE_CAP,
-  SOURCES_LINE,
   timeAgo,
   type InjuryClubGroup,
   type InjuryPageProps,
   type InjuryPageRow,
 } from "@/lib/injury-page";
 import { usePhone } from "@/lib/fold";
+import { useLiveNews } from "@/lib/use-live-news";
 import type { InjuryStatus } from "@/lib/site-data";
 
 const PILL = new Map(STATUSES.map((s) => [s.key, s]));
@@ -171,21 +173,38 @@ function useUpdated(iso: string | null): string | null {
   return text;
 }
 
+/** "#changes" in the address picks the Changes tab, on load and when the address changes later. */
+function useChangesTab(): [boolean, (on: boolean) => void] {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const read = () => {
+      if (location.hash === "#changes") setOn(true);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+  return [on, setOn];
+}
+
 /**
  * The /injuries/ page below its back link: the header band with the three counts, the main table,
  * the collapsed list of players left out of the squad with no injury reported, and the two
  * explanation cards, with the quick views, filter row and column sorting acting on both lists. On a
  * phone the intro and both cards fold, the tables become cards (the stylesheet), the filters sit
  * behind a "Filters" button, and the main list shows its first 20 passing players until "Show all"
- * is pressed.
+ * is pressed. The "Current list · Changes" switch swaps the lists, quick views and filters for the
+ * news.json changes; both tabs are in the built HTML, and the switch row is the #changes target.
  */
-export default function InjuryPage({ main, collapsed, counts, updatedAt, statusesSummary, aboutSummary }: InjuryPageProps) {
+export default function InjuryPage({ main, collapsed, counts, updatedAt, statusesSummary, aboutSummary, news }: InjuryPageProps) {
   const phone = usePhone();
   const [all, setAll] = useState(false);
   const [filters, setFilters] = useState<InjuryFilters>(NO_FILTERS);
   const [sort, setSort] = useState<InjurySort>(null);
   const [extraOpen, setExtraOpen] = useState(false);
   const updated = useUpdated(updatedAt);
+  const [changesTab, setChangesTab] = useChangesTab();
+  const { shown: feed, now } = useLiveNews(news.feed);
   const clubs = useMemo(() => pickerClubs(main, collapsed), [main, collapsed]);
   const shownMain = arrange(main, filters, sort);
   const shownExtra = arrange(collapsed, filters, sort);
@@ -215,10 +234,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
             }
           >
             <p>{INTRO}</p>
-            <p className="mt src">
-              {SOURCES_LINE}
-              {updated && ` Updated ${updated}.`}
-            </p>
+            {updated && <p className="mt src">Updated {updated}.</p>}
           </CollapsibleSection>
         </div>
         <div className="nums">
@@ -238,7 +254,18 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
         <p className="small muted inj-groups">{GROUPS_LINE}</p>
       </section>
 
-      <div className="rowbar">
+      <div className="rowbar inj-tabs" id="changes">
+        <div className="seg pillseg" role="tablist" aria-label="Injury report view">
+          <button type="button" role="tab" aria-selected={!changesTab} aria-pressed={!changesTab} onClick={() => setChangesTab(false)}>
+            Current list <span className="tn">{counts.listed}</span>
+          </button>
+          <button type="button" role="tab" aria-selected={changesTab} aria-pressed={changesTab} onClick={() => setChangesTab(true)}>
+            Changes <span className="tn">{feed.items.length}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="rowbar" hidden={changesTab}>
         <div className="seg pillseg" role="group" aria-label="Quick view" id="inj-view">
           {QUICK_VIEWS.map((v) => (
             <button key={v.value} type="button" aria-pressed={filters.view === v.value} onClick={() => setFilters({ ...filters, view: v.value })}>
@@ -251,7 +278,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
         </span>
       </div>
 
-      <section className="card flush">
+      <section className="card flush" hidden={changesTab}>
         <InjuryFilterRow filters={filters} onChange={setFilters} clubs={clubs} sort={sort} onSort={setSort} />
         {sort && (
           <p className="sortnote" id="inj-sortnote">
@@ -277,7 +304,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
       </section>
 
       {shownExtra.total > 0 && (
-        <section className="card">
+        <section className="card" hidden={changesTab}>
           <details className="extra" open={extraOpen} onToggle={(e) => setExtraOpen(e.currentTarget.open)}>
             <summary>
               {COLLAPSED_TITLE} <span className="cnt">{shownExtra.total}</span>
@@ -287,7 +314,10 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
         </section>
       )}
 
+      <NewsChanges feed={feed} lookups={news.lookups} now={now} hidden={!changesTab} />
+
       <CollapsibleSection id="inj-statuses" starts="closed" summary={statusesSummary} title="What each status means" titleClassName="ct" headClassName="ch" className="card">
+        <p className="small muted inj-rule">{LIST_RULE}</p>
         <div className="defs">
           {MEANINGS.map((m) => (
             <div key={m.key}>

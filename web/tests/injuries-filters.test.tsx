@@ -232,7 +232,7 @@ describe("what changes as filters change", () => {
 
   it("counts the players shown in both lists next to the quick views", async () => {
     const page = renderPage();
-    expect(page.q(".rowbar")).toHaveTextContent(/121 players shown$/);
+    expect(page.q(".rowbar:not(.inj-tabs)")).toHaveTextContent(/121 players shown$/);
     expect(count(page)).toBe("121");
     await press(page, "Next round");
     expect(count(page)).toBe("70");
