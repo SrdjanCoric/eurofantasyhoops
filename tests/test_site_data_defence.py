@@ -72,7 +72,7 @@ def test_pir_is_plain_pir_per_game_scored_by_the_club_and_allowed_to_its_opponen
     assert values(doc, "MAD") == {"scored": 13.0, "allowed": 12.0, "guards": 5.0, "forwards": -1.0, "centers": 6.0}
 
 
-def test_rank_one_is_the_highest_value_and_ties_go_by_club_code():
+def test_rank_one_is_the_highest_value_and_clubs_exactly_level_share_a_rank():
     clubs = ["ASV", "BAR", "MAD", "OLY"]
     games = [game(1, 1, "ASV", "BAR", played=True), game(2, 1, "MAD", "OLY", played=True)]
     players = [player(c, "Guard", c) for c in clubs]
@@ -84,10 +84,12 @@ def test_rank_one_is_the_highest_value_and_ties_go_by_club_code():
     ]
     doc = build(games, clubs=clubs, lines=lines, players=players)
 
-    assert ranks(doc, "scored") == {"MAD": 1, "ASV": 2, "BAR": 3, "OLY": 4}
-    assert ranks(doc, "allowed") == {"OLY": 1, "ASV": 2, "BAR": 3, "MAD": 4}
+    # ASV and BAR both scored and allowed 10: they share 2nd, and the next club is 4th.
+    assert ranks(doc, "scored") == {"MAD": 1, "ASV": 2, "BAR": 2, "OLY": 4}
+    assert ranks(doc, "allowed") == {"OLY": 1, "ASV": 2, "BAR": 2, "MAD": 4}
     assert ranks(doc, "guards") == ranks(doc, "allowed")
-    assert ranks(doc, "centers") == {"ASV": 1, "BAR": 2, "MAD": 3, "OLY": 4}
+    # No centre played: every club gives up 0 to centres, all level.
+    assert ranks(doc, "centers") == {"ASV": 1, "BAR": 1, "MAD": 1, "OLY": 1}
 
 
 def test_a_club_with_no_played_game_has_every_pir_value_and_rank_null():
@@ -95,7 +97,8 @@ def test_a_club_with_no_played_game_has_every_pir_value_and_rank_null():
     doc = build(games, clubs=["BAR", "MAD", "PAN"])
 
     assert pir(doc, "PAN") == {k: {"value": None, "rank": None} for k in KEYS}
-    assert ranks(doc, "scored") == {"BAR": 1, "MAD": 2, "PAN": None}
+    # No line in the played game: BAR and MAD are level at 0 and share 1st.
+    assert ranks(doc, "scored") == {"BAR": 1, "MAD": 1, "PAN": None}
 
 
 def test_the_command_writes_the_pir_block_that_passes_the_schema(league, tmp_path):
