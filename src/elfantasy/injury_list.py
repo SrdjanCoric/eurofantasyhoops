@@ -123,6 +123,9 @@ class Row:
     #: The source wrote something about the player (a comment, an injury cell), whether or not a
     #: rule could read a reason from it.
     commented: bool = False
+    #: The one month.day date the source's text gives, whatever it dates (the injury, a surgery, the
+    #: news): every game from it on falls in the absence the row describes.
+    day: date | None = None
 
 
 @dataclass(frozen=True)
@@ -152,6 +155,8 @@ class Claim:
     squad_round: int | None = None
     #: The source wrote something about the player; "No details given" would be untrue.
     commented: bool = False
+    #: The row's one month.day date, as :attr:`Row.day`.
+    day: date | None = None
 
 
 @dataclass
@@ -282,17 +287,20 @@ def text_facts(text: str) -> tuple[str, str | None]:
 _ROUND_REASON = re.compile(r"rounds?\s*(\d+)(?:\s*[-–]\s*(\d+))?(\s*\([^()]*\))", re.I)
 
 
-def latest_reason(comment: str, round_number: int | None = None) -> str:
-    """``comment`` without the bracketed reasons it attaches to rounds other than ``round_number``,
-    by default the latest round it names: in "travelling with the team for Round 15 following DNP
-    in Round 14 (national team duties) and in Rounds 8-13 (coach's decision)" both reasons belong
-    to earlier rounds, and the source gives none for round 15. A bracket that follows no round is
-    kept.
+def latest_reason(comment: str, played: int | None = None) -> str:
+    """``comment`` without the bracketed reasons it attaches to rounds before the latest absence:
+    the later of the latest round it names and ``played``, the club's last played round. In
+    "travelling with the team for Round 15 following DNP in Round 14 (national team duties) and in
+    Rounds 8-13 (coach's decision)", and in "Not included in 12-man roster after DNP in Rounds 1-14
+    (coach's decision)" with round 15 played, every reason belongs to earlier rounds and the source
+    gives none for the latest absence. A bracket that follows no round is kept.
     """
     named = [int(n) for found in _ROUNDS.finditer(comment) for n in found.groups() if n]
+    if played is not None:
+        named.append(played)
     if not named:
         return comment
-    latest = max(named) if round_number is None else round_number
+    latest = max(named)
 
     def kept(found: re.Match) -> str:
         first = int(found.group(1))
@@ -303,12 +311,54 @@ def latest_reason(comment: str, round_number: int | None = None) -> str:
     return _ROUND_REASON.sub(kept, comment)
 
 
-def injury_or_illness(reason: str, round_number: int | None = None) -> bool:
-    """Whether an injury-report reason for a missed game in ``round_number`` is an injury or an
-    illness: a body part (one or more), an injury word or an illness word, not a coach's decision,
-    national team duties, a suspension or a reason not given."""
-    text = latest_reason(reason, round_number)
-    return text_facts(text)[0] in ("injury", "illness") or len(_parts(text)) > 1
+_PLAYED = re.compile(r"(?<!not )\bplayed\b", re.I)
+
+
+def own_reason(note: str, round_number: int) -> str | None:
+    """The bracket a note attaches to a round span holding ``round_number``, or ``None``."""
+    for found in _ROUND_REASON.finditer(note):
+        first = int(found.group(1))
+        last = int(found.group(2)) if found.group(2) else first
+        if first <= round_number <= last:
+            return found.group(3).strip()
+    return None
+
+
+def reason_for_round(note: str, round_number: int) -> str:
+    """The reason a recorded note gives for missing ``round_number``: the bracket it attaches to a
+    round span holding that round ("Ruled out for Round 13 (coach's decision) after DNP in Round 12
+    (ankle)" gives "coach's decision" for round 13), else the whole note, which the report wrote to
+    explain that round ("Ruled out for Round 12 after DNP in Rounds 9-11 (muscle injury)"). A note
+    that says he has played since ("Played in the domestic league (10.11) after a DNP in Round 4
+    (left hand contusion)") gives the earlier rounds' reasons to no later round."""
+    own = own_reason(note, round_number)
+    if own is not None:
+        return own
+    return latest_reason(note, round_number) if _PLAYED.search(note) else note
+
+
+def injury_or_illness(reason: str) -> bool:
+    """Whether an injury-report reason is an injury or an illness: a body part (one or more), an
+    injury word or an illness word, not a coach's decision, national team duties, a suspension or a
+    reason not given."""
+    return text_facts(reason)[0] in ("injury", "illness") or len(_parts(reason)) > 1
+
+
+def about_later_games(note: str, round_number: int, day: date, season_year: int) -> bool:
+    """Whether a note recorded for the game of ``round_number`` on ``day`` was written about later
+    events only: every month.day date in it is after ``day`` and it names no round up to
+    ``round_number`` ("DNP in Round 15 (thumb injury), underwent surgery 12.03", recorded for a
+    game of 29 Oct). Dates from July on fall in ``season_year``, the rest in the year after."""
+    named = [int(n) for found in _ROUNDS.finditer(note) for n in found.groups() if n]
+    if any(n <= round_number for n in named):
+        return False
+    found = []
+    for month, number in _REPORT_DAY.findall(note):
+        try:
+            found.append(date(season_year if int(month) >= 7 else season_year + 1, int(month), int(number)))
+        except ValueError:
+            continue
+    return bool(found) and min(found) > day
 
 
 # --- Which rounds a claim names -----------------------------------------------------
@@ -355,7 +405,7 @@ def rows_reading(source: Source, rows: list[Row], people: list[Person]) -> Readi
             url=row.url or source.url, updated=row.updated,
             rounds=rounds, open_ended=open_ended, reason=reason, injury_type=injury_type,
             type_from_field=bool(row.injury_type), expected_return=row.expected_return, note=row.note,
-            commented=row.commented or bool(row.injury_type) or reason != "none",
+            commented=row.commented or bool(row.injury_type) or reason != "none", day=row.day,
         ))
     times = [c.updated for c in reading.claims if c.updated]
     reading.updated = max(times, default=None)
@@ -423,11 +473,14 @@ _UNTIL = re.compile(r"\buntil\s+", re.I)
 _NOT_BEFORE = re.compile(r"\b(?:not\b[^.]*?\bbefore|no\s+earlier\s+than)\s+", re.I)
 #: BasketNews dates an injury or a piece of news as month.day: "(11.26)".
 _REPORT_DAY = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})(?![\d.])")
-#: Words that put the injury before the comment's date ("in a national team game last week
-#: (12.02)"): the date is then the day the news was written, and the absence's start is not given.
-_BEFORE_THE_DAY = re.compile(
+#: Words that make the comment's date some other day than the injury's: one that puts the injury
+#: before it ("in a national team game last week (12.02)"), so the date is when the news was
+#: written; or a surgery ("Underwent knee surgery after an injury ... (12.04)"), so the date is the
+#: operation's. Either way the source does not say when the absence starts.
+_NOT_THE_START = re.compile(
     r"\b(?:last|past|previous)\s+(?:week|weekend|month)\b|\byesterday\b|\bago\b"
-    r"|\bearlier\s+(?:this|that)\s+(?:week|month)\b",
+    r"|\bearlier\s+(?:this|that)\s+(?:week|month)\b"
+    r"|\bsurg|\bunderw|\boperat",
     re.I,
 )
 
@@ -455,7 +508,8 @@ def report_return(comment: str, round_label: str, today: date | None) -> Return 
     before February"); a length of absence, counted from the row's month.day date when it has
     exactly one ("(11.26). Out for 2-3 weeks"), else kept as a length with no date. A date the
     comment puts the injury before ("last week (12.02)", "a few days ago") is when the news was
-    written, not when the absence starts: the length then stays a length with no date. ``today``
+    written, and one beside a surgery is the operation's, not when the absence starts: the length
+    then stays a length with no date. ``today``
     is the day the page was read; it only places a month or a month.day in its year.
     """
     if _SEASON_OVER.search(f"{comment} {round_label}"):
@@ -480,22 +534,43 @@ def report_return(comment: str, round_label: str, today: date | None) -> Return 
     if span is None:
         return None
     days = _report_days(comment, today) if today is not None else set()
-    if len(days) != 1 or _BEFORE_THE_DAY.search(comment):
+    if len(days) != 1 or _NOT_THE_START.search(comment):
         return Return(length=span.text())
     since = days.pop()
     first, last = returns.dates_after(since, span)
     return Return(date=first, date_to=last, length=span.text(), since=since)
 
 
-def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list[Person]) -> Reading:
-    """BasketNews' rows, as of the moment the copy of the page in use was downloaded."""
+def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list[Person],
+                   played: Mapping[str, int] | None = None) -> Reading:
+    """BasketNews' rows, as of the moment the copy of the page in use was downloaded. ``played`` is
+    each club's last played round, the latest absence a comment can describe."""
     if not rows:
         return unread(BASKETNEWS, "no player rows could be read")
     today = _utc(fetched).date() if fetched else None
+
+    def day(comment: str) -> date | None:
+        # The comment's one month.day date, in the year that puts it nearest the day it was read:
+        # a coming day ("expected to be back on Monday (12.07)") stays in the coming days.
+        if today is None:
+            return None
+        found = set()
+        for month, number in _REPORT_DAY.findall(comment):
+            years = []
+            for year in (today.year - 1, today.year, today.year + 1):
+                try:
+                    years.append(date(year, int(month), int(number)))
+                except ValueError:
+                    continue
+            if years:
+                found.add(min(years, key=lambda moment: abs(moment - today)))
+        return found.pop() if len(found) == 1 else None
+
     reading = rows_reading(BASKETNEWS, [
         Row(player=r.player, club=r.club, value=r.status, round_label=r.round_label,
-            text=f"{latest_reason(r.comment)} {r.round_label}", updated=fetched,
-            expected_return=report_return(r.comment, r.round_label, today), commented=bool(r.comment.strip()))
+            text=f"{latest_reason(r.comment, (played or {}).get(r.club))} {r.round_label}", updated=fetched,
+            expected_return=report_return(r.comment, r.round_label, today), commented=bool(r.comment.strip()),
+            day=day(r.comment))
         for r in rows
     ], people)
     reading.updated = fetched
@@ -814,6 +889,14 @@ def _rounds_of(games: list[Game]) -> tuple[int, ...]:
     return tuple(dict.fromkeys(g.round_number for g in games))
 
 
+def last_played(games: list[Game]) -> dict[str, int]:
+    """Each club's last played round: the round of its latest played game by tip-off."""
+    rounds: dict[str, int] = {}
+    for g in sorted((g for g in games if g.played and g.date), key=lambda g: (_utc(g.date), g.game_code)):
+        rounds[g.home_code] = rounds[g.away_code] = g.round_number
+    return rounds
+
+
 def next_rounds(games: list[Game]) -> dict[str, int]:
     """Each club's next round: the round of its earliest unplayed game by tip-off."""
     undated = datetime.max.replace(tzinfo=timezone.utc)
@@ -934,8 +1017,8 @@ def _sort_name(name: str) -> str:
     return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
 
 
-def build(readings: list[Reading], games: list[Game], names: dict[str, str]) -> dict:
-    """``injuries.json``: the per-source report and one entry per listed player."""
+def _by_player(readings: list[Reading], games: list[Game]) -> dict[str, list[Claim]]:
+    """Each player's claims still in date, by player code."""
     upcoming = next_rounds(games)
     order = {club: _rounds_of(_games_left(club, games)) for club in upcoming}
     by_player: dict[str, list[Claim]] = {}
@@ -944,6 +1027,24 @@ def build(readings: list[Reading], games: list[Game], names: dict[str, str]) -> 
             current = _current(claim, upcoming.get(claim.club), order.get(claim.club, ()))
             if current:
                 by_player.setdefault(current.player_code, []).append(current)
+    return by_player
+
+
+def injured_now(readings: list[Reading], games: list[Game]) -> dict[str, date | None]:
+    """The players the list shows for an injury or an illness, by code, each with the one date the
+    deciding source's text gives (``None`` without one): the games he has missed since his last
+    game are this absence's from that day on."""
+    out: dict[str, date | None] = {}
+    for claims in _by_player(readings, games).values():
+        deciding = _ordered(claims)[0]
+        if deciding.outcome != FIT and deciding.reason in ("injury", "illness"):
+            out[deciding.player_code] = deciding.day
+    return out
+
+
+def build(readings: list[Reading], games: list[Game], names: dict[str, str]) -> dict:
+    """``injuries.json``: the per-source report and one entry per listed player."""
+    by_player = _by_player(readings, games)
     # "E2026": the season starts in 2026; dates in 2027 then carry their year.
     years = sorted({int(g.season[-4:]) for g in games if g.season[-4:].isdigit()})
     season_year = years[0] if years else None
@@ -1037,7 +1138,7 @@ def readings(inputs: Inputs, teams: list[Team], players: list[Player], games: li
         unread(MANUAL, inputs.manual) if isinstance(inputs.manual, str)
         else manual_reading(inputs.manual, people, inputs.today),
         unread(BASKETNEWS, inputs.report) if isinstance(inputs.report, str)
-        else report_reading(report_rows(inputs.report[0], teams), inputs.report[1], people),
+        else report_reading(report_rows(inputs.report[0], teams), inputs.report[1], people, last_played(games)),
         _sphere(inputs.sphere, teams, games, people),
     ]
     if isinstance(inputs.flags, str):

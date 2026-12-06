@@ -82,7 +82,7 @@ def listed() -> dict[str, dict]:
     page = bbs.read_page(SPHERE)
     people = _people(rows, page)
     readings = [
-        il.report_reading(rows, REPORT_FETCHED, people),
+        il.report_reading(rows, REPORT_FETCHED, people, il.last_played(GAMES)),
         il.sphere_reading(page, SPHERE_FETCHED, TEAMS, GAMES, people),
     ]
     names = {code: spelling for code, spelling, _ in people}
@@ -102,8 +102,34 @@ def listed() -> dict[str, dict]:
     return found
 
 
+def test_the_players_listed_now_for_an_injury_or_an_illness_with_the_day_their_source_dates():
+    rows = report_rows(REPORT, TEAMS)
+    page = bbs.read_page(SPHERE)
+    people = _people(rows, page)
+    readings = [
+        il.report_reading(rows, REPORT_FETCHED, people, il.last_played(GAMES)),
+        il.sphere_reading(page, SPHERE_FETCHED, TEAMS, GAMES, people),
+    ]
+
+    now = il.injured_now(readings, GAMES)
+
+    # The one month.day date of the linked comment, whatever it dates: no game before it is this
+    # absence's for certain, and every game from it on is.
+    assert now["BAR-NEBO"] == date(2026, 11, 22)
+    assert now["BAR-PUNTER"] == date(2026, 11, 8)
+    assert now["ZAL-GIEDRAITIS"] == date(2026, 12, 4)
+    assert now["RED-DJURISIC"] == date(2026, 12, 2)
+    # "Left thigh injury, expected to be back on Monday (12.07)", read on 6 Dec: the coming Monday.
+    assert now["BAS-FARIED"] == date(2026, 12, 7)
+    # No date in the comment ("Estimated return is Round 19-21"), or a source with none.
+    assert now["ULK-KEY"] is None
+    assert now["PRS-ETIENNE"] is None
+    # Listed with no reason, or for a coach's decision: not injured as far as the source says.
+    assert "DUB-PREPELIC" not in now and "BAR-KONE" not in now and "BES-AKSU" not in now
+
+
 def test_the_excerpts_hold_the_rows_the_tests_use():
-    assert len(report_rows(REPORT, TEAMS)) == 33
+    assert len(report_rows(REPORT, TEAMS)) == 34
     assert bbs.read_page(SPHERE).as_of == datetime(2026, 12, 5, 15, 59, 46, tzinfo=timezone.utc)
 
 
@@ -121,9 +147,10 @@ def page(ret, ret_to, misses, misses_to) -> dict:
         # "Out for up to three months (11.06)": by 6 Feb at the latest.
         ("BOOKER", "Out of round 16. Out for up to 3 months from 6 Nov: back by 6 Feb 2027.",
          page(None, 28, "unknown", 12)),
-        # "(12.04). Will miss about five months": about 4 May, after the last round.
-        ("GIEDRAITIS", "Out of round 16. Out for about 5 months from 4 Dec: back around 4 May 2027, "
-                       "after the club's last game.", page("after_last_game", None, 23, None)),
+        # "Underwent knee surgery after an injury playing for national team (12.04). Will miss about
+        # five months": 4 Dec dates the surgery, after the injury; the source does not say when the
+        # five months start, so nothing is counted.
+        ("GIEDRAITIS", "Out of round 16. Out for about 5 months.", page(None, None, "unknown", None)),
         # "(11.22) ... out 3 to 4 months": 22 Feb to 22 Mar.
         ("NEBO", "Out of round 16. Out for 3–4 months from 22 Nov: back between 22 Feb 2027 and "
                  "22 Mar 2027.", page(29, 33, 13, 17)),
@@ -238,6 +265,9 @@ def test_out_for_the_season_is_said_only_when_the_source_says_it(listed):
         ("KONE", "Coach's decision. On the injury report for round 16."),
         # "Ruled out for Round 15 (coach's decision) after DNP in Rounds 6-14".
         ("DORSEY", "Coach's decision. Doubtful for round 16."),
+        # "Not included in 12-man roster after DNP in Rounds 1-14 (coach's decision)": the reason is
+        # for rounds 1-14; the source gives none for being left out of the round-15 roster.
+        ("AKSU", "Doubtful for round 16."),
     ],
 )
 def test_a_reason_is_given_only_for_the_rounds_the_source_attaches_it_to(listed, player, note):
@@ -253,10 +283,15 @@ def test_a_reason_is_given_only_for_the_rounds_the_source_attaches_it_to(listed,
          ("injury", "Hamstring")),
         ("DNP in Round 12 (ankle), played in Round 13, DNP in Round 14-15 (illness)", ("illness", None)),
         ("Out for 2-3 weeks (bone bruise, 11.09)", ("injury", None)),
+        ("Not included in 12-man roster after DNP in Rounds 1-14 (coach's decision)", ("none", None)),
+        ("Not included in 12-man roster in Round 15 after DNP in Round 14 (back)", ("none", None)),
+        ("Ruled out for Round 15 (ankle sprain) after DNP in Round 14 (coach's decision)", ("injury", "Ankle")),
+        ("Expected to be out for 6-8 weeks after undergoing surgery because of a meniscus.", ("injury", None)),
     ],
 )
 def test_the_reason_read_from_a_comment_is_the_one_for_its_latest_round(comment, reason):
-    assert il.text_facts(il.latest_reason(comment)) == reason
+    # Round 15 is the club's last played round.
+    assert il.text_facts(il.latest_reason(comment, 15)) == reason
 
 
 @pytest.mark.parametrize(
@@ -270,6 +305,10 @@ def test_the_reason_read_from_a_comment_is_the_one_for_its_latest_round(comment,
         ("Out for 2 weeks after an injury last week (11.20)", "Round 16", il.Return(length="2 weeks")),
         ("Hurt his ankle a few days ago (11.20). Out for 2 weeks", "Round 16", il.Return(length="2 weeks")),
         ("Injured yesterday (11.20), out for 2 weeks", "Round 16", il.Return(length="2 weeks")),
+        # The day dates the surgery, which came after the injury.
+        ("Underwent knee surgery after an injury (11.20). Will miss about two months", "Round 16",
+         il.Return(length="about 2 months")),
+        ("Underwent ankle surgery (11.20), out for 6 weeks", "Round 16", il.Return(length="6 weeks")),
         ("Expected back in round 18", "Round 16", None),                            # no rule reads this
         ("DNP in Rounds 1-15 (coach's decision)", "Round 16", None),
         ("Suffered an Achilles tendon injury", "Out for season", il.Return(season_over=True)),

@@ -7,11 +7,12 @@ carries how many of the club's played games he missed through injury or illness 
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Iterable, Mapping
 
 from . import onoff
-from .injury_list import injury_or_illness
+from .analyze import LEAGUE_TIME
+from .injury_list import about_later_games, injury_or_illness, reason_for_round
 from .gamelog import Line
 from .models import Game
 from .playbyplay import LeftOut, UsedGame
@@ -46,21 +47,55 @@ def _row(mate: onoff.Teammate) -> dict:
 _UNDATED = datetime.max.replace(tzinfo=timezone.utc)
 
 
+def _day(game: Game) -> date | None:
+    return game.date.astimezone(LEAGUE_TIME).date() if game.date else None
+
+
+def _explains(note: str | None, game: Game, season_year: int) -> bool:
+    """Whether the injury data's recorded reason ``note`` explains ``game`` as an injury or an
+    illness. A note written about later games only explains nothing before them."""
+    if not note:
+        return False
+    day = _day(game)
+    if day is not None and about_later_games(note, game.round_number, day, season_year):
+        return False
+    return injury_or_illness(reason_for_round(note, game.round_number))
+
+
 def _missed(code: str, club_games: list[Game], lines_of: dict[str, list[Line]],
-            excused: Mapping[tuple[str, int], str]) -> int:
+            excused: Mapping[tuple[str, int], str], current: Mapping[str, date | None], season_year: int) -> int:
     """The club's played games ``code`` missed for an injury or an illness the injury data gives,
     from his first box-score line for the club on: before it, the data does not show him on its
-    roster. ``club_games`` are in the order the club played them."""
+    roster. ``club_games`` are in the order the club played them.
+
+    A game counts when its recorded reason is an injury or an illness. For a player the list shows
+    injured now (``current``), so do the games of his current absence (the games missed since his
+    last game) from its first game that a recorded reason explains, or that falls on or after the
+    date his source gives: the source says he is still out with it.
+    """
     with_club = {line.game_code for line in lines_of.get(code, ())}
     on_court = {line.game_code for line in lines_of.get(code, ()) if line.minutes > 0}
     first = next((i for i, g in enumerate(club_games) if g.game_code in with_club), None)
     if first is None:
         return 0
-    return sum(
-        g.game_code not in on_court
-        and injury_or_illness(excused.get((code, g.round_number), ""), g.round_number)
-        for g in club_games[first:]
-    )
+    games = club_games[first:]
+    missed = [g.game_code not in on_court for g in games]
+    counted = {
+        i for i, g in enumerate(games)
+        if missed[i] and _explains(excused.get((code, g.round_number)), g, season_year)
+    }
+    if code in current:
+        since = current[code]
+        run = len(games)
+        while run > 0 and missed[run - 1]:
+            run -= 1
+        start = next((
+            i for i in range(run, len(games))
+            if i in counted or (since is not None and _day(games[i]) is not None and _day(games[i]) >= since)
+        ), None)
+        if start is not None:
+            counted.update(range(start, len(games)))
+    return len(counted)
 
 
 def build(
@@ -72,6 +107,7 @@ def build(
     lines: list[Line],
     *,
     excused: Mapping[tuple[str, int], str],
+    current: Mapping[str, date | None],
 ) -> dict[str, dict]:
     """One file per player of ``players.json``, keyed ``member/onoff/<slug>.json``.
 
@@ -79,10 +115,13 @@ def build(
     his. ``rebuilt`` holds the season's games from :func:`.playbyplay.fetch`; ``games`` the schedule,
     whose played games of his club are the ones a teammate can miss. ``excused`` is the injury
     data's reason for each (player code, round) a player missed; a teammate's missed game counts
-    only when its reason is an injury or an illness.
+    only when its reason is an injury or an illness. ``current`` is the players the injury list
+    shows injured now, with the date their source gives, from :func:`.injury_list.injured_now`.
     """
     played = sorted((g for g in games if g.played),
                     key=lambda g: (g.date or _UNDATED, g.round_number, g.game_code))
+    # "E2026": the season starts in 2026.
+    season_year = int(season[-4:])
     files = {}
     for player in players:
         club = player["club"]
@@ -100,7 +139,7 @@ def build(
             "games_excluded": len(result.games_excluded),
             "rows": [_row(mate) for mate in result.teammates],
             "teammates": [
-                {"player_code": p["code"], "games_missed": _missed(p["code"], club_games, lines_of, excused)}
+                {"player_code": p["code"], "games_missed": _missed(p["code"], club_games, lines_of, excused, current, season_year)}
                 for p in mates
             ],
         }
