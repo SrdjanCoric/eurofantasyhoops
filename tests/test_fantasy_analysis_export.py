@@ -82,6 +82,45 @@ def test_the_club_is_his_club_in_players_json():
     assert (r["minutes_last3"], r["last3_change"]) == (None, None)
 
 
+# --- Starts L3 -----------------------------------------------------------------------------------
+
+
+def started(*starts: bool) -> list:
+    """His lines in games 1, 2, … with these starts."""
+    return [line("A", i, started=s) for i, s in enumerate(starts, start=1)]
+
+
+@pytest.mark.parametrize(
+    "starts, count",
+    [
+        ((True, True, False, False, False), 0),
+        ((False, False, True, False, True), 2),
+        ((False, True, True, True), 3),
+    ],
+)
+def test_starts_l3_counts_his_starts_in_his_last_three_games(starts, count):
+    r = row(build(started(*starts), [player("A")]), "A")
+
+    assert r["starts_last3"] == count
+
+
+def test_starts_l3_counts_his_last_three_by_tip_off():
+    # Game codes 1-4; games 1 and 2 tipped off last, so his last three are 4, 1 and 2.
+    lines = started(True, True, True, False)
+    games = [game(c, f"2026-10-{c + 10:02d}T18:00:00Z") for c in (1, 2)] + [
+        game(c, f"2026-10-{c:02d}T18:00:00Z") for c in (3, 4)
+    ]
+
+    assert row(build(lines, [player("A")], games), "A")["starts_last3"] == 2
+
+
+def test_starts_l3_is_null_under_the_min_l3_rule():
+    too_few = row(build(started(True, True, True), [player("A")]), "A")
+    not_lately = row(build(started(True, True, True, True), [player("A")], played_games(1, 2, 3, 4, 5, 6, 7)), "A")
+
+    assert (too_few["starts_last3"], not_lately["starts_last3"]) == (None, None)
+
+
 # --- FPI -----------------------------------------------------------------------------------------
 
 

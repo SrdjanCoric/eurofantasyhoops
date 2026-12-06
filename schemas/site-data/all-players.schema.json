@@ -60,6 +60,7 @@
           "role",
           "usage_pct",
           "minutes_last3",
+          "starts_last3",
           "last3_change",
           "ceiling",
           "price_difference",
@@ -298,6 +299,15 @@
             ],
             "minimum": 0,
             "description": "Our Min L3: his average minutes over his last three games. Null unless he has played at least 4 games and one of them is among his club's (players.json club) last three played games by tip-off."
+          },
+          "starts_last3": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Our Starts L3: how many of his last three games he started. Null under the same condition as minutes_last3."
           },
           "last3_change": {
             "type": [

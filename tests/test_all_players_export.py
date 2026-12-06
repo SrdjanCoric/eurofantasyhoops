@@ -25,7 +25,7 @@ from test_site_data_value_board import ABASS, BALDWIN, LONATI, with_prices
 from test_standings import SEASON_FEED
 
 #: The fantasy analysis view's fields; each may be null.
-ANALYSIS = ["minutes_last3", "last3_change", "ceiling", "price_difference", "hit_rate_1x", "hit_rate_1_5x"]
+ANALYSIS = ["minutes_last3", "starts_last3", "last3_change", "ceiling", "price_difference", "hit_rate_1x", "hit_rate_1_5x"]
 
 SCHEMA = json.loads((test_site_data.SCHEMAS / "all-players.schema.json").read_text(encoding="utf-8"))
 
@@ -36,7 +36,7 @@ FIELDS = [
     "points_per_shot", "two_made", "two_attempted", "two_pct", "three_made", "three_attempted",
     "three_pct", "ft_made", "ft_attempted", "ft_pct", "true_shooting_pct", "effective_fg_pct",
     "next_tipoff", "status", "consistency", "small_sample", "role", "usage_pct", "minutes_last3",
-    "last3_change", "ceiling", "price_difference", "hit_rate_1x", "hit_rate_1_5x",
+    "starts_last3", "last3_change", "ceiling", "price_difference", "hit_rate_1x", "hit_rate_1_5x",
 ]
 
 
@@ -339,7 +339,7 @@ def _full_doc() -> dict:
     r = {name: 1.5 for name in FIELDS}
     r.update(code="011187", position="G", club="MAD", fantasy_id=3917, games=4,
              next_tipoff="2026-12-04T19:45:00Z", status="out", consistency="safe", small_sample=True,
-             role="creator", usage_pct=21.5)
+             role="creator", usage_pct=21.5, starts_last3=2)
     return {"players": [r]}
 
 
@@ -380,6 +380,9 @@ def _full_doc() -> dict:
         *[(lambda d, f=f: d["players"][0].pop(f), "$.players[0]") for f in ANALYSIS],
         *[(lambda d, f=f: d["players"][0].update({f: "1.5"}), f"$.players[0].{f}") for f in ANALYSIS],
         (lambda d: d["players"][0].update(minutes_last3=-1), "$.players[0].minutes_last3"),
+        (lambda d: d["players"][0].update(starts_last3=4), "$.players[0].starts_last3"),
+        (lambda d: d["players"][0].update(starts_last3=-1), "$.players[0].starts_last3"),
+        (lambda d: d["players"][0].update(starts_last3=1.5), "$.players[0].starts_last3"),
         (lambda d: d["players"][0].update(hit_rate_1x=101), "$.players[0].hit_rate_1x"),
         (lambda d: d["players"][0].update(hit_rate_1x=-1), "$.players[0].hit_rate_1x"),
         (lambda d: d["players"][0].update(hit_rate_1_5x=101), "$.players[0].hit_rate_1_5x"),

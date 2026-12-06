@@ -58,6 +58,7 @@ const ALL_GROUPS: GlossaryGroup[] = [
       { name: "TO", text: "Turnovers. Fewer is better." },
       { name: "PF", text: "Fouls he committed. Fewer is better." },
       { name: "FD", text: "Fouls drawn. They add to PIR and send him to the free-throw line." },
+      { name: "Starts L3", text: "How many of his last three games he started, 0 to 3." },
     ],
   },
   {

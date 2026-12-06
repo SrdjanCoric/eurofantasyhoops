@@ -32,7 +32,7 @@ afterEach(() => {
 const HEADERS = [
   "Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", "GP", "Min", "PIR", "Points",
   "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD", "PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%",
-  "FTM", "FTA", "FT%", "TS%", "eFG%",
+  "FTM", "FTA", "FT%", "TS%", "eFG%", "Min L3", "Starts L3",
 ];
 const PHONE_LEAD = ["Player", "Cr", "Fantasy pts", "Last 5", "Fantasy pts/cr", "Last 3", "Pos", "Club"];
 
@@ -91,7 +91,7 @@ describe("the All players section", () => {
     );
   });
 
-  it("has the 37 column headers in order, each but Player and Club with its hover text", () => {
+  it("has the 39 column headers in order, each but Player and Club with its hover text", () => {
     const { headers, header } = renderTable();
     expect(headers().map(text)).toEqual(HEADERS);
     for (const h of headers()) {
@@ -143,14 +143,14 @@ describe("the All players section", () => {
       blocks: 0.142857, turnovers: 1.0, fouls: 0.857142, fouls_drawn: 3.285714, points_per_shot: 1.327586,
       two_made: 5.357142, two_attempted: 7.5, two_pct: 71.428571, three_made: 1.928571, three_attempted: 4.928571,
       three_pct: 39.130434, ft_made: 3.714285, ft_attempted: 4.357142, ft_pct: 85.245901, true_shooting_pct: 70.54,
-      effective_fg_pct: 66.37,
+      effective_fg_pct: 66.37, minutes_last3: 30.05, starts_last3: 2,
     };
     const { rows } = renderTable(props((d) => Object.assign(rowOf(d, code), exact)));
     const cells = shownCells(rows()[0]).map(text);
     expect(cells.slice(1)).toEqual([
       "F", sample.clubs.find((c) => c.code === sampleRows[0].club)!.fantasy_code, "20.1", "25.7", "29.0", "28.7", "1.28", "1.43",
       "27.7", "52.4", expect.any(String), "14", "27.9", "23.9", "20.2", "6.1", "1.4", "4.8", "1.1", "0.7", "0.1", "1.0", "0.9", "3.3", "1.33", "5.4",
-      "7.5", "71.4", "1.9", "4.9", "39.1", "3.7", "4.4", "85.2", "70.5", "66.4",
+      "7.5", "71.4", "1.9", "4.9", "39.1", "3.7", "4.4", "85.2", "70.5", "66.4", "30.1", "2",
     ]);
     expect(shownCells(rows()[0])[4]).toHaveClass("hi");
     expect(shownCells(rows()[0])[14].querySelector("b")).toHaveTextContent(/^23\.9$/);
@@ -372,6 +372,65 @@ describe("value on recent form: Last 5 pts/cr and Fantasy pts/30", () => {
   });
 });
 
+describe("rising minutes: Min L3 and Starts L3", () => {
+  it("are offered by the Columns picker and are not default columns", async () => {
+    fakeMedia({ width: 1280, reduce: true });
+    const view = render(
+      <FoldPage kind="dashboard">
+        <AllPlayersTable {...props()} />
+      </FoldPage>,
+    );
+    const section = view.container.querySelector("#all-players") as HTMLElement;
+    const shownHeaders = () => [...section.querySelector("table")!.tHead!.rows[0].cells].filter((h) => !h.hidden).map(text);
+    expect(shownHeaders()).not.toContain("Min L3");
+    expect(shownHeaders()).not.toContain("Starts L3");
+    const user = userEvent.setup();
+    await user.click(within(section).getByRole("button", { name: "Columns" }));
+    for (const label of ["Min L3", "Starts L3"]) {
+      const box = within(section).getByRole("checkbox", { name: label });
+      expect(box).not.toBeChecked();
+      await user.click(box);
+    }
+    expect(shownHeaders().slice(-2)).toEqual(["Min L3", "Starts L3"]);
+  });
+
+  it("carry hover texts that say what they measure", () => {
+    const { header } = renderTable();
+    expect(header("Min L3")).toHaveAttribute("title", "Minutes per game, last 3 games");
+    expect(header("Starts L3")).toHaveAttribute("title", "Games started of the last 3 games");
+  });
+
+  it("show minutes with one decimal, starts as a whole number, and a dash where the export has none", () => {
+    const [a, b, c] = [sampleRows[0].code, sampleRows[1].code, sampleRows[2].code];
+    const { column } = renderTable(
+      props((d) => {
+        Object.assign(rowOf(d, a), { minutes_last3: 24.06, starts_last3: 3 });
+        Object.assign(rowOf(d, b), { minutes_last3: null, starts_last3: null });
+        Object.assign(rowOf(d, c), { minutes_last3: 9, starts_last3: 0 });
+      }),
+    );
+    expect(column("Min L3").slice(0, 3)).toEqual(["24.1", "–", "9.0"]);
+    expect(column("Starts L3").slice(0, 3)).toEqual(["3", "–", "0"]);
+  });
+
+  it.each([
+    ["Min L3", "minutes_last3", [12.5, null, 30, 8], ["30.0", "12.5", "8.0", "–"], ["8.0", "12.5", "30.0", "–"]],
+    ["Starts L3", "starts_last3", [null, 1, 3, 0], ["3", "1", "0", "–"], ["0", "1", "3", "–"]],
+  ] as const)("sort %s highest first with dashes last both ways", async (label, field, values, high, low) => {
+    const p = props((d) => {
+      d.allPlayers.players = d.allPlayers.players.slice(0, 4);
+      d.allPlayers.players.forEach((r, i) => (r[field] = values[i]));
+    });
+    const { header, column } = renderTable(p);
+    const user = userEvent.setup();
+    await user.click(header(label));
+    expect(header(label)).toHaveAttribute("aria-sort", "descending");
+    expect(column(label)).toEqual(high);
+    await user.click(header(label));
+    expect(column(label)).toEqual(low);
+  });
+});
+
 describe("arriving with ?sort= in the address", () => {
   const cases: [string, string][] = [
     ["pir", "PIR"], ["pts", "Points"], ["reb", "Reb"], ["oreb", "OReb"], ["dreb", "DReb"], ["ast", "Ast"],
@@ -477,9 +536,9 @@ describe("the dashboard", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     expect(doc.querySelector("#all-players h2")?.textContent).toBe("All players");
-    // Both views' columns: 37 in the normal view and 8 more in the fantasy analysis view (Next 5 is
-    // hidden with the predictions).
-    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(45);
+    // Both views' columns: 39 in the normal view and 7 more in the fantasy analysis view (Min L3 is
+    // in both; Next 5 is hidden with the predictions).
+    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(46);
     expect(doc.querySelectorAll("#players-table tbody tr")).toHaveLength(sampleRows.length);
   });
 });

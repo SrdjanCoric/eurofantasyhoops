@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rising-minutes.schema.json",
+  "title": "rising-minutes.json",
+  "description": "The dashboard's Rising minutes card: players whose minutes went up over their last 3 games, and players who started 2 or 3 of their last 3 games after rarely starting before. His games are his games played this season (minutes above 0) by tip-off; a player is listed only with min_games or more games and while one of them is among his club's (players.json club) last three played games.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["min_games", "rising", "new_starters"],
+  "properties": {
+    "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to be listed: 6."},
+    "rising": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "Up to ten players whose change, read at one decimal, is +3.0 minutes or more: change at one decimal highest first, then higher minutes_last3, then display name A to Z ignoring capitals and accents. The site leaves out players who are Out and shows five. Empty when nobody qualifies.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["player_code", "minutes_last3", "minutes_season", "change", "games"],
+        "properties": {
+          "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+          "minutes_last3": {"type": "number", "minimum": 0, "description": "His average minutes over his last 3 games, unrounded."},
+          "minutes_season": {"type": "number", "minimum": 0, "description": "His average minutes over all his games, his last 3 included, unrounded."},
+          "change": {"type": "number", "description": "minutes_last3 minus minutes_season, unrounded."},
+          "games": {"type": "integer", "minimum": 6, "description": "His games played this season."}
+        }
+      }
+    },
+    "new_starters": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "Up to ten players who started 2 or 3 of their last 3 games and under a quarter of their games before: more starts_last3 first, then the lower share starts_before / games_before, then display name A to Z ignoring capitals and accents. The site leaves out players who are Out and shows five. Empty when nobody qualifies.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["player_code", "starts_last3", "starts_before", "games_before"],
+        "properties": {
+          "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+          "starts_last3": {"type": "integer", "minimum": 2, "maximum": 3, "description": "His starts in his last 3 games."},
+          "starts_before": {"type": "integer", "minimum": 0, "description": "His starts in his games before his last 3."},
+          "games_before": {"type": "integer", "minimum": 3, "description": "His games before his last 3."}
+        }
+      }
+    }
+  }
+}

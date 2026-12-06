@@ -1,0 +1,137 @@
+{
+ "min_games": 6,
+ "rising": [
+  {
+   "player_code": "014316",
+   "minutes_last3": 27.733333333333334,
+   "minutes_season": 19.52307692307692,
+   "change": 8.210256410256413,
+   "games": 13
+  },
+  {
+   "player_code": "015142",
+   "minutes_last3": 23.472222222222218,
+   "minutes_season": 15.454166666666666,
+   "change": 8.018055555555552,
+   "games": 12
+  },
+  {
+   "player_code": "012597",
+   "minutes_last3": 24.36111111111111,
+   "minutes_season": 16.716666666666665,
+   "change": 7.644444444444446,
+   "games": 9
+  },
+  {
+   "player_code": "001518",
+   "minutes_last3": 19.21666666666667,
+   "minutes_season": 11.831818181818182,
+   "change": 7.3848484848484865,
+   "games": 11
+  },
+  {
+   "player_code": "015103",
+   "minutes_last3": 21.45555555555556,
+   "minutes_season": 14.183333333333334,
+   "change": 7.272222222222226,
+   "games": 15
+  },
+  {
+   "player_code": "011924",
+   "minutes_last3": 26.111111111111114,
+   "minutes_season": 19.14848484848485,
+   "change": 6.962626262626266,
+   "games": 11
+  },
+  {
+   "player_code": "015161",
+   "minutes_last3": 20.633333333333333,
+   "minutes_season": 14.13076923076923,
+   "change": 6.5025641025641026,
+   "games": 13
+  },
+  {
+   "player_code": "015140",
+   "minutes_last3": 20.32777777777778,
+   "minutes_season": 14.591111111111111,
+   "change": 5.736666666666668,
+   "games": 15
+  },
+  {
+   "player_code": "007200",
+   "minutes_last3": 26.46666666666667,
+   "minutes_season": 20.849999999999998,
+   "change": 5.616666666666671,
+   "games": 11
+  },
+  {
+   "player_code": "013284",
+   "minutes_last3": 23.255555555555556,
+   "minutes_season": 17.65111111111111,
+   "change": 5.604444444444447,
+   "games": 15
+  }
+ ],
+ "new_starters": [
+  {
+   "player_code": "015405",
+   "starts_last3": 3,
+   "starts_before": 0,
+   "games_before": 3
+  },
+  {
+   "player_code": "014316",
+   "starts_last3": 3,
+   "starts_before": 1,
+   "games_before": 10
+  },
+  {
+   "player_code": "007201",
+   "starts_last3": 3,
+   "starts_before": 1,
+   "games_before": 10
+  },
+  {
+   "player_code": "006661",
+   "starts_last3": 3,
+   "starts_before": 2,
+   "games_before": 11
+  },
+  {
+   "player_code": "006760",
+   "starts_last3": 3,
+   "starts_before": 2,
+   "games_before": 9
+  },
+  {
+   "player_code": "007736",
+   "starts_last3": 2,
+   "starts_before": 0,
+   "games_before": 11
+  },
+  {
+   "player_code": "006591",
+   "starts_last3": 2,
+   "starts_before": 0,
+   "games_before": 4
+  },
+  {
+   "player_code": "001518",
+   "starts_last3": 2,
+   "starts_before": 0,
+   "games_before": 8
+  },
+  {
+   "player_code": "011823",
+   "starts_last3": 2,
+   "starts_before": 0,
+   "games_before": 11
+  },
+  {
+   "player_code": "004888",
+   "starts_last3": 2,
+   "starts_before": 0,
+   "games_before": 12
+  }
+ ]
+}

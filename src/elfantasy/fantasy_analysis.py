@@ -26,18 +26,23 @@ def club_last_three(games: list[dict]) -> dict[str, set[int]]:
     return {club: {g["game_code"] for g in rows[-3:]} for club, rows in played.items()}
 
 
-def recent(played: list[Line], club_last3: set[int]) -> dict:
-    """``minutes_last3`` and ``last3_change``: his last three games against his season.
+def playing_lately(played: list[Line], club_last3: set[int]) -> bool:
+    """Whether one of his games is among his club's last three played games."""
+    return any(l.game_code in club_last3 for l in played)
 
-    Both are None unless he has played at least 4 games and one of them is among his club's last
-    three played games.
+
+def recent(played: list[Line], club_last3: set[int]) -> dict:
+    """``minutes_last3``, ``starts_last3`` and ``last3_change``: his last three games against his season.
+
+    All three are None unless he has played at least 4 games and is playing lately.
     """
     fantasy = [l.game_points for l in played]
-    if len(played) < RECENT_MIN_GAMES or not any(l.game_code in club_last3 for l in played):
-        return {"minutes_last3": None, "last3_change": None}
+    if len(played) < RECENT_MIN_GAMES or not playing_lately(played, club_last3):
+        return {"minutes_last3": None, "starts_last3": None, "last3_change": None}
     last3 = played[-3:]
     return {
         "minutes_last3": sum(l.minutes for l in last3) / len(last3),
+        "starts_last3": sum(1 for l in last3 if l.started),
         "last3_change": sum(fantasy[-3:]) / len(last3) - sum(fantasy) / len(fantasy),
     }
 

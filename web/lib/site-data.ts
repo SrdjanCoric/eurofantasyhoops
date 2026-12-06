@@ -95,6 +95,12 @@ export type ValueBoardData = {
   /** The same board over each player's last 5 games played. */
   last5_rows: ValueBoardRow[];
 };
+/** rising-minutes.json: the Rising minutes card's two lists, up to ten rows each in the export's order. */
+export type RisingMinutesData = {
+  min_games: number;
+  rising: { player_code: string; minutes_last3: number; minutes_season: number; change: number; games: number }[];
+  new_starters: { player_code: string; starts_last3: number; starts_before: number; games_before: number }[];
+};
 export type InjuryStatus = "out" | "doubtful" | "gtd" | "expected" | "not_in_squad" | "unknown";
 /** The fields of an injuries.json entry the pages use; the file holds more (see its schema). */
 export type InjuryEntry = {
@@ -165,6 +171,8 @@ export type AllPlayersRow = {
   role: "creator" | "scorer" | "shooter" | "inside" | "helper" | null;
   usage_pct: number | null;
   minutes_last3: number | null;
+  /** Starts in his last three games, 0 to 3; null under the same rule as minutes_last3. */
+  starts_last3: number | null;
   last3_change: number | null;
   ceiling: number | null;
   price_difference: number | null;
@@ -635,6 +643,7 @@ export type SiteData = {
   roundAwards: RoundAwardsData;
   leaders: LeadersData;
   valueBoard: ValueBoardData;
+  risingMinutes: RisingMinutesData;
   injuries: InjuriesData;
   injuryPage: InjuryPageData;
   allPlayers: AllPlayersData;
@@ -770,6 +779,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     roundAwards: read("round-awards.json") as RoundAwardsData,
     leaders: read("leaders.json") as LeadersData,
     valueBoard: read("value-board.json") as ValueBoardData,
+    risingMinutes: read("rising-minutes.json") as RisingMinutesData,
     injuries: read("injuries.json") as InjuriesData,
     injuryPage: read("injury-page.json") as InjuryPageData,
     allPlayers: read("all-players.json") as AllPlayersData,

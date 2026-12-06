@@ -19,7 +19,7 @@ const GROUPS: [string, string[]][] = [
   ],
   [
     "Box score, per game",
-    ["GP", "Min", "PIR", "Points", "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD"],
+    ["GP", "Min", "PIR", "Points", "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD", "Starts L3"],
   ],
   ["Shooting", ["PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%", "FTM", "FTA", "FT%", "TS%", "eFG%"]],
   ["Fantasy analysis view", ["Opp D", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×"]],
@@ -52,6 +52,7 @@ const MUST_SAY: Record<string, string[]> = {
   TO: ["turnovers", "fewer is better"],
   PF: ["fouls he committed", "fewer is better"],
   FD: ["fouls drawn", "add to pir", "free-throw line"],
+  "Starts L3": ["of his last three games he started"],
   PPS: ["points per shot from the field", "three-point shooter with an inside scorer"],
   "2PM": ["two-point shots made"],
   "2PA": ["two-point shots tried"],
@@ -139,7 +140,7 @@ describe("the Glossary block", () => {
     const lists = [...g.querySelectorAll("dl")];
     expect(lists.map((dl) => [...dl.querySelectorAll("dt")].map(text))).toEqual(GROUPS.map(([, names]) => names));
     for (const [i, dl] of lists.entries()) expect(dl.previousElementSibling).toBe(g.querySelectorAll("h3")[i]);
-    expect(v.entries()).toHaveLength(45);
+    expect(v.entries()).toHaveLength(46);
     expect(text(g.lastElementChild!)).toBe(OWN);
     expect(g.lastElementChild!.previousElementSibling).toBe(lists[3]);
   });
@@ -153,7 +154,7 @@ describe("the Glossary block", () => {
       const sentence = [...dd.childNodes].filter((n) => n.nodeName !== "CODE").map((n) => n.textContent).join("");
       expect(sentence.split(/[.!?](\s|$)/).filter((s) => s.trim()).length, name).toBeLessThanOrEqual(2);
     }
-    expect(Object.keys(MUST_SAY)).toHaveLength(45);
+    expect(Object.keys(MUST_SAY)).toHaveLength(46);
   });
 
   it("words FPI as a measured score, never a ceiling or a best case", () => {
@@ -189,7 +190,7 @@ describe("the Glossary block", () => {
     expect(shown(v.glossary())).toBe(false);
   });
 
-  it("is in the built page, closed, after the players table, with 45 entries and works without JavaScript", () => {
+  it("is in the built page, closed, after the players table, with 46 entries and works without JavaScript", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     const g = doc.querySelector("details.gloss")!;
@@ -197,7 +198,7 @@ describe("the Glossary block", () => {
     expect(g.hasAttribute("open")).toBe(false);
     expect(g.firstElementChild!.tagName).toBe("SUMMARY");
     expect(doc.querySelector("#players-table")!.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(g.querySelectorAll("dl > div")).toHaveLength(45);
+    expect(g.querySelectorAll("dl > div")).toHaveLength(46);
   });
 });
 
@@ -206,7 +207,7 @@ describe("no drift between the table and the glossary", () => {
     const v = renderGlossary();
     const names = new Set(v.entries().map((e) => text(e.querySelector("dt")!)));
     const headers = v.headers().map(text).filter((h) => !["Player", "Club"].includes(h));
-    expect(headers).toHaveLength(43);
+    expect(headers).toHaveLength(44);
     expect(headers.filter((h) => !names.has(h))).toEqual([]);
   });
 });

@@ -104,7 +104,9 @@ const ALL_COLUMNS: Column[] = [
   stat("ftp", "FT%", "Free-throw percentage", "ft_pct"),
   stat("ts", "TS%", "True shooting percentage", "true_shooting_pct"),
   stat("efg", "eFG%", "Effective field-goal percentage", "effective_fg_pct"),
-  analysis("minl3", "Min L3", "Minutes per game, last 3 games", "minutes_last3"),
+  // In both views: Fantasy analysis shows it, and the Columns picker offers it in the normal view.
+  avg("minl3", "Min L3", "Minutes per game, last 3 games", "minutes_last3"),
+  stat("sl3", "Starts L3", "Games started of the last 3 games", "starts_last3", 0),
   { ...analysis("dl3", "Δ L3", "Last 3 minus season fantasy points. Plus means he is heating up", "last3_change"), format: "signed" },
   analysis("fpi", "FPI", "Top-fifth score: he has beaten this in about one game out of five", "ceiling"),
   analysis("usg", "USG%", "Share of his club's attacks he finishes while on court", "usage_pct"),
