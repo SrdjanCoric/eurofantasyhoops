@@ -42,8 +42,18 @@ function difficulty(data: SiteData, code: string, fixtures: PlayerFixture[]) {
   else data.playerDifficulty.players.push({ code, average: 10, fixtures });
 }
 
+/** Gives each player an injuries.json entry with his status for round 15, the round of game 150. */
+function listed(data: SiteData, statuses: [string, MatchClubRow["status"]][], rounds = [15]) {
+  for (const [code, status] of statuses) {
+    if (status === null) continue;
+    data.injuries.entries = data.injuries.entries.filter((e) => e.player_code !== code);
+    data.injuries.entries.push({ player_code: code, club: "OLY", status, note: "A note.", rounds, source: { name: "Test", url: null, kind: "report" } });
+  }
+}
+
 /** Olympiacos' rows and the numbers they join, all known. */
 function known(data: SiteData) {
+  listed(data, [[MONTERO, "out"], [JOSEPH, "gtd"], [DORSEY, "not_in_squad"], [KARAGIANNIDIS, "doubtful"]]);
   data.matchClubs.clubs.OLY.players = [
     row(MONTERO, 13.9, 22.5, 22.23, "out"),
     row(FOURNIER, null, 18.04, 12.7),
@@ -105,6 +115,7 @@ describe("the Fantasy tab", () => {
   it("tags a name only with Out, Doubtful or Game-time decision, never Unknown, Not in squad or Expected", () => {
     const doc = builtMatch(
       matchProps(SCHEDULED, (d) => {
+        listed(d, [[MONTERO, "unknown"], [FOURNIER, "not_in_squad"], [JOSEPH, "expected"], [DORSEY, "out"], [KARAGIANNIDIS, "doubtful"]]);
         d.matchClubs.clubs.OLY.players = [
           row(MONTERO, 13.9, 22.5, 22.23, "unknown"),
           row(FOURNIER, null, 18.04, 12.7, "not_in_squad"),
@@ -116,6 +127,24 @@ describe("the Fantasy tab", () => {
     );
     const pills = [...table(doc, "oly").querySelectorAll("tbody tr")].map((tr) => tr.querySelector(".pill")?.textContent ?? null);
     expect(pills).toEqual([null, null, null, "Out", "Doubtful"]);
+  });
+
+  it("tags a name only on a game of a round his status covers, never on later games", () => {
+    // Game 150 is round 15, game 160 round 16 and game 165 round 17, all with Olympiacos.
+    const edit = (d: SiteData) => {
+      listed(d, [[MONTERO, "out"], [JOSEPH, "gtd"]]);
+      listed(d, [[DORSEY, "out"]], [15, 16]);
+      d.matchClubs.clubs.OLY.players = [
+        row(MONTERO, 13.9, 22.5, 22.23, "out"),
+        row(JOSEPH, 7.2, 15.4, 7.22, "gtd"),
+        row(DORSEY, 11.4, 12.86, 12.86, "out"),
+      ];
+    };
+    const pills = (id: string) =>
+      [...table(builtMatch(matchProps(id, edit)), "oly").querySelectorAll("tbody tr")].map((tr) => tr.querySelector(".pill")?.textContent ?? null);
+    expect(pills(SCHEDULED)).toEqual(["Out", "Game-time decision", "Out"]);
+    expect(pills("E2026-160")).toEqual([null, null, "Out"]);
+    expect(pills("E2026-165")).toEqual([null, null, null]);
   });
 
   it("writes negative fantasy points with the true minus sign", () => {

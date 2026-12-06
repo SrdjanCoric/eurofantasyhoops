@@ -120,6 +120,8 @@ export type InjuryEntry = {
   club: string;
   status: InjuryStatus;
   note: string;
+  /** The rounds the status covers that have not passed, lowest first. */
+  rounds: number[];
   source: { name: string; url: string | null; kind: "report" | "fantasy_game" | "squad_rule" };
 };
 export type InjuriesData = { updated_at: string | null; entries: InjuryEntry[] };

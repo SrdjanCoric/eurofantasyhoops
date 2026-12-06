@@ -196,7 +196,7 @@ export type FantasyRow = {
   code: string;
   name: string;
   href: string;
-  /** Only Out, Doubtful or Game-time decision; null for every other status. */
+  /** Only Out, Doubtful or Game-time decision, and only when his status covers this game's round; null otherwise. */
   pill: { label: string; style: string } | null;
   /** G, F or C; null with no position. */
   position: string | null;
@@ -493,9 +493,15 @@ function coachLine(data: SiteData, code: string, gameCode: number): CoachLine {
   };
 }
 
-/** The Fantasy tab of game `gameCode`: each club's rows joined with players.json, injuries, player difficulty and the opponent's defence. */
-function fantasyProps(data: SiteData, gameCode: number, codes: { home: string; away: string }, home: MatchClub, away: MatchClub) {
+/**
+ * The Fantasy tab of game `gameCode` in round `round`: each club's rows joined with players.json,
+ * injuries, player difficulty and the opponent's defence. A status tag is shown only when his
+ * injuries.json entry covers this game's round: a status is never carried to games it does not
+ * speak about.
+ */
+function fantasyProps(data: SiteData, gameCode: number, round: number, codes: { home: string; away: string }, home: MatchClub, away: MatchClub) {
   const players = new Map(data.players.map((p) => [p.code, p]));
+  const covered = new Map(data.injuries.entries.map((e) => [e.player_code, e.rounds.includes(round)]));
   const fixtures = new Map(data.playerDifficulty.players.map((p) => [p.code, p.fixtures]));
   const ranked = Object.fromEntries(
     POSITIONS.map((p) => [p, data.defenceVsPosition.clubs.filter((c) => c[POSITION_NAMES[p]].rank !== null).length]),
@@ -513,7 +519,7 @@ function fantasyProps(data: SiteData, gameCode: number, codes: { home: string; a
           code: r.player,
           name: p.name,
           href: `/player/${p.slug}/`,
-          pill: tablePill(r.status),
+          pill: covered.get(r.player) ? tablePill(r.status) : null,
           position: letter,
           price: r.price,
           last5: r.last5,
@@ -721,7 +727,7 @@ export function matchPageProps(
     header,
     headToHead,
     comparison,
-    fantasy: match.state === "final" ? null : fantasyProps(data, game.game_code, game, home, away),
+    fantasy: match.state === "final" ? null : fantasyProps(data, game.game_code, game.round, game, home, away),
     overview: {
       state: "scheduled",
       tipoff: match.hour_confirmed ? game.date : null,

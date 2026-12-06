@@ -59,6 +59,7 @@ describe("/compare/: the four slots and the page address", () => {
         club: d.players.find((p) => p.slug === slug)!.club,
         status,
         note: "",
+        rounds: [15],
         source: { name: "Club", url: null, kind: "report" as const },
       });
       d.injuries.entries = [entry(VEZENKOV, "out"), entry(WRIGHT, "doubtful"), entry(HIFI, "gtd"), entry(DIARRA, "unknown")];
