@@ -142,6 +142,8 @@ export type Fact = { label: string; value: string; wide?: boolean };
 export type PlayerHeaderProps = {
   name: string;
   clubName: string;
+  /** He has left the club (players.json `left_club_on`): the name carries a "left" mark. */
+  left: boolean;
   clubAbbreviation: string;
   crest: string | null;
   position: string;
@@ -165,6 +167,7 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
   return {
     name: player.name,
     clubName: club.name,
+    left: player.left_club_on !== null,
     clubAbbreviation: club.fantasy_code,
     crest,
     position,

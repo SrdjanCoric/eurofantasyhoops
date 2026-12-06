@@ -50,6 +50,13 @@ describe("the team card's data, read from the site data at build time", () => {
     expect(player(d, "Edwin Jackson (ASV)")?.slot.pos).toBe("F");
   });
 
+  it("gives a player who has left his club no next game", () => {
+    // Justin Anderson's Dubai registration ended on 3 December 2026; Dubai still play in round 16.
+    const d = data();
+    expect(player(d, "Justin Anderson (DUB)")?.slot.next).toBe("");
+    expect(player(d, "Scottie Wilbekin (BES)")?.slot.next).toBe("@ DUB");
+  });
+
   it("lists players A to Z by name, without case or accents", () => {
     const names = data().players.map((o) => o.label);
     const folded = names.map((n) => n.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase());

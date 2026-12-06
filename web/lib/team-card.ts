@@ -80,7 +80,8 @@ export function teamCardData(data: SiteData): TeamCardData {
       return {
         label: `${p.name} (${p.club})`,
         hint: `${pos || "–"} · ${priceHint(cr)}`,
-        slot: { name: p.surname, pos, no: p.shirt_number ?? "", club: p.club, cr: creditsText(cr), next: next.get(p.club) ?? "" },
+        // A player who has left his club (players.json `left_club_on`) has none of its games.
+        slot: { name: p.surname, pos, no: p.shirt_number ?? "", club: p.club, cr: creditsText(cr), next: p.left_club_on === null ? (next.get(p.club) ?? "") : "" },
       };
     });
   const coaches = data.coaches.flatMap((c): PickOption[] =>
