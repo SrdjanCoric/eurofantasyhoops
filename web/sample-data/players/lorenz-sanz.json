@@ -124,12 +124,12 @@
   "above_average_pct": null
  },
  "shooting": {
-  "points_per_shot": 0.0,
-  "two_pct": 0.0,
-  "three_pct": 0.0,
-  "ft_pct": 0.0,
-  "true_shooting_pct": 0.0,
-  "effective_fg_pct": 0.0
+  "points_per_shot": null,
+  "two_pct": null,
+  "three_pct": null,
+  "ft_pct": null,
+  "true_shooting_pct": null,
+  "effective_fg_pct": null
  },
  "splits": {
   "home": {
@@ -211,7 +211,7 @@
    "grade": null
   },
   "three_pct": {
-   "value": 0.0,
+   "value": null,
    "percentile": null,
    "grade": null
   },
@@ -256,12 +256,12 @@
    "grade": null
   },
   "true_shooting_pct": {
-   "value": 0.0,
+   "value": null,
    "percentile": null,
    "grade": null
   },
   "effective_fg_pct": {
-   "value": 0.0,
+   "value": null,
    "percentile": null,
    "grade": null
   },
@@ -319,10 +319,10 @@
   "minutes": 1.1666666666666667,
   "pir": 1.0,
   "assists_per_turnover": null,
-  "two_pct": 0.0,
-  "three_pct": 0.0,
-  "ft_pct": 0.0,
-  "effective_fg_pct": 0.0
+  "two_pct": null,
+  "three_pct": null,
+  "ft_pct": null,
+  "effective_fg_pct": null
  },
  "trend": [
   {

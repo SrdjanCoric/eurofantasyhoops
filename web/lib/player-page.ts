@@ -258,7 +258,7 @@ export function playerPageProps(
     games: gamesCardProps(file.games, data.clubs),
     minutes: minutesCardProps(file.minutes_trend),
     consistency: consistencyCardProps(file.consistency),
-    shooting: shootingCardProps(file.shooting),
+    shooting: shootingCardProps(file.shooting, file.averages.games),
     splits: splitsCardProps(file.splits, data.standings),
     nextGames: nextGamesCardProps(data, player.code, image),
     defence: defenceCardProps(data, player.code, image),

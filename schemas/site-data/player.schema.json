@@ -144,7 +144,7 @@
     },
     "shooting": {
       "type": "object",
-      "description": "The card \"Shooting percentages\", from his season totals over games played: the same unrounded values as on his all-players.json row. A formula whose divisor is 0 gives 0. Every value is null with no game played.",
+      "description": "The card \"Shooting percentages\", from his season totals over games played: the same unrounded values as on his all-players.json row. A formula whose divisor is 0 (no attempt) gives null, never 0. Every value is null with no game played.",
       "additionalProperties": false,
       "required": ["points_per_shot", "two_pct", "three_pct", "ft_pct", "true_shooting_pct", "effective_fg_pct"],
       "properties": {

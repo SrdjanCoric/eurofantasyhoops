@@ -465,7 +465,7 @@
  "shooting": {
   "points_per_shot": 1.2087912087912087,
   "two_pct": 60.43956043956044,
-  "three_pct": 0.0,
+  "three_pct": null,
   "ft_pct": 67.6470588235294,
   "true_shooting_pct": 64.5054581541515,
   "effective_fg_pct": 60.43956043956044
@@ -553,7 +553,7 @@
    "grade": "league_best"
   },
   "three_pct": {
-   "value": 0.0,
+   "value": null,
    "percentile": null,
    "grade": null
   },
@@ -662,7 +662,7 @@
   "pir": 17.285714285714285,
   "assists_per_turnover": 1.2352941176470589,
   "two_pct": 60.43956043956044,
-  "three_pct": 0.0,
+  "three_pct": null,
   "ft_pct": 67.6470588235294,
   "effective_fg_pct": 60.43956043956044
  },

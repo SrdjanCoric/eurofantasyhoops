@@ -465,7 +465,7 @@
  "shooting": {
   "points_per_shot": 1.2121212121212122,
   "two_pct": 60.60606060606061,
-  "three_pct": 0.0,
+  "three_pct": null,
   "ft_pct": 38.46153846153846,
   "true_shooting_pct": 58.10950413223141,
   "effective_fg_pct": 60.60606060606061
@@ -550,7 +550,7 @@
    "grade": "weak"
   },
   "three_pct": {
-   "value": 0.0,
+   "value": null,
    "percentile": null,
    "grade": null
   },
@@ -659,7 +659,7 @@
   "pir": 4.571428571428571,
   "assists_per_turnover": 1.125,
   "two_pct": 60.60606060606061,
-  "three_pct": 0.0,
+  "three_pct": null,
   "ft_pct": 38.46153846153846,
   "effective_fg_pct": 60.60606060606061
  },

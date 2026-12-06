@@ -156,16 +156,16 @@ describe("the All players section", () => {
     expect(shownCells(rows()[0])[14].querySelector("b")).toHaveTextContent(/^23\.9$/);
   });
 
-  it("shows a dash for missing credits, ownership, ratio and position, and 0.0 where nothing was tried", () => {
+  it("shows a dash for missing credits, ownership, ratio and position, and for a percentage with no attempt", () => {
     const [a, b] = [sampleRows[0].code, sampleRows[1].code];
     const { rows, column } = renderTable(
       props((d) => {
         Object.assign(rowOf(d, a), { fantasy_id: null, credits: null, ownership_pct: null, points_per_credit: null, position: null });
-        Object.assign(rowOf(d, b), { credits: 0, points_per_credit: null, three_attempted: 0, three_pct: 0, points_per_shot: 0 });
+        Object.assign(rowOf(d, b), { credits: 0, points_per_credit: null, three_attempted: 0, three_pct: null, points_per_shot: null });
       }),
     );
     expect([column("Pos")[0], column("Credits")[0], column("Own %")[0], column("Fantasy pts/cr")[0]]).toEqual(["–", "–", "–", "–"]);
-    expect([column("Credits")[1], column("Fantasy pts/cr")[1], column("3P%")[1], column("PPS")[1]]).toEqual(["0.0", "–", "0.0", "0.00"]);
+    expect([column("Credits")[1], column("Fantasy pts/cr")[1], column("3P%")[1], column("PPS")[1]]).toEqual(["0.0", "–", "–", "–"]);
     expect(rows()).toHaveLength(sampleRows.length);
   });
 });

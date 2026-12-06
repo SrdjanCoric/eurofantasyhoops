@@ -147,11 +147,23 @@ def test_shooting_figures_come_from_season_totals():
     assert r["effective_fg_pct"] == pytest.approx(100 * (4 + 1.5 * 3) / 15)
 
 
-def test_with_no_shot_of_a_kind_tried_its_figures_are_zero():
+def test_with_no_shot_of_a_kind_tried_its_figures_are_null_not_zero():
+    # Abdu Kone: 4 seconds on court, no shot at all.
     r = row(build([line("A", 1, points=0.0)], [player("A")]), "A")
 
-    assert (r["points_per_shot"], r["two_pct"], r["three_pct"], r["ft_pct"]) == (0.0, 0.0, 0.0, 0.0)
-    assert (r["true_shooting_pct"], r["effective_fg_pct"]) == (0.0, 0.0)
+    assert (r["points_per_shot"], r["two_pct"], r["three_pct"], r["ft_pct"]) == (None, None, None, None)
+    assert (r["true_shooting_pct"], r["effective_fg_pct"]) == (None, None)
+
+
+def test_a_kind_of_shot_never_tried_has_no_percentage_while_the_others_do():
+    # Aliou Diarra: twos and free throws, never a three.
+    lines = [line("A", 1, two_points_made=5.0, two_points_attempted=8.0, free_throws_made=1.0,
+                  free_throws_attempted=2.0, points=11.0)]
+    r = row(build(lines, [player("A")]), "A")
+
+    assert r["three_pct"] is None
+    assert r["two_pct"] == pytest.approx(62.5) and r["ft_pct"] == pytest.approx(50.0)
+    assert r["effective_fg_pct"] == pytest.approx(62.5) and r["points_per_shot"] == pytest.approx(1.25)
 
 
 def test_fantasy_points_add_a_tenth_of_pir_in_a_win():

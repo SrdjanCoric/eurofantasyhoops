@@ -121,9 +121,9 @@
  },
  "shooting": {
   "points_per_shot": 0.0,
-  "two_pct": 0.0,
+  "two_pct": null,
   "three_pct": 0.0,
-  "ft_pct": 0.0,
+  "ft_pct": null,
   "true_shooting_pct": 0.0,
   "effective_fg_pct": 0.0
  },
@@ -315,9 +315,9 @@
   "minutes": 18.28333333333333,
   "pir": -1.0,
   "assists_per_turnover": 2.0,
-  "two_pct": 0.0,
+  "two_pct": null,
   "three_pct": 0.0,
-  "ft_pct": 0.0,
+  "ft_pct": null,
   "effective_fg_pct": 0.0
  },
  "trend": [

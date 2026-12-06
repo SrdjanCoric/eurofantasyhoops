@@ -19,9 +19,9 @@ from .site_status import _name_key
 SHOWN_STATUSES = ("out", "doubtful")
 
 
-def _share(part: float, whole: float, scale: float = 100.0) -> float:
-    """``scale × part ÷ whole``, or 0 when nothing was tried."""
-    return scale * part / whole if whole else 0.0
+def _share(part: float, whole: float, scale: float = 100.0) -> float | None:
+    """``scale × part ÷ whole``, or None when nothing was tried: no attempt has no percentage."""
+    return scale * part / whole if whole else None
 
 
 def _mean(values: list[float]) -> float:
@@ -59,7 +59,7 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
     per30 = lambda number: per_game(number) / minutes * 30
     role = tags_and_roles.role(
         games=count, minutes=minutes, pts30=per30(lambda l: l.points), ast30=per30(lambda l: l.assists),
-        reb30=per30(lambda l: l.rebounds), three_share=_share(three_tried, shots, scale=1.0),
+        reb30=per30(lambda l: l.rebounds), three_share=three_tried / shots if shots else 0.0,
         usage_pct=usage, position=position,
     )
     return {

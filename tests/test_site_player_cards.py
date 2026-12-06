@@ -141,10 +141,10 @@ def test_the_shooting_block_comes_from_season_totals_and_equals_the_all_players_
     assert [shooting[k] for k in SHOOTING] == [listed[k] for k in SHOOTING]
 
 
-def test_a_shot_he_never_took_gives_0(season, monkeypatch, tmp_path):
+def test_a_shot_he_never_took_gives_no_percentage(season, monkeypatch, tmp_path):
     out = run(season, monkeypatch, tmp_path, [abass(1, points=0.0)])
 
-    assert block(out, "shooting") == dict.fromkeys(SHOOTING, 0.0)
+    assert block(out, "shooting") == dict.fromkeys(SHOOTING)
 
 
 # ---- splits ----

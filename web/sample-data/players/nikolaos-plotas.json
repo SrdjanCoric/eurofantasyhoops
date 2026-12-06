@@ -216,7 +216,7 @@
   "points_per_shot": 0.6666666666666666,
   "two_pct": 50.0,
   "three_pct": 0.0,
-  "ft_pct": 0.0,
+  "ft_pct": null,
   "true_shooting_pct": 33.333333333333336,
   "effective_fg_pct": 33.333333333333336
  },
@@ -410,7 +410,7 @@
   "assists_per_turnover": 0.0,
   "two_pct": 50.0,
   "three_pct": 0.0,
-  "ft_pct": 0.0,
+  "ft_pct": null,
   "effective_fg_pct": 33.333333333333336
  },
  "trend": [

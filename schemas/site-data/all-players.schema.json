@@ -198,8 +198,8 @@
             "description": "Fouls drawn per game."
           },
           "points_per_shot": {
-            "type": "number",
-            "description": "(2 x total 2PM + 3 x total 3PM) / (total 2PA + total 3PA); 0 with no field-goal attempt."
+            "type": ["number", "null"],
+            "description": "(2 x total 2PM + 3 x total 3PM) / (total 2PA + total 3PA); null with no field-goal attempt, never 0."
           },
           "two_made": {
             "type": "number",
@@ -210,8 +210,8 @@
             "description": "Two-pointers tried per game."
           },
           "two_pct": {
-            "type": "number",
-            "description": "100 x total made / total tried; 0 with no attempt."
+            "type": ["number", "null"],
+            "description": "100 x total made / total tried; null with no attempt, never 0."
           },
           "three_made": {
             "type": "number",
@@ -222,8 +222,8 @@
             "description": "Three-pointers tried per game."
           },
           "three_pct": {
-            "type": "number",
-            "description": "100 x total made / total tried; 0 with no attempt."
+            "type": ["number", "null"],
+            "description": "100 x total made / total tried; null with no attempt, never 0."
           },
           "ft_made": {
             "type": "number",
@@ -234,16 +234,16 @@
             "description": "Free throws tried per game."
           },
           "ft_pct": {
-            "type": "number",
-            "description": "100 x total made / total tried; 0 with no attempt."
+            "type": ["number", "null"],
+            "description": "100 x total made / total tried; null with no attempt, never 0."
           },
           "true_shooting_pct": {
-            "type": "number",
-            "description": "100 x total points / (2 x (total 2PA + total 3PA + 0.44 x total FTA)); 0 with no attempt."
+            "type": ["number", "null"],
+            "description": "100 x total points / (2 x (total 2PA + total 3PA + 0.44 x total FTA)); null with no attempt, never 0."
           },
           "effective_fg_pct": {
-            "type": "number",
-            "description": "100 x (total 2PM + 1.5 x total 3PM) / (total 2PA + total 3PA); 0 with no field-goal attempt."
+            "type": ["number", "null"],
+            "description": "100 x (total 2PM + 1.5 x total 3PM) / (total 2PA + total 3PA); null with no field-goal attempt, never 0."
           },
           "next_tipoff": {
             "type": [
