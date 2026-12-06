@@ -87,10 +87,11 @@ def test_the_list_is_built_from_the_real_report_and_passes_its_schema(league, so
     assert (hunter["status"], hunter["rounds"], hunter["note"]) == ("out", [16], "Out of round 16.")
     assert hunter["source"] == {"name": "BasketNews", "url": config.BASKETNEWS_INJURY_URL, "kind": "report"}
     assert hunter["updated"] == "2026-12-04T08:47:19Z"
-    # "Uncertain" on the report, out in the fantasy game: out, with the report as the source.
+    # "Uncertain" on the report read at 08:47, out in fantasy-game flags read on that day (midnight):
+    # the newer report stands.
     theis = listed["Daniel Theis"]
-    assert (theis["status"], theis["source"]["name"]) == ("out", "BasketNews")
-    assert theis["note"] == "Out of round 16. The fantasy game lists him as out."
+    assert (theis["status"], theis["source"]["name"]) == ("unknown", "BasketNews")
+    assert "fantasy game" not in theis["note"]
     # ASVEL's rows say "Round 15"; ASVEL plays round 17 next, so they have passed.
     assert "Lorenz Sanz" not in listed
 

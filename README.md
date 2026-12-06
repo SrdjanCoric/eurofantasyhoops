@@ -715,7 +715,9 @@ decides, then the more serious status.
 | 4 | The squad rule | "not in squad" for a rostered player missing from his club's last box score |
 
 Two more rules: when a report says doubtful, game-time decision or unknown but the fantasy game
-says out, the player is listed as out and the note says so. A claim for rounds that have already
+says out, and the fantasy game's flags were read after the report's facts, the player is listed
+as out and the note says the fantasy game lists him as out; when the report is newer, its own
+status stands. A claim for rounds that have already
 passed is dropped before any of this.
 
 The note is built from facts by fixed sentences ("Ankle injury. Out of round 16."), never copied

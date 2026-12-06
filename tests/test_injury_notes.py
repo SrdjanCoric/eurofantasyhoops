@@ -9,7 +9,7 @@ import pytest
 
 from elfantasy import injury_list as il
 from elfantasy.scrape import report_rows
-from test_injury_list import NAMES, PEOPLE, REPORT, TEAMS, claim, entries, game, read, report_row
+from test_injury_list import LATE, NAMES, PEOPLE, REPORT, TEAMS, claim, entries, game, read, report_row
 from test_injury_returns import listed  # noqa: F401  (fixture)
 
 FETCHED = datetime(2026, 12, 4, 8, 47, 19, tzinfo=timezone.utc)
@@ -167,7 +167,7 @@ def test_a_manual_note_replaces_the_reason_and_status_but_keeps_the_return_and_f
         "P1", "doubtful", il.MANUAL, note="Rested after a long trip.", reason="injury",
         injury_type="Knee", type_from_field=True, expected_return=il.Return(date=date(2026, 12, 7)),
     ))
-    fantasy = read(il.FANTASY, claim("P1", "out", il.FANTASY, rounds=(16,)))
+    fantasy = read(il.FANTASY, claim("P1", "out", il.FANTASY, rounds=(16,), updated=LATE))
 
     entry = entries(manual, fantasy)["P1"]
 
@@ -178,7 +178,7 @@ def test_a_manual_note_replaces_the_reason_and_status_but_keeps_the_return_and_f
 
 def test_the_fantasy_upgrade_adds_its_sentence_last():
     report = read(il.BASKETNEWS, claim("P1", "unknown", reason="illness"))
-    fantasy = read(il.FANTASY, claim("P1", "out", il.FANTASY, rounds=(16,)))
+    fantasy = read(il.FANTASY, claim("P1", "out", il.FANTASY, rounds=(16,), updated=LATE))
 
     assert entries(report, fantasy)["P1"]["note"] == "Illness. Out of round 16. The fantasy game lists him as out."
 

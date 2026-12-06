@@ -412,7 +412,8 @@ def test_each_row_of_the_result_table(report, fantasy, status, upgraded):
     if report:
         readings.append(read(il.BASKETNEWS, claim("P1", report)))
     if FANTASY_SAYS[fantasy]:
-        readings.append(read(il.FANTASY, claim("P1", FANTASY_SAYS[fantasy], il.FANTASY, rounds=(16,))))
+        # The flags were read after the report.
+        readings.append(read(il.FANTASY, claim("P1", FANTASY_SAYS[fantasy], il.FANTASY, rounds=(16,), updated=LATE)))
 
     entry = entries(*readings).get("P1")
 
@@ -421,6 +422,23 @@ def test_each_row_of_the_result_table(report, fantasy, status, upgraded):
         return
     assert entry["status"] == status
     assert entry["source"]["kind"] == ("report" if report else "fantasy_game")
+    assert entry["note"].endswith("The fantasy game lists him as out.") is upgraded
+
+
+@pytest.mark.parametrize("report_time, flags_time, upgraded", [
+    (EARLY, LATE, True),     # the fantasy game's flag is newer: it is shown, and labelled as its own
+    (LATE, EARLY, False),    # the report is newer: its own status stands
+    (LATE, LATE, False),     # read at the same time: the better-ranked report stands
+    (None, LATE, False),     # no time to compare: the report stands
+])
+def test_the_fantasy_games_out_wins_over_a_reports_doubt_only_when_its_flag_is_newer(report_time, flags_time, upgraded):
+    report = read(il.BASKETNEWS, claim("P1", "unknown", updated=report_time))
+    fantasy = read(il.FANTASY, claim("P1", "out", il.FANTASY, rounds=(16,), updated=flags_time))
+
+    entry = entries(report, fantasy)["P1"]
+
+    assert entry["status"] == ("out" if upgraded else "unknown")
+    assert entry["source"]["name"] == "BasketNews"
     assert entry["note"].endswith("The fantasy game lists him as out.") is upgraded
 
 

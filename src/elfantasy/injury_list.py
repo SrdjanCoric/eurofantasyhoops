@@ -825,9 +825,13 @@ def _entry(claims: list[Claim], season_year: int | None = None, last_day: date |
     if deciding.outcome == FIT:
         return None
     fantasy = next((c for c in claims if c.kind == "fantasy_game"), None)
+    # The fantasy game's Out wins over a report's doubt only when its flag is newer than the
+    # report's facts: newer text on the report, which ranks higher, stands.
     upgraded = (
         deciding.kind == "report" and deciding.outcome in ("doubtful", "gtd", "unknown")
         and fantasy is not None and fantasy.outcome == "out"
+        and fantasy.updated is not None and deciding.updated is not None
+        and _utc(fantasy.updated) > _utc(deciding.updated)
     )
     status = "out" if upgraded else deciding.outcome
     # The injury named is the one the linked source names: the deciding claim's facts only.
