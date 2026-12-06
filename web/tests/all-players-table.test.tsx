@@ -434,7 +434,7 @@ describe("rising minutes: Min L3 and Starts L3", () => {
 describe("arriving with ?sort= in the address", () => {
   const cases: [string, string][] = [
     ["pir", "PIR"], ["pts", "Points"], ["reb", "Reb"], ["oreb", "OReb"], ["dreb", "DReb"], ["ast", "Ast"],
-    ["stl", "Stl"], ["blk", "Blk"], ["min", "Min"], ["fpt", "Fantasy pts"],
+    ["stl", "Stl"], ["blk", "Blk"], ["min", "Min"], ["fpt", "Fantasy pts"], ["m3", "3PM"], ["fd", "FD"],
   ];
 
   it.each(cases)("sort=%s sorts by %s high to low and marks it", (key, label) => {
@@ -443,7 +443,7 @@ describe("arriving with ?sort= in the address", () => {
     expect(header(label)).toHaveAttribute("aria-sort", "descending");
     expect(headers().filter((h) => h.hasAttribute("aria-sort"))).toHaveLength(1);
     const field = ({ pir: "pir", pts: "points", reb: "rebounds", oreb: "off_rebounds", dreb: "def_rebounds", ast: "assists",
-      stl: "steals", blk: "blocks", min: "minutes", fpt: "fantasy_points" } as const)[key as "pir"];
+      stl: "steals", blk: "blocks", min: "minutes", fpt: "fantasy_points", m3: "three_made", fd: "fouls_drawn" } as const)[key as "pir"];
     const byName = new Map(sampleRows.map((r) => [nameOf(sample, r.code), r[field]]));
     const values = rows().map((r) => byName.get(r.querySelector("a")!.textContent!)!);
     expect(values).toEqual([...values].sort((a, b) => b - a));

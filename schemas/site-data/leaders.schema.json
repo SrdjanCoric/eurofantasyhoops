@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "leaders.schema.json",
   "title": "leaders.json",
-  "description": "The dashboard's season leaders card: for each statistic in its picker, the top five players per game this season.",
+  "description": "The dashboard's season leaders card: for each statistic in its picker, the top five players this season.",
   "type": "object",
   "additionalProperties": false,
   "required": ["min_games", "stats"],
@@ -11,8 +11,8 @@
     "stats": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt"],
-      "description": "One list per statistic, in picker order: PIR, points, rebounds, offensive rebounds, defensive rebounds, assists, steals, blocks, minutes, fantasy points. Each list is up to five players with min_games or more games: the shown figure highest first, then more games, then the higher unrounded figure, then display name A to Z ignoring capitals and accents. Empty when nobody qualifies.",
+      "required": ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt", "best_game", "tpm", "fd", "dd", "pm"],
+      "description": "One list per statistic, in picker order: PIR, points, rebounds, offensive rebounds, defensive rebounds, assists, steals, blocks, minutes, fantasy points, best game, threes made, fouls drawn, double-doubles, plus-minus. Each list is up to five players with min_games or more games played. A per-game list (every one but best_game and dd) is ordered by the shown figure highest first, then more games, then the higher unrounded figure, then display name A to Z ignoring capitals and accents. Empty when nobody qualifies.",
       "properties": {
         "pir": {"$ref": "#/$defs/list"},
         "pts": {"$ref": "#/$defs/list"},
@@ -23,20 +23,61 @@
         "stl": {"$ref": "#/$defs/list"},
         "blk": {"$ref": "#/$defs/list"},
         "min": {"$ref": "#/$defs/list"},
-        "fpt": {"$ref": "#/$defs/list"}
+        "fpt": {"$ref": "#/$defs/list"},
+        "best_game": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {"$ref": "#/$defs/best_game_row"},
+          "description": "Each player's highest fantasy points in one game, one row per player; level games give the earlier round. Ordered by the figure, then the higher PIR in that game, then display name A to Z."
+        },
+        "tpm": {"$ref": "#/$defs/list", "description": "Threes made per game."},
+        "fd": {"$ref": "#/$defs/list", "description": "Fouls drawn per game."},
+        "dd": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {"$ref": "#/$defs/count_row"},
+          "description": "Double-doubles: games with 10 or more in two of points, rebounds, assists, steals and blocks. Ordered by the count, then fewer games, then display name A to Z; a count of 0 is not listed."
+        },
+        "pm": {"$ref": "#/$defs/list", "description": "Plus-minus per game over his games with a feed plus-minus; he needs min_games of them, and games is their number."}
       }
     }
   },
   "$defs": {
     "list": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/row"}},
+    "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+    "games": {"type": "integer", "minimum": 1, "description": "His games played this season: games he was on court in."},
     "row": {
       "type": "object",
       "additionalProperties": false,
       "required": ["player_code", "value", "games"],
       "properties": {
-        "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+        "player_code": {"$ref": "#/$defs/player_code"},
         "value": {"type": "number", "description": "Season total divided by games played, one decimal. Fantasy points are PIR plus a tenth of its size in a win."},
-        "games": {"type": "integer", "minimum": 1, "description": "His games played this season: games he was on court in."}
+        "games": {"$ref": "#/$defs/games"}
+      }
+    },
+    "count_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "value", "games"],
+      "properties": {
+        "player_code": {"$ref": "#/$defs/player_code"},
+        "value": {"type": "integer", "minimum": 1, "description": "How many games this season."},
+        "games": {"$ref": "#/$defs/games"}
+      }
+    },
+    "best_game_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "value", "games", "round", "opponent", "home", "game"],
+      "properties": {
+        "player_code": {"$ref": "#/$defs/player_code"},
+        "value": {"type": "number", "description": "His fantasy points in that game, one decimal."},
+        "games": {"$ref": "#/$defs/games"},
+        "round": {"type": "integer", "minimum": 1, "description": "The game's round."},
+        "opponent": {"type": "string", "minLength": 1, "description": "The opponent's league club code."},
+        "home": {"type": "boolean", "description": "True when his club was at home."},
+        "game": {"type": "string", "pattern": "^E[0-9]{4}-[0-9]+$", "description": "The match id: season and game code, as in games.json."}
       }
     }
   }

@@ -181,7 +181,7 @@ export const FIRST_SORT: Sort = { key: "fpt", direction: "descending" };
 export const firstDirection = (key: ColumnKey): Direction => (LOW_FIRST.includes(key) ? "ascending" : "descending");
 
 /** The `?sort=` values the season leaders card links with; each sorts the column of the same key. */
-const ADDRESS_SORT = new Set<ColumnKey>(["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt"]);
+const ADDRESS_SORT = new Set<ColumnKey>(["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt", "m3", "fd"]);
 
 /** The column `?sort=<key>` in `search` asks for, high to low; null when it names none. */
 export function sortFromAddress(search: string): Sort | null {

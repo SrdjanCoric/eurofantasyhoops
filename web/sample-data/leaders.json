@@ -270,6 +270,161 @@
     "value": 21.3,
     "games": 15
    }
+  ],
+  "best_game": [
+   {
+    "player_code": "003469",
+    "value": 45.1,
+    "games": 15,
+    "round": 12,
+    "opponent": "TEL",
+    "home": false,
+    "game": "E2026-113"
+   },
+   {
+    "player_code": "009846",
+    "value": 44.0,
+    "games": 15,
+    "round": 3,
+    "opponent": "MAD",
+    "home": true,
+    "game": "E2026-22"
+   },
+   {
+    "player_code": "012640",
+    "value": 42.9,
+    "games": 12,
+    "round": 10,
+    "opponent": "IST",
+    "home": false,
+    "game": "E2026-95"
+   },
+   {
+    "player_code": "007027",
+    "value": 40.0,
+    "games": 12,
+    "round": 3,
+    "opponent": "HTA",
+    "home": false,
+    "game": "E2026-22"
+   },
+   {
+    "player_code": "000898",
+    "value": 39.6,
+    "games": 15,
+    "round": 11,
+    "opponent": "MIL",
+    "home": false,
+    "game": "E2026-104"
+   }
+  ],
+  "tpm": [
+   {
+    "player_code": "015143",
+    "value": 3.1,
+    "games": 12
+   },
+   {
+    "player_code": "013403",
+    "value": 3.1,
+    "games": 8
+   },
+   {
+    "player_code": "014213",
+    "value": 2.8,
+    "games": 12
+   },
+   {
+    "player_code": "013384",
+    "value": 2.7,
+    "games": 15
+   },
+   {
+    "player_code": "006661",
+    "value": 2.7,
+    "games": 15
+   }
+  ],
+  "fd": [
+   {
+    "player_code": "012640",
+    "value": 7.7,
+    "games": 12
+   },
+   {
+    "player_code": "009846",
+    "value": 6.0,
+    "games": 15
+   },
+   {
+    "player_code": "012608",
+    "value": 5.9,
+    "games": 15
+   },
+   {
+    "player_code": "007027",
+    "value": 5.7,
+    "games": 12
+   },
+   {
+    "player_code": "008099",
+    "value": 4.9,
+    "games": 15
+   }
+  ],
+  "dd": [
+   {
+    "player_code": "012796",
+    "value": 4,
+    "games": 15
+   },
+   {
+    "player_code": "013667",
+    "value": 3,
+    "games": 12
+   },
+   {
+    "player_code": "003112",
+    "value": 3,
+    "games": 15
+   },
+   {
+    "player_code": "009846",
+    "value": 3,
+    "games": 15
+   },
+   {
+    "player_code": "000898",
+    "value": 3,
+    "games": 15
+   }
+  ],
+  "pm": [
+   {
+    "player_code": "015405",
+    "value": 12.8,
+    "games": 6
+   },
+   {
+    "player_code": "013380",
+    "value": 12.1,
+    "games": 12
+   },
+   {
+    "player_code": "011217",
+    "value": 9.2,
+    "games": 15
+   },
+   {
+    "player_code": "010042",
+    "value": 8.8,
+    "games": 6
+   },
+   {
+    "player_code": "003469",
+    "value": 8.5,
+    "games": 15
+   }
   ]
  }
 }

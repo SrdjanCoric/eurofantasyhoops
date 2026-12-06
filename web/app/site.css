@@ -435,6 +435,9 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .sel{height:34px;border:0;border-radius:10px;background:var(--tile);color:var(--ink);font:700 12px var(--font);padding:0 30px 0 12px;box-shadow:var(--sh-chip);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 15px) 14px,calc(100% - 10px) 14px;background-size:5px 5px;background-repeat:no-repeat}
 .topgrid .stack>.card:last-child{flex:1}
 .leaders-more{margin:12px 0 0}
+/* A Best game row: the player and the match are each a link, so the name block is its own flex link. */
+[data-fold-id="dash-leaders"] .lr .who{display:flex;align-items:center;gap:10px;min-width:0}
+[data-fold-id="dash-leaders"] .lr .best-at{font-size:11px;font-weight:600;color:var(--ink2);white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
 /* The top-row cards end in one footer line each: pinned to the card bottom, a hairline above, the
    same height, so the four footers line up across the row. */
 .topgrid .stack>.card:last-child{display:flex;flex-direction:column}

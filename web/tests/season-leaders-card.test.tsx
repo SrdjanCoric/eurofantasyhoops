@@ -26,8 +26,22 @@ const LABELS = [
   "Blocks",
   "Minutes",
   "Fantasy points",
+  "Best game",
+  "Threes made",
+  "Fouls drawn",
+  "Double-doubles",
+  "Plus-minus",
 ];
-const KEYS = ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt"];
+const KEYS = ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt", "best_game", "tpm", "fd", "dd", "pm"];
+/** Where Full list goes for each statistic: the table sorted by its column, or the table as it loads. */
+const FULL_LIST: Record<string, string> = {
+  ...Object.fromEntries(KEYS.slice(0, 10).map((k) => [k, `/?sort=${k}#all-players`])),
+  best_game: "/#all-players",
+  tpm: "/?sort=m3#all-players",
+  fd: "/?sort=fd#all-players",
+  dd: "/#all-players",
+  pm: "/#all-players",
+};
 
 /** The card's props from the sample data; a player's photo_file is served at "/<file>". */
 function props(edit?: (data: SiteData) => void): LeadersProps {
@@ -48,15 +62,17 @@ function renderCard(p: LeadersProps = props(), width = 1280) {
   const card = () => view.container.querySelector('[data-fold-id="dash-leaders"]') as HTMLElement;
   const picker = () => within(card()).getByRole("combobox", { name: "Statistic" }) as HTMLSelectElement;
   const rows = () => [...card().querySelectorAll<HTMLAnchorElement>(".list a.lr")];
+  /** Every row, linked whole or not. */
+  const allRows = () => [...card().querySelectorAll<HTMLElement>(".list .lr")];
   const fullList = () => within(card()).getByRole("link", { name: "Full list →" });
-  return { ...view, card, picker, rows, fullList };
+  return { ...view, card, picker, rows, allRows, fullList };
 }
 
 const rowText = (a: HTMLElement) =>
   [".rk", ".nm", ".mt", ".val"].map((sel) => a.querySelector(sel)?.textContent).join(" | ");
 
 describe("the Season leaders card", () => {
-  it("has a picker with the ten statistics in order, with Rebounds chosen", () => {
+  it("has a picker with the fifteen statistics in order, with Rebounds chosen", () => {
     const { card, picker } = renderCard();
     expect(within(card()).getByRole("heading", { level: 2 })).toHaveTextContent(/^Season leaders$/);
     expect([...picker().options].map((o) => o.textContent)).toEqual(LABELS);
@@ -107,7 +123,7 @@ describe("the Season leaders card", () => {
     expect(fullList()).toHaveAttribute("href", "/?sort=reb#all-players");
     for (const [label, key] of LABELS.map((l, i) => [l, KEYS[i]])) {
       await user.selectOptions(picker(), label);
-      expect(fullList()).toHaveAttribute("href", `/?sort=${key}#all-players`);
+      expect(fullList()).toHaveAttribute("href", FULL_LIST[key]);
     }
   });
 
@@ -128,6 +144,58 @@ describe("the Season leaders card", () => {
     await user.selectOptions(picker(), "Steals");
     expect(rows()).toHaveLength(5);
   });
+
+  it("shows Best game as his fantasy points with the round and opponent, linked to the match page", async () => {
+    const user = userEvent.setup();
+    const { picker, allRows, rows } = renderCard();
+    await user.selectOptions(picker(), "Best game");
+    expect(rows()).toHaveLength(0);
+    expect(allRows()).toHaveLength(5);
+    expect(allRows().map((r) => [rowText(r), r.querySelector("a.best-at")?.textContent])).toEqual([
+      ["1 | Sasha Vezenkov | OLY | 45.1", "R12 @ MTA"],
+      ["2 | Elijah Bryant | HTA | 44.0", "R3 vs RMB"],
+      ["3 | Nadir Hifi | PBB | 42.9", "R10 @ EFS"],
+      ["4 | Theo Maledon | RMB | 40.0", "R3 @ HTA"],
+      ["5 | Jonas Valanciunas | ZAL | 39.6", "R11 @ MIL"],
+    ]);
+    const first = allRows()[0];
+    expect(first.querySelector("a.best-at")).toHaveAttribute("href", "/match/E2026-113/");
+    expect(within(first).getByRole("link", { name: /Sasha Vezenkov/ })).toHaveAttribute("href", "/player/sasha-vezenkov/");
+    expect(first.querySelector("a a")).toBeNull();
+  });
+
+  it("refuses a best game against a club that clubs.json does not hold", () => {
+    expect(() => props((d) => (d.leaders.stats.best_game[0].opponent = "XXX"))).toThrow(/XXX/);
+  });
+
+  it("shows threes made and fouls drawn with one decimal, double-doubles whole and plus-minus with its sign", async () => {
+    const user = userEvent.setup();
+    const { picker, rows } = renderCard(props((d) => (d.leaders.stats.pm[4].value = -3)));
+    await user.selectOptions(picker(), "Threes made");
+    expect(rows().map(rowText)[0]).toBe("1 | Tyson Etienne | PBB | 3.1");
+    await user.selectOptions(picker(), "Fouls drawn");
+    expect(rows().map(rowText)[0]).toBe("1 | Nadir Hifi | PBB | 7.7");
+    await user.selectOptions(picker(), "Double-doubles");
+    expect(rows().map((r) => r.querySelector(".val")?.textContent)).toEqual(["4", "3", "3", "3", "3"]);
+    await user.selectOptions(picker(), "Plus-minus");
+    expect(rows().map((r) => r.querySelector(".val")?.textContent)).toEqual(["+12.8", "+12.1", "+9.2", "+8.8", "\u22123.0"]);
+    expect(rows()[0]).toHaveAttribute("href", "/player/dwight-powell/");
+  });
+
+  it.each(["Best game", "Threes made", "Fouls drawn", "Double-doubles", "Plus-minus"])(
+    "says no player qualifies yet when %s lists nobody, in the card and in the phone summary",
+    async (label) => {
+      const key = KEYS[LABELS.indexOf(label)] as keyof SiteData["leaders"]["stats"];
+      const p = props((d) => (d.leaders.stats[key] = []));
+      expect(p.stats.find((s) => s.key === key)!.summary).toBe(`${label} · no player qualifies yet`);
+      const user = userEvent.setup();
+      const { card, picker, allRows } = renderCard(p);
+      await user.selectOptions(picker(), label);
+      expect(allRows()).toHaveLength(0);
+      expect(card()).toHaveTextContent("No player qualifies yet.");
+      expect(card()).not.toHaveTextContent("No player has played 5 games yet.");
+    },
+  );
 
   it("refuses a leader who is not in players.json", () => {
     expect(() => props((d) => (d.leaders.stats.reb[0].player_code = "999999"))).toThrow(/999999/);

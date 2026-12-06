@@ -20,7 +20,7 @@ from test_site_data import league, no_network  # noqa: F401  (fixtures)
 from test_standings import SEASON_FEED
 
 SCHEMA = json.loads((test_site_data.SCHEMAS / "leaders.schema.json").read_text(encoding="utf-8"))
-KEYS = ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt"]
+KEYS = ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt", "best_game", "tpm", "fd", "dd", "pm"]
 
 ABASS, LONATI, BALDWIN = "003527", "012113", "012597"
 
@@ -38,8 +38,10 @@ def season(league):  # noqa: F811
 
 def test_the_command_writes_leaders_that_pass_the_schema_and_changes_no_tracked_file(season, tmp_path):
     season.lines = (
-        [played(ABASS, "ABASS, AWUDU", "VIR", r, rebounds=6, offensive_rebounds=2, defensive_rebounds=4) for r in range(1, 7)]
-        + [played(LONATI, "LONATI, ACHILLE", "VIR", r, rebounds=9, offensive_rebounds=3, defensive_rebounds=6) for r in range(1, 6)]
+        [played(ABASS, "ABASS, AWUDU", "VIR", r, rebounds=6, offensive_rebounds=2, defensive_rebounds=4,
+                three_points_made=2, plus_minus=-1.0) for r in range(1, 7)]
+        + [played(LONATI, "LONATI, ACHILLE", "VIR", r, rebounds=9, offensive_rebounds=3, defensive_rebounds=6,
+                  points=10, assists=10, pir=5.0 + r) for r in range(1, 6)]
         + [played(BALDWIN, "BALDWIN, KAMAR", "TEL", r, rebounds=20) for r in range(1, 5)]
     )
     before = snapshot(test_site_data.REPO)
@@ -57,9 +59,17 @@ def test_the_command_writes_leaders_that_pass_the_schema_and_changes_no_tracked_
     ]
     assert doc["stats"]["oreb"][0] == {"player_code": LONATI, "value": 3.0, "games": 5}
     assert doc["stats"]["fpt"] == [
+        {"player_code": LONATI, "value": 8.8, "games": 5},
         {"player_code": ABASS, "value": 5.5, "games": 6},
-        {"player_code": LONATI, "value": 5.5, "games": 5},
     ]
+    assert doc["stats"]["best_game"][0] == {
+        "player_code": LONATI, "value": 11.0, "games": 5, "round": 5, "opponent": "BAR", "home": True,
+        "game": "E2026-1005",
+    }
+    assert doc["stats"]["tpm"] == [{"player_code": ABASS, "value": 2.0, "games": 6}, {"player_code": LONATI, "value": 0.0, "games": 5}]
+    assert doc["stats"]["fd"][0] == {"player_code": ABASS, "value": 1.0, "games": 6}
+    assert doc["stats"]["dd"] == [{"player_code": LONATI, "value": 5, "games": 5}]
+    assert doc["stats"]["pm"] == [{"player_code": ABASS, "value": -1.0, "games": 6}]
 
 
 def test_with_no_game_played_every_list_is_empty(season, tmp_path):
@@ -71,10 +81,15 @@ def test_with_no_game_played_every_list_is_empty(season, tmp_path):
 
 
 def _full_doc() -> dict:
-    return {
+    doc = {
         "min_games": 5,
         "stats": {key: [{"player_code": "A", "value": 8.9, "games": 12}] for key in KEYS},
     }
+    doc["stats"]["best_game"] = [
+        {"player_code": "A", "value": 33.0, "games": 12, "round": 7, "opponent": "OLY", "home": False, "game": "E2026-63"},
+    ]
+    doc["stats"]["dd"] = [{"player_code": "A", "value": 4, "games": 12}]
+    return doc
 
 
 @pytest.mark.parametrize(
@@ -91,6 +106,15 @@ def _full_doc() -> dict:
         (lambda d: d["stats"]["reb"][0].update(value="8.9"), "$.stats.reb[0].value"),
         (lambda d: d["stats"]["reb"][0].update(games=0), "$.stats.reb[0].games"),
         (lambda d: d["stats"]["reb"][0].update(player_code=""), "$.stats.reb[0].player_code"),
+        (lambda d: d["stats"].pop("pm"), "$.stats"),
+        (lambda d: d["stats"]["best_game"][0].pop("game"), "$.stats.best_game[0]"),
+        (lambda d: d["stats"]["best_game"][0].update(home="yes"), "$.stats.best_game[0].home"),
+        (lambda d: d["stats"]["best_game"][0].update(round=0), "$.stats.best_game[0].round"),
+        (lambda d: d["stats"]["best_game"][0].update(opponent=""), "$.stats.best_game[0].opponent"),
+        (lambda d: d["stats"]["best_game"][0].update(game="63"), "$.stats.best_game[0].game"),
+        (lambda d: d["stats"]["tpm"][0].update(round=7), "$.stats.tpm[0]"),
+        (lambda d: d["stats"]["dd"][0].update(value=4.5), "$.stats.dd[0].value"),
+        (lambda d: d["stats"]["dd"][0].update(value=0), "$.stats.dd[0].value"),
     ],
 )
 def test_the_leaders_schema_is_strict(edit, where):

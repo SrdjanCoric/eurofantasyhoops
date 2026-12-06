@@ -13,6 +13,8 @@ import pytest
 from elfantasy import gamelog, leaders
 
 KEYS = ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt"]
+NEW_KEYS = ["best_game", "tpm", "fd", "dd", "pm"]
+SEASON = "E2025"
 
 
 def line(code: str, game: int, *, club: str = "MAD", minutes: float = 20.0, won: bool = False, **numbers: float) -> gamelog.Line:
@@ -32,7 +34,7 @@ def games(code: str, count: int, **numbers: float) -> list[gamelog.Line]:
 
 def build(lines: list[gamelog.Line], names: dict[str, str] | None = None) -> dict:
     names = names if names is not None else {l.player_code: l.player_code for l in lines}
-    return leaders.build(list(lines), names)
+    return leaders.build(list(lines), names, SEASON)
 
 
 def figure(doc: dict, key: str, code: str) -> dict:
@@ -42,12 +44,12 @@ def figure(doc: dict, key: str, code: str) -> dict:
 # --- Per-game figures ------------------------------------------------------------------------
 
 
-def test_the_file_holds_the_minimum_and_the_ten_statistics_in_picker_order():
+def test_the_file_holds_the_minimum_and_the_fifteen_statistics_in_picker_order():
     doc = build([])
 
     assert list(doc) == ["min_games", "stats"]
     assert doc["min_games"] == 5
-    assert list(doc["stats"]) == KEYS
+    assert list(doc["stats"]) == KEYS + NEW_KEYS
     assert all(rows == [] for rows in doc["stats"].values())
 
 
@@ -160,3 +162,133 @@ def test_every_statistic_has_its_own_list(key):
     doc = build(lines)
 
     assert [r["player_code"] for r in doc["stats"][key]] == ["high", "low"]
+
+
+# --- Best game ----------------------------------------------------------------------------------
+
+
+def test_best_game_is_his_highest_fantasy_points_in_one_game_with_its_round_opponent_and_match():
+    lines = games("A", 5, pir=10)
+    lines[2] = dataclasses.replace(lines[2], pir=30, won=True, opponent="OLY", home=False, round_number=7, game_code=63)
+
+    doc = build(lines)
+
+    assert doc["stats"]["best_game"] == [
+        {"player_code": "A", "value": 33.0, "games": 5, "round": 7, "opponent": "OLY", "home": False, "game": "E2025-63"},
+    ]
+
+
+def test_best_game_lists_one_row_per_player_and_level_games_keep_the_earlier_round():
+    # A's two 25s: round 2 is shown, not round 4; B's best is listed once although every game is level.
+    lines = [line("A", g, pir=25 if g in (2, 4) else 5) for g in range(1, 6)] + games("B", 5, pir=12)
+
+    doc = build(lines)
+
+    assert [(r["player_code"], r["value"], r["round"]) for r in doc["stats"]["best_game"]] == [("A", 25.0, 2), ("B", 12.0, 1)]
+
+
+def test_best_game_level_values_the_higher_pir_in_that_game_goes_first_then_the_name():
+    # A: 22 PIR in a win is 24.2; B: 24.2 PIR with no win bonus is 24.2 too, with the higher PIR.
+    lines = games("A", 5, pir=1) + games("B", 5, pir=1) + games("C", 5, pir=1) + games("D", 5, pir=1)
+    lines[0] = dataclasses.replace(lines[0], pir=22, won=True)
+    lines[5] = dataclasses.replace(lines[5], pir=24.2)
+    lines[10] = dataclasses.replace(lines[10], pir=24.2)
+    lines[15] = dataclasses.replace(lines[15], pir=24.2)
+
+    doc = build(lines, {"A": "Aaa", "B": "Zed", "C": "émile", "D": "Bob"})
+
+    assert [r["player_code"] for r in doc["stats"]["best_game"]] == ["D", "C", "B", "A"]
+
+
+def test_best_game_needs_five_games_played():
+    lines = games("four", 4, pir=40) + games("five", 5, pir=5) + [line("five", 6, minutes=0.0, pir=50)]
+
+    doc = build(lines)
+
+    assert [(r["player_code"], r["value"]) for r in doc["stats"]["best_game"]] == [("five", 5.0)]
+
+
+# --- Threes made, fouls drawn -------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("key, attr", [("tpm", "three_points_made"), ("fd", "fouls_drawn")])
+def test_threes_made_and_fouls_drawn_are_per_game_with_the_usual_minimum_and_order(key, attr):
+    lines = (
+        games("four", 4, **{attr: 9.0})
+        + games("low", 5, **{attr: 1.0})
+        + games("high", 5, **{attr: 3.0})
+        + games("more", 5, **{attr: 1.0}) + [line("more", 6, **{attr: 1.0})]
+    )
+
+    doc = build(lines)
+
+    assert doc["stats"][key] == [
+        {"player_code": "high", "value": 3.0, "games": 5},
+        {"player_code": "more", "value": 1.0, "games": 6},
+        {"player_code": "low", "value": 1.0, "games": 5},
+    ]
+
+
+# --- Double-doubles -----------------------------------------------------------------------------
+
+
+def test_double_doubles_count_games_with_ten_in_two_of_points_rebounds_assists_steals_and_blocks():
+    dd = dict(points=10, rebounds=10)
+    lines = (
+        [line("A", 1, **dd), line("A", 2, assists=10, blocks=12), line("A", 3, steals=10, points=10),
+         line("A", 4, points=30, rebounds=9), line("A", 5, points=20)]
+        + [line("B", g, **dd) for g in range(1, 6)]
+    )
+
+    doc = build(lines)
+
+    assert doc["stats"]["dd"] == [
+        {"player_code": "B", "value": 5, "games": 5},
+        {"player_code": "A", "value": 3, "games": 5},
+    ]
+
+
+def test_double_doubles_level_counts_fewer_games_go_first_then_the_name_and_none_is_not_listed():
+    dd = dict(points=10, rebounds=10)
+    lines = (
+        [line("six", 1, **dd)] + [line("six", g) for g in range(2, 7)]
+        + [line("five", 1, **dd)] + [line("five", g) for g in range(2, 6)]
+        + [line("abe", 1, **dd)] + [line("abe", g) for g in range(2, 7)]
+        + games("zero", 5, points=30)
+        + [line("four", g, **dd) for g in range(1, 5)]
+    )
+
+    doc = build(lines, {"six": "Zed", "five": "Mo", "abe": "Abe", "zero": "Zero", "four": "Four"})
+
+    assert [(r["player_code"], r["games"]) for r in doc["stats"]["dd"]] == [("five", 5), ("abe", 6), ("six", 6)]
+
+
+# --- Plus-minus ---------------------------------------------------------------------------------
+
+
+def test_plus_minus_is_per_game_over_games_with_a_feed_plus_minus():
+    lines = [line("A", g, plus_minus=v) for g, v in enumerate([4, -2, 0, 6, 3], start=1)] + [line("A", 6)]
+    lines += games("B", 5, plus_minus=-3.0)
+
+    doc = build(lines)
+
+    assert doc["stats"]["pm"] == [
+        {"player_code": "A", "value": 2.2, "games": 5},
+        {"player_code": "B", "value": -3.0, "games": 5},
+    ]
+
+
+def test_plus_minus_needs_five_games_with_a_plus_minus():
+    lines = [line("A", g, plus_minus=10.0) for g in range(1, 5)] + [line("A", 5), line("A", 6)]
+
+    doc = build(lines)
+
+    assert doc["stats"]["pm"] == []
+
+
+def test_plus_minus_level_figures_more_games_go_first():
+    lines = games("A", 5, plus_minus=1.0) + games("B", 6, plus_minus=1.0)
+
+    doc = build(lines, {"A": "Abe", "B": "Zed"})
+
+    assert [r["player_code"] for r in doc["stats"]["pm"]] == ["B", "A"]

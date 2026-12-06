@@ -17,7 +17,7 @@ on either side stops the build.
 | `round-cards.json` | player of the round, the round's top five and surprise, and the highest PIR per game this season | `round-cards.schema.json` |
 | `round-awards.json` | the six round awards (MVP of the round, On fire, Guardian, Conductor, Rebounder, Best value) of every finished round: each award's winners and winning value | `round-awards.schema.json` |
 | `round-pages.json` | each finished round's page beyond `games.json` and `round-awards.json` (the same rounds): its five top fantasy scorers (club he played for in it, fantasy points, PIR, minutes) and up to five players with the most fantasy points per credit at that round's start price (15 minutes or more), or null when no such player has a price for the round | `round-pages.schema.json` |
-| `leaders.json` | the season leaders card: the top five per game for each of its ten statistics | `leaders.schema.json` |
+| `leaders.json` | the season leaders card: the top five for each of its fifteen statistics (per-game figures, best single game with its match, double-doubles, plus-minus) | `leaders.schema.json` |
 | `value-board.json` | the value board: the twelve players with the most fantasy points per credit, over the season and over each player's last 5 games | `value-board.schema.json` |
 | `rising-minutes.json` | the Rising minutes card: up to ten players whose minutes over their last 3 games are 3.0 or more above their season average, and up to ten who started 2 or 3 of their last 3 after starting under a quarter of their games before; only players with 6 or more games who are playing lately | `rising-minutes.schema.json` |
 | `injuries.json` | the injury list: one entry per listed player, and a report row per source | `injuries.schema.json` |

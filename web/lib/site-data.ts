@@ -92,10 +92,13 @@ export type RoundPagesData = {
     best_value: { player_code: string; club: string; fantasy_points: number; credits: number; ratio: number }[] | null;
   }[];
 };
-export type LeaderKey = "pir" | "pts" | "reb" | "oreb" | "dreb" | "ast" | "stl" | "blk" | "min" | "fpt";
+type LeaderRowData = { player_code: string; value: number; games: number };
+/** A Best game row: his game's round, the opponent's league club code, whether his club was at home, and the match id. */
+export type BestGameRowData = LeaderRowData & { round: number; opponent: string; home: boolean; game: string };
+export type LeaderKey = "pir" | "pts" | "reb" | "oreb" | "dreb" | "ast" | "stl" | "blk" | "min" | "fpt" | "best_game" | "tpm" | "fd" | "dd" | "pm";
 export type LeadersData = {
   min_games: number;
-  stats: Record<LeaderKey, { player_code: string; value: number; games: number }[]>;
+  stats: Record<Exclude<LeaderKey, "best_game">, LeaderRowData[]> & { best_game: BestGameRowData[] };
 };
 type ValueBoardRow = { player_code: string; credits: number; fantasy_points_avg: number; games: number; ratio: number };
 export type ValueBoardData = {

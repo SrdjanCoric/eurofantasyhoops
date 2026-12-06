@@ -7,7 +7,7 @@ import { FIRST_STAT, fullListHref, type LeadersProps } from "@/lib/leaders";
 import type { LeaderKey } from "@/lib/site-data";
 
 /** The dashboard's "Season leaders" card: a statistic picker over its top five. A collapsible section on a phone. */
-export default function SeasonLeadersCard({ stats, empty }: LeadersProps) {
+export default function SeasonLeadersCard({ stats }: LeadersProps) {
   const [key, setKey] = useState<LeaderKey>(FIRST_STAT);
   const chosen = stats.find((s) => s.key === key)!;
   return (
@@ -30,18 +30,34 @@ export default function SeasonLeadersCard({ stats, empty }: LeadersProps) {
       className="card"
     >
       {chosen.rows.length === 0 ? (
-        <p className="empty-line">{empty}</p>
+        <p className="empty-line">{chosen.empty}</p>
       ) : (
         <div className="list">
-          {chosen.rows.map((r, i) => (
-            <a key={r.href} className="lr" href={r.href}>
-              <span className="rk">{i + 1}</span>
-              <PlayerPhoto name={r.name} src={r.photo} />
-              <span className="nm">{r.name}</span>
-              <span className="mt">{r.abbr}</span>
-              <span className="val">{r.value}</span>
-            </a>
-          ))}
+          {chosen.rows.map((r, i) =>
+            // A Best game row holds two links, the player and the match, so the row itself is not one.
+            r.game ? (
+              <div key={r.href} className="lr">
+                <span className="rk">{i + 1}</span>
+                <a className="who" href={r.href}>
+                  <PlayerPhoto name={r.name} src={r.photo} />
+                  <span className="nm">{r.name}</span>
+                </a>
+                <span className="mt">{r.abbr}</span>
+                <a className="best-at" href={r.game.href}>
+                  {r.game.text}
+                </a>
+                <span className="val">{r.value}</span>
+              </div>
+            ) : (
+              <a key={r.href} className="lr" href={r.href}>
+                <span className="rk">{i + 1}</span>
+                <PlayerPhoto name={r.name} src={r.photo} />
+                <span className="nm">{r.name}</span>
+                <span className="mt">{r.abbr}</span>
+                <span className="val">{r.value}</span>
+              </a>
+            ),
+          )}
         </div>
       )}
       <p className="leaders-more">
