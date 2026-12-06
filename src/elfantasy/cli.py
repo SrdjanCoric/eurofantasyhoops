@@ -619,7 +619,10 @@ def cmd_identity_check(args: argparse.Namespace) -> int:
         console.print(f"[red]The league data could not be read: {error}[/red]", soft_wrap=True)
         return 1
 
-    problems = identity.check(doc, snapshot, clubs, league, identity.known_fantasy_ids())
+    from . import overrides
+
+    problems = identity.check(doc, snapshot, clubs, league, identity.known_fantasy_ids(),
+                              overrides.fantasy().get("players", []))
     if not problems:
         console.print(identity.summary(doc), soft_wrap=True)
         return 0

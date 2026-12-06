@@ -213,6 +213,33 @@ def test_a_clean_file_has_no_problems():
     assert run_check(*clean()) == []
 
 
+#: A matched row of the game's season table (fantasy-positions.json), as the committed file holds
+#: Markus Howard's: in the table with an id, though not in the round-16 player list.
+TABLE_ROW = {"player": "TAVARES, EDY", "club": "RMB", "position": "Center", "price": 7.1, "fantasy_name": "E. Tavares",
+             "points": 0.7, "owned": None, "id": 40}
+
+
+def test_an_entry_with_no_fantasy_id_that_the_season_table_links_to_an_unused_id_is_named():
+    problems = identity.check(*clean(), table=[TABLE_ROW])
+
+    assert [(p.kind, p.detail) for p in problems] == [
+        (identity.NOT_LINKED, "002 · TAVARES, EDY · fantasy id 40 at RMB"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        {**TABLE_ROW, "id": 30},  # the id is already in fantasy_only
+        {**TABLE_ROW, "player": "MILLS, PATTY"},  # his entry already has an id
+        {**TABLE_ROW, "position": "Head Coach"},
+        {**TABLE_ROW, "id": None},
+    ],
+)
+def test_a_table_row_already_accounted_for_or_with_no_id_is_no_problem(row):
+    assert identity.check(*clean(), table=[row]) == []
+
+
 def test_a_league_player_with_no_entry_is_printed_with_likely_fantasy_rows():
     doc, snapshot, clubs, league_side, known = clean()
     league_side.append(league("003", "MILLS, DAVID", "ASV"))
