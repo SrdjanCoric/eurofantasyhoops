@@ -361,6 +361,11 @@ pnpm --dir web check:html
 The build also writes `sitemap.xml`, `robots.txt` and `404.html`. The share picture,
 `web/public/share.png`, is made from `design/share-image.html`; that file says how to remake it.
 
+**The support link.** Every page has a "Buy me a coffee" button in the header (the cup alone on a
+phone) and a small card at the top of the footer. Both open the Ko-fi page in a new tab. The address
+is one setting, `SUPPORT_URL` in `web/lib/social.ts`, next to the X link's. It is a plain link: the
+site loads no Ko-fi script or widget.
+
 **Which data the site reads.** By default the site reads the sample data committed in
 `web/sample-data/`, so tests and builds work with no network and no secrets. Set `SITE_DATA_DIR` to
 build from another folder, for example fresh output of `elfantasy site-data`:

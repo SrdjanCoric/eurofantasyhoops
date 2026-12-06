@@ -1,4 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SiteHeader from "@/components/SiteHeader";
 import { seasonChip } from "@/lib/season";
@@ -132,7 +134,38 @@ describe("site header", () => {
     );
     expect(slots).toEqual([".brand", ".search", ".season", ".hdr-acts"]);
     const actions = Array.from(header.querySelector(".hdr-acts")!.children).map((el) => (el.id ? `#${el.id}` : `.${el.classList[0]}`));
-    expect(actions).toEqual([".iconbtn", "#mode-toggle"]);
+    expect(actions).toEqual([".tipbtn", ".iconbtn", "#mode-toggle"]);
+  });
+});
+
+describe("Buy me a coffee button", () => {
+  const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+
+  it("links to the Ko-fi page in a new tab, with a cup and the label, right of the season chip and left of the X link", () => {
+    const { container } = render(<SiteHeader season="E2026" />);
+    const tip = screen.getByRole("link", { name: "Buy me a coffee" });
+    expect(tip).toHaveAttribute("href", "https://ko-fi.com/efhoops");
+    expect(tip).toHaveAttribute("target", "_blank");
+    expect(tip).toHaveAttribute("rel", "noopener");
+    expect(tip).toHaveClass("tipbtn", "tip-hdr");
+    expect(tip.querySelector("svg.cup")).toHaveAttribute("aria-hidden", "true");
+    expect(tip.querySelector(".lbl")).toHaveTextContent(/^Buy me a coffee$/);
+    expect(tip.parentElement!.previousElementSibling).toHaveClass("season");
+    expect(tip.nextElementSibling).toHaveAccessibleName("Euro Fantasy Hoops on X");
+    expect(container.querySelector("script, iframe")).toBeNull();
+  });
+
+  it("drops the season chip to its calendar icon where the one-row and small-tablet headers are tight", () => {
+    expect(css).toMatch(
+      /@media \(min-width:1301px\) and \(max-width:1439px\),\(min-width:721px\) and \(max-width:860px\)\{\s*\.topbar \.season\{font-size:0;gap:0;padding:0 2px\}/,
+    );
+  });
+
+  it("shows the cup alone on a phone, keeping the label for screen readers", () => {
+    const phone = css.match(/\/\* phones: the coffee button[^]*?@media \(max-width:720px\)\{([^@]*)\}/)![1];
+    expect(phone).toContain(".tip-hdr{width:40px;padding:0;border-radius:12px}");
+    expect(phone).toContain(".tip-hdr .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}");
+    expect(phone).not.toMatch(/\.lbl\{display:none/);
   });
 });
 

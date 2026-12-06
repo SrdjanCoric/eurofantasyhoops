@@ -1,4 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import SiteFooter from "@/components/SiteFooter";
 
@@ -51,5 +53,55 @@ describe("site footer", () => {
   it("prints the legal line word for word", () => {
     render(<SiteFooter />);
     expect(screen.getByText(LEGAL)).toHaveClass("legal");
+  });
+});
+
+describe("footer support card", () => {
+  const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+  const rule = (selector: string) => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return css.match(new RegExp(`(?:^|\\}|\\n)\\s*${escaped}\\{([^}]*)\\}`))?.[1] ?? "";
+  };
+
+  it("sits first in the footer, with the cup, the words and a Buy me a coffee link to Ko-fi, and no Hide", () => {
+    const { container } = render(<SiteFooter />);
+    const footer = screen.getByRole("contentinfo");
+    const card = footer.firstElementChild!;
+    expect(card).toHaveClass("tip-card");
+    expect(card.querySelector(".tip-ic svg.cup")).not.toBeNull();
+    expect(card.querySelector(".tip-tx b")).toHaveTextContent(/^Free, no ads, made by one fan\.$/);
+    expect(card.querySelector(".tip-tx")).toHaveTextContent(
+      /^Free, no ads, made by one fan\. If the site helps your fantasy team, you can say thanks with a coffee\.$/,
+    );
+    const link = within(card as HTMLElement).getByRole("link", { name: "Buy me a coffee" });
+    expect(link).toHaveAttribute("href", "https://ko-fi.com/efhoops");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener");
+    expect(link.querySelector("svg.cup")).not.toBeNull();
+    expect(within(card as HTMLElement).queryByRole("button")).toBeNull();
+    expect(card).not.toHaveTextContent(/Hide/);
+    expect(container.querySelector("script, iframe")).toBeNull();
+  });
+
+  it("is a plain card across the footer's full width: card colour, no tint, no gradient", () => {
+    const card = rule(".footer .tip-card");
+    expect(card).toContain("grid-column:1/-1");
+    expect(card).toContain("background:var(--card)");
+    expect(card).not.toMatch(/gradient|color-mix/);
+    expect(card).not.toMatch(/margin-inline:-/);
+  });
+
+  it("centres the cup and the label together in the button, beating the footer's block links", () => {
+    const button = rule(".footer a.tipbtn");
+    expect(button).toContain("display:inline-flex");
+    expect(button).toContain("align-items:center");
+    expect(button).toContain("justify-content:center");
+  });
+
+  it("puts the words above a full-width 44px button on a phone", () => {
+    const phone = css.match(/\/\* phones: the footer card[^]*?@media \(max-width:720px\)\{([^@]*)\}/)![1];
+    expect(phone).toContain(".footer .tip-card{flex-wrap:wrap");
+    expect(phone).toContain(".footer .tip-card .tip-tx{flex:1 1 0");
+    expect(phone).toMatch(/\.footer a\.tipbtn\{flex:1 1 100%;width:100%;height:44px[^}]*\}/);
   });
 });

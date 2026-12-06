@@ -1,7 +1,7 @@
 import { seasonChip } from "@/lib/season";
-import { X_URL } from "@/lib/social";
+import { SUPPORT_URL, X_URL } from "@/lib/social";
 import HeaderSearch from "./HeaderSearch";
-import { BallIcon, CalendarIcon, XIcon } from "./icons";
+import { BallIcon, CalendarIcon, CupIcon, XIcon } from "./icons";
 import ModeToggle from "./ModeToggle";
 import NavPills from "./NavPills";
 
@@ -10,7 +10,7 @@ import NavPills from "./NavPills";
  * scroll away. On a wider screen the wrapper's grid places the header's items in this order and puts
  * the pills either on their own row below them or, when everything fits, between search and the chip.
  * Accounts are switched off, so the header has no sign-in button (components/AccountButton.tsx is kept
- * for when they come back). The X link and the theme button share one grid cell.
+ * for when they come back). The coffee button, the X link and the theme button share one grid cell.
  */
 export default function SiteHeader({ season, previewRound = null }: { season: string; previewRound?: number | null }) {
   return (
@@ -30,6 +30,10 @@ export default function SiteHeader({ season, previewRound = null }: { season: st
           <CalendarIcon /> Season {seasonChip(season)}
         </span>
         <span className="hdr-acts">
+          <a className="tipbtn tip-hdr" href={SUPPORT_URL} target="_blank" rel="noopener">
+            <CupIcon />
+            <span className="lbl">Buy me a coffee</span>
+          </a>
           <a className="iconbtn xbtn" href={X_URL} target="_blank" rel="noopener" aria-label="Euro Fantasy Hoops on X">
             <XIcon />
           </a>

@@ -1,6 +1,6 @@
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
-import { X_HANDLE, X_URL } from "@/lib/social";
-import { BallIcon, XIcon } from "./icons";
+import { SUPPORT_URL, X_HANDLE, X_URL } from "@/lib/social";
+import { BallIcon, CupIcon, XIcon } from "./icons";
 
 const PAGES = [
   ["Dashboard", "/"],
@@ -31,6 +31,18 @@ function Column({ title, links }: { title: string; links: string[][] }) {
 export default function SiteFooter() {
   return (
     <footer className="footer">
+      <div className="tip-card">
+        <span className="tip-ic">
+          <CupIcon />
+        </span>
+        <p className="tip-tx">
+          <b>Free, no ads, made by one fan.</b> If the site helps your fantasy team, you can say thanks with a coffee.
+        </p>
+        <a className="tipbtn" href={SUPPORT_URL} target="_blank" rel="noopener">
+          <CupIcon />
+          <span>Buy me a coffee</span>
+        </a>
+      </div>
       <div>
         <a className="brand" href="/">
           <span className="mark">

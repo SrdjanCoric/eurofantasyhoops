@@ -81,3 +81,14 @@ export function XIcon() {
     </svg>
   );
 }
+
+/** The coffee cup of the "Buy me a coffee" links; the steam lifts on hover (site.css). */
+export function CupIcon() {
+  return (
+    <svg className="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" />
+      <path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16" />
+      <path className="steam" d="M8.5 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3" />
+    </svg>
+  );
+}
