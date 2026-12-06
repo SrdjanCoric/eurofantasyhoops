@@ -99,24 +99,35 @@ def test_a_website_that_is_not_a_web_address_is_left_out(season, tmp_path):
 # --- Arena and capacity ----------------------------------------------------------------
 
 
-def test_the_arena_is_the_venue_of_most_played_home_games(season, tmp_path):
+def test_the_arena_is_the_venue_of_most_home_games_of_the_season_played_or_not(season, tmp_path):
     clubs = written(tmp_path)["clubs"]
 
-    # Hapoel played five home games in Sofia and two in Botevgrad.
+    # Hapoel: 17 home games in Sofia, 2 in Botevgrad.
     assert (clubs["HTA"]["arena"], clubs["HTA"]["capacity"]) == ("Arena 8888 Sofia", 12373)
-    # Partizan played six at the Belgrade Arena and one at the Aleksandar Nikolic Hall.
+    # Partizan: 17 at the Belgrade Arena, 2 at the Aleksandar Nikolic Hall.
     assert (clubs["PAR"]["arena"], clubs["PAR"]["capacity"]) == ("Belgrade Arena", 21000)
 
 
-def test_a_tie_between_venues_goes_to_the_most_recent_home_game(season, tmp_path):
-    games = sorted(home_games(season, "PAR"), key=lambda g: g["utcDate"])
+def test_a_club_that_moved_arena_shows_where_it_plays_its_season_not_its_first_games(season, tmp_path):
+    clubs = written(tmp_path)["clubs"]
+
+    # Virtus played its first 7 home games at the Paladozza; all 12 still to come are at the Virtus Arena.
+    assert (clubs["VIR"]["arena"], clubs["VIR"]["capacity"]) == ("Virtus Arena", 9800)
+    # Maccabi: 4 played at the Aleksandar Nikolic Hall; 3 played and 12 to come at Spyros Kyprianou.
+    assert (clubs["TEL"]["arena"], clubs["TEL"]["capacity"]) == ("Spyros Kyprianou Athletic Center", 6552)
+    # Olympiacos: 9 at the Sunel Arena (7 played), 10 to come at the Peace and Friendship Stadium.
+    assert clubs["OLY"]["capacity"] == 12700
+
+
+def test_a_tie_between_venues_goes_to_the_latest_home_game(season, tmp_path):
+    games = sorted(home_games(season, "PAR") + home_games(season, "PAR", played=False), key=lambda g: g["utcDate"])
     hall = next(g["venue"] for g in games if g["venue"]["code"] == "AUF4")
     arena = next(g["venue"] for g in games if g["venue"]["code"] == "ATM8")
     games[0]["venue"] = None
-    # Three at each venue, alternating, so the latest game is at the Hall.
+    # Nine at each venue, alternating, so the latest game is at the Hall.
     for i, game in enumerate(games[1:]):
         game["venue"] = copy.deepcopy(hall if i % 2 else arena)
-    assert len(games) == 7
+    assert len(games) == 19
 
     clubs = written(tmp_path)["clubs"]
 
@@ -127,7 +138,7 @@ def test_a_tie_between_venues_goes_to_the_most_recent_home_game(season, tmp_path
 
 
 def test_neutral_venue_games_are_left_out_of_the_arena(season, tmp_path):
-    for game in home_games(season, "HTA"):
+    for game in home_games(season, "HTA") + home_games(season, "HTA", played=False):
         if game["venue"]["code"] == "AVK1":
             game["isNeutralVenue"] = True
 
@@ -137,8 +148,8 @@ def test_neutral_venue_games_are_left_out_of_the_arena(season, tmp_path):
 
 
 @pytest.mark.parametrize("venue", [None, {}, {"name": "", "code": "AUC", "capacity": 15431}])
-def test_with_no_venue_on_any_played_home_game_arena_and_capacity_are_null(season, tmp_path, venue):
-    for game in home_games(season, "BAS"):
+def test_with_no_venue_on_any_home_game_arena_and_capacity_are_null(season, tmp_path, venue):
+    for game in home_games(season, "BAS") + home_games(season, "BAS", played=False):
         game["venue"] = copy.deepcopy(venue)
 
     bas = written(tmp_path)["clubs"]["BAS"]
@@ -146,18 +157,18 @@ def test_with_no_venue_on_any_played_home_game_arena_and_capacity_are_null(seaso
     assert (bas["arena"], bas["capacity"]) == (None, None)
 
 
-def test_with_no_home_game_played_yet_arena_and_capacity_are_null(season, tmp_path):
+def test_with_no_home_game_played_yet_the_arena_comes_from_the_schedule(season, tmp_path):
     for game in season.feed["games"]["data"]:
         game["played"] = False
 
     bas = written(tmp_path)["clubs"]["BAS"]
 
-    assert (bas["arena"], bas["capacity"]) == (None, None)
+    assert (bas["arena"], bas["capacity"]) == ("Buesa Arena", 15431)
 
 
 @pytest.mark.parametrize("capacity", [0, None])
 def test_a_capacity_of_zero_or_none_is_null_and_the_arena_is_kept(season, tmp_path, capacity):
-    for game in home_games(season, "BAS"):
+    for game in home_games(season, "BAS") + home_games(season, "BAS", played=False):
         game["venue"]["capacity"] = capacity
 
     bas = written(tmp_path)["clubs"]["BAS"]

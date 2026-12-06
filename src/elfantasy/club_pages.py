@@ -1,7 +1,8 @@
 """``club-pages.json``: what each club page's header band and Overview tab show.
 
 Header facts come from the league feed: city and website from the club list, the arena from the
-venue of the club's played home games, the head coaches from the people list. The record counts
+venue of most of the club's home games this season in the league schedule, played or not, the head
+coaches from the people list. The record counts
 final scores with overtime. Roster rows are per-game averages over every game a player was on
 court this season, for any club, with the definitions of ``all-players.json``. The place is the
 club's row in the all-games table of ``standings.json``; the point difference is the season total
@@ -38,9 +39,12 @@ def _website(address: str | None) -> str | None:
 
 
 def _arena(club: str, games: Iterable[Game]) -> tuple[str | None, int | None]:
-    """The venue of most played home games (neutral venues left out), a tie going to the latest."""
+    """The venue of most of the club's home games this season, played or still to come (neutral
+    venues left out), a tie going to the one of the latest game: a club that moves arena mid-season
+    shows where it plays its season, not where it played its first games. The capacity is the one
+    the schedule lists for that venue."""
     home = sorted(
-        (g for g in games if g.played and g.home_code == club and not g.neutral_venue and g.venue_name),
+        (g for g in games if g.home_code == club and not g.neutral_venue and g.venue_name),
         key=_when,
     )
     if not home:

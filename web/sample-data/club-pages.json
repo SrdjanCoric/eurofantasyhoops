@@ -3478,8 +3478,8 @@
   "OLY": {
    "city": "Piraeus",
    "website": "http://www.olympiacosbc.gr",
-   "arena": "Sunel Arena",
-   "capacity": 8300,
+   "arena": "Peace And Friendship Stadium",
+   "capacity": 12700,
    "coaches": [
     "Georgios Bartzokas"
    ],
@@ -5450,8 +5450,8 @@
   "TEL": {
    "city": "Tel Aviv",
    "website": "http://www.maccabi.co.il",
-   "arena": "Aleksandar Nikolic Hall",
-   "capacity": 8000,
+   "arena": "Spyros Kyprianou Athletic Center",
+   "capacity": 6552,
    "coaches": [
     "Oded Kattash"
    ],
@@ -6086,8 +6086,8 @@
   "VIR": {
    "city": "Bologna",
    "website": "https://www.virtus.it/",
-   "arena": "Paladozza",
-   "capacity": 5570,
+   "arena": "Virtus Arena",
+   "capacity": 9800,
    "coaches": [
     "Alex Mumbru"
    ],
