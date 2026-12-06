@@ -13,7 +13,7 @@ afterEach(() => vi.unstubAllGlobals());
 const bar = (props: Partial<Parameters<typeof StatusBar>[0]> = {}) => {
   fakeMedia({ width: 1280, reduce: true });
   const { container } = render(
-    <StatusBar latestRound={14} nextRound={15} firstTipoff="2030-01-01T18:00:00Z" avgPir={8.6} leaders={leaderChips(12)} {...props} />,
+    <StatusBar latestRound={14} nextRound={15} firstTipoff="2030-01-01T18:00:00Z" avgPir={8.6} leaders={leaderChips(12)} minGames={5} {...props} />,
   );
   const section = container.querySelector("section.statusbar") as HTMLElement;
   const cells = [...section.querySelectorAll<HTMLElement>(":scope > .cell")];
@@ -34,7 +34,15 @@ describe("the status bar", () => {
     expect(cells[2]).toHaveClass("two");
     expect([...cells[2].querySelectorAll(".k")].map(text)).toEqual(["Avg PIR", "Best PIR"]);
     expect([...cells[2].querySelectorAll(".v")].map(text)).toEqual(["8.6", "24.0"]);
-    expect(text(section.querySelector(".ticker .lab") as Element)).toBe("PIR leaders");
+    expect(text(section.querySelector(".ticker .lab") as Element)).toBe("PIR leaders min 5 games");
+  });
+
+  it("states the games a player needs on the Best PIR tile and on the leaders row", () => {
+    const { section, cells } = bar({ minGames: 5 });
+    expect(text(cells[2].querySelector(".min") as Element)).toBe("Best PIR: min 5 games");
+    expect(text(section.querySelector(".ticker .lab .min") as Element)).toBe("min 5 games");
+    const one = bar({ minGames: 1 });
+    expect(text(one.cells[2].querySelector(".min") as Element)).toBe("Best PIR: min 1 game");
   });
 
   it("shows one decimal even for a whole number", () => {
@@ -73,7 +81,7 @@ describe("the status bar", () => {
   it("shows – for both averages with no player games, and keeps the empty leaders row", () => {
     const { section, cells } = bar({ avgPir: null, leaders: [] });
     expect([...cells[2].querySelectorAll(".v")].map(text)).toEqual(["–", "–"]);
-    expect(text(section.querySelector(".ticker .lab") as Element)).toBe("PIR leaders");
+    expect(text(section.querySelector(".ticker .lab") as Element)).toBe("PIR leaders min 5 games");
     expect(section.querySelector(".ticker .run")).toBeEmptyDOMElement();
   });
 
@@ -103,6 +111,11 @@ describe("the status bar built from the sample data", () => {
     );
     expect(chips[0].textContent).toContain((players.get(status.leaders[0].code) as { name: string }).name);
     expect(chips[0].querySelector("em")?.textContent).toBe(status.leaders[0].avg_pir.toFixed(1));
+  });
+
+  it("states the export's minimum games on the tile and the leaders row", () => {
+    expect(doc.querySelector(".statusbar .cell.two .min")?.textContent).toBe(`Best PIR: min ${status.min_games} games`);
+    expect(doc.querySelector(".ticker .lab .min")?.textContent).toBe(`min ${status.min_games} games`);
   });
 
   it("has no fixtures strip: the dashboard's round preview card lists the games", () => {

@@ -84,7 +84,7 @@ describe("the Highest PIR this season card", () => {
     expect(best().tagName).toBe("A");
     expect(best()).toHaveAttribute("href", "/player/sasha-vezenkov/");
     expect(best().querySelector("h2")).toHaveTextContent(/^Highest PIR this season$/);
-    expect(best().querySelector(".cs")).toHaveTextContent(/^per game$/);
+    expect(best().querySelector(".cs")).toHaveTextContent(/^per game · min 8 games$/);
     expect(best().querySelector(".h2")).toHaveTextContent(/^Sasha Vezenkov$/);
     expect(best().querySelector(".small")).toHaveTextContent(/^Olympiacos · F$/);
     expect(text(best().querySelector(".bignum")!)).toBe("24.0PIR");
@@ -115,6 +115,7 @@ describe("the Round in numbers card", () => {
     expect(surprise.querySelector(".muted")).toHaveTextContent(/^Surprise of the round · OLY$/);
     const margin = surprise.querySelector(".up-t")!;
     expect(margin).toHaveTextContent(/^\+24\.0 above his average$/);
+    expect(surprise.querySelector(".surprise-min")).toHaveTextContent(/^min 5 games$/);
     expect(text(surprise.querySelector(".bignum")!)).toBe("31PIR");
     expect(round().querySelector(".fold-body")!.firstElementChild).toBe(surprise);
   });

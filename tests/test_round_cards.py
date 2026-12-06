@@ -161,7 +161,8 @@ def test_the_surprise_is_the_player_furthest_above_his_season_average_including_
     cards = build(season(5), lines)
 
     # A: 30 - 10.0 = 20.0; B: 34 - 14.8 = 19.2
-    assert cards["surprise"] == {"player_code": "A", "pir": 30, "season_avg": 10.0, "delta": 20.0}
+    # The 5 games he needs is written with him, so the card can state it.
+    assert cards["surprise"] == {"player_code": "A", "pir": 30, "season_avg": 10.0, "delta": 20.0, "min_games": 5}
 
 
 def test_a_player_with_fewer_than_five_games_is_not_eligible():
@@ -215,7 +216,7 @@ def test_the_delta_is_worked_out_from_the_unrounded_average():
 
     cards = build(season(6), lines)
 
-    assert cards["surprise"] == {"player_code": "A", "pir": 24, "season_avg": 10.7, "delta": 13.3}
+    assert cards["surprise"] == {"player_code": "A", "pir": 24, "season_avg": 10.7, "delta": 13.3, "min_games": 5}
 
 
 def test_the_unrounded_margin_decides_the_order():

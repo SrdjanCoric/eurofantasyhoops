@@ -79,7 +79,7 @@ export type RoundCardsData = {
   player_of_round: { player_code: string; pir: number } | null;
   /** rank: 1 plus the players of the round with a higher PIR; players level on PIR share it. */
   top: { player_code: string; rank: number; pir: number; points: number; rebounds: number; assists: number }[];
-  surprise: { player_code: string; pir: number; season_avg: number; delta: number } | null;
+  surprise: { player_code: string; pir: number; season_avg: number; delta: number; min_games: number } | null;
   season_best: { player_code: string; pir_avg: number; games: number; min_games: number } | null;
 };
 export type AwardKey = "mvp" | "on_fire" | "guardian" | "conductor" | "rebounder" | "best_value";

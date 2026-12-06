@@ -33,6 +33,7 @@ export default function SeasonStatus() {
       firstTipoff={status.next_round_first_tipoff}
       avgPir={status.avg_pir}
       leaders={leaders}
+      minGames={status.min_games}
     />
   );
 }

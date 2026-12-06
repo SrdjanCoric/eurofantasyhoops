@@ -40,12 +40,13 @@
     "surprise": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player_code", "pir", "season_avg", "delta"],
+      "required": ["player_code", "pir", "season_avg", "delta", "min_games"],
       "properties": {
         "player_code": {"$ref": "#/$defs/code"},
         "pir": {"type": "integer", "description": "His PIR in the round."},
         "season_avg": {"type": "number", "description": "His PIR per game over every game this season, the round included, one decimal."},
-        "delta": {"type": "number", "minimum": 0, "description": "His PIR in the round minus his unrounded season average, one decimal."}
+        "delta": {"type": "number", "minimum": 0, "description": "His PIR in the round minus his unrounded season average, one decimal."},
+        "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to qualify, which the card states: 5."}
       }
     },
     "season_best": {

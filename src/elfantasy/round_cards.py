@@ -67,7 +67,8 @@ def _surprise(in_round: list[Line], season: dict[str, list[Line]], names: dict[s
     margin, line, avg = min(candidates, key=lambda c: (-c[0], -c[1].pir, _name_key(names[c[1].player_code])))
     if margin <= 0:
         return None
-    return {"player_code": line.player_code, "pir": round(line.pir), "season_avg": round(avg, 1), "delta": round(margin, 1)}
+    return {"player_code": line.player_code, "pir": round(line.pir), "season_avg": round(avg, 1), "delta": round(margin, 1),
+            "min_games": SURPRISE_MIN_GAMES}
 
 
 def _season_best(season: dict[str, list[Line]], names: dict[str, str]) -> dict | None:

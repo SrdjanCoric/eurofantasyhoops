@@ -56,7 +56,7 @@ def test_the_command_writes_round_cards_that_pass_the_schema_with_the_picks(seas
             {"player_code": BALDWIN, "rank": 2, "pir": 25, "points": 4, "rebounds": 2, "assists": 1},
             {"player_code": ABASS, "rank": 3, "pir": 20, "points": 4, "rebounds": 2, "assists": 1},
         ],
-        "surprise": {"player_code": BALDWIN, "pir": 25, "season_avg": 6.6, "delta": 18.4},
+        "surprise": {"player_code": BALDWIN, "pir": 25, "season_avg": 6.6, "delta": 18.4, "min_games": 5},
         "season_best": {"player_code": ABASS, "pir_avg": 20.0, "games": 9, "min_games": 8},
     }
     players = {p["code"] for p in test_site_data.read(tmp_path, "players")["players"]}
@@ -79,7 +79,7 @@ def _full_doc() -> dict:
         "round": 3,
         "player_of_round": {"player_code": "A", "pir": 30},
         "top": [{"player_code": "A", "rank": 1, "pir": 30, "points": 20, "rebounds": 5, "assists": 2}],
-        "surprise": {"player_code": "A", "pir": 30, "season_avg": 10.0, "delta": 20.0},
+        "surprise": {"player_code": "A", "pir": 30, "season_avg": 10.0, "delta": 20.0, "min_games": 5},
         "season_best": {"player_code": "A", "pir_avg": 20.0, "games": 8, "min_games": 8},
     }
 
