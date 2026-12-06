@@ -25,6 +25,20 @@ function renderCard(slug = "moses-wright", { reduce = false } = {}) {
   return { ...view, button, q, tilt: () => q(".pc-tilt") };
 }
 
+describe("the back of the card of a player who has left his club", () => {
+  it("puts the same 'left' mark after the club's name, and none on a current player's card", () => {
+    // Justin Anderson's Dubai registration ended on 3 December 2026 (players.json `left_club_on`).
+    const anderson = renderCard("justin-anderson");
+    expect(anderson.q(".pb-c").textContent).toBe("Dubai Basketball left · United States of America");
+    expect(anderson.q(".pb-c .left-club").textContent).toBe("left");
+    anderson.unmount();
+    const wright = renderCard();
+    expect(wright.q(".pb-c").textContent).toBe("Armani Olimpia Milan · United States of America");
+    expect(wright.q(".pb-c .left-club")).toBeNull();
+    wright.unmount();
+  });
+});
+
 const texts = (els: NodeListOf<Element>) => [...els].map((el) => el.textContent);
 
 describe("the trading card", () => {

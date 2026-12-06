@@ -330,3 +330,15 @@ def test_a_clock_that_goes_back_up_adds_no_time():
             MARKERTIME="09:50")
     rebuilt = playbyplay.rebuild(playbyplay.parse(json.dumps(payload)), _starters(_lines()))
     assert sum(rebuilt.seconds.values()) == 2 * 5 * 40 * 60
+
+
+@pytest.mark.parametrize("sample, code, pir", [
+    # Game 52: Iffe Lundberg's second technical foul (CMT2); the official box score gives him 5 PIR.
+    ("playbyplay-E2026-0052-lundberg.json", "010781", 5),
+    # Game 82: Yam Madar's throw-in foul (CMTI); the official box score gives him 17 PIR.
+    ("playbyplay-E2026-0082-madar.json", "011052", 17),
+])
+def test_every_kind_of_player_foul_costs_a_pir_point(sample, code, pir):
+    events = playbyplay.parse((SAMPLES / sample).read_text(encoding="utf-8"))
+
+    assert playbyplay.tally(events)[code].pir == pir

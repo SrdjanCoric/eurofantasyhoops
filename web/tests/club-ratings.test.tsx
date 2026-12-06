@@ -21,6 +21,14 @@ describe("the Ratings tab's Team ratings card", () => {
     expect(card().querySelector(".cs")!.textContent).toBe("points per game, overtime included");
   });
 
+  it("explains the possessions formula on the Pace heading's hover (long-press), and on no other heading", () => {
+    const { card } = ratings();
+    const titled = [...card().querySelectorAll("thead th")].filter((h) => h.hasAttribute("title"));
+    expect(titled.map((h) => [h.textContent, h.getAttribute("title")])).toEqual([
+      ["Pace", "Pace: possessions per game; possessions are calculated from the official box-score totals: two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers."],
+    ]);
+  });
+
   it("lists all 20 clubs by full name with crest and link, opening sorted by Net, highest first", () => {
     const { header, rows, cells, teams } = ratings();
     expect([...rows()[0].closest("table")!.querySelectorAll("thead th")].map((h) => h.textContent)).toEqual(["Team", "Off", "Def", "Net", "Pace"]);

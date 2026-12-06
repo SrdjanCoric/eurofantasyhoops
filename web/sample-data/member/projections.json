@@ -1265,43 +1265,6 @@
    ]
   },
   {
-   "code": "004194",
-   "status": "out",
-   "last5_points": 0.2800000000000001,
-   "last5_minutes": 7.123333333333333,
-   "total": null,
-   "rounds_with_number": 0,
-   "rounds": [
-    {
-     "round": 16,
-     "opponent": "BAR",
-     "home": true,
-     "difficulty": 3,
-     "points": null,
-     "minutes": null,
-     "reason": "out"
-    },
-    {
-     "round": 17,
-     "opponent": "IST",
-     "home": false,
-     "difficulty": 3,
-     "points": null,
-     "minutes": null,
-     "reason": "unknown"
-    },
-    {
-     "round": 18,
-     "opponent": "OLY",
-     "home": false,
-     "difficulty": 5,
-     "points": null,
-     "minutes": null,
-     "reason": "unknown"
-    }
-   ]
-  },
-  {
    "code": "004508",
    "status": "available",
    "last5_points": 10.48,
@@ -1524,43 +1487,6 @@
    ]
   },
   {
-   "code": "005596",
-   "status": "available",
-   "last5_points": null,
-   "last5_minutes": null,
-   "total": 0.3,
-   "rounds_with_number": 3,
-   "rounds": [
-    {
-     "round": 16,
-     "opponent": "RED",
-     "home": true,
-     "difficulty": 3,
-     "points": 0.1,
-     "minutes": 1.1,
-     "reason": null
-    },
-    {
-     "round": 17,
-     "opponent": "DUB",
-     "home": true,
-     "difficulty": 4,
-     "points": 0.1,
-     "minutes": 1.1,
-     "reason": null
-    },
-    {
-     "round": 18,
-     "opponent": "MAD",
-     "home": false,
-     "difficulty": 3,
-     "points": 0.1,
-     "minutes": 1.1,
-     "reason": null
-    }
-   ]
-  },
-  {
    "code": "005637",
    "status": "available",
    "last5_points": 5.9799999999999995,
@@ -1741,43 +1667,6 @@
      "difficulty": 3,
      "points": 13.4,
      "minutes": 17.9,
-     "reason": null
-    }
-   ]
-  },
-  {
-   "code": "005793",
-   "status": "available",
-   "last5_points": 1.7,
-   "last5_minutes": 8.21,
-   "total": 4.9,
-   "rounds_with_number": 3,
-   "rounds": [
-    {
-     "round": 16,
-     "opponent": "BAR",
-     "home": true,
-     "difficulty": 3,
-     "points": 1.7,
-     "minutes": 5.4,
-     "reason": null
-    },
-    {
-     "round": 17,
-     "opponent": "IST",
-     "home": false,
-     "difficulty": 3,
-     "points": 1.7,
-     "minutes": 5.4,
-     "reason": null
-    },
-    {
-     "round": 18,
-     "opponent": "OLY",
-     "home": false,
-     "difficulty": 5,
-     "points": 1.5,
-     "minutes": 5.4,
      "reason": null
     }
    ]
@@ -6519,43 +6408,6 @@
    ]
   },
   {
-   "code": "011948",
-   "status": "available",
-   "last5_points": 0.7000000000000001,
-   "last5_minutes": 10.444444444444445,
-   "total": 8.2,
-   "rounds_with_number": 3,
-   "rounds": [
-    {
-     "round": 16,
-     "opponent": "ZAL",
-     "home": false,
-     "difficulty": 3,
-     "points": 2.6,
-     "minutes": 9.1,
-     "reason": null
-    },
-    {
-     "round": 17,
-     "opponent": "BAR",
-     "home": true,
-     "difficulty": 3,
-     "points": 2.8,
-     "minutes": 9.1,
-     "reason": null
-    },
-    {
-     "round": 18,
-     "opponent": "PRS",
-     "home": true,
-     "difficulty": 2,
-     "points": 2.8,
-     "minutes": 9.1,
-     "reason": null
-    }
-   ]
-  },
-  {
    "code": "011949",
    "status": "doubtful",
    "last5_points": 4.4,
@@ -7772,43 +7624,6 @@
      "difficulty": 3,
      "points": 14.8,
      "minutes": 20.7,
-     "reason": null
-    }
-   ]
-  },
-  {
-   "code": "012795",
-   "status": "available",
-   "last5_points": null,
-   "last5_minutes": null,
-   "total": 2.5,
-   "rounds_with_number": 3,
-   "rounds": [
-    {
-     "round": 16,
-     "opponent": "BES",
-     "home": true,
-     "difficulty": 2,
-     "points": 0.9,
-     "minutes": 2.8,
-     "reason": null
-    },
-    {
-     "round": 17,
-     "opponent": "PAM",
-     "home": false,
-     "difficulty": 3,
-     "points": 0.7,
-     "minutes": 2.8,
-     "reason": null
-    },
-    {
-     "round": 18,
-     "opponent": "ASV",
-     "home": false,
-     "difficulty": 1,
-     "points": 0.9,
-     "minutes": 2.8,
      "reason": null
     }
    ]
@@ -9326,43 +9141,6 @@
      "difficulty": 3,
      "points": 6.3,
      "minutes": 12.4,
-     "reason": null
-    }
-   ]
-  },
-  {
-   "code": "013943",
-   "status": "available",
-   "last5_points": 2.0,
-   "last5_minutes": 8.61,
-   "total": 0.6,
-   "rounds_with_number": 3,
-   "rounds": [
-    {
-     "round": 16,
-     "opponent": "ULK",
-     "home": false,
-     "difficulty": 5,
-     "points": 0.2,
-     "minutes": 0.6,
-     "reason": null
-    },
-    {
-     "round": 17,
-     "opponent": "PAR",
-     "home": true,
-     "difficulty": 4,
-     "points": 0.2,
-     "minutes": 0.6,
-     "reason": null
-    },
-    {
-     "round": 18,
-     "opponent": "MIL",
-     "home": true,
-     "difficulty": 2,
-     "points": 0.2,
-     "minutes": 0.6,
      "reason": null
     }
    ]
@@ -12693,43 +12471,6 @@
      "difficulty": 5,
      "points": 7.1,
      "minutes": 19.7,
-     "reason": null
-    }
-   ]
-  },
-  {
-   "code": "015402",
-   "status": "available",
-   "last5_points": -0.8500000000000001,
-   "last5_minutes": 18.28333333333333,
-   "total": 6.9,
-   "rounds_with_number": 3,
-   "rounds": [
-    {
-     "round": 16,
-     "opponent": "PAN",
-     "home": false,
-     "difficulty": 5,
-     "points": 2.2,
-     "minutes": 12.7,
-     "reason": null
-    },
-    {
-     "round": 17,
-     "opponent": "PRS",
-     "home": false,
-     "difficulty": 2,
-     "points": 2.3,
-     "minutes": 12.7,
-     "reason": null
-    },
-    {
-     "round": 18,
-     "opponent": "PAR",
-     "home": true,
-     "difficulty": 4,
-     "points": 2.4,
-     "minutes": 12.7,
      "reason": null
     }
    ]

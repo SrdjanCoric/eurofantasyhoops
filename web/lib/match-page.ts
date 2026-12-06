@@ -28,6 +28,7 @@ import type {
 } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText, whole as signedWhole } from "@/lib/minus";
+import { possessionTitle } from "@/lib/possessions";
 
 type Image = (file: string | null) => string | null;
 
@@ -150,6 +151,13 @@ export type MeetingRow = {
 
 export type VsRow = { code: string; name: string; surname: string; href: string; games: number; pir: number; fpt: number };
 
+/**
+ * Under each "Players against this opponent" table: the fantasy game publishes scores for this
+ * season only, so earlier seasons' fantasy points are worked out from the official box score.
+ */
+export const VS_FANTASY_NOTE =
+  "Fantasy pts: the fantasy game's own scores this season. Earlier seasons have none, so their points are worked out from the box score with the game's rule: PIR, plus 10% in a win.";
+
 /** One "Players against this opponent" card: the players of `club`. */
 export type VsCard = { id: string; club: MatchClub; rows: VsRow[]; summary: string };
 
@@ -175,7 +183,8 @@ export type HeadToHeadProps = {
 
 /** One side of a comparison row: the shown value, its rank in the league, and whether it is the better one. */
 export type CmpValue = { text: string; rank: number | null; best: boolean };
-export type CmpRow = { label: string; home: CmpValue; away: CmpValue; form: boolean };
+/** `title`: the label's hover (long-press) text, for a number built on possessions. */
+export type CmpRow = { label: string; home: CmpValue; away: CmpValue; form: boolean; title?: string };
 
 export type ComparisonProps = {
   home: MatchClub;
@@ -196,7 +205,7 @@ export type FantasyRow = {
   code: string;
   name: string;
   href: string;
-  /** Only Out, Doubtful or Game-time decision; null for every other status. */
+  /** Only Out, Doubtful or Game-time decision, and only when his status covers this game's round; null otherwise. */
   pill: { label: string; style: string } | null;
   /** G, F or C; null with no position. */
   position: string | null;
@@ -452,7 +461,11 @@ function comparisonProps(
     away,
     basics: { rows, summary },
     advanced: {
-      rows: ADVANCED.map(([label, key, format, higher]) => advancedRow(label, hAdv && hAdv[key], aAdv && aAdv[key], format, higher)),
+      rows: ADVANCED.map(([label, key, format, higher]) => {
+        const row = advancedRow(label, hAdv && hAdv[key], aAdv && aAdv[key], format, higher);
+        const title = possessionTitle(key);
+        return title === undefined ? row : { ...row, title };
+      }),
       summary: `Net rating ${net(hAdv)} vs ${net(aAdv)}`,
     },
     defence: POSITIONS.map((p) => {
@@ -493,9 +506,15 @@ function coachLine(data: SiteData, code: string, gameCode: number): CoachLine {
   };
 }
 
-/** The Fantasy tab of game `gameCode`: each club's rows joined with players.json, injuries, player difficulty and the opponent's defence. */
-function fantasyProps(data: SiteData, gameCode: number, codes: { home: string; away: string }, home: MatchClub, away: MatchClub) {
+/**
+ * The Fantasy tab of game `gameCode` in round `round`: each club's rows joined with players.json,
+ * injuries, player difficulty and the opponent's defence. A status tag is shown only when his
+ * injuries.json entry covers this game's round: a status is never carried to games it does not
+ * speak about.
+ */
+function fantasyProps(data: SiteData, gameCode: number, round: number, codes: { home: string; away: string }, home: MatchClub, away: MatchClub) {
   const players = new Map(data.players.map((p) => [p.code, p]));
+  const covered = new Map(data.injuries.entries.map((e) => [e.player_code, e.rounds.includes(round)]));
   const fixtures = new Map(data.playerDifficulty.players.map((p) => [p.code, p.fixtures]));
   const ranked = Object.fromEntries(
     POSITIONS.map((p) => [p, data.defenceVsPosition.clubs.filter((c) => c[POSITION_NAMES[p]].rank !== null).length]),
@@ -513,7 +532,7 @@ function fantasyProps(data: SiteData, gameCode: number, codes: { home: string; a
           code: r.player,
           name: p.name,
           href: `/player/${p.slug}/`,
-          pill: tablePill(r.status),
+          pill: covered.get(r.player) ? tablePill(r.status) : null,
           position: letter,
           price: r.price,
           last5: r.last5,
@@ -721,7 +740,7 @@ export function matchPageProps(
     header,
     headToHead,
     comparison,
-    fantasy: match.state === "final" ? null : fantasyProps(data, game.game_code, game, home, away),
+    fantasy: match.state === "final" ? null : fantasyProps(data, game.game_code, game.round, game, home, away),
     overview: {
       state: "scheduled",
       tipoff: match.hour_confirmed ? game.date : null,

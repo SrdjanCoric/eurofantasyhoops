@@ -18,6 +18,8 @@ from .models import Game
 from .standings import REGULAR_SEASON
 
 SEASON_OVER = "season_over"
+AFTER_LAST_GAME = "after_last_game"
+OPEN = "open"
 UNKNOWN = "unknown"
 
 
@@ -59,32 +61,70 @@ class _Schedule:
         dated = sorted((g for g in self._of(club) if g["date"]), key=lambda g: (g["date"], g["game_code"]))
         return next((g["round"] for g in dated if _day(g["date"]) >= day), None)
 
+    def games_before(self, club: str, round_number: int) -> int | None:
+        """How many of the club's unplayed games come before its game of ``round_number``, in the
+        order it plays them (by tip-off, undated last); ``None`` when it has no such game left."""
+        left = sorted((g for g in self._of(club) if not g["played"]),
+                      key=lambda g: (g["date"] is None, g["date"] or "", g["game_code"]))
+        return next((i for i, g in enumerate(left) if g["round"] == round_number), None)
+
     def regular_rounds_left(self, club: str) -> int:
         return len({g["round"] for g in self._of(club) if not g["played"] and g["phase"] == REGULAR_SEASON})
 
 
-def _return(expected: dict | None, club: str, schedule: _Schedule) -> int | str | None:
-    if expected is None:
-        return None
-    if expected["season_over"]:
-        return SEASON_OVER
-    if expected["round"] is not None:
-        return expected["round"]
-    if expected["date"] is not None:
-        found = schedule.first_round_from(club, date.fromisoformat(expected["date"]))
-        return SEASON_OVER if found is None else found
+def _round_of(round_number: int | None, day: str | None, club: str, schedule: _Schedule) -> int | str | None:
+    """A stated round, else the round of the club's first game on or after ``day``, else ``None``;
+    ``after_last_game`` when no game of the club is left on or after ``day``."""
+    if round_number is not None:
+        return round_number
+    if day is not None:
+        found = schedule.first_round_from(club, date.fromisoformat(day))
+        return AFTER_LAST_GAME if found is None else found
     return None
 
 
-def _misses(status: str, back: int | str | None, club: str, schedule: _Schedule) -> int | str | None:
-    if status != "out":
-        return None
-    if back is None:
-        return UNKNOWN
-    if back == SEASON_OVER:
+def _return(expected: dict | None, club: str, schedule: _Schedule) -> tuple[int | str | None, int | str | None]:
+    """(Return, Return to): the earliest and latest return round as the source gives them.
+
+    The latest is ``None`` when the source gives one return (or none), ``open`` when it gives only
+    an earliest ("at least until Round 21", "not before February").
+    """
+    if expected is None:
+        return None, None
+    if expected["season_over"]:
+        return SEASON_OVER, None
+    first = _round_of(expected["round"], expected["date"], club, schedule)
+    last = _round_of(expected.get("round_to"), expected.get("date_to"), club, schedule)
+    if expected.get("at_least") and first is not None and first != AFTER_LAST_GAME:
+        last = OPEN
+    if last == first or (first == AFTER_LAST_GAME and last is not None):
+        last = None
+    return first, last
+
+
+def _count(back: int | str, club: str, schedule: _Schedule) -> int:
+    if back in (SEASON_OVER, AFTER_LAST_GAME):
         return schedule.regular_rounds_left(club)
     upcoming = schedule.next_round(club)
-    return 0 if upcoming is None else max(1, back - upcoming)
+    if upcoming is None:
+        return 0
+    # The games he misses are the club's games before his return game, in the order it plays them:
+    # a moved game makes that order differ from the round numbers.
+    before = schedule.games_before(club, back)
+    return max(1, back - upcoming if before is None else before)
+
+
+def _misses(status: str, back: tuple[int | str | None, int | str | None], club: str,
+            schedule: _Schedule) -> tuple[int | str | None, int | str | None]:
+    """(Misses, Misses to) for a player who is out: the fewest and the most rounds he misses."""
+    if status != "out":
+        return None, None
+    first, last = back
+    fewest = UNKNOWN if first is None else _count(first, club, schedule)
+    if last is None:
+        return fewest, None
+    most = OPEN if last == OPEN else _count(last, club, schedule)
+    return fewest, None if most == fewest else most
 
 
 def build(injuries: dict, players: list[dict], games: list[dict], lines: list[Line],
@@ -115,6 +155,7 @@ def build(injuries: dict, players: list[dict], games: list[dict], lines: list[Li
                 "left off the page")
             continue
         back = _return(entry["expected_return"], club, schedule)
+        misses = _misses(entry["status"], back, club, schedule)
         scores = pir.get(code)
         first = firsts.get(code)
         rows.append({
@@ -123,8 +164,10 @@ def build(injuries: dict, players: list[dict], games: list[dict], lines: list[Li
             "position": player["position"][0] if player["position"] else None,
             "credits": prices.get(code),
             "pir": sum(scores) / len(scores) if scores else None,
-            "return": back,
-            "misses": _misses(entry["status"], back, club, schedule),
+            "return": back[0],
+            "return_to": back[1],
+            "misses": misses[0],
+            "misses_to": misses[1],
             "next_game": first and {k: first[k] for k in ("game_code", "opponent", "home", "level")},
         })
     return {"rows": rows}

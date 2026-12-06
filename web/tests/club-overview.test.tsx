@@ -138,12 +138,31 @@ describe("Club leaders", () => {
     expect(card.querySelector("img, .av")).toBeNull();
   });
 
+  it("states the games a player needs to lead, which the export gives", () => {
+    expect(text(renderClub().section("cl-leaders").querySelector(".cs"))).toBe("min 5 games");
+    const early = clubProps("BAS", (d) => (d.clubPages.clubs.BAS.leaders.min_games = 1));
+    expect(text(renderClub(early).section("cl-leaders").querySelector(".cs"))).toBe("min 1 game");
+  });
+
   it("shows a dash for a statistic with no leader", () => {
     const props = clubProps("BAS", (d) => (d.clubPages.clubs.BAS.leaders.points = null));
     const card = renderClub(props).section("cl-leaders");
     const second = card.querySelectorAll(".leaders .lr")[1];
     expect(second.tagName).not.toBe("A");
     expect(text(second)).toBe("Points · –");
+  });
+
+  it("names every player exactly level on the best average, each linked, in the export's order", () => {
+    const props = clubProps("BAS", (d) => {
+      const duarte = d.players.find((p) => p.name === "Chris Duarte")!.code;
+      const faried = d.players.find((p) => p.name === "Kenneth Faried")!.code;
+      d.clubPages.clubs.BAS.leaders.points = { player_codes: [duarte, faried], value: 10.8 };
+    });
+    const card = renderClub(props).section("cl-leaders");
+    const second = card.querySelectorAll(".leaders .lr")[1];
+    expect(text(second.querySelector(".nm"))).toBe("Points · Chris Duarte / Kenneth Faried");
+    expect([...second.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/player/chris-duarte/", "/player/kenneth-faried/"]);
+    expect(second.querySelector(".pirchip")!.textContent).toBe("10.8");
   });
 
   it("lets a long leader line wrap instead of cutting the name with an ellipsis", () => {
@@ -162,8 +181,16 @@ describe("Team ratings", () => {
       ["76.7", "Pace · 12th"],
     ]);
     expect(card.querySelector(".foot")!.textContent).toBe(
-      "Offence and defence are points per game with overtime included. Pace is the estimated number of possessions per game, worked out from player box scores.",
+      "Offence and defence are points per game with overtime included. Pace is the number of possessions per game, calculated from the official team totals of the box scores.",
     );
+  });
+
+  it("explains the possessions formula on the Pace tile's hover (long-press)", () => {
+    const card = renderClub().section("cl-ratings");
+    const titled = [...card.querySelectorAll(".tiles.c4 .tile[title]")];
+    expect(titled.map((t) => [t.querySelector("span")!.textContent, t.getAttribute("title")])).toEqual([
+      ["Pace · 12th", "Pace: possessions per game; possessions are calculated from the official box-score totals: two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers."],
+    ]);
   });
 
   it("signs a positive net with a plus and writes ranks 1st, 2nd, 3rd", () => {
@@ -226,7 +253,7 @@ describe("on a phone", () => {
     expect(sum("cl-form")).toBe("2 wins, 8 losses in the last 10");
     expect(sum("cl-leaders")).toBe("PIR · Faried 13.8 · points · Duarte 10.8");
     expect(sum("cl-ratings")).toBe("Net −8.3 · 20th of 20");
-    expect(sum("cl-roster")).toBe("17 players · Faried leads with 13.8 PIR");
+    expect(sum("cl-roster")).toBe("17 players · Faried leads with 13.8 PIR (min 5 games)");
     fireEvent.click(section("cl-upcoming").querySelector("button.fold-tg")!);
     expect(shut("cl-upcoming")).toBe(true);
     expect(sum("cl-upcoming")).toBe("Next: at Zalgiris, 11 Dec 03:00");
@@ -244,7 +271,7 @@ describe("on a phone", () => {
       const page = d.clubPages.clubs.BAS;
       page.upcoming = [];
       page.last_ten = [];
-      page.leaders = { pir: null, points: null, rebounds: null, assists: null };
+      page.leaders = { min_games: 5, pir: null, points: null, rebounds: null, assists: null };
       const bas = d.teamRatings.clubs.find((c) => c.club === "BAS")!;
       for (const key of ["offence", "defence", "net", "pace"] as const) bas[key] = { value: null, rank: null };
     });

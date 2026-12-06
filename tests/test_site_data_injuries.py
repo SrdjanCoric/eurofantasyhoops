@@ -87,10 +87,11 @@ def test_the_list_is_built_from_the_real_report_and_passes_its_schema(league, so
     assert (hunter["status"], hunter["rounds"], hunter["note"]) == ("out", [16], "Out of round 16.")
     assert hunter["source"] == {"name": "BasketNews", "url": config.BASKETNEWS_INJURY_URL, "kind": "report"}
     assert hunter["updated"] == "2026-12-04T08:47:19Z"
-    # "Uncertain" on the report, out in the fantasy game: out, with the report as the source.
+    # "Uncertain" on the report read at 08:47, out in fantasy-game flags read on that day (midnight):
+    # the newer report stands.
     theis = listed["Daniel Theis"]
-    assert (theis["status"], theis["source"]["name"]) == ("out", "BasketNews")
-    assert theis["note"] == "Out of round 16. The fantasy game lists him as out."
+    assert (theis["status"], theis["source"]["name"]) == ("unknown", "BasketNews")
+    assert "fantasy game" not in theis["note"]
     # ASVEL's rows say "Round 15"; ASVEL plays round 17 next, so they have passed.
     assert "Lorenz Sanz" not in listed
 
@@ -169,7 +170,8 @@ def test_an_in_date_manual_entry_wins_and_carries_its_own_source(league, sources
     hunter = next(e for e in doc["entries"] if e["player_code"] == "015398")
     assert (hunter["status"], hunter["injury_type"], hunter["reason"]) == ("gtd", "Calf", "injury")
     assert hunter["note"] == "Calf. Game-time decision for round 16. Expected back on 12 Dec."
-    assert hunter["expected_return"] == {"round": None, "date": "2026-12-12", "season_over": False}
+    assert hunter["expected_return"] == {"round": None, "round_to": None, "date": "2026-12-12", "date_to": None,
+                                         "at_least": False, "season_over": False}
     assert hunter["source"] == {"name": "club statement (4 Dec)", "url": "https://example.org/hunter", "kind": "report"}
     assert hunter["updated"] == "2026-12-04T00:00:00Z"
     assert by_name(doc)["Manual"]["updated"] == "2026-12-04T00:00:00Z"

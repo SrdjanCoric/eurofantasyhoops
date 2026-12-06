@@ -47,17 +47,6 @@ function props(edit?: (data: SiteData) => void): RisingMinutesProps {
   );
 }
 
-const outFor = (d: SiteData, code: string) => {
-  const p = d.players.find((x) => x.code === code)!;
-  d.injuries.entries.push({
-    player_code: code,
-    club: p.club,
-    status: "out",
-    note: "Out",
-    source: { name: "Test", url: null, kind: "report" },
-  });
-};
-
 function renderCard(p: RisingMinutesProps = props(), width = 1280) {
   fakeMedia({ width, reduce: true });
   const view = render(
@@ -115,40 +104,23 @@ describe("the Rising minutes card", () => {
     ]);
   });
 
-  it("shows at most 5 rows per list, in the data's order", () => {
-    let d!: SiteData;
-    const p = props((data) => {
-      d = data;
-      data.risingMinutes.rising = codes(data, 8).map((c) => up(c));
-      data.risingMinutes.new_starters = codes(data, 8).reverse().map((c) => starter(c));
-    });
-    const { rows } = renderCard(p);
-    const names = (heading: string) => rows(heading).map((r) => r.querySelector(".nm")!.textContent);
-    expect(names("Minutes up")).toEqual(codes(d, 5).map((c) => nameOf(d, c)));
-    expect(names("New starters")).toEqual(codes(d, 8).reverse().slice(0, 5).map((c) => nameOf(d, c)));
-  });
-
-  it("leaves out players who are Out and fills the list from the rows after them", () => {
+  it("shows every row of the data, in the data's order: the export already cut the lists, ties included, and left off players out", () => {
     let d!: SiteData;
     const p = props((data) => {
       d = data;
       data.risingMinutes.rising = codes(data, 7).map((c) => up(c));
-      data.risingMinutes.new_starters = codes(data, 2).map((c) => starter(c));
-      outFor(data, codes(data, 1)[0]);
-      // Doubtful is not Out: he stays.
-      data.injuries.entries.push({ ...data.injuries.entries[0], player_code: codes(data, 2)[1], status: "doubtful" });
+      data.risingMinutes.new_starters = codes(data, 6).reverse().map((c) => starter(c));
     });
     const { rows } = renderCard(p);
     const names = (heading: string) => rows(heading).map((r) => r.querySelector(".nm")!.textContent);
-    expect(names("Minutes up")).toEqual(codes(d, 6).slice(1).map((c) => nameOf(d, c)));
-    expect(names("New starters")).toEqual([nameOf(d, codes(d, 2)[1])]);
+    expect(names("Minutes up")).toEqual(codes(d, 7).map((c) => nameOf(d, c)));
+    expect(names("New starters")).toEqual(codes(d, 6).reverse().map((c) => nameOf(d, c)));
   });
 
   it("says No player this round. in place of an empty list", () => {
     const p = props((data) => {
       data.risingMinutes.rising = [];
-      data.risingMinutes.new_starters = [starter(codes(data, 1)[0])];
-      outFor(data, codes(data, 1)[0]);
+      data.risingMinutes.new_starters = [];
     });
     const { list, rows } = renderCard(p);
     for (const heading of ["Minutes up", "New starters"]) {
@@ -210,17 +182,15 @@ describe("the Rising minutes card in the built page", () => {
   );
   const doc = new DOMParser().parseFromString(html, "text/html");
 
-  it("contains the sample's rows whose player is not Out, five per list at most", () => {
+  it("contains every row of the sample, in its order", () => {
     const sample = sampleData();
-    const out = new Set(sample.injuries.entries.filter((e) => e.status === "out").map((e) => e.player_code));
     const card = doc.querySelector('[data-fold-id="dash-rising"]')!;
     const [ups, starters] = [...card.querySelectorAll(".rm-list")].map((l) =>
       [...l.querySelectorAll("a.lr .nm")].map((n) => n.textContent),
     );
-    const kept = (rows: { player_code: string }[]) =>
-      rows.filter((r) => !out.has(r.player_code)).slice(0, 5).map((r) => nameOf(sample, r.player_code));
-    expect(ups).toEqual(kept(sample.risingMinutes.rising));
-    expect(starters).toEqual(kept(sample.risingMinutes.new_starters));
+    const all = (rows: { player_code: string }[]) => rows.map((r) => nameOf(sample, r.player_code));
+    expect(ups).toEqual(all(sample.risingMinutes.rising));
+    expect(starters).toEqual(all(sample.risingMinutes.new_starters));
     expect(ups).toHaveLength(5);
   });
 

@@ -17,6 +17,7 @@ import test_site_data
 import test_site_player_cards
 from elfantasy import all_players
 from elfantasy import player_percentiles as pp
+from test_all_players_export import totals_of
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 from test_site_data_value_board import ABASS, LONATI, with_prices
 from test_site_player_fantasy_points import abass, game_line, row, season  # noqa: F401  (fixture)
@@ -106,7 +107,7 @@ def blocks(season_lines: dict[str, list], positions: dict[str, str | None] | Non
     people = [person(code, positions.get(code, "Forward")) for code in season_lines]
     lines = [line for his in season_lines.values() for line in his]
     played = all_players.played_games(lines, people, [])
-    return pp.build(people, played, all_players.build(lines, people, [], {}, {"entries": []}))
+    return pp.build(people, played, all_players.build(lines, people, [], {}, {"entries": []}, totals_of(lines)))
 
 
 def scores(out: dict, code: str) -> list:
@@ -206,7 +207,7 @@ def test_each_value_is_the_one_on_his_all_players_row_or_its_own_season_formula(
         for g in range(5)
     ]
     people = [person("A")]
-    doc = all_players.build(his, people, [], {}, {"entries": []})
+    doc = all_players.build(his, people, [], {}, {"entries": []}, totals_of(his))
     out = pp.build(people, all_players.played_games(his, people, []), doc)
     the_row = doc["players"][0]
     values = {k: v["value"] for k, v in out["A"]["stat_percentiles"].items()}
@@ -254,7 +255,7 @@ def test_a_player_who_is_not_ranked_shows_his_values_but_no_percentile_and_one_w
 
     people = [person("A"), person("Z")]
     lines = games(5, "A")
-    doc = all_players.build(lines, people, [], {}, {"entries": []})
+    doc = all_players.build(lines, people, [], {}, {"entries": []}, totals_of(lines))
     out = pp.build(people, all_players.played_games(lines, people, []), doc)
     assert out["Z"]["stat_percentiles"] == {k: {"value": None, "percentile": None, "grade": None} for k in STATS}
     assert out["Z"]["role_profile"] == {"ranked": False, "scores": dict.fromkeys(PROFILES), "chips": []}

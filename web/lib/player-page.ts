@@ -129,8 +129,11 @@ export type PlayerCardProps = {
   crest: string | null;
   photo: string | null;
   season: string;
-  /** "<club full name> · <country>". */
-  clubLine: string;
+  /** The club's full name; `left` when he has left it (players.json `left_club_on`), marked "left". */
+  club: string;
+  left: boolean;
+  /** His country, or the dash. */
+  country: string;
   /** PIR, PTS, REB on the front. */
   front: CardStat[];
   /** PIR, PTS, REB, AST, MIN, GP on the back. */
@@ -142,6 +145,8 @@ export type Fact = { label: string; value: string; wide?: boolean };
 export type PlayerHeaderProps = {
   name: string;
   clubName: string;
+  /** He has left the club (players.json `left_club_on`): the name carries a "left" mark. */
+  left: boolean;
   clubAbbreviation: string;
   crest: string | null;
   position: string;
@@ -165,6 +170,7 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
   return {
     name: player.name,
     clubName: club.name,
+    left: player.left_club_on !== null,
     clubAbbreviation: club.fantasy_code,
     crest,
     position,
@@ -191,7 +197,9 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
       crest,
       photo: image(player.photo_file),
       season,
-      clubLine: `${club.name} · ${p.country ?? MISSING}`,
+      club: club.name,
+      left: player.left_club_on !== null,
+      country: p.country ?? MISSING,
       front: [
         { label: "PIR", value: pir },
         { label: "PTS", value: pts },
@@ -258,7 +266,7 @@ export function playerPageProps(
     games: gamesCardProps(file.games, data.clubs),
     minutes: minutesCardProps(file.minutes_trend),
     consistency: consistencyCardProps(file.consistency),
-    shooting: shootingCardProps(file.shooting),
+    shooting: shootingCardProps(file.shooting, file.averages.games),
     splits: splitsCardProps(file.splits, data.standings),
     nextGames: nextGamesCardProps(data, player.code, image),
     defence: defenceCardProps(data, player.code, image),

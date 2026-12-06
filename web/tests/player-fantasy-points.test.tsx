@@ -98,7 +98,7 @@ describe("the fantasy points KPI row", () => {
     ]);
     const card = container.querySelector("section")!;
     expect(within(card).getByRole("heading").textContent).toBe("Fantasy points per round");
-    expect(card.querySelector(".cs")!.textContent).toBe("our calculation");
+    expect(card.querySelector(".cs")!.textContent).toBe("the fantasy game's own scores");
     expect(card.querySelector(".chartbox svg[role='img']")!.getAttribute("aria-label")).toBe("Fantasy points per round, rounds 13 to 14");
     expect([...card.querySelectorAll(".legend > span")].map((s) => s.textContent)).toEqual(["0–6", "7–14", "15–24", "25+", "win"]);
   });

@@ -8,9 +8,10 @@ import { STATUSES, tableStatus, type TableStatus } from "@/lib/injury-card";
 import { host } from "@/lib/injury-page";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
-import type { AllPlayersRow, ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
+import type { AllPlayersRow, ClubLeader, ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText } from "@/lib/minus";
+import { POSSESSION_TITLES, possessionTitle } from "@/lib/possessions";
 
 type Image = (file: string | null) => string | null;
 
@@ -54,11 +55,13 @@ export type FormBar = {
   title: string;
 };
 
-export type LeaderRow = { label: string; player: { name: string; href: string } | null; value: string };
+/** `players`: every leader, more than one when they are exactly level; empty when nobody qualifies. */
+export type LeaderRow = { label: string; players: { name: string; href: string }[]; value: string };
 
-export type RatingTile = { label: string; value: string };
+/** `title`: the hover (long-press) text of a tile built on possessions (Pace). */
+export type RatingTile = { label: string; value: string; title?: string };
 
-/** The all-players.json numbers the roster repeats, so both tables always agree; null when the player has no row there. */
+/** The roster's fantasy columns: credits from players.json, ownership from all-players.json, the points over his games for this club (fantasy points per credit is those points over his credits); null when not known. */
 export type RosterFantasy = { [K in "credits" | "fantasy_points" | "last5" | "points_per_credit" | "ownership_pct"]: AllPlayersRow[K] | null };
 
 export type RosterRow = Omit<ClubRosterRow, "player_code"> & RosterFantasy & {
@@ -149,7 +152,8 @@ export type ClubPageProps = {
   header: ClubHeaderProps;
   upcoming: UpcomingRow[];
   form: { bars: FormBar[]; summary: string };
-  leaders: { rows: LeaderRow[]; summary: string };
+  /** `minimum`: "min 5 games", the games a player needs to lead, shown on the card. */
+  leaders: { rows: LeaderRow[]; summary: string; minimum: string };
   ratings: { tiles: RatingTile[]; summary: string };
   /** PIR scored, PIR allowed and allowed to G, F and C per game, each ranked among the clubs that have played. */
   teamPir: { tiles: RatingTile[]; summary: string };
@@ -210,10 +214,11 @@ const RATINGS = [
   ["pace", "Pace"],
 ] as const;
 
-function tile(label: string, rating: TeamRating, net: boolean): RatingTile {
-  if (rating.value === null) return { label, value: DASH };
+function tile(label: string, rating: TeamRating, net: boolean, title?: string): RatingTile {
+  const extra = title === undefined ? {} : { title };
+  if (rating.value === null) return { label, value: DASH, ...extra };
   const value = net ? signed(rating.value) : decimal(rating.value);
-  return { label: rating.rank === null ? label : `${label} · ${ordinal(rating.rank)}`, value };
+  return { label: rating.rank === null ? label : `${label} · ${ordinal(rating.rank)}`, value, ...extra };
 }
 
 const PIR_TILES = [
@@ -255,7 +260,9 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
   const players = new Map(data.players.map((p) => [p.code, p]));
   const playerHref = (slug: string) => `/player/${slug}/`;
 
-  const place = [page.city, club.country].filter((p): p is string => p !== null).join(", ");
+  // The place reads as the arena's: club-pages.json gives the city only when the arena's own
+  // address names it, and the country goes with the city, never alone.
+  const place = page.city === null ? null : [page.city, club.country].filter((p): p is string => p !== null).join(", ");
   const facts = [place, page.arena, page.arena !== null && page.capacity !== null ? `${page.capacity.toLocaleString("en-GB")} seats` : null];
 
   const upcoming = page.upcoming.map((u): UpcomingRow => {
@@ -285,13 +292,14 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
 
   const leaderRows = LEADERS.map(([key, label]): LeaderRow => {
     const leader = page.leaders[key];
-    const player = leader === null ? undefined : players.get(leader.player_code);
-    if (!leader || !player) return { label, player: null, value: DASH };
-    return { label, player: { name: player.name, href: playerHref(player.slug) }, value: decimal(leader.value) };
+    const known = leader === null ? [] : leader.player_codes.map((c) => players.get(c)).filter((p) => p !== undefined);
+    if (!leader || known.length === 0) return { label, players: [], value: DASH };
+    return { label, players: known.map((p) => ({ name: p.name, href: playerHref(p.slug) })), value: decimal(leader.value) };
   });
+  const surnamesOf = (leader: ClubLeader) => (leader === null ? null : leader.player_codes.map((c) => players.get(c)?.surname).join(" / "));
   const surnameOf = (key: "pir" | "points") => {
     const leader = page.leaders[key];
-    return leader === null ? null : `${players.get(leader.player_code)?.surname} ${decimal(leader.value)}`;
+    return leader === null ? null : `${surnamesOf(leader)} ${decimal(leader.value)}`;
   };
   const leaderSummary = [
     ["PIR", surnameOf("pir")],
@@ -302,7 +310,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
     .join(" · ");
 
   const rating = data.teamRatings.clubs.find((r) => r.club === code)!;
-  const tiles = RATINGS.map(([key, label]) => tile(label, rating[key], key === "net"));
+  const tiles = RATINGS.map(([key, label]) => tile(label, rating[key], key === "net", possessionTitle(key)));
   const ratingSummary =
     rating.net.value === null
       ? "No games played yet"
@@ -310,15 +318,17 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
 
   const entries = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
   const fantasy = new Map(data.allPlayers.players.map((r) => [r.code, r]));
+  // Every number but credits and ownership counts only his games for this club, as club-pages.json
+  // gives them: a player who changed clubs shows what he did here.
   const rows = page.roster.map(({ player_code, ...numbers }): RosterRow => {
     const p = players.get(player_code)!;
     const f = fantasy.get(player_code);
+    // His price from players.json: shown whether or not he has played this season.
+    const credits = p.credits;
     return {
       ...numbers,
-      credits: f?.credits ?? null,
-      fantasy_points: f?.fantasy_points ?? null,
-      last5: f?.last5 ?? null,
-      points_per_credit: f?.points_per_credit ?? null,
+      credits,
+      points_per_credit: numbers.fantasy_points !== null && credits ? numbers.fantasy_points / credits : null,
       ownership_pct: f?.ownership_pct ?? null,
       code: player_code,
       name: p.name,
@@ -434,7 +444,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       bars,
       summary: bars.length === 0 ? "No games played yet" : `${plural(wins, "win", "wins")}, ${plural(bars.length - wins, "loss", "losses")} in the last ${bars.length}`,
     },
-    leaders: { rows: leaderRows, summary: leaderSummary },
+    leaders: { rows: leaderRows, summary: leaderSummary, minimum: `min ${plural(page.leaders.min_games, "game", "games")}` },
     ratings: { tiles, summary: ratingSummary },
     teamPir: teamPirProps(data, code),
     roster: {
@@ -443,7 +453,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       summary:
         pirLeader === null
           ? rosterCount
-          : `${rosterCount} · ${players.get(pirLeader.player_code)?.surname} leads with ${decimal(pirLeader.value)} PIR`,
+          : `${rosterCount} · ${surnamesOf(pirLeader)} ${pirLeader.player_codes.length > 1 ? "lead" : "leads"} with ${decimal(pirLeader.value)} PIR (min ${plural(page.leaders.min_games, "game", "games")})`,
     },
     standings: { club: club.short_name, rows: standingsRows, summary: standingsSummary },
     teamRatings: { rows: ratingRows, summary: `All ${ratingRows.length} teams · offence, defence, pace` },
@@ -556,22 +566,22 @@ export const STANDINGS_COLUMNS: { key: StandingsKey; label: string }[] = [
 export const standingsValue = (row: StandingsRow, key: StandingsKey) => (key === "name" ? row.club.name : row[key]);
 
 export type RatingKey = "name" | "offence" | "defence" | "net" | "pace";
-export const RATING_COLUMNS: { key: RatingKey; label: string }[] = [
+export const RATING_COLUMNS: { key: RatingKey; label: string; title?: string }[] = [
   { key: "name", label: "Team" },
   { key: "offence", label: "Off" },
   { key: "defence", label: "Def" },
   { key: "net", label: "Net" },
-  { key: "pace", label: "Pace" },
+  { key: "pace", label: "Pace", title: POSSESSION_TITLES.pace },
 ];
 /** The ratings table opens by Net, highest first; rows arrive A to Z, so ties stay A to Z. */
 export const RATINGS_FIRST_SORT: ColumnSort<RatingKey> = { key: "net", direction: "descending" };
 export const ratingValue = (row: TeamRatingRow, key: RatingKey) => (key === "name" ? row.club.fullName : row[key]);
 
 export type FactorKey = "name" | FactorStat;
-export const FACTOR_COLUMNS: { key: FactorKey; label: string }[] = [
+export const FACTOR_COLUMNS: { key: FactorKey; label: string; title?: string }[] = [
   { key: "name", label: "Team" },
   { key: "efg_pct", label: "eFG%" },
-  { key: "tov_pct", label: "TOV%" },
+  { key: "tov_pct", label: "TOV%", title: POSSESSION_TITLES.tov_pct },
   { key: "oreb_pct", label: "OREB%" },
   { key: "dreb_pct", label: "DREB%" },
   { key: "opp_oreb", label: "Opp. OREB" },
@@ -580,7 +590,7 @@ export const FACTOR_COLUMNS: { key: FactorKey; label: string }[] = [
   { key: "fouls_drawn", label: "Fouls drawn" },
   { key: "ft_rate", label: "FT rate" },
   { key: "opp_ft_rate", label: "Opp. FT rate" },
-  { key: "opp_tov_pct", label: "Opp. TOV%" },
+  { key: "opp_tov_pct", label: "Opp. TOV%", title: POSSESSION_TITLES.opp_tov_pct },
 ];
 /** The table opens by eFG%, highest first; rows arrive A to Z, so ties stay A to Z. */
 export const FACTORS_FIRST_SORT: ColumnSort<FactorKey> = { key: "efg_pct", direction: "descending" };

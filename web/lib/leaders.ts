@@ -42,6 +42,8 @@ export type LeaderRow = {
   abbr: string;
   /** The figure as shown: one decimal, a whole count, or one decimal with its sign. */
   value: string;
+  /** Place in the list as leaders.json ranked it on the exact figure; players exactly level share it. */
+  rank: number;
   /** Best game only: "R7 vs OLY" (home) or "R7 @ OLY" (away), and its match page. */
   game?: { text: string; href: string };
 };
@@ -58,6 +60,8 @@ export type LeaderStat = {
 
 export type LeadersProps = {
   stats: LeaderStat[];
+  /** "min 5 games": the games a player needs to be listed (leaders.json min_games), stated on the card. */
+  minimum: string;
 };
 
 /** The all-players column of the same number, where the table has one. */
@@ -96,6 +100,7 @@ export function leadersProps(data: SiteData, photo: (file: string | null) => str
         photo: smallPhoto(p, photo),
         abbr: club(p.club, `Player ${p.code}`).fantasy_code,
         value: write(r.value, format),
+        rank: r.rank,
       };
       if ("game" in r) {
         const opponent = club(r.opponent, `The best game of player ${p.code}`).fantasy_code;
@@ -113,5 +118,5 @@ export function leadersProps(data: SiteData, photo: (file: string | null) => str
       empty: qualifies ? "No player qualifies yet." : `No player has played ${minGames} games yet.`,
     };
   });
-  return { stats };
+  return { stats, minimum: `min ${minGames} ${minGames === 1 ? "game" : "games"}` };
 }

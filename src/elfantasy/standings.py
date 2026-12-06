@@ -1,9 +1,15 @@
 """``standings.json``: the league table, worked out from the season's game results.
 
-Only played regular-season games count. The final score decides who won; every count of points
-uses the standings score, which leaves overtime points out (EuroLeague Bylaws, Article 19.4).
+Only played regular-season games count. The final score decides who won; the order of clubs
+level on wins uses the standings score, which leaves overtime points out (EuroLeague Bylaws,
+Article 19.4). Points scored and allowed per game, and their difference, count every point, overtime
+included, as the match and club pages do.
 Clubs level on wins and games played are ordered by Article 19.5, as written out in
 :meth:`_Order.rank`; clubs still level after every step go by short name, A to Z.
+
+The league publishes places for the full table only. The home-only and away-only tables are ranked
+by win share alone: clubs exactly level on it share a place (the site's ranking rule) and are
+listed by short name, with no tie-break the page does not show.
 """
 
 from __future__ import annotations
@@ -28,8 +34,12 @@ class _Result:
     opponent: str
     home: bool
     won: bool
+    #: Standings score: overtime left out. Used to order level clubs.
     points_for: int
     points_against: int
+    #: Final score: every point, overtime included. Used for the per-game columns.
+    final_for: int
+    final_against: int
 
 
 def _results(games: Iterable[Game]) -> list[_Result]:
@@ -41,8 +51,10 @@ def _results(games: Iterable[Game]) -> list[_Result]:
     out = []
     for g in played:
         home_won = g.home_score > g.away_score
-        out.append(_Result(g.home_code, g.away_code, True, home_won, g.home_standings_score, g.away_standings_score))
-        out.append(_Result(g.away_code, g.home_code, False, not home_won, g.away_standings_score, g.home_standings_score))
+        out.append(_Result(g.home_code, g.away_code, True, home_won, g.home_standings_score, g.away_standings_score,
+                           g.home_score, g.away_score))
+        out.append(_Result(g.away_code, g.home_code, False, not home_won, g.away_standings_score, g.home_standings_score,
+                           g.away_score, g.home_score))
     return out
 
 
@@ -125,15 +137,17 @@ def _overall_order(by_club: dict[str, list[_Result]], names: dict[str, str]) -> 
     return [club for key in sorted(groups) for club in order.rank(sorted(groups[key]))]
 
 
-def _venue_order(by_club: dict[str, list[_Result]], names: dict[str, str]) -> list[str]:
-    """Home or away table: win share (no games counts as .000), difference, wins, short name."""
+def _venue_table(by_club: dict[str, list[_Result]], names: dict[str, str]) -> list[tuple[int, str]]:
+    """Home or away table as (place, club): win share (no games counts as .000); clubs level on it
+    share the place and go by short name."""
 
-    def key(club: str) -> tuple:
+    def share(club: str) -> Fraction:
         results = by_club[club]
-        share = Fraction(_wins(results), len(results)) if results else Fraction(0)
-        return (-share, -_diff(results), -_wins(results), names[club].casefold())
+        return Fraction(_wins(results), len(results)) if results else Fraction(0)
 
-    return sorted(names, key=key)
+    shares = {club: share(club) for club in names}
+    order = sorted(names, key=lambda club: (-shares[club], names[club].casefold()))
+    return [(1 + sum(1 for other in shares.values() if other > shares[club]), club) for club in order]
 
 
 def _per_game(total: int, games: int) -> float | None:
@@ -177,9 +191,9 @@ def _overall_row(club: str, position: int, results: list[_Result]) -> dict:
         **_row(club, position, results),
         "home_record": _record([r for r in results if r.home]),
         "away_record": _record([r for r in results if not r.home]),
-        "points_for_avg": _per_game(_scored(results), games),
-        "points_against_avg": _per_game(sum(r.points_against for r in results), games),
-        "diff_avg": _per_game(_diff(results), games),
+        "points_for_avg": _per_game(sum(r.final_for for r in results), games),
+        "points_against_avg": _per_game(sum(r.final_against for r in results), games),
+        "diff_avg": _per_game(sum(r.final_for - r.final_against for r in results), games),
         "streak": _streak(results),
     }
 
@@ -206,6 +220,6 @@ def build(games: Iterable[Game], short_names: dict[str, str]) -> dict:
     ]}
     for venue, home in (("home", True), ("away", False)):
         at = {club: [r for r in results if r.home == home] for club, results in by_club.items()}
-        tables[venue] = [_row(club, i, at[club]) for i, club in enumerate(_venue_order(at, short_names), 1)]
+        tables[venue] = [_row(club, place, at[club]) for place, club in _venue_table(at, short_names)]
     rounds = [g.round_number for g in games if g.played and g.phase == REGULAR_SEASON]
     return {"after_round": max(rounds, default=None), "tables": tables}

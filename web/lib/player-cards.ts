@@ -103,7 +103,8 @@ export function consistencyCardProps(block: ConsistencyBlock): ConsistencyCardPr
 
 // ---- Shooting percentages ----
 
-export function shootingCardProps(block: ShootingBlock): ShootingCardProps {
+/** `games` is his games played: a player who played but never shot has no percentages, which is not the same as no game. */
+export function shootingCardProps(block: ShootingBlock, games: number): ShootingCardProps {
   const tiles = [
     { label: "Points per shot", value: decimals(block.points_per_shot, 2) },
     { label: "2P%", value: oneDecimal(block.two_pct) },
@@ -114,7 +115,12 @@ export function shootingCardProps(block: ShootingBlock): ShootingCardProps {
   ];
   return {
     tiles,
-    summary: block.true_shooting_pct === null ? NONE : `TS% ${tiles[4].value} · ${tiles[0].value} points per shot`,
+    summary:
+      games === 0
+        ? NONE
+        : block.true_shooting_pct === null
+          ? "No shot tried this season"
+          : `TS% ${tiles[4].value} · ${tiles[0].value} points per shot`,
   };
 }
 

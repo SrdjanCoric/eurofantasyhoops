@@ -4,271 +4,321 @@
   "pir": [
    {
     "player_code": "003469",
-    "value": 23.9,
-    "games": 14
+    "value": 23.3,
+    "games": 15,
+    "rank": 1
    },
    {
     "player_code": "007027",
     "value": 20.9,
-    "games": 12
+    "games": 12,
+    "rank": 2
    },
    {
     "player_code": "010042",
     "value": 20.3,
-    "games": 6
+    "games": 6,
+    "rank": 3
    },
    {
     "player_code": "009846",
     "value": 20.2,
-    "games": 15
+    "games": 15,
+    "rank": 4
    },
    {
     "player_code": "014108",
     "value": 20.1,
-    "games": 15
+    "games": 15,
+    "rank": 5
    }
   ],
   "pts": [
    {
-    "player_code": "003469",
-    "value": 20.2,
-    "games": 14
-   },
-   {
     "player_code": "012640",
     "value": 20.2,
-    "games": 12
+    "games": 12,
+    "rank": 1
+   },
+   {
+    "player_code": "003469",
+    "value": 19.8,
+    "games": 15,
+    "rank": 2
    },
    {
     "player_code": "012774",
-    "value": 19.0,
-    "games": 8
+    "value": 18.9,
+    "games": 9,
+    "rank": 3
    },
    {
     "player_code": "007027",
     "value": 16.8,
-    "games": 12
+    "games": 12,
+    "rank": 4
    },
    {
     "player_code": "012608",
     "value": 16.7,
-    "games": 15
+    "games": 15,
+    "rank": 5
    }
   ],
   "reb": [
    {
-    "player_code": "012796",
-    "value": 8.9,
-    "games": 14
+    "player_code": "000898",
+    "value": 8.6,
+    "games": 15,
+    "rank": 1
    },
    {
-    "player_code": "000898",
-    "value": 8.8,
-    "games": 14
+    "player_code": "012796",
+    "value": 8.6,
+    "games": 15,
+    "rank": 1
    },
    {
     "player_code": "011199",
     "value": 7.7,
-    "games": 10
+    "games": 10,
+    "rank": 3
    },
    {
     "player_code": "014108",
     "value": 7.3,
-    "games": 15
+    "games": 15,
+    "rank": 4
    },
    {
     "player_code": "005791",
     "value": 6.9,
-    "games": 15
+    "games": 15,
+    "rank": 5
    }
   ],
   "oreb": [
    {
     "player_code": "012796",
-    "value": 3.3,
-    "games": 14
+    "value": 3.2,
+    "games": 15,
+    "rank": 1
    },
    {
     "player_code": "011199",
     "value": 3.2,
-    "games": 10
+    "games": 10,
+    "rank": 1
    },
    {
     "player_code": "014108",
     "value": 3.1,
-    "games": 15
+    "games": 15,
+    "rank": 3
    },
    {
     "player_code": "003842",
-    "value": 3.0,
-    "games": 14
+    "value": 2.8,
+    "games": 15,
+    "rank": 4
    },
    {
     "player_code": "011284",
     "value": 2.7,
-    "games": 11
+    "games": 11,
+    "rank": 5
    }
   ],
   "dreb": [
    {
     "player_code": "000898",
-    "value": 6.5,
-    "games": 14
+    "value": 6.3,
+    "games": 15,
+    "rank": 1
    },
    {
     "player_code": "012796",
-    "value": 5.6,
-    "games": 14
+    "value": 5.4,
+    "games": 15,
+    "rank": 2
    },
    {
     "player_code": "005791",
     "value": 4.9,
-    "games": 15
+    "games": 15,
+    "rank": 3
    },
    {
     "player_code": "003469",
-    "value": 4.8,
-    "games": 14
+    "value": 4.7,
+    "games": 15,
+    "rank": 4
    },
    {
     "player_code": "009846",
     "value": 4.7,
-    "games": 15
+    "games": 15,
+    "rank": 5
    }
   ],
   "ast": [
    {
     "player_code": "012608",
     "value": 5.9,
-    "games": 15
+    "games": 15,
+    "rank": 1
    },
    {
     "player_code": "013369",
-    "value": 5.7,
-    "games": 15
+    "value": 5.8,
+    "games": 15,
+    "rank": 2
+   },
+   {
+    "player_code": "009048",
+    "value": 5.2,
+    "games": 14,
+    "rank": 3
    },
    {
     "player_code": "010568",
     "value": 5.1,
-    "games": 14
-   },
-   {
-    "player_code": "009048",
-    "value": 5.1,
-    "games": 13
+    "games": 14,
+    "rank": 4
    },
    {
     "player_code": "014213",
     "value": 5.0,
-    "games": 12
+    "games": 12,
+    "rank": 5
    }
   ],
   "stl": [
    {
     "player_code": "007947",
     "value": 1.7,
-    "games": 13
+    "games": 13,
+    "rank": 1
    },
    {
     "player_code": "015165",
-    "value": 1.6,
-    "games": 13
+    "value": 1.5,
+    "games": 14,
+    "rank": 2
    },
    {
     "player_code": "006739",
     "value": 1.5,
-    "games": 15
-   },
-   {
-    "player_code": "011078",
-    "value": 1.3,
-    "games": 15
+    "games": 15,
+    "rank": 3
    },
    {
     "player_code": "013380",
     "value": 1.3,
-    "games": 11
+    "games": 12,
+    "rank": 4
+   },
+   {
+    "player_code": "012515",
+    "value": 1.3,
+    "games": 11,
+    "rank": 5
    }
   ],
   "blk": [
    {
     "player_code": "015396",
     "value": 1.8,
-    "games": 8
+    "games": 8,
+    "rank": 1
    },
    {
     "player_code": "014108",
     "value": 1.7,
-    "games": 15
+    "games": 15,
+    "rank": 2
    },
    {
     "player_code": "013278",
     "value": 1.5,
-    "games": 13
+    "games": 13,
+    "rank": 3
    },
    {
     "player_code": "012403",
     "value": 1.4,
-    "games": 15
+    "games": 15,
+    "rank": 4
    },
    {
     "player_code": "012788",
     "value": 1.3,
-    "games": 15
+    "games": 15,
+    "rank": 5
    }
   ],
   "min": [
    {
     "player_code": "009846",
     "value": 29.1,
-    "games": 15
+    "games": 15,
+    "rank": 1
    },
    {
     "player_code": "013369",
     "value": 28.4,
-    "games": 15
-   },
-   {
-    "player_code": "003469",
-    "value": 27.9,
-    "games": 14
-   },
-   {
-    "player_code": "011286",
-    "value": 27.6,
-    "games": 14
+    "games": 15,
+    "rank": 2
    },
    {
     "player_code": "008962",
-    "value": 27.5,
-    "games": 12
+    "value": 27.4,
+    "games": 13,
+    "rank": 3
+   },
+   {
+    "player_code": "003469",
+    "value": 27.4,
+    "games": 15,
+    "rank": 4
+   },
+   {
+    "player_code": "002580",
+    "value": 27.2,
+    "games": 14,
+    "rank": 5
    }
   ],
   "fpt": [
    {
     "player_code": "003469",
-    "value": 25.7,
-    "games": 14
+    "value": 25.1,
+    "games": 15,
+    "rank": 1
    },
    {
     "player_code": "010042",
     "value": 22.2,
-    "games": 6
+    "games": 6,
+    "rank": 2
    },
    {
     "player_code": "007027",
     "value": 22.0,
-    "games": 12
+    "games": 12,
+    "rank": 3
    },
    {
     "player_code": "009846",
     "value": 21.4,
-    "games": 15
+    "games": 15,
+    "rank": 4
    },
    {
-    "player_code": "012608",
+    "player_code": "012640",
     "value": 21.3,
-    "games": 15
+    "games": 12,
+    "rank": 5
    }
   ],
   "best_game": [
@@ -276,6 +326,7 @@
     "player_code": "003469",
     "value": 45.1,
     "games": 15,
+    "rank": 1,
     "round": 12,
     "opponent": "TEL",
     "home": false,
@@ -285,6 +336,7 @@
     "player_code": "009846",
     "value": 44.0,
     "games": 15,
+    "rank": 2,
     "round": 3,
     "opponent": "MAD",
     "home": true,
@@ -294,6 +346,7 @@
     "player_code": "012640",
     "value": 42.9,
     "games": 12,
+    "rank": 3,
     "round": 10,
     "opponent": "IST",
     "home": false,
@@ -303,6 +356,7 @@
     "player_code": "007027",
     "value": 40.0,
     "games": 12,
+    "rank": 4,
     "round": 3,
     "opponent": "HTA",
     "home": false,
@@ -312,6 +366,7 @@
     "player_code": "000898",
     "value": 39.6,
     "games": 15,
+    "rank": 5,
     "round": 11,
     "opponent": "MIL",
     "home": false,
@@ -320,110 +375,130 @@
   ],
   "tpm": [
    {
-    "player_code": "015143",
-    "value": 3.1,
-    "games": 12
-   },
-   {
     "player_code": "013403",
     "value": 3.1,
-    "games": 8
+    "games": 8,
+    "rank": 1
+   },
+   {
+    "player_code": "015143",
+    "value": 3.1,
+    "games": 12,
+    "rank": 2
    },
    {
     "player_code": "014213",
     "value": 2.8,
-    "games": 12
+    "games": 12,
+    "rank": 3
    },
    {
     "player_code": "013384",
     "value": 2.7,
-    "games": 15
+    "games": 15,
+    "rank": 4
    },
    {
     "player_code": "006661",
     "value": 2.7,
-    "games": 15
+    "games": 15,
+    "rank": 4
    }
   ],
   "fd": [
    {
     "player_code": "012640",
     "value": 7.7,
-    "games": 12
+    "games": 12,
+    "rank": 1
    },
    {
     "player_code": "009846",
     "value": 6.0,
-    "games": 15
+    "games": 15,
+    "rank": 2
    },
    {
     "player_code": "012608",
     "value": 5.9,
-    "games": 15
+    "games": 15,
+    "rank": 3
    },
    {
     "player_code": "007027",
     "value": 5.7,
-    "games": 12
+    "games": 12,
+    "rank": 4
    },
    {
     "player_code": "008099",
     "value": 4.9,
-    "games": 15
+    "games": 15,
+    "rank": 5
    }
   ],
   "dd": [
    {
     "player_code": "012796",
     "value": 4,
-    "games": 15
+    "games": 15,
+    "rank": 1
    },
    {
     "player_code": "013667",
     "value": 3,
-    "games": 12
+    "games": 12,
+    "rank": 2
    },
    {
     "player_code": "003112",
     "value": 3,
-    "games": 15
+    "games": 15,
+    "rank": 2
    },
    {
     "player_code": "009846",
     "value": 3,
-    "games": 15
+    "games": 15,
+    "rank": 2
    },
    {
     "player_code": "000898",
     "value": 3,
-    "games": 15
+    "games": 15,
+    "rank": 2
    }
   ],
   "pm": [
    {
     "player_code": "015405",
     "value": 12.8,
-    "games": 6
+    "games": 6,
+    "rank": 1
    },
    {
     "player_code": "013380",
     "value": 12.1,
-    "games": 12
+    "games": 12,
+    "rank": 2
    },
    {
     "player_code": "011217",
     "value": 9.2,
-    "games": 15
+    "games": 15,
+    "rank": 3
    },
    {
     "player_code": "010042",
     "value": 8.8,
-    "games": 6
+    "games": 6,
+    "rank": 4
    },
    {
     "player_code": "003469",
     "value": 8.5,
-    "games": 15
+    "games": 15,
+    "rank": 5
    }
   ]
  }

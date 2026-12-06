@@ -181,6 +181,31 @@ describe("the Next five games card's dash cases", () => {
   });
 });
 
+describe("a player who has left his club", () => {
+  it("has no next games, no Next line and no marks to explain, only the club he left and when", () => {
+    const { section, rows, props } = card((d) => {
+      wright(d).left_club_on = "2026-12-03";
+    });
+    expect(rows).toHaveLength(0);
+    expect(props.explanation).toBeNull();
+    expect(section.querySelector(".empty-line")!.textContent).toBe("He left Milan on 3 Dec 2026, so he has no games to come.");
+    expect(props.summary).toBe("Left Milan on 3 Dec 2026");
+  });
+
+  it("shows no fixture, Next line or next-opponent tag on his built page, and the header marks the club he left", async () => {
+    // Justin Anderson's Dubai registration ended on 3 December 2026 (players.json `left_club_on`).
+    const doc = await route("justin-anderson");
+    const next = doc.querySelector('[data-fold-id="pl-next"]')!;
+    expect(next.querySelectorAll(".ng")).toHaveLength(0);
+    expect(next.textContent).not.toMatch(/Next:/);
+    expect(next.textContent).toContain("He left Dubai on 3 Dec 2026, so he has no games to come.");
+    expect(doc.querySelector(".nexttag")).toBeNull();
+    expect(doc.body.textContent).not.toMatch(/next: /);
+    expect(doc.querySelector(".phero .name .club")!.textContent).toMatch(/Dubai Basketballleft$/);
+    expect(doc.querySelector(".phero .name .club .left-club")!.textContent).toBe("left");
+  });
+});
+
 describe("the Next five games explanation", () => {
   it("names his club and is cut to two lines on a phone with a More button that opens it", () => {
     const { section } = card();

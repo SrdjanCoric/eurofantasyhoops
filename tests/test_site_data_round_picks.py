@@ -146,6 +146,18 @@ def test_only_regulars_of_clubs_playing_in_the_round_with_a_position_can_be_pick
         assert sorted(codes(doc[name])) == ["BACK", "REGULAR"]
 
 
+def test_a_player_who_has_left_his_club_is_left_out_of_all_three_lists():
+    world = World()
+    world.add("STAYED", "MAD")
+    world.add("LEFT", "MAD", pir=30.0)
+    world.players[-1]["left_club_on"] = "2026-12-03"
+
+    doc = world.build()
+
+    for name in ("difficulty", "defence", "value"):
+        assert codes(doc[name]) == ["STAYED"]
+
+
 def test_a_player_listed_out_or_not_in_squad_is_left_out_of_all_three_lists_and_other_statuses_stay():
     world = World()
     for code, status in [("OUT", "out"), ("NIS", "not_in_squad"), ("DOUBT", "doubtful"), ("GTD", "gtd"),
@@ -159,7 +171,8 @@ def test_a_player_listed_out_or_not_in_squad_is_left_out_of_all_three_lists_and_
 
     assert {c for name in ("difficulty", "defence", "value") for c in codes(doc[name])} <= {"DOUBT", "GTD", "UNK", "EXP", "FIT"}
     assert not {"OUT", "NIS"} & {c for name in ("difficulty", "defence", "value") for c in codes(doc[name])}
-    assert len(doc["value"]) == 3 and set(codes(doc["value"])) <= {"DOUBT", "GTD", "UNK", "EXP"}
+    # The four left are exactly level on both figures, so all four are listed.
+    assert sorted(codes(doc["value"])) == ["DOUBT", "EXP", "GTD", "UNK"]
 
 
 # --- List 1: best player difficulty --------------------------------------------------------
@@ -270,10 +283,30 @@ def test_list_three_takes_only_games_of_difficulty_three_or_lower_with_a_price_a
     doc = world.build()
 
     assert codes(doc["value"]) == ["OK"]
-    assert len(doc["difficulty"]) == 3
+    # Every player is level on pct and season average, so all six are listed.
+    assert len(doc["difficulty"]) == 6
 
 
-def test_list_three_ties_on_the_shown_value_go_to_the_lower_price_then_name():
+def test_list_three_ranks_on_the_exact_value_not_the_shown_one():
+    world = World()
+    world.add("CHEAP", "MAD", pir=15.0, price=10.0)  # 1.500, shown 1.50
+    world.add("DEAR", "MAD", pir=16.52, price=11.0)  # 1.5018, shown 1.50: higher, despite the price
+
+    assert codes(world.build()["value"]) == ["DEAR", "CHEAP"]
+
+
+def test_a_player_exactly_level_with_the_third_is_listed_too():
+    world = World()
+    world.add("A", "MAD", level=(1, 29))
+    world.add("B", "MAD", level=(1, 20))
+    for code in ("C", "D"):
+        world.add(code, "BAR", level=(2, 10))
+    world.add("E", "BAR", level=(2, 10), pir=9.0)  # level on pct, lower season average
+
+    assert codes(world.build()["difficulty"]) == ["A", "B", "C", "D"]
+
+
+def test_list_three_ties_on_the_value_go_to_the_lower_price_then_name():
     world = World()
     world.add("DEAR", "MAD", pir=10.0, price=10.0)  # 1.00
     world.add("CHEAP", "MAD", pir=9.0, price=9.0)  # 1.00
@@ -333,7 +366,7 @@ def test_the_command_writes_the_picks_in_a_file_of_their_own_with_list_one_from_
     doc = test_site_data.read(tmp_path, "member/round-picks")
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     assert doc["round"] == 16
-    assert all(len(doc[name]) == 3 for name in ("difficulty", "defence", "value"))
+    assert all(len(doc[name]) >= 3 for name in ("difficulty", "defence", "value"))
     own = {p["code"]: p["fixtures"] for p in test_site_data.read(tmp_path, "player-difficulty")["players"]}
     for row in doc["difficulty"]:
         fixture = next(f for f in own[row["player_code"]] if f["round"] == 16)
@@ -362,7 +395,6 @@ def _full_doc() -> dict:
         (lambda d: d["defence"][0].update(rank=0), "$.defence[0].rank"),
         (lambda d: d["defence"][0].pop("value"), "$.defence[0]"),
         (lambda d: d["value"][0].update(price=None), "$.value[0].price"),
-        (lambda d: d["value"].extend([d["value"][0]] * 3), "$.value"),
     ],
 )
 def test_the_round_picks_schema_is_strict(edit, where):

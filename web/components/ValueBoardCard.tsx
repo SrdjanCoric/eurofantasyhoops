@@ -11,7 +11,7 @@ import type { ValueBoardProps } from "@/lib/value-board";
  * the last 5 games. Every visit starts on Season; the choice is not kept. A collapsible section on
  * a phone.
  */
-export default function ValueBoardCard({ season, last5, empty }: ValueBoardProps) {
+export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoardProps) {
   const [recent, setRecent] = useState(false);
   const { rows, summary } = recent ? last5 : season;
   return (
@@ -54,6 +54,7 @@ export default function ValueBoardCard({ season, last5, empty }: ValueBoardProps
         </ScrollFade>
       )}
       <p className="leaders-more">
+        <span className="cs leaders-min">{rule}</span>
         <a className="backlink" href="/prices/#coaches">
           Coaches →
         </a>

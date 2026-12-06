@@ -12,7 +12,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["code", "slug", "fantasy_id", "name", "surname", "club", "position", "shirt_number", "photo_file", "thumb_file"],
+        "required": ["code", "slug", "fantasy_id", "name", "surname", "club", "position", "shirt_number", "photo_file", "thumb_file", "credits", "left_club_on"],
         "properties": {
           "code": {"type": "string", "minLength": 1, "description": "League player code, leading zeros kept."},
           "slug": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "Page slug from data/player-identity.json."},
@@ -23,7 +23,9 @@
           "position": {"enum": ["Guard", "Forward", "Center", null], "description": "The one source of a player's position on the site."},
           "shirt_number": {"type": ["string", "null"], "minLength": 1, "description": "As the feed gives it (\"00\" stays \"00\"), or null."},
           "photo_file": {"type": ["string", "null"], "pattern": "^images/players/[A-Za-z0-9_-]+\\.(png|jpg|webp)$", "description": "The player's photo, relative to the data folder (images/players/<code>.png), or null when there is none."},
-          "thumb_file": {"type": ["string", "null"], "pattern": "^images/players/thumbs/[A-Za-z0-9_-]+\\.webp$", "description": "A 128 x 128 head-and-shoulders crop of the photo (images/players/thumbs/<code>.webp) for small pictures, or null when there is no photo or it could not be cropped."}
+          "thumb_file": {"type": ["string", "null"], "pattern": "^images/players/thumbs/[A-Za-z0-9_-]+\\.webp$", "description": "A 128 x 128 head-and-shoulders crop of the photo (images/players/thumbs/<code>.webp) for small pictures, or null when there is no photo or it could not be cropped."},
+          "credits": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "His price in the fantasy game's current-round data, whether or not he has played this season; null when the game lists none for him."},
+          "left_club_on": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The day the league's people list ended his registration at club, when that entry is no longer active, the day has passed and he is on no other roster: he is no club's player any more, and club is the club he last played for. Null for a player still at his club."}
         }
       }
     }

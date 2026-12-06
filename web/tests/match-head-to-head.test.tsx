@@ -249,6 +249,16 @@ describe("the Players against this opponent cards", () => {
     expect(names(t)).toEqual(["Kostas Papanikolaou", "Bryant Dunston", "Sasha Vezenkov"]);
   });
 
+  it("say under the table that earlier seasons' fantasy points are worked out from the box score", () => {
+    // Tamir Blatt's 15.9 against ASVEL on match/E2026-151 includes past-season games, for which the
+    // game publishes no score.
+    const oly = card(builtMatch(withPair()), "mt-vs-oly")!;
+    expect(text(oly.querySelector("p.note"))).toBe(
+      "Fantasy pts: the fantasy game's own scores this season. Earlier seasons have none, so their points are worked out from the box score with the game's rule: PIR, plus 10% in a win.",
+    );
+    expect(card(builtMatch(withPair()), "mt-vs-asv")!.querySelector("p.note")).toBeNull();
+  });
+
   it("sort on a header click, highest first, and reverse on a second click", () => {
     const { container } = renderMatch(withPair());
     const t = table(container, "mt-vs-oly");

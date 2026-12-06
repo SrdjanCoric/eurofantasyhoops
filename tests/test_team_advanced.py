@@ -129,6 +129,33 @@ def test_a_played_game_with_no_box_score_and_an_unplayed_game_are_left_out_of_ev
     assert with_extra == alone
 
 
+def test_the_export_counts_team_rebounds_turnovers_and_bench_fouls_from_the_official_totals(season, tmp_path):  # noqa: F811
+    played = sorted(
+        (g for g in SEASON_FEED["data"] if g["played"] and "VIR" in (g["local"]["club"]["code"], g["road"]["club"]["code"])),
+        key=lambda g: g["gameCode"],
+    )
+    first = played[0]["gameCode"]
+    other = played[0]["road"]["club"]["code"] if played[0]["local"]["club"]["code"] == "VIR" else played[0]["local"]["club"]["code"]
+    # The players hold 20 defensive rebounds and 18 fouls; the official totals 24 and 19.
+    season.lines = [
+        line("VIR", first, ABASS, defensive_rebounds=20, fouls_committed=18),
+        line(other, first, BALDWIN, offensive_rebounds=10),
+    ]
+    season.totals = [
+        test_site_data.total("VIR", first, defensive_rebounds=24, fouls_committed=19, turnovers=12,
+                             two_points_attempted=50, three_points_attempted=20),
+        test_site_data.total(other, first, offensive_rebounds=11, two_points_attempted=60),
+    ]
+
+    assert test_site_data.run(tmp_path) == 0
+    vir = {r["club"]: r for r in test_site_data.read(tmp_path, "team-advanced")["clubs"]}["VIR"]
+
+    assert value(vir, "dreb_pct") == pytest.approx(100 * 24 / 35)
+    assert value(vir, "opp_oreb") == pytest.approx(11)
+    assert value(vir, "fouls") == pytest.approx(19)
+    assert value(vir, "tov_pct") == pytest.approx(100 * 12 / 82)
+
+
 def test_pace_equals_the_team_ratings_pace_of_every_club(season, tmp_path):  # noqa: F811
     played = sorted(
         (g for g in SEASON_FEED["data"] if g["played"] and "VIR" in (g["local"]["club"]["code"], g["road"]["club"]["code"])),
@@ -136,13 +163,12 @@ def test_pace_equals_the_team_ratings_pace_of_every_club(season, tmp_path):  # n
     )
     first, second = played[0]["gameCode"], played[1]["gameCode"]
     opponent = lambda g: g["road"]["club"]["code"] if g["local"]["club"]["code"] == "VIR" else g["local"]["club"]["code"]
-    season.lines = [
-        line("VIR", first, ABASS, two_points_attempted=10, three_points_attempted=5, free_throws_attempted=10,
-             offensive_rebounds=3, turnovers=4),
-        line("VIR", first, LONATI, two_points_attempted=20, three_points_attempted=15, free_throws_attempted=5,
-             offensive_rebounds=2, turnovers=6),
-        line("VIR", second, ABASS, two_points_attempted=30, three_points_attempted=20, offensive_rebounds=5, turnovers=10),
-        line(opponent(played[0]), first, BALDWIN, two_points_attempted=40, free_throws_attempted=7, turnovers=3),
+    total = test_site_data.total
+    season.totals = [
+        total("VIR", first, two_points_attempted=30, three_points_attempted=20, free_throws_attempted=15,
+              offensive_rebounds=5, turnovers=10),
+        total("VIR", second, two_points_attempted=30, three_points_attempted=20, offensive_rebounds=5, turnovers=10),
+        total(opponent(played[0]), first, two_points_attempted=40, free_throws_attempted=7, turnovers=3),
     ]
 
     assert test_site_data.run(tmp_path) == 0

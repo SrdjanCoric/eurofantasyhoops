@@ -16,6 +16,7 @@ import test_site_data_injuries as sdi
 from elfantasy import basketballsphere as bbs
 from elfantasy import http
 from elfantasy import injury_list as il
+from elfantasy import injury_returns as returns
 from elfantasy.models import Game
 from test_injury_list import TEAMS
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
@@ -120,6 +121,10 @@ def test_a_page_without_a_readable_injury_table_is_unreadable(html, reason):
 DAY = date(2026, 12, 4)
 
 
+def round_and_date(back: bbs.Back) -> tuple:
+    return back.round, back.date
+
+
 @pytest.mark.parametrize(
     "text, back",
     [
@@ -135,47 +140,70 @@ DAY = date(2026, 12, 4)
         ("–", (None, None)),
         ("", (None, None)),
         ("2 weeks", (None, None)),                       # a duration is read only in a club table
-        ("February", (None, None)),
     ],
 )
 def test_back_for_gives_a_round_a_date_both_or_nothing(text, back):
-    assert bbs.when_back(text, DAY, durations=False) == back
+    said = bbs.when_back(text, DAY, durations=False)
+
+    assert round_and_date(said) == back
+    assert said.length is None
 
 
 @pytest.mark.parametrize(
-    "text, day",
+    "text, first, last, words",
     [
-        ("7-9 months", date(2027, 7, 4)),               # the lower bound of a range
-        ("3-4 months", date(2027, 3, 4)),
-        ("2-3 weeks", date(2026, 12, 18)),
-        ("8 weeks", date(2027, 1, 29)),
-        ("2 months", date(2027, 2, 4)),
-        ("10 days", date(2026, 12, 14)),
-        ("One month", date(2027, 1, 4)),
-        ("Six months", date(2027, 6, 4)),
-        ("Approximately three months", date(2027, 3, 4)),
-        ("Expected to miss six weeks", date(2027, 1, 15)),
-        ("two to three weeks", date(2026, 12, 18)),
+        ("Late January 2027", date(2027, 1, 21), date(2027, 1, 31), "late January 2027"),
+        ("February", date(2027, 2, 1), date(2027, 2, 28), "February 2027"),     # the next February
+        ("early March", date(2027, 3, 1), date(2027, 3, 10), "early March 2027"),
+        ("mid-December", date(2026, 12, 11), date(2026, 12, 20), "mid-December 2026"),
+        ("End of April", date(2027, 4, 21), date(2027, 4, 30), "end of April 2027"),
+    ],
+)
+@pytest.mark.parametrize("durations", [False, True])
+def test_a_month_in_either_table_is_a_window_of_days_with_its_own_words(text, first, last, words, durations):
+    said = bbs.when_back(text, DAY, durations=durations)
+
+    assert said.window == returns.Window(first, last, words)
+    assert round_and_date(said) == (None, None)
+
+
+@pytest.mark.parametrize(
+    "text, length",
+    [
+        ("7-9 months", "7–9 months"),
+        ("3-4 months", "3–4 months"),
+        ("2-3 weeks", "2–3 weeks"),
+        ("8 weeks", "8 weeks"),
+        ("2 months", "2 months"),
+        ("10 days", "10 days"),
+        ("One month", "1 month"),
+        ("Six months", "6 months"),
+        ("Approximately three months", "about 3 months"),
+        ("Expected to miss six weeks", "6 weeks"),
+        ("two to three weeks", "2–3 weeks"),
+        ("Several months", "several months"),
         ("Reassessment in two weeks", None),           # a check-up is not a return
         ("Will be re-evaluated in 2 weeks", None),
         ("Check-up in one month", None),
-        ("February", None),
-        ("Several months", None),
         ("–", None),
         ("", None),
     ],
 )
-def test_expected_return_in_a_club_table_reads_a_duration_from_the_as_of_day(text, day):
-    assert bbs.when_back(text, DAY, durations=True) == (None, day)
+def test_a_club_tables_length_of_absence_is_kept_as_a_length_and_never_counted_from_the_as_of_day(text, length):
+    said = bbs.when_back(text, DAY, durations=True)
+
+    assert (said.length.text() if said.length else None) == length
+    assert round_and_date(said) == (None, None)
+    assert said.window is None
 
 
 def test_a_club_table_still_reads_a_round_or_a_date():
-    assert bbs.when_back("Round 15", DAY, durations=True) == (15, None)
-    assert bbs.when_back("12 Dec", DAY, durations=True) == (None, date(2026, 12, 12))
+    assert round_and_date(bbs.when_back("Round 15", DAY, durations=True)) == (15, None)
+    assert round_and_date(bbs.when_back("12 Dec", DAY, durations=True)) == (None, date(2026, 12, 12))
 
 
 def test_a_month_added_to_the_end_of_a_month_stops_at_the_last_day():
-    assert bbs.when_back("One month", date(2027, 1, 31), durations=True) == (None, date(2027, 2, 28))
+    assert returns.add(date(2027, 1, 31), 1, "month") == date(2027, 2, 28)
 
 
 # --- The claims its rows give -------------------------------------------------------
@@ -297,38 +325,45 @@ def test_a_dash_or_empty_injury_cell_gives_no_injury_type():
 # --- Which rounds a claim covers ------------------------------------------------------
 
 
+def ret(round=None, date=None, *, round_to=None, date_to=None, at_least=False, season_over=False) -> dict:
+    """An ``expected_return`` as ``injuries.json`` holds it."""
+    return {"round": round, "round_to": round_to, "date": date, "date_to": date_to, "at_least": at_least,
+            "season_over": season_over}
+
+
 @pytest.mark.parametrize(
     "status, back, league_wide, rounds, open_ended, expected_return, note",
     [
-        ("Out", "Round 17", True, [15, 16], False, {"round": 17, "date": None, "season_over": False},
+        ("Out", "Round 17", True, [15, 16], False, ret(17),
          "Achilles. Out of rounds 15–16. Expected back in round 17."),
-        ("Out", "Round 16", True, [15], False, {"round": 16, "date": None, "season_over": False},
+        ("Out", "Round 16", True, [15], False, ret(16),
          "Achilles. Out of round 15. Expected back in round 16."),
-        ("Out", "Round 17 (24 Dec)", True, [15, 16], False,
-         {"round": 17, "date": "2026-12-24", "season_over": False},
+        ("Out", "Round 17 (24 Dec)", True, [15, 16], False, ret(17, "2026-12-24"),
          "Achilles. Out of rounds 15–16. Expected back on 24 Dec."),
         # A date only: up to the round before his club's first game on or after it.
-        ("Out", "24 Dec", True, [15, 16], False, {"round": None, "date": "2026-12-24", "season_over": False},
+        ("Out", "24 Dec", True, [15, 16], False, ret(date="2026-12-24"),
          "Achilles. Out of rounds 15–16. Expected back on 24 Dec."),
-        ("Out", "25 Dec", True, [15, 16, 17], False, {"round": None, "date": "2026-12-25", "season_over": False},
+        ("Out", "25 Dec", True, [15, 16, 17], False, ret(date="2026-12-25"),
          "Achilles. Out of rounds 15–17. Expected back on 25 Dec."),
-        # No game on or after the date: open-ended, and "back on" that date would contradict it.
-        ("Out", "12 March 2027", True, [15], True, {"round": None, "date": "2027-03-12", "season_over": False},
-         "Achilles. Out for the rest of the season."),
+        # A month: up to the round before the club's first game in it.
+        ("Out", "Late December", True, [15, 16], False, ret(date="2026-12-21", date_to="2026-12-31"),
+         "Achilles. Out of rounds 15–16. Expected back in late December 2026."),
+        # No game on or after the date: open-ended, and the note says the date falls after it.
+        ("Out", "12 March 2027", True, [15], True, ret(date="2027-03-12"),
+         "Achilles. Out of round 15. Expected back on 12 Mar 2027, after the club's last game."),
         ("Out", "Unconfirmed", True, [15], True, None, "Achilles. Out with no return date."),
         ("Out", "", True, [15], True, None, "Achilles. Out with no return date."),
-        # A club table's duration counts from the as-of day: 4 Dec + 2 weeks = 18 Dec, round 17.
-        ("Out", "2-3 weeks", False, [15, 16], False, {"round": None, "date": "2026-12-18", "season_over": False},
-         "Achilles. Out of rounds 15–16. Expected back on 18 Dec."),
+        # A club table's length has no starting day on the page: it stays a length, with no date.
+        ("Out", "2-3 weeks", False, [15], True, None, "Achilles. Out of round 15. Out for 2–3 weeks."),
         ("Out", "Reassessment in two weeks", False, [15], True, None, "Achilles. Out with no return date."),
         # Any other status speaks about the next round only, whatever "Back for" says.
-        ("Doubtful", "Round 17", True, [15], False, {"round": 17, "date": None, "season_over": False},
+        ("Doubtful", "Round 17", True, [15], False, ret(17),
          "Achilles. Doubtful for round 15. Expected back in round 17."),
         ("Day to day", "Unconfirmed", True, [15], False, None, "Achilles. Game-time decision for round 15."),
-        ("Cleared", "Round 15", False, [15], False, {"round": 15, "date": None, "season_over": False},
+        ("Cleared", "Round 15", False, [15], False, ret(15),
          "Achilles. Expected to play in round 15. Expected back in round 15."),
-        ("Mystery", "Round 18", True, [15], False, {"round": 18, "date": None, "season_over": False},
-         "Achilles. On the injury report for round 15. No details given. Expected back in round 18."),
+        ("Mystery", "Round 18", True, [15], False, ret(18),
+         "Achilles. On the injury report for round 15. Expected back in round 18."),
     ],
 )
 def test_the_rounds_a_claim_covers_follow_back_for_only_when_out(
@@ -425,19 +460,19 @@ def test_a_single_attempt_asks_the_page_once_and_does_not_retry(monkeypatch, tmp
 @pytest.mark.parametrize("text", ["99999 months", "99999999 weeks", "99999999999 days", "25 months",
                                   "105 weeks", "731 days"])
 def test_a_duration_over_the_cap_is_unknown(text):
-    assert bbs.when_back(text, DAY, durations=True) == (None, None)
+    assert bbs.when_back(text, DAY, durations=True) == bbs.Back()
 
 
-@pytest.mark.parametrize("text, day", [("24 months", date(2028, 12, 4)), ("104 weeks", date(2028, 12, 1)),
-                                       ("730 days", date(2028, 12, 3))])
-def test_a_duration_at_the_cap_is_read(text, day):
-    assert bbs.when_back(text, DAY, durations=True) == (None, day)
+@pytest.mark.parametrize("text", ["24 months", "104 weeks", "730 days"])
+def test_a_duration_at_the_cap_is_read(text):
+    assert bbs.when_back(text, DAY, durations=True).length.text() == text
 
 
-@pytest.mark.parametrize("text", ["Re-evaluation on 12 Dec", "Reassessment before Round 17", "Check-up round 16"])
+@pytest.mark.parametrize("text", ["Re-evaluation on 12 Dec", "Reassessment before Round 17", "Check-up round 16",
+                                  "Reassessment in late January"])
 def test_a_check_up_phrase_is_unknown_even_with_a_date_or_round(text):
-    assert bbs.when_back(text, DAY, durations=False) == (None, None)
-    assert bbs.when_back(text, DAY, durations=True) == (None, None)
+    assert bbs.when_back(text, DAY, durations=False) == bbs.Back()
+    assert bbs.when_back(text, DAY, durations=True) == bbs.Back()
 
 
 def test_a_return_round_outside_the_season_is_unknown_and_the_build_goes_on():
@@ -488,12 +523,12 @@ def test_a_long_injury_cell_is_cut_at_a_word_boundary_to_sixty_characters():
     assert len(claim.injury_type) <= 60
 
 
-def test_an_out_claim_returning_after_the_last_game_says_out_for_the_rest_of_the_season():
+def test_an_out_claim_returning_after_the_last_game_says_so_and_not_that_his_season_is_over():
     entry = entries(row(back="12 March 2027"))["P1"]
 
-    # The date stays in expected_return; the note does not also say he is expected back.
-    assert entry["note"] == "Achilles. Out for the rest of the season."
-    assert entry["expected_return"]["date"] == "2027-03-12"
+    # The page gives a date, not the end of his season.
+    assert entry["note"] == "Achilles. Out of round 15. Expected back on 12 Mar 2027, after the club's last game."
+    assert entry["expected_return"] == ret(date="2027-03-12")
 
 
 # --- Second review fixes ---------------------------------------------------------------
@@ -507,21 +542,14 @@ def _open_ended_decider() -> il.Reading:
     return il.Reading(il.BASKETNEWS, read=True, claims=[claim])
 
 
-@pytest.mark.parametrize(
-    "back, text",
-    [
-        # A date in the year after the season starts carries its year.
-        ("5 Jan", "Knee injury. Out with no return date. Expected back on 5 Jan 2027."),
-        ("Round 18", "Knee injury. Out with no return date. Expected back in round 18."),
-        ("12 March 2027", "Knee injury. Out for the rest of the season."),
-    ],
-)
-def test_rest_of_the_season_needs_the_return_itself_to_be_after_the_last_game(back, text):
+@pytest.mark.parametrize("back", ["5 Jan", "Round 18", "12 March 2027", "Late January 2027"])
+def test_a_return_from_a_source_the_row_does_not_link_to_is_left_out(back):
     sphere = reading(row(back=back, injury="Knee"))
     entry = il.build([_open_ended_decider(), sphere], GAMES, NAMES)["entries"][0]
 
     assert entry["source"]["name"] == "BasketNews"
-    assert entry["note"] == text
+    assert entry["note"] == "Knee injury. Out with no return date."
+    assert entry["expected_return"] is None
 
 
 def test_a_page_over_two_megabytes_is_unreadable_before_it_is_parsed():

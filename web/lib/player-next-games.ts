@@ -7,6 +7,8 @@ import { signedOneDecimal } from "@/lib/player-season";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, Player, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
+import { shortDate } from "@/lib/prices";
+import { topWithTies } from "@/lib/ranking";
 
 type Image = (file: string | null) => string | null;
 
@@ -80,10 +82,19 @@ function matchup(points: number | null): Matchup | null {
   return { text, tone: sign > 0 ? "up" : sign < 0 ? "dn" : "zero" };
 }
 
-/** His current club's first five unplayed fixtures with the four marks of the card. */
+/** "He left Milan on 3 Dec 2026, so he has no games to come.": the card of a player whose registration ended. */
+export const leftClubLine = (club: string, day: string) => `He left ${club} on ${shortDate(day)}, so he has no games to come.`;
+
+/**
+ * His current club's first five unplayed fixtures with the four marks of the card. A player who has
+ * left his club (players.json `left_club_on`) has none of its games: the card says when he left.
+ */
 export function nextGamesCardProps(data: SiteData, code: string, image: Image): NextGamesCardProps {
   const { player, clubOf, position } = lookups(data, code);
   const own = clubOf(player.club);
+  if (player.left_club_on !== null) {
+    return { explanation: null, rows: [], empty: leftClubLine(own.short_name, player.left_club_on), summary: `Left ${own.short_name} on ${shortDate(player.left_club_on)}` };
+  }
   const explanation = SHOW_PREDICTIONS
     ? "Matchup = fantasy points he gains or loses against this opponent. Difficulty = how strong the " +
       `opponent is, 1 (easy) to 5 (hard), with ${own.short_name}'s win chance. Defence = how well the opponent ` +
@@ -135,12 +146,14 @@ export function defenceCardProps(data: SiteData, code: string, image: Image): De
     const c = clubOf(club);
     return { club, abbr: c.fantasy_code, crest: image(c.crest_file), value: numberText(value, 1), chip: `${numberText(value, 1)} fantasy pts` };
   };
-  const easiest = [...valued].sort((a, b) => b.value - a.value || byRank(a, b)).slice(0, LIST_LENGTH);
+  // The site's ranking rule: a club level with the last one listed is listed too.
+  const easiest = topWithTies([...valued].sort((a, b) => b.value - a.value || byRank(a, b)), LIST_LENGTH, (c) => c.value);
   const taken = new Set(easiest.map((e) => e.club));
-  const toughest = valued
-    .filter((c) => !taken.has(c.club))
-    .sort((a, b) => a.value - b.value || byRank(a, b))
-    .slice(0, LIST_LENGTH);
+  const toughest = topWithTies(
+    valued.filter((c) => !taken.has(c.club)).sort((a, b) => a.value - b.value || byRank(a, b)),
+    LIST_LENGTH,
+    (c) => c.value,
+  );
   const easy = easiest.map(line);
   const hard = toughest.map(line);
   const parts = [

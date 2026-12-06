@@ -58,15 +58,21 @@ def test_a_club_with_no_standings_row_has_no_place():
 # --- Point difference ------------------------------------------------------------------
 
 
-def test_the_point_difference_totals_the_standings_scores_and_matches_the_per_game_average(season, tmp_path):
+def test_the_point_difference_totals_the_standings_scores_of_the_regular_season(season, tmp_path):
     clubs = written(tmp_path)["clubs"]
-    table = test_site_data.read(tmp_path, "standings")["tables"]["all"]
+    totals: dict[str, int] = {}
+    for g in season.feed["games"]["data"]:
+        if not g["played"] or g["phaseType"]["code"] != "RS":
+            continue
+        home, away = g["local"], g["road"]
+        diff = home["standingsScore"] - away["standingsScore"]
+        totals[home["club"]["code"]] = totals.get(home["club"]["code"], 0) + diff
+        totals[away["club"]["code"]] = totals.get(away["club"]["code"], 0) - diff
 
-    for row in table:
-        games = row["wins"] + row["losses"]
-        assert games > 0
-        assert round(clubs[row["club"]]["point_difference"] / games, 1) == row["diff_avg"]
-        assert isinstance(clubs[row["club"]]["point_difference"], int)
+    assert totals
+    for code, total in totals.items():
+        assert clubs[code]["point_difference"] == total
+        assert isinstance(clubs[code]["point_difference"], int)
 
 
 def test_the_point_difference_leaves_overtime_and_other_phases_out(season, tmp_path):
@@ -189,7 +195,6 @@ def test_the_committed_sample_agrees_with_its_standings_and_injury_list():
     for row in table:
         club = pages[row["club"]]
         assert club["place"] == row["position"]
-        assert round(club["point_difference"] / (row["wins"] + row["losses"]), 1) == row["diff_avg"]
     for code, club in pages.items():
         own = {e["player_code"] for e in entries if e["club"] == code and e["player_code"] in players}
         assert {r["player_code"] for r in club["injuries"]} == own

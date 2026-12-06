@@ -22,7 +22,8 @@ export function buildSearchIndex(data: SiteData, image: (file: string | null) =>
   const players = data.players.map<SearchEntry>((p) => ({
     kind: "player",
     name: p.name,
-    sub: [abbreviation.get(p.club)!, p.position?.[0]].filter(Boolean).join(" · "),
+    // A player who has left his club (players.json `left_club_on`) is marked, as the players table does.
+    sub: [abbreviation.get(p.club)!, p.position?.[0], p.left_club_on !== null && "left"].filter(Boolean).join(" · "),
     href: `/player/${p.slug}/`,
     image: smallPhoto(p, image),
   }));

@@ -17,7 +17,7 @@ import logging
 from dataclasses import dataclass, field
 from typing import Iterable
 
-from . import identity, overrides, prices
+from . import config, identity, overrides, prices
 from .models import Player
 
 log = logging.getLogger(__name__)
@@ -79,6 +79,32 @@ def join(players: Iterable[Player]) -> dict[str, FantasyValues]:
                       "fantasy-positions.json, so he has no current price, ownership or points")
         out[player.code] = _values(fantasy_id, row, history)
     return out
+
+
+def line_points(season: str, *, ttl: int | None = None) -> dict[tuple[str, int], float]:
+    """(league player code, round) -> the fantasy game's own points for his line, for every
+    player the identity file links to a fantasy id, in every round the game has scored.
+
+    Read from the game (:func:`.prices.player_round_scores`, cached for ``ttl`` seconds). The game
+    covers the current season only, so any other season has none."""
+    if season != config.CURRENT_SEASON:
+        return {}
+    codes = {int(e["fantasy_id"]): e["code"] for e in identity.load_identity()["players"]
+             if e.get("fantasy_id") is not None}
+    by_id = prices.player_round_scores(sorted(codes), ttl=ttl)
+    return {
+        (codes[fantasy_id], number): points
+        for fantasy_id, rounds in by_id.items() if fantasy_id in codes
+        for number, points in rounds.items()
+    }
+
+
+def coach_points(season: str, ids: Iterable[int], *, ttl: int | None = None) -> dict[int, dict[int, float]]:
+    """Fantasy id -> round -> the game's own score of a head coach, read like a player's
+    (:func:`.prices.player_round_scores`); none for a season the game does not cover."""
+    if season != config.CURRENT_SEASON:
+        return {}
+    return prices.player_round_scores(sorted(set(ids)), ttl=ttl)
 
 
 def _id(row: dict) -> int | None:

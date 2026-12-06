@@ -125,14 +125,14 @@ describe("the clubs table", () => {
 
   it("colours a defence rank chip by league fifths of the ranked clubs, and leaves PIR scored's neutral", () => {
     const v = renderDefence();
-    const chip = (col: number, rank: number) =>
-      v.clubRows().map((r) => r.cells[col].querySelector(".fdr")!).find((c) => text(c) === String(rank))!;
+    const chips = (col: number) => v.clubRows().map((r) => r.cells[col].querySelector(".fdr")!);
 
+    // Clubs exactly level share a rank, so each chip is checked against its own rank: fifths of 20.
     for (const col of [2, 4, 6, 8]) {
-      const bands = Array.from({ length: 20 }, (_, i) => chip(col, i + 1).className);
-      expect(bands).toEqual([1, 2, 3, 4, 5].flatMap((f) => Array(4).fill(`fdr f${f}`)));
+      for (const c of chips(col)) expect(c.className).toBe(`fdr f${Math.ceil((Number(text(c)) * 5) / 20)}`);
+      expect(new Set(chips(col).map((c) => c.className)).size).toBe(5);
     }
-    expect(Array.from({ length: 20 }, (_, i) => chip(10, i + 1).className)).toEqual(Array(20).fill("fdr nd"));
+    expect(chips(10).map((c) => c.className)).toEqual(Array(20).fill("fdr nd"));
   });
 
   it("works the colour bands out from the clubs ranked, not a fixed twenty", () => {

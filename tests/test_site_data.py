@@ -20,7 +20,7 @@ import jsonschema
 import pytest
 import requests
 
-from elfantasy import analyze, api, cli, config, domestic, gamelog, identity, injury_list, playbyplay, shots, site_data
+from elfantasy import analyze, api, cli, config, domestic, fantasy_join, gamelog, identity, injury_list, playbyplay, shots, site_data
 from elfantasy.models import Game
 
 SAMPLES = Path(__file__).parent / "samples"
@@ -65,6 +65,12 @@ class League:
         self.season = "E2026"
         #: The cache lifetime each box-score read was asked for.
         self.ttls: list[int | None] = []
+        #: The official team totals the box-score reader returns for the season.
+        self.totals: list[gamelog.TeamTotal] = []
+        #: The fantasy game's own score of a line: (player code, round) -> points.
+        self.line_points: dict[tuple[str, int], float] = {}
+        #: Head coach's fantasy id -> round -> the game's own score.
+        self.coach_points: dict[int, dict[int, float]] = {}
 
     def rows(self, name: str, code: str) -> list[dict]:
         """The sample rows of ``name`` for player or game ``code``."""
@@ -92,6 +98,13 @@ def league(monkeypatch) -> League:
     monkeypatch.setattr(api, "get_json", get_json)
     monkeypatch.setattr(api, "get_player_stats", lambda *a, **k: [])
     monkeypatch.setattr(gamelog, "fetch", fetch)
+    monkeypatch.setattr(
+        gamelog, "fetch_season",
+        lambda season, games, **kwargs: (fetch(season, games, **kwargs), list(served.totals) if season == served.season else []),
+    )
+    monkeypatch.setattr(fantasy_join, "line_points", lambda *a, **k: dict(served.line_points))
+    monkeypatch.setattr(fantasy_join, "coach_points",
+                        lambda season, ids, **k: {i: served.coach_points[i] for i in ids if i in served.coach_points})
     monkeypatch.setattr(
         shots, "fetch", lambda season, games, **kwargs: list(served.shots) if season == served.season else []
     )
@@ -122,6 +135,12 @@ def line(code: str, name: str, club: str, game_code: int, rnd: int) -> gamelog.L
         pir=5.0, points=4.0, rebounds=2.0, assists=1.0, steals=0.0, turnovers=1.0, blocks=0.0,
         fouls_drawn=1.0, fouls_committed=2.0,
     )
+
+
+def total(club: str, game_code: int, rnd: int = 1, **numbers: float) -> gamelog.TeamTotal:
+    """An official team total of ``club`` in game ``game_code``; every number not given is 0."""
+    zero = {f.name: 0.0 for f in dataclasses.fields(gamelog.TeamTotal) if f.type in ("float", float)}
+    return gamelog.TeamTotal(team_code=club, game_code=game_code, round_number=rnd, **{**zero, **numbers})
 
 
 def with_identity(monkeypatch, tmp_path: Path, edit) -> None:
@@ -270,7 +289,8 @@ def test_players_are_every_rostered_player_in_code_order_with_identity_and_posit
     assert list(by_code["012606"].items()) == [
         ("code", "012606"), ("slug", "mckinley-wright-iv"), ("fantasy_id", 4096),
         ("name", "McKinley Wright IV"), ("surname", "Wright IV"), ("club", "DUB"),
-        ("position", "Guard"), ("shirt_number", "00"), ("photo_file", None), ("thumb_file", None),
+        ("position", "Guard"), ("shirt_number", "00"), ("credits", 10.7), ("left_club_on", None),
+        ("photo_file", None), ("thumb_file", None),
     ]
     assert by_code["013699"]["shirt_number"] is None
     assert by_code["013699"]["surname"] == "Clark III"
@@ -279,6 +299,17 @@ def test_players_are_every_rostered_player_in_code_order_with_identity_and_posit
         assert player["slug"] == entries[player["code"]]["slug"]
         assert player["fantasy_id"] == entries[player["code"]]["fantasy_id"]
         assert player["position"] in ("Guard", "Forward", "Center")
+
+
+def test_a_player_with_a_price_but_no_game_this_season_still_has_his_credits(league, tmp_path):
+    league.lines = []
+    assert run(tmp_path) == 0
+
+    players = {p["code"]: p for p in read(tmp_path, "players")["players"]}
+
+    # No line at all this season, so all-players.json has no row for him; players.json has his price.
+    assert "012606" not in {r["code"] for r in read(tmp_path, "all-players")["players"]}
+    assert players["012606"]["credits"] == 10.7
 
 
 def test_the_season_and_no_cache_flags_reach_the_league_load(league, tmp_path):
@@ -401,7 +432,7 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 6, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 5, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 5, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "rising-minutes.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-pages.schema.json": 4, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
+OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 6, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 5, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 6, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "rising-minutes.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-pages.schema.json": 4, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
@@ -451,7 +482,7 @@ def test_a_box_score_player_on_no_roster_is_listed_at_the_club_of_his_latest_lin
     assert players["000796"] == {
         "code": "000796", "slug": "nikola-mirotic", "fantasy_id": 3773, "name": "Nikola Mirotic",
         "surname": "Mirotic", "club": "ULK", "position": None, "shirt_number": None,
-        "photo_file": None, "thumb_file": None,
+        "photo_file": None, "thumb_file": None, "credits": 11.6, "left_club_on": None,
     }
     assert players["012606"]["club"] == "DUB" and players["012606"]["shirt_number"] == "25"
     assert len(players) == len({r["person"]["code"] for r in sample_players()}) + 1
@@ -669,3 +700,11 @@ def test_the_export_creates_changes_or_deletes_no_file_in_the_repository(league,
 
     assert snapshot(REPO) == before
     assert sorted(p.name for p in (tmp_path / "out").iterdir()) == TOP_LEVEL
+
+
+def test_the_games_own_score_of_a_line_is_the_fantasy_points_the_export_shows(league, tmp_path):
+    league.lines = [line("011196", "SAMPLE, PLAYER", "BAR", 1, 1)]
+    league.line_points = {("011196", 1): 8.0}
+    assert run(tmp_path) == 0
+    rows = {r["code"]: r for r in read(tmp_path, "all-players")["players"]}
+    assert rows["011196"]["fantasy_points"] == 8.0

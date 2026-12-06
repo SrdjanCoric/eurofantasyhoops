@@ -13,7 +13,7 @@
       "required": ["value", "rank"],
       "properties": {
         "value": {"type": ["number", "null"], "description": "Fantasy points per game opponents at this position score against the club; 0 when none has played against it; null when the club has played no game."},
-        "rank": {"type": ["integer", "null"], "minimum": 1, "description": "Clubs ordered by value, highest first (1 gives up the most, the softest defence); clubs level on the unrounded value go by club code A to Z; null when the club has played no game."}
+        "rank": {"type": ["integer", "null"], "minimum": 1, "description": "1 plus the number of clubs with a higher value (1 gives up the most, the softest defence); clubs exactly level on the unrounded value share a rank; null when the club has played no game."}
       }
     },
     "pir": {
@@ -22,7 +22,7 @@
       "required": ["value", "rank"],
       "properties": {
         "value": {"type": ["number", "null"], "description": "PIR per game; null when the club has played no game."},
-        "rank": {"type": ["integer", "null"], "minimum": 1, "description": "Clubs ordered by value, highest first; clubs level on the unrounded value go by club code A to Z; null when the club has played no game."}
+        "rank": {"type": ["integer", "null"], "minimum": 1, "description": "1 plus the number of clubs with a higher value; clubs exactly level on the unrounded value share a rank; null when the club has played no game."}
       }
     }
   },

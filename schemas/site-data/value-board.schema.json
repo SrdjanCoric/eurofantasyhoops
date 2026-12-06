@@ -10,11 +10,12 @@
     "row": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player_code", "credits", "fantasy_points_avg", "games", "ratio"],
+      "required": ["player_code", "rank", "credits", "fantasy_points_avg", "games", "ratio"],
       "properties": {
         "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+        "rank": {"type": "integer", "minimum": 1, "description": "1 plus the number of players in the pool with a higher exact ratio; players exactly level share it."},
         "credits": {"type": "number", "exclusiveMinimum": 0, "description": "His current price in the fantasy game, one decimal."},
-        "fantasy_points_avg": {"type": "number", "description": "Fantasy points per game, one decimal: PIR plus a tenth of its size in a win, over the games he was on court in (all this season's in rows, his last 5 in last5_rows)."},
+        "fantasy_points_avg": {"type": "number", "description": "Fantasy points per game, one decimal: the fantasy game's own score of each line (the box-score rule where it has none), over the games he was on court in (all this season's in rows, his last 5 in last5_rows)."},
         "games": {"type": "integer", "minimum": 1, "description": "His games played this season: games he was on court in."},
         "ratio": {"type": "number", "description": "fantasy_points_avg divided by credits, from the unrounded figures, two decimals."}
       }
@@ -24,14 +25,12 @@
     "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to be listed: 9."},
     "rows": {
       "type": "array",
-      "maxItems": 12,
-      "description": "Up to twelve players with min_games or more games and a current price above zero: the ratio as shown highest first, then more fantasy points per game, then display name A to Z ignoring capitals and accents. A player with no price is not listed. Empty when nobody qualifies.",
+      "description": "The players with min_games or more games, a current price above zero and not out on the injury list, ranked on the exact ratio: the twelve best ranks, so every player level with the twelfth is listed too; inside a shared rank, more fantasy points per game, then display name A to Z ignoring capitals and accents. Empty when nobody qualifies.",
       "items": {"$ref": "#/$defs/row"}
     },
     "last5_rows": {
       "type": "array",
-      "maxItems": 12,
-      "description": "The same board over each player's last 5 games played by tip-off: up to twelve players from the same pool as rows, without those none of whose last 5 games is among his club's last 3 played games, in the same order. Empty when nobody qualifies.",
+      "description": "The same board over each player's last 5 games played by tip-off, from the same pool as rows, without those none of whose last 5 games is among his club's last 3 played games, ranked the same way. Empty when nobody qualifies.",
       "items": {"$ref": "#/$defs/row"}
     }
   }

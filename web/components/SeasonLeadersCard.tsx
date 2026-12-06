@@ -7,7 +7,7 @@ import { FIRST_STAT, fullListHref, type LeadersProps } from "@/lib/leaders";
 import type { LeaderKey } from "@/lib/site-data";
 
 /** The dashboard's "Season leaders" card: a statistic picker over its top five. A collapsible section on a phone. */
-export default function SeasonLeadersCard({ stats }: LeadersProps) {
+export default function SeasonLeadersCard({ stats, minimum }: LeadersProps) {
   const [key, setKey] = useState<LeaderKey>(FIRST_STAT);
   const chosen = stats.find((s) => s.key === key)!;
   return (
@@ -33,11 +33,11 @@ export default function SeasonLeadersCard({ stats }: LeadersProps) {
         <p className="empty-line">{chosen.empty}</p>
       ) : (
         <div className="list">
-          {chosen.rows.map((r, i) =>
+          {chosen.rows.map((r) =>
             // A Best game row holds two links, the player and the match, so the row itself is not one.
             r.game ? (
               <div key={r.href} className="lr">
-                <span className="rk">{i + 1}</span>
+                <span className="rk">{r.rank}</span>
                 <a className="who" href={r.href}>
                   <PlayerPhoto name={r.name} src={r.photo} />
                   <span className="nm">{r.name}</span>
@@ -50,7 +50,7 @@ export default function SeasonLeadersCard({ stats }: LeadersProps) {
               </div>
             ) : (
               <a key={r.href} className="lr" href={r.href}>
-                <span className="rk">{i + 1}</span>
+                <span className="rk">{r.rank}</span>
                 <PlayerPhoto name={r.name} src={r.photo} />
                 <span className="nm">{r.name}</span>
                 <span className="mt">{r.abbr}</span>
@@ -61,6 +61,7 @@ export default function SeasonLeadersCard({ stats }: LeadersProps) {
         </div>
       )}
       <p className="leaders-more">
+        <span className="cs leaders-min">{minimum}</span>
         <a className="backlink" href={fullListHref(key)}>
           Full list →
         </a>

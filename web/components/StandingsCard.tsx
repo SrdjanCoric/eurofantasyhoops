@@ -15,7 +15,8 @@ const VENUES: { venue: Exclude<Venue, "all">; label: string; Icon: () => React.J
   { venue: "away", label: "Away games only", Icon: AwayIcon },
 ];
 
-function CompactTable({ rows }: { rows: CardRow[] }) {
+/** `zones`: colour the playoff and play-in places; only the full table has them (the league publishes no home or away places). */
+function CompactTable({ rows, zones }: { rows: CardRow[]; zones: boolean }) {
   return (
     <div className="tw">
       <table className="dt plain compact" data-nosort="">
@@ -30,7 +31,7 @@ function CompactTable({ rows }: { rows: CardRow[] }) {
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.club} className={zoneClass(r.position)}>
+            <tr key={r.club} className={zones ? zoneClass(r.position) : undefined}>
               <td>
                 <a className="who" href={r.team.href}>
                   <ClubCrest abbreviation={r.team.abbr} src={r.team.crest} />
@@ -115,19 +116,23 @@ export default function StandingsCard({ afterRound, tables, rounds, firstRound, 
         className="card s3 fillcard standings"
       >
         <div className="fill scroll st-table" hidden={schedule} ref={table}>
-          <CompactTable rows={tables[venue]} />
+          <CompactTable rows={tables[venue]} zones={venue === "all"} />
         </div>
         <StandingsSchedule rounds={rounds} round={round} onRound={setRound} shown={schedule} />
         <div className="legend st-legend" style={schedule ? { visibility: "hidden" } : undefined}>
           Form <FormSquares results={["W", "L"]} />
-          <span>
-            <i className="z1" />
-            Playoffs (1–6)
-          </span>
-          <span>
-            <i className="z2" />
-            Play-in (7–10)
-          </span>
+          {venue === "all" && (
+            <>
+              <span>
+                <i className="z1" />
+                Playoffs (1–6)
+              </span>
+              <span>
+                <i className="z2" />
+                Play-in (7–10)
+              </span>
+            </>
+          )}
         </div>
         <div className="cardfoot">
           <button className="backlink as-btn" type="button" onClick={() => setFullOpen(true)}>

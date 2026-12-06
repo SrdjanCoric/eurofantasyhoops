@@ -82,10 +82,11 @@ def test_the_block_counts_his_shots_and_lists_the_five_zones_in_the_cards_order(
     assert block["placed_shots"] == 6
     assert block["points_per_shot"] == 1.5                 # 12 points from 8 shots, with or without a position
     assert [z["zone"] for z in block["by_zone"]] == ["at_the_rim", "paint", "mid_range", "long_two", "three"]
+    # A share is of all 8 of his shots: the two with no position are in no zone but still his.
     rim = zone_row(block, "at_the_rim")
-    assert (rim["shots"], rim["made"], rim["share"], rim["made_pct"], rim["points_per_shot"]) == (3, 2, 50.0, 66.7, 1.33)
+    assert (rim["shots"], rim["made"], rim["share"], rim["made_pct"], rim["points_per_shot"]) == (3, 2, 37.5, 66.7, 1.33)
     three = zone_row(block, "three")
-    assert (three["shots"], three["made"], three["share"], three["made_pct"], three["points_per_shot"]) == (2, 1, 33.3, 50.0, 1.5)
+    assert (three["shots"], three["made"], three["share"], three["made_pct"], three["points_per_shot"]) == (2, 1, 25.0, 50.0, 1.5)
     assert sum(z["shots"] for z in block["by_zone"]) == block["placed_shots"]
 
 
@@ -108,11 +109,11 @@ def test_a_player_with_no_shots_has_no_rates_at_all():
         assert (row["shots"], row["made"], row["share"], row["made_pct"], row["points_per_shot"]) == (0, 0, None, None, None)
 
 
-def test_shares_are_null_when_none_of_his_shots_has_a_position():
+def test_shares_are_0_when_none_of_his_shots_has_a_position():
     block = shot_zones.ShotZones([shot(made=True, x=None), shot(made=False, three=True, x=None)]).block(ME)
 
     assert (block["total_shots"], block["placed_shots"], block["points_per_shot"]) == (2, 0, 1.0)
-    assert all(row["share"] is None for row in block["by_zone"])
+    assert all(row["share"] == 0.0 for row in block["by_zone"])
 
 
 def test_league_points_per_shot_counts_every_players_attempts_in_the_zone_and_is_null_with_none():

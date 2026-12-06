@@ -37,7 +37,8 @@ def _file(code: str, season: str, attempts: list[Shot], zones: ShotZones) -> dic
         "code": code,
         "season": season,
         "shots": [{"x": int(s.x), "y": int(s.y), "made": s.made, "three": s.three} for s in placed],
-        "unplaced": len(attempts) - len(placed),
+        # Still his shots: the card counts them in its headline, though the map cannot draw them.
+        "unplaced": [{"made": s.made, "three": s.three} for s in attempts if s.x is None or s.y is None],
         "situations": _situations([s for s in attempts if s.made]),
         "zones": zones.block(code),
     }

@@ -48,8 +48,11 @@ def test_the_command_writes_the_file_and_it_passes_the_schema(league, sources, t
 
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     rostered = {p.code for p in analyze.load(with_injuries=False, with_preseason=False, read_only=True).players}
-    listed = {p["code"] for p in test_site_data.read(tmp_path / "out", "players")["players"]}
-    assert [p["code"] for p in doc["players"]] == sorted(rostered & listed)
+    listed = test_site_data.read(tmp_path / "out", "players")["players"]
+    # A player who has left his club (players.json `left_club_on`) has no game to project.
+    still = {p["code"] for p in listed if p["left_club_on"] is None}
+    assert len(still) < len(listed)
+    assert [p["code"] for p in doc["players"]] == sorted(rostered & still)
     assert doc["season"] == "E2026"
     assert 1 <= len(doc["rounds"]) <= 3
     assert all(len(p["rounds"]) == len(doc["rounds"]) for p in doc["players"])

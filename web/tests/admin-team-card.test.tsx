@@ -50,6 +50,13 @@ describe("the team card's data, read from the site data at build time", () => {
     expect(player(d, "Edwin Jackson (ASV)")?.slot.pos).toBe("F");
   });
 
+  it("gives a player who has left his club no next game", () => {
+    // Justin Anderson's Dubai registration ended on 3 December 2026; Dubai still play in round 16.
+    const d = data();
+    expect(player(d, "Justin Anderson (DUB)")?.slot.next).toBe("");
+    expect(player(d, "Scottie Wilbekin (BES)")?.slot.next).toBe("@ DUB");
+  });
+
   it("lists players A to Z by name, without case or accents", () => {
     const names = data().players.map((o) => o.label);
     const folded = names.map((n) => n.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase());
@@ -72,19 +79,20 @@ describe("the team card's data, read from the site data at build time", () => {
     expect(d.coaches.some((o) => o.slot.club === sampleData().coaches[0].club)).toBe(false);
   });
 
-  it("joins credits by player code; no row or null credits leaves credits empty and the hint says 'no price'", () => {
+  it("takes credits from players.json, with or without games; null credits leaves credits empty and the hint says 'no price'", () => {
     const d = data((s) => {
+      // No all-players row (no game this season) but a price: the price still shows.
       s.allPlayers.players = s.allPlayers.players.filter((r) => r.code !== s.players.find((p) => p.surname === "Nunn")!.code);
-      s.allPlayers.players.find((r) => r.code === s.players.find((p) => p.surname === "Feliz")!.code)!.credits = null;
+      s.players.find((p) => p.surname === "Feliz")!.credits = null;
       s.coaches.find((c) => c.club === "PRS")!.credits = null;
     });
-    expect(player(d, "Kendrick Nunn (PAN)")).toMatchObject({ hint: "G · no price", slot: { cr: "" } });
+    expect(player(d, "Kendrick Nunn (PAN)")).toMatchObject({ hint: "G · 14.9 cr", slot: { cr: "14.9" } });
     expect(player(d, "Andres Feliz (MAD)")).toMatchObject({ hint: "G · no price", slot: { cr: "" } });
     expect(coach(d, "M. Lefevre (PRS)")).toMatchObject({ hint: "Coach · no price", slot: { cr: "" } });
   });
 
   it("writes credits with one decimal, as the game shows them", () => {
-    const d = data((s) => (s.allPlayers.players.find((r) => r.code === s.players.find((p) => p.surname === "Feliz")!.code)!.credits = 10));
+    const d = data((s) => (s.players.find((p) => p.surname === "Feliz")!.credits = 10));
     expect(player(d, "Andres Feliz (MAD)")?.slot.cr).toBe("10.0");
   });
 
@@ -153,7 +161,7 @@ describe("the team card's data, read from the site data at build time", () => {
       const ex = data((s) => {
         const nunn = s.players.find((p) => p.surname === "Nunn")!;
         nunn.shirt_number = "0";
-        s.allPlayers.players.find((r) => r.code === nunn.code)!.credits = 15.5;
+        nunn.credits = 15.5;
         s.players = s.players.filter((p) => p.surname !== "Madar");
         s.coaches.find((c) => c.club === "PRS")!.name = "Q. Somebody";
       }).example;
@@ -505,7 +513,7 @@ describe("the Team Card Maker form", () => {
   });
 
   it("leaves credits empty for a player with no price, counting 0", () => {
-    renderMaker((s) => (s.allPlayers.players = s.allPlayers.players.filter((r) => r.code !== s.players.find((p) => p.surname === "Nunn")!.code)));
+    renderMaker((s) => (s.players.find((p) => p.surname === "Nunn")!.credits = null));
     act(() => fireEvent.click(screen.getByText("Empty everything")));
     type("S0-name", "Kendrick Nunn (PAN)");
     expect(field("S0-cr").value).toBe("");

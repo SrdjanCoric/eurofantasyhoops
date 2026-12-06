@@ -256,15 +256,17 @@ def test_clubs_with_no_games_or_level_on_everything_go_by_short_name_ignoring_ca
     assert order(lg, "A", "B", names={"A": "zeta", "B": "Alpha"}) == ["B", "A"]
 
 
-def test_overtime_points_are_left_out_of_the_difference_but_the_winner_is_the_final_score():
+def test_overtime_points_are_left_out_of_the_order_but_count_in_the_per_game_columns():
     lg = League()
     lg.play("A", lg._filler(), 85, 85, final=(95, 90))
     lg.win("C", by=2)
 
+    # Level on wins, C goes first on the standings score (A's +0 without overtime against C's +2).
     assert order(lg, "A", "C") == ["C", "A"]
     rows = {r["club"]: r for r in table(lg)["tables"]["all"]}
     assert (rows["A"]["wins"], rows["A"]["losses"]) == (1, 0)
-    assert rows["A"]["diff_avg"] == 0.0
+    # The per-game columns count every point, as the match and club pages do.
+    assert (rows["A"]["points_for_avg"], rows["A"]["points_against_avg"], rows["A"]["diff_avg"]) == (95.0, 90.0, 5.0)
 
 
 def test_only_played_regular_season_games_count():
@@ -340,14 +342,21 @@ def test_home_and_away_rows_count_only_those_games():
     assert rows(doc, "away")["A"] == {
         "club": "A", "position": 1, "wins": 1, "losses": 1, "pct": 0.5, "form": ["L", "W"],
     }
-    assert [r["position"] for r in doc["tables"]["away"]] == [1, 2, 3]
+    # A and B are both 1-1 away: level, they share first place.
+    assert [(r["club"], r["position"]) for r in doc["tables"]["away"]] == [("A", 1), ("B", 1), ("C", 3)]
 
 
 def venue_order(lg: League, which: str, *clubs: str, names: dict[str, str] | None = None) -> list[str]:
     return [r["club"] for r in table(lg, names, extra=clubs)["tables"][which] if r["club"] in clubs]
 
 
-def test_home_and_away_tables_go_by_win_share_then_difference_then_wins_then_short_name():
+def venue_places(lg: League, which: str, *clubs: str, names: dict[str, str] | None = None) -> list[tuple[int, str]]:
+    return [(r["position"], r["club"]) for r in table(lg, names, extra=clubs)["tables"][which] if r["club"] in clubs]
+
+
+def test_home_and_away_tables_go_by_win_share_and_level_clubs_share_a_place_by_short_name():
+    # Efes and Valencia were both 5-3 at home after round 15: the league publishes no home-only
+    # places, so a better point difference or more wins is no reason to put one above the other.
     lg = League()
     lg.win("X", by=5), lg.win("X", by=5)          # 2-0, +10
     lg.win("Y", by=20), lg.win("Y", by=20)        # 2-0, +40
@@ -355,18 +364,20 @@ def test_home_and_away_tables_go_by_win_share_then_difference_then_wins_then_sho
     lg.win("P", by=5), lg.win("P", by=5), lg.lose("P", by=1)   # .667
     lg.win("Q", by=10), lg.lose("Q", by=50)                    # .500
     lg.lose("W", by=5)                            # 0-1, -5; N has no home game (.000, 0)
-    assert venue_order(lg, "home", "X", "Y", "Z", "P", "Q", "W", "N") == ["Y", "Z", "X", "P", "Q", "N", "W"]
+    assert venue_places(lg, "home", "X", "Y", "Z", "P", "Q", "W", "N") == [
+        (1, "X"), (1, "Y"), (1, "Z"), (4, "P"), (5, "Q"), (6, "N"), (6, "W"),
+    ]
 
     lg = League()
     lg.win("P", by=5), lg.win("P", by=5)          # 2-0, +10
-    lg.win("Q", by=10)                            # 1-0, +10
-    lg.win("R", by=10)                            # 1-0, +10
-    assert venue_order(lg, "home", "P", "Q", "R", names={"Q": "zeta", "R": "Alpha"}) == ["P", "R", "Q"]
+    lg.win("Q", by=10), lg.lose("Q", by=1)        # .500
+    lg.win("R", by=1), lg.lose("R", by=30)        # .500
+    assert venue_places(lg, "home", "P", "Q", "R", names={"Q": "zeta", "R": "Alpha"}) == [(1, "P"), (2, "R"), (2, "Q")]
 
     lg = League()
     lg.play(lg._filler(), "A", 70, 80), lg.play(lg._filler(), "A", 70, 71)   # away 2-0, +11
-    lg.play(lg._filler(), "B", 70, 90)                                     # away 1-0, +20
-    assert venue_order(lg, "away", "A", "B") == ["B", "A"]
+    lg.play(lg._filler(), "B", 70, 90), lg.play(lg._filler(), "B", 80, 70)   # away 1-1
+    assert venue_places(lg, "away", "A", "B") == [(1, "A"), (2, "B")]
 
 
 def test_the_round_label_is_the_highest_round_with_a_played_regular_season_game():

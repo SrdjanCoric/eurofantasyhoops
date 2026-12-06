@@ -26,6 +26,10 @@ export type Player = {
   shirt_number: string | null;
   photo_file: string | null;
   thumb_file: string | null;
+  /** His price in the fantasy game's current-round data, played or not; null when it lists none. */
+  credits: number | null;
+  /** The day (YYYY-MM-DD) the league ended his registration at `club`, the club he last played for; null while he is there. */
+  left_club_on: string | null;
 };
 export type Game = {
   id: string;
@@ -75,8 +79,9 @@ export type Standings = {
 export type RoundCardsData = {
   round: number | null;
   player_of_round: { player_code: string; pir: number } | null;
-  top: { player_code: string; pir: number; points: number; rebounds: number; assists: number }[];
-  surprise: { player_code: string; pir: number; season_avg: number; delta: number } | null;
+  /** rank: 1 plus the players of the round with a higher PIR; players level on PIR share it. */
+  top: { player_code: string; rank: number; pir: number; points: number; rebounds: number; assists: number }[];
+  surprise: { player_code: string; pir: number; season_avg: number; delta: number; min_games: number } | null;
   season_best: { player_code: string; pir_avg: number; games: number; min_games: number } | null;
 };
 export type AwardKey = "mvp" | "on_fire" | "guardian" | "conductor" | "rebounder" | "best_value";
@@ -87,12 +92,12 @@ export type RoundAwardsData = {
 export type RoundPagesData = {
   rounds: {
     round: number;
-    top_scorers: { player_code: string; club: string; fantasy_points: number; pir: number; minutes: number }[];
+    top_scorers: { player_code: string; rank: number; club: string; fantasy_points: number; pir: number; minutes: number }[];
     /** Null when no player with 15 or more minutes has a price for the round. */
-    best_value: { player_code: string; club: string; fantasy_points: number; credits: number; ratio: number }[] | null;
+    best_value: { player_code: string; rank: number; club: string; fantasy_points: number; credits: number; ratio: number }[] | null;
   }[];
 };
-type LeaderRowData = { player_code: string; value: number; games: number };
+type LeaderRowData = { player_code: string; value: number; games: number; rank: number };
 /** A Best game row: his game's round, the opponent's league club code, whether his club was at home, and the match id. */
 export type BestGameRowData = LeaderRowData & { round: number; opponent: string; home: boolean; game: string };
 export type LeaderKey = "pir" | "pts" | "reb" | "oreb" | "dreb" | "ast" | "stl" | "blk" | "min" | "fpt" | "best_game" | "tpm" | "fd" | "dd" | "pm";
@@ -100,14 +105,15 @@ export type LeadersData = {
   min_games: number;
   stats: Record<Exclude<LeaderKey, "best_game">, LeaderRowData[]> & { best_game: BestGameRowData[] };
 };
-type ValueBoardRow = { player_code: string; credits: number; fantasy_points_avg: number; games: number; ratio: number };
+/** rank: 1 plus the players with a higher exact ratio; players exactly level share it. */
+type ValueBoardRow = { player_code: string; rank: number; credits: number; fantasy_points_avg: number; games: number; ratio: number };
 export type ValueBoardData = {
   min_games: number;
   rows: ValueBoardRow[];
   /** The same board over each player's last 5 games played. */
   last5_rows: ValueBoardRow[];
 };
-/** rising-minutes.json: the Rising minutes card's two lists, up to ten rows each in the export's order. */
+/** rising-minutes.json: the Rising minutes card's two lists in the export's order, already cut and without the players out. */
 export type RisingMinutesData = {
   min_games: number;
   rising: { player_code: string; minutes_last3: number; minutes_season: number; change: number; games: number }[];
@@ -120,6 +126,8 @@ export type InjuryEntry = {
   club: string;
   status: InjuryStatus;
   note: string;
+  /** The rounds the status covers that have not passed, lowest first. */
+  rounds: number[];
   source: { name: string; url: string | null; kind: "report" | "fantasy_game" | "squad_rule" };
 };
 export type InjuriesData = { updated_at: string | null; entries: InjuryEntry[] };
@@ -130,10 +138,14 @@ export type InjuryPageRow = {
   position: "G" | "F" | "C" | null;
   credits: number | null;
   pir: number | null;
-  /** The round he is expected back in, "season_over", or null when unknown. */
-  return: number | "season_over" | null;
-  /** For a player who is out: rounds he is expected to miss, or "unknown"; null for other statuses. */
+  /** The earliest round he is expected back in, "season_over" (the source says so), "after_last_game", or null when unknown. */
+  return: number | "season_over" | "after_last_game" | null;
+  /** The latest round of a range the source gives, "open" with only an earliest, or null for one return or none. */
+  return_to: number | "after_last_game" | "open" | null;
+  /** For a player who is out: the fewest rounds he is expected to miss, or "unknown"; null for other statuses. */
   misses: number | "unknown" | null;
+  /** For a player who is out with a range: the most rounds he is expected to miss, or "open"; null otherwise. */
+  misses_to: number | "open" | null;
   next_game: { game_code: number; opponent: string; home: boolean; level: number | null } | null;
 };
 export type InjuryPageData = { rows: InjuryPageRow[] };
@@ -164,18 +176,18 @@ export type AllPlayersRow = {
   turnovers: number;
   fouls: number;
   fouls_drawn: number;
-  points_per_shot: number;
+  points_per_shot: number | null;
   two_made: number;
   two_attempted: number;
-  two_pct: number;
+  two_pct: number | null;
   three_made: number;
   three_attempted: number;
-  three_pct: number;
+  three_pct: number | null;
   ft_made: number;
   ft_attempted: number;
-  ft_pct: number;
-  true_shooting_pct: number;
-  effective_fg_pct: number;
+  ft_pct: number | null;
+  true_shooting_pct: number | null;
+  effective_fg_pct: number | null;
   next_tipoff: string | null;
   status: "out" | "doubtful" | null;
   consistency: "safe" | "bal" | "boom";
@@ -276,7 +288,7 @@ export type RoundPreviewData = {
 };
 /** Who a pick is: league codes, his club's side and his position letter. */
 export type RoundPick = { player_code: string; club: string; opponent: string; home: boolean; position: "G" | "F" | "C" };
-/** member/round-picks.json: the round preview's three pick lists, each in its stated order, at most three rows; kept apart so they can be locked. */
+/** member/round-picks.json: the round preview's three pick lists, each in its stated order: the three best places plus anyone level with the third; kept apart so they can be locked. */
 export type RoundPicksData = {
   round: number | null;
   difficulty: (RoundPick & { level: number; pct: number })[];
@@ -284,7 +296,8 @@ export type RoundPicksData = {
   value: (RoundPick & { value: number; price: number })[];
 };
 /** A leader of club-pages.json: a roster player and his unrounded per-game average; null when no player qualifies. */
-export type ClubLeader = { player_code: string; value: number } | null;
+/** Every player exactly level on the best average, more games first, then name; null when nobody qualifies. */
+export type ClubLeader = { player_codes: string[]; value: number } | null;
 /** A roster row of club-pages.json: per-game averages, each null when he has played no game. */
 export type ClubRosterRow = {
   player_code: string;
@@ -298,6 +311,10 @@ export type ClubRosterRow = {
   blocks: number | null;
   true_shooting_pct: number | null;
   small_sample: boolean;
+  /** The fantasy game's own score per game over his games for this club; null with none. */
+  fantasy_points: number | null;
+  /** The same over the last five of those games. */
+  last5: number | null;
 };
 /** One club of club-pages.json: header facts, record, place, next games, last ten results, leaders, injury entries and roster. */
 export type ClubPageData = {
@@ -315,7 +332,8 @@ export type ClubPageData = {
   upcoming: { game: string; arena: string | null; hour_confirmed: boolean; level: number | null }[];
   /** games.json ids, oldest first. */
   last_ten: string[];
-  leaders: Record<"pir" | "points" | "rebounds" | "assists", ClubLeader>;
+  /** min_games: the games a player needs to lead, which the card states. */
+  leaders: Record<"pir" | "points" | "rebounds" | "assists", ClubLeader> & { min_games: number };
   /** The club's injuries.json entries in display order, each with its applies-to text or null. */
   injuries: { player_code: string; applies: string | null }[];
   roster: ClubRosterRow[];
@@ -553,7 +571,8 @@ export type ShotsFile = {
   code: string;
   season: string;
   shots: ShotEntry[];
-  unplaced: number;
+  /** His attempts with no court position: not drawn, but counted in the card's headline. */
+  unplaced: { made: boolean; three: boolean }[];
   situations: ShotSituation[];
   zones: ShotZones;
 };

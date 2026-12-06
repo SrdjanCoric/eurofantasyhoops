@@ -147,12 +147,12 @@ def test_the_averages_block_has_sixteen_values_over_games_played(season, monkeyp
             assert averages[key] == his[key], key
 
 
-def test_no_attempt_gives_0_and_no_turnover_gives_null(season, monkeypatch, tmp_path):
+def test_no_attempt_and_no_turnover_give_null(season, monkeypatch, tmp_path):
     out = run(season, monkeypatch, tmp_path, [abass(1, assists=3.0, turnovers=0.0), abass(2, assists=1.0, turnovers=0.0)])
 
     averages = block(out, "averages")
     assert averages["assists_per_turnover"] is None
-    assert [averages[k] for k in ("two_pct", "three_pct", "ft_pct", "effective_fg_pct")] == [0.0, 0.0, 0.0, 0.0]
+    assert [averages[k] for k in ("two_pct", "three_pct", "ft_pct", "effective_fg_pct")] == [None, None, None, None]
 
 
 # ---- trend ----

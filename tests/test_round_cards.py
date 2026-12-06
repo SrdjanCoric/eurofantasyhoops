@@ -110,7 +110,7 @@ def test_the_player_of_the_round_has_the_highest_pir_among_those_who_played_in_i
     assert cards["player_of_round"] == {"player_code": "B", "pir": 35}
 
 
-def test_the_top_five_are_the_first_five_by_pir_then_points_then_name_with_their_numbers():
+def test_the_top_five_ranks_by_pir_keep_every_player_level_with_the_fifth():
     lines = [
         line("p1", 1, 20, points=10), line("p2", 1, 30, points=12), line("p3", 1, 20, points=14),
         line("p4", 1, 20, points=10), line("p5", 1, 31, points=1), line("p6", 1, 5),
@@ -120,8 +120,10 @@ def test_the_top_five_are_the_first_five_by_pir_then_points_then_name_with_their
 
     cards = build(season(1), lines, names)
 
-    assert [r["player_code"] for r in cards["top"]] == ["p5", "p2", "p3", "p4", "p7"]
-    assert cards["top"][4] == {"player_code": "p7", "pir": 20, "points": 10, "rebounds": 7, "assists": 3}
+    # p3, p4, p7 and p1 all have 20 PIR: they share 3rd, so all four are listed, more points first.
+    assert [(r["player_code"], r["rank"]) for r in cards["top"]] == [
+        ("p5", 1), ("p2", 2), ("p3", 3), ("p4", 3), ("p7", 3), ("p1", 3)]
+    assert cards["top"][4] == {"player_code": "p7", "rank": 3, "pir": 20, "points": 10, "rebounds": 7, "assists": 3}
     assert all(isinstance(r[k], int) for r in cards["top"] for k in ("pir", "points", "rebounds", "assists"))
     assert cards["player_of_round"] == {"player_code": "p5", "pir": 31}
 
@@ -159,7 +161,8 @@ def test_the_surprise_is_the_player_furthest_above_his_season_average_including_
     cards = build(season(5), lines)
 
     # A: 30 - 10.0 = 20.0; B: 34 - 14.8 = 19.2
-    assert cards["surprise"] == {"player_code": "A", "pir": 30, "season_avg": 10.0, "delta": 20.0}
+    # The 5 games he needs is written with him, so the card can state it.
+    assert cards["surprise"] == {"player_code": "A", "pir": 30, "season_avg": 10.0, "delta": 20.0, "min_games": 5}
 
 
 def test_a_player_with_fewer_than_five_games_is_not_eligible():
@@ -213,7 +216,7 @@ def test_the_delta_is_worked_out_from_the_unrounded_average():
 
     cards = build(season(6), lines)
 
-    assert cards["surprise"] == {"player_code": "A", "pir": 24, "season_avg": 10.7, "delta": 13.3}
+    assert cards["surprise"] == {"player_code": "A", "pir": 24, "season_avg": 10.7, "delta": 13.3, "min_games": 5}
 
 
 def test_the_unrounded_margin_decides_the_order():
@@ -248,9 +251,12 @@ def test_with_nobody_at_eight_games_there_is_no_season_best():
     assert build(season(7), lines)["season_best"] is None
 
 
-def test_level_on_the_shown_figure_more_games_first_then_name():
-    # A 20.04 over 8 games and B 20.0 over 9 both show 20.0: B has more games.
+def test_the_exact_figure_decides_then_more_games_then_name():
+    # A 20.04 over 8 games and B 20.0 over 9 both show 20.0, but A's is higher.
     lines = history("A", [20.0] * 7 + [20.32]) + history("B", [20.0] * 9)
+    assert build(season(9), lines)["season_best"]["player_code"] == "A"
+    # Exactly level: more games first.
+    lines = history("A", [20.0] * 8) + history("B", [20.0] * 9)
     assert build(season(9), lines)["season_best"]["player_code"] == "B"
 
     # Same games and same figure: the name decides.

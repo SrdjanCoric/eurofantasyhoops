@@ -52,9 +52,9 @@ describe("the Per-game averages card", () => {
     expect(averagesCardProps({ ...AVERAGES, games: 1 }).chip).toBe("1 game");
   });
 
-  it("shows 0.0 for a shot never tried and a dash for AST/TO with no turnover", () => {
-    const { tiles } = card(averagesCardProps({ ...AVERAGES, assists_per_turnover: null, three_pct: 0, ft_pct: 0 }));
-    expect(tiles.filter((t) => /^(AST\/TO|3P%|FT%)=/.test(t))).toEqual(["AST/TO=—", "3P%=0.0", "FT%=0.0"]);
+  it("shows a dash for a shot never tried and for AST/TO with no turnover", () => {
+    const { tiles } = card(averagesCardProps({ ...AVERAGES, assists_per_turnover: null, three_pct: null, ft_pct: null }));
+    expect(tiles.filter((t) => /^(AST\/TO|3P%|FT%)=/.test(t))).toEqual(["AST/TO=—", "3P%=—", "FT%=—"]);
   });
 
   it("shows 0 games and dashes for a player with no game", () => {

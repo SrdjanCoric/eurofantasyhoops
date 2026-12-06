@@ -90,7 +90,8 @@ def _fixture(fixture: dict, season: _Season, average: float | None) -> dict:
 
 
 def build(games: list[dict], lines: list[Line], players: list[dict], fixtures: dict) -> dict:
-    """The file: every row of ``players`` by code, with his club's first five ``fixtures``.
+    """The file: every row of ``players`` by code, with his club's first five ``fixtures`` (none for a
+    player who has left his club).
 
     ``games`` and ``players`` are rows as ``games.json`` and ``players.json`` hold them, ``lines``
     this season's box-score lines and ``fixtures`` the content of ``difficulty.json``.
@@ -103,6 +104,8 @@ def build(games: list[dict], lines: list[Line], players: list[dict], fixtures: d
         out.append({
             "code": p["code"],
             "average": None if average is None else _one_decimal(average),
-            "fixtures": [_fixture(f, season, average) for f in listed.get(p["club"], [])[:NEXT_GAMES]],
+            # A player who has left his club has no fixtures to come.
+            "fixtures": [] if p.get("left_club_on") else
+            [_fixture(f, season, average) for f in listed.get(p["club"], [])[:NEXT_GAMES]],
         })
     return {"weight": WEIGHT, "players": out}

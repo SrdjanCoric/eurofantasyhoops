@@ -86,6 +86,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cell.two{flex-direction:row;align-items:center;gap:14px}
 .cell.two .col{display:flex;flex-direction:column;gap:6px}
 .cell.two .v{font-size:19px}
+.cell.two{flex-wrap:wrap;row-gap:2px}
+.cell.two .min{flex-basis:100%;font-size:10px;color:var(--ink2);line-height:1.2}
+.ticker .lab .min{display:block;font-size:10px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink2)}
 .ticker{flex:1 1 380px;min-width:0;background:var(--card);border-radius:16px;box-shadow:var(--sh-cell);display:flex;align-items:center;gap:14px;padding-left:16px;overflow:hidden}
 .ticker .lab{color:var(--ink);font-size:12px;white-space:nowrap}
 .ticker .run{flex:1 1 auto;min-width:0;display:flex;gap:10px;overflow-x:auto;padding:10px 12px 10px 0;scrollbar-width:none}
@@ -435,6 +438,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .sel{height:34px;border:0;border-radius:10px;background:var(--tile);color:var(--ink);font:700 12px var(--font);padding:0 30px 0 12px;box-shadow:var(--sh-chip);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 15px) 14px,calc(100% - 10px) 14px;background-size:5px 5px;background-repeat:no-repeat}
 .topgrid .stack>.card:last-child{flex:1}
 .leaders-more{margin:12px 0 0}
+.leaders-min{margin-right:auto;padding-right:12px}
 /* A Best game row: the player and the match are each a link, so the name block is its own flex link. */
 [data-fold-id="dash-leaders"] .lr .who{display:flex;align-items:center;gap:10px;min-width:0}
 [data-fold-id="dash-leaders"] .lr .best-at{font-size:11px;font-weight:600;color:var(--ink2);white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
@@ -539,6 +543,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .dt.sticky th:first-child,.dt.sticky td:first-child{position:sticky;left:0;z-index:1}
 .dt.sticky td:first-child{background:var(--card);box-shadow:7px 0 9px -7px var(--line2)}
 .dt .who.end{justify-content:flex-end}
+.dt .who .left-club{font-size:10px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.3px}
 .players-section{margin-top:14px}
 .players-head{margin-bottom:10px}
 .players-title{color:var(--accent-text);font-size:22px}
@@ -887,6 +892,8 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 .phero .name{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:700}
 .phero .name h1{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.05;margin:0}
 .phero .name .club{display:inline-flex;align-items:center;gap:7px}
+.pr .left-club,.slot .meta .left-club,.pc-back .left-club{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;opacity:.8}
+.phero .name .left-club{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;opacity:.8}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .fact{background:var(--hero-tile);border-radius:10px;padding:7px 11px;min-width:58px}
 .fact b{display:block;font-size:16px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}

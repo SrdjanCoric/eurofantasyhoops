@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Callable, Mapping
 
-from . import site_status
+from . import ranking, site_status
 from .defence_vs_position import FIELDS
 from .gamelog import Line
 from .round_preview import one_decimal
@@ -25,7 +25,7 @@ from .site_status import _name_key
 
 #: Where the file sits in the export.
 FILE = "member/round-picks.json"
-#: Players each list shows at most.
+#: Places each list shows (more when players are level with the last).
 TOP = 3
 #: Games he must have played this season.
 MIN_GAMES = 5
@@ -102,7 +102,8 @@ def _candidates(games: list[dict], lines: list[Line], players: list[dict], injur
     for p in players:
         played = season.get(p["code"], [])
         fixture = fixtures.get(p["club"])
-        if fixture is None or not p["position"] or p["code"] in left_out or len(played) < MIN_GAMES:
+        if (fixture is None or p["left_club_on"] or not p["position"] or p["code"] in left_out
+                or len(played) < MIN_GAMES):
             continue
         last = club_last.get(p["club"], set())
         if sum(1 for l in played if l.game_code in last) < MIN_RECENT:
@@ -125,8 +126,8 @@ def _difficulty(found: list[_Candidate], fixtures: dict) -> list[dict]:
         fixture = next((f for f in own.get(c.code, []) if f["game_code"] == c.game_code), None)
         if fixture is None or fixture["level"] is None:
             continue
-        rows.append(((-fixture["pct"], -c.average, c.name), c.row(level=fixture["level"], pct=fixture["pct"])))
-    return [row for _, row in sorted(rows, key=lambda r: r[0])[:TOP]]
+        rows.append(((fixture["pct"], c.average), c.name, c.row(level=fixture["level"], pct=fixture["pct"])))
+    return _top(rows)
 
 
 def _defence(found: list[_Candidate], defence: dict) -> list[dict]:
@@ -137,8 +138,8 @@ def _defence(found: list[_Candidate], defence: dict) -> list[dict]:
         if against is None or against["rank"] is None:
             continue
         shown = c.row(value=one_decimal(against["value"]), rank=against["rank"])
-        rows.append(((against["rank"], -c.average, c.name), shown))
-    return [row for _, row in sorted(rows, key=lambda r: r[0])[:TOP]]
+        rows.append(((-against["rank"], c.average), c.name, shown))
+    return _top(rows)
 
 
 def _value(found: list[_Candidate], prices: Mapping[str, float | None], difficulty: dict) -> list[dict]:
@@ -148,10 +149,17 @@ def _value(found: list[_Candidate], prices: Mapping[str, float | None], difficul
         fixture = next((f for f in difficulty["clubs"].get(c.club, []) if f["game_code"] == c.game_code), None)
         if price is None or price <= 0 or fixture is None or fixture["team"]["level"] > MAX_LEVEL:
             continue
-        # Ranked by the value as shown, so two players who show the same value are level on it.
-        value = _two_decimals(c.recent / price)
-        rows.append(((-value, price, c.name), c.row(value=value, price=one_decimal(price))))
-    return [row for _, row in sorted(rows, key=lambda r: r[0])[:TOP]]
+        # Ranked on the exact value; the row shows it at two decimals.
+        shown = c.row(value=_two_decimals(c.recent / price), price=one_decimal(price))
+        rows.append(((c.recent / price, -price), c.name, shown))
+    return _top(rows)
+
+
+def _top(rows: list[tuple[tuple[float, float], str, dict]]) -> list[dict]:
+    """The rows ranked on their two figures, best first, by the site's ranking rule: the
+    :data:`TOP` best places and every row exactly level on both figures with the last of them;
+    level rows go by display name."""
+    return [row for _, (_, _, row) in ranking.ranked(rows, lambda r: r[0], top=TOP, then=lambda r: (r[1],))]
 
 
 def build(games: list[dict], lines: list[Line], players: list[dict], prices: Mapping[str, float | None],

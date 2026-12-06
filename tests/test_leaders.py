@@ -72,7 +72,7 @@ def test_each_figure_is_the_season_total_over_games_played_to_one_decimal():
         "blk": 1.0, "min": 27.9, "fpt": 15.5,
     }
     assert all(figure(doc, k, "A")["games"] == 6 for k in KEYS)
-    assert list(figure(doc, "pir", "A")) == ["player_code", "value", "games"]
+    assert list(figure(doc, "pir", "A")) == ["player_code", "value", "games", "rank"]
 
 
 def test_fantasy_points_are_pir_plus_a_tenth_of_its_size_in_a_win():
@@ -90,7 +90,7 @@ def test_a_player_who_changed_clubs_is_one_player_across_both():
 
     doc = build(lines)
 
-    assert doc["stats"]["pts"] == [{"player_code": "A", "value": 14.0, "games": 5}]
+    assert doc["stats"]["pts"] == [{"player_code": "A", "value": 14.0, "games": 5, "rank": 1}]
 
 
 # --- Who is listed and in what order -------------------------------------------------------
@@ -113,13 +113,73 @@ def test_the_first_five_by_the_figure_highest_first():
     assert [r["value"] for r in doc["stats"]["reb"]] == [6.0, 5.0, 4.0, 3.0, 2.0]
 
 
+def test_players_level_with_the_fifth_are_all_listed_with_the_shared_rank():
+    lines = [l for i, code in enumerate("ABCDEFG") for l in games(code, 5, rebounds=float(min(i, 2)))]
+
+    doc = build(lines)
+
+    # C to G are level at 2.0: all five share 1st, and B (1.0) would be 6th.
+    assert [(r["player_code"], r["rank"]) for r in doc["stats"]["reb"]] == [
+        ("C", 1), ("D", 1), ("E", 1), ("F", 1), ("G", 1)]
+    level = [l for i, code in enumerate("ABCDEFG") for l in games(code, 5, rebounds=float(i >= 3))]
+    assert [(r["player_code"], r["rank"]) for r in build(level)["stats"]["reb"]] == [
+        ("D", 1), ("E", 1), ("F", 1), ("G", 1), ("A", 5), ("B", 5), ("C", 5)]
+
+
+def test_best_game_lists_every_player_level_with_the_fifth():
+    lines = [l for code in "ABCDEFG" for l in games(code, 5, pir=1)]
+    for i, pir in enumerate((40, 35, 30, 25, 20, 20, 20)):
+        lines[5 * i] = dataclasses.replace(lines[5 * i], pir=pir)
+
+    doc = build(lines)
+
+    assert [(r["player_code"], r["rank"]) for r in doc["stats"]["best_game"]] == [
+        ("A", 1), ("B", 2), ("C", 3), ("D", 4), ("E", 5), ("F", 5), ("G", 5)]
+
+
 def test_fewer_than_five_qualifiers_are_all_listed():
     doc = build(games("A", 5, assists=2) + games("B", 6, assists=3))
 
     assert doc["stats"]["ast"] == [
-        {"player_code": "B", "value": 3.0, "games": 6},
-        {"player_code": "A", "value": 2.0, "games": 5},
+        {"player_code": "B", "value": 3.0, "games": 6, "rank": 1},
+        {"player_code": "A", "value": 2.0, "games": 5, "rank": 2},
     ]
+
+
+def test_the_order_follows_the_exact_figure_not_the_shown_one():
+    # The season's threes: Walker 25 in 8 games (3.13), Etienne 37 in 12 (3.08); both show 3.1.
+    walker = [line("walker", g, three_points_made=n) for g, n in enumerate([3, 3, 3, 3, 3, 3, 3, 4], 1)]
+    etienne = [line("etienne", g, three_points_made=n) for g, n in enumerate([3] * 11 + [4], 1)]
+    # Steals: Tarpey 14 in 11 (1.27), Thompson 19 in 15 (1.27 too, but lower): both show 1.3.
+    tarpey = [line("tarpey", g, steals=n) for g, n in enumerate([1] * 8 + [2] * 3, 1)]
+    thompson = [line("thompson", g, steals=n) for g, n in enumerate([1] * 11 + [2] * 4, 1)]
+
+    doc = build(walker + etienne + tarpey + thompson)
+
+    assert [(r["player_code"], r["value"], r["rank"]) for r in doc["stats"]["tpm"]][:2] == [
+        ("walker", 3.1, 1), ("etienne", 3.1, 2)]
+    assert [(r["player_code"], r["value"], r["rank"]) for r in doc["stats"]["stl"]][:2] == [
+        ("tarpey", 1.3, 1), ("thompson", 1.3, 2)]
+
+
+def test_fantasy_points_fifth_place_goes_to_the_higher_exact_average():
+    # Hifi 255.4 over 12 games (21.283) is above Shorts 319.2 over 15 (21.280); both show 21.3.
+    hifi = [line("hifi", g, pir=21.0) for g in range(1, 12)] + [line("hifi", 12, pir=24.4)]
+    shorts = [line("shorts", g, pir=21.0) for g in range(1, 15)] + [line("shorts", 15, pir=25.2)]
+
+    doc = build(hifi + shorts)
+
+    assert [(r["player_code"], r["value"], r["games"], r["rank"]) for r in doc["stats"]["fpt"]] == [
+        ("hifi", 21.3, 12, 1), ("shorts", 21.3, 15, 2)]
+
+
+def test_players_exactly_level_share_a_rank():
+    # A: 51 / 6 = 8.5; B: 42.5 / 5 = 8.5; C below them.
+    lines = games("A", 5, rebounds=8) + [line("A", 6, rebounds=11)] + games("B", 5, rebounds=8.5) + games("C", 5, rebounds=2)
+
+    doc = build(lines, {"A": "Zed", "B": "Abe", "C": "Cy"})
+
+    assert [(r["player_code"], r["rank"]) for r in doc["stats"]["reb"]] == [("A", 1), ("B", 1), ("C", 3)]
 
 
 def test_level_on_the_shown_figure_more_games_go_first():
@@ -174,7 +234,7 @@ def test_best_game_is_his_highest_fantasy_points_in_one_game_with_its_round_oppo
     doc = build(lines)
 
     assert doc["stats"]["best_game"] == [
-        {"player_code": "A", "value": 33.0, "games": 5, "round": 7, "opponent": "OLY", "home": False, "game": "E2025-63"},
+        {"player_code": "A", "value": 33.0, "games": 5, "rank": 1, "round": 7, "opponent": "OLY", "home": False, "game": "E2025-63"},
     ]
 
 
@@ -223,9 +283,9 @@ def test_threes_made_and_fouls_drawn_are_per_game_with_the_usual_minimum_and_ord
     doc = build(lines)
 
     assert doc["stats"][key] == [
-        {"player_code": "high", "value": 3.0, "games": 5},
-        {"player_code": "more", "value": 1.0, "games": 6},
-        {"player_code": "low", "value": 1.0, "games": 5},
+        {"player_code": "high", "value": 3.0, "games": 5, "rank": 1},
+        {"player_code": "more", "value": 1.0, "games": 6, "rank": 2},
+        {"player_code": "low", "value": 1.0, "games": 5, "rank": 2},
     ]
 
 
@@ -243,8 +303,8 @@ def test_double_doubles_count_games_with_ten_in_two_of_points_rebounds_assists_s
     doc = build(lines)
 
     assert doc["stats"]["dd"] == [
-        {"player_code": "B", "value": 5, "games": 5},
-        {"player_code": "A", "value": 3, "games": 5},
+        {"player_code": "B", "value": 5, "games": 5, "rank": 1},
+        {"player_code": "A", "value": 3, "games": 5, "rank": 2},
     ]
 
 
@@ -273,8 +333,8 @@ def test_plus_minus_is_per_game_over_games_with_a_feed_plus_minus():
     doc = build(lines)
 
     assert doc["stats"]["pm"] == [
-        {"player_code": "A", "value": 2.2, "games": 5},
-        {"player_code": "B", "value": -3.0, "games": 5},
+        {"player_code": "A", "value": 2.2, "games": 5, "rank": 1},
+        {"player_code": "B", "value": -3.0, "games": 5, "rank": 2},
     ]
 
 

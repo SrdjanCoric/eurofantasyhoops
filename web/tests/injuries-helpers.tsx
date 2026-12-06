@@ -22,6 +22,7 @@ export function only(...specs: Spec[]) {
       club: s.club ?? players.get(s.code)!.club,
       status: s.status ?? "out",
       note: s.note ?? "A note.",
+      rounds: s.rounds ?? [15],
       source: s.source === undefined ? { name: "BasketNews", url: "https://basketnews.com/report.html", kind: "report" } : s.source,
     }));
     d.injuryPage.rows = specs.map((s) => ({
@@ -31,7 +32,9 @@ export function only(...specs: Spec[]) {
       credits: s.credits === undefined ? 9.75 : s.credits,
       pir: s.pir === undefined ? 11.04 : s.pir,
       return: s.return === undefined ? 18 : s.return,
+      return_to: s.return_to === undefined ? null : s.return_to,
       misses: s.misses === undefined ? 2 : s.misses,
+      misses_to: s.misses_to === undefined ? null : s.misses_to,
       next_game: s.next_game === undefined ? { game_code: 159, opponent: "PAR", home: false, level: 4 } : s.next_game,
     }));
   };

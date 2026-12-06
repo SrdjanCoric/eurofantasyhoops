@@ -156,6 +156,7 @@ DUPLICATE = "The same code, slug or fantasy id on two entries"
 BOTH_LISTS = "Fantasy ids both on an entry and in fantasy_only"
 UNKNOWN_ID = "Fantasy ids found in neither fantasy-positions.json nor price-history.json"
 BAD_SLUG = "Slugs that are empty or not only a-z, 0-9 and hyphens"
+NOT_LINKED = "Entries with no fantasy id that the season table links to an unused fantasy id"
 
 _HEAD_COACH = "Head Coach"
 
@@ -172,12 +173,17 @@ def check(
     clubs: list[dict],
     players: list[LeaguePlayer],
     known_ids: set[int],
+    table: Iterable[dict] = (),
 ) -> list[Problem]:
     """Every problem with the identity file, in the order the kinds are listed above.
 
     ``doc`` is the identity file, ``snapshot`` the round-player snapshot,
-    ``clubs`` the rows of the club code table, ``players`` the league side and
-    ``known_ids`` every fantasy id in the committed fantasy data.
+    ``clubs`` the rows of the club code table, ``players`` the league side,
+    ``known_ids`` every fantasy id in the committed fantasy data and ``table`` the
+    matched rows of the game's season table (``fantasy-positions.json`` ``players``),
+    each naming its league player in the league's spelling. A player missing from the
+    round list can still be in that table: without his id, the game's own scores of
+    his games are never read.
     """
     entries, extra = doc["players"], doc["fantasy_only"]
     rows = [r for r in snapshot["players"] if r["position"] != _HEAD_COACH]
@@ -228,6 +234,16 @@ def check(
         for e in entries
         if not re.fullmatch(r"[a-z0-9-]+", e["slug"])
     ]
+    used = linked_ids | extra_ids
+    by_name: dict[str, list[dict]] = defaultdict(list)
+    for row in table:
+        if row.get("position") != _HEAD_COACH and row.get("id") is not None and row.get("player"):
+            by_name[row["player"]].append(row)
+    for entry in entries:
+        rows = [r for r in by_name.get(entry["name"], []) if int(r["id"]) not in used]
+        if entry["fantasy_id"] is None and len(rows) == 1:
+            row = rows[0]
+            problems.append(Problem(NOT_LINKED, f"{entry['code']} · {entry['name']} · fantasy id {row['id']} at {row.get('club')}"))
     return problems
 
 

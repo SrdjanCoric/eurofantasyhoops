@@ -10,7 +10,7 @@ const LONG_WORD = 11;
  * The orange band at the top of the player page: the trading card, the name row and the fact tiles.
  * The name wraps only between words; one with a long word is marked so the phone sets it a size smaller.
  */
-export default function PlayerHeader({ name, clubName, clubAbbreviation, crest, position, facts, card }: PlayerHeaderProps) {
+export default function PlayerHeader({ name, clubName, left, clubAbbreviation, crest, position, facts, card }: PlayerHeaderProps) {
   const long = longestWord(name) >= LONG_WORD;
   return (
     <section className="phero pband" aria-label="Player summary">
@@ -23,6 +23,7 @@ export default function PlayerHeader({ name, clubName, clubAbbreviation, crest, 
           <span className="club">
             <ClubCrest abbreviation={clubAbbreviation} src={crest} />
             {clubName}
+            {left && <small className="left-club">left</small>}
           </span>
           <span className="pos">{position}</span>
         </div>

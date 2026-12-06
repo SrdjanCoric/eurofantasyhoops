@@ -41,6 +41,20 @@ describe("the Comparison tab's Advanced stats card", () => {
     );
   });
 
+  it("explains the possessions formula on hover (long-press) of each label built on possessions, and only those", () => {
+    const labels = [...builtMatch().querySelectorAll('[data-fold-id="mt-advanced"] .cmp .c')];
+    const titled = labels.filter((l) => l.hasAttribute("title")).map((l) => [text(l), l.getAttribute("title")]);
+    const F = "possessions are calculated from the official box-score totals: two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers.";
+    expect(titled).toEqual([
+      ["Pace (possessions)", `Pace: possessions per game; ${F}`],
+      ["Offensive rating", `Points scored per 100 possessions; ${F}`],
+      ["Defensive rating", `Points allowed per 100 opponent possessions; ${F}`],
+      ["Net rating", `Offensive minus defensive rating, per 100 possessions; ${F}`],
+      ["TOV%", `The share of possessions that end in a turnover; ${F}`],
+      ["Forced TOV%", `The share of opponent possessions that end in a turnover; ${F}`],
+    ]);
+  });
+
   it("shows the 14 rows in order with their formats, ranks on the outer side and the better value highlighted", () => {
     expect(rows(builtMatch())).toEqual([
       ["Pace (possessions)", v("76.7"), v("78.7")],

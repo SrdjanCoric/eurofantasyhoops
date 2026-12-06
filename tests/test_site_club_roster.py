@@ -46,12 +46,15 @@ def test_the_roster_is_every_active_player_of_the_club(season, tmp_path):  # noq
     assert len(rows(doc, "DUB")) == 16
 
 
-def test_a_row_holds_per_game_averages_over_the_games_he_played_for_any_club(season, tmp_path):  # noqa: F811
+def test_a_row_holds_per_game_averages_over_the_games_he_played_for_this_club_only(season, tmp_path):  # noqa: F811
     season.lines = [
+        # Before his move: Dubai's game, not Virtus's.
         played(ABASS, "DUB", 1, minutes=20, pir=10, points=8, rebounds=4, assists=2, steals=1, blocks=0,
                two_points_attempted=4, three_points_attempted=2, free_throws_attempted=2),
         played(ABASS, "VIR", 2, minutes=30, pir=21, points=13, rebounds=7, assists=1, steals=0, blocks=1,
                two_points_attempted=6, three_points_attempted=3, free_throws_attempted=3),
+        played(ABASS, "VIR", 4, minutes=20, pir=11, points=7, rebounds=3, assists=3, steals=2, blocks=1,
+               two_points_attempted=4, three_points_attempted=1, free_throws_attempted=2),
         # Did not get on court: not a game played.
         played(ABASS, "VIR", 3, minutes=0, pir=0, points=0, rebounds=0, assists=0, steals=0, blocks=0),
     ]
@@ -62,15 +65,43 @@ def test_a_row_holds_per_game_averages_over_the_games_he_played_for_any_club(sea
         "player_code": ABASS,
         "games": 2,
         "minutes": 25.0,
-        "pir": 15.5,
-        "points": 10.5,
-        "rebounds": 5.5,
-        "assists": 1.5,
-        "steals": 0.5,
-        "blocks": 0.5,
-        "true_shooting_pct": pytest.approx(21 / (2 * (15 + 0.44 * 5)) * 100),
+        "pir": 16.0,
+        "points": 10.0,
+        "rebounds": 5.0,
+        "assists": 2.0,
+        "steals": 1.0,
+        "blocks": 1.0,
+        "true_shooting_pct": pytest.approx(20 / (2 * (14 + 0.44 * 5)) * 100),
         "small_sample": True,
+        # Both Virtus games were wins with no score from the game: PIR plus a tenth, (23.1 + 12.1) / 2.
+        "fantasy_points": pytest.approx(17.6),
+        "last5": pytest.approx(17.6),
     }
+
+
+def test_his_fantasy_points_and_last_5_count_this_clubs_games_with_the_games_own_score(season, tmp_path):  # noqa: F811
+    season.lines = (
+        [played(ABASS, "DUB", r, pir=30, fantasy_points=33.0) for r in range(1, 4)]
+        + [played(ABASS, "VIR", r, pir=10, fantasy_points=f) for r, f in zip(range(4, 11), [9, 9, 10, 10, 11, 12, 13])]
+    )
+
+    abass = rows(written(tmp_path), "VIR")[ABASS]
+
+    assert abass["fantasy_points"] == pytest.approx(74 / 7)
+    assert abass["last5"] == pytest.approx(56 / 5)
+
+
+def test_games_for_another_club_do_not_count_toward_the_leaders_minimum(season, tmp_path):  # noqa: F811
+    season.lines = (
+        [played(ABASS, "DUB", r, pir=30) for r in range(1, 3)]
+        + [played(ABASS, "VIR", r, pir=30) for r in range(3, 7)]
+        + [played(LONATI, "VIR", r, pir=12) for r in range(1, 6)]
+    )
+
+    leaders = written(tmp_path)["clubs"]["VIR"]["leaders"]
+
+    # Abass has four Virtus games: under the five the card states.
+    assert leaders["pir"]["player_codes"] == [LONATI]
 
 
 def test_a_player_with_no_game_has_zero_games_and_nulls(season, tmp_path):  # noqa: F811
@@ -79,14 +110,15 @@ def test_a_player_with_no_game_has_zero_games_and_nulls(season, tmp_path):  # no
     assert hackett == {
         "player_code": HACKETT, "games": 0, "minutes": None, "pir": None, "points": None, "rebounds": None,
         "assists": None, "steals": None, "blocks": None, "true_shooting_pct": None, "small_sample": True,
+        "fantasy_points": None, "last5": None,
     }
 
 
-def test_a_player_with_games_but_no_shot_has_true_shooting_zero(season, tmp_path):  # noqa: F811
+def test_a_player_with_games_but_no_shot_has_no_true_shooting(season, tmp_path):  # noqa: F811
     season.lines = [played(DIOUF, "VIR", 1, points=0, two_points_attempted=0, three_points_attempted=0,
                            free_throws_attempted=0)]
 
-    assert rows(written(tmp_path), "VIR")[DIOUF]["true_shooting_pct"] == 0.0
+    assert rows(written(tmp_path), "VIR")[DIOUF]["true_shooting_pct"] is None
 
 
 @pytest.mark.parametrize("games, small", [(7, True), (8, False)])
@@ -127,14 +159,15 @@ def test_each_leader_is_the_highest_average_among_players_with_five_games(season
     leaders = written(tmp_path)["clubs"]["VIR"]["leaders"]
 
     assert leaders == {
-        "pir": {"player_code": LONATI, "value": 12.0},
-        "points": {"player_code": ABASS, "value": 20.0},
-        "rebounds": {"player_code": LONATI, "value": 8.0},
-        "assists": {"player_code": LONATI, "value": 6.0},
+        "min_games": 5,
+        "pir": {"player_codes": [LONATI], "value": 12.0},
+        "points": {"player_codes": [ABASS], "value": 20.0},
+        "rebounds": {"player_codes": [LONATI], "value": 8.0},
+        "assists": {"player_codes": [LONATI], "value": 6.0},
     }
 
 
-def test_a_tie_goes_to_more_games_then_to_name_a_to_z(season, tmp_path):  # noqa: F811
+def test_players_exactly_level_all_lead_more_games_first_then_name_a_to_z(season, tmp_path):  # noqa: F811
     season.lines = (
         [played(ABASS, "VIR", r, pir=10, points=10) for r in range(1, 7)]
         + [played(LONATI, "VIR", r, pir=10, points=12 if r == 1 else 10) for r in range(1, 6)]
@@ -143,9 +176,10 @@ def test_a_tie_goes_to_more_games_then_to_name_a_to_z(season, tmp_path):  # noqa
 
     leaders = written(tmp_path)["clubs"]["VIR"]["leaders"]
 
-    # PIR: all three at 10; Abass and Diouf have six games; "Awudu Abass" before "Mouhamet Diouf".
-    assert leaders["pir"] == {"player_code": ABASS, "value": 10.0}
-    assert leaders["points"] == {"player_code": LONATI, "value": 10.4}
+    # PIR: all three at 10 lead together; Abass and Diouf have six games, "Awudu Abass" before
+    # "Mouhamet Diouf"; Lonati has five.
+    assert leaders["pir"] == {"player_codes": [ABASS, DIOUF, LONATI], "value": 10.0}
+    assert leaders["points"] == {"player_codes": [LONATI], "value": 10.4}
 
 
 def test_with_fewer_club_games_than_five_the_minimum_is_the_clubs_games(season, tmp_path):  # noqa: F811
@@ -159,7 +193,9 @@ def test_with_fewer_club_games_than_five_the_minimum_is_the_clubs_games(season, 
 
     leaders = written(tmp_path)["clubs"]["VIR"]["leaders"]
 
-    assert leaders["pir"] == {"player_code": LONATI, "value": 6.0}
+    # The minimum the card states is the club's two games.
+    assert leaders["min_games"] == 2
+    assert leaders["pir"] == {"player_codes": [LONATI], "value": 6.0}
 
 
 def test_with_no_candidate_a_leader_is_null(season, tmp_path):  # noqa: F811
@@ -167,8 +203,8 @@ def test_with_no_candidate_a_leader_is_null(season, tmp_path):  # noqa: F811
 
     clubs = written(tmp_path)["clubs"]
 
-    assert clubs["VIR"]["leaders"] == {"pir": None, "points": None, "rebounds": None, "assists": None}
-    assert clubs["MAD"]["leaders"] == {"pir": None, "points": None, "rebounds": None, "assists": None}
+    assert clubs["VIR"]["leaders"] == {"min_games": 5, "pir": None, "points": None, "rebounds": None, "assists": None}
+    assert clubs["MAD"]["leaders"] == {"min_games": 5, "pir": None, "points": None, "rebounds": None, "assists": None}
 
 
 # --- The committed sample --------------------------------------------------------------
@@ -185,4 +221,6 @@ def test_the_committed_sample_has_club_pages_and_team_ratings_for_every_club_and
     for club in pages["clubs"].values():
         assert {r["player_code"] for r in club["roster"]} <= players
         assert {u["game"] for u in club["upcoming"]} | set(club["last_ten"]) <= games
-        assert all(leader is None or leader["player_code"] in players for leader in club["leaders"].values())
+        assert all(leader is None or set(leader["player_codes"]) <= players
+                   for key, leader in club["leaders"].items() if key != "min_games")
+        assert club["leaders"]["min_games"] == max(1, min(5, club["record"]["games"]))

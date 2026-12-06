@@ -1,9 +1,9 @@
 {
  "clubs": {
   "ASV": {
-   "city": "Lyon",
+   "city": null,
    "website": "https://ldlcasvel.com/",
-   "arena": "Ldlc Arena",
+   "arena": "LDLC Arena",
    "capacity": 12523,
    "coaches": [
     "Tony Parker"
@@ -43,13 +43,13 @@
     },
     {
      "game": "E2026-183",
-     "arena": "Ldlc Arena",
+     "arena": "LDLC Arena",
      "hour_confirmed": true,
      "level": 2
     },
     {
      "game": "E2026-196",
-     "arena": "Ldlc Arena",
+     "arena": "LDLC Arena",
      "hour_confirmed": true,
      "level": 5
     }
@@ -67,20 +67,29 @@
     "E2026-136"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "015163",
+     "player_codes": [
+      "015163"
+     ],
      "value": 13.083333333333334
     },
     "points": {
-     "player_code": "015163",
+     "player_codes": [
+      "015163"
+     ],
      "value": 15.166666666666666
     },
     "rebounds": {
-     "player_code": "009035",
+     "player_codes": [
+      "009035"
+     ],
      "value": 4.416666666666667
     },
     "assists": {
-     "player_code": "015165",
+     "player_codes": [
+      "015165"
+     ],
      "value": 3.769230769230769
     }
    },
@@ -126,7 +135,9 @@
      "steals": 0.4166666666666667,
      "blocks": 0.0,
      "true_shooting_pct": 69.82811540822591,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 13.65,
+     "last5": 13.040000000000001
     },
     {
      "player_code": "015162",
@@ -139,7 +150,9 @@
      "steals": 0.4,
      "blocks": 0.3,
      "true_shooting_pct": 64.25233644859813,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.1,
+     "last5": 8.2
     },
     {
      "player_code": "015164",
@@ -152,7 +165,9 @@
      "steals": 0.15384615384615385,
      "blocks": 0.07692307692307693,
      "true_shooting_pct": 64.14081145584726,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.061538461538463,
+     "last5": 7.8
     },
     {
      "player_code": "013900",
@@ -165,7 +180,9 @@
      "steals": 0.5714285714285714,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 66.90997566909975,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.25,
+     "last5": 13.0
     },
     {
      "player_code": "015166",
@@ -178,7 +195,9 @@
      "steals": 0.8333333333333334,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 45.39858417974761,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.116666666666667,
+     "last5": 6.74
     },
     {
      "player_code": "007483",
@@ -191,7 +210,9 @@
      "steals": 0.25,
      "blocks": 0.0,
      "true_shooting_pct": 66.09642301710731,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 9.25,
+     "last5": 9.25
     },
     {
      "player_code": "015165",
@@ -204,7 +225,9 @@
      "steals": 1.6153846153846154,
      "blocks": 0.07692307692307693,
      "true_shooting_pct": 52.55385684503127,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.553846153846154,
+     "last5": 7.0
     },
     {
      "player_code": "009035",
@@ -217,7 +240,9 @@
      "steals": 0.75,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 71.96372239747635,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.975,
+     "last5": 11.559999999999999
     },
     {
      "player_code": "000229",
@@ -230,7 +255,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 61.67763157894737,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 8.25,
+     "last5": 8.25
     },
     {
      "player_code": "015161",
@@ -243,7 +270,9 @@
      "steals": 0.5384615384615384,
      "blocks": 0.23076923076923078,
      "true_shooting_pct": 59.4900849858357,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.753846153846154,
+     "last5": 7.8
     },
     {
      "player_code": "011980",
@@ -256,7 +285,9 @@
      "steals": 0.7142857142857143,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 57.00778642936596,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.821428571428571,
+     "last5": 6.0
     },
     {
      "player_code": "013269",
@@ -269,7 +300,9 @@
      "steals": 0.8,
      "blocks": 0.4,
      "true_shooting_pct": 49.313893653516296,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 4.64,
+     "last5": 4.64
     },
     {
      "player_code": "012618",
@@ -282,7 +315,9 @@
      "steals": 0.5714285714285714,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 58.10950413223141,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.714285714285714,
+     "last5": 6.4
     },
     {
      "player_code": "003526",
@@ -295,7 +330,9 @@
      "steals": 0.5,
      "blocks": 0.08333333333333333,
      "true_shooting_pct": 66.26506024096385,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.233333333333333,
+     "last5": 1.92
     },
     {
      "player_code": "006832",
@@ -308,7 +345,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.4444444444444444,
      "true_shooting_pct": 64.3687707641196,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.8777777777777778,
+     "last5": 5.36
     },
     {
      "player_code": "014597",
@@ -320,8 +359,10 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
-     "small_sample": true
+     "true_shooting_pct": null,
+     "small_sample": true,
+     "fantasy_points": 1.0,
+     "last5": 1.0
     },
     {
      "player_code": "014277",
@@ -334,7 +375,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 0.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": -2.0,
+     "last5": -2.0
     },
     {
      "player_code": "008161",
@@ -347,7 +390,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
@@ -388,7 +433,7 @@
     },
     {
      "game": "E2026-183",
-     "arena": "Ldlc Arena",
+     "arena": "LDLC Arena",
      "hour_confirmed": true,
      "level": 1
     },
@@ -418,20 +463,29 @@
     "E2026-145"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "009862",
+     "player_codes": [
+      "009862"
+     ],
      "value": 14.8
     },
     "points": {
-     "player_code": "009862",
+     "player_codes": [
+      "009862"
+     ],
      "value": 15.9
     },
     "rebounds": {
-     "player_code": "011199",
+     "player_codes": [
+      "011199"
+     ],
      "value": 7.7
     },
     "assists": {
-     "player_code": "014008",
+     "player_codes": [
+      "014008"
+     ],
      "value": 4.2
     }
    },
@@ -481,7 +535,9 @@
      "steals": 0.9,
      "blocks": 0.0,
      "true_shooting_pct": 58.47308031774051,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 15.99,
+     "last5": 12.34
     },
     {
      "player_code": "014008",
@@ -494,7 +550,9 @@
      "steals": 0.8,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 61.15951742627346,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 13.66,
+     "last5": 11.8
     },
     {
      "player_code": "011199",
@@ -507,7 +565,9 @@
      "steals": 0.2,
      "blocks": 0.6,
      "true_shooting_pct": 58.54622871046228,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.830000000000002,
+     "last5": 11.32
     },
     {
      "player_code": "013855",
@@ -520,7 +580,9 @@
      "steals": 0.5555555555555556,
      "blocks": 0.0,
      "true_shooting_pct": 73.32402234636871,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.0,
+     "last5": 10.7
     },
     {
      "player_code": "007553",
@@ -533,7 +595,9 @@
      "steals": 0.4,
      "blocks": 0.6666666666666666,
      "true_shooting_pct": 74.73544973544973,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.46,
+     "last5": 13.76
     },
     {
      "player_code": "007464",
@@ -546,7 +610,9 @@
      "steals": 0.8571428571428571,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 61.04432757325319,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.457142857142857,
+     "last5": 12.3
     },
     {
      "player_code": "015138",
@@ -559,7 +625,9 @@
      "steals": 1.0,
      "blocks": 0.26666666666666666,
      "true_shooting_pct": 48.0225988700565,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.466666666666667,
+     "last5": 8.3
     },
     {
      "player_code": "009992",
@@ -572,7 +640,9 @@
      "steals": 0.21428571428571427,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 53.29153605015674,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.3428571428571425,
+     "last5": 9.0
     },
     {
      "player_code": "015141",
@@ -585,7 +655,9 @@
      "steals": 0.42857142857142855,
      "blocks": 0.42857142857142855,
      "true_shooting_pct": 46.39448568398728,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 6.685714285714285,
+     "last5": 5.62
     },
     {
      "player_code": "015140",
@@ -598,7 +670,9 @@
      "steals": 0.5333333333333333,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 58.670143415906125,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.3933333333333335,
+     "last5": 8.059999999999999
     },
     {
      "player_code": "015139",
@@ -611,7 +685,9 @@
      "steals": 1.0666666666666667,
      "blocks": 0.2,
      "true_shooting_pct": 60.958118187033854,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.260000000000001,
+     "last5": 6.82
     },
     {
      "player_code": "010106",
@@ -624,7 +700,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 42.562724014336915,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 4.933333333333334,
+     "last5": 6.1
     },
     {
      "player_code": "015142",
@@ -637,7 +715,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.16666666666666666,
      "true_shooting_pct": 69.44444444444444,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.691666666666667,
+     "last5": 7.68
     },
     {
      "player_code": "010062",
@@ -650,7 +730,9 @@
      "steals": 0.25,
      "blocks": 0.0,
      "true_shooting_pct": 70.17543859649122,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.0125,
+     "last5": 2.0
     },
     {
      "player_code": "012879",
@@ -662,8 +744,10 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
-     "small_sample": true
+     "true_shooting_pct": null,
+     "small_sample": true,
+     "fantasy_points": 0.0,
+     "last5": 0.0
     },
     {
      "player_code": "009661",
@@ -676,7 +760,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 33.333333333333336,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 0.0,
+     "last5": 0.0
     },
     {
      "player_code": "014422",
@@ -689,7 +775,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "014423",
@@ -702,7 +790,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "011935",
@@ -715,12 +805,14 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "BAS": {
-   "city": "Vitoria-Gasteiz",
+   "city": null,
    "website": "http://www.baskonia.com",
    "arena": "Buesa Arena",
    "capacity": 15431,
@@ -787,20 +879,29 @@
     "E2026-148"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "011284",
+     "player_codes": [
+      "011284"
+     ],
      "value": 13.818181818181818
     },
     "points": {
-     "player_code": "014735",
+     "player_codes": [
+      "014735"
+     ],
      "value": 10.75
     },
     "rebounds": {
-     "player_code": "011284",
+     "player_codes": [
+      "011284"
+     ],
      "value": 6.909090909090909
     },
     "assists": {
-     "player_code": "014736",
+     "player_codes": [
+      "014736"
+     ],
      "value": 3.6923076923076925
     }
    },
@@ -842,7 +943,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 80.84577114427861,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 23.65,
+     "last5": 23.65
     },
     {
      "player_code": "008325",
@@ -855,7 +958,9 @@
      "steals": 1.0,
      "blocks": 0.25,
      "true_shooting_pct": 57.829181494661924,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 15.675,
+     "last5": 15.675
     },
     {
      "player_code": "011284",
@@ -868,7 +973,9 @@
      "steals": 0.7272727272727273,
      "blocks": 1.1818181818181819,
      "true_shooting_pct": 59.43536404160475,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 13.9,
+     "last5": 17.2
     },
     {
      "player_code": "007230",
@@ -881,7 +988,9 @@
      "steals": 0.5714285714285714,
      "blocks": 0.0,
      "true_shooting_pct": 81.12431444241317,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 13.1,
+     "last5": 11.74
     },
     {
      "player_code": "014735",
@@ -894,7 +1003,9 @@
      "steals": 0.8333333333333334,
      "blocks": 0.25,
      "true_shooting_pct": 61.710677382319176,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.341666666666667,
+     "last5": 13.48
     },
     {
      "player_code": "013289",
@@ -907,7 +1018,9 @@
      "steals": 0.75,
      "blocks": 0.125,
      "true_shooting_pct": 67.83719074221868,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.5,
+     "last5": 8.74
     },
     {
      "player_code": "012700",
@@ -920,7 +1033,9 @@
      "steals": 1.2,
      "blocks": 0.13333333333333333,
      "true_shooting_pct": 54.804104477611936,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.286666666666667,
+     "last5": 11.040000000000001
     },
     {
      "player_code": "014734",
@@ -933,7 +1048,9 @@
      "steals": 0.13333333333333333,
      "blocks": 0.2,
      "true_shooting_pct": 50.69836153639538,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.873333333333333,
+     "last5": 3.3200000000000003
     },
     {
      "player_code": "014152",
@@ -946,7 +1063,9 @@
      "steals": 0.21428571428571427,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 47.148114075436986,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.378571428571428,
+     "last5": 11.940000000000001
     },
     {
      "player_code": "005713",
@@ -959,7 +1078,9 @@
      "steals": 0.7272727272727273,
      "blocks": 0.0,
      "true_shooting_pct": 50.48616305160808,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.527272727272727,
+     "last5": 6.0200000000000005
     },
     {
      "player_code": "007109",
@@ -972,7 +1093,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.0,
      "true_shooting_pct": 63.10096153846153,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 6.5,
+     "last5": 6.5
     },
     {
      "player_code": "014736",
@@ -985,7 +1108,9 @@
      "steals": 0.7692307692307693,
      "blocks": 0.07692307692307693,
      "true_shooting_pct": 48.0269989615784,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.323076923076924,
+     "last5": 2.02
     },
     {
      "player_code": "014026",
@@ -998,7 +1123,9 @@
      "steals": 0.5454545454545454,
      "blocks": 0.5454545454545454,
      "true_shooting_pct": 59.16030534351145,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.090909090909091,
+     "last5": 6.6
     },
     {
      "player_code": "014107",
@@ -1011,7 +1138,9 @@
      "steals": 0.6923076923076923,
      "blocks": 0.15384615384615385,
      "true_shooting_pct": 45.35147392290249,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.123076923076923,
+     "last5": 7.640000000000001
     },
     {
      "player_code": "008173",
@@ -1024,7 +1153,9 @@
      "steals": 0.07142857142857142,
      "blocks": 0.0,
      "true_shooting_pct": 65.1840490797546,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.435714285714286,
+     "last5": 6.9
     },
     {
      "player_code": "014103",
@@ -1037,7 +1168,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "014506",
@@ -1050,12 +1183,14 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "BES": {
-   "city": "Istanbul",
+   "city": null,
    "website": "http://www.bjk.com.tr",
    "arena": "Turkcell Basketball Development Center",
    "capacity": 10000,
@@ -1103,7 +1238,7 @@
     },
     {
      "game": "E2026-198",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 2
     }
@@ -1121,20 +1256,29 @@
     "E2026-132"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "013403",
+     "player_codes": [
+      "013403"
+     ],
      "value": 16.0
     },
     "points": {
-     "player_code": "013403",
+     "player_codes": [
+      "013403"
+     ],
      "value": 16.571428571428573
     },
     "rebounds": {
-     "player_code": "004554",
+     "player_codes": [
+      "004554"
+     ],
      "value": 4.538461538461538
     },
     "assists": {
-     "player_code": "006661",
+     "player_codes": [
+      "006661"
+     ],
      "value": 3.4285714285714284
     }
    },
@@ -1176,7 +1320,9 @@
      "steals": 0.8571428571428571,
      "blocks": 0.0,
      "true_shooting_pct": 63.34643949322848,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 16.814285714285713,
+     "last5": 14.819999999999999
     },
     {
      "player_code": "006661",
@@ -1189,7 +1335,9 @@
      "steals": 0.8571428571428571,
      "blocks": 0.0,
      "true_shooting_pct": 56.02736494456239,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.742857142857144,
+     "last5": 11.52
     },
     {
      "player_code": "004554",
@@ -1202,7 +1350,9 @@
      "steals": 0.46153846153846156,
      "blocks": 0.3076923076923077,
      "true_shooting_pct": 67.7182919056724,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.207692307692307,
+     "last5": 3.7399999999999998
     },
     {
      "player_code": "014207",
@@ -1215,7 +1365,9 @@
      "steals": 1.0,
      "blocks": 0.07692307692307693,
      "true_shooting_pct": 52.21130221130221,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.892307692307693,
+     "last5": 12.98
     },
     {
      "player_code": "013285",
@@ -1228,7 +1380,9 @@
      "steals": 0.5833333333333334,
      "blocks": 0.08333333333333333,
      "true_shooting_pct": 62.5,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.625,
+     "last5": 4.14
     },
     {
      "player_code": "014786",
@@ -1241,7 +1395,9 @@
      "steals": 0.6,
      "blocks": 0.2,
      "true_shooting_pct": 50.7910823444804,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.28,
+     "last5": 10.02
     },
     {
      "player_code": "013383",
@@ -1254,7 +1410,9 @@
      "steals": 0.9230769230769231,
      "blocks": 0.38461538461538464,
      "true_shooting_pct": 63.31403762662807,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.823076923076924,
+     "last5": 14.819999999999999
     },
     {
      "player_code": "009025",
@@ -1267,7 +1425,9 @@
      "steals": 0.35714285714285715,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 62.23579145138563,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.635714285714285,
+     "last5": 5.66
     },
     {
      "player_code": "009680",
@@ -1280,7 +1440,9 @@
      "steals": 0.2857142857142857,
      "blocks": 0.2857142857142857,
      "true_shooting_pct": 68.13125695216908,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.621428571428572,
+     "last5": 5.58
     },
     {
      "player_code": "013250",
@@ -1293,7 +1455,9 @@
      "steals": 0.36363636363636365,
      "blocks": 0.0,
      "true_shooting_pct": 56.67701863354037,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.381818181818182,
+     "last5": 8.0
     },
     {
      "player_code": "014785",
@@ -1306,7 +1470,9 @@
      "steals": 0.4,
      "blocks": 1.2,
      "true_shooting_pct": 56.740027510316374,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 6.119999999999999,
+     "last5": 6.119999999999999
     },
     {
      "player_code": "005763",
@@ -1319,7 +1485,9 @@
      "steals": 0.25,
      "blocks": 0.125,
      "true_shooting_pct": 53.191489361702125,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.6125,
+     "last5": 3.7
     },
     {
      "player_code": "003091",
@@ -1332,7 +1500,9 @@
      "steals": 0.09090909090909091,
      "blocks": 0.0,
      "true_shooting_pct": 45.95588235294118,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.027272727272727,
+     "last5": 1.72
     },
     {
      "player_code": "003783",
@@ -1345,7 +1515,9 @@
      "steals": 0.375,
      "blocks": 0.0,
      "true_shooting_pct": 50.0,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 1.8875,
+     "last5": 1.8
     },
     {
      "player_code": "015550",
@@ -1358,7 +1530,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "012233",
@@ -1371,7 +1545,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
@@ -1442,20 +1618,29 @@
     "E2026-137"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "012796",
+     "player_codes": [
+      "012796"
+     ],
      "value": 17.714285714285715
     },
     "points": {
-     "player_code": "011286",
+     "player_codes": [
+      "011286"
+     ],
      "value": 16.214285714285715
     },
     "rebounds": {
-     "player_code": "012796",
+     "player_codes": [
+      "012796"
+     ],
      "value": 8.857142857142858
     },
     "assists": {
-     "player_code": "011212",
+     "player_codes": [
+      "011212"
+     ],
      "value": 4.357142857142857
     }
    },
@@ -1493,7 +1678,9 @@
      "steals": 0.7857142857142857,
      "blocks": 0.6428571428571429,
      "true_shooting_pct": 59.036144578313255,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 18.935714285714287,
+     "last5": 18.54
     },
     {
      "player_code": "011286",
@@ -1506,7 +1693,9 @@
      "steals": 0.42857142857142855,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 59.586308273834526,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 18.292857142857144,
+     "last5": 14.4
     },
     {
      "player_code": "011212",
@@ -1519,7 +1708,9 @@
      "steals": 1.0,
      "blocks": 0.0,
      "true_shooting_pct": 56.36604774535809,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.364285714285714,
+     "last5": 7.540000000000001
     },
     {
      "player_code": "011194",
@@ -1532,7 +1723,9 @@
      "steals": 0.3076923076923077,
      "blocks": 0.23076923076923078,
      "true_shooting_pct": 68.94790602655772,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.392307692307693,
+     "last5": 10.02
     },
     {
      "player_code": "006540",
@@ -1545,7 +1738,9 @@
      "steals": 0.5714285714285714,
      "blocks": 0.2857142857142857,
      "true_shooting_pct": 51.459580838323355,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 10.87142857142857,
+     "last5": 13.540000000000001
     },
     {
      "player_code": "012606",
@@ -1558,7 +1753,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 54.34782608695652,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.285714285714286,
+     "last5": 4.18
     },
     {
      "player_code": "011231",
@@ -1571,7 +1768,9 @@
      "steals": 0.07142857142857142,
      "blocks": 0.35714285714285715,
      "true_shooting_pct": 62.76427061310782,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.692857142857143,
+     "last5": 8.02
     },
     {
      "player_code": "001133",
@@ -1584,7 +1783,9 @@
      "steals": 0.23076923076923078,
      "blocks": 0.15384615384615385,
      "true_shooting_pct": 53.56186395286556,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.592307692307693,
+     "last5": 6.1
     },
     {
      "player_code": "014027",
@@ -1597,7 +1798,9 @@
      "steals": 0.23076923076923078,
      "blocks": 0.8461538461538461,
      "true_shooting_pct": 65.03527336860671,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.923076923076923,
+     "last5": 0.48
     },
     {
      "player_code": "JUJ",
@@ -1610,7 +1813,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.0,
      "true_shooting_pct": 65.78947368421052,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 4.2,
+     "last5": 4.2
     },
     {
      "player_code": "008855",
@@ -1623,7 +1828,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 43.969849246231156,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.65,
+     "last5": 4.0
     },
     {
      "player_code": "005942",
@@ -1636,7 +1843,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.0,
      "true_shooting_pct": 68.02721088435375,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 2.5500000000000003,
+     "last5": 2.8600000000000003
     },
     {
      "player_code": "014031",
@@ -1649,7 +1858,9 @@
      "steals": 0.16666666666666666,
      "blocks": 0.0,
      "true_shooting_pct": 58.651026392961874,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 2.4,
+     "last5": 3.28
     },
     {
      "player_code": "003458",
@@ -1662,7 +1873,9 @@
      "steals": 0.5,
      "blocks": 0.125,
      "true_shooting_pct": 54.71380471380472,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 2.5375,
+     "last5": 2.9800000000000004
     },
     {
      "player_code": "014731",
@@ -1675,7 +1888,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.2222222222222222,
      "true_shooting_pct": 40.43600562587904,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 2.4000000000000004,
+     "last5": 2.6599999999999997
     },
     {
      "player_code": "002661",
@@ -1688,12 +1903,14 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "HTA": {
-   "city": "Tel Aviv",
+   "city": null,
    "website": "https://www.hapoeluta.org/",
    "arena": "Arena 8888 Sofia",
    "capacity": 12373,
@@ -1717,7 +1934,7 @@
     },
     {
      "game": "E2026-164",
-     "arena": "Bmw Park",
+     "arena": "BMW Park",
      "hour_confirmed": true,
      "level": 5
     },
@@ -1759,20 +1976,29 @@
     "E2026-141"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "009846",
+     "player_codes": [
+      "009846"
+     ],
      "value": 20.2
     },
     "points": {
-     "player_code": "009846",
+     "player_codes": [
+      "009846"
+     ],
      "value": 14.4
     },
     "rebounds": {
-     "player_code": "012788",
+     "player_codes": [
+      "012788"
+     ],
      "value": 5.666666666666667
     },
     "assists": {
-     "player_code": "002580",
+     "player_codes": [
+      "002580"
+     ],
      "value": 4.785714285714286
     }
    },
@@ -1806,7 +2032,9 @@
      "steals": 1.1333333333333333,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 58.81071661947288,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 21.353333333333335,
+     "last5": 16.740000000000002
     },
     {
      "player_code": "012788",
@@ -1819,7 +2047,9 @@
      "steals": 0.8,
      "blocks": 1.2666666666666666,
      "true_shooting_pct": 65.72420634920634,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.313333333333333,
+     "last5": 13.1
     },
     {
      "player_code": "002580",
@@ -1832,7 +2062,9 @@
      "steals": 0.42857142857142855,
      "blocks": 0.0,
      "true_shooting_pct": 53.425864727913634,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 13.221428571428572,
+     "last5": 13.580000000000002
     },
     {
      "player_code": "008987",
@@ -1845,7 +2077,9 @@
      "steals": 0.4,
      "blocks": 0.2,
      "true_shooting_pct": 60.4089219330855,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 13.113333333333333,
+     "last5": 10.120000000000001
     },
     {
      "player_code": "013402",
@@ -1858,7 +2092,9 @@
      "steals": 0.4,
      "blocks": 0.0,
      "true_shooting_pct": 61.69462679309506,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.479999999999999,
+     "last5": 8.040000000000001
     },
     {
      "player_code": "002939",
@@ -1871,7 +2107,9 @@
      "steals": 0.6428571428571429,
      "blocks": 0.0,
      "true_shooting_pct": 62.45474293989862,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.778571428571428,
+     "last5": 9.8
     },
     {
      "player_code": "011823",
@@ -1884,7 +2122,9 @@
      "steals": 0.2857142857142857,
      "blocks": 0.7857142857142857,
      "true_shooting_pct": 67.54874651810586,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.614285714285714,
+     "last5": 9.98
     },
     {
      "player_code": "013284",
@@ -1897,7 +2137,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.26666666666666666,
      "true_shooting_pct": 72.9606188466948,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.573333333333333,
+     "last5": 7.220000000000001
     },
     {
      "player_code": "015153",
@@ -1910,7 +2152,9 @@
      "steals": 0.8181818181818182,
      "blocks": 0.09090909090909091,
      "true_shooting_pct": 55.02491694352159,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.263636363636364,
+     "last5": 2.82
     },
     {
      "player_code": "012096",
@@ -1923,7 +2167,9 @@
      "steals": 0.25,
      "blocks": 0.0,
      "true_shooting_pct": 74.73841554559044,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.425,
+     "last5": 5.0600000000000005
     },
     {
      "player_code": "015151",
@@ -1936,7 +2182,9 @@
      "steals": 0.5,
      "blocks": 0.625,
      "true_shooting_pct": 59.523809523809526,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.8375,
+     "last5": 1.34
     },
     {
      "player_code": "015152",
@@ -1949,7 +2197,9 @@
      "steals": 0.09090909090909091,
      "blocks": 0.0,
      "true_shooting_pct": 52.72633744855967,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 2.127272727272727,
+     "last5": 0.8
     },
     {
      "player_code": "010550",
@@ -1962,7 +2212,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 62.5,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.5,
+     "last5": 1.5
     },
     {
      "player_code": "008912",
@@ -1975,7 +2227,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 50.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.5333333333333332,
+     "last5": 1.5333333333333332
     },
     {
      "player_code": "004846",
@@ -1988,7 +2242,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "011193",
@@ -2001,12 +2257,14 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "IST": {
-   "city": "Istanbul",
+   "city": null,
    "website": "https://www.anadoluefessk.org/",
    "arena": "Turkcell Basketball Development Center",
    "capacity": 10000,
@@ -2024,7 +2282,7 @@
    "upcoming": [
     {
      "game": "E2026-155",
-     "arena": "Ulker Sports And Event Hall",
+     "arena": "Ulker Sports and Event Hall",
      "hour_confirmed": true,
      "level": 5
     },
@@ -2072,20 +2330,29 @@
     "E2026-142"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "003112",
+     "player_codes": [
+      "003112"
+     ],
      "value": 14.533333333333333
     },
     "points": {
-     "player_code": "014213",
+     "player_codes": [
+      "014213"
+     ],
      "value": 13.916666666666666
     },
     "rebounds": {
-     "player_code": "003112",
+     "player_codes": [
+      "003112"
+     ],
      "value": 6.333333333333333
     },
     "assists": {
-     "player_code": "014213",
+     "player_codes": [
+      "014213"
+     ],
      "value": 5.0
     }
    },
@@ -2131,7 +2398,9 @@
      "steals": 0.6,
      "blocks": 0.0,
      "true_shooting_pct": 56.143520908621575,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 15.18,
+     "last5": 14.459999999999999
     },
     {
      "player_code": "005985",
@@ -2144,7 +2413,9 @@
      "steals": 1.0,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 49.21259842519685,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 14.433333333333332,
+     "last5": 14.433333333333332
     },
     {
      "player_code": "012609",
@@ -2157,7 +2428,9 @@
      "steals": 0.8666666666666667,
      "blocks": 0.2,
      "true_shooting_pct": 62.27625298329355,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.379999999999999,
+     "last5": 16.080000000000002
     },
     {
      "player_code": "008099",
@@ -2170,7 +2443,9 @@
      "steals": 0.4,
      "blocks": 0.0,
      "true_shooting_pct": 56.05946082136558,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.266666666666667,
+     "last5": 19.740000000000002
     },
     {
      "player_code": "013667",
@@ -2183,7 +2458,9 @@
      "steals": 0.5,
      "blocks": 0.4166666666666667,
      "true_shooting_pct": 70.7683419988446,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.133333333333333,
+     "last5": 18.080000000000002
     },
     {
      "player_code": "009754",
@@ -2196,7 +2473,9 @@
      "steals": 0.7333333333333333,
      "blocks": 0.0,
      "true_shooting_pct": 64.29473019880088,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.986666666666668,
+     "last5": 18.98
     },
     {
      "player_code": "014213",
@@ -2209,7 +2488,9 @@
      "steals": 1.0833333333333333,
      "blocks": 0.25,
      "true_shooting_pct": 59.455995442893766,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.666666666666666,
+     "last5": 7.859999999999999
     },
     {
      "player_code": "014102",
@@ -2222,7 +2503,9 @@
      "steals": 0.4666666666666667,
      "blocks": 1.2,
      "true_shooting_pct": 84.93589743589743,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.64,
+     "last5": 6.62
     },
     {
      "player_code": "005368",
@@ -2235,7 +2518,9 @@
      "steals": 0.5,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 67.41751269035534,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.835714285714286,
+     "last5": 8.1
     },
     {
      "player_code": "012742",
@@ -2248,7 +2533,9 @@
      "steals": 0.5454545454545454,
      "blocks": 0.18181818181818182,
      "true_shooting_pct": 46.016898008449004,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.190909090909091,
+     "last5": 2.1599999999999997
     },
     {
      "player_code": "005844",
@@ -2261,7 +2548,9 @@
      "steals": 0.2857142857142857,
      "blocks": 0.42857142857142855,
      "true_shooting_pct": 47.36842105263158,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 3.3857142857142857,
+     "last5": 4.34
     },
     {
      "player_code": "012710",
@@ -2274,7 +2563,9 @@
      "steals": 0.5,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 46.13807245386192,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.064285714285714,
+     "last5": 4.0
     },
     {
      "player_code": "006372",
@@ -2287,7 +2578,9 @@
      "steals": 0.6,
      "blocks": 0.0,
      "true_shooting_pct": 56.30630630630631,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.86,
+     "last5": 1.86
     },
     {
      "player_code": "013431",
@@ -2300,7 +2593,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "008176",
@@ -2313,7 +2608,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "009549",
@@ -2326,7 +2623,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "013422",
@@ -2339,7 +2638,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
@@ -2410,20 +2711,29 @@
     "E2026-145"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "007027",
+     "player_codes": [
+      "007027"
+     ],
      "value": 20.916666666666668
     },
     "points": {
-     "player_code": "007027",
+     "player_codes": [
+      "007027"
+     ],
      "value": 16.75
     },
     "rebounds": {
-     "player_code": "005791",
+     "player_codes": [
+      "005791"
+     ],
      "value": 6.933333333333334
     },
     "assists": {
-     "player_code": "007027",
+     "player_codes": [
+      "007027"
+     ],
      "value": 4.916666666666667
     }
    },
@@ -2493,7 +2803,9 @@
      "steals": 0.4166666666666667,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 64.17624521072797,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 22.025000000000002,
+     "last5": 24.96
     },
     {
      "player_code": "005791",
@@ -2506,7 +2818,9 @@
      "steals": 0.6,
      "blocks": 1.0666666666666667,
      "true_shooting_pct": 75.37960954446855,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 15.286666666666667,
+     "last5": 11.9
     },
     {
      "player_code": "011247",
@@ -2519,7 +2833,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.2,
      "true_shooting_pct": 61.167635658914726,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.966666666666667,
+     "last5": 14.16
     },
     {
      "player_code": "005928",
@@ -2532,7 +2848,9 @@
      "steals": 0.6,
      "blocks": 0.2,
      "true_shooting_pct": 57.32801595214356,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 13.88,
+     "last5": 15.180000000000001
     },
     {
      "player_code": "014006",
@@ -2545,7 +2863,9 @@
      "steals": 0.7857142857142857,
      "blocks": 0.2857142857142857,
      "true_shooting_pct": 61.90595297648824,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.6,
+     "last5": 9.16
     },
     {
      "player_code": "003733",
@@ -2558,7 +2878,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 66.38276553106212,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.135714285714286,
+     "last5": 9.72
     },
     {
      "player_code": "010393",
@@ -2571,7 +2893,9 @@
      "steals": 0.5333333333333333,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 55.06292906178489,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.066666666666666,
+     "last5": 11.26
     },
     {
      "player_code": "012613",
@@ -2584,7 +2908,9 @@
      "steals": 0.2222222222222222,
      "blocks": 0.1111111111111111,
      "true_shooting_pct": 68.50961538461539,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.911111111111111,
+     "last5": 9.02
     },
     {
      "player_code": "015103",
@@ -2597,7 +2923,9 @@
      "steals": 0.4,
      "blocks": 0.26666666666666666,
      "true_shooting_pct": 71.56753752084491,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.239999999999999,
+     "last5": 5.86
     },
     {
      "player_code": "008384",
@@ -2610,7 +2938,9 @@
      "steals": 0.45454545454545453,
      "blocks": 0.09090909090909091,
      "true_shooting_pct": 60.73943661971831,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.0,
+     "last5": 8.82
     },
     {
      "player_code": "TGB",
@@ -2623,7 +2953,9 @@
      "steals": 0.8,
      "blocks": 0.0,
      "true_shooting_pct": 59.523809523809526,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 6.58,
+     "last5": 6.58
     },
     {
      "player_code": "012080",
@@ -2636,7 +2968,9 @@
      "steals": 0.4666666666666667,
      "blocks": 0.0,
      "true_shooting_pct": 51.4155982905983,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.446666666666667,
+     "last5": 13.52
     },
     {
      "player_code": "006833",
@@ -2649,7 +2983,9 @@
      "steals": 1.0,
      "blocks": 0.0,
      "true_shooting_pct": 71.58590308370044,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 4.775,
+     "last5": 4.775
     },
     {
      "player_code": "015244",
@@ -2662,7 +2998,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.08333333333333333,
      "true_shooting_pct": 58.78186968838527,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.65,
+     "last5": 5.48
     },
     {
      "player_code": "009213",
@@ -2675,7 +3013,9 @@
      "steals": 1.0,
      "blocks": 0.0,
      "true_shooting_pct": 75.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.0,
+     "last5": 1.0
     },
     {
      "player_code": "015102",
@@ -2688,7 +3028,9 @@
      "steals": 0.25,
      "blocks": 0.0,
      "true_shooting_pct": 60.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 0.3999999999999999,
+     "last5": 0.3999999999999999
     },
     {
      "player_code": "009005",
@@ -2701,7 +3043,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 30.737704918032787,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": -1.0,
+     "last5": -1.0
     },
     {
      "player_code": "013553",
@@ -2714,7 +3058,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "014380",
@@ -2727,7 +3073,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "014384",
@@ -2740,7 +3088,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "014379",
@@ -2753,7 +3103,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "014635",
@@ -2766,7 +3118,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "014244",
@@ -2779,7 +3133,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "007630",
@@ -2792,12 +3148,14 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "MIL": {
-   "city": "Milan",
+   "city": null,
    "website": "http://www.olimpiamilano.com",
    "arena": "Unipol Forum",
    "capacity": 12657,
@@ -2864,20 +3222,29 @@
     "E2026-141"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "012878",
+     "player_codes": [
+      "012878"
+     ],
      "value": 17.133333333333333
     },
     "points": {
-     "player_code": "012878",
+     "player_codes": [
+      "012878"
+     ],
      "value": 13.733333333333333
     },
     "rebounds": {
-     "player_code": "012878",
+     "player_codes": [
+      "012878"
+     ],
      "value": 5.933333333333334
     },
     "assists": {
-     "player_code": "011205",
+     "player_codes": [
+      "011205"
+     ],
      "value": 4.133333333333334
     }
    },
@@ -2915,7 +3282,9 @@
      "steals": 0.9333333333333333,
      "blocks": 0.6,
      "true_shooting_pct": 65.43837357052097,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 17.993333333333332,
+     "last5": 24.46
     },
     {
      "player_code": "011205",
@@ -2928,7 +3297,9 @@
      "steals": 0.6,
      "blocks": 0.13333333333333333,
      "true_shooting_pct": 52.39286831404442,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.520000000000001,
+     "last5": 10.16
     },
     {
      "player_code": "008985",
@@ -2941,7 +3312,9 @@
      "steals": 0.7142857142857143,
      "blocks": 0.5,
      "true_shooting_pct": 55.91905051734632,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.278571428571428,
+     "last5": 13.940000000000001
     },
     {
      "player_code": "008829",
@@ -2954,7 +3327,9 @@
      "steals": 0.4166666666666667,
      "blocks": 0.0,
      "true_shooting_pct": 57.73809523809524,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.066666666666666,
+     "last5": 5.08
     },
     {
      "player_code": "013929",
@@ -2967,7 +3342,9 @@
      "steals": 0.8666666666666667,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 58.21658462703521,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.033333333333333,
+     "last5": 7.74
     },
     {
      "player_code": "013385",
@@ -2980,7 +3357,9 @@
      "steals": 0.8888888888888888,
      "blocks": 0.2222222222222222,
      "true_shooting_pct": 71.81942544459645,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.98888888888889,
+     "last5": 8.78
     },
     {
      "player_code": "004004",
@@ -2993,7 +3372,9 @@
      "steals": 0.6428571428571429,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 59.247596950613186,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.978571428571429,
+     "last5": 12.68
     },
     {
      "player_code": "011078",
@@ -3006,7 +3387,9 @@
      "steals": 1.2666666666666666,
      "blocks": 0.4,
      "true_shooting_pct": 55.09795191451469,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.180000000000001,
+     "last5": 12.3
     },
     {
      "player_code": "007056",
@@ -3019,7 +3402,9 @@
      "steals": 0.2222222222222222,
      "blocks": 0.0,
      "true_shooting_pct": 52.44088482074752,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.522222222222222,
+     "last5": 6.0
     },
     {
      "player_code": "014782",
@@ -3032,7 +3417,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 56.976097832128964,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.4399999999999995,
+     "last5": 5.08
     },
     {
      "player_code": "014783",
@@ -3045,7 +3432,9 @@
      "steals": 0.5714285714285714,
      "blocks": 0.0,
      "true_shooting_pct": 51.57921548650026,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.371428571428572,
+     "last5": 3.38
     },
     {
      "player_code": "001518",
@@ -3058,7 +3447,9 @@
      "steals": 0.18181818181818182,
      "blocks": 0.09090909090909091,
      "true_shooting_pct": 43.38394793926247,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 2.6818181818181817,
+     "last5": 3.5
     },
     {
      "player_code": "006509",
@@ -3071,7 +3462,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 0.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.6500000000000001,
+     "last5": 1.6500000000000001
     },
     {
      "player_code": "011816",
@@ -3083,8 +3476,10 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
-     "small_sample": true
+     "true_shooting_pct": null,
+     "small_sample": true,
+     "fantasy_points": 0.0,
+     "last5": 0.0
     },
     {
      "player_code": "005670",
@@ -3096,8 +3491,10 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
-     "small_sample": true
+     "true_shooting_pct": null,
+     "small_sample": true,
+     "fantasy_points": -1.0,
+     "last5": -1.0
     },
     {
      "player_code": "015557",
@@ -3110,14 +3507,16 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "MUN": {
    "city": "Munich",
    "website": "http://www.fcbayernbasketball.com/",
-   "arena": "Sap Garden",
+   "arena": "SAP Garden",
    "capacity": 11500,
    "coaches": [
     "Anton Gavel"
@@ -3145,19 +3544,19 @@
     },
     {
      "game": "E2026-179",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 4
     },
     {
      "game": "E2026-184",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 5
     },
     {
      "game": "E2026-198",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 2
     },
@@ -3181,20 +3580,29 @@
     "E2026-143"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "003958",
+     "player_codes": [
+      "003958"
+     ],
      "value": 11.866666666666667
     },
     "points": {
-     "player_code": "013370",
+     "player_codes": [
+      "013370"
+     ],
      "value": 15.76923076923077
     },
     "rebounds": {
-     "player_code": "013278",
+     "player_codes": [
+      "013278"
+     ],
      "value": 6.3076923076923075
     },
     "assists": {
-     "player_code": "007519",
+     "player_codes": [
+      "007519"
+     ],
      "value": 4.071428571428571
     }
    },
@@ -3240,7 +3648,9 @@
      "steals": 0.4,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 60.30189853719265,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.193333333333333,
+     "last5": 12.459999999999999
     },
     {
      "player_code": "013370",
@@ -3253,7 +3663,9 @@
      "steals": 0.46153846153846156,
      "blocks": 0.0,
      "true_shooting_pct": 59.1118800461361,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.938461538461537,
+     "last5": 13.459999999999999
     },
     {
      "player_code": "013278",
@@ -3266,7 +3678,9 @@
      "steals": 0.15384615384615385,
      "blocks": 1.4615384615384615,
      "true_shooting_pct": 64.49948400412796,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.130769230769232,
+     "last5": 15.040000000000001
     },
     {
      "player_code": "011244",
@@ -3279,7 +3693,9 @@
      "steals": 0.8461538461538461,
      "blocks": 0.6923076923076923,
      "true_shooting_pct": 65.9532105525137,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.207692307692307,
+     "last5": 11.68
     },
     {
      "player_code": "001288",
@@ -3292,7 +3708,9 @@
      "steals": 0.38461538461538464,
      "blocks": 0.07692307692307693,
      "true_shooting_pct": 67.15916722632639,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.23076923076923,
+     "last5": 11.58
     },
     {
      "player_code": "007519",
@@ -3305,7 +3723,9 @@
      "steals": 0.42857142857142855,
      "blocks": 0.0,
      "true_shooting_pct": 59.08895573700043,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.942857142857143,
+     "last5": 8.08
     },
     {
      "player_code": "004508",
@@ -3318,7 +3738,9 @@
      "steals": 0.5333333333333333,
      "blocks": 0.0,
      "true_shooting_pct": 58.2437275985663,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.66,
+     "last5": 10.48
     },
     {
      "player_code": "013290",
@@ -3331,7 +3753,9 @@
      "steals": 0.6428571428571429,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 62.44922826969943,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.05,
+     "last5": 9.2
     },
     {
      "player_code": "014134",
@@ -3344,7 +3768,9 @@
      "steals": 0.9166666666666666,
      "blocks": 0.5,
      "true_shooting_pct": 54.24528301886792,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.8999999999999995,
+     "last5": 5.4399999999999995
     },
     {
      "player_code": "007201",
@@ -3357,7 +3783,9 @@
      "steals": 0.6153846153846154,
      "blocks": 0.07692307692307693,
      "true_shooting_pct": 62.43358129649309,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.738461538461538,
+     "last5": 6.459999999999999
     },
     {
      "player_code": "014732",
@@ -3370,7 +3798,9 @@
      "steals": 0.5,
      "blocks": 0.16666666666666666,
      "true_shooting_pct": 51.21566861773975,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.7,
+     "last5": 8.879999999999999
     },
     {
      "player_code": "010726",
@@ -3383,7 +3813,9 @@
      "steals": 0.5714285714285714,
      "blocks": 0.0,
      "true_shooting_pct": 58.21078431372549,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.8,
+     "last5": 0.8
     },
     {
      "player_code": "001557",
@@ -3396,7 +3828,9 @@
      "steals": 0.2,
      "blocks": 0.0,
      "true_shooting_pct": 61.936936936936945,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.02,
+     "last5": 1.02
     },
     {
      "player_code": "009513",
@@ -3409,7 +3843,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.0,
      "true_shooting_pct": 50.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 0.5166666666666667,
+     "last5": 0.8
     },
     {
      "player_code": "012838",
@@ -3422,7 +3858,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "013541",
@@ -3435,7 +3873,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "013579",
@@ -3448,7 +3888,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "012158",
@@ -3461,15 +3903,17 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "OLY": {
    "city": "Piraeus",
    "website": "http://www.olympiacosbc.gr",
-   "arena": "Sunel Arena",
-   "capacity": 8300,
+   "arena": "Peace and Friendship Stadium",
+   "capacity": 12700,
    "coaches": [
     "Georgios Bartzokas"
    ],
@@ -3508,13 +3952,13 @@
     },
     {
      "game": "E2026-184",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 2
     },
     {
      "game": "E2026-196",
-     "arena": "Ldlc Arena",
+     "arena": "LDLC Arena",
      "hour_confirmed": true,
      "level": 1
     }
@@ -3532,20 +3976,29 @@
     "E2026-140"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "003469",
+     "player_codes": [
+      "003469"
+     ],
      "value": 23.857142857142858
     },
     "points": {
-     "player_code": "003469",
+     "player_codes": [
+      "003469"
+     ],
      "value": 20.214285714285715
     },
     "rebounds": {
-     "player_code": "003469",
+     "player_codes": [
+      "003469"
+     ],
      "value": 6.142857142857143
     },
     "assists": {
-     "player_code": "009048",
+     "player_codes": [
+      "009048"
+     ],
      "value": 5.076923076923077
     }
    },
@@ -3587,7 +4040,9 @@
      "steals": 0.7142857142857143,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 70.45409281019717,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 25.735714285714288,
+     "last5": 28.7
     },
     {
      "player_code": "010042",
@@ -3600,7 +4055,9 @@
      "steals": 1.1666666666666667,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 57.5780089153046,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 22.233333333333334,
+     "last5": 22.5
     },
     {
      "player_code": "009849",
@@ -3613,7 +4070,9 @@
      "steals": 0.8,
      "blocks": 0.0,
      "true_shooting_pct": 64.65517241379311,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 12.86,
+     "last5": 12.86
     },
     {
      "player_code": "013380",
@@ -3626,7 +4085,9 @@
      "steals": 1.2727272727272727,
      "blocks": 0.0,
      "true_shooting_pct": 52.99896587383661,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.7,
+     "last5": 18.02
     },
     {
      "player_code": "012731",
@@ -3639,7 +4100,9 @@
      "steals": 0.7142857142857143,
      "blocks": 0.8571428571428571,
      "true_shooting_pct": 70.1957753735188,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.342857142857143,
+     "last5": 7.640000000000001
     },
     {
      "player_code": "012610",
@@ -3652,7 +4115,9 @@
      "steals": 1.0714285714285714,
      "blocks": 0.35714285714285715,
      "true_shooting_pct": 51.66787527193619,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.828571428571427,
+     "last5": 7.5200000000000005
     },
     {
      "player_code": "009048",
@@ -3665,7 +4130,9 @@
      "steals": 0.46153846153846156,
      "blocks": 0.0,
      "true_shooting_pct": 52.03996669442132,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.476923076923077,
+     "last5": 9.5
     },
     {
      "player_code": "011196",
@@ -3678,7 +4145,9 @@
      "steals": 0.46153846153846156,
      "blocks": 0.5384615384615384,
      "true_shooting_pct": 68.80733944954129,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.215384615384615,
+     "last5": 9.959999999999999
     },
     {
      "player_code": "011981",
@@ -3691,7 +4160,9 @@
      "steals": 0.42857142857142855,
      "blocks": 0.0,
      "true_shooting_pct": 70.21690767519466,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.192857142857141,
+     "last5": 12.0
     },
     {
      "player_code": "003941",
@@ -3704,7 +4175,9 @@
      "steals": 0.125,
      "blocks": 0.0,
      "true_shooting_pct": 47.10144927536231,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.8625,
+     "last5": 6.4799999999999995
     },
     {
      "player_code": "014316",
@@ -3717,7 +4190,9 @@
      "steals": 0.46153846153846156,
      "blocks": 0.0,
      "true_shooting_pct": 63.33518930957683,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.223076923076923,
+     "last5": 15.440000000000001
     },
     {
      "player_code": "001255",
@@ -3730,7 +4205,9 @@
      "steals": 0.8461538461538461,
      "blocks": 0.15384615384615385,
      "true_shooting_pct": 47.25897920604915,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.7384615384615385,
+     "last5": 2.86
     },
     {
      "player_code": "003048",
@@ -3743,7 +4220,9 @@
      "steals": 0.0,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 63.45177664974619,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 3.0666666666666664,
+     "last5": 3.0666666666666664
     },
     {
      "player_code": "014122",
@@ -3756,7 +4235,9 @@
      "steals": 0.8333333333333334,
      "blocks": 0.16666666666666666,
      "true_shooting_pct": 44.169611307420496,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 2.2333333333333334,
+     "last5": 2.2800000000000002
     },
     {
      "player_code": "010091",
@@ -3769,7 +4250,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.0,
      "true_shooting_pct": 33.333333333333336,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 0.6333333333333333,
+     "last5": 0.6333333333333333
     },
     {
      "player_code": "015126",
@@ -3782,7 +4265,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "013141",
@@ -3795,7 +4280,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
@@ -3866,20 +4353,29 @@
     "E2026-142"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "012608",
+     "player_codes": [
+      "012608"
+     ],
      "value": 19.733333333333334
     },
     "points": {
-     "player_code": "012608",
+     "player_codes": [
+      "012608"
+     ],
      "value": 16.666666666666668
     },
     "rebounds": {
-     "player_code": "010545",
+     "player_codes": [
+      "010545"
+     ],
      "value": 6.666666666666667
     },
     "assists": {
-     "player_code": "012608",
+     "player_codes": [
+      "012608"
+     ],
      "value": 5.933333333333334
     }
    },
@@ -3913,7 +4409,9 @@
      "steals": 1.0666666666666667,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 58.09630042758877,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 21.279999999999998,
+     "last5": 19.919999999999998
     },
     {
      "player_code": "000796",
@@ -3926,7 +4424,9 @@
      "steals": 0.36363636363636365,
      "blocks": 0.2727272727272727,
      "true_shooting_pct": 68.2559087204564,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.345454545454546,
+     "last5": 10.620000000000001
     },
     {
      "player_code": "010545",
@@ -3939,7 +4439,9 @@
      "steals": 0.6,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 60.54601497137825,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.713333333333333,
+     "last5": 16.98
     },
     {
      "player_code": "011217",
@@ -3952,7 +4454,9 @@
      "steals": 0.8,
      "blocks": 0.13333333333333333,
      "true_shooting_pct": 60.65253764640268,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.646666666666667,
+     "last5": 11.8
     },
     {
      "player_code": "013384",
@@ -3965,7 +4469,9 @@
      "steals": 0.4666666666666667,
      "blocks": 0.13333333333333333,
      "true_shooting_pct": 60.45560747663552,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.046666666666665,
+     "last5": 7.220000000000001
     },
     {
      "player_code": "012738",
@@ -3978,7 +4484,9 @@
      "steals": 0.42857142857142855,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 63.90814558058925,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 8.714285714285714,
+     "last5": 10.0
     },
     {
      "player_code": "011214",
@@ -3991,7 +4499,9 @@
      "steals": 0.9285714285714286,
      "blocks": 0.35714285714285715,
      "true_shooting_pct": 59.349355216881584,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.742857142857143,
+     "last5": 8.440000000000001
     },
     {
      "player_code": "006643",
@@ -4004,7 +4514,9 @@
      "steals": 0.26666666666666666,
      "blocks": 0.13333333333333333,
      "true_shooting_pct": 69.44444444444446,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.6466666666666665,
+     "last5": 6.6
     },
     {
      "player_code": "010581",
@@ -4017,7 +4529,9 @@
      "steals": 0.8,
      "blocks": 0.13333333333333333,
      "true_shooting_pct": 45.65491183879093,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.34,
+     "last5": 3.2600000000000002
     },
     {
      "player_code": "014741",
@@ -4030,7 +4544,9 @@
      "steals": 0.15384615384615385,
      "blocks": 0.0,
      "true_shooting_pct": 54.88351254480287,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.592307692307693,
+     "last5": 5.18
     },
     {
      "player_code": "014740",
@@ -4043,7 +4559,9 @@
      "steals": 0.46153846153846156,
      "blocks": 0.07692307692307693,
      "true_shooting_pct": 45.129427792915536,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.276923076923077,
+     "last5": 5.220000000000001
     },
     {
      "player_code": "014115",
@@ -4056,7 +4574,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.16666666666666666,
      "true_shooting_pct": 36.793183578621225,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.375,
+     "last5": 1.02
     },
     {
      "player_code": "011706",
@@ -4069,7 +4589,9 @@
      "steals": 0.5833333333333334,
      "blocks": 0.0,
      "true_shooting_pct": 42.425496688741724,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 2.5,
+     "last5": 3.04
     },
     {
      "player_code": "014739",
@@ -4082,7 +4604,9 @@
      "steals": 0.2857142857142857,
      "blocks": 0.2857142857142857,
      "true_shooting_pct": 35.28225806451613,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.3857142857142857,
+     "last5": 0.34
     },
     {
      "player_code": "010754",
@@ -4095,12 +4619,14 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "PAN": {
-   "city": "Athens",
+   "city": null,
    "website": "http://www.paobc.gr",
    "arena": "Telekom Center Athens",
    "capacity": 18500,
@@ -4136,7 +4662,7 @@
     },
     {
      "game": "E2026-179",
-     "arena": "Sap Garden",
+     "arena": "SAP Garden",
      "hour_confirmed": true,
      "level": 2
     },
@@ -4148,7 +4674,7 @@
     },
     {
      "game": "E2026-193",
-     "arena": "Ulker Sports And Event Hall",
+     "arena": "Ulker Sports and Event Hall",
      "hour_confirmed": true,
      "level": 5
     }
@@ -4166,20 +4692,29 @@
     "E2026-135"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "012774",
+     "player_codes": [
+      "012774"
+     ],
      "value": 17.75
     },
     "points": {
-     "player_code": "012774",
+     "player_codes": [
+      "012774"
+     ],
      "value": 19.0
     },
     "rebounds": {
-     "player_code": "003842",
+     "player_codes": [
+      "003842"
+     ],
      "value": 6.285714285714286
     },
     "assists": {
-     "player_code": "007975",
+     "player_codes": [
+      "007975"
+     ],
      "value": 4.5
     }
    },
@@ -4221,7 +4756,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 67.4715909090909,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 18.975,
+     "last5": 20.880000000000003
     },
     {
      "player_code": "003842",
@@ -4234,7 +4771,9 @@
      "steals": 1.2142857142857142,
      "blocks": 0.7142857142857143,
      "true_shooting_pct": 64.5054581541515,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 18.7,
+     "last5": 13.64
     },
     {
      "player_code": "007975",
@@ -4247,7 +4786,9 @@
      "steals": 0.7142857142857143,
      "blocks": 0.21428571428571427,
      "true_shooting_pct": 51.60415192262326,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.971428571428572,
+     "last5": 9.7
     },
     {
      "player_code": "008962",
@@ -4260,7 +4801,9 @@
      "steals": 0.8333333333333334,
      "blocks": 0.16666666666666666,
      "true_shooting_pct": 58.30536912751678,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.799999999999999,
+     "last5": 13.059999999999999
     },
     {
      "player_code": "010357",
@@ -4273,7 +4816,9 @@
      "steals": 0.6428571428571429,
      "blocks": 0.42857142857142855,
      "true_shooting_pct": 52.435122644863135,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.885714285714286,
+     "last5": 10.6
     },
     {
      "player_code": "011085",
@@ -4286,7 +4831,9 @@
      "steals": 0.8,
      "blocks": 0.2,
      "true_shooting_pct": 84.29672447013486,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 9.92,
+     "last5": 9.92
     },
     {
      "player_code": "012712",
@@ -4299,7 +4846,9 @@
      "steals": 0.7272727272727273,
      "blocks": 0.2727272727272727,
      "true_shooting_pct": 70.14590347923681,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.10909090909091,
+     "last5": 6.459999999999999
     },
     {
      "player_code": "007866",
@@ -4312,7 +4861,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 61.933007676203765,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.658333333333334,
+     "last5": 5.1
     },
     {
      "player_code": "011204",
@@ -4325,7 +4876,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.16666666666666666,
      "true_shooting_pct": 61.64383561643836,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.208333333333333,
+     "last5": 4.12
     },
     {
      "player_code": "001926",
@@ -4338,7 +4891,9 @@
      "steals": 0.4,
      "blocks": 0.0,
      "true_shooting_pct": 70.09345794392524,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 7.08,
+     "last5": 7.08
     },
     {
      "player_code": "008084",
@@ -4351,7 +4906,9 @@
      "steals": 0.16666666666666666,
      "blocks": 0.5,
      "true_shooting_pct": 73.3287858117326,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 7.1499999999999995,
+     "last5": 5.9399999999999995
     },
     {
      "player_code": "006760",
@@ -4364,7 +4921,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.5833333333333334,
      "true_shooting_pct": 60.45241809672387,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.333333333333333,
+     "last5": 8.64
     },
     {
      "player_code": "008811",
@@ -4377,7 +4936,9 @@
      "steals": 0.0,
      "blocks": 0.625,
      "true_shooting_pct": 59.523809523809526,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.5125,
+     "last5": 3.08
     },
     {
      "player_code": "007527",
@@ -4390,7 +4951,9 @@
      "steals": 0.38461538461538464,
      "blocks": 0.3076923076923077,
      "true_shooting_pct": 45.56396148555709,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.046153846153846,
+     "last5": 2.8
     },
     {
      "player_code": "011209",
@@ -4403,7 +4966,9 @@
      "steals": 0.5555555555555556,
      "blocks": 0.0,
      "true_shooting_pct": 37.72635814889336,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 1.8555555555555554,
+     "last5": -0.18
     },
     {
      "player_code": "006544",
@@ -4416,7 +4981,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.0,
      "true_shooting_pct": 35.714285714285715,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": -0.9,
+     "last5": -0.9
     },
     {
      "player_code": "015159",
@@ -4429,7 +4996,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
@@ -4500,20 +5069,29 @@
     "E2026-149"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "013369",
+     "player_codes": [
+      "013369"
+     ],
      "value": 18.066666666666666
     },
     "points": {
-     "player_code": "013369",
+     "player_codes": [
+      "013369"
+     ],
      "value": 15.8
     },
     "rebounds": {
-     "player_code": "014009",
+     "player_codes": [
+      "014009"
+     ],
      "value": 4.888888888888889
     },
     "assists": {
-     "player_code": "013369",
+     "player_codes": [
+      "013369"
+     ],
      "value": 5.8
     }
    },
@@ -4559,7 +5137,9 @@
      "steals": 0.7333333333333333,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 56.45007621951219,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 19.4,
+     "last5": 26.080000000000002
     },
     {
      "player_code": "009733",
@@ -4572,7 +5152,9 @@
      "steals": 1.0909090909090908,
      "blocks": 0.6363636363636364,
      "true_shooting_pct": 65.5793795620438,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.52727272727273,
+     "last5": 14.419999999999998
     },
     {
      "player_code": "010390",
@@ -4585,7 +5167,9 @@
      "steals": 0.9166666666666666,
      "blocks": 1.0,
      "true_shooting_pct": 61.35296628254375,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.1,
+     "last5": 14.219999999999999
     },
     {
      "player_code": "014009",
@@ -4598,7 +5182,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.6666666666666666,
      "true_shooting_pct": 59.98956703182055,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.0,
+     "last5": 12.52
     },
     {
      "player_code": "005637",
@@ -4611,7 +5197,9 @@
      "steals": 0.5333333333333333,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 56.32492765605622,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.44,
+     "last5": 5.9799999999999995
     },
     {
      "player_code": "011924",
@@ -4624,7 +5212,9 @@
      "steals": 0.45454545454545453,
      "blocks": 0.2727272727272727,
      "true_shooting_pct": 55.94033031433138,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.58181818181818,
+     "last5": 12.639999999999999
     },
     {
      "player_code": "006739",
@@ -4637,7 +5227,9 @@
      "steals": 1.4666666666666666,
      "blocks": 0.0,
      "true_shooting_pct": 49.42442442442442,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.32,
+     "last5": 11.36
     },
     {
      "player_code": "015400",
@@ -4650,7 +5242,9 @@
      "steals": 0.625,
      "blocks": 0.5,
      "true_shooting_pct": 57.58807588075881,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.0,
+     "last5": 5.66
     },
     {
      "player_code": "014742",
@@ -4663,7 +5257,9 @@
      "steals": 0.5833333333333334,
      "blocks": 0.25,
      "true_shooting_pct": 55.7742782152231,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.533333333333334,
+     "last5": 11.559999999999999
     },
     {
      "player_code": "007947",
@@ -4676,7 +5272,9 @@
      "steals": 1.6923076923076923,
      "blocks": 0.15384615384615385,
      "true_shooting_pct": 50.025329280648435,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.0,
+     "last5": 2.08
     },
     {
      "player_code": "009664",
@@ -4689,7 +5287,9 @@
      "steals": 0.0,
      "blocks": 1.0,
      "true_shooting_pct": 150.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 5.5,
+     "last5": 5.5
     },
     {
      "player_code": "004761",
@@ -4702,7 +5302,9 @@
      "steals": 0.6,
      "blocks": 0.0,
      "true_shooting_pct": 47.39336492890995,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 4.720000000000001,
+     "last5": 4.720000000000001
     },
     {
      "player_code": "015397",
@@ -4715,7 +5317,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 48.87440758293839,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 2.2857142857142856,
+     "last5": 2.4
     },
     {
      "player_code": "007736",
@@ -4728,7 +5332,24 @@
      "steals": 0.14285714285714285,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 39.99179655455291,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 2.007142857142857,
+     "last5": 3.3600000000000003
+    },
+    {
+     "player_code": "014220",
+     "games": 3,
+     "minutes": 4.988888888888889,
+     "pir": 1.3333333333333333,
+     "points": 2.3333333333333335,
+     "rebounds": 2.0,
+     "assists": 0.0,
+     "steals": 0.0,
+     "blocks": 0.0,
+     "true_shooting_pct": 47.814207650273225,
+     "small_sample": true,
+     "fantasy_points": 1.7333333333333336,
+     "last5": 1.7333333333333336
     },
     {
      "player_code": "007632",
@@ -4741,20 +5362,9 @@
      "steals": 0.25,
      "blocks": 0.0,
      "true_shooting_pct": 50.0,
-     "small_sample": true
-    },
-    {
-     "player_code": "014220",
-     "games": 7,
-     "minutes": 5.45952380952381,
-     "pir": -0.14285714285714285,
-     "points": 2.0,
-     "rebounds": 1.5714285714285714,
-     "assists": 0.0,
-     "steals": 0.14285714285714285,
-     "blocks": 0.14285714285714285,
-     "true_shooting_pct": 43.859649122807014,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 0.5249999999999999,
+     "last5": 0.5249999999999999
     },
     {
      "player_code": "012453",
@@ -4767,7 +5377,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
@@ -4838,20 +5450,29 @@
     "E2026-143"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "012640",
+     "player_codes": [
+      "012640"
+     ],
      "value": 19.666666666666668
     },
     "points": {
-     "player_code": "012640",
+     "player_codes": [
+      "012640"
+     ],
      "value": 20.25
     },
     "rebounds": {
-     "player_code": "014010",
+     "player_codes": [
+      "014010"
+     ],
      "value": 5.666666666666667
     },
     "assists": {
-     "player_code": "012640",
+     "player_codes": [
+      "012640"
+     ],
      "value": 4.75
     }
    },
@@ -4881,7 +5502,9 @@
      "steals": 1.0,
      "blocks": 0.08333333333333333,
      "true_shooting_pct": 53.44888263241246,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 21.283333333333335,
+     "last5": 20.240000000000002
     },
     {
      "player_code": "014010",
@@ -4894,7 +5517,9 @@
      "steals": 1.2,
      "blocks": 0.5333333333333333,
      "true_shooting_pct": 66.73363949483353,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.8,
+     "last5": 14.3
     },
     {
      "player_code": "014178",
@@ -4907,7 +5532,9 @@
      "steals": 0.9230769230769231,
      "blocks": 0.38461538461538464,
      "true_shooting_pct": 55.173661360347324,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.784615384615384,
+     "last5": 11.260000000000002
     },
     {
      "player_code": "012403",
@@ -4920,7 +5547,9 @@
      "steals": 0.3333333333333333,
      "blocks": 1.4,
      "true_shooting_pct": 76.82458386683739,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.04,
+     "last5": 14.080000000000002
     },
     {
      "player_code": "015168",
@@ -4933,7 +5562,9 @@
      "steals": 0.9,
      "blocks": 0.1,
      "true_shooting_pct": 62.695924764890286,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.39,
+     "last5": 9.24
     },
     {
      "player_code": "015160",
@@ -4946,7 +5577,9 @@
      "steals": 0.3076923076923077,
      "blocks": 0.15384615384615385,
      "true_shooting_pct": 57.58807588075881,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.753846153846153,
+     "last5": 10.28
     },
     {
      "player_code": "012611",
@@ -4959,7 +5592,9 @@
      "steals": 0.8,
      "blocks": 0.0,
      "true_shooting_pct": 59.43931866572037,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.8133333333333335,
+     "last5": 7.959999999999999
     },
     {
      "player_code": "015143",
@@ -4972,7 +5607,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 54.39244663382595,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.25,
+     "last5": 1.48
     },
     {
      "player_code": "014801",
@@ -4985,7 +5622,9 @@
      "steals": 0.8333333333333334,
      "blocks": 0.16666666666666666,
      "true_shooting_pct": 94.8509485094851,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 7.25,
+     "last5": 6.9
     },
     {
      "player_code": "012515",
@@ -4998,7 +5637,9 @@
      "steals": 1.2727272727272727,
      "blocks": 0.2727272727272727,
      "true_shooting_pct": 53.19148936170213,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.754545454545454,
+     "last5": 6.859999999999999
     },
     {
      "player_code": "006591",
@@ -5011,7 +5652,9 @@
      "steals": 0.5714285714285714,
      "blocks": 0.0,
      "true_shooting_pct": 57.603686635944705,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 5.485714285714286,
+     "last5": 8.6
     },
     {
      "player_code": "006904",
@@ -5024,7 +5667,9 @@
      "steals": 0.8181818181818182,
      "blocks": 0.09090909090909091,
      "true_shooting_pct": 48.03395889186774,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.263636363636364,
+     "last5": 2.3
     },
     {
      "player_code": "013373",
@@ -5037,7 +5682,9 @@
      "steals": 0.2857142857142857,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 72.63922518159806,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.014285714285714,
+     "last5": 3.7800000000000002
     },
     {
      "player_code": "011949",
@@ -5050,7 +5697,9 @@
      "steals": 0.25,
      "blocks": 0.125,
      "true_shooting_pct": 37.546933667083856,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.4375,
+     "last5": 4.4
     },
     {
      "player_code": "010431",
@@ -5063,7 +5712,9 @@
      "steals": 0.8,
      "blocks": 0.0,
      "true_shooting_pct": 37.5,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 1.8866666666666667,
+     "last5": 2.72
     }
    ]
   },
@@ -5134,20 +5785,29 @@
     "E2026-144"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "013363",
+     "player_codes": [
+      "013363"
+     ],
      "value": 14.866666666666667
     },
     "points": {
-     "player_code": "013363",
+     "player_codes": [
+      "013363"
+     ],
      "value": 13.866666666666667
     },
     "rebounds": {
-     "player_code": "013363",
+     "player_codes": [
+      "013363"
+     ],
      "value": 5.533333333333333
     },
     "assists": {
-     "player_code": "010568",
+     "player_codes": [
+      "010568"
+     ],
      "value": 5.071428571428571
     }
    },
@@ -5193,7 +5853,9 @@
      "steals": 0.7333333333333333,
      "blocks": 0.13333333333333333,
      "true_shooting_pct": 56.374674761491754,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 15.68,
+     "last5": 14.680000000000001
     },
     {
      "player_code": "012201",
@@ -5206,7 +5868,9 @@
      "steals": 0.6153846153846154,
      "blocks": 0.3076923076923077,
      "true_shooting_pct": 69.27830940988835,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.207692307692307,
+     "last5": 15.2
     },
     {
      "player_code": "010568",
@@ -5219,7 +5883,9 @@
      "steals": 0.8571428571428571,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 54.473582722715,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.578571428571427,
+     "last5": 9.459999999999999
     },
     {
      "player_code": "015396",
@@ -5232,7 +5898,9 @@
      "steals": 0.875,
      "blocks": 1.75,
      "true_shooting_pct": 75.68359375,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.3875,
+     "last5": 12.34
     },
     {
      "player_code": "011305",
@@ -5245,7 +5913,9 @@
      "steals": 0.8,
      "blocks": 0.13333333333333333,
      "true_shooting_pct": 63.21493076459964,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.306666666666667,
+     "last5": 13.0
     },
     {
      "player_code": "011982",
@@ -5258,7 +5928,9 @@
      "steals": 0.26666666666666666,
      "blocks": 0.26666666666666666,
      "true_shooting_pct": 59.64116719242902,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.546666666666665,
+     "last5": 3.8600000000000003
     },
     {
      "player_code": "014163",
@@ -5271,7 +5943,9 @@
      "steals": 0.35714285714285715,
      "blocks": 0.21428571428571427,
      "true_shooting_pct": 53.37705833100754,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.078571428571427,
+     "last5": 8.620000000000001
     },
     {
      "player_code": "007960",
@@ -5284,7 +5958,9 @@
      "steals": 0.5833333333333334,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 70.14388489208633,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.25,
+     "last5": 5.5200000000000005
     },
     {
      "player_code": "014728",
@@ -5297,7 +5973,9 @@
      "steals": 0.5,
      "blocks": 0.375,
      "true_shooting_pct": 68.15159574468086,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.7375,
+     "last5": 3.84
     },
     {
      "player_code": "010391",
@@ -5310,7 +5988,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 33.69039391845197,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.373333333333333,
+     "last5": 3.1399999999999997
     },
     {
      "player_code": "004007",
@@ -5323,7 +6003,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 54.723502304147466,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.042857142857143,
+     "last5": 2.88
     },
     {
      "player_code": "014029",
@@ -5336,7 +6018,9 @@
      "steals": 0.3,
      "blocks": 0.1,
      "true_shooting_pct": 50.09319664492078,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.69,
+     "last5": 3.04
     },
     {
      "player_code": "010262",
@@ -5349,7 +6033,9 @@
      "steals": 0.0,
      "blocks": 0.2,
      "true_shooting_pct": 53.763440860215056,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 3.0799999999999996,
+     "last5": 3.0799999999999996
     },
     {
      "player_code": "006482",
@@ -5362,7 +6048,9 @@
      "steals": 0.5,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 54.0912667191188,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 2.807142857142857,
+     "last5": 0.48
     },
     {
      "player_code": "014094",
@@ -5375,7 +6063,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.0,
      "true_shooting_pct": 75.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 0.06666666666666672,
+     "last5": 0.06666666666666672
     },
     {
      "player_code": "011157",
@@ -5388,7 +6078,9 @@
      "steals": 0.0,
      "blocks": 0.2,
      "true_shooting_pct": 22.371364653243848,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": -1.6600000000000001,
+     "last5": -1.6600000000000001
     },
     {
      "player_code": "012948",
@@ -5401,7 +6093,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "012806",
@@ -5414,7 +6108,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "014196",
@@ -5427,15 +6123,17 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "TEL": {
-   "city": "Tel Aviv",
+   "city": null,
    "website": "http://www.maccabi.co.il",
-   "arena": "Aleksandar Nikolic Hall",
-   "capacity": 8000,
+   "arena": "Spyros Kyprianou Athletic Center",
+   "capacity": 6552,
    "coaches": [
     "Oded Kattash"
    ],
@@ -5462,7 +6160,7 @@
     },
     {
      "game": "E2026-173",
-     "arena": "Bmw Park",
+     "arena": "BMW Park",
      "hour_confirmed": true,
      "level": 5
     },
@@ -5498,20 +6196,29 @@
     "E2026-148"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "011052",
+     "player_codes": [
+      "011052"
+     ],
      "value": 13.733333333333333
     },
     "points": {
-     "player_code": "013699",
+     "player_codes": [
+      "013699"
+     ],
      "value": 13.0
     },
     "rebounds": {
-     "player_code": "014127",
+     "player_codes": [
+      "014127"
+     ],
      "value": 4.666666666666667
     },
     "assists": {
-     "player_code": "011052",
+     "player_codes": [
+      "011052"
+     ],
      "value": 4.533333333333333
     }
    },
@@ -5549,7 +6256,9 @@
      "steals": 0.6,
      "blocks": 0.0,
      "true_shooting_pct": 61.977515134044395,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.146666666666667,
+     "last5": 12.9
     },
     {
      "player_code": "006835",
@@ -5562,7 +6271,9 @@
      "steals": 1.0,
      "blocks": 0.4666666666666667,
      "true_shooting_pct": 59.96110630942091,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.566666666666666,
+     "last5": 11.06
     },
     {
      "player_code": "014127",
@@ -5575,7 +6286,9 @@
      "steals": 0.8,
      "blocks": 0.6666666666666666,
      "true_shooting_pct": 59.63198546115402,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.473333333333333,
+     "last5": 7.42
     },
     {
      "player_code": "009783",
@@ -5588,7 +6301,9 @@
      "steals": 0.8666666666666667,
      "blocks": 0.26666666666666666,
      "true_shooting_pct": 66.71749904689287,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.293333333333333,
+     "last5": 7.4799999999999995
     },
     {
      "player_code": "013699",
@@ -5601,7 +6316,9 @@
      "steals": 0.8,
      "blocks": 0.26666666666666666,
      "true_shooting_pct": 55.22202084277299,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.253333333333334,
+     "last5": 10.36
     },
     {
      "player_code": "011219",
@@ -5614,7 +6331,9 @@
      "steals": 0.4666666666666667,
      "blocks": 0.4666666666666667,
      "true_shooting_pct": 62.66276041666667,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.94,
+     "last5": 10.02
     },
     {
      "player_code": "004132",
@@ -5627,7 +6346,9 @@
      "steals": 0.75,
      "blocks": 0.4166666666666667,
      "true_shooting_pct": 70.56451612903226,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.533333333333333,
+     "last5": 8.14
     },
     {
      "player_code": "010781",
@@ -5640,20 +6361,24 @@
      "steals": 0.8333333333333334,
      "blocks": 0.0,
      "true_shooting_pct": 53.290083410565344,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 7.55,
+     "last5": 9.66
     },
     {
      "player_code": "012597",
-     "games": 9,
-     "minutes": 16.716666666666665,
-     "pir": 6.0,
-     "points": 7.111111111111111,
-     "rebounds": 1.4444444444444444,
-     "assists": 1.8888888888888888,
-     "steals": 0.4444444444444444,
+     "games": 4,
+     "minutes": 21.120833333333334,
+     "pir": 6.25,
+     "points": 9.0,
+     "rebounds": 1.5,
+     "assists": 2.25,
+     "steals": 0.25,
      "blocks": 0.0,
-     "true_shooting_pct": 55.74912891986063,
-     "small_sample": false
+     "true_shooting_pct": 54.54545454545455,
+     "small_sample": true,
+     "fantasy_points": 6.4,
+     "last5": 6.4
     },
     {
      "player_code": "014015",
@@ -5666,7 +6391,9 @@
      "steals": 0.9166666666666666,
      "blocks": 0.5,
      "true_shooting_pct": 61.377245508982035,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.041666666666667,
+     "last5": 4.2
     },
     {
      "player_code": "014012",
@@ -5679,7 +6406,9 @@
      "steals": 0.09090909090909091,
      "blocks": 0.09090909090909091,
      "true_shooting_pct": 47.4537037037037,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.872727272727273,
+     "last5": 6.7
     },
     {
      "player_code": "015085",
@@ -5692,7 +6421,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.2,
      "true_shooting_pct": 42.190305206463194,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.8466666666666667,
+     "last5": 7.3
     },
     {
      "player_code": "014120",
@@ -5705,7 +6436,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 50.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 3.25,
+     "last5": 3.25
     },
     {
      "player_code": "007990",
@@ -5718,7 +6451,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 34.40366972477064,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.4833333333333334,
+     "last5": 2.38
     },
     {
      "player_code": "013381",
@@ -5731,7 +6466,9 @@
      "steals": 0.4,
      "blocks": 0.1,
      "true_shooting_pct": 23.234200743494423,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 0.9,
+     "last5": 1.0
     },
     {
      "player_code": "006020",
@@ -5744,7 +6481,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "015398",
@@ -5757,14 +6496,16 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
   "ULK": {
    "city": "Istanbul",
    "website": "http://www.fenerbahce.org/basketbolerkek/",
-   "arena": "Ulker Sports And Event Hall",
+   "arena": "Ulker Sports and Event Hall",
    "capacity": 13000,
    "coaches": [
     "Saras Jasikevicius"
@@ -5780,19 +6521,19 @@
    "upcoming": [
     {
      "game": "E2026-155",
-     "arena": "Ulker Sports And Event Hall",
+     "arena": "Ulker Sports and Event Hall",
      "hour_confirmed": true,
      "level": 2
     },
     {
      "game": "E2026-164",
-     "arena": "Bmw Park",
+     "arena": "BMW Park",
      "hour_confirmed": true,
      "level": 2
     },
     {
      "game": "E2026-173",
-     "arena": "Bmw Park",
+     "arena": "BMW Park",
      "hour_confirmed": true,
      "level": 1
     },
@@ -5804,7 +6545,7 @@
     },
     {
      "game": "E2026-193",
-     "arena": "Ulker Sports And Event Hall",
+     "arena": "Ulker Sports and Event Hall",
      "hour_confirmed": true,
      "level": 4
     },
@@ -5828,20 +6569,29 @@
     "E2026-144"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "014124",
+     "player_codes": [
+      "014124"
+     ],
      "value": 13.866666666666667
     },
     "points": {
-     "player_code": "014124",
+     "player_codes": [
+      "014124"
+     ],
      "value": 13.266666666666667
     },
     "rebounds": {
-     "player_code": "015405",
+     "player_codes": [
+      "015405"
+     ],
      "value": 4.833333333333333
     },
     "assists": {
-     "player_code": "009863",
+     "player_codes": [
+      "009863"
+     ],
      "value": 4.333333333333333
     }
    },
@@ -5879,7 +6629,9 @@
      "steals": 0.6,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 57.929669306008385,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.76,
+     "last5": 17.94
     },
     {
      "player_code": "007831",
@@ -5892,7 +6644,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 64.96960486322189,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 14.7,
+     "last5": 14.959999999999999
     },
     {
      "player_code": "009863",
@@ -5905,7 +6659,9 @@
      "steals": 0.8666666666666667,
      "blocks": 0.0,
      "true_shooting_pct": 56.04103343465045,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 13.813333333333333,
+     "last5": 14.059999999999999
     },
     {
      "player_code": "004888",
@@ -5918,7 +6674,9 @@
      "steals": 0.8,
      "blocks": 0.26666666666666666,
      "true_shooting_pct": 55.05181347150259,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.493333333333334,
+     "last5": 13.36
     },
     {
      "player_code": "007200",
@@ -5931,7 +6689,9 @@
      "steals": 0.5454545454545454,
      "blocks": 0.0,
      "true_shooting_pct": 70.3086112493778,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.427272727272728,
+     "last5": 14.9
     },
     {
      "player_code": "014168",
@@ -5944,7 +6704,9 @@
      "steals": 1.1818181818181819,
      "blocks": 0.45454545454545453,
      "true_shooting_pct": 52.72192251103482,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.509090909090908,
+     "last5": 3.84
     },
     {
      "player_code": "015405",
@@ -5957,7 +6719,9 @@
      "steals": 0.6666666666666666,
      "blocks": 0.3333333333333333,
      "true_shooting_pct": 73.15521628498728,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 8.5,
+     "last5": 7.340000000000001
     },
     {
      "player_code": "002849",
@@ -5970,7 +6734,9 @@
      "steals": 0.4,
      "blocks": 0.6,
      "true_shooting_pct": 55.71030640668524,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.8,
+     "last5": 5.82
     },
     {
      "player_code": "014733",
@@ -5983,7 +6749,9 @@
      "steals": 0.4444444444444444,
      "blocks": 0.4444444444444444,
      "true_shooting_pct": 67.27005870841487,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.48888888888889,
+     "last5": 9.3
     },
     {
      "player_code": "013506",
@@ -5996,7 +6764,9 @@
      "steals": 0.5714285714285714,
      "blocks": 1.1428571428571428,
      "true_shooting_pct": 60.66081569437274,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.435714285714285,
+     "last5": 7.1
     },
     {
      "player_code": "013367",
@@ -6009,7 +6779,9 @@
      "steals": 0.7692307692307693,
      "blocks": 0.23076923076923078,
      "true_shooting_pct": 51.59304851556843,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.869230769230769,
+     "last5": 9.14
     },
     {
      "player_code": "002969",
@@ -6022,7 +6794,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 50.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 4.4,
+     "last5": 4.4
     },
     {
      "player_code": "006896",
@@ -6035,7 +6809,9 @@
      "steals": 0.25,
      "blocks": 0.0,
      "true_shooting_pct": 58.92255892255892,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 3.716666666666667,
+     "last5": 2.32
     },
     {
      "player_code": "002968",
@@ -6048,7 +6824,9 @@
      "steals": 0.23076923076923078,
      "blocks": 0.23076923076923078,
      "true_shooting_pct": 55.201177625122675,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 0.9923076923076923,
+     "last5": -2.7199999999999998
     },
     {
      "player_code": "007929",
@@ -6060,16 +6838,18 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
-     "small_sample": true
+     "true_shooting_pct": null,
+     "small_sample": true,
+     "fantasy_points": 0.0,
+     "last5": 0.0
     }
    ]
   },
   "VIR": {
    "city": "Bologna",
    "website": "https://www.virtus.it/",
-   "arena": "Paladozza",
-   "capacity": 5570,
+   "arena": "Virtus Arena",
+   "capacity": 9800,
    "coaches": [
     "Alex Mumbru"
    ],
@@ -6132,20 +6912,29 @@
     "E2026-149"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "014108",
+     "player_codes": [
+      "014108"
+     ],
      "value": 20.066666666666666
     },
     "points": {
-     "player_code": "014108",
+     "player_codes": [
+      "014108"
+     ],
      "value": 12.733333333333333
     },
     "rebounds": {
-     "player_code": "014108",
+     "player_codes": [
+      "014108"
+     ],
      "value": 7.266666666666667
     },
     "assists": {
-     "player_code": "012707",
+     "player_codes": [
+      "012707"
+     ],
      "value": 4.533333333333333
     }
    },
@@ -6187,7 +6976,9 @@
      "steals": 0.6666666666666666,
      "blocks": 1.7333333333333334,
      "true_shooting_pct": 71.97769068435333,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 20.946666666666665,
+     "last5": 22.82
     },
     {
      "player_code": "014737",
@@ -6200,7 +6991,9 @@
      "steals": 1.0,
      "blocks": 0.13333333333333333,
      "true_shooting_pct": 54.842161583734615,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 11.006666666666666,
+     "last5": 8.16
     },
     {
      "player_code": "012707",
@@ -6213,7 +7006,9 @@
      "steals": 0.6,
      "blocks": 0.0,
      "true_shooting_pct": 52.32846172900669,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.306666666666667,
+     "last5": 8.4
     },
     {
      "player_code": "014005",
@@ -6226,7 +7021,9 @@
      "steals": 0.4,
      "blocks": 0.06666666666666667,
      "true_shooting_pct": 58.09347768682335,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.34,
+     "last5": 9.08
     },
     {
      "player_code": "013374",
@@ -6239,7 +7036,9 @@
      "steals": 0.3333333333333333,
      "blocks": 0.6,
      "true_shooting_pct": 56.56665027053616,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 8.453333333333333,
+     "last5": 14.280000000000001
     },
     {
      "player_code": "015029",
@@ -6252,7 +7051,9 @@
      "steals": 1.0,
      "blocks": 0.0,
      "true_shooting_pct": 49.039780521261996,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.986666666666666,
+     "last5": 8.82
     },
     {
      "player_code": "014738",
@@ -6265,7 +7066,9 @@
      "steals": 0.25,
      "blocks": 0.16666666666666666,
      "true_shooting_pct": 61.10440555220278,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.566666666666666,
+     "last5": 7.0
     },
     {
      "player_code": "014416",
@@ -6278,7 +7081,9 @@
      "steals": 0.6,
      "blocks": 0.5333333333333333,
      "true_shooting_pct": 46.556122448979586,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.553333333333333,
+     "last5": 7.840000000000001
     },
     {
      "player_code": "003527",
@@ -6291,7 +7096,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 60.09615384615385,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 6.65,
+     "last5": 6.65
     },
     {
      "player_code": "014802",
@@ -6304,7 +7111,9 @@
      "steals": 0.6,
      "blocks": 0.0,
      "true_shooting_pct": 46.941540843979865,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.006666666666666,
+     "last5": 7.62
     },
     {
      "player_code": "011837",
@@ -6317,7 +7126,9 @@
      "steals": 0.16666666666666666,
      "blocks": 0.08333333333333333,
      "true_shooting_pct": 74.60212201591511,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.516666666666667,
+     "last5": 4.64
     },
     {
      "player_code": "001844",
@@ -6330,7 +7141,9 @@
      "steals": 0.23076923076923078,
      "blocks": 0.0,
      "true_shooting_pct": 66.15598885793872,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 4.107692307692307,
+     "last5": 4.12
     },
     {
      "player_code": "006707",
@@ -6343,7 +7156,9 @@
      "steals": 0.2222222222222222,
      "blocks": 0.0,
      "true_shooting_pct": 47.916666666666664,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 2.2666666666666666,
+     "last5": 0.82
     },
     {
      "player_code": "009400",
@@ -6356,7 +7171,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 100.0,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 2.2,
+     "last5": 2.2
     },
     {
      "player_code": "014219",
@@ -6369,7 +7186,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 41.666666666666664,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 0.175,
+     "last5": -0.32
     },
     {
      "player_code": "012113",
@@ -6382,7 +7201,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     },
     {
      "player_code": "013028",
@@ -6395,7 +7216,9 @@
      "steals": null,
      "blocks": null,
      "true_shooting_pct": null,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": null,
+     "last5": null
     }
    ]
   },
@@ -6466,20 +7289,29 @@
     "E2026-139"
    ],
    "leaders": {
+    "min_games": 5,
     "pir": {
-     "player_code": "000898",
+     "player_codes": [
+      "000898"
+     ],
      "value": 18.642857142857142
     },
     "points": {
-     "player_code": "011987",
+     "player_codes": [
+      "011987"
+     ],
      "value": 15.928571428571429
     },
     "rebounds": {
-     "player_code": "000898",
+     "player_codes": [
+      "000898"
+     ],
      "value": 8.785714285714286
     },
     "assists": {
-     "player_code": "013389",
+     "player_codes": [
+      "013389"
+     ],
      "value": 3.909090909090909
     }
    },
@@ -6513,7 +7345,9 @@
      "steals": 0.2857142857142857,
      "blocks": 1.0,
      "true_shooting_pct": 59.97659449970743,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 19.964285714285715,
+     "last5": 18.94
     },
     {
      "player_code": "008192",
@@ -6526,7 +7360,9 @@
      "steals": 0.5714285714285714,
      "blocks": 0.5714285714285714,
      "true_shooting_pct": 61.36606189967982,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 17.728571428571428,
+     "last5": 19.919999999999998
     },
     {
      "player_code": "011987",
@@ -6539,7 +7375,9 @@
      "steals": 1.0,
      "blocks": 0.0,
      "true_shooting_pct": 55.15433320142461,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 12.171428571428573,
+     "last5": 11.34
     },
     {
      "player_code": "002328",
@@ -6552,7 +7390,9 @@
      "steals": 0.42857142857142855,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 70.87358252834943,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 10.714285714285714,
+     "last5": 14.580000000000002
     },
     {
      "player_code": "012720",
@@ -6565,7 +7405,9 @@
      "steals": 0.7857142857142857,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 65.16587677725119,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 9.857142857142858,
+     "last5": 6.779999999999999
     },
     {
      "player_code": "013389",
@@ -6578,7 +7420,9 @@
      "steals": 0.36363636363636365,
      "blocks": 0.09090909090909091,
      "true_shooting_pct": 50.50505050505051,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 7.163636363636363,
+     "last5": 6.279999999999999
     },
     {
      "player_code": "011927",
@@ -6591,7 +7435,9 @@
      "steals": 0.6428571428571429,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 58.246073298429316,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.75,
+     "last5": 7.82
     },
     {
      "player_code": "002676",
@@ -6604,7 +7450,9 @@
      "steals": 0.8571428571428571,
      "blocks": 0.14285714285714285,
      "true_shooting_pct": 58.18619582664526,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 6.385714285714286,
+     "last5": 7.08
     },
     {
      "player_code": "002329",
@@ -6617,7 +7465,9 @@
      "steals": 0.21428571428571427,
      "blocks": 0.07142857142857142,
      "true_shooting_pct": 59.5718901453958,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 5.885714285714286,
+     "last5": 4.9
     },
     {
      "player_code": "011218",
@@ -6630,7 +7480,9 @@
      "steals": 0.2857142857142857,
      "blocks": 0.0,
      "true_shooting_pct": 47.16981132075472,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 6.0,
+     "last5": 5.1
     },
     {
      "player_code": "007982",
@@ -6643,7 +7495,9 @@
      "steals": 1.0,
      "blocks": 0.0,
      "true_shooting_pct": 40.13761467889909,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 6.2,
+     "last5": 6.2
     },
     {
      "player_code": "007029",
@@ -6656,7 +7510,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 88.88888888888889,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 3.6666666666666665,
+     "last5": 3.6666666666666665
     },
     {
      "player_code": "013845",
@@ -6669,7 +7525,9 @@
      "steals": 0.0,
      "blocks": 0.5,
      "true_shooting_pct": 77.31958762886597,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 2.2,
+     "last5": 2.2
     },
     {
      "player_code": "008186",
@@ -6682,7 +7540,9 @@
      "steals": 0.5,
      "blocks": 0.0,
      "true_shooting_pct": 41.243654822335024,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": 1.55,
+     "last5": 1.86
     },
     {
      "player_code": "007032",
@@ -6695,7 +7555,9 @@
      "steals": 0.25,
      "blocks": 0.0,
      "true_shooting_pct": 30.594405594405593,
-     "small_sample": false
+     "small_sample": false,
+     "fantasy_points": 1.6,
+     "last5": 2.48
     },
     {
      "player_code": "007513",
@@ -6708,7 +7570,9 @@
      "steals": 0.0,
      "blocks": 0.0,
      "true_shooting_pct": 14.285714285714286,
-     "small_sample": true
+     "small_sample": true,
+     "fantasy_points": -0.6,
+     "last5": -0.6
     }
    ]
   }

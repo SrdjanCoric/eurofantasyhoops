@@ -6,7 +6,7 @@
    "name": "T. Parker",
    "credits": 4.0,
    "points": -4.7,
-   "points_per_credit": -1.175
+   "points_per_credit": -1.1666666666666667
   },
   {
    "club": "BAR",
@@ -14,7 +14,7 @@
    "name": "A. Sekulic",
    "credits": 6.8,
    "points": 3.3,
-   "points_per_credit": 0.4852941176470588
+   "points_per_credit": 0.4901960784313726
   },
   {
    "club": "BAS",
@@ -22,7 +22,7 @@
    "name": "V. Perasovic",
    "credits": 4.7,
    "points": -4.3,
-   "points_per_credit": -0.9148936170212765
+   "points_per_credit": -0.9219858156028368
   },
   {
    "club": "BES",
@@ -38,7 +38,7 @@
    "name": "X. Pascual",
    "credits": 7.9,
    "points": 6.7,
-   "points_per_credit": 0.8481012658227848
+   "points_per_credit": 0.8438818565400844
   },
   {
    "club": "HTA",
@@ -62,7 +62,7 @@
    "name": "P. Martinez",
    "credits": 9.2,
    "points": 8.7,
-   "points_per_credit": 0.9456521739130435
+   "points_per_credit": 0.9420289855072463
   },
   {
    "club": "MIL",
@@ -70,7 +70,7 @@
    "name": "L. Banchi",
    "credits": 4.8,
    "points": -0.3,
-   "points_per_credit": -0.0625
+   "points_per_credit": -0.06944444444444445
   },
   {
    "club": "MUN",
@@ -118,7 +118,7 @@
    "name": "M. Lefevre",
    "credits": 5.3,
    "points": 3.7,
-   "points_per_credit": 0.6981132075471699
+   "points_per_credit": 0.6918238993710691
   },
   {
    "club": "RED",
@@ -126,7 +126,7 @@
    "name": "I. Navarro",
    "credits": 5.8,
    "points": 3.3,
-   "points_per_credit": 0.5689655172413793
+   "points_per_credit": 0.574712643678161
   },
   {
    "club": "TEL",
@@ -142,7 +142,7 @@
    "name": "S. Jasikevicius",
    "credits": 8.4,
    "points": 7.7,
-   "points_per_credit": 0.9166666666666666
+   "points_per_credit": 0.9126984126984127
   },
   {
    "club": "VIR",
@@ -158,7 +158,7 @@
    "name": "T. Masiulis",
    "credits": 6.3,
    "points": 3.3,
-   "points_per_credit": 0.5238095238095238
+   "points_per_credit": 0.5291005291005292
   }
  ]
 }

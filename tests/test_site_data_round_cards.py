@@ -52,11 +52,11 @@ def test_the_command_writes_round_cards_that_pass_the_schema_with_the_picks(seas
         "round": 14,
         "player_of_round": {"player_code": LONATI, "pir": 30},
         "top": [
-            {"player_code": LONATI, "pir": 30, "points": 21, "rebounds": 6, "assists": 4},
-            {"player_code": BALDWIN, "pir": 25, "points": 4, "rebounds": 2, "assists": 1},
-            {"player_code": ABASS, "pir": 20, "points": 4, "rebounds": 2, "assists": 1},
+            {"player_code": LONATI, "rank": 1, "pir": 30, "points": 21, "rebounds": 6, "assists": 4},
+            {"player_code": BALDWIN, "rank": 2, "pir": 25, "points": 4, "rebounds": 2, "assists": 1},
+            {"player_code": ABASS, "rank": 3, "pir": 20, "points": 4, "rebounds": 2, "assists": 1},
         ],
-        "surprise": {"player_code": BALDWIN, "pir": 25, "season_avg": 6.6, "delta": 18.4},
+        "surprise": {"player_code": BALDWIN, "pir": 25, "season_avg": 6.6, "delta": 18.4, "min_games": 5},
         "season_best": {"player_code": ABASS, "pir_avg": 20.0, "games": 9, "min_games": 8},
     }
     players = {p["code"] for p in test_site_data.read(tmp_path, "players")["players"]}
@@ -78,8 +78,8 @@ def _full_doc() -> dict:
     return {
         "round": 3,
         "player_of_round": {"player_code": "A", "pir": 30},
-        "top": [{"player_code": "A", "pir": 30, "points": 20, "rebounds": 5, "assists": 2}],
-        "surprise": {"player_code": "A", "pir": 30, "season_avg": 10.0, "delta": 20.0},
+        "top": [{"player_code": "A", "rank": 1, "pir": 30, "points": 20, "rebounds": 5, "assists": 2}],
+        "surprise": {"player_code": "A", "pir": 30, "season_avg": 10.0, "delta": 20.0, "min_games": 5},
         "season_best": {"player_code": "A", "pir_avg": 20.0, "games": 8, "min_games": 8},
     }
 
@@ -93,7 +93,7 @@ def _full_doc() -> dict:
         (lambda d: d["player_of_round"].update(pir=30.5), "$.player_of_round"),
         (lambda d: d["top"][0].pop("assists"), "$.top[0]"),
         (lambda d: d["top"][0].update(points=20.0 + 0.5), "$.top[0].points"),
-        (lambda d: d.update(top=d["top"] * 6), "$.top"),
+        (lambda d: d["top"][0].update(rank=0), "$.top[0].rank"),
         (lambda d: d["surprise"].update(delta="20"), "$.surprise"),
         (lambda d: d["season_best"].update(games=None), "$.season_best"),
         (lambda d: d["season_best"].update(extra=1), "$.season_best"),
@@ -120,7 +120,7 @@ def test_the_committed_sample_round_cards_fit_the_sample_games_and_players():
     picks = [committed["player_of_round"], *committed["top"], committed["surprise"], committed["season_best"]]
     assert all(pick is not None for pick in picks)
     assert {pick["player_code"] for pick in picks} <= players
-    assert len(committed["top"]) == 5
+    assert len(committed["top"]) >= 5 and committed["top"][4]["rank"] <= 5
     assert committed["player_of_round"]["player_code"] == committed["top"][0]["player_code"]
 
 

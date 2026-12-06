@@ -203,6 +203,8 @@ export type TableRow = {
   /** The club's shown abbreviation (clubs.json fantasy_code). */
   abbr: string;
   crest: string | null;
+  /** True when he has left that club (players.json left_club_on): no next game, fixtures or Opp D. */
+  left: boolean;
   /** The one tag after his name, from his injuries.json status. */
   status: TableStatus | null;
   /** His club's next game, or null when it has none with a tip-off. */
@@ -257,6 +259,7 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
     if (!p) throw new Error(`all-players.json lists player ${r.code}, which players.json does not hold`);
     const club = clubs.get(r.club);
     if (!club) throw new Error(`all-players.json puts player ${r.code} at club ${r.club}, which clubs.json does not hold`);
+    const left = p.left_club_on !== null;
     return {
       code: r.code,
       name: p.name,
@@ -267,10 +270,11 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
       role: r.role,
       abbr: club.fantasy_code,
       crest: image(club.crest_file),
+      left,
       status: tableStatus(statuses.get(r.code)),
-      nextGame: next.get(r.club) ?? null,
+      nextGame: left ? null : (next.get(r.club) ?? null),
       next5: SHOW_PREDICTIONS ? (fixtures.get(r.code) ?? []).map((f) => chip(f, abbr(f.opponent))) : [],
-      oppD: r.position === null ? null : (data.difficulty.clubs[r.club]?.[0]?.positions[r.position].conceded ?? null),
+      oppD: left || r.position === null ? null : (data.difficulty.clubs[r.club]?.[0]?.positions[r.position].conceded ?? null),
       data: r,
     };
   });

@@ -334,3 +334,118 @@ def test_every_earlier_value_of_a_sample_line_is_unchanged(read, sample, expecte
         assert line.opponent == ("ZAL" if line.home else "RED")
         assert line.won == (line.team_code == "ZAL")
         assert line.played
+
+
+def test_the_games_own_score_of_a_line_wins_over_the_rule():
+    # Game 1 in the official box score: Nwora 7 PIR in a loss, which the rule makes 7.0;
+    # the fantasy game scored the line 8 (it left his technical foul out).
+    lines = gamelog._live_lines(SAMPLE_GAME, _live_sample())
+    scored = _by_code(gamelog.with_game_scores(lines, {("013363", 1): 8, ("013363", 2): 3}))
+    assert scored["013363"].pir == 7 and scored["013363"].game_points == 8.0
+    # A line the game has no score for keeps the rule.
+    assert scored["000898"].game_points == pytest.approx(26.4)
+
+
+def test_a_club_round_the_game_has_not_scored_yet_keeps_the_rule():
+    # The game lists 0 for every player of a club until it scores the club's game.
+    zal = [_line("a", "ZAL", "RED", 1, 12), _line("b", "ZAL", "RED", 1, 5)]
+    red = [_line("c", "RED", "ZAL", 1, 9), _line("d", "RED", "ZAL", 1, 4)]
+    scores = {("a", 1): 0.0, ("b", 1): 0.0, ("c", 1): 10.0, ("d", 1): 0.0}
+
+    scored = _by_code(gamelog.with_game_scores(zal + red, scores))
+
+    assert [scored[c].fantasy_points for c in "abcd"] == [None, None, 10.0, 0.0]
+
+
+def test_the_games_own_score_is_not_set_on_a_line_not_played():
+    benched = _line("a", "X", "Y", 1, 0, minutes=0)
+    assert gamelog.with_game_scores([benched], {("a", 1): 5})[0].fantasy_points is None
+
+
+# --- The official box score wins on counted numbers ---------------------------------------
+
+
+def _serve(monkeypatch, main, live):
+    """``get_json`` answering the stats service with ``main`` and the official box score with
+    ``live``; either may be a list, served in turn. Returns the (url, ttl) asked."""
+    asked = []
+    queues = {"stats": main if isinstance(main, list) else [main],
+              "live": live if isinstance(live, list) else [live]}
+
+    def fake(url, params=None, *, ttl=None, **_):
+        asked.append((url, ttl))
+        queue = queues["live" if "Boxscore" in url else "stats"]
+        return queue.pop(0) if len(queue) > 1 else queue[0]
+
+    monkeypatch.setattr(gamelog, "get_json", fake)
+    return asked
+
+
+def test_counted_numbers_follow_the_official_box_score_where_the_stats_service_differs(monkeypatch):
+    # Game 1: the stats service gives Nwora 1 foul and 8 PIR; the official box score counts
+    # his technical foul too, 2 fouls and 7 PIR. Sleva likewise, 3 and 6 against 4 and 5.
+    _serve(monkeypatch, _main_sample(), _live_sample())
+    lines, _ = gamelog.fetch_season("E2026", [SAMPLE_GAME])
+    by_code = _by_code(lines)
+    assert (by_code["013363"].fouls_committed, by_code["013363"].pir) == (2, 7)
+    assert (by_code["011927"].fouls_committed, by_code["011927"].pir) == (4, 5)
+    # Here the two feeds agree on time on court, plus-minus and starters.
+    main = _by_code(gamelog._lines(SAMPLE_GAME, _main_sample()))
+    for code, line in by_code.items():
+        assert (line.minutes, line.plus_minus, line.started) == (
+            main[code].minutes, main[code].plus_minus, main[code].started)
+    assert len(lines) == len(main)
+
+
+GAME_10 = Game(10, "E2026", 1, "RS", datetime(2026, 9, 25, 18, 45, tzinfo=timezone.utc), "PAR", "MIL", True, 92, 76)
+GAME_125 = Game(125, "E2026", 13, "RS", datetime(2026, 11, 19, 20, tzinfo=timezone.utc), "PAM", "VIR", True, 92, 87)
+
+
+def test_plus_minus_and_minutes_follow_the_official_box_score(monkeypatch):
+    # Game 10: the stats service gives Willis +4 and Tanaskovic +9; the official box score +6 and +7.
+    _serve(monkeypatch, _sample("E2026-game-10-stats.json"), _sample("E2026-game-10-live-boxscore.json"))
+    ten = _by_code(gamelog.fetch_season("E2026", [GAME_10])[0])
+    assert (ten["009664"].plus_minus, ten["005637"].plus_minus) == (6, 7)
+    # Game 125: the stats service gives Shorts 24:17 and Bello 16:53; the official box score 25:16 and 15:53.
+    _serve(monkeypatch, _sample("E2026-game-125-stats.json"), _sample("E2026-game-125-live-boxscore.json"))
+    late = _by_code(gamelog.fetch_season("E2026", [GAME_125])[0])
+    assert round(late["012608"].minutes * 60) == 25 * 60 + 16
+    assert round(late["014802"].minutes * 60) == 15 * 60 + 53
+
+
+def test_team_totals_are_the_official_box_scores_with_team_rebounds_and_bench_fouls(monkeypatch):
+    # Crvena Zvezda in game 1: the players hold 34 rebounds and 26 fouls; the official total
+    # adds 5 team rebounds and a bench foul: 39 rebounds (15 offensive, 24 defensive), 27 fouls.
+    _serve(monkeypatch, _main_sample(), _live_sample())
+    _, totals = gamelog.fetch_season("E2026", [SAMPLE_GAME])
+    home, away = totals
+    assert (home.team_code, home.game_code, away.team_code) == ("RED", 1, "ZAL")
+    assert (home.points, home.rebounds, home.offensive_rebounds, home.defensive_rebounds) == (77, 39, 15, 24)
+    assert (home.fouls_committed, home.turnovers, home.pir) == (27, 14, 70)
+    assert away.points == 83
+
+
+def test_a_copy_kept_from_while_the_game_was_on_is_asked_again(monkeypatch):
+    in_play = _live_sample() | {"Live": True}
+    asked = _serve(monkeypatch, _main_sample(), [in_play, _live_sample()])
+    lines, totals = gamelog.fetch_season("E2026", [SAMPLE_GAME], ttl=3600)
+    live_url = gamelog._live_url("E2026", 1)
+    assert [ttl for url, ttl in asked if url == live_url] == [gamelog.SETTLED_TTL, 0]
+    assert _by_code(lines)["013363"].pir == 7 and totals[0].fouls_committed == 27
+
+
+def test_without_a_finished_official_box_score_the_stats_service_is_kept_with_its_totals(monkeypatch):
+    in_play = _live_sample() | {"Live": True}
+    _serve(monkeypatch, _main_sample(), in_play)
+    lines, totals = gamelog.fetch_season("E2026", [SAMPLE_GAME])
+    assert _by_code(lines)["013363"].pir == 8
+    # The stats service's totals hold the team rebounds but not the bench foul.
+    assert (totals[0].rebounds, totals[0].fouls_committed, totals[0].pir) == (39, 26, 71)
+
+
+def test_an_official_box_score_whose_totals_are_not_the_final_score_is_not_used(monkeypatch):
+    early = json.loads(json.dumps(_live_sample()))
+    early["Stats"][0]["totr"]["Points"] = 45
+    _serve(monkeypatch, _main_sample(), early)
+    lines, _ = gamelog.fetch_season("E2026", [SAMPLE_GAME])
+    assert _by_code(lines)["013363"].pir == 8

@@ -124,7 +124,8 @@ def build(
     ``players`` is the list of ``players.json``, ``season`` the current season's code and ``lines``
     its box-score lines; ``earlier`` the earlier seasons, oldest first. ``short_names`` maps each
     club of ``clubs.json`` to its short name, and ``next_opponents`` each club to the opponent of
-    its next unplayed game (a club with no game left is absent). ``label`` writes a season code as
+    its next unplayed game (a club with no game left is absent); a player who has left his club
+    (``left_club_on``) has no next opponent. ``label`` writes a season code as
     the site shows it (``E2026`` -> ``2026-27``).
     """
     former = _former_names(earlier)
@@ -147,7 +148,8 @@ def build(
     return {
         p["code"]: {
             "career": _career(his.get(p["code"], []), first, season, name, label),
-            "opponents": _opponents(his.get(p["code"], []), next_opponents.get(p["club"]), name, shown, label),
+            "opponents": _opponents(his.get(p["code"], []), None if p["left_club_on"] else next_opponents.get(p["club"]),
+                                    name, shown, label),
         }
         for p in players
     }

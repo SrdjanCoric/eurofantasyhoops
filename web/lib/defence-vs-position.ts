@@ -6,6 +6,7 @@ import { nameKey } from "@/lib/all-players";
 import type { DefencePirKey, DefencePosition, SiteData } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { numberText } from "@/lib/minus";
+import { topWithTies } from "@/lib/ranking";
 
 export type Position = "guards" | "forwards" | "centers";
 export const POSITIONS: Position[] = ["guards", "forwards", "centers"];
@@ -127,17 +128,19 @@ const SHORT: Record<Position, string> = { guards: "G", forwards: "F", centers: "
 
 /**
  * The dashboard card: for guards, forwards and centers, the five clubs that allow the most PIR per
- * game, rank 1 first. A club that has played no game holds no rank and is left out.
+ * game, rank 1 first; clubs level share a rank, so a club level with the fifth is listed too. A
+ * club that has played no game holds no rank and is left out.
  */
 export function defenceCardProps(data: SiteData, image: (file: string | null) => string | null): DefenceCardProps {
   const { rows } = defenceProps(data, image);
   const lists = POSITIONS.map((position): DefenceTopList => ({
     position,
     label: LABEL[position],
-    rows: rows
-      .filter((r) => r.pir[position].rank !== null)
-      .sort((a, b) => a.pir[position].rank! - b.pir[position].rank!)
-      .slice(0, 5)
+    rows: topWithTies(
+      rows.filter((r) => r.pir[position].rank !== null).sort((a, b) => a.pir[position].rank! - b.pir[position].rank!),
+      5,
+      (r) => r.pir[position].rank!,
+    )
       .map((r) => ({ club: r.club, name: r.name, abbr: r.abbr, crest: r.crest, href: r.href, rank: r.pir[position].rank!, value: valueText(r.pir[position].value) })),
   }));
   const tops = lists.filter((l) => l.rows.length > 0).map((l) => `${SHORT[l.position]} ${l.rows[0].abbr} ${l.rows[0].value}`);

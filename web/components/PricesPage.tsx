@@ -9,11 +9,12 @@ import PlayerPhoto from "@/components/PlayerPhoto";
 import { useScrollEdges } from "@/components/ScrollFade";
 import { usePhone } from "@/lib/fold";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
-import { DASH, change, oneDecimal, type Featured, type PriceList, type PricesPageProps, type TableRow } from "@/lib/prices";
+import { BREAK_EVEN_TITLE, DASH, change, oneDecimal, type Featured, type PriceList, type PricesPageProps, type TableRow } from "@/lib/prices";
 import { numberText } from "@/lib/minus";
 
 type Key = "player" | "credits" | "season" | "last" | "expected" | "last4" | "breakEven";
-type Column = { key: Key; label: string };
+/** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
+type Column = { key: Key; label: string; title?: string };
 type Sort = { key: Key; direction: "ascending" | "descending" };
 
 const COLUMNS: Record<Key, Column> = {
@@ -23,7 +24,7 @@ const COLUMNS: Record<Key, Column> = {
   last: { key: "last", label: "Last change" },
   expected: { key: "expected", label: "Expected next" },
   last4: { key: "last4", label: "Last-4 average" },
-  breakEven: { key: "breakEven", label: "Break-even" },
+  breakEven: { key: "breakEven", label: "Break-even", title: BREAK_EVEN_TITLE },
 };
 /** Expected next only while predictions are shown. */
 const shownColumn = (key: Key) => SHOW_PREDICTIONS || key !== "expected";
@@ -88,6 +89,7 @@ function Cell({ row, column }: { row: TableRow; column: Key }) {
           <span className="who">
             <PlayerPhoto name={row.name} src={row.photo} />
             <a href={row.href}>{row.name}</a> <span className="mt">{row.sub}</span>
+            {row.left && <small className="left-club">left</small>}
           </span>
         </td>
       );
@@ -167,6 +169,7 @@ function ListCard({ id, list }: { id: string; list: PriceList }) {
               <div className="txt">
                 <div>
                   {r.name} <span className="mt">{r.sub}</span>
+                  {r.left && <small className="left-club">left</small>}
                 </div>
                 <div className="why">{r.why}</div>
               </div>
@@ -348,7 +351,12 @@ function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) 
               <thead>
                 <tr>
                   {cols.map((c) => (
-                    <th key={c.key} aria-sort={sort.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextSort(sort, c.key))}>
+                    <th
+                      key={c.key}
+                      title={c.title}
+                      aria-sort={sort.key === c.key ? sort.direction : undefined}
+                      onClick={() => setSort(nextSort(sort, c.key))}
+                    >
                       {c.label}
                     </th>
                   ))}

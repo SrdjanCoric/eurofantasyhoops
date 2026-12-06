@@ -68,6 +68,12 @@ class Player:
     height: int | None = None
     age: int | None = None
     active: bool = True
+    #: The day the league's people list ends his registration at the club: a contract end while he
+    #: is active, the day he left when he is not. ``None`` when the feed gives none.
+    end_date: date | None = None
+    #: The day the league's people list starts his registration at the club. ``None`` when the feed
+    #: gives none.
+    start_date: date | None = None
     #: Bio and photo details. ``None`` is "not known": the feed gave nothing usable.
     weight: int | None = None
     birth_date: date | None = None
@@ -155,6 +161,8 @@ class Game:
     venue_name: str | None = None
     #: Seats at the venue; ``None`` when the feed gives none or 0.
     venue_capacity: int | None = None
+    #: The venue's postal address as the schedule writes it; ``None`` when the feed gives none.
+    venue_address: str | None = None
     #: Played at a venue that is neither club's home.
     neutral_venue: bool = False
     #: False when the league has not confirmed the tip-off hour yet.

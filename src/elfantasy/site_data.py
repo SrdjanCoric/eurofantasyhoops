@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Callable, Iterable, Mapping
 
@@ -125,6 +125,17 @@ def _clubs(state: LeagueState, table: list[dict]) -> list[dict]:
     ]
 
 
+def left_on(state: LeagueState, today: date) -> dict[str, date]:
+    """League code -> the day the league ended his registration at his club, for each player whose
+    only roster entry is no longer active and whose end date has passed: he is no club's player
+    any more, though players.json keeps the club he last played for."""
+    return {
+        p.code: p.end_date
+        for p in state.players
+        if p.code and not p.active and p.end_date is not None and p.end_date <= today
+    }
+
+
 def _people(state: LeagueState) -> list[tuple[str, str, str, str | None, str | None]]:
     """Who goes in players.json: (code, league spelling, club, position, shirt number).
 
@@ -143,7 +154,11 @@ def _people(state: LeagueState) -> list[tuple[str, str, str, str | None, str | N
     return [*people.values(), *latest.values()]
 
 
-def _players(state: LeagueState, entries: dict[str, dict]) -> list[dict]:
+def _players(state: LeagueState, entries: dict[str, dict], prices: dict[str, float | None],
+             left: dict[str, date]) -> list[dict]:
+    """Every player of the league's people list; ``credits`` is his price in the fantasy game's
+    current-round data, games played or not, None where the game lists none (or 0, which is no
+    price); ``left_club_on`` the day he left his club (:func:`left_on`), or None."""
     return [
         {
             "code": code,
@@ -154,6 +169,8 @@ def _players(state: LeagueState, entries: dict[str, dict]) -> list[dict]:
             "club": club,
             "position": position,
             "shirt_number": shirt,
+            "credits": prices.get(code) or None,
+            "left_club_on": left[code].isoformat() if code in left else None,
             "photo_file": None,
             "thumb_file": None,
         }
@@ -168,6 +185,20 @@ def _fantasy(state: LeagueState) -> dict[str, fantasy_join.FantasyValues]:
         for code, spelling, club, position, _ in _people(state)
     ]
     return fantasy_join.join(people)
+
+
+def _coaches(state: LeagueState, clubs: list[dict], games: list[dict], say: Callable[[str], None]) -> dict:
+    """``coaches.json``, with the game's own round scores of each head coach for points per credit."""
+    fantasy = overrides.fantasy()
+    ids = [int(r["id"]) for key in ("players", "unmatched") for r in fantasy.get(key, [])
+           if r.get("position") == "Head Coach" and r.get("id") is not None]
+    played: dict[str, set[int]] = defaultdict(set)
+    for g in games:
+        if g["played"]:
+            played[g["home"]].add(g["round"])
+            played[g["away"]].add(g["round"])
+    return coaches.build(clubs, fantasy, say=say, round_points=fantasy_join.coach_points(state.season, ids),
+                         played_rounds=played)
 
 
 def _game(game: Game) -> dict:
@@ -232,24 +263,29 @@ def build(
         (_game(g) for g in state.games),
         key=lambda g: (g["date"] is None, g["date"] or "", g["game_code"]),
     )
-    players = _players(state, entries)
+    fantasy = _fantasy(state)
+    prices = {c: v.price for c, v in fantasy.items()}
+    left = left_on(state, now.date())
+    players = _players(state, entries, prices, left)
     names = {p["code"]: p["name"] for p in players}
     clubs = _clubs(state, club_table)
-    people = [(code, spelling, club) for code, spelling, club, _, _ in _people(state)]
-    found = injury_list.readings(injuries, state.teams, state.players, state.games, state.gamelog, people)
+    # A player who has left his club is no club's player: no source can put him on its injury list.
+    people = [(code, spelling, club) for code, spelling, club, _, _ in _people(state) if code not in left]
+    rostered = [p for p in state.players if p.code not in left]
+    found = injury_list.readings(injuries, state.teams, rostered, state.games, state.gamelog, people)
     for line in injury_list.messages(found):
         say(line)
-    fantasy = _fantasy(state)
     injuries_doc = injury_list.build(found, state.games, names)
+    #: Players the merged injury list has as out: lists that recommend players leave them off.
+    out = {e["player_code"] for e in injuries_doc["entries"] if e["status"] == "out"}
     difficulty_doc = difficulty.build(games, state.gamelog, players, state.elo, [c["code"] for c in clubs])
     player_difficulty_doc = player_difficulty.build(games, state.gamelog, players, difficulty_doc)
-    prices = {c: v.price for c, v in fantasy.items()}
     short_names = {c["code"]: c["short_name"] for c in clubs}
-    venues = {f"{g.season}-{g.game_code}": (g.venue_code, g.venue_name) for g in state.games}
-    homes = {t.code: (t.venue_code, t.city) for t in state.teams}
+    venues = {f"{g.season}-{g.game_code}": (g.venue_name, g.venue_address) for g in state.games}
+    homes = {t.code: t.city for t in state.teams}
     standings_doc = standings.build(state.games, short_names)
     defence_doc = defence_vs_position.build(games, state.gamelog, players, [c["code"] for c in clubs])
-    all_players_doc = all_players.build(state.gamelog, players, games, fantasy, injuries_doc)
+    all_players_doc = all_players.build(state.gamelog, players, games, fantasy, injuries_doc, state.team_totals)
     played = all_players.played_games(state.gamelog, players, games)
     fantasy_blocks = player_fantasy.build(players, played, games, all_players_doc, fantasy)
     card_blocks = player_cards.build(players, played, all_players_doc, standings_doc)
@@ -263,8 +299,8 @@ def build(
     projections_doc = projection_rounds.build(
         projection_rounds.loaded_injuries(state, injuries), now=now, injury_entries=injuries_doc["entries"],
         difficulty_doc=difficulty_doc, player_difficulty_doc=player_difficulty_doc, played=played,
-        codes={p["code"] for p in players})
-    team_advanced_doc = team_advanced.build([c["code"] for c in clubs], state.games, state.gamelog)
+        codes={p["code"] for p in players if p["left_club_on"] is None})
+    team_advanced_doc = team_advanced.build([c["code"] for c in clubs], state.games, state.team_totals)
     blocks = {
         code: {
             "fantasy_points": fantasy_blocks[code]["fantasy_points"],
@@ -284,7 +320,7 @@ def build(
             "generated_at": _utc(now.replace(microsecond=0)),
         },
         "clubs.json": {"clubs": clubs},
-        coaches.FILE: coaches.build(clubs, overrides.fantasy(), say=say),
+        coaches.FILE: _coaches(state, clubs, games, say),
         "players.json": {"players": players},
         "games.json": {"games": games},
         "status.json": site_status.build(games, state.gamelog, names),
@@ -295,8 +331,8 @@ def build(
         "round-pages.json": round_pages.build(
             games, state.gamelog, names, {c: v.price_log for c, v in fantasy.items()}),
         "leaders.json": leaders.build(state.gamelog, names, state.season),
-        "value-board.json": value_board.build(state.gamelog, prices, names, players, games),
-        "rising-minutes.json": rising_minutes.build(played, players, games),
+        "value-board.json": value_board.build(state.gamelog, prices, names, players, games, out=out),
+        "rising-minutes.json": rising_minutes.build(played, players, games, out=out),
         "injuries.json": injuries_doc,
         "injury-page.json": injury_page.build(
             injuries_doc, players, games, state.gamelog, prices, player_difficulty_doc, say=say),
@@ -312,7 +348,7 @@ def build(
         "club-pages.json": club_pages.build(
             state.teams, state.games, state.coaches, difficulty=difficulty_doc, display_name=display_name,
             players=state.players, played=played, names=names, standings_doc=standings_doc, injuries_doc=injuries_doc),
-        "team-ratings.json": team_ratings.build([c["code"] for c in clubs], state.games, state.gamelog),
+        "team-ratings.json": team_ratings.build([c["code"] for c in clubs], state.games, state.team_totals),
         "team-advanced.json": team_advanced_doc,
         compare.FILE: compare.build(
             players, played, games, all_players_doc, difficulty_doc, player_difficulty_doc, state.players),
@@ -323,7 +359,7 @@ def build(
             price_model.build(
                 season=state.season, history=price_history, identity_doc=identity_doc, lines=state.gamelog,
                 positions=overrides.fantasy(), projections_doc=projections_doc, games=state.games,
-                clubs={p["code"]: p["club"] for p in players}, say=say),
+                clubs={p["code"]: p["club"] for p in players if p["left_club_on"] is None}, say=say),
             history=price_history, played=played, games=games, players=players),
         domestic_file.FILE: domestic_file.build(
             domestic or {}, [c["code"] for c in clubs], state.games,
@@ -338,10 +374,12 @@ def build(
             [c["code"] for c in clubs], state.season, state.games, state.gamelog, earlier, state.players, names,
             label=season_label, utc=_utc),
         **player_profile.build(state.players, players, all_players_doc, fantasy, blocks),
-        **box_scores.build(state.games, state.gamelog, names),
+        **box_scores.build(state.games, state.gamelog, names, state.team_totals),
         **shot_map.build(players, state.season, shots),
         **onoff_files.build(
-            players, state.season, {p.code for p in state.players}, state.games, list(rebuilt), state.gamelog),
+            players, state.season, {p.code for p in state.players}, state.games, list(rebuilt), state.gamelog,
+            excused=state.excused, now=injury_list.said_now(found, state.games),
+            joined={p.code: p.start_date for p in state.players}),
     }
 
 

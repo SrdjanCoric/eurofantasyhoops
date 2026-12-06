@@ -378,9 +378,10 @@ def _add(rows: list[dict], *, names: dict[str, str] | None = None, played: dict 
         players=[_radar_player(r["code"], names.get(r["code"], "")) for r in rows])
 
 
-def test_risers_and_fallers_keep_eligible_players_past_the_threshold_in_order_five_at_most():
+def test_risers_and_fallers_keep_eligible_players_past_the_threshold_in_order_with_ties_at_the_fifth():
     rows = [
         _row("101", 0.3, 0.31), _row("102", 0.1, 0.12), _row("103", 0.0, 0.04), _row("104", 0.5, 0.48),
+        _row("109", 0.1, 0.1),
         _row("105", 0.2, 0.2), _row("106", 0.2, 0.2), _row("107", 0.4, 0.4), _row("108", 0.2, 0.2),
         _row("201", -0.1, -0.06), _row("202", -0.3, -0.33), _row("203", -0.2, -0.2),
     ]
@@ -388,8 +389,9 @@ def test_risers_and_fallers_keep_eligible_players_past_the_threshold_in_order_fi
 
     doc = _add(rows, names=names)
 
-    # 101 .. 108: by raw high to low, ties by name ignoring case and accents, then cut at five.
-    assert doc["risers"] == ["104", "107", "101", "108", "106"]
+    # 101 .. 108: by raw high to low, ties by name ignoring case and accents. 105, 106 and 108 are
+    # exactly level in fourth place, so all three are listed past the fifth row.
+    assert doc["risers"] == ["104", "107", "101", "108", "106", "105"]
     assert doc["fallers"] == ["202", "203", "201"]
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
 

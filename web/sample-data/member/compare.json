@@ -2961,12 +2961,7 @@
    "turnovers": 0.625,
    "consistency": "boom",
    "spread": 2.9973947020704497,
-   "next": {
-    "round": 16,
-    "opponent": "BAR",
-    "home": true,
-    "difficulty": 3
-   },
+   "next": null,
    "by_round": [
     {
      "round": 4,
@@ -3940,12 +3935,7 @@
    "turnovers": 0.0,
    "consistency": "boom",
    "spread": 2.870540018881465,
-   "next": {
-    "round": 16,
-    "opponent": "BAR",
-    "home": true,
-    "difficulty": 3
-   },
+   "next": null,
    "by_round": [
     {
      "round": 4,
@@ -14709,12 +14699,7 @@
    "turnovers": 0.6666666666666666,
    "consistency": "bal",
    "spread": null,
-   "next": {
-    "round": 16,
-    "opponent": "ZAL",
-    "home": false,
-    "difficulty": 3
-   },
+   "next": null,
    "by_round": [
     {
      "round": 4,
@@ -20138,12 +20123,7 @@
    "turnovers": 0.42857142857142855,
    "consistency": "boom",
    "spread": 2.602981022612657,
-   "next": {
-    "round": 16,
-    "opponent": "ULK",
-    "home": false,
-    "difficulty": 5
-   },
+   "next": null,
    "by_round": [
     {
      "round": 4,
@@ -27080,12 +27060,7 @@
    "turnovers": 0.5,
    "consistency": "bal",
    "spread": null,
-   "next": {
-    "round": 16,
-    "opponent": "PAN",
-    "home": false,
-    "difficulty": 5
-   },
+   "next": null,
    "by_round": [
     {
      "round": 4,

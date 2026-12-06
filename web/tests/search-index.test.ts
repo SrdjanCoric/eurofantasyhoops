@@ -47,6 +47,11 @@ describe("the search index", () => {
     expect(index.find((e) => e.href === `/player/${baskonia.slug}/`)!.sub).toBe("KBA · G");
   });
 
+  it("marks a player who has left his club, as the players table does", () => {
+    // Justin Anderson's Dubai registration ended on 3 December 2026 (players.json `left_club_on`).
+    expect(buildSearchIndex(data, noImages).find((e) => e.href === "/player/justin-anderson/")!.sub).toBe("DUB · F · left");
+  });
+
   it("leaves out the position and its dot when the position is not known", () => {
     const slug = data.players[0].slug;
     const index = buildSearchIndex(

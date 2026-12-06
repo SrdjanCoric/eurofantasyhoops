@@ -95,6 +95,11 @@ def league(monkeypatch):
     monkeypatch.setattr(
         gamelog, "fetch", lambda season, games, **k: list(LINES) if season == "E2026" else []
     )
+    monkeypatch.setattr(
+        gamelog, "fetch_season", lambda season, games, **k: (list(LINES) if season == "E2026" else [], [])
+    )
+    # The fantasy game's own round scores are read from the game, which this test does not ask.
+    monkeypatch.setattr(fantasy_join, "line_points", lambda season, **k: {})
     monkeypatch.setattr(scrape, "fetch_injuries", lambda teams, **k: [NUNN_HURT])
     monkeypatch.setattr(scrape, "fetch_preseason", lambda teams, **k: [])
 

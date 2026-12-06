@@ -47,9 +47,13 @@ export default function AboutRoute() {
       <section className="card">
         <h2 className="h2">Fantasy points</h2>
         <p>
-          Fantasy points follow the game&apos;s own rule: a player&apos;s PIR (the league&apos;s performance index rating, one
-          number for his whole box-score line), plus 10% of its size when his team wins. So 20 PIR in a win is 22 fantasy
-          points, and &minus;5 PIR in a win is &minus;4.5.
+          Fantasy points are the fantasy game&apos;s own score of each game a player plays, as the game publishes it after
+          each round. Its rule is a player&apos;s PIR (the league&apos;s performance index rating, one number for his whole
+          box-score line), plus 10% of its size when his team wins, but its scores sometimes differ from the league&apos;s box
+          score by a point or two, and the game&apos;s figure is the one shown. Until the game has scored a game, we work that
+          game&apos;s points out from the official box score with the same rule: 20 PIR in a win is 22 fantasy points, and
+          &minus;5 PIR in a win is &minus;4.5. The game publishes scores for this season only, so the fantasy points of
+          earlier seasons (on the match pages&apos; head-to-head cards) are always worked out this way.
         </p>
       </section>
 
@@ -117,7 +121,8 @@ export default function AboutRoute() {
             <b>Creator</b>: 4.3 assists or more per 30 minutes. <b>Inside scorer</b>: under 33% of his shots are threes, and
             he is a center or takes 5.5 rebounds or more per 30 minutes. <b>Shooter</b>: 40% or more of his shots are
             threes. Anyone else is a <b>Role player</b>. Usage is the share of his club&apos;s attacks he finishes while on
-            court, where an attack finished is a shot, 0.44 of a free throw, or a turnover.
+            court, where an attack finished is a shot, 0.44 of a free throw, or a turnover. The club&apos;s attacks come from its
+            official box-score totals, so turnovers the league credits to the team count too.
           </p>
         </Formula>
 
@@ -136,9 +141,8 @@ export default function AboutRoute() {
             After each finished round, six awards go to the round&apos;s leader in one category, all clubs together:{" "}
             <b>MVP</b> (highest PIR), <b>On fire</b> (most points), <b>Guardian</b> (most steals plus blocks),{" "}
             <b>Conductor</b> (most assists), <b>Rebounder</b> (most rebounds) and <b>Best value</b> (most PIR per credit of
-            his price going into the round, only for players with 15 minutes or more). A tie goes to the higher PIR, then
-            fewer minutes; players still level all win it, so the award is shared. An MVP tie goes to more points, then name, so MVP always has
-            one winner. The meanings are our reading of the box scores, not official rules.
+            his price going into the round, only for players with 15 minutes or more). Players exactly level all win it,
+            so an award can be shared. The meanings are our reading of the box scores, not official rules.
           </p>
         </Formula>
 
@@ -167,7 +171,8 @@ export default function AboutRoute() {
                 season&apos;s real price changes, and keep the pair that gets the most of them exactly right. The radar shows
                 numbers only when at least 300 changes are there to learn from and the rule gets at least 90% of them exactly
                 right. The expected change uses his expected points for the next game; the break-even is the lowest score, in
-                steps of 0.1, that keeps his price from falling.
+                steps of 0.1, that keeps his price from falling. The game publishes no break-even and no price rule, so both
+                are worked out from these past price changes.
               </p>
             </Formula>
           </>
@@ -179,22 +184,24 @@ export default function AboutRoute() {
               below 4.0. On every update we try every slope from 0.030 to 0.050 and every k from 0.90 to 1.30 against this
               season&apos;s real price changes, and keep the pair that gets the most of them exactly right. The radar shows
               break-even scores only when at least 300 changes are there to learn from and the rule gets at least 90% of them
-              exactly right. The break-even is the lowest score, in steps of 0.1, that keeps his price from falling.
+              exactly right. The break-even is the lowest score, in steps of 0.1, that keeps his price from falling. The game
+              publishes no break-even and no price rule, so it is worked out from these past price changes.
             </p>
           </Formula>
         )}
 
         <Formula title="Team advanced numbers">
           <p>
-            From the box scores, added up over the season first and divided once. Possessions = shots + 0.44 &times; free
-            throws &minus; offensive rebounds + turnovers, where shots are two- and three-point attempts. Pace is a
+            From the box scores, added up over the season first and divided once. The box scores do not count possessions,
+            so we calculate them: possessions = shots + 0.44 &times; free throws &minus; offensive rebounds + turnovers,
+            where shots are two- and three-point attempts and free throws are free-throw attempts. Pace is a
             club&apos;s possessions per game. Offensive rating is points scored per 100 possessions, defensive rating is
             points allowed per 100 opponent possessions, and net rating is the difference. eFG% is shooting percentage with
             a made three counted as one and a half makes. TOV% is the share of possessions that end in a turnover. OREB% and
             DREB% are the share of available offensive and defensive rebounds the club takes. The free-throw rate is free
             throws attempted per 100 shots. &ldquo;Opp.&rdquo; numbers are the same for the club&apos;s opponents. Rank 1
-            is always the better end; pace has no better end. Rebounds and turnovers credited to the team rather than a
-            player are left out, so values can differ slightly from official figures.
+            is always the better end; pace has no better end. Totals are the league&apos;s official team totals, so rebounds
+            and turnovers credited to the team and fouls on the bench count.
           </p>
         </Formula>
 

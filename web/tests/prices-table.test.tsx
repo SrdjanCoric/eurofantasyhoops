@@ -42,6 +42,15 @@ describe("the price table", () => {
     expect(text(page.$("#pr-table-head h2"))).toBe("Price table");
   });
 
+  it("marks a player who has left his club after the club, as the players table does", () => {
+    // Justin Anderson's Dubai registration ended on 3 December 2026 (players.json `left_club_on`).
+    const page = renderPrices();
+    const anderson = page.row("Justin Anderson").querySelector("td:first-child")!;
+    expect(text(anderson.querySelector(".mt"))).toBe("F · DUB");
+    expect(text(anderson.querySelector(".left-club"))).toBe("left");
+    expect(page.row("Moses Wright").querySelector(".left-club")).toBeNull();
+  });
+
   it("shows the player with a link, position and club, and his credits", () => {
     const page = renderPrices();
     const name = page.cell("Aliou Diarra", "Player");
@@ -154,6 +163,16 @@ describe("the price table", () => {
     page.sortBy("Expected next");
     page.sortBy("Expected next");
     expect(page.names().at(-1)).toBe("Cee Three");
+  });
+
+  it("says on the Break-even heading's hover that it is estimated from past price changes, and only there", () => {
+    const page = renderPrices();
+    const headings = [...page.$("#price-table")!.querySelectorAll("thead th")];
+    const breakEven = headings.find((th) => text(th) === "Break-even")!;
+    expect(breakEven.getAttribute("title")).toBe(
+      "Estimated from past price changes: the fantasy game publishes no break-even or price rule. About explains how.",
+    );
+    expect(headings.filter((th) => th.hasAttribute("title"))).toEqual([breakEven]);
   });
 
   it("explains the table above it, naming round N and what a dash in Break-even means", () => {

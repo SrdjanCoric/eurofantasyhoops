@@ -48,7 +48,7 @@ export default function CompareRanks({ shown, rankedPlayers }: { shown: Shown[];
               }
               titleLevel={3}
               headClassName="pc-head"
-              headExtra={<span className="cs">{[p.position, p.club.abbreviation].filter(Boolean).join(" · ")}</span>}
+              headExtra={<span className="cs">{[p.position, p.club.abbreviation, p.club.left && "left"].filter(Boolean).join(" · ")}</span>}
               className="card"
             >
               {bars ? (

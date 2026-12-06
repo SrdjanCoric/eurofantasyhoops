@@ -68,7 +68,16 @@ export default function PlayerCard(card: PlayerCardProps) {
           <span className="pc-face pc-back">
             <span className="pb-s">Season {card.season}</span>
             <span className="pb-n">{card.name}</span>
-            <span className="pb-c">{card.clubLine}</span>
+            <span className="pb-c">
+              {card.club}
+              {card.left && (
+                <>
+                  {" "}
+                  <small className="left-club">left</small>
+                </>
+              )}
+              {` · ${card.country}`}
+            </span>
             <span className="pb-g">
               {card.back.map(({ label, value }) => (
                 <span key={label}>

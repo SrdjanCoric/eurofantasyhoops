@@ -28,15 +28,22 @@ ROW_FIELDS = (
 )
 
 
-#: The league-rank bars, each read from his all-players.json row; a missing value is None.
-RANKS: dict[str, Callable[[dict], float | None]] = {
-    "fantasy_points": lambda row: row["fantasy_points"],
-    "points_per_credit": lambda row: row["points_per_credit"],
-    "points": lambda row: row["points"],
-    "rebounds": lambda row: row["rebounds"],
-    "assists": lambda row: row["assists"],
-    "steals_blocks": lambda row: row["steals"] + row["blocks"],
-    "minutes": lambda row: row["minutes"],
+def _steals_blocks(lines: list[Line]) -> float | None:
+    """Steals and blocks a game: the two season totals added, then divided once, so two players
+    with the same totals are exactly level (1/15 + 11/15 is not 12/15 in floats)."""
+    return sum(l.steals + l.blocks for l in lines) / len(lines) if lines else None
+
+
+#: The league-rank bars, each read from his all-players.json row or his games played; a missing
+#: value is None.
+RANKS: dict[str, Callable[[dict, list[Line]], float | None]] = {
+    "fantasy_points": lambda row, lines: row["fantasy_points"],
+    "points_per_credit": lambda row, lines: row["points_per_credit"],
+    "points": lambda row, lines: row["points"],
+    "rebounds": lambda row, lines: row["rebounds"],
+    "assists": lambda row, lines: row["assists"],
+    "steals_blocks": lambda row, lines: _steals_blocks(lines),
+    "minutes": lambda row, lines: row["minutes"],
 }
 
 
@@ -84,7 +91,10 @@ def build(players: list[dict], played: dict[str, list[Line]], games: list[dict],
     }
     ranked = {r["code"] for r in rows if player_percentiles.is_ranked(played.get(r["code"], []))}
     groups = {
-        name: {r["code"]: value(r) for r in rows if r["code"] in ranked and value(r) is not None}
+        name: {
+            r["code"]: v for r in rows if r["code"] in ranked
+            and (v := value(r, played.get(r["code"], []))) is not None
+        }
         for name, value in RANKS.items()
     }
 
@@ -100,7 +110,8 @@ def build(players: list[dict], played: dict[str, list[Line]], games: list[dict],
             "weight_kg": (bio.weight or None) if bio else None,
             **{key: row[key] for key in ROW_FIELDS},
             "spread": player_cards.spread(played.get(code, [])),
-            "next": _next(person["club"], difficulty["clubs"], levels.get(code, {})),
+            # A player who has left his club has no next game (players.json `left_club_on`).
+            "next": None if person["left_club_on"] else _next(person["club"], difficulty["clubs"], levels.get(code, {})),
             "by_round": _by_round(rounds, played.get(code, [])),
             "percentiles": _percentiles(code, groups),
         })

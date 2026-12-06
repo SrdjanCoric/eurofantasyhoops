@@ -3,7 +3,7 @@
 Our own rule, from this season's played games. A position's value is the fantasy points every
 opposing player at that position scored against the club, all games together, divided by the
 club's games played; any minutes count, and a player with no position in ``players.json`` is left
-out. Rank 1 gives up the most. Every number is exported unrounded; the site only formats and sorts.
+out. Rank 1 gives up the most, and clubs exactly level share a rank. Every number is exported unrounded; the site only formats and sorts.
 
 Each club's ``pir`` block holds the same kind of club totals in plain PIR, from the same lines:
 PIR its own players score, PIR all its opponents score (any position, or none), and PIR opponents
@@ -20,6 +20,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 
+from . import ranking
 from .gamelog import Line
 
 #: The file's position fields, by the first letter of a ``players.json`` position.
@@ -97,8 +98,9 @@ def _per_game(totals: dict[tuple[str, str], float], club: str, count: int) -> di
 
 
 def _rank(rows: list[dict], keys: Iterable[str], cell: Callable[[dict, str], dict]) -> None:
-    """Set each ``cell(row, key)``'s rank: highest value first, clubs level on it by code A to Z."""
+    """Set each ``cell(row, key)``'s rank: 1 plus the number of clubs with a higher exact value
+    (the shared rule, :func:`.ranking.rank`), so clubs exactly level share a rank."""
     for key in keys:
-        ranked = sorted(rows, key=lambda r: (-cell(r, key)["value"], r["club"]))
-        for rank, row in enumerate(ranked, 1):
-            cell(row, key)["rank"] = rank
+        values = [cell(r, key)["value"] for r in rows]
+        for row in rows:
+            cell(row, key)["rank"] = ranking.rank(cell(row, key)["value"], values)

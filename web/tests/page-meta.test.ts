@@ -93,6 +93,12 @@ describe("titles, descriptions and canonical addresses", () => {
     );
   });
 
+  it("says a player has left his club and promises no upcoming games", () => {
+    expect(playerMeta(sampleData(), "justin-anderson")!.description).toBe(
+      "Justin Anderson (left Dubai Basketball, Forward): fantasy points, price, form and game log in the EuroLeague.",
+    );
+  });
+
   it("leaves the position out of a player's description when players.json has none", () => {
     const data = sampleData((d) => (d.players.find((p) => p.slug === "moses-wright")!.position = null));
     expect(playerMeta(data, "moses-wright")!.description).toBe(

@@ -1,9 +1,11 @@
 """``club-pages.json``: what each club page's header band and Overview tab show.
 
 Header facts come from the league feed: city and website from the club list, the arena from the
-venue of the club's played home games, the head coaches from the people list. The record counts
-final scores with overtime. Roster rows are per-game averages over every game a player was on
-court this season, for any club, with the definitions of ``all-players.json``. The place is the
+venue of most of the club's home games this season in the league schedule, played or not, the head
+coaches from the people list. The city is given only when that arena's own address names it (or
+when there is no arena), since the page shows it beside the arena. The record counts
+final scores with overtime. Roster rows are per-game averages over the games a player was on
+court this season for this club, with the definitions of ``all-players.json``. The place is the
 club's row in the all-games table of ``standings.json``; the point difference is the season total
 behind that table's per-game average. Facts other files already carry (club names and country,
 game dates, sides and scores, player names, standings rows, injury notes and sources) are referred
@@ -15,10 +17,10 @@ from __future__ import annotations
 from collections import Counter
 from typing import Callable, Iterable, Mapping
 
-from . import injury_list, standings, tags_and_roles
+from . import injury_list, ranking, standings, tags_and_roles
 from .gamelog import Line
 from .models import Coach, Game, Player, Team
-from .round_preview import STATUS_ORDER, recase
+from .round_preview import STATUS_ORDER, recase, venue_city
 from .site_status import MIN_GAMES, _name_key
 
 
@@ -37,20 +39,23 @@ def _website(address: str | None) -> str | None:
     return None
 
 
-def _arena(club: str, games: Iterable[Game]) -> tuple[str | None, int | None]:
-    """The venue of most played home games (neutral venues left out), a tie going to the latest."""
+def _arena(club: str, games: Iterable[Game]) -> tuple[str | None, int | None, str | None]:
+    """The venue of most of the club's home games this season, played or still to come (neutral
+    venues left out), a tie going to the one of the latest game: a club that moves arena mid-season
+    shows where it plays its season, not where it played its first games. The capacity and address
+    are the ones the schedule lists for that venue."""
     home = sorted(
-        (g for g in games if g.played and g.home_code == club and not g.neutral_venue and g.venue_name),
+        (g for g in games if g.home_code == club and not g.neutral_venue and g.venue_name),
         key=_when,
     )
     if not home:
-        return None, None
+        return None, None, None
     key = lambda g: g.venue_name.casefold()
     counts = Counter(key(g) for g in home)
     latest = {key(g): (i, g) for i, g in enumerate(home)}
     chosen = max(counts, key=lambda k: (counts[k], latest[k][0]))
     game = latest[chosen][1]
-    return recase(game.venue_name), game.venue_capacity or None
+    return recase(game.venue_name), game.venue_capacity or None, game.venue_address
 
 
 def _coaches(club: str, coaches: Iterable[Coach], display_name: Callable[[str], str]) -> list[str]:
@@ -119,11 +124,11 @@ AVERAGES = {
 LEADERS = ("pir", "points", "rebounds", "assists")
 
 
-def _true_shooting(lines: list[Line]) -> float:
-    """As ``all-players.json`` works it out: 0 when he tried no shot."""
+def _true_shooting(lines: list[Line]) -> float | None:
+    """As ``all-players.json`` works it out: None when he tried no shot, which has no percentage."""
     points = sum(l.points for l in lines)
     tries = sum(l.two_points_attempted + l.three_points_attempted + 0.44 * l.free_throws_attempted for l in lines)
-    return 100 * points / (2 * tries) if tries else 0.0
+    return 100 * points / (2 * tries) if tries else None
 
 
 def _row(code: str, lines: list[Line]) -> dict:
@@ -134,23 +139,37 @@ def _row(code: str, lines: list[Line]) -> dict:
         **{key: sum(number(l) for l in lines) / count if count else None for key, number in AVERAGES.items()},
         "true_shooting_pct": _true_shooting(lines) if count else None,
         "small_sample": tags_and_roles.small_sample(count),
+        # The fantasy game's own score per game, over the same games; his last 5 are the last five
+        # of them by tip-off.
+        "fantasy_points": sum(l.game_points for l in lines) / count if count else None,
+        "last5": sum(l.game_points for l in lines[-5:]) / len(lines[-5:]) if count else None,
     }
 
 
 def _roster(club: str, players: Iterable[Player], played: Mapping[str, list[Line]],
             names: Mapping[str, str]) -> list[dict]:
-    rows = [_row(p.code, played.get(p.code, [])) for p in players if p.active and p.team_code == club and p.code in names]
+    """Each active player's row over the games he played for this club only: a player who changed
+    clubs shows this club's games, as the roster's heading says."""
+    rows = [
+        _row(p.code, [l for l in played.get(p.code, []) if l.team_code == club])
+        for p in players if p.active and p.team_code == club and p.code in names
+    ]
     return sorted(rows, key=lambda r: (r["pir"] is None, -(r["pir"] or 0.0), _name_key(names[r["player_code"]]), r["player_code"]))
 
 
 def _leaders(roster: list[dict], club_games: int, names: Mapping[str, str]) -> dict:
-    """The best average per statistic among players with enough games; ties: more games, then name."""
+    """The best average per statistic among players with enough games, by the site's ranking rule
+    (:mod:`.ranking`): every player exactly level on it leads, more games first, then name.
+    ``min_games`` is the games a player needs, which the card states."""
     needed = max(1, min(MIN_GAMES, club_games))
     candidates = [r for r in roster if r["games"] >= needed]
-    leaders = {}
+    leaders: dict = {"min_games": needed}
     for stat in LEADERS:
-        ranked = sorted(candidates, key=lambda r: (-r[stat], -r["games"], _name_key(names[r["player_code"]]), r["player_code"]))
-        leaders[stat] = {"player_code": ranked[0]["player_code"], "value": ranked[0][stat]} if ranked else None
+        first = ranking.ranked(candidates, lambda r: r[stat], top=1,
+                               then=lambda r: (-r["games"], _name_key(names[r["player_code"]]), r["player_code"]))
+        leaders[stat] = (
+            {"player_codes": [r["player_code"] for _, r in first], "value": first[0][1][stat]} if first else None
+        )
     return leaders
 
 
@@ -187,11 +206,14 @@ def _club(team: Team, games: list[Game], coaches: list[Coach], difficulty: dict,
           display_name: Callable[[str], str], players: list[Player], played: Mapping[str, list[Line]],
           names: Mapping[str, str], standings_doc: dict, differences: Mapping[str, int],
           injuries_doc: dict, next_rounds: Mapping[str, int]) -> dict:
-    arena, capacity = _arena(team.code, games)
+    arena, capacity, address = _arena(team.code, games)
+    # The page puts the city beside the arena, so it reads as the arena's place: the club's city
+    # is shown only when the arena's own address names it (Milan's arena is in Assago).
+    city = (venue_city(team.city, address) if arena else recase(team.city)) if team.city else None
     record = _record(team.code, games)
     roster = _roster(team.code, players, played, names)
     return {
-        "city": recase(team.city) if team.city else None,
+        "city": city,
         "website": _website(team.website),
         "arena": arena,
         "capacity": capacity,

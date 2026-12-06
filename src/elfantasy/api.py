@@ -137,6 +137,8 @@ def get_players(season: str = config.CURRENT_SEASON) -> list[Player]:
                 height=person.get("height"),
                 age=_age_from(person.get("birthDate")),
                 active=bool(row.get("active", True)),
+                end_date=end.date() if (end := _parse_date(row.get("endDate"))) else None,
+                start_date=begun.date() if (begun := _parse_date(row.get("startDate"))) else None,
                 # The feed sends weight 0 for people it has no weight for.
                 weight=person.get("weight") or None,
                 birth_date=birth.date() if birth else None,
@@ -240,6 +242,7 @@ def get_games(season: str = config.CURRENT_SEASON, *, ttl: int | None = None) ->
                 venue_code=(row.get("venue") or {}).get("code") or None,
                 venue_name=(row.get("venue") or {}).get("name") or None,
                 venue_capacity=(row.get("venue") or {}).get("capacity") or None,
+                venue_address=((row.get("venue") or {}).get("address") or "").strip() or None,
                 neutral_venue=bool(row.get("isNeutralVenue")),
                 hour_confirmed=row.get("confirmedHour") is not False,
                 scores_known=home.get("score") is not None and away.get("score") is not None,

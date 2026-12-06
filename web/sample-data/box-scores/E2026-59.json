@@ -25,7 +25,7 @@
     "off_rebounds": 0,
     "def_rebounds": 1,
     "fantasy_points": 19.8,
-    "plus_minus": 0
+    "plus_minus": 10
    },
    {
     "player": "014108",
@@ -49,7 +49,7 @@
     "off_rebounds": 0,
     "def_rebounds": 2,
     "fantasy_points": 16.5,
-    "plus_minus": 15
+    "plus_minus": 5
    },
    {
     "player": "001844",
@@ -73,7 +73,7 @@
     "off_rebounds": 1,
     "def_rebounds": 3,
     "fantasy_points": 12.1,
-    "plus_minus": 13
+    "plus_minus": 3
    },
    {
     "player": "014737",
@@ -145,7 +145,7 @@
     "off_rebounds": 0,
     "def_rebounds": 5,
     "fantasy_points": 7.7,
-    "plus_minus": -15
+    "plus_minus": -5
    },
    {
     "player": "014802",
@@ -169,7 +169,7 @@
     "off_rebounds": 0,
     "def_rebounds": 0,
     "fantasy_points": 6.6,
-    "plus_minus": 13
+    "plus_minus": 3
    },
    {
     "player": "014416",
@@ -265,7 +265,7 @@
     "off_rebounds": 3,
     "def_rebounds": 3,
     "fantasy_points": 2.2,
-    "plus_minus": -2
+    "plus_minus": 8
    },
    {
     "player": "015029",
@@ -361,7 +361,7 @@
     "off_rebounds": 1,
     "def_rebounds": 0,
     "fantasy_points": 11.0,
-    "plus_minus": -3
+    "plus_minus": -13
    },
    {
     "player": "014734",
@@ -385,7 +385,7 @@
     "off_rebounds": 1,
     "def_rebounds": 3,
     "fantasy_points": 10.0,
-    "plus_minus": -7
+    "plus_minus": 3
    },
    {
     "player": "013289",
@@ -409,7 +409,7 @@
     "off_rebounds": 2,
     "def_rebounds": 1,
     "fantasy_points": 10.0,
-    "plus_minus": -12
+    "plus_minus": -2
    },
    {
     "player": "014736",
@@ -433,7 +433,7 @@
     "off_rebounds": 1,
     "def_rebounds": 1,
     "fantasy_points": 9.0,
-    "plus_minus": 2
+    "plus_minus": 12
    },
    {
     "player": "005713",
@@ -505,7 +505,7 @@
     "off_rebounds": 2,
     "def_rebounds": 3,
     "fantasy_points": 7.0,
-    "plus_minus": 13
+    "plus_minus": 3
    },
    {
     "player": "008173",
@@ -529,7 +529,7 @@
     "off_rebounds": 0,
     "def_rebounds": 0,
     "fantasy_points": 1.0,
-    "plus_minus": -12
+    "plus_minus": -2
    },
    {
     "player": "014735",
@@ -553,7 +553,7 @@
     "off_rebounds": 1,
     "def_rebounds": 1,
     "fantasy_points": -5.0,
-    "plus_minus": -2
+    "plus_minus": -12
    },
    {
     "player": "014152",
@@ -577,7 +577,7 @@
     "off_rebounds": 0,
     "def_rebounds": 1,
     "fantasy_points": -7.0,
-    "plus_minus": -7
+    "plus_minus": -17
    }
   ],
   "team": {

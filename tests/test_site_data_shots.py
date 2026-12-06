@@ -104,11 +104,14 @@ def test_a_file_holds_every_placed_attempt_of_the_player_from_the_real_feed_in_f
          "three": r["ID_ACTION"].strip()[0] == "3"}
         for r in his_rows if r["ZONE"].strip()
     ]
-    assert doc["unplaced"] == sum(1 for r in his_rows if not r["ZONE"].strip())
+    assert doc["unplaced"] == [
+        {"made": r["ID_ACTION"].strip()[-1] == "M", "three": r["ID_ACTION"].strip()[0] == "3"}
+        for r in his_rows if not r["ZONE"].strip()
+    ]
     assert len(doc["shots"]) > 5
 
 
-def test_attempts_for_any_club_count_and_attempts_without_a_position_are_only_counted(league, tmp_path):
+def test_attempts_for_any_club_count_and_attempts_without_a_position_are_kept_apart(league, tmp_path):
     league.shots = [
         shot(VALANCIUNAS, made=True, x=-120, y=40, team="ZAL", game_code=1),
         shot(VALANCIUNAS, made=False, x=None, team="ZAL", game_code=1),
@@ -123,7 +126,8 @@ def test_attempts_for_any_club_count_and_attempts_without_a_position_are_only_co
         {"x": -120, "y": 40, "made": True, "three": False},
         {"x": 600, "y": 300, "made": False, "three": True},
     ]
-    assert doc["unplaced"] == 1
+    # TJ Shorts' missed two in game 135 has no court position: still one of his shots.
+    assert doc["unplaced"] == [{"made": False, "three": False}]
 
 
 def test_a_player_with_no_attempts_gets_empty_shots_and_four_zero_rows(league, tmp_path):
@@ -134,7 +138,7 @@ def test_a_player_with_no_attempts_gets_empty_shots_and_four_zero_rows(league, t
     doc = shots_file(tmp_path, other["slug"])
 
     zones = doc.pop("zones")
-    assert doc == {"code": other["code"], "season": "E2026", "shots": [], "unplaced": 0, "situations": ZERO_ROWS}
+    assert doc == {"code": other["code"], "season": "E2026", "shots": [], "unplaced": [], "situations": ZERO_ROWS}
     assert (zones["total_shots"], zones["placed_shots"], zones["points_per_shot"]) == (0, 0, None)
     assert [z["zone"] for z in zones["by_zone"]] == list(shot_zones.ZONES)
     assert all(z["shots"] == 0 and z["points_per_shot"] is None for z in zones["by_zone"])
@@ -194,7 +198,7 @@ def test_every_file_carries_the_zones_block_of_its_player_from_the_real_feed(lea
         zones = doc["zones"]
         assert zones == expected.block(player["code"])
         assert zones["placed_shots"] == len(doc["shots"])
-        assert zones["total_shots"] == len(doc["shots"]) + doc["unplaced"]
+        assert zones["total_shots"] == len(doc["shots"]) + len(doc["unplaced"])
         assert sum(z["shots"] for z in zones["by_zone"]) == zones["placed_shots"]
     his = shots_file(tmp_path, slug_of(tmp_path, VALANCIUNAS))["zones"]
     assert his["total_shots"] > 5
@@ -214,7 +218,7 @@ def test_the_zones_block_counts_attempts_for_any_club_and_those_with_no_position
 
     assert (zones["total_shots"], zones["placed_shots"], zones["points_per_shot"]) == (4, 3, 2.0)
     assert [(z["zone"], z["shots"], z["share"]) for z in zones["by_zone"]] == [
-        ("at_the_rim", 1, 33.3), ("paint", 0, 0.0), ("mid_range", 1, 33.3), ("long_two", 0, 0.0), ("three", 1, 33.3),
+        ("at_the_rim", 1, 25.0), ("paint", 0, 0.0), ("mid_range", 1, 25.0), ("long_two", 0, 0.0), ("three", 1, 25.0),
     ]
 
 

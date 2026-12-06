@@ -35,41 +35,6 @@
    "minutes_season": 14.183333333333334,
    "change": 7.272222222222226,
    "games": 15
-  },
-  {
-   "player_code": "011924",
-   "minutes_last3": 26.111111111111114,
-   "minutes_season": 19.14848484848485,
-   "change": 6.962626262626266,
-   "games": 11
-  },
-  {
-   "player_code": "015161",
-   "minutes_last3": 20.633333333333333,
-   "minutes_season": 14.13076923076923,
-   "change": 6.5025641025641026,
-   "games": 13
-  },
-  {
-   "player_code": "015140",
-   "minutes_last3": 20.32777777777778,
-   "minutes_season": 14.591111111111111,
-   "change": 5.736666666666668,
-   "games": 15
-  },
-  {
-   "player_code": "007200",
-   "minutes_last3": 26.46666666666667,
-   "minutes_season": 20.849999999999998,
-   "change": 5.616666666666671,
-   "games": 11
-  },
-  {
-   "player_code": "013284",
-   "minutes_last3": 23.255555555555556,
-   "minutes_season": 17.65111111111111,
-   "change": 5.604444444444447,
-   "games": 15
   }
  ],
  "new_starters": [
@@ -102,36 +67,6 @@
    "starts_last3": 3,
    "starts_before": 2,
    "games_before": 9
-  },
-  {
-   "player_code": "007736",
-   "starts_last3": 2,
-   "starts_before": 0,
-   "games_before": 11
-  },
-  {
-   "player_code": "006591",
-   "starts_last3": 2,
-   "starts_before": 0,
-   "games_before": 4
-  },
-  {
-   "player_code": "001518",
-   "starts_last3": 2,
-   "starts_before": 0,
-   "games_before": 8
-  },
-  {
-   "player_code": "011823",
-   "starts_last3": 2,
-   "starts_before": 0,
-   "games_before": 11
-  },
-  {
-   "player_code": "004888",
-   "starts_last3": 2,
-   "starts_before": 0,
-   "games_before": 12
   }
  ]
 }

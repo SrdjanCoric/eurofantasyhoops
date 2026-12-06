@@ -715,11 +715,23 @@ decides, then the more serious status.
 | 4 | The squad rule | "not in squad" for a rostered player missing from his club's last box score |
 
 Two more rules: when a report says doubtful, game-time decision or unknown but the fantasy game
-says out, the player is listed as out and the note says so. A claim for rounds that have already
+says out, and the fantasy game's flags were read after the report's facts, the player is listed
+as out and the note says the fantasy game lists him as out; when the report is newer, its own
+status stands. A claim for rounds that have already
 passed is dropped before any of this.
 
 The note is built from facts by fixed sentences ("Ankle injury. Out of round 16."), never copied
-from a source. A source that cannot be read (the page is down, a file is missing or broken) gives
+from a source. The injury it names is the one the row's linked source names, never one borrowed
+from another source. From a BasketNews comment, one body part gives that injury; two give the one
+in the first bracket, where the report puts the reason a game was missed ("(right hamstring
+tendinosis), also dealing with recurring knee problems" is a hamstring injury); a word such as
+"tendonitis" or "bruise" with no body part gives "Injury.". A reason in brackets counts only for
+the rounds it follows: in "Not included for Round 15 following DNP in Round 14 (national team
+duties) and in Rounds 8-13 (coach's decision)" neither reason is for round 15, the latest round
+named, so the note gives none. The latest absence is the later of the latest round a comment names
+and the club's last played round: "Not included in 12-man roster after DNP in Rounds 1-14 (coach's
+decision)", read after round 15, gives no reason either. "No details given" is said only when
+the source wrote nothing about the player. A source that cannot be read (the page is down, a file is missing or broken) gives
 nothing this build; the command prints one line naming it, records it in the file's `sources`
 list, and builds the list from the rest. A name that matches no player, or more than one, is
 printed and skipped. The command never calls the fantasy game and never needs its token.
@@ -729,11 +741,32 @@ reads its league-wide table and every club table (a player in both keeps the lea
 Only facts are kept: the player, the club, the status, the injury label and the expected return,
 dated by the page's "Updated" line, with a link back to the page. Its statuses map as Out → Out,
 Doubtful → Doubtful, Day to day → Game-time decision, Cleared → Expected; any other label is
-Unknown and is printed. An Out row covers the rounds up to its return round or date (no return
-given: no end); any other status covers the club's next round only. A club table's "2-3 weeks"
-or "Six months" counts from the "Updated" day, lower bound first; "Reassessment in two weeks" is
-no return. Rows whose club is no league club, whose player matches no one at that club, or that
-have no player or status are skipped and counted.
+Unknown and is printed. An Out row covers the club's games before its return round or date, in
+the order the club plays them (no return given: no end); any other status covers the club's next
+round only. A month ("Late January
+2027", "February") is a range of days: early is the 1st to the 10th, mid the 11th to the 20th,
+late and "end of" the 21st to the month's end. A club table's "2-3 weeks" or "Six months" stays a
+length in the note: the page does not say what day it counts from, so it gives no date and no
+round. "Reassessment in two weeks" is no return. Rows whose club is no league club, whose player
+matches no one at that club, or that have no player or status are skipped and counted.
+
+**When he is back.** The return shown is only what the row's linked source says, never one read
+from another source and never counted from the day a page was updated. From a BasketNews comment
+the rules read, in this order: "Out for season"; a return round or range ("Estimated return is
+Round 19-21"); "until Round 18" (with "at least": that round or later); a month ("until the end of
+April", "not ... before February"); a length of absence, counted from the comment's one
+month.day date ("(11.26). Out for 2-3 weeks" gives 10 to 17 December). A length with no such date,
+or with two, stays a length in the note, and so does one whose comment puts the injury before its
+date ("in a national team game last week (12.02)"): that date is when the news was written, and the
+source does not say when the absence starts. The same holds for a date beside a surgery
+("Underwent knee surgery after an injury ... (12.04). Will miss about five months"): it dates the
+operation, not the start of the absence. "Up to three months" gives only the latest day; "about"
+keeps the single day. The injury page shows a range as a range ("R19–R21", Misses "3–5"), an
+earliest return only as "R21+" and "5+", a latest only as "By R28" and "Up to 12", and a return
+after the club's last game as "After last game"; "Season over" is shown only when the source says
+he is out for the season. Rounds out and Misses follow the club's own game dates, not round numbers:
+when a game is moved, a club can play round 24 before round 23, and Misses counts the games before
+the return game in the order they are played.
 
 When the page cannot be read, the build still finishes from the other sources and prints one of:
 

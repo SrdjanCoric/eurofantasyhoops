@@ -12,7 +12,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "min", "fpt", "best_game", "tpm", "fd", "dd", "pm"],
-      "description": "One list per statistic, in picker order: PIR, points, rebounds, offensive rebounds, defensive rebounds, assists, steals, blocks, minutes, fantasy points, best game, threes made, fouls drawn, double-doubles, plus-minus. Each list is up to five players with min_games or more games played. A per-game list (every one but best_game and dd) is ordered by the shown figure highest first, then more games, then the higher unrounded figure, then display name A to Z ignoring capitals and accents. Empty when nobody qualifies.",
+      "description": "One list per statistic, in picker order: PIR, points, rebounds, offensive rebounds, defensive rebounds, assists, steals, blocks, minutes, fantasy points, best game, threes made, fouls drawn, double-doubles, plus-minus. Each list is up to five players with min_games or more games played. A per-game list (every one but best_game and dd) is ordered by the exact (unrounded) figure highest first, then more games, then display name A to Z ignoring capitals and accents. In every list a row's rank is 1 plus the number of qualifying players with a higher exact figure, so players exactly level share a rank. Empty when nobody qualifies.",
       "properties": {
         "pir": {"$ref": "#/$defs/list"},
         "pts": {"$ref": "#/$defs/list"},
@@ -26,54 +26,56 @@
         "fpt": {"$ref": "#/$defs/list"},
         "best_game": {
           "type": "array",
-          "maxItems": 5,
           "items": {"$ref": "#/$defs/best_game_row"},
-          "description": "Each player's highest fantasy points in one game, one row per player; level games give the earlier round. Ordered by the figure, then the higher PIR in that game, then display name A to Z."
+          "description": "Each player's highest fantasy points in one game, one row per player; level games give the earlier round. Ordered by the exact figure; the five best ranks, so every player level with the fifth is listed too; inside a shared rank, the higher PIR in that game, then display name A to Z."
         },
         "tpm": {"$ref": "#/$defs/list", "description": "Threes made per game."},
         "fd": {"$ref": "#/$defs/list", "description": "Fouls drawn per game."},
         "dd": {
           "type": "array",
-          "maxItems": 5,
           "items": {"$ref": "#/$defs/count_row"},
-          "description": "Double-doubles: games with 10 or more in two of points, rebounds, assists, steals and blocks. Ordered by the count, then fewer games, then display name A to Z; a count of 0 is not listed."
+          "description": "Double-doubles: games with 10 or more in two of points, rebounds, assists, steals and blocks. Ordered by the count; the five best ranks, so every player level with the fifth is listed too; inside a shared rank, fewer games, then display name A to Z; a count of 0 is not listed."
         },
         "pm": {"$ref": "#/$defs/list", "description": "Plus-minus per game over his games with a feed plus-minus; he needs min_games of them, and games is their number."}
       }
     }
   },
   "$defs": {
-    "list": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/row"}},
+    "list": {"type": "array", "items": {"$ref": "#/$defs/row"}, "description": "Ordered by the exact figure; the five best ranks, so every player level with the fifth is listed too; inside a shared rank, more games, then display name A to Z."},
     "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
     "games": {"type": "integer", "minimum": 1, "description": "His games played this season: games he was on court in."},
+    "rank": {"type": "integer", "minimum": 1, "description": "1 plus the number of qualifying players with a higher exact figure; players exactly level share a rank."},
     "row": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player_code", "value", "games"],
+      "required": ["player_code", "value", "games", "rank"],
       "properties": {
         "player_code": {"$ref": "#/$defs/player_code"},
         "value": {"type": "number", "description": "Season total divided by games played, one decimal. Fantasy points are PIR plus a tenth of its size in a win."},
-        "games": {"$ref": "#/$defs/games"}
+        "games": {"$ref": "#/$defs/games"},
+        "rank": {"$ref": "#/$defs/rank"}
       }
     },
     "count_row": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player_code", "value", "games"],
+      "required": ["player_code", "value", "games", "rank"],
       "properties": {
         "player_code": {"$ref": "#/$defs/player_code"},
         "value": {"type": "integer", "minimum": 1, "description": "How many games this season."},
-        "games": {"$ref": "#/$defs/games"}
+        "games": {"$ref": "#/$defs/games"},
+        "rank": {"$ref": "#/$defs/rank"}
       }
     },
     "best_game_row": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player_code", "value", "games", "round", "opponent", "home", "game"],
+      "required": ["player_code", "value", "games", "rank", "round", "opponent", "home", "game"],
       "properties": {
         "player_code": {"$ref": "#/$defs/player_code"},
         "value": {"type": "number", "description": "His fantasy points in that game, one decimal."},
         "games": {"$ref": "#/$defs/games"},
+        "rank": {"$ref": "#/$defs/rank"},
         "round": {"type": "integer", "minimum": 1, "description": "The game's round."},
         "opponent": {"type": "string", "minLength": 1, "description": "The opponent's league club code."},
         "home": {"type": "boolean", "description": "True when his club was at home."},

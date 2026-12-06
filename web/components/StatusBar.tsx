@@ -15,11 +15,14 @@ export type StatusBarProps = {
   avgPir: number | null;
   /** Best first; Best PIR is the first one's average. */
   leaders: LeaderChip[];
+  /** Games a player needs to be a leader (status.json min_games), stated on the tile and the row. */
+  minGames: number;
 };
 
 /** The row under the header: round, countdown to the next round, Avg / Best PIR and the PIR leaders. */
-export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir, leaders }: StatusBarProps) {
+export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir, leaders, minGames }: StatusBarProps) {
   const counting = nextRound !== null && firstTipoff !== null;
+  const minimum = `min ${minGames} ${minGames === 1 ? "game" : "games"}`;
   return (
     <section className="statusbar" aria-label="Season status">
       <div className="cell">
@@ -39,9 +42,12 @@ export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir,
           <span className="v">{oneDecimal(avgPir)}</span>
           <span className="v">{oneDecimal(leaders[0]?.avgPir)}</span>
         </div>
+        <span className="min">Best PIR: {minimum}</span>
       </div>
       <div className="ticker">
-        <span className="lab">PIR leaders</span>
+        <span className="lab">
+          PIR leaders <small className="min">{minimum}</small>
+        </span>
         <div className="run">
           {leaders.length > 0 && (
             <ScrollingRow

@@ -14,27 +14,47 @@ import unicodedata
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Mapping
 
-from . import site_status
+from . import ranking, site_status
 
-#: Where a game is played, by game id: the schedule's venue code and name.
+#: Where a game is played, by game id: the schedule's venue name and the venue's postal address.
 Venues = Mapping[str, tuple[str | None, str | None]]
-#: Each club's own venue code and city, by league club code, as the clubs feed writes them.
-Homes = Mapping[str, tuple[str | None, str | None]]
+#: Each club's city, by league club code, as the clubs feed writes it.
+Homes = Mapping[str, str | None]
+
+
+#: Words the league writes in capitals that are initials in the official name (LDLC Arena, SAP
+#: Garden, BMW Park), so they keep their capitals when a name is recased.
+INITIALS = frozenset({"LDLC", "SAP", "BMW"})
+#: Joining words written in small letters inside a name (Peace and Friendship Stadium).
+SMALL_WORDS = frozenset({"and", "of", "de"})
 
 
 def recase(text: str) -> str:
-    """A name with no lower-case letter gets a capital on each word, also after a hyphen; any other is kept."""
+    """A name with no lower-case letter gets a capital on each word, also after a hyphen, except
+    initials (:data:`INITIALS`), kept in capitals, and joining words (:data:`SMALL_WORDS`) after
+    the first word, kept small; a name with any lower-case letter is kept as written."""
     if any(c.islower() for c in text):
         return text
-    return re.sub(r"(^|[\s-])(\w)", lambda m: m.group(1) + m.group(2).upper(), text.lower())
+
+    def word(m: re.Match) -> str:
+        sep, w = m.group(1), m.group(2)
+        if w in INITIALS:
+            return sep + w
+        if sep and w.lower() in SMALL_WORDS:
+            return sep + w.lower()
+        return sep + w[:1].upper() + w[1:].lower()
+
+    return re.sub(r"(^|[\s-])([^\s-]+)", word, text)
 
 
-def own_venue(game_venue: str | None, club_venue: str | None) -> bool:
-    """Whether a game's venue code is the club's: the same code, or it followed by digits only."""
-    if not game_venue or not club_venue:
-        return False
-    rest = game_venue[len(club_venue):] if game_venue.startswith(club_venue) else None
-    return rest is not None and (rest == "" or rest.isdigit())
+def venue_city(city: str | None, address: str | None) -> str | None:
+    """The home club's ``city`` when the venue's own ``address`` names it (as a whole word, capitals
+    and accents aside), else None: an arena outside the club's city (Milan's in Assago) gets no
+    city rather than the club's, and nothing is read out of a free-form address."""
+    if not city or not address:
+        return None
+    pattern = r"(?<!\w)" + re.escape(_name_key(city)) + r"(?!\w)"
+    return recase(city) if re.search(pattern, _name_key(address)) else None
 
 
 def one_decimal(value: float) -> float:
@@ -52,15 +72,14 @@ def _name_key(name: str) -> str:
 
 
 def _game(game: dict, venues: Venues, homes: Homes) -> dict:
-    code, name = venues.get(game["id"], (None, None))
-    club_venue, city = homes.get(game["home"], (None, None))
+    name, address = venues.get(game["id"], (None, None))
     return {
         "id": game["id"],
         "home": game["home"],
         "away": game["away"],
         "date": game["date"],
         "arena": recase(name) if name else None,
-        "city": recase(city) if city and own_venue(code, club_venue) else None,
+        "city": venue_city(homes.get(game["home"]), address),
     }
 
 
@@ -99,7 +118,7 @@ def _start_order(row: dict, names: Mapping[str, str]) -> tuple:
     return (level is None, level or 0, chance is None, -(chance or 0), _name_key(names[row["club"]]))
 
 
-#: Key games shown at most.
+#: Key game places (more when games are level with the last).
 KEY_GAMES = 3
 #: The standings places that count as "the top eight".
 TOP_PLACES = 8
@@ -118,9 +137,11 @@ def _key_games(listed: list[dict], rows: list[dict], standings: dict, names: Map
         if margin is None:
             continue
         both = g["home"] in top and g["away"] in top
-        order = (not both, abs(margin), g["date"] is None, g["date"] or "", _name_key(names[g["home"]]))
-        found.append((order, {"id": g["id"], "top_eight": both, "expected_margin": abs(margin)}))
-    return [game for _, game in sorted(found, key=lambda f: f[0])[:KEY_GAMES]]
+        then = (g["date"] is None, g["date"] or "", _name_key(names[g["home"]]))
+        found.append(((float(not both), abs(margin)), then, {"id": g["id"], "top_eight": both, "expected_margin": abs(margin)}))
+    # The site's ranking rule: a game level with the last key game on both figures is a key game too.
+    return [game for _, (_, _, game) in ranking.ranked(found, lambda f: f[0], top=KEY_GAMES,
+                                                       then=lambda f: f[1], higher_first=False)]
 
 
 def _applies(entry: dict) -> str:

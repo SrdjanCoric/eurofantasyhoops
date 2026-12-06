@@ -16,7 +16,7 @@ export default function PlayerFantasyPoints({ summary, ...body }: ChartCardProps
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">our calculation</span>}
+      headExtra={<span className="cs">the fantasy game&apos;s own scores</span>}
       className="card"
     >
       <ChartCardBody {...body} />

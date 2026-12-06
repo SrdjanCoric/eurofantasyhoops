@@ -53,7 +53,13 @@ describe("the back link and tab bar", () => {
 
 describe("the header band", () => {
   it("shows the crest tile, eyebrow, short name and the three lines of facts", () => {
-    const { band } = renderClub(clubProps("BAS", (d) => (d.clubs.find((c) => c.code === "BAS")!.crest_file = "images/clubs/bas.png")));
+    const { band } = renderClub(
+      clubProps("BAS", (d) => {
+        d.clubs.find((c) => c.code === "BAS")!.crest_file = "images/clubs/bas.png";
+        // As if the arena's own address named the city.
+        d.clubPages.clubs.BAS.city = "Vitoria-Gasteiz";
+      }),
+    );
     expect(band().querySelector(".crestbox img")).toHaveAttribute("src", "/images/clubs/bas.png");
     expect(band().querySelector(".eyebrow")!.textContent).toBe("EuroLeague · Club");
     expect(band().querySelector("h1")!.textContent).toBe("Baskonia");
@@ -87,7 +93,8 @@ describe("the header band", () => {
     });
     const { band } = renderClub(props);
     expect(band().querySelector(".meta")!.innerHTML.split("<br>")).toHaveLength(2);
-    expect(text(band().querySelector(".meta"))).toBe("Season 2026-27 · 20th in the standingsSpain · Buesa Arena");
+    // No city means no country either: alone beside the arena, it would read as the arena's.
+    expect(text(band().querySelector(".meta"))).toBe("Season 2026-27 · 20th in the standingsBuesa Arena");
     expect(band().querySelector(".meta a")).toBeNull();
 
     const bare = clubProps("BAS", (d) => {
@@ -102,6 +109,7 @@ describe("the header band", () => {
     const props = clubProps("BAS", (d) => {
       d.clubs.find((c) => c.code === "BAS")!.country = null;
       d.clubPages.clubs.BAS.website = null;
+      d.clubPages.clubs.BAS.city = "Vitoria-Gasteiz";
     });
     expect(text(renderClub(props).band().querySelector(".meta"))).toContain("Vitoria-Gasteiz · Buesa Arena · 15,431 seats");
   });

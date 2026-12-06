@@ -122,27 +122,59 @@ function Form({ bars, summary }: ClubPageProps["form"]) {
   );
 }
 
-function Leaders({ rows, summary }: ClubPageProps["leaders"]) {
+function Leaders({ rows, summary, minimum }: ClubPageProps["leaders"]) {
   return (
-    <CollapsibleSection id="cl-leaders" starts="closed" summary={summary} title="Club leaders" titleClassName="ct" headClassName="ch" className="card">
+    <CollapsibleSection
+      id="cl-leaders"
+      starts="closed"
+      summary={summary}
+      title="Club leaders"
+      titleClassName="ct"
+      headClassName="ch"
+      headExtra={<span className="cs">{minimum}</span>}
+      className="card"
+    >
       <div className="list gap leaders">
         {rows.map((r) => {
-          const name = (
-            <span className="nm">
-              <span className="k">{r.label}</span> · {r.player === null ? r.value : r.player.name}
+          if (r.players.length === 0) {
+            return (
+              <div className="lr sunk" key={r.label}>
+                <span className="nm">
+                  <span className="k">{r.label}</span> · {r.value}
+                </span>
+              </div>
+            );
+          }
+          const value = (
+            <span className="val">
+              <span className="pirchip">{r.value}</span>
             </span>
           );
-          return r.player === null ? (
+          if (r.players.length === 1) {
+            const [player] = r.players;
+            return (
+              <a className="lr sunk" href={player.href} key={r.label}>
+                <span className="nm">
+                  <span className="k">{r.label}</span> · {player.name}
+                </span>
+                {value}
+              </a>
+            );
+          }
+          // Players exactly level all lead: one row, each name its own link.
+          return (
             <div className="lr sunk" key={r.label}>
-              {name}
-            </div>
-          ) : (
-            <a className="lr sunk" href={r.player.href} key={r.label}>
-              {name}
-              <span className="val">
-                <span className="pirchip">{r.value}</span>
+              <span className="nm">
+                <span className="k">{r.label}</span> ·{" "}
+                {r.players.map((p, i) => (
+                  <span key={p.href}>
+                    {i > 0 && " / "}
+                    <a href={p.href}>{p.name}</a>
+                  </span>
+                ))}
               </span>
-            </a>
+              {value}
+            </div>
           );
         })}
       </div>
@@ -164,15 +196,15 @@ function Ratings({ tiles, summary }: ClubPageProps["ratings"]) {
     >
       <div className="tiles c4">
         {tiles.map((t) => (
-          <div className="tile" key={t.label}>
+          <div className="tile" key={t.label} title={t.title}>
             <b className="acc">{t.value}</b>
             <span>{t.label}</span>
           </div>
         ))}
       </div>
       <p className="foot">
-        Offence and defence are points per game with overtime included. Pace is the estimated number of possessions per game, worked out from
-        player box scores.
+        Offence and defence are points per game with overtime included. Pace is the number of possessions per game, calculated from the
+        official team totals of the box scores.
       </p>
     </CollapsibleSection>
   );

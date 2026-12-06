@@ -156,20 +156,22 @@ describe("the Consistency card", () => {
 
 describe("the Shooting percentages card", () => {
   it("is headed as the mock-up and shows six tiles, two decimals for points per shot and one for the rest", () => {
-    const { section, tiles } = card(<PlayerShooting {...shootingCardProps(SHOOTING)} />);
+    const { section, tiles } = card(<PlayerShooting {...shootingCardProps(SHOOTING, 15)} />);
     expect(section.querySelector("h2")!.textContent).toBe("Shooting percentages");
     expect(tiles()).toEqual(["Points per shot=1.21", "2P%=67.0", "3P%=7.1", "FT%=76.4", "TS%=64.8", "eFG%=60.4"]);
   });
 
-  it("shows 0.0 (0.00 for points per shot) where the export gave 0 for a zero divisor, and dashes with no game", () => {
-    const zero = shootingCardProps({ ...SHOOTING, points_per_shot: 0, three_pct: 0 });
-    expect(tileValues(zero.tiles).filter((t) => t.startsWith("Points") || t.startsWith("3P"))).toEqual(["Points per shot=0.00", "3P%=0.0"]);
-    expect(shootingCardProps(NO_SHOOTING).tiles.map((t) => t.value)).toEqual(Array(6).fill("—"));
+  it("shows a dash for a shot never tried, as the export gives no percentage for it, and dashes with no game", () => {
+    const noThree = shootingCardProps({ ...SHOOTING, three_pct: null }, 15);
+    expect(tileValues(noThree.tiles).filter((t) => t.startsWith("Points") || t.startsWith("3P"))).toEqual(["Points per shot=1.21", "3P%=—"]);
+    expect(shootingCardProps(NO_SHOOTING, 0).tiles.map((t) => t.value)).toEqual(Array(6).fill("—"));
   });
 
   it("has the summary line for a phone", () => {
-    expect(shootingCardProps(SHOOTING).summary).toBe("TS% 64.8 · 1.21 points per shot");
-    expect(shootingCardProps(NO_SHOOTING).summary).toBe("No games played this season");
+    expect(shootingCardProps(SHOOTING, 15).summary).toBe("TS% 64.8 · 1.21 points per shot");
+    expect(shootingCardProps(NO_SHOOTING, 0).summary).toBe("No games played this season");
+    // He played (4 seconds) and never shot: no percentages, and no claim that he has not played.
+    expect(shootingCardProps(NO_SHOOTING, 1).summary).toBe("No shot tried this season");
   });
 });
 

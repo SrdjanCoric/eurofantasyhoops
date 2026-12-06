@@ -11,7 +11,7 @@ import json
 
 import pytest
 
-from elfantasy import collected, identity, prices
+from elfantasy import collected, identity, overrides, prices
 
 GAMES = sorted(p for p in collected.DATA_DIR.glob("*.json") if not p.name.startswith("sources-"))
 REGISTRIES = sorted(collected.DATA_DIR.glob("sources-*.json"))
@@ -116,7 +116,9 @@ def test_the_identity_file_accounts_for_the_committed_fantasy_data():
     # committed files alone: duplicates, slugs, ids, and every snapshot player
     # linked or listed. Season-table rows outside the snapshot are not asked for.
     doc, snapshot, clubs = identity.load_inputs()
-    problems = identity.check(doc, snapshot, clubs, [], identity.known_fantasy_ids())
+    # The season table's matched rows too: Markus Howard is in it (id 3816) though not in the round
+    # list, and his entry must carry that id, or the game's own scores of his games are never read.
+    problems = identity.check(doc, snapshot, clubs, [], identity.known_fantasy_ids(), overrides.fantasy()["players"])
     assert problems == []
 
 

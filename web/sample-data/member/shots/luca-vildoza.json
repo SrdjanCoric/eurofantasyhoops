@@ -447,7 +447,12 @@
    "three": true
   }
  ],
- "unplaced": 1,
+ "unplaced": [
+  {
+   "made": false,
+   "three": false
+  }
+ ],
  "situations": [
   {
    "situation": "half_court",
@@ -479,7 +484,7 @@
     "zone": "at_the_rim",
     "shots": 6,
     "made": 5,
-    "share": 8.1,
+    "share": 8.0,
     "made_pct": 83.3,
     "points_per_shot": 1.67,
     "league_points_per_shot": 1.58,
@@ -491,7 +496,7 @@
     "zone": "paint",
     "shots": 17,
     "made": 10,
-    "share": 23.0,
+    "share": 22.7,
     "made_pct": 58.8,
     "points_per_shot": 1.18,
     "league_points_per_shot": 0.94,
@@ -515,7 +520,7 @@
     "zone": "long_two",
     "shots": 6,
     "made": 3,
-    "share": 8.1,
+    "share": 8.0,
     "made_pct": 50.0,
     "points_per_shot": 1.0,
     "league_points_per_shot": 0.87,
@@ -527,7 +532,7 @@
     "zone": "three",
     "shots": 45,
     "made": 12,
-    "share": 60.8,
+    "share": 60.0,
     "made_pct": 26.7,
     "points_per_shot": 0.8,
     "league_points_per_shot": 1.07,

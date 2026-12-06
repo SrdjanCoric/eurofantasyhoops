@@ -54,22 +54,22 @@ def test_the_command_writes_leaders_that_pass_the_schema_and_changes_no_tracked_
     assert doc["min_games"] == 5
     assert list(doc["stats"]) == KEYS
     assert doc["stats"]["reb"] == [
-        {"player_code": LONATI, "value": 9.0, "games": 5},
-        {"player_code": ABASS, "value": 6.0, "games": 6},
+        {"player_code": LONATI, "value": 9.0, "games": 5, "rank": 1},
+        {"player_code": ABASS, "value": 6.0, "games": 6, "rank": 2},
     ]
-    assert doc["stats"]["oreb"][0] == {"player_code": LONATI, "value": 3.0, "games": 5}
+    assert doc["stats"]["oreb"][0] == {"player_code": LONATI, "value": 3.0, "games": 5, "rank": 1}
     assert doc["stats"]["fpt"] == [
-        {"player_code": LONATI, "value": 8.8, "games": 5},
-        {"player_code": ABASS, "value": 5.5, "games": 6},
+        {"player_code": LONATI, "value": 8.8, "games": 5, "rank": 1},
+        {"player_code": ABASS, "value": 5.5, "games": 6, "rank": 2},
     ]
     assert doc["stats"]["best_game"][0] == {
-        "player_code": LONATI, "value": 11.0, "games": 5, "round": 5, "opponent": "BAR", "home": True,
+        "player_code": LONATI, "value": 11.0, "games": 5, "rank": 1, "round": 5, "opponent": "BAR", "home": True,
         "game": "E2026-1005",
     }
-    assert doc["stats"]["tpm"] == [{"player_code": ABASS, "value": 2.0, "games": 6}, {"player_code": LONATI, "value": 0.0, "games": 5}]
-    assert doc["stats"]["fd"][0] == {"player_code": ABASS, "value": 1.0, "games": 6}
-    assert doc["stats"]["dd"] == [{"player_code": LONATI, "value": 5, "games": 5}]
-    assert doc["stats"]["pm"] == [{"player_code": ABASS, "value": -1.0, "games": 6}]
+    assert doc["stats"]["tpm"] == [{"player_code": ABASS, "value": 2.0, "games": 6, "rank": 1}, {"player_code": LONATI, "value": 0.0, "games": 5, "rank": 2}]
+    assert doc["stats"]["fd"][0] == {"player_code": ABASS, "value": 1.0, "games": 6, "rank": 1}
+    assert doc["stats"]["dd"] == [{"player_code": LONATI, "value": 5, "games": 5, "rank": 1}]
+    assert doc["stats"]["pm"] == [{"player_code": ABASS, "value": -1.0, "games": 6, "rank": 1}]
 
 
 def test_with_no_game_played_every_list_is_empty(season, tmp_path):
@@ -83,12 +83,12 @@ def test_with_no_game_played_every_list_is_empty(season, tmp_path):
 def _full_doc() -> dict:
     doc = {
         "min_games": 5,
-        "stats": {key: [{"player_code": "A", "value": 8.9, "games": 12}] for key in KEYS},
+        "stats": {key: [{"player_code": "A", "value": 8.9, "games": 12, "rank": 1}] for key in KEYS},
     }
     doc["stats"]["best_game"] = [
-        {"player_code": "A", "value": 33.0, "games": 12, "round": 7, "opponent": "OLY", "home": False, "game": "E2026-63"},
+        {"player_code": "A", "value": 33.0, "games": 12, "rank": 1, "round": 7, "opponent": "OLY", "home": False, "game": "E2026-63"},
     ]
-    doc["stats"]["dd"] = [{"player_code": "A", "value": 4, "games": 12}]
+    doc["stats"]["dd"] = [{"player_code": "A", "value": 4, "games": 12, "rank": 1}]
     return doc
 
 
@@ -100,11 +100,12 @@ def _full_doc() -> dict:
         (lambda d: d.update(min_games=5.5), "$.min_games"),
         (lambda d: d["stats"].pop("fpt"), "$.stats"),
         (lambda d: d["stats"].update(tov=[]), "$.stats"),
-        (lambda d: d["stats"].update(reb=d["stats"]["reb"] * 6), "$.stats.reb"),
         (lambda d: d["stats"]["reb"][0].pop("games"), "$.stats.reb[0]"),
         (lambda d: d["stats"]["reb"][0].update(extra=1), "$.stats.reb[0]"),
         (lambda d: d["stats"]["reb"][0].update(value="8.9"), "$.stats.reb[0].value"),
         (lambda d: d["stats"]["reb"][0].update(games=0), "$.stats.reb[0].games"),
+        (lambda d: d["stats"]["reb"][0].pop("rank"), "$.stats.reb[0]"),
+        (lambda d: d["stats"]["reb"][0].update(rank=0), "$.stats.reb[0].rank"),
         (lambda d: d["stats"]["reb"][0].update(player_code=""), "$.stats.reb[0].player_code"),
         (lambda d: d["stats"].pop("pm"), "$.stats"),
         (lambda d: d["stats"]["best_game"][0].pop("game"), "$.stats.best_game[0]"),
@@ -138,6 +139,7 @@ def test_the_committed_sample_leaders_name_sample_players_in_order():
         assert len(rows) == 5
         assert {r["player_code"] for r in rows} <= players
         assert [r["value"] for r in rows] == sorted((r["value"] for r in rows), reverse=True)
+        assert [r["rank"] for r in rows] == sorted(r["rank"] for r in rows) and rows[0]["rank"] == 1
         assert all(r["games"] >= committed["min_games"] for r in rows)
 
 

@@ -73,8 +73,8 @@ def test_the_command_writes_a_value_board_that_passes_the_schema_and_changes_no_
     assert doc == {
         "min_games": 9,
         "rows": [
-            {"player_code": ABASS, "credits": 5.0, "fantasy_points_avg": 5.5, "games": 10, "ratio": 1.1},
-            {"player_code": LONATI, "credits": 22.0, "fantasy_points_avg": 11.0, "games": 9, "ratio": 0.5},
+            {"player_code": ABASS, "rank": 1, "credits": 5.0, "fantasy_points_avg": 5.5, "games": 10, "ratio": 1.1},
+            {"player_code": LONATI, "rank": 2, "credits": 22.0, "fantasy_points_avg": 11.0, "games": 9, "ratio": 0.5},
         ],
         # The sample lines are in games the season feed does not hold, so neither played lately.
         "last5_rows": [],
@@ -104,11 +104,11 @@ def test_the_last_5_list_comes_from_his_latest_games_in_the_exported_games(seaso
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     # Season: (10 * 5.5 + 5 * 11) / 15 = 7.33 over 5 credits; Last 5: 11.0 over 5 credits.
     assert doc["rows"] == [
-        {"player_code": ABASS, "credits": 5.0, "fantasy_points_avg": 7.3, "games": 15, "ratio": 1.47},
-        {"player_code": LONATI, "credits": 22.0, "fantasy_points_avg": 11.0, "games": 9, "ratio": 0.5},
+        {"player_code": ABASS, "rank": 1, "credits": 5.0, "fantasy_points_avg": 7.3, "games": 15, "ratio": 1.47},
+        {"player_code": LONATI, "rank": 2, "credits": 22.0, "fantasy_points_avg": 11.0, "games": 9, "ratio": 0.5},
     ]
     assert doc["last5_rows"] == [
-        {"player_code": ABASS, "credits": 5.0, "fantasy_points_avg": 11.0, "games": 15, "ratio": 2.2},
+        {"player_code": ABASS, "rank": 1, "credits": 5.0, "fantasy_points_avg": 11.0, "games": 15, "ratio": 2.2},
     ]
 
 
@@ -138,7 +138,7 @@ def test_the_fantasy_game_token_appears_in_no_output(season, monkeypatch, tmp_pa
 
 
 def _full_doc() -> dict:
-    row = {"player_code": "A", "credits": 12.1, "fantasy_points_avg": 20.2, "games": 14, "ratio": 1.67}
+    row = {"player_code": "A", "rank": 1, "credits": 12.1, "fantasy_points_avg": 20.2, "games": 14, "ratio": 1.67}
     return {"min_games": 9, "rows": [dict(row) for _ in range(12)], "last5_rows": [dict(row) for _ in range(12)]}
 
 
@@ -149,7 +149,7 @@ def _full_doc() -> dict:
         (lambda d: d.pop("min_games"), "$"),
         (lambda d: d.pop("rows"), "$"),
         (lambda d: d.update(min_games=9.5), "$.min_games"),
-        (lambda d: d["rows"].append(dict(d["rows"][0])), "$.rows"),
+        (lambda d: d["rows"][0].update(rank=0), "$.rows[0].rank"),
         (lambda d: d["rows"][0].update(extra=1), "$.rows[0]"),
         (lambda d: d["rows"][0].pop("ratio"), "$.rows[0]"),
         (lambda d: d["rows"][0].update(player_code=""), "$.rows[0].player_code"),
@@ -160,7 +160,7 @@ def _full_doc() -> dict:
         (lambda d: d["rows"][0].update(games=9.5), "$.rows[0].games"),
         (lambda d: d["rows"][0].update(ratio=None), "$.rows[0].ratio"),
         (lambda d: d.pop("last5_rows"), "$"),
-        (lambda d: d["last5_rows"].append(dict(d["last5_rows"][0])), "$.last5_rows"),
+        (lambda d: d["last5_rows"][0].pop("rank"), "$.last5_rows[0]"),
         (lambda d: d["last5_rows"][0].update(extra=1), "$.last5_rows[0]"),
         (lambda d: d["last5_rows"][0].pop("games"), "$.last5_rows[0]"),
         (lambda d: d["last5_rows"][0].update(credits=0), "$.last5_rows[0].credits"),
@@ -184,12 +184,12 @@ def test_the_committed_sample_value_board_names_sample_players_in_order():
 
     jsonschema.Draft202012Validator(SCHEMA).validate(committed)
     rows = committed["rows"]
-    assert len(rows) == 12
+    assert len(rows) >= 12 and rows[11]["rank"] <= 12
     assert {r["player_code"] for r in rows} <= players
     assert [r["ratio"] for r in rows] == sorted((r["ratio"] for r in rows), reverse=True)
     assert all(r["games"] >= committed["min_games"] for r in rows)
     recent = committed["last5_rows"]
-    assert len(recent) == 12 and {r["player_code"] for r in recent} <= players
+    assert len(recent) >= 12 and {r["player_code"] for r in recent} <= players
     assert [r["ratio"] for r in recent] == sorted((r["ratio"] for r in recent), reverse=True)
     assert recent != rows
 

@@ -102,7 +102,7 @@ describe("no page shows a prediction", () => {
     expect(nextCells.length).toBeGreaterThan(0);
     expect(doc.querySelector("#inj-table .fdr")).toBeNull();
     expect(FOOTNOTE).toBe(
-      'Price is in credits. Next game shows the opponent, home (H) or away (A). Misses is the number of rounds the player is expected to sit out; "?" means nobody has said. Click a column heading to sort.',
+      'Price is in credits. Next game shows the opponent, home (H) or away (A). Return and Misses count only from what the linked source says. Misses is the number of rounds the player is expected to sit out; a range such as 3–5 comes from a source that gives a range, "5+" means at least 5, and "?" means the source gives no return date or round. Click a column heading to sort.',
     );
   });
 

@@ -1,4 +1,5 @@
-"""``round-preview.json`` ``key_games``: up to three games of the preview round worth watching.
+"""``round-preview.json`` ``key_games``: the three best places among the preview round's games,
+plus any game level with the third.
 
 First the games where both clubs are in places 1 to 8 of the standings, then every other game; each
 group by expected margin, smallest first; ties by earlier tip-off, then the home club's short name.
@@ -54,7 +55,7 @@ def key_games(fixtures: list[tuple[int, str, str, str | None, float | None]], or
     return doc["key_games"]
 
 
-def test_both_in_the_top_eight_come_first_then_the_rest_each_by_smallest_margin_three_at_most():
+def test_both_in_the_top_eight_come_first_then_the_rest_each_by_smallest_margin_three_places():
     # Places 1-8: ASV BAR BAS DUB HTA IST MAD MIL; 9-12: MUN OLY PAN PAR.
     rows = key_games([
         (1, "ASV", "BAR", "2026-12-10T18:00:00Z", 7.25),  # top eight, 7.3
@@ -86,9 +87,23 @@ def test_equal_margins_go_by_earlier_tipoff_then_home_short_name_with_no_tipoff_
         (2, "PAR", "PAN", "2026-12-10T19:00:00Z", -3.0),
         (3, "PAN", "MUN", "2026-12-10T18:00:00Z", 3.04),  # shows 3.0 as well
         (4, "OLY", "PAR", "2026-12-10T19:00:00Z", 3.0),
+        (5, "ASV", "MUN", "2026-12-10T18:00:00Z", 4.0),
     ])
 
-    assert [r["id"] for r in rows] == ["E2026-3", "E2026-4", "E2026-2"]
+    # All four at 3.0 are level in first place, so all four are key games; 4.0 is fifth and left off.
+    assert [r["id"] for r in rows] == ["E2026-3", "E2026-4", "E2026-2", "E2026-1"]
+
+
+def test_a_game_level_with_the_third_on_both_figures_is_a_key_game_too():
+    rows = key_games([
+        (1, "MUN", "OLY", "2026-12-10T18:00:00Z", 1.0),
+        (2, "PAR", "PAN", "2026-12-10T18:00:00Z", 2.0),
+        (3, "PAN", "MUN", "2026-12-10T18:00:00Z", 3.0),
+        (4, "OLY", "PAR", "2026-12-10T19:00:00Z", -3.0),
+        (5, "ASV", "MUN", "2026-12-10T19:00:00Z", 3.5),
+    ])
+
+    assert [r["id"] for r in rows] == ["E2026-1", "E2026-2", "E2026-3", "E2026-4"]
 
 
 def test_a_club_that_has_played_no_game_is_not_in_the_top_eight_and_a_game_with_no_margin_is_left_out():

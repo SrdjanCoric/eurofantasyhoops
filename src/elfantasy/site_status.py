@@ -9,6 +9,7 @@ from __future__ import annotations
 import unicodedata
 from collections import defaultdict
 
+from . import ranking
 from .gamelog import Line
 
 #: A leader needs this many player games, or one per round played while fewer rounds have been.
@@ -55,7 +56,9 @@ def avg_pir(lines: list[Line]) -> float | None:
 
 
 def leaders(lines: list[Line], names: dict[str, str], needed: int) -> list[dict]:
-    """Up to twelve players with at least ``needed`` player games, best average PIR first."""
+    """The twelve best places among players with at least ``needed`` player games, by exact average
+    PIR under the site's ranking rule (:mod:`.ranking`), so a player level with the twelfth is
+    listed too; level players go by more games, then name."""
     by_player: dict[str, list[float]] = defaultdict(list)
     for line in lines:
         if line.played:
@@ -65,8 +68,8 @@ def leaders(lines: list[Line], names: dict[str, str], needed: int) -> list[dict]
         for code, pirs in by_player.items()
         if len(pirs) >= needed
     ]
-    rows.sort(key=lambda r: (-round(r[1], 1), -r[2], -r[1], _name_key(names[r[0]])))
-    return [{"code": code, "avg_pir": round(avg, 1), "games": count} for code, avg, count in rows[:LEADERS]]
+    ranked = ranking.ranked(rows, lambda r: r[1], top=LEADERS, then=lambda r: (-r[2], _name_key(names[r[0]])))
+    return [{"code": code, "avg_pir": round(avg, 1), "games": count} for _, (code, avg, count) in ranked]
 
 
 def build(games: list[dict], lines: list[Line], names: dict[str, str]) -> dict:

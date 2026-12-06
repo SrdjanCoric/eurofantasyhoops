@@ -19,6 +19,7 @@ import test_site_data
 from elfantasy import all_players, compare
 from elfantasy.fantasy_join import FantasyValues
 from elfantasy.models import Player
+from test_all_players_export import totals_of
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 from test_site_data_value_board import ABASS, LONATI, with_prices
 from test_site_player_fantasy_points import abass, game_line, season  # noqa: F401  (fixture)
@@ -51,7 +52,7 @@ def game(rnd: int, played: bool = True, home: str = "VIR", away: str = "BAR") ->
 def person(code: str, name: str | None = None, club: str = "VIR") -> dict:
     name = name or f"Sam {code}"
     return {"code": code, "slug": code.lower(), "name": name, "surname": name.split()[-1], "club": club,
-            "position": "Forward", "fantasy_id": None}
+            "position": "Forward", "fantasy_id": None, "left_club_on": None}
 
 
 def fixture(game_code: int, rnd: int, opponent: str = "BAR", home: bool = True, level: int | None = 3) -> dict:
@@ -64,7 +65,7 @@ def build(lines, games=None, people=None, prices=None, clubs=None, difficulty=No
     people = people or [person(code) for code in dict.fromkeys(l.player_code for l in lines)]
     games = games if games is not None else [game(r) for r in sorted({l.round_number for l in lines})]
     fantasy = {code: FantasyValues(price=price) for code, price in (prices or {}).items()}
-    rows = all_players.build(lines, people, games, fantasy, {"entries": []})
+    rows = all_players.build(lines, people, games, fantasy, {"entries": []}, totals_of(lines))
     played = all_players.played_games(lines, people, games)
     clubs = clubs or {}
     difficulty = difficulty or {"players": []}
@@ -170,6 +171,17 @@ def test_each_percentile_ranks_him_among_all_ranked_players_with_ties_counting_h
     assert entry(doc, "B")["percentiles"]["points"] == 25
     assert entry(doc, "C")["percentiles"]["steals_blocks"] == 75
     assert entry(doc, "C")["percentiles"]["minutes"] == 100
+
+
+def test_steals_and_blocks_are_added_before_dividing_so_players_exactly_level_stay_level():
+    # A: 1 steal and 11 blocks in 15 games; B: 12 steals. Both have 0.8 a game, but
+    # 1/15 + 11/15 is 0.7999999999999999 in floats.
+    lines = [line("A", r, steals=float(r == 1), blocks=float(r <= 11)) for r in range(1, 16)]
+    lines += [line("B", r, steals=float(r <= 12)) for r in range(1, 16)]
+
+    doc = build(lines, games=[game(r) for r in range(1, 16)])
+
+    assert entry(doc, "A")["percentiles"]["steals_blocks"] == entry(doc, "B")["percentiles"]["steals_blocks"] == 50
 
 
 def test_a_missing_value_has_no_percentile_and_is_left_out_of_the_others_group():

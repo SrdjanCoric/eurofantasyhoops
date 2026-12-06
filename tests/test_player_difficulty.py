@@ -283,9 +283,14 @@ def test_the_command_writes_player_difficulty_that_passes_its_schema_and_changes
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     assert [p["code"] for p in doc["players"]] == sorted(p["code"] for p in players)
     club_of = {p["code"]: p["club"] for p in players}
+    # A player who has left his club (Dubai's Justin Anderson in the feed) has no fixtures to come.
+    left = {p["code"] for p in players if p["left_club_on"]}
+    assert left
     seen: dict[tuple[str, int], tuple] = {}
     for p in doc["players"]:
-        expected = [(f["game_code"], f["round"], f["opponent"], f["home"]) for f in clubs.get(club_of[p["code"]], [])[:5]]
+        expected = [] if p["code"] in left else [
+            (f["game_code"], f["round"], f["opponent"], f["home"]) for f in clubs.get(club_of[p["code"]], [])[:5]
+        ]
         assert [(f["game_code"], f["round"], f["opponent"], f["home"]) for f in p["fixtures"]] == expected
         for f in p["fixtures"]:
             assert f["level"] is None or (type(f["level"]) is int and 1 <= f["level"] <= 5)
@@ -325,7 +330,9 @@ def test_the_committed_sample_has_every_sample_player_with_his_clubs_first_five_
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     assert [p["code"] for p in doc["players"]] == sorted(p["code"] for p in players)
     club_of = {p["code"]: p["club"] for p in players}
+    left = {p["code"] for p in players if p["left_club_on"]}
     for p in doc["players"]:
-        assert [f["game_code"] for f in p["fixtures"]] == [f["game_code"] for f in clubs.get(club_of[p["code"]], [])[:5]]
+        expected = [] if p["code"] in left else [f["game_code"] for f in clubs.get(club_of[p["code"]], [])[:5]]
+        assert [f["game_code"] for f in p["fixtures"]] == expected
     levels = {f["level"] for p in doc["players"] for f in p["fixtures"]}
     assert levels >= {1, 2, 3, 4, 5}, "a played season should give every level"

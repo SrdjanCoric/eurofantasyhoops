@@ -91,10 +91,15 @@ export function playerMeta(data: SiteData, slug: string): PageMeta | null {
   const player = data.players.find((p) => p.slug === slug);
   const club = player && data.clubs.find((c) => c.code === player.club);
   if (!player || !club) return null;
-  const about = player.position === null ? club.name : `${club.name}, ${player.position}`;
+  // A player who has left his club (players.json `left_club_on`) has no upcoming games.
+  const left = player.left_club_on !== null;
+  const where = left ? `left ${club.name}` : club.name;
+  const about = player.position === null ? where : `${where}, ${player.position}`;
   return {
     title: `${player.name} fantasy stats, price and form`,
-    description: `${player.name} (${about}): fantasy points, price, form, game log and upcoming games in the EuroLeague.`,
+    description: left
+      ? `${player.name} (${about}): fantasy points, price, form and game log in the EuroLeague.`
+      : `${player.name} (${about}): fantasy points, price, form, game log and upcoming games in the EuroLeague.`,
     path: `/player/${player.slug}/`,
   };
 }

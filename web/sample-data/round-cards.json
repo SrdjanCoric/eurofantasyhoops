@@ -7,6 +7,7 @@
  "top": [
   {
    "player_code": "012878",
+   "rank": 1,
    "pir": 35,
    "points": 29,
    "rebounds": 8,
@@ -14,6 +15,7 @@
   },
   {
    "player_code": "014316",
+   "rank": 2,
    "pir": 31,
    "points": 27,
    "rebounds": 1,
@@ -21,6 +23,7 @@
   },
   {
    "player_code": "007831",
+   "rank": 3,
    "pir": 28,
    "points": 26,
    "rebounds": 6,
@@ -28,6 +31,7 @@
   },
   {
    "player_code": "013403",
+   "rank": 3,
    "pir": 28,
    "points": 24,
    "rebounds": 4,
@@ -35,6 +39,7 @@
   },
   {
    "player_code": "013380",
+   "rank": 5,
    "pir": 27,
    "points": 23,
    "rebounds": 1,
@@ -45,7 +50,8 @@
   "player_code": "014316",
   "pir": 31,
   "season_avg": 6.6,
-  "delta": 24.4
+  "delta": 24.4,
+  "min_games": 5
  },
  "season_best": {
   "player_code": "003469",

@@ -60,7 +60,7 @@ describe("the standings card's Table tab", () => {
 
   it("swaps in the home or the away table, one button pressed at a time, and back to the season", async () => {
     const user = userEvent.setup();
-    const { button, heading, rows } = renderCard();
+    const { button, heading, rows, section } = renderCard();
     const data = sampleData();
     const order = (which: "all" | "home" | "away") => data.standings.tables[which].map((r) => names().get(r.club));
     const home = button("Home games only");
@@ -74,18 +74,26 @@ describe("the standings card's Table tab", () => {
     expect(rows().map((r) => text(r.cells[0]))).toEqual(order("home"));
     expect(text(rows()[0].cells[0])).toBe("Fenerbahce");
     expect(rows()[0].cells[3].textContent).toBe("1.000");
-    expect(rows().map((r) => r.className).slice(0, 11)).toEqual([...Array(6).fill("z1"), ...Array(4).fill("z2"), ""]);
+    // The league publishes places for the full table only: no playoff or play-in colours, and no
+    // such legend, on the home or away table.
+    const legend = () => [...section().querySelectorAll(".st-legend > span")].map((s) => text(s));
+    expect(rows().every((r) => r.className === "")).toBe(true);
+    expect(legend()).toEqual(["WL"]);
 
     await user.click(away);
     expect(home).toHaveAttribute("aria-pressed", "false");
     expect(away).toHaveAttribute("aria-pressed", "true");
     expect(heading()).toBe("Standings away");
     expect(rows().map((r) => text(r.cells[0]))).toEqual(order("away"));
+    expect(rows().every((r) => r.className === "")).toBe(true);
+    expect(legend()).toEqual(["WL"]);
 
     await user.click(away);
     expect(away).toHaveAttribute("aria-pressed", "false");
     expect(heading()).toBe("Standings season");
     expect(rows().map((r) => text(r.cells[0]))).toEqual(order("all"));
+    expect(rows().map((r) => r.className).slice(0, 11)).toEqual([...Array(6).fill("z1"), ...Array(4).fill("z2"), ""]);
+    expect(legend()).toEqual(["WL", "Playoffs (1–6)", "Play-in (7–10)"]);
     // Three full re-renders of the table take several seconds; a busy machine running the whole suite needs more than the default.
   }, 60000);
 

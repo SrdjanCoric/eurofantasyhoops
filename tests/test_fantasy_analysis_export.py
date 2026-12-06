@@ -8,6 +8,8 @@ season, oldest to newest; a game's fantasy points are PIR, plus a tenth in a win
 
 from __future__ import annotations
 
+import dataclasses
+
 import pytest
 
 from elfantasy.fantasy_join import FantasyValues
@@ -156,6 +158,26 @@ def test_diff_and_hit_rates_compare_his_fantasy_points_with_his_credits():
     assert r["price_difference"] == pytest.approx(13.725 - 10.0)
     assert r["hit_rate_1x"] == pytest.approx(75.0)  # 10, 15 and 20 reach 10
     assert r["hit_rate_1_5x"] == pytest.approx(50.0)  # 15 and 20 reach 15
+
+
+@pytest.mark.parametrize("credits, pir", [(8.8, 12.0), (4.4, 6.0)])
+def test_a_game_exactly_on_the_line_reaches_it(credits, pir):
+    # 12 PIR in a win is 13.2 fantasy points, exactly 1.5 × 8.8; in floats 1.5 × 8.8 is 13.200000000000001.
+    lines = [line("A", 1, pir=pir, won=True), line("A", 2, pir=0.0)]
+    fantasy = {"A": FantasyValues(fantasy_id=1, price=credits, owned=1.0)}
+
+    r = row(build(lines, [player("A")], fantasy=fantasy), "A")
+
+    assert r["hit_rate_1_5x"] == pytest.approx(50.0)
+
+
+def test_a_game_scored_by_the_fantasy_game_exactly_on_the_line_reaches_it():
+    lines = [dataclasses.replace(line("A", 1), fantasy_points=13.2), line("A", 2, pir=0.0)]
+    fantasy = {"A": FantasyValues(fantasy_id=1, price=8.8, owned=1.0)}
+
+    r = row(build(lines, [player("A")], fantasy=fantasy), "A")
+
+    assert (r["hit_rate_1x"], r["hit_rate_1_5x"]) == (pytest.approx(50.0), pytest.approx(50.0))
 
 
 def test_without_credits_diff_and_hit_rates_are_null():

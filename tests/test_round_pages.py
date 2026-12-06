@@ -73,11 +73,11 @@ def test_top_scorers_are_the_five_with_most_fantasy_points_a_double_round_counti
     rows = entry(build(ONE_ROUND, lines), 1)["top_scorers"]
 
     assert [r["player_code"] for r in rows] == ["B", "A", "C", "E", "D"]
-    assert rows[0] == {"player_code": "B", "club": "VIR", "fantasy_points": 24.0, "pir": 24, "minutes": 40.0}
+    assert rows[0] == {"player_code": "B", "rank": 1, "club": "VIR", "fantasy_points": 24.0, "pir": 24, "minutes": 40.0}
     assert rows[1]["fantasy_points"] == 22.0 and rows[1]["pir"] == 20
 
 
-def test_a_fantasy_points_tie_goes_to_the_higher_pir_then_the_name_a_to_z():
+def test_players_level_on_fantasy_points_share_a_rank_ordered_by_higher_pir_then_name():
     names = {"A": "Zed Ames", "B": "Ana Bell", "C": "Ćiro Cole", "D": "ana Dunn"}
     lines = [
         ln("A", 1, 1, pir=20, won=True),  # 22.0 with PIR 20
@@ -87,7 +87,16 @@ def test_a_fantasy_points_tie_goes_to_the_higher_pir_then_the_name_a_to_z():
 
     rows = entry(build(ONE_ROUND, lines, names=names), 1)["top_scorers"]
 
-    assert [r["player_code"] for r in rows] == ["B", "A", "D", "C"]
+    assert [(r["player_code"], r["rank"]) for r in rows] == [("B", 1), ("A", 1), ("D", 3), ("C", 3)]
+
+
+def test_every_player_level_with_the_fifth_is_listed():
+    lines = [ln(code, 1 + i % 2, 1, pir=pir) for i, (code, pir) in enumerate(zip("ABCDEFG", (30, 25, 20, 15, 10, 10, 9)))]
+
+    rows = entry(build(ONE_ROUND, lines), 1)["top_scorers"]
+
+    assert [(r["player_code"], r["rank"]) for r in rows] == [
+        ("A", 1), ("B", 2), ("C", 3), ("D", 4), ("E", 5), ("F", 5)]
 
 
 def test_players_with_no_minutes_are_left_out_and_the_club_is_the_one_he_played_for_in_the_round():
@@ -95,7 +104,7 @@ def test_players_with_no_minutes_are_left_out_and_the_club_is_the_one_he_played_
 
     rows = entry(build([game(1, 1)], lines), 1)["top_scorers"]
 
-    assert rows == [{"player_code": "B", "club": "TEL", "fantasy_points": 4.0, "pir": 4, "minutes": 12.5}]
+    assert rows == [{"player_code": "B", "rank": 1, "club": "TEL", "fantasy_points": 4.0, "pir": 4, "minutes": 12.5}]
 
 
 # --- Fantasy points per credit -------------------------------------------------------------
@@ -108,9 +117,9 @@ def test_best_value_is_fantasy_points_per_credit_at_that_rounds_start_price():
     rows = entry(build(ONE_ROUND, lines, price_logs=logs), 1)["best_value"]
 
     assert rows == [
-        {"player_code": "B", "club": "VIR", "fantasy_points": 12.0, "credits": 4.0, "ratio": 3.0},
-        {"player_code": "A", "club": "VIR", "fantasy_points": 22.0, "credits": 10.0, "ratio": 2.2},
-        {"player_code": "C", "club": "VIR", "fantasy_points": 30.0, "credits": 20.0, "ratio": 1.5},
+        {"player_code": "B", "rank": 1, "club": "VIR", "fantasy_points": 12.0, "credits": 4.0, "ratio": 3.0},
+        {"player_code": "A", "rank": 2, "club": "VIR", "fantasy_points": 22.0, "credits": 10.0, "ratio": 2.2},
+        {"player_code": "C", "rank": 3, "club": "VIR", "fantasy_points": 30.0, "credits": 20.0, "ratio": 1.5},
     ]
 
 
@@ -132,14 +141,18 @@ def test_best_value_needs_15_minutes_and_a_price_above_0_for_the_round_and_keeps
     assert [r["player_code"] for r in rows] == ["H", "G", "F", "E", "I"]
 
 
-def test_a_ratio_tie_at_two_decimals_goes_to_more_fantasy_points_then_the_name():
+def test_players_level_on_the_exact_ratio_share_a_rank_ordered_by_more_fantasy_points_then_name():
     lines = [ln("A", 1, 1, pir=10), ln("B", 1, 1, pir=20), ln("C", 2, 1, pir=11), ln("D", 2, 1, pir=10)]
     logs = {"A": {1: 5.0}, "B": {1: 10.0}, "C": {1: 5.5}, "D": {1: 5.0}}
 
     rows = entry(build(ONE_ROUND, lines, price_logs=logs), 1)["best_value"]
 
-    assert [r["player_code"] for r in rows] == ["B", "C", "A", "D"]
+    assert [(r["player_code"], r["rank"]) for r in rows] == [("B", 1), ("C", 1), ("A", 1), ("D", 1)]
     assert {r["ratio"] for r in rows} == {2.0}
+    # Level at two decimals but not exactly: the exact ratio decides.
+    lines = [ln("A", 1, 1, pir=13.3), ln("B", 2, 1, pir=13.4)]
+    rows = entry(build(ONE_ROUND, lines, price_logs={"A": {1: 6.6}, "B": {1: 6.7}}), 1)["best_value"]
+    assert [(r["player_code"], r["rank"], r["ratio"]) for r in rows] == [("A", 1, 2.02), ("B", 2, 2.0)]
 
 
 def test_best_value_is_null_when_no_player_with_15_minutes_has_a_price_for_the_round():
@@ -165,13 +178,13 @@ def test_rounds_are_in_round_order_with_fields_in_a_fixed_order_and_pass_the_sch
     assert [r["round"] for r in doc["rounds"]] == [1, 2, 3]
     first = doc["rounds"][0]
     assert list(first) == ["round", "top_scorers", "best_value"]
-    assert list(first["top_scorers"][0]) == ["player_code", "club", "fantasy_points", "pir", "minutes"]
-    assert list(first["best_value"][0]) == ["player_code", "club", "fantasy_points", "credits", "ratio"]
+    assert list(first["top_scorers"][0]) == ["player_code", "rank", "club", "fantasy_points", "pir", "minutes"]
+    assert list(first["best_value"][0]) == ["player_code", "rank", "club", "fantasy_points", "credits", "ratio"]
 
 
 def _full_doc() -> dict:
-    scorer = {"player_code": "A", "club": "VIR", "fantasy_points": 22.0, "pir": 20, "minutes": 30.5}
-    value = {"player_code": "A", "club": "VIR", "fantasy_points": 22.0, "credits": 10.0, "ratio": 2.2}
+    scorer = {"player_code": "A", "rank": 1, "club": "VIR", "fantasy_points": 22.0, "pir": 20, "minutes": 30.5}
+    value = {"player_code": "A", "rank": 1, "club": "VIR", "fantasy_points": 22.0, "credits": 10.0, "ratio": 2.2}
     return {"rounds": [{"round": 1, "top_scorers": [scorer], "best_value": [value]}]}
 
 
@@ -181,7 +194,8 @@ def _full_doc() -> dict:
         lambda d: d.update(extra=1),
         lambda d: d["rounds"][0].update(extra=1),
         lambda d: d["rounds"][0].update(round=0),
-        lambda d: d["rounds"][0].update(top_scorers=[d["rounds"][0]["top_scorers"][0]] * 6),
+        lambda d: d["rounds"][0]["top_scorers"][0].update(rank=0),
+        lambda d: d["rounds"][0]["best_value"][0].pop("rank"),
         lambda d: d["rounds"][0]["top_scorers"][0].pop("pir"),
         lambda d: d["rounds"][0]["best_value"][0].update(credits=0),
         lambda d: d["rounds"][0]["best_value"][0].update(extra=1),

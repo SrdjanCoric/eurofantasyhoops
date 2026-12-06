@@ -49,7 +49,7 @@ export function SeasonBestCard({ seasonBest: p }: RoundCardsProps) {
   const head = (
     <div className="ch">
       <h2 className="ct">Highest PIR this season</h2>
-      <span className="cs">per game</span>
+      <span className="cs">{p ? `per game · ${p.minimum}` : "per game"}</span>
     </div>
   );
   if (!p) {
@@ -100,6 +100,7 @@ export function RoundInNumbersCard({ round, top, surprise, summary }: RoundCards
             <div className="h2 cut">{surprise.name}</div>
             <div className="small muted">Surprise of the round · {surprise.abbr}</div>
             <div className="small up-t">+{oneDecimal(surprise.delta)} above his average</div>
+            <div className="small muted surprise-min">{surprise.minimum}</div>
           </div>
           <div className="bignum">
             {whole(surprise.pir)}
@@ -109,9 +110,9 @@ export function RoundInNumbersCard({ round, top, surprise, summary }: RoundCards
       )}
       {played && (
         <div className="list">
-          {top.map((r, i) => (
+          {top.map((r) => (
             <a key={r.href} className="lr" href={r.href}>
-              <span className="rk">{i + 1}</span>
+              <span className="rk">{r.rank}</span>
               <PlayerPhoto name={r.name} src={r.photo} />
               <span className="nm">{r.name}</span>
               <span className="val mt">

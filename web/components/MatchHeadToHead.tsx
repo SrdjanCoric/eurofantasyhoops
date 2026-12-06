@@ -3,7 +3,7 @@
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { HeadToHeadProps, MatchClub, MeetingRow, VsCard, VsRow } from "@/lib/match-page";
-import { meetingDate } from "@/lib/match-page";
+import { meetingDate, VS_FANTASY_NOTE } from "@/lib/match-page";
 import { nextSort, type Sort } from "@/lib/player-career";
 import ClubCrest from "./ClubCrest";
 import { useTipoffZone } from "./TipoffTime";
@@ -84,35 +84,38 @@ function PlayersCard({ card }: { card: VsCard }) {
       {card.rows.length === 0 ? (
         <p className="empty-line">No player on this roster has faced this opponent in the loaded seasons.</p>
       ) : (
-        <div className="tw">
-          <table className="dt plain vs">
-            <thead>
-              <tr>
-                {COLUMNS.map((c) => (
-                  <th key={c.key} aria-sort={sort?.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextSort(sort, c.key, "name"))}>
-                    {c.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {sorted(card.rows, sort).map((r) => (
-                <tr key={r.code}>
-                  <td>
-                    <a className="who" href={r.href}>
-                      {r.name}
-                    </a>
-                  </td>
-                  <td>{r.games}</td>
-                  <td>
-                    <b>{numberText(r.pir, 1)}</b>
-                  </td>
-                  <td>{numberText(r.fpt, 1)}</td>
+        <>
+          <div className="tw">
+            <table className="dt plain vs">
+              <thead>
+                <tr>
+                  {COLUMNS.map((c) => (
+                    <th key={c.key} aria-sort={sort?.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextSort(sort, c.key, "name"))}>
+                      {c.label}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {sorted(card.rows, sort).map((r) => (
+                  <tr key={r.code}>
+                    <td>
+                      <a className="who" href={r.href}>
+                        {r.name}
+                      </a>
+                    </td>
+                    <td>{r.games}</td>
+                    <td>
+                      <b>{numberText(r.pir, 1)}</b>
+                    </td>
+                    <td>{numberText(r.fpt, 1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">{VS_FANTASY_NOTE}</p>
+        </>
       )}
     </CollapsibleSection>
   );

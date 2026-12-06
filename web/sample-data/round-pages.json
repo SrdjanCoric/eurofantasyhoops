@@ -5,6 +5,7 @@
    "top_scorers": [
     {
      "player_code": "013369",
+     "rank": 1,
      "club": "PAR",
      "fantasy_points": 36.3,
      "pir": 33,
@@ -12,6 +13,7 @@
     },
     {
      "player_code": "011286",
+     "rank": 2,
      "club": "DUB",
      "fantasy_points": 34.1,
      "pir": 31,
@@ -19,6 +21,7 @@
     },
     {
      "player_code": "003469",
+     "rank": 3,
      "club": "OLY",
      "fantasy_points": 33.0,
      "pir": 30,
@@ -26,6 +29,7 @@
     },
     {
      "player_code": "012788",
+     "rank": 4,
      "club": "HTA",
      "fantasy_points": 32.0,
      "pir": 32,
@@ -33,6 +37,7 @@
     },
     {
      "player_code": "009849",
+     "rank": 5,
      "club": "OLY",
      "fantasy_points": 31.9,
      "pir": 29,
@@ -46,6 +51,7 @@
    "top_scorers": [
     {
      "player_code": "009846",
+     "rank": 1,
      "club": "HTA",
      "fantasy_points": 34.1,
      "pir": 31,
@@ -53,6 +59,7 @@
     },
     {
      "player_code": "013369",
+     "rank": 2,
      "club": "PAR",
      "fantasy_points": 28.6,
      "pir": 26,
@@ -60,6 +67,7 @@
     },
     {
      "player_code": "003469",
+     "rank": 2,
      "club": "OLY",
      "fantasy_points": 28.6,
      "pir": 26,
@@ -67,6 +75,7 @@
     },
     {
      "player_code": "009862",
+     "rank": 4,
      "club": "BAR",
      "fantasy_points": 28.0,
      "pir": 28,
@@ -74,6 +83,7 @@
     },
     {
      "player_code": "007975",
+     "rank": 5,
      "club": "PAN",
      "fantasy_points": 27.5,
      "pir": 25,
@@ -87,6 +97,7 @@
    "top_scorers": [
     {
      "player_code": "009846",
+     "rank": 1,
      "club": "HTA",
      "fantasy_points": 44.0,
      "pir": 40,
@@ -94,6 +105,7 @@
     },
     {
      "player_code": "007027",
+     "rank": 2,
      "club": "MAD",
      "fantasy_points": 40.0,
      "pir": 40,
@@ -101,6 +113,7 @@
     },
     {
      "player_code": "014108",
+     "rank": 3,
      "club": "VIR",
      "fantasy_points": 33.0,
      "pir": 30,
@@ -108,6 +121,7 @@
     },
     {
      "player_code": "012707",
+     "rank": 3,
      "club": "VIR",
      "fantasy_points": 33.0,
      "pir": 30,
@@ -115,6 +129,7 @@
     },
     {
      "player_code": "012731",
+     "rank": 5,
      "club": "OLY",
      "fantasy_points": 29.0,
      "pir": 29,
@@ -128,6 +143,7 @@
    "top_scorers": [
     {
      "player_code": "003842",
+     "rank": 1,
      "club": "PAN",
      "fantasy_points": 33.0,
      "pir": 30,
@@ -135,6 +151,7 @@
     },
     {
      "player_code": "012878",
+     "rank": 2,
      "club": "MIL",
      "fantasy_points": 32.0,
      "pir": 32,
@@ -142,6 +159,7 @@
     },
     {
      "player_code": "014735",
+     "rank": 3,
      "club": "BAS",
      "fantasy_points": 31.0,
      "pir": 31,
@@ -149,6 +167,7 @@
     },
     {
      "player_code": "014737",
+     "rank": 4,
      "club": "VIR",
      "fantasy_points": 30.8,
      "pir": 28,
@@ -156,6 +175,7 @@
     },
     {
      "player_code": "013402",
+     "rank": 5,
      "club": "HTA",
      "fantasy_points": 29.0,
      "pir": 29,
@@ -169,6 +189,7 @@
    "top_scorers": [
     {
      "player_code": "010042",
+     "rank": 1,
      "club": "OLY",
      "fantasy_points": 38.5,
      "pir": 35,
@@ -176,6 +197,7 @@
     },
     {
      "player_code": "011052",
+     "rank": 2,
      "club": "TEL",
      "fantasy_points": 31.0,
      "pir": 31,
@@ -183,6 +205,7 @@
     },
     {
      "player_code": "004554",
+     "rank": 3,
      "club": "BES",
      "fantasy_points": 28.0,
      "pir": 28,
@@ -190,6 +213,7 @@
     },
     {
      "player_code": "003112",
+     "rank": 3,
      "club": "IST",
      "fantasy_points": 28.0,
      "pir": 28,
@@ -197,6 +221,7 @@
     },
     {
      "player_code": "015143",
+     "rank": 5,
      "club": "PRS",
      "fantasy_points": 27.0,
      "pir": 27,
@@ -206,6 +231,7 @@
    "best_value": [
     {
      "player_code": "011247",
+     "rank": 1,
      "club": "MAD",
      "fantasy_points": 26.4,
      "credits": 6.4,
@@ -213,6 +239,7 @@
     },
     {
      "player_code": "001255",
+     "rank": 2,
      "club": "OLY",
      "fantasy_points": 14.3,
      "credits": 4.1,
@@ -220,6 +247,7 @@
     },
     {
      "player_code": "011052",
+     "rank": 3,
      "club": "TEL",
      "fantasy_points": 31.0,
      "credits": 9.3,
@@ -227,6 +255,7 @@
     },
     {
      "player_code": "014005",
+     "rank": 4,
      "club": "VIR",
      "fantasy_points": 24.2,
      "credits": 8.1,
@@ -234,6 +263,7 @@
     },
     {
      "player_code": "010042",
+     "rank": 5,
      "club": "OLY",
      "fantasy_points": 38.5,
      "credits": 13.5,
@@ -246,6 +276,7 @@
    "top_scorers": [
     {
      "player_code": "003469",
+     "rank": 1,
      "club": "OLY",
      "fantasy_points": 41.8,
      "pir": 38,
@@ -253,6 +284,7 @@
     },
     {
      "player_code": "012201",
+     "rank": 2,
      "club": "RED",
      "fantasy_points": 34.1,
      "pir": 31,
@@ -260,6 +292,7 @@
     },
     {
      "player_code": "011247",
+     "rank": 3,
      "club": "MAD",
      "fantasy_points": 33.0,
      "pir": 30,
@@ -267,6 +300,7 @@
     },
     {
      "player_code": "012731",
+     "rank": 4,
      "club": "OLY",
      "fantasy_points": 30.8,
      "pir": 28,
@@ -274,6 +308,7 @@
     },
     {
      "player_code": "011286",
+     "rank": 5,
      "club": "DUB",
      "fantasy_points": 29.7,
      "pir": 27,
@@ -283,6 +318,7 @@
    "best_value": [
     {
      "player_code": "011247",
+     "rank": 1,
      "club": "MAD",
      "fantasy_points": 33.0,
      "credits": 7.2,
@@ -290,6 +326,7 @@
     },
     {
      "player_code": "012731",
+     "rank": 2,
      "club": "OLY",
      "fantasy_points": 30.8,
      "credits": 8.7,
@@ -297,6 +334,7 @@
     },
     {
      "player_code": "001288",
+     "rank": 3,
      "club": "MUN",
      "fantasy_points": 28.0,
      "credits": 8.0,
@@ -304,6 +342,7 @@
     },
     {
      "player_code": "000229",
+     "rank": 4,
      "club": "ASV",
      "fantasy_points": 14.0,
      "credits": 4.1,
@@ -311,6 +350,7 @@
     },
     {
      "player_code": "014783",
+     "rank": 5,
      "club": "MIL",
      "fantasy_points": 27.0,
      "credits": 8.1,
@@ -323,6 +363,7 @@
    "top_scorers": [
     {
      "player_code": "012608",
+     "rank": 1,
      "club": "PAM",
      "fantasy_points": 37.4,
      "pir": 34,
@@ -330,6 +371,7 @@
     },
     {
      "player_code": "008987",
+     "rank": 2,
      "club": "HTA",
      "fantasy_points": 36.3,
      "pir": 33,
@@ -337,6 +379,7 @@
     },
     {
      "player_code": "013384",
+     "rank": 3,
      "club": "PAM",
      "fantasy_points": 31.9,
      "pir": 29,
@@ -344,6 +387,7 @@
     },
     {
      "player_code": "012796",
+     "rank": 3,
      "club": "DUB",
      "fantasy_points": 31.9,
      "pir": 29,
@@ -351,6 +395,7 @@
     },
     {
      "player_code": "013369",
+     "rank": 5,
      "club": "PAR",
      "fantasy_points": 30.8,
      "pir": 28,
@@ -360,6 +405,7 @@
    "best_value": [
     {
      "player_code": "003733",
+     "rank": 1,
      "club": "MAD",
      "fantasy_points": 19.8,
      "credits": 4.4,
@@ -367,6 +413,7 @@
     },
     {
      "player_code": "008173",
+     "rank": 2,
      "club": "BAS",
      "fantasy_points": 18.0,
      "credits": 5.4,
@@ -374,6 +421,7 @@
     },
     {
      "player_code": "013384",
+     "rank": 3,
      "club": "PAM",
      "fantasy_points": 31.9,
      "credits": 10.0,
@@ -381,6 +429,7 @@
     },
     {
      "player_code": "015161",
+     "rank": 4,
      "club": "ASV",
      "fantasy_points": 14.0,
      "credits": 4.5,
@@ -388,6 +437,7 @@
     },
     {
      "player_code": "014107",
+     "rank": 5,
      "club": "BAS",
      "fantasy_points": 12.0,
      "credits": 4.0,
@@ -400,6 +450,7 @@
    "top_scorers": [
     {
      "player_code": "013402",
+     "rank": 1,
      "club": "HTA",
      "fantasy_points": 38.5,
      "pir": 35,
@@ -407,6 +458,7 @@
     },
     {
      "player_code": "009846",
+     "rank": 1,
      "club": "HTA",
      "fantasy_points": 38.5,
      "pir": 35,
@@ -414,6 +466,7 @@
     },
     {
      "player_code": "012774",
+     "rank": 3,
      "club": "PAN",
      "fantasy_points": 28.6,
      "pir": 26,
@@ -421,6 +474,7 @@
     },
     {
      "player_code": "011305",
+     "rank": 3,
      "club": "RED",
      "fantasy_points": 28.6,
      "pir": 26,
@@ -428,6 +482,7 @@
     },
     {
      "player_code": "012788",
+     "rank": 5,
      "club": "HTA",
      "fantasy_points": 27.5,
      "pir": 25,
@@ -437,6 +492,7 @@
    "best_value": [
     {
      "player_code": "011305",
+     "rank": 1,
      "club": "RED",
      "fantasy_points": 28.6,
      "credits": 6.4,
@@ -444,6 +500,7 @@
     },
     {
      "player_code": "013402",
+     "rank": 2,
      "club": "HTA",
      "fantasy_points": 38.5,
      "credits": 9.7,
@@ -451,6 +508,7 @@
     },
     {
      "player_code": "003733",
+     "rank": 3,
      "club": "MAD",
      "fantasy_points": 15.4,
      "credits": 5.0,
@@ -458,6 +516,7 @@
     },
     {
      "player_code": "012611",
+     "rank": 4,
      "club": "PRS",
      "fantasy_points": 15.4,
      "credits": 5.3,
@@ -465,6 +524,7 @@
     },
     {
      "player_code": "014178",
+     "rank": 5,
      "club": "PRS",
      "fantasy_points": 24.2,
      "credits": 8.9,
@@ -477,6 +537,7 @@
    "top_scorers": [
     {
      "player_code": "013403",
+     "rank": 1,
      "club": "BES",
      "fantasy_points": 39.6,
      "pir": 36,
@@ -484,6 +545,7 @@
     },
     {
      "player_code": "007027",
+     "rank": 2,
      "club": "MAD",
      "fantasy_points": 38.5,
      "pir": 35,
@@ -491,6 +553,7 @@
     },
     {
      "player_code": "012640",
+     "rank": 3,
      "club": "PRS",
      "fantasy_points": 33.0,
      "pir": 30,
@@ -498,6 +561,7 @@
     },
     {
      "player_code": "012201",
+     "rank": 4,
      "club": "RED",
      "fantasy_points": 31.9,
      "pir": 29,
@@ -505,6 +569,7 @@
     },
     {
      "player_code": "015162",
+     "rank": 4,
      "club": "ASV",
      "fantasy_points": 31.9,
      "pir": 29,
@@ -514,6 +579,7 @@
    "best_value": [
     {
      "player_code": "013403",
+     "rank": 1,
      "club": "BES",
      "fantasy_points": 39.6,
      "credits": 10.3,
@@ -521,6 +587,7 @@
     },
     {
      "player_code": "007464",
+     "rank": 2,
      "club": "BAR",
      "fantasy_points": 26.4,
      "credits": 7.0,
@@ -528,6 +595,7 @@
     },
     {
      "player_code": "015162",
+     "rank": 3,
      "club": "ASV",
      "fantasy_points": 31.9,
      "credits": 8.8,
@@ -535,6 +603,7 @@
     },
     {
      "player_code": "007027",
+     "rank": 4,
      "club": "MAD",
      "fantasy_points": 38.5,
      "credits": 12.1,
@@ -542,6 +611,7 @@
     },
     {
      "player_code": "006482",
+     "rank": 5,
      "club": "RED",
      "fantasy_points": 16.5,
      "credits": 5.3,
@@ -554,6 +624,7 @@
    "top_scorers": [
     {
      "player_code": "012640",
+     "rank": 1,
      "club": "PRS",
      "fantasy_points": 42.9,
      "pir": 39,
@@ -561,6 +632,7 @@
     },
     {
      "player_code": "013278",
+     "rank": 2,
      "club": "MUN",
      "fantasy_points": 35.2,
      "pir": 32,
@@ -568,6 +640,7 @@
     },
     {
      "player_code": "009846",
+     "rank": 3,
      "club": "HTA",
      "fantasy_points": 35.0,
      "pir": 35,
@@ -575,6 +648,7 @@
     },
     {
      "player_code": "012774",
+     "rank": 4,
      "club": "PAN",
      "fantasy_points": 34.1,
      "pir": 31,
@@ -582,6 +656,7 @@
     },
     {
      "player_code": "003842",
+     "rank": 5,
      "club": "PAN",
      "fantasy_points": 33.0,
      "pir": 30,
@@ -591,6 +666,7 @@
    "best_value": [
     {
      "player_code": "013385",
+     "rank": 1,
      "club": "MIL",
      "fantasy_points": 18.0,
      "credits": 4.0,
@@ -598,6 +674,7 @@
     },
     {
      "player_code": "003733",
+     "rank": 2,
      "club": "MAD",
      "fantasy_points": 23.0,
      "credits": 5.4,
@@ -605,6 +682,7 @@
     },
     {
      "player_code": "013278",
+     "rank": 3,
      "club": "MUN",
      "fantasy_points": 35.2,
      "credits": 9.5,
@@ -612,6 +690,7 @@
     },
     {
      "player_code": "009992",
+     "rank": 4,
      "club": "BAR",
      "fantasy_points": 20.9,
      "credits": 5.7,
@@ -619,6 +698,7 @@
     },
     {
      "player_code": "001288",
+     "rank": 5,
      "club": "MUN",
      "fantasy_points": 30.8,
      "credits": 8.7,
@@ -631,6 +711,7 @@
    "top_scorers": [
     {
      "player_code": "000898",
+     "rank": 1,
      "club": "ZAL",
      "fantasy_points": 39.6,
      "pir": 36,
@@ -638,6 +719,7 @@
     },
     {
      "player_code": "014124",
+     "rank": 2,
      "club": "ULK",
      "fantasy_points": 33.0,
      "pir": 33,
@@ -645,6 +727,7 @@
     },
     {
      "player_code": "013380",
+     "rank": 3,
      "club": "OLY",
      "fantasy_points": 30.8,
      "pir": 28,
@@ -652,6 +735,7 @@
     },
     {
      "player_code": "009754",
+     "rank": 3,
      "club": "IST",
      "fantasy_points": 30.8,
      "pir": 28,
@@ -659,6 +743,7 @@
     },
     {
      "player_code": "015165",
+     "rank": 5,
      "club": "ASV",
      "fantasy_points": 30.0,
      "pir": 30,
@@ -668,6 +753,7 @@
    "best_value": [
     {
      "player_code": "008384",
+     "rank": 1,
      "club": "MAD",
      "fantasy_points": 24.2,
      "credits": 4.5,
@@ -675,6 +761,7 @@
     },
     {
      "player_code": "006591",
+     "rank": 2,
      "club": "PRS",
      "fantasy_points": 23.1,
      "credits": 6.2,
@@ -682,6 +769,7 @@
     },
     {
      "player_code": "013380",
+     "rank": 3,
      "club": "OLY",
      "fantasy_points": 30.8,
      "credits": 8.4,
@@ -689,6 +777,7 @@
     },
     {
      "player_code": "009754",
+     "rank": 4,
      "club": "IST",
      "fantasy_points": 30.8,
      "credits": 9.4,
@@ -696,6 +785,7 @@
     },
     {
      "player_code": "015165",
+     "rank": 5,
      "club": "ASV",
      "fantasy_points": 30.0,
      "credits": 9.7,
@@ -708,6 +798,7 @@
    "top_scorers": [
     {
      "player_code": "003469",
+     "rank": 1,
      "club": "OLY",
      "fantasy_points": 45.1,
      "pir": 41,
@@ -715,6 +806,7 @@
     },
     {
      "player_code": "003958",
+     "rank": 2,
      "club": "MUN",
      "fantasy_points": 34.0,
      "pir": 34,
@@ -722,6 +814,7 @@
     },
     {
      "player_code": "012640",
+     "rank": 3,
      "club": "PRS",
      "fantasy_points": 31.9,
      "pir": 29,
@@ -729,6 +822,7 @@
     },
     {
      "player_code": "006540",
+     "rank": 4,
      "club": "DUB",
      "fantasy_points": 29.7,
      "pir": 27,
@@ -736,6 +830,7 @@
     },
     {
      "player_code": "007200",
+     "rank": 5,
      "club": "ULK",
      "fantasy_points": 28.6,
      "pir": 26,
@@ -745,6 +840,7 @@
    "best_value": [
     {
      "player_code": "000229",
+     "rank": 1,
      "club": "ASV",
      "fantasy_points": 20.0,
      "credits": 4.0,
@@ -752,6 +848,7 @@
     },
     {
      "player_code": "014785",
+     "rank": 2,
      "club": "BES",
      "fantasy_points": 26.4,
      "credits": 6.6,
@@ -759,6 +856,7 @@
     },
     {
      "player_code": "008325",
+     "rank": 3,
      "club": "BAS",
      "fantasy_points": 19.0,
      "credits": 4.8,
@@ -766,6 +864,7 @@
     },
     {
      "player_code": "007553",
+     "rank": 4,
      "club": "BAR",
      "fantasy_points": 28.0,
      "credits": 7.4,
@@ -773,6 +872,7 @@
     },
     {
      "player_code": "014733",
+     "rank": 5,
      "club": "ULK",
      "fantasy_points": 27.5,
      "credits": 8.4,
@@ -785,6 +885,7 @@
    "top_scorers": [
     {
      "player_code": "012878",
+     "rank": 1,
      "club": "MIL",
      "fantasy_points": 39.6,
      "pir": 36,
@@ -792,6 +893,7 @@
     },
     {
      "player_code": "013370",
+     "rank": 2,
      "club": "MUN",
      "fantasy_points": 36.3,
      "pir": 33,
@@ -799,6 +901,7 @@
     },
     {
      "player_code": "011981",
+     "rank": 3,
      "club": "OLY",
      "fantasy_points": 33.0,
      "pir": 30,
@@ -806,6 +909,7 @@
     },
     {
      "player_code": "011305",
+     "rank": 3,
      "club": "RED",
      "fantasy_points": 33.0,
      "pir": 30,
@@ -813,6 +917,7 @@
     },
     {
      "player_code": "009992",
+     "rank": 5,
      "club": "BAR",
      "fantasy_points": 31.0,
      "pir": 31,
@@ -822,6 +927,7 @@
    "best_value": [
     {
      "player_code": "009992",
+     "rank": 1,
      "club": "BAR",
      "fantasy_points": 31.0,
      "credits": 6.2,
@@ -829,6 +935,7 @@
     },
     {
      "player_code": "008325",
+     "rank": 2,
      "club": "BAS",
      "fantasy_points": 25.0,
      "credits": 5.4,
@@ -836,6 +943,7 @@
     },
     {
      "player_code": "011305",
+     "rank": 3,
      "club": "RED",
      "fantasy_points": 33.0,
      "credits": 7.9,
@@ -843,6 +951,7 @@
     },
     {
      "player_code": "007960",
+     "rank": 4,
      "club": "RED",
      "fantasy_points": 17.6,
      "credits": 4.6,
@@ -850,6 +959,7 @@
     },
     {
      "player_code": "015161",
+     "rank": 5,
      "club": "ASV",
      "fantasy_points": 17.0,
      "credits": 4.6,
@@ -862,6 +972,7 @@
    "top_scorers": [
     {
      "player_code": "012878",
+     "rank": 1,
      "club": "MIL",
      "fantasy_points": 38.5,
      "pir": 35,
@@ -869,6 +980,7 @@
     },
     {
      "player_code": "014316",
+     "rank": 2,
      "club": "OLY",
      "fantasy_points": 34.1,
      "pir": 31,
@@ -876,6 +988,7 @@
     },
     {
      "player_code": "007831",
+     "rank": 3,
      "club": "ULK",
      "fantasy_points": 30.8,
      "pir": 28,
@@ -883,6 +996,7 @@
     },
     {
      "player_code": "014108",
+     "rank": 4,
      "club": "VIR",
      "fantasy_points": 29.7,
      "pir": 27,
@@ -890,6 +1004,7 @@
     },
     {
      "player_code": "015160",
+     "rank": 4,
      "club": "PRS",
      "fantasy_points": 29.7,
      "pir": 27,
@@ -899,6 +1014,7 @@
    "best_value": [
     {
      "player_code": "014316",
+     "rank": 1,
      "club": "OLY",
      "fantasy_points": 34.1,
      "credits": 6.1,
@@ -906,6 +1022,7 @@
     },
     {
      "player_code": "014107",
+     "rank": 2,
      "club": "BAS",
      "fantasy_points": 20.9,
      "credits": 4.0,
@@ -913,6 +1030,7 @@
     },
     {
      "player_code": "011085",
+     "rank": 3,
      "club": "PAN",
      "fantasy_points": 16.5,
      "credits": 4.2,
@@ -920,6 +1038,7 @@
     },
     {
      "player_code": "002328",
+     "rank": 4,
      "club": "ZAL",
      "fantasy_points": 26.0,
      "credits": 7.3,
@@ -927,6 +1046,7 @@
     },
     {
      "player_code": "015142",
+     "rank": 5,
      "club": "BAR",
      "fantasy_points": 21.0,
      "credits": 5.9,

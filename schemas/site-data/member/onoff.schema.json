@@ -59,7 +59,7 @@
         "required": ["player_code", "games_missed"],
         "properties": {
           "player_code": {"type": "string", "minLength": 1, "description": "The teammate's league player code."},
-          "games_missed": {"type": "integer", "minimum": 0, "description": "The club's played EuroLeague games this season in which the teammate has no box-score line with minutes above zero, for any reason."}
+          "games_missed": {"type": "integer", "minimum": 0, "description": "The club's played EuroLeague games this season, while the teammate was on its roster (from the day his registration starts or his first box-score line, whichever is earlier), in which he has no line with minutes above zero and a source line puts the game inside an injury or illness absence: a round it names for an injury, every round of a range it names that way, or the span from a dated injury to his return (his next game with minutes; for a player the sources say is still out injured, every game since his last one from the first the injury covers). A round a source gives another reason (coach's decision, rest, personal reasons, suspension, national team duties, not in squad) does not count"}
         }
       }
     }

@@ -6,7 +6,7 @@
    "home": "ULK",
    "away": "IST",
    "date": "2026-12-10T17:45:00Z",
-   "arena": "Ulker Sports And Event Hall",
+   "arena": "Ulker Sports and Event Hall",
    "city": "Istanbul"
   },
   {
@@ -31,7 +31,7 @@
    "away": "MUN",
    "date": "2026-12-10T19:30:00Z",
    "arena": "Unipol Forum",
-   "city": "Milan"
+   "city": null
   },
   {
    "id": "E2026-157",
@@ -63,7 +63,7 @@
    "away": "OLY",
    "date": "2026-12-11T19:15:00Z",
    "arena": "Telekom Center Athens",
-   "city": "Athens"
+   "city": null
   },
   {
    "id": "E2026-158",
@@ -79,7 +79,7 @@
    "away": "BAR",
    "date": "2026-12-11T19:45:00Z",
    "arena": "Aleksandar Nikolic Hall",
-   "city": null
+   "city": "Belgrade"
   }
  ],
  "difficulty": [
