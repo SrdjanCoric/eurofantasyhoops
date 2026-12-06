@@ -8,6 +8,7 @@ import {
   emptySlot,
   fileName,
   readSaved,
+  syncTitle,
   STORAGE_KEY,
   type Group,
   type PickOption,
@@ -74,7 +75,7 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
   };
 
   useEffect(() => {
-    setCard(readSaved(localStorage.getItem(STORAGE_KEY), example));
+    setCard(syncTitle(readSaved(localStorage.getItem(STORAGE_KEY), example)));
     // The card's text is drawn in Rubik; draw again once the browser has the weights it uses.
     if (document.fonts?.load) {
       Promise.all(["800 40px Rubik", "700 20px Rubik", "500 20px Rubik"].map((f) => document.fonts.load(f)))
@@ -85,7 +86,8 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
 
   useEffect(draw, [card]);
 
-  const change = (next: TeamCard) => {
+  const change = (edited: TeamCard) => {
+    const next = syncTitle(edited);
     setCard(next);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));

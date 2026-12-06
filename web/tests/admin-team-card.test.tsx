@@ -26,6 +26,7 @@ import {
   emptyCard,
   fileName,
   readSaved,
+  syncTitle,
   teamCardData,
   type Slot,
   type TeamCard,
@@ -840,5 +841,32 @@ describe("the game's squad limits on the card", () => {
     expect(listed("S4-name")).toContain(c[0].label);
     fireEvent.blur(field("S4-name"));
     expect(g.length).toBeGreaterThan(0);
+  });
+});
+
+describe("the card's title follows its budget", () => {
+  const base = (title: string, budget: string) => ({ ...emptyCard(), title, budget });
+
+  it("a '<number>-credit team' title takes the budget's number", () => {
+    expect(syncTitle(base("100-credit team", "105")).title).toBe("105-credit team");
+    expect(syncTitle(base("100-credit team", "109.5")).title).toBe("109.5-credit team");
+    expect(syncTitle(base("110-Credits Team", "115")).title).toBe("115-Credits Team");
+  });
+
+  it("leaves a custom title, an empty budget and an unreadable budget alone", () => {
+    expect(syncTitle(base("My wildcard team", "105")).title).toBe("My wildcard team");
+    expect(syncTitle(base("100-credit team", "")).title).toBe("100-credit team");
+    expect(syncTitle(base("100-credit team", "abc")).title).toBe("100-credit team");
+  });
+
+  it("changing the budget in the form changes the title field and the saved card", () => {
+    renderMaker();
+    expect(field("f-title").value).toMatch(/-credit team$/);
+    type("f-budget", "110");
+    expect(field("f-title").value).toBe("110-credit team");
+    expect(saved().title).toBe("110-credit team");
+    type("f-title", "Double round team");
+    type("f-budget", "115");
+    expect(field("f-title").value).toBe("Double round team");
   });
 });

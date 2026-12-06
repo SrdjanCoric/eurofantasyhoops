@@ -124,6 +124,21 @@ export function emptyCard(): TeamCard {
   return { title: "", kicker: "", budget: "", cap: -1, ...(groups as Record<Group, Slot[]>) };
 }
 
+/** A title of the form "<number>-credit team" (any case, "credits" too): the number follows the budget. */
+const CREDIT_TITLE = /^\s*\d+(?:[.,]\d+)?(-credits?\s+team)\s*$/i;
+
+/**
+ * The card with its title in step with its budget: a "<number>-credit team" title takes the budget's
+ * number ("105-credit team" for a budget of 105). A custom title, or an empty budget, is left alone.
+ */
+export function syncTitle(card: TeamCard): TeamCard {
+  const match = CREDIT_TITLE.exec(card.title);
+  const budget = card.budget.trim();
+  if (!match || budget === "" || creditsValue(budget) === null) return card;
+  const title = `${budget}${match[1]}`;
+  return title === card.title ? card : { ...card, title };
+}
+
 /** A credits or budget field as a number ("4,5" reads as 4.5), or null when it is empty or not a number. */
 export function creditsValue(text: string): number | null {
   const t = text.trim();
