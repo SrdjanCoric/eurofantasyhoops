@@ -13,7 +13,7 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import TeamCardMaker from "@/components/TeamCardMaker";
+import TeamCardMaker, { byPosition, listFor } from "@/components/TeamCardMaker";
 import { checkHtml } from "@/lib/check-html";
 import { MODE_INIT_SCRIPT } from "@/lib/theme";
 import type { SiteData } from "@/lib/site-data";
@@ -437,7 +437,8 @@ describe("the Team Card Maker form", () => {
 
   it("offers every player in the player slots and every coach in the coach slot, with the price as the hint", () => {
     const { props } = renderMaker();
-    expect(field("S0-name").getAttribute("list")).toBe("dl-players");
+    const s0pos = (document.getElementById("S0-pos") as HTMLSelectElement).value;
+    expect(field("S0-name").getAttribute("list")).toBe(s0pos ? `dl-players-${s0pos}` : "dl-players");
     expect(field("HC0-name").getAttribute("list")).toBe("dl-coaches");
     const options = (id: string) => [...document.querySelectorAll(`#${id} option`)].map((o) => [o.getAttribute("value"), o.getAttribute("label")]);
     expect(options("dl-players")).toEqual(props.players.map((o) => [o.label, o.hint]));
@@ -733,5 +734,34 @@ describe("check:html on admin pages", () => {
     mkdirSync(path.join(dir, "admin/other"), { recursive: true });
     writeFileSync(path.join(dir, "admin/other/index.html"), `<!DOCTYPE html>${withHead(adminPage(), '<title>Other | Euro Fantasy Hoops</title><meta name="robots" content="noindex"/>')}`);
     expect(checkHtml(dir)).toEqual([]);
+  });
+});
+
+describe("picking a player by position", () => {
+  it("lists only that position's players, most expensive first", () => {
+    const d = data();
+    for (const pos of ["G", "F", "C"]) {
+      const list = byPosition(d.players, pos);
+      expect(list.length).toBeGreaterThan(0);
+      expect(list.every((o) => o.slot.pos === pos)).toBe(true);
+      const credits = list.map((o) => Number.parseFloat(o.slot.cr) || 0);
+      expect(credits).toEqual([...credits].sort((a, b) => b - a));
+    }
+    const total = ["G", "F", "C"].reduce((n, pos) => n + byPosition(d.players, pos).length, 0);
+    expect(total).toBe(d.players.filter((o) => ["G", "F", "C"].includes(o.slot.pos)).length);
+  });
+
+  it("a slot with a position uses that position's list; no position, everyone; the coach slot, coaches", () => {
+    expect(listFor("S", "G")).toBe("dl-players-G");
+    expect(listFor("B", "C")).toBe("dl-players-C");
+    expect(listFor("X", "")).toBe("dl-players");
+    expect(listFor("HC", "HC")).toBe("dl-coaches");
+  });
+
+  it("renders one list per position next to the full list", () => {
+    const { container } = renderMaker();
+    for (const id of ["dl-players", "dl-players-G", "dl-players-F", "dl-players-C", "dl-coaches"]) {
+      expect(container.querySelector(`datalist#${id}`)).not.toBeNull();
+    }
   });
 });

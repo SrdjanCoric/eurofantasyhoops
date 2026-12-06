@@ -25,6 +25,23 @@ const PANELS: [Group, string, string][] = [
 ];
 
 /** The owner's Team Card Maker: the squad form, grouped like the card, and the picture beside it. */
+/** Full position names for the name field's placeholder. */
+const POS_NAME: Record<string, string> = { G: "Guard", F: "Forward", C: "Center" };
+
+/** The players of one position, most expensive first, so the usual picks sit at the top of the list. */
+export function byPosition(players: PickOption[], pos: string): PickOption[] {
+  return players
+    .filter((o) => o.slot.pos === pos)
+    .slice()
+    .sort((a, b) => (Number.parseFloat(b.slot.cr) || 0) - (Number.parseFloat(a.slot.cr) || 0));
+}
+
+/** The pick list a name field uses: coaches for the coach slot, the slot's position when it has one, else everyone. */
+export function listFor(group: Group, pos: string): string {
+  if (group === "HC") return "dl-coaches";
+  return pos === "G" || pos === "F" || pos === "C" ? `dl-players-${pos}` : "dl-players";
+}
+
 export default function TeamCardMaker({ players, coaches, example, asOf }: TeamCardData) {
   const [card, setCard] = useState<TeamCard>(example);
   const [message, setMessage] = useState("");
@@ -118,7 +135,7 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
           );
           return (
             <Fragment key={i}>
-              {input("name", { placeholder: isHC ? "Coach name" : "Player name", autoComplete: "off", list: isHC ? "dl-coaches" : "dl-players" })}
+              {input("name", { placeholder: isHC ? "Coach name" : p.pos ? `${POS_NAME[p.pos] ?? "Player"} name or club` : "Player name or club", autoComplete: "off", list: listFor(g, p.pos) })}
               {isHC ? (
                 <>
                   <div />
@@ -175,7 +192,7 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
           <div>
             <h1>Team Card Maker</h1>
             <p>
-              Start typing a player&apos;s name and pick them from the list. Club, number, position, credits and next game fill in by
+              Choose the slot&apos;s position first: the list then shows only that position, most expensive first. Type a name or a club code (e.g. MAD) and pick from the list. Club, number, position, credits and next game fill in by
               themselves. You can change any of them.
             </p>
           </div>
@@ -255,6 +272,13 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
           <option key={i} value={o.label} label={o.hint} />
         ))}
       </datalist>
+      {(["G", "F", "C"] as const).map((pos) => (
+        <datalist key={pos} id={`dl-players-${pos}`}>
+          {byPosition(players, pos).map((o, i) => (
+            <option key={i} value={o.label} label={o.hint} />
+          ))}
+        </datalist>
+      ))}
       <datalist id="dl-coaches">
         {coaches.map((o, i) => (
           <option key={i} value={o.label} label={o.hint} />
