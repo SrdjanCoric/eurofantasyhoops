@@ -121,9 +121,10 @@ def page(ret, ret_to, misses, misses_to) -> dict:
         # "Out for up to three months (11.06)": by 6 Feb at the latest.
         ("BOOKER", "Out of round 16. Out for up to 3 months from 6 Nov: back by 6 Feb 2027.",
          page(None, 28, "unknown", 12)),
-        # "(12.04). Will miss about five months": about 4 May, after the last round.
-        ("GIEDRAITIS", "Out of round 16. Out for about 5 months from 4 Dec: back around 4 May 2027, "
-                       "after the club's last game.", page("after_last_game", None, 23, None)),
+        # "Underwent knee surgery after an injury playing for national team (12.04). Will miss about
+        # five months": 4 Dec dates the surgery, after the injury; the source does not say when the
+        # five months start, so nothing is counted.
+        ("GIEDRAITIS", "Out of round 16. Out for about 5 months.", page(None, None, "unknown", None)),
         # "(11.22) ... out 3 to 4 months": 22 Feb to 22 Mar.
         ("NEBO", "Out of round 16. Out for 3–4 months from 22 Nov: back between 22 Feb 2027 and "
                  "22 Mar 2027.", page(29, 33, 13, 17)),
@@ -278,6 +279,10 @@ def test_the_reason_read_from_a_comment_is_the_one_for_its_latest_round(comment,
         ("Out for 2 weeks after an injury last week (11.20)", "Round 16", il.Return(length="2 weeks")),
         ("Hurt his ankle a few days ago (11.20). Out for 2 weeks", "Round 16", il.Return(length="2 weeks")),
         ("Injured yesterday (11.20), out for 2 weeks", "Round 16", il.Return(length="2 weeks")),
+        # The day dates the surgery, which came after the injury.
+        ("Underwent knee surgery after an injury (11.20). Will miss about two months", "Round 16",
+         il.Return(length="about 2 months")),
+        ("Underwent ankle surgery (11.20), out for 6 weeks", "Round 16", il.Return(length="6 weeks")),
         ("Expected back in round 18", "Round 16", None),                            # no rule reads this
         ("DNP in Rounds 1-15 (coach's decision)", "Round 16", None),
         ("Suffered an Achilles tendon injury", "Out for season", il.Return(season_over=True)),

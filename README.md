@@ -758,7 +758,9 @@ April", "not ... before February"); a length of absence, counted from the commen
 month.day date ("(11.26). Out for 2-3 weeks" gives 10 to 17 December). A length with no such date,
 or with two, stays a length in the note, and so does one whose comment puts the injury before its
 date ("in a national team game last week (12.02)"): that date is when the news was written, and the
-source does not say when the absence starts. "Up to three months" gives only the latest day; "about"
+source does not say when the absence starts. The same holds for a date beside a surgery
+("Underwent knee surgery after an injury ... (12.04). Will miss about five months"): it dates the
+operation, not the start of the absence. "Up to three months" gives only the latest day; "about"
 keeps the single day. The injury page shows a range as a range ("R19–R21", Misses "3–5"), an
 earliest return only as "R21+" and "5+", a latest only as "By R28" and "Up to 12", and a return
 after the club's last game as "After last game"; "Season over" is shown only when the source says

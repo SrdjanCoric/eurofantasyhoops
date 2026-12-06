@@ -426,11 +426,14 @@ _UNTIL = re.compile(r"\buntil\s+", re.I)
 _NOT_BEFORE = re.compile(r"\b(?:not\b[^.]*?\bbefore|no\s+earlier\s+than)\s+", re.I)
 #: BasketNews dates an injury or a piece of news as month.day: "(11.26)".
 _REPORT_DAY = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})(?![\d.])")
-#: Words that put the injury before the comment's date ("in a national team game last week
-#: (12.02)"): the date is then the day the news was written, and the absence's start is not given.
-_BEFORE_THE_DAY = re.compile(
+#: Words that make the comment's date some other day than the injury's: one that puts the injury
+#: before it ("in a national team game last week (12.02)"), so the date is when the news was
+#: written; or a surgery ("Underwent knee surgery after an injury ... (12.04)"), so the date is the
+#: operation's. Either way the source does not say when the absence starts.
+_NOT_THE_START = re.compile(
     r"\b(?:last|past|previous)\s+(?:week|weekend|month)\b|\byesterday\b|\bago\b"
-    r"|\bearlier\s+(?:this|that)\s+(?:week|month)\b",
+    r"|\bearlier\s+(?:this|that)\s+(?:week|month)\b"
+    r"|\bsurg|\bunderw|\boperat",
     re.I,
 )
 
@@ -458,7 +461,8 @@ def report_return(comment: str, round_label: str, today: date | None) -> Return 
     before February"); a length of absence, counted from the row's month.day date when it has
     exactly one ("(11.26). Out for 2-3 weeks"), else kept as a length with no date. A date the
     comment puts the injury before ("last week (12.02)", "a few days ago") is when the news was
-    written, not when the absence starts: the length then stays a length with no date. ``today``
+    written, and one beside a surgery is the operation's, not when the absence starts: the length
+    then stays a length with no date. ``today``
     is the day the page was read; it only places a month or a month.day in its year.
     """
     if _SEASON_OVER.search(f"{comment} {round_label}"):
@@ -483,7 +487,7 @@ def report_return(comment: str, round_label: str, today: date | None) -> Return 
     if span is None:
         return None
     days = _report_days(comment, today) if today is not None else set()
-    if len(days) != 1 or _BEFORE_THE_DAY.search(comment):
+    if len(days) != 1 or _NOT_THE_START.search(comment):
         return Return(length=span.text())
     since = days.pop()
     first, last = returns.dates_after(since, span)
