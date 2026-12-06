@@ -782,18 +782,6 @@
   ],
   "rows": [
    {
-    "club": "BAR",
-    "club_name": null,
-    "next": true,
-    "games": 3,
-    "minutes": 18.955555555555556,
-    "points": 14.333333333333334,
-    "rebounds": 4.666666666666667,
-    "assists": 1.6666666666666667,
-    "max_pir": 18.0,
-    "pir": 14.666666666666666
-   },
-   {
     "club": "TEL",
     "club_name": null,
     "next": false,
@@ -864,6 +852,18 @@
     "assists": 1.0,
     "max_pir": 20.0,
     "pir": 17.666666666666668
+   },
+   {
+    "club": "BAR",
+    "club_name": null,
+    "next": false,
+    "games": 3,
+    "minutes": 18.955555555555556,
+    "points": 14.333333333333334,
+    "rebounds": 4.666666666666667,
+    "assists": 1.6666666666666667,
+    "max_pir": 18.0,
+    "pir": 14.666666666666666
    },
    {
     "club": "BAS",

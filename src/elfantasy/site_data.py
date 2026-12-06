@@ -299,7 +299,7 @@ def build(
     projections_doc = projection_rounds.build(
         projection_rounds.loaded_injuries(state, injuries), now=now, injury_entries=injuries_doc["entries"],
         difficulty_doc=difficulty_doc, player_difficulty_doc=player_difficulty_doc, played=played,
-        codes={p["code"] for p in players})
+        codes={p["code"] for p in players if p["left_club_on"] is None})
     team_advanced_doc = team_advanced.build([c["code"] for c in clubs], state.games, state.team_totals)
     blocks = {
         code: {
@@ -359,7 +359,7 @@ def build(
             price_model.build(
                 season=state.season, history=price_history, identity_doc=identity_doc, lines=state.gamelog,
                 positions=overrides.fantasy(), projections_doc=projections_doc, games=state.games,
-                clubs={p["code"]: p["club"] for p in players}, say=say),
+                clubs={p["code"]: p["club"] for p in players if p["left_club_on"] is None}, say=say),
             history=price_history, played=played, games=games, players=players),
         domestic_file.FILE: domestic_file.build(
             domestic or {}, [c["code"] for c in clubs], state.games,

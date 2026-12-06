@@ -110,7 +110,8 @@ def build(players: list[dict], played: dict[str, list[Line]], games: list[dict],
             "weight_kg": (bio.weight or None) if bio else None,
             **{key: row[key] for key in ROW_FIELDS},
             "spread": player_cards.spread(played.get(code, [])),
-            "next": _next(person["club"], difficulty["clubs"], levels.get(code, {})),
+            # A player who has left his club has no next game (players.json `left_club_on`).
+            "next": None if person["left_club_on"] else _next(person["club"], difficulty["clubs"], levels.get(code, {})),
             "by_round": _by_round(rounds, played.get(code, [])),
             "percentiles": _percentiles(code, groups),
         })

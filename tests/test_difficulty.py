@@ -38,7 +38,8 @@ def game(code: int, rnd: int, home: str, away: str, date: str | None = "2026-12-
 def player(code: str, position: str | None, club: str = "MAD") -> dict:
     """A row as ``players.json`` holds it."""
     return {"code": code, "slug": code.lower(), "fantasy_id": None, "name": code, "surname": code,
-            "club": club, "position": position, "shirt_number": None, "photo_file": None}
+            "club": club, "position": position, "shirt_number": None, "left_club_on": None,
+            "photo_file": None}
 
 
 def line(code: str, *, club: str, opponent: str, home: bool, minutes: float = 20.0, pir: float = 10.0,

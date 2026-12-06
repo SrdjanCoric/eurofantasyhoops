@@ -102,7 +102,8 @@ def _candidates(games: list[dict], lines: list[Line], players: list[dict], injur
     for p in players:
         played = season.get(p["code"], [])
         fixture = fixtures.get(p["club"])
-        if fixture is None or not p["position"] or p["code"] in left_out or len(played) < MIN_GAMES:
+        if (fixture is None or p["left_club_on"] or not p["position"] or p["code"] in left_out
+                or len(played) < MIN_GAMES):
             continue
         last = club_last.get(p["club"], set())
         if sum(1 for l in played if l.game_code in last) < MIN_RECENT:

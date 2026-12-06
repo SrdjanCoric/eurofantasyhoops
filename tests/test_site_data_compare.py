@@ -52,7 +52,7 @@ def game(rnd: int, played: bool = True, home: str = "VIR", away: str = "BAR") ->
 def person(code: str, name: str | None = None, club: str = "VIR") -> dict:
     name = name or f"Sam {code}"
     return {"code": code, "slug": code.lower(), "name": name, "surname": name.split()[-1], "club": club,
-            "position": "Forward", "fantasy_id": None}
+            "position": "Forward", "fantasy_id": None, "left_club_on": None}
 
 
 def fixture(game_code: int, rnd: int, opponent: str = "BAR", home: bool = True, level: int | None = 3) -> dict:

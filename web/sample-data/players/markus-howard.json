@@ -661,18 +661,6 @@
   ],
   "rows": [
    {
-    "club": "ZAL",
-    "club_name": null,
-    "next": true,
-    "games": 5,
-    "minutes": 24.60333333333333,
-    "points": 15.4,
-    "rebounds": 1.4,
-    "assists": 1.8,
-    "max_pir": 17.0,
-    "pir": 9.8
-   },
-   {
     "club": "MAD",
     "club_name": null,
     "next": false,
@@ -767,6 +755,18 @@
     "assists": 1.6,
     "max_pir": 26.0,
     "pir": 11.2
+   },
+   {
+    "club": "ZAL",
+    "club_name": null,
+    "next": false,
+    "games": 5,
+    "minutes": 24.60333333333333,
+    "points": 15.4,
+    "rebounds": 1.4,
+    "assists": 1.8,
+    "max_pir": 17.0,
+    "pir": 9.8
    },
    {
     "club": "PAR",

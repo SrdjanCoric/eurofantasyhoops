@@ -146,6 +146,18 @@ def test_only_regulars_of_clubs_playing_in_the_round_with_a_position_can_be_pick
         assert sorted(codes(doc[name])) == ["BACK", "REGULAR"]
 
 
+def test_a_player_who_has_left_his_club_is_left_out_of_all_three_lists():
+    world = World()
+    world.add("STAYED", "MAD")
+    world.add("LEFT", "MAD", pir=30.0)
+    world.players[-1]["left_club_on"] = "2026-12-03"
+
+    doc = world.build()
+
+    for name in ("difficulty", "defence", "value"):
+        assert codes(doc[name]) == ["STAYED"]
+
+
 def test_a_player_listed_out_or_not_in_squad_is_left_out_of_all_three_lists_and_other_statuses_stay():
     world = World()
     for code, status in [("OUT", "out"), ("NIS", "not_in_squad"), ("DOUBT", "doubtful"), ("GTD", "gtd"),
