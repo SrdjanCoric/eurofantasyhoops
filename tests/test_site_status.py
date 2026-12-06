@@ -162,15 +162,14 @@ def test_when_nobody_qualifies_the_leaders_are_empty_but_avg_pir_is_shown():
     assert status["avg_pir"] == 20.0
 
 
-def test_leaders_are_ordered_by_rounded_average_then_games_then_unrounded_average_then_name():
+def test_leaders_are_ordered_by_exact_average_then_games_then_name():
     lines = (
         games_of("LOW", [5] * 5)
         + games_of("TOP", [30] * 5)
-        # 12.04 and 12.0 round to the same 12.0: the one with more games goes first.
-        + games_of("MORE", [12] * 6)
+        # 12.04 is above 12.0, though both show 12.0.
         + games_of("HIGHER", [12, 12, 12, 12, 12.2])
-        # Same rounded average and games: the higher unrounded average goes first.
-        + games_of("LOWER", [12, 12, 12, 12, 12.1])
+        + games_of("MORE", [12] * 6)
+        + games_of("FEWER", [12] * 5)
         # Level on everything: display name A to Z, ignoring case and accents.
         + games_of("BOB", [8] * 5) + games_of("ANNA", [8] * 5)
         + games_of("EMMA", [7] * 5) + games_of("EMILE", [7] * 5)
@@ -181,17 +180,21 @@ def test_leaders_are_ordered_by_rounded_average_then_games_then_unrounded_averag
     status = build(played_rounds(6), lines, names)
 
     assert [entry["code"] for entry in status["leaders"]] == [
-        "TOP", "MORE", "HIGHER", "LOWER", "ANNA", "BOB", "EMILE", "EMMA", "LOW",
+        "TOP", "HIGHER", "MORE", "FEWER", "ANNA", "BOB", "EMILE", "EMMA", "LOW",
     ]
-    assert status["leaders"][1] == {"code": "MORE", "avg_pir": 12.0, "games": 6}
+    assert status["leaders"][2] == {"code": "MORE", "avg_pir": 12.0, "games": 6}
 
 
-def test_at_most_twelve_leaders_are_listed():
+def test_twelve_places_are_listed_and_everyone_level_with_the_twelfth():
     lines = [l for n in range(14) for l in games_of(f"P{n:02d}", [float(n)] * 5)]
 
     status = build(played_rounds(5), lines)
 
     assert [entry["code"] for entry in status["leaders"]] == [f"P{n:02d}" for n in range(13, 1, -1)]
+
+    lines += games_of("Q02", [2.0] * 5)
+    status = build(played_rounds(5), lines)
+    assert [entry["code"] for entry in status["leaders"]][-2:] == ["P02", "Q02"]
 
 
 # --- The games of each round and the first tip-off -------------------------------------

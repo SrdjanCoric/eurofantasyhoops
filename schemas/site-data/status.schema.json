@@ -16,8 +16,7 @@
     "min_games": {"type": "integer", "minimum": 0, "description": "Player games a leader needs: 5, or the number of rounds with a played game when that is fewer."},
     "leaders": {
       "type": "array",
-      "maxItems": 12,
-      "description": "Up to 12 PIR leaders: rounded average first, then more games, then unrounded average, then display name A to Z. Best PIR is the first entry's avg_pir.",
+      "description": "The 12 best places among PIR leaders and anyone exactly level with the twelfth (the site's ranking rule): unrounded average first, then more games, then display name A to Z. Best PIR is the first entry's avg_pir.",
       "items": {
         "type": "object",
         "additionalProperties": false,
