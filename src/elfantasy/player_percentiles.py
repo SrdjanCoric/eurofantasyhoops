@@ -11,7 +11,7 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from . import player_cards
+from . import player_cards, ranking
 from .gamelog import Line
 
 MIN_GAMES = 5
@@ -27,6 +27,8 @@ def percentile(value: float, others: list[float]) -> int | None:
     """His percentile against ``others`` (the group without him); None when the group has no one else."""
     if not others:
         return None
+    # The shared ranking rule: exact values, so float noise never splits players who are level.
+    value, others = ranking.exact(value), [ranking.exact(other) for other in others]
     lower = sum(other < value for other in others)
     same = sum(other == value for other in others)
     # Exact fractions, so 87.5 rounds up to 88 and never lands a hair below the half.

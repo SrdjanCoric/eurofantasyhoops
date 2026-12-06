@@ -172,6 +172,17 @@ def test_each_percentile_ranks_him_among_all_ranked_players_with_ties_counting_h
     assert entry(doc, "C")["percentiles"]["minutes"] == 100
 
 
+def test_steals_and_blocks_are_added_before_dividing_so_players_exactly_level_stay_level():
+    # A: 1 steal and 11 blocks in 15 games; B: 12 steals. Both have 0.8 a game, but
+    # 1/15 + 11/15 is 0.7999999999999999 in floats.
+    lines = [line("A", r, steals=float(r == 1), blocks=float(r <= 11)) for r in range(1, 16)]
+    lines += [line("B", r, steals=float(r <= 12)) for r in range(1, 16)]
+
+    doc = build(lines, games=[game(r) for r in range(1, 16)])
+
+    assert entry(doc, "A")["percentiles"]["steals_blocks"] == entry(doc, "B")["percentiles"]["steals_blocks"] == 50
+
+
 def test_a_missing_value_has_no_percentile_and_is_left_out_of_the_others_group():
     doc = build(ranked_season(A=dict(pir=30.0), B=dict(pir=20.0), C=dict(pir=10.0)),
                 prices={"A": 10.0, "C": 10.0})
