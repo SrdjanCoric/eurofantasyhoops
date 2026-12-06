@@ -306,6 +306,10 @@ export type ClubRosterRow = {
   blocks: number | null;
   true_shooting_pct: number | null;
   small_sample: boolean;
+  /** The fantasy game's own score per game over his games for this club; null with none. */
+  fantasy_points: number | null;
+  /** The same over the last five of those games. */
+  last5: number | null;
 };
 /** One club of club-pages.json: header facts, record, place, next games, last ten results, leaders, injury entries and roster. */
 export type ClubPageData = {

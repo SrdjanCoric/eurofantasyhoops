@@ -58,7 +58,7 @@ export type LeaderRow = { label: string; player: { name: string; href: string } 
 
 export type RatingTile = { label: string; value: string };
 
-/** The all-players.json numbers the roster repeats, so both tables always agree; null when the player has no row there. */
+/** The roster's fantasy columns: credits and ownership from all-players.json, the points over his games for this club (fantasy points per credit is those points over his credits); null when not known. */
 export type RosterFantasy = { [K in "credits" | "fantasy_points" | "last5" | "points_per_credit" | "ownership_pct"]: AllPlayersRow[K] | null };
 
 export type RosterRow = Omit<ClubRosterRow, "player_code"> & RosterFantasy & {
@@ -311,15 +311,16 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
 
   const entries = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
   const fantasy = new Map(data.allPlayers.players.map((r) => [r.code, r]));
+  // Every number but credits and ownership counts only his games for this club, as club-pages.json
+  // gives them: a player who changed clubs shows what he did here.
   const rows = page.roster.map(({ player_code, ...numbers }): RosterRow => {
     const p = players.get(player_code)!;
     const f = fantasy.get(player_code);
+    const credits = f?.credits ?? null;
     return {
       ...numbers,
-      credits: f?.credits ?? null,
-      fantasy_points: f?.fantasy_points ?? null,
-      last5: f?.last5 ?? null,
-      points_per_credit: f?.points_per_credit ?? null,
+      credits,
+      points_per_credit: numbers.fantasy_points !== null && credits ? numbers.fantasy_points / credits : null,
       ownership_pct: f?.ownership_pct ?? null,
       code: player_code,
       name: p.name,

@@ -16,7 +16,7 @@
   },
   "$defs": {
     "id": {"type": "string", "pattern": "^E\\d{4}-\\d+$", "description": "A game's id in games.json."},
-    "average": {"type": ["number", "null"], "description": "Per-game average over the games he played this season (minutes above zero), unrounded; null when he has played none."},
+    "average": {"type": ["number", "null"], "description": "Per-game average over the games he played this season for this club (minutes above zero), unrounded; null when he has played none."},
     "leader": {
       "anyOf": [
         {
@@ -112,10 +112,10 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["player_code", "games", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks", "true_shooting_pct", "small_sample"],
+            "required": ["player_code", "games", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks", "true_shooting_pct", "small_sample", "fantasy_points", "last5"],
             "properties": {
               "player_code": {"type": "string", "minLength": 1, "description": "League player code, a code in players.json."},
-              "games": {"type": "integer", "minimum": 0, "description": "Games he played this season (minutes above zero), for any club."},
+              "games": {"type": "integer", "minimum": 0, "description": "Games he played this season (minutes above zero) for this club; games for another club before a move are not counted here or in the averages."},
               "minutes": {"$ref": "#/$defs/average"},
               "pir": {"$ref": "#/$defs/average"},
               "points": {"$ref": "#/$defs/average"},
@@ -124,7 +124,9 @@
               "steals": {"$ref": "#/$defs/average"},
               "blocks": {"$ref": "#/$defs/average"},
               "true_shooting_pct": {"type": ["number", "null"], "description": "points ÷ (2 × (field-goal attempts + 0.44 × free-throw attempts)) × 100 from season totals; null when he tried no shot or has played no game, never 0."},
-              "small_sample": {"type": "boolean", "description": "True when he has played fewer than 8 games."}
+              "small_sample": {"type": "boolean", "description": "True when he has played fewer than 8 games."},
+              "fantasy_points": {"type": ["number", "null"], "description": "The fantasy game's own score per game over these games, unrounded; null when he has played none."},
+              "last5": {"type": ["number", "null"], "description": "The fantasy game's own score per game over the last five of these games by tip-off (fewer when he has fewer), unrounded; null when he has played none."}
             }
           }
         }

@@ -138,12 +138,21 @@ def _row(code: str, lines: list[Line]) -> dict:
         **{key: sum(number(l) for l in lines) / count if count else None for key, number in AVERAGES.items()},
         "true_shooting_pct": _true_shooting(lines) if count else None,
         "small_sample": tags_and_roles.small_sample(count),
+        # The fantasy game's own score per game, over the same games; his last 5 are the last five
+        # of them by tip-off.
+        "fantasy_points": sum(l.game_points for l in lines) / count if count else None,
+        "last5": sum(l.game_points for l in lines[-5:]) / len(lines[-5:]) if count else None,
     }
 
 
 def _roster(club: str, players: Iterable[Player], played: Mapping[str, list[Line]],
             names: Mapping[str, str]) -> list[dict]:
-    rows = [_row(p.code, played.get(p.code, [])) for p in players if p.active and p.team_code == club and p.code in names]
+    """Each active player's row over the games he played for this club only: a player who changed
+    clubs shows this club's games, as the roster's heading says."""
+    rows = [
+        _row(p.code, [l for l in played.get(p.code, []) if l.team_code == club])
+        for p in players if p.active and p.team_code == club and p.code in names
+    ]
     return sorted(rows, key=lambda r: (r["pir"] is None, -(r["pir"] or 0.0), _name_key(names[r["player_code"]]), r["player_code"]))
 
 

@@ -193,8 +193,11 @@ describe("the Roster card's fantasy columns", () => {
   it("sorts by the unrounded value, so two players shown alike keep their true order", () => {
     const props = clubProps("BAS", (d) => {
       const code = (name: string) => d.players.find((x) => x.name === name)!.code;
-      d.allPlayers.players.find((p) => p.code === code("Kenneth Faried"))!.points_per_credit = 9.004;
-      d.allPlayers.players.find((p) => p.code === code("Chris Duarte"))!.points_per_credit = 9.001;
+      // 18.008 / 2 = 9.004 and 18.002 / 2 = 9.001: both show 9.00.
+      for (const [name, points] of [["Kenneth Faried", 18.008], ["Chris Duarte", 18.002]] as const) {
+        d.allPlayers.players.find((p) => p.code === code(name))!.credits = 2;
+        d.clubPages.clubs.BAS.roster.find((r) => r.player_code === code(name))!.fantasy_points = points;
+      }
     });
     const { header, names } = roster(1280, props);
     fireEvent.click(header("Fantasy pts/cr"));
