@@ -3,9 +3,9 @@
 Most figures are per game: the season total over the games the player was on court. Best game is
 his highest fantasy points in one game, double-doubles a count, and plus-minus is per game over his
 games with a feed plus-minus. A player is one league code, so a player who changed clubs counts
-once across both. Lists are ordered on the exact figure, not the one shown, and a player's rank is
-one more than the number of qualifying players with a higher exact figure, so players exactly
-level share a rank. The site only shows these lists; every rule is applied here.
+once across both. Lists follow the site's ranking rule (:mod:`.ranking`): ordered on the exact
+figure, players exactly level share a rank, and a player level with the fifth is listed too. The
+site only shows these lists; every rule is applied here.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Callable
 
+from . import ranking
 from .gamelog import Line
 from .player_records import _is_double_double
 from .site_status import _name_key
@@ -45,23 +46,12 @@ def _top(season: dict[str, list[Line]], number: Callable[[Line], float], names: 
     return _ranked(rows, names)
 
 
-def _exact(value: float) -> float:
-    """A figure as ranks compare it: a season average to nine decimals, so two averages that are
-    the same number are level even when float sums of minutes differ in the last bit."""
-    return round(value, 9)
-
-
-def _rank(value: float, values: list[float]) -> int:
-    """1 + how many of ``values`` are higher than ``value``."""
-    return 1 + sum(1 for other in values if other > value)
-
-
 def _ranked(rows: list[tuple[str, float, int]], names: dict[str, str]) -> list[dict]:
-    rows.sort(key=lambda r: (-_exact(r[1]), -r[2], _name_key(names[r[0]])))
-    exact = [_exact(r[1]) for r in rows]
+    """``(code, average, games)`` ranked on the average; inside a shared rank, more games first."""
     return [
-        {"player_code": code, "value": round(avg, 1), "games": count, "rank": _rank(_exact(avg), exact)}
-        for code, avg, count in rows[:TOP]
+        {"player_code": code, "value": round(avg, 1), "games": count, "rank": place}
+        for place, (code, avg, count) in ranking.ranked(
+            rows, lambda r: r[1], top=TOP, then=lambda r: (-r[2], _name_key(names[r[0]])))
     ]
 
 
@@ -71,17 +61,16 @@ def _best_game(season: dict[str, list[Line]], names: dict[str, str], season_code
         if len(played) < MIN_GAMES:
             continue
         # Level games: the earlier round, then the lower game code.
-        top = min(played, key=lambda l: (-_exact(l.game_points), l.round_number, l.game_code))
+        top = min(played, key=lambda l: (-ranking.exact(l.game_points), l.round_number, l.game_code))
         best.append((code, top, len(played)))
-    best.sort(key=lambda r: (-_exact(r[1].game_points), -r[1].pir, _name_key(names[r[0]])))
-    exact = [_exact(top.game_points) for _, top, _ in best]
     return [
         {
             "player_code": code, "value": round(top.game_points, 1), "games": count,
-            "rank": _rank(_exact(top.game_points), exact), "round": top.round_number,
+            "rank": place, "round": top.round_number,
             "opponent": top.opponent, "home": top.home, "game": f"{season_code}-{top.game_code}",
         }
-        for code, top, count in best[:TOP]
+        for place, (code, top, count) in ranking.ranked(
+            best, lambda r: r[1].game_points, top=TOP, then=lambda r: (-r[1].pir, _name_key(names[r[0]])))
     ]
 
 
@@ -92,11 +81,10 @@ def _double_doubles(season: dict[str, list[Line]], names: dict[str, str]) -> lis
         if len(played) >= MIN_GAMES
     ]
     rows = [r for r in rows if r[1] > 0]
-    rows.sort(key=lambda r: (-r[1], r[2], _name_key(names[r[0]])))
-    counts = [r[1] for r in rows]
     return [
-        {"player_code": code, "value": count, "games": games, "rank": _rank(count, counts)}
-        for code, count, games in rows[:TOP]
+        {"player_code": code, "value": count, "games": games, "rank": place}
+        for place, (code, count, games) in ranking.ranked(
+            rows, lambda r: r[1], top=TOP, then=lambda r: (r[2], _name_key(names[r[0]])))
     ]
 
 

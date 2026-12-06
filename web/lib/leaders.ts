@@ -60,6 +60,8 @@ export type LeaderStat = {
 
 export type LeadersProps = {
   stats: LeaderStat[];
+  /** "min 5 games": the games a player needs to be listed (leaders.json min_games), stated on the card. */
+  minimum: string;
 };
 
 /** The all-players column of the same number, where the table has one. */
@@ -116,5 +118,5 @@ export function leadersProps(data: SiteData, photo: (file: string | null) => str
       empty: qualifies ? "No player qualifies yet." : `No player has played ${minGames} games yet.`,
     };
   });
-  return { stats };
+  return { stats, minimum: `min ${minGames} ${minGames === 1 ? "game" : "games"}` };
 }

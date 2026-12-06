@@ -7,7 +7,7 @@ import { FIRST_STAT, fullListHref, type LeadersProps } from "@/lib/leaders";
 import type { LeaderKey } from "@/lib/site-data";
 
 /** The dashboard's "Season leaders" card: a statistic picker over its top five. A collapsible section on a phone. */
-export default function SeasonLeadersCard({ stats }: LeadersProps) {
+export default function SeasonLeadersCard({ stats, minimum }: LeadersProps) {
   const [key, setKey] = useState<LeaderKey>(FIRST_STAT);
   const chosen = stats.find((s) => s.key === key)!;
   return (
@@ -61,6 +61,7 @@ export default function SeasonLeadersCard({ stats }: LeadersProps) {
         </div>
       )}
       <p className="leaders-more">
+        <span className="cs leaders-min">{minimum}</span>
         <a className="backlink" href={fullListHref(key)}>
           Full list →
         </a>

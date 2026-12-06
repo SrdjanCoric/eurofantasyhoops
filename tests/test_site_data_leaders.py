@@ -100,7 +100,6 @@ def _full_doc() -> dict:
         (lambda d: d.update(min_games=5.5), "$.min_games"),
         (lambda d: d["stats"].pop("fpt"), "$.stats"),
         (lambda d: d["stats"].update(tov=[]), "$.stats"),
-        (lambda d: d["stats"].update(reb=d["stats"]["reb"] * 6), "$.stats.reb"),
         (lambda d: d["stats"]["reb"][0].pop("games"), "$.stats.reb[0]"),
         (lambda d: d["stats"]["reb"][0].update(extra=1), "$.stats.reb[0]"),
         (lambda d: d["stats"]["reb"][0].update(value="8.9"), "$.stats.reb[0].value"),

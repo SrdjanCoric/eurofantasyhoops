@@ -96,6 +96,16 @@ describe("the Season leaders card", () => {
     expect(rows()[0].querySelector(".av.ph")).toHaveTextContent("JV");
   });
 
+  it("states the games a player needs to be listed, which leaders.json gives", () => {
+    expect(renderCard().card().querySelector(".leaders-min")).toHaveTextContent(/^min 5 games$/);
+    expect(renderCard(props((d) => (d.leaders.min_games = 1))).card().querySelector(".leaders-min")).toHaveTextContent(/^min 1 game$/);
+  });
+
+  it("shows every player level with the fifth, with the shared rank", () => {
+    const { rows } = renderCard(props((d) => d.leaders.stats.reb.push({ ...d.leaders.stats.reb[4], player_code: d.leaders.stats.pir[0].player_code })));
+    expect(rows().map((a) => a.querySelector(".rk")?.textContent)).toEqual(["1", "1", "3", "4", "5", "5"]);
+  });
+
   it("writes a whole figure with one decimal", () => {
     const { rows } = renderCard(props((d) => (d.leaders.stats.reb[0].value = 9)));
     expect(rows()[0].querySelector(".val")).toHaveTextContent(/^9\.0$/);

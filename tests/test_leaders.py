@@ -113,6 +113,30 @@ def test_the_first_five_by_the_figure_highest_first():
     assert [r["value"] for r in doc["stats"]["reb"]] == [6.0, 5.0, 4.0, 3.0, 2.0]
 
 
+def test_players_level_with_the_fifth_are_all_listed_with_the_shared_rank():
+    lines = [l for i, code in enumerate("ABCDEFG") for l in games(code, 5, rebounds=float(min(i, 2)))]
+
+    doc = build(lines)
+
+    # C to G are level at 2.0: all five share 1st, and B (1.0) would be 6th.
+    assert [(r["player_code"], r["rank"]) for r in doc["stats"]["reb"]] == [
+        ("C", 1), ("D", 1), ("E", 1), ("F", 1), ("G", 1)]
+    level = [l for i, code in enumerate("ABCDEFG") for l in games(code, 5, rebounds=float(i >= 3))]
+    assert [(r["player_code"], r["rank"]) for r in build(level)["stats"]["reb"]] == [
+        ("D", 1), ("E", 1), ("F", 1), ("G", 1), ("A", 5), ("B", 5), ("C", 5)]
+
+
+def test_best_game_lists_every_player_level_with_the_fifth():
+    lines = [l for code in "ABCDEFG" for l in games(code, 5, pir=1)]
+    for i, pir in enumerate((40, 35, 30, 25, 20, 20, 20)):
+        lines[5 * i] = dataclasses.replace(lines[5 * i], pir=pir)
+
+    doc = build(lines)
+
+    assert [(r["player_code"], r["rank"]) for r in doc["stats"]["best_game"]] == [
+        ("A", 1), ("B", 2), ("C", 3), ("D", 4), ("E", 5), ("F", 5), ("G", 5)]
+
+
 def test_fewer_than_five_qualifiers_are_all_listed():
     doc = build(games("A", 5, assists=2) + games("B", 6, assists=3))
 
