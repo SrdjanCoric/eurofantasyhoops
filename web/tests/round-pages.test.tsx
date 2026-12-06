@@ -134,6 +134,8 @@ describe("a past round page", () => {
       expect(text(row)).toContain(`${expected[i].fantasy_points.toFixed(1)} fantasy pts`);
       expect(text(row)).toContain(`${expected[i].pir} PIR`);
     });
+    // The fourth and fifth are level on fantasy points, so both show 4.
+    expect(rows.map((r) => r.querySelector(".rk")!.textContent)).toEqual(["1", "2", "3", "4", "4"]);
   });
 
   it("shows the round's six awards with their winners, and No winner for an award nobody won", async () => {

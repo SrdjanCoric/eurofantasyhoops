@@ -23,25 +23,25 @@
         "round": {"type": "integer", "minimum": 1},
         "top_scorers": {
           "type": "array",
-          "maxItems": 5,
           "items": {"$ref": "#/$defs/scorer"},
-          "description": "Up to five players with the most fantasy points in the round: fantasy points at one decimal highest first, then higher PIR, then display name A to Z ignoring capitals and accents."
+          "description": "The players with the most fantasy points in the round, ranked on the exact fantasy points: the five best ranks, so every player level with the fifth is listed too; inside a shared rank, higher PIR, then display name A to Z ignoring capitals and accents."
         },
         "best_value": {
           "type": ["array", "null"],
           "minItems": 1,
-          "maxItems": 5,
           "items": {"$ref": "#/$defs/value"},
-          "description": "Up to five players with the most fantasy points per credit at their price at the start of the round, among players with 15 minutes or more in it and a price above 0 for it: ratio at two decimals highest first, then more fantasy points at one decimal, then display name A to Z. Null when no such player has a price for the round."
+          "description": "The players with the most fantasy points per credit at their price at the start of the round, among players with 15 minutes or more in it and a price above 0 for it, ranked on the exact ratio: the five best ranks, so every player level with the fifth is listed too; inside a shared rank, more fantasy points, then display name A to Z. Null when no such player has a price for the round."
         }
       }
     },
+    "rank": {"type": "integer", "minimum": 1, "description": "1 plus the number of players of the round with a higher exact figure in this list; players exactly level share it."},
     "scorer": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player_code", "club", "fantasy_points", "pir", "minutes"],
+      "required": ["player_code", "rank", "club", "fantasy_points", "pir", "minutes"],
       "properties": {
         "player_code": {"$ref": "#/$defs/code", "description": "League player code."},
+        "rank": {"$ref": "#/$defs/rank"},
         "club": {"$ref": "#/$defs/code", "description": "League code of the club he played for in the round."},
         "fantasy_points": {"type": "number", "description": "His fantasy points in the round, to one decimal."},
         "pir": {"type": "integer", "description": "His PIR in the round."},
@@ -51,9 +51,10 @@
     "value": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player_code", "club", "fantasy_points", "credits", "ratio"],
+      "required": ["player_code", "rank", "club", "fantasy_points", "credits", "ratio"],
       "properties": {
         "player_code": {"$ref": "#/$defs/code", "description": "League player code."},
+        "rank": {"$ref": "#/$defs/rank"},
         "club": {"$ref": "#/$defs/code", "description": "League code of the club he played for in the round."},
         "fantasy_points": {"type": "number", "description": "His fantasy points in the round, to one decimal."},
         "credits": {"type": "number", "exclusiveMinimum": 0, "description": "His price at the start of the round."},

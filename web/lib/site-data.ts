@@ -88,9 +88,9 @@ export type RoundAwardsData = {
 export type RoundPagesData = {
   rounds: {
     round: number;
-    top_scorers: { player_code: string; club: string; fantasy_points: number; pir: number; minutes: number }[];
+    top_scorers: { player_code: string; rank: number; club: string; fantasy_points: number; pir: number; minutes: number }[];
     /** Null when no player with 15 or more minutes has a price for the round. */
-    best_value: { player_code: string; club: string; fantasy_points: number; credits: number; ratio: number }[] | null;
+    best_value: { player_code: string; rank: number; club: string; fantasy_points: number; credits: number; ratio: number }[] | null;
   }[];
 };
 type LeaderRowData = { player_code: string; value: number; games: number; rank: number };

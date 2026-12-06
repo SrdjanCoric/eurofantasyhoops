@@ -13,7 +13,8 @@ export const noPrices = (round: number) => `No prices recorded for round ${round
 
 export type ResultClub = { code: string; name: string; abbr: string; crest: string | null };
 export type ResultGame = { id: string; home: ResultClub; away: ResultClub; score: [number, number] | null };
-export type RoundPlayer = { name: string; href: string; photo: string | null; club: string };
+/** rank: the place round-pages.json gives; players exactly level share it. */
+export type RoundPlayer = { name: string; href: string; photo: string | null; club: string; rank: number };
 export type TopScorer = RoundPlayer & { fantasyPoints: string; pir: string };
 export type ValueRow = RoundPlayer & { credits: string; ratio: string };
 export type RoundAward = { name: string; meaning: string; winners: { name: string; href: string }[]; value: string | null };
@@ -43,7 +44,7 @@ export function pastRoundPageProps(data: SiteData, round: number, image: (file: 
     if (!c) throw new Error(`Round ${round} names club ${code}, which clubs.json does not hold`);
     return { code, name: c.short_name, abbr: c.fantasy_code, crest: image(c.crest_file) };
   };
-  const player = (code: string, clubCode: string): RoundPlayer => {
+  const player = (code: string, clubCode: string): Omit<RoundPlayer, "rank"> => {
     const p = players.get(code);
     if (!p) throw new Error(`Round ${round} names player ${code}, which players.json does not hold`);
     return { name: p.name, href: `/player/${p.slug}/`, photo: smallPhoto(p, image), club: club(clubCode).name };
@@ -59,6 +60,7 @@ export function pastRoundPageProps(data: SiteData, round: number, image: (file: 
     }));
   const topScorers = entry.top_scorers.map((r) => ({
     ...player(r.player_code, r.club),
+    rank: r.rank,
     fantasyPoints: numberText(r.fantasy_points, 1),
     pir: numberText(r.pir, 0),
   }));
@@ -77,6 +79,7 @@ export function pastRoundPageProps(data: SiteData, round: number, image: (file: 
     entry.best_value &&
     entry.best_value.map((r) => ({
       ...player(r.player_code, r.club),
+      rank: r.rank,
       credits: numberText(r.credits, 1),
       ratio: numberText(r.ratio, 2),
     }));

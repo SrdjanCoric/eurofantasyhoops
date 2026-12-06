@@ -5,15 +5,17 @@ The finished rounds are the round awards' (:func:`.round_awards.finished_rounds`
 the awards always agree. A player's numbers in a round are the sums of his lines with minutes above
 0 in its played games, so a double round counts both; his club is the one he played for in it.
 
-Top scorers are compared on fantasy points at one decimal, as the page shows them. Fantasy points
-per credit use his price at the start of that round from the price history and the Best value
-award's 15-minute floor; with no eligible player priced for the round the list is ``None``.
+Both lists follow the site's ranking rule (:mod:`.ranking`): ordered on the exact figure, players
+exactly level share a rank, and a player level with the fifth is listed too. Fantasy points per
+credit use his price at the start of that round from the price history and the Best value award's
+15-minute floor; with no eligible player priced for the round the list is ``None``.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
+from . import ranking
 from .gamelog import Line
 from .round_awards import VALUE_MIN_MINUTES, finished_rounds
 from .round_preview import one_decimal
@@ -44,11 +46,11 @@ def _players(lines: list[Line], game_codes: set[int]) -> list[_Round]:
 
 
 def _top_scorers(players: list[_Round], name) -> list[dict]:
-    ranked = sorted(players, key=lambda p: (-one_decimal(p.fantasy_points), -p.pir, *name(p)))
     return [
-        {"player_code": p.code, "club": p.club, "fantasy_points": one_decimal(p.fantasy_points),
+        {"player_code": p.code, "rank": place, "club": p.club, "fantasy_points": one_decimal(p.fantasy_points),
          "pir": round(p.pir), "minutes": one_decimal(p.minutes)}
-        for p in ranked[:TOP]
+        for place, p in ranking.ranked(players, lambda p: p.fantasy_points, top=TOP,
+                                       then=lambda p: (-p.pir, *name(p)))
     ]
 
 
@@ -56,12 +58,12 @@ def _best_value(players: list[_Round], prices: dict[str, float], name) -> list[d
     eligible = [p for p in players if p.minutes >= VALUE_MIN_MINUTES and prices.get(p.code, 0) > 0]
     if not eligible:
         return None
-    ratio = lambda p: round(p.fantasy_points / prices[p.code], 2)  # noqa: E731
-    ranked = sorted(eligible, key=lambda p: (-ratio(p), -one_decimal(p.fantasy_points), *name(p)))
+    ratio = lambda p: p.fantasy_points / prices[p.code]  # noqa: E731
     return [
-        {"player_code": p.code, "club": p.club, "fantasy_points": one_decimal(p.fantasy_points),
-         "credits": prices[p.code], "ratio": ratio(p)}
-        for p in ranked[:TOP]
+        {"player_code": p.code, "rank": place, "club": p.club, "fantasy_points": one_decimal(p.fantasy_points),
+         "credits": prices[p.code], "ratio": round(ratio(p), 2)}
+        for place, p in ranking.ranked(eligible, ratio, top=TOP,
+                                       then=lambda p: (-ranking.exact(p.fantasy_points), *name(p)))
     ]
 
 

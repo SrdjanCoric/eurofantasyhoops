@@ -51,9 +51,9 @@ export default function PastRoundPage({ round, nav, games, topScorers, awards, v
       </CollapsibleSection>
       <CollapsibleSection {...section("rd-top", "Top fantasy scorers", summaries.top)} className="card rd-top">
         <div className="list">
-          {topScorers.map((p, i) => (
+          {topScorers.map((p) => (
             <a key={p.href} className="lr" href={p.href}>
-              <span className="rk">{i + 1}</span>
+              <span className="rk">{p.rank}</span>
               <PlayerPhoto name={p.name} src={p.photo} />
               <span className="txt">
                 <span className="nm">{p.name}</span>
@@ -95,9 +95,9 @@ export default function PastRoundPage({ round, nav, games, topScorers, awards, v
           <p className="empty-line">{noPrices(round)}</p>
         ) : (
           <div className="list">
-            {value.map((p, i) => (
+            {value.map((p) => (
               <a key={p.href} className="lr" href={p.href}>
-                <span className="rk">{i + 1}</span>
+                <span className="rk">{p.rank}</span>
                 <PlayerPhoto name={p.name} src={p.photo} />
                 <span className="txt">
                   <span className="nm">{p.name}</span>
