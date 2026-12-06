@@ -17,7 +17,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Callable, Iterable, Mapping
 
-from . import injury_list, standings, tags_and_roles
+from . import injury_list, ranking, standings, tags_and_roles
 from .gamelog import Line
 from .models import Coach, Game, Player, Team
 from .round_preview import STATUS_ORDER, recase, venue_city
@@ -158,14 +158,18 @@ def _roster(club: str, players: Iterable[Player], played: Mapping[str, list[Line
 
 
 def _leaders(roster: list[dict], club_games: int, names: Mapping[str, str]) -> dict:
-    """The best average per statistic among players with enough games; ties: more games, then name.
+    """The best average per statistic among players with enough games, by the site's ranking rule
+    (:mod:`.ranking`): every player exactly level on it leads, more games first, then name.
     ``min_games`` is the games a player needs, which the card states."""
     needed = max(1, min(MIN_GAMES, club_games))
     candidates = [r for r in roster if r["games"] >= needed]
     leaders: dict = {"min_games": needed}
     for stat in LEADERS:
-        ranked = sorted(candidates, key=lambda r: (-r[stat], -r["games"], _name_key(names[r["player_code"]]), r["player_code"]))
-        leaders[stat] = {"player_code": ranked[0]["player_code"], "value": ranked[0][stat]} if ranked else None
+        first = ranking.ranked(candidates, lambda r: r[stat], top=1,
+                               then=lambda r: (-r["games"], _name_key(names[r["player_code"]]), r["player_code"]))
+        leaders[stat] = (
+            {"player_codes": [r["player_code"] for _, r in first], "value": first[0][1][stat]} if first else None
+        )
     return leaders
 
 

@@ -136,22 +136,45 @@ function Leaders({ rows, summary, minimum }: ClubPageProps["leaders"]) {
     >
       <div className="list gap leaders">
         {rows.map((r) => {
-          const name = (
-            <span className="nm">
-              <span className="k">{r.label}</span> · {r.player === null ? r.value : r.player.name}
+          if (r.players.length === 0) {
+            return (
+              <div className="lr sunk" key={r.label}>
+                <span className="nm">
+                  <span className="k">{r.label}</span> · {r.value}
+                </span>
+              </div>
+            );
+          }
+          const value = (
+            <span className="val">
+              <span className="pirchip">{r.value}</span>
             </span>
           );
-          return r.player === null ? (
+          if (r.players.length === 1) {
+            const [player] = r.players;
+            return (
+              <a className="lr sunk" href={player.href} key={r.label}>
+                <span className="nm">
+                  <span className="k">{r.label}</span> · {player.name}
+                </span>
+                {value}
+              </a>
+            );
+          }
+          // Players exactly level all lead: one row, each name its own link.
+          return (
             <div className="lr sunk" key={r.label}>
-              {name}
-            </div>
-          ) : (
-            <a className="lr sunk" href={r.player.href} key={r.label}>
-              {name}
-              <span className="val">
-                <span className="pirchip">{r.value}</span>
+              <span className="nm">
+                <span className="k">{r.label}</span> ·{" "}
+                {r.players.map((p, i) => (
+                  <span key={p.href}>
+                    {i > 0 && " / "}
+                    <a href={p.href}>{p.name}</a>
+                  </span>
+                ))}
               </span>
-            </a>
+              {value}
+            </div>
           );
         })}
       </div>

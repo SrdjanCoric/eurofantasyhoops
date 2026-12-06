@@ -22,10 +22,10 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["player_code", "value"],
+          "required": ["player_codes", "value"],
           "properties": {
-            "player_code": {"type": "string", "minLength": 1, "description": "The leader's league player code."},
-            "value": {"type": "number", "description": "His per-game average, unrounded."}
+            "player_codes": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "description": "The leaders' league player codes: every player exactly level on the best average (the site's ranking rule), more games first, then name A to Z."},
+            "value": {"type": "number", "description": "Their per-game average, unrounded."}
           }
         },
         {"type": "null", "description": "No player on the roster has played enough games."}
@@ -84,7 +84,7 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["min_games", "pir", "points", "rebounds", "assists"],
-          "description": "The roster player with the highest per-game average among those with at least min_games games played; ties go to more games, then name A to Z.",
+          "description": "The roster players with the highest per-game average among those with at least min_games games played: everyone exactly level on it, more games first, then name A to Z.",
           "properties": {
             "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to lead: 5, or the club's games played when fewer (at least 1). The card states it."},
             "pir": {"$ref": "#/$defs/leader"},

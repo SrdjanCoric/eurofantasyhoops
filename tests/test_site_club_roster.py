@@ -101,7 +101,7 @@ def test_games_for_another_club_do_not_count_toward_the_leaders_minimum(season, 
     leaders = written(tmp_path)["clubs"]["VIR"]["leaders"]
 
     # Abass has four Virtus games: under the five the card states.
-    assert leaders["pir"]["player_code"] == LONATI
+    assert leaders["pir"]["player_codes"] == [LONATI]
 
 
 def test_a_player_with_no_game_has_zero_games_and_nulls(season, tmp_path):  # noqa: F811
@@ -160,14 +160,14 @@ def test_each_leader_is_the_highest_average_among_players_with_five_games(season
 
     assert leaders == {
         "min_games": 5,
-        "pir": {"player_code": LONATI, "value": 12.0},
-        "points": {"player_code": ABASS, "value": 20.0},
-        "rebounds": {"player_code": LONATI, "value": 8.0},
-        "assists": {"player_code": LONATI, "value": 6.0},
+        "pir": {"player_codes": [LONATI], "value": 12.0},
+        "points": {"player_codes": [ABASS], "value": 20.0},
+        "rebounds": {"player_codes": [LONATI], "value": 8.0},
+        "assists": {"player_codes": [LONATI], "value": 6.0},
     }
 
 
-def test_a_tie_goes_to_more_games_then_to_name_a_to_z(season, tmp_path):  # noqa: F811
+def test_players_exactly_level_all_lead_more_games_first_then_name_a_to_z(season, tmp_path):  # noqa: F811
     season.lines = (
         [played(ABASS, "VIR", r, pir=10, points=10) for r in range(1, 7)]
         + [played(LONATI, "VIR", r, pir=10, points=12 if r == 1 else 10) for r in range(1, 6)]
@@ -176,9 +176,10 @@ def test_a_tie_goes_to_more_games_then_to_name_a_to_z(season, tmp_path):  # noqa
 
     leaders = written(tmp_path)["clubs"]["VIR"]["leaders"]
 
-    # PIR: all three at 10; Abass and Diouf have six games; "Awudu Abass" before "Mouhamet Diouf".
-    assert leaders["pir"] == {"player_code": ABASS, "value": 10.0}
-    assert leaders["points"] == {"player_code": LONATI, "value": 10.4}
+    # PIR: all three at 10 lead together; Abass and Diouf have six games, "Awudu Abass" before
+    # "Mouhamet Diouf"; Lonati has five.
+    assert leaders["pir"] == {"player_codes": [ABASS, DIOUF, LONATI], "value": 10.0}
+    assert leaders["points"] == {"player_codes": [LONATI], "value": 10.4}
 
 
 def test_with_fewer_club_games_than_five_the_minimum_is_the_clubs_games(season, tmp_path):  # noqa: F811
@@ -194,7 +195,7 @@ def test_with_fewer_club_games_than_five_the_minimum_is_the_clubs_games(season, 
 
     # The minimum the card states is the club's two games.
     assert leaders["min_games"] == 2
-    assert leaders["pir"] == {"player_code": LONATI, "value": 6.0}
+    assert leaders["pir"] == {"player_codes": [LONATI], "value": 6.0}
 
 
 def test_with_no_candidate_a_leader_is_null(season, tmp_path):  # noqa: F811
@@ -220,6 +221,6 @@ def test_the_committed_sample_has_club_pages_and_team_ratings_for_every_club_and
     for club in pages["clubs"].values():
         assert {r["player_code"] for r in club["roster"]} <= players
         assert {u["game"] for u in club["upcoming"]} | set(club["last_ten"]) <= games
-        assert all(leader is None or leader["player_code"] in players
+        assert all(leader is None or set(leader["player_codes"]) <= players
                    for key, leader in club["leaders"].items() if key != "min_games")
         assert club["leaders"]["min_games"] == max(1, min(5, club["record"]["games"]))

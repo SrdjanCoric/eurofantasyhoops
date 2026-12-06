@@ -294,7 +294,8 @@ export type RoundPicksData = {
   value: (RoundPick & { value: number; price: number })[];
 };
 /** A leader of club-pages.json: a roster player and his unrounded per-game average; null when no player qualifies. */
-export type ClubLeader = { player_code: string; value: number } | null;
+/** Every player exactly level on the best average, more games first, then name; null when nobody qualifies. */
+export type ClubLeader = { player_codes: string[]; value: number } | null;
 /** A roster row of club-pages.json: per-game averages, each null when he has played no game. */
 export type ClubRosterRow = {
   player_code: string;

@@ -152,6 +152,19 @@ describe("Club leaders", () => {
     expect(text(second)).toBe("Points · –");
   });
 
+  it("names every player exactly level on the best average, each linked, in the export's order", () => {
+    const props = clubProps("BAS", (d) => {
+      const duarte = d.players.find((p) => p.name === "Chris Duarte")!.code;
+      const faried = d.players.find((p) => p.name === "Kenneth Faried")!.code;
+      d.clubPages.clubs.BAS.leaders.points = { player_codes: [duarte, faried], value: 10.8 };
+    });
+    const card = renderClub(props).section("cl-leaders");
+    const second = card.querySelectorAll(".leaders .lr")[1];
+    expect(text(second.querySelector(".nm"))).toBe("Points · Chris Duarte / Kenneth Faried");
+    expect([...second.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/player/chris-duarte/", "/player/kenneth-faried/"]);
+    expect(second.querySelector(".pirchip")!.textContent).toBe("10.8");
+  });
+
   it("lets a long leader line wrap instead of cutting the name with an ellipsis", () => {
     const css = readFileSync(path.resolve("app", "site.css"), "utf8");
     expect(css).toContain("#cl-leaders .lr .nm{white-space:normal;overflow-wrap:break-word}");

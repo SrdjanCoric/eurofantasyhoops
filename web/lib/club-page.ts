@@ -8,7 +8,7 @@ import { STATUSES, tableStatus, type TableStatus } from "@/lib/injury-card";
 import { host } from "@/lib/injury-page";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
-import type { AllPlayersRow, ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
+import type { AllPlayersRow, ClubLeader, ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText } from "@/lib/minus";
 
@@ -54,7 +54,8 @@ export type FormBar = {
   title: string;
 };
 
-export type LeaderRow = { label: string; player: { name: string; href: string } | null; value: string };
+/** `players`: every leader, more than one when they are exactly level; empty when nobody qualifies. */
+export type LeaderRow = { label: string; players: { name: string; href: string }[]; value: string };
 
 export type RatingTile = { label: string; value: string };
 
@@ -288,13 +289,14 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
 
   const leaderRows = LEADERS.map(([key, label]): LeaderRow => {
     const leader = page.leaders[key];
-    const player = leader === null ? undefined : players.get(leader.player_code);
-    if (!leader || !player) return { label, player: null, value: DASH };
-    return { label, player: { name: player.name, href: playerHref(player.slug) }, value: decimal(leader.value) };
+    const known = leader === null ? [] : leader.player_codes.map((c) => players.get(c)).filter((p) => p !== undefined);
+    if (!leader || known.length === 0) return { label, players: [], value: DASH };
+    return { label, players: known.map((p) => ({ name: p.name, href: playerHref(p.slug) })), value: decimal(leader.value) };
   });
+  const surnamesOf = (leader: ClubLeader) => (leader === null ? null : leader.player_codes.map((c) => players.get(c)?.surname).join(" / "));
   const surnameOf = (key: "pir" | "points") => {
     const leader = page.leaders[key];
-    return leader === null ? null : `${players.get(leader.player_code)?.surname} ${decimal(leader.value)}`;
+    return leader === null ? null : `${surnamesOf(leader)} ${decimal(leader.value)}`;
   };
   const leaderSummary = [
     ["PIR", surnameOf("pir")],
@@ -448,7 +450,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       summary:
         pirLeader === null
           ? rosterCount
-          : `${rosterCount} · ${players.get(pirLeader.player_code)?.surname} leads with ${decimal(pirLeader.value)} PIR (min ${plural(page.leaders.min_games, "game", "games")})`,
+          : `${rosterCount} · ${surnamesOf(pirLeader)} ${pirLeader.player_codes.length > 1 ? "lead" : "leads"} with ${decimal(pirLeader.value)} PIR (min ${plural(page.leaders.min_games, "game", "games")})`,
     },
     standings: { club: club.short_name, rows: standingsRows, summary: standingsSummary },
     teamRatings: { rows: ratingRows, summary: `All ${ratingRows.length} teams · offence, defence, pace` },
