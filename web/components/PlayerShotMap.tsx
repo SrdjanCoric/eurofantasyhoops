@@ -40,9 +40,10 @@ function Court({ children }: { children: ReactNode }) {
 const BACKDROP: Backdrop = { headings: ["Situation", "Baskets", "Points"] };
 
 /** The card's numbers: the filters, the court with every shot, and points by situation. */
-function ShotMapBody({ empty, marks, situations, unplacedLine }: ShotMapProps) {
+function ShotMapBody({ empty, marks, unplaced, situations, unplacedLine }: ShotMapProps) {
   const [filter, setFilter] = useState<ShotFilter>("all");
   const shown = marks.filter((m) => passes(m, filter));
+  const counted = [...shown, ...unplaced.filter((m) => passes(m, filter))];
   return empty ? (
     <p className="empty-line">{NO_SHOTS_SEASON}</p>
   ) : (
@@ -54,7 +55,7 @@ function ShotMapBody({ empty, marks, situations, unplacedLine }: ShotMapProps) {
           </button>
         ))}
       </div>
-      <p className="h2 shot-sum">{shotSummary(shown)}</p>
+      <p className="h2 shot-sum">{shotSummary(counted)}</p>
       <Court>
         {shown.map((m, i) => (
           <circle key={i} className={m.made ? "made" : "miss"} cx={m.cx} cy={m.cy} r={m.r} />

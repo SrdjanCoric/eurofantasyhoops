@@ -1,7 +1,8 @@
 """Shot choice by zone: the ``zones`` block of each ``member/shots/<page slug>.json``.
 
 Zones are ours, set by distance and the lane rather than the feed's zone letters. Every field-goal
-attempt with a court position falls in exactly one zone; one without a position is in none. Points
+attempt with a court position falls in exactly one zone; one without a position is in none, but it
+is still one of his shots, so a zone's share of his shots divides by all of them. Points
 are 3 for a made three and 2 for any other made field goal; free throws are not in the shot records.
 
 Every comparison and rank works on exact fractions, so a value exactly on a limit (0.05 points per
@@ -110,7 +111,7 @@ class ShotZones:
         """(frequency, payoff) of a player with attempts in the zone, unrounded."""
         tally = player.zones[name]
         payoff = (tally.points + PULL_SHOTS * self._league_rate(name)) / (tally.shots + PULL_SHOTS)
-        return Fraction(tally.shots, player.placed), payoff
+        return Fraction(tally.shots, player.total.shots), payoff
 
     def _pool(self, name: str) -> list[tuple[Fraction, Fraction]]:
         return [self._values(p, name) for p in self._players.values() if p.zones[name].shots >= MIN_ATTEMPTS]
@@ -139,7 +140,7 @@ class ShotZones:
             "zone": name,
             "shots": tally.shots,
             "made": tally.made,
-            "share": _percent(tally.shots, player.placed),
+            "share": _percent(tally.shots, player.total.shots),
             "made_pct": _percent(tally.made, tally.shots),
             "points_per_shot": _per_shot(tally.points, tally.shots),
             "league_points_per_shot": None if league is None else _half_up(league, 2),

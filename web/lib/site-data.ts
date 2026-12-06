@@ -569,7 +569,8 @@ export type ShotsFile = {
   code: string;
   season: string;
   shots: ShotEntry[];
-  unplaced: number;
+  /** His attempts with no court position: not drawn, but counted in the card's headline. */
+  unplaced: { made: boolean; three: boolean }[];
   situations: ShotSituation[];
   zones: ShotZones;
 };

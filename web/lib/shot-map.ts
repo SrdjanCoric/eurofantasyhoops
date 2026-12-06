@@ -71,11 +71,14 @@ export type ShotMapProps = {
   season: string;
   /** True when he has no shot and every situation row is zero: the card shows only its header and a line. */
   empty: boolean;
+  /** The shots with a court position, drawn on the court. */
   marks: ShotMark[];
+  /** His shots with no court position: not drawn, but counted in the summary line under every filter. */
+  unplaced: Pick<ShotMark, "made" | "three">[];
   situations: { label: string; baskets: number; points: number }[];
-  /** "N of his shots had no court position recorded and are not on the map.", or null when none. */
+  /** "N without a position: counted above, not on the map.", or null when none. */
   unplacedLine: string | null;
-  /** The closed phone section's line: all his placed shots, whatever filter is active. */
+  /** The closed phone section's line: all his shots, whatever filter is active. */
   foldSummary: string;
 };
 
@@ -86,14 +89,16 @@ export function shotMapProps(file: ShotsFile, season: string): ShotMapProps {
     made: s.made,
     three: s.three,
   }));
-  const made = marks.filter((m) => m.made).length;
+  const unplaced = file.unplaced.map((s) => ({ made: s.made, three: s.three }));
+  const all = [...marks, ...unplaced];
+  const made = all.filter((m) => m.made).length;
   return {
     season,
-    empty: marks.length === 0 && file.situations.every((r) => r.baskets === 0 && r.points === 0),
+    empty: all.length === 0 && file.situations.every((r) => r.baskets === 0 && r.points === 0),
     marks,
+    unplaced,
     situations: file.situations.map((r) => ({ label: SITUATION_LABELS[r.situation], baskets: r.baskets, points: r.points })),
-    unplacedLine:
-      file.unplaced > 0 ? `${file.unplaced} of his shots had no court position recorded and are not on the map.` : null,
-    foldSummary: marks.length === 0 ? "No shots recorded" : `${marks.length} shots · ${percent(made, marks.length)}% made`,
+    unplacedLine: unplaced.length > 0 ? `${unplaced.length} without a position: counted above, not on the map.` : null,
+    foldSummary: all.length === 0 ? "No shots recorded" : `${all.length} shots · ${percent(made, all.length)}% made`,
   };
 }

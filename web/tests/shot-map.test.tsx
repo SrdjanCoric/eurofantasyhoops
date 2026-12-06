@@ -47,7 +47,7 @@ const FILE: ShotsFile = {
     { x: 0, y: -200, made: false, three: false },
     { x: 30, y: 1200, made: false, three: true },
   ],
-  unplaced: 3,
+  unplaced: [],
   situations: [
     { situation: "half_court", baskets: 48, points: 97 },
     { situation: "fast_break", baskets: 8, points: 16 },
@@ -182,9 +182,44 @@ describe("the Shot map card: under the court", () => {
     }
   });
 
-  it("says how many shots had no court position, only when there are any", () => {
-    expect(card().section.textContent).toContain("3 of his shots had no court position recorded and are not on the map.");
-    expect(card({ ...FILE, unplaced: 0 }).section.textContent).not.toContain("no court position");
+  it("says how many shots have no position, only when there are any", () => {
+    expect(card(WITH_UNPLACED).section.textContent).toContain("3 without a position: counted above, not on the map.");
+    expect(card().section.textContent).not.toContain("without a position");
+  });
+});
+
+/** FILE with three shots the feed gives no court position: a made two, a missed two and a missed three. */
+const WITH_UNPLACED: ShotsFile = {
+  ...FILE,
+  unplaced: [
+    { made: true, three: false },
+    { made: false, three: false },
+    { made: false, three: true },
+  ],
+};
+
+describe("the Shot map card: shots with no court position", () => {
+  it("counts them in the summary under every filter but does not draw them", () => {
+    // TJ Shorts' case: 187 shots in the box score, one missed two with no position. The headline
+    // counts all of them, so his made % is the box score's.
+    const { button, marks, summary } = card(WITH_UNPLACED);
+    expect(marks()).toHaveLength(8);
+    expect(summary()).toBe("11 shots · 3 made · 27% · 7 points");
+    for (const [name, line] of [
+      ["Makes", "3 shots · 3 made · 100% · 7 points"],
+      ["Misses", "8 shots · 0 made · 0% · 0 points"],
+      ["Twos", "5 shots · 2 made · 40% · 4 points"],
+      ["Threes", "6 shots · 1 made · 17% · 3 points"],
+    ] as const) {
+      fireEvent.click(button(name));
+      expect(summary()).toBe(line);
+    }
+  });
+
+  it("counts them in the closed phone section's line", () => {
+    fakeMedia({ width: 390 });
+    const { section } = card(WITH_UNPLACED);
+    expect(section.querySelector(".fold-tg .fold-sum")!.textContent).toBe("11 shots · 27% made");
   });
 });
 
@@ -197,7 +232,7 @@ describe("the Shot map card: header and no shots", () => {
   });
 
   it("shows only its header and 'No shots recorded this season.' for a player with no shots", () => {
-    const { section } = card({ ...FILE, shots: [], unplaced: 0, situations: ZERO });
+    const { section } = card({ ...FILE, shots: [], unplaced: [], situations: ZERO });
     expect(section.querySelector(".ch .ct")!.textContent).toBe("Shot map points by situation Login");
     expect(section.textContent).toContain("No shots recorded this season.");
     expect(section.querySelector(".seg")).toBeNull();
@@ -206,9 +241,9 @@ describe("the Shot map card: header and no shots", () => {
   });
 
   it("keeps the court and table when he has made baskets but none with a court position", () => {
-    const { section, summary } = card({ ...FILE, shots: [], unplaced: 2 });
+    const { section, summary } = card({ ...FILE, shots: [], unplaced: WITH_UNPLACED.unplaced.slice(0, 2) });
     expect(section.querySelector("svg.court")).not.toBeNull();
-    expect(summary()).toBe("No shots");
+    expect(summary()).toBe("2 shots · 1 made · 50% · 2 points");
     expect(section.textContent).not.toContain("No shots recorded this season.");
   });
 });
@@ -229,7 +264,7 @@ describe("the Shot map card on a phone", () => {
 
   it("reads 'No shots recorded' while closed when he has no placed shot", () => {
     fakeMedia({ width: 390 });
-    const { section } = card({ ...FILE, shots: [], unplaced: 0, situations: ZERO });
+    const { section } = card({ ...FILE, shots: [], unplaced: [], situations: ZERO });
     expect(section.querySelector(".fold-tg .fold-sum")!.textContent).toBe("No shots recorded");
   });
 

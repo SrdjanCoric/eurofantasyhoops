@@ -24,7 +24,19 @@
         }
       }
     },
-    "unplaced": {"type": "integer", "minimum": 0, "description": "How many of his attempts have no court position and so are not in shots."},
+    "unplaced": {
+      "type": "array",
+      "description": "His attempts with no court position, in the reader's order: not in shots, as the map cannot draw them, but counted in the card's headline.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["made", "three"],
+        "properties": {
+          "made": {"type": "boolean", "description": "Whether the shot went in."},
+          "three": {"type": "boolean", "description": "Whether it was a three-point attempt."}
+        }
+      }
+    },
     "situations": {
       "type": "array",
       "minItems": 4,
@@ -63,7 +75,7 @@
         "zone": {"enum": ["at_the_rim", "paint", "mid_range", "long_two", "three"], "description": "Which zone: a three by its shot type wherever it was taken; otherwise a two within 125 cm of the centre of the basket is at_the_rim, one with x from -245 to 245 and y 422 or less is paint, one 450 cm or more away is long_two, and every other two is mid_range."},
         "shots": {"type": "integer", "minimum": 0, "description": "His attempts in the zone."},
         "made": {"type": "integer", "minimum": 0, "description": "His makes in the zone."},
-        "share": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "shots / placed_shots x 100, one decimal; null when placed_shots is 0."},
+        "share": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "shots / total_shots x 100, one decimal (a shot with no court position is in no zone but still one of his shots); null when total_shots is 0."},
         "made_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "made / shots x 100, one decimal; null with no shots in the zone."},
         "points_per_shot": {"type": ["number", "null"], "minimum": 0, "maximum": 3, "description": "His points in the zone / shots, two decimals; null with no shots in the zone."},
         "league_points_per_shot": {"type": ["number", "null"], "minimum": 0, "maximum": 3, "description": "All players' points in the zone this season / all players' attempts there, two decimals; null when the league has none."},
