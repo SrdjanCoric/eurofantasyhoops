@@ -31,7 +31,7 @@
           "offence": {"$ref": "#/$defs/rating", "description": "Points scored per game; rank 1 scores the most."},
           "defence": {"$ref": "#/$defs/rating", "description": "Points allowed per game; rank 1 allows the fewest."},
           "net": {"$ref": "#/$defs/rating", "description": "Offence minus defence; rank 1 is the highest."},
-          "pace": {"$ref": "#/$defs/rating", "description": "The sum over the club's player lines in its played games of two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers, divided by the number of those games that have a box score; rank 1 has the most possessions."}
+          "pace": {"$ref": "#/$defs/rating", "description": "The sum over the club's official team totals (team rebounds and turnovers included) in its played games of two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers, divided by the number of those games that have a box score; rank 1 has the most possessions."}
         }
       }
     }

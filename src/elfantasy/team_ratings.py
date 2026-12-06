@@ -1,8 +1,8 @@
 """``team-ratings.json``: offence, defence, net and pace for every club, with ranks.
 
 Offence and defence are points scored and allowed per game, by final scores with overtime, over
-every played game of the season. Pace is estimated possessions per game from the box-score lines
-we keep, so it leaves out rebounds and turnovers the scorer gives to the team, not a player.
+every played game of the season. Pace is estimated possessions per game from the league's official
+team totals of each box score, team rebounds and turnovers included.
 Values are unrounded; ranks are worked out on them, and equal values share the better rank.
 """
 
@@ -11,14 +11,14 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Iterable
 
-from .gamelog import Line
+from .gamelog import Line, TeamTotal
 from .models import Game
 
 #: Weight of a free-throw attempt in a possession estimate.
 FREE_THROW_WEIGHT = 0.44
 
 
-def _possessions(line: Line) -> float:
+def _possessions(line: TeamTotal | Line) -> float:
     return (
         line.two_points_attempted + line.three_points_attempted
         + FREE_THROW_WEIGHT * line.free_throws_attempted
@@ -36,8 +36,9 @@ def _ranks(values: dict[str, float | None], best_high: bool) -> dict[str, int | 
     }
 
 
-def build(clubs: Iterable[str], games: Iterable[Game], lines: Iterable[Line]) -> dict:
-    """The file: every club in ``clubs``, A to Z; ``lines`` are this season's box-score lines."""
+def build(clubs: Iterable[str], games: Iterable[Game], lines: Iterable[TeamTotal | Line]) -> dict:
+    """The file: every club in ``clubs``, A to Z; ``lines`` are this season's official team totals
+    (one per club and game; box-score lines add up the same way)."""
     codes = sorted(clubs)
     scored, allowed, played = defaultdict(int), defaultdict(int), defaultdict(set)
     for g in games:

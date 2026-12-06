@@ -223,6 +223,16 @@ def box_lines() -> list:
     return lines
 
 
+def team_totals() -> list:
+    """Each club's official total in each game of BOXED: the two lines of ``box_lines`` added up."""
+    return [
+        test_site_data.total(club, g["gameCode"], g["round"], two_points_attempted=24.0, three_points_attempted=12.0,
+                             free_throws_attempted=8.0, turnovers=6.0)
+        for g in SEASON_FEED["data"] if g["gameCode"] in BOXED
+        for club in (g["local"]["club"]["code"], g["road"]["club"]["code"])
+    ]
+
+
 def run(out: Path) -> dict[str, dict]:
     assert test_site_data.run(out) == 0
     read = lambda name: json.loads((out / name).read_text(encoding="utf-8"))  # noqa: E731
@@ -233,6 +243,7 @@ def run(out: Path) -> dict[str, dict]:
 
 def test_the_command_writes_the_file_from_the_files_it_writes_with_it(season, tmp_path):  # noqa: F811
     season.lines = box_lines()
+    season.totals = team_totals()
     files = run(tmp_path / "out")
     doc = files["member/game-projections.json"]
 

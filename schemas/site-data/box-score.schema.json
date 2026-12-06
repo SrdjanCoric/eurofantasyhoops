@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "box-score.schema.json",
   "title": "box-scores/<game id>.json",
-  "description": "The box score of one final game for its match page: per club, the players who played (minutes above zero) with the box-score line's own numbers and their fantasy points, in the page's first order, and the sums of those rows. Clubs, tip-off and scores stay in games.json.",
+  "description": "The box score of one final game for its match page: per club, the players who played (minutes above zero) with the box-score line's own numbers and their fantasy points, in the page's first order, and the club's official team total. Clubs, tip-off and scores stay in games.json.",
   "type": "object",
   "additionalProperties": false,
   "required": ["game", "home", "away"],
@@ -26,7 +26,7 @@
         },
         "team": {
           "oneOf": [{"type": "null"}, {"$ref": "#/$defs/team"}],
-          "description": "The sums of the listed players' rows (plus-minus is not summed); null when players is null."
+          "description": "The league's official team total of the game: the players plus rebounds and turnovers credited to the team and fouls on the bench or coach, so it can exceed the listed rows' sums (no plus-minus); null when players is null or no team total has been read."
         }
       }
     },

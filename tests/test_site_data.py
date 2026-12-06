@@ -133,6 +133,12 @@ def line(code: str, name: str, club: str, game_code: int, rnd: int) -> gamelog.L
     )
 
 
+def total(club: str, game_code: int, rnd: int = 1, **numbers: float) -> gamelog.TeamTotal:
+    """An official team total of ``club`` in game ``game_code``; every number not given is 0."""
+    zero = {f.name: 0.0 for f in dataclasses.fields(gamelog.TeamTotal) if f.type in ("float", float)}
+    return gamelog.TeamTotal(team_code=club, game_code=game_code, round_number=rnd, **{**zero, **numbers})
+
+
 def with_identity(monkeypatch, tmp_path: Path, edit) -> None:
     """Point the command at a copy of the identity file with ``edit`` applied."""
     doc = json.loads(identity.IDENTITY.read_text(encoding="utf-8"))

@@ -172,7 +172,7 @@ function Ratings({ tiles, summary }: ClubPageProps["ratings"]) {
       </div>
       <p className="foot">
         Offence and defence are points per game with overtime included. Pace is the estimated number of possessions per game, worked out from
-        player box scores.
+        the official team totals of the box scores.
       </p>
     </CollapsibleSection>
   );

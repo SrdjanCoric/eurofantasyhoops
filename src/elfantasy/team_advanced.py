@@ -1,8 +1,9 @@
 """``team-advanced.json``: per-possession and share numbers of every club and its opponents, with ranks.
 
 Everything comes from this season's played games that have a box score for the club; its
-opponents' numbers are the other side's lines in those same games. Totals follow player lines
-only, so rebounds and turnovers the scorer gives to the team are left out. Possessions are the
+opponents' numbers are the other side's totals in those same games. Totals are the league's
+official team totals (:class:`.gamelog.TeamTotal`), so rebounds and turnovers the scorer gives to
+the team and fouls on the bench count. Possessions are the
 estimate of ``team_ratings``, over the same games, so ``pace`` equals that file's pace. Every ratio
 is a season sum divided once. Values are unrounded; ranks are worked out on them, rank 1 is the
 better end, and equal values share the better rank.
@@ -13,7 +14,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Iterable
 
-from .gamelog import Line
+from .gamelog import Line, TeamTotal
 from .models import Game
 from .team_ratings import _possessions, _ranks
 
@@ -45,7 +46,7 @@ class _Totals:
         self.oreb = self.dreb = self.tov = self.fouls = self.drawn = 0.0
         self.possessions = 0.0
 
-    def add(self, line: Line) -> None:
+    def add(self, line: TeamTotal | Line) -> None:
         self.fga += line.two_points_attempted + line.three_points_attempted
         self.fgm += line.two_points_made + line.three_points_made
         self.threes += line.three_points_made
@@ -84,8 +85,9 @@ def _values(own: _Totals, opp: _Totals, scored: int, allowed: int, games: int) -
     }
 
 
-def build(clubs: Iterable[str], games: Iterable[Game], lines: Iterable[Line]) -> dict:
-    """The file: every club in ``clubs``, A to Z; ``lines`` are this season's box-score lines."""
+def build(clubs: Iterable[str], games: Iterable[Game], lines: Iterable[TeamTotal | Line]) -> dict:
+    """The file: every club in ``clubs``, A to Z; ``lines`` are this season's official team totals
+    (one per club and game; box-score lines add up the same way)."""
     codes = sorted(clubs)
     played = {g.game_code: g for g in games if g.played}
     lines = [line for line in lines if line.game_code in played]

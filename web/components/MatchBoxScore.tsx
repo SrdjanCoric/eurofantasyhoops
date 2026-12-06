@@ -218,6 +218,9 @@ export default function MatchBoxScore({ card }: { card: BoxScoreCard }) {
               </tr>
             </tfoot>
           </table>
+          <p className="small muted mt-note">
+            Team is the league&apos;s team total: it also counts rebounds and turnovers credited to the team and fouls on the bench.
+          </p>
         </div>
       )}
     </CollapsibleSection>

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "team-advanced.schema.json",
   "title": "team-advanced.json",
-  "description": "Every club's per-possession and share numbers for its own play and its opponents' play, from this season's played games that have a box score for the club, every phase, overtime included. Totals are sums of player box-score lines (team-only rebounds and turnovers are left out); points are final scores. Field-goal attempts are two- plus three-point attempts; possessions of one side in one game are field-goal attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers. Every ratio is a season sum divided once. Values are unrounded; ranks run over the clubs with a value, on the unrounded values, rank 1 is the better end, and clubs with the same value share the better rank.",
+  "description": "Every club's per-possession and share numbers for its own play and its opponents' play, from this season's played games that have a box score for the club, every phase, overtime included. Totals are the league's official team totals of each box score (rebounds and turnovers credited to the team and fouls on the bench included); points are final scores. Field-goal attempts are two- plus three-point attempts; possessions of one side in one game are field-goal attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers. Every ratio is a season sum divided once. Values are unrounded; ranks run over the clubs with a value, on the unrounded values, rank 1 is the better end, and clubs with the same value share the better rank.",
   "type": "object",
   "additionalProperties": false,
   "required": [

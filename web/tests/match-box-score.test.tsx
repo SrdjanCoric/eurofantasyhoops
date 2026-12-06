@@ -69,10 +69,13 @@ describe("a club's box score", () => {
     expect(cells(vildoza).join(" ")).not.toMatch(/-\d/);
   });
 
-  it('ends with a "Team" row of the sums, Min and Fantasy pts left empty and a dash for plus-minus', () => {
+  it('ends with a "Team" row of the league\'s team total, Min and Fantasy pts left empty and a dash for plus-minus', () => {
     const doc = builtMatch(matchProps(FINAL));
     const team = card(doc).querySelector("tfoot tr")!;
     expect(cells(team)).toEqual(["Team", "", "83", "23–43", "6–25", "19–24", "32", "12", "20", "12", "6", "9", "3", "24", "26", "–", "82", ""]);
+    expect(card(doc).querySelector(".mt-note")!.textContent).toBe(
+      "Team is the league's team total: it also counts rebounds and turnovers credited to the team and fouls on the bench.",
+    );
   });
 
   it("shows a dash for a plus-minus the feed did not give and for a number an older export does not have", () => {

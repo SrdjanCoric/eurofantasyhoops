@@ -193,8 +193,8 @@ export default function AboutRoute() {
             a made three counted as one and a half makes. TOV% is the share of possessions that end in a turnover. OREB% and
             DREB% are the share of available offensive and defensive rebounds the club takes. The free-throw rate is free
             throws attempted per 100 shots. &ldquo;Opp.&rdquo; numbers are the same for the club&apos;s opponents. Rank 1
-            is always the better end; pace has no better end. Rebounds and turnovers credited to the team rather than a
-            player are left out, so values can differ slightly from official figures.
+            is always the better end; pace has no better end. Totals are the league&apos;s official team totals, so rebounds
+            and turnovers credited to the team and fouls on the bench count.
           </p>
         </Formula>
 

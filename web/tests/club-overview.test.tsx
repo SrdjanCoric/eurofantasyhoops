@@ -162,7 +162,7 @@ describe("Team ratings", () => {
       ["76.7", "Pace · 12th"],
     ]);
     expect(card.querySelector(".foot")!.textContent).toBe(
-      "Offence and defence are points per game with overtime included. Pace is the estimated number of possessions per game, worked out from player box scores.",
+      "Offence and defence are points per game with overtime included. Pace is the estimated number of possessions per game, worked out from the official team totals of the box scores.",
     );
   });
 

@@ -264,7 +264,7 @@ def build(
         projection_rounds.loaded_injuries(state, injuries), now=now, injury_entries=injuries_doc["entries"],
         difficulty_doc=difficulty_doc, player_difficulty_doc=player_difficulty_doc, played=played,
         codes={p["code"] for p in players})
-    team_advanced_doc = team_advanced.build([c["code"] for c in clubs], state.games, state.gamelog)
+    team_advanced_doc = team_advanced.build([c["code"] for c in clubs], state.games, state.team_totals)
     blocks = {
         code: {
             "fantasy_points": fantasy_blocks[code]["fantasy_points"],
@@ -312,7 +312,7 @@ def build(
         "club-pages.json": club_pages.build(
             state.teams, state.games, state.coaches, difficulty=difficulty_doc, display_name=display_name,
             players=state.players, played=played, names=names, standings_doc=standings_doc, injuries_doc=injuries_doc),
-        "team-ratings.json": team_ratings.build([c["code"] for c in clubs], state.games, state.gamelog),
+        "team-ratings.json": team_ratings.build([c["code"] for c in clubs], state.games, state.team_totals),
         "team-advanced.json": team_advanced_doc,
         compare.FILE: compare.build(
             players, played, games, all_players_doc, difficulty_doc, player_difficulty_doc, state.players),
@@ -338,7 +338,7 @@ def build(
             [c["code"] for c in clubs], state.season, state.games, state.gamelog, earlier, state.players, names,
             label=season_label, utc=_utc),
         **player_profile.build(state.players, players, all_players_doc, fantasy, blocks),
-        **box_scores.build(state.games, state.gamelog, names),
+        **box_scores.build(state.games, state.gamelog, names, state.team_totals),
         **shot_map.build(players, state.season, shots),
         **onoff_files.build(
             players, state.season, {p.code for p in state.players}, state.games, list(rebuilt), state.gamelog),

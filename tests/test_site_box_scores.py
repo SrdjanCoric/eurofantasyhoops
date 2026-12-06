@@ -129,50 +129,62 @@ def test_players_who_did_not_play_are_left_out_and_the_rest_come_in_the_default_
     assert e not in [r["player"] for r in rows]
 
 
-def test_the_team_row_sums_the_listed_players(league, tmp_path):  # noqa: F811
-    a, b, c = player_codes(league)[:3]
-    numbers = dict(points=10.0, two_points_made=3.0, two_points_attempted=6.0, three_points_made=1.0,
-                   three_points_attempted=4.0, free_throws_made=1.0, free_throws_attempted=2.0, rebounds=5.0,
-                   assists=2.0, steals=1.0, turnovers=3.0, blocks=1.0, pir=9.0, fouls_committed=2.0, fouls_drawn=3.0,
-                   offensive_rebounds=1.0, defensive_rebounds=4.0, plus_minus=5.0)
-    league.lines = [
-        box(league, a, VIR, won=False, **numbers),
-        box(league, b, VIR, won=False, **{**numbers, "points": 7.0, "pir": -1.0, "fouls_committed": 5.0}),
-        box(league, c, VIR, won=False, **{**numbers, "minutes": 0.0}),
-    ]
+def total(club: str, **numbers: float) -> gamelog.TeamTotal:
+    """An official team total of ``club`` in game 149; every number not given is 0."""
+    zero = {f.name: 0.0 for f in dataclasses.fields(gamelog.TeamTotal) if f.type in ("float", float)}
+    return gamelog.TeamTotal(team_code=club, game_code=149, round_number=15, **{**zero, **numbers})
 
-    team = written(tmp_path)["E2026-149"]["home"]["team"]
 
-    assert list(team) == TEAM
-    assert team == {
-        "points": 17, "two_made": 6, "two_attempted": 12, "three_made": 2, "three_attempted": 8,
-        "free_throws_made": 2, "free_throws_attempted": 4, "rebounds": 10, "assists": 4, "steals": 2,
-        "turnovers": 6, "blocks": 2, "pir": 8, "fouls": 7, "fouls_drawn": 6, "off_rebounds": 2, "def_rebounds": 8,
+def test_the_team_row_is_the_official_team_total_not_the_sum_of_the_listed_players(league, tmp_path):  # noqa: F811
+    a, b = player_codes(league)[:2]
+    numbers = dict(points=10.0, rebounds=5.0, offensive_rebounds=1.0, defensive_rebounds=4.0, turnovers=3.0,
+                   pir=9.0, fouls_committed=2.0)
+    league.lines = [box(league, a, VIR, won=False, **numbers), box(league, b, VIR, won=False, **numbers)]
+    # The official total holds 3 team rebounds, a team turnover and a bench foul the rows do not.
+    league.totals = [total(VIR, points=20.0, two_points_made=6.0, two_points_attempted=12.0, three_points_made=2.0,
+                           three_points_attempted=8.0, free_throws_made=2.0, free_throws_attempted=4.0, rebounds=13.0,
+                           offensive_rebounds=3.0, defensive_rebounds=10.0, assists=4.0, steals=2.0, turnovers=7.0,
+                           blocks=2.0, pir=19.0, fouls_committed=5.0, fouls_drawn=6.0)]
+
+    side = written(tmp_path)["E2026-149"]
+
+    assert list(side["home"]["team"]) == TEAM
+    assert side["home"]["team"] == {
+        "points": 20, "two_made": 6, "two_attempted": 12, "three_made": 2, "three_attempted": 8,
+        "free_throws_made": 2, "free_throws_attempted": 4, "rebounds": 13, "assists": 4, "steals": 2,
+        "turnovers": 7, "blocks": 2, "pir": 19, "fouls": 5, "fouls_drawn": 6, "off_rebounds": 3, "def_rebounds": 10,
     }
+    # A club with listed players and no team total read has no Team row rather than a made-up one.
+    assert side["away"]["team"] is None
 
 
-def test_a_captured_stats_payload_runs_through_the_reader_into_a_box_score_that_adds_up(league, tmp_path):  # noqa: F811
+def test_captured_box_scores_run_through_the_readers_into_the_official_team_rows(league, tmp_path):  # noqa: F811
+    # Game 1 of the season (Crvena Zvezda 77, Zalgiris 83), played here as game 149.
     payload = json.loads((test_site_data.SAMPLES / "E2026-game-1-stats.json").read_text(encoding="utf-8"))
-    home, away = (payload[side]["players"] for side in ("local", "road"))
-    points = [sum(float(p["stats"].get("points") or 0) for p in side) for side in (home, away)]
+    official = json.loads((test_site_data.SAMPLES / "E2026-game-1-live-boxscore.json").read_text(encoding="utf-8"))
     row = game(league, 149)
-    row["local"]["score"], row["road"]["score"] = int(points[0]), int(points[1])
+    row["local"]["score"], row["road"]["score"] = 77, 83
     row["local"]["partials"] = row["road"]["partials"] = None
     feed_game = Game(game_code=149, season="E2026", round_number=15, phase="RS", date=None, home_code=VIR,
-                     away_code=PAR, played=True, home_score=int(points[0]), away_score=int(points[1]))
+                     away_code=PAR, played=True, home_score=77, away_score=83)
     league.lines = gamelog._lines(feed_game, payload)
+    league.totals = gamelog._official_totals(feed_game, official)
 
     doc = written(tmp_path)["E2026-149"]
 
-    for side, total in (("home", points[0]), ("away", points[1])):
-        listed = doc[side]["players"]
+    home, away = doc["home"], doc["away"]
+    assert (home["team"]["points"], away["team"]["points"]) == (77, 83)
+    for side in (home, away):
+        listed = side["players"]
         assert listed and all(r["seconds"] > 0 for r in listed)
-        assert abs(sum(r["points"] for r in listed) - total) <= 1
-        assert doc[side]["team"]["points"] == sum(r["points"] for r in listed)
+        assert side["team"]["points"] == sum(r["points"] for r in listed)
         assert any(r["starter"] for r in listed)
         assert all(r["off_rebounds"] + r["def_rebounds"] == r["rebounds"] for r in listed)
-        assert any(r["plus_minus"] for r in listed) and any(r["fouls"] for r in listed) and any(r["fouls_drawn"] for r in listed)
-        assert doc[side]["team"]["fouls"] == sum(r["fouls"] for r in listed)
+    # Crvena Zvezda's players hold 34 rebounds (14 + 20) and 26 fouls; the league's total, 39 (15 + 24)
+    # and 27, with the team rebounds and a bench foul.
+    assert sum(r["rebounds"] for r in home["players"]) == 34 and sum(r["fouls"] for r in home["players"]) == 26
+    assert (home["team"]["rebounds"], home["team"]["off_rebounds"], home["team"]["def_rebounds"]) == (39, 15, 24)
+    assert (home["team"]["fouls"], home["team"]["turnovers"]) == (27, 14)
 
 
 def test_the_command_says_how_many_box_scores_it_wrote(league, tmp_path, capsys):  # noqa: F811

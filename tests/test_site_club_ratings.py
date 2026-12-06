@@ -110,24 +110,27 @@ def test_a_club_with_no_game_played_has_no_values_and_no_ranks():
 # --- Pace ------------------------------------------------------------------------------
 
 
-def test_pace_is_estimated_possessions_per_game_with_a_box_score(season, tmp_path):  # noqa: F811
+def test_pace_is_estimated_possessions_per_game_from_the_official_team_totals(season, tmp_path):  # noqa: F811
     played = sorted(
         (g for g in SEASON_FEED["data"] if g["played"] and "VIR" in (g["local"]["club"]["code"], g["road"]["club"]["code"])),
         key=lambda g: g["gameCode"],
     )
     first, second = played[0]["gameCode"], played[1]["gameCode"]
-    season.lines = [
-        shots(ABASS, "VIR", first, two=10, three=5, ft=10, oreb=3, tov=4),
-        shots(LONATI, "VIR", first, two=20, three=15, ft=5, oreb=2, tov=6),
-        shots(ABASS, "VIR", second, two=30, three=20, ft=0, oreb=5, tov=10),
-        # Another club's line in the same game does not count for Virtus.
-        shots(BALDWIN, "TEL", first, two=99, three=99, ft=99, oreb=0, tov=99),
+    # The players' lines alone would give other numbers: the official totals hold team turnovers.
+    season.lines = [shots(ABASS, "VIR", first, two=1, three=1, ft=1, oreb=1, tov=1)]
+    season.totals = [
+        test_site_data.total("VIR", first, two_points_attempted=30, three_points_attempted=20, free_throws_attempted=15,
+                             offensive_rebounds=5, turnovers=10),
+        test_site_data.total("VIR", second, two_points_attempted=30, three_points_attempted=20, offensive_rebounds=5,
+                             turnovers=10),
+        # Another club's total in the same game does not count for Virtus.
+        test_site_data.total("TEL", first, two_points_attempted=99, three_points_attempted=99, turnovers=99),
     ]
 
     rows = {r["club"]: r for r in written(tmp_path)["clubs"]}
 
-    # (15 + 4.4 − 3 + 4) + (35 + 2.2 − 2 + 6) + (50 − 5 + 10), over the two games with a box score.
-    assert rows["VIR"]["pace"]["value"] == pytest.approx((20.4 + 41.2 + 55) / 2)
+    # (50 + 6.6 − 5 + 10) + (50 − 5 + 10), over the two games with a box score.
+    assert rows["VIR"]["pace"]["value"] == pytest.approx((61.6 + 55) / 2)
     assert rows["VIR"]["games"] == len(played)
     # Clubs with no box score at all have no pace.
     assert rows["ZAL"]["pace"] == {"value": None, "rank": None}
