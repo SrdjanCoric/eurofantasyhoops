@@ -22,9 +22,10 @@ from test_site_match_header import game
 SCHEMA = json.loads((test_site_data.SCHEMAS / "box-score.schema.json").read_text(encoding="utf-8"))
 ROW = ["player", "starter", "seconds", "points", "two_made", "two_attempted", "three_made", "three_attempted",
        "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir",
-       "fantasy_points"]
+       "fouls", "fouls_drawn", "off_rebounds", "def_rebounds", "fantasy_points", "plus_minus"]
 TEAM = ["points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made",
-        "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir"]
+        "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir",
+        "fouls", "fouls_drawn", "off_rebounds", "def_rebounds"]
 
 #: Game 149 of the sample: Virtus (home) 83, Partizan 89. Codes and spellings of real players there.
 VIR, PAR = "VIR", "PAR"
@@ -86,8 +87,10 @@ def test_a_row_carries_the_lines_own_numbers_minutes_in_whole_seconds_and_fantas
     league.lines = [
         box(league, codes[0], PAR, won=True, started=True, minutes=24.6, points=17.0, two_points_made=4.0,
             two_points_attempted=7.0, three_points_made=2.0, three_points_attempted=5.0, free_throws_made=3.0,
-            free_throws_attempted=4.0, rebounds=6.0, assists=3.0, steals=2.0, turnovers=1.0, blocks=1.0, pir=-5.0),
-        box(league, codes[1], VIR, won=False, minutes=1415.4 / 60, pir=15.0),
+            free_throws_attempted=4.0, rebounds=6.0, assists=3.0, steals=2.0, turnovers=1.0, blocks=1.0, pir=-5.0,
+            fouls_committed=4.0, fouls_drawn=5.0, offensive_rebounds=2.0, defensive_rebounds=4.0, plus_minus=-7.0),
+        box(league, codes[1], VIR, won=False, minutes=1415.4 / 60, pir=15.0, plus_minus=0.0),
+        box(league, codes[2], VIR, won=False, minutes=10.0, plus_minus=None),
     ]
 
     files = written(tmp_path)["E2026-149"]
@@ -97,10 +100,13 @@ def test_a_row_carries_the_lines_own_numbers_minutes_in_whole_seconds_and_fantas
     assert winner == {
         "player": codes[0], "starter": True, "seconds": 1476, "points": 17, "two_made": 4, "two_attempted": 7,
         "three_made": 2, "three_attempted": 5, "free_throws_made": 3, "free_throws_attempted": 4, "rebounds": 6,
-        "assists": 3, "steals": 2, "turnovers": 1, "blocks": 1, "pir": -5, "fantasy_points": -4.5,
+        "assists": 3, "steals": 2, "turnovers": 1, "blocks": 1, "pir": -5, "fouls": 4, "fouls_drawn": 5,
+        "off_rebounds": 2, "def_rebounds": 4, "fantasy_points": -4.5, "plus_minus": -7,
     }
-    (loser,) = files["home"]["players"]
+    loser, unknown = files["home"]["players"]
     assert (loser["starter"], loser["seconds"], loser["pir"], loser["fantasy_points"]) == (False, 1415, 15, 15.0)
+    # 0 is a real plus-minus; a line the feed gave none keeps null, never 0.
+    assert (loser["plus_minus"], unknown["plus_minus"]) == (0, None)
 
 
 def test_players_who_did_not_play_are_left_out_and_the_rest_come_in_the_default_order(league, tmp_path):  # noqa: F811
@@ -127,10 +133,11 @@ def test_the_team_row_sums_the_listed_players(league, tmp_path):  # noqa: F811
     a, b, c = player_codes(league)[:3]
     numbers = dict(points=10.0, two_points_made=3.0, two_points_attempted=6.0, three_points_made=1.0,
                    three_points_attempted=4.0, free_throws_made=1.0, free_throws_attempted=2.0, rebounds=5.0,
-                   assists=2.0, steals=1.0, turnovers=3.0, blocks=1.0, pir=9.0)
+                   assists=2.0, steals=1.0, turnovers=3.0, blocks=1.0, pir=9.0, fouls_committed=2.0, fouls_drawn=3.0,
+                   offensive_rebounds=1.0, defensive_rebounds=4.0, plus_minus=5.0)
     league.lines = [
         box(league, a, VIR, won=False, **numbers),
-        box(league, b, VIR, won=False, **{**numbers, "points": 7.0, "pir": -1.0}),
+        box(league, b, VIR, won=False, **{**numbers, "points": 7.0, "pir": -1.0, "fouls_committed": 5.0}),
         box(league, c, VIR, won=False, **{**numbers, "minutes": 0.0}),
     ]
 
@@ -140,7 +147,7 @@ def test_the_team_row_sums_the_listed_players(league, tmp_path):  # noqa: F811
     assert team == {
         "points": 17, "two_made": 6, "two_attempted": 12, "three_made": 2, "three_attempted": 8,
         "free_throws_made": 2, "free_throws_attempted": 4, "rebounds": 10, "assists": 4, "steals": 2,
-        "turnovers": 6, "blocks": 2, "pir": 8,
+        "turnovers": 6, "blocks": 2, "pir": 8, "fouls": 7, "fouls_drawn": 6, "off_rebounds": 2, "def_rebounds": 8,
     }
 
 
@@ -163,6 +170,9 @@ def test_a_captured_stats_payload_runs_through_the_reader_into_a_box_score_that_
         assert abs(sum(r["points"] for r in listed) - total) <= 1
         assert doc[side]["team"]["points"] == sum(r["points"] for r in listed)
         assert any(r["starter"] for r in listed)
+        assert all(r["off_rebounds"] + r["def_rebounds"] == r["rebounds"] for r in listed)
+        assert any(r["plus_minus"] for r in listed) and any(r["fouls"] for r in listed) and any(r["fouls_drawn"] for r in listed)
+        assert doc[side]["team"]["fouls"] == sum(r["fouls"] for r in listed)
 
 
 def test_the_command_says_how_many_box_scores_it_wrote(league, tmp_path, capsys):  # noqa: F811

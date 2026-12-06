@@ -82,6 +82,14 @@ def _game(line: Line) -> dict:
         "assists": line.assists,
         "steals": line.steals,
         "blocks": line.blocks,
+        "fantasy_points": line.game_points,
+        "won": line.won,
+        "started": line.started,
+        "turnovers": line.turnovers,
+        "fouls": line.fouls_committed,
+        "fouls_drawn": line.fouls_drawn,
+        "three_made": line.three_points_made,
+        "plus_minus": line.plus_minus,
     }
 
 

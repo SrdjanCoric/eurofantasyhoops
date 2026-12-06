@@ -94,7 +94,15 @@
    "rebounds": 3.0,
    "assists": 1.0,
    "steals": 0.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 0.0,
+   "won": true,
+   "started": true,
+   "turnovers": 1.0,
+   "fouls": 3.0,
+   "fouls_drawn": 0.0,
+   "three_made": 0.0,
+   "plus_minus": 5.0
   },
   {
    "round": 14,
@@ -106,7 +114,15 @@
    "rebounds": 5.0,
    "assists": 1.0,
    "steals": 1.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 5.5,
+   "won": true,
+   "started": true,
+   "turnovers": 2.0,
+   "fouls": 4.0,
+   "fouls_drawn": 2.0,
+   "three_made": 2.0,
+   "plus_minus": 11.0
   },
   {
    "round": 12,
@@ -118,7 +134,15 @@
    "rebounds": 3.0,
    "assists": 1.0,
    "steals": 1.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 14.0,
+   "won": false,
+   "started": false,
+   "turnovers": 0.0,
+   "fouls": 2.0,
+   "fouls_drawn": 2.0,
+   "three_made": 1.0,
+   "plus_minus": 6.0
   }
  ],
  "minutes_trend": {

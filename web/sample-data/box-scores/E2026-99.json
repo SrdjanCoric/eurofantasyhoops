@@ -20,7 +20,12 @@
     "turnovers": 0,
     "blocks": 3,
     "pir": 22,
-    "fantasy_points": 24.2
+    "fouls": 1,
+    "fouls_drawn": 3,
+    "off_rebounds": 2,
+    "def_rebounds": 6,
+    "fantasy_points": 24.2,
+    "plus_minus": 1
    },
    {
     "player": "005637",
@@ -39,7 +44,12 @@
     "turnovers": 1,
     "blocks": 0,
     "pir": 19,
-    "fantasy_points": 20.9
+    "fouls": 2,
+    "fouls_drawn": 6,
+    "off_rebounds": 2,
+    "def_rebounds": 5,
+    "fantasy_points": 20.9,
+    "plus_minus": 1
    },
    {
     "player": "015400",
@@ -58,7 +68,12 @@
     "turnovers": 1,
     "blocks": 0,
     "pir": 17,
-    "fantasy_points": 18.7
+    "fouls": 2,
+    "fouls_drawn": 4,
+    "off_rebounds": 1,
+    "def_rebounds": 3,
+    "fantasy_points": 18.7,
+    "plus_minus": 30
    },
    {
     "player": "014742",
@@ -77,7 +92,12 @@
     "turnovers": 1,
     "blocks": 1,
     "pir": 14,
-    "fantasy_points": 15.4
+    "fouls": 4,
+    "fouls_drawn": 3,
+    "off_rebounds": 2,
+    "def_rebounds": 2,
+    "fantasy_points": 15.4,
+    "plus_minus": 21
    },
    {
     "player": "015397",
@@ -96,7 +116,12 @@
     "turnovers": 0,
     "blocks": 0,
     "pir": 13,
-    "fantasy_points": 14.3
+    "fouls": 1,
+    "fouls_drawn": 2,
+    "off_rebounds": 1,
+    "def_rebounds": 0,
+    "fantasy_points": 14.3,
+    "plus_minus": 9
    },
    {
     "player": "006739",
@@ -115,7 +140,12 @@
     "turnovers": 0,
     "blocks": 0,
     "pir": 9,
-    "fantasy_points": 9.9
+    "fouls": 4,
+    "fouls_drawn": 2,
+    "off_rebounds": 0,
+    "def_rebounds": 1,
+    "fantasy_points": 9.9,
+    "plus_minus": 24
    },
    {
     "player": "013369",
@@ -134,7 +164,12 @@
     "turnovers": 0,
     "blocks": 0,
     "pir": 6,
-    "fantasy_points": 6.6
+    "fouls": 2,
+    "fouls_drawn": 2,
+    "off_rebounds": 0,
+    "def_rebounds": 2,
+    "fantasy_points": 6.6,
+    "plus_minus": 9
    },
    {
     "player": "004194",
@@ -153,7 +188,12 @@
     "turnovers": 1,
     "blocks": 0,
     "pir": 4,
-    "fantasy_points": 4.4
+    "fouls": 2,
+    "fouls_drawn": 1,
+    "off_rebounds": 1,
+    "def_rebounds": 3,
+    "fantasy_points": 4.4,
+    "plus_minus": 7
    },
    {
     "player": "004761",
@@ -172,7 +212,12 @@
     "turnovers": 0,
     "blocks": 0,
     "pir": 3,
-    "fantasy_points": 3.3
+    "fouls": 2,
+    "fouls_drawn": 0,
+    "off_rebounds": 0,
+    "def_rebounds": 0,
+    "fantasy_points": 3.3,
+    "plus_minus": -6
    },
    {
     "player": "007736",
@@ -191,7 +236,12 @@
     "turnovers": 0,
     "blocks": 0,
     "pir": -1,
-    "fantasy_points": -0.9
+    "fouls": 0,
+    "fouls_drawn": 0,
+    "off_rebounds": 0,
+    "def_rebounds": 0,
+    "fantasy_points": -0.9,
+    "plus_minus": 8
    },
    {
     "player": "007947",
@@ -210,7 +260,12 @@
     "turnovers": 2,
     "blocks": 0,
     "pir": -1,
-    "fantasy_points": -0.9
+    "fouls": 1,
+    "fouls_drawn": 0,
+    "off_rebounds": 0,
+    "def_rebounds": 1,
+    "fantasy_points": -0.9,
+    "plus_minus": 1
    }
   ],
   "team": {
@@ -226,7 +281,11 @@
    "steals": 6,
    "turnovers": 6,
    "blocks": 4,
-   "pir": 105
+   "pir": 105,
+   "fouls": 21,
+   "fouls_drawn": 23,
+   "off_rebounds": 9,
+   "def_rebounds": 23
   }
  },
  "away": {
@@ -249,7 +308,12 @@
     "turnovers": 0,
     "blocks": 0,
     "pir": 15,
-    "fantasy_points": 15.0
+    "fouls": 0,
+    "fouls_drawn": 1,
+    "off_rebounds": 0,
+    "def_rebounds": 3,
+    "fantasy_points": 15.0,
+    "plus_minus": -1
    },
    {
     "player": "011052",
@@ -268,7 +332,12 @@
     "turnovers": 4,
     "blocks": 0,
     "pir": 13,
-    "fantasy_points": 13.0
+    "fouls": 3,
+    "fouls_drawn": 7,
+    "off_rebounds": 1,
+    "def_rebounds": 3,
+    "fantasy_points": 13.0,
+    "plus_minus": -1
    },
    {
     "player": "006835",
@@ -287,7 +356,12 @@
     "turnovers": 1,
     "blocks": 2,
     "pir": 11,
-    "fantasy_points": 11.0
+    "fouls": 4,
+    "fouls_drawn": 1,
+    "off_rebounds": 3,
+    "def_rebounds": 3,
+    "fantasy_points": 11.0,
+    "plus_minus": -3
    },
    {
     "player": "014012",
@@ -306,7 +380,12 @@
     "turnovers": 2,
     "blocks": 1,
     "pir": 11,
-    "fantasy_points": 11.0
+    "fouls": 0,
+    "fouls_drawn": 1,
+    "off_rebounds": 1,
+    "def_rebounds": 3,
+    "fantasy_points": 11.0,
+    "plus_minus": -26
    },
    {
     "player": "014127",
@@ -325,7 +404,12 @@
     "turnovers": 0,
     "blocks": 0,
     "pir": 8,
-    "fantasy_points": 8.0
+    "fouls": 2,
+    "fouls_drawn": 5,
+    "off_rebounds": 1,
+    "def_rebounds": 6,
+    "fantasy_points": 8.0,
+    "plus_minus": -19
    },
    {
     "player": "009783",
@@ -344,7 +428,12 @@
     "turnovers": 1,
     "blocks": 0,
     "pir": 6,
-    "fantasy_points": 6.0
+    "fouls": 3,
+    "fouls_drawn": 1,
+    "off_rebounds": 1,
+    "def_rebounds": 2,
+    "fantasy_points": 6.0,
+    "plus_minus": -5
    },
    {
     "player": "013699",
@@ -363,7 +452,12 @@
     "turnovers": 2,
     "blocks": 0,
     "pir": 4,
-    "fantasy_points": 4.0
+    "fouls": 5,
+    "fouls_drawn": 2,
+    "off_rebounds": 0,
+    "def_rebounds": 1,
+    "fantasy_points": 4.0,
+    "plus_minus": -21
    },
    {
     "player": "014015",
@@ -382,7 +476,12 @@
     "turnovers": 0,
     "blocks": 1,
     "pir": 2,
-    "fantasy_points": 2.0
+    "fouls": 1,
+    "fouls_drawn": 1,
+    "off_rebounds": 0,
+    "def_rebounds": 1,
+    "fantasy_points": 2.0,
+    "plus_minus": -5
    },
    {
     "player": "007990",
@@ -401,7 +500,12 @@
     "turnovers": 0,
     "blocks": 0,
     "pir": 1,
-    "fantasy_points": 1.0
+    "fouls": 2,
+    "fouls_drawn": 1,
+    "off_rebounds": 1,
+    "def_rebounds": 2,
+    "fantasy_points": 1.0,
+    "plus_minus": 2
    },
    {
     "player": "015085",
@@ -420,7 +524,12 @@
     "turnovers": 2,
     "blocks": 0,
     "pir": -1,
-    "fantasy_points": -1.0
+    "fouls": 2,
+    "fouls_drawn": 1,
+    "off_rebounds": 2,
+    "def_rebounds": 0,
+    "fantasy_points": -1.0,
+    "plus_minus": -19
    },
    {
     "player": "013381",
@@ -439,7 +548,12 @@
     "turnovers": 0,
     "blocks": 0,
     "pir": -2,
-    "fantasy_points": -2.0
+    "fouls": 1,
+    "fouls_drawn": 0,
+    "off_rebounds": 0,
+    "def_rebounds": 0,
+    "fantasy_points": -2.0,
+    "plus_minus": 0
    },
    {
     "player": "011219",
@@ -458,7 +572,12 @@
     "turnovers": 1,
     "blocks": 0,
     "pir": -4,
-    "fantasy_points": -4.0
+    "fouls": 1,
+    "fouls_drawn": 0,
+    "off_rebounds": 0,
+    "def_rebounds": 0,
+    "fantasy_points": -4.0,
+    "plus_minus": -7
    }
   ],
   "team": {
@@ -474,7 +593,11 @@
    "steals": 3,
    "turnovers": 13,
    "blocks": 4,
-   "pir": 64
+   "pir": 64,
+   "fouls": 24,
+   "fouls_drawn": 21,
+   "off_rebounds": 10,
+   "def_rebounds": 24
   }
  }
 }

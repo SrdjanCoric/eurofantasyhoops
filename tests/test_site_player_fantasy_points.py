@@ -21,7 +21,8 @@ from test_site_player_profile import SCHEMA, player_file, slugs
 from test_standings import SEASON_FEED
 
 FANTASY_POINTS = ["average", "last3", "last5", "last10", "best", "credits", "points_per_credit", "chart"]
-GAME = ["round", "opponent", "home", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks"]
+GAME = ["round", "opponent", "home", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks",
+        "fantasy_points", "won", "started", "turnovers", "fouls", "fouls_drawn", "three_made", "plus_minus"]
 
 
 @pytest.fixture
@@ -173,10 +174,13 @@ def test_missed_games_count_from_his_first_game_for_his_current_club_and_never_i
 
 def test_the_games_block_lists_each_game_played_newest_first_with_its_box_score(season, monkeypatch, tmp_path):
     season.lines = [
-        abass(1, minutes=18.5, pir=7.0, points=6.0, rebounds=3.0, assists=1.0, steals=2.0, blocks=0.0),
+        abass(1, minutes=18.5, pir=7.0, points=6.0, rebounds=3.0, assists=1.0, steals=2.0, blocks=0.0,
+              started=True, turnovers=2.0, fouls_committed=3.0, fouls_drawn=4.0, three_points_made=2.0, plus_minus=-6.0),
         abass(2, minutes=0.0),
-        abass(3, minutes=31.25, pir=-2.0, points=2.0, rebounds=1.0, assists=0.0, steals=0.0, blocks=1.0),
-        abass(4, club="OLY", minutes=12.0, pir=9.0, points=8.0, rebounds=2.0, assists=3.0, steals=1.0, blocks=2.0),
+        abass(3, minutes=31.25, pir=-2.0, points=2.0, rebounds=1.0, assists=0.0, steals=0.0, blocks=1.0,
+              started=False, turnovers=0.0, fouls_committed=5.0, fouls_drawn=0.0, three_points_made=0.0, plus_minus=0.0),
+        abass(4, club="OLY", minutes=12.0, pir=9.0, points=8.0, rebounds=2.0, assists=3.0, steals=1.0, blocks=2.0,
+              started=True, turnovers=1.0, fouls_committed=1.0, fouls_drawn=2.0, three_points_made=1.0, plus_minus=None),
     ]
     with_prices(monkeypatch, tmp_path / "in", {ABASS: 10.0})
 
@@ -185,13 +189,22 @@ def test_the_games_block_lists_each_game_played_newest_first_with_its_box_score(
     out = tmp_path / "out"
     games = player_file(out, slugs(out)[ABASS])["games"]
     assert all(list(g) == GAME for g in games)
+    # Fantasy points are PIR, plus a tenth of its size when his club won; unrounded, as the block's other numbers.
+    fpt = lambda pir, club, rnd: pir + abs(pir) * 0.1 if won(club, rnd) else pir  # noqa: E731
+    assert won("OLY", 4) != won("VIR", 1)
     assert games == [
         {"round": 4, "opponent": "IST", "home": True, "minutes": 12.0, "pir": 9.0, "points": 8.0,
-         "rebounds": 2.0, "assists": 3.0, "steals": 1.0, "blocks": 2.0},
+         "rebounds": 2.0, "assists": 3.0, "steals": 1.0, "blocks": 2.0,
+         "fantasy_points": pytest.approx(fpt(9.0, "OLY", 4)), "won": won("OLY", 4), "started": True,
+         "turnovers": 1.0, "fouls": 1.0, "fouls_drawn": 2.0, "three_made": 1.0, "plus_minus": None},
         {"round": 3, "opponent": "OLY", "home": True, "minutes": 31.25, "pir": -2.0, "points": 2.0,
-         "rebounds": 1.0, "assists": 0.0, "steals": 0.0, "blocks": 1.0},
+         "rebounds": 1.0, "assists": 0.0, "steals": 0.0, "blocks": 1.0,
+         "fantasy_points": pytest.approx(fpt(-2.0, "VIR", 3)), "won": won("VIR", 3), "started": False,
+         "turnovers": 0.0, "fouls": 5.0, "fouls_drawn": 0.0, "three_made": 0.0, "plus_minus": 0.0},
         {"round": 1, "opponent": "ULK", "home": False, "minutes": 18.5, "pir": 7.0, "points": 6.0,
-         "rebounds": 3.0, "assists": 1.0, "steals": 2.0, "blocks": 0.0},
+         "rebounds": 3.0, "assists": 1.0, "steals": 2.0, "blocks": 0.0,
+         "fantasy_points": pytest.approx(fpt(7.0, "VIR", 1)), "won": won("VIR", 1), "started": True,
+         "turnovers": 2.0, "fouls": 3.0, "fouls_drawn": 4.0, "three_made": 2.0, "plus_minus": -6.0},
     ]
 
 
@@ -213,6 +226,10 @@ def test_every_player_file_with_the_new_blocks_passes_the_schema(season, monkeyp
         ("fantasy_points", lambda b: b.update(extra=1)),
         ("fantasy_points", lambda b: b["chart"].append({"round": 1, "missed": False})),
         ("games", lambda b: b.append({"round": 1})),
+        ("games", lambda b: b.append(dict.fromkeys(GAME, 1) | {"opponent": "IST", "home": True, "won": True,
+                                                            "started": True, "plus_minus": "n/a"})),
+        ("games", lambda b: b.append({k: v for k, v in (dict.fromkeys(GAME, 1) | {"opponent": "IST", "home": True,
+                                                         "won": True, "started": True}).items() if k != "fouls"})),
     ],
 )
 def test_the_new_blocks_are_strict(where, edit):

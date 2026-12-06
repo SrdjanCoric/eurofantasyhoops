@@ -360,9 +360,14 @@ export type BoxScoreCounts = {
   turnovers: number;
   blocks: number;
   pir: number;
+  // Optional: an export from before these fields shows a dash for each.
+  fouls?: number;
+  fouls_drawn?: number;
+  off_rebounds?: number;
+  def_rebounds?: number;
 };
-/** A player who played: time in whole seconds, and his fantasy points to one decimal. */
-export type BoxScoreRow = BoxScoreCounts & { player: string; starter: boolean; seconds: number; fantasy_points: number };
+/** A player who played: time in whole seconds, his fantasy points to one decimal, and his plus-minus (null when the feed did not give it). */
+export type BoxScoreRow = BoxScoreCounts & { player: string; starter: boolean; seconds: number; fantasy_points: number; plus_minus?: number | null };
 /** One club of a box score; `players` (in the page's first order) and `team` are null when none has been read yet. */
 export type BoxScoreSide = { club: string; players: BoxScoreRow[] | null; team: BoxScoreCounts | null };
 /** box-scores/<game id>.json: one final game's box score (see box-score.schema.json). */

@@ -26,14 +26,14 @@
         },
         "team": {
           "oneOf": [{"type": "null"}, {"$ref": "#/$defs/team"}],
-          "description": "The sums of the listed players' rows; null when players is null."
+          "description": "The sums of the listed players' rows (plus-minus is not summed); null when players is null."
         }
       }
     },
     "row": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player", "starter", "seconds", "points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir", "fantasy_points"],
+      "required": ["player", "starter", "seconds", "points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir", "fouls", "fouls_drawn", "off_rebounds", "def_rebounds", "fantasy_points", "plus_minus"],
       "properties": {
         "player": {"type": "string", "minLength": 1, "description": "League player code."},
         "starter": {"type": "boolean", "description": "In the starting five."},
@@ -51,13 +51,18 @@
         "turnovers": {"type": "integer", "minimum": 0},
         "blocks": {"type": "integer", "minimum": 0},
         "pir": {"type": "integer", "description": "The league's PIR for the game."},
-        "fantasy_points": {"type": "number", "description": "PIR, plus 10% of its size when his club won, one decimal."}
+        "fouls": {"type": "integer", "minimum": 0, "description": "Fouls committed."},
+        "fouls_drawn": {"type": "integer", "minimum": 0},
+        "off_rebounds": {"type": "integer", "minimum": 0},
+        "def_rebounds": {"type": "integer", "minimum": 0},
+        "fantasy_points": {"type": "number", "description": "PIR, plus 10% of its size when his club won, one decimal."},
+        "plus_minus": {"type": ["integer", "null"], "description": "Points difference while he was on court; null when the feed does not give it (0 is a real plus-minus)."}
       }
     },
     "team": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir"],
+      "required": ["points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir", "fouls", "fouls_drawn", "off_rebounds", "def_rebounds"],
       "properties": {
         "points": {"type": "integer", "minimum": 0},
         "two_made": {"type": "integer", "minimum": 0},
@@ -71,7 +76,11 @@
         "steals": {"type": "integer", "minimum": 0},
         "turnovers": {"type": "integer", "minimum": 0},
         "blocks": {"type": "integer", "minimum": 0},
-        "pir": {"type": "integer"}
+        "pir": {"type": "integer"},
+        "fouls": {"type": "integer", "minimum": 0},
+        "fouls_drawn": {"type": "integer", "minimum": 0},
+        "off_rebounds": {"type": "integer", "minimum": 0},
+        "def_rebounds": {"type": "integer", "minimum": 0}
       }
     }
   }

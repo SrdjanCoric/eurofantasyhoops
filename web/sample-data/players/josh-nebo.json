@@ -177,7 +177,15 @@
    "rebounds": 6.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 9.0,
+   "won": false,
+   "started": true,
+   "turnovers": 2.0,
+   "fouls": 4.0,
+   "fouls_drawn": 4.0,
+   "three_made": 0.0,
+   "plus_minus": -15.0
   },
   {
    "round": 12,
@@ -189,7 +197,15 @@
    "rebounds": 12.0,
    "assists": 1.0,
    "steals": 0.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 8.0,
+   "won": false,
+   "started": true,
+   "turnovers": 6.0,
+   "fouls": 3.0,
+   "fouls_drawn": 1.0,
+   "three_made": 0.0,
+   "plus_minus": -14.0
   },
   {
    "round": 11,
@@ -201,7 +217,15 @@
    "rebounds": 6.0,
    "assists": 2.0,
    "steals": 0.0,
-   "blocks": 2.0
+   "blocks": 2.0,
+   "fantasy_points": 9.9,
+   "won": true,
+   "started": true,
+   "turnovers": 0.0,
+   "fouls": 3.0,
+   "fouls_drawn": 2.0,
+   "three_made": 0.0,
+   "plus_minus": 7.0
   },
   {
    "round": 10,
@@ -213,7 +237,15 @@
    "rebounds": 10.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 1.0
+   "blocks": 1.0,
+   "fantasy_points": 19.8,
+   "won": true,
+   "started": true,
+   "turnovers": 1.0,
+   "fouls": 2.0,
+   "fouls_drawn": 3.0,
+   "three_made": 0.0,
+   "plus_minus": -3.0
   },
   {
    "round": 9,
@@ -225,7 +257,15 @@
    "rebounds": 10.0,
    "assists": 1.0,
    "steals": 0.0,
-   "blocks": 1.0
+   "blocks": 1.0,
+   "fantasy_points": 9.9,
+   "won": true,
+   "started": true,
+   "turnovers": 0.0,
+   "fouls": 1.0,
+   "fouls_drawn": 1.0,
+   "three_made": 0.0,
+   "plus_minus": 14.0
   },
   {
    "round": 8,
@@ -237,7 +277,15 @@
    "rebounds": 9.0,
    "assists": 0.0,
    "steals": 1.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 23.1,
+   "won": true,
+   "started": true,
+   "turnovers": 1.0,
+   "fouls": 1.0,
+   "fouls_drawn": 2.0,
+   "three_made": 0.0,
+   "plus_minus": -1.0
   },
   {
    "round": 7,
@@ -249,7 +297,15 @@
    "rebounds": 5.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 1.0
+   "blocks": 1.0,
+   "fantasy_points": 15.4,
+   "won": true,
+   "started": false,
+   "turnovers": 2.0,
+   "fouls": 0.0,
+   "fouls_drawn": 5.0,
+   "three_made": 0.0,
+   "plus_minus": 7.0
   },
   {
    "round": 6,
@@ -261,7 +317,15 @@
    "rebounds": 10.0,
    "assists": 3.0,
    "steals": 1.0,
-   "blocks": 1.0
+   "blocks": 1.0,
+   "fantasy_points": 22.0,
+   "won": false,
+   "started": false,
+   "turnovers": 1.0,
+   "fouls": 2.0,
+   "fouls_drawn": 2.0,
+   "three_made": 0.0,
+   "plus_minus": 12.0
   },
   {
    "round": 5,
@@ -273,7 +337,15 @@
    "rebounds": 3.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 2.2,
+   "won": true,
+   "started": false,
+   "turnovers": 2.0,
+   "fouls": 3.0,
+   "fouls_drawn": 2.0,
+   "three_made": 0.0,
+   "plus_minus": -13.0
   },
   {
    "round": 4,
@@ -285,7 +357,15 @@
    "rebounds": 6.0,
    "assists": 1.0,
    "steals": 0.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 9.0,
+   "won": false,
+   "started": false,
+   "turnovers": 0.0,
+   "fouls": 0.0,
+   "fouls_drawn": 1.0,
+   "three_made": 0.0,
+   "plus_minus": 2.0
   }
  ],
  "minutes_trend": {

@@ -35,6 +35,10 @@ COUNTED = {
     "turnovers": "turnovers",
     "blocks": "blocks",
     "pir": "pir",
+    "fouls": "fouls_committed",
+    "fouls_drawn": "fouls_drawn",
+    "off_rebounds": "offensive_rebounds",
+    "def_rebounds": "defensive_rebounds",
 }
 
 
@@ -47,6 +51,8 @@ def _row(line: Line) -> dict:
         "seconds": round(line.minutes * 60),
         **counted,
         "fantasy_points": one_decimal(line.game_points),
+        # Not in COUNTED: a sum over everyone who played says nothing, and null is not 0.
+        "plus_minus": None if line.plus_minus is None else round(line.plus_minus),
     }
 
 

@@ -18,14 +18,22 @@ const game = (round: number, opponent: string, home: boolean, pir: number, extra
   assists: 2,
   steals: 1,
   blocks: 0,
+  fantasy_points: pir,
+  won: false,
+  started: false,
+  turnovers: 1,
+  fouls: 2,
+  fouls_drawn: 3,
+  three_made: 1,
+  plus_minus: 0,
   ...extra,
 });
 
 // Newest first, as the export writes them. ASV and PAR are league codes the clubs file names.
 const GAMES = [
-  game(14, "ASV", false, 35, { minutes: 30.7166, points: 29, rebounds: 8, assists: 2, steals: 3, blocks: 1 }),
-  game(13, "BAS", true, 36),
-  game(11, "PAR", true, -2),
+  game(14, "ASV", false, 35, { minutes: 30.7166, points: 29, rebounds: 8, assists: 2, steals: 3, blocks: 1, fantasy_points: 38.5, won: true, started: true, turnovers: 4, fouls: 3, fouls_drawn: 7, three_made: 5, plus_minus: 12 }),
+  game(13, "BAS", true, 36, { fantasy_points: 39.6, won: true, plus_minus: -3 }),
+  game(11, "PAR", true, -2, { fantasy_points: -2, plus_minus: null }),
   game(9, "ULK", false, 13),
 ];
 
@@ -53,12 +61,15 @@ describe("the game-by-game table", () => {
 
   it("shows one row per game played, newest first, with the stated columns and rounding", () => {
     const { heads, rows, section } = table();
-    expect(heads().map((h) => h.textContent)).toEqual(["Round", "Opponent", "Min", "PIR", "PTS", "REB", "AST", "STL", "BLK"]);
+    expect(heads().map((h) => h.textContent)).toEqual([
+      ...["Round", "Opponent", "Min", "PIR", "PTS", "REB", "AST", "STL", "BLK"],
+      ...["FPT", "W/L", "Start", "TO", "PF", "FD", "3PM", "+/−"],
+    ]);
     expect(rows()).toEqual([
-      ["R14", `${abbr("ASV")} (A)`, "30.7", "35", "29", "8", "2", "3", "1"],
-      ["R13", `${abbr("BAS")} (H)`, "21.3", "36", "37", "3", "2", "1", "0"],
-      ["R11", `${abbr("PAR")} (H)`, "21.1", "−2", "−1", "3", "2", "1", "0"],
-      ["R9", `${abbr("ULK")} (A)`, "20.9", "13", "14", "3", "2", "1", "0"],
+      ["R14", `${abbr("ASV")} (A)`, "30.7", "35", "29", "8", "2", "3", "1", "38.5", "W", "Yes", "4", "3", "7", "5", "+12"],
+      ["R13", `${abbr("BAS")} (H)`, "21.3", "36", "37", "3", "2", "1", "0", "39.6", "W", "No", "1", "2", "3", "1", "−3"],
+      ["R11", `${abbr("PAR")} (H)`, "21.1", "−2", "−1", "3", "2", "1", "0", "−2.0", "L", "No", "1", "2", "3", "1", "–"],
+      ["R9", `${abbr("ULK")} (A)`, "20.9", "13", "14", "3", "2", "1", "0", "13.0", "L", "No", "1", "2", "3", "1", "0"],
     ]);
     const first = section.querySelector("tbody tr")!;
     expect(first.children[1].querySelector("b")!.textContent).toBe(`${abbr("ASV")} (A)`);
@@ -79,7 +90,7 @@ describe("the game-by-game table", () => {
     const { head, heads, rows } = table();
     fireEvent.click(head("PIR"));
     expect(rows().map((r) => r[3])).toEqual(["36", "35", "13", "−2"]);
-    expect(heads().map((h) => h.getAttribute("aria-sort"))).toEqual([null, null, null, "descending", null, null, null, null, null]);
+    expect(heads().map((h) => h.getAttribute("aria-sort"))).toEqual([null, null, null, "descending", ...Array(13).fill(null)]);
     fireEvent.click(head("PIR"));
     expect(rows().map((r) => r[3])).toEqual(["−2", "13", "35", "36"]);
     expect(head("PIR").getAttribute("aria-sort")).toBe("ascending");
@@ -94,6 +105,28 @@ describe("the game-by-game table", () => {
     const { head, rows } = table([game(9, "ULK", false, 1), game(10, "ASV", true, 1), game(2, "BAS", true, 1)]);
     fireEvent.click(head("Round"));
     expect(rows().map((r) => r[0])).toEqual(["R10", "R9", "R2"]);
+  });
+
+  it("shows a dash for a new number an older export does not have", () => {
+    const old = GAMES.map((g) => {
+      const { fantasy_points, won, started, turnovers, fouls, fouls_drawn, three_made, plus_minus, ...rest } = g;
+      void [fantasy_points, won, started, turnovers, fouls, fouls_drawn, three_made, plus_minus];
+      return rest as GameEntry;
+    });
+    const { rows } = table(old);
+    expect(rows()[0]).toEqual(["R14", `${abbr("ASV")} (A)`, "30.7", "35", "29", "8", "2", "3", "1", ...Array(8).fill("–")]);
+  });
+
+  it("sorts the new columns, a missing plus-minus last either way", () => {
+    const { head, rows } = table();
+    fireEvent.click(head("+/−"));
+    expect(rows().map((r) => r[16])).toEqual(["+12", "0", "−3", "–"]);
+    fireEvent.click(head("+/−"));
+    expect(rows().map((r) => r[16])).toEqual(["−3", "0", "+12", "–"]);
+    fireEvent.click(head("FPT"));
+    expect(rows().map((r) => r[9])).toEqual(["39.6", "38.5", "13.0", "−2.0"]);
+    fireEvent.click(head("W/L"));
+    expect(rows().map((r) => r[10])).toEqual(["W", "W", "L", "L"]);
   });
 
   it("shows a line instead of the table with no game played", () => {

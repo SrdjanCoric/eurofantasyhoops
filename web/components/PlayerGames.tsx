@@ -6,6 +6,11 @@ import { GAME_COLUMNS, NO_GAMES, nextGameSort, opponentText, sortGames, type Gam
 import { numberText, whole as signedWhole } from "@/lib/minus";
 
 const whole = (value: number) => signedWhole(Math.round(value));
+/** What a cell shows when the export has no value for it. */
+const NONE = "–";
+const count = (value: number | undefined) => (value === undefined ? NONE : whole(value));
+const plusMinus = (value: number) => (Math.round(value) > 0 ? `+${whole(value)}` : whole(value));
+const yesNo = (value: boolean | undefined, yes: string, no: string) => (value === undefined ? NONE : value ? yes : no);
 
 /** The player page's "Game by game" card: every game he played, newest first, sortable by column. */
 export default function PlayerGames({ rows, summary }: GamesCardProps) {
@@ -60,6 +65,14 @@ export default function PlayerGames({ rows, summary }: GamesCardProps) {
                   <td>{whole(r.assists)}</td>
                   <td>{whole(r.steals)}</td>
                   <td>{whole(r.blocks)}</td>
+                  <td>{r.fantasy_points === undefined ? NONE : numberText(r.fantasy_points, 1)}</td>
+                  <td>{yesNo(r.won, "W", "L")}</td>
+                  <td>{yesNo(r.started, "Yes", "No")}</td>
+                  <td>{count(r.turnovers)}</td>
+                  <td>{count(r.fouls)}</td>
+                  <td>{count(r.fouls_drawn)}</td>
+                  <td>{count(r.three_made)}</td>
+                  <td>{r.plus_minus == null ? NONE : plusMinus(r.plus_minus)}</td>
                 </tr>
               ))}
             </tbody>

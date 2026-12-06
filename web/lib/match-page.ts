@@ -87,21 +87,26 @@ export type FinalScoreProps = {
 
 export type MadeAttempted = { made: number; attempted: number };
 
-/** The numbers a box-score row and the "Team" row share. */
+/** The numbers a box-score row and the "Team" row share; null where the export has no such number. */
 export type BoxCounts = {
   points: number;
   two: MadeAttempted;
   three: MadeAttempted;
   ft: MadeAttempted;
   rebounds: number;
+  off_rebounds: number | null;
+  def_rebounds: number | null;
   assists: number;
   steals: number;
   turnovers: number;
   blocks: number;
+  fouls: number | null;
+  fouls_drawn: number | null;
   pir: number;
 };
 
-export type BoxRow = BoxCounts & { code: string; name: string; href: string; starter: boolean; seconds: number; fpt: number };
+/** `plusMinus` is null when the feed did not give it or the export is older than the field. */
+export type BoxRow = BoxCounts & { code: string; name: string; href: string; starter: boolean; seconds: number; fpt: number; plusMinus: number | null };
 
 /** One club's box score; `rows` (in the first order) and `team` are null when it has not arrived yet. */
 export type BoxScoreCard = {
@@ -580,10 +585,14 @@ function boxCounts(c: BoxScoreCounts): BoxCounts {
     three: pair(c.three_made, c.three_attempted),
     ft: pair(c.free_throws_made, c.free_throws_attempted),
     rebounds: c.rebounds,
+    off_rebounds: c.off_rebounds ?? null,
+    def_rebounds: c.def_rebounds ?? null,
     assists: c.assists,
     steals: c.steals,
     turnovers: c.turnovers,
     blocks: c.blocks,
+    fouls: c.fouls ?? null,
+    fouls_drawn: c.fouls_drawn ?? null,
     pir: c.pir,
   };
 }
@@ -598,7 +607,7 @@ function boxScoreCard(data: SiteData, side: BoxScoreSide, club: MatchClub, start
   const rows = side.players.flatMap((r): BoxRow[] => {
     const p = players.get(r.player);
     if (!p) return [];
-    return [{ ...boxCounts(r), code: r.player, name: p.name, href: `/player/${p.slug}/`, starter: r.starter, seconds: r.seconds, fpt: r.fantasy_points }];
+    return [{ ...boxCounts(r), code: r.player, name: p.name, href: `/player/${p.slug}/`, starter: r.starter, seconds: r.seconds, fpt: r.fantasy_points, plusMinus: r.plus_minus ?? null }];
   });
   const top = rows[0];
   const summary = top ? `${players.get(top.code)!.surname} ${numberText(top.fpt, 1)} fantasy pts · ${signedWhole(top.pir)} PIR` : "No players listed";

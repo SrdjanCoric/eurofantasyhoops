@@ -36,6 +36,16 @@ export type GameEntry = {
   assists: number;
   steals: number;
   blocks: number;
+  // Optional: an export from before these fields shows a dash for each.
+  fantasy_points?: number;
+  won?: boolean;
+  started?: boolean;
+  turnovers?: number;
+  fouls?: number;
+  fouls_drawn?: number;
+  three_made?: number;
+  /** Null when the feed did not give it; 0 is a real plus-minus. */
+  plus_minus?: number | null;
 };
 
 const MISSING = "—";
@@ -156,7 +166,24 @@ export function gamesCardProps(games: GameEntry[], clubs: Club[]): GamesCardProp
   };
 }
 
-export type GameSortKey = "round" | "opponent" | "minutes" | "pir" | "points" | "rebounds" | "assists" | "steals" | "blocks";
+export type GameSortKey =
+  | "round"
+  | "opponent"
+  | "minutes"
+  | "pir"
+  | "points"
+  | "rebounds"
+  | "assists"
+  | "steals"
+  | "blocks"
+  | "fantasy_points"
+  | "won"
+  | "started"
+  | "turnovers"
+  | "fouls"
+  | "fouls_drawn"
+  | "three_made"
+  | "plus_minus";
 export type GameSort = { key: GameSortKey; direction: "descending" | "ascending" } | null;
 
 export const GAME_COLUMNS: { key: GameSortKey; label: string }[] = [
@@ -169,6 +196,14 @@ export const GAME_COLUMNS: { key: GameSortKey; label: string }[] = [
   { key: "assists", label: "AST" },
   { key: "steals", label: "STL" },
   { key: "blocks", label: "BLK" },
+  { key: "fantasy_points", label: "FPT" },
+  { key: "won", label: "W/L" },
+  { key: "started", label: "Start" },
+  { key: "turnovers", label: "TO" },
+  { key: "fouls", label: "PF" },
+  { key: "fouls_drawn", label: "FD" },
+  { key: "three_made", label: "3PM" },
+  { key: "plus_minus", label: "+/−" },
 ];
 
 /** A first click sorts high to low, the next low to high, and so on; a new column starts high to low. */
@@ -180,14 +215,19 @@ export function nextGameSort(sort: GameSort, key: GameSortKey): GameSort {
 /** The opponent cell as shown: "ASV (A)". */
 export const opponentText = (row: GameRow) => `${row.abbreviation} (${row.home ? "H" : "A"})`;
 
-/** The rows in the sort's order; ties keep their order (newest first). */
+/** The rows in the sort's order; a missing value goes last either way, and ties keep their order (newest first). */
 export function sortGames(rows: GameRow[], sort: GameSort): GameRow[] {
   if (sort === null) return rows;
   const sign = sort.direction === "ascending" ? 1 : -1;
-  const value = (row: GameRow) => (sort.key === "opponent" ? opponentText(row).toLowerCase() : row[sort.key]);
+  const value = (row: GameRow): string | number | null => {
+    if (sort.key === "opponent") return opponentText(row).toLowerCase();
+    const v = row[sort.key];
+    return v == null ? null : Number(v);
+  };
   return [...rows].sort((a, b) => {
     const x = value(a);
     const y = value(b);
+    if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
     return sign * (x < y ? -1 : x > y ? 1 : 0);
   });
 }

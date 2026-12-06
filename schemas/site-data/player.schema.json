@@ -93,7 +93,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["round", "opponent", "home", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks"],
+        "required": ["round", "opponent", "home", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks", "fantasy_points", "won", "started", "turnovers", "fouls", "fouls_drawn", "three_made", "plus_minus"],
         "properties": {
           "round": {"type": "integer", "minimum": 1, "description": "Round number."},
           "opponent": {"type": "string", "minLength": 1, "description": "The opponent's league club code, as in clubs.json."},
@@ -104,7 +104,15 @@
           "rebounds": {"type": "number", "minimum": 0},
           "assists": {"type": "number", "minimum": 0},
           "steals": {"type": "number", "minimum": 0},
-          "blocks": {"type": "number", "minimum": 0}
+          "blocks": {"type": "number", "minimum": 0},
+          "fantasy_points": {"type": "number", "description": "The game's fantasy points: PIR, plus 10% of its size when his club won; unrounded."},
+          "won": {"type": "boolean", "description": "True when his club won."},
+          "started": {"type": "boolean", "description": "True when he was in the starting five."},
+          "turnovers": {"type": "number", "minimum": 0},
+          "fouls": {"type": "number", "minimum": 0, "description": "Fouls committed."},
+          "fouls_drawn": {"type": "number", "minimum": 0},
+          "three_made": {"type": "number", "minimum": 0, "description": "Three-pointers made."},
+          "plus_minus": {"type": ["number", "null"], "description": "Points difference while he was on court; null when the feed does not give it (0 is a real plus-minus)."}
         }
       }
     },

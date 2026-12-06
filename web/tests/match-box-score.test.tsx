@@ -1,6 +1,6 @@
 import { fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
-import type { BoxScoreFile } from "@/lib/site-data";
+import type { BoxScoreCounts, BoxScoreFile, BoxScoreRow } from "@/lib/site-data";
 import { builtMatch, FINAL, matchProps, renderMatch, text } from "./match-helpers";
 
 beforeEach(() => localStorage.clear());
@@ -8,8 +8,8 @@ beforeEach(() => localStorage.clear());
 // Virtus 83 Partizan 89 in the sample; the rows are the sample's box-scores/E2026-149.json.
 const HOME = "mt-box-vir";
 const AWAY = "mt-box-par";
-const COLUMNS = ["Player", "Min", "Pts", "2P", "3P", "FT", "Reb", "Ast", "Stl", "TO", "Blk", "PIR", "Fantasy pts"];
-const PHONE_COLUMNS = ["Player", "Fantasy pts", "PIR", "Pts", "Min", "2P", "3P", "FT", "Reb", "Ast", "Stl", "TO", "Blk"];
+const COLUMNS = ["Player", "Min", "Pts", "2P", "3P", "FT", "Reb", "OReb", "DReb", "Ast", "Stl", "TO", "Blk", "PF", "FD", "+/−", "PIR", "Fantasy pts"];
+const PHONE_COLUMNS = ["Player", "Fantasy pts", "PIR", "Pts", "Min", "2P", "3P", "FT", "Reb", "OReb", "DReb", "Ast", "Stl", "TO", "Blk", "PF", "FD", "+/−"];
 const VIRTUS = [
   "Aliou Diarra",
   "Mouhamet Diouf",
@@ -55,7 +55,7 @@ describe("a club's box score", () => {
   it("shows each line's own numbers: minutes and seconds, made–attempted shots, PIR in a chip and bold fantasy points", () => {
     const doc = builtMatch(matchProps(FINAL));
     const [diarra, diouf] = [...card(doc).querySelectorAll("tbody tr")];
-    expect(cells(diarra)).toEqual(["Aliou Diarra", "20:36", "21", "7–9", "0–0", "7–7", "8", "1", "1", "0", "0", "32", "32.0"]);
+    expect(cells(diarra)).toEqual(["Aliou Diarra", "20:36", "21", "7–9", "0–0", "7–7", "8", "4", "4", "1", "1", "0", "0", "3", "6", "+5", "32", "32.0"]);
     expect(diarra.querySelector("td:first-child a")!.getAttribute("href")).toBe("/player/aliou-diarra/");
     expect(diarra.querySelector(".starter")).toBeNull();
     expect(text(diarra.querySelector(".pirchip"))).toBe("32");
@@ -63,15 +63,33 @@ describe("a club's box score", () => {
     expect(cells(diouf)[0]).toBe("Mouhamet Diouf S");
     expect(text(diouf.querySelector(".starter"))).toBe("S");
     const vildoza = [...card(doc, AWAY).querySelectorAll("tbody tr")].at(-1)!;
-    expect(cells(vildoza)).toEqual(["Luca Vildoza", "8:21", "0", "0–1", "0–1", "0–0", "0", "1", "0", "0", "0", "−1", "−0.9"]);
+    expect(cells(vildoza)).toEqual(["Luca Vildoza", "8:21", "0", "0–1", "0–1", "0–0", "0", "0", "0", "1", "0", "0", "0", "0", "0", "+6", "−1", "−0.9"]);
+    expect(cells(diouf)[15]).toBe("−11");
     // Negative numbers take the true minus sign, as everywhere else on the site.
     expect(cells(vildoza).join(" ")).not.toMatch(/-\d/);
   });
 
-  it('ends with a "Team" row of the sums, Min and Fantasy pts left empty', () => {
+  it('ends with a "Team" row of the sums, Min and Fantasy pts left empty and a dash for plus-minus', () => {
     const doc = builtMatch(matchProps(FINAL));
     const team = card(doc).querySelector("tfoot tr")!;
-    expect(cells(team)).toEqual(["Team", "", "83", "23–43", "6–25", "19–24", "32", "12", "6", "9", "3", "82", ""]);
+    expect(cells(team)).toEqual(["Team", "", "83", "23–43", "6–25", "19–24", "32", "12", "20", "12", "6", "9", "3", "24", "26", "–", "82", ""]);
+  });
+
+  it("shows a dash for a plus-minus the feed did not give and for a number an older export does not have", () => {
+    const doc = builtMatch(
+      matchProps(FINAL, undefined, (box) => {
+        box.home.players![0].plus_minus = null;
+        const old = box.home.players![1] as Partial<BoxScoreRow>;
+        for (const key of ["fouls", "fouls_drawn", "off_rebounds", "def_rebounds", "plus_minus"] as const) delete old[key];
+        const team = box.home.team as Partial<BoxScoreCounts>;
+        for (const key of ["fouls", "fouls_drawn", "off_rebounds", "def_rebounds"] as const) delete team[key];
+      }),
+    );
+    const [diarra, diouf] = [...card(doc).querySelectorAll("tbody tr")];
+    expect(cells(diarra)[15]).toBe("–");
+    expect(cells(diarra)[13]).toBe("3");
+    expect([6, 7, 8, 13, 14, 15].map((i) => cells(diouf)[i])).toEqual(["5", "–", "–", "–", "–", "–"]);
+    expect(cells(card(doc).querySelector("tfoot tr")!).slice(7, 16)).toEqual(["–", "–", "12", "6", "9", "3", "–", "–", "–"]);
   });
 
   it("has the footnote under the second card", () => {
@@ -138,6 +156,21 @@ describe("sorting a box score", () => {
     ]);
   });
 
+  it("sorts by plus-minus with a missing one last either way", () => {
+    const { container } = renderMatch(
+      matchProps(FINAL, undefined, (box) => {
+        box.home.players![0].plus_minus = null;
+      }),
+    );
+    const home = card(container);
+    fireEvent.click(th(home, "+/−"));
+    expect(names(home)[0]).toBe("Awudu Abass");
+    expect(names(home).at(-1)).toBe("Aliou Diarra");
+    fireEvent.click(th(home, "+/−"));
+    expect(names(home)[0]).toBe("Daniel Hackett");
+    expect(names(home).at(-1)).toBe("Aliou Diarra");
+  });
+
   it("sorts by minutes on the seconds played, and by player A to Z on the first click", () => {
     const { container } = renderMatch(matchProps(FINAL));
     const home = card(container);
@@ -156,6 +189,7 @@ describe("the box scores on a phone", () => {
     const first = cells(section(HOME)!.querySelector("tbody tr")!);
     expect(first.slice(0, 5)).toEqual(["Aliou Diarra", "32.0", "32", "21", "20:36"]);
     expect(cells(section(HOME)!.querySelector("tfoot tr")!).slice(0, 5)).toEqual(["Team", "", "82", "83", ""]);
+    expect(cells(section(HOME)!.querySelector("tfoot tr")!).slice(-4)).toEqual(["3", "24", "26", "–"]);
     expect(section(HOME)!.querySelector(".tw > table.dt")).not.toBeNull();
   });
 

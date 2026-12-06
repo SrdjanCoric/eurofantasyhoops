@@ -171,7 +171,15 @@
    "rebounds": 5.0,
    "assists": 2.0,
    "steals": 0.0,
-   "blocks": 1.0
+   "blocks": 1.0,
+   "fantasy_points": 5.5,
+   "won": true,
+   "started": true,
+   "turnovers": 3.0,
+   "fouls": 3.0,
+   "fouls_drawn": 0.0,
+   "three_made": 0.0,
+   "plus_minus": -7.0
   },
   {
    "round": 13,
@@ -183,7 +191,15 @@
    "rebounds": 1.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 2.0
+   "blocks": 2.0,
+   "fantasy_points": 3.3,
+   "won": true,
+   "started": true,
+   "turnovers": 1.0,
+   "fouls": 3.0,
+   "fouls_drawn": 1.0,
+   "three_made": 0.0,
+   "plus_minus": -2.0
   },
   {
    "round": 9,
@@ -195,7 +211,15 @@
    "rebounds": 1.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 0.0,
+   "won": false,
+   "started": false,
+   "turnovers": 0.0,
+   "fouls": 1.0,
+   "fouls_drawn": 0.0,
+   "three_made": 0.0,
+   "plus_minus": 0.0
   },
   {
    "round": 8,
@@ -207,7 +231,15 @@
    "rebounds": 4.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 1.0
+   "blocks": 1.0,
+   "fantasy_points": 5.5,
+   "won": true,
+   "started": true,
+   "turnovers": 1.0,
+   "fouls": 1.0,
+   "fouls_drawn": 1.0,
+   "three_made": 0.0,
+   "plus_minus": -2.0
   },
   {
    "round": 7,
@@ -219,7 +251,15 @@
    "rebounds": 0.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 1.1,
+   "won": true,
+   "started": false,
+   "turnovers": 0.0,
+   "fouls": 0.0,
+   "fouls_drawn": 1.0,
+   "three_made": 0.0,
+   "plus_minus": -1.0
   },
   {
    "round": 6,
@@ -231,7 +271,15 @@
    "rebounds": 1.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 2.0,
+   "won": false,
+   "started": false,
+   "turnovers": 1.0,
+   "fouls": 1.0,
+   "fouls_drawn": 3.0,
+   "three_made": 0.0,
+   "plus_minus": 5.0
   },
   {
    "round": 5,
@@ -243,7 +291,15 @@
    "rebounds": 7.0,
    "assists": 2.0,
    "steals": 0.0,
-   "blocks": 1.0
+   "blocks": 1.0,
+   "fantasy_points": 16.5,
+   "won": true,
+   "started": false,
+   "turnovers": 0.0,
+   "fouls": 1.0,
+   "fouls_drawn": 2.0,
+   "three_made": 0.0,
+   "plus_minus": 11.0
   },
   {
    "round": 4,
@@ -255,7 +311,15 @@
    "rebounds": 1.0,
    "assists": 0.0,
    "steals": 0.0,
-   "blocks": 0.0
+   "blocks": 0.0,
+   "fantasy_points": 2.2,
+   "won": true,
+   "started": false,
+   "turnovers": 0.0,
+   "fouls": 0.0,
+   "fouls_drawn": 1.0,
+   "three_made": 0.0,
+   "plus_minus": 2.0
   }
  ],
  "minutes_trend": {

@@ -8,7 +8,25 @@ import type { BoxCounts, BoxRow, BoxScoreCard, MadeAttempted } from "@/lib/match
 import { nextSort, ordered, type Sort } from "@/lib/player-career";
 import ClubCrest from "./ClubCrest";
 
-type Key = "name" | "seconds" | "points" | "two" | "three" | "ft" | "rebounds" | "assists" | "steals" | "turnovers" | "blocks" | "pir" | "fpt";
+type Key =
+  | "name"
+  | "seconds"
+  | "points"
+  | "two"
+  | "three"
+  | "ft"
+  | "rebounds"
+  | "off_rebounds"
+  | "def_rebounds"
+  | "assists"
+  | "steals"
+  | "turnovers"
+  | "blocks"
+  | "fouls"
+  | "fouls_drawn"
+  | "plusMinus"
+  | "pir"
+  | "fpt";
 
 const COLUMNS: { key: Key; label: string }[] = [
   { key: "name", label: "Player" },
@@ -18,22 +36,30 @@ const COLUMNS: { key: Key; label: string }[] = [
   { key: "three", label: "3P" },
   { key: "ft", label: "FT" },
   { key: "rebounds", label: "Reb" },
+  { key: "off_rebounds", label: "OReb" },
+  { key: "def_rebounds", label: "DReb" },
   { key: "assists", label: "Ast" },
   { key: "steals", label: "Stl" },
   { key: "turnovers", label: "TO" },
   { key: "blocks", label: "Blk" },
+  { key: "fouls", label: "PF" },
+  { key: "fouls_drawn", label: "FD" },
+  { key: "plusMinus", label: "+/−" },
   { key: "pir", label: "PIR" },
   { key: "fpt", label: "Fantasy pts" },
 ];
-const PHONE_ORDER: Key[] = ["name", "fpt", "pir", "points", "seconds", "two", "three", "ft", "rebounds", "assists", "steals", "turnovers", "blocks"];
+const PHONE_ORDER: Key[] = [
+  ...["name", "fpt", "pir", "points", "seconds", "two", "three", "ft", "rebounds", "off_rebounds", "def_rebounds"],
+  ...["assists", "steals", "turnovers", "blocks", "fouls", "fouls_drawn", "plusMinus"],
+] as Key[];
 
 /** The export's order is by fantasy points, highest first, so the table opens marked as sorted by it. */
 const FIRST: Sort<Key> = { key: "fpt", direction: "descending" };
 
 const collator = new Intl.Collator("en", { sensitivity: "base" });
 
-/** What a column sorts on: made–attempted by makes, then attempts. */
-function sortValue(row: BoxRow, key: Key): number[] | string {
+/** What a column sorts on: made–attempted by makes, then attempts; null for a missing number. */
+function sortValue(row: BoxRow, key: Key): number[] | string | null {
   switch (key) {
     case "name":
       return row.name;
@@ -41,8 +67,10 @@ function sortValue(row: BoxRow, key: Key): number[] | string {
     case "three":
     case "ft":
       return [row[key].made, row[key].attempted];
-    default:
-      return [row[key]];
+    default: {
+      const value = row[key];
+      return value === null ? null : [value];
+    }
   }
 }
 
@@ -52,11 +80,16 @@ function compare(x: number[] | string, y: number[] | string): number {
   return 0;
 }
 
-/** The rows in the sort's order; ties keep the export's order. */
+/** The rows in the sort's order; a missing number goes last either way, and ties keep the export's order. */
 function sorted(rows: BoxRow[], sort: Sort<Key>): BoxRow[] {
   if (sort === null) return rows;
   const sign = sort.direction === "ascending" ? 1 : -1;
-  return [...rows].sort((a, b) => sign * compare(sortValue(a, sort.key), sortValue(b, sort.key)));
+  return [...rows].sort((a, b) => {
+    const x = sortValue(a, sort.key);
+    const y = sortValue(b, sort.key);
+    if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+    return sign * compare(x, y);
+  });
 }
 
 /** "24:36" from whole seconds. */
@@ -66,8 +99,11 @@ function minutesText(seconds: number): string {
 
 const shots = (s: MadeAttempted) => `${s.made}–${s.attempted}`;
 
+/** What a cell shows when the export has no number for it. */
+const NONE = "–";
+
 /** A cell shared by player rows and the "Team" row. */
-function countCell(counts: BoxCounts, key: Exclude<Key, "name" | "seconds" | "fpt">) {
+function countCell(counts: BoxCounts, key: Exclude<Key, "name" | "seconds" | "fpt" | "plusMinus">) {
   switch (key) {
     case "two":
     case "three":
@@ -80,7 +116,7 @@ function countCell(counts: BoxCounts, key: Exclude<Key, "name" | "seconds" | "fp
         </td>
       );
     default:
-      return <td key={key}>{counts[key]}</td>;
+      return <td key={key}>{counts[key] ?? NONE}</td>;
   }
 }
 
@@ -110,6 +146,8 @@ function PlayerCell({ row, column }: { row: BoxRow; column: Key }) {
           <b>{oneDecimal(row.fpt)}</b>
         </td>
       );
+    case "plusMinus":
+      return <td>{row.plusMinus === null ? NONE : row.plusMinus > 0 ? `+${row.plusMinus}` : whole(row.plusMinus)}</td>;
     default:
       return countCell(row, column);
   }
@@ -122,6 +160,9 @@ function TeamCell({ team, column }: { team: BoxCounts; column: Key }) {
     case "seconds":
     case "fpt":
       return <td />;
+    // Five players on court at a time make a summed plus-minus meaningless.
+    case "plusMinus":
+      return <td>{NONE}</td>;
     default:
       return countCell(team, column);
   }
