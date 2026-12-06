@@ -1,15 +1,25 @@
 import type { PlayerHeaderProps } from "@/lib/player-page";
 import ClubCrest from "./ClubCrest";
+import NameWords, { longestWord } from "./NameWords";
 import PlayerCard from "./PlayerCard";
 
-/** The orange band at the top of the player page: the trading card, the name row and the fact tiles. */
+/** A word this long ("Papanikolaou") would not fit the phone name box at the full size. */
+const LONG_WORD = 11;
+
+/**
+ * The orange band at the top of the player page: the trading card, the name row and the fact tiles.
+ * The name wraps only between words; one with a long word is marked so the phone sets it a size smaller.
+ */
 export default function PlayerHeader({ name, clubName, clubAbbreviation, crest, position, facts, card }: PlayerHeaderProps) {
+  const long = longestWord(name) >= LONG_WORD;
   return (
     <section className="phero pband" aria-label="Player summary">
       <PlayerCard {...card} />
       <div className="info">
         <div className="name">
-          <h1>{name}</h1>
+          <h1 title={name} data-long={long ? "" : undefined}>
+            <NameWords name={name} />
+          </h1>
           <span className="club">
             <ClubCrest abbreviation={clubAbbreviation} src={crest} />
             {clubName}

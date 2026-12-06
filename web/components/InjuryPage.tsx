@@ -23,6 +23,7 @@ import {
   COLLAPSED_TITLE,
   COLUMNS,
   FOOTNOTE,
+  GROUPS_LINE,
   INTRO,
   MEANINGS,
   NOBODY_LISTED,
@@ -234,6 +235,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
             <span>Questionable</span>
           </div>
         </div>
+        <p className="small muted inj-groups">{GROUPS_LINE}</p>
       </section>
 
       <div className="rowbar">

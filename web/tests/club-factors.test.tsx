@@ -24,6 +24,13 @@ const set = (club: string, key: (typeof KEYS)[number], value: number | null) => 
 };
 
 describe("the Ratings tab's Rebounds, fouls and free throws card", () => {
+  it("shows the short club name on a phone, so the numbers fit beside it", () => {
+    const { teams } = factors(clubProps(), 390);
+    expect(teams()).toContain("Olympiacos");
+    expect(teams()).not.toContain("Olympiacos Piraeus");
+    expect(factors(clubProps(), 1280).teams()).toContain("Olympiacos Piraeus");
+  });
+
   it("sits below the Team ratings grid, full width, with its heading, sub-heading and footnote", () => {
     const doc = builtClub();
     const tab = doc.querySelector("#tab-ratings")!;

@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { AbsenceHalf, MatchClub, MatchOverviewProps, OutlookHalf } from "@/lib/match-page";
 import { updatedText } from "@/lib/match-page";
+import { STATUS_KEY } from "@/lib/injury-page";
 import ClubCrest from "./ClubCrest";
 import MatchBoxScore from "./MatchBoxScore";
 import MatchFinalScore from "./MatchFinalScore";
@@ -95,7 +96,7 @@ function AfterView({ finalScore, boxScores }: Extract<MatchOverviewProps, { stat
       <MatchFinalScore {...finalScore} />
       <MatchBoxScore card={boxScores.home} />
       <MatchBoxScore card={boxScores.away} />
-      <p className="foot">S = starter. FPT = fantasy points: PIR, plus 10% of its size in a win. Players who did not play are not listed.</p>
+      <p className="foot">S = starter. Fantasy pts = PIR, plus 10% of its size in a win. Players who did not play are not listed.</p>
     </>
   );
 }
@@ -148,6 +149,7 @@ export default function MatchOverview(props: MatchOverviewProps) {
         <p className="foot">
           Collected from club announcements and press reports.{updated !== null && ` Updated ${updated}.`}
         </p>
+        <p className="foot status-key">{STATUS_KEY}</p>
       </CollapsibleSection>
     </>
   );

@@ -3,6 +3,7 @@
 // number; this module only rounds, formats and colours them.
 import type { ChartPoint } from "@/lib/line-chart";
 import type { Club } from "@/lib/site-data";
+import { MINUS, numberText, whole } from "@/lib/minus";
 
 export type FantasyChartPoint = { round: number; missed: boolean; fantasy_points: number | null; won: boolean | null };
 export type FantasyPointsBlock = {
@@ -38,7 +39,6 @@ export type GameEntry = {
 };
 
 const MISSING = "—";
-const MINUS = "−";
 /** The fantasy points chart and the price chart show this many rounds when the season is that old. */
 const CHARTED = 12;
 
@@ -48,11 +48,11 @@ export type ChartProps = { label: string; points: ChartPoint[]; height: number }
 /** A card with a KPI row and a chart, or a line instead of the chart when there is nothing to draw. */
 export type ChartCardProps = { kpis: Kpi[]; chart: ChartProps | null; empty: string | null; legend: LegendItem[]; summary: string };
 
-const decimals = (value: number | null, places: number) => (value === null ? MISSING : value.toFixed(places));
+const decimals = (value: number | null, places: number) => (value === null ? MISSING : numberText(value, places));
 const oneDecimal = (value: number | null) => decimals(value, 1);
 
-/** One decimal without a trailing ".0": 19, 18.7. */
-const trimmed = (value: number) => String(Number(value.toFixed(1)));
+/** One decimal without a trailing ".0", true minus sign: 19, 18.7, −1.8. */
+export const trimmed = (value: number) => numberText(value, 1).replace(/\.0$/, "");
 
 /** One decimal with its sign: "+1.1", "−0.4", "0.0". */
 export function signedOneDecimal(value: number | null): string {
@@ -127,7 +127,7 @@ export function priceCardProps(block: PriceBlock, fantasyId: number | null): Cha
   const points: ChartPoint[] = block.rounds.map((r) =>
     r.price === null
       ? { label: `R${r.round}`, value: null, text: "", color: "var(--ink)" }
-      : { label: `R${r.round}`, value: r.price, text: r.price.toFixed(1), color: MOVES[r.move ?? "same"].color! },
+      : { label: `R${r.round}`, value: r.price, text: numberText(r.price, 1), color: MOVES[r.move ?? "same"].color! },
   );
   return {
     kpis,
@@ -151,7 +151,7 @@ export function gamesCardProps(games: GameEntry[], clubs: Club[]): GamesCardProp
   return {
     rows,
     summary: last
-      ? `Last: R${last.round} ${last.home ? "vs" : "at"} ${last.abbreviation} · ${Math.round(last.pir)} PIR, ${Math.round(last.points)} PTS`
+      ? `Last: R${last.round} ${last.home ? "vs" : "at"} ${last.abbreviation} · ${whole(Math.round(last.pir))} PIR, ${whole(Math.round(last.points))} PTS`
       : NO_GAMES.replace(/\.$/, ""),
   };
 }

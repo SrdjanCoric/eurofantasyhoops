@@ -104,6 +104,10 @@ export default function AboutRoute() {
             Rank 1 gives up the most, so it is the softest defence for that position. The colours split the ranks into
             fifths: with 20 clubs, ranks 1 to 4 are the greenest and 17 to 20 the reddest.
           </p>
+          <p>
+            The dashboard card, the clubs table and the club page&apos;s Team PIR card use plain PIR instead, both what a
+            club scores and what it allows. The match and player pages use fantasy points.
+          </p>
         </Formula>
 
         <Formula title="Player roles">

@@ -109,7 +109,7 @@ describe("the Absences card", () => {
       ["Tyler Dorsey>/player/tyler-dorsey/", "G", "[Out|pill soft st-out]", "Applies to R15"],
       ["Georgios Bourneles>/player/georgios-bourneles/", "G", "[Doubtful|pill soft st-doubt]", "Applies to R15"],
       ["John Konchar>/player/john-konchar/", "F", "[Not in squad|pill soft st-nis]", "Applies to R15"],
-      ["Codi Miller-Mcintyre>/player/codi-miller-mcintyre/", "G", "[Expected|pill soft st-exp]", "Expected in round 15"],
+      ["Codi Miller-McIntyre>/player/codi-miller-mcintyre/", "G", "[Expected|pill soft st-exp]", "Expected in round 15"],
     ]);
     expect(rows(away)).toHaveLength(7);
     expect(rows(away)[4]).toEqual(["Juhann Begarin>/player/juhann-begarin/", "F", "[Unknown|pill soft st-unk]", "Applies to R15"]);
@@ -131,6 +131,12 @@ describe("the Absences card", () => {
     expect(text(away.querySelector(".ab-none"))).toBe("Absences are listed when this is the club's next game.");
     const empty = builtMatch(edit(SCHEDULED, (d) => (match(d).home.absences = [])));
     expect(text(halves(card(empty))[0].querySelector(".ab-none"))).toBe("No absences listed.");
+  });
+
+  it("explains every status under the list", () => {
+    expect(text(card().querySelector(".status-key"))).toBe(
+      "Expected: Expected to play, but not confirmed. Game-time decision: The call is made just before the game. Not in squad: Was not in the squad for the last round played. The reason is unknown. This is not injury information. Doubtful: Unlikely to play, but there is a chance. Out: Will not play. Unknown: The status is unclear or not known yet.",
+    );
   });
 
   it("dates the list in Central European time in the built page", () => {

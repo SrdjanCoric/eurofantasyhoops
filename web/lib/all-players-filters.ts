@@ -36,23 +36,26 @@ export const MIN_GAMES: Choice[] = [5, 10].map((n) => ({ value: String(n), label
 
 export const MAX_PRICES: Choice[] = [8, 10, 12, 14, 16, 18, 20, 22].map((n) => ({ value: String(n), label: `≤ ${n}` }));
 
-/** The Sort by picker's columns, in its order; each sorts its column high to low. */
-export const SORT_CHOICES: { key: ColumnKey; label: string }[] = [
-  { key: "fpt", label: "Sort: fantasy points" },
-  { key: "f3", label: "Sort: last 3" },
-  { key: "f5", label: "Sort: last 5" },
-  { key: "dl3", label: "Sort: heating up (Δ L3)" },
-  { key: "fpi", label: "Sort: ceiling (FPI)" },
-  { key: "usg", label: "Sort: usage (USG%)" },
-  { key: "odb", label: "Sort: easier next opponent" },
-  { key: "pir", label: "Sort: PIR" },
-  { key: "pts", label: "Sort: points" },
-  { key: "reb", label: "Sort: rebounds" },
-  { key: "ast", label: "Sort: assists" },
-  { key: "min", label: "Sort: minutes" },
-  { key: "ts", label: "Sort: TS%" },
-  { key: "val", label: "Sort: points per credit" },
-  { key: "cr", label: "Sort: price" },
+/**
+ * The Sort by picker's columns, in its order; each sorts its column high to low. `phone` is the
+ * label in a phone's half-width box: still "Sort: …", so it reads as a sort, but short enough to fit.
+ */
+export const SORT_CHOICES: { key: ColumnKey; label: string; phone: string }[] = [
+  { key: "fpt", label: "Sort: fantasy points", phone: "Sort: fantasy pts" },
+  { key: "f3", label: "Sort: last 3", phone: "Sort: last 3" },
+  { key: "f5", label: "Sort: last 5", phone: "Sort: last 5" },
+  { key: "dl3", label: "Sort: heating up (Δ L3)", phone: "Sort: Δ L3" },
+  { key: "fpi", label: "Sort: top-fifth score (FPI)", phone: "Sort: FPI" },
+  { key: "usg", label: "Sort: usage (USG%)", phone: "Sort: USG%" },
+  { key: "odb", label: "Sort: easier next opponent", phone: "Sort: easier opp." },
+  { key: "pir", label: "Sort: PIR", phone: "Sort: PIR" },
+  { key: "pts", label: "Sort: points", phone: "Sort: points" },
+  { key: "reb", label: "Sort: rebounds", phone: "Sort: rebounds" },
+  { key: "ast", label: "Sort: assists", phone: "Sort: assists" },
+  { key: "min", label: "Sort: minutes", phone: "Sort: minutes" },
+  { key: "ts", label: "Sort: TS%", phone: "Sort: TS%" },
+  { key: "val", label: "Sort: points per credit", phone: "Sort: pts/credit" },
+  { key: "cr", label: "Sort: price", phone: "Sort: price" },
 ];
 
 /** The Sort by picker's value for `sort`: its column when high to low and listed, otherwise "" ("Sort by"). */

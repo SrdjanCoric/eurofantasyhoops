@@ -7,6 +7,7 @@ import { meetingDate } from "@/lib/match-page";
 import { nextSort, type Sort } from "@/lib/player-career";
 import ClubCrest from "./ClubCrest";
 import { useTipoffZone } from "./TipoffTime";
+import { numberText } from "@/lib/minus";
 
 type VsKey = "name" | "games" | "pir" | "fpt";
 
@@ -14,7 +15,7 @@ const COLUMNS: { key: VsKey; label: string }[] = [
   { key: "name", label: "Player" },
   { key: "games", label: "GP" },
   { key: "pir", label: "PIR" },
-  { key: "fpt", label: "FPT" },
+  { key: "fpt", label: "Fantasy pts" },
 ];
 
 const collator = new Intl.Collator("en", { sensitivity: "base" });
@@ -31,7 +32,7 @@ function Side({ club, right = false }: { club: MatchClub; right?: boolean }) {
   return (
     <span className={right ? "side r" : "side"}>
       {!right && <ClubCrest abbreviation={club.abbr} src={club.crest} />}
-      {club.name}
+      <span className="nm">{club.name}</span>
       {right && <ClubCrest abbreviation={club.abbr} src={club.crest} />}
     </span>
   );
@@ -104,9 +105,9 @@ function PlayersCard({ card }: { card: VsCard }) {
                   </td>
                   <td>{r.games}</td>
                   <td>
-                    <b>{r.pir.toFixed(1)}</b>
+                    <b>{numberText(r.pir, 1)}</b>
                   </td>
-                  <td>{r.fpt.toFixed(1)}</td>
+                  <td>{numberText(r.fpt, 1)}</td>
                 </tr>
               ))}
             </tbody>
@@ -178,7 +179,7 @@ export default function MatchHeadToHead({ span, record, summary, meetings, playe
       )}
       <PlayersCard card={players.home} />
       <PlayersCard card={players.away} />
-      <p className="foot">GP = games played against this opponent. FPT = fantasy points per game.</p>
+      <p className="foot">GP = games played against this opponent. Fantasy pts = fantasy points per game.</p>
     </>
   );
 }

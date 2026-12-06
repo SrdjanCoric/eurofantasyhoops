@@ -65,7 +65,7 @@ const MUST_SAY: Record<string, string[]> = {
   "Opp D": ["regular player (10 minutes or more) at his position", "next opponent", "lower means a harder game"],
   "Min L3": ["minutes per game over his last three games"],
   "Δ L3": ["last-three fantasy points minus his season average", "plus means he is heating up"],
-  FPI: ["fantasy ceiling", "one game out of five", "realistic best case, not his record"],
+  FPI: ["top-fifth score", "beaten in about one game out of five", "not his highest score"],
   "USG%": ["usage", "share of his club's attacks", "his shot, free throws or turnover", "while he is on court"],
   Diff: ["fantasy points minus price", "above zero means he returns more than he costs"],
   "Hit 1×": ["share of his games", "reached his price"],
@@ -152,6 +152,11 @@ describe("the Glossary block", () => {
       expect(sentence.split(/[.!?](\s|$)/).filter((s) => s.trim()).length, name).toBeLessThanOrEqual(2);
     }
     expect(Object.keys(MUST_SAY)).toHaveLength(43);
+  });
+
+  it("words FPI as a measured score, never a ceiling or a best case", () => {
+    const v = renderGlossary();
+    expect(text(v.entry("FPI").querySelector("dd")!)).not.toMatch(/ceiling|best case|realistic/i);
   });
 
   it("puts each formula on its own line under the sentence, and only where a number has one", () => {

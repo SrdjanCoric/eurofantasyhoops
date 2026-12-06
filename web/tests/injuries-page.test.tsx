@@ -45,6 +45,13 @@ describe("the header band", () => {
     ]);
   });
 
+  it("says which statuses each count and quick view takes in", () => {
+    const { q } = renderPage();
+    expect(q(".card.band .inj-groups")).toHaveTextContent(
+      /^Out next round and the Next round view count Out, Doubtful and Not in squad\. Questionable counts Expected and Game-time decision\.$/,
+    );
+  });
+
   it("shows 0 for all three counts with no rows", () => {
     const { container } = renderPage(props(only()));
     expect(nums(container)).toEqual([

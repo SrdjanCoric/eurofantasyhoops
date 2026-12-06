@@ -173,14 +173,21 @@ def sample_players() -> list[dict]:
         ("M'BAYE, AMATH", "Amath M'Baye", "M'Baye"),
         ("DE COLO, NANDO", "Nando De Colo", "De Colo"),
         ("CLARK III, JIMMY", "Jimmy Clark III", "Clark III"),
-        ("WASHINGTON JR, TYTY", "Tyty Washington Jr.", "Washington Jr."),
+        ("WASHINGTON JR, TYTY", "TyTy Washington Jr.", "Washington Jr."),
         ("BACOT JR., ARMANDO", "Armando Bacot Jr.", "Bacot Jr."),
         ("ALSTON JR. , DERRICK", "Derrick Alston Jr.", "Alston Jr."),
         ("FODZO DADA, MARC-OWEN", "Marc-Owen Fodzo Dada", "Fodzo Dada"),
         ("BRISSETT, O'SHAE J", "O'Shae J Brissett", "Brissett"),
         ("ŠVOB, MATEO", "Mateo Švob", "Švob"),
-        ("MCCOLLUM, ERRICK", "Errick Mccollum", "Mccollum"),
+        ("MCCOLLUM, ERRICK", "Errick McCollum", "McCollum"),
+        ("MILLER-MCINTYRE, CODI", "Codi Miller-McIntyre", "Miller-McIntyre"),
+        ("SHORTS, TJ", "TJ Shorts", "Shorts"),
+        ("JONES, TY", "Ty Jones", "Jones"),
+        ("COLE, AJ", "AJ Cole", "Cole"),
+        ("SMITH, T.J.", "T.J. Smith", "Smith"),
+        ("NG, KEVIN", "Kevin Ng", "Ng"),
         ("NIKOLA MIROTIC", "Nikola Mirotic", "Mirotic"),
+        ("TJ SHORTS", "TJ Shorts", "Shorts"),
     ],
 )
 def test_a_league_spelling_becomes_a_display_name_and_a_surname(spelling, name, surname):
@@ -262,7 +269,7 @@ def test_players_are_every_rostered_player_in_code_order_with_identity_and_posit
     by_code = {p["code"]: p for p in players}
     assert list(by_code["012606"].items()) == [
         ("code", "012606"), ("slug", "mckinley-wright-iv"), ("fantasy_id", 4096),
-        ("name", "Mckinley Wright IV"), ("surname", "Wright IV"), ("club", "DUB"),
+        ("name", "McKinley Wright IV"), ("surname", "Wright IV"), ("club", "DUB"),
         ("position", "Guard"), ("shirt_number", "00"), ("photo_file", None), ("thumb_file", None),
     ]
     assert by_code["013699"]["shirt_number"] is None
@@ -394,7 +401,7 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 3, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 5, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
+OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 5, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 3, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 5, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():

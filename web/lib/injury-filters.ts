@@ -4,6 +4,7 @@ import { nameKey } from "@/lib/all-players";
 import { COLUMNS, OUT_NEXT_ROUND, QUESTIONABLE, type InjuryPageRow } from "@/lib/injury-page";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { InjuryStatus } from "@/lib/site-data";
+import { shownValue } from "@/lib/minus";
 
 export type QuickView = "" | "next" | "q" | "long";
 export type PriceBand = "" | "lo" | "mid" | "hi";
@@ -16,9 +17,9 @@ export const QUICK_VIEWS: { value: QuickView; label: string }[] = [
 ];
 export const POSITIONS = ["G", "F", "C"];
 export const PRICE_BANDS: { value: Exclude<PriceBand, "">; label: string }[] = [
-  { value: "lo", label: "Up to 7" },
-  { value: "mid", label: "7–10" },
-  { value: "hi", label: "10+" },
+  { value: "lo", label: "≤ 7 cr" },
+  { value: "mid", label: "7–10 cr" },
+  { value: "hi", label: "10+ cr" },
 ];
 export const NO_MATCH = "No player with an injury note matches these filters.";
 
@@ -39,7 +40,7 @@ const DASH = "—";
 
 /** A shown number, or null for "—" and "?". Price filters on the shown number, as the visitor reads it. */
 function shownNumber(text: string): number | null {
-  return text === DASH || text === "?" ? null : Number(text);
+  return text === DASH || text === "?" ? null : shownValue(text);
 }
 
 function inBand(price: number | null, band: PriceBand): boolean {
@@ -79,10 +80,18 @@ export type SortDirection = "descending" | "ascending";
 /** A column index into COLUMNS and its direction; null keeps the club groups. */
 export type InjurySort = { col: number; dir: SortDirection } | null;
 
-/** First click high to low, second low to high, third back to the club groups; a new column starts again. */
+/** The columns of words, which sort A to Z first; the rest sort high to low first. */
+const TEXT_COLUMNS = ["Player", "Club", "Pos", "Injury"];
+const isText = (col: number) => TEXT_COLUMNS.includes(COLUMNS[col]);
+
+/**
+ * First click high to low (A to Z on a column of words), second the other way, third back to the
+ * club groups; a new column starts again.
+ */
 export function nextSort(sort: InjurySort, col: number): InjurySort {
-  if (sort === null || sort.col !== col) return { col, dir: "descending" };
-  return sort.dir === "descending" ? { col, dir: "ascending" } : null;
+  const first: SortDirection = isText(col) ? "ascending" : "descending";
+  if (sort === null || sort.col !== col) return { col, dir: first };
+  return sort.dir === first ? { col, dir: first === "ascending" ? "descending" : "ascending" } : null;
 }
 
 /** Status seriousness, lowest first. */
@@ -130,9 +139,10 @@ export function sortRows(rows: InjuryPageRow[], sort: Exclude<InjurySort, null>)
   return keyed.map((k) => k.row);
 }
 
-/** "Sorted by price (high to low)", the column's heading in lower case as in the mock-up. */
+/** "Sorted by price (high to low)", "player (A to Z)": the column's heading in lower case as in the mock-up. */
 export function sortLabel(sort: Exclude<InjurySort, null>): string {
-  return `${COLUMNS[sort.col].toLowerCase()} (${sort.dir === "ascending" ? "low to high" : "high to low"})`;
+  const way = isText(sort.col) ? (sort.dir === "ascending" ? "A to Z" : "Z to A") : sort.dir === "ascending" ? "low to high" : "high to low";
+  return `${COLUMNS[sort.col].toLowerCase()} (${way})`;
 }
 
 const col = (name: string) => COLUMNS.indexOf(name);

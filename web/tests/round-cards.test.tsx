@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { render, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -224,5 +226,18 @@ describe("the round cards in the built page", () => {
 
   it("builds the summary line from the sample data", () => {
     expect(props().summary).toBe("Wright 35 PIR · surprise: Joseph 31");
+  });
+});
+
+describe("the Round in numbers list on a narrow card", () => {
+  it("wraps a player's name beside his stat line instead of cutting it", () => {
+    const { container } = render(
+      <FoldPage kind="dashboard">
+        <RoundInNumbersCard {...props()} />
+      </FoldPage>,
+    );
+    expect(container.querySelector('[data-fold-id="dash-round"] .lr .nm')).not.toBeNull();
+    const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+    expect(css).toContain('[data-fold-id="dash-round"] .lr .nm{white-space:normal;overflow-wrap:anywhere;');
   });
 });

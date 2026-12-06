@@ -8,12 +8,20 @@ import { smallPhoto } from "@/lib/player-image";
 import { priceCardProps, signedOneDecimal, type ChartProps, type LegendItem } from "@/lib/player-season";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, PriceEntry, PricesData, SiteData } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 type Image = (file: string | null) => string | null;
 
 export const DASH = "—";
+/** What a dash in the Break-even column means. */
+const NO_BREAK_EVEN = `${DASH} in Break-even = he is out or his club has no game next round, so there is no break-even.`;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const LETTER: Record<string, string> = { Guard: "G", Forward: "F", Center: "C" };
+
+/** "4.7", "−4.7" with the same minus sign as the signed changes, or "0.0" when it rounds to nothing. */
+export function oneDecimal(value: number): string {
+  return numberText(value, 1);
+}
 
 /** A signed change as shown: green with "+", red with "−", or "0.0" muted. */
 export type Change = { text: string; tone: "up" | "dn" | "flat" };
@@ -119,9 +127,9 @@ const tone = (value: number | null): Tile["tone"] => {
 
 function why(p: PriceEntry, word: "only" | "about"): string {
   const parts: string[] = [];
-  if (p.last4_average !== null) parts.push(`Last 4 games: ${p.last4_average.toFixed(1)} fantasy points on average.`);
+  if (p.last4_average !== null) parts.push(`Last 4 games: ${numberText(p.last4_average, 1)} fantasy points on average.`);
   if (p.break_even_any) parts.push("He holds his price whatever he scores.");
-  else if (p.break_even !== null) parts.push(`He needs ${word} ${p.break_even.toFixed(1)} next game to hold his price.`);
+  else if (p.break_even !== null) parts.push(`He needs ${word} ${numberText(p.break_even, 1)} next game to hold his price.`);
   return parts.join(" ");
 }
 
@@ -170,7 +178,7 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
   const list = (codes: string[], kind: "risers" | "fallers"): PriceList => {
     const rows = codes.map((code) => {
       const p = entries.get(code)!;
-      return { ...who(code), credits: p.credits.toFixed(1), change: change(p.expected_change!), why: why(p, kind === "risers" ? "only" : "about") };
+      return { ...who(code), credits: numberText(p.credits, 1), change: change(p.expected_change!), why: why(p, kind === "risers" ? "only" : "about") };
     });
     return {
       title: kind === "risers" ? "Likely risers" : "Likely fallers",
@@ -219,12 +227,14 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
     note: !SHOW_PREDICTIONS
       ? "Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. " +
         "Score less and it goes down. Any = he is at the lowest price, 4.0 credits, so he holds it whatever he does. " +
-        "Last-4 average = his average fantasy points over his last four games."
+        "Last-4 average = his average fantasy points over his last four games. " +
+        NO_BREAK_EVEN
       : "Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. " +
       "Score less and it goes down. Any = he is at the lowest price, 4.0 credits, so he holds it whatever he does. " +
       `Last-4 average = his average fantasy points over his last four games. Out = ruled out of ${n === null ? "the next round" : `round ${n}`}; ` +
       "a player who does not play loses 0.1. The expected change uses our projection for his next game and the price rule " +
-      "fitted on this season's price changes.",
+      "fitted on this season's price changes. " +
+      NO_BREAK_EVEN,
   };
 }
 
@@ -248,7 +258,7 @@ function featuredProps(
     },
     p.fantasy_id,
   );
-  const credits = p.credits.toFixed(1);
+  const credits = numberText(p.credits, 1);
   const club = clubs.get(player.club);
   const season = p.season_change;
   const seasonWords =
@@ -266,7 +276,7 @@ function featuredProps(
     ? `He holds ${credits} whatever he scores.`
     : p.break_even === null || !opponent
       ? ""
-      : `He needs ${p.break_even.toFixed(1)} fantasy points ${home ? "against" : "at"} ${opponent.short_name} to hold ${credits}`;
+      : `He needs ${numberText(p.break_even, 1)} fantasy points ${home ? "against" : "at"} ${opponent.short_name} to hold ${credits}`;
   const expected = signedOneDecimal(p.expected_change);
   const lastRound = prices.prices_round === null ? null : prices.prices_round - 1;
 
@@ -283,8 +293,8 @@ function featuredProps(
     tiles: [
       { value: signedOneDecimal(season), label: "Since the season began", tone: tone(season) },
       { value: signedOneDecimal(p.last_change), label: lastRound === null ? "Last change" : `Last change (after R${lastRound})`, tone: tone(p.last_change) },
-      { value: lowest ? lowest.credits!.toFixed(1) : DASH, label: lowest ? `Lowest price (R${lowest.round})` : "Lowest price", tone: null },
-      { value: p.last4_average === null ? DASH : p.last4_average.toFixed(1), label: "Average of last 4 games", tone: null },
+      { value: lowest ? numberText(lowest.credits!, 1) : DASH, label: lowest ? `Lowest price (R${lowest.round})` : "Lowest price", tone: null },
+      { value: p.last4_average === null ? DASH : numberText(p.last4_average, 1), label: "Average of last 4 games", tone: null },
       { value: `${expected} expected`, label: needs, tone: tone(p.expected_change), wide: true },
     ],
   };

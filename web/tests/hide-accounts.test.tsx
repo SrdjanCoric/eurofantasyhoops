@@ -143,7 +143,7 @@ describe("every stat that was locked is open to everyone", () => {
     expect(zones.querySelector(".ch .ct")!.textContent).toBe("Shot choice by zone");
     expect(zones.querySelectorAll(".zone").length).toBeGreaterThan(0);
     const teammates = doc.querySelector("section.pl-teammates")!;
-    expect(teammates.querySelector("h2")!.textContent).toBe("With and without teammates");
+    expect(teammates.querySelector("h2")!.textContent).toBe("With and without teammates per 40 minutes");
     expect(teammates.querySelector("select")).not.toBeNull();
     expect(teammates.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
   });

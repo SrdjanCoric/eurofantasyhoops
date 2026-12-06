@@ -6,6 +6,7 @@ import { CET_ZONE, formatTipoff } from "@/lib/fixtures";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { previewCards, type AbsenceClub, type PickList } from "@/lib/round-preview-cards";
 import type { RoundPicksData, SiteData } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 export type PreviewClub = {
   /** League club code, lower case in /club/<code>/. */
@@ -153,7 +154,7 @@ export const winChanceText = (chance: number | null) => (chance === null ? DASH 
 /** One decimal, always signed except zero: "+13.6", "-0.6", "0.0"; or a dash. */
 export function marginText(margin: number | null): string {
   if (margin === null) return DASH;
-  return margin > 0 ? `+${margin.toFixed(1)}` : margin.toFixed(1);
+  return margin > 0 ? `+${numberText(margin, 1)}` : numberText(margin, 1);
 }
 
 export type DifficultyKey = "team" | "opponent" | "level" | "winChance" | "margin";

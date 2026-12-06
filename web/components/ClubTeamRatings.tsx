@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import { usePhone } from "@/lib/fold";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import {
   RATINGS_FIRST_SORT,
@@ -13,9 +14,10 @@ import {
   sortColumn,
   type ClubPageProps,
 } from "@/lib/club-page";
+import { numberText } from "@/lib/minus";
 
 const DASH = "–";
-const decimal = (value: number | null) => (value === null ? DASH : value.toFixed(1));
+const decimal = (value: number | null) => (value === null ? DASH : numberText(value, 1));
 
 function Net({ value }: { value: number | null }) {
   if (value === null) return <>{DASH}</>;
@@ -23,8 +25,13 @@ function Net({ value }: { value: number | null }) {
   return <b className={shown > 0 ? "up-t" : shown < 0 ? "dn-t" : undefined}>{signed(value)}</b>;
 }
 
-/** The Ratings tab's "Team ratings" card: offence, defence, net and pace of every club, sortable. Full width while "Schedule strength" is hidden with the predictions. */
+/**
+ * The Ratings tab's "Team ratings" card: offence, defence, net and pace of every club, sortable.
+ * Full width while "Schedule strength" is hidden with the predictions. A phone shows the short club
+ * name, so the long sponsor names do not push the numbers off the screen.
+ */
 export default function ClubTeamRatings({ rows, summary }: ClubPageProps["teamRatings"]) {
+  const phone = usePhone();
   const [sort, setSort] = useState(RATINGS_FIRST_SORT);
   const sorted = sortColumn(rows, sort.direction, (r) => ratingValue(r, sort.key));
   return (
@@ -59,7 +66,7 @@ export default function ClubTeamRatings({ rows, summary }: ClubPageProps["teamRa
                 <td>
                   <a className="who" href={r.club.href}>
                     <ClubCrest abbreviation={r.club.abbreviation} src={r.club.crest} />
-                    {r.club.fullName}
+                    {phone ? r.club.name : r.club.fullName}
                   </a>
                 </td>
                 <td>{decimal(r.offence)}</td>

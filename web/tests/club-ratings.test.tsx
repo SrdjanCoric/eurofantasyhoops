@@ -4,8 +4,8 @@ import { clubProps, renderClub, text } from "./club-helpers";
 
 beforeEach(() => localStorage.clear());
 
-function ratings(props = clubProps()) {
-  const view = renderClub(props);
+function ratings(props = clubProps(), width = 1280) {
+  const view = renderClub(props, width);
   const card = () => view.section("cl-team-ratings");
   const rows = () => [...card().querySelectorAll("tbody tr")];
   const cells = () => rows().map((r) => [...r.children].map((c) => text(c)));
@@ -32,6 +32,12 @@ describe("the Ratings tab's Team ratings card", () => {
     const link = rows()[0].querySelector("a.who")!;
     expect(link).toHaveAttribute("href", "/club/oly/");
     expect(link.querySelector(".crest")).not.toBeNull();
+  });
+
+  it("shows the short club name on a phone, so the numbers fit beside it", () => {
+    const { teams } = ratings(clubProps(), 390);
+    expect(teams().slice(0, 3)).toEqual(["Olympiacos", "Panathinaikos", "Real Madrid"]);
+    expect(teams()[19]).toBe("Baskonia");
   });
 
   it("highlights this club's row", () => {

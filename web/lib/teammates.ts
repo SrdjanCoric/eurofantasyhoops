@@ -3,6 +3,7 @@
 // Python export; this module only names, orders and formats.
 import { smallPhoto } from "@/lib/player-image";
 import type { OnOffFile, OnOffSide, Player, SiteData } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 type Image = (file: string | null) => string | null;
 
@@ -34,12 +35,12 @@ const collator = new Intl.Collator("en", { sensitivity: "base" });
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function sideCells(minutes: number, side: OnOffSide): string[] {
-  return [String(minutes), ...[side.points, side.rebounds, side.assists, side.pir].map((v) => v.toFixed(1))];
+  return [String(minutes), ...[side.points, side.rebounds, side.assists, side.pir].map((v) => numberText(v, 1))];
 }
 
 function change(value: number): TeammateRow["change"] {
-  if (value > 0) return { text: `+${value.toFixed(1)}`, tone: "up" };
-  if (value < 0) return { text: value.toFixed(1), tone: "down" };
+  if (value > 0) return { text: `+${numberText(value, 1)}`, tone: "up" };
+  if (value < 0) return { text: numberText(value, 1), tone: "down" };
   return { text: "0.0", tone: null };
 }
 

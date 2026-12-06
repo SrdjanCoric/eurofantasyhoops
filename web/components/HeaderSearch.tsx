@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
-import { matchSearch, type SearchEntry } from "@/lib/search";
+import { clubsFirst, matchSearch, type SearchEntry } from "@/lib/search";
 import ClubCrest from "./ClubCrest";
 import { SearchIcon } from "./icons";
 import PlayerPhoto from "./PlayerPhoto";
@@ -107,8 +107,9 @@ export default function HeaderSearch() {
         <span className="none">Nothing found for “{query.trim()}”.</span>
       ) : (
         <>
+          {clubsFirst(query, clubs) && <Group title="Clubs" entries={clubs} />}
           <Group title="Players" entries={players} />
-          <Group title="Clubs" entries={clubs} />
+          {!clubsFirst(query, clubs) && <Group title="Clubs" entries={clubs} />}
         </>
       );
   }

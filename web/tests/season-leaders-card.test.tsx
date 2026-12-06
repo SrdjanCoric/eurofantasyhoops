@@ -94,7 +94,7 @@ describe("the Season leaders card", () => {
       "2 | Nadir Hifi | PBB | 20.2",
       "3 | Kendrick Nunn | PAO | 19.0",
       "4 | Theo Maledon | RMB | 16.8",
-      "5 | Tj Shorts | VBC | 16.7",
+      "5 | TJ Shorts | VBC | 16.7",
     ]);
     await user.selectOptions(picker(), "Fantasy points");
     expect(rows()[0].querySelector(".nm")).toHaveTextContent("Sasha Vezenkov");

@@ -4,6 +4,7 @@
 // module only looks players and clubs up and writes values out.
 import { STATUSES } from "@/lib/injury-card";
 import type { InjuryStatus, RoundPick, RoundPicksData, RoundPreviewAbsence, SiteData } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 /** A club as the cards show it; the same shape as the page's other clubs. */
 export type CardClub = { code: string; name: string; abbr: string; crest: string | null };
@@ -105,15 +106,15 @@ export function pickLists(people: PickPerson[], picks: RoundPicksData, club: (co
       id: "pv-pick-defence",
       title: "Softest defence vs position",
       about: "Fantasy points the opponent allows to the position. Rank 1 is the weakest defence.",
-      picks: picks.defence.map((r) => pick(r, r.value.toFixed(1), `#${r.rank} of ${ranked}`)),
-      summary: summary(picks.defence, (i) => picks.defence[i].value.toFixed(1)),
+      picks: picks.defence.map((r) => pick(r, numberText(r.value, 1), `#${r.rank} of ${ranked}`)),
+      summary: summary(picks.defence, (i) => numberText(picks.defence[i].value, 1)),
     },
     {
       id: "pv-pick-value",
       title: "Value for credits",
       about: "Fantasy points over the last 5 games per credit, only in games no harder than average.",
-      picks: picks.value.map((r) => pick(r, r.value.toFixed(2), `${r.price.toFixed(1)} cr`)),
-      summary: summary(picks.value, (i) => picks.value[i].value.toFixed(2)),
+      picks: picks.value.map((r) => pick(r, numberText(r.value, 2), `${numberText(r.price, 1)} cr`)),
+      summary: summary(picks.value, (i) => numberText(picks.value[i].value, 2)),
     },
   ];
 }
@@ -144,8 +145,8 @@ export function previewCards(data: SiteData, picks: RoundPicksData | null, club:
     keyGames: key_games.map((k) => ({
       id: k.id,
       note: k.top_eight
-        ? `Both teams in the top eight · expected margin ${k.expected_margin.toFixed(1)} points`
-        : `Expected margin ${k.expected_margin.toFixed(1)} points`,
+        ? `Both teams in the top eight · expected margin ${numberText(k.expected_margin, 1)} points`
+        : `Expected margin ${numberText(k.expected_margin, 1)} points`,
     })),
   };
 }

@@ -43,10 +43,10 @@ describe("the Defence vs position card", () => {
     const data = sampleData();
     const abbr = new Map(data.clubs.map((c) => [c.code, c.fantasy_code]));
     const others = data.defenceVsPosition.clubs.filter((c) => c.club !== "MIL" && c.centers.value !== null);
-    const line = (c: (typeof others)[number]) => `${abbr.get(c.club)} ${c.centers.value!.toFixed(1)} points`;
+    const line = (c: (typeof others)[number]) => `${abbr.get(c.club)} ${c.centers.value!.toFixed(1)} fantasy pts`;
     const high = [...others].sort((a, b) => b.centers.value! - a.centers.value!);
     const { section, list } = card();
-    expect(section.querySelector("h2")!.textContent).toBe("Defence vs position");
+    expect(section.querySelector("h2")!.textContent).toBe("Defence vs position fantasy points allowed");
     expect(section.querySelector(".ch .cs")!.textContent).toBe("centers");
     expect(section.querySelector(".sub.easy")!.textContent).toBe("Easiest (allow the most)");
     expect(section.querySelector(".sub.hard")!.textContent).toBe("Toughest (allow the fewest)");
@@ -75,16 +75,16 @@ describe("the Defence vs position card", () => {
       const rank = (club: string, r: number) => (d.defenceVsPosition.clubs.find((c) => c.club === club)!.centers.rank = r);
       rank("PAM", 2), rank("ASV", 3), rank("IST", 7), rank("DUB", 8);
     });
-    expect(list("easy")).toEqual(["MTA 40.0 points", "VBC 38.0 points", "ASV 38.0 points"]);
-    expect(list("hard")).toEqual(["FBT 20.0 points", "EFS 22.0 points", "DUB 22.0 points"]);
+    expect(list("easy")).toEqual(["MTA 40.0 fantasy pts", "VBC 38.0 fantasy pts", "ASV 38.0 fantasy pts"]);
+    expect(list("hard")).toEqual(["FBT 20.0 fantasy pts", "EFS 22.0 fantasy pts", "DUB 22.0 fantasy pts"]);
   });
 
   it("fills the easiest list first when fewer than six other clubs have a value, never a club in both", () => {
     const { list, props } = card((d) => {
       centers(d, { MIL: 50, TEL: 40, ASV: 38, PAM: 36, BAR: 30 });
     });
-    expect(list("easy")).toEqual(["MTA 40.0 points", "ASV 38.0 points", "VBC 36.0 points"]);
-    expect(list("hard")).toEqual(["BAR 30.0 points"]);
+    expect(list("easy")).toEqual(["MTA 40.0 fantasy pts", "ASV 38.0 fantasy pts", "VBC 36.0 fantasy pts"]);
+    expect(list("hard")).toEqual(["BAR 30.0 fantasy pts"]);
     expect(props.summary).toBe("Centers · softest MTA 40.0, toughest BAR 30.0");
   });
 

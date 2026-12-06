@@ -3,13 +3,14 @@
 // words them. Dates stay UTC strings: the components write them in the site's time rule.
 import { nameKey } from "@/lib/all-players";
 import type { DomesticClub, DomesticGame, Player, SiteData } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 export const NOT_COVERED = "No domestic data. We do not read this club's league yet.";
 export const NO_GAME_READ = "No domestic game read yet this season.";
 export const NOT_PLAYED = "He has not played a domestic game this season.";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const tenth = (n: number) => n.toFixed(1);
+const tenth = (n: number) => numberText(n, 1);
 const href = (slug: string) => `/player/${slug}/`;
 const byName = (a: { name: string }, b: { name: string }) => {
   const [x, y] = [nameKey(a.name), nameKey(b.name)];

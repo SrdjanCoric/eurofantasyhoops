@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
@@ -15,7 +15,7 @@ function Page({ sections = true, backlink = false }: { sections?: boolean; backl
             <p>Maccabi at home</p>
           </CollapsibleSection>
           <CollapsibleSection id="cl-form" starts="closed" className="card" title="Form">
-            <p>1 win, 9 losses</p>
+            <p id="form-note">1 win, 9 losses</p>
           </CollapsibleSection>
         </>
       )}
@@ -113,5 +113,44 @@ describe("Expand all / Collapse all", () => {
 describe("the dashboard", () => {
   it("opts in: its main element carries data-fold-all in the built HTML", () => {
     expect(renderToStaticMarkup(<Home />)).toMatch(/<main id="main" data-fold-all="">/);
+  });
+});
+
+describe("a link to a #target on a phone", () => {
+  function scrolled() {
+    const spy = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { value: spy, configurable: true, writable: true });
+    return spy;
+  }
+  afterEach(() => {
+    delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    history.replaceState(null, "", "/");
+  });
+
+  it("scrolls to the target again once the cards have folded, so the page shrinking under it does not lose it", async () => {
+    history.replaceState(null, "", "/#form-note");
+    fakeMedia({ width: 390 });
+    const spy = scrolled();
+    render(<Page />);
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(1));
+    expect(spy.mock.instances[0]).toBe(document.getElementById("form-note"));
+    expect(form()).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("does not scroll when the address has no #target", async () => {
+    fakeMedia({ width: 390 });
+    const spy = scrolled();
+    render(<Page />);
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it("does not scroll above the phone width, where nothing folds", async () => {
+    history.replaceState(null, "", "/#form-note");
+    fakeMedia({ width: 1200 });
+    const spy = scrolled();
+    render(<Page />);
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    expect(spy).not.toHaveBeenCalled();
   });
 });

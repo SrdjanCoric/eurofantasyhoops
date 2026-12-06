@@ -8,6 +8,7 @@ import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { AllPlayersRow, PlayerFixture, SiteData } from "@/lib/site-data";
+import { MINUS, numberText } from "@/lib/minus";
 
 type NumberField = {
   [F in keyof AllPlayersRow]: AllPlayersRow[F] extends number | null ? F : never;
@@ -24,8 +25,8 @@ type NumberColumn = {
   view: View;
   value: (row: TableRow) => number | null;
   decimals: number;
-  /** "hi": the emphasised Pts cell; "bold": PIR in bold, as in the mock-up. */
-  look?: "hi" | "bold";
+  /** "bold": Fantasy pts and PIR in bold, as in the mock-up, unless sorted (the sorted column's cells are tinted instead). */
+  look?: "bold";
   /** "signed": always with a sign, green or red away from zero; "percent": a whole percent. */
   format?: "signed" | "percent";
 };
@@ -61,7 +62,7 @@ const ALL_COLUMNS: Column[] = [
   { key: "pos", label: "Pos", title: "G guard, F forward, C center", view: "both" },
   { key: "club", label: "Club", view: "both" },
   avg("cr", "Credits", "Price in the fantasy game", "credits"),
-  { ...avg("fpt", "Fantasy pts", "Fantasy points per game", "fantasy_points"), look: "hi" },
+  { ...avg("fpt", "Fantasy pts", "Fantasy points per game", "fantasy_points"), look: "bold" },
   avg("f3", "Last 3", "Fantasy points, last 3 games played", "last3"),
   avg("f5", "Last 5", "Fantasy points, last 5 games played", "last5"),
   avg("val", "Fantasy pts/cr", "Fantasy points per credit", "points_per_credit", 2),
@@ -103,7 +104,7 @@ const ALL_COLUMNS: Column[] = [
   stat("efg", "eFG%", "Effective field-goal percentage", "effective_fg_pct"),
   analysis("minl3", "Min L3", "Minutes per game, last 3 games", "minutes_last3"),
   { ...analysis("dl3", "Δ L3", "Last 3 minus season fantasy points. Plus means he is heating up", "last3_change"), format: "signed" },
-  analysis("fpi", "FPI", "Fantasy ceiling: he beats this in one game out of five", "ceiling"),
+  analysis("fpi", "FPI", "Top-fifth score: he has beaten this in about one game out of five", "ceiling"),
   analysis("usg", "USG%", "Share of his club's attacks he finishes while on court", "usage_pct"),
   { ...analysis("diff", "Diff", "Fantasy points minus price", "price_difference"), format: "signed" },
   { ...analysis("x1", "Hit 1×", "Share of games where his fantasy points reached his price", "hit_rate_1x"), format: "percent" },
@@ -128,8 +129,10 @@ export const PICKABLE_COLUMNS: Column[] = COLUMNS.filter((c) => c.view !== "anal
  * from the Sort picker or a link is never invisible.
  */
 export function isShown(column: Column, analysis: boolean, picked: ReadonlySet<ColumnKey>, sortKey: ColumnKey): boolean {
+  // The sorted column always shows, in either view, so a sort never orders rows by a hidden number.
+  if (column.key === sortKey) return true;
   if (!inView(column, analysis)) return false;
-  return analysis || DEFAULT_COLUMNS.includes(column.key) || picked.has(column.key) || column.key === sortKey;
+  return analysis || DEFAULT_COLUMNS.includes(column.key) || picked.has(column.key);
 }
 
 /** The browser storage key for the picked columns: a JSON list of column keys. */
@@ -303,9 +306,9 @@ export function nextGameText(game: NextGame | null, weekday: (iso: string) => st
 export function cellText(column: NumberColumn, row: TableRow): string {
   const value = column.value(row);
   if (value === null) return "–";
-  if (column.format === "percent") return `${value.toFixed(0)}%`;
-  const shown = value.toFixed(column.decimals);
-  return column.format === "signed" && value >= 0 ? `+${shown}` : shown;
+  if (column.format === "percent") return `${numberText(value, 0)}%`;
+  const shown = numberText(value, column.decimals);
+  return column.format === "signed" && !shown.startsWith(MINUS) ? `+${shown}` : shown;
 }
 
 /** The colour of a signed cell: "up-t" above +0.05, "dn-t" below −0.05, "" between or with no value. */

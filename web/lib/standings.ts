@@ -3,6 +3,7 @@
 import type { StripGame } from "@/lib/fixtures";
 import { formatDay } from "@/lib/fixtures";
 import type { Club, OverallRow, SiteData, VenueRow, WinLoss } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 export type Team = { code: string; name: string; abbr: string; crest: string | null; href: string };
 export type CardRow<R extends VenueRow = VenueRow> = R & { team: Team };
@@ -80,13 +81,13 @@ export function standingsCardProps(data: SiteData, crest: (file: string | null) 
 /** ".714", "1.000", and ".000" when there are no games. */
 export function pctText(pct: number | null): string {
   if (pct === null) return ".000";
-  return pct >= 1 ? "1.000" : pct.toFixed(3).replace(/^0/, "");
+  return pct >= 1 ? "1.000" : numberText(pct, 3).replace(/^0/, "");
 }
 
 /** "+9.1", "-6.2", "0.0", or "–" when there are no games. */
 export function diffText(diff: number | null): string {
   if (diff === null) return "–";
-  return diff > 0 ? `+${diff.toFixed(1)}` : diff.toFixed(1);
+  return diff > 0 ? `+${numberText(diff, 1)}` : numberText(diff, 1);
 }
 
 export const recordText = (r: WinLoss) => `${r.wins}-${r.losses}`;

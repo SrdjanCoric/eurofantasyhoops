@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fireEvent, render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReactNode } from "react";
@@ -248,5 +250,13 @@ describe("the two percentile cards on the player page", () => {
     const slug = data.players.find((p) => p.code === few.code)!.slug;
     const doc = await route(slug);
     expect(doc.querySelector('[data-fold-id="pl-role"] .empty-line')!.textContent).toContain("Not enough games for percentiles yet");
+  });
+});
+
+describe("a statistic row on a phone", () => {
+  it("gives the grade tag the same 76px column as on a wide screen, so 'league best' stays inside the row", () => {
+    const css = readFileSync(resolve(__dirname, "../app/site.css"), "utf8");
+    expect(css).toMatch(/\n\.prow\{display:grid;grid-template-columns:[^;]* 76px;/);
+    expect(css).toContain("  .prow{grid-template-columns:minmax(90px,1.2fr) minmax(34px,1fr) 40px 76px;gap:8px}");
   });
 });

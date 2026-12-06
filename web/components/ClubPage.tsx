@@ -13,7 +13,7 @@ import ClubTeamRatings from "./ClubTeamRatings";
 import FoldPage from "./FoldPage";
 
 /** One club's page: the back link, the header band, the tab bar over the Overview, Standings and Ratings tabs, then the domestic league card under every tab. "Schedule strength" shows only while predictions are shown. */
-export default function ClubPage({ header, upcoming, form, leaders, ratings, roster, standings, teamRatings, factors, schedule, injuries, domestic }: ClubPageProps) {
+export default function ClubPage({ header, upcoming, form, leaders, ratings, teamPir, roster, standings, teamRatings, factors, schedule, injuries, domestic }: ClubPageProps) {
   return (
     <FoldPage
       kind="club"
@@ -21,7 +21,7 @@ export default function ClubPage({ header, upcoming, form, leaders, ratings, ros
       className="stack"
       backlink={
         <a className="backlink" href="/">
-          ← Back to standings
+          ← Back to dashboard
         </a>
       }
     >
@@ -29,7 +29,7 @@ export default function ClubPage({ header, upcoming, form, leaders, ratings, ros
       <ClubTabs
         overview={
           <>
-            <ClubOverview upcoming={upcoming} form={form} leaders={leaders} ratings={ratings} />
+            <ClubOverview upcoming={upcoming} form={form} leaders={leaders} ratings={ratings} teamPir={teamPir} />
             <ClubInjuries {...injuries} />
             <ClubRoster {...roster} />
           </>

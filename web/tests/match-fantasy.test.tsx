@@ -21,7 +21,7 @@ const JOSEPH = "014316";
 const KARAGIANNIDIS = "015126";
 const DORSEY = "009849";
 
-const HEADERS = ["Player", "Pos", "Price", "FPT last 5", "FPT season", "Player difficulty", "Defence vs position"];
+const HEADERS = ["Player", "Pos", "Price", "Fantasy pts last 5", "Fantasy pts season", "Player difficulty", "Defence vs position"];
 
 const row = (player: string, price: number | null, last5: number | null, season: number | null, status: MatchClubRow["status"] = null): MatchClubRow => ({
   player,
@@ -57,11 +57,11 @@ function known(data: SiteData) {
   difficulty(data, DORSEY, [fixture(150, null, null)]);
   difficulty(data, KARAGIANNIDIS, [fixture(160, 2, 5)]);
   data.players.find((p) => p.code === KARAGIANNIDIS)!.position = null;
-  const asv = data.matchClubs.clubs.ASV.defence;
-  asv.G = { conceded: 12.84, best_rank: 10, weakest_rank: 11 };
-  asv.F = { conceded: null, best_rank: null, weakest_rank: null };
+  const defence = (code: string) => data.defenceVsPosition.clubs.find((c) => c.club === code)!;
+  defence("ASV").guards = { value: 12.84, rank: 11 };
+  defence("ASV").forwards = { value: null, rank: null };
   // One club with no guard value: guards are ranked among 19 clubs.
-  data.matchClubs.clubs.BAR.defence.G = { conceded: null, best_rank: null, weakest_rank: null };
+  defence("BAR").guards = { value: null, rank: null };
 }
 
 const table = (doc: ParentNode, club: string) => doc.querySelector(`[data-fold-id="mt-fan-${club}"] table`)!;
@@ -78,7 +78,7 @@ describe("the Fantasy tab", () => {
     expect(cards.every((c) => c.querySelector(".ct .crest") !== null)).toBe(true);
     expect(cards.map((c) => headers(c.querySelector("table")!))).toEqual([HEADERS, HEADERS]);
     expect(text(panel.querySelector(":scope > .foot"))).toBe(
-      "FPT = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared with an average opponent (1 is easiest); the % is the expected gap to his average. Defence vs position: fantasy points the opponent allows to that position (#1 is the weakest defence).",
+      "Fantasy pts = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared with an average opponent (1 is easiest); the % is the expected gap to his average. Defence vs position: fantasy points the opponent allows to that position (#1 is the weakest defence).",
     );
   });
 
@@ -89,7 +89,7 @@ describe("the Fantasy tab", () => {
       ["Jean Montero Out", "G", "13.9", "22.5", "22.2", "1 +14%", "12.8 #11 of 19"],
       ["Evan Fournier", "G", "–", "18.0", "12.7", "3 0%", "12.8 #11 of 19"],
       ["Cory Joseph Game-time decision", "G", "7.2", "15.4", "7.2", "4 −4%", "12.8 #11 of 19"],
-      ["Tyler Dorsey Not in squad", "G", "11.4", "12.9", "12.9", "–", "12.8 #11 of 19"],
+      ["Tyler Dorsey", "G", "11.4", "12.9", "12.9", "–", "12.8 #11 of 19"],
       ["Antonis Karagiannidis Doubtful", "–", "5.1", "–", "–", "–", "–"],
     ]);
     const first = t.querySelector("tbody tr")!;
@@ -100,6 +100,31 @@ describe("the Fantasy tab", () => {
     const pcts = [...t.querySelectorAll("tbody tr")].slice(0, 3).map((tr) => tr.querySelector(".pct")!.className);
     expect(pcts).toEqual(["pct up-t", "pct muted", "pct dn-t"]);
     expect(first.querySelector(".fdr")!.className).toBe("fdr round f1");
+  });
+
+  it("tags a name only with Out, Doubtful or Game-time decision, never Unknown, Not in squad or Expected", () => {
+    const doc = builtMatch(
+      matchProps(SCHEDULED, (d) => {
+        d.matchClubs.clubs.OLY.players = [
+          row(MONTERO, 13.9, 22.5, 22.23, "unknown"),
+          row(FOURNIER, null, 18.04, 12.7, "not_in_squad"),
+          row(JOSEPH, 7.2, 15.4, 7.22, "expected"),
+          row(DORSEY, 11.4, 12.86, 12.86, "out"),
+          row(KARAGIANNIDIS, 5.1, null, null, "doubtful"),
+        ];
+      }),
+    );
+    const pills = [...table(doc, "oly").querySelectorAll("tbody tr")].map((tr) => tr.querySelector(".pill")?.textContent ?? null);
+    expect(pills).toEqual([null, null, null, "Out", "Doubtful"]);
+  });
+
+  it("writes negative fantasy points with the true minus sign", () => {
+    const doc = builtMatch(
+      matchProps(SCHEDULED, (d) => {
+        d.matchClubs.clubs.OLY.players = [row(MONTERO, 13.9, -2.7, -0.04)];
+      }),
+    );
+    expect(cells(table(doc, "oly"))[0].slice(3, 5)).toEqual(["−2.7", "0.0"]);
   });
 
   it("shows the level and signed percentage the sample's player-difficulty.json gives for this game", () => {
@@ -116,7 +141,7 @@ describe("the Fantasy tab", () => {
     const t = table(container, "oly");
     const header = (label: string) => [...t.querySelectorAll("thead th")].find((th) => text(th) === label)!;
 
-    expect(header("FPT last 5").getAttribute("aria-sort")).toBe("descending");
+    expect(header("Fantasy pts last 5").getAttribute("aria-sort")).toBe("descending");
     fireEvent.click(header("Price"));
     expect(names(t)).toEqual(["Jean Montero", "Tyler Dorsey", "Cory Joseph", "Antonis Karagiannidis", "Evan Fournier"]);
     expect(header("Price").getAttribute("aria-sort")).toBe("descending");
@@ -125,7 +150,7 @@ describe("the Fantasy tab", () => {
 
     fireEvent.click(header("Player difficulty"));
     expect(names(t)).toEqual(["Cory Joseph", "Evan Fournier", "Jean Montero", "Tyler Dorsey", "Antonis Karagiannidis"]);
-    fireEvent.click(header("FPT last 5"));
+    fireEvent.click(header("Fantasy pts last 5"));
     expect(names(t)).toEqual(["Jean Montero", "Evan Fournier", "Cory Joseph", "Tyler Dorsey", "Antonis Karagiannidis"]);
     fireEvent.click(header("Player"));
     expect(names(t)).toEqual(["Antonis Karagiannidis", "Cory Joseph", "Evan Fournier", "Jean Montero", "Tyler Dorsey"]);
@@ -146,7 +171,7 @@ describe("the Fantasy tab", () => {
   it("puts the columns after Player in the phone order on a phone", () => {
     const { container } = renderMatch(matchProps(SCHEDULED, known), 400);
     const t = table(container, "oly");
-    expect(headers(t)).toEqual(["Player", "Price", "FPT last 5", "FPT season", "Player difficulty", "Defence vs position", "Pos"]);
+    expect(headers(t)).toEqual(["Player", "Price", "Fantasy pts last 5", "Fantasy pts season", "Player difficulty", "Defence vs position", "Pos"]);
     expect(cells(t)[0]).toEqual(["Jean Montero Out", "13.9", "22.5", "22.2", "1 +14%", "12.8 #11 of 19", "G"]);
   });
 });

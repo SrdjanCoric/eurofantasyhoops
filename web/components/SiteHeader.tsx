@@ -25,8 +25,8 @@ export default function SiteHeader({ season }: { season: string }) {
           </span>
         </a>
         <HeaderSearch />
-        <span className="season">
-          <CalendarIcon /> {seasonChip(season)}
+        <span className="season" title="EuroLeague season">
+          <CalendarIcon /> Season {seasonChip(season)}
         </span>
         <ModeToggle />
       </header>

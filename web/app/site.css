@@ -13,15 +13,20 @@ button{font:inherit;color:inherit;cursor:pointer}
    The nav row is a sibling of <header>, not a child, so only the slim header sticks on a phone.
    Above 720px the header's box is dropped and the wrapper's grid places all five items (six with the
    sign-in button, which is off while accounts are: add one auto column to each grid below to bring it back).
-   Above the phone layout everything sits on one row, pills in the middle; the pills never drop to a
-   row of their own. Where the row runs short the search box narrows first (its track gives up a
-   pixel for each pixel of window below about 1230px, down to 120px), so the six pills fit whole down
-   to about 1100px; narrower still they scroll sideways with a faded edge. */
+   From 1301px everything sits on one row, pills in the middle, the search box at its full 230px
+   (its track would give up a pixel for each pixel of window below about 1230px, cutting the search
+   hint). From 721px to 1300px (tablets and small laptops) the pills take a full-width row of their
+   own under the brand and search, as on a phone. */
 .masthead>.topbar{display:contents}
 @media (min-width:721px){
   .masthead{display:grid;grid-template-columns:auto minmax(120px,clamp(120px,100vw - 1000px,230px)) minmax(0,1fr) auto auto;align-items:center;gap:12px}
   .masthead .search{min-width:0}
   .masthead>.navpills{grid-row:1;grid-column:3}
+}
+@media (min-width:721px) and (max-width:1300px){
+  .masthead{grid-template-columns:auto minmax(160px,1fr) auto auto;row-gap:10px}
+  .masthead .search{max-width:320px}
+  .masthead>.navpills{grid-row:2;grid-column:1/-1}
 }
 .brand{display:flex;align-items:center;gap:10px}
 .brand .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));display:grid;place-items:center;box-shadow:var(--sh-chip)}
@@ -53,7 +58,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .navpills a[aria-current="page"]{background:var(--tile);color:var(--accent-text);box-shadow:var(--sh-chip)}
 .iconbtn{width:40px;height:40px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--sh-cell);display:grid;place-items:center;color:var(--ink2)}
 .iconbtn svg{width:17px;height:17px}
-.season{height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 13px;border-radius:14px;background:var(--card);box-shadow:var(--sh-cell);font-size:13px;font-weight:700}
+/* Plain text, not a raised chip: it is a label, not a button. */
+.season{height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 4px;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap}
 
 /* ---------- footer ---------- */
 .footer{border-top:1px solid var(--line);margin-top:10px;padding-top:22px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;font-size:12.5px;color:var(--ink2)}
@@ -120,6 +126,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:stretch}
 .s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s12{grid-column:span 12}
 @media (max-width:1100px){.s3,.s4,.s5{grid-column:span 6}.s7{grid-column:span 12}}
+/* Tablet player page: a card left alone on its line spans it, rather than sitting at half width
+   beside a gap (the half after a full-width .s7, and the third of three halves); the half-width
+   .s6 cards (averages, form trend, opponents, domestic) hold charts and tables too wide for half,
+   so they span the line too. */
+@media (min-width:721px) and (max-width:1100px){.grid.eq>.s7+.slot:last-child,.grid.eq>.slot:nth-child(3):last-child,.grid.eq>.slot.s6{grid-column:1/-1}}
 .card{background:var(--card);border-radius:22px;padding:16px 17px;box-shadow:var(--sh-card);min-width:0}
 .ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .ct{font-size:11.5px;font-weight:700;letter-spacing:1.035px;text-transform:uppercase;color:var(--ink);margin:0}
@@ -136,20 +147,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lr:last-child{border-bottom:0}
 .lr .rk{width:16px;text-align:center;color:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
 .lr .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Club leaders: the stat and the name wrap to a second line rather than ending in "…" (no tooltip on
+   a phone), as the card narrows from 1101 to about 1230px. */
+#cl-leaders .lr .nm{white-space:normal;overflow-wrap:break-word}
+/* Round in numbers: the player's name wraps to a second line beside his stat line rather than being
+   cut (at 360, 390 and 721px the box is 66 to 93px); a single word wider than the box breaks last. */
+[data-fold-id="dash-round"] .lr .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 .form{display:inline-flex;gap:4px}
 .form i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.15px;color:var(--fdr-ink)}
-.form .w{background:var(--green2)}.form .l{background:var(--red)}
+/* A loss is white text on the red darkened a fifth toward the dark ink: over 5:1 in both themes. */
+.tm .fcap{display:block;margin-top:4px;font-size:10.5px;font-weight:600;color:var(--ink2)}
+.form .w{background:var(--green2)}.form .l{background:color-mix(in srgb,var(--red) 80%,var(--fdr-ink));color:var(--on-accent)}
 .up-t{color:var(--green)}.dn-t{color:var(--red-ink)}
 .legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:11px;font-weight:700;color:var(--ink2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .legend i.z1{background:var(--accent)}.legend i.z2{background:var(--green)}
 .tw{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+/* A table or chart wider than its card scrolls sideways; while columns still hide past the right
+   edge, that edge fades, at any width (components/SideScrollCues sets .more-r; a box that also
+   scrolls down joins it with its top and bottom fade, further down). */
+.tw.more-r,.chartbox.more-r{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)}
 table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
 /* A quiet header row on the sunken tile; the sorted column alone carries the orange, tied to its tinted cells (td.hi). */
 .dt th{background:var(--tile);color:var(--ink2);font-size:11.5px;font-weight:800;letter-spacing:.2px;text-transform:uppercase;text-align:right;padding:13px 11px;white-space:nowrap;cursor:pointer;user-select:none;box-shadow:inset 0 -1px 0 var(--line2)}
 .dt th:first-child{border-radius:13px 0 0 0;text-align:left;padding-left:24px}
 .dt th:last-child{border-radius:0 13px 0 0}
-.dt th[aria-sort]{background:color-mix(in srgb,var(--accent) 14%,var(--tile));color:var(--accent-text);box-shadow:inset 0 -2px 0 var(--accent)}
+.dt th[aria-sort]{background:color-mix(in srgb,var(--accent) 14%,var(--tile));color:color-mix(in srgb,var(--accent-text) 85%,var(--ink));box-shadow:inset 0 -2px 0 var(--accent)}
 table.dt:not([data-nosort]) thead tr:last-child th:not([aria-sort]):not(:empty)::after{content:" \2195";font-weight:600;opacity:.6}
 .dt th[aria-sort]::after{content:" \2193";font-weight:800}
 .dt th[aria-sort="ascending"]::after{content:" \2191"}
@@ -178,8 +201,11 @@ table.dt[data-nosort] th{cursor:default}
 /* ---------- dashboard top row and the standings card (components/StandingsCard; mock-up #standings-card) ---------- */
 .topgrid .fillcard{display:flex;flex-direction:column}
 .topgrid .fill{flex:1 1 0;min-height:250px;overflow-y:auto}
-@media (max-width:1100px){.topgrid .fill{flex:none;max-height:460px}}
-@media (min-width:1101px){.topgrid{grid-template-columns:minmax(0,.92fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.14fr)}.topgrid>*{grid-column:auto}}
+/* The four top cards sit in one row from 1301px; below that two by two, so the Standings table (about
+   320px with its five form squares) and the Round preview club codes are never cut. */
+@media (min-width:721px) and (max-width:1300px){.topgrid>.s3{grid-column:span 6}}
+@media (max-width:1300px){.topgrid .fill{flex:none;max-height:460px}}
+@media (min-width:1301px){.topgrid{grid-template-columns:minmax(0,.92fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.14fr)}.topgrid>*{grid-column:auto}}
 .ch.tight{align-items:center;flex-wrap:nowrap}
 .ch .tools{display:flex;align-items:center;gap:6px;margin-left:auto}
 .icobtn{width:28px;height:28px;border:0;border-radius:9px;background:var(--tile);color:var(--ink2);display:grid;place-items:center;box-shadow:var(--sh-chip);padding:0}
@@ -314,6 +340,10 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .page .seg{display:flex;flex-wrap:nowrap;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   .seg::-webkit-scrollbar{display:none}
   .page .seg button{flex:none;white-space:nowrap;min-height:38px;padding:0 14px;font-size:13px}
+  /* The Form trend picker's nine statistics sit on two rows of five, all in view, instead of a row
+     that hides the last three past the edge. */
+  .page .seg.statseg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;border-radius:14px}
+  .page .seg.statseg button{padding:0 4px}
   table.dt{font-size:12.5px}
   .dt th{font-size:11px;padding:12px 8px;letter-spacing:.1px}
   .dt td{padding:10px 8px}
@@ -427,11 +457,13 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .injsel{flex-wrap:nowrap;margin-bottom:8px}.injsel .sel{flex:1 1 0;min-width:0;text-overflow:ellipsis}
 .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.66px;text-transform:uppercase;border-radius:99px;padding:1px 6px;border:1px solid;white-space:nowrap;line-height:1.6}
-.st-out{color:var(--red-ink);background:color-mix(in srgb,var(--red-ink) 12%,transparent);border-color:color-mix(in srgb,var(--red-ink) 32%,transparent)}
-.st-doubt{color:var(--doubt);background:color-mix(in srgb,var(--doubt) 12%,transparent);border-color:color-mix(in srgb,var(--doubt) 32%,transparent)}
-.st-gtd{color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent);border-color:color-mix(in srgb,var(--amber) 32%,transparent)}
-.st-exp{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);border-color:color-mix(in srgb,var(--green) 32%,transparent)}
-.st-nis{color:var(--accent-text);background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
+/* Status tag text is mixed a quarter toward the ink (lighter in dark, darker in light), keeping small
+   bold tags above 4.5:1 on their tint in both themes, on the 12% and the 18% (.pill.soft) tint. */
+.st-out{color:color-mix(in srgb,var(--red-ink) 75%,var(--ink));background:color-mix(in srgb,var(--red-ink) 12%,transparent);border-color:color-mix(in srgb,var(--red-ink) 32%,transparent)}
+.st-doubt{color:color-mix(in srgb,var(--doubt) 75%,var(--ink));background:color-mix(in srgb,var(--doubt) 12%,transparent);border-color:color-mix(in srgb,var(--doubt) 32%,transparent)}
+.st-gtd{color:color-mix(in srgb,var(--amber) 75%,var(--ink));background:color-mix(in srgb,var(--amber) 12%,transparent);border-color:color-mix(in srgb,var(--amber) 32%,transparent)}
+.st-exp{color:color-mix(in srgb,var(--green) 75%,var(--ink));background:color-mix(in srgb,var(--green) 12%,transparent);border-color:color-mix(in srgb,var(--green) 32%,transparent)}
+.st-nis{color:color-mix(in srgb,var(--accent-text) 75%,var(--ink));background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
 .st-unk{color:var(--ink2);background:var(--line);border-color:var(--line2)}
 .inj-row{align-items:flex-start}
 .inj-who{min-width:0;flex:1}
@@ -467,9 +499,11 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .h1{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.6px;line-height:1.15;margin:0;text-wrap:balance}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent-text)}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.2px;border-radius:6px;padding:1px 5px;line-height:1.5;white-space:nowrap}
-.tag-safe{color:var(--green);background:color-mix(in srgb,var(--green2) 22%,transparent)}
-.tag-bal{color:var(--amber);background:color-mix(in srgb,var(--amber) 22%,transparent)}
-.tag-boom{color:var(--red-ink);background:color-mix(in srgb,var(--red) 22%,transparent)}
+/* The small tag text mixes 15% toward the ink so it passes 4.5:1 on its tint in both themes
+   (light "average" 3.99:1 becomes 4.8:1, dark "weak" 4.15:1 becomes 4.75:1). */
+.tag-safe{color:color-mix(in srgb,var(--green) 85%,var(--ink));background:color-mix(in srgb,var(--green2) 22%,transparent)}
+.tag-bal{color:color-mix(in srgb,var(--amber) 85%,var(--ink));background:color-mix(in srgb,var(--amber) 22%,transparent)}
+.tag-boom{color:color-mix(in srgb,var(--red-ink) 85%,var(--ink));background:color-mix(in srgb,var(--red) 22%,transparent)}
 .tag-small{font-size:11px;font-weight:600;letter-spacing:.33px;text-transform:uppercase;color:var(--ink2);background:var(--line);border:1px solid var(--line);border-radius:99px;padding:1px 6px}
 .h1 .tag-small{vertical-align:middle;letter-spacing:.33px;margin-left:8px}
 
@@ -495,17 +529,49 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .players-title{color:var(--accent-text);font-size:22px}
 .players-more{margin-top:10px}
 #players-table td{padding-block:8px;height:56px}
-/* A player who is Out stays in the table, faded; his Out tag keeps full strength. The pinned name
-   cell keeps its solid background, so only its link and photo fade. */
-#players-table tbody tr.out td:not(:first-child),#players-table tbody tr.out .who>a,#players-table tbody tr.out .av{opacity:.5}
+/* A player who is Out stays in the table, lightly faded so his numbers stay readable; his Out tag
+   keeps full strength. The pinned name cell keeps its solid background, so only its link and photo fade. */
+/* .9, not less: the grey numbers on white and the red and green Δ L3 and Diff numbers in dark stay above 4.5:1. */
+#players-table tbody tr.out td:not(:first-child),#players-table tbody tr.out .who>a,#players-table tbody tr.out .av{opacity:.9}
+/* Under that fade the green and red Δ L3 and Diff numbers mix 15% toward the ink: light green 4.46:1 becomes 5.2:1. */
+#players-table tbody tr.out .up-t{color:color-mix(in srgb,var(--green) 85%,var(--ink))}
+#players-table tbody tr.out .dn-t{color:color-mix(in srgb,var(--red-ink) 85%,var(--ink))}
 #players-table td.nextg{white-space:nowrap}
+/* The analysis view's 17 number columns (about 1170px at 7px padding) and a Player column capped at
+   220px, its tags wrapping under the name, fit the 1408px card at 1440px. */
+@media (min-width:721px){
+  #players-table[data-view="analysis"] th:not(:first-child),#players-table[data-view="analysis"] td:not(:first-child){padding-inline:7px}
+  #players-table[data-view="analysis"] td:first-child .who{flex-wrap:wrap;row-gap:3px;max-width:220px;white-space:normal}
+  /* As on a tablet: the name keeps the first line beside the star and photo, the tags wrap under it. */
+  #players-table[data-view="analysis"] td:first-child .who>a{flex:1 1 calc(100% - 76px);min-width:0}
+  /* A sort from the other view adds its column (about 60px): 5px padding and a 190px Player column
+     take back about 100px, so the table still fits. */
+  #players-table[data-view="analysis"][data-extra] th:not(:first-child),#players-table[data-view="analysis"][data-extra] td:not(:first-child){padding-inline:5px}
+  #players-table[data-view="analysis"][data-extra] td:first-child .who{max-width:190px}
+}
+/* Tablet: the pinned Player column of the players and price tables is capped at 220px, instead of
+   growing to the width of a name and its tags on one line. The name keeps the rest of the first line
+   beside the star and photo (about 60px), breaking onto a second line there if it must, and the
+   tags wrap under it, as on a phone, so rows stay even. */
+@media (min-width:721px) and (max-width:1100px){
+  #players-table td:first-child .who,.prices #price-table td:first-child .who{flex-wrap:wrap;row-gap:3px;max-width:220px;white-space:normal}
+  #players-table td:first-child .who>a,.prices #price-table td:first-child .who>a{flex:1 1 calc(100% - 76px);min-width:0}
+}
 /* The table scrolls inside its card (about thirteen rows), sideways and down, with the header row
    pinned. Only the bottom edge fades: a faded top would dim the pinned header. */
 .players-scroll{max-height:min(780px,calc(100vh - 110px));overscroll-behavior-y:auto}
 #players-table thead th{position:sticky;top:0;z-index:2}
 #players-table thead th:first-child{z-index:3}
-.players-scroll.scroll.more-t{-webkit-mask-image:none;mask-image:none}
-.players-scroll.scroll.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent)}
+.players-scroll.scroll.more-t,.prices-scroll.scroll.more-t{-webkit-mask-image:none;mask-image:none}
+.players-scroll.scroll.more-t.more-b,.prices-scroll.scroll.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent)}
+/* A table box that scrolls down and sideways: the right fade joins the top and bottom fade, the two
+   masks intersected, so columns hidden to the right are cued as well as rows below. */
+.tw.scroll.more-r{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)}
+.tw.scroll.more-r.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
+.tw.scroll.more-r.more-t{-webkit-mask-image:linear-gradient(to top,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to top,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
+.tw.scroll.more-r.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,transparent,var(--ink) 36px,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,var(--ink) 36px,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
+.players-scroll.tw.scroll.more-r.more-t,.prices-scroll.tw.scroll.more-r.more-t{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)}
+.players-scroll.tw.scroll.more-r.more-t.more-b,.prices-scroll.tw.scroll.more-r.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
 @media (max-width:720px){
   .players-section{margin-top:10px}
   #players-table th{padding:13px 6px}
@@ -513,9 +579,10 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .players-scroll{max-height:min(680px,calc(100svh - 140px))}
   #players-table th:not([aria-sort])::after{content:""}
   #players-table td:first-child,#players-table th:first-child{max-width:none;padding-left:6px;padding-right:6px}
-  #players-table td:first-child .who{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;position:relative;width:40vw;max-width:164px}
+  #players-table td:first-child .who{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;position:relative;width:36vw;max-width:148px}
   #players-table .who .av{width:26px;height:26px}
-  #players-table td:first-child .who>a{flex:0 0 calc(100% - 30px);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  /* A long name wraps to a second line rather than being cut, so the pinned column can stay narrow. */
+  #players-table td:first-child .who>a{flex:0 0 calc(100% - 30px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;line-height:1.2;font-size:13px}
   #players-table .who .tag,#players-table .who .tag-small,#players-table .who .pill{flex:none;font-size:10.5px;line-height:1.45;padding:0 4px;letter-spacing:0;border-radius:5px;white-space:nowrap}
 }
 
@@ -532,7 +599,8 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .follow-btn{margin-left:auto}
 .fold-btn{height:40px;border:1px solid var(--line2);border-radius:12px;background:var(--tile);color:var(--ink);font:700 13px var(--font);padding:0 12px;box-shadow:var(--sh-chip);white-space:nowrap}
 .fold-btn .fcount{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;padding:0 6px;background:var(--accent-deep);color:var(--on-accent);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
-.dt .star{color:var(--faint);font-size:14px;border:0;background:none;padding:0}
+/* The glyph is 14px; the padding makes a 28px target, and the negative margin keeps the row's layout. */
+.dt .star{color:var(--faint);font-size:14px;border:0;background:none;padding:7px;margin:-7px}
 #players-table .star{cursor:pointer;line-height:1}
 #players-table .star[aria-pressed="true"]{color:var(--amber)}
 @media (max-width:720px){
@@ -542,12 +610,15 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .filters.fold>.keep,.filters.fold>.fold-btn{order:-1}
   .filters.fold>.fold-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px}
   .filters.fold>.span2{grid-column:1/-1;order:2;justify-content:center}
+  /* A chip row wider than the panel scrolls from its first chip: "safe" centres only when it fits
+     (flex-start first, for browsers without "safe"). */
+  .filters.fold>.chips.span2{justify-content:flex-start;justify-content:safe center}
   .filters.fold:not(.open)>:not(.keep):not(.fold-btn){display:none}
   .filters.fold .tgl,.filters.fold .pfind input{height:40px;font-size:13px}
   .filters.fold .pfind input{font-size:16px}
   .fold-btn[aria-expanded="true"]{background:var(--raise)}
   .dt .star{font-size:17px;padding:10px 7px;margin:-10px -5px -10px -8px}
-  #players-table td:first-child .who{padding-left:27px}
+  #players-table td:first-child .who{padding-left:24px}
   #players-table .who .star{position:absolute;left:-5px;top:50%;transform:translateY(-50%);margin:0;padding:12px 6px;font-size:17px}
 }
 
@@ -555,7 +626,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
    The button beside the "All players" heading swaps the players table for the clubs table. Rank
    chips take the five difficulty colours: f1 green (gives up the most) to f5 red. On a phone the
    clubs table scrolls sideways with the Club column pinned, by the shared .tw>table.dt rule. */
-.pillbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:99px;background:transparent;color:var(--accent-text);font:700 11px var(--font);letter-spacing:.7px;text-transform:uppercase;padding:6px 13px;white-space:nowrap}
+.pillbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:99px;background:transparent;color:color-mix(in srgb,var(--accent-text) 85%,var(--ink));font:700 11px var(--font);letter-spacing:.7px;text-transform:uppercase;padding:6px 13px;white-space:nowrap}
 .pillbtn svg{width:13px;height:13px}
 .pillbtn[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .players-head .dvp-btn{margin-left:18px}
@@ -566,13 +637,23 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .colpick-grid label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 0;cursor:pointer}
 .colpick-grid input{accent-color:var(--accent);margin:0}
 .fdr{display:inline-grid;place-items:center;min-width:28px;height:26px;border-radius:8px;font-size:13px;font-weight:800;color:var(--fdr-ink);box-shadow:var(--sh-chip);font-variant-numeric:tabular-nums;padding:0 6px}
-.f1{background:var(--fdr1);color:var(--on-accent)}.f2{background:var(--fdr2)}.f3{background:var(--fdr3)}.f4{background:var(--fdr4)}.f5{background:var(--fdr5);color:var(--on-accent)}
+/* White on the two end colours is mixed a fifth toward --fdr-ink (as the loss badge), above 4.5:1. */
+.f1{background:color-mix(in srgb,var(--fdr1) 80%,var(--fdr-ink));color:var(--on-accent)}.f2{background:var(--fdr2)}.f3{background:var(--fdr3)}.f4{background:var(--fdr4)}.f5{background:color-mix(in srgb,var(--fdr5) 80%,var(--fdr-ink));color:var(--on-accent)}
 .foot{font-size:11.5px;color:var(--faint);line-height:1.5;margin:10px 0 0}
 @media (max-width:720px){
   .players-head{gap:6px 10px}
   .players-head .dvp-btn{margin-left:auto;min-height:40px}
   .players-head .cs.push{margin-left:0;flex:1 0 100%}
   .foot{font-size:12.5px}
+}
+/* The dashboard card (components/DefenceCardView): three top-five lists side by side, one under
+   another on a phone; "Full table" opens the clubs table above. */
+.dvp-tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px}
+.dvp-top h3{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2);margin:0 0 2px}
+.ch .dvp-full{color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:720px){
+  .dvp-tops{grid-template-columns:minmax(0,1fr);gap:14px}
+  .ch .dvp-full{display:inline-flex;align-items:center;min-height:40px}
 }
 
 /* ---------- dashboard "Fantasy analysis" view and glossary (components/AllPlayersTable, Glossary; mock-up #f-analysis, #an-note, .gloss) ----------
@@ -610,6 +691,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .band .txt p{margin:8px 0 0;font-size:13px;color:var(--ink2)}
 .band .txt p.src{font-weight:500}
 .band .nums{display:flex;gap:26px;text-align:right}
+.band .inj-groups{flex:1 1 100%;margin:0}
 .band .nums b{display:block;font-size:26px;font-weight:800;letter-spacing:-.4px;line-height:1.1;font-variant-numeric:tabular-nums}
 .band .nums span{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2)}
 .dt.left th,.dt.left td{text-align:left}
@@ -663,7 +745,12 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
   .extra .tw{margin:12px -14px -14px}
   .defs{grid-template-columns:minmax(0,1fr);gap:10px}
   .defs div{font-size:13px}
-  /* one card per player instead of a wide table */
+  a.mt{display:inline-block;padding:6px 0;margin:-6px 0 -6px 4px;font-size:12px}
+}
+/* Injury page: one card per player instead of the wide table, up to 1000px (phones and tablets;
+   the table needs about 1180px). Its sort picker shows to the same width, as the headings are hidden. */
+@media (min-width:1001px){.only-narrow{display:none!important}}
+@media (max-width:1000px){
   .tw>table.dt.inj,.dt.inj tbody,.dt.inj tr{display:block}
   .dt.inj thead{display:none}
   .tw>table.dt.inj td{position:static;max-width:none;box-shadow:none}
@@ -674,6 +761,9 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
   .tw>table.dt.inj td:first-child .who{font-size:14px;gap:9px;width:auto;max-width:none}
   .dt.inj tr[data-row] td:nth-child(1) .who small{font-size:12px}
   .dt.inj tr[data-row] td:nth-child(1) .av{width:34px;height:34px}
+  /* The name link's tap area covers the photo, name and club line: about 42px tall instead of 17px. */
+  .dt.inj tr[data-row] td:nth-child(1) .who{position:relative}
+  .dt.inj tr[data-row] td:nth-child(1) .who a::after{content:"";position:absolute;inset:-4px 0}
   .tw>table.dt.inj tr[data-row] td:nth-child(2){display:none}
   .dt.inj tr[data-row] td:nth-child(5){grid-column:4;grid-row:1;justify-self:end}
   .dt.inj tr[data-row] td:nth-child(3){grid-column:1;grid-row:2}
@@ -692,7 +782,6 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
   .dt.inj tr[data-row] td:nth-child(8)::before{content:"Misses "}
   .dt.inj tr[data-row] td::before{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--faint);margin-right:3px}
   .dt.inj tr[data-row] td:nth-child(3),.dt.inj tr[data-row] td:nth-child(4),.dt.inj tr[data-row] td:nth-child(10),.dt.inj tr[data-row] td:nth-child(7),.dt.inj tr[data-row] td:nth-child(8){font-weight:700;color:var(--ink)}
-  a.mt{display:inline-block;padding:6px 0;margin:-6px 0 -6px 4px;font-size:12px}
 }
 
 /* ---------- round preview page (/round-preview/ and /round/<n>/; components/RoundPreviewPage; mock-up preview.html) ----------
@@ -802,7 +891,7 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 .pcard.flip .pc-bot{display:block;position:absolute;left:0;right:0;bottom:0;padding:30px 10px 9px;background:linear-gradient(to top,var(--pcard-b) 58%,transparent)}
 .pcard.flip .st{display:flex;justify-content:space-between;margin-top:5px;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
 .pcard.flip .st b{display:block;font-weight:800;line-height:1.15}
-.pcard.flip .st small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.3px;opacity:.9}
+.pcard.flip .st small{display:block;font-size:10px;font-weight:700;letter-spacing:.2px;opacity:.9}
 .pcard.flip .pc-back{transform:rotateY(180deg);display:flex;flex-direction:column}
 .pc-back .pb-s{display:block;font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;line-height:1.2}
 .pc-back .pb-n{display:block;font-size:13px;font-weight:800;line-height:1.2;margin-top:4px}
@@ -810,7 +899,7 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 .pc-back .pb-g{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:4px;margin-top:7px;flex:1;min-height:0}
 .pc-back .pb-g>span{display:flex;flex-direction:column;justify-content:center;min-height:0;background:var(--pcard-tile);border-radius:7px;padding:0 7px}
 .pc-back .pb-g b{font-size:14px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-.pc-back .pb-g small{font-size:8.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;line-height:1.2;opacity:.9}
+.pc-back .pb-g small{font-size:10px;font-weight:700;letter-spacing:.2px;text-transform:uppercase;line-height:1.2;opacity:.9}
 @media (prefers-reduced-motion:reduce){
   .pcard.flip .pc-tilt,.pcard.flip .pc-turn{transition:none}
 }
@@ -827,7 +916,8 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
   .pband>.info,.pband>.info>.facts{display:contents}
   .pband>.pcard{grid-column:1/3;grid-row:1/4;justify-self:start}
   .pband .name{grid-column:3/5;grid-row:1;align-self:center;flex-direction:column;align-items:flex-start;gap:5px;font-size:12.5px;min-width:0}
-  .pband .name h1{font-size:25px;letter-spacing:-.6px;overflow-wrap:anywhere}
+  .pband .name h1{font-size:25px;letter-spacing:-.6px;max-width:100%}
+  .pband .name h1[data-long]{font-size:21px;letter-spacing:-.5px}
   .pband .name .pos{display:none}
   .fact{padding:7px 7px;min-width:0}
   .fact b{font-size:clamp(12px,3.4vw,13.5px);letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -852,9 +942,10 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 .kpis.roomy{gap:14px 30px}
 
 /* the site's line chart (components/LineChart): drawn at build time; points sit at a share of the width, so a
-   dot or an edge label may reach into the box's side padding */
-.chartbox{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding:0 18px 0 12px}
-.chartbox svg.chart{min-width:500px}
+   dot or an edge label may reach into the box's side padding. The chart always fits its box, at any
+   width; in a box under 500px it keeps only the thinned labels, as on a phone. */
+.chartbox{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding:0 18px 0 12px;container-type:inline-size}
+@container (max-width:500px){svg.chart .ph-hide{display:none}}
 .chartbox.trendbox{margin-top:8px}
 svg.chart{width:100%;display:block;overflow:visible}
 svg.chart text{font-family:inherit;font-size:11px;font-weight:600;fill:var(--ink2)}
@@ -868,12 +959,11 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .legend i.ring{border-radius:50%;background:transparent;border:2px solid var(--ink)}
 
 /* game-by-game table */
-.pirchip{display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:1px 7px;font-weight:800;color:var(--accent-text);background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.pirchip{display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:1px 7px;font-weight:800;color:color-mix(in srgb,var(--accent-text) 85%,var(--ink));background:color-mix(in srgb,var(--accent) 20%,transparent)}
 .headfix th{position:sticky;top:0;z-index:2;background:var(--card)!important}
 #games-table td:first-child{font-weight:700}
 
 @media (max-width:720px){
-  .chartbox svg.chart{min-width:0}
   svg.chart .ph-hide{display:none}
   .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
   .kpis div span{display:block;line-height:1.3}
@@ -892,7 +982,8 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .fdr.nd,.delta.nd{background:var(--tile);color:var(--ink2);box-shadow:var(--sh-chip)}
 .ng{display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--tile);border-radius:12px;box-shadow:var(--sh-chip);font-size:13px;font-weight:700;flex-wrap:wrap}
 .ng .rd{width:30px;color:var(--ink2);font-size:12px}
-.ng .ha{color:var(--ink2);font-size:11.5px;font-weight:600}
+/* "(home)" / "(away)" is plain words here, not the round one-letter .ha chip. */
+.ng .ha{display:inline;width:auto;height:auto;background:none;border-radius:0;margin-right:0;color:var(--ink2);font-size:11.5px;font-weight:600}
 .ng .marks{margin-left:auto;display:flex;gap:9px;align-items:flex-start}
 .ng .fdrcol{min-width:36px}
 .ng .delta{line-height:22px;padding:0 9px}
@@ -943,10 +1034,10 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .prow b{text-align:right;font-variant-numeric:tabular-nums}
 .prow .tag{justify-self:start}
 .g-best .track i{background:var(--accent)}.g-good .track i{background:var(--green2)}.g-mid .track i{background:var(--amber)}.g-weak .track i{background:var(--red)}
-.tag-best{color:var(--accent-text);background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.tag-best{color:color-mix(in srgb,var(--accent-text) 85%,var(--ink));background:color-mix(in srgb,var(--accent) 20%,transparent)}
 @media (max-width:720px){
   .bar{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 30px;font-size:12.5px}
-  .prow{grid-template-columns:minmax(90px,1.2fr) minmax(40px,1fr) 40px 70px;gap:8px}
+  .prow{grid-template-columns:minmax(90px,1.2fr) minmax(34px,1fr) 40px 76px;gap:8px}
   .perf .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .perf .fact{min-width:0}
 }
@@ -958,6 +1049,13 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .kpis.boxed div{background:var(--tile);border-radius:12px;padding:8px 12px;box-shadow:var(--sh-chip)}
 .kpis div span.acc{color:var(--accent-text)}
 #career-table td:first-child,#opponents-table td:first-child{font-weight:700}
+/* Splits and Against each opponent fit their narrow card (about 223px and 494px from 1101px) whole
+   rather than hiding their last column under the edge fade: 5px cells and 2px at the card edges for
+   Splits (about 56px less), 8px cells for the opponents (about 32px less). At any width. */
+#splits-table th,#splits-table td{padding-inline:5px}
+#splits-table th:first-child,#splits-table td:first-child{padding-left:2px}
+#splits-table th:last-child,#splits-table td:last-child{padding-right:2px}
+#opponents-table th,#opponents-table td{padding-inline:8px}
 .dt .live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:2px}
 .dt tr.total td{font-weight:800;color:var(--ink)}
 .dt tr.next td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
@@ -1055,7 +1153,7 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .cband .rc{display:inline-flex;align-items:baseline;gap:5px;border-radius:8px;padding:4px 10px;background:var(--hero-tile);color:var(--hero-ink);font-size:14px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
 .cband .rc small{font-size:10px;font-weight:700;letter-spacing:.3px}
 .cband .rc.w{background:var(--green2);color:var(--fdr-ink)}
-.cband .rc.l{background:var(--red);color:var(--on-accent)}
+.cband .rc.l{background:color-mix(in srgb,var(--red) 80%,var(--fdr-ink));color:var(--on-accent)}
 .leaders .lr{font-size:13px;padding:10px 12px}
 .leaders .lr .k{font-weight:800}
 .ovgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:14px;align-items:start}
@@ -1064,7 +1162,9 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .up .lr{padding:10px 2px}
 .up .who2{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.3}
 .up .who2>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.up .who2 .mt{text-transform:uppercase;letter-spacing:.3px}
+/* The round and arena line wraps to a second row rather than being cut: a long arena name has no
+   tooltip on a phone. Its box still ends before the date, so it never runs under it. */
+.up .who2 .mt{text-transform:uppercase;letter-spacing:.3px;white-space:normal;overflow-wrap:break-word}
 .cl-legend{margin-top:12px}
 .cl-legend i.win{background:var(--green2)}.cl-legend i.loss{background:var(--red)}
 .fbars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end}
@@ -1074,6 +1174,9 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .fb .rd{font-size:10.5px;color:var(--ink2)}
 .tiles.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tile b.acc{color:var(--accent-text)}
+/* Team PIR (components/ClubOverview): full width under the other Overview cards, five tiles in a row. */
+.ovgrid .full{grid-column:1/-1}
+.tiles.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .cl-roster>.ch{padding:16px 17px 0}
 .cl-roster>.fold-sum-pre{padding:0 17px}
 .cl-roster .foot{padding:0 17px 14px}
@@ -1095,8 +1198,25 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .cl-standings .legend{margin-bottom:10px}
 .dt.stand th:nth-child(2),.dt.stand td:nth-child(2){text-align:left}
 .dt.stand th:first-child{text-align:center}
-#tab-standings .dt.tight th,#tab-standings .dt.tight td,#tab-ratings .dt.tight th,#tab-ratings .dt.tight td{padding:7px 10px}
+/* The club name wraps between words rather than being cut, and the cells are tight (6px, 10px at the
+   card edges, 4px on the short number columns below), so each half fits its box at any width. */
+.dt.stand .tn{min-width:0;white-space:normal;line-height:1.25}
+/* On a phone both halves give the club name at least the same width, so their number columns line up. */
+@media (max-width:720px){.dt.stand .tn{min-width:84px}}
+#tab-ratings .dt.tight th,#tab-ratings .dt.tight td{padding:7px 10px}
+#tab-standings .dt.stand th,#tab-standings .dt.stand td{padding:7px 6px}
+#tab-standings .dt.stand th:first-child,#tab-standings .dt.stand td:first-child{padding-left:10px}
+#tab-standings .dt.stand th:last-child,#tab-standings .dt.stand td:last-child{padding-right:10px}
+/* The short number columns (GP, W, L, %) and the edges between columns take 4px, and the crest sits
+   6px from the name: about 23px off each half, so it fits its box whole at 390px (about 321px in
+   330) and 768px (about 333px in 344) with no column under the edge fade. */
+#tab-standings .dt.stand :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(6)){padding-inline:4px}
+#tab-standings .dt.stand :is(th,td):first-child{padding-right:4px}
+#tab-standings .dt.stand :is(th,td):last-child{padding-left:4px}
+#tab-standings .dt.stand .who{gap:6px}
 .dt tr.me td{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink);font-weight:700}
+/* On the highlighted row's orange tint the red mixes 15% toward the ink: 4.4:1 becomes 5.0:1 in dark. */
+.dt tr.me .dn-t{color:color-mix(in srgb,var(--red-ink) 85%,var(--ink))}
 .dt td.rk{width:34px;text-align:center;color:var(--ink2);font-weight:700}
 .dt td.po{box-shadow:inset 3px 0 0 var(--accent)}
 .dt td.pi{box-shadow:inset 3px 0 0 var(--green)}
@@ -1112,6 +1232,7 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .cband .rec{margin-left:0;text-align:left;align-items:flex-start;gap:6px;width:100%}
   .cband .recchips{justify-content:flex-start}
   .tiles.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles.c5{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cband .rc small{font-size:10.5px}
   .leaders .lr{font-size:13.5px}
   .cband{position:relative;gap:10px}
@@ -1125,6 +1246,15 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .ir,.ir p{font-size:13px}
   .ir .top a{display:inline-block;padding-block:11px;margin-block:-11px}
   .tw>table.dt tr.me td:first-child{background:color-mix(in srgb,var(--accent) 11%,var(--card))}
+  /* The pinned roster name wraps between words beside the photo, so a phone shows the whole name;
+     Small sample and the status tag drop under it. The name box is a set 136px (the 148px cell inside
+     its padding), so the squeezed table cannot narrow it: about 101px beside the photo, wider than the
+     longest surname word (about 90px). */
+  #roster-table td:first-child .who{flex-wrap:wrap;row-gap:3px;white-space:normal;width:136px}
+  #roster-table td:first-child .who>a{flex:1 1 calc(100% - 35px);min-width:0;line-height:1.25}
+  /* Team ratings: 5px cell padding takes the table from 356px to about 306px, inside the 330px card. */
+  #tab-ratings #ratings-table th,#tab-ratings #ratings-table td{padding:7px 5px}
+  #roster-table .who>.pill,#roster-table .who>.tag-small{flex:none;font-size:10.5px;line-height:1.45;padding:0 4px;letter-spacing:0;border-radius:5px}
 }
 
 /* ---- match page (match.html): header card, full-width tab bar, two-sided cards ---- */
@@ -1141,7 +1271,8 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .match .mhead .res{display:flex;flex-direction:column;align-items:center;gap:4px}
 .match .mhead .fin{font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap}
 .match .mhead .info{border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center}
-.match .seg.wide{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;background:var(--card);box-shadow:var(--sh-cell)}
+/* One equal column per tab shown, however many the game has before or after tip-off. */
+.match .seg.wide{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;background:var(--card);box-shadow:var(--sh-cell)}
 .match .seg.wide button{padding:10px 6px;font-size:13px}
 .match .mt-note{margin:0}
 .match .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 28px}
@@ -1203,14 +1334,30 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 @media (max-width:720px){
   .match .two{grid-template-columns:minmax(0,1fr)}
   .page .match .seg.wide{display:flex;padding:3px}
-  .page .match .seg.wide button{flex:1 0 auto;font-size:13px;padding:0 13px;min-height:40px}
+  /* Four tabs (about 332px) fit a 358px bar: narrower padding, and the tabs share what is left. */
+  .page .match .seg.wide button{flex:1 1 auto;font-size:12.5px;padding:0 8px;min-height:40px}
   /* The pinned name column wraps a status pill under the name instead of cutting it off. */
   .match .dt.fan td:first-child .who{flex-wrap:wrap;row-gap:3px;max-width:128px}
   .match .dt.fan .who>.pill{flex:none;font-size:10.5px;line-height:1.45;padding:0 5px;letter-spacing:.1px}
 }
+/* Compact up to a tablet: the long headings and the names wrap, and the defence cell breaks before
+   its rank, so the table is about 490px of words instead of 694px. On a phone player, price and both
+   fantasy point columns show beside the pinned name; at 768px the whole table fits its card. */
+@media (max-width:1100px){
+  .match .dt.fan th:not(:first-child),.match .dt.fan td:not(:first-child){padding:10px 5px}
+  .match .dt.fan th{white-space:normal;line-height:1.2;vertical-align:bottom}
+  .match .dt.fan td:first-child .who>a{white-space:normal;min-width:0}
+  .match .dt.fan td.dvp{white-space:normal}
+  .match .dt.fan td.dvp small{white-space:nowrap}
+}
 @media (max-width:560px){
   .match .mhead .tm,.match .mhead .tm.r{flex-direction:column;text-align:center;gap:8px}
   .match .mhead .tm .crest.lg{width:44px;height:44px}
+  /* Head to head: the crest over the club name, as in the match header, so a long name such as
+     "Panathinaikos" (about 103px at 13.5px) fits its column instead of running into the score. */
+  .match .h2h .side{flex-direction:column;gap:6px;text-align:center;font-size:13.5px}
+  .match .h2h .side.r{flex-direction:column-reverse}
+  .match .h2h .side .nm{max-width:100%;overflow-wrap:anywhere}
   .match .gm{padding:8px 10px;gap:8px}
   .match .cmp{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);font-size:12.5px}
   .match .cmp .c{font-size:11.5px}
@@ -1231,10 +1378,17 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .compare .slot>a{align-self:flex-start}
 .compare .slot .nm{font-size:16px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
 .compare .slot .nm small{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--ink2)}
+.compare .slot .nm .pill{vertical-align:2px}
 .compare .slot .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--ink2)}
 .compare .slot .bot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto}
 .compare .slot .bignum{font-size:28px}
 .compare .swatch{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+/* A name word (components/NameWords): lines break only between words; a word wider than its box ends in "…". */
+.nw{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+/* In a table a word is never cut: without the 100% cap the column's narrowest width is its longest
+   word, so the table cannot squeeze a name column below it ("Mo Wri"); a wider table scrolls instead. */
+.dt .nw{max-width:none;overflow:visible}
+.phero .nw{padding-block:.1em;margin-block:-.1em}
 .compare .slot.empty{background:transparent;box-shadow:none;border:1.5px dashed var(--line2);justify-content:center}
 .compare .slot.empty .search{flex:none;min-width:0}
 .compare .addbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -1249,7 +1403,9 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .compare .sugg li:hover,.compare .sugg li.on{background:var(--tile)}
 .compare .sugg li small{display:block;font-size:10.5px;font-weight:600;color:var(--faint)}
 .compare .cmp th{cursor:default}
-.compare .cmp th .who{justify-content:flex-end;font-size:11.5px}
+/* A player's heading: photo over the surname, which wraps between words, so four long surnames
+   share the card instead of pushing the last column out of it. */
+.compare .cmp th .who{flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:4px;font-size:11.5px;text-align:right;white-space:normal}
 .compare .cmp td.hi{color:var(--accent-text);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .compare .cmp tr.grp td{padding:14px 16px 6px;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);border-bottom:0;background:var(--card)}
 .compare .cmp .cellrow{display:inline-flex;align-items:center;gap:7px}
@@ -1277,16 +1433,23 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .compare .slot:not(.empty){min-height:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 8px;align-items:center;padding:12px}
   .compare .slot:not(.empty)>a{grid-row:1/3}
   .compare .slot>a>.av{width:40px;height:40px;border-radius:11px;font-size:12px}
-  .compare .slot .nm{grid-column:2;font-size:14.5px;padding-right:22px;min-width:0}
-  .compare .slot .nm a{overflow-wrap:anywhere;display:inline-block;padding-block:11px;margin-block:-11px}
-  .compare .slot .nm small{font-size:12px}
-  .compare .slot>.meta{grid-column:2;font-size:12.5px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* The surname has the name box's full width: the colour square and the room for the × button sit
+     on the first-name line above it. It wraps only between words; one word too wide ends in "…"
+     with the full name in its title. */
+  .compare .slot .nm{grid-column:2;font-size:14.5px;min-width:0}
+  /* The × button's tap box (40 by 32px, from the card's top edge) ends where the 20px first-name line
+     ends (12px padding + 20px), and the surname link's tap box starts there: they never overlap. */
+  .compare .slot .nm a{display:inline-block;max-width:100%;padding-bottom:11px;margin-bottom:-11px}
+  .compare .slot .nm small{font-size:12px;line-height:20px;padding-right:22px}
+  /* The club line wraps rather than being cut: a long one-word name ("Panathinaikos") drops under
+     its crest and shows whole in the full name box. */
+  .compare .slot>.meta{grid-column:2;font-size:12.5px;flex-wrap:wrap;row-gap:2px}
   .compare .slot>.meta .crest{width:18px;height:18px}
   .compare .slot .bot{grid-column:1/-1;align-items:center;margin-top:2px}
   .compare .slot .bot .meta{font-size:12px;gap:5px}
   .compare .slot .bignum{font-size:22px}
   .compare .slot .bignum small{display:inline;margin-left:4px}
-  .compare .slot .x{width:40px;height:40px;top:0;right:0;background:none;box-shadow:none}
+  .compare .slot .x{width:40px;height:32px;top:0;right:0;padding:8px 0 0;background:none;box-shadow:none}
   .compare .slot.empty{min-height:118px;padding:12px}
   .compare .addbar{gap:10px}
   .compare .addbar .search{flex:1 1 100%}
@@ -1296,12 +1459,18 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .compare .cmpcard,.compare .cmpcard .tw{overflow:visible}
   .compare .cmp{font-size:13px;table-layout:fixed;width:100%}
   .compare .cmp td,.compare .cmp th{padding:10px 6px}
-  .compare .tw>table.cmp td:first-child,.compare .tw>table.cmp th:first-child{white-space:normal;width:30%;max-width:none;padding-left:12px;line-height:1.25;overflow:visible}
+  .compare .tw>table.cmp td:first-child,.compare .tw>table.cmp th:first-child{white-space:normal;width:24%;max-width:none;padding-left:12px;line-height:1.25;overflow:visible}
   .compare .tw>table.cmp thead th{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:4;overflow:hidden}
   .compare .tw>table.cmp thead th:first-child{z-index:5;font-size:10.5px}
-  .compare .tw>table.cmp th:not(:first-child){padding-inline:3px}
+  .compare .tw>table.cmp th:not(:first-child){padding-inline:2px}
+  /* The last player's column keeps a gap from the card edge, so his name and photo are not clipped. */
+  .compare .tw>table.cmp th:last-child:not(:first-child),.compare .tw>table.cmp td:last-child:not(:first-child){padding-right:8px}
   /* surnames: one line when they fit, else two lines (no ellipsis) */
-  .compare .cmp th .who{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-align:right;font-size:10.5px;letter-spacing:-.15px;line-height:1.2;text-transform:none;white-space:normal;overflow-wrap:anywhere;overflow:hidden}
+  .compare .cmp th .who{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;text-align:right;font-size:10.5px;letter-spacing:-.15px;line-height:1.2;text-transform:none;white-space:normal;overflow:hidden}
+  /* A surname is shown whole at 10.5px, never cut with "…" (a phone has no tooltip): a word of ten
+     letters or more carries a soft hyphen near its middle, so one too wide for its column breaks
+     there with a hyphen ("Rogkavo-" / "poulos"); any other break is the last resort. */
+  .compare .cmp th .nw{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   .compare .cmp th .who .av{display:block;margin:0 0 3px auto}
   .compare .cmp .cellrow{flex-direction:column;align-items:flex-end;gap:3px;font-size:11.5px}
   .compare .cmp tr.grp td{padding:12px 12px 4px}
@@ -1374,10 +1543,16 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .prices .fh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .prices .fh .bignum{margin-left:auto}
 .prices #pr-table-head{margin-bottom:10px}
+.prices #pr-note{margin:0 0 10px}
 .prices #pr-table-head .h1{color:var(--accent-text);font-size:22px}
 .prices #price-table .who .mt{font-size:11px;font-weight:600;color:var(--faint)}
 .prices #price-table .up-t,.prices #price-table .dn-t{font-weight:700}
+/* Like the players table, the price table scrolls inside its card with its header row pinned. */
+.prices-scroll{max-height:min(780px,calc(100vh - 110px));overscroll-behavior-y:auto}
+#price-table thead th{position:sticky;top:0;z-index:2}
+#price-table thead th:first-child{z-index:3}
 @media (max-width:720px){
+  .prices-scroll{max-height:min(680px,calc(100svh - 140px))}
   .prices .pagehead{padding:14px 2px 4px}
   .prices #price-table th{white-space:normal;line-height:1.2;vertical-align:bottom;min-width:62px}
   .prices #price-table th:first-child{vertical-align:middle}
@@ -1398,6 +1573,13 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 /* tr.pick is a table row, not the flex row of the round cards' .pick */
 .dt tr.pick{display:table-row}
 .dt tr.pick td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+/* Tight cells (6px), a teammate name that wraps between words and a two-line "PIR change" heading,
+   so the twelve columns fit the card at any width it can be (about 690px for long names). */
+.pl-teammates .dt th,.pl-teammates .dt td{padding-inline:6px}
+.pl-teammates .dt th:first-child,.pl-teammates .dt td:first-child{padding-left:12px}
+.pl-teammates .dt th:last-child,.pl-teammates .dt td:last-child{padding-right:12px}
+.pl-teammates .dt th:last-child{white-space:normal;min-width:56px}
+.pl-teammates td:first-child .who>a{min-width:0;white-space:normal;line-height:1.25}
 
 @media (max-width:720px){
   .pl-teammates .wo-pick{flex-basis:100%;min-width:0;white-space:nowrap}
@@ -1410,6 +1592,9 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
    mock-up shows only the empty gap; the game blocks under "Between rounds" are ours. */
 .pl-domestic .ch{margin-bottom:4px}
 #domestic-table td:first-child,#domestic-players td:first-child{font-weight:700}
+/* A long name ("Timothe Luwawu-Cabarrot") wraps between words, so it no longer sets the table wider
+   than its half of the card and hides the Pts column under the edge fade. */
+#domestic-players td:first-child{white-space:normal;line-height:1.3}
 #domestic-table .dom-day{font-weight:500}
 .dom-gap{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .dom-gap .lab{color:var(--ink)}
@@ -1428,14 +1613,14 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .dom-club-head{display:flex;align-items:center;gap:8px;font-size:13px}
 .dom-club-head b{color:var(--ink)}
 .dom-cover{margin:10px 0 0}
-.dash-domestic{margin-bottom:14px}
+.dash-domestic{margin-top:14px}
 .dash-domestic .dom-none{margin:0}
 
 @media (max-width:720px){
   .domgrid,.dom-clubs{grid-template-columns:minmax(0,1fr)}
   #domestic-table td:first-child{white-space:normal;min-width:118px}
   .dom-game,.dom-list{font-size:13px}
-  .dash-domestic{margin-bottom:10px}
+  .dash-domestic{margin-top:10px}
 }
 
 /* ---------- text pages (app/about, app/privacy): one reading column of cards ---------- */

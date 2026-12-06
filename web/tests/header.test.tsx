@@ -84,10 +84,12 @@ describe("site header", () => {
     [sizes, widths, rects].forEach((spy) => spy.mockRestore());
   });
 
-  it("shows the season chip from the season code", () => {
+  it("shows the season from the season code, named as the season, as a label and not a button", () => {
     const { container } = render(<SiteHeader season="E2026" />);
     const chip = container.querySelector(".season")!;
-    expect(chip).toHaveTextContent(/^26\/27$/);
+    expect(chip).toHaveTextContent(/^Season 26\/27$/);
+    expect(chip.tagName).toBe("SPAN");
+    expect(chip).toHaveAttribute("title", "EuroLeague season");
     expect(chip.querySelector("svg")).not.toBeNull();
   });
 

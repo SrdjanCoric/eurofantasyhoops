@@ -100,7 +100,7 @@ const ALL_GROUPS: GlossaryGroup[] = [
       },
       { name: "Min L3", text: "Minutes per game over his last three games." },
       { name: "Δ L3", text: "Last-three fantasy points minus his season average. Plus means he is heating up." },
-      { name: "FPI", text: "Fantasy ceiling: a score he beats in about one game out of five. A realistic best case, not his record." },
+      { name: "FPI", text: "Top-fifth score: a score he has beaten in about one game out of five this season. Not his highest score." },
       {
         name: "USG%",
         text: "Usage: the share of his club's attacks that end with his shot, free throws or turnover while he is on court.",

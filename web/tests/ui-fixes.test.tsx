@@ -305,19 +305,78 @@ function byTableOrder(view: ReturnType<typeof renderTable>) {
 }
 
 describe("the club page's upcoming games", () => {
-  it("cuts a long venue with an ellipsis so it never runs under the date", () => {
+  it("wraps a long arena name to a second row, inside a box that ends before the date", () => {
     const view = renderClub(clubProps("BAS"));
     const row = view.section("cl-upcoming").querySelector("a.lr") as HTMLElement;
     expect(row.querySelector(".who2 .mt")).not.toBeNull();
-    expect(css).toMatch(/\.up \.who2\{[^}]*flex:1[^}]*\}/);
-    expect(css).toMatch(/\.up \.who2>\*\{[^}]*overflow:hidden;text-overflow:ellipsis[^}]*\}/);
+    expect(css).toMatch(/\.up \.who2\{[^}]*flex:1;min-width:0[^}]*\}/);
+    expect(css).toMatch(/\n\.up \.who2 \.mt\{[^}]*white-space:normal;overflow-wrap:break-word\}/);
   });
 });
 
 describe("the header", () => {
-  it("keeps the nav on the header's row at every width from the phone layout up", () => {
+  it("keeps the nav on the header's row on a wide screen and gives it a full row of its own on a tablet", () => {
     const desktop = css.match(/@media \(min-width:721px\)\{([\s\S]*?)\n\}/)![1];
     expect(desktop).toMatch(/\.masthead>\.navpills\{grid-row:1;grid-column:3\}/);
-    expect(css).not.toMatch(/\.masthead>\.navpills\{grid-row:2/);
+    const tablet = css.match(/@media \(min-width:721px\) and \(max-width:1300px\)\{\n  \.masthead([\s\S]*?)\n\}/)![1];
+    expect(tablet).toMatch(/\.masthead>\.navpills\{grid-row:2;grid-column:1\/-1\}/);
+  });
+});
+
+describe("the dashboard's top cards", () => {
+  it("sit two by two up to 1300px, so a laptop at 1280px does not cut the Standings or Round preview card", () => {
+    expect(css).toContain("@media (min-width:721px) and (max-width:1300px){.topgrid>.s3{grid-column:span 6}}");
+    expect(css).toContain("@media (max-width:1300px){.topgrid .fill{flex:none;max-height:460px}}");
+    expect(css).toMatch(/@media \(min-width:1301px\)\{\.topgrid\{grid-template-columns:/);
+    expect(css).not.toMatch(/min-width:1101px\)\{\.topgrid/);
+  });
+});
+
+describe("the pinned Player column on a tablet", () => {
+  it("keeps the name beside the photo and lets the tags wrap under it, so rows stay even", () => {
+    const tablet = css.match(/@media \(min-width:721px\) and \(max-width:1100px\)\{\n  #players-table td:first-child \.who,([\s\S]*?)\n\}/)![1];
+    expect(tablet).toMatch(/max-width:220px/);
+    // The name link takes the first line's rest (all but the star, photo and gaps), so it never drops
+    // under the photo, and nothing after it (the tags) fits beside it.
+    expect(tablet).toMatch(/#players-table td:first-child \.who>a,\.prices #price-table td:first-child \.who>a\{flex:1 1 calc\(100% - 76px\);min-width:0\}/);
+  });
+
+  it("does the same in the Fantasy analysis view at every width from 721px, where the column is capped too", () => {
+    const desktop = css.match(/@media \(min-width:721px\)\{\n  #players-table\[data-view="analysis"\]([\s\S]*?)\n\}/)![1];
+    expect(desktop).toMatch(/#players-table\[data-view="analysis"\] td:first-child \.who>a\{flex:1 1 calc\(100% - 76px\);min-width:0\}/);
+  });
+});
+
+describe("the match page's Fantasy tables", () => {
+  it("stay compact up to a tablet (wrapping headings, tighter cells), so at 768px they fit the card", () => {
+    const tablet = [...css.matchAll(/@media \(max-width:1100px\)\{([\s\S]*?)\n\}/g)].map((m) => m[1]).find((b) => b.includes(".match .dt.fan"));
+    expect(tablet).toBeDefined();
+    expect(tablet).toMatch(/\.match \.dt\.fan th:not\(:first-child\),\.match \.dt\.fan td:not\(:first-child\)\{padding:10px 5px\}/);
+    expect(tablet).toMatch(/\.match \.dt\.fan th\{white-space:normal/);
+    expect(tablet).toMatch(/\.match \.dt\.fan td\.dvp\{white-space:normal\}/);
+  });
+});
+
+describe("small coloured text on a tint", () => {
+  it("mixes the grade tags and the red Net value in the highlighted club row 15% toward the ink, for 4.5:1", () => {
+    expect(css).toMatch(/\.tag-safe\{color:color-mix\(in srgb,var\(--green\) 85%,var\(--ink\)\)/);
+    expect(css).toMatch(/\.tag-bal\{color:color-mix\(in srgb,var\(--amber\) 85%,var\(--ink\)\)/);
+    expect(css).toMatch(/\.tag-boom\{color:color-mix\(in srgb,var\(--red-ink\) 85%,var\(--ink\)\)/);
+    expect(css).toContain(".dt tr.me .dn-t{color:color-mix(in srgb,var(--red-ink) 85%,var(--ink))}");
+  });
+});
+
+describe("the Not in squad tag", () => {
+  it("mixes its text a quarter toward the ink like the other status tags, above 4.5:1 in light theme on either tint", () => {
+    expect(css).toMatch(/\n\.st-nis\{color:color-mix\(in srgb,var\(--accent-text\) 75%,var\(--ink\)\);/);
+  });
+});
+
+describe("the player page's Splits and Against each opponent tables", () => {
+  it("use tighter cells at any width, so their last column fits a narrow card instead of hiding under the fade", () => {
+    expect(css).toContain("#splits-table th,#splits-table td{padding-inline:5px}");
+    expect(css).toContain("#splits-table th:first-child,#splits-table td:first-child{padding-left:2px}");
+    expect(css).toContain("#splits-table th:last-child,#splits-table td:last-child{padding-right:2px}");
+    expect(css).toContain("#opponents-table th,#opponents-table td{padding-inline:8px}");
   });
 });

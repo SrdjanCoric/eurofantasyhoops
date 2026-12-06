@@ -59,11 +59,16 @@ describe("the star on each row", () => {
     expect(JSON.parse(stored()!)).toEqual(["C4"]);
   });
 
+  it("has a 28px click target on a desktop without moving the row", () => {
+    const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+    expect(css).toContain(".dt .star{color:var(--faint);font-size:14px;border:0;background:none;padding:7px;margin:-7px}");
+  });
+
   it("is amber when followed, and on a phone sits at the left edge of the pinned Player cell with a finger-sized tap area", () => {
     const css = readFileSync(path.resolve("app", "site.css"), "utf8");
     expect(css).toContain('#players-table .star[aria-pressed="true"]{color:var(--amber)}');
     const phone = css.match(/@media \(max-width:720px\)\{[^@]*#players-table \.who \.star[^@]*/)?.[0] ?? "";
-    expect(phone).toContain("#players-table td:first-child .who{padding-left:27px}");
+    expect(phone).toContain("#players-table td:first-child .who{padding-left:24px}");
     expect(phone).toContain(
       "#players-table .who .star{position:absolute;left:-5px;top:50%;transform:translateY(-50%);margin:0;padding:12px 6px;font-size:17px}",
     );

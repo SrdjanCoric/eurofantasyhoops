@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Iterable, Mapping
 
 from . import basketballsphere, config, http
+from .analyze import LEAGUE_TIME
 from .models import Game, Player, Team
 from .scrape import ReportRow, match_team, report_rows
 
@@ -71,7 +72,8 @@ class Return:
     round: int | None = None
     date: date | None = None
     season_over: bool = False
-    #: A date that falls after the club's last scheduled game; only Basketballsphere sets it.
+    #: A date, with no round, that falls after the club's last scheduled game. Basketballsphere sets
+    #: it when reading; ``build`` sets it for every source by the injury page's Return rule.
     after_last_game: bool = False
 
 
@@ -527,9 +529,13 @@ def note(
     status: str, rounds: list[int], open_ended: bool, *, reason: str = "none",
     injury_type: str | None = None, type_from_field: bool = False,
     expected_return: Return | None = None, own_note: str | None = None,
-    squad_round: int | None = None, fantasy_out: bool = False,
+    squad_round: int | None = None, fantasy_out: bool = False, season_year: int | None = None,
 ) -> str:
-    """The entry's note, built from its facts by the fixed sentence table."""
+    """The entry's note, built from its facts by the fixed sentence table.
+
+    ``season_year`` is the calendar year the season starts in; a return date in another year
+    carries its year ("5 Jun 2027"), so it does not read as a past date in December.
+    """
     parts: list[str] = []
     season_said = False
     if own_note:
@@ -544,7 +550,7 @@ def note(
         elif reason == "coach":
             parts.append("Coach's decision.")
         r = _rounds_text(rounds)
-        season_said = status == "out" and open_ended and bool(expected_return and expected_return.after_last_game)
+        season_said = status == "out" and bool(expected_return and expected_return.after_last_game)
         parts.append({
             "out": (
                 "Out for the rest of the season." if season_said
@@ -557,11 +563,16 @@ def note(
             "not_in_squad": f"Not in the round {squad_round} squad. No reason given.",
         }[status])
     if expected_return:
+        back = expected_return.date
         if expected_return.season_over:
             if not season_said:
                 parts.append("Out for the rest of the season.")
-        elif expected_return.date:
-            parts.append(f"Expected back on {expected_return.date.day} {expected_return.date:%b}.")
+        elif season_said:
+            # The date falls after the club's last game; "back on" it would contradict the season being over.
+            pass
+        elif back:
+            year = f" {back.year}" if season_year is not None and back.year != season_year else ""
+            parts.append(f"Expected back on {back.day} {back:%b}{year}.")
         elif expected_return.round is not None:
             parts.append(f"Expected back in round {expected_return.round}.")
     if fantasy_out:
@@ -615,7 +626,25 @@ def _ordered(claims: list[Claim]) -> list[Claim]:
     return out
 
 
-def _entry(claims: list[Claim]) -> dict | None:
+def _last_days(games: list[Game]) -> dict[str, date]:
+    """Each club's last game day in league time, played or not, as the injury page counts it."""
+    last: dict[str, date] = {}
+    for g in games:
+        if g.date:
+            day = _utc(g.date).astimezone(LEAGUE_TIME).date()
+            for club in (g.home_code, g.away_code):
+                last[club] = max(last.get(club, day), day)
+    return last
+
+
+def _after_last_game(back: Return, last_day: date | None) -> Return:
+    """``back`` marked as after the club's last game when the injury page's Return would read
+    "Season over" for it: a date and no round, with no club game on or after that date."""
+    after = back.round is None and back.date is not None and (last_day is None or back.date > last_day)
+    return replace(back, after_last_game=after)
+
+
+def _entry(claims: list[Claim], season_year: int | None = None, last_day: date | None = None) -> dict | None:
     ordered = _ordered(claims)
     deciding = ordered[0]
     if deciding.outcome == FIT:
@@ -628,6 +657,8 @@ def _entry(claims: list[Claim]) -> dict | None:
     status = "out" if upgraded else deciding.outcome
     facts = next((c for c in ordered if c.reason != "none" or c.injury_type), None)
     back = next((c.expected_return for c in ordered if c.expected_return), None)
+    if back is not None:
+        back = _after_last_game(back, last_day)
     reason = facts.reason if facts else "none"
     injury_type = facts.injury_type if facts else None
     rounds = list(deciding.rounds)
@@ -639,6 +670,7 @@ def _entry(claims: list[Claim]) -> dict | None:
             status, rounds, deciding.open_ended, reason=reason, injury_type=injury_type,
             type_from_field=bool(facts and facts.type_from_field), expected_return=back,
             own_note=deciding.note, squad_round=deciding.squad_round, fantasy_out=upgraded,
+            season_year=season_year,
         ),
         "rounds": rounds,
         "open_ended": deciding.open_ended,
@@ -668,7 +700,13 @@ def build(readings: list[Reading], games: list[Game], names: dict[str, str]) -> 
             current = _current(claim, upcoming.get(claim.club))
             if current:
                 by_player.setdefault(current.player_code, []).append(current)
-    entries = [e for e in (_entry(claims) for claims in by_player.values()) if e]
+    # "E2026": the season starts in 2026; dates in 2027 then carry their year.
+    years = sorted({int(g.season[-4:]) for g in games if g.season[-4:].isdigit()})
+    season_year = years[0] if years else None
+    last = _last_days(games)
+    entries = [
+        e for e in (_entry(claims, season_year, last.get(claims[0].club)) for claims in by_player.values()) if e
+    ]
     entries.sort(key=lambda e: (_sort_name(names.get(e["player_code"], "")), e["player_code"]))
     read = [r.updated for r in readings if r.read and r.updated]
     return {

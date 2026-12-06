@@ -219,7 +219,7 @@ describe("the player page's three locked cards", () => {
     expect(doc.querySelectorAll('[data-fold-id="pl-shotchoice"] .zone')).toHaveLength(5);
     const teammates = doc.querySelector("section.pl-teammates")!;
     expect(teammates.getAttribute("data-access")).toBeNull();
-    expect(teammates.querySelector("h2")!.textContent).toBe("With and without teammates");
+    expect(teammates.querySelector("h2")!.textContent).toBe("With and without teammates per 40 minutes");
     expect(teammates.querySelector("select")).not.toBeNull();
     expect(doc.querySelectorAll("[data-access], .locked")).toHaveLength(0);
     expect(doc.querySelectorAll("#games-table tbody tr").length).toBeGreaterThan(0);
@@ -238,7 +238,7 @@ describe("the player page's three locked cards", () => {
     expect(doc.querySelector('[data-fold-id="pl-shotchoice"] .ch .cs')).toBeNull();
     const teammates = doc.querySelector("section.pl-teammates")!;
     expect(teammates.getAttribute("data-access")).toBe("member");
-    expect(teammates.querySelector("h2")!.textContent).toBe("With and without teammates Login");
+    expect(teammates.querySelector("h2")!.textContent).toBe("With and without teammates per 40 minutes Login");
     expect(teammates.querySelector("select")).toBeNull();
     expect(lockOf(teammates)).toEqual(["Sign in to see on/off numbers", "Free account. No payment.", "/login/?next=%2Fplayer%2Fmoses-wright%2F"]);
     expect(doc.querySelectorAll("[data-access]")).toHaveLength(3);

@@ -23,6 +23,16 @@ describe("/compare/: Quick read", () => {
     ]);
   });
 
+  it("reads negative values: the least negative last 3 is the hottest", () => {
+    const props = compareProps(
+      editEntry(VEZENKOV, (e) => (e.last3 = -4)),
+      editEntry(WRIGHT, (e) => (e.last3 = -2.5)),
+      editEntry(HIFI, (e) => (e.last3 = -0.3)),
+      editEntry(DIARRA, (e) => (e.last3 = -1)),
+    );
+    expect(tiles(renderCompare({ players: FOUR, props }))[2]).toEqual(["Hottest last 3 games", "Hifi"]);
+  });
+
   it("gives a tie to the lower slot number", () => {
     const props = compareProps(editEntry(HIFI, (e) => (e.fantasy_points = 25.12)));
     expect(tiles(renderCompare({ players: [HIFI, VEZENKOV], props }))[0]).toEqual(["Most fantasy points per game", "Hifi"]);

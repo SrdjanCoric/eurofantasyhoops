@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fireEvent } from "@testing-library/react";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { HeadToHeadMeeting, HeadToHeadPair, HeadToHeadPlayer, SiteData } from "@/lib/site-data";
@@ -98,7 +100,7 @@ describe("the Head to head tab", () => {
       "mt-vs-asv",
       "foot",
     ]);
-    expect(text(tab.querySelector(":scope > p.foot"))).toBe("GP = games played against this opponent. FPT = fantasy points per game.");
+    expect(text(tab.querySelector(":scope > p.foot"))).toBe("GP = games played against this opponent. Fantasy pts = fantasy points per game.");
   });
 });
 
@@ -113,6 +115,18 @@ describe("the Head-to-head record card", () => {
     expect(left.querySelector(".crest")).not.toBeNull();
     expect(right.querySelector(".crest")).not.toBeNull();
     expect(text(big.querySelector("small"))).toBe("40 games");
+  });
+
+  it("on a phone puts each crest over its club name, so a long name does not run into the score", () => {
+    const rec = card(builtMatch(withPair()), "mt-h2h")!;
+    const [left, , right] = [...rec.querySelector(".h2h")!.children];
+    expect(text(left.querySelector(".nm"))).toBe("Olympiacos");
+    expect(text(right.querySelector(".nm"))).toBe("ASVEL");
+    const css = readFileSync(resolve(__dirname, "../app/site.css"), "utf8");
+    const phone = [...css.matchAll(/@media \(max-width:560px\)\{([\s\S]*?)\n\}/g)].map((m) => m[1]).find((b) => b.includes(".match .h2h"))!;
+    expect(phone).toMatch(/\.match \.h2h \.side\{flex-direction:column;/);
+    expect(phone).toMatch(/\.match \.h2h \.side\.r\{flex-direction:column-reverse\}/);
+    expect(phone).toMatch(/\.match \.h2h \.side \.nm\{max-width:100%;overflow-wrap:anywhere\}/);
   });
 
   it("shows the home club's average margin with a sign and both average points to one decimal, home first", () => {
@@ -219,13 +233,13 @@ describe("the Players against this opponent cards", () => {
   const table = (doc: Document | HTMLElement, id: string) => card(doc, id)!.querySelector("table")!;
   const names = (t: Element) => [...t.querySelectorAll("tbody tr")].map((r) => text(r.querySelector("td")));
 
-  it("are headed with the players' club and list Player, GP, PIR and FPT with PIR bold and no photos", () => {
+  it("are headed with the players' club and list Player, GP, PIR and Fantasy pts with PIR bold and no photos", () => {
     const doc = builtMatch(withPair());
     const oly = card(doc, "mt-vs-oly")!;
     expect(text(oly.querySelector("h2"))).toBe("Players against this opponent Olympiacos");
     expect(text(card(doc, "mt-vs-asv")!.querySelector("h2"))).toBe("Players against this opponent ASVEL");
     const t = table(doc, "mt-vs-oly");
-    expect([...t.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Player", "GP", "PIR", "FPT"]);
+    expect([...t.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Player", "GP", "PIR", "Fantasy pts"]);
     const first = t.querySelector("tbody tr")!;
     expect([...first.children].map((td) => text(td))).toEqual(["Kostas Papanikolaou", "6", "16.7", "18.1"]);
     expect(first.querySelector("a")!.getAttribute("href")).toBe("/player/kostas-papanikolaou/");
@@ -246,7 +260,7 @@ describe("the Players against this opponent cards", () => {
     fireEvent.click(header("PIR"));
     expect(names(t)).toEqual(["Bryant Dunston", "Kostas Papanikolaou", "Sasha Vezenkov"]);
     expect(header("PIR").getAttribute("aria-sort")).toBe("ascending");
-    fireEvent.click(header("FPT"));
+    fireEvent.click(header("Fantasy pts"));
     expect(names(t)).toEqual(["Sasha Vezenkov", "Kostas Papanikolaou", "Bryant Dunston"]);
     fireEvent.click(header("GP"));
     expect(names(t)).toEqual(["Kostas Papanikolaou", "Bryant Dunston", "Sasha Vezenkov"]);
@@ -275,7 +289,7 @@ describe("the four cards on a phone", () => {
     expect(IDS.map((id) => section(id)!.classList.contains("is-shut"))).toEqual([false, true, true, true]);
     // 19:00 UTC on 1 November is already 2 November in the visitor's zone (Tokyo).
     expect(sum(section("mt-meetings"))).toBe("Last: Olympiacos 85–70, 2 Nov 2026");
-    expect(sum(section("mt-vs-oly"))).toBe("Vezenkov 19.8 FPT · Papanikolaou 18.1");
+    expect(sum(section("mt-vs-oly"))).toBe("Vezenkov 19.8 fantasy pts · Papanikolaou 18.1");
     expect(sum(section("mt-vs-asv"))).toBe("No player has faced this opponent");
     fireEvent.click(section("mt-h2h")!.querySelector("button.fold-tg")!);
     expect(sum(section("mt-h2h"))).toBe("Olympiacos 22–18 in 40 games");
@@ -306,6 +320,6 @@ describe("the four cards on a phone", () => {
       }),
       400,
     );
-    expect(sum(section("mt-vs-asv"))).toBe("Jackson 5.0 FPT in 3 games");
+    expect(sum(section("mt-vs-asv"))).toBe("Jackson 5.0 fantasy pts in 3 games");
   });
 });

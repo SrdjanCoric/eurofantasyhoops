@@ -50,7 +50,7 @@ describe("the Full table", () => {
     expect(first.cells[8].querySelector(".up-t")).not.toBeNull();
     expect(first.cells[10].querySelectorAll(".form i")).toHaveLength(5);
     const last = rows()[19];
-    expect(last.cells[8].textContent).toBe("-8.3");
+    expect(last.cells[8].textContent).toBe("−8.3");
     expect(last.cells[8].querySelector(".dn-t")).not.toBeNull();
     expect(rows().map((r) => r.className)).toEqual([...Array(6).fill("z1"), ...Array(4).fill("z2"), ...Array(10).fill("")]);
   });

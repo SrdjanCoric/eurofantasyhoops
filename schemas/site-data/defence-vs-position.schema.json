@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "defence-vs-position.schema.json",
   "title": "defence-vs-position.json",
-  "description": "Fantasy points each club gives up per game to guards, forwards and centers, our own rule, from this season's played games: every opposing player at the position (position from players.json, any minutes; no position left out), all games added together, divided by the club's games played. Unrounded.",
+  "description": "Fantasy points each club gives up per game to guards, forwards and centers, our own rule, from this season's played games: every opposing player at the position (position from players.json, any minutes; no position left out), all games added together, divided by the club's games played. Each club's pir block holds the same kind of club totals in plain PIR. Unrounded.",
   "type": "object",
   "additionalProperties": false,
   "required": ["clubs"],
@@ -15,6 +15,15 @@
         "value": {"type": ["number", "null"], "description": "Fantasy points per game opponents at this position score against the club; 0 when none has played against it; null when the club has played no game."},
         "rank": {"type": ["integer", "null"], "minimum": 1, "description": "Clubs ordered by value, highest first (1 gives up the most, the softest defence); clubs level on the unrounded value go by club code A to Z; null when the club has played no game."}
       }
+    },
+    "pir": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "rank"],
+      "properties": {
+        "value": {"type": ["number", "null"], "description": "PIR per game; null when the club has played no game."},
+        "rank": {"type": ["integer", "null"], "minimum": 1, "description": "Clubs ordered by value, highest first; clubs level on the unrounded value go by club code A to Z; null when the club has played no game."}
+      }
     }
   },
   "properties": {
@@ -24,14 +33,27 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["club", "games", "guards", "forwards", "centers", "all"],
+        "required": ["club", "games", "guards", "forwards", "centers", "all", "pir"],
         "properties": {
           "club": {"type": "string", "minLength": 1, "description": "The league club code."},
           "games": {"type": "integer", "minimum": 0, "description": "Games the club has played this season."},
           "guards": {"$ref": "#/$defs/position"},
           "forwards": {"$ref": "#/$defs/position"},
           "centers": {"$ref": "#/$defs/position"},
-          "all": {"type": ["number", "null"], "description": "The three values added together; null when the club has played no game."}
+          "all": {"type": ["number", "null"], "description": "The three values added together; null when the club has played no game."},
+          "pir": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["scored", "allowed", "guards", "forwards", "centers"],
+            "description": "Plain PIR per game from this season's played games, any minutes. Rank 1 is the highest: for allowed and the positions, the club that gives up the most (the weakest defence).",
+            "properties": {
+              "scored": {"$ref": "#/$defs/pir", "description": "PIR the club's own players score."},
+              "allowed": {"$ref": "#/$defs/pir", "description": "PIR every opposing player scores against the club, whatever his position."},
+              "guards": {"$ref": "#/$defs/pir", "description": "PIR opposing guards score against the club; 0 when none has played against it."},
+              "forwards": {"$ref": "#/$defs/pir", "description": "PIR opposing forwards score against the club; 0 when none has played against it."},
+              "centers": {"$ref": "#/$defs/pir", "description": "PIR opposing centers score against the club; 0 when none has played against it."}
+            }
+          }
         }
       }
     }

@@ -59,7 +59,7 @@ def test_the_real_page_joins_the_merged_list_with_our_status_and_our_note(league
     casarin = listed["Davide Casarin"]
     assert casarin["expected_return"] == {"round": None, "date": "2027-01-29", "season_over": False}
     assert (casarin["injury_type"], casarin["note"].split(". ")[0]) == ("Bone bruise", "Bone bruise")
-    assert casarin["note"].endswith("Expected back on 29 Jan.")
+    assert casarin["note"].endswith("Expected back on 29 Jan 2027.")
 
 
 def _prose(page: str) -> list[str]:

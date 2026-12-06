@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import NameWords from "@/components/NameWords";
 import {
   STANDINGS_COLUMNS,
   nextColumnSort,
@@ -38,7 +39,9 @@ function StandingsTable({ rows }: { rows: StandingsRow[] }) {
               <td>
                 <a className="who" href={r.club.href}>
                   <ClubCrest abbreviation={r.club.abbreviation} src={r.club.crest} />
-                  {r.club.name}
+                  <span className="tn">
+                    <NameWords name={r.club.name} />
+                  </span>
                 </a>
               </td>
               <td>{r.games}</td>

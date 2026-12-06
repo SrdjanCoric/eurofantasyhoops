@@ -233,6 +233,13 @@ describe("the Injury report on a phone", () => {
     expect(card().querySelector(".fold-sum")).toHaveTextContent(/^121 listed$/);
   });
 
+  it("leaves the counts out of the status picker, so its half-width box does not cut them", () => {
+    const { status, options } = renderCard(props(), 390);
+    expect(options(status())[0]).toBe("All statuses");
+    expect(options(status()).every((o) => !/\(\d+\)$/.test(o ?? ""))).toBe(true);
+    expect(options(renderCard(props(), 1280).status())[0]).toMatch(/^All statuses \(\d+\)$/);
+  });
+
   it("says nobody is listed in the summary when the list is empty", () => {
     localStorage.setItem("efh-fold:dashboard:inj-card", "0");
     const { card } = renderCard(props(nobodyListed), 390);

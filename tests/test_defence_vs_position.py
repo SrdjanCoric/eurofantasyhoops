@@ -46,7 +46,7 @@ def test_every_club_is_listed_a_to_z_with_its_fields_in_the_stated_order():
     assert list(doc) == ["clubs"]
     assert [c["club"] for c in doc["clubs"]] == ["BAR", "MAD", "PAN"]
     for c in doc["clubs"]:
-        assert list(c) == ["club", "games", "guards", "forwards", "centers", "all"]
+        assert list(c) == ["club", "games", "guards", "forwards", "centers", "all", "pir"]
         assert all(list(c[p]) == ["value", "rank"] for p in POSITIONS)
 
 

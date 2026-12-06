@@ -46,23 +46,39 @@ class Refusal(Exception):
 
 _KEEP_UPPER = {"II", "III", "IV"}
 
+#: Words the rules below cannot case, by the league's capital spelling.
+_WORD_OVERRIDES = {"TYTY": "TyTy", "AJ": "AJ"}
 
-def _word(word: str) -> str:
+_VOWELS = frozenset("AEIOUY")
+
+
+def _word(word: str, given: bool = False) -> str:
+    """One word of a league spelling in display case. ``given`` marks a first name, where two
+    consonants are initials (``TJ``, ``CJ``)."""
     if word in _KEEP_UPPER:
         return word
     if word in ("JR", "JR."):
         return "Jr."
-    return re.sub(r"(^|[-'’])(\w)", lambda m: m.group(1) + m.group(2).upper(), word.lower())
+    if word.upper() in _WORD_OVERRIDES:
+        return _WORD_OVERRIDES[word.upper()]
+    if given and len(word) == 2 and word.isalpha() and not _VOWELS & set(word.upper()):
+        return word.upper()
+    cased = re.sub(r"(^|[-'’.])(\w)", lambda m: m.group(1) + m.group(2).upper(), word.lower())
+    # McCollum, Miller-McIntyre: the letter after a "Mc" prefix is a capital too.
+    return re.sub(r"(^|-)Mc(\w)", lambda m: m.group(1) + "Mc" + m.group(2).upper(), cased)
 
 
-def _words(text: str) -> list[str]:
-    return [_word(w) for w in text.split()]
+def _words(text: str, given: bool = False) -> list[str]:
+    return [_word(w, given) for w in text.split()]
 
 
 def display_name(league: str) -> str:
     """``BALDWIN IV, WADE`` -> ``Wade Baldwin IV``; a name with no comma keeps its order."""
     surname, comma, first = league.partition(",")
-    return " ".join(_words(f"{first} {surname}" if comma else league))
+    if comma:
+        return " ".join(_words(first, given=True) + _words(surname))
+    words = league.split()
+    return " ".join(_word(w, given=i < len(words) - 1) for i, w in enumerate(words))
 
 
 def surname(league: str) -> str:

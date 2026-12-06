@@ -3,6 +3,7 @@
 // number; this module only rounds, formats and colours them.
 import { NO_GAMES, signedOneDecimal, type ChartProps, type Kpi } from "@/lib/player-season";
 import type { ChartPoint } from "@/lib/line-chart";
+import { numberText, whole as signedWhole } from "@/lib/minus";
 
 export type FormRow = { season: number | null; last5: number | null; change: number | null };
 export type FormStat = "pir" | "points" | "rebounds" | "assists" | "minutes";
@@ -46,9 +47,9 @@ export type TrendCardProps = { charts: TrendChart[] | null; summary: string };
 const MISSING = "—";
 const NONE = NO_GAMES.replace(/\.$/, "");
 
-const decimals = (value: number | null, places: number) => (value === null ? MISSING : value.toFixed(places));
+const decimals = (value: number | null, places: number) => (value === null ? MISSING : numberText(value, places));
 const oneDecimal = (value: number | null) => decimals(value, 1);
-const whole = (value: number) => String(Math.round(value));
+const whole = (value: number) => signedWhole(Math.round(value));
 const wholeOrMissing = (value: number | null) => (value === null ? MISSING : whole(value));
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
@@ -140,7 +141,7 @@ function trendChart(points: TrendPoint[], key: TrendStat, name: string): ChartPr
     const value = p[key];
     if (p.missed || value === null) return { label: `R${p.round}`, value: null, text: "", color: "var(--accent)" };
     const rounded = Math.round(value);
-    return { label: `R${p.round}`, value: rounded, text: String(rounded), color: "var(--accent)" };
+    return { label: `R${p.round}`, value: rounded, text: signedWhole(rounded), color: "var(--accent)" };
   });
   return {
     label: `${name} per round, rounds ${points[0].round} to ${points[points.length - 1].round}`,

@@ -72,7 +72,7 @@ function card(edit?: (f: OnOffFile) => void) {
 describe("the With and without teammates card", () => {
   it("has the heading, the picker labelled 'When injured:' and the count line", () => {
     const { section } = card();
-    expect(section.querySelector("h2")!.textContent).toBe("With and without teammates Login");
+    expect(section.querySelector("h2")!.textContent).toBe("With and without teammates per 40 minutes Login");
     expect(section.querySelector("label")!.textContent).toMatch(/^When injured:/);
     expect(section.querySelector("label select")).not.toBeNull();
     expect(section.querySelector("h2 .tag-small")!.textContent).toBe("Login");
@@ -105,7 +105,7 @@ describe("the With and without teammates card", () => {
     const { rows } = card();
     const change = (i: number) => rows()[i].lastElementChild!.querySelector("b")!;
     expect([change(0).textContent, change(0).className]).toEqual(["+4.0", "up-t"]);
-    expect([change(1).textContent, change(1).className]).toEqual(["-3.1", "dn-t"]);
+    expect([change(1).textContent, change(1).className]).toEqual(["−3.1", "dn-t"]);
     expect([change(2).textContent, change(2).className]).toEqual(["0.0", ""]);
   });
 
@@ -130,6 +130,18 @@ describe("the With and without teammates card", () => {
   it("says '1 teammate' for a single row", () => {
     const { section } = card((f) => (f.rows = f.rows.slice(0, 1)));
     expect([...section.querySelectorAll(".inline-meta")][0].textContent).toBe("1 teammate · season 2026-27");
+  });
+});
+
+describe("the With and without table's width", () => {
+  it("writes each teammate's name word by word and keeps the cells tight, so it fits the card at any width", () => {
+    const { rows } = card();
+    for (const tr of rows()) expect(tr.querySelectorAll("td:first-child a .nw").length).toBeGreaterThan(0);
+    const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+    expect(css).toContain(".pl-teammates .dt th,.pl-teammates .dt td{padding-inline:6px}");
+    expect(css).toMatch(/\.pl-teammates \.dt th:last-child\{white-space:normal;/);
+    expect(css).toContain(".pl-teammates td:first-child .who>a{min-width:0;white-space:normal;line-height:1.25}");
+    expect(css).not.toMatch(/\.pl-teammates td:first-child \.who>a\{[^}]*ellipsis/);
   });
 });
 
@@ -207,7 +219,7 @@ describe("the card on the built player page", () => {
     const doc = await route("moses-wright");
     const slots = [...doc.querySelectorAll("main .grid > .slot")];
     const last = slots[slots.length - 1].querySelector("section")!;
-    expect(last.querySelector("h2")!.textContent).toBe("With and without teammates");
+    expect(last.querySelector("h2")!.textContent).toBe("With and without teammates per 40 minutes");
     expect(last.querySelector(".locked")).toBeNull();
     expect(last.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
 

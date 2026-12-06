@@ -57,7 +57,7 @@ describe("the game-by-game table", () => {
     expect(rows()).toEqual([
       ["R14", `${abbr("ASV")} (A)`, "30.7", "35", "29", "8", "2", "3", "1"],
       ["R13", `${abbr("BAS")} (H)`, "21.3", "36", "37", "3", "2", "1", "0"],
-      ["R11", `${abbr("PAR")} (H)`, "21.1", "-2", "-1", "3", "2", "1", "0"],
+      ["R11", `${abbr("PAR")} (H)`, "21.1", "−2", "−1", "3", "2", "1", "0"],
       ["R9", `${abbr("ULK")} (A)`, "20.9", "13", "14", "3", "2", "1", "0"],
     ]);
     const first = section.querySelector("tbody tr")!;
@@ -78,10 +78,10 @@ describe("the game-by-game table", () => {
   it("sorts by a clicked column, highest first, then lowest first, and marks that column only", () => {
     const { head, heads, rows } = table();
     fireEvent.click(head("PIR"));
-    expect(rows().map((r) => r[3])).toEqual(["36", "35", "13", "-2"]);
+    expect(rows().map((r) => r[3])).toEqual(["36", "35", "13", "−2"]);
     expect(heads().map((h) => h.getAttribute("aria-sort"))).toEqual([null, null, null, "descending", null, null, null, null, null]);
     fireEvent.click(head("PIR"));
-    expect(rows().map((r) => r[3])).toEqual(["-2", "13", "35", "36"]);
+    expect(rows().map((r) => r[3])).toEqual(["−2", "13", "35", "36"]);
     expect(head("PIR").getAttribute("aria-sort")).toBe("ascending");
     fireEvent.click(head("Round"));
     expect(rows().map((r) => r[0])).toEqual(["R14", "R13", "R11", "R9"]);

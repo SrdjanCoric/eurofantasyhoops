@@ -1,6 +1,15 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { FoldRegistry, usePhone, type PageKind } from "@/lib/fold";
 
 type FoldContext = { kind: PageKind; registry: FoldRegistry };
@@ -29,6 +38,31 @@ function FoldAll({ registry, beside }: { registry: FoldRegistry; beside: boolean
 }
 
 /**
+ * On a phone the browser jumps to a link's #target before the cards fold shut, so the page gets
+ * shorter under it and the target ends up far below the screen. Once the folds are in place (and
+ * the card holding the target has opened), this scrolls to the target again. Only once per page
+ * load, and only when the address has a #target.
+ */
+function useHashAfterFolds() {
+  const phone = usePhone();
+  const done = useRef(false);
+  useEffect(() => {
+    if (!phone || done.current || location.hash.length < 2) return;
+    let id: string;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      done.current = true;
+      document.getElementById(id)?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [phone]);
+}
+
+/**
  * A page's main element. It names the page kind that keys every stored fold choice on the page,
  * and with `foldAll` adds the phone-only "Expand all / Collapse all" button at the top, or beside
  * `backlink` when the page starts with one.
@@ -48,6 +82,7 @@ export default function FoldPage({
 }) {
   const [registry] = useState(() => new FoldRegistry());
   const value = useMemo(() => ({ kind, registry }), [kind, registry]);
+  useHashAfterFolds();
   return (
     <Ctx.Provider value={value}>
       <main id="main" className={className} data-fold-all={foldAll ? "" : undefined}>

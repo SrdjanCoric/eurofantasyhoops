@@ -7,7 +7,7 @@ beforeEach(() => localStorage.clear());
 
 // The scheduled page is Olympiacos (OLY, home) v ASVEL (ASV, away).
 
-/** Both clubs at known numbers: OLY 8–6 scoring 96.14 (#1), ASV 8–6 scoring 89.2 (#6). */
+/** Both clubs at known numbers: OLY 8–6 scoring 96.14 (#1), ASV 8–6 scoring 89.2 (#6); defence vs position as club totals, #1 the weakest. */
 function known(data: SiteData) {
   const page = (code: string) => data.clubPages.clubs[code];
   page("OLY").record = { games: 14, wins: 8, losses: 6, win_share: 8 / 14 };
@@ -22,16 +22,13 @@ function known(data: SiteData) {
   club("ASV").away = { wins: 5, losses: 1, rank: 3 };
   club("OLY").form = ["L", "W", "L", "L", "W"];
   club("ASV").form = ["W", "W", "L", "L", "L"];
-  club("OLY").defence = {
-    G: { conceded: 14.06, best_rank: 16, weakest_rank: 5 },
-    F: { conceded: 11.4, best_rank: 8, weakest_rank: 13 },
-    C: { conceded: null, best_rank: null, weakest_rank: null },
-  };
-  club("ASV").defence = {
-    G: { conceded: 12.8, best_rank: 9, weakest_rank: 12 },
-    F: { conceded: 11.4, best_rank: 8, weakest_rank: 13 },
-    C: { conceded: 14.2, best_rank: 7, weakest_rank: 14 },
-  };
+  const defence = (code: string) => data.defenceVsPosition.clubs.find((c) => c.club === code)!;
+  defence("OLY").guards = { value: 14.06, rank: 5 };
+  defence("OLY").forwards = { value: 11.4, rank: 13 };
+  defence("OLY").centers = { value: null, rank: null };
+  defence("ASV").guards = { value: 12.8, rank: 12 };
+  defence("ASV").forwards = { value: 11.4, rank: 13 };
+  defence("ASV").centers = { value: 14.2, rank: 14 };
 }
 
 type Side = { value: string; rank: string | null; best: boolean };
@@ -120,28 +117,28 @@ describe("the Comparison tab", () => {
     ]);
   });
 
-  it("shows Defence vs position per position with best-defence ranks, the lower value highlighted", () => {
+  it("shows Defence vs position per position with weakest-defence ranks, the lower value highlighted", () => {
     const doc = builtMatch(matchProps(SCHEDULED, known));
     const card = doc.querySelector('[data-fold-id="mt-dvp"]')!;
-    expect(text(card.querySelector(".ct"))).toBe("Defence vs position fantasy points");
+    expect(text(card.querySelector(".ct"))).toBe("Defence vs position fantasy points allowed");
     expect(text(card.querySelector("p"))).toBe(
-      "Here rank 1 is the best defence (it allows the fewest fantasy points). That is the reverse of the defence-vs-position table, where the weakest defence comes first.",
+      "Club totals per game: everything opposing guards, forwards and centers score. Rank 1 allows the most, the weakest defence, as in the defence-vs-position table.",
     );
     expect(rows(doc, "mt-dvp")).toEqual([
       {
         label: "Fantasy points allowed to guards",
-        home: { value: "14.1", rank: "#16", best: false },
-        away: { value: "12.8", rank: "#9", best: true },
+        home: { value: "14.1", rank: "#5", best: false },
+        away: { value: "12.8", rank: "#12", best: true },
       },
       {
         label: "Fantasy points allowed to forwards",
-        home: { value: "11.4", rank: "#8", best: false },
-        away: { value: "11.4", rank: "#8", best: false },
+        home: { value: "11.4", rank: "#13", best: false },
+        away: { value: "11.4", rank: "#13", best: false },
       },
       {
         label: "Fantasy points allowed to centers",
         home: { value: "–", rank: null, best: false },
-        away: { value: "14.2", rank: "#7", best: false },
+        away: { value: "14.2", rank: "#14", best: false },
       },
     ]);
   });
@@ -198,8 +195,8 @@ describe("the phone sections of the Comparison and Fantasy tabs", () => {
       data.matchClubs.clubs.ASV.players = [row(MILLS, 13.0, "doubtful")];
     });
     const doc = builtMatch(props);
-    expect(summary(doc, "mt-fan-oly")).toBe("Fournier 18.0 FPT over the last 5 · Montero out");
-    expect(summary(doc, "mt-fan-asv")).toBe("Mills 13.0 FPT over the last 5");
+    expect(summary(doc, "mt-fan-oly")).toBe("Fournier 18.0 fantasy pts over the last 5 · Montero out");
+    expect(summary(doc, "mt-fan-asv")).toBe("Mills 13.0 fantasy pts over the last 5");
   });
 
   it("sum up a Fantasy card with no rows, every row out, or nobody who has played", () => {

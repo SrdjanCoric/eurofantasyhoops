@@ -8,8 +8,8 @@ beforeEach(() => localStorage.clear());
 // Virtus 83 Partizan 89 in the sample; the rows are the sample's box-scores/E2026-149.json.
 const HOME = "mt-box-vir";
 const AWAY = "mt-box-par";
-const COLUMNS = ["Player", "Min", "Pts", "2P", "3P", "FT", "Reb", "Ast", "Stl", "TO", "Blk", "PIR", "FPT"];
-const PHONE_COLUMNS = ["Player", "FPT", "PIR", "Pts", "Min", "2P", "3P", "FT", "Reb", "Ast", "Stl", "TO", "Blk"];
+const COLUMNS = ["Player", "Min", "Pts", "2P", "3P", "FT", "Reb", "Ast", "Stl", "TO", "Blk", "PIR", "Fantasy pts"];
+const PHONE_COLUMNS = ["Player", "Fantasy pts", "PIR", "Pts", "Min", "2P", "3P", "FT", "Reb", "Ast", "Stl", "TO", "Blk"];
 const VIRTUS = [
   "Aliou Diarra",
   "Mouhamet Diouf",
@@ -24,7 +24,7 @@ const VIRTUS = [
   "Marcus Carr",
   "Tommaso Baldasso",
 ];
-const FOOT = "S = starter. FPT = fantasy points: PIR, plus 10% of its size in a win. Players who did not play are not listed.";
+const FOOT = "S = starter. Fantasy pts = PIR, plus 10% of its size in a win. Players who did not play are not listed.";
 
 const card = (root: Document | HTMLElement, id = HOME) => root.querySelector(`[data-fold-id="${id}"]`) as HTMLElement;
 const heads = (el: HTMLElement) => [...el.querySelectorAll("thead th")].map((th) => text(th));
@@ -49,7 +49,7 @@ describe("a club's box score", () => {
     const doc = builtMatch(matchProps(FINAL));
     expect(names(card(doc))).toEqual(VIRTUS);
     expect(names(card(doc, AWAY)).slice(0, 3)).toEqual(["Carlik Jones", "Kyle Allman", "Ethan Thompson"]);
-    expect(th(card(doc), "FPT").getAttribute("aria-sort")).toBe("descending");
+    expect(th(card(doc), "Fantasy pts").getAttribute("aria-sort")).toBe("descending");
   });
 
   it("shows each line's own numbers: minutes and seconds, made–attempted shots, PIR in a chip and bold fantasy points", () => {
@@ -63,10 +63,12 @@ describe("a club's box score", () => {
     expect(cells(diouf)[0]).toBe("Mouhamet Diouf S");
     expect(text(diouf.querySelector(".starter"))).toBe("S");
     const vildoza = [...card(doc, AWAY).querySelectorAll("tbody tr")].at(-1)!;
-    expect(cells(vildoza)).toEqual(["Luca Vildoza", "8:21", "0", "0–1", "0–1", "0–0", "0", "1", "0", "0", "0", "-1", "-0.9"]);
+    expect(cells(vildoza)).toEqual(["Luca Vildoza", "8:21", "0", "0–1", "0–1", "0–0", "0", "1", "0", "0", "0", "−1", "−0.9"]);
+    // Negative numbers take the true minus sign, as everywhere else on the site.
+    expect(cells(vildoza).join(" ")).not.toMatch(/-\d/);
   });
 
-  it('ends with a "Team" row of the sums, Min and FPT left empty', () => {
+  it('ends with a "Team" row of the sums, Min and Fantasy pts left empty', () => {
     const doc = builtMatch(matchProps(FINAL));
     const team = card(doc).querySelector("tfoot tr")!;
     expect(cells(team)).toEqual(["Team", "", "83", "23–43", "6–25", "19–24", "32", "12", "6", "9", "3", "82", ""]);
@@ -107,7 +109,7 @@ describe("sorting a box score", () => {
       "Tommaso Baldasso",
     ]);
     expect(th(home, "Pts").getAttribute("aria-sort")).toBe("descending");
-    expect(th(home, "FPT").hasAttribute("aria-sort")).toBe(false);
+    expect(th(home, "Fantasy pts").hasAttribute("aria-sort")).toBe(false);
     fireEvent.click(th(home, "Pts"));
     expect(names(home)[0]).toBe("Tommaso Baldasso");
     expect(names(home).at(-1)).toBe("Aliou Diarra");
@@ -148,7 +150,7 @@ describe("sorting a box score", () => {
 });
 
 describe("the box scores on a phone", () => {
-  it("put FPT, PIR, Pts and Min right after the pinned Player column", () => {
+  it("put Fantasy pts, PIR, Pts and Min right after the pinned Player column", () => {
     const { section } = renderMatch(matchProps(FINAL), 400);
     expect(heads(section(HOME)!)).toEqual(PHONE_COLUMNS);
     const first = cells(section(HOME)!.querySelector("tbody tr")!);
@@ -167,8 +169,8 @@ describe("the box scores on a phone", () => {
 
   it("show the default order's top player as the summary line while closed", () => {
     const { section } = renderMatch(matchProps(FINAL), 400);
-    expect(section(HOME)!.querySelector(".fold-sum")!.textContent).toBe("Diarra 32.0 FPT · 32 PIR");
-    expect(section(AWAY)!.querySelector(".fold-sum")!.textContent).toBe("Jones 31.9 FPT · 29 PIR");
+    expect(section(HOME)!.querySelector(".fold-sum")!.textContent).toBe("Diarra 32.0 fantasy pts · 32 PIR");
+    expect(section(AWAY)!.querySelector(".fold-sum")!.textContent).toBe("Jones 31.9 fantasy pts · 29 PIR");
   });
 
   it("say the box score has not arrived in the summary when there is none", () => {

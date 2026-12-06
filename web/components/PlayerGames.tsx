@@ -3,8 +3,9 @@
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { GAME_COLUMNS, NO_GAMES, nextGameSort, opponentText, sortGames, type GameSort, type GamesCardProps } from "@/lib/player-season";
+import { numberText, whole as signedWhole } from "@/lib/minus";
 
-const whole = (value: number) => String(Math.round(value));
+const whole = (value: number) => signedWhole(Math.round(value));
 
 /** The player page's "Game by game" card: every game he played, newest first, sortable by column. */
 export default function PlayerGames({ rows, summary }: GamesCardProps) {
@@ -50,7 +51,7 @@ export default function PlayerGames({ rows, summary }: GamesCardProps) {
                   <td style={{ textAlign: "left" }}>
                     <b>{opponentText(r)}</b>
                   </td>
-                  <td>{r.minutes.toFixed(1)}</td>
+                  <td>{numberText(r.minutes, 1)}</td>
                   <td>
                     <span className="pirchip">{whole(r.pir)}</span>
                   </td>

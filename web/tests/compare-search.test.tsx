@@ -62,6 +62,31 @@ describe("/compare/: picking players by name", () => {
     expect(options()).toHaveLength(0);
   });
 
+  it("Enter with no suggestion highlighted picks the first, in the add box and in an empty slot's box", () => {
+    const { type, addBox, slot, slotNames } = renderCompare({ players: [WRIGHT] });
+    type(addBox(), "vezen");
+    fireEvent.keyDown(addBox(), { key: "Enter" });
+    expect(slotNames()).toEqual(["Wright", "Vezenkov", null, null]);
+    expect(addBox()).toHaveValue("");
+    const box = slot(3).querySelector("input")!;
+    type(box, "diarra");
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect(slotNames()).toEqual(["Wright", "Vezenkov", "Diarra", null]);
+  });
+
+  it("Enter with nothing listed does nothing", () => {
+    const { type, addBox, slotNames } = renderCompare({ players: [WRIGHT] });
+    type(addBox(), "zzzz");
+    fireEvent.keyDown(addBox(), { key: "Enter" });
+    expect(slotNames()).toEqual(["Wright", null, null, null]);
+  });
+
+  it("on a phone an empty slot's half-width box says just Search; the add box keeps its full placeholder", () => {
+    const { slot, addBox } = renderCompare({ players: [WRIGHT], width: 390 });
+    expect(slot(2).querySelector("input")).toHaveAttribute("placeholder", "Search");
+    expect(addBox()).toHaveAttribute("placeholder", "Search by name…");
+  });
+
   it("an empty slot's own search box fills that slot", () => {
     const { slot, pick, slotNames } = renderCompare({ players: [VEZENKOV, WRIGHT, HIFI] });
     fireEvent.click(slot(2).querySelector("button.x")!);

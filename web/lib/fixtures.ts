@@ -1,6 +1,8 @@
 // Formatting for the status bar and the fixtures strip. Every number they show is computed by
 // `elfantasy site-data`; this module only writes it out.
 
+import { numberText, whole } from "./minus.ts";
+
 /** Central European time, the zone the built page shows before any script runs (CET or CEST by date). */
 export const CET_ZONE = "Europe/Berlin";
 
@@ -67,8 +69,10 @@ export function centralEuropeanName(iso: string): string {
 /** "R15", or "–" when there is no such round. */
 export const roundLabel = (round: number | null) => (round === null ? "–" : `R${round}`);
 
-/** One decimal, or "–" when there is no value. */
-export const oneDecimal = (value: number | null | undefined) => (value == null ? "–" : value.toFixed(1));
+/** One decimal with a true minus sign ("−2.7", "0.0" when it rounds to nothing), or "–" when there is no value. */
+export const oneDecimal = (value: number | null | undefined) => (value == null ? "–" : numberText(value, 1));
+
+export { whole };
 
 type Side = { abbr: string; crest: string | null };
 

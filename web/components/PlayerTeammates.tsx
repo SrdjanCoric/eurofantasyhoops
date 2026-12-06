@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { LockTag, MemberLock, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import NameWords from "@/components/NameWords";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import type { LockLevel } from "@/lib/access";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
@@ -34,7 +35,7 @@ export default function PlayerTeammates({
   const level = lock?.access.level;
   const title = (
     <h2 className="ct">
-      With and without teammates
+      With and without teammates <span className="r">per 40 minutes</span>
       <LockTag lock={lock} />
     </h2>
   );
@@ -120,7 +121,9 @@ function TeammatesBody({
                   <td>
                     <span className="who">
                       <PlayerPhoto name={r.name} src={r.photo} />
-                      <a href={r.href}>{r.name}</a>
+                      <a href={r.href}>
+                        <NameWords name={r.name} />
+                      </a>
                     </span>
                   </td>
                   {r.together.map((v, i) => (

@@ -3,11 +3,13 @@
 import { useId, useState, type KeyboardEvent } from "react";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { searchPlayers, type ComparePlayer, type Slots } from "@/lib/compare";
+import { usePhone } from "@/lib/fold";
 import { SearchIcon } from "./icons";
 
 /**
  * A search box that lists up to eight players whose name matches, best first, leaving out the ones
- * already picked. A click, or the arrow keys and Enter, picks one; the box then empties.
+ * already picked. A click, or the arrow keys and Enter, picks one; Enter with none highlighted
+ * picks the first, as the header search does. The box then empties.
  */
 export default function CompareSearch({
   id,
@@ -15,6 +17,7 @@ export default function CompareSearch({
   players,
   picked,
   disabled = false,
+  short = false,
   onPick,
 }: {
   id?: string;
@@ -22,8 +25,11 @@ export default function CompareSearch({
   players: ComparePlayer[];
   picked: Slots;
   disabled?: boolean;
+  /** A half-width box: on a phone its placeholder is just "Search". */
+  short?: boolean;
   onPick: (code: string) => void;
 }) {
+  const phone = usePhone();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -43,9 +49,9 @@ export default function CompareSearch({
     } else if (e.key === "ArrowUp" && results.length) {
       e.preventDefault();
       setActive((i) => Math.max(i - 1, 0));
-    } else if (e.key === "Enter" && results[active]) {
+    } else if (e.key === "Enter" && results.length) {
       e.preventDefault();
-      pick(results[active]);
+      pick(results[active] ?? results[0]);
     } else if (e.key === "Escape") {
       setQuery("");
       setActive(-1);
@@ -58,7 +64,7 @@ export default function CompareSearch({
       <input
         id={id}
         type="search"
-        placeholder="Search by name…"
+        placeholder={short && phone ? "Search" : "Search by name…"}
         aria-label={label}
         autoComplete="off"
         role="combobox"

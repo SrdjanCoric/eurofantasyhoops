@@ -5,7 +5,7 @@ import ClubCrest from "@/components/ClubCrest";
 import {
   DEFENCE_COLUMNS,
   DEFENCE_FIRST_SORT,
-  POSITIONS,
+  PIR_KEYS,
   defenceFirstDirection,
   rankBand,
   sortDefence,
@@ -19,29 +19,31 @@ function Row({ row, ranked }: { row: DefenceRow; ranked: number }) {
   return (
     <tr>
       <td>
-        <span className="who">
+        <a className="who" href={row.href}>
           <ClubCrest abbreviation={row.abbr} src={row.crest} />
           {row.name}
-        </span>
+        </a>
       </td>
-      {POSITIONS.map((p) => {
-        const { value, rank } = row[p];
+      {PIR_KEYS.map((k) => {
+        const { value, rank } = row.pir[k];
         return [
-          <td key={p} className={rank === 1 ? "hi" : undefined}>
+          <td key={k} className={rank === 1 ? "hi" : undefined}>
             {valueText(value)}
           </td>,
-          <td key={`${p}-rank`}>{rank === null ? "–" : <span className={`fdr f${rankBand(rank, ranked)}`}>{rank}</span>}</td>,
+          <td key={`${k}-rank`}>
+            {/* A colour says how soft a defence is; PIR scored is not a defence number, so its chip stays neutral. */}
+            {rank === null ? "–" : <span className={k === "scored" ? "fdr nd" : `fdr f${rankBand(rank, ranked)}`}>{rank}</span>}
+          </td>,
         ];
       })}
-      <td>{valueText(row.all)}</td>
     </tr>
   );
 }
 
 /**
- * The "Defence vs position" view of the dashboard's players section: every club with the fantasy
- * points it gives up per game to guards, forwards and centers, sortable by any column. `hidden`
- * keeps it in the built page while the Players view shows.
+ * The "Defence vs position" view of the dashboard's players section: every club with the PIR it
+ * scores and allows per game, and allows to guards, forwards and centers, each with its rank,
+ * sortable by any column. `hidden` keeps it in the built page while the Players view shows.
  */
 export default function DefenceVsPosition({ rows, ranked, hidden }: DefenceProps & { hidden: boolean }) {
   const [sort, setSort] = useState<DefenceSort>(DEFENCE_FIRST_SORT);
@@ -75,8 +77,9 @@ export default function DefenceVsPosition({ rows, ranked, hidden }: DefenceProps
         </div>
       </div>
       <p className="foot">
-        Fantasy points each club&apos;s opponents score per game, by position. Rank 1 gives up the most, so it is the
-        softest defence for that position.
+        PIR per game from the games played. PIR scored is what the club&apos;s own players make; PIR allowed is what all its opponents make,
+        and the vs columns what opposing guards, forwards and centers make. Rank 1 is the highest, so in PIR allowed and the vs columns it is the
+        weakest defence.
       </p>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import NameWords from "@/components/NameWords";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import {
   ROSTER_COLUMNS,
@@ -24,7 +25,9 @@ function cell(key: RosterKey, row: RosterRow) {
         <td key={key}>
           <span className="who">
             <PlayerPhoto name={row.name} src={row.photo} />
-            <a href={row.href}>{row.name}</a>
+            <a href={row.href}>
+              <NameWords name={row.name} />
+            </a>
             {row.small_sample && (
               <>
                 {" "}

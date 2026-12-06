@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { fireEvent } from "@testing-library/react";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { builtClub, clubProps, renderClub, text } from "./club-helpers";
@@ -23,6 +25,7 @@ describe("the Overview cards", () => {
       ["cl-form", "card"],
       ["cl-leaders", "card"],
       ["cl-ratings", "card wide"],
+      ["cl-pir", "card full"],
     ]);
     expect(grid.nextElementSibling!.getAttribute("data-fold-id")).toBe("cl-injuries");
     expect(grid.nextElementSibling!.nextElementSibling!.getAttribute("data-fold-id")).toBe("cl-roster");
@@ -142,6 +145,11 @@ describe("Club leaders", () => {
     expect(second.tagName).not.toBe("A");
     expect(text(second)).toBe("Points · –");
   });
+
+  it("lets a long leader line wrap instead of cutting the name with an ellipsis", () => {
+    const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+    expect(css).toContain("#cl-leaders .lr .nm{white-space:normal;overflow-wrap:break-word}");
+  });
 });
 
 describe("Team ratings", () => {
@@ -196,7 +204,7 @@ describe("on a phone", () => {
     expect(container.querySelector("main")!.firstElementChild).toHaveClass("backlink");
   });
 
-  it("marks the five cards as collapsible sections with the mock-up's start states in the built page", () => {
+  it("marks the cards as collapsible sections with the mock-up's start states in the built page", () => {
     const doc = builtClub();
     const marked = [...doc.querySelectorAll("#tab-overview [data-fold]")].map((s) => [s.getAttribute("data-fold-id"), s.getAttribute("data-fold")]);
     expect(marked).toEqual([
@@ -204,6 +212,7 @@ describe("on a phone", () => {
       ["cl-form", "closed"],
       ["cl-leaders", "closed"],
       ["cl-ratings", "closed"],
+      ["cl-pir", "closed"],
       ["cl-injuries", "closed"],
       ["cl-roster", "closed"],
     ]);

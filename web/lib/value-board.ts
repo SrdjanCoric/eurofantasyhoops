@@ -5,6 +5,7 @@
 import { smallPhoto } from "@/lib/player-image";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
 import type { SiteData } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 export type ValueRow = {
   name: string;
@@ -49,7 +50,7 @@ export function valueBoardProps(data: SiteData, photo: (file: string | null) => 
       photo: smallPhoto(p, photo),
       credits: oneDecimal(r.credits),
       abbr: club.fantasy_code,
-      ratio: r.ratio.toFixed(2),
+      ratio: numberText(r.ratio, 2),
     };
     return { row, surname: p.surname };
   });

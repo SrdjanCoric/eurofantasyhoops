@@ -4,6 +4,7 @@
 import type { CardStat } from "@/lib/player-page";
 import { NO_GAMES, signedOneDecimal } from "@/lib/player-season";
 import type { Player } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 const PROFILES = [
   { key: "inside_scorer", label: "Inside scorer", defence: false },
@@ -152,7 +153,7 @@ export type StatsCardProps = { perGame: CardStat[]; groups: StatGroup[]; vs: str
 function formatted(value: number | null, format: Format) {
   if (value === null) return "—";
   if (format === "signed") return signedOneDecimal(value);
-  return value.toFixed(format === "two" ? 2 : 1);
+  return numberText(value, format === "two" ? 2 : 1);
 }
 
 /** `perGame` is the header band's PIR, PTS, REB, AST, MIN, GP; `position` is his players.json position. */

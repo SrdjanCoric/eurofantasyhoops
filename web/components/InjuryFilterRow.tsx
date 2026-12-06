@@ -42,7 +42,7 @@ export default function InjuryFilterRow({ filters, onChange, clubs, sort, onSort
   return (
     <div className={open ? "filters fold open" : "filters fold"} id="inj-filters">
       <select
-        className="sel only-phone"
+        className="sel only-narrow"
         id="inj-sortsel"
         aria-label="Sort by"
         value={phoneSortValue(sort)}

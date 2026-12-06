@@ -1,8 +1,10 @@
 "use client";
 
 import CollapsibleSection from "@/components/CollapsibleSection";
+import NameWords from "@/components/NameWords";
 import type { ClubDomesticProps } from "@/lib/domestic";
 import DomesticGapGames, { GapRange } from "./DomesticGapGames";
+import { numberText } from "@/lib/minus";
 
 /** The club page's "Domestic league" card, below the tabs: the roster's league averages and the games in the club's gap. Closed at first on a phone. */
 export default function ClubDomestic({ summary, league, empty, players, gap }: ClubDomesticProps) {
@@ -47,14 +49,16 @@ export default function ClubDomestic({ summary, league, empty, players, gap }: C
                   {players.map((p) => (
                     <tr key={p.code}>
                       <td>
-                        <a href={p.href}>{p.name}</a>
+                        <a href={p.href}>
+                          <NameWords name={p.name} />
+                        </a>
                       </td>
                       <td>{p.games}</td>
-                      <td>{p.minutes.toFixed(1)}</td>
+                      <td>{numberText(p.minutes, 1)}</td>
                       <td>
-                        <b>{p.pir.toFixed(1)}</b>
+                        <b>{numberText(p.pir, 1)}</b>
                       </td>
-                      <td>{p.points.toFixed(1)}</td>
+                      <td>{numberText(p.points, 1)}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -333,7 +333,7 @@ describe("arriving with ?sort= in the address", () => {
       </FoldPage>,
     );
     const doc = new DOMParser().parseFromString(html, "text/html");
-    expect([...doc.querySelectorAll("tbody tr a")].map((a) => a.textContent)).toEqual(sampleNames);
+    expect([...doc.querySelectorAll("#players-table tbody tr a")].map((a) => a.textContent)).toEqual(sampleNames);
     expect(doc.querySelector('th[aria-sort="descending"]')?.textContent).toBe("Fantasy pts");
   });
 });

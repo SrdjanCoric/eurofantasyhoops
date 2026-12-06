@@ -156,15 +156,31 @@ describe("the price table", () => {
     expect(page.names().at(-1)).toBe("Cee Three");
   });
 
-  it("explains the table under it, naming round N", () => {
+  it("explains the table above it, naming round N and what a dash in Break-even means", () => {
     const page = renderPrices();
-    expect(text(page.$("#pr-note"))).toBe(
+    const note = page.$("#pr-note")!;
+    expect(note.compareDocumentPosition(page.$("#price-table")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(text(note)).toBe(
       "Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. " +
         "Score less and it goes down. Any = he is at the lowest price, 4.0 credits, so he holds it whatever he does. " +
         "Last-4 average = his average fantasy points over his last four games. Out = ruled out of round 16; a player who " +
         "does not play loses 0.1. The expected change uses our projection for his next game and the price rule fitted on " +
-        "this season's price changes.",
+        "this season's price changes. — in Break-even = he is out or his club has no game next round, so there is no break-even.",
     );
+  });
+
+  it("scrolls the table inside its card so the pinned headings stay in view", () => {
+    const page = renderPrices();
+    const box = page.$("#price-table")!.parentElement!;
+    expect(box.classList.contains("tw")).toBe(true);
+    expect(box.classList.contains("scroll")).toBe(true);
+    expect(box.classList.contains("prices-scroll")).toBe(true);
+  });
+
+  it("writes a negative last-4 average with the same minus sign as the changes", () => {
+    const page = renderPrices({ props: pricesProps(...three({ [WRIGHT]: { last4_average: -0.1, season_change: -0.3 } })) });
+    expect(text(page.cell("Bee Two", "Last-4 average"))).toBe("−0.1");
+    expect(text(page.cell("Bee Two", "This season"))).toBe("−0.3");
   });
 });
 

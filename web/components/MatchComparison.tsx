@@ -88,7 +88,7 @@ export default function MatchComparison({
         summary="Fantasy points allowed by position"
         title={
           <>
-            Defence vs position <span className="r">fantasy points</span>
+            Defence vs position <span className="r">fantasy points allowed</span>
           </>
         }
         titleClassName="ct"
@@ -96,8 +96,8 @@ export default function MatchComparison({
         className="card"
       >
         <p className="small muted cmp-note">
-          Here rank 1 is the best defence (it allows the fewest fantasy points). That is the reverse of the defence-vs-position table, where the
-          weakest defence comes first.
+          Club totals per game: everything opposing guards, forwards and centers score. Rank 1 allows the most, the weakest defence, as in the
+          defence-vs-position table.
         </p>
         {defence.map((r) => (
           <Row key={r.label} row={r} />

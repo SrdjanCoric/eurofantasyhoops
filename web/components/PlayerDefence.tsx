@@ -23,7 +23,11 @@ export default function PlayerDefence({ caption, easiest, toughest, empty, summa
       id="pl-dvp"
       starts="closed"
       summary={summary}
-      title="Defence vs position"
+      title={
+        <>
+          Defence vs position <span className="r">fantasy points allowed</span>
+        </>
+      }
       titleClassName="ct"
       headClassName="ch"
       headExtra={caption === null ? undefined : <span className="cs">{caption}</span>}

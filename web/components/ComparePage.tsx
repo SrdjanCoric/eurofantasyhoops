@@ -6,7 +6,9 @@ import CompareChart from "@/components/CompareChart";
 import CompareRanks, { QuickRead } from "@/components/CompareRanks";
 import CompareSearch from "@/components/CompareSearch";
 import CompareTable from "@/components/CompareTable";
+import NameWords from "@/components/NameWords";
 import { LockTag, MemberLock, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
+import { statusPill } from "@/lib/injury-card";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import {
@@ -36,8 +38,21 @@ function FilledSlot({ slot, player: p, onRemove }: { slot: number; player: Compa
         <PlayerPhoto name={p.name} src={p.photo} />
       </a>
       <div className="nm">
-        {p.firstNames && <small>{p.firstNames}</small>}
-        <span className="swatch" aria-hidden="true" /> <a href={p.href}>{p.surname}</a>
+        {/* The colour square goes on the first-name line, so the surname has the box's full width and
+            sits below the remove button. A one-name player keeps the line, with just the square. */}
+        <small>
+          <span className="swatch" aria-hidden="true" />
+          {p.firstNames && ` ${p.firstNames}`}
+        </small>
+        <a href={p.href} title={p.name}>
+          <NameWords name={p.surname} />
+        </a>
+        {p.status && (
+          <>
+            {" "}
+            <span className={`pill ${statusPill(p.status).style}`}>{statusPill(p.status).label}</span>
+          </>
+        )}
       </div>
       <div className="meta">
         <ClubCrest abbreviation={p.club.abbreviation} src={p.club.crest} />
@@ -116,7 +131,7 @@ function CompareBody({ season, rankedPlayers, players }: ComparePageProps) {
           return (
             <article key={i} className="card slot empty" data-slot={i + 1}>
               <span className="ct">Empty slot</span>
-              <CompareSearch label={`Add a player to slot ${i + 1}`} players={players} picked={slots} onPick={(c) => put(i, c)} />
+              <CompareSearch label={`Add a player to slot ${i + 1}`} players={players} picked={slots} short onPick={(c) => put(i, c)} />
               <span className="small muted">Type a name, then pick from the list.</span>
             </article>
           );

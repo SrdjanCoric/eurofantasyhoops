@@ -84,11 +84,12 @@ describe("the line chart", () => {
 });
 
 describe("the phone value labels", () => {
-  it("keep the highest, lowest, last and first, then the rest oldest to newest, never next to a kept label", () => {
-    // Highest R13 (39.6) is kept, so R12 and R14 are not; lowest R11 (-2) is kept, so R10 is not;
-    // the first is kept; then R5, R7 and R9 by age.
+  it("keep only the highest, lowest and last, never next to a kept label", () => {
+    // Highest R13 (39.6) and lowest R11 (-2) are kept; the last, R14, sits next to R13, so it is not.
     const values = [19, 32, 14, 19, 10, 7, 13, 7, -2, 18.7, 39.6, 38.5];
-    expect(phoneValueLabels(values)).toEqual([true, false, true, false, true, false, true, false, true, false, true, false]);
+    expect(phoneValueLabels(values)).toEqual([false, false, false, false, false, false, false, false, true, false, true, false]);
+    // Here the last stands apart from both and keeps its label.
+    expect(phoneValueLabels([10, 30, 12, 5, 14, 20, 18])).toEqual([false, true, false, true, false, false, true]);
   });
 
   it("give two neighbours' place to the one that comes first in the walk", () => {
@@ -98,7 +99,7 @@ describe("the phone value labels", () => {
   });
 
   it("skip gaps, which have no label and keep no neighbour from showing", () => {
-    expect(phoneValueLabels([3, null, 9, null, 1])).toEqual([true, false, true, false, true]);
+    expect(phoneValueLabels([3, null, 9, null, 1])).toEqual([false, false, true, false, true]);
     expect(phoneValueLabels([null, null])).toEqual([false, false]);
   });
 });
@@ -133,7 +134,7 @@ describe("the fantasy points chart", () => {
     expect(points.map((p) => p.color)).toEqual([
       "var(--ink)", "var(--ink)", "var(--fdr2)", "var(--fdr2)", "var(--green)", "var(--ink)", "var(--green)", "var(--accent)",
     ]);
-    expect(points.map((p) => p.text)).toEqual(["-1.8", "7", "7", "15", "15", "", "25", "25"]);
+    expect(points.map((p) => p.text)).toEqual(["−1.8", "7", "7", "15", "15", "", "25", "25"]);
     expect(points.map((p) => Boolean(p.ring))).toEqual([true, false, false, false, true, false, false, false]);
     expect(points[5].value).toBeNull();
     expect(points.map((p) => p.label)).toEqual(["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"]);
@@ -149,15 +150,16 @@ describe("the fantasy points chart", () => {
 
 describe("the stylesheet", () => {
   const css = readFileSync(path.resolve("app", "site.css"), "utf8").replace(/\s+/g, "");
-  const phone = css.slice(css.indexOf("@media(max-width:720px){.chartbox"));
 
-  it("keeps a wide chart at least 500px, scrolling sideways in a narrow card", () => {
+  it("fits its box at any width, with no fixed minimum width that would push the newest round off the card", () => {
     expect(css).toContain(".chartbox{overflow-x:auto;");
-    expect(css).toContain(".chartboxsvg.chart{min-width:500px");
+    expect(css).toMatch(/\.chartbox\{[^}]*container-type:inline-size/);
+    expect(css).not.toMatch(/\.chartboxsvg\.chart\{min-width/);
+    expect(css).toContain("svg.chart{width:100%;");
   });
 
-  it("fits the card on a phone and hides the thinned labels there", () => {
-    expect(phone).toContain(".chartboxsvg.chart{min-width:0}");
-    expect(phone).toContain("svg.chart.ph-hide{display:none}");
+  it("keeps only the thinned labels in a box under 500px, on a phone or a narrow desktop card", () => {
+    expect(css).toContain("@container(max-width:500px){svg.chart.ph-hide{display:none}}");
+    expect(css).toMatch(/@media\(max-width:720px\)\{svg\.chart\.ph-hide\{display:none\}/);
   });
 });

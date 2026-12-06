@@ -159,22 +159,22 @@ describe("the filter row", () => {
   it("picks one price band: below 7, 7 up to below 10, 10 and above; a row with no price fails all three", async () => {
     const page = renderPage(props(only(...SPREAD)));
     const group = page.getByRole("group", { name: "Price in credits (pick one)" });
-    expect([...group.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Up to 7", "7–10", "10+"]);
-    await press(page, "Up to 7");
+    expect([...group.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["≤ 7 cr", "7–10 cr", "10+ cr"]);
+    await press(page, "≤ 7 cr");
     expect(shown(page)).toEqual({ main: [JACKSON], extra: [] });
-    await press(page, "7–10");
-    expect(pressed(group)).toEqual(["7–10"]);
+    await press(page, "7–10 cr");
+    expect(pressed(group)).toEqual(["7–10 cr"]);
     expect(shown(page)).toEqual({ main: set(KONE, ABALDE), extra: [MICIC] });
-    await press(page, "10+");
+    await press(page, "10+ cr");
     expect(shown(page)).toEqual({ main: set(MIROTIC, SHENGELIA), extra: [] });
-    await press(page, "10+");
+    await press(page, "10+ cr");
     expect(pressed(group)).toEqual([]);
     expect(shown(page).main).toEqual(ALL_MAIN);
   });
 
   it("filters on the price shown, to one decimal", async () => {
     const page = renderPage(props(only({ code: KONE, credits: 6.96 }, { code: ABALDE, credits: 6.94 })));
-    await press(page, "Up to 7");
+    await press(page, "≤ 7 cr");
     expect(shown(page).main).toEqual([ABALDE]);
   });
 
@@ -210,7 +210,7 @@ describe("the filter row", () => {
   it("shows a row only when it passes the quick view and every filter", async () => {
     const page = renderPage(props(only(...SPREAD)));
     await press(page, "G");
-    await press(page, "10+");
+    await press(page, "10+ cr");
     expect(shown(page)).toEqual({ main: [SHENGELIA], extra: [] });
     await press(page, "Next round");
     expect(shown(page)).toEqual({ main: [SHENGELIA], extra: [] });
@@ -302,7 +302,7 @@ describe("Reset filters", () => {
   it("shows only while a quick view other than All, a filter or search text is in use", async () => {
     const page = renderPage(props(only(...SPREAD)));
     expect(reset(page)).not.toBeVisible();
-    for (const name of ["Next round", "G", "Out", "10+", "Out next round"]) {
+    for (const name of ["Next round", "G", "Out", "10+ cr", "Out next round"]) {
       await press(page, name);
       expect(reset(page), name).toBeVisible();
       await press(page, name === "Next round" ? "All" : name);
@@ -326,7 +326,7 @@ describe("Reset filters", () => {
     await userEvent.selectOptions(page.getByRole("combobox", { name: "Club" }), "PAM");
     await press(page, "F");
     await press(page, "Game-time decision");
-    await press(page, "10+");
+    await press(page, "10+ cr");
     await press(page, "Out next round");
     await userEvent.type(page.getByRole("searchbox", { name: "Search by name" }), "x");
     await userEvent.click(reset(page));
@@ -368,10 +368,19 @@ describe("on a phone", () => {
     await press(page, "G");
     await press(page, "Out");
     await press(page, "Doubtful");
-    await press(page, "10+");
+    await press(page, "10+ cr");
     await press(page, "Out next round");
     expect(badge()).toBeVisible();
     expect(badge()).toHaveTextContent(/^6$/);
+  });
+
+  it("shows the cards and their Sort menu up to 1000px, where the table's headings are hidden", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync(`${process.cwd()}/app/site.css`, "utf8");
+    const page = renderPage(props(only(...SPREAD)), 900);
+    expect(page.getByRole("combobox", { name: "Sort by" })).toHaveClass("only-narrow");
+    expect(css).toContain("@media (min-width:1001px){.only-narrow{display:none!important}}");
+    expect(css).toMatch(/@media \(max-width:1000px\)\{\n {2}\.tw>table\.dt\.inj,\.dt\.inj tbody,\.dt\.inj tr\{display:block\}\n {2}\.dt\.inj thead\{display:none\}/);
   });
 
   it("offers a Sort menu with the six choices, and Group by club again sets it back", async () => {

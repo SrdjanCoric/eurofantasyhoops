@@ -80,10 +80,10 @@ describe("the all-players table's name cell", () => {
     for (const code of [a, b, c, d]) expect(nameCell(code).textContent).not.toMatch(LABELS);
   });
 
-  it("shortens the small-sample tag to <8 GP on a phone", () => {
+  it("keeps the words Small sample on a phone", () => {
     const { nameCell } = table(390);
-    expect(tagsIn(nameCell(a))).toEqual(["<8 GP", "Out"]);
-    expect(tagsIn(nameCell(c))).toEqual(["<8 GP"]);
+    expect(tagsIn(nameCell(a))).toEqual(["Small sample", "Out"]);
+    expect(tagsIn(nameCell(c))).toEqual(["Small sample"]);
   });
 });
 
@@ -124,7 +124,7 @@ describe("the player page's Consistency card", () => {
   it("is titled Consistency and shows only the four measured tiles, with no tag or note", () => {
     const { section, tiles } = card(<PlayerConsistency {...consistencyCardProps(CONSISTENCY)} />);
     expect(squash(section.querySelector("h2")!.textContent)).toBe("Consistency");
-    expect(tiles).toEqual(["Min PIR=-2", "Max PIR=36", "Spread=±10.7", "Above average=43%"]);
+    expect(tiles).toEqual(["Min PIR=−2", "Max PIR=36", "Spread=±10.7", "Above average=43%"]);
     expect(section.querySelector(".ch .tag, .foot")).toBeNull();
     expect(section.textContent).not.toMatch(CAPTAIN);
     expect(section.textContent).not.toMatch(LABELS);

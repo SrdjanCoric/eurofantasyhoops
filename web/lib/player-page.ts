@@ -66,6 +66,7 @@ import { shotZonesProps, type ShotZonesProps } from "@/lib/shot-zones";
 import { siteDataDir, type OnOffFile, type ShotsFile, type SiteData } from "@/lib/site-data";
 import { teammatesProps, type TeammatesProps } from "@/lib/teammates";
 import { playerDomesticProps, type PlayerDomesticProps } from "@/lib/domestic";
+import { numberText } from "@/lib/minus";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
 export type PlayerProfile = {
@@ -108,7 +109,7 @@ export type Image = (file: string | null) => string | null;
 export const MISSING = "—";
 
 const whole = (value: number | null) => (value === null ? MISSING : String(value));
-const oneDecimal = (value: number | null) => (value === null ? MISSING : value.toFixed(1));
+const oneDecimal = (value: number | null) => (value === null ? MISSING : numberText(value, 1));
 
 /** A players/<slug>.json file. The build's data check has already checked it against its schema. */
 export function readPlayerFile(slug: string, dataDir: string = siteDataDir()): PlayerFile {

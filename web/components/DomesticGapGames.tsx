@@ -3,6 +3,7 @@
 import { formatClock, formatDate } from "@/lib/fixtures";
 import type { GapGame, GapTimes } from "@/lib/domestic";
 import { useTipoffZone } from "./TipoffTime";
+import { whole } from "@/lib/minus";
 
 /** "3 Dec 22:45 to 10 Dec 20:45": Central European time in the built page, the visitor's zone once loaded. */
 export function GapRange({ from, to }: Pick<GapTimes, "from" | "to">) {
@@ -27,7 +28,7 @@ export default function DomesticGapGames({ games }: { games: GapGame[] }) {
         <ul className="dom-played">
           {g.played.map((p) => (
             <li key={p.code}>
-              <a href={p.href}>{p.name}</a> {p.minutes} min, {p.pir} PIR
+              <a href={p.href}>{p.name}</a> {p.minutes} min, {whole(p.pir)} PIR
             </li>
           ))}
         </ul>

@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import { oneDecimal } from "@/lib/fixtures";
 import { usePhone } from "@/lib/fold";
 import { type CoachLine, DASH, type FantasyCard, type FantasyRow } from "@/lib/match-page";
 import { nextSort, ordered, type Sort } from "@/lib/player-career";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import ClubCrest from "./ClubCrest";
+import { MINUS } from "@/lib/minus";
 
 type Key = "name" | "position" | "price" | "last5" | "season" | "difficulty" | "dvp";
 
@@ -16,17 +18,16 @@ const COLUMNS: { key: Key; label: string }[] = [
   { key: "name" as const, label: "Player" },
   { key: "position" as const, label: "Pos" },
   { key: "price" as const, label: "Price" },
-  { key: "last5" as const, label: "FPT last 5" },
-  { key: "season" as const, label: "FPT season" },
+  { key: "last5" as const, label: "Fantasy pts last 5" },
+  { key: "season" as const, label: "Fantasy pts season" },
   { key: "difficulty" as const, label: "Player difficulty" },
   { key: "dvp" as const, label: "Defence vs position" },
 ].filter((c) => shown(c.key));
 const PHONE_ORDER: Key[] = (["name", "price", "last5", "season", "difficulty", "dvp", "position"] as Key[]).filter(shown);
 
-/** The export's order is FPT last 5, highest first, so the table opens marked as sorted by it. */
+/** The export's order is fantasy points over the last 5, highest first, so the table opens marked as sorted by it. */
 const FIRST: Sort<Key> = { key: "last5", direction: "descending" };
 
-const MINUS = "−";
 const collator = new Intl.Collator("en", { sensitivity: "base" });
 
 /** What a column sorts on; null is a dash, which sorts last both ways. */
@@ -63,7 +64,7 @@ function sorted(rows: FantasyRow[], sort: Sort<Key>): FantasyRow[] {
   });
 }
 
-const decimal = (n: number | null) => (n === null ? DASH : n.toFixed(1));
+const decimal = (n: number | null) => (n === null ? DASH : oneDecimal(n));
 
 /** "+14%", "0%", "−4%" with the up, muted or down colour. */
 function Pct({ pct }: { pct: number }) {
@@ -109,7 +110,7 @@ function Cell({ row, column }: { row: FantasyRow; column: Key }) {
       );
     case "dvp":
       return (
-        <td>
+        <td className="dvp">
           {row.dvp === null ? (
             DASH
           ) : (
@@ -211,13 +212,13 @@ export default function MatchFantasy({ home, away }: { home: FantasyCard; away: 
       <Card card={away} />
       {SHOW_PREDICTIONS ? (
         <p className="foot">
-          FPT = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared
+          Fantasy pts = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared
           with an average opponent (1 is easiest); the % is the expected gap to his average. Defence vs position: fantasy points the opponent allows to
           that position (#1 is the weakest defence).
         </p>
       ) : (
         <p className="foot">
-          FPT = fantasy points per game. Defence vs position: fantasy points the opponent allows to that position (#1 is the weakest defence).
+          Fantasy pts = fantasy points per game. Defence vs position: fantasy points the opponent allows to that position (#1 is the weakest defence).
         </p>
       )}
     </>

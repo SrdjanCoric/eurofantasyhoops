@@ -3,11 +3,13 @@
 // clubs.json (short name, abbreviation, crest); this module only looks them up, formats,
 // groups and counts them.
 import { nameKey } from "@/lib/all-players";
+import { statusPill } from "@/lib/injury-card";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { InjuryPageRow as DataRow, InjuryStatus, SiteData } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
+import { numberText } from "@/lib/minus";
 
 /** The site's own address, for naming the host of a source that is one of the site's pages. */
 const SITE = "https://eurofantasyhoops.com/";
@@ -35,6 +37,8 @@ export const MEANINGS: { key: InjuryStatus; meaning: string }[] = [
   { key: "out", meaning: "Will not play." },
   { key: "unknown", meaning: "The status is unclear or not known yet." },
 ];
+/** The statuses and their meanings on one line, for a list of absences away from the injury page. */
+export const STATUS_KEY = MEANINGS.map((m) => `${statusPill(m.key).label}: ${m.meaning}`).join(" ");
 export const STATUSES_SUMMARY = "Expected · game-time decision · not in squad · doubtful · out · unknown";
 export const ABOUT =
   'Each row comes from a club announcement or a press report, linked as its source. "Not in squad" only means the player was left out of the squad in the last round played.';
@@ -42,6 +46,9 @@ export const ABOUT_SUMMARY = "Sources and what “not in squad” means";
 
 export const OUT_NEXT_ROUND = new Set<InjuryStatus>(["out", "doubtful", "not_in_squad"]);
 export const QUESTIONABLE = new Set<InjuryStatus>(["expected", "gtd"]);
+/** What the header's two counts and the matching quick views take in, by status. */
+export const GROUPS_LINE =
+  "Out next round and the Next round view count Out, Doubtful and Not in squad. Questionable counts Expected and Game-time decision.";
 
 export type InjuryPageRow = {
   code: string;
@@ -96,7 +103,7 @@ export function host(url: string): string {
   return new URL(url, SITE).hostname.replace(/^www\./, "");
 }
 
-const oneDecimal = (value: number | null) => (value === null ? DASH : value.toFixed(1));
+const oneDecimal = (value: number | null) => (value === null ? DASH : numberText(value, 1));
 
 function backText(value: DataRow["return"]): string {
   if (value === null) return DASH;

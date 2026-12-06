@@ -94,14 +94,14 @@ describe("the home page", () => {
   });
 
   it("puts the value board beside Round in numbers in the row under the top grid, as in the mock-up", () => {
-    expect(html).toMatch(/<\/div><div class="grid"><section[^>]*data-fold-id="dash-value"[\s\S]*<section[^>]*data-fold-id="dash-round"[\s\S]*<\/div><section id="all-players"/);
+    expect(html).toMatch(/<\/div><div class="grid"><section[^>]*data-fold-id="dash-value"[\s\S]*<section[^>]*data-fold-id="dash-round"[\s\S]*<\/div><section[^>]*data-fold-id="dash-domestic"[\s\S]*<section id="all-players"/);
     expect(html).not.toMatch(/data-fold-id="dash-round"[\s\S]*data-fold-id="dash-value"/);
   });
 
   it("carries each card's summary line in the built HTML, hidden above 720px by the stylesheet", () => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const lines = new Map([...doc.querySelectorAll("[data-fold-id]")].map((el) => [el.getAttribute("data-fold-id"), el.querySelector(":scope > .fold-sum")?.textContent ?? ""]));
-    expect([...lines.keys()].sort()).toEqual(["dash-domestic", "dash-leaders", "dash-preview", "dash-round", "dash-value", "inj-card", "standings-card"]);
+    expect([...lines.keys()].sort()).toEqual(["dash-domestic", "dash-dvp", "dash-leaders", "dash-preview", "dash-round", "dash-value", "inj-card", "standings-card"]);
     for (const [id, line] of lines) expect(line, String(id)).not.toBe("");
   });
 

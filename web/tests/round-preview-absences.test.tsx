@@ -98,6 +98,13 @@ describe("the card 'Absences'", () => {
     expect(link).toHaveAttribute("href", "/injuries/");
   });
 
+  it("explains every status under the list", () => {
+    const { container } = renderPage();
+    expect(card(container).querySelector("p.status-key")).toHaveTextContent(
+      "Expected: Expected to play, but not confirmed. Game-time decision: The call is made just before the game. Not in squad: Was not in the squad for the last round played. The reason is unknown. This is not injury information. Doubtful: Unlikely to play, but there is a chance. Out: Will not play. Unknown: The status is unclear or not known yet.",
+    );
+  });
+
   it("leaves the time out of the footer when the injury list has none, and out of the built page", () => {
     const { container } = renderPage(props((d) => (d.injuries.updated_at = null)));
     expect(card(container).querySelector("p.foot")).toHaveTextContent(

@@ -70,6 +70,18 @@ describe("/compare/: the comparison table", () => {
     expect(highlighted("Consistency")).toEqual([false, false, false, false]);
   });
 
+  it("prints a negative value with the true minus sign and still ranks it", () => {
+    const props = compareProps(
+      editEntry(VEZENKOV, (e) => (e.last5 = -0.3)),
+      editEntry(WRIGHT, (e) => (e.last5 = -2.04)),
+      editEntry(HIFI, (e) => (e.last5 = -1)),
+      editEntry(DIARRA, (e) => (e.last5 = -5)),
+    );
+    const { cells, highlighted } = renderCompare({ players: FOUR, props });
+    expect(cells("Last 5 games")).toEqual(["−0.3", "−2.0", "−1.0", "−5.0"]);
+    expect(highlighted("Last 5 games")).toEqual([true, false, false, false]);
+  });
+
   it("highlights every player tied for best", () => {
     const props = compareProps(
       editEntry(VEZENKOV, (e) => (e.rebounds = 7.27)),

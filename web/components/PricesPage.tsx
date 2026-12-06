@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { LockTag, MemberLock, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import LineChart from "@/components/LineChart";
 import PlayerPhoto from "@/components/PlayerPhoto";
+import { useScrollEdges } from "@/components/ScrollFade";
 import { usePhone } from "@/lib/fold";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
-import { DASH, change, type Featured, type PriceList, type PricesPageProps, type TableRow } from "@/lib/prices";
+import { DASH, change, oneDecimal, type Featured, type PriceList, type PricesPageProps, type TableRow } from "@/lib/prices";
+import { numberText } from "@/lib/minus";
 
 type Key = "player" | "credits" | "season" | "last" | "expected" | "last4" | "breakEven";
 type Column = { key: Key; label: string };
@@ -92,7 +94,7 @@ function Cell({ row, column }: { row: TableRow; column: Key }) {
     case "credits":
       return (
         <td>
-          <b>{row.credits.toFixed(1)}</b>
+          <b>{numberText(row.credits, 1)}</b>
         </td>
       );
     case "season":
@@ -125,12 +127,12 @@ function Cell({ row, column }: { row: TableRow; column: Key }) {
         </td>
       );
     case "last4":
-      return <td>{row.last4 === null ? <span className="flat">{DASH}</span> : row.last4.toFixed(1)}</td>;
+      return <td>{row.last4 === null ? <span className="flat">{DASH}</span> : oneDecimal(row.last4)}</td>;
     case "breakEven":
       return (
         <td>
           {row.breakEven.kind === "number" ? (
-            row.breakEven.value.toFixed(1)
+            numberText(row.breakEven.value, 1)
           ) : (
             <span className="flat">{row.breakEven.kind === "any" ? "Any" : DASH}</span>
           )}
@@ -307,6 +309,9 @@ function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) 
   const [sort, setSort] = useState<Sort>({ key: opensBy, direction: "descending" });
   const cols = (phone ? PHONE : DESKTOP).map((k) => COLUMNS[k]);
   const shown = sorted(rows, sort);
+  // The table scrolls inside its card, its header pinned and its bottom edge faded while rows hide below.
+  const box = useRef<HTMLDivElement>(null);
+  useScrollEdges(box);
 
   return (
     <>
@@ -334,8 +339,11 @@ function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) 
           </div>
           <span className="cs push">credits · click a column to sort</span>
         </div>
+        <p className="foot" id="pr-note">
+          {note}
+        </p>
         <div className="card flush">
-          <div className="tw">
+          <div className="tw scroll prices-scroll" ref={box}>
             <table className="dt sticky" id="price-table">
               <thead>
                 <tr>
@@ -358,9 +366,6 @@ function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) 
             </table>
           </div>
         </div>
-        <p className="foot" id="pr-note">
-          {note}
-        </p>
       </section>
     </>
   );

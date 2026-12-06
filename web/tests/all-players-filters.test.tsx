@@ -198,7 +198,7 @@ describe("the Role picker", () => {
 
 describe("the Sort by picker", () => {
   const SORTS = [
-    "Sort: fantasy points", "Sort: last 3", "Sort: last 5", "Sort: heating up (Δ L3)", "Sort: ceiling (FPI)",
+    "Sort: fantasy points", "Sort: last 3", "Sort: last 5", "Sort: heating up (Δ L3)", "Sort: top-fifth score (FPI)",
     "Sort: usage (USG%)", "Sort: easier next opponent", "Sort: PIR", "Sort: points", "Sort: rebounds", "Sort: assists",
     "Sort: minutes", "Sort: TS%", "Sort: points per credit", "Sort: price",
   ];
@@ -226,6 +226,89 @@ describe("the Sort by picker", () => {
     await user.selectOptions(picker("Sort by")!, "Sort: price");
     expect(names()).toEqual(["P3", "P4", "P1", "P2"]);
     expect(header("Credits")).toHaveAttribute("aria-sort", "descending");
+  });
+
+  it("shows the column of a sort the view does not hold, with its arrow and tinted cells, and hides it again after", async () => {
+    const p = small(3, (r, i) => {
+      r.ceiling = [5, 20, 10][i];
+    });
+    const { picker, names, header, headers, rows } = renderTable(p);
+    const column = (label: string) => headers().indexOf(header(label));
+    const tinted = (label: string) => rows().map((r) => r.cells[column(label)].classList.contains("hi"));
+    expect(header("FPI")).not.toBeVisible();
+    const user = userEvent.setup();
+    await user.selectOptions(picker("Sort by")!, "Sort: top-fifth score (FPI)");
+    expect(names()).toEqual(["P2", "P3", "P1"]);
+    expect(header("FPI")).toBeVisible();
+    expect(header("FPI")).toHaveAttribute("aria-sort", "descending");
+    expect(rows().map((r) => r.cells[column("FPI")].textContent)).toEqual(["20.0", "10.0", "5.0"]);
+    expect(tinted("FPI")).toEqual([true, true, true]);
+    expect(header("Fantasy pts")).not.toHaveAttribute("aria-sort");
+    expect(tinted("Fantasy pts")).toEqual([false, false, false]);
+    await user.selectOptions(picker("Sort by")!, "Sort: PIR");
+    expect(header("FPI")).not.toBeVisible();
+    expect(tinted("PIR")).toEqual([true, true, true]);
+  });
+
+  it("scrolls the table sideways to the picked sort's column, right past the edge and back left past the pinned Player column", async () => {
+    // jsdom lays nothing out: every shown cell is 100px wide, side by side, in a 400px box that sits
+    // 16px from the page edge, as on a phone. The pinned Player column stays at the box's left edge.
+    const MARGIN = 16;
+    const visibleIndex = (el: HTMLElement) => [...el.parentElement!.children].slice(0, (el as HTMLTableCellElement).cellIndex).filter((c) => !(c as HTMLElement).hidden).length;
+    const scroller = (el: HTMLElement) => el.closest(".players-scroll") as HTMLElement;
+    const rect = (left: number, width: number) => ({ left, right: left + width, width, top: 0, bottom: 0, height: 0, x: left, y: 0, toJSON: () => ({}) });
+    const geometry = {
+      // What a browser reports: offsetLeft counts from the page, margin included.
+      offsetLeft: { get(this: HTMLElement) { return this.tagName === "TH" ? MARGIN + visibleIndex(this) * 100 : 0; } },
+      offsetWidth: { get(this: HTMLElement) { return this.tagName === "TH" ? 100 : 0; } },
+      clientWidth: { get(this: HTMLElement) { return this.classList.contains("players-scroll") ? 400 : 0; } },
+      getBoundingClientRect: {
+        value(this: HTMLElement) {
+          if (this.classList.contains("players-scroll")) return rect(MARGIN, 400);
+          if (this.tagName !== "TH") return rect(0, 0);
+          const i = visibleIndex(this);
+          return rect(i === 0 ? MARGIN : MARGIN + i * 100 - scroller(this).scrollLeft, 100);
+        },
+      },
+    };
+    const saved = Object.fromEntries(Object.keys(geometry).map((k) => [k, Object.getOwnPropertyDescriptor(HTMLElement.prototype, k) ?? Object.getOwnPropertyDescriptor(Element.prototype, k)]));
+    Object.defineProperties(HTMLElement.prototype, Object.fromEntries(Object.entries(geometry).map(([k, v]) => [k, { ...v, configurable: true }])));
+    try {
+      const { picker, header, headers, section } = renderTable(small(3));
+      const box = section().querySelector(".players-scroll") as HTMLElement;
+      const at = (label: string) => headers().filter((h) => !h.hidden).indexOf(header(label)) * 100;
+      const user = userEvent.setup();
+      await user.selectOptions(picker("Sort by")!, "Sort: TS%");
+      expect(box.scrollLeft).toBe(at("TS%") + 100 - 400);
+      expect(header("TS%").getBoundingClientRect().right).toBe(MARGIN + 400);
+      await user.selectOptions(picker("Sort by")!, "Sort: price");
+      expect(box.scrollLeft).toBe(at("Credits") - 100);
+      // The heading starts exactly where the pinned column ends, not 16px under it.
+      expect(header("Credits").getBoundingClientRect().left).toBe(MARGIN + 100);
+      expect(header("TS%").getBoundingClientRect().left).toBeGreaterThanOrEqual(MARGIN + 100);
+      // Already in view between the pinned column and the right edge: no scroll.
+      box.scrollLeft = 150;
+      await user.selectOptions(picker("Sort by")!, "Sort: fantasy points");
+      expect(at("Fantasy pts")).toBe(400);
+      expect(box.scrollLeft).toBe(150);
+    } finally {
+      for (const [k, d] of Object.entries(saved)) {
+        if (d) Object.defineProperty(HTMLElement.prototype, k, d);
+        else delete (HTMLElement.prototype as unknown as Record<string, unknown>)[k];
+      }
+    }
+  });
+
+  it("marks the table when a sort adds a column from the other view, so the stylesheet can make room", async () => {
+    const { picker, table, button } = renderTable(small(3));
+    const user = userEvent.setup();
+    await user.click(button(/^Fantasy analysis/)!);
+    expect(table()).toHaveAttribute("data-view", "analysis");
+    expect(table()).not.toHaveAttribute("data-extra");
+    await user.selectOptions(picker("Sort by")!, "Sort: points");
+    expect(table()).toHaveAttribute("data-extra");
+    await user.selectOptions(picker("Sort by")!, "Sort: top-fifth score (FPI)");
+    expect(table()).not.toHaveAttribute("data-extra");
   });
 
   it("follows header clicks: the column's option when high to low and listed, otherwise Sort by", async () => {
@@ -386,6 +469,16 @@ describe("the filter bar on a phone", () => {
     expect(phoneCss()).toContain(".filters.fold:not(.open)>:not(.keep):not(.fold-btn){display:none}");
     expect(phoneCss()).toContain(".filters.fold{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}");
     expect(css).toContain("@media (min-width:721px){.only-phone{display:none!important}}");
+  });
+
+  it("uses short wording in the half-width search and Sort by boxes", () => {
+    const { search, picker } = renderTable(props(), 390);
+    expect(search()).toHaveAttribute("placeholder", "Search");
+    // Short, but still reading as a sort, so it is not taken for a view button.
+    const labels = [...(picker("Sort by") as HTMLSelectElement).options].slice(1).map((o) => o.textContent ?? "");
+    expect(labels).toContain("Sort: fantasy pts");
+    expect(labels).toContain("Sort: FPI");
+    expect(labels.every((l) => l.startsWith("Sort: ") && l.length <= "Sort: fantasy pts".length)).toBe(true);
   });
 
   it("tapping Filters opens the folded controls and tapping again closes them", async () => {

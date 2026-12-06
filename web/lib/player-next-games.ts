@@ -6,6 +6,7 @@ import { rankBand, type Position } from "@/lib/defence-vs-position";
 import { signedOneDecimal } from "@/lib/player-season";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, Player, SiteData } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 type Image = (file: string | null) => string | null;
 
@@ -117,7 +118,7 @@ export function nextGamesCardProps(data: SiteData, code: string, image: Image): 
   });
   const mean = fixtures.reduce((sum, f) => sum + f.team.level, 0) / fixtures.length;
   const next = `${fixtures[0].home ? "vs" : "at"} ${rows[0].opponent}`;
-  return { explanation, rows, empty: null, summary: SHOW_PREDICTIONS ? `Next: ${next} · avg difficulty ${mean.toFixed(1)}` : `Next: ${next}` };
+  return { explanation, rows, empty: null, summary: SHOW_PREDICTIONS ? `Next: ${next} · avg difficulty ${numberText(mean, 1)}` : `Next: ${next}` };
 }
 
 /** The three clubs that give up the most and the three that give up the fewest to his position, his own club left out. */
@@ -132,7 +133,7 @@ export function defenceCardProps(data: SiteData, code: string, image: Image): De
   const byRank = (a: { rank: number }, b: { rank: number }) => a.rank - b.rank;
   const line = ({ club, value }: { club: string; value: number }): DefenceLine => {
     const c = clubOf(club);
-    return { club, abbr: c.fantasy_code, crest: image(c.crest_file), value: value.toFixed(1), chip: `${value.toFixed(1)} points` };
+    return { club, abbr: c.fantasy_code, crest: image(c.crest_file), value: numberText(value, 1), chip: `${numberText(value, 1)} fantasy pts` };
   };
   const easiest = [...valued].sort((a, b) => b.value - a.value || byRank(a, b)).slice(0, LIST_LENGTH);
   const taken = new Set(easiest.map((e) => e.club));

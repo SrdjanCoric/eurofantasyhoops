@@ -169,7 +169,12 @@ export type AllPlayersRow = {
 export type AllPlayersData = { players: AllPlayersRow[] };
 /** A club's value and rank against one position in defence-vs-position.json; null when it has played no game. */
 export type DefencePosition = { value: number | null; rank: number | null };
-/** One club of defence-vs-position.json: fantasy points it gives up per game, unrounded (see its schema). */
+/** The fields of a club's `pir` block in defence-vs-position.json. */
+export type DefencePirKey = "scored" | "allowed" | "guards" | "forwards" | "centers";
+/**
+ * One club of defence-vs-position.json: fantasy points it gives up per game, and in `pir` the plain
+ * PIR it scores and allows per game, unrounded, rank 1 the highest (see its schema).
+ */
 export type DefenceClub = {
   club: string;
   games: number;
@@ -177,6 +182,7 @@ export type DefenceClub = {
   forwards: DefencePosition;
   centers: DefencePosition;
   all: number | null;
+  pir: Record<DefencePirKey, DefencePosition>;
 };
 export type DefenceVsPositionData = { clubs: DefenceClub[] };
 /** A club's value against one position in a difficulty.json fixture. */
@@ -407,7 +413,7 @@ export type MatchClubEntry = {
   defence: Record<"G" | "F" | "C", MatchClubAllowed>;
   players: MatchClubRow[];
 };
-/** match-clubs.json: the Comparison and Fantasy tabs' numbers, keyed by league club code. */
+/** match-clubs.json: the Comparison and Fantasy tabs' records and Fantasy rows (its `defence` numbers are unused), keyed by league club code. */
 export type MatchClubsData = { clubs: Record<string, MatchClubEntry> };
 /** One club's head coach in coaches.json, as the fantasy game sells him; null where the game gives nothing. */
 export type CoachEntry = { club: string; fantasy_id: number | null; name: string | null; credits: number | null; points: number | null };

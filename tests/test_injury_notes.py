@@ -110,6 +110,22 @@ def test_each_form_of_expected_return_has_its_sentence(back, text):
     assert il.note("out", [16], False, expected_return=back) == text
 
 
+@pytest.mark.parametrize(
+    "back, text",
+    [
+        (date(2026, 12, 7), "Out of round 16. Expected back on 7 Dec."),
+        (date(2027, 6, 5), "Out of round 16. Expected back on 5 Jun 2027."),
+    ],
+)
+def test_a_return_date_in_the_next_calendar_year_carries_its_year(back, text):
+    assert il.note("out", [16], False, expected_return=il.Return(date=back), season_year=2026) == text
+
+
+def test_out_for_the_rest_of_the_season_says_no_return_date():
+    back = il.Return(date=date(2027, 7, 5), after_last_game=True)
+    assert il.note("out", [16], True, expected_return=back, season_year=2026) == "Out for the rest of the season."
+
+
 def test_a_manual_note_replaces_the_reason_and_status_but_keeps_the_return_and_fantasy_sentences():
     manual = read(il.MANUAL, claim(
         "P1", "doubtful", il.MANUAL, note="Rested after a long trip.", reason="injury",
@@ -155,3 +171,41 @@ def test_no_note_built_from_the_real_report_repeats_a_sentence_of_its_comment_co
     for entry in doc["entries"]:
         for sentence in comments:
             assert sentence not in entry["note"], (entry["note"], sentence)
+
+
+# --- The note and the injury page's Return column agree --------------------------------
+
+
+def _page_return(entry: dict) -> int | str | None:
+    """The injury page's Return for ``entry``, from the same games the list was built from."""
+    from test_injury_list import GAMES
+
+    from elfantasy import injury_page
+
+    rows = [
+        {"game_code": g.game_code, "season": g.season, "round": g.round_number, "phase": g.phase,
+         "date": g.date.isoformat().replace("+00:00", "Z") if g.date else None,
+         "home": g.home_code, "away": g.away_code, "played": g.played}
+        for g in GAMES
+    ]
+    return injury_page._return(entry["expected_return"], entry["club"], injury_page._Schedule(rows))
+
+
+@pytest.mark.parametrize(
+    "back, note, page",
+    [
+        # A date after the club's last game: Return reads "Season over", and so does the note.
+        (il.Return(date=date(2027, 6, 5)), "Knee injury. Out for the rest of the season.", "season_over"),
+        # A date with a game after it: a round on the page, the date in the note.
+        (il.Return(date=date(2026, 12, 7)), "Knee injury. Out of round 16. Expected back on 7 Dec.", 14),
+        # A round wins over a late date on the page, so the note keeps the round's wording too.
+        (il.Return(round=17, date=date(2027, 6, 5)), "Knee injury. Out of round 16. Expected back on 5 Jun 2027.", 17),
+    ],
+)
+def test_the_note_says_season_over_exactly_when_the_return_column_does(back, note, page):
+    entry = entries(read(il.MANUAL, claim(
+        "P1", "out", il.MANUAL, rounds=(16,), reason="injury", injury_type="Knee", expected_return=back,
+    )))["P1"]
+
+    assert entry["note"] == note
+    assert _page_return(entry) == page

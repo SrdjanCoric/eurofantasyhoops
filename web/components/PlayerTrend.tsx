@@ -33,7 +33,7 @@ export default function PlayerTrend({ charts, summary }: TrendCardProps) {
         <p className="empty-line">{NO_GAMES}</p>
       ) : (
         <>
-          <div className="seg" role="group" aria-label="Statistic to chart">
+          <div className="seg statseg" role="group" aria-label="Statistic to chart">
             {charts.map((c, i) => (
               <button key={c.name} type="button" aria-pressed={i === chosen} onClick={() => setChosen(i)}>
                 {c.name}

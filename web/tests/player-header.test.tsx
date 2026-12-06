@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { render, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import PlayerHeader from "@/components/PlayerHeader";
@@ -29,6 +31,21 @@ describe("the header band", () => {
     expect(club).toHaveTextContent("Armani Olimpia Milan");
     expect(club.querySelector("img.crest")).toHaveAttribute("src", "/images/clubs/mil.png");
     expect(name.querySelector(".pos")).toHaveTextContent("C");
+  });
+
+  it("writes the name word by word, so it never breaks inside a word, and marks a long word for a smaller phone size", () => {
+    const props = playerHeaderProps(sampleData(), structuredClone(readPlayerFile("moses-wright", SAMPLE)), image);
+    const short = render(<PlayerHeader {...props} />).container.querySelector("h1")!;
+    expect([...short.querySelectorAll(".nw")].map((w) => w.textContent)).toEqual(["Moses", "Wright"]);
+    expect(short).not.toHaveAttribute("data-long");
+    const long = render(<PlayerHeader {...props} name="Kostas Papanikolaou" />).container.querySelector("h1")!;
+    expect(long).toHaveTextContent("Kostas Papanikolaou");
+    expect([...long.querySelectorAll(".nw")].map((w) => w.textContent)).toEqual(["Kostas", "Papanikolaou"]);
+    expect(long).toHaveAttribute("data-long", "");
+    expect(long).toHaveAttribute("title", "Kostas Papanikolaou");
+    const css = readFileSync(resolve(__dirname, "../app/site.css"), "utf8");
+    expect(css).toMatch(/\.pband \.name h1\[data-long\]\{font-size:21px/);
+    expect(css).toMatch(/\n\.nw\{display:inline-block;[^}]*white-space:nowrap/);
   });
 
   it("shows the eleven fact tiles in order, numbers to one decimal, Country wide", () => {

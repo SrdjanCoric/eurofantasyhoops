@@ -1,6 +1,7 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { NO_ROUND, NO_SEASON_BEST, oneDecimal, type RoundCardsProps } from "@/lib/round-cards";
+import { whole } from "@/lib/minus";
 
 // A round number is shown only beside a pick: the cards have no round to name without one.
 const roundTag = (round: number | null, style?: React.CSSProperties) =>
@@ -35,7 +36,7 @@ export function PlayerOfRoundCard({ round, playerOfRound: p }: RoundCardsProps) 
           <div className="sub">{p.clubLine}</div>
         </div>
         <div className="big">
-          {p.pir}
+          {whole(p.pir)}
           <small>PIR</small>
         </div>
       </div>
@@ -101,7 +102,7 @@ export function RoundInNumbersCard({ round, top, surprise, summary }: RoundCards
             <div className="small up-t">+{oneDecimal(surprise.delta)} above his average</div>
           </div>
           <div className="bignum">
-            {surprise.pir}
+            {whole(surprise.pir)}
             <small>PIR</small>
           </div>
         </div>
@@ -116,7 +117,7 @@ export function RoundInNumbersCard({ round, top, surprise, summary }: RoundCards
               <span className="val mt">
                 {r.points} PTS · {r.rebounds} REB · {r.assists} AST
               </span>
-              <span className="val big">{r.pir}</span>
+              <span className="val big">{whole(r.pir)}</span>
             </a>
           ))}
         </div>

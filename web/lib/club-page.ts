@@ -10,6 +10,7 @@ import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
+import { MINUS, numberText } from "@/lib/minus";
 
 type Image = (file: string | null) => string | null;
 
@@ -147,6 +148,8 @@ export type ClubPageProps = {
   form: { bars: FormBar[]; summary: string };
   leaders: { rows: LeaderRow[]; summary: string };
   ratings: { tiles: RatingTile[]; summary: string };
+  /** PIR scored, PIR allowed and allowed to G, F and C per game, each ranked among the clubs that have played. */
+  teamPir: { tiles: RatingTile[]; summary: string };
   roster: { club: string; rows: RosterRow[]; summary: string };
   /** `rows` is empty when no regular-season game has been played. */
   standings: { club: string; rows: StandingsRow[]; summary: string };
@@ -158,7 +161,6 @@ export type ClubPageProps = {
 };
 
 const DASH = "–";
-const MINUS = "−";
 
 /** "1st", "2nd", "3rd", "4th", "11th", "22nd". */
 export function ordinal(n: number): string {
@@ -169,13 +171,10 @@ export function ordinal(n: number): string {
 
 /** wins ÷ games to three decimals with no leading zero (".143", "1.000"); a dash with no games. */
 export function winShare(share: number | null): string {
-  return share === null ? DASH : share.toFixed(3).replace(/^0\./, ".");
+  return share === null ? DASH : numberText(share, 3).replace(/^0\./, ".");
 }
 
-const decimal = (value: number) => {
-  const text = value.toFixed(1);
-  return text === "-0.0" ? "0.0" : text.replace("-", MINUS);
-};
+const decimal = (value: number) => numberText(value, 1);
 
 /** One decimal with a sign in front of anything but zero: "+6.2", "−10.6", "0.0". */
 export function signed(value: number): string {
@@ -211,6 +210,31 @@ function tile(label: string, rating: TeamRating, net: boolean): RatingTile {
   if (rating.value === null) return { label, value: DASH };
   const value = net ? signed(rating.value) : decimal(rating.value);
   return { label: rating.rank === null ? label : `${label} · ${ordinal(rating.rank)}`, value };
+}
+
+const PIR_TILES = [
+  ["scored", "PIR scored"],
+  ["allowed", "PIR allowed"],
+  ["guards", "vs Guards"],
+  ["forwards", "vs Forwards"],
+  ["centers", "vs Centers"],
+] as const;
+
+/** The Team PIR card from defence-vs-position.json: one tile per number, "PIR allowed · 5th of 20". */
+function teamPirProps(data: SiteData, code: string): ClubPageProps["teamPir"] {
+  const clubs = data.defenceVsPosition.clubs;
+  const pir = clubs.find((c) => c.club === code)?.pir;
+  const ranked = clubs.filter((c) => c.pir.allowed.rank !== null).length;
+  const tiles = PIR_TILES.map(([key, label]): RatingTile => {
+    const { value, rank } = pir?.[key] ?? { value: null, rank: null };
+    if (value === null) return { label, value: DASH };
+    return { label: rank === null ? label : `${label} · ${ordinal(rank)} of ${ranked}`, value: decimal(value) };
+  });
+  const [scored, allowed] = [pir?.scored.value ?? null, pir?.allowed.value ?? null];
+  return {
+    tiles,
+    summary: scored === null || allowed === null ? "No games played yet" : `Scores ${decimal(scored)} · allows ${decimal(allowed)}`,
+  };
 }
 
 /** Everything the club page shows for league club `code` (capitals), or null when there is no such club. */
@@ -401,6 +425,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
     },
     leaders: { rows: leaderRows, summary: leaderSummary },
     ratings: { tiles, summary: ratingSummary },
+    teamPir: teamPirProps(data, code),
     roster: {
       club: club.short_name,
       rows,

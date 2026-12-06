@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import NameWords from "@/components/NameWords";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { tableGroups, type Shown, type TableCell } from "@/lib/compare";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
@@ -14,6 +15,9 @@ function Cell({ cell }: { cell: TableCell }) {
   return <>{cell.text}</>;
 }
 
+/** A surname word this long may break near its middle with a hyphen on a phone, where four columns share the screen. */
+const LONG_HEADING = 10;
+
 /** The comparison table: one column per filled slot, the best value of each row highlighted. */
 export default function CompareTable({ shown, season }: { shown: Shown[]; season: string }) {
   const groups = tableGroups(shown);
@@ -27,9 +31,9 @@ export default function CompareTable({ shown, season }: { shown: Shown[]; season
                 <th scope="col">Per game, season {season}</th>
                 {shown.map((s) => (
                   <th scope="col" key={s.slot}>
-                    <span className="who">
+                    <span className="who" title={s.player.name}>
                       <PlayerPhoto name={s.player.name} src={s.player.photo} size="sm" />
-                      {s.player.surname}
+                      <NameWords name={s.player.surname} split={LONG_HEADING} />
                     </span>
                   </th>
                 ))}

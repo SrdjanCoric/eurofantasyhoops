@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePhone } from "@/lib/fold";
 import {
   MAX_PRICES,
   MIN_GAMES,
@@ -30,13 +31,17 @@ type Props = {
   /** Whether the fantasy analysis view is on; the button shows as pressed while it is. */
   analysis: boolean;
   onAnalysis: () => void;
+  /** True while the clubs table shows, which none of these filters apply to. */
+  hidden?: boolean;
 };
 
 type PickerField = "position" | "role" | "club" | "minGames" | "maxPrice";
 
 /** The all-players filter card, as in the mock-up's #all-players card. */
-export default function AllPlayersFilters({ filters, onChange, clubs, roles, sort, onSort, followed, analysis, onAnalysis }: Props) {
+export default function AllPlayersFilters({ filters, onChange, clubs, roles, sort, onSort, followed, analysis, onAnalysis, hidden = false }: Props) {
   const [open, setOpen] = useState(false);
+  // A phone's half-width boxes are too narrow for the long wording.
+  const phone = usePhone();
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
   const folded = foldedInUse(filters);
 
@@ -52,7 +57,7 @@ export default function AllPlayersFilters({ filters, onChange, clubs, roles, sor
   );
 
   return (
-    <div className="card players-filters">
+    <div className="card players-filters" hidden={hidden}>
       <div className={open ? "filters fold open" : "filters fold"} id="p-filters">
         <label className="pfind keep">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
@@ -61,7 +66,7 @@ export default function AllPlayersFilters({ filters, onChange, clubs, roles, sor
           </svg>
           <input
             type="search"
-            placeholder="Search by name…"
+            placeholder={phone ? "Search" : "Search by name…"}
             aria-label="Search players by name"
             autoComplete="off"
             value={filters.query}
@@ -91,7 +96,7 @@ export default function AllPlayersFilters({ filters, onChange, clubs, roles, sor
           </option>
           {SORT_CHOICES.map((c) => (
             <option key={c.key} value={c.key}>
-              {c.label}
+              {phone ? c.phone : c.label}
             </option>
           ))}
         </select>

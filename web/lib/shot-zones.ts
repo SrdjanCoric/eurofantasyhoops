@@ -1,6 +1,7 @@
 // The player page's "Shot choice · by zone" card: the zones block of member/shots/<slug>.json turned
 // into its lines. Every count, rate and rank comes from the Python export; this module only formats.
 import type { ShotZoneRow, ShotZones } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 const ZONE_NAMES: Record<ShotZoneRow["zone"], string> = {
   at_the_rim: "At the rim",
@@ -45,7 +46,7 @@ export type ShotZonesProps = {
 };
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
-const twoDecimals = (value: number | null) => (value === null ? "—" : value.toFixed(2));
+const twoDecimals = (value: number | null) => (value === null ? "—" : numberText(value, 2));
 
 function zoneBlock(row: ShotZoneRow): ZoneBlock {
   const shots = plural(row.shots, "shot", "shots");

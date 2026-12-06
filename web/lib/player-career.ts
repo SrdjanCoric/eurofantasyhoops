@@ -3,6 +3,7 @@
 // looks up clubs, formats, and sorts on a header click.
 import type { Kpi } from "@/lib/player-season";
 import type { Club } from "@/lib/site-data";
+import { numberText, whole as signedWhole } from "@/lib/minus";
 
 type Image = (file: string | null) => string | null;
 
@@ -88,8 +89,8 @@ export type OpponentsCardProps = { line: string | null; rows: OpponentRow[]; emp
 
 const noStop = (line: string) => line.replace(/\.$/, "");
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
-export const oneDecimal = (value: number | null) => (value === null ? "—" : value.toFixed(1));
-export const whole = (value: number) => String(Math.round(value));
+export const oneDecimal = (value: number | null) => (value === null ? "—" : numberText(value, 1));
+export const whole = (value: number) => signedWhole(Math.round(value));
 
 export const noGamesSince = (firstSeason: string) => `No EuroLeague games since ${firstSeason}.`;
 

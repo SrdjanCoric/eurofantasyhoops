@@ -3,6 +3,7 @@
 // up and writes them out.
 import { smallPhoto } from "@/lib/player-image";
 import type { Club, Player, SiteData } from "@/lib/site-data";
+import { numberText } from "@/lib/minus";
 
 export type CardPlayer = {
   name: string;
@@ -32,7 +33,7 @@ export const NO_SEASON_BEST = "No player has played 8 games yet.";
 export const playerHref = (slug: string) => `/player/${slug}/`;
 
 /** One decimal, as the export rounded it: 24 -> "24.0". */
-export const oneDecimal = (n: number) => n.toFixed(1);
+export const oneDecimal = (n: number) => numberText(n, 1);
 
 /**
  * Everything the three cards show, from the checked data. `photo` turns a player's `photo_file`

@@ -6,6 +6,7 @@ import { nameKey } from "./all-players";
 import { smallPhoto } from "./player-image";
 import { playerHref } from "./round-cards";
 import type { SiteData } from "./site-data";
+import { numberText } from "@/lib/minus";
 
 /** One player the visitor may follow, as his row on the account page shows him. */
 export type FollowPlayer = {
@@ -68,7 +69,7 @@ export function followedRows(players: FollowPlayer[], codes: string[]): FollowPl
 }
 
 /** "20.1 credits", or a dash for a player without a price. */
-export const creditsText = (credits: number | null) => (credits === null ? "–" : `${credits.toFixed(1)} credits`);
+export const creditsText = (credits: number | null) => (credits === null ? "–" : `${numberText(credits, 1)} credits`);
 
 /** One way the current session was proven, as the client library reads it from the session (its "amr" claim). */
 export type SignInStep = { method: string; timestamp?: number };

@@ -5,16 +5,21 @@ import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { useScrollEdges } from "@/components/ScrollFade";
+import { usePhone } from "@/lib/fold";
 import { NOBODY_LISTED, STATUSES, type InjuryCardProps, type InjuryOption } from "@/lib/injury-card";
 
 const PILL = new Map(STATUSES.map((s) => [s.key, s]));
 
-function Picker({ label, options, value, onChange }: { label: string; options: InjuryOption[]; value: string; onChange: (v: string) => void }) {
+/** "Doubtful (5)" without its count, for a box too narrow to show it. */
+const withoutCount = (label: string) => label.replace(/ \(\d+\)$/, "");
+
+/** `bare` leaves the counts out of the option labels. */
+function Picker({ label, options, value, onChange, bare = false }: { label: string; options: InjuryOption[]; value: string; onChange: (v: string) => void; bare?: boolean }) {
   return (
     <select className="sel" aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
       {options.map((o) => (
         <option key={o.value} value={o.value}>
-          {o.label}
+          {bare ? withoutCount(o.label) : o.label}
         </option>
       ))}
     </select>
@@ -26,6 +31,7 @@ function Picker({ label, options, value, onChange }: { label: string; options: I
  * pickers that filter in the browser. A collapsible section on a phone.
  */
 export default function InjuryCard({ rows, statusOptions, clubOptions, summary }: InjuryCardProps) {
+  const phone = usePhone();
   const [status, setStatus] = useState("");
   const [club, setClub] = useState("");
   const list = useRef<HTMLDivElement>(null);
@@ -49,7 +55,8 @@ export default function InjuryCard({ rows, statusOptions, clubOptions, summary }
       className="card s3 fillcard inj-card"
     >
       <div className="filters injsel">
-        <Picker label="Status" options={statusOptions} value={status} onChange={choose(setStatus)} />
+        {/* On a phone the half-width box cuts "All statuses (121)"; the counts are left out there. */}
+        <Picker label="Status" options={statusOptions} value={status} onChange={choose(setStatus)} bare={phone} />
         <Picker label="Club" options={clubOptions} value={club} onChange={choose(setClub)} />
       </div>
       <div className="list scroll fill" ref={list}>

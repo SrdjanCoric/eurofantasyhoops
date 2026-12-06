@@ -3,6 +3,7 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { NOT_PLAYED, type PlayerDomesticProps } from "@/lib/domestic";
 import { GameDay, GapRange } from "./DomesticGapGames";
+import { numberText, whole } from "@/lib/minus";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -25,7 +26,7 @@ export default function PlayerDomestic({ summary, empty, league, leagueCount, se
           <p className="inline-meta">{plural(leagueCount, "league", "leagues")}</p>
           <p className="inline-meta">
             <b>{league}</b>
-            {season && ` · ${plural(season.games, "game", "games")} this season · average ${season.pir.toFixed(1)} PIR, ${season.minutes.toFixed(1)} MIN`}
+            {season && ` · ${plural(season.games, "game", "games")} this season · average ${numberText(season.pir, 1)} PIR, ${numberText(season.minutes, 1)} MIN`}
           </p>
           {season === null ? (
             <p className="empty-line">{NOT_PLAYED}</p>
@@ -54,7 +55,7 @@ export default function PlayerDomestic({ summary, empty, league, leagueCount, se
                         </td>
                         <td>{g.minutes}</td>
                         <td>
-                          <b>{g.pir}</b>
+                          <b>{whole(g.pir)}</b>
                         </td>
                         <td>{g.points}</td>
                         <td>{g.rebounds}</td>
@@ -77,7 +78,7 @@ export default function PlayerDomestic({ summary, empty, league, leagueCount, se
                   {gap.games.map((g) => (
                     <li key={`${g.round}-${g.date}`}>
                       R{g.round} · {g.opponent} · <GameDay date={g.date} /> ·{" "}
-                      {g.played ? `${g.played.minutes} min, ${g.played.pir} PIR` : "did not play"}
+                      {g.played ? `${g.played.minutes} min, ${whole(g.played.pir)} PIR` : "did not play"}
                     </li>
                   ))}
                 </ul>

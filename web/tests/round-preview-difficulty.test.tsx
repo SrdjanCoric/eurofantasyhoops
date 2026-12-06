@@ -47,7 +47,7 @@ describe("Opponent difficulty by team", () => {
       "ASVEL", "Barcelona", "Besiktas", "Baskonia", "Olympiacos", "Paris", "Real Madrid", "Panathinaikos", "Crvena Zvezda", "Efes",
     ]);
     expect(cells(rows[0])).toEqual(["Zalgiris", "H Baskonia", "1", "86%", "+10.6"]);
-    expect(cells(rows[8])).toEqual(["Maccabi", "A Virtus", "2", "32%", "-4.5"]);
+    expect(cells(rows[8])).toEqual(["Maccabi", "A Virtus", "2", "32%", "−4.5"]);
     expect(cells(rows[15])).toEqual(["Paris", "H Real Madrid", "5", "50%", "0.0"]);
   });
 

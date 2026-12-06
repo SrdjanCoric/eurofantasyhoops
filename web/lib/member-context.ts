@@ -2,6 +2,7 @@
 // numbers: the member file's path under member/ and the few public facts the block's own props
 // function reads (people, clubs, the schedule), with every photo and crest already turned into an
 // address. Built on the server from the checked data; never holds anything from a member file.
+import type { ComparePublic } from "./compare";
 import type { CardClub, PickPerson } from "./round-preview-cards";
 import type { PricesPublic } from "./prices";
 import type { ProjectionsPublic } from "./projections";
@@ -30,7 +31,7 @@ export const imageFrom =
   (file) =>
     file === null ? null : (map[file] ?? null);
 
-export type CompareSource = { data: Pick<SiteData, "players" | "clubs" | "meta">; images: ImageMap };
+export type CompareSource = { data: ComparePublic; images: ImageMap };
 export type ProjectionsSource = { data: ProjectionsPublic; images: ImageMap };
 export type PricesSource = { data: PricesPublic; images: ImageMap };
 export type PicksSource = { people: PickPerson[]; clubs: CardClub[] };
@@ -39,7 +40,8 @@ export type TeammatesSource = { file: string; data: Pick<SiteData, "players" | "
 export type PlayerSources = { shots: ShotsSource; teammates: TeammatesSource };
 
 export function compareSource(data: SiteData, image: Image): CompareSource {
-  return { data: { players: data.players, clubs: data.clubs, meta: data.meta }, images: imageMap(data.players, data.clubs, image) };
+  const injuries = { entries: data.injuries.entries.map(({ player_code, status }) => ({ player_code, status })) };
+  return { data: { players: data.players, clubs: data.clubs, meta: data.meta, injuries }, images: imageMap(data.players, data.clubs, image) };
 }
 
 export function projectionsSource(data: SiteData, image: Image): ProjectionsSource {

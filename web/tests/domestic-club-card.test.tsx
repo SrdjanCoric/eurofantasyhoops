@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -83,6 +85,14 @@ describe("the club page's Domestic league card", () => {
     ]);
     expect(rows[0].querySelector("a")!.getAttribute("href")).toBe("/player/facundo-campazzo/");
     expect(words(rows[0].querySelector("td:nth-child(4) b"))).toBe("12.8");
+  });
+
+  it("writes each name word by word and lets it wrap, so a long name does not push the Pts column off the card", () => {
+    const players = part(built(madrid(gapGames)), "Players")!;
+    const link = players.querySelector("tbody tr a")!;
+    expect([...link.querySelectorAll(".nw")].map((w) => w.textContent)).toEqual(["Facundo", "Campazzo"]);
+    const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+    expect(css).toMatch(/\n#domestic-players td:first-child\{white-space:normal;/);
   });
 
   it("lists each game in the gap oldest first with who played, most minutes first, and who did not", () => {

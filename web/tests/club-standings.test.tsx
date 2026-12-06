@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { builtClub, clubProps, renderClub, text } from "./club-helpers";
@@ -58,6 +60,13 @@ describe("the Standings tab", () => {
     expect(link.querySelector("img")).toHaveAttribute("src", "/images/clubs/oly.png");
   });
 
+  it("puts each name in a box both halves give at least the same width on a phone, so their columns line up", () => {
+    const { tables } = standings();
+    for (const t of tables()) expect([...t.querySelectorAll("tbody td:nth-child(2) a.who > span.tn")]).toHaveLength(10);
+    const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+    expect(css).toContain("@media (max-width:720px){.dt.stand .tn{min-width:84px}}");
+  });
+
   it("highlights this club's row only", () => {
     const { card } = standings();
     const me = [...card().querySelectorAll("tr.me")];
@@ -114,5 +123,25 @@ describe("the Standings tab", () => {
 
     const none = builtClub(clubProps("BAS", (d) => (d.standings.tables.all = [])));
     expect(none.querySelector('[data-fold-id="cl-standings"] .empty-line')!.textContent).toBe("No games played yet.");
+  });
+});
+
+describe("the Standings tables at any width", () => {
+  it("write the club name word by word, so a narrow box wraps it instead of cutting it", () => {
+    const { rows } = standings();
+    const zvezda = rows(0).find((r) => r.textContent!.includes("Crvena Zvezda"))!;
+    expect([...zvezda.querySelectorAll(".tn .nw")].map((w) => w.textContent)).toEqual(["Crvena", "Zvezda"]);
+  });
+
+  it("use tight cells and a wrapping club name, with no fixed name width, so the +/− column stays in the card", () => {
+    const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+    expect(css).toMatch(/\n\.dt\.stand \.tn\{min-width:0;white-space:normal;/);
+    expect(css).not.toMatch(/\.dt\.stand \.tn\{[^}]*(ellipsis|nowrap|[{;]width:84px)/);
+    expect(css).toContain("#tab-standings .dt.stand th,#tab-standings .dt.stand td{padding:7px 6px}");
+    // About 23px tighter again, so neither half reaches the edge fade at 390 or 768px.
+    expect(css).toContain("#tab-standings .dt.stand :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(6)){padding-inline:4px}");
+    expect(css).toContain("#tab-standings .dt.stand :is(th,td):first-child{padding-right:4px}");
+    expect(css).toContain("#tab-standings .dt.stand :is(th,td):last-child{padding-left:4px}");
+    expect(css).toContain("#tab-standings .dt.stand .who{gap:6px}");
   });
 });

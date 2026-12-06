@@ -312,9 +312,9 @@ def test_a_dash_or_empty_injury_cell_gives_no_injury_type():
          "Achilles. Out of rounds 15–16. Expected back on 24 Dec."),
         ("Out", "25 Dec", True, [15, 16, 17], False, {"round": None, "date": "2026-12-25", "season_over": False},
          "Achilles. Out of rounds 15–17. Expected back on 25 Dec."),
-        # No game on or after the date: open-ended.
+        # No game on or after the date: open-ended, and "back on" that date would contradict it.
         ("Out", "12 March 2027", True, [15], True, {"round": None, "date": "2027-03-12", "season_over": False},
-         "Achilles. Out for the rest of the season. Expected back on 12 Mar."),
+         "Achilles. Out for the rest of the season."),
         ("Out", "Unconfirmed", True, [15], True, None, "Achilles. Out with no return date."),
         ("Out", "", True, [15], True, None, "Achilles. Out with no return date."),
         # A club table's duration counts from the as-of day: 4 Dec + 2 weeks = 18 Dec, round 17.
@@ -491,7 +491,9 @@ def test_a_long_injury_cell_is_cut_at_a_word_boundary_to_sixty_characters():
 def test_an_out_claim_returning_after_the_last_game_says_out_for_the_rest_of_the_season():
     entry = entries(row(back="12 March 2027"))["P1"]
 
-    assert entry["note"] == "Achilles. Out for the rest of the season. Expected back on 12 Mar."
+    # The date stays in expected_return; the note does not also say he is expected back.
+    assert entry["note"] == "Achilles. Out for the rest of the season."
+    assert entry["expected_return"]["date"] == "2027-03-12"
 
 
 # --- Second review fixes ---------------------------------------------------------------
@@ -508,9 +510,10 @@ def _open_ended_decider() -> il.Reading:
 @pytest.mark.parametrize(
     "back, text",
     [
-        ("5 Jan", "Knee injury. Out with no return date. Expected back on 5 Jan."),
+        # A date in the year after the season starts carries its year.
+        ("5 Jan", "Knee injury. Out with no return date. Expected back on 5 Jan 2027."),
         ("Round 18", "Knee injury. Out with no return date. Expected back in round 18."),
-        ("12 March 2027", "Knee injury. Out for the rest of the season. Expected back on 12 Mar."),
+        ("12 March 2027", "Knee injury. Out for the rest of the season."),
     ],
 )
 def test_rest_of_the_season_needs_the_return_itself_to_be_after_the_last_game(back, text):

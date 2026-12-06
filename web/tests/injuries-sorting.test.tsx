@@ -123,14 +123,38 @@ describe("clicking a column heading", () => {
   });
 });
 
+describe("a column of words", () => {
+  it("sorts A to Z on the first click and Z to A on the second, and says so", async () => {
+    const page = render();
+    await click(page, "Player");
+    expect(heading(page.mainTable(), "Player")).toHaveAttribute("aria-sort", "ascending");
+    expect(order(page)).toEqual([KONE, ABALDE, JACKSON, PARRA, MIROTIC]);
+    expect(note(page)).toHaveTextContent(/^Sorted by player \(A to Z\),/);
+    await click(page, "Player");
+    expect(heading(page.mainTable(), "Player")).toHaveAttribute("aria-sort", "descending");
+    expect(order(page)).toEqual([MIROTIC, PARRA, JACKSON, ABALDE, KONE]);
+    expect(note(page)).toHaveTextContent(/^Sorted by player \(Z to A\),/);
+    await click(page, "Player");
+    expect(heading(page.mainTable(), "Player")).not.toHaveAttribute("aria-sort");
+  });
+
+  it("while a number column still starts high to low", async () => {
+    const page = render();
+    await click(page, "Club");
+    expect(heading(page.mainTable(), "Club")).toHaveAttribute("aria-sort", "ascending");
+    await click(page, "PIR");
+    expect(heading(page.mainTable(), "PIR")).toHaveAttribute("aria-sort", "descending");
+  });
+});
+
 describe("each column", () => {
   it.each<[string, number, string[]]>([
-    ["Player", 2, [KONE, ABALDE, JACKSON, PARRA, MIROTIC]],
-    ["Club", 1, [MIROTIC, ABALDE, KONE, PARRA, JACKSON]],
-    ["Pos", 2, [PARRA, KONE, MIROTIC, JACKSON, ABALDE]],
+    ["Player", 1, [KONE, ABALDE, JACKSON, PARRA, MIROTIC]],
+    ["Club", 2, [MIROTIC, ABALDE, KONE, PARRA, JACKSON]],
+    ["Pos", 1, [PARRA, KONE, MIROTIC, JACKSON, ABALDE]],
     ["Price", 2, [JACKSON, PARRA, MIROTIC, ABALDE, KONE]],
     ["Status", 2, [JACKSON, ABALDE, PARRA, MIROTIC, KONE]],
-    ["Injury", 2, [KONE, PARRA, ABALDE, JACKSON, MIROTIC]],
+    ["Injury", 1, [KONE, PARRA, ABALDE, JACKSON, MIROTIC]],
     ["Return", 2, [JACKSON, MIROTIC, ABALDE, KONE, PARRA]],
     ["Misses", 2, [ABALDE, JACKSON, MIROTIC, KONE, PARRA]],
     ["Next game", 2, [PARRA, ABALDE, JACKSON, MIROTIC, KONE]],

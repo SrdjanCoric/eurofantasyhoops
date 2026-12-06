@@ -192,15 +192,14 @@ describe("the dashboard card on a phone", () => {
 });
 
 describe("the built dashboard", () => {
-  it("has the card between the filter card and the All players heading, marked as a section that starts closed", () => {
+  it("has the card above the filter card, so the filters sit next to the table they control, marked as a section that starts closed", () => {
     const doc = parse(renderToStaticMarkup(<Home />));
     const card = doc.querySelector('[data-fold-id="dash-domestic"]')!;
     expect(card.getAttribute("data-fold")).toBe("closed");
     expect(words(card.querySelector("h2"))).toContain("Domestic leagues between rounds");
     const filters = doc.querySelector(".players-filters")!;
-    const heading = doc.querySelector(".players-head")!;
-    expect(filters.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(card.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(card.compareDocumentPosition(filters) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(card.closest("#all-players")).toBeNull();
   });
 });
 

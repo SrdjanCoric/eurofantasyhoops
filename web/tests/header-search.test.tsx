@@ -63,7 +63,7 @@ async function search(text: string) {
 const resultLinks = (list: HTMLElement) => within(list).queryAllByRole("link");
 
 describe("the header search list", () => {
-  it("lists matching players, then clubs, as links with image, name and small line", async () => {
+  it("lists matching clubs first when the text starts a club's code or name, then players, as links with image, name and small line", async () => {
     const { list, box } = await search("mil");
     expect(list).toBeVisible();
     expect(box).toHaveAttribute("aria-expanded", "true");
@@ -71,21 +71,32 @@ describe("the header search list", () => {
     expect(box.closest(".search")!.contains(list)).toBe(true);
 
     const headings = Array.from(list.querySelectorAll(".sg-h")).map((h) => h.textContent);
-    expect(headings).toEqual(["Players", "Clubs"]);
+    // "mil" is Milan's code, so the club comes first and Enter opens it.
+    expect(headings).toEqual(["Clubs", "Players"]);
     expect(resultLinks(list).map((a) => [a.lastElementChild!.textContent, a.getAttribute("href")])).toEqual([
+      ["Armani Olimpia MilanMIL", "/club/mil/"],
       ["Miles NorrisBAY · F", "/player/miles-norris/"],
       ["Moses WrightMIL · C", "/player/moses-wright/"],
-      ["Armani Olimpia MilanMIL", "/club/mil/"],
     ]);
-    const [norris, wright, milan] = resultLinks(list);
+    const [milan, norris, wright] = resultLinks(list);
     expect(wright.querySelector("small")).toHaveTextContent(/^MIL · C$/);
     expect(wright.querySelector("img.av")).toHaveAttribute("src", "/images/players/012878.jpg");
     expect(norris.querySelector(".av.ph")).toHaveTextContent(/^MN$/);
     expect(milan.querySelector(".crest.md.ph")).toHaveTextContent(/^MI$/);
-    // The players heading sits before the first player, the clubs heading before the first club.
+    // The clubs heading sits before the first club, the players heading before the first player.
     expect(headings.length).toBe(2);
     const order = Array.from(list.children).map((el) => (el.tagName === "A" ? el.getAttribute("href") : el.textContent));
-    expect(order).toEqual(["Players", "/player/miles-norris/", "/player/moses-wright/", "Clubs", "/club/mil/"]);
+    expect(order).toEqual(["Clubs", "/club/mil/", "Players", "/player/miles-norris/", "/player/moses-wright/"]);
+  });
+
+  it("lists players first when the text only appears inside a club's name", async () => {
+    const { list } = await search("n");
+    expect(Array.from(list.querySelectorAll(".sg-h")).map((h) => h.textContent)).toEqual(["Players", "Clubs"]);
+  });
+
+  it("puts the club first for its code even when its players' small lines match too", async () => {
+    const { list } = await search("oly");
+    expect(resultLinks(list).map((a) => a.getAttribute("href"))).toEqual(["/club/oly/", "/player/sasha-vezenkov/"]);
   });
 
   it("shows a crest picture when the club has one and leaves out a group with no match", async () => {
@@ -127,7 +138,7 @@ describe("opening and closing the header search", () => {
     await user.click(box);
     expect(list).toBeVisible();
     expect(box).toHaveAttribute("aria-expanded", "true");
-    expect(resultLinks(list).map((a) => a.getAttribute("href"))).toEqual(["/player/sasha-vezenkov/", "/club/oly/"]);
+    expect(resultLinks(list).map((a) => a.getAttribute("href"))).toEqual(["/club/oly/", "/player/sasha-vezenkov/"]);
   });
 
   it("moves down the results with the down arrow and stops at the last", async () => {
@@ -157,7 +168,7 @@ describe("opening and closing the header search", () => {
   it("opens the first result on Enter in the box", async () => {
     const { user } = await search("mil");
     await user.keyboard("{Enter}");
-    expect(opened).toEqual(["/player/miles-norris/"]);
+    expect(opened).toEqual(["/club/mil/"]);
   });
 
   it("does nothing on Enter in the box when nothing was found", async () => {
@@ -169,9 +180,9 @@ describe("opening and closing the header search", () => {
   it("opens a result on Enter on it or a click on it", async () => {
     const { user, list } = await search("mil");
     await user.keyboard("{ArrowDown}{ArrowDown}{Enter}");
-    expect(opened).toEqual(["/player/moses-wright/"]);
+    expect(opened).toEqual(["/player/miles-norris/"]);
     await user.click(resultLinks(list)[2]);
-    expect(opened).toEqual(["/player/moses-wright/", "/club/mil/"]);
+    expect(opened).toEqual(["/player/miles-norris/", "/player/moses-wright/"]);
   });
 
   it("keeps the list open while the pointer presses a result, so the click lands", async () => {
@@ -180,7 +191,7 @@ describe("opening and closing the header search", () => {
     expect(list).toBeVisible();
     expect(box).toHaveFocus();
     await user.pointer({ keys: "[/MouseLeft]", target: resultLinks(list)[0] });
-    expect(opened).toEqual(["/player/miles-norris/"]);
+    expect(opened).toEqual(["/club/mil/"]);
   });
 
   it("closes on Escape and gives the focus back to the box, from the box or a result", async () => {

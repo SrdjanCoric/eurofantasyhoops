@@ -139,7 +139,7 @@ def test_bio_values_the_feed_does_not_have_are_null_never_0(season, monkeypatch,
 @pytest.mark.parametrize(
     "spelling, first_names, surname",
     [
-        ("WRIGHT IV, MCKINLEY", "Mckinley", "Wright IV"),
+        ("WRIGHT IV, MCKINLEY", "McKinley", "Wright IV"),
         ("FODZO DADA, MARC-OWEN", "Marc-Owen", "Fodzo Dada"),
         ("BRISSETT, O'SHAE J", "O'Shae J", "Brissett"),
         ("NIKOLA MIROTIC", "Nikola", "Mirotic"),

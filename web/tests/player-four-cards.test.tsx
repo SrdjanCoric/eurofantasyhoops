@@ -85,10 +85,10 @@ function samplePlayers() {
   return { idle, active: data.players.find((p) => p.slug === "moses-wright")! };
 }
 
-describe("the Role minutes trend card", () => {
-  it("is headed as the mock-up and shows its four tiles with the stated rounding", () => {
+describe("the Minutes card", () => {
+  it("is headed Minutes, not a second Role card, and shows its four tiles with the stated rounding", () => {
     const { section, tiles } = card(<PlayerMinutes {...minutesCardProps(MINUTES)} />);
-    expect(section.querySelector("h2")!.textContent).toBe("Role minutes trend");
+    expect(section.querySelector("h2")!.textContent).toBe("Minutes");
     expect(tiles()).toEqual(["Min · last 5=25.0", "Min · season=23.5", "Games started=100%", "+/- per game=−6.4"]);
     expect(section.querySelector(".tile b.neg")!.textContent).toBe("−6.4");
   });
@@ -113,9 +113,9 @@ describe("the Role minutes trend card", () => {
       const el = section.querySelector(".ch .cs")!;
       return [el.textContent, el.className];
     };
-    expect(chip(1.52)).toEqual(["● +1.5", "cs up-t"]);
-    expect(chip(-0.96)).toEqual(["● −1.0", "cs dn-t"]);
-    expect(chip(0.03)).toEqual(["● 0.0", "cs"]);
+    expect(chip(1.52)).toEqual(["● +1.5 min vs season", "cs up-t"]);
+    expect(chip(-0.96)).toEqual(["● −1.0 min vs season", "cs dn-t"]);
+    expect(chip(0.03)).toEqual(["● 0.0 min vs season", "cs"]);
   });
 
   it("has dashes and no chip for a player with no game played", () => {

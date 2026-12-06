@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { clubProps, renderClub, text } from "./club-helpers";
@@ -18,6 +20,22 @@ function roster(width = 1280, props = clubProps()) {
 }
 
 describe("the Roster card", () => {
+  it("writes each name word by word, so a phone wraps it between words instead of cutting the surname", () => {
+    const { card } = roster(390);
+    const link = [...card().querySelectorAll("tbody tr td:first-child a")].find((a) => a.textContent === "Thierry Henry Alves De Souza")!;
+    expect([...link.querySelectorAll(".nw")].map((w) => w.textContent)).toEqual(["Thierry", "Henry", "Alves", "De", "Souza"]);
+    const css = readFileSync(resolve(__dirname, "../app/site.css"), "utf8");
+    const rule = css.match(/#roster-table td:first-child \.who>a\{([^}]*)\}/)![1];
+    expect(rule).not.toMatch(/ellipsis|nowrap/);
+  });
+
+  it("never lets the table squeeze the name column below the name: a set 136px box on a phone, uncut words in any table", () => {
+    const css = readFileSync(resolve(__dirname, "../app/site.css"), "utf8");
+    expect(css).toMatch(/#roster-table td:first-child \.who\{[^}]*;width:136px\}/);
+    expect(css).not.toMatch(/#roster-table td:first-child \.who\{[^}]*max-width/);
+    expect(css).toContain("\n.dt .nw{max-width:none;overflow:visible}");
+  });
+
   it("is headed with the club's short name and the sorting hint", () => {
     const { card } = roster();
     expect(text(card().querySelector("h2"))).toBe("Roster Baskonia");

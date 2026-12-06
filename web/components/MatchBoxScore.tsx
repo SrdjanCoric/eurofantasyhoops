@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import { oneDecimal, whole } from "@/lib/fixtures";
 import { usePhone } from "@/lib/fold";
 import type { BoxCounts, BoxRow, BoxScoreCard, MadeAttempted } from "@/lib/match-page";
 import { nextSort, ordered, type Sort } from "@/lib/player-career";
@@ -22,7 +23,7 @@ const COLUMNS: { key: Key; label: string }[] = [
   { key: "turnovers", label: "TO" },
   { key: "blocks", label: "Blk" },
   { key: "pir", label: "PIR" },
-  { key: "fpt", label: "FPT" },
+  { key: "fpt", label: "Fantasy pts" },
 ];
 const PHONE_ORDER: Key[] = ["name", "fpt", "pir", "points", "seconds", "two", "three", "ft", "rebounds", "assists", "steals", "turnovers", "blocks"];
 
@@ -75,7 +76,7 @@ function countCell(counts: BoxCounts, key: Exclude<Key, "name" | "seconds" | "fp
     case "pir":
       return (
         <td key={key}>
-          <span className="pirchip">{counts.pir}</span>
+          <span className="pirchip">{whole(counts.pir)}</span>
         </td>
       );
     default:
@@ -106,7 +107,7 @@ function PlayerCell({ row, column }: { row: BoxRow; column: Key }) {
     case "fpt":
       return (
         <td>
-          <b>{row.fpt.toFixed(1)}</b>
+          <b>{oneDecimal(row.fpt)}</b>
         </td>
       );
     default:

@@ -53,9 +53,9 @@ export function runs(values: (number | null)[]): number[][] {
 }
 
 /**
- * Which value labels a phone shows. The points are walked highest, lowest, last, first, then the
- * rest oldest to newest; a label is kept only when no kept label sits on the point right before or
- * right after it. Gaps have no label.
+ * Which value labels a phone shows: only the highest, the lowest and the last point, walked in that
+ * order, so labels do not crowd the line. A label is kept only when no kept label sits on the point
+ * right before or right after it. Gaps have no label.
  */
 export function phoneValueLabels(values: (number | null)[]): boolean[] {
   const valued = values.flatMap((v, i) => (v === null ? [] : [i]));
@@ -66,8 +66,6 @@ export function phoneValueLabels(values: (number | null)[]): boolean[] {
     valued[known.indexOf(Math.max(...known))],
     valued[known.indexOf(Math.min(...known))],
     valued[valued.length - 1],
-    valued[0],
-    ...valued,
   ];
   for (const i of new Set(order)) {
     if (!kept[i - 1] && !kept[i + 1]) kept[i] = true;

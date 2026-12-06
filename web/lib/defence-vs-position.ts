@@ -1,11 +1,20 @@
-// The "Defence vs position" clubs table's data, columns and sorting. Every value and rank comes from
-// defence-vs-position.json as `elfantasy site-data` computed it, with the shown name and crest from
-// clubs.json; this module only looks them up, rounds them for display and orders the rows.
+// The "Defence vs position" clubs table and dashboard card: data, columns and sorting. Every value
+// and rank comes from the `pir` block of defence-vs-position.json as `elfantasy site-data` computed
+// it, with the shown name and crest from clubs.json; this module only looks them up, rounds them
+// for display and orders the rows.
 import { nameKey } from "@/lib/all-players";
-import type { DefencePosition, SiteData } from "@/lib/site-data";
+import type { DefencePirKey, DefencePosition, SiteData } from "@/lib/site-data";
+import { clubHref } from "@/lib/standings";
+import { numberText } from "@/lib/minus";
 
 export type Position = "guards" | "forwards" | "centers";
 export const POSITIONS: Position[] = ["guards", "forwards", "centers"];
+
+/**
+ * The table's number columns, in order: PIR allowed, allowed to each position, then PIR scored. The
+ * defence numbers lead so a phone's first screen shows them; PIR scored is an attack number.
+ */
+export const PIR_KEYS: DefencePirKey[] = ["allowed", ...POSITIONS, "scored"];
 
 export type DefenceRow = {
   club: string;
@@ -16,33 +25,37 @@ export type DefenceRow = {
   /** The club's shown abbreviation (clubs.json fantasy_code), for the crest placeholder. */
   abbr: string;
   crest: string | null;
-  guards: DefencePosition;
-  forwards: DefencePosition;
-  centers: DefencePosition;
-  all: number | null;
+  href: string;
+  /** PIR per game and its rank, unrounded; null for a club that has played no game. */
+  pir: Record<DefencePirKey, DefencePosition>;
 };
 
 /** `ranked`: how many clubs hold a rank, which the colour bands are fifths of. */
 export type DefenceProps = { rows: DefenceRow[]; ranked: number };
 
-export type DefenceKey = "club" | Position | `${Position}-rank` | "all";
+export type DefenceKey = "club" | DefencePirKey | `${DefencePirKey}-rank`;
 export type DefenceColumn = { key: DefenceKey; label: string };
 
-const LABEL: Record<Position, string> = { guards: "vs Guards", forwards: "vs Forwards", centers: "vs Centers" };
+const LABEL: Record<DefencePirKey, string> = {
+  scored: "PIR scored",
+  allowed: "PIR allowed",
+  guards: "vs Guards",
+  forwards: "vs Forwards",
+  centers: "vs Centers",
+};
 
 export const DEFENCE_COLUMNS: DefenceColumn[] = [
   { key: "club", label: "Club" },
-  ...POSITIONS.flatMap((p): DefenceColumn[] => [
-    { key: p, label: LABEL[p] },
-    { key: `${p}-rank`, label: "Rank" },
+  ...PIR_KEYS.flatMap((k): DefenceColumn[] => [
+    { key: k, label: LABEL[k] },
+    { key: `${k}-rank`, label: "Rank" },
   ]),
-  { key: "all", label: "All positions" },
 ];
 
 export type DefenceSort = { key: DefenceKey; direction: "descending" | "ascending" };
 
-/** The first order: All positions, high to low. */
-export const DEFENCE_FIRST_SORT: DefenceSort = { key: "all", direction: "descending" };
+/** The first order: PIR allowed, high to low. */
+export const DEFENCE_FIRST_SORT: DefenceSort = { key: "allowed", direction: "descending" };
 
 /** First click: A to Z for Club, 1 first for a Rank column, high to low for a value column. */
 export const defenceFirstDirection = (key: DefenceKey): DefenceSort["direction"] =>
@@ -60,26 +73,23 @@ export function defenceProps(data: SiteData, image: (file: string | null) => str
       nameKey: nameKey(club.short_name),
       abbr: club.fantasy_code,
       crest: image(club.crest_file),
-      guards: r.guards,
-      forwards: r.forwards,
-      centers: r.centers,
-      all: r.all,
+      href: clubHref(r.club),
+      pir: r.pir,
     };
   });
-  return { rows, ranked: rows.filter((r) => r.guards.rank !== null).length };
+  return { rows, ranked: rows.filter((r) => r.pir.allowed.rank !== null).length };
 }
 
 /** The colour band 1 (green, gives up the most) to 5 (red) of a rank: league fifths of the ranked clubs. */
 export const rankBand = (rank: number, ranked: number) => Math.ceil((rank * 5) / ranked);
 
 /** A value as shown: one decimal, or a dash when the club has played no game. */
-export const valueText = (value: number | null) => (value === null ? "–" : value.toFixed(1));
+export const valueText = (value: number | null) => (value === null ? "–" : numberText(value, 1));
 
 function sortValue(row: DefenceRow, key: DefenceKey): number | string | null {
   if (key === "club") return row.nameKey;
-  if (key === "all") return row.all;
-  if (key.endsWith("-rank")) return row[key.slice(0, -"-rank".length) as Position].rank;
-  return row[key as Position].value;
+  if (key.endsWith("-rank")) return row.pir[key.slice(0, -"-rank".length) as DefencePirKey].rank;
+  return row.pir[key as DefencePirKey].value;
 }
 
 /** `rows` sorted by `sort`, unrounded; rows with a dash go last either way, ties keep their order. */
@@ -91,4 +101,32 @@ export function sortDefence(rows: DefenceRow[], sort: DefenceSort): DefenceRow[]
     if (x === null || y === null) return Number(x === null) - Number(y === null);
     return sign * (x < y ? -1 : x > y ? 1 : 0);
   });
+}
+
+/** One club in a top-five list of the dashboard card. */
+export type DefenceTopRow = { club: string; name: string; abbr: string; crest: string | null; href: string; rank: number; value: string };
+export type DefenceTopList = { position: Position; label: string; rows: DefenceTopRow[] };
+export type DefenceCardProps = { lists: DefenceTopList[]; summary: string; empty: string };
+
+export const DEFENCE_CARD_EMPTY = "No games played yet.";
+
+const SHORT: Record<Position, string> = { guards: "G", forwards: "F", centers: "C" };
+
+/**
+ * The dashboard card: for guards, forwards and centers, the five clubs that allow the most PIR per
+ * game, rank 1 first. A club that has played no game holds no rank and is left out.
+ */
+export function defenceCardProps(data: SiteData, image: (file: string | null) => string | null): DefenceCardProps {
+  const { rows } = defenceProps(data, image);
+  const lists = POSITIONS.map((position): DefenceTopList => ({
+    position,
+    label: LABEL[position],
+    rows: rows
+      .filter((r) => r.pir[position].rank !== null)
+      .sort((a, b) => a.pir[position].rank! - b.pir[position].rank!)
+      .slice(0, 5)
+      .map((r) => ({ club: r.club, name: r.name, abbr: r.abbr, crest: r.crest, href: r.href, rank: r.pir[position].rank!, value: valueText(r.pir[position].value) })),
+  }));
+  const tops = lists.filter((l) => l.rows.length > 0).map((l) => `${SHORT[l.position]} ${l.rows[0].abbr} ${l.rows[0].value}`);
+  return { lists, summary: tops.length === 0 ? "No games played yet" : `Most allowed: ${tops.join(" · ")}`, empty: DEFENCE_CARD_EMPTY };
 }

@@ -1,10 +1,12 @@
 // The player comparison page (/compare/): who can be picked, the choice in the page address, the
 // search, and the table, chart, quick-read and rank numbers for the players shown. Every number
 // comes from member/compare.json; names, slugs, clubs and photos from players.json and clubs.json.
+import { tableStatus, type TableStatus } from "./injury-card";
 import { smallPhoto } from "./player-image";
 import { SHOW_PREDICTIONS } from "./predictions";
 import { seasonChip } from "./season";
-import type { CompareData, CompareEntry, CompareNext, ComparePercentileKey, SiteData } from "./site-data";
+import type { CompareData, CompareEntry, CompareNext, ComparePercentileKey, InjuryEntry, SiteData } from "./site-data";
+import { numberText, shownValue as readShown } from "@/lib/minus";
 
 export const SLOTS = 4;
 export const SEARCH_LIMIT = 8;
@@ -24,8 +26,13 @@ export type ComparePlayer = {
   club: { abbreviation: string; shortName: string; crest: string | null };
   /** The fantasy game's abbreviation of his next opponent, or null with no next game. */
   nextOpponent: string | null;
+  /** The one tag after his name, from his injuries.json status: Out, Doubtful or Game-time decision. */
+  status: TableStatus | null;
   stats: CompareEntry;
 };
+
+/** The public facts the page joins to member/compare.json: people, clubs, the season and each listed player's status. */
+export type ComparePublic = Pick<SiteData, "players" | "clubs" | "meta"> & { injuries: { entries: Pick<InjuryEntry, "player_code" | "status">[] } };
 
 export type ComparePageProps = {
   /** "26/27". */
@@ -36,8 +43,9 @@ export type ComparePageProps = {
 };
 
 /** The page's numbers from `compare` (member/compare.json, never read at build time), people and clubs from the public data. */
-export function comparePageProps(data: Pick<SiteData, "players" | "clubs" | "meta">, compare: CompareData, image: (file: string | null) => string | null): ComparePageProps {
+export function comparePageProps(data: ComparePublic, compare: CompareData, image: (file: string | null) => string | null): ComparePageProps {
   const people = new Map(data.players.map((p) => [p.code, p]));
+  const statuses = new Map(data.injuries.entries.map((e) => [e.player_code, e.status]));
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const players = compare.players.flatMap((stats): ComparePlayer[] => {
     const person = people.get(stats.code);
@@ -55,6 +63,7 @@ export function comparePageProps(data: Pick<SiteData, "players" | "clubs" | "met
         position: person.position ? person.position[0] : null,
         club: { abbreviation: club.fantasy_code, shortName: club.short_name, crest: image(club.crest_file) },
         nextOpponent: stats.next ? (clubs.get(stats.next.opponent)?.fantasy_code ?? stats.next.opponent) : null,
+        status: tableStatus(statuses.get(stats.code)),
         stats,
       },
     ];
@@ -110,7 +119,7 @@ export function shownPlayers(slots: Slots, players: ComparePlayer[]): Shown[] {
 }
 
 export const DASH = "—";
-const fixed = (digits: number) => (v: number | null) => (v === null ? DASH : v.toFixed(digits));
+const fixed = (digits: number) => (v: number | null) => (v === null ? DASH : numberText(v, digits));
 const one = fixed(1);
 
 /** "206 cm · 102 kg"; an unknown part is left out. */
@@ -149,7 +158,7 @@ export type TableGroup = { title: string; rows: TableRow[] };
 
 type Stat = { label: string; best: Best; value: (p: ComparePlayer) => number | null; text: (v: number | null) => string };
 
-const pct = (v: number | null) => (v === null ? DASH : `${v.toFixed(1)}%`);
+const pct = (v: number | null) => (v === null ? DASH : `${numberText(v, 1)}%`);
 const FANTASY: Stat[] = [
   { label: "Credits", best: "min", value: (p) => p.stats.credits, text: one },
   { label: "Fantasy points per game", best: "max", value: (p) => p.stats.fantasy_points, text: one },
@@ -169,18 +178,23 @@ const PER_GAME: Stat[] = [
   { label: "Turnovers", best: "min", value: (p) => p.stats.turnovers, text: one },
 ];
 
-/** A shown value as the table prints it, so a highlight and a tie follow what the visitor reads. */
-const shownValue = (stat: Stat, p: ComparePlayer): number | null => {
+/**
+ * A value as the table prints it, read back (the true minus sign included), so a highlight and a
+ * tie follow what the visitor reads.
+ */
+const roundedValue = (stat: Stat, p: ComparePlayer): number | null => {
   const v = stat.value(p);
-  return v === null ? null : Number(stat.text(v).replace("%", ""));
+  return v === null ? null : readShown(stat.text(v).replace("%", ""));
 };
 
 function statRow(stat: Stat, shown: Shown[]): TableRow {
-  const values = shown.map((s) => shownValue(stat, s.player));
   return {
     label: stat.label,
-    cells: values.map((v) => ({ kind: "text", text: stat.text(v) })),
-    best: bestCells(values, stat.best),
+    cells: shown.map((s) => ({ kind: "text", text: stat.text(stat.value(s.player)) })),
+    best: bestCells(
+      shown.map((s) => roundedValue(stat, s.player)),
+      stat.best,
+    ),
   };
 }
 
@@ -231,7 +245,7 @@ export function chartSummary(shown: Shown[]): string {
       if (r.points !== null && (best === null || r.points > best.points)) best = { surname: s.player.surname, points: r.points };
     }
   }
-  return best ? `${best.surname} best at ${best.points.toFixed(1)}` : "";
+  return best ? `${best.surname} best at ${numberText(best.points, 1)}` : "";
 }
 
 export type Tile = { label: string; surname: string };
@@ -244,9 +258,9 @@ type QuickTile = { label: string; best: "max" | "min"; value: (p: ComparePlayer)
 export function quickRead(shown: Shown[]): Tile[] {
   const round = compareRound(shown);
   const all: QuickTile[] = [
-    { label: "Most fantasy points per game", best: "max", value: (p) => shownValue(FANTASY[1], p) },
-    { label: "Most points per credit", best: "max", value: (p) => shownValue(FANTASY[4], p) },
-    { label: "Hottest last 3 games", best: "max", value: (p) => shownValue(FANTASY[2], p) },
+    { label: "Most fantasy points per game", best: "max", value: (p) => roundedValue(FANTASY[1], p) },
+    { label: "Most points per credit", best: "max", value: (p) => roundedValue(FANTASY[4], p) },
+    { label: "Hottest last 3 games", best: "max", value: (p) => roundedValue(FANTASY[2], p) },
     { label: "Easiest next opponent", best: "min", value: (p) => nextIn(p, round)?.difficulty ?? null },
   ];
   const tiles = all.filter((t) => SHOW_PREDICTIONS || t.label !== "Easiest next opponent");

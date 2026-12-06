@@ -5,6 +5,24 @@ import { renderToStaticMarkup } from "react-dom/server";
 import MatchRoute, { dynamicParams, generateMetadata, generateStaticParams } from "@/app/match/[id]/page";
 import { builtMatch, FINAL, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
 
+describe("which games the form strips cover", () => {
+  it("titles the header squares as the five games before this one, and captions them once the game is played", () => {
+    const played = builtMatch(matchProps(FINAL));
+    const squares = played.querySelectorAll(".mhead .tm .form");
+    expect([...squares].map((s) => s.getAttribute("title"))).toEqual(["Last 5 before this game", "Last 5 before this game"]);
+    expect([...played.querySelectorAll(".mhead .tm .fcap")].map((c) => text(c))).toEqual(["Last 5 before this game", "Last 5 before this game"]);
+    const upcoming = builtMatch(matchProps(SCHEDULED));
+    expect(upcoming.querySelector(".mhead .tm .fcap")).toBeNull();
+  });
+
+  it("calls the Comparison tab's row the form now once the game is played", () => {
+    expect(builtMatch(matchProps(FINAL)).body.textContent).toContain("Form now (last 5)");
+    const upcoming = builtMatch(matchProps(SCHEDULED)).body.textContent;
+    expect(upcoming).toContain("Form (last 5)");
+    expect(upcoming).not.toContain("Form now");
+  });
+});
+
 // The visitor's own time zone for this file: far from Central Europe, so the two cannot agree.
 const before = process.env.TZ;
 beforeAll(() => {

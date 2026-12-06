@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AllPlayers from "@/components/AllPlayers";
+import DefenceCard from "@/components/DefenceCard";
 import DomesticLeagues from "@/components/DomesticLeagues";
 import FoldPage from "@/components/FoldPage";
 import InjuryReport from "@/components/InjuryReport";
@@ -28,8 +29,10 @@ export default function Home() {
         <div className="grid">
           <ValueBoard />
           <RoundInNumbers />
+          <DefenceCard />
         </div>
-        <AllPlayers belowFilters={<DomesticLeagues />} />
+        <DomesticLeagues />
+        <AllPlayers />
       </FoldPage>
     </>
   );

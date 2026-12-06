@@ -12,11 +12,15 @@ import {
   sortColumn,
   type ClubPageProps,
 } from "@/lib/club-page";
+import { usePhone } from "@/lib/fold";
+import { numberText } from "@/lib/minus";
 
 const DASH = "–";
 
 /** The Ratings tab's "Rebounds, fouls and free throws" card: every club's shooting, turnover, rebound, foul and free-throw numbers, sortable. */
 export default function ClubFactors({ rows, summary }: ClubPageProps["factors"]) {
+  // A phone shows the short club name, so the numbers fit beside it (as Team ratings does).
+  const phone = usePhone();
   const [sort, setSort] = useState(FACTORS_FIRST_SORT);
   const sorted = sortColumn(rows, sort.direction, (r) => factorValue(r, sort.key));
   return (
@@ -47,12 +51,12 @@ export default function ClubFactors({ rows, summary }: ClubPageProps["factors"])
                 <td>
                   <a className="who" href={r.club.href}>
                     <ClubCrest abbreviation={r.club.abbreviation} src={r.club.crest} />
-                    {r.club.fullName}
+                    {phone ? r.club.name : r.club.fullName}
                   </a>
                 </td>
                 {FACTOR_STATS.map((key) => {
                   const value = r.values[key];
-                  return <td key={key}>{value === null ? DASH : value.toFixed(1)}</td>;
+                  return <td key={key}>{value === null ? DASH : numberText(value, 1)}</td>;
                 })}
               </tr>
             ))}

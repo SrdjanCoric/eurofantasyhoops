@@ -33,7 +33,7 @@ describe("the back link and tab bar", () => {
     const back = main.firstElementChild as HTMLAnchorElement;
     expect(back.tagName).toBe("A");
     expect(back.getAttribute("class")).toBe("backlink");
-    expect(back.textContent).toBe("← Back to standings");
+    expect(back.textContent).toBe("← Back to dashboard");
     expect(back.getAttribute("href")).toBe("/");
   });
 

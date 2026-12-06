@@ -64,6 +64,15 @@ const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
  * The players and clubs whose name or small line holds the query, ignoring case, accents and the
  * spaces around it; best first, at most 8 players and 5 clubs. A blank query finds nothing.
  */
+/**
+ * Whether the Clubs group goes first: the query starts a found club's code ("oly"), its name or a
+ * word of it ("real", "madrid"). Otherwise players come first. The first row is what Enter opens.
+ */
+export function clubsFirst(query: string, clubs: SearchEntry[]): boolean {
+  const q = fold(query.trim());
+  return q !== "" && clubs.some((c) => fold(c.sub).startsWith(q) || place(fold(c.name), q) < 2);
+}
+
 export function matchSearch(query: string, index: SearchEntry[]): { players: SearchEntry[]; clubs: SearchEntry[] } {
   const q = fold(query.trim());
   if (!q) return { players: [], clubs: [] };

@@ -51,6 +51,27 @@ describe("/compare/: the four slots and the page address", () => {
     expect(s.querySelector("button.x")).toHaveAttribute("aria-label", "Remove Sasha Vezenkov");
   });
 
+  it("tags a player Out, Doubtful or Game-time decision after his name, and shows no tag for any other status", () => {
+    const props = compareProps((d) => {
+      const code = (slug: string) => d.players.find((p) => p.slug === slug)!.code;
+      const entry = (slug: string, status: "out" | "doubtful" | "gtd" | "unknown") => ({
+        player_code: code(slug),
+        club: d.players.find((p) => p.slug === slug)!.club,
+        status,
+        note: "",
+        source: { name: "Club", url: null, kind: "report" as const },
+      });
+      d.injuries.entries = [entry(VEZENKOV, "out"), entry(WRIGHT, "doubtful"), entry(HIFI, "gtd"), entry(DIARRA, "unknown")];
+    });
+    const { slot } = renderCompare({ players: FOUR, props });
+    const tag = (n: number) => slot(n).querySelector(".nm .pill");
+    expect(text(tag(1))).toBe("Out");
+    expect(tag(1)).toHaveClass("st-out");
+    expect(text(tag(2))).toBe("Doubtful");
+    expect(text(tag(3))).toBe("Game-time decision");
+    expect(tag(4)).toBeNull();
+  });
+
   it("leaves out an unknown height or weight and shows — for missing credits", () => {
     const props = compareProps(
       editEntry(VEZENKOV, (e) => {

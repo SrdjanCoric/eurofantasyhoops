@@ -22,7 +22,7 @@ const TITLES: Record<string, string> = {
   "Opp D": "Fantasy points a regular (10+ minutes) at his position scores against the next opponent. Lower is harder",
   "Min L3": "Minutes per game, last 3 games",
   "Δ L3": "Last 3 minus season fantasy points. Plus means he is heating up",
-  FPI: "Fantasy ceiling: he beats this in one game out of five",
+  FPI: "Top-fifth score: he has beaten this in about one game out of five",
   "USG%": "Share of his club's attacks he finishes while on court",
   Diff: "Fantasy points minus price",
   "Hit 1×": "Share of games where his fantasy points reached his price",
@@ -142,22 +142,20 @@ describe("the Fantasy analysis button", () => {
     expect(note.lastElementChild).toBe(note.querySelector(".n5"));
   });
 
-  it("from the Defence vs position view goes back to the players table with the analysis view on", async () => {
+  it("hides with the filter bar in the Defence vs position view, and the analysis view is still on on the way back", async () => {
     const v = renderAnalysis();
     const user = userEvent.setup();
+    await user.click(v.toggle());
     await user.click(v.dvp());
     expect(shown(v.table())).toBe(false);
-
-    await user.click(v.toggle());
-
-    expect(shown(v.table())).toBe(true);
-    expect(v.dvp()).toHaveAttribute("aria-pressed", "false");
-    expect(v.toggle()).toHaveAttribute("aria-pressed", "true");
-    expect(v.shownHeaders()).toEqual(ANALYSIS_HEADERS);
+    expect(shown(v.toggle())).toBe(false);
 
     await user.click(v.dvp());
-    await user.click(v.toggle());
+
+    expect(shown(v.table())).toBe(true);
+    expect(shown(v.toggle())).toBe(true);
     expect(v.toggle()).toHaveAttribute("aria-pressed", "true");
+    expect(v.shownHeaders()).toEqual(ANALYSIS_HEADERS);
   });
 
   it("keeps filters, the count, follow stars and the phone 30-row limit in the analysis view", async () => {
@@ -276,10 +274,10 @@ describe("the analysis numbers", () => {
     const v = renderAnalysis(p);
     await userEvent.setup().click(v.toggle());
     expect(v.column("Min L3")).toEqual(["22.6", "9.0", "9.0"]);
-    expect(v.column("FPI")).toEqual(["28.1", "-1.3", "1.0"]);
+    expect(v.column("FPI")).toEqual(["28.1", "−1.3", "1.0"]);
     expect(v.column("USG%")).toEqual(["30.5", "0.0", "1.0"]);
-    expect(v.column("Δ L3")).toEqual(["+0.9", "-2.0", "+0.0"]);
-    expect(v.column("Diff")).toEqual(["+8.2", "-0.1", "-0.0"]);
+    expect(v.column("Δ L3")).toEqual(["+0.9", "−2.0", "+0.0"]);
+    expect(v.column("Diff")).toEqual(["+8.2", "−0.1", "+0.0"]);
     expect(v.column("Hit 1×")).toEqual(["75%", "0%", "100%"]);
     expect(v.column("Hit 1.5×")).toEqual(["50%", "0%", "100%"]);
     const tone = (row: number, label: string) => v.cell(row, label).querySelector("span")?.className ?? "";
@@ -350,7 +348,7 @@ describe("sorting in the analysis view", () => {
     const at = options.indexOf("Sort: last 5");
     expect(options.slice(at + 1, at + 5)).toEqual([
       "Sort: heating up (Δ L3)",
-      "Sort: ceiling (FPI)",
+      "Sort: top-fifth score (FPI)",
       "Sort: usage (USG%)",
       "Sort: easier next opponent",
     ]);
@@ -371,7 +369,7 @@ describe("sorting in the analysis view", () => {
     await user.selectOptions(sortBy, "Sort: heating up (Δ L3)");
     expect(v.names()).toEqual(["P2", "P3", "P1"]);
     expect(sortBy.selectedOptions[0].textContent).toBe("Sort: heating up (Δ L3)");
-    await user.selectOptions(sortBy, "Sort: ceiling (FPI)");
+    await user.selectOptions(sortBy, "Sort: top-fifth score (FPI)");
     expect(v.names()).toEqual(["P1", "P3", "P2"]);
     await user.selectOptions(sortBy, "Sort: usage (USG%)");
     expect(v.names()).toEqual(["P2", "P1", "P3"]);
@@ -393,6 +391,6 @@ describe("sorting in the analysis view", () => {
     await user.click(v.headers()[v.index("FPI")]);
     await user.click(v.toggle());
     expect(v.names()).toEqual(["P1", "P3", "P2"]);
-    expect(v.picker("Sort by")!.selectedOptions[0].textContent).toBe("Sort: ceiling (FPI)");
+    expect(v.picker("Sort by")!.selectedOptions[0].textContent).toBe("Sort: top-fifth score (FPI)");
   });
 });

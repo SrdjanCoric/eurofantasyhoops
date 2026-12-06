@@ -178,14 +178,53 @@ function Ratings({ tiles, summary }: ClubPageProps["ratings"]) {
   );
 }
 
-/** The Overview tab's grid: Upcoming games tall on the left, Form and Club leaders beside it, Team ratings under those two. */
-export default function ClubOverview({ upcoming, form, leaders, ratings }: Pick<ClubPageProps, "upcoming" | "form" | "leaders" | "ratings">) {
+function TeamPir({ tiles, summary }: ClubPageProps["teamPir"]) {
+  return (
+    <CollapsibleSection
+      id="cl-pir"
+      starts="closed"
+      summary={summary}
+      title={
+        <>
+          Team PIR <span className="r">per game</span>
+        </>
+      }
+      titleClassName="ct"
+      headClassName="ch"
+      headExtra={<span className="cs">rank among the clubs</span>}
+      className="card full"
+    >
+      <div className="tiles c5">
+        {tiles.map((t) => (
+          <div className="tile" key={t.label}>
+            <b className="acc">{t.value}</b>
+            <span>{t.label}</span>
+          </div>
+        ))}
+      </div>
+      <p className="foot">
+        PIR its players make, PIR all its opponents make, and PIR opposing guards, forwards and centers make, per game played. Rank 1 is the
+        highest: for what it allows, the weakest defence.
+      </p>
+    </CollapsibleSection>
+  );
+}
+
+/** The Overview tab's grid: Upcoming games tall on the left, Form and Club leaders beside it, Team ratings under those two, Team PIR full width below. */
+export default function ClubOverview({
+  upcoming,
+  form,
+  leaders,
+  ratings,
+  teamPir,
+}: Pick<ClubPageProps, "upcoming" | "form" | "leaders" | "ratings" | "teamPir">) {
   return (
     <div className="ovgrid">
       <Upcoming rows={upcoming} />
       <Form {...form} />
       <Leaders {...leaders} />
       <Ratings {...ratings} />
+      <TeamPir {...teamPir} />
     </div>
   );
 }

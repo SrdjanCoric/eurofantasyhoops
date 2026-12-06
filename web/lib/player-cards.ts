@@ -1,7 +1,8 @@
-// The player page's four small cards: "Role minutes trend", "Consistency", "Shooting
+// The player page's four small cards: "Minutes", "Consistency", "Shooting
 // percentages" and "Splits". The minutes_trend, consistency, shooting and splits blocks of
 // players/<slug>.json hold every number; this module only rounds, formats and colours them.
 import { NO_GAMES, signedOneDecimal } from "@/lib/player-season";
+import { numberText, whole as signedWhole } from "@/lib/minus";
 
 export type MinutesTrendBlock = {
   last5: number | null;
@@ -39,14 +40,14 @@ export type SplitsCardProps = { rows: SplitRow[]; summary: string };
 const MISSING = "—";
 const NONE = NO_GAMES.replace(/\.$/, "");
 
-const decimals = (value: number | null, places: number) => (value === null ? MISSING : value.toFixed(places));
+const decimals = (value: number | null, places: number) => (value === null ? MISSING : numberText(value, places));
 const oneDecimal = (value: number | null) => decimals(value, 1);
-const whole = (value: number | null) => (value === null ? MISSING : String(Math.round(value)));
+const whole = (value: number | null) => (value === null ? MISSING : signedWhole(Math.round(value)));
 const percent = (value: number | null) => (value === null ? MISSING : `${Math.round(value)}%`);
 /** The sign of a value once rounded to one decimal: 0 for "0.0". */
 const roundedSign = (value: number) => Math.sign(Number(value.toFixed(1)));
 
-// ---- Role minutes trend ----
+// ---- Minutes ----
 
 export function minutesCardProps(block: MinutesTrendBlock): MinutesCardProps {
   const pm = block.plus_minus;
@@ -64,7 +65,7 @@ export function minutesCardProps(block: MinutesTrendBlock): MinutesCardProps {
   const size = Math.abs(block.trend).toFixed(1);
   return {
     tiles,
-    chip: { text: `● ${signedOneDecimal(block.trend)}`, tone: sign > 0 ? "up" : sign < 0 ? "down" : null },
+    chip: { text: `● ${signedOneDecimal(block.trend)} min vs season`, tone: sign > 0 ? "up" : sign < 0 ? "down" : null },
     summary: `${tiles[0].value} min over the last 5 · ${sign > 0 ? `up ${size}` : sign < 0 ? `down ${size}` : "no change"}`,
   };
 }
@@ -76,7 +77,7 @@ export function consistencyCardProps(block: ConsistencyBlock): ConsistencyCardPr
   const tiles: Tile[] = [
     { label: "Min PIR", value: whole(block.min_pir) },
     { label: "Max PIR", value: whole(block.max_pir) },
-    { label: "Spread", value: block.spread === null ? MISSING : `±${block.spread.toFixed(1)}` },
+    { label: "Spread", value: block.spread === null ? MISSING : `±${numberText(block.spread, 1)}` },
     { label: "Above average", value: percent(block.above_average_pct) },
   ];
   const [min, max, spread, above] = tiles.map((t) => t.value);
@@ -122,7 +123,7 @@ export function splitsCardProps(block: SplitsBlock): SplitsCardProps {
     return {
       label,
       games: String(split.games),
-      pir: split.pir === null ? null : split.pir.toFixed(1),
+      pir: split.pir === null ? null : numberText(split.pir, 1),
       points: oneDecimal(split.points),
     };
   });

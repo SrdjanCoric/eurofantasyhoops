@@ -103,7 +103,7 @@ describe("the Form trend card", () => {
   it("has a summary line of his last three PIRs, oldest first, skipping missed games", () => {
     expect(trendCardProps(TREND).summary).toBe("PIR 17, 36, 35 in his last 3 games");
     expect(trendCardProps([...TREND, missed(15)]).summary).toBe("PIR 17, 36, 35 in his last 3 games");
-    expect(trendCardProps([game(1, { pir: 9 }), missed(2), game(3, { pir: -2 })]).summary).toBe("PIR 9, -2 in his last 2 games");
+    expect(trendCardProps([game(1, { pir: 9 }), missed(2), game(3, { pir: -2 })]).summary).toBe("PIR 9, −2 in his last 2 games");
     expect(trendCardProps([game(1, { pir: 9 }), missed(2)]).summary).toBe("PIR 9 in his last game");
     expect(trendCardProps([]).summary).toBe("No games played this season");
   });
