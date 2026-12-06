@@ -62,12 +62,19 @@ def ceiling(fantasy_points: list[float]) -> float | None:
     return ordered[low] + (spot - low) * (ordered[high] - ordered[low])
 
 
+def _exact(number: float) -> float:
+    """``number`` without float noise: 1.5 × 8.8 is 13.200000000000001 in floats, but 13.2."""
+    return round(number, 9)
+
+
 def value(fantasy_points: list[float], credits: float | None) -> dict:
-    """``price_difference``, ``hit_rate_1x`` and ``hit_rate_1_5x`` against his current credits; None without credits."""
+    """``price_difference``, ``hit_rate_1x`` and ``hit_rate_1_5x`` against his current credits; None without credits.
+
+    A game exactly on the line reaches it."""
     if credits is None:
         return {"price_difference": None, "hit_rate_1x": None, "hit_rate_1_5x": None}
     count = len(fantasy_points)
-    reached = lambda bar: 100 * sum(1 for f in fantasy_points if f >= bar) / count
+    reached = lambda bar: 100 * sum(1 for f in fantasy_points if _exact(f) >= _exact(bar)) / count
     return {
         "price_difference": sum(fantasy_points) / count - credits,
         "hit_rate_1x": reached(credits),
