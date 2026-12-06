@@ -18,11 +18,14 @@ from test_site_data_value_board import ABASS, LONATI, with_prices
 from test_site_player_fantasy_points import abass, game_line, points, row, season  # noqa: F401  (fixture)
 from test_site_player_profile import SCHEMA, player_file, slugs
 
+from elfantasy import player_cards
+
 MINUTES_TREND = ["last5", "season", "started_pct", "plus_minus", "trend"]
 CONSISTENCY = ["captain_score", "min_pir", "max_pir", "spread", "above_average_pct"]
 SHOOTING = ["points_per_shot", "two_pct", "three_pct", "ft_pct", "true_shooting_pct", "effective_fg_pct"]
-SPLIT = ["games", "pir", "points"]
-SPLITS = ["home", "away", "wins", "losses"]
+SPLIT = ["games", "pir", "points", "fantasy_points"]
+SPLITS = ["home", "away", "wins", "losses", "starter", "bench", "top_half", "bottom_half"]
+EMPTY_SPLIT = {"games": 0, "pir": None, "points": None, "fantasy_points": None}
 
 
 def block(out, name: str, code: str = ABASS):
@@ -76,7 +79,7 @@ def test_a_player_with_no_game_played_has_null_in_every_card(season, monkeypatch
     assert block(out, "minutes_trend", LONATI) == dict.fromkeys(MINUTES_TREND)
     assert block(out, "consistency", LONATI) == dict.fromkeys(CONSISTENCY)
     assert block(out, "shooting", LONATI) == dict.fromkeys(SHOOTING)
-    assert block(out, "splits", LONATI) == {s: {"games": 0, "pir": None, "points": None} for s in SPLITS}
+    assert block(out, "splits", LONATI) == {s: EMPTY_SPLIT for s in SPLITS}
 
 
 # ---- consistency ----
@@ -147,34 +150,82 @@ def test_a_shot_he_never_took_gives_0(season, monkeypatch, tmp_path):
 # ---- splits ----
 
 
-def test_the_splits_are_home_away_wins_and_losses_in_that_order(season, monkeypatch, tmp_path):
-    lines = [abass(r, pir=float(3 * r), points=float(r)) for r in range(1, 9)]
+def halves(out) -> tuple[set[str], set[str]]:
+    """The clubs in places 1 to half the clubs (rounded down) of the exported table, and the rest."""
+    table = test_site_data.read(out, "standings")["tables"]["all"]
+    cut = len(table) // 2
+    return {r["club"] for r in table if r["position"] <= cut}, {r["club"] for r in table if r["position"] > cut}
+
+
+def test_the_splits_are_in_table_order_and_each_keeps_its_own_games(season, monkeypatch, tmp_path):
+    lines = [
+        abass(r, pir=float(3 * r - 7), points=float(r), started=r % 3 != 0)
+        for r in range(1, 13)
+    ]
     out = run(season, monkeypatch, tmp_path, lines)
 
+    top, bottom = halves(out)
     splits = block(out, "splits")
     assert list(splits) == SPLITS
     assert all(list(s) == SPLIT for s in splits.values())
-    for split, keep in zip(splits.values(), (
+    keeps = (
         lambda l: l.home, lambda l: not l.home, lambda l: l.won, lambda l: not l.won,
-    )):
+        lambda l: l.started, lambda l: not l.started,
+        lambda l: l.opponent in top, lambda l: l.opponent in bottom,
+    )
+    for name, keep in zip(SPLITS, keeps):
         games = [line for line in lines if keep(line)]
-        assert split["games"] == len(games)
-        if games:
-            assert split["pir"] == pytest.approx(sum(l.pir for l in games) / len(games))
-            assert split["points"] == pytest.approx(sum(l.points for l in games) / len(games))
-    assert splits["home"]["games"] + splits["away"]["games"] == splits["wins"]["games"] + splits["losses"]["games"] == 8
+        split = splits[name]
+        assert split["games"] == len(games), name
+        assert games, f"the sample season leaves {name} empty"
+        assert split["pir"] == pytest.approx(sum(l.pir for l in games) / len(games))
+        assert split["points"] == pytest.approx(sum(l.points for l in games) / len(games))
+        assert split["fantasy_points"] == pytest.approx(sum(points(l.pir, l.won) for l in games) / len(games))
+    for pair in (("home", "away"), ("wins", "losses"), ("starter", "bench"), ("top_half", "bottom_half")):
+        assert sum(splits[s]["games"] for s in pair) == 12
 
 
 def test_a_split_with_no_games_has_0_games_and_no_averages(season, monkeypatch, tmp_path):
-    line = abass(1, pir=12.0, points=9.0)
+    line = abass(1, pir=-12.0, points=9.0, started=True)
     out = run(season, monkeypatch, tmp_path, [line])
 
-    played = ("home" if line.home else "away", "wins" if line.won else "losses")
+    top, _ = halves(out)
+    played = {
+        "home" if line.home else "away", "wins" if line.won else "losses", "starter",
+        "top_half" if line.opponent in top else "bottom_half",
+    }
     for name, split in block(out, "splits").items():
         if name in played:
-            assert split == {"games": 1, "pir": 12.0, "points": 9.0}
+            assert split == {"games": 1, "pir": -12.0, "points": 9.0, "fantasy_points": points(-12.0, line.won)}
         else:
-            assert split == {"games": 0, "pir": None, "points": None}
+            assert split == EMPTY_SPLIT
+
+
+def test_the_halves_use_places_not_records_and_a_club_missing_from_the_table_is_in_neither(
+    season, monkeypatch, tmp_path,
+):
+    lines = [abass(r) for r in range(1, 9)]
+    out = run(season, monkeypatch, tmp_path, lines)
+    players = test_site_data.read(out, "players")["players"]
+    all_players = test_site_data.read(out, "all-players")
+    standings = test_site_data.read(out, "standings")
+    # A table of five clubs, all level on record, in an order of our choosing: places 1 and 2 are the
+    # top half. His last opponent is left out of it.
+    opponents = list(dict.fromkeys(line.opponent for line in lines))
+    missing = lines[-1].opponent
+    clubs = [c for c in opponents if c != missing][:5]
+    assert len(clubs) == 5
+    flat = {**standings["tables"]["all"][0], "wins": 0, "losses": 0}
+    standings["tables"]["all"] = [{**flat, "club": c, "position": i} for i, c in enumerate(reversed(clubs), 1)]
+    clubs = clubs[::-1]
+
+    splits = player_cards.build(players, {ABASS: lines}, all_players, standings)[ABASS]["splits"]
+
+    assert splits["top_half"]["games"] == sum(l.opponent in clubs[:2] for l in lines)
+    assert splits["bottom_half"]["games"] == sum(l.opponent in clubs[2:] for l in lines)
+    assert splits["top_half"]["games"] + splits["bottom_half"]["games"] == sum(l.opponent != missing and l.opponent in clubs for l in lines)
+    assert splits["top_half"]["games"] + splits["bottom_half"]["games"] < len(lines)
+    assert splits["home"]["games"] + splits["away"]["games"] == len(lines)
 
 
 # ---- shape ----
@@ -202,7 +253,7 @@ def empty_doc() -> dict:
         "minutes_trend": dict.fromkeys(MINUTES_TREND),
         "consistency": dict.fromkeys(CONSISTENCY),
         "shooting": dict.fromkeys(SHOOTING),
-        "splits": {s: {"games": 0, "pir": None, "points": None} for s in SPLITS},
+        "splits": {s: dict(EMPTY_SPLIT) for s in SPLITS},
         "role_profile": {
             "ranked": False,
             "scores": dict.fromkeys(SCHEMA["properties"]["role_profile"]["properties"]["scores"]["required"]),

@@ -434,22 +434,50 @@
   "home": {
    "games": 7,
    "pir": 2.5714285714285716,
-   "points": 3.2857142857142856
+   "points": 3.2857142857142856,
+   "fantasy_points": 2.8857142857142857
   },
   "away": {
    "games": 5,
    "pir": 3.8,
-   "points": 3.0
+   "points": 3.0,
+   "fantasy_points": 4.0600000000000005
   },
   "wins": {
    "games": 8,
    "pir": 3.375,
-   "points": 3.375
+   "points": 3.375,
+   "fantasy_points": 3.8125000000000004
   },
   "losses": {
    "games": 4,
    "pir": 2.5,
-   "points": 2.75
+   "points": 2.75,
+   "fantasy_points": 2.5
+  },
+  "starter": {
+   "games": 0,
+   "pir": null,
+   "points": null,
+   "fantasy_points": null
+  },
+  "bench": {
+   "games": 12,
+   "pir": 3.0833333333333335,
+   "points": 3.1666666666666665,
+   "fantasy_points": 3.375
+  },
+  "top_half": {
+   "games": 4,
+   "pir": 0.0,
+   "points": 2.75,
+   "fantasy_points": 0.07499999999999996
+  },
+  "bottom_half": {
+   "games": 8,
+   "pir": 4.625,
+   "points": 3.375,
+   "fantasy_points": 5.025
   }
  },
  "role_profile": {

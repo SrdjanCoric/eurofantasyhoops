@@ -1063,10 +1063,17 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 #career-table td:first-child,#opponents-table td:first-child{font-weight:700}
 /* Splits and Against each opponent fit their narrow card (about 223px and 494px from 1101px) whole
    rather than hiding their last column under the edge fade: 5px cells and 2px at the card edges for
-   Splits (about 56px less), 8px cells for the opponents (about 32px less). At any width. */
-#splits-table th,#splits-table td{padding-inline:5px}
+   Splits (about 56px less), 8px cells for the opponents (about 32px less). */
+#splits-table th,#splits-table td{padding-inline:3px}
+#splits-table th{font-size:10.5px;letter-spacing:0}
+#splits-table .pirchip{min-width:0;padding-inline:5px}
 #splits-table th:first-child,#splits-table td:first-child{padding-left:2px}
 #splits-table th:last-child,#splits-table td:last-child{padding-right:2px}
+/* With the FPT column the Splits labels may wrap and the small sample note sits under its label, in
+   the compact tag of the players table. The tag wraps onto two lines so the first column stays narrow
+   and all five columns fit the 223px card from 1101px up. */
+#splits-table td:first-child{white-space:normal}
+#splits-table td:first-child .tag-small{display:block;width:fit-content;margin-top:3px;white-space:normal;font-size:10px;line-height:1.45;padding:0 3px;letter-spacing:0;border-radius:5px}
 #opponents-table th,#opponents-table td{padding-inline:8px}
 .dt .live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:2px}
 .dt tr.total td{font-weight:800;color:var(--ink)}

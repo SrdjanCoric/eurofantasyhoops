@@ -1,10 +1,12 @@
 """The ``minutes_trend``, ``consistency``, ``shooting`` and ``splits`` blocks of ``players/<slug>.json``.
 
 The four small cards of the player page. A game played is a box-score line with more than 0
-minutes this season, for any club; every average is over games played. Numbers that are also on
-his ``all-players.json`` row (season minutes, average fantasy points, average PIR and the six
-shooting numbers) are taken from that row, so both pages show one computation. Every number is
-exported unrounded; a player with no game played has ``null`` everywhere and 0 games per split.
+minutes this season, for any club; every average is over games played. The top and bottom half
+splits read one table, the overall standings at export time, for every game of the season.
+Numbers that are also on his ``all-players.json`` row (season minutes, average fantasy points,
+average PIR and the six shooting numbers) are taken from that row, so both pages show one
+computation. Every number is exported unrounded; a player with no game played has ``null``
+everywhere and 0 games per split.
 """
 
 from __future__ import annotations
@@ -18,12 +20,14 @@ MIN_GAMES = 5
 
 SHOOTING = ("points_per_shot", "two_pct", "three_pct", "ft_pct", "true_shooting_pct", "effective_fg_pct")
 
-#: The splits, in the table's order, with the games each one keeps.
+#: The splits that need no standings, in the table's order, with the games each one keeps.
 SPLITS = (
     ("home", lambda line: line.home),
     ("away", lambda line: not line.home),
     ("wins", lambda line: line.won),
     ("losses", lambda line: not line.won),
+    ("starter", lambda line: line.started),
+    ("bench", lambda line: not line.started),
 )
 
 
@@ -75,16 +79,40 @@ def _split(games: list[Line]) -> dict:
         "games": len(games),
         "pir": _mean([line.pir for line in games]),
         "points": _mean([line.points for line in games]),
+        "fantasy_points": _mean([line.game_points for line in games]),
     }
 
 
-def build(players: list[dict], played: dict[str, list[Line]], all_players: dict) -> dict[str, dict]:
+def _halves(standings_doc: dict) -> tuple[set[str], set[str]]:
+    """The clubs in places 1 to half the clubs (rounded down) of the overall table, and the rest."""
+    table = standings_doc["tables"]["all"]
+    cut = len(table) // 2
+    return (
+        {row["club"] for row in table if row["position"] <= cut},
+        {row["club"] for row in table if row["position"] > cut},
+    )
+
+
+def _splits(his: list[Line], top: set[str], bottom: set[str]) -> dict:
+    keeps = (
+        *SPLITS,
+        ("top_half", lambda line: line.opponent in top),
+        ("bottom_half", lambda line: line.opponent in bottom),
+    )
+    return {name: _split([line for line in his if keep(line)]) for name, keep in keeps}
+
+
+def build(
+    players: list[dict], played: dict[str, list[Line]], all_players: dict, standings_doc: dict,
+) -> dict[str, dict]:
     """Each player's four blocks, as ``code -> {"minutes_trend": ..., ...}``.
 
-    ``played`` holds his games played oldest first (:func:`.all_players.played_games`) and
-    ``all_players`` is the content of ``all-players.json``.
+    ``played`` holds his games played oldest first (:func:`.all_players.played_games`),
+    ``all_players`` is the content of ``all-players.json`` and ``standings_doc`` that of
+    ``standings.json``. A game against a club missing from its table is in neither half.
     """
     rows = {r["code"]: r for r in all_players["players"]}
+    top, bottom = _halves(standings_doc)
     out = {}
     for player in players:
         code = player["code"]
@@ -93,6 +121,6 @@ def build(players: list[dict], played: dict[str, list[Line]], all_players: dict)
             "minutes_trend": _minutes_trend(his, row),
             "consistency": _consistency(his, row),
             "shooting": {key: row[key] if row else None for key in SHOOTING},
-            "splits": {name: _split([line for line in his if keep(line)]) for name, keep in SPLITS},
+            "splits": _splits(his, top, bottom),
         }
     return out

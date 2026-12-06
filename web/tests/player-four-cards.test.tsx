@@ -46,11 +46,18 @@ const SHOOTING: ShootingBlock = {
   effective_fg_pct: 60.37,
 };
 const SPLITS: SplitsBlock = {
-  home: { games: 8, pir: 14.625, points: 10.875 },
-  away: { games: 6, pir: 19.1666, points: 16.6666 },
-  wins: { games: 4, pir: 26, points: 18 },
-  losses: { games: 10, pir: 12.8, points: 11.5 },
+  home: { games: 8, pir: 14.625, points: 10.875, fantasy_points: 15.4875 },
+  away: { games: 6, pir: 19.1666, points: 16.6666, fantasy_points: 20.8571 },
+  wins: { games: 4, pir: 26, points: 18, fantasy_points: 28.6 },
+  losses: { games: 10, pir: 12.8, points: 11.5, fantasy_points: 12.8 },
+  starter: { games: 12, pir: 17.96, points: 14.04, fantasy_points: 18.81 },
+  bench: { games: 2, pir: 6.5, points: 4, fantasy_points: 7.15 },
+  top_half: { games: 9, pir: 13.3333, points: 11.2222, fantasy_points: 13.9222 },
+  bottom_half: { games: 5, pir: 22.8333, points: 17.5, fantasy_points: 24.1 },
 };
+/** The sample standings: 20 clubs, after round 15. */
+const STANDINGS = sampleData().standings;
+const NO_TABLE = { ...STANDINGS, after_round: null };
 const NO_MINUTES: MinutesTrendBlock = { last5: null, season: null, started_pct: null, plus_minus: null, trend: null };
 const NO_CONSISTENCY: ConsistencyBlock = { captain_score: null, min_pir: null, max_pir: null, spread: null, above_average_pct: null };
 const NO_SHOOTING: ShootingBlock = {
@@ -61,8 +68,17 @@ const NO_SHOOTING: ShootingBlock = {
   true_shooting_pct: null,
   effective_fg_pct: null,
 };
-const EMPTY_SPLIT = { games: 0, pir: null, points: null };
-const NO_SPLITS: SplitsBlock = { home: EMPTY_SPLIT, away: EMPTY_SPLIT, wins: EMPTY_SPLIT, losses: EMPTY_SPLIT };
+const EMPTY_SPLIT = { games: 0, pir: null, points: null, fantasy_points: null };
+const NO_SPLITS: SplitsBlock = {
+  home: EMPTY_SPLIT,
+  away: EMPTY_SPLIT,
+  wins: EMPTY_SPLIT,
+  losses: EMPTY_SPLIT,
+  starter: EMPTY_SPLIT,
+  bench: EMPTY_SPLIT,
+  top_half: EMPTY_SPLIT,
+  bottom_half: EMPTY_SPLIT,
+};
 
 const image = (file: string | null) => (file === null ? null : `/${file}`);
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
@@ -158,36 +174,71 @@ describe("the Shooting percentages card", () => {
 });
 
 describe("the Splits card", () => {
-  it("is headed as the mock-up and shows the four rows in order with PIR in the chip", () => {
-    const { section } = card(<PlayerSplits {...splitsCardProps(SPLITS)} />);
+  const cells = (section: Element) =>
+    [...section.querySelectorAll("tbody tr")].map((r) => [...r.querySelectorAll("td")].map((td) => td.textContent));
+
+  it("is headed as the mock-up and shows the eight rows in order with PIR in the chip and an FPT column", () => {
+    const { section } = card(<PlayerSplits {...splitsCardProps(SPLITS, STANDINGS)} />);
     expect(section.querySelector("h2")!.textContent).toBe("Splits home/away · wins/losses");
     expect(section.querySelector(".ch .cs")!.textContent).toBe("PIR · PTS");
-    expect([...section.querySelectorAll("thead th")].map((h) => h.textContent)).toEqual(["Split", "Games", "PIR", "PTS"]);
-    const rows = [...section.querySelectorAll("tbody tr")].map((r) => [...r.querySelectorAll("td")].map((td) => td.textContent));
-    expect(rows).toEqual([
-      ["Home", "8", "14.6", "10.9"],
-      ["Away", "6", "19.2", "16.7"],
-      ["In wins", "4", "26.0", "18.0"],
-      ["In losses", "10", "12.8", "11.5"],
+    expect([...section.querySelectorAll("thead th")].map((h) => h.textContent)).toEqual(["Split", "Games", "PIR", "PTS", "FPT"]);
+    expect(cells(section)).toEqual([
+      ["Home", "8", "14.6", "10.9", "15.5"],
+      ["Away", "6", "19.2", "16.7", "20.9"],
+      ["In wins", "4", "26.0", "18.0", "28.6"],
+      ["In losses", "10", "12.8", "11.5", "12.8"],
+      ["As starter", "12", "18.0", "14.0", "18.8"],
+      ["Off the bench small sample", "2", "6.5", "4.0", "7.2"],
+      ["Vs top half", "9", "13.3", "11.2", "13.9"],
+      ["Vs bottom half", "5", "22.8", "17.5", "24.1"],
     ]);
     expect(section.querySelector("tbody tr td:nth-child(3) .pirchip")!.textContent).toBe("14.6");
     expect(section.querySelector("table")!.className).toBe("dt plain");
   });
 
+  it("names the standings the halves use in one line under the table", () => {
+    const { section } = card(<PlayerSplits {...splitsCardProps(SPLITS, STANDINGS)} />);
+    const line = section.querySelector(".tw + p.foot")!;
+    expect(line.textContent).toBe("Top half: places 1–10 after round 15.");
+    const odd = { ...STANDINGS, after_round: 3, tables: { ...STANDINGS.tables, all: STANDINGS.tables.all.slice(0, 7) } };
+    expect(splitsCardProps(SPLITS, odd).standings).toBe("Top half: places 1–3 after round 3.");
+  });
+
+  it("marks a row of 1 or 2 games with a small sample note, and no row of 0 or 3 games", () => {
+    const one = { games: 1, pir: 9, points: 7, fantasy_points: 9.9 };
+    const three = { games: 3, pir: 9, points: 7, fantasy_points: 9.9 };
+    const { section } = card(<PlayerSplits {...splitsCardProps({ ...SPLITS, wins: one, losses: three, top_half: EMPTY_SPLIT }, STANDINGS)} />);
+    const notes = [...section.querySelectorAll("tbody tr")].map((r) => r.querySelector("td:first-child .tag-small")?.textContent ?? null);
+    expect(notes).toEqual([null, null, "small sample", null, null, "small sample", null, null]);
+  });
+
+  it("lets a label wrap and puts the small sample note under it, so the five columns fit the card", () => {
+    const css = readFileSync(path.resolve("app", "site.css"), "utf8").replace(/\s+/g, "");
+    expect(css).toContain("#splits-tabletd:first-child{white-space:normal}");
+    expect(css).toContain("#splits-tabletd:first-child.tag-small{display:block;width:fit-content;margin-top:3px;white-space:normal;font-size:10px;line-height:1.45;padding:03px;letter-spacing:0;border-radius:5px}");
+  });
+
   it("shows 0 and dashes for a split with no games, and does not sort", () => {
-    const { section } = card(<PlayerSplits {...splitsCardProps({ ...SPLITS, wins: EMPTY_SPLIT })} />);
-    const wins = [...section.querySelectorAll("tbody tr")][2];
-    expect([...wins.querySelectorAll("td")].map((td) => td.textContent)).toEqual(["In wins", "0", "—", "—"]);
+    const { section } = card(<PlayerSplits {...splitsCardProps({ ...SPLITS, wins: EMPTY_SPLIT }, STANDINGS)} />);
+    expect(cells(section)[2]).toEqual(["In wins", "0", "—", "—", "—"]);
     expect(section.querySelector("th[aria-sort]")).toBeNull();
     (section.querySelector("thead th:nth-child(3)") as HTMLElement).click();
     expect(section.querySelector("tbody tr td")!.textContent).toBe("Home");
   });
 
+  it("leaves out the half rows and the standings line when no game has been played", () => {
+    const { section } = card(<PlayerSplits {...splitsCardProps(NO_SPLITS, NO_TABLE)} />);
+    expect(cells(section).map((r) => r[0])).toEqual(["Home", "Away", "In wins", "In losses", "As starter", "Off the bench"]);
+    expect(section.querySelector("p.foot")).toBeNull();
+  });
+
   it("has the summary line: home and away, the higher PIR first, a split with no games left out", () => {
-    expect(splitsCardProps(SPLITS).summary).toBe("Away 19.2 PIR · home 14.6");
-    expect(splitsCardProps({ ...SPLITS, away: { games: 6, pir: 9, points: 5 } }).summary).toBe("Home 14.6 PIR · away 9.0");
-    expect(splitsCardProps({ ...SPLITS, home: EMPTY_SPLIT }).summary).toBe("Away 19.2 PIR");
-    expect(splitsCardProps(NO_SPLITS).summary).toBe("No games played this season");
+    expect(splitsCardProps(SPLITS, STANDINGS).summary).toBe("Away 19.2 PIR · home 14.6");
+    expect(splitsCardProps({ ...SPLITS, away: { games: 6, pir: 9, points: 5, fantasy_points: 9 } }, STANDINGS).summary).toBe(
+      "Home 14.6 PIR · away 9.0",
+    );
+    expect(splitsCardProps({ ...SPLITS, home: EMPTY_SPLIT }, STANDINGS).summary).toBe("Away 19.2 PIR");
+    expect(splitsCardProps(NO_SPLITS, STANDINGS).summary).toBe("No games played this season");
   });
 });
 
@@ -209,7 +260,7 @@ describe("the four cards on the player page", () => {
     const file = readPlayerFile("moses-wright", SAMPLE);
     expect(file.consistency.spread).not.toBeNull();
     const text = (await route("moses-wright")).body.textContent!;
-    for (const label of ["Above average", "Games started", "Points per shot", "eFG%", "In losses"]) expect(text).toContain(label);
+    for (const label of ["Above average", "Games started", "Points per shot", "eFG%", "In losses", "Vs bottom half"]) expect(text).toContain(label);
   });
 
   it("show dashes, 0 games and no pill or chip for a player with no game played", async () => {
@@ -222,7 +273,8 @@ describe("the four cards on the player page", () => {
     expect(section("pl-minutes").querySelector(".ch .cs")).toBeNull();
     expect(section("pl-consistency").querySelector(".ch .tag")).toBeNull();
     const rows = [...section("pl-splits").querySelectorAll("tbody tr")].map((r) => [...r.querySelectorAll("td")].slice(1).map((td) => td.textContent));
-    expect(rows).toEqual(Array(4).fill(["0", "—", "—"]));
+    expect(rows).toEqual(Array(8).fill(["0", "—", "—", "—"]));
+    expect(section("pl-splits").querySelector("p.foot")!.textContent).toBe("Top half: places 1–10 after round 15.");
   });
 
   it("start closed on a phone, each with its summary line from the live data, and remember the visitor's choice", () => {

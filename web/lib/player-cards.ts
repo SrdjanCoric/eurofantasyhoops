@@ -3,6 +3,7 @@
 // players/<slug>.json hold every number; this module only rounds, formats and colours them.
 import { NO_GAMES, signedOneDecimal } from "@/lib/player-season";
 import { numberText, whole as signedWhole } from "@/lib/minus";
+import type { Standings } from "@/lib/site-data";
 
 export type MinutesTrendBlock = {
   last5: number | null;
@@ -26,16 +27,26 @@ export type ShootingBlock = {
   true_shooting_pct: number | null;
   effective_fg_pct: number | null;
 };
-export type Split = { games: number; pir: number | null; points: number | null };
-export type SplitsBlock = { home: Split; away: Split; wins: Split; losses: Split };
+export type Split = { games: number; pir: number | null; points: number | null; fantasy_points: number | null };
+export type SplitsBlock = {
+  home: Split;
+  away: Split;
+  wins: Split;
+  losses: Split;
+  starter: Split;
+  bench: Split;
+  top_half: Split;
+  bottom_half: Split;
+};
 
 export type Tile = { label: string; value: string; tone?: "pos" | "neg"; wide?: boolean };
 export type TrendChip = { text: string; tone: "up" | "down" | null };
 export type MinutesCardProps = { tiles: Tile[]; chip: TrendChip | null; summary: string };
 export type ConsistencyCardProps = { tiles: Tile[]; summary: string };
 export type ShootingCardProps = { tiles: Tile[]; summary: string };
-export type SplitRow = { label: string; games: string; pir: string | null; points: string };
-export type SplitsCardProps = { rows: SplitRow[]; summary: string };
+export type SplitRow = { label: string; games: string; pir: string | null; points: string; fantasyPoints: string; smallSample: boolean };
+/** `standings` is the line naming the table the half rows use; null, with no half rows, before any game is played. */
+export type SplitsCardProps = { rows: SplitRow[]; summary: string; standings: string | null };
 
 const MISSING = "—";
 const NONE = NO_GAMES.replace(/\.$/, "");
@@ -114,17 +125,31 @@ const SPLIT_ROWS: { key: keyof SplitsBlock; label: string }[] = [
   { key: "away", label: "Away" },
   { key: "wins", label: "In wins" },
   { key: "losses", label: "In losses" },
+  { key: "starter", label: "As starter" },
+  { key: "bench", label: "Off the bench" },
+  { key: "top_half", label: "Vs top half" },
+  { key: "bottom_half", label: "Vs bottom half" },
 ];
+const HALVES: (keyof SplitsBlock)[] = ["top_half", "bottom_half"];
+/** A split of 1 or 2 games carries a "small sample" note. */
+const SMALL_SAMPLE_BELOW = 3;
 
-/** Four fixed rows; the summary puts home and away with the higher PIR first, home first on a tie. */
-export function splitsCardProps(block: SplitsBlock): SplitsCardProps {
-  const rows = SPLIT_ROWS.map(({ key, label }) => {
+/**
+ * Fixed rows, the half rows only once the standings have a table; the summary puts home and away
+ * with the higher PIR first, home first on a tie.
+ */
+export function splitsCardProps(block: SplitsBlock, standings: Standings): SplitsCardProps {
+  const played = standings.after_round !== null;
+  const shown = SPLIT_ROWS.filter(({ key }) => played || !HALVES.includes(key));
+  const rows = shown.map(({ key, label }) => {
     const split = block[key];
     return {
       label,
       games: String(split.games),
       pir: split.pir === null ? null : numberText(split.pir, 1),
       points: oneDecimal(split.points),
+      fantasyPoints: oneDecimal(split.fantasy_points),
+      smallSample: split.games > 0 && split.games < SMALL_SAMPLE_BELOW,
     };
   });
   const sides = rows
@@ -136,5 +161,6 @@ export function splitsCardProps(block: SplitsBlock): SplitsCardProps {
     sides.length === 0
       ? NONE
       : sides.map(({ row }, i) => (i === 0 ? `${row.label} ${row.pir} PIR` : `${row.label.toLowerCase()} ${row.pir}`)).join(" · ");
-  return { rows, summary };
+  const half = Math.floor(standings.tables.all.length / 2);
+  return { rows, summary, standings: played ? `Top half: places 1–${half} after round ${standings.after_round}.` : null };
 }

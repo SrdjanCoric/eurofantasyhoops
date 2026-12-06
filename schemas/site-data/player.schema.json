@@ -158,14 +158,18 @@
     },
     "splits": {
       "type": "object",
-      "description": "The card \"Splits home/away · wins/losses\", over his games played: home games, away games, games his club won and games it lost.",
+      "description": "The card \"Splits home/away · wins/losses\", over his games played: home games, away games, games his club won, games it lost, games he started, games he came off the bench, and games against a club in the top half or the bottom half of the standings. The halves read the overall table of standings.json at export time for every game of the season: places 1 to half the clubs (rounded down) are the top half, the rest the bottom half; a game against a club missing from the table is in neither.",
       "additionalProperties": false,
-      "required": ["home", "away", "wins", "losses"],
+      "required": ["home", "away", "wins", "losses", "starter", "bench", "top_half", "bottom_half"],
       "properties": {
         "home": {"$ref": "#/$defs/split"},
         "away": {"$ref": "#/$defs/split"},
         "wins": {"$ref": "#/$defs/split"},
-        "losses": {"$ref": "#/$defs/split"}
+        "losses": {"$ref": "#/$defs/split"},
+        "starter": {"$ref": "#/$defs/split"},
+        "bench": {"$ref": "#/$defs/split"},
+        "top_half": {"$ref": "#/$defs/split"},
+        "bottom_half": {"$ref": "#/$defs/split"}
       }
     },
     "role_profile": {
@@ -389,11 +393,12 @@
     "split": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["games", "pir", "points"],
+      "required": ["games", "pir", "points", "fantasy_points"],
       "properties": {
         "games": {"type": "integer", "minimum": 0, "description": "His games played in this split."},
         "pir": {"type": ["number", "null"], "description": "Mean PIR over those games; null when there are none."},
-        "points": {"type": ["number", "null"], "description": "Mean points over those games; null when there are none."}
+        "points": {"type": ["number", "null"], "description": "Mean points over those games; null when there are none."},
+        "fantasy_points": {"type": ["number", "null"], "description": "Mean fantasy points over those games (PIR plus 10% of its size in a win); null when there are none."}
       }
     },
     "career_average": {

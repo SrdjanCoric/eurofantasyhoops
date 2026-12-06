@@ -374,7 +374,7 @@ describe("the Not in squad tag", () => {
 
 describe("the player page's Splits and Against each opponent tables", () => {
   it("use tighter cells at any width, so their last column fits a narrow card instead of hiding under the fade", () => {
-    expect(css).toContain("#splits-table th,#splits-table td{padding-inline:5px}");
+    expect(css).toContain("#splits-table th,#splits-table td{padding-inline:3px}");
     expect(css).toContain("#splits-table th:first-child,#splits-table td:first-child{padding-left:2px}");
     expect(css).toContain("#splits-table th:last-child,#splits-table td:last-child{padding-right:2px}");
     expect(css).toContain("#opponents-table th,#opponents-table td{padding-inline:8px}");

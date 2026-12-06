@@ -252,7 +252,7 @@ def build(
     all_players_doc = all_players.build(state.gamelog, players, games, fantasy, injuries_doc)
     played = all_players.played_games(state.gamelog, players, games)
     fantasy_blocks = player_fantasy.build(players, played, games, all_players_doc, fantasy)
-    card_blocks = player_cards.build(players, played, all_players_doc)
+    card_blocks = player_cards.build(players, played, all_players_doc, standings_doc)
     percentile_blocks = player_percentiles.build(players, played, all_players_doc)
     record_blocks = player_records.build(players, played, games, all_players_doc)
     history_rounds = fantasy_join.history_rounds()
