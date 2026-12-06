@@ -279,6 +279,29 @@ def text_facts(text: str) -> tuple[str, str | None]:
     return "none", None
 
 
+_ROUND_REASON = re.compile(r"rounds?\s*(\d+)(?:\s*[-–]\s*(\d+))?(\s*\([^()]*\))", re.I)
+
+
+def latest_reason(comment: str) -> str:
+    """``comment`` without the bracketed reasons it attaches to rounds before the latest round it
+    names: in "travelling with the team for Round 15 following DNP in Round 14 (national team
+    duties) and in Rounds 8-13 (coach's decision)" both reasons belong to earlier rounds, and the
+    source gives none for round 15. A bracket that follows no round is kept.
+    """
+    named = [int(n) for found in _ROUNDS.finditer(comment) for n in found.groups() if n]
+    if not named:
+        return comment
+    latest = max(named)
+
+    def kept(found: re.Match) -> str:
+        first = int(found.group(1))
+        last = int(found.group(2)) if found.group(2) else first
+        whole = found.group(0)
+        return whole if first <= latest <= last else whole[: len(whole) - len(found.group(3))]
+
+    return _ROUND_REASON.sub(kept, comment)
+
+
 # --- Which rounds a claim names -----------------------------------------------------
 
 _OPEN_ENDED = ("indefinite", "long-term", "several weeks", "season")
@@ -462,7 +485,7 @@ def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list
     today = _utc(fetched).date() if fetched else None
     reading = rows_reading(BASKETNEWS, [
         Row(player=r.player, club=r.club, value=r.status, round_label=r.round_label,
-            text=f"{r.comment} {r.round_label}", updated=fetched,
+            text=f"{latest_reason(r.comment)} {r.round_label}", updated=fetched,
             expected_return=report_return(r.comment, r.round_label, today), commented=bool(r.comment.strip()))
         for r in rows
     ], people)

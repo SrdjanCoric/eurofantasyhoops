@@ -103,7 +103,7 @@ def listed() -> dict[str, dict]:
 
 
 def test_the_excerpts_hold_the_rows_the_tests_use():
-    assert len(report_rows(REPORT, TEAMS)) == 31
+    assert len(report_rows(REPORT, TEAMS)) == 33
     assert bbs.read_page(SPHERE).as_of == datetime(2026, 12, 5, 15, 59, 46, tzinfo=timezone.utc)
 
 
@@ -225,6 +225,38 @@ def test_out_for_the_season_is_said_only_when_the_source_says_it(listed):
 
     assert james["note"].endswith("Out for the rest of the season.")
     assert james["page"] == page("season_over", None, 23, None)
+
+
+@pytest.mark.parametrize(
+    "player, note",
+    [
+        # "Not included in 12-man roster after travelling with the team for Round 15 following DNP in
+        # Round 14 (national team duties) and in Rounds 8-13 (coach's decision)": no reason is given
+        # for round 15, his latest absence; each bracket belongs to the earlier rounds before it.
+        ("PREPELIC", "On the injury report for round 16."),
+        # "DNP in Round 1-15 (coach's decision)": the reason covers round 15.
+        ("KONE", "Coach's decision. On the injury report for round 16."),
+        # "Ruled out for Round 15 (coach's decision) after DNP in Rounds 6-14".
+        ("DORSEY", "Coach's decision. Doubtful for round 16."),
+    ],
+)
+def test_a_reason_is_given_only_for_the_rounds_the_source_attaches_it_to(listed, player, note):
+    assert listed[player]["note"] == note
+
+
+@pytest.mark.parametrize(
+    "comment, reason",
+    [
+        ("Not included for Round 15 following DNP in Round 14 (national team duties) and in Rounds 8-13 "
+         "(coach's decision)", ("none", None)),
+        ("DNP in Round 15 (right hamstring tendinosis), also dealing with recurring knee problems",
+         ("injury", "Hamstring")),
+        ("DNP in Round 12 (ankle), played in Round 13, DNP in Round 14-15 (illness)", ("illness", None)),
+        ("Out for 2-3 weeks (bone bruise, 11.09)", ("injury", None)),
+    ],
+)
+def test_the_reason_read_from_a_comment_is_the_one_for_its_latest_round(comment, reason):
+    assert il.text_facts(il.latest_reason(comment)) == reason
 
 
 @pytest.mark.parametrize(

@@ -268,8 +268,9 @@ def test_the_injury_named_is_the_one_the_linked_source_names(listed):
     [
         # "DNP in Round 15 (tendonitis), set to undergo treatment in Belgrade"
         ("RED-JONES", "Injury. On the injury report for round 16."),
-        # "Not included in 12-man roster in Round 15 after DNP in Round 14 (back)"
-        ("WALKUP", "Back injury. On the injury report for round 16."),
+        # "Not included in 12-man roster in Round 15 after DNP in Round 14 (back)": the back is the
+        # reason for round 14 only; the source gives none for round 15.
+        ("WALKUP", "On the injury report for round 16."),
         # "Not included in 12-man roster in Round 15 as he traveled to the United States"
         ("MILLS", "On the injury report for round 16."),
         # "Injured in FIBA game vs. Georgia (11.26). Out for 2-3 weeks with a left hamstring injury"

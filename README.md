@@ -725,7 +725,10 @@ from a source. The injury it names is the one the row's linked source names, nev
 from another source. From a BasketNews comment, one body part gives that injury; two give the one
 in the first bracket, where the report puts the reason a game was missed ("(right hamstring
 tendinosis), also dealing with recurring knee problems" is a hamstring injury); a word such as
-"tendonitis" or "bruise" with no body part gives "Injury.". "No details given" is said only when
+"tendonitis" or "bruise" with no body part gives "Injury.". A reason in brackets counts only for
+the rounds it follows: in "Not included for Round 15 following DNP in Round 14 (national team
+duties) and in Rounds 8-13 (coach's decision)" neither reason is for round 15, the latest round
+named, so the note gives none. "No details given" is said only when
 the source wrote nothing about the player. A source that cannot be read (the page is down, a file is missing or broken) gives
 nothing this build; the command prints one line naming it, records it in the file's `sources`
 list, and builds the list from the rest. A name that matches no player, or more than one, is
