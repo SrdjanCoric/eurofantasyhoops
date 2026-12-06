@@ -268,7 +268,7 @@ def test_the_injury_named_is_the_one_the_linked_source_names(listed):
     "player, note",
     [
         # "DNP in Round 15 (tendonitis), set to undergo treatment in Belgrade"
-        ("RED-JONES", "Injury. On the injury report for round 16."),
+        ("RED-JONES", "Tendinitis. On the injury report for round 16."),
         # "Not included in 12-man roster in Round 15 after DNP in Round 14 (back)": the back is the
         # reason for round 14 only; the source gives none for round 15.
         ("WALKUP", "On the injury report for round 16."),

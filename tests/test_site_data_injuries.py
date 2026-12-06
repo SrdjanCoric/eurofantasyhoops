@@ -8,6 +8,7 @@ the network.
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 from datetime import date, datetime, timezone
@@ -20,6 +21,7 @@ from elfantasy import config, http, injury_list, overrides
 from test_injury_list import REPORT
 from test_read_only_load import snapshot
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
+from test_standings import SEASON_FEED
 
 SCHEMA = json.loads((test_site_data.SCHEMAS / "injuries.schema.json").read_text(encoding="utf-8"))
 DOWNLOADED = datetime(2026, 12, 4, 8, 47, 19, tzinfo=timezone.utc)
@@ -86,8 +88,9 @@ def test_the_list_is_built_from_the_real_report_and_passes_its_schema(league, so
     hunter = listed["Shane Hunter"]
     assert (hunter["status"], hunter["rounds"], hunter["note"]) == ("out", [16], "Out of round 16.")
     assert hunter["source"] == {"name": "BasketNews", "url": config.BASKETNEWS_INJURY_URL, "kind": "report"}
-    assert hunter["updated"] == "2026-12-04T08:47:19Z"
-    # "Uncertain" on the report read at 08:47, out in fantasy-game flags read on that day (midnight):
+    # The page's own date (its dateModified, 09:23:21 +02:00), not the download at 08:47.
+    assert hunter["updated"] == "2026-12-04T07:23:21Z"
+    # "Uncertain" on the report dated 07:23, out in fantasy-game flags read on that day (midnight):
     # the newer report stands.
     theis = listed["Daniel Theis"]
     assert (theis["status"], theis["source"]["name"]) == ("unknown", "BasketNews")
@@ -96,7 +99,7 @@ def test_the_list_is_built_from_the_real_report_and_passes_its_schema(league, so
     assert "Lorenz Sanz" not in listed
 
     report = by_name(doc)["BasketNews"]
-    assert (report["read"], report["rows_read"], report["updated"]) == (True, 103, "2026-12-04T08:47:19Z")
+    assert (report["read"], report["rows_read"], report["updated"]) == (True, 103, "2026-12-04T07:23:21Z")
     assert report["rows_skipped"] > 0
     assert by_name(doc)["Fantasy game"] == {
         "name": "Fantasy game", "rank": 3, "read": True, "reason": None, "rows_read": 3, "rows_skipped": 1,
@@ -105,6 +108,7 @@ def test_the_list_is_built_from_the_real_report_and_passes_its_schema(league, so
     assert [row["name"] for row in doc["sources"]] == [
         "Manual", "BasketNews", "Basketballsphere", "Fantasy game", "Squad rule",
     ]
+    # The newest read: the empty Basketballsphere page, which gives no date of its own.
     assert doc["updated_at"] == "2026-12-04T08:47:19Z"
     assert "Fantasy game: Nobody Known (TEL) matches no player" in printed
 
@@ -123,6 +127,45 @@ def test_the_squad_rule_lists_a_rostered_player_left_off_his_clubs_last_box_scor
     assert "003527" not in {e["player_code"] for e in doc["entries"]}
     squad = by_name(doc)["Squad rule"]
     assert (squad["read"], squad["rows_read"], squad["rows_skipped"]) == (True, 17, 0)
+
+
+def test_an_injured_fantasy_game_player_with_no_league_code_is_listed_and_in_players_json(
+    league, sources, tmp_path, capsys,
+):
+    # The whole season's schedule, on which HTA plays round 16 next and DUB round 15.
+    league.feed["games"] = copy.deepcopy(SEASON_FEED)
+    # Max Heidegger (HTA, fantasy id 4215) is in the fantasy game only and on no report: the flags
+    # alone do not add him.
+    sources["flags"].write_text(json.dumps({"round": 16, "fetched": "2026-12-04", "players": [
+        {"player": "Max Heidegger", "club": "HTA", "chance": 0.0},
+    ]}), encoding="utf-8")
+
+    doc, _ = build(tmp_path, capsys)
+
+    players = {p["name"]: p for p in test_site_data.read(tmp_path / "out", "players")["players"]}
+    ennis = players["Tyler Ennis"]
+    assert ennis == {
+        "code": "FO-4234", "slug": "tyler-ennis", "fantasy_id": 4234, "name": "Tyler Ennis", "surname": "Ennis",
+        "club": "HTA", "position": "Guard", "shirt_number": "11", "credits": 4.2, "left_club_on": None,
+        "photo_file": None, "thumb_file": None,
+    }
+    jaiteh = players["Mam Jaiteh"]
+    assert (jaiteh["code"], jaiteh["club"], jaiteh["position"], jaiteh["credits"]) == ("FO-3952", "DUB", "Center", 5.3)
+    # The fantasy game's PAO is the league's PAN.
+    assert players["Ioannis Kouzeloglou"]["club"] == "PAN"
+    assert "Max Heidegger" not in players
+    # A report player in neither the league feed nor the fantasy game (a youth player) is not listed.
+    assert "Jovan Bikic" not in players
+
+    listed = {e["player_code"]: e for e in doc["entries"]}
+    assert (listed["FO-4234"]["status"], listed["FO-4234"]["note"]) == ("out", "Achilles injury. Out of round 16.")
+    assert (listed["FO-3952"]["status"], listed["FO-3952"]["source"]["name"]) == ("out", "BasketNews")
+    assert not [code for code in listed if code.startswith("FO-") and code not in {p["code"] for p in players.values()}]
+
+    # His page has no stats: no games, no averages.
+    page = test_site_data.read(tmp_path / "out", "players/tyler-ennis")
+    assert page["code"] == "FO-4234"
+    assert (page["profile"]["games"], page["profile"]["pir"], page["profile"]["credits"]) == (0, None, 4.2)
 
 
 @pytest.mark.parametrize("broken", ["report", "manual", "flags"])

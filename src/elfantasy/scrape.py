@@ -19,6 +19,7 @@ import logging
 import re
 import unicodedata
 from dataclasses import dataclass, replace
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
@@ -208,6 +209,22 @@ def report_rows(page: str, teams: Iterable[Team]) -> list[ReportRow]:
             continue
         rows.append(ReportRow(current.code, position, " ".join(name.split()), status, round_label, comment))
     return rows
+
+
+_PAGE_DATE = re.compile(r'"(dateModified|datePublished)"\s*:\s*"([^"]+)"')
+
+
+def report_date(page: str) -> datetime | None:
+    """When the report page says it was last changed: its ``dateModified``, else its
+    ``datePublished`` (the article's structured data), in UTC; ``None`` when it gives neither."""
+    found = dict(m.groups() for m in _PAGE_DATE.finditer(page))
+    for key in ("dateModified", "datePublished"):
+        try:
+            moment = datetime.strptime(found[key], "%Y-%m-%dT%H:%M:%S%z")
+        except (KeyError, ValueError):
+            continue
+        return moment.astimezone(timezone.utc)
+    return None
 
 
 def fetch_injuries(teams: Iterable[Team], *, ttl: int | None = None) -> list[Injury]:

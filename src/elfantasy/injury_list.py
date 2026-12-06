@@ -22,7 +22,7 @@ from . import basketballsphere, config, http
 from . import injury_returns as returns
 from .analyze import LEAGUE_TIME
 from .models import Game, Player, Team
-from .scrape import ReportRow, match_team, report_rows
+from .scrape import ReportRow, match_team, report_date, report_rows
 
 STATUSES = ("out", "doubtful", "gtd", "expected", "not_in_squad", "unknown")
 FIT = "fit"
@@ -60,7 +60,7 @@ BASKETNEWS = Source("BasketNews", 2, "report", config.BASKETNEWS_INJURY_URL, {
     "expected": "expected", "probable": "expected", "available": FIT, "ready": FIT,
 })
 BASKETBALLSPHERE = Source("Basketballsphere", 2, "report", config.BASKETBALLSPHERE_INJURY_URL, {
-    "out": "out", "doubtful": "doubtful", "day to day": "gtd", "cleared": "expected",
+    "out": "out", "doubtful": "doubtful", "day to day": "gtd", "cleared": FIT,
 })
 FANTASY = Source("Fantasy game", 3, "fantasy_game", config.FANTASY_GAME_URL)
 SQUAD = Source("Squad rule", 4, "squad_rule", None)
@@ -290,6 +290,22 @@ def text_facts(text: str) -> tuple[str, str | None]:
     return "none", None
 
 
+#: Injuries a comment can name without a body part, each with our label for it, first match wins.
+_NAMED_INJURIES = (
+    (re.compile(r"\btorn\s+acl\b|\bacl\s+(?:tear|rupture)", re.I), "Torn ACL"),
+    (re.compile(r"\bmeniscus\b", re.I), "Meniscus injury"),
+    (re.compile(r"\bbone\s+bruise\b", re.I), "Bone bruise"),
+    (re.compile(r"\brehab\w*\s+after\s+surgery\b", re.I), "Rehab after surgery"),
+    (re.compile(r"\btend[io]nitis\b", re.I), "Tendinitis"),
+)
+
+
+def injury_name(text: str) -> str | None:
+    """Our label for the injury ``text`` names without a body part ("torn ACL", "meniscus"), shown
+    in place of the bare "Injury"; ``None`` when it names none of :data:`_NAMED_INJURIES`."""
+    return next((label for found, label in _NAMED_INJURIES if found.search(text)), None)
+
+
 _ROUND_REASON = re.compile(r"rounds?\s*(\d+)(?:\s*[-–]\s*(\d+))?(\s*\([^()]*\))", re.I)
 
 
@@ -350,9 +366,11 @@ def rows_reading(source: Source, rows: list[Row], people: list[Person]) -> Readi
         if code is None:
             continue
         if row.injury_type:
-            reason, injury_type = "injury", row.injury_type
+            reason, injury_type, as_written = "injury", row.injury_type, True
         else:
             reason, injury_type = text_facts(row.text)
+            named = injury_name(row.text) if reason == "injury" and injury_type is None else None
+            injury_type, as_written = (named, True) if named else (injury_type, False)
         rounds, open_ended = cover(row.round_label)
         reading.claims.append(Claim(
             player_code=code, club=row.club,
@@ -360,7 +378,7 @@ def rows_reading(source: Source, rows: list[Row], people: list[Person]) -> Readi
             rank=source.rank, kind=source.kind, name=row.name or source.name,
             url=row.url or source.url, updated=row.updated,
             rounds=rounds, open_ended=open_ended, reason=reason, injury_type=injury_type,
-            type_from_field=bool(row.injury_type), expected_return=row.expected_return, note=row.note,
+            type_from_field=as_written, expected_return=row.expected_return, note=row.note,
             commented=row.commented or bool(row.injury_type) or reason != "none", said=row.said,
             reason_said=row.injury_type or (row.text.strip() if reason != "none" else ""),
             return_said=row.return_said if row.expected_return else "",
@@ -500,21 +518,24 @@ def report_return(comment: str, round_label: str, today: date | None) -> Return 
 
 
 def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list[Person],
-                   played: Mapping[str, int] | None = None) -> Reading:
-    """BasketNews' rows, as of the moment the copy of the page in use was downloaded. ``played`` is
-    each club's last played round, the latest absence a comment can describe."""
+                   played: Mapping[str, int] | None = None, *, as_of: datetime | None = None) -> Reading:
+    """BasketNews' rows, as of the page's own date ``as_of`` (:func:`.scrape.report_date`), or the
+    moment the copy in use was downloaded without one. ``played`` is each club's last played round,
+    the latest absence a comment can describe. The download day places a comment's month.day dates
+    in their year: the page's own date can be older than its latest edit."""
     if not rows:
         return unread(BASKETNEWS, "no player rows could be read")
     today = _utc(fetched).date() if fetched else None
+    stamp = _utc(as_of) if as_of else fetched
 
     reading = rows_reading(BASKETNEWS, [
         Row(player=r.player, club=r.club, value=r.status, round_label=r.round_label,
-            text=f"{latest_reason(r.comment, (played or {}).get(r.club))} {r.round_label}", updated=fetched,
+            text=f"{latest_reason(r.comment, (played or {}).get(r.club))} {r.round_label}", updated=stamp,
             expected_return=report_return(r.comment, r.round_label, today), commented=bool(r.comment.strip()),
             said=r.comment, return_said=f"{r.comment} {r.round_label}".strip())
         for r in rows
     ], people)
-    reading.updated = fetched
+    reading.updated = stamp
     return reading
 
 
@@ -1003,6 +1024,14 @@ def _season_year(games: list[Game]) -> int | None:
     return years[0] if years else None
 
 
+def reported(readings: list[Reading], games: list[Game]) -> set[str]:
+    """The codes of the players whose :func:`build` entry a report source (manual file, BasketNews,
+    Basketballsphere) decides: the players an injury report lists."""
+    return {
+        e["player_code"] for e in build(readings, games, {})["entries"] if e["source"]["kind"] == "report"
+    }
+
+
 def merged(claims: list[Claim], games: list[Game]) -> dict | None:
     """One player's ``injuries.json`` entry from his claims still in date, as :func:`build` makes it;
     ``None`` when they say he is fit."""
@@ -1103,7 +1132,8 @@ def readings(inputs: Inputs, teams: list[Team], players: list[Player], games: li
         unread(MANUAL, inputs.manual) if isinstance(inputs.manual, str)
         else manual_reading(inputs.manual, people, inputs.today),
         unread(BASKETNEWS, inputs.report) if isinstance(inputs.report, str)
-        else report_reading(report_rows(inputs.report[0], teams), inputs.report[1], people, last_played(games)),
+        else report_reading(report_rows(inputs.report[0], teams), inputs.report[1], people, last_played(games),
+                            as_of=report_date(inputs.report[0])),
         _sphere(inputs.sphere, teams, games, people),
     ]
     if isinstance(inputs.flags, str):

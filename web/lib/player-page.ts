@@ -3,6 +3,7 @@
 // module only formats it.
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { statusHint, tableStatus, type TableStatus } from "@/lib/injury-card";
 import {
   consistencyCardProps,
   minutesCardProps,
@@ -150,6 +151,10 @@ export type PlayerHeaderProps = {
   clubAbbreviation: string;
   crest: string | null;
   position: string;
+  /** The one tag after his name, from his injuries.json status: Out, Doubtful, Game-time decision or Uncertain. */
+  status: TableStatus | null;
+  /** The tag's hover (long-press) text: an Uncertain tag's reason, else null (see statusHint). */
+  statusHint: string | null;
   facts: Fact[];
   card: PlayerCardProps;
 };
@@ -167,6 +172,7 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
   const pts = oneDecimal(p.points);
   const reb = oneDecimal(p.rebounds);
   const crest = image(club.crest_file);
+  const listed = data.injuries.entries.find((e) => e.player_code === player.code);
   return {
     name: player.name,
     clubName: club.name,
@@ -174,6 +180,8 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
     clubAbbreviation: club.fantasy_code,
     crest,
     position,
+    status: tableStatus(listed?.status),
+    statusHint: statusHint(listed),
     facts: [
       { label: "Position", value: position },
       { label: "Age", value: whole(p.age) },

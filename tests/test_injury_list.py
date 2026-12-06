@@ -10,7 +10,7 @@ import pytest
 
 from elfantasy import injury_list as il
 from elfantasy.models import Game, Player, Team
-from elfantasy.scrape import ReportRow, parse_injuries, report_rows
+from elfantasy.scrape import ReportRow, parse_injuries, report_date, report_rows
 
 SAMPLES = Path(__file__).parent / "samples"
 #: A real copy of the BasketNews daily report, downloaded once on 4 December 2026.
@@ -418,6 +418,8 @@ SPHERE_0612 = SAMPLES / "basketballsphere-injuries-2026-12-06.html"
 REPORT_0612 = SAMPLES / "basketnews-injury-report-2026-12-06.html"
 #: When the build of 6 December 2026 downloaded both pages (the copies in ``samples/``).
 FETCHED_0612 = datetime(2026, 12, 6, 15, 41, 39, tzinfo=timezone.utc)
+#: The BasketNews copy's own date: its ``dateModified``, 5 Dec 2026 13:10:37 +02:00.
+BASKETNEWS_DATE_0612 = datetime(2026, 12, 5, 11, 10, 37, tzinfo=timezone.utc)
 
 
 @pytest.fixture(scope="module")
@@ -429,11 +431,12 @@ def export_0612() -> tuple[list[il.Reading], dict[str, dict]]:
 
     from elfantasy import basketballsphere as bbs
 
-    rows = report_rows(REPORT_0612.read_text(encoding="utf-8"), TEAMS)
+    report = REPORT_0612.read_text(encoding="utf-8")
+    rows = report_rows(report, TEAMS)
     page = bbs.read_page(SPHERE_0612.read_text(encoding="utf-8"))
     people = real._people(rows, page)
     readings = [
-        il.report_reading(rows, FETCHED_0612, people, il.last_played(real.GAMES)),
+        il.report_reading(rows, FETCHED_0612, people, il.last_played(real.GAMES), as_of=report_date(report)),
         il.sphere_reading(page, FETCHED_0612, TEAMS, real.GAMES, people),
     ]
     doc = il.build(readings, real.GAMES, {code: spelling for code, spelling, _ in people})
@@ -443,9 +446,9 @@ def export_0612() -> tuple[list[il.Reading], dict[str, dict]]:
 def test_the_real_maledon_pair_shows_basketballsphere_out_over_basketnews_newer_uncertain(export_0612):
     readings, listed = export_0612
     said = {r.source.name: c for r in readings for c in r.claims if c.player_code == "MAD-MALEDON"}
-    # The real pair: BasketNews "Uncertain", downloaded later; Basketballsphere "Out", updated earlier.
+    # The real pair: BasketNews "Uncertain", dated 5 Dec; Basketballsphere "Out", updated 6 Dec.
     assert (said["BasketNews"].outcome, said["Basketballsphere"].outcome) == ("unknown", "out")
-    assert said["BasketNews"].updated > said["Basketballsphere"].updated
+    assert said["BasketNews"].updated == BASKETNEWS_DATE_0612 < said["Basketballsphere"].updated
 
     maledon = listed["MAD-MALEDON"]
 
@@ -480,7 +483,131 @@ def test_in_the_6_december_export_unknown_is_left_only_where_no_source_gives_a_c
     assert uncertain and not uncertain & clear
 
 
-FANTASY_SAYS = {"out": "out", "doubtful": "doubtful", "nothing": None}
+def test_the_basketnews_page_carries_its_own_date():
+    assert report_date(REPORT_0612.read_text(encoding="utf-8")) == BASKETNEWS_DATE_0612
+    assert report_date(REPORT) == datetime(2026, 12, 4, 7, 23, 21, tzinfo=timezone.utc)
+    published_only = '<script type="application/ld+json">{"datePublished":"2026-12-05T13:10:37+0200"}</script>'
+    assert report_date(published_only) == BASKETNEWS_DATE_0612
+    assert report_date("<html><body>no date</body></html>") is None
+    assert report_date('{"dateModified":"yesterday"}') is None
+
+
+def test_basketnews_claims_carry_the_pages_own_date_and_its_download_without_one():
+    dated = il.report_reading([report_row()], FETCHED, PEOPLE, as_of=FETCHED - timedelta(days=1))
+    undated = il.report_reading([report_row()], FETCHED, PEOPLE, as_of=None)
+
+    assert (dated.claims[0].updated, dated.updated) == (FETCHED - timedelta(days=1),) * 2
+    assert (undated.claims[0].updated, undated.updated) == (FETCHED, FETCHED)
+
+
+def test_a_build_dates_basketnews_by_the_page_it_downloaded():
+    import test_injury_returns as real
+
+    page = REPORT_0612.read_text(encoding="utf-8")
+    people = real._people(report_rows(page, TEAMS), il.basketballsphere.read_page(SPHERE_0612.read_text("utf-8")))
+    inputs = il.Inputs(manual={"injuries": []}, report=(page, FETCHED_0612), sphere="not fetched",
+                       flags="not read", today=FETCHED_0612.date())
+
+    report = next(r for r in il.readings(inputs, TEAMS, [], real.GAMES, [], people) if r.source is il.BASKETNEWS)
+
+    assert report.updated == BASKETNEWS_DATE_0612
+    assert {c.updated for c in report.claims} == {BASKETNEWS_DATE_0612}
+
+
+@pytest.mark.parametrize("code, status, source", [
+    # Clear statuses that disagree: the newer report (Basketballsphere, 6 Dec) wins.
+    ("DUB-BERTANS", "out", "Basketballsphere"),
+    ("BAS-FARIED", "gtd", "Basketballsphere"),
+    ("BAS-SEDEKERSKIS", "gtd", "Basketballsphere"),
+    ("MUN-HOLLATZ", "out", "Basketballsphere"),
+    ("MUN-VOIGTMANN", "out", "Basketballsphere"),
+    # The benchmarks hold.
+    ("MAD-MALEDON", "out", "Basketballsphere"),
+    ("HTA-BLAKENEY", "doubtful", "Basketballsphere"),
+])
+def test_in_the_6_december_export_the_newer_report_decides_by_its_own_date(export_0612, code, status, source):
+    assert listed_status(export_0612, code) == (status, source)
+
+
+def test_the_benchmark_notes_hold(export_0612):
+    listed = export_0612[1]
+
+    assert listed["MAD-MALEDON"]["note"] == "Knee injury. Out with no return date."
+    assert listed["HTA-BLAKENEY"]["note"] == "Knee discomfort. Doubtful for round 16."
+
+
+def test_when_both_reports_give_the_same_status_the_details_come_from_the_newer_one(export_0612):
+    giedraitis = export_0612[1]["ZAL-GIEDRAITIS"]
+
+    # BasketNews (5 Dec): "Will miss about five months"; Basketballsphere (6 Dec): knee, 2 months.
+    assert giedraitis["source"]["name"] == "Basketballsphere"
+    assert giedraitis["note"].startswith("Knee injury. Out of ")
+    assert "5 months" not in giedraitis["note"]
+
+
+def test_basketballsphere_cleared_means_available(export_0612):
+    readings, listed = export_0612
+    sphere = next(r for r in readings if r.source is il.BASKETBALLSPHERE)
+
+    assert il.BASKETBALLSPHERE.outcomes["cleared"] == il.FIT
+    assert {c.player_code: c.outcome for c in sphere.claims}["BAR-EVBUOMWAN"] == il.FIT
+    # BasketNews says Uncertain for both; Cleared is a clear status, so neither is listed.
+    assert "BAR-EVBUOMWAN" not in listed and "BAR-GIBSON" not in listed
+
+
+@pytest.mark.parametrize("code, note", [
+    ("HTA-ENNIS", "Torn Achilles. Out with no return date."),
+    ("DUB-JAITEH", "Achilles injury. Out with no return date."),
+])
+def test_injured_players_who_have_not_played_are_listed_by_the_newer_report(export_0612, code, note):
+    entry = export_0612[1][code]
+
+    assert (entry["status"], entry["source"]["name"], entry["note"]) == ("out", "Basketballsphere", note)
+
+
+def test_only_players_a_report_decides_count_as_reported():
+    report = read(il.BASKETNEWS, claim("P1", "doubtful"), claim("P3", "fit"))
+    flags = read(il.FANTASY, claim("P4", "out", il.FANTASY, club="PAN", rounds=(16,)))
+    squad = read(il.SQUAD, claim("P5", "not_in_squad", il.SQUAD, club="RED", squad_round=15))
+    # P3 is fit by the report: no entry, so not reported.
+
+    assert il.reported([report, flags, squad], GAMES) == {"P1"}
+
+
+@pytest.mark.parametrize("player, club, note", [
+    ("Usman Garuba", "MAD", "Torn ACL. Out of round 16."),
+    ("Nicolo Melli", "ULK", "Meniscus injury. Out of round 16. Expected back in rounds 19–21."),
+    ("Davide Casarin", "VIR", "Bone bruise. Out of round 16. Expected back in round 21 at the earliest."),
+    ("Isaia Cordinier", "IST", "Rehab after surgery. Out of round 16."),
+    ("Chris Jones", "RED", "Tendinitis. On the injury report for round 16."),
+    # An injury the comment does not name stays "Injury".
+    ("Wenyen Gabriel", "BES", "Injury. Out of round 16."),
+])
+def test_a_basketnews_comment_that_names_the_injury_gives_it_as_the_reason(player, club, note):
+    import test_injury_returns as real
+
+    rows = [r for r in report_rows(REPORT_0612.read_text(encoding="utf-8"), TEAMS) if r.player == player]
+    people = real._people(rows, il.basketballsphere.Page(rows=(), as_of=None))
+
+    reading = il.report_reading(rows, FETCHED_0612, people, il.last_played(real.GAMES))
+    entry = il.build([reading], real.GAMES, {})["entries"][0]
+
+    assert entry["note"] == note
+    assert entry["evidence"]["reason"]
+
+
+@pytest.mark.parametrize("code, note", [
+    ("MAD-GARUBA", "Torn ACL."),
+    ("ULK-MELLI", "Meniscus injury."),
+    ("VIR-CASARIN", "Bone bruise."),
+    ("IST-CORDINIER", "Rehab after surgery."),
+    ("MIL-BOOKER", "Right thigh tendon tear."),
+])
+def test_the_6_december_export_gives_the_reports_full_reason(export_0612, code, note):
+    assert export_0612[1][code]["note"].startswith(note)
+
+
+FANTASY_SAYS ={"out": "out", "doubtful": "doubtful", "nothing": None}
 
 
 @pytest.mark.parametrize(

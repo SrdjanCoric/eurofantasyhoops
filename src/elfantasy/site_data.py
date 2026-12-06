@@ -146,6 +146,58 @@ def injury_readings(state: LeagueState, injuries: injury_list.Inputs,
     return injury_list.readings(injuries, state.teams, rostered, state.games, state.gamelog, people)
 
 
+#: The code of a fantasy-game player the league feed does not list, for one export: ``FO-<fantasy id>``.
+FANTASY_ONLY = "FO-"
+
+
+def with_injured_fantasy_only(state: LeagueState, identity_doc: dict, club_table: list[dict],
+                              injuries: injury_list.Inputs) -> tuple[LeagueState, dict]:
+    """``state`` and ``identity_doc`` with each ``fantasy_only`` player of the identity file whom an
+    injury report lists (:func:`.injury_list.reported`) added as a player and an identity entry, for
+    this export only.
+
+    He has no league code and no game: he gets the code ``FO-<fantasy id>``, his name, position and
+    shirt number from the fantasy round list, his club as the league's code for the game's club,
+    and a slug made from his name like a new entry's (:func:`.identity.new_slugs`). A player the
+    round list no longer carries is not in the fantasy game and is left out.
+    """
+    in_game = {row["id"]: row for row in identity.load_round_players()["players"]}
+    to_league = {row["fantasy_code"]: row["code"] for row in club_table}
+    clubs = {team.code for team in state.teams}
+    found: dict[str, tuple[int, Player]] = {}
+    for entry in identity_doc["fantasy_only"]:
+        row = in_game.get(entry["fantasy_id"])
+        club = to_league.get(entry["club"], entry["club"])
+        if row is None or club not in clubs:
+            continue
+        code = f"{FANTASY_ONLY}{entry['fantasy_id']}"
+        found[code] = (entry["fantasy_id"], Player(
+            code=code, name=f"{row['last_name'].upper()}, {row['first_name'].upper()}", team_code=club,
+            position=row["position"], dorsal=row["jersey"] or "",
+        ))
+    if not found:
+        return state, identity_doc
+    trial = dataclasses.replace(state, players=[*state.players, *(player for _, player in found.values())])
+    listed = injury_list.reported(injury_readings(trial, injuries, left_on(state, injuries.today)), state.games)
+    added = {code: found[code] for code in sorted(listed & found.keys())}
+    if not added:
+        return state, identity_doc
+    slugs = identity.new_slugs(
+        {e["slug"] for e in identity_doc["players"]}, [(str(fid), p.name) for fid, p in added.values()]
+    )
+    ids = {fid for fid, _ in added.values()}
+    doc = {
+        **identity_doc,
+        "players": [
+            *identity_doc["players"],
+            *({"code": code, "fantasy_id": fid, "slug": slugs[str(fid)], "name": p.name}
+              for code, (fid, p) in added.items()),
+        ],
+        "fantasy_only": [e for e in identity_doc["fantasy_only"] if e["fantasy_id"] not in ids],
+    }
+    return dataclasses.replace(state, players=[*state.players, *(p for _, p in added.values())]), doc
+
+
 def _people(state: LeagueState) -> list[tuple[str, str, str, str | None, str | None]]:
     """Who goes in players.json: (code, league spelling, club, position, shirt number).
 

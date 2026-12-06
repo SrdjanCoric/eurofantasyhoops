@@ -267,7 +267,7 @@ def test_a_page_with_no_rows_is_read_and_gives_no_claims():
 
 @pytest.mark.parametrize(
     "label, outcome",
-    [("Out", "out"), ("DOUBTFUL", "doubtful"), ("Day  to day", "gtd"), (" cleared ", "expected"),
+    [("Out", "out"), ("DOUBTFUL", "doubtful"), ("Day  to day", "gtd"), (" cleared ", "fit"),
      ("Suspended", "unknown"), ("", "unknown")],
 )
 def test_a_status_label_gives_our_status(label, outcome):
@@ -360,8 +360,6 @@ def ret(round=None, date=None, *, round_to=None, date_to=None, at_least=False, s
         ("Doubtful", "Round 17", True, [15], False, ret(17),
          "Achilles. Doubtful for round 15. Expected back in round 17."),
         ("Day to day", "Unconfirmed", True, [15], False, None, "Achilles. Game-time decision for round 15."),
-        ("Cleared", "Round 15", False, [15], False, ret(15),
-         "Achilles. Expected to play in round 15. Expected back in round 15."),
         ("Mystery", "Round 18", True, [15], False, ret(18),
          "Achilles. On the injury report for round 15. Expected back in round 18."),
     ],
@@ -584,12 +582,16 @@ def test_a_page_read_by_the_build_that_is_too_large_is_not_read_and_the_reason_i
     assert not found.read and "larger than 2 MB" in found.reason
 
 
+def test_cleared_means_available_so_the_player_is_not_listed():
+    assert entries(row(status="Cleared", back="Round 15", league_wide=False)) == {}
+
+
 @pytest.mark.parametrize("cell", ["Torn ACL", "Torn Achilles", "ACL", "Meniscus damage", "Tear of the ligament"])
 def test_torn_and_ligament_labels_are_injury_types(cell):
     assert reading(row(injury=cell)).claims[0].injury_type == cell
 
 
-@pytest.mark.parametrize("status", ["Cleared", "Doubtful", "Day to day"])
+@pytest.mark.parametrize("status", ["Doubtful", "Day to day"])
 @pytest.mark.parametrize("back", ["Round 14", "1 Dec"])
 def test_a_return_that_has_passed_is_left_out_of_a_row_that_is_not_out(status, back):
     entry = entries(row(status=status, back=back))["P1"]

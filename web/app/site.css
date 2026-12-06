@@ -894,6 +894,8 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 .phero .name .club{display:inline-flex;align-items:center;gap:7px}
 .pr .left-club,.slot .meta .left-club,.pc-back .left-club{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;opacity:.8}
 .phero .name .left-club{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;opacity:.8}
+/* The status tag sits on the orange band: a card-coloured ground keeps its colour readable. */
+.phero .name .pill{background-color:var(--card)}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .fact{background:var(--hero-tile);border-radius:10px;padding:7px 11px;min-width:58px}
 .fact b{display:block;font-size:16px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}

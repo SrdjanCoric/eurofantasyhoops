@@ -4,7 +4,7 @@ import { render, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import PlayerHeader from "@/components/PlayerHeader";
 import { playerHeaderProps, readPlayerFile, type PlayerFile } from "@/lib/player-page";
-import type { SiteData } from "@/lib/site-data";
+import type { InjuryEntry, InjuryStatus, SiteData } from "@/lib/site-data";
 import { SAMPLE, sampleData } from "./standings-helpers";
 
 const image = (file: string | null) => (file === null ? null : `/${file}`);
@@ -97,6 +97,52 @@ describe("the header band", () => {
     });
     expect(tiles()[0]).toEqual(["Position", "F"]);
     expect(info.querySelector(".name .pos")).toHaveTextContent("F");
+  });
+
+  /** Moses Wright listed on injuries.json with `status`, and his name row. */
+  function listedAs(status: InjuryStatus, fields: Partial<InjuryEntry> = {}) {
+    const { info } = band("moses-wright", {
+      data: (d) => {
+        const code = d.players.find((p) => p.slug === "moses-wright")!.code;
+        d.injuries.entries = [
+          ...d.injuries.entries.filter((e) => e.player_code !== code),
+          { player_code: code, club: "MIL", status, note: "Knee injury. Out of round 16.", reason: "injury", rounds: [16],
+            source: { name: "BasketNews", url: null, kind: "report" }, ...fields },
+        ];
+      },
+    });
+    return info.querySelector(".name") as HTMLElement;
+  }
+
+  it.each([
+    ["out", "Out", "st-out"],
+    ["doubtful", "Doubtful", "st-doubt"],
+    ["gtd", "Game-time decision", "st-gtd"],
+    ["unknown", "Uncertain", "st-unk"],
+  ] as const)("shows his %s status as the tag after the name, as the player tables do", (status, label, style) => {
+    const name = listedAs(status);
+    const tag = name.querySelector("h1")!.nextElementSibling!;
+    expect(tag).toHaveClass("pill", style);
+    expect(tag).toHaveTextContent(label);
+    const css = readFileSync(resolve(__dirname, "../app/site.css"), "utf8");
+    expect(css).toMatch(/\n\.phero \.name \.pill\{background-color:var\(--card\)\}/);
+  });
+
+  it("gives an Uncertain tag the source's reason as its hover text, and no other tag one", () => {
+    expect(listedAs("unknown", { note: "Coach's decision. On the injury report for round 16.", reason: "coach" })
+      .querySelector(".pill")).toHaveAttribute("title", "Coach's decision");
+    expect(listedAs("out").querySelector(".pill")).not.toHaveAttribute("title");
+  });
+
+  it.each(["expected", "not_in_squad"] as const)("shows no tag for %s, nor for a player not on the list", (status) => {
+    expect(listedAs(status).querySelector(".pill")).toBeNull();
+    const { info } = band("moses-wright", {
+      data: (d) => {
+        const code = d.players.find((p) => p.slug === "moses-wright")!.code;
+        d.injuries.entries = d.injuries.entries.filter((e) => e.player_code !== code);
+      },
+    });
+    expect(info.querySelector(".name .pill")).toBeNull();
   });
 
   it("puts the trading card before the name row", () => {

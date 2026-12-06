@@ -676,6 +676,7 @@ def cmd_site_data(args: argparse.Namespace) -> int:
         overrides.INJURIES, overrides.GAME_INJURIES,
         ttl=0 if args.no_cache else None, today=date.today(),
     )
+    state, identity_doc = site_data.with_injured_fantasy_only(state, identity_doc, club_table, injuries)
     season_shots = shots.fetch(state.season, state.games, ttl=0 if args.no_cache else None)
     rebuilt = playbyplay.fetch(state.season, state.games, state.gamelog, ttl=0 if args.no_cache else None)
     try:

@@ -42,7 +42,8 @@ def test_the_real_page_joins_the_merged_list_with_our_status_and_our_note(league
     jsonschema.Draft202012Validator(sdi.SCHEMA).validate(doc)
     assert sdi.by_name(doc)["Basketballsphere"] == {
         "name": "Basketballsphere", "rank": 2, "read": True, "reason": None, "rows_read": 59,
-        "rows_skipped": 48, "updated": "2026-12-04T20:43:34Z",
+        # Tyler Ennis and Mam Jaiteh, in the fantasy game only, are matched: both reports list them.
+        "rows_skipped": 46, "updated": "2026-12-04T20:43:34Z",
     }
     assert [row["name"] for row in doc["sources"]] == [
         "Manual", "BasketNews", "Basketballsphere", "Fantasy game", "Squad rule",
