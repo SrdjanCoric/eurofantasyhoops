@@ -483,24 +483,23 @@ def _sphere_rounds(
 ) -> tuple[tuple[int, ...], bool] | None:
     """(rounds, open-ended) of a Basketballsphere claim; ``None`` when an Out claim has passed.
 
-    Only Out follows "Back for": up to the round before his return round, or before the round of
-    his club's first game on or after his return date. Every other status covers the next round.
+    Only Out follows "Back for": the rounds of his club's games before its game of his return
+    round, or before its first game on or after his return date, in the order the club plays them.
+    Every other status covers the next round.
     """
     if outcome != "out":
         return (), False
     if back is None or next_round is None or (back.round is None and back.date is None):
         return (), True
+    left = _games_left(club, games)
     if back.round is not None:
-        back_round = back.round
+        at = next((i for i, g in enumerate(left) if g.round_number == back.round), None)
+        rounds = tuple(range(next_round, back.round)) if at is None else _rounds_of(left[:at])
     else:
-        later = sorted(
-            (g for g in games if club in (g.home_code, g.away_code) and g.date and _utc(g.date).date() >= back.date),
-            key=lambda g: (_utc(g.date), g.game_code),
-        )
-        if not later:
+        at = next((i for i, g in enumerate(left) if g.date and _utc(g.date).date() >= back.date), None)
+        if at is None:
             return (), True
-        back_round = later[0].round_number
-    rounds = tuple(range(next_round, back_round))
+        rounds = _rounds_of(left[:at])
     return (rounds, False) if rounds else None
 
 
@@ -640,7 +639,18 @@ def squad_reading(players: list[Player], games: list[Game], gamelog: list, peopl
 
 
 def _rounds_text(rounds: list[int]) -> str:
-    return f"round {rounds[0]}" if len(rounds) == 1 else f"rounds {rounds[0]}–{rounds[-1]}"
+    """"round 16", "rounds 16–22", or, when a moved game breaks the run, each run in the order the
+    club plays them: "rounds 16–22, 24 and 23"."""
+    if len(rounds) == 1:
+        return f"round {rounds[0]}"
+    runs: list[list[int]] = []
+    for r in rounds:
+        if runs and r == runs[-1][-1] + 1:
+            runs[-1].append(r)
+        else:
+            runs.append([r])
+    parts = [f"{run[0]}–{run[-1]}" if len(run) > 1 else str(run[0]) for run in runs]
+    return "rounds " + (parts[0] if len(parts) == 1 else f"{', '.join(parts[:-1])} and {parts[-1]}")
 
 
 def _day_text(day: date, season_year: int | None) -> str:
@@ -749,6 +759,20 @@ def _stamp(moment: datetime | None) -> str | None:
     return _utc(moment).strftime("%Y-%m-%dT%H:%M:%SZ") if moment else None
 
 
+def _games_left(club: str, games: list[Game]) -> list[Game]:
+    """The club's unplayed games in the order it plays them: by tip-off, undated last. A moved game
+    can put a round before a lower one."""
+    undated = datetime.max.replace(tzinfo=timezone.utc)
+    return sorted(
+        (g for g in games if not g.played and club in (g.home_code, g.away_code)),
+        key=lambda g: (_utc(g.date) if g.date else undated, g.game_code),
+    )
+
+
+def _rounds_of(games: list[Game]) -> tuple[int, ...]:
+    return tuple(dict.fromkeys(g.round_number for g in games))
+
+
 def next_rounds(games: list[Game]) -> dict[str, int]:
     """Each club's next round: the round of its earliest unplayed game by tip-off."""
     undated = datetime.max.replace(tzinfo=timezone.utc)
@@ -763,13 +787,14 @@ def next_rounds(games: list[Game]) -> dict[str, int]:
     return rounds
 
 
-def _current(claim: Claim, next_round: int | None) -> Claim | None:
-    """The claim limited to rounds not yet passed, or ``None`` once it has passed."""
+def _current(claim: Claim, next_round: int | None, order: tuple[int, ...] = ()) -> Claim | None:
+    """The claim limited to rounds its club has not played yet, in the order the club plays them
+    (``order``), or ``None`` once it has passed."""
     if next_round is None:
         return None
     if claim.open_ended or not claim.rounds:
         return replace(claim, rounds=(next_round,))
-    left = tuple(r for r in claim.rounds if r >= next_round)
+    left = tuple(r for r in order if r in claim.rounds)
     return replace(claim, rounds=left) if left else None
 
 
@@ -871,10 +896,11 @@ def _sort_name(name: str) -> str:
 def build(readings: list[Reading], games: list[Game], names: dict[str, str]) -> dict:
     """``injuries.json``: the per-source report and one entry per listed player."""
     upcoming = next_rounds(games)
+    order = {club: _rounds_of(_games_left(club, games)) for club in upcoming}
     by_player: dict[str, list[Claim]] = {}
     for reading in readings:
         for claim in reading.claims:
-            current = _current(claim, upcoming.get(claim.club))
+            current = _current(claim, upcoming.get(claim.club), order.get(claim.club, ()))
             if current:
                 by_player.setdefault(current.player_code, []).append(current)
     # "E2026": the season starts in 2026; dates in 2027 then carry their year.

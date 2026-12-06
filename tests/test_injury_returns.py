@@ -157,9 +157,36 @@ def test_a_month_the_linked_source_gives_is_shown_as_that_month(listed):
 
     # Basketballsphere, his only source: "Back for: Late January 2027".
     assert etienne["source"]["name"] == "Basketballsphere"
-    assert etienne["note"] == "Little finger fracture. Out of rounds 16–23. Expected back in late January 2027."
-    # Paris play round 24 on 21 Jan and round 26 on 2 Feb, the first games from the 21st and the 31st.
-    assert etienne["page"] == page(24, 26, 8, 10)
+    # Paris play round 22 on 12 Jan, round 24 on 21 Jan, round 23 on 26 Jan (moved), round 25 on
+    # 28 Jan and round 26 on 2 Feb. Before late January (21 Jan) come rounds 16-22: 7 games. Before
+    # its end (the first game from the 31st is round 26) come those, 24, 23 and 25: 10 games.
+    assert etienne["note"] == "Little finger fracture. Out of rounds 16–22. Expected back in late January 2027."
+    assert etienne["rounds"] == [16, 17, 18, 19, 20, 21, 22]
+    assert etienne["page"] == page(24, 26, 7, 10)
+
+
+def test_the_rounds_he_is_out_of_follow_the_clubs_own_game_order():
+    # Paris have played round 24 (21 Jan) but not round 23, moved to 26 Jan. A claim naming rounds
+    # 22 to 25 leaves the rounds Paris has still to play, in the order it plays them.
+    games = [replace(g, played=g.round_number <= 22 or g.game_code == 234) for g in GAMES]
+    said = il.Claim(player_code="PRS-X", club="PRS", outcome="out", rank=2, kind="report", name="BasketNews",
+                    url=None, updated=REPORT_FETCHED, rounds=(22, 23, 24, 25), reason="injury",
+                    injury_type="Ankle")
+    reading = il.Reading(il.BASKETNEWS, read=True, claims=[said])
+
+    entry = il.build([reading], games, {"PRS-X": "X"})["entries"][0]
+
+    assert entry["rounds"] == [23, 25]
+    assert entry["note"] == "Ankle injury. Out of rounds 23 and 25."
+
+
+@pytest.mark.parametrize("rounds, text", [
+    ([16], "round 16"),
+    ([16, 17, 18], "rounds 16–18"),
+    ([16, 17, 18, 19, 20, 21, 22, 24, 23], "rounds 16–22, 24 and 23"),
+])
+def test_rounds_are_named_in_the_order_the_club_plays_them(rounds, text):
+    assert il._rounds_text(rounds) == text
 
 
 @pytest.mark.parametrize(

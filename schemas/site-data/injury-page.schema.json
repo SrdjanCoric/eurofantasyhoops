@@ -30,7 +30,7 @@
           },
           "misses": {
             "oneOf": [{"type": "integer", "minimum": 0}, {"const": "unknown"}, {"type": "null"}],
-            "description": "For a player who is out: the fewest rounds he is expected to sit out from his club's next round, or unknown when no source gives an earliest return. Null for every other status."
+            "description": "For a player who is out: the fewest games he is expected to sit out: his club's unplayed games before its game of his return round, in the order it plays them, or unknown when no source gives an earliest return. Null for every other status."
           },
           "misses_to": {
             "oneOf": [{"type": "integer", "minimum": 0}, {"const": "open"}, {"type": "null"}],

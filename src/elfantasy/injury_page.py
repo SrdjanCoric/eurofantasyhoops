@@ -61,6 +61,13 @@ class _Schedule:
         dated = sorted((g for g in self._of(club) if g["date"]), key=lambda g: (g["date"], g["game_code"]))
         return next((g["round"] for g in dated if _day(g["date"]) >= day), None)
 
+    def games_before(self, club: str, round_number: int) -> int | None:
+        """How many of the club's unplayed games come before its game of ``round_number``, in the
+        order it plays them (by tip-off, undated last); ``None`` when it has no such game left."""
+        left = sorted((g for g in self._of(club) if not g["played"]),
+                      key=lambda g: (g["date"] is None, g["date"] or "", g["game_code"]))
+        return next((i for i, g in enumerate(left) if g["round"] == round_number), None)
+
     def regular_rounds_left(self, club: str) -> int:
         return len({g["round"] for g in self._of(club) if not g["played"] and g["phase"] == REGULAR_SEASON})
 
@@ -99,7 +106,12 @@ def _count(back: int | str, club: str, schedule: _Schedule) -> int:
     if back in (SEASON_OVER, AFTER_LAST_GAME):
         return schedule.regular_rounds_left(club)
     upcoming = schedule.next_round(club)
-    return 0 if upcoming is None else max(1, back - upcoming)
+    if upcoming is None:
+        return 0
+    # The games he misses are the club's games before his return game, in the order it plays them:
+    # a moved game makes that order differ from the round numbers.
+    before = schedule.games_before(club, back)
+    return max(1, back - upcoming if before is None else before)
 
 
 def _misses(status: str, back: tuple[int | str | None, int | str | None], club: str,
