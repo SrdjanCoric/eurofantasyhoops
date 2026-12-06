@@ -102,6 +102,32 @@ def listed() -> dict[str, dict]:
     return found
 
 
+def test_the_players_listed_now_for_an_injury_or_an_illness_with_the_day_their_source_dates():
+    rows = report_rows(REPORT, TEAMS)
+    page = bbs.read_page(SPHERE)
+    people = _people(rows, page)
+    readings = [
+        il.report_reading(rows, REPORT_FETCHED, people, il.last_played(GAMES)),
+        il.sphere_reading(page, SPHERE_FETCHED, TEAMS, GAMES, people),
+    ]
+
+    now = il.injured_now(readings, GAMES)
+
+    # The one month.day date of the linked comment, whatever it dates: no game before it is this
+    # absence's for certain, and every game from it on is.
+    assert now["BAR-NEBO"] == date(2026, 11, 22)
+    assert now["BAR-PUNTER"] == date(2026, 11, 8)
+    assert now["ZAL-GIEDRAITIS"] == date(2026, 12, 4)
+    assert now["RED-DJURISIC"] == date(2026, 12, 2)
+    # "Left thigh injury, expected to be back on Monday (12.07)", read on 6 Dec: the coming Monday.
+    assert now["BAS-FARIED"] == date(2026, 12, 7)
+    # No date in the comment ("Estimated return is Round 19-21"), or a source with none.
+    assert now["ULK-KEY"] is None
+    assert now["PRS-ETIENNE"] is None
+    # Listed with no reason, or for a coach's decision: not injured as far as the source says.
+    assert "DUB-PREPELIC" not in now and "BAR-KONE" not in now and "BES-AKSU" not in now
+
+
 def test_the_excerpts_hold_the_rows_the_tests_use():
     assert len(report_rows(REPORT, TEAMS)) == 34
     assert bbs.read_page(SPHERE).as_of == datetime(2026, 12, 5, 15, 59, 46, tzinfo=timezone.utc)
