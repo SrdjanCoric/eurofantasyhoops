@@ -1,5 +1,11 @@
 """Fantasy prices are refreshed in place, matched on the game's own names."""
 
+import json
+from pathlib import Path
+
+import requests
+
+from elfantasy import config, prices
 from elfantasy.prices import Row, apply
 
 
@@ -247,3 +253,80 @@ def test_prices_save_the_newest_round_list_that_covers_every_club(tmp_path, monk
     # The newest list still sets the round and the price history.
     assert json.loads(fantasy.read_text())["round"] == 3
     assert set(json.loads((tmp_path / "history.json").read_text())) == {"3"}
+
+
+# --- The game's own points per round ------------------------------------------------------
+
+SAMPLES = Path(__file__).parent / "samples"
+#: Real trend responses of the game: Jonas Valanciunas (11549) and Mike James (3765), out injured
+#: after round 3, whom the game lists with 0 for every round since.
+VALANCIUNAS = json.loads((SAMPLES / "dunkest-trend-11549.json").read_text(encoding="utf-8"))
+JAMES = json.loads((SAMPLES / "dunkest-trend-3765.json").read_text(encoding="utf-8"))
+
+
+def test_round_scores_read_the_games_points_for_every_round_of_a_trend():
+    scores = prices.round_scores(VALANCIUNAS)
+
+    assert sorted(scores) == list(range(1, 16))
+    # Round 14: 2 PIR in the box score, but the game scored the line 3.
+    assert (scores[1], scores[13], scores[14], scores[15]) == (26.4, 8.0, 3.0, 21.0)
+    assert prices.round_scores(JAMES)[4] == 0.0
+    assert prices.round_scores({"data": None}) == {}
+
+
+class _Trends:
+    """The game's trend endpoint: counts the requests and checks the token is sent as a header."""
+
+    def __init__(self, payloads):
+        self.payloads, self.calls = payloads, []
+
+    def __call__(self, url, params, headers):
+        assert headers["Authorization"] == "Bearer secret-token" and params == {"league": 10}
+        player = int(url.rstrip("/").split("/")[-2])
+        self.calls.append(player)
+        return self.payloads[player]
+
+
+def test_player_round_scores_read_each_trend_once_and_cache_it_without_the_token(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
+    trends = _Trends({11549: VALANCIUNAS, 3765: JAMES})
+    monkeypatch.setattr(prices, "_get", trends)
+
+    first = prices.player_round_scores([11549, 3765], bearer=lambda: "secret-token")
+    again = prices.player_round_scores([11549, 3765], bearer=lambda: "secret-token")
+
+    assert first == again
+    assert first[11549][14] == 3.0 and first[3765][1] == 24.0
+    assert trends.calls == [11549, 3765]
+    assert all("secret-token" not in p.read_text(encoding="utf-8") for p in tmp_path.iterdir())
+
+
+def test_without_a_token_a_cached_trend_is_still_used_and_an_uncached_player_left_out(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(prices, "_get", _Trends({11549: VALANCIUNAS}))
+    prices.player_round_scores([11549], bearer=lambda: "secret-token")
+
+    def no_token():
+        raise prices.MissingToken("no token")
+
+    def refuse(*a, **k):
+        raise AssertionError("no request without a token")
+
+    monkeypatch.setattr(prices, "_get", refuse)
+    scores = prices.player_round_scores([11549, 3765], ttl=0, bearer=no_token)
+
+    assert scores == {11549: prices.round_scores(VALANCIUNAS)}
+
+
+def test_after_a_failed_request_the_game_is_not_asked_again_in_that_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
+    calls = []
+
+    def down(url, params, headers):
+        calls.append(url)
+        raise requests.ConnectionError("down")
+
+    monkeypatch.setattr(prices, "_get", down)
+
+    assert prices.player_round_scores([11549, 3765], bearer=lambda: "secret-token") == {}
+    assert len(calls) == 1

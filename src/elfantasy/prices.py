@@ -15,15 +15,21 @@ result (+10 or +20 for a win by up to 10 or 20, -5 or -10 for a loss).
 from __future__ import annotations
 
 import json
+import logging
 import os
 import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from typing import Callable, Iterable
 
-from . import config, overrides
+import requests
+
+from . import config, http, overrides
 from .http import session
+
+log = logging.getLogger(__name__)
 
 #: Seconds to wait before each retry when the game says too many requests.
 #: Paging the table quickly trips its limit around the sixth page.
@@ -34,6 +40,10 @@ TABLE_URL = "https://fantaking-api.dunkest.com/api/v1/competitions/{competition}
 #: showing the round just played; this list moves to the next round's prices
 #: as soon as the game sets them.
 MATCHDAY_URL = "https://fantaking-api.dunkest.com/api/v1/players-lists/{competition}/matchdays/{matchday}/players"
+#: One player's points in every round the game has scored so far ("matchday" N is round N).
+TREND_URL = "https://fantaking-api.dunkest.com/api/v1/players/{player}/trend"
+#: The game's id for the EuroLeague, which the trend endpoint asks for.
+TREND_LEAGUE = 10
 #: The game's id for Round 1 of competition 49; later rounds count up from it.
 FIRST_MATCHDAY = 1528
 TOKEN_FILE = config.CACHE_DIR / "dunkest-token"
@@ -119,6 +129,52 @@ def _get(url: str, params: dict, headers: dict, *, sleep=time.sleep) -> dict:
         retry_after = response.headers.get("Retry-After", "")
         sleep(int(retry_after) if retry_after.isdigit() else wait)
     raise AssertionError("unreachable")
+
+
+def round_scores(payload: dict) -> dict[int, float]:
+    """Round -> the game's own points, from one trend response of the game."""
+    trend = (payload.get("data") or {}).get("trend") or []
+    return {
+        int(e["matchday"]["number"]): float(e["fantasy_pts"])
+        for e in trend
+        if e.get("fantasy_pts") is not None and (e.get("matchday") or {}).get("number") is not None
+    }
+
+
+def player_round_scores(
+    ids: Iterable[int], *, ttl: int | None = None, bearer: Callable[[], str] = token
+) -> dict[int, dict[int, float]]:
+    """Fantasy id -> round -> the game's own points, read from each player's trend.
+
+    Each response is kept in the disk cache like the league's, for ``ttl`` seconds. The token is
+    sent as a header only, never written or logged. Without a token, or once a request fails, the
+    game is not asked again in this run: a cached copy of any age is used, and a player with none
+    is left out, so his lines keep the box-score rule.
+    """
+    ttl = config.CACHE_TTL if ttl is None else ttl
+    headers: dict | None = None
+    asking = True
+    out: dict[int, dict[int, float]] = {}
+    for player in ids:
+        url, params = TREND_URL.format(player=player), {"league": TREND_LEAGUE}
+        path = http._cache_path(url, params, ".json")
+        text = http._read_cache(path, ttl)
+        if text is None and asking:
+            try:
+                if headers is None:
+                    headers = {"Authorization": f"Bearer {bearer()}", "Accept": "application/json"}
+                text = json.dumps(_get(url, params, headers))
+                http._write_cache(path, text)
+            except (MissingToken, requests.RequestException, ValueError) as exc:
+                asking = False
+                log.warning("the fantasy game's round scores could not be read (%s); "
+                            "cached copies are used and other lines follow the box score",
+                            type(exc).__name__)
+        if text is None and path.exists():
+            text = path.read_text(encoding="utf-8")
+        if text is not None:
+            out[player] = round_scores(json.loads(text))
+    return out
 
 
 def matchday_prices(competition: int, matchday: int, bearer: str) -> dict[int, float]:

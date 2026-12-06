@@ -346,6 +346,17 @@ def test_the_games_own_score_of_a_line_wins_over_the_rule():
     assert scored["000898"].game_points == pytest.approx(26.4)
 
 
+def test_a_club_round_the_game_has_not_scored_yet_keeps_the_rule():
+    # The game lists 0 for every player of a club until it scores the club's game.
+    zal = [_line("a", "ZAL", "RED", 1, 12), _line("b", "ZAL", "RED", 1, 5)]
+    red = [_line("c", "RED", "ZAL", 1, 9), _line("d", "RED", "ZAL", 1, 4)]
+    scores = {("a", 1): 0.0, ("b", 1): 0.0, ("c", 1): 10.0, ("d", 1): 0.0}
+
+    scored = _by_code(gamelog.with_game_scores(zal + red, scores))
+
+    assert [scored[c].fantasy_points for c in "abcd"] == [None, None, 10.0, 0.0]
+
+
 def test_the_games_own_score_is_not_set_on_a_line_not_played():
     benched = _line("a", "X", "Y", 1, 0, minutes=0)
     assert gamelog.with_game_scores([benched], {("a", 1): 5})[0].fantasy_points is None

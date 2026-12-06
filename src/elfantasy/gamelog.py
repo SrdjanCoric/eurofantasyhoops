@@ -77,11 +77,16 @@ def with_game_scores(lines: list[Line], scores: dict[tuple[str, int], float]) ->
 
     ``scores`` maps (player code, round) to the game's points. The game sometimes scores a line
     from a different count than the league's box score (a technical foul left out, say); its
-    own figure is what it paid, so it wins over the rule.
+    own figure is what it paid, so it wins over the rule. The game lists 0 for every player of a
+    club until it has scored the club's game, so a club's round counts as scored only once the
+    game gives one of its players a score other than 0; until then its lines keep the rule.
     """
+    key = lambda line: (line.player_code, line.round_number)
+    scored = {(l.team_code, l.round_number) for l in lines if l.played and scores.get(key(l))}
     return [
-        replace(line, fantasy_points=float(scores[(line.player_code, line.round_number)]))
-        if line.played and (line.player_code, line.round_number) in scores else line
+        replace(line, fantasy_points=float(scores[key(line)]))
+        if line.played and key(line) in scores and (line.team_code, line.round_number) in scored
+        else line
         for line in lines
     ]
 

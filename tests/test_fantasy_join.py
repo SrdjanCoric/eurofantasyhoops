@@ -274,19 +274,25 @@ def test_the_game_s_position_is_taken_by_id_and_the_checked_file_covers_the_rest
 
 
 def test_line_points_reads_the_games_own_scores_through_the_identity_file(tmp_path, monkeypatch):
-    # Round 1 of the real file: the game scored Mike James 24 and Jordan Nwora 8.
     write(tmp_path, monkeypatch, entries=[entry("005985", 3765, "JAMES, MIKE"),
-                                          entry("013363", 3793, "NWORA, JORDAN")])
+                                          entry("000898", 11549, "VALANCIUNAS, JONAS")])
+    asked = []
+
+    def round_scores(ids, *, ttl=None):
+        asked.append(sorted(ids))
+        # As the game's trends give them; 99999 is linked to nobody.
+        return {3765: {1: 24.0, 2: 14.3}, 11549: {14: 3.0}, 99999: {1: 5.0}}
+
+    monkeypatch.setattr(prices, "player_round_scores", round_scores)
+
     scores = fantasy_join.line_points("E2026")
-    assert scores[("005985", 1)] == 24.0
-    assert scores[("013363", 1)] == 8.0
-    assert scores[("005985", 2)] == 14.3
-    # An id the identity file does not link to a league player is left out.
-    assert {code for code, _ in scores} == {"005985", "013363"}
-    # The file holds one season's scores only.
-    assert fantasy_join.line_points("E2027") == {}
+
+    assert asked == [[3765, 11549]]
+    assert scores == {("005985", 1): 24.0, ("005985", 2): 14.3, ("000898", 14): 3.0}
 
 
-def test_line_points_is_empty_without_the_file(tmp_path, monkeypatch):
-    write(tmp_path, monkeypatch)
-    assert fantasy_join.line_points("E2026", tmp_path / "absent.json") == {}
+def test_line_points_is_empty_for_a_season_the_game_does_not_cover(tmp_path, monkeypatch):
+    write(tmp_path, monkeypatch, entries=[entry("005985", 3765, "JAMES, MIKE")])
+    monkeypatch.setattr(prices, "player_round_scores", lambda ids, **k: pytest.fail("asked the game"))
+
+    assert fantasy_join.line_points("E2025") == {}
