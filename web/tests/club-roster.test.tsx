@@ -161,10 +161,10 @@ describe("the Roster card's fantasy columns", () => {
 
   it("writes a dash for a field the all-players row leaves empty", () => {
     const props = clubProps("BAS", (d) => {
-      const row = d.allPlayers.players.find((p) => p.code === d.players.find((x) => x.name === "Kenneth Faried")!.code)!;
-      row.credits = null;
+      const faried = d.players.find((x) => x.name === "Kenneth Faried")!;
+      const row = d.allPlayers.players.find((p) => p.code === faried.code)!;
+      faried.credits = null;
       row.ownership_pct = null;
-      row.points_per_credit = null;
     });
     const { card, headers } = roster(1280, props);
     const at = (label: string) => headers().findIndex((h) => h.textContent === label);
@@ -172,9 +172,10 @@ describe("the Roster card's fantasy columns", () => {
     expect(FANTASY.map((label) => faried.children[at(label)].textContent)).toEqual(["–", "13.9", "17.2", "–", "–"]);
   });
 
-  it("writes a dash in every new column for a player with no all-players row", () => {
+  it("shows the price of a player with no game this season, and a dash in the other new columns", () => {
     const { card } = roster();
-    expect([...rowOf(card(), "Pedro Souza").children].slice(-5).map((td) => td.textContent)).toEqual(["–", "–", "–", "–", "–"]);
+    // players.json gives his price in the game's current-round data; he has no all-players row.
+    expect([...rowOf(card(), "Pedro Souza").children].slice(-5).map((td) => td.textContent)).toEqual(["4.0", "–", "–", "–", "–"]);
   });
 
   it.each(FANTASY)("sorts by %s highest first, reverses on a second click, and keeps dashes last", (label) => {
@@ -183,11 +184,15 @@ describe("the Roster card's fantasy columns", () => {
     fireEvent.click(header(label));
     expect(header(label)).toHaveAttribute("aria-sort", "descending");
     expect(numbers()).toEqual([...numbers()].sort((a, b) => b - a));
-    expect(column(label).slice(-2)).toEqual(["–", "–"]);
+    const dashesLast = () => {
+      const first = column(label).indexOf("–");
+      return first === -1 || column(label).slice(first).every((v) => v === "–");
+    };
+    expect(dashesLast()).toBe(true);
     fireEvent.click(header(label));
     expect(header(label)).toHaveAttribute("aria-sort", "ascending");
     expect(numbers()).toEqual([...numbers()].sort((a, b) => a - b));
-    expect(column(label).slice(-2)).toEqual(["–", "–"]);
+    expect(dashesLast()).toBe(true);
   });
 
   it("sorts by the unrounded value, so two players shown alike keep their true order", () => {
@@ -195,7 +200,7 @@ describe("the Roster card's fantasy columns", () => {
       const code = (name: string) => d.players.find((x) => x.name === name)!.code;
       // 18.008 / 2 = 9.004 and 18.002 / 2 = 9.001: both show 9.00.
       for (const [name, points] of [["Kenneth Faried", 18.008], ["Chris Duarte", 18.002]] as const) {
-        d.allPlayers.players.find((p) => p.code === code(name))!.credits = 2;
+        d.players.find((p) => p.code === code(name))!.credits = 2;
         d.clubPages.clubs.BAS.roster.find((r) => r.player_code === code(name))!.fantasy_points = points;
       }
     });

@@ -10,7 +10,8 @@
    "position": "Forward",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.1
   },
   {
    "code": "000796",
@@ -22,7 +23,8 @@
    "position": "Forward",
    "shirt_number": "33",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.6
   },
   {
    "code": "000898",
@@ -34,7 +36,8 @@
    "position": "Center",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 16.6
   },
   {
    "code": "001133",
@@ -46,7 +49,8 @@
    "position": "Forward",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.9
   },
   {
    "code": "001255",
@@ -58,7 +62,8 @@
    "position": "Forward",
    "shirt_number": "16",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "001288",
@@ -70,7 +75,8 @@
    "position": "Forward",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.8
   },
   {
    "code": "001518",
@@ -82,7 +88,8 @@
    "position": "Forward",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.2
   },
   {
    "code": "001557",
@@ -94,7 +101,8 @@
    "position": "Forward",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "001844",
@@ -106,7 +114,8 @@
    "position": "Guard",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.5
   },
   {
    "code": "001926",
@@ -118,7 +127,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.0
   },
   {
    "code": "002328",
@@ -130,7 +140,8 @@
    "position": "Forward",
    "shirt_number": "40",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.0
   },
   {
    "code": "002329",
@@ -142,7 +153,8 @@
    "position": "Forward",
    "shirt_number": "92",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.9
   },
   {
    "code": "002580",
@@ -154,7 +166,8 @@
    "position": "Guard",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.1
   },
   {
    "code": "002661",
@@ -166,7 +179,8 @@
    "position": "Guard",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "002676",
@@ -178,7 +192,8 @@
    "position": "Forward",
    "shirt_number": "51",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.6
   },
   {
    "code": "002849",
@@ -190,7 +205,8 @@
    "position": "Forward",
    "shirt_number": "4",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.4
   },
   {
    "code": "002939",
@@ -202,7 +218,8 @@
    "position": "Guard",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.0
   },
   {
    "code": "002968",
@@ -214,7 +231,8 @@
    "position": "Center",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "002969",
@@ -226,7 +244,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "003048",
@@ -238,7 +257,8 @@
    "position": "Center",
    "shirt_number": "42",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.2
   },
   {
    "code": "003091",
@@ -250,7 +270,8 @@
    "position": "Forward",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.1
   },
   {
    "code": "003112",
@@ -262,7 +283,8 @@
    "position": "Forward",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 14.2
   },
   {
    "code": "003458",
@@ -274,7 +296,8 @@
    "position": "Forward",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "003469",
@@ -286,7 +309,8 @@
    "position": "Forward",
    "shirt_number": "14",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 20.1
   },
   {
    "code": "003526",
@@ -298,7 +322,8 @@
    "position": "Forward",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.1
   },
   {
    "code": "003527",
@@ -310,7 +335,8 @@
    "position": "Forward",
    "shirt_number": "50",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.4
   },
   {
    "code": "003733",
@@ -322,7 +348,8 @@
    "position": "Forward",
    "shirt_number": "6",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.9
   },
   {
    "code": "003783",
@@ -334,7 +361,8 @@
    "position": "Guard",
    "shirt_number": "6",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "003842",
@@ -346,7 +374,8 @@
    "position": "Center",
    "shirt_number": "26",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 15.3
   },
   {
    "code": "003941",
@@ -358,7 +387,8 @@
    "position": "Center",
    "shirt_number": "33",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.5
   },
   {
    "code": "003958",
@@ -370,7 +400,8 @@
    "position": "Center",
    "shirt_number": "32",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.7
   },
   {
    "code": "004004",
@@ -382,7 +413,8 @@
    "position": "Guard",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.7
   },
   {
    "code": "004007",
@@ -394,7 +426,8 @@
    "position": "Forward",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.3
   },
   {
    "code": "004132",
@@ -406,7 +439,8 @@
    "position": "Center",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.3
   },
   {
    "code": "004194",
@@ -418,7 +452,8 @@
    "position": "Center",
    "shirt_number": "77",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.9
   },
   {
    "code": "004508",
@@ -430,7 +465,8 @@
    "position": "Guard",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.1
   },
   {
    "code": "004554",
@@ -442,7 +478,8 @@
    "position": "Center",
    "shirt_number": "41",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.4
   },
   {
    "code": "004761",
@@ -454,7 +491,8 @@
    "position": "Guard",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.2
   },
   {
    "code": "004846",
@@ -466,7 +504,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "004888",
@@ -478,7 +517,8 @@
    "position": "Forward",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.5
   },
   {
    "code": "005368",
@@ -490,7 +530,8 @@
    "position": "Forward",
    "shirt_number": "4",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.2
   },
   {
    "code": "005596",
@@ -502,7 +543,8 @@
    "position": "Center",
    "shirt_number": "77",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.0
   },
   {
    "code": "005637",
@@ -514,7 +556,8 @@
    "position": "Center",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.8
   },
   {
    "code": "005670",
@@ -526,7 +569,8 @@
    "position": "Guard",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "005713",
@@ -538,7 +582,8 @@
    "position": "Forward",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.9
   },
   {
    "code": "005763",
@@ -550,7 +595,8 @@
    "position": "Forward",
    "shirt_number": "30",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.6
   },
   {
    "code": "005791",
@@ -562,7 +608,8 @@
    "position": "Center",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 14.4
   },
   {
    "code": "005793",
@@ -574,7 +621,8 @@
    "position": "Forward",
    "shirt_number": null,
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "005844",
@@ -586,7 +634,8 @@
    "position": "Center",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.8
   },
   {
    "code": "005928",
@@ -598,7 +647,8 @@
    "position": "Guard",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.9
   },
   {
    "code": "005942",
@@ -610,7 +660,8 @@
    "position": "Forward",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "005985",
@@ -622,7 +673,8 @@
    "position": "Guard",
    "shirt_number": "55",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 14.5
   },
   {
    "code": "006020",
@@ -634,7 +686,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "006372",
@@ -646,7 +699,8 @@
    "position": "Forward",
    "shirt_number": "33",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "006482",
@@ -658,7 +712,8 @@
    "position": "Guard",
    "shirt_number": "44",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.6
   },
   {
    "code": "006509",
@@ -670,7 +725,8 @@
    "position": "Guard",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "006540",
@@ -682,7 +738,8 @@
    "position": "Guard",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.9
   },
   {
    "code": "006544",
@@ -694,7 +751,8 @@
    "position": "Guard",
    "shirt_number": "6",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "006591",
@@ -706,7 +764,8 @@
    "position": "Guard",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.6
   },
   {
    "code": "006643",
@@ -718,7 +777,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.3
   },
   {
    "code": "006661",
@@ -730,7 +790,8 @@
    "position": "Guard",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.5
   },
   {
    "code": "006707",
@@ -742,7 +803,8 @@
    "position": "Guard",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "006739",
@@ -754,7 +816,8 @@
    "position": "Guard",
    "shirt_number": "66",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.5
   },
   {
    "code": "006760",
@@ -766,7 +829,8 @@
    "position": "Forward",
    "shirt_number": "32",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.6
   },
   {
    "code": "006832",
@@ -778,7 +842,8 @@
    "position": "Forward",
    "shirt_number": "35",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.8
   },
   {
    "code": "006833",
@@ -790,7 +855,8 @@
    "position": "Center",
    "shirt_number": "33",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.3
   },
   {
    "code": "006835",
@@ -802,7 +868,8 @@
    "position": "Forward",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.4
   },
   {
    "code": "006896",
@@ -814,7 +881,8 @@
    "position": "Guard",
    "shirt_number": "43",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.8
   },
   {
    "code": "006904",
@@ -826,7 +894,8 @@
    "position": "Guard",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.3
   },
   {
    "code": "007027",
@@ -838,7 +907,8 @@
    "position": "Guard",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.8
   },
   {
    "code": "007029",
@@ -850,7 +920,8 @@
    "position": "Guard",
    "shirt_number": "91",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "007032",
@@ -862,7 +933,8 @@
    "position": "Guard",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.0
   },
   {
    "code": "007056",
@@ -874,7 +946,8 @@
    "position": "Center",
    "shirt_number": "31",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.8
   },
   {
    "code": "007109",
@@ -886,7 +959,8 @@
    "position": "Center",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.9
   },
   {
    "code": "007200",
@@ -898,7 +972,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.9
   },
   {
    "code": "007201",
@@ -910,7 +985,8 @@
    "position": "Center",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.7
   },
   {
    "code": "007230",
@@ -922,7 +998,8 @@
    "position": "Forward",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.1
   },
   {
    "code": "007464",
@@ -934,7 +1011,8 @@
    "position": "Forward",
    "shirt_number": "44",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.0
   },
   {
    "code": "007483",
@@ -946,7 +1024,8 @@
    "position": "Forward",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.5
   },
   {
    "code": "007513",
@@ -958,7 +1037,8 @@
    "position": "Guard",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "007519",
@@ -970,7 +1050,8 @@
    "position": "Guard",
    "shirt_number": "31",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.3
   },
   {
    "code": "007527",
@@ -982,7 +1063,8 @@
    "position": "Guard",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.1
   },
   {
    "code": "007553",
@@ -994,7 +1076,8 @@
    "position": "Center",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.3
   },
   {
    "code": "007630",
@@ -1006,7 +1089,8 @@
    "position": "Center",
    "shirt_number": "16",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.6
   },
   {
    "code": "007632",
@@ -1018,7 +1102,8 @@
    "position": "Forward",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "007736",
@@ -1030,7 +1115,8 @@
    "position": "Forward",
    "shirt_number": "19",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.2
   },
   {
    "code": "007831",
@@ -1042,7 +1128,8 @@
    "position": "Forward",
    "shirt_number": "31",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.1
   },
   {
    "code": "007866",
@@ -1054,7 +1141,8 @@
    "position": "Forward",
    "shirt_number": "44",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.9
   },
   {
    "code": "007929",
@@ -1066,7 +1154,8 @@
    "position": "Forward",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "007947",
@@ -1078,7 +1167,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.6
   },
   {
    "code": "007960",
@@ -1090,7 +1180,8 @@
    "position": "Forward",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.7
   },
   {
    "code": "007975",
@@ -1102,7 +1193,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.0
   },
   {
    "code": "007982",
@@ -1114,7 +1206,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.2
   },
   {
    "code": "007990",
@@ -1126,7 +1219,8 @@
    "position": "Guard",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "008084",
@@ -1138,7 +1232,8 @@
    "position": "Forward",
    "shirt_number": "72",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.1
   },
   {
    "code": "008099",
@@ -1150,7 +1245,8 @@
    "position": "Guard",
    "shirt_number": "32",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.8
   },
   {
    "code": "008161",
@@ -1162,7 +1258,8 @@
    "position": "Forward",
    "shirt_number": "97",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.0
   },
   {
    "code": "008173",
@@ -1174,7 +1271,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.4
   },
   {
    "code": "008176",
@@ -1186,7 +1284,8 @@
    "position": "Guard",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "008186",
@@ -1198,7 +1297,8 @@
    "position": "Center",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.9
   },
   {
    "code": "008192",
@@ -1210,7 +1310,8 @@
    "position": "Forward",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.5
   },
   {
    "code": "008325",
@@ -1222,7 +1323,8 @@
    "position": "Center",
    "shirt_number": "34",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.5
   },
   {
    "code": "008384",
@@ -1234,7 +1336,8 @@
    "position": "Forward",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.2
   },
   {
    "code": "008811",
@@ -1246,7 +1349,8 @@
    "position": "Center",
    "shirt_number": "93",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.4
   },
   {
    "code": "008829",
@@ -1258,7 +1362,8 @@
    "position": "Forward",
    "shirt_number": "25",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.8
   },
   {
    "code": "008855",
@@ -1270,7 +1375,8 @@
    "position": "Guard",
    "shirt_number": "44",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.4
   },
   {
    "code": "008912",
@@ -1282,7 +1388,8 @@
    "position": "Guard",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.5
   },
   {
    "code": "008962",
@@ -1294,7 +1401,8 @@
    "position": "Forward",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.5
   },
   {
    "code": "008985",
@@ -1306,7 +1414,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.9
   },
   {
    "code": "008987",
@@ -1318,7 +1427,8 @@
    "position": "Forward",
    "shirt_number": "16",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.4
   },
   {
    "code": "009005",
@@ -1330,7 +1440,8 @@
    "position": "Forward",
    "shirt_number": "14",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.6
   },
   {
    "code": "009025",
@@ -1342,7 +1453,8 @@
    "position": "Forward",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.3
   },
   {
    "code": "009035",
@@ -1354,7 +1466,8 @@
    "position": "Center",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.4
   },
   {
    "code": "009048",
@@ -1366,7 +1479,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.9
   },
   {
    "code": "009213",
@@ -1378,7 +1492,8 @@
    "position": "Forward",
    "shirt_number": "44",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "009400",
@@ -1390,7 +1505,8 @@
    "position": "Guard",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "009513",
@@ -1402,7 +1518,8 @@
    "position": "Guard",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "009549",
@@ -1414,7 +1531,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.6
   },
   {
    "code": "009661",
@@ -1426,7 +1544,8 @@
    "position": "Guard",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.5
   },
   {
    "code": "009664",
@@ -1438,7 +1557,8 @@
    "position": "Forward",
    "shirt_number": "35",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.6
   },
   {
    "code": "009680",
@@ -1450,7 +1570,8 @@
    "position": "Forward",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.7
   },
   {
    "code": "009733",
@@ -1462,7 +1583,8 @@
    "position": "Center",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.7
   },
   {
    "code": "009754",
@@ -1474,7 +1596,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.0
   },
   {
    "code": "009783",
@@ -1486,7 +1609,8 @@
    "position": "Forward",
    "shirt_number": "50",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.3
   },
   {
    "code": "009846",
@@ -1498,7 +1622,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 17.4
   },
   {
    "code": "009849",
@@ -1510,7 +1635,8 @@
    "position": "Guard",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.4
   },
   {
    "code": "009862",
@@ -1522,7 +1648,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.2
   },
   {
    "code": "009863",
@@ -1534,7 +1661,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.3
   },
   {
    "code": "009992",
@@ -1546,7 +1674,8 @@
    "position": "Guard",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.7
   },
   {
    "code": "010042",
@@ -1558,7 +1687,8 @@
    "position": "Guard",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.9
   },
   {
    "code": "010062",
@@ -1570,7 +1700,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.9
   },
   {
    "code": "010091",
@@ -1582,7 +1713,8 @@
    "position": "Guard",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "010106",
@@ -1594,7 +1726,8 @@
    "position": "Guard",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.4
   },
   {
    "code": "010262",
@@ -1606,7 +1739,8 @@
    "position": "Guard",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "010357",
@@ -1618,7 +1752,8 @@
    "position": "Forward",
    "shirt_number": "28",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.2
   },
   {
    "code": "010390",
@@ -1630,7 +1765,8 @@
    "position": "Center",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.8
   },
   {
    "code": "010391",
@@ -1642,7 +1778,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.2
   },
   {
    "code": "010393",
@@ -1654,7 +1791,8 @@
    "position": "Forward",
    "shirt_number": "4",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.4
   },
   {
    "code": "010431",
@@ -1666,7 +1804,8 @@
    "position": "Forward",
    "shirt_number": "20",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "010545",
@@ -1678,7 +1817,8 @@
    "position": "Center",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.5
   },
   {
    "code": "010550",
@@ -1690,7 +1830,8 @@
    "position": "Forward",
    "shirt_number": "41",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "010568",
@@ -1702,7 +1843,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.5
   },
   {
    "code": "010581",
@@ -1714,7 +1856,8 @@
    "position": "Forward",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.3
   },
   {
    "code": "010726",
@@ -1726,7 +1869,8 @@
    "position": "Guard",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.8
   },
   {
    "code": "010754",
@@ -1738,7 +1882,8 @@
    "position": "Guard",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "010781",
@@ -1750,7 +1895,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.1
   },
   {
    "code": "011052",
@@ -1762,7 +1908,8 @@
    "position": "Guard",
    "shirt_number": "26",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.6
   },
   {
    "code": "011078",
@@ -1774,7 +1921,8 @@
    "position": "Guard",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.9
   },
   {
    "code": "011085",
@@ -1786,7 +1934,8 @@
    "position": "Forward",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.7
   },
   {
    "code": "011157",
@@ -1798,7 +1947,8 @@
    "position": "Center",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.6
   },
   {
    "code": "011193",
@@ -1810,7 +1960,8 @@
    "position": "Guard",
    "shirt_number": "45",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.2
   },
   {
    "code": "011194",
@@ -1822,7 +1973,8 @@
    "position": "Forward",
    "shirt_number": "30",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.8
   },
   {
    "code": "011196",
@@ -1834,7 +1986,8 @@
    "position": "Center",
    "shirt_number": "45",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.0
   },
   {
    "code": "011199",
@@ -1846,7 +1999,8 @@
    "position": "Center",
    "shirt_number": "32",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.9
   },
   {
    "code": "011204",
@@ -1858,7 +2012,8 @@
    "position": "Guard",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.5
   },
   {
    "code": "011205",
@@ -1870,7 +2025,8 @@
    "position": "Guard",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.7
   },
   {
    "code": "011209",
@@ -1882,7 +2038,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "011212",
@@ -1894,7 +2051,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.7
   },
   {
    "code": "011214",
@@ -1906,7 +2064,8 @@
    "position": "Center",
    "shirt_number": "41",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.3
   },
   {
    "code": "011217",
@@ -1918,7 +2077,8 @@
    "position": "Forward",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.9
   },
   {
    "code": "011218",
@@ -1930,7 +2090,8 @@
    "position": "Guard",
    "shirt_number": "34",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.7
   },
   {
    "code": "011219",
@@ -1942,7 +2103,8 @@
    "position": "Center",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.3
   },
   {
    "code": "011231",
@@ -1954,7 +2116,8 @@
    "position": "Forward",
    "shirt_number": "4",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.5
   },
   {
    "code": "011244",
@@ -1966,7 +2129,8 @@
    "position": "Forward",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.2
   },
   {
    "code": "011247",
@@ -1978,7 +2142,8 @@
    "position": "Guard",
    "shirt_number": "24",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.0
   },
   {
    "code": "011284",
@@ -1990,7 +2155,8 @@
    "position": "Center",
    "shirt_number": "35",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.5
   },
   {
    "code": "011286",
@@ -2002,7 +2168,8 @@
    "position": "Forward",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 14.4
   },
   {
    "code": "011305",
@@ -2014,7 +2181,8 @@
    "position": "Guard",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.2
   },
   {
    "code": "011579",
@@ -2026,7 +2194,8 @@
    "position": "Center",
    "shirt_number": "52",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.9
   },
   {
    "code": "011706",
@@ -2038,7 +2207,8 @@
    "position": "Guard",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "011816",
@@ -2050,7 +2220,8 @@
    "position": "Forward",
    "shirt_number": "45",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "011823",
@@ -2062,7 +2233,8 @@
    "position": "Center",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.9
   },
   {
    "code": "011837",
@@ -2074,7 +2246,8 @@
    "position": "Center",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.7
   },
   {
    "code": "011924",
@@ -2086,7 +2259,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.9
   },
   {
    "code": "011927",
@@ -2098,7 +2272,8 @@
    "position": "Forward",
    "shirt_number": "14",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.3
   },
   {
    "code": "011935",
@@ -2110,7 +2285,8 @@
    "position": "Center",
    "shirt_number": "55",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.5
   },
   {
    "code": "011948",
@@ -2122,7 +2298,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "011949",
@@ -2134,7 +2311,8 @@
    "position": "Forward",
    "shirt_number": "34",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.7
   },
   {
    "code": "011980",
@@ -2146,7 +2324,8 @@
    "position": "Forward",
    "shirt_number": "77",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.4
   },
   {
    "code": "011981",
@@ -2158,7 +2337,8 @@
    "position": "Center",
    "shirt_number": "88",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.6
   },
   {
    "code": "011982",
@@ -2170,7 +2350,8 @@
    "position": "Forward",
    "shirt_number": "37",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.4
   },
   {
    "code": "011987",
@@ -2182,7 +2363,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.2
   },
   {
    "code": "012080",
@@ -2194,7 +2376,8 @@
    "position": "Forward",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.8
   },
   {
    "code": "012096",
@@ -2206,7 +2389,8 @@
    "position": "Center",
    "shirt_number": "51",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.1
   },
   {
    "code": "012113",
@@ -2218,7 +2402,8 @@
    "position": "Guard",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "012158",
@@ -2230,7 +2415,8 @@
    "position": "Guard",
    "shirt_number": "39",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "012201",
@@ -2242,7 +2428,8 @@
    "position": "Forward",
    "shirt_number": "95",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 14.2
   },
   {
    "code": "012233",
@@ -2254,7 +2441,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "012403",
@@ -2266,7 +2454,8 @@
    "position": "Center",
    "shirt_number": "15",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.8
   },
   {
    "code": "012453",
@@ -2278,7 +2467,8 @@
    "position": "Forward",
    "shirt_number": "44",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "012515",
@@ -2290,7 +2480,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.0
   },
   {
    "code": "012597",
@@ -2302,7 +2493,8 @@
    "position": "Guard",
    "shirt_number": "44",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.1
   },
   {
    "code": "012606",
@@ -2314,7 +2506,8 @@
    "position": "Guard",
    "shirt_number": "25",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.1
   },
   {
    "code": "012608",
@@ -2326,7 +2519,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 17.2
   },
   {
    "code": "012609",
@@ -2338,7 +2532,8 @@
    "position": "Forward",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.8
   },
   {
    "code": "012610",
@@ -2350,7 +2545,8 @@
    "position": "Forward",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.3
   },
   {
    "code": "012611",
@@ -2362,7 +2558,8 @@
    "position": "Guard",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.2
   },
   {
    "code": "012613",
@@ -2374,7 +2571,8 @@
    "position": "Forward",
    "shirt_number": "20",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.7
   },
   {
    "code": "012618",
@@ -2386,7 +2584,8 @@
    "position": "Forward",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.6
   },
   {
    "code": "012640",
@@ -2398,7 +2597,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 16.8
   },
   {
    "code": "012700",
@@ -2410,7 +2610,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.8
   },
   {
    "code": "012707",
@@ -2422,7 +2623,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.4
   },
   {
    "code": "012710",
@@ -2434,7 +2636,8 @@
    "position": "Forward",
    "shirt_number": "24",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.3
   },
   {
    "code": "012712",
@@ -2446,7 +2649,8 @@
    "position": "Forward",
    "shirt_number": "41",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.7
   },
   {
    "code": "012720",
@@ -2458,7 +2662,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.7
   },
   {
    "code": "012731",
@@ -2470,7 +2675,8 @@
    "position": "Forward",
    "shirt_number": "24",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.3
   },
   {
    "code": "012738",
@@ -2482,7 +2688,8 @@
    "position": "Forward",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.9
   },
   {
    "code": "012742",
@@ -2494,7 +2701,8 @@
    "position": "Guard",
    "shirt_number": "15",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.8
   },
   {
    "code": "012774",
@@ -2506,7 +2714,8 @@
    "position": "Guard",
    "shirt_number": "25",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 14.9
   },
   {
    "code": "012788",
@@ -2518,7 +2727,8 @@
    "position": "Center",
    "shirt_number": "25",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.5
   },
   {
    "code": "012795",
@@ -2530,7 +2740,8 @@
    "position": "Forward",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.0
   },
   {
    "code": "012796",
@@ -2542,7 +2753,8 @@
    "position": "Center",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 15.9
   },
   {
    "code": "012806",
@@ -2554,7 +2766,8 @@
    "position": "Guard",
    "shirt_number": "30",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "012838",
@@ -2566,7 +2779,8 @@
    "position": "Guard",
    "shirt_number": "42",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "012878",
@@ -2578,7 +2792,8 @@
    "position": "Center",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 15.5
   },
   {
    "code": "012879",
@@ -2590,7 +2805,8 @@
    "position": "Center",
    "shirt_number": "41",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "012948",
@@ -2602,7 +2818,8 @@
    "position": "Forward",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "013028",
@@ -2614,7 +2831,8 @@
    "position": "Guard",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "013141",
@@ -2626,7 +2844,8 @@
    "position": "Guard",
    "shirt_number": "4",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "013250",
@@ -2638,7 +2857,8 @@
    "position": "Guard",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.2
   },
   {
    "code": "013269",
@@ -2650,7 +2870,8 @@
    "position": "Forward",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "013278",
@@ -2662,7 +2883,8 @@
    "position": "Center",
    "shirt_number": "50",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.7
   },
   {
    "code": "013284",
@@ -2674,7 +2896,8 @@
    "position": "Forward",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.0
   },
   {
    "code": "013285",
@@ -2686,7 +2909,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.8
   },
   {
    "code": "013289",
@@ -2698,7 +2922,8 @@
    "position": "Center",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.7
   },
   {
    "code": "013290",
@@ -2710,7 +2935,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.7
   },
   {
    "code": "013363",
@@ -2722,7 +2948,8 @@
    "position": "Forward",
    "shirt_number": "33",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.8
   },
   {
    "code": "013367",
@@ -2734,7 +2961,8 @@
    "position": "Guard",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.2
   },
   {
    "code": "013369",
@@ -2746,7 +2974,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 15.9
   },
   {
    "code": "013370",
@@ -2758,7 +2987,8 @@
    "position": "Guard",
    "shirt_number": "4",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.2
   },
   {
    "code": "013373",
@@ -2770,7 +3000,8 @@
    "position": "Forward",
    "shirt_number": "4",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.1
   },
   {
    "code": "013374",
@@ -2782,7 +3013,8 @@
    "position": "Center",
    "shirt_number": "35",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.8
   },
   {
    "code": "013380",
@@ -2794,7 +3026,8 @@
    "position": "Guard",
    "shirt_number": "94",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.4
   },
   {
    "code": "013381",
@@ -2806,7 +3039,8 @@
    "position": "Forward",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "013383",
@@ -2818,7 +3052,8 @@
    "position": "Center",
    "shirt_number": "32",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.0
   },
   {
    "code": "013384",
@@ -2830,7 +3065,8 @@
    "position": "Guard",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.4
   },
   {
    "code": "013385",
@@ -2842,7 +3078,8 @@
    "position": "Center",
    "shirt_number": "6",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.2
   },
   {
    "code": "013389",
@@ -2854,7 +3091,8 @@
    "position": "Guard",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.6
   },
   {
    "code": "013402",
@@ -2866,7 +3104,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.5
   },
   {
    "code": "013403",
@@ -2878,7 +3117,8 @@
    "position": "Guard",
    "shirt_number": "4",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 11.9
   },
   {
    "code": "013422",
@@ -2890,7 +3130,8 @@
    "position": "Guard",
    "shirt_number": "16",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "013431",
@@ -2902,7 +3143,8 @@
    "position": "Forward",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "013506",
@@ -2914,7 +3156,8 @@
    "position": "Center",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.9
   },
   {
    "code": "013541",
@@ -2926,7 +3169,8 @@
    "position": "Guard",
    "shirt_number": "37",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "013553",
@@ -2938,7 +3182,8 @@
    "position": "Forward",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "013579",
@@ -2950,7 +3195,8 @@
    "position": "Forward",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "013667",
@@ -2962,7 +3208,8 @@
    "position": "Center",
    "shirt_number": "20",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.7
   },
   {
    "code": "013699",
@@ -2974,7 +3221,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.7
   },
   {
    "code": "013845",
@@ -2986,7 +3234,8 @@
    "position": "Center",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.0
   },
   {
    "code": "013855",
@@ -2998,7 +3247,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.7
   },
   {
    "code": "013900",
@@ -3010,7 +3260,8 @@
    "position": "Forward",
    "shirt_number": "14",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.2
   },
   {
    "code": "013929",
@@ -3022,7 +3273,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.6
   },
   {
    "code": "013943",
@@ -3034,7 +3286,8 @@
    "position": "Guard",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.6
   },
   {
    "code": "014005",
@@ -3046,7 +3299,8 @@
    "position": "Forward",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.5
   },
   {
    "code": "014006",
@@ -3058,7 +3312,8 @@
    "position": "Forward",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.8
   },
   {
    "code": "014008",
@@ -3070,7 +3325,8 @@
    "position": "Guard",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.3
   },
   {
    "code": "014009",
@@ -3082,7 +3338,8 @@
    "position": "Forward",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.5
   },
   {
    "code": "014010",
@@ -3094,7 +3351,8 @@
    "position": "Center",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.5
   },
   {
    "code": "014012",
@@ -3106,7 +3364,8 @@
    "position": "Forward",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.8
   },
   {
    "code": "014015",
@@ -3118,7 +3377,8 @@
    "position": "Center",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.8
   },
   {
    "code": "014026",
@@ -3130,7 +3390,8 @@
    "position": "Forward",
    "shirt_number": "25",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.1
   },
   {
    "code": "014027",
@@ -3142,7 +3403,8 @@
    "position": "Center",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.4
   },
   {
    "code": "014029",
@@ -3154,7 +3416,8 @@
    "position": "Center",
    "shirt_number": "15",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.8
   },
   {
    "code": "014031",
@@ -3166,7 +3429,8 @@
    "position": "Guard",
    "shirt_number": "11",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "014094",
@@ -3178,7 +3442,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "014102",
@@ -3190,7 +3455,8 @@
    "position": "Center",
    "shirt_number": "88",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.0
   },
   {
    "code": "014103",
@@ -3202,7 +3468,8 @@
    "position": "Forward",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "014107",
@@ -3214,7 +3481,8 @@
    "position": "Forward",
    "shirt_number": "6",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.1
   },
   {
    "code": "014108",
@@ -3226,7 +3494,8 @@
    "position": "Center",
    "shirt_number": "31",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.9
   },
   {
    "code": "014115",
@@ -3238,7 +3507,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.9
   },
   {
    "code": "014120",
@@ -3250,7 +3520,8 @@
    "position": "Forward",
    "shirt_number": "4",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "014122",
@@ -3262,7 +3533,8 @@
    "position": "Guard",
    "shirt_number": "21",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "014124",
@@ -3274,7 +3546,8 @@
    "position": "Guard",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 13.2
   },
   {
    "code": "014127",
@@ -3286,7 +3559,8 @@
    "position": "Forward",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.8
   },
   {
    "code": "014134",
@@ -3298,7 +3572,8 @@
    "position": "Forward",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.6
   },
   {
    "code": "014152",
@@ -3310,7 +3585,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.7
   },
   {
    "code": "014163",
@@ -3322,7 +3598,8 @@
    "position": "Guard",
    "shirt_number": "6",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.9
   },
   {
    "code": "014168",
@@ -3334,7 +3611,8 @@
    "position": "Forward",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.2
   },
   {
    "code": "014178",
@@ -3346,7 +3624,8 @@
    "position": "Guard",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.9
   },
   {
    "code": "014196",
@@ -3358,7 +3637,8 @@
    "position": "Guard",
    "shirt_number": "10",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014207",
@@ -3370,7 +3650,8 @@
    "position": "Forward",
    "shirt_number": "20",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.0
   },
   {
    "code": "014213",
@@ -3382,7 +3663,8 @@
    "position": "Guard",
    "shirt_number": "22",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.7
   },
   {
    "code": "014219",
@@ -3394,7 +3676,8 @@
    "position": "Forward",
    "shirt_number": "24",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "014220",
@@ -3406,7 +3689,8 @@
    "position": "Center",
    "shirt_number": "30",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.1
   },
   {
    "code": "014244",
@@ -3418,7 +3702,8 @@
    "position": "Forward",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014277",
@@ -3430,7 +3715,8 @@
    "position": "Forward",
    "shirt_number": "93",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014316",
@@ -3442,7 +3728,8 @@
    "position": "Guard",
    "shirt_number": "34",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.2
   },
   {
    "code": "014379",
@@ -3454,7 +3741,8 @@
    "position": "Forward",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014380",
@@ -3466,7 +3754,8 @@
    "position": "Guard",
    "shirt_number": "27",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014384",
@@ -3478,7 +3767,8 @@
    "position": "Guard",
    "shirt_number": "15",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014416",
@@ -3490,7 +3780,8 @@
    "position": "Forward",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.5
   },
   {
    "code": "014422",
@@ -3502,7 +3793,8 @@
    "position": "Guard",
    "shirt_number": "42",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014423",
@@ -3514,7 +3806,8 @@
    "position": "Guard",
    "shirt_number": "43",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014506",
@@ -3526,7 +3819,8 @@
    "position": "Center",
    "shirt_number": "16",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "014597",
@@ -3538,7 +3832,8 @@
    "position": "Guard",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014635",
@@ -3550,7 +3845,8 @@
    "position": "Center",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "014728",
@@ -3562,7 +3858,8 @@
    "position": "Center",
    "shirt_number": "24",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.1
   },
   {
    "code": "014731",
@@ -3574,7 +3871,8 @@
    "position": "Guard",
    "shirt_number": "6",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.7
   },
   {
    "code": "014732",
@@ -3586,7 +3884,8 @@
    "position": "Forward",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.0
   },
   {
    "code": "014733",
@@ -3598,7 +3897,8 @@
    "position": "Forward",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.5
   },
   {
    "code": "014734",
@@ -3610,7 +3910,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.6
   },
   {
    "code": "014735",
@@ -3622,7 +3923,8 @@
    "position": "Guard",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.9
   },
   {
    "code": "014736",
@@ -3634,7 +3936,8 @@
    "position": "Guard",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.9
   },
   {
    "code": "014737",
@@ -3646,7 +3949,8 @@
    "position": "Guard",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.4
   },
   {
    "code": "014738",
@@ -3658,7 +3962,8 @@
    "position": "Center",
    "shirt_number": "34",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.6
   },
   {
    "code": "014739",
@@ -3670,7 +3975,8 @@
    "position": "Forward",
    "shirt_number": "16",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.2
   },
   {
    "code": "014740",
@@ -3682,7 +3988,8 @@
    "position": "Guard",
    "shirt_number": "20",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.7
   },
   {
    "code": "014741",
@@ -3694,7 +4001,8 @@
    "position": "Guard",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.4
   },
   {
    "code": "014742",
@@ -3706,7 +4014,8 @@
    "position": "Guard",
    "shirt_number": "5",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.7
   },
   {
    "code": "014782",
@@ -3718,7 +4027,8 @@
    "position": "Forward",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.5
   },
   {
    "code": "014783",
@@ -3730,7 +4040,8 @@
    "position": "Guard",
    "shirt_number": "24",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.5
   },
   {
    "code": "014785",
@@ -3742,7 +4053,8 @@
    "position": "Forward",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.0
   },
   {
    "code": "014786",
@@ -3754,7 +4066,8 @@
    "position": "Guard",
    "shirt_number": "24",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.4
   },
   {
    "code": "014801",
@@ -3766,7 +4079,8 @@
    "position": "Forward",
    "shirt_number": "45",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.0
   },
   {
    "code": "014802",
@@ -3778,7 +4092,8 @@
    "position": "Guard",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.0
   },
   {
    "code": "015029",
@@ -3790,7 +4105,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.0
   },
   {
    "code": "015085",
@@ -3802,7 +4118,8 @@
    "position": "Guard",
    "shirt_number": "17",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.4
   },
   {
    "code": "015102",
@@ -3814,7 +4131,8 @@
    "position": "Guard",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.9
   },
   {
    "code": "015103",
@@ -3826,7 +4144,8 @@
    "position": "Center",
    "shirt_number": "30",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.9
   },
   {
    "code": "015126",
@@ -3838,7 +4157,8 @@
    "position": "Center",
    "shirt_number": "29",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.0
   },
   {
    "code": "015138",
@@ -3850,7 +4170,8 @@
    "position": "Forward",
    "shirt_number": "2",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.4
   },
   {
    "code": "015139",
@@ -3862,7 +4183,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.1
   },
   {
    "code": "015140",
@@ -3874,7 +4196,8 @@
    "position": "Forward",
    "shirt_number": "13",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.8
   },
   {
    "code": "015141",
@@ -3886,7 +4209,8 @@
    "position": "Forward",
    "shirt_number": "20",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.9
   },
   {
    "code": "015142",
@@ -3898,7 +4222,8 @@
    "position": "Forward",
    "shirt_number": "24",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.2
   },
   {
    "code": "015143",
@@ -3910,7 +4235,8 @@
    "position": "Guard",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.8
   },
   {
    "code": "015151",
@@ -3922,7 +4248,8 @@
    "position": "Forward",
    "shirt_number": "0",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.3
   },
   {
    "code": "015152",
@@ -3934,7 +4261,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.3
   },
   {
    "code": "015153",
@@ -3946,7 +4274,8 @@
    "position": "Forward",
    "shirt_number": "7",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.1
   },
   {
    "code": "015159",
@@ -3958,7 +4287,8 @@
    "position": "Guard",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.0
   },
   {
    "code": "015160",
@@ -3970,7 +4300,8 @@
    "position": "Forward",
    "shirt_number": "24",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.2
   },
   {
    "code": "015161",
@@ -3982,7 +4313,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.1
   },
   {
    "code": "015162",
@@ -3994,7 +4326,8 @@
    "position": "Guard",
    "shirt_number": "3",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.4
   },
   {
    "code": "015163",
@@ -4006,7 +4339,8 @@
    "position": "Guard",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 12.2
   },
   {
    "code": "015164",
@@ -4018,7 +4352,8 @@
    "position": "Guard",
    "shirt_number": "25",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.1
   },
   {
    "code": "015165",
@@ -4030,7 +4365,8 @@
    "position": "Guard",
    "shirt_number": "51",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.3
   },
   {
    "code": "015166",
@@ -4042,7 +4378,8 @@
    "position": "Forward",
    "shirt_number": "99",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 9.1
   },
   {
    "code": "015168",
@@ -4054,7 +4391,8 @@
    "position": "Forward",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.4
   },
   {
    "code": "015244",
@@ -4066,7 +4404,8 @@
    "position": "Guard",
    "shirt_number": "1",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.5
   },
   {
    "code": "015396",
@@ -4078,7 +4417,8 @@
    "position": "Center",
    "shirt_number": "35",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 10.2
   },
   {
    "code": "015397",
@@ -4090,7 +4430,8 @@
    "position": "Guard",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 6.2
   },
   {
    "code": "015398",
@@ -4102,7 +4443,8 @@
    "position": "Center",
    "shirt_number": "40",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.4
   },
   {
    "code": "015400",
@@ -4114,7 +4456,8 @@
    "position": "Forward",
    "shirt_number": "8",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.3
   },
   {
    "code": "015402",
@@ -4126,7 +4469,8 @@
    "position": "Forward",
    "shirt_number": "55",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": null
   },
   {
    "code": "015405",
@@ -4138,7 +4482,8 @@
    "position": "Center",
    "shirt_number": "16",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.4
   },
   {
    "code": "015550",
@@ -4150,7 +4495,8 @@
    "position": "Center",
    "shirt_number": "44",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 8.1
   },
   {
    "code": "015557",
@@ -4162,7 +4508,8 @@
    "position": "Center",
    "shirt_number": "12",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 7.4
   },
   {
    "code": "JUJ",
@@ -4174,7 +4521,8 @@
    "position": "Guard",
    "shirt_number": "9",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 5.1
   },
   {
    "code": "TGB",
@@ -4186,7 +4534,8 @@
    "position": "Guard",
    "shirt_number": "23",
    "photo_file": null,
-   "thumb_file": null
+   "thumb_file": null,
+   "credits": 4.3
   }
  ]
 }

@@ -58,7 +58,7 @@ export type LeaderRow = { label: string; player: { name: string; href: string } 
 
 export type RatingTile = { label: string; value: string };
 
-/** The roster's fantasy columns: credits and ownership from all-players.json, the points over his games for this club (fantasy points per credit is those points over his credits); null when not known. */
+/** The roster's fantasy columns: credits from players.json, ownership from all-players.json, the points over his games for this club (fantasy points per credit is those points over his credits); null when not known. */
 export type RosterFantasy = { [K in "credits" | "fantasy_points" | "last5" | "points_per_credit" | "ownership_pct"]: AllPlayersRow[K] | null };
 
 export type RosterRow = Omit<ClubRosterRow, "player_code"> & RosterFantasy & {
@@ -318,7 +318,8 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
   const rows = page.roster.map(({ player_code, ...numbers }): RosterRow => {
     const p = players.get(player_code)!;
     const f = fantasy.get(player_code);
-    const credits = f?.credits ?? null;
+    // His price from players.json: shown whether or not he has played this season.
+    const credits = p.credits;
     return {
       ...numbers,
       credits,

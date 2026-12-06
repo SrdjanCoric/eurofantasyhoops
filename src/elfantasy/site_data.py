@@ -143,7 +143,10 @@ def _people(state: LeagueState) -> list[tuple[str, str, str, str | None, str | N
     return [*people.values(), *latest.values()]
 
 
-def _players(state: LeagueState, entries: dict[str, dict]) -> list[dict]:
+def _players(state: LeagueState, entries: dict[str, dict], prices: dict[str, float | None]) -> list[dict]:
+    """Every player of the league's people list; ``credits`` is his price in the fantasy game's
+    current-round data, games played or not, None where the game lists none (or 0, which is no
+    price)."""
     return [
         {
             "code": code,
@@ -156,6 +159,7 @@ def _players(state: LeagueState, entries: dict[str, dict]) -> list[dict]:
             "shirt_number": shirt,
             "photo_file": None,
             "thumb_file": None,
+            "credits": prices.get(code) or None,
         }
         for code, spelling, club, position, shirt in sorted(_people(state))
     ]
@@ -232,20 +236,20 @@ def build(
         (_game(g) for g in state.games),
         key=lambda g: (g["date"] is None, g["date"] or "", g["game_code"]),
     )
-    players = _players(state, entries)
+    fantasy = _fantasy(state)
+    prices = {c: v.price for c, v in fantasy.items()}
+    players = _players(state, entries, prices)
     names = {p["code"]: p["name"] for p in players}
     clubs = _clubs(state, club_table)
     people = [(code, spelling, club) for code, spelling, club, _, _ in _people(state)]
     found = injury_list.readings(injuries, state.teams, state.players, state.games, state.gamelog, people)
     for line in injury_list.messages(found):
         say(line)
-    fantasy = _fantasy(state)
     injuries_doc = injury_list.build(found, state.games, names)
     #: Players the merged injury list has as out: lists that recommend players leave them off.
     out = {e["player_code"] for e in injuries_doc["entries"] if e["status"] == "out"}
     difficulty_doc = difficulty.build(games, state.gamelog, players, state.elo, [c["code"] for c in clubs])
     player_difficulty_doc = player_difficulty.build(games, state.gamelog, players, difficulty_doc)
-    prices = {c: v.price for c, v in fantasy.items()}
     short_names = {c["code"]: c["short_name"] for c in clubs}
     venues = {f"{g.season}-{g.game_code}": (g.venue_name, g.venue_address) for g in state.games}
     homes = {t.code: t.city for t in state.teams}

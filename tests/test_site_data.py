@@ -286,6 +286,7 @@ def test_players_are_every_rostered_player_in_code_order_with_identity_and_posit
         ("code", "012606"), ("slug", "mckinley-wright-iv"), ("fantasy_id", 4096),
         ("name", "McKinley Wright IV"), ("surname", "Wright IV"), ("club", "DUB"),
         ("position", "Guard"), ("shirt_number", "00"), ("photo_file", None), ("thumb_file", None),
+        ("credits", 10.7),
     ]
     assert by_code["013699"]["shirt_number"] is None
     assert by_code["013699"]["surname"] == "Clark III"
@@ -294,6 +295,17 @@ def test_players_are_every_rostered_player_in_code_order_with_identity_and_posit
         assert player["slug"] == entries[player["code"]]["slug"]
         assert player["fantasy_id"] == entries[player["code"]]["fantasy_id"]
         assert player["position"] in ("Guard", "Forward", "Center")
+
+
+def test_a_player_with_a_price_but_no_game_this_season_still_has_his_credits(league, tmp_path):
+    league.lines = []
+    assert run(tmp_path) == 0
+
+    players = {p["code"]: p for p in read(tmp_path, "players")["players"]}
+
+    # No line at all this season, so all-players.json has no row for him; players.json has his price.
+    assert "012606" not in {r["code"] for r in read(tmp_path, "all-players")["players"]}
+    assert players["012606"]["credits"] == 10.7
 
 
 def test_the_season_and_no_cache_flags_reach_the_league_load(league, tmp_path):
@@ -466,7 +478,7 @@ def test_a_box_score_player_on_no_roster_is_listed_at_the_club_of_his_latest_lin
     assert players["000796"] == {
         "code": "000796", "slug": "nikola-mirotic", "fantasy_id": 3773, "name": "Nikola Mirotic",
         "surname": "Mirotic", "club": "ULK", "position": None, "shirt_number": None,
-        "photo_file": None, "thumb_file": None,
+        "photo_file": None, "thumb_file": None, "credits": 11.6,
     }
     assert players["012606"]["club"] == "DUB" and players["012606"]["shirt_number"] == "25"
     assert len(players) == len({r["person"]["code"] for r in sample_players()}) + 1

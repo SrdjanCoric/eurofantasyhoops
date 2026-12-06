@@ -26,6 +26,8 @@ export type Player = {
   shirt_number: string | null;
   photo_file: string | null;
   thumb_file: string | null;
+  /** His price in the fantasy game's current-round data, played or not; null when it lists none. */
+  credits: number | null;
 };
 export type Game = {
   id: string;

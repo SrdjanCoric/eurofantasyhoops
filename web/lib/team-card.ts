@@ -70,7 +70,8 @@ function utcDay(iso: string): string {
 /** Everything the page needs from the site data: the pick lists, the example team and the prices' date. */
 export function teamCardData(data: SiteData): TeamCardData {
   const next = nextGames(data.games, data.status.next_round);
-  const credits = new Map(data.allPlayers.players.map((r) => [r.code, r.credits]));
+  // players.json holds every price in the game's current-round data, games played or not.
+  const credits = new Map(data.players.map((p) => [p.code, p.credits]));
   const players = [...data.players]
     .sort((a, b) => (nameKey(a.name) < nameKey(b.name) ? -1 : nameKey(a.name) > nameKey(b.name) ? 1 : 0))
     .map((p): PickOption => {
