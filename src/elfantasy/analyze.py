@@ -83,6 +83,8 @@ class LeagueState:
     with_preseason: bool = True
     #: Every player's box-score line from every game played so far.
     gamelog: list["gamelog.Line"] = field(default_factory=list)
+    #: Each club's official box-score totals per game this season, team rebounds and bench fouls in.
+    team_totals: list["gamelog.TeamTotal"] = field(default_factory=list)
     #: The same lines for the whole of last season, for how high a player can go.
     baseline_log: list["gamelog.Line"] = field(default_factory=list)
     #: Missed games excused by injury or illness: (player code, round) -> reason.
@@ -436,7 +438,7 @@ def load(
     log.info("baseline stats from %s (%d players)", stats_season, len(stats))
     # Built from each game's box score, which is out within minutes; the
     # league's season table can trail a whole round behind.
-    box_lines = gamelog.fetch(season, games, ttl=ttl) if season != stats_season else []
+    box_lines, team_totals = gamelog.fetch_season(season, games, ttl=ttl) if season != stats_season else ([], [])
     box_lines = gamelog.with_game_scores(box_lines, fantasy_join.line_points(season))
     current = gamelog.averages(box_lines, season) or ({
         row.player_code: row
@@ -495,6 +497,7 @@ def load(
         current=current,
         with_preseason=with_preseason,
         gamelog=box_lines,
+        team_totals=team_totals,
         baseline_log=baseline_log,
         excused=excused,
         coaches=api.get_coaches(season),

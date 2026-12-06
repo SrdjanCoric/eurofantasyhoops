@@ -65,6 +65,8 @@ class League:
         self.season = "E2026"
         #: The cache lifetime each box-score read was asked for.
         self.ttls: list[int | None] = []
+        #: The official team totals the box-score reader returns for the season.
+        self.totals: list[gamelog.TeamTotal] = []
         #: The fantasy game's own score of a line: (player code, round) -> points.
         self.line_points: dict[tuple[str, int], float] = {}
 
@@ -94,6 +96,10 @@ def league(monkeypatch) -> League:
     monkeypatch.setattr(api, "get_json", get_json)
     monkeypatch.setattr(api, "get_player_stats", lambda *a, **k: [])
     monkeypatch.setattr(gamelog, "fetch", fetch)
+    monkeypatch.setattr(
+        gamelog, "fetch_season",
+        lambda season, games, **kwargs: (fetch(season, games, **kwargs), list(served.totals) if season == served.season else []),
+    )
     monkeypatch.setattr(fantasy_join, "line_points", lambda *a, **k: dict(served.line_points))
     monkeypatch.setattr(
         shots, "fetch", lambda season, games, **kwargs: list(served.shots) if season == served.season else []

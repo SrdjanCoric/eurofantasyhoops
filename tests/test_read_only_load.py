@@ -95,6 +95,9 @@ def league(monkeypatch):
     monkeypatch.setattr(
         gamelog, "fetch", lambda season, games, **k: list(LINES) if season == "E2026" else []
     )
+    monkeypatch.setattr(
+        gamelog, "fetch_season", lambda season, games, **k: (list(LINES) if season == "E2026" else [], [])
+    )
     monkeypatch.setattr(scrape, "fetch_injuries", lambda teams, **k: [NUNN_HURT])
     monkeypatch.setattr(scrape, "fetch_preseason", lambda teams, **k: [])
 

@@ -152,6 +152,120 @@ SETTLED_AFTER = timedelta(days=2)
 SETTLED_TTL = 365 * 24 * 3600
 
 
+#: The counted numbers of a line, which follow the league's official box score (the live feed)
+#: where the stats service differs from it: the stats service can leave a technical or
+#: unsportsmanlike foul out of fouls and PIR. Time on court and plus-minus come from the
+#: substitution log, and there the stats service agrees with the play-by-play, so they stay.
+OFFICIAL_COUNTS = (
+    "pir", "points", "rebounds", "assists", "steals", "turnovers", "blocks", "fouls_drawn",
+    "fouls_committed", "free_throws_made", "free_throws_attempted", "two_points_made",
+    "two_points_attempted", "three_points_made", "three_points_attempted", "offensive_rebounds",
+    "defensive_rebounds",
+)
+
+
+@dataclass(frozen=True)
+class TeamTotal:
+    """One club's totals in one game, as the official box score adds them up: the players plus
+    what the scorer credits to the team (rebounds, turnovers) and fouls on the bench or coach."""
+
+    team_code: str
+    game_code: int
+    round_number: int
+    points: float
+    pir: float
+    rebounds: float
+    offensive_rebounds: float
+    defensive_rebounds: float
+    assists: float
+    steals: float
+    turnovers: float
+    blocks: float
+    fouls_committed: float
+    fouls_drawn: float
+    free_throws_made: float
+    free_throws_attempted: float
+    two_points_made: float
+    two_points_attempted: float
+    three_points_made: float
+    three_points_attempted: float
+
+
+#: Team total field -> its key in the official box score's ``totr`` row and in the stats
+#: service's ``total`` row.
+_TOTAL_KEYS = {
+    "points": ("Points", "points"),
+    "pir": ("Valuation", "valuation"),
+    "rebounds": ("TotalRebounds", "totalRebounds"),
+    "offensive_rebounds": ("OffensiveRebounds", "offensiveRebounds"),
+    "defensive_rebounds": ("DefensiveRebounds", "defensiveRebounds"),
+    "assists": ("Assistances", "assistances"),
+    "steals": ("Steals", "steals"),
+    "turnovers": ("Turnovers", "turnovers"),
+    "blocks": ("BlocksFavour", "blocksFavour"),
+    "fouls_committed": ("FoulsCommited", "foulsCommited"),
+    "fouls_drawn": ("FoulsReceived", "foulsReceived"),
+    "free_throws_made": ("FreeThrowsMade", "freeThrowsMade"),
+    "free_throws_attempted": ("FreeThrowsAttempted", "freeThrowsAttempted"),
+    "two_points_made": ("FieldGoalsMade2", "fieldGoalsMade2"),
+    "two_points_attempted": ("FieldGoalsAttempted2", "fieldGoalsAttempted2"),
+    "three_points_made": ("FieldGoalsMade3", "fieldGoalsMade3"),
+    "three_points_attempted": ("FieldGoalsAttempted3", "fieldGoalsAttempted3"),
+}
+
+
+def _total(game: Game, team: str, row: dict | None, official: bool) -> TeamTotal | None:
+    if not row:
+        return None
+    at = 0 if official else 1
+    return TeamTotal(
+        team_code=team, game_code=game.game_code, round_number=game.round_number,
+        **{field: float(row.get(keys[at]) or 0.0) for field, keys in _TOTAL_KEYS.items()},
+    )
+
+
+def _official_totals(game: Game, payload: dict) -> list[TeamTotal]:
+    sides = (payload.get("Stats") or [])[:2]
+    found = [_total(game, team, side.get("totr"), True)
+             for side, team in zip(sides, (game.home_code, game.away_code))]
+    return [t for t in found if t is not None]
+
+
+def _service_totals(game: Game, payload: dict) -> list[TeamTotal]:
+    found = [_total(game, team, (payload.get(side) or {}).get("total"), False)
+             for side, team in (("local", game.home_code), ("road", game.away_code))]
+    return [t for t in found if t is not None]
+
+
+def _final(game: Game, payload: dict) -> bool:
+    """Whether the official box score is the finished game: not live, and its two totals are
+    the final score. A copy kept from while the game was on is neither."""
+    if not isinstance(payload, dict) or payload.get("Live"):
+        return False
+    totals = _official_totals(game, payload)
+    return len(totals) == 2 and (totals[0].points, totals[1].points) == (game.home_score, game.away_score)
+
+
+def _with_official_counts(lines: list[Line], official: list[Line]) -> list[Line]:
+    """``lines`` with every counted number taken from the official box score's line of the same
+    player; a player only the official box score lists is added from it."""
+    by_key = {(line.team_code, line.player_code): line for line in official}
+    out = []
+    for line in lines:
+        own = by_key.pop((line.team_code, line.player_code), None)
+        out.append(line if own is None else replace(line, **{f: getattr(own, f) for f in OFFICIAL_COUNTS}))
+    return out + list(by_key.values())
+
+
+def _read_official(season: str, game: Game, ttl: int | None) -> dict | None:
+    """The game's official box score, or None while it is not the finished game."""
+    url = _live_url(season, game.game_code)
+    payload = get_json(url, ttl=ttl)
+    if not _final(game, payload) and ttl != 0:
+        payload = get_json(url, ttl=0)
+    return payload if _final(game, payload) else None
+
+
 def fetch(
     season: str,
     games: list[Game],
@@ -160,13 +274,30 @@ def fetch(
     now: datetime | None = None,
     strict: bool = False,
 ) -> list[Line]:
-    """Box-score lines for every played game of ``season``, oldest first.
+    """Box-score lines for every played game of ``season``, oldest first (see :func:`fetch_season`)."""
+    return fetch_season(season, games, ttl=ttl, now=now, strict=strict)[0]
+
+
+def fetch_season(
+    season: str,
+    games: list[Game],
+    *,
+    ttl: int | None = None,
+    now: datetime | None = None,
+    strict: bool = False,
+) -> tuple[list[Line], list[TeamTotal]]:
+    """Box-score lines and team totals for every played game of ``season``, oldest first.
+
+    Lines come from the league's stats service with their counted numbers from the official
+    box score (:data:`OFFICIAL_COUNTS`); team totals from the official box score, or the stats
+    service's totals while the official one cannot be read.
 
     ``strict`` raises when a box score cannot be read instead of skipping the
     game, for a caller that must not pass on partial data.
     """
     now = now or datetime.now(timezone.utc)
     lines: list[Line] = []
+    totals: list[TeamTotal] = []
     for game in sorted(games, key=lambda g: (g.round_number, g.game_code)):
         if not game.played:
             continue
@@ -182,17 +313,22 @@ def fetch(
             log.warning("no box score for game %s: %s", game.game_code, error)
             continue
         found = _lines(game, payload)
-        if not found:
-            # The league marks a game finished before its stats service has
-            # the box score; the live feed has it from the final buzzer.
-            try:
-                found = _live_lines(game, get_json(_live_url(season, game.game_code), ttl=0))
-            except Exception as error:
-                if strict:
-                    raise
-                log.warning("no live box score for game %s: %s", game.game_code, error)
+        try:
+            official = _read_official(season, game, SETTLED_TTL if settled and found else (ttl if found else 0))
+        except Exception as error:
+            if strict and not found:
+                raise
+            log.warning("no official box score for game %s: %s", game.game_code, error)
+            official = None
+        if official is not None:
+            # The league marks a game finished before its stats service has the box score; the
+            # official one has it from the final buzzer.
+            found = _with_official_counts(found, _live_lines(game, official))
+            totals.extend(_official_totals(game, official))
+        else:
+            totals.extend(_service_totals(game, payload))
         lines.extend(found)
-    return lines
+    return lines, totals
 
 
 def _live_url(season: str, game_code: int) -> str:
