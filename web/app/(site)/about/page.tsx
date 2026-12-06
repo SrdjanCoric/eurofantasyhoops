@@ -52,7 +52,8 @@ export default function AboutRoute() {
           box-score line), plus 10% of its size when his team wins, but its scores sometimes differ from the league&apos;s box
           score by a point or two, and the game&apos;s figure is the one shown. Until the game has scored a game, we work that
           game&apos;s points out from the official box score with the same rule: 20 PIR in a win is 22 fantasy points, and
-          &minus;5 PIR in a win is &minus;4.5.
+          &minus;5 PIR in a win is &minus;4.5. The game publishes scores for this season only, so the fantasy points of
+          earlier seasons (on the match pages&apos; head-to-head cards) are always worked out this way.
         </p>
       </section>
 

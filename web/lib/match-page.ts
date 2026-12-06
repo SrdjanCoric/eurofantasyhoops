@@ -150,6 +150,13 @@ export type MeetingRow = {
 
 export type VsRow = { code: string; name: string; surname: string; href: string; games: number; pir: number; fpt: number };
 
+/**
+ * Under each "Players against this opponent" table: the fantasy game publishes scores for this
+ * season only, so earlier seasons' fantasy points are worked out from the official box score.
+ */
+export const VS_FANTASY_NOTE =
+  "Fantasy pts: the fantasy game's own scores this season. Earlier seasons have none, so their points are worked out from the box score with the game's rule: PIR, plus 10% in a win.";
+
 /** One "Players against this opponent" card: the players of `club`. */
 export type VsCard = { id: string; club: MatchClub; rows: VsRow[]; summary: string };
 
