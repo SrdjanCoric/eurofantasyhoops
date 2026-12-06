@@ -10,6 +10,7 @@ import pytest
 from elfantasy import injury_list as il
 from elfantasy.scrape import report_rows
 from test_injury_list import NAMES, PEOPLE, REPORT, TEAMS, claim, entries, game, read, report_row
+from test_injury_returns import listed  # noqa: F401  (fixture)
 
 FETCHED = datetime(2026, 12, 4, 8, 47, 19, tzinfo=timezone.utc)
 
@@ -34,6 +35,17 @@ FETCHED = datetime(2026, 12, 4, 8, 47, 19, tzinfo=timezone.utc)
         ("sick, coach's call", "illness", None),
         ("DNP in Round 15 (undisclosed)", "none", None),
         ("Left thigh injury, expected to be back on Monday (12.07)", "injury", "Thigh"),
+        # Two body parts: the one in the first bracket, where BasketNews gives the reason he missed a game.
+        ("DNP in Round 15 (right hamstring tendinosis), also dealing with recurring knee problems "
+         "(missed Rounds 10-11 due to a right knee strain)", "injury", "Hamstring"),
+        ("(knee and ankle) soreness, then the hip", "none", None),
+        # "back" alone in brackets, or beside a word for a complaint, is the body part.
+        ("Not included in 12-man roster in Round 15 after DNP in Round 14 (back)", "injury", "Back"),
+        ("DNP in Round 15 (back problems), expected to play in domestic league", "injury", "Back"),
+        # An injury that names no body part.
+        ("DNP in Round 15 (tendonitis), set to undergo treatment", "injury", None),
+        ("Out for eight weeks (bone bruise, 11.09)", "injury", None),
+        ("Not included in 12-man roster after DNP in Rounds 8-15 (undisclosed injury)", "injury", None),
         ("Expected back next week", "none", None),            # "back" meaning return is no body part
         ("lower back strain", "injury", "Back"),
         ("back spasms", "injury", "Back"),
@@ -77,6 +89,10 @@ def test_each_status_has_its_sentence(status, rounds, open_ended, text):
     assert il.note(status, rounds, open_ended) == text
 
 
+def test_unknown_says_no_details_were_given_only_when_the_source_wrote_nothing():
+    assert il.note("unknown", [16], False, commented=True) == "On the injury report for round 16."
+
+
 def test_not_in_squad_names_the_round_of_the_clubs_last_game():
     squad = il.Reading(il.SQUAD, read=True, claims=[claim("P3", "not_in_squad", il.SQUAD, squad_round=15)])
 
@@ -88,6 +104,7 @@ def test_not_in_squad_names_the_round_of_the_clubs_last_game():
     [
         (dict(reason="injury", injury_type="Ankle"), "Ankle injury. Out of round 16."),
         (dict(reason="injury", injury_type="concussion", type_from_field=True), "Concussion. Out of round 16."),
+        (dict(reason="injury"), "Injury. Out of round 16."),
         (dict(reason="illness"), "Illness. Out of round 16."),
         (dict(reason="coach"), "Coach's decision. Out of round 16."),
         (dict(reason="none"), "Out of round 16."),
@@ -231,3 +248,37 @@ def test_the_note_says_after_the_last_game_exactly_when_the_return_column_does(b
 
     assert entry["note"] == note
     assert _page_return(entry) == page
+
+
+# --- The injury named is the one the linked source names (real 5 December 2026 pages) ----
+
+
+def test_the_injury_named_is_the_one_the_linked_source_names(listed):
+    maledon = listed["MALEDON"]
+
+    # BasketNews (the row's link): "DNP in Round 15 (right hamstring tendinosis), also dealing with
+    # recurring knee problems"; Basketballsphere's table says "Knee injury".
+    assert maledon["source"]["name"] == "BasketNews"
+    assert (maledon["reason"], maledon["injury_type"]) == ("injury", "Hamstring")
+    assert maledon["note"] == "Hamstring injury. On the injury report for round 16."
+
+
+@pytest.mark.parametrize(
+    "player, note",
+    [
+        # "DNP in Round 15 (tendonitis), set to undergo treatment in Belgrade"
+        ("RED-JONES", "Injury. On the injury report for round 16."),
+        # "Not included in 12-man roster in Round 15 after DNP in Round 14 (back)"
+        ("WALKUP", "Back injury. On the injury report for round 16."),
+        # "Not included in 12-man roster in Round 15 as he traveled to the United States"
+        ("MILLS", "On the injury report for round 16."),
+        # "Injured in FIBA game vs. Georgia (11.26). Out for 2-3 weeks with a left hamstring injury"
+        ("MITOGLOU", "Hamstring injury. On the injury report for round 16. "
+                     "Out for 2–3 weeks from 26 Nov: back between 10 Dec and 17 Dec."),
+    ],
+)
+def test_a_source_that_gives_details_is_never_said_to_give_none(listed, player, note):
+    entry = listed[player]
+
+    assert entry["source"]["name"] == "BasketNews"
+    assert entry["note"] == note

@@ -433,19 +433,24 @@ def test_only_the_squad_rule_gives_not_in_squad_and_no_claim_gives_no_entry():
     assert entries() == {}
 
 
-def test_facts_come_from_the_deciding_claim_or_else_the_next_claim_that_has_them():
-    back = il.Return(date=date(2026, 12, 7))
+def test_facts_come_only_from_the_deciding_claim_whose_source_the_row_links_to():
     manual = read(il.MANUAL, claim("P1", "out", il.MANUAL),
                   claim("P3", "out", il.MANUAL, reason="injury", injury_type="Knee", type_from_field=True))
     report = read(il.BASKETNEWS, claim("P1", "doubtful", reason="injury", injury_type="Ankle"),
                   claim("P3", "doubtful", reason="injury", injury_type="Ankle", updated=LATE))
-    hoops = read(HOOPS, claim("P1", "gtd", HOOPS, expected_return=back, updated=LATE))
+    hoops = read(HOOPS, claim("P4", "gtd", HOOPS, club="PAN", updated=LATE))
+    sphere = read(il.BASKETBALLSPHERE, claim("P4", "out", il.BASKETBALLSPHERE, club="PAN", reason="injury",
+                                             injury_type="Knee injury", type_from_field=True))
 
-    listed = entries(manual, report, hoops)
+    listed = entries(manual, report, hoops, sphere)
 
-    # Rank 2 in time order: Hoops Wire (newer) has no injury type, BasketNews has one.
-    assert (listed["P1"]["reason"], listed["P1"]["injury_type"]) == ("injury", "Ankle")
+    # The manual entry decides P1 and names no injury: BasketNews' ankle is not shown under its link.
+    assert (listed["P1"]["reason"], listed["P1"]["injury_type"]) == ("none", None)
+    assert "Ankle" not in listed["P1"]["note"]
     assert (listed["P3"]["injury_type"], listed["P3"]["expected_return"]) == ("Knee", None)
+    # Hoops Wire's newer row decides P4 at rank 2 and names nothing; the older knee is not borrowed.
+    assert listed["P4"]["source"]["name"] == "Hoops Wire"
+    assert (listed["P4"]["injury_type"], listed["P4"]["note"]) == (None, "Game-time decision for round 16.")
 
 
 def test_the_return_comes_only_from_the_deciding_claim_whose_source_the_row_links_to():

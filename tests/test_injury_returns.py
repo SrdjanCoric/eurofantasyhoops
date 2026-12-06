@@ -76,7 +76,8 @@ def _games_rows() -> list[dict]:
 
 @pytest.fixture(scope="module")
 def listed() -> dict[str, dict]:
-    """Each listed player's injuries.json entry, with his injury page Return and Misses added."""
+    """Each listed player's injuries.json entry, with his injury page Return and Misses added, by
+    code ("RED-JONES") and, when no one else listed has it, by surname ("PUNTER")."""
     rows = report_rows(REPORT, TEAMS)
     page = bbs.read_page(SPHERE)
     people = _people(rows, page)
@@ -89,11 +90,16 @@ def listed() -> dict[str, dict]:
     shown = injury_page.build(doc, [{"code": c, "position": "G"} for c, _, _ in people], _games_rows(), [], {},
                               {"players": []})
     pages = {r["player_code"]: r for r in shown["rows"]}
-    return {
-        e["player_code"].split("-", 1)[1]: {**e, "page": {k: pages[e["player_code"]][k] for k in (
+    found = {
+        e["player_code"]: {**e, "page": {k: pages[e["player_code"]][k] for k in (
             "return", "return_to", "misses", "misses_to")}}
         for e in doc["entries"]
     }
+    # By surname as well, for a surname no other listed player has.
+    surnames = [code.split("-", 1)[1] for code in found]
+    found.update({code.split("-", 1)[1]: e for code, e in list(found.items())
+                  if surnames.count(code.split("-", 1)[1]) == 1})
+    return found
 
 
 def test_the_excerpts_hold_the_rows_the_tests_use():

@@ -363,7 +363,7 @@ def ret(round=None, date=None, *, round_to=None, date_to=None, at_least=False, s
         ("Cleared", "Round 15", False, [15], False, ret(15),
          "Achilles. Expected to play in round 15. Expected back in round 15."),
         ("Mystery", "Round 18", True, [15], False, ret(18),
-         "Achilles. On the injury report for round 15. No details given. Expected back in round 18."),
+         "Achilles. On the injury report for round 15. Expected back in round 18."),
     ],
 )
 def test_the_rounds_a_claim_covers_follow_back_for_only_when_out(

@@ -120,6 +120,9 @@ class Row:
     name: str | None = None
     url: str | None = None
     note: str | None = None
+    #: The source wrote something about the player (a comment, an injury cell), whether or not a
+    #: rule could read a reason from it.
+    commented: bool = False
 
 
 @dataclass(frozen=True)
@@ -147,6 +150,8 @@ class Claim:
     note: str | None = None
     #: The round of the club's last played game, for a squad-rule claim.
     squad_round: int | None = None
+    #: The source wrote something about the player; "No details given" would be untrue.
+    commented: bool = False
 
 
 @dataclass
@@ -226,29 +231,51 @@ _BODY_PARTS = {
     ).split()
 }
 _BODY_PARTS.update({"quad": "Quadriceps", "ribs": "Rib"})
-# "back" is a body part only beside an injury word; "expected to be back on Monday" means return.
-_BACK_INJURY = re.compile(r"\b(?:back\s+(?:injury|pain|spasms?|soreness)|lower\s+back)\b")
+# "back" is a body part only beside an injury word, or alone in brackets as BasketNews gives a
+# reason ("DNP in Round 14 (back)"); "expected to be back on Monday" means return.
+_BACK_INJURY = re.compile(
+    r"\b(?:back\s+(?:injury|pain|spasms?|soreness|problems?|issues?|discomfort|tightness)|lower\s+back)\b"
+    r"|\(\s*back\s*\)"
+)
 _ILLNESS = {"illness", "ill", "flu", "virus", "sick", "fever"}
+#: Words that name an injury without a body part: "tendonitis", "undisclosed injury", "bone bruise".
+_INJURY_WORD = re.compile(
+    r"injur|sprain|strain|fractur|surg|concuss|sore|pain|\btear|\btorn|ligament|\bacl\b|\bmcl\b|meniscus"
+    r"|ruptur|bruis|contusion|tendin|tendon", re.I,
+)
+_BRACKETS = re.compile(r"\(([^()]*)\)")
+
+
+def _parts(text: str) -> set[str]:
+    lowered = text.lower()
+    words = set(re.findall(r"[a-z]+", lowered))
+    if not _BACK_INJURY.search(lowered):
+        words.discard("back")
+    return {_BODY_PARTS[w] for w in words if w in _BODY_PARTS}
 
 
 def text_facts(text: str) -> tuple[str, str | None]:
     """(reason, injury type) read from free text by the fixed word rules, nothing else.
 
-    One body part found: an injury of that part. Two or more different ones: no reason at all.
+    One body part found: an injury of that part. Two or more different ones: the one the first
+    bracket names, as BasketNews puts the reason a player missed a game in brackets ("DNP in Round
+    15 (right hamstring tendinosis), also dealing with recurring knee problems"); otherwise no
+    reason at all. No body part: illness, a coach's decision, or an injury of no named part.
     """
-    lowered = text.lower()
-    words = set(re.findall(r"[a-z]+", lowered))
-    if not _BACK_INJURY.search(lowered):
-        words.discard("back")
-    parts = {_BODY_PARTS[w] for w in words if w in _BODY_PARTS}
+    parts = _parts(text)
     if len(parts) == 1:
         return "injury", parts.pop()
     if parts:
-        return "none", None
+        first = _BRACKETS.search(text)
+        named = _parts(f"({first.group(1)})") if first else set()
+        return ("injury", named.pop()) if len(named) == 1 else ("none", None)
+    words = set(re.findall(r"[a-z]+", text.lower()))
     if words & _ILLNESS:
         return "illness", None
     if "coach" in words:
         return "coach", None
+    if _INJURY_WORD.search(text):
+        return "injury", None
     return "none", None
 
 
@@ -296,6 +323,7 @@ def rows_reading(source: Source, rows: list[Row], people: list[Person]) -> Readi
             url=row.url or source.url, updated=row.updated,
             rounds=rounds, open_ended=open_ended, reason=reason, injury_type=injury_type,
             type_from_field=bool(row.injury_type), expected_return=row.expected_return, note=row.note,
+            commented=row.commented or bool(row.injury_type) or reason != "none",
         ))
     times = [c.updated for c in reading.claims if c.updated]
     reading.updated = max(times, default=None)
@@ -426,7 +454,7 @@ def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list
     reading = rows_reading(BASKETNEWS, [
         Row(player=r.player, club=r.club, value=r.status, round_label=r.round_label,
             text=f"{r.comment} {r.round_label}", updated=fetched,
-            expected_return=report_return(r.comment, r.round_label, today))
+            expected_return=report_return(r.comment, r.round_label, today), commented=bool(r.comment.strip()))
         for r in rows
     ], people)
     reading.updated = fetched
@@ -434,7 +462,6 @@ def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list
 
 
 _NOT_GIVEN = {"", "-", "–", "—"}
-_INJURY_WORD = re.compile(r"injur|sprain|strain|fractur|surg|illness|concuss|sore|pain|\btear|\btorn|ligament|\bacl\b|\bmcl\b|meniscus|ruptur|bruis|contusion", re.I)
 _LABEL_LONGEST = 60
 
 
@@ -537,7 +564,7 @@ def sphere_reading(
             player_code=code, club=team.code, outcome=outcome, rank=source.rank, kind=source.kind,
             name=source.name, url=source.url, updated=as_of, rounds=covered[0], open_ended=covered[1],
             reason=reason, injury_type=injury_type,
-            type_from_field=bool(injury_type), expected_return=back,
+            type_from_field=bool(injury_type), expected_return=back, commented=reason != "none",
         ))
     return reading
 
@@ -667,8 +694,12 @@ def note(
     injury_type: str | None = None, type_from_field: bool = False,
     expected_return: Return | None = None, own_note: str | None = None,
     squad_round: int | None = None, fantasy_out: bool = False, season_year: int | None = None,
+    commented: bool = False,
 ) -> str:
     """The entry's note, built from its facts by the fixed sentence table.
+
+    ``commented`` is true when the deciding source wrote something about the player; Unknown then
+    no longer adds "No details given", even when no rule could read a reason from it.
 
     ``season_year`` is the calendar year the season starts in; a return date in another year
     carries its year ("5 Jun 2027"), so it does not read as a past date in December.
@@ -683,6 +714,8 @@ def note(
             parts.append(f"{injury_type[:1].upper()}{injury_type[1:]}.")
         elif reason == "injury" and injury_type:
             parts.append(f"{injury_type} injury.")
+        elif reason == "injury":
+            parts.append("Injury.")
         elif reason == "illness":
             parts.append("Illness.")
         elif reason == "coach":
@@ -697,7 +730,7 @@ def note(
             "doubtful": f"Doubtful for {r}.",
             "gtd": f"Game-time decision for {r}.",
             "expected": f"Expected to play in {r}.",
-            "unknown": f"On the injury report for {r}. No details given.",
+            "unknown": f"On the injury report for {r}." + ("" if commented else " No details given."),
             "not_in_squad": f"Not in the round {squad_round} squad. No reason given.",
         }[status])
     if back and not season_said:
@@ -797,7 +830,8 @@ def _entry(claims: list[Claim], season_year: int | None = None, last_day: date |
         and fantasy is not None and fantasy.outcome == "out"
     )
     status = "out" if upgraded else deciding.outcome
-    facts = next((c for c in ordered if c.reason != "none" or c.injury_type), None)
+    # The injury named is the one the linked source names: the deciding claim's facts only.
+    facts = deciding if deciding.reason != "none" or deciding.injury_type else None
     # Only the source the row links to: its return, never one read from another source.
     back = deciding.expected_return
     if back is not None:
@@ -813,7 +847,7 @@ def _entry(claims: list[Claim], season_year: int | None = None, last_day: date |
             status, rounds, deciding.open_ended, reason=reason, injury_type=injury_type,
             type_from_field=bool(facts and facts.type_from_field), expected_return=back,
             own_note=deciding.note, squad_round=deciding.squad_round, fantasy_out=upgraded,
-            season_year=season_year,
+            season_year=season_year, commented=deciding.commented,
         ),
         "rounds": rounds,
         "open_ended": deciding.open_ended,

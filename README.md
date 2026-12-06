@@ -719,7 +719,12 @@ says out, the player is listed as out and the note says so. A claim for rounds t
 passed is dropped before any of this.
 
 The note is built from facts by fixed sentences ("Ankle injury. Out of round 16."), never copied
-from a source. A source that cannot be read (the page is down, a file is missing or broken) gives
+from a source. The injury it names is the one the row's linked source names, never one borrowed
+from another source. From a BasketNews comment, one body part gives that injury; two give the one
+in the first bracket, where the report puts the reason a game was missed ("(right hamstring
+tendinosis), also dealing with recurring knee problems" is a hamstring injury); a word such as
+"tendonitis" or "bruise" with no body part gives "Injury.". "No details given" is said only when
+the source wrote nothing about the player. A source that cannot be read (the page is down, a file is missing or broken) gives
 nothing this build; the command prints one line naming it, records it in the file's `sources`
 list, and builds the list from the rest. A name that matches no player, or more than one, is
 printed and skipped. The command never calls the fantasy game and never needs its token.
