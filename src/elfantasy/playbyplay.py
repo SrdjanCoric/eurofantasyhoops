@@ -38,8 +38,10 @@ EVENT_COUNTS = {
     "ST": (0, 0, 0, 1), "FV": (0, 0, 0, 1), "RV": (0, 0, 0, 1),
     "2FGA": (0, 0, 0, -1), "3FGA": (0, 0, 0, -1), "FTA": (0, 0, 0, -1),
     "TO": (0, 0, 0, -1), "AG": (0, 0, 0, -1),
-    "CM": (0, 0, 0, -1), "OF": (0, 0, 0, -1), "CMT1": (0, 0, 0, -1),
-    "CMU_DI": (0, 0, 0, -1), "CMU_FL": (0, 0, 0, -1),
+    # Every kind of player foul the feed writes: personal, offensive, first and second technical,
+    # throw-in, and unsportsmanlike; the official box score counts each one.
+    "CM": (0, 0, 0, -1), "OF": (0, 0, 0, -1), "CMT1": (0, 0, 0, -1), "CMT2": (0, 0, 0, -1),
+    "CMTI": (0, 0, 0, -1), "CMU_DI": (0, 0, 0, -1), "CMU_FL": (0, 0, 0, -1),
 }
 
 
