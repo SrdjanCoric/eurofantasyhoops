@@ -21,7 +21,7 @@ const ALL_GROUPS: GlossaryGroup[] = [
     entries: [
       { name: "Pos", text: "Position: G guard, F forward, C center. It is the fantasy game's position where it has one." },
       { name: "Credits", text: "What the player costs in the fantasy game right now." },
-      { name: "Fantasy pts", text: "Fantasy points per game. It is his PIR, plus 10% when his club wins." },
+      { name: "Fantasy pts", text: "Fantasy points per game: the fantasy game's own score of each of his games, averaged." },
       { name: "Last 3", text: "Fantasy points per game over his last three games played." },
       { name: "Last 5", text: "Fantasy points per game over his last five games played." },
       { name: "Fantasy pts/cr", text: "Fantasy points for each credit you spend on him.", formula: "Fantasy pts ÷ Credits" },

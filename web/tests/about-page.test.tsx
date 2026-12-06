@@ -78,11 +78,12 @@ describe("the about page", () => {
     }
   });
 
-  it("states the fantasy points rule: PIR plus 10% of its size in a win", () => {
+  it("says fantasy points are the game's own scores, and where they are worked out from the box score", () => {
     const text = section("Fantasy points");
+    expect(text).toContain("the fantasy game's own score");
+    expect(text).toContain("Until the game has scored a game, we work that game's points out from the official box score");
     expect(text).toContain("PIR");
     expect(text).toContain("10% of its size");
-    expect(text).toContain("wins");
   });
 
   it("lists every formula of ours in order, each labelled Our formula", () => {

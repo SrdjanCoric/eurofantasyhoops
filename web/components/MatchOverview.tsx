@@ -96,7 +96,7 @@ function AfterView({ finalScore, boxScores }: Extract<MatchOverviewProps, { stat
       <MatchFinalScore {...finalScore} />
       <MatchBoxScore card={boxScores.home} />
       <MatchBoxScore card={boxScores.away} />
-      <p className="foot">S = starter. Fantasy pts = PIR, plus 10% of its size in a win. Players who did not play are not listed.</p>
+      <p className="foot">S = starter. Fantasy pts are the fantasy game&apos;s own scores. Players who did not play are not listed.</p>
     </>
   );
 }

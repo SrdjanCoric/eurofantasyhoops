@@ -28,7 +28,7 @@ const TITLES: Record<string, string> = {
   "Hit 1×": "Share of games where his fantasy points reached his price",
   "Hit 1.5×": "Share of games where his fantasy points reached 1.5 times his price",
 };
-const STATS_LINE = "per-game averages · fantasy points = PIR +10% in a win";
+const STATS_LINE = "per-game averages · fantasy points as the fantasy game scores them";
 const ANALYSIS_LINE = "schedule, form and value measures built from fantasy points";
 
 /** True when neither the element nor anything around it carries `hidden`. */

@@ -43,7 +43,7 @@ import { formatWeekday } from "@/lib/fixtures";
 const PHONE_ROWS = 30;
 
 /** The middle of the line beside the heading, per view. */
-const STATS_LINE = "per-game averages · fantasy points = PIR +10% in a win";
+const STATS_LINE = "per-game averages · fantasy points as the fantasy game scores them";
 const ANALYSIS_LINE = SHOW_PREDICTIONS ? "schedule, form and value measures built from fantasy points" : "form and value measures built from fantasy points";
 
 type Star = { on: boolean; toggle: () => void };

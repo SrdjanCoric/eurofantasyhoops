@@ -47,9 +47,12 @@ export default function AboutRoute() {
       <section className="card">
         <h2 className="h2">Fantasy points</h2>
         <p>
-          Fantasy points follow the game&apos;s own rule: a player&apos;s PIR (the league&apos;s performance index rating, one
-          number for his whole box-score line), plus 10% of its size when his team wins. So 20 PIR in a win is 22 fantasy
-          points, and &minus;5 PIR in a win is &minus;4.5.
+          Fantasy points are the fantasy game&apos;s own score of each game a player plays, as the game publishes it after
+          each round. Its rule is a player&apos;s PIR (the league&apos;s performance index rating, one number for his whole
+          box-score line), plus 10% of its size when his team wins, but its scores sometimes differ from the league&apos;s box
+          score by a point or two, and the game&apos;s figure is the one shown. Until the game has scored a game, we work that
+          game&apos;s points out from the official box score with the same rule: 20 PIR in a win is 22 fantasy points, and
+          &minus;5 PIR in a win is &minus;4.5.
         </p>
       </section>
 

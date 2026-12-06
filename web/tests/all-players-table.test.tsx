@@ -87,7 +87,7 @@ describe("the All players section", () => {
   it("says how many players it lists beside the heading", () => {
     const { section } = renderTable();
     expect(text(section().querySelector(".rowbar .cs")!)).toBe(
-      `${sampleRows.length} players · per-game averages · fantasy points = PIR +10% in a win · click a column to sort`,
+      `${sampleRows.length} players · per-game averages · fantasy points as the fantasy game scores them · click a column to sort`,
     );
   });
 

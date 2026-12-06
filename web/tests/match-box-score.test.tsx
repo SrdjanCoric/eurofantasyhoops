@@ -24,7 +24,7 @@ const VIRTUS = [
   "Marcus Carr",
   "Tommaso Baldasso",
 ];
-const FOOT = "S = starter. Fantasy pts = PIR, plus 10% of its size in a win. Players who did not play are not listed.";
+const FOOT = "S = starter. Fantasy pts are the fantasy game's own scores. Players who did not play are not listed.";
 
 const card = (root: Document | HTMLElement, id = HOME) => root.querySelector(`[data-fold-id="${id}"]`) as HTMLElement;
 const heads = (el: HTMLElement) => [...el.querySelectorAll("thead th")].map((th) => text(th));

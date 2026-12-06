@@ -29,7 +29,7 @@ const GROUPS: [string, string[]][] = [
 const MUST_SAY: Record<string, string[]> = {
   Pos: ["position", "g guard", "f forward", "c center", "fantasy game's position where it has one"],
   Credits: ["costs in the fantasy game"],
-  "Fantasy pts": ["fantasy points per game", "pir", "plus 10% when his club wins"],
+  "Fantasy pts": ["fantasy points per game", "the fantasy game's own score"],
   "Last 3": ["fantasy points per game", "last three games played"],
   "Last 5": ["last five games played"],
   "Fantasy pts/cr": ["fantasy points for each credit"],
