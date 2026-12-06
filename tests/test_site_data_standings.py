@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import json
+from fractions import Fraction
 
 import jsonschema
 import pytest
@@ -37,7 +38,14 @@ def test_the_command_writes_standings_that_pass_the_schema_with_every_club_once_
     for which in ("all", "home", "away"):
         table = doc["tables"][which]
         assert sorted(r["club"] for r in table) == clubs, which
-        assert [r["position"] for r in table] == list(range(1, 21)), which
+        if which == "all":
+            assert [r["position"] for r in table] == list(range(1, 21)), which
+        else:
+            # Home or away: clubs level on win share share the place of the first of them.
+            share = {r["club"]: Fraction(r["wins"], r["wins"] + r["losses"] or 1) for r in table}
+            assert [r["position"] for r in table] == [
+                1 + sum(1 for v in share.values() if v > share[r["club"]]) for r in table
+            ], which
     played = [g for g in games if g["played"] and g["phase"] == "RS"]
     assert doc["after_round"] == max(g["round"] for g in played) == 15
     for row in doc["tables"]["all"]:

@@ -14,7 +14,7 @@
       "required": ["all", "home", "away"],
       "properties": {
         "all": {"type": "array", "items": {"$ref": "#/$defs/overall_row"}, "description": "Every club in table order: wins, fewer games, then the official tiebreak, then short name A to Z."},
-        "home": {"type": "array", "items": {"$ref": "#/$defs/venue_row"}, "description": "Every club, home games only: win share (no games as .000), point difference, wins, short name."},
+        "home": {"type": "array", "items": {"$ref": "#/$defs/venue_row"}, "description": "Every club, home games only, by win share (no games as .000); clubs exactly level on it share a position and go by short name A to Z. The league publishes no home-only places, so the site marks no playoff or play-in zones on it."},
         "away": {"type": "array", "items": {"$ref": "#/$defs/venue_row"}, "description": "Every club, away games only, ordered as home."}
       }
     }
