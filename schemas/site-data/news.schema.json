@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "news.schema.json",
+  "title": "news.json",
+  "description": "The news feed of injury status changes: each run's statuses, and the items of the changes between the previous run's statuses and this run's, newest first. Published at /data/news.json; the next run reads it back as its previous state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generated_at", "statuses", "items"],
+  "properties": {
+    "generated_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "When this run was made, UTC."},
+    "statuses": {
+      "type": "object",
+      "description": "Player code -> his status this run, for every player in this run's players.json.",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "club", "source"],
+        "properties": {
+          "status": {"$ref": "#/$defs/status"},
+          "club": {"type": "string", "minLength": 1, "description": "His club in this run's players.json."},
+          "source": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/source"}], "description": "The deciding source of his injuries.json entry; null for fit."}
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "description": "This run's new items, then the previous items as they were written, newest first; items seen more than 30 days before this run are dropped.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "seen_at", "player_code", "player_name", "club", "from", "to", "kind", "big", "round", "reason", "injury_type", "note", "source"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$", "description": "The run time and the player code, e.g. 20261206T070000Z-005985; never changes."},
+          "seen_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "The time of the run that found the change, UTC."},
+          "player_code": {"type": "string", "minLength": 1, "description": "League player code."},
+          "player_name": {"type": "string", "minLength": 1, "description": "His players.json name when the item was written."},
+          "club": {"type": "string", "minLength": 1, "description": "His players.json club when the item was written."},
+          "from": {"$ref": "#/$defs/status"},
+          "to": {"$ref": "#/$defs/status"},
+          "kind": {"enum": ["new", "now", "back"], "description": "New (from fit or quiet to out, doubtful or gtd), Now (between out, doubtful and gtd) or Back (from out, doubtful or gtd to fit or expected)."},
+          "big": {"type": "boolean", "description": "True for New, Now Out and Back from Out."},
+          "round": {"type": ["integer", "null"], "minimum": 1, "description": "The lowest round of the new entry; null for Back to fit."},
+          "reason": {"enum": ["injury", "illness", "coach", "none", null], "description": "The new entry's reason; null for Back to fit."},
+          "injury_type": {"type": ["string", "null"], "description": "The new entry's injury label; null when it gives none, and for Back to fit."},
+          "note": {"type": ["string", "null"], "minLength": 1, "description": "The new entry's note; null for Back to fit."},
+          "source": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/source"}], "description": "The new entry's deciding source; for Back to fit, the source of his previous status; null when none is known."}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "status": {"enum": ["fit", "out", "doubtful", "gtd", "expected", "not_in_squad", "unknown"], "description": "His injuries.json status, or fit when the list has no entry for him."},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "description": "The source's name, as injuries.json gives it."},
+        "url": {"type": ["string", "null"], "minLength": 1, "description": "Its page, as injuries.json gives it."}
+      }
+    }
+  }
+}

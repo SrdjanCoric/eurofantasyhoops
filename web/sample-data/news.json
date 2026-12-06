@@ -1,0 +1,2114 @@
+{
+ "generated_at": "2026-12-05T08:00:00Z",
+ "statuses": {
+  "000229": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "000796": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "000898": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "001133": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "001255": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "001288": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "001518": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "001557": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "001844": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "001926": {
+   "status": "expected",
+   "club": "PAN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "002328": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "002329": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "002580": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "002661": {
+   "status": "gtd",
+   "club": "DUB",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "002676": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "002849": {
+   "status": "out",
+   "club": "ULK",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "002939": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "002968": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "002969": {
+   "status": "unknown",
+   "club": "ULK",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "003048": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "003091": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "003112": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "003458": {
+   "status": "out",
+   "club": "DUB",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "003469": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "003526": {
+   "status": "not_in_squad",
+   "club": "ASV",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-136/"
+   }
+  },
+  "003527": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "003733": {
+   "status": "out",
+   "club": "MAD",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "003783": {
+   "status": "out",
+   "club": "BES",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "003842": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "003941": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "003958": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "004004": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "004007": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "004132": {
+   "status": "unknown",
+   "club": "TEL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "004194": {
+   "status": "out",
+   "club": "PAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "004508": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "004554": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "004761": {
+   "status": "not_in_squad",
+   "club": "PAR",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-149/"
+   }
+  },
+  "004846": {
+   "status": "unknown",
+   "club": "HTA",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "004888": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "005368": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "005596": {
+   "status": "not_in_squad",
+   "club": "PAM",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-142/"
+   }
+  },
+  "005637": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "005670": {
+   "status": "unknown",
+   "club": "MIL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "005713": {
+   "status": "out",
+   "club": "BAS",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "005763": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "005791": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "005793": {
+   "status": "not_in_squad",
+   "club": "PAR",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-149/"
+   }
+  },
+  "005844": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "005928": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "005942": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "005985": {
+   "status": "out",
+   "club": "IST",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "006020": {
+   "status": "unknown",
+   "club": "TEL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "006372": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "006482": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "006509": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "006540": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "006544": {
+   "status": "unknown",
+   "club": "PAN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "006591": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "006643": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "006661": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "006707": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "006739": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "006760": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "006832": {
+   "status": "unknown",
+   "club": "ASV",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "006833": {
+   "status": "unknown",
+   "club": "MAD",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "006835": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "006896": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "006904": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "007027": {
+   "status": "out",
+   "club": "MAD",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007029": {
+   "status": "unknown",
+   "club": "ZAL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007032": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "007056": {
+   "status": "out",
+   "club": "MIL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007109": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "007200": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "007201": {
+   "status": "expected",
+   "club": "MUN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007230": {
+   "status": "expected",
+   "club": "BAS",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007464": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "007483": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "007513": {
+   "status": "out",
+   "club": "ZAL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007519": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "007527": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "007553": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "007630": {
+   "status": "out",
+   "club": "MAD",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007632": {
+   "status": "not_in_squad",
+   "club": "PAR",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-149/"
+   }
+  },
+  "007736": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "007831": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "007866": {
+   "status": "out",
+   "club": "PAN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007929": {
+   "status": "unknown",
+   "club": "ULK",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007947": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "007960": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "007975": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "007982": {
+   "status": "unknown",
+   "club": "ZAL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "007990": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "008084": {
+   "status": "out",
+   "club": "PAN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "008099": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "008161": {
+   "status": "unknown",
+   "club": "ASV",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "008173": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "008176": {
+   "status": "not_in_squad",
+   "club": "IST",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-142/"
+   }
+  },
+  "008186": {
+   "status": "unknown",
+   "club": "ZAL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "008192": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "008325": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "008384": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "008811": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "008829": {
+   "status": "out",
+   "club": "MIL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "008855": {
+   "status": "gtd",
+   "club": "DUB",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "008912": {
+   "status": "unknown",
+   "club": "HTA",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "008962": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "008985": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "008987": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "009005": {
+   "status": "out",
+   "club": "MAD",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "009025": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "009035": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "009048": {
+   "status": "expected",
+   "club": "OLY",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "009213": {
+   "status": "not_in_squad",
+   "club": "MAD",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/"
+   }
+  },
+  "009400": {
+   "status": "out",
+   "club": "VIR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "009513": {
+   "status": "expected",
+   "club": "MUN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "009549": {
+   "status": "out",
+   "club": "IST",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "009661": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "009664": {
+   "status": "out",
+   "club": "PAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "009680": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "009733": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "009754": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "009783": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "009846": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "009849": {
+   "status": "out",
+   "club": "OLY",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "009862": {
+   "status": "out",
+   "club": "BAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "009863": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "009992": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "010042": {
+   "status": "out",
+   "club": "OLY",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "010062": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "010091": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "010106": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "010262": {
+   "status": "out",
+   "club": "RED",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "010357": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "010390": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "010391": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "010393": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "010431": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "010545": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "010550": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "010568": {
+   "status": "unknown",
+   "club": "RED",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "010581": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "010726": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "010754": {
+   "status": "unknown",
+   "club": "PAM",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "010781": {
+   "status": "out",
+   "club": "TEL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "011052": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "011078": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "011085": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "011157": {
+   "status": "not_in_squad",
+   "club": "RED",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-144/"
+   }
+  },
+  "011193": {
+   "status": "unknown",
+   "club": "HTA",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "011194": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "011196": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "011199": {
+   "status": "out",
+   "club": "BAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "011204": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "011205": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "011209": {
+   "status": "unknown",
+   "club": "PAN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "011212": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "011214": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "011217": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "011218": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "011219": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "011231": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "011244": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "011247": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "011284": {
+   "status": "expected",
+   "club": "BAS",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "011286": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "011305": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "011579": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "011706": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "011816": {
+   "status": "unknown",
+   "club": "MIL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "011823": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "011837": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "011924": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "011927": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "011935": {
+   "status": "out",
+   "club": "BAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "011948": {
+   "status": "not_in_squad",
+   "club": "BAS",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-148/"
+   }
+  },
+  "011949": {
+   "status": "unknown",
+   "club": "PRS",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "011980": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "011981": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "011982": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "011987": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "012080": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "012096": {
+   "status": "unknown",
+   "club": "HTA",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "012113": {
+   "status": "not_in_squad",
+   "club": "VIR",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-149/"
+   }
+  },
+  "012158": {
+   "status": "not_in_squad",
+   "club": "MUN",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-143/"
+   }
+  },
+  "012201": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "012233": {
+   "status": "unknown",
+   "club": "BES",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "012403": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "012453": {
+   "status": "unknown",
+   "club": "PAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "012515": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "012597": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "012606": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "012608": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "012609": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "012610": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "012611": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "012613": {
+   "status": "out",
+   "club": "MAD",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "012618": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "012640": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "012700": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "012707": {
+   "status": "unknown",
+   "club": "VIR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "012710": {
+   "status": "unknown",
+   "club": "IST",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "012712": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "012720": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "012731": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "012738": {
+   "status": "out",
+   "club": "PAM",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "012742": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "012774": {
+   "status": "fit",
+   "club": "PAN",
+   "source": null
+  },
+  "012788": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "012795": {
+   "status": "not_in_squad",
+   "club": "DUB",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-137/"
+   }
+  },
+  "012796": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "012806": {
+   "status": "not_in_squad",
+   "club": "RED",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-144/"
+   }
+  },
+  "012838": {
+   "status": "not_in_squad",
+   "club": "MUN",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-143/"
+   }
+  },
+  "012878": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "012879": {
+   "status": "unknown",
+   "club": "BAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "012948": {
+   "status": "out",
+   "club": "RED",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013028": {
+   "status": "unknown",
+   "club": "VIR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013141": {
+   "status": "doubtful",
+   "club": "OLY",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013250": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "013269": {
+   "status": "not_in_squad",
+   "club": "ASV",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-136/"
+   }
+  },
+  "013278": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "013284": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "013285": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "013289": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "013290": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "013363": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "013367": {
+   "status": "unknown",
+   "club": "ULK",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013369": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "013370": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "013373": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "013374": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "013380": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "013381": {
+   "status": "unknown",
+   "club": "TEL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013383": {
+   "status": "out",
+   "club": "BES",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013384": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "013385": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "013389": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "013402": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "013403": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "013422": {
+   "status": "unknown",
+   "club": "IST",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013431": {
+   "status": "unknown",
+   "club": "IST",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013506": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "013541": {
+   "status": "not_in_squad",
+   "club": "MUN",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-143/"
+   }
+  },
+  "013553": {
+   "status": "not_in_squad",
+   "club": "MAD",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/"
+   }
+  },
+  "013579": {
+   "status": "unknown",
+   "club": "MUN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013667": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "013699": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "013845": {
+   "status": "fit",
+   "club": "ZAL",
+   "source": null
+  },
+  "013855": {
+   "status": "out",
+   "club": "BAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "013900": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "013929": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "013943": {
+   "status": "not_in_squad",
+   "club": "IST",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-142/"
+   }
+  },
+  "014005": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "014006": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "014008": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "014009": {
+   "status": "out",
+   "club": "PAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014010": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "014012": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "014015": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "014026": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "014027": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "014029": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "014031": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "014094": {
+   "status": "out",
+   "club": "RED",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014102": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "014103": {
+   "status": "not_in_squad",
+   "club": "BAS",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-148/"
+   }
+  },
+  "014107": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "014108": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "014115": {
+   "status": "unknown",
+   "club": "PAM",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014120": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "014122": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "014124": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "014127": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "014134": {
+   "status": "fit",
+   "club": "MUN",
+   "source": null
+  },
+  "014152": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "014163": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "014168": {
+   "status": "out",
+   "club": "ULK",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014178": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "014196": {
+   "status": "out",
+   "club": "RED",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014207": {
+   "status": "unknown",
+   "club": "BES",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014213": {
+   "status": "fit",
+   "club": "IST",
+   "source": null
+  },
+  "014219": {
+   "status": "unknown",
+   "club": "VIR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014220": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "014244": {
+   "status": "not_in_squad",
+   "club": "MAD",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/"
+   }
+  },
+  "014277": {
+   "status": "not_in_squad",
+   "club": "ASV",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-136/"
+   }
+  },
+  "014316": {
+   "status": "fit",
+   "club": "OLY",
+   "source": null
+  },
+  "014379": {
+   "status": "not_in_squad",
+   "club": "MAD",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/"
+   }
+  },
+  "014380": {
+   "status": "not_in_squad",
+   "club": "MAD",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/"
+   }
+  },
+  "014384": {
+   "status": "not_in_squad",
+   "club": "MAD",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/"
+   }
+  },
+  "014416": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "014422": {
+   "status": "not_in_squad",
+   "club": "BAR",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/"
+   }
+  },
+  "014423": {
+   "status": "not_in_squad",
+   "club": "BAR",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/"
+   }
+  },
+  "014506": {
+   "status": "not_in_squad",
+   "club": "BAS",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-148/"
+   }
+  },
+  "014597": {
+   "status": "unknown",
+   "club": "ASV",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014635": {
+   "status": "not_in_squad",
+   "club": "MAD",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-145/"
+   }
+  },
+  "014728": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "014731": {
+   "status": "gtd",
+   "club": "DUB",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014732": {
+   "status": "out",
+   "club": "MUN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014733": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "014734": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "014735": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "014736": {
+   "status": "fit",
+   "club": "BAS",
+   "source": null
+  },
+  "014737": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "014738": {
+   "status": "unknown",
+   "club": "VIR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014739": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "014740": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "014741": {
+   "status": "fit",
+   "club": "PAM",
+   "source": null
+  },
+  "014742": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "014782": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "014783": {
+   "status": "fit",
+   "club": "MIL",
+   "source": null
+  },
+  "014785": {
+   "status": "fit",
+   "club": "BES",
+   "source": null
+  },
+  "014786": {
+   "status": "expected",
+   "club": "BES",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014801": {
+   "status": "unknown",
+   "club": "PRS",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "014802": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "015029": {
+   "status": "fit",
+   "club": "VIR",
+   "source": null
+  },
+  "015085": {
+   "status": "fit",
+   "club": "TEL",
+   "source": null
+  },
+  "015102": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "015103": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "015126": {
+   "status": "out",
+   "club": "OLY",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "015138": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "015139": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "015140": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "015141": {
+   "status": "out",
+   "club": "BAR",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "015142": {
+   "status": "fit",
+   "club": "BAR",
+   "source": null
+  },
+  "015143": {
+   "status": "not_in_squad",
+   "club": "PRS",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-143/"
+   }
+  },
+  "015151": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "015152": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "015153": {
+   "status": "fit",
+   "club": "HTA",
+   "source": null
+  },
+  "015159": {
+   "status": "unknown",
+   "club": "PAN",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "015160": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "015161": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "015162": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "015163": {
+   "status": "doubtful",
+   "club": "ASV",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "015164": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "015165": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "015166": {
+   "status": "fit",
+   "club": "ASV",
+   "source": null
+  },
+  "015168": {
+   "status": "fit",
+   "club": "PRS",
+   "source": null
+  },
+  "015244": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  },
+  "015396": {
+   "status": "fit",
+   "club": "RED",
+   "source": null
+  },
+  "015397": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "015398": {
+   "status": "out",
+   "club": "TEL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "015400": {
+   "status": "fit",
+   "club": "PAR",
+   "source": null
+  },
+  "015402": {
+   "status": "not_in_squad",
+   "club": "OLY",
+   "source": {
+    "name": "EuroLeague box score",
+    "url": "/match/E2026-140/"
+   }
+  },
+  "015405": {
+   "status": "fit",
+   "club": "ULK",
+   "source": null
+  },
+  "015550": {
+   "status": "unknown",
+   "club": "BES",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "015557": {
+   "status": "unknown",
+   "club": "MIL",
+   "source": {
+    "name": "BasketNews",
+    "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html"
+   }
+  },
+  "JUJ": {
+   "status": "fit",
+   "club": "DUB",
+   "source": null
+  },
+  "TGB": {
+   "status": "fit",
+   "club": "MAD",
+   "source": null
+  }
+ },
+ "items": []
+}

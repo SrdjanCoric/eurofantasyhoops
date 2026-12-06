@@ -651,8 +651,8 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     from datetime import date, datetime, timezone
     from pathlib import Path
 
-    from . import (accuracy, box_scores, domestic, earlier_seasons, identity, injury_list, onoff_files, overrides,
-                   playbyplay, shot_map, shots, site_data, site_images)
+    from . import (accuracy, box_scores, domestic, earlier_seasons, identity, injury_list, news_feed, onoff_files,
+                   overrides, playbyplay, shot_map, shots, site_data, site_images)
 
     try:
         images = site_images.enabled()
@@ -685,6 +685,9 @@ def cmd_site_data(args: argparse.Namespace) -> int:
         console.print(f"[red]{error}[/red]", soft_wrap=True)
         console.print("[red]Nothing written[/red]", soft_wrap=True)
         return 1
+    previous_news, no_previous = news_feed.read_previous(args.previous_news)
+    if previous_news is None:
+        console.print(f"News feed: started a new baseline ({no_previous})", soft_wrap=True, markup=False)
     now = datetime.now(timezone.utc)
     try:
         def build(league_state, say) -> dict:
@@ -699,8 +702,11 @@ def cmd_site_data(args: argparse.Namespace) -> int:
         files = build(state, lambda line: console.print(line, soft_wrap=True, markup=False))
         site_data.check(files)
         found = site_data.injury_readings(state, injuries, site_data.left_on(state, now.date()))
-        warnings = accuracy.run(files, accuracy.sources(state, now.date(), found, identity_doc), accuracy.load_exceptions(),
-                                rebuild=rebuild)
+        sources, exceptions = accuracy.sources(state, now.date(), found, identity_doc), accuracy.load_exceptions()
+        warnings = accuracy.run(files, sources, exceptions, rebuild=rebuild)
+        # Built from the list as the checks left it, so its statuses are the ones injuries.json shows.
+        files[news_feed.FILE] = news_feed.build(previous_news, files["players.json"], files["injuries.json"], now)
+        warnings += accuracy.run(files, sources, exceptions, checks=(accuracy.news_items,))
         warnings = [*links.warnings, *warnings]
         files[accuracy.WARNINGS_FILE] = {"warnings": warnings}
         # A repair must leave every file in its schema; one that does not is refused like any other.
@@ -713,6 +719,7 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     for warning in warnings:
         console.print(f"Accuracy warning · {warning['check']} · {warning['item']}: shown {warning['shown']!r}, "
                       f"expected {warning['expected']!r}", soft_wrap=True, markup=False)
+    console.print(f"News feed: {len(news_feed.new_items(files[news_feed.FILE]))} new items", soft_wrap=True)
     out = Path(args.out)
     if images:
         saved, failed = site_images.save(files, state, out, lambda line: print(line, file=sys.stderr))
@@ -838,6 +845,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("site-data", help="write the public site's data files (changes no tracked file)")
     p.add_argument("--out", required=True, help="folder to write into; created when missing")
+    p.add_argument("--previous-news", help="the news.json the site published last time: a local path or an https "
+                   "address; without it the news feed starts a new baseline")
     p.set_defaults(func=cmd_site_data)
 
     p = sub.add_parser(

@@ -26,7 +26,7 @@ from elfantasy.models import Game
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["accuracy-warnings.json", "all-players.json", "club-pages.json", "clubs.json", "coaches.json", "defence-vs-position.json", "difficulty.json", "domestic.json", "games.json", "head-to-head.json", "injuries.json", "injury-page.json", "leaders.json", "match-clubs.json", "matches.json", "member/compare.json", "member/game-projections.json", "member/prices.json", "member/projections.json", "member/round-picks.json", "meta.json", "player-difficulty.json", "players.json", "round-awards.json", "round-cards.json", "round-pages.json", "round-preview.json", "standings.json", "status.json", "rising-minutes.json", "team-advanced.json", "team-ratings.json", "value-board.json"]
+FILES = ["accuracy-warnings.json", "all-players.json", "club-pages.json", "clubs.json", "coaches.json", "defence-vs-position.json", "difficulty.json", "domestic.json", "games.json", "head-to-head.json", "injuries.json", "injury-page.json", "leaders.json", "match-clubs.json", "matches.json", "member/compare.json", "member/game-projections.json", "member/prices.json", "member/projections.json", "member/round-picks.json", "meta.json", "news.json", "player-difficulty.json", "players.json", "round-awards.json", "round-cards.json", "round-pages.json", "round-preview.json", "standings.json", "status.json", "rising-minutes.json", "team-advanced.json", "team-ratings.json", "value-board.json"]
 #: The top-level entries of the output folder: each file of FILES or its folder, and the per-item folders.
 TOP_LEVEL = sorted({name.split("/")[0] for name in FILES} | {"players", "box-scores"})
 FEED = {
@@ -418,7 +418,7 @@ def test_two_runs_on_the_same_inputs_differ_only_in_the_build_time(league, tmp_p
     for name in FILES:
         one = (tmp_path / "one" / name).read_bytes()
         two = (tmp_path / "two" / name).read_bytes()
-        if name == "meta.json":
+        if name in ("meta.json", "news.json"):
             one_meta, two_meta = json.loads(one), json.loads(two)
             one_meta.pop("generated_at"), two_meta.pop("generated_at")
             assert one_meta == two_meta
@@ -444,7 +444,7 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 6, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 6, "injury-page.schema.json": 3, "leaders.schema.json": 5, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 6, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "rising-minutes.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-pages.schema.json": 4, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
+OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 6, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 6, "injury-page.schema.json": 3, "leaders.schema.json": 5, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 6, "meta.schema.json": 1, "news.schema.json": 5, "player-difficulty.schema.json": 3, "rising-minutes.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-pages.schema.json": 4, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
@@ -470,6 +470,12 @@ def test_there_is_one_strict_draft_2020_12_schema_per_file():
                 continue
             assert obj["additionalProperties"] is False, path.name
             assert sorted(obj["required"]) == sorted(obj["properties"]), path.name
+
+
+def test_every_schema_has_its_row_in_the_schema_folders_readme():
+    readme = (SCHEMAS / "README.md").read_text(encoding="utf-8")
+    for path in sorted(SCHEMAS.rglob("*.schema.json")):
+        assert f"| `{path.relative_to(SCHEMAS).as_posix()}` |" in readme, path.name
 
 
 def test_every_file_written_passes_its_schema(league, tmp_path):

@@ -109,6 +109,16 @@ describe("checking the data files against the committed schemas", () => {
     expect(checkSiteData(dir)).toEqual(["all-players.json: the file is missing"]);
   });
 
+  it("checks news.json and names an unknown status in it", () => {
+    const dir = copyOfSample();
+    editJson(path.join(dir, "news.json"), (data) => (Object.values(data.statuses)[0] as any).status = "injured");
+    const [problem, ...rest] = checkSiteData(dir);
+    expect(rest).toEqual([]);
+    expect(problem).toMatch(/^news\.json: at \/statuses\/[^/]+\/status must be equal to one of the allowed values$/);
+    rmSync(path.join(dir, "news.json"));
+    expect(checkSiteData(dir)).toEqual(["news.json: the file is missing"]);
+  });
+
   it("checks member/compare.json with member/compare.schema.json and names it when missing", () => {
     const dir = copyOfSample();
     editJson(path.join(dir, "member", "compare.json"), (data) => (data.players[0].percentiles.minutes = 101));

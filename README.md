@@ -229,6 +229,7 @@ cannot outweigh a season of real games.
 | `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
 | `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file. With `--write`, first writes the links the site export makes by itself into that file |
 | `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; runs the accuracy checks (see **Accuracy checks** under Site) and writes their warnings to `accuracy-warnings.json`; writes nothing when a check fails; changes no tracked file |
+| `elfantasy site-data --out <dir> --previous-news <path or https URL>` | The same, and the news feed `news.json` lists the injury status changes since the `news.json` given (the one the site published last time, `https://eurofantasyhoops.com/data/news.json`); without it, or when it cannot be read, the feed starts a new baseline with no items (see **The news feed** under The site's injury list) |
 | `elfantasy earlier-seasons` | Loads the box scores of the earlier seasons into the cache and prints, per season, games, games played, box scores read and missing, and player lines; changes no tracked file. Run it once before the first `elfantasy site-data`, which needs the earlier seasons |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
@@ -394,6 +395,8 @@ official box-score lines and compares it with the file:
   one shown, works from exact values before rounding, and states the minimum it applies;
 * an injury's reason and expected return are kept only when the source's own words say them
   (`evidence` in `injuries.json`).
+* every news item a run finds says the status the run gives the player (`news.json`; this check
+  runs once the feed is built from the checked injury list, and a failing item is left out).
 
 A failing value is fixed the safe way: it is hidden (null, shown as "–"), a box score is rebuilt
 from the official lines, a list is republished from the recomputation, or a player is marked as
@@ -842,6 +845,21 @@ A test checks the file: an entry with an unknown status, a malformed date, or (w
 date) no `source_url` or `checked` fails it, naming the entry. At build time a file that fails the
 check counts as unreadable. For the projections, `gtd` counts as doubtful, and there the daily
 report still wins over the manual file.
+
+**The news feed.** Each `elfantasy site-data` run compares the injury list it just built with the
+statuses in the `news.json` given by `--previous-news`, and writes the changes to `news.json`. The
+site build publishes that file at `/data/news.json`, where the next run and the owner's X agent
+read it. A player's status is his status on the list, or fit when the list does not name him; only
+Out, Doubtful and Game-time decision make news. A move onto one of them from fit, expected, unknown
+or not in squad is New; a move between them is Now; a move from one of them to fit or expected is
+Back. New, Now Out and Back from Out are marked big. A move to unknown or not in squad, a change
+of note, round or return date alone, a player new to `players.json`, and a player whose club
+changed give no item. Items keep the name, club and note they were written with and are dropped
+30 days after they were seen. Without `--previous-news`, or when the file cannot be fetched, read
+or matched to `schemas/site-data/news.schema.json`, the run prints why and starts a new baseline:
+this run's statuses and no items. Every run prints how many new items it found. A run without the
+live file's address drops the feed's history, so every deploy that runs the export passes
+`--previous-news https://eurofantasyhoops.com/data/news.json`.
 
 **Automated checks.** GitHub runs `.github/workflows/checks.yml`: the Python tests, the site
 type-check, the site tests, and a site build from the committed sample data. It uses no secrets and

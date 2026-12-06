@@ -14,7 +14,11 @@ value and on its own never stops the build:
 - a player whose registration at a club has ended is exported as having left it;
 - an injury value with no source phrase behind it is dropped, and the note gives the source's words;
 - an injury status shown as unknown where a source of the deciding rank gives a clear status is
-  merged again without the unknown claims of that rank.
+  merged again without the unknown claims of that rank;
+- a news item of this run whose status is not the player's status this run is left out of
+  ``news.json``. This check (:func:`news_items`) runs on its own once the feed is built from the
+  injury list the other checks have repaired, so it is in neither :data:`CHECKS` nor
+  :data:`RUN_ORDER`.
 
 Every failure is one warning in ``accuracy-warnings.json`` (check, item, shown, expected). When more
 than :data:`SYSTEMIC_SHARE` of the lines one check covers fail in one build (a source changed its
@@ -33,7 +37,7 @@ from datetime import date
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Sequence
 
-from . import box_scores, fantasy_analysis, injury_list, injury_page, ranking
+from . import box_scores, fantasy_analysis, injury_list, injury_page, news_feed, ranking
 from .defence_vs_position import FIELDS as POSITION_FIELDS
 from .defence_vs_position import LAST_GAMES as DEFENCE_LAST_GAMES
 from .gamelog import Line, TeamTotal
@@ -57,6 +61,7 @@ EXACT = "Exact before rounding"
 MINIMUMS = "Shown minimums"
 INJURY = "Injury claims cite text"
 ROSTERS = "Rosters"
+NEWS = "News items"
 
 #: Every check, in the task table's order; the exceptions file names them this way.
 CHECKS = (ADDS_UP, PIR, FANTASY, AVERAGES, PER_CREDIT, DEFENCE, STANDINGS, FILLED, ONE_SOURCE, GAME_SCORE,
@@ -1233,6 +1238,28 @@ def injury_claims(ex: _Export) -> Outcome:
                 shown = entry["injury_type"] or entry["reason"] if fact == "reason" else entry["expected_return"]
                 out.failures.append(Failure(INJURY, f"injuries.json {code} {fact}", shown, "the source's words", None,
                                             _drop_injury_facts(code, fact == "reason", fact == "expected_return")))
+    return out
+
+
+def _drop_news_item(item_id: str) -> Callable[[dict], None]:
+    def repair(files: dict) -> None:
+        news = files[news_feed.FILE]
+        news["items"] = [item for item in news["items"] if item["id"] != item_id]
+    return repair
+
+
+def news_items(ex: _Export) -> Outcome:
+    """Every news item this run found says the status the run's statuses give its player."""
+    out = Outcome(NEWS)
+    news = ex.files.get(news_feed.FILE)
+    if news is None:
+        return out
+    for item in news_feed.new_items(news):
+        out.covered += 1
+        status = news["statuses"].get(item["player_code"], {}).get("status")
+        if item["to"] != status:
+            out.failures.append(Failure(NEWS, f"news.json {item['id']} to", item["to"], status, None,
+                                        _drop_news_item(item["id"])))
     return out
 
 

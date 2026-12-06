@@ -594,6 +594,57 @@ def test_an_unknown_status_where_a_source_of_the_same_rank_gives_a_clear_one_is_
     assert kept["status"] == "unknown"
 
 
+def with_news(files: dict) -> dict:
+    """``news.json`` for ``files`` after a run in which the first two players were fit: both are now
+    out, and one item of an earlier run says the second went from out to doubtful."""
+    from elfantasy import news_feed
+    first, second = files["players.json"]["players"][:2]
+    files["injuries.json"]["entries"] = [
+        injury_entry(player_code=p["code"], club=p["club"]) for p in (first, second)]
+    before = news_feed.statuses(files["players.json"], {"entries": []})
+    earlier = {"id": "20261101T070000Z-" + second["code"], "seen_at": "2026-11-01T07:00:00Z",
+               "player_code": second["code"], "player_name": second["name"], "club": second["club"],
+               "from": "out", "to": "doubtful", "kind": "now", "big": False, "round": 9, "reason": None,
+               "injury_type": None, "note": None, "source": None}
+    previous = {"generated_at": "2026-11-01T07:00:00Z", "statuses": before, "items": [earlier]}
+    files[news_feed.FILE] = news_feed.build(previous, files["players.json"], files["injuries.json"],
+                                            datetime(2026, 11, 20, 7, 0, tzinfo=timezone.utc))
+    return files[news_feed.FILE]
+
+
+def test_every_new_item_says_the_status_the_run_gives_the_player(export):
+    files, src = export
+    news = with_news(files)
+
+    outcome = accuracy.news_items(accuracy._Export(files, src))
+
+    assert (outcome.check, outcome.covered, outcome.failures) == (accuracy.NEWS, 2, [])
+    assert accuracy.run(files, src, checks=[accuracy.news_items]) == []
+    assert len(news["items"]) == 3
+
+
+def test_a_new_item_whose_status_is_not_the_players_status_this_run_is_dropped(export):
+    files, src = export
+    news = with_news(files)
+    wrong = news["items"][0]
+    wrong["to"] = "gtd"
+    kept = news["items"][1:]
+
+    warnings = accuracy.run(files, src, checks=[accuracy.news_items])
+
+    assert warnings == [{"check": accuracy.NEWS, "item": f"news.json {wrong['id']} to", "shown": "gtd",
+                         "expected": "out"}]
+    assert news["items"] == kept
+    jsonschema.Draft202012Validator(
+        json.loads((test_site_data.SCHEMAS / "news.schema.json").read_text(encoding="utf-8"))).validate(news)
+
+
+def test_without_a_news_feed_the_news_check_covers_nothing(export):
+    files, src = export
+
+    assert accuracy.news_items(accuracy._Export(files, src)).covered == 0
+
+
 # --- The warnings, the 2% rule and the exceptions -------------------------------------------
 
 
