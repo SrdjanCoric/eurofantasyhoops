@@ -213,6 +213,51 @@ describe("missing values", () => {
   });
 });
 
+describe("Return and Misses", () => {
+  it("show a range, an earliest return, a latest return and a return after the last game as the source gives them", () => {
+    const { mainTable, playerRows, cells } = renderPage(
+      props(
+        only(
+          { code: KONE, return: 19, return_to: 21, misses: 3, misses_to: 5 },
+          { code: ABALDE, return: 21, return_to: "open", misses: 5, misses_to: "open" },
+          { code: "012113", club: "BAR", return: null, return_to: 28, misses: "unknown", misses_to: 12 },
+          { code: "002661", club: "BAR", return: "after_last_game", return_to: null, misses: 23, misses_to: null },
+          { code: "003469", club: "BAR", return: 29, return_to: "after_last_game", misses: 13, misses_to: 23 },
+        ),
+      ),
+    );
+    const shown = new Map(playerRows(mainTable()).map((r) => [r.dataset.code ?? cells(r)[0], cells(r).slice(6, 8)]));
+    expect([...shown.values()].sort()).toEqual(
+      [
+        ["R19–R21", "3–5"],
+        ["R21+", "5+"],
+        ["By R28", "Up to 12"],
+        ["After last game", "23"],
+        ["R29–after last game", "13–23"],
+      ].sort(),
+    );
+  });
+
+  it("sorts Misses by the fewest rounds, or by the most when only that is known", () => {
+    const rows = props(
+      only(
+        { code: KONE, misses: 3, misses_to: 5 },
+        { code: ABALDE, misses: "unknown", misses_to: 12 },
+        { code: "012113", club: "BAR", misses: 5, misses_to: "open" },
+        { code: "002661", club: "BAR", misses: "unknown", misses_to: null },
+      ),
+    ).main.flatMap((g) => g.rows);
+    expect(rows.map((r) => [r.code, r.missesValue]).sort()).toEqual(
+      [
+        [KONE, 3],
+        [ABALDE, 12],
+        ["012113", 5],
+        ["002661", null],
+      ].sort(),
+    );
+  });
+});
+
 describe("the collapsed list", () => {
   it("holds the collapsed rows with the same columns and grouping, closed on load, with a count", () => {
     const { q, extraTable, playerRows, groupRows } = renderPage();
@@ -244,7 +289,7 @@ describe("the collapsed list", () => {
   it("is followed in the main card by the footnote", () => {
     const { q } = renderPage();
     expect(q(".card.flush > p.foot:last-child")).toHaveTextContent(
-      /^Price is in credits\. Next game shows the opponent, home \(H\) or away \(A\)\. Misses is the number of rounds the player is expected to sit out; "\?" means nobody has said\. Click a column heading to sort\.$/,
+      /^Price is in credits\. Next game shows the opponent, home \(H\) or away \(A\)\. Return and Misses count only from what the linked source says\. Misses is the number of rounds the player is expected to sit out; a range such as 3–5 comes from a source that gives a range, "5\+" means at least 5, and "\?" means the source gives no return date or round\. Click a column heading to sort\.$/,
     );
   });
 });

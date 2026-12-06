@@ -17,6 +17,9 @@ from bisect import bisect_left
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 
+from . import injury_returns as returns
+from .injury_returns import MONTHS
+
 #: A page larger than this, or one that takes longer than this many seconds to read, is not read:
 #: the page is untrusted, and no page may stall the build.
 MAX_PAGE = 2_000_000
@@ -35,16 +38,6 @@ _UPDATED = re.compile(
 )
 _ZONES = {"UTC": 0, "GMT": 0, "CET": 1, "CEST": 2}
 
-MONTHS = {
-    name: number
-    for number, names in enumerate(
-        (("jan", "january"), ("feb", "february"), ("mar", "march"), ("apr", "april"), ("may",),
-         ("jun", "june"), ("jul", "july"), ("aug", "august"), ("sep", "sept", "september"),
-         ("oct", "october"), ("nov", "november"), ("dec", "december")),
-        start=1,
-    )
-    for name in names
-}
 
 
 class Unreadable(Exception):
@@ -196,17 +189,21 @@ _ROUND = re.compile(r"\bround\s*(\d+)", re.I)
 _MONTH = r"([a-z]+)\.?"
 _DAY_MONTH = re.compile(rf"\b(\d{{1,2}})\s+{_MONTH}(?:,?\s+(\d{{4}}))?", re.I)
 _MONTH_DAY = re.compile(rf"\b{_MONTH}\s+(\d{{1,2}})\b(?:,?\s+(\d{{4}}))?", re.I)
-_NUMBER_WORDS = {
-    word: number
-    for number, word in enumerate(
-        "one two three four five six seven eight nine ten eleven twelve".split(), start=1
-    )
-}
-_AMOUNT = r"(\d+|" + "|".join(_NUMBER_WORDS) + r")"
-_DURATION = re.compile(rf"\b{_AMOUNT}(?:\s*(?:-|–|to)\s*{_AMOUNT})?\s+(day|week|month)s?\b", re.I)
 _CHECK_UP = re.compile(r"re-?assess|check[- ]?up|evaluat", re.I)
-#: The longest duration read, per unit; a longer one is unknown, so a huge number cannot fail a build.
-_LONGEST = {"day": 730, "week": 104, "month": 24}
+
+
+@dataclass(frozen=True)
+class Back:
+    """What a "Back for" or "Expected return" cell says, each part ``None`` when it does not say it.
+
+    ``window`` is a month or part of one ("Late January 2027"); ``length`` a length of absence
+    ("3-4 months"), which the page gives no starting day for, so it never becomes a date.
+    """
+
+    round: int | None = None
+    date: date | None = None
+    window: returns.Window | None = None
+    length: returns.Length | None = None
 
 
 def _day(day: int, month: int, year: int) -> date | None:
@@ -231,41 +228,19 @@ def _date(text: str, as_of: date) -> date | None:
     return None
 
 
-def _add_months(day: date, months: int) -> date:
-    month = day.month - 1 + months
-    year, month = day.year + month // 12, month % 12 + 1
-    last = (date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)).day
-    return date(year, month, min(day.day, last))
+def when_back(text: str, as_of: date, *, durations: bool) -> Back:
+    """What a "Back for" or "Expected return" cell gives; a phrase about a check-up gives nothing.
 
-
-def _after(text: str, as_of: date) -> date | None:
-    """``as_of`` plus the lower bound of the first duration in ``text``; never for a check-up."""
-    if _CHECK_UP.search(text):
-        return None
-    found = _DURATION.search(text)
-    if not found:
-        return None
-    first = found.group(1).lower()
-    amount = int(first) if first.isdigit() else _NUMBER_WORDS[first]
-    unit = found.group(3).lower()
-    if amount > _LONGEST[unit]:
-        return None
-    if unit == "month":
-        return _add_months(as_of, amount)
-    return as_of + timedelta(days=amount * (7 if unit == "week" else 1))
-
-
-def when_back(text: str, as_of: date, *, durations: bool) -> tuple[int | None, date | None]:
-    """(round, date) a "Back for" or "Expected return" cell gives; ``None`` for what it does not.
-
-    A round and a day-and-month date are read in every table. ``durations`` also reads "7-9 months",
-    "Six weeks" and the like, counted from ``as_of``; a phrase about a check-up gives nothing.
+    A round, a day-and-month date and a month ("Late January 2027", "February") are read in every
+    table; ``as_of`` only places a date or month without a year in its year. ``durations`` also
+    reads "7-9 months", "Six weeks" and the like, kept as a length: the page does not say what
+    day it counts from, so no date is made from it.
     """
     if _CHECK_UP.search(text):
-        return None, None
+        return Back()
     found = _ROUND.search(text)
     round_number = int(found.group(1)) if found else None
     day = _date(text, as_of)
-    if round_number is None and day is None and durations:
-        day = _after(text, as_of)
-    return round_number, day
+    span = returns.window(text, as_of) if day is None else None
+    span_length = returns.length(text) if durations and day is None and span is None and round_number is None else None
+    return Back(round=round_number, date=day, window=span, length=span_length)

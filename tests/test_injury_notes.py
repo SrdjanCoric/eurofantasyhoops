@@ -9,7 +9,8 @@ import pytest
 
 from elfantasy import injury_list as il
 from elfantasy.scrape import report_rows
-from test_injury_list import NAMES, PEOPLE, REPORT, TEAMS, claim, entries, game, read, report_row
+from test_injury_list import LATE, NAMES, PEOPLE, REPORT, TEAMS, claim, entries, game, read, report_row
+from test_injury_returns import listed  # noqa: F401  (fixture)
 
 FETCHED = datetime(2026, 12, 4, 8, 47, 19, tzinfo=timezone.utc)
 
@@ -34,6 +35,17 @@ FETCHED = datetime(2026, 12, 4, 8, 47, 19, tzinfo=timezone.utc)
         ("sick, coach's call", "illness", None),
         ("DNP in Round 15 (undisclosed)", "none", None),
         ("Left thigh injury, expected to be back on Monday (12.07)", "injury", "Thigh"),
+        # Two body parts: the one in the first bracket, where BasketNews gives the reason he missed a game.
+        ("DNP in Round 15 (right hamstring tendinosis), also dealing with recurring knee problems "
+         "(missed Rounds 10-11 due to a right knee strain)", "injury", "Hamstring"),
+        ("(knee and ankle) soreness, then the hip", "none", None),
+        # "back" alone in brackets, or beside a word for a complaint, is the body part.
+        ("Not included in 12-man roster in Round 15 after DNP in Round 14 (back)", "injury", "Back"),
+        ("DNP in Round 15 (back problems), expected to play in domestic league", "injury", "Back"),
+        # An injury that names no body part.
+        ("DNP in Round 15 (tendonitis), set to undergo treatment", "injury", None),
+        ("Out for eight weeks (bone bruise, 11.09)", "injury", None),
+        ("Not included in 12-man roster after DNP in Rounds 8-15 (undisclosed injury)", "injury", None),
         ("Expected back next week", "none", None),            # "back" meaning return is no body part
         ("lower back strain", "injury", "Back"),
         ("back spasms", "injury", "Back"),
@@ -77,6 +89,10 @@ def test_each_status_has_its_sentence(status, rounds, open_ended, text):
     assert il.note(status, rounds, open_ended) == text
 
 
+def test_unknown_says_no_details_were_given_only_when_the_source_wrote_nothing():
+    assert il.note("unknown", [16], False, commented=True) == "On the injury report for round 16."
+
+
 def test_not_in_squad_names_the_round_of_the_clubs_last_game():
     squad = il.Reading(il.SQUAD, read=True, claims=[claim("P3", "not_in_squad", il.SQUAD, squad_round=15)])
 
@@ -88,6 +104,7 @@ def test_not_in_squad_names_the_round_of_the_clubs_last_game():
     [
         (dict(reason="injury", injury_type="Ankle"), "Ankle injury. Out of round 16."),
         (dict(reason="injury", injury_type="concussion", type_from_field=True), "Concussion. Out of round 16."),
+        (dict(reason="injury"), "Injury. Out of round 16."),
         (dict(reason="illness"), "Illness. Out of round 16."),
         (dict(reason="coach"), "Coach's decision. Out of round 16."),
         (dict(reason="none"), "Out of round 16."),
@@ -101,13 +118,30 @@ def test_the_reason_comes_first(facts, text):
     "back, text",
     [
         (il.Return(date=date(2026, 12, 7)), "Out of round 16. Expected back on 7 Dec."),
-        (il.Return(round=18, date=date(2027, 1, 2)), "Out of round 16. Expected back on 2 Jan."),
+        (il.Return(round=18, date=date(2027, 1, 2)), "Out of round 16. Expected back on 2 Jan 2027."),
         (il.Return(round=18), "Out of round 16. Expected back in round 18."),
-        (il.Return(season_over=True), "Out of round 16. Out for the rest of the season."),
+        (il.Return(round=19, round_to=21), "Out of round 16. Expected back in rounds 19–21."),
+        (il.Return(round=21, at_least=True), "Out of round 16. Expected back in round 21 at the earliest."),
+        (il.Return(season_over=True), "Out for the rest of the season."),
+        (il.Return(date=date(2027, 1, 21), date_to=date(2027, 1, 31), period="late January 2027"),
+         "Out of round 16. Expected back in late January 2027."),
+        (il.Return(date=date(2027, 4, 21), date_to=date(2027, 4, 30), period="end of April 2027"),
+         "Out of round 16. Expected back at the end of April 2027."),
+        (il.Return(date=date(2027, 2, 11), date_to=date(2027, 3, 20), period="mid-February to mid-March 2027"),
+         "Out of round 16. Expected back between mid-February and mid-March 2027."),
+        (il.Return(date=date(2027, 2, 1), at_least=True, period="February 2027"),
+         "Out of round 16. Not expected back before February 2027."),
+        (il.Return(date=date(2026, 12, 10), date_to=date(2026, 12, 17), length="2–3 weeks", since=date(2026, 11, 26)),
+         "Out of round 16. Out for 2–3 weeks from 26 Nov: back between 10 Dec and 17 Dec."),
+        (il.Return(date=date(2027, 1, 2), length="about 1 month", since=date(2026, 12, 2)),
+         "Out of round 16. Out for about 1 month from 2 Dec: back around 2 Jan 2027."),
+        (il.Return(date_to=date(2027, 2, 6), length="up to 3 months", since=date(2026, 11, 6)),
+         "Out of round 16. Out for up to 3 months from 6 Nov: back by 6 Feb 2027."),
+        (il.Return(length="several months"), "Out of round 16. Out for several months."),
     ],
 )
 def test_each_form_of_expected_return_has_its_sentence(back, text):
-    assert il.note("out", [16], False, expected_return=back) == text
+    assert il.note("out", [16], False, expected_return=back, season_year=2026) == text
 
 
 @pytest.mark.parametrize(
@@ -121,9 +155,11 @@ def test_a_return_date_in_the_next_calendar_year_carries_its_year(back, text):
     assert il.note("out", [16], False, expected_return=il.Return(date=back), season_year=2026) == text
 
 
-def test_out_for_the_rest_of_the_season_says_no_return_date():
+def test_a_return_date_after_the_last_game_says_so_and_does_not_end_his_season():
     back = il.Return(date=date(2027, 7, 5), after_last_game=True)
-    assert il.note("out", [16], True, expected_return=back, season_year=2026) == "Out for the rest of the season."
+    assert il.note("out", [16], True, expected_return=back, season_year=2026) == (
+        "Out of round 16. Expected back on 5 Jul 2027, after the club's last game."
+    )
 
 
 def test_a_manual_note_replaces_the_reason_and_status_but_keeps_the_return_and_fantasy_sentences():
@@ -131,7 +167,7 @@ def test_a_manual_note_replaces_the_reason_and_status_but_keeps_the_return_and_f
         "P1", "doubtful", il.MANUAL, note="Rested after a long trip.", reason="injury",
         injury_type="Knee", type_from_field=True, expected_return=il.Return(date=date(2026, 12, 7)),
     ))
-    fantasy = read(il.FANTASY, claim("P1", "out", il.FANTASY, rounds=(16,)))
+    fantasy = read(il.FANTASY, claim("P1", "out", il.FANTASY, rounds=(16,), updated=LATE))
 
     entry = entries(manual, fantasy)["P1"]
 
@@ -142,7 +178,7 @@ def test_a_manual_note_replaces_the_reason_and_status_but_keeps_the_return_and_f
 
 def test_the_fantasy_upgrade_adds_its_sentence_last():
     report = read(il.BASKETNEWS, claim("P1", "unknown", reason="illness"))
-    fantasy = read(il.FANTASY, claim("P1", "out", il.FANTASY, rounds=(16,)))
+    fantasy = read(il.FANTASY, claim("P1", "out", il.FANTASY, rounds=(16,), updated=LATE))
 
     assert entries(report, fantasy)["P1"]["note"] == "Illness. Out of round 16. The fantasy game lists him as out."
 
@@ -194,18 +230,55 @@ def _page_return(entry: dict) -> int | str | None:
 @pytest.mark.parametrize(
     "back, note, page",
     [
-        # A date after the club's last game: Return reads "Season over", and so does the note.
-        (il.Return(date=date(2027, 6, 5)), "Knee injury. Out for the rest of the season.", "season_over"),
+        # A date after the club's last game: Return reads "After last game", and the note says so.
+        (il.Return(date=date(2027, 6, 5)),
+         "Knee injury. Out of round 16. Expected back on 5 Jun 2027, after the club's last game.",
+         ("after_last_game", None)),
         # A date with a game after it: a round on the page, the date in the note.
-        (il.Return(date=date(2026, 12, 7)), "Knee injury. Out of round 16. Expected back on 7 Dec.", 14),
+        (il.Return(date=date(2026, 12, 7)), "Knee injury. Out of round 16. Expected back on 7 Dec.", (14, None)),
         # A round wins over a late date on the page, so the note keeps the round's wording too.
-        (il.Return(round=17, date=date(2027, 6, 5)), "Knee injury. Out of round 16. Expected back on 5 Jun 2027.", 17),
+        (il.Return(round=17, date=date(2027, 6, 5)), "Knee injury. Out of round 16. Expected back on 5 Jun 2027.",
+         (17, None)),
     ],
 )
-def test_the_note_says_season_over_exactly_when_the_return_column_does(back, note, page):
+def test_the_note_says_after_the_last_game_exactly_when_the_return_column_does(back, note, page):
     entry = entries(read(il.MANUAL, claim(
         "P1", "out", il.MANUAL, rounds=(16,), reason="injury", injury_type="Knee", expected_return=back,
     )))["P1"]
 
     assert entry["note"] == note
     assert _page_return(entry) == page
+
+
+# --- The injury named is the one the linked source names (real 5 December 2026 pages) ----
+
+
+def test_the_injury_named_is_the_one_the_linked_source_names(listed):
+    maledon = listed["MALEDON"]
+
+    # BasketNews (the row's link): "DNP in Round 15 (right hamstring tendinosis), also dealing with
+    # recurring knee problems"; Basketballsphere's table says "Knee injury".
+    assert maledon["source"]["name"] == "BasketNews"
+    assert (maledon["reason"], maledon["injury_type"]) == ("injury", "Hamstring")
+    assert maledon["note"] == "Hamstring injury. On the injury report for round 16."
+
+
+@pytest.mark.parametrize(
+    "player, note",
+    [
+        # "DNP in Round 15 (tendonitis), set to undergo treatment in Belgrade"
+        ("RED-JONES", "Injury. On the injury report for round 16."),
+        # "Not included in 12-man roster in Round 15 after DNP in Round 14 (back)"
+        ("WALKUP", "Back injury. On the injury report for round 16."),
+        # "Not included in 12-man roster in Round 15 as he traveled to the United States"
+        ("MILLS", "On the injury report for round 16."),
+        # "Injured in FIBA game vs. Georgia (11.26). Out for 2-3 weeks with a left hamstring injury"
+        ("MITOGLOU", "Hamstring injury. On the injury report for round 16. "
+                     "Out for 2–3 weeks from 26 Nov: back between 10 Dec and 17 Dec."),
+    ],
+)
+def test_a_source_that_gives_details_is_never_said_to_give_none(listed, player, note):
+    entry = listed[player]
+
+    assert entry["source"]["name"] == "BasketNews"
+    assert entry["note"] == note

@@ -54,6 +54,7 @@ const outFor = (d: SiteData, code: string) => {
     club: p.club,
     status: "out",
     note: "Out",
+    rounds: [15],
     source: { name: "Test", url: null, kind: "report" },
   });
 };

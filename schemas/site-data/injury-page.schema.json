@@ -13,7 +13,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["player_code", "list", "position", "credits", "pir", "return", "misses", "next_game"],
+        "required": ["player_code", "list", "position", "credits", "pir", "return", "return_to", "misses", "misses_to", "next_game"],
         "properties": {
           "player_code": {"type": "string", "minLength": 1, "description": "League player code of the injuries.json entry."},
           "list": {"enum": ["main", "collapsed"], "description": "main: a report source decided, or a reason, injury type or expected return is known. collapsed: none of these."},
@@ -21,12 +21,20 @@
           "credits": {"type": ["number", "null"], "description": "Current fantasy price, unrounded; null when there is none."},
           "pir": {"type": ["number", "null"], "description": "Average PIR per game he played this season, unrounded; null when he has played none."},
           "return": {
-            "oneOf": [{"type": "integer", "minimum": 1}, {"const": "season_over"}, {"type": "null"}],
-            "description": "The round he is expected back in; season_over when no game is left for him this season; null when unknown."
+            "oneOf": [{"type": "integer", "minimum": 1}, {"const": "season_over"}, {"const": "after_last_game"}, {"type": "null"}],
+            "description": "The earliest round he is expected back in; season_over when the source says he is out for the season; after_last_game when the source's earliest return day falls after his club's last game; null when the source gives no earliest return."
+          },
+          "return_to": {
+            "oneOf": [{"type": "integer", "minimum": 1}, {"const": "after_last_game"}, {"const": "open"}, {"type": "null"}],
+            "description": "The latest round of a range the source gives; open when it gives only the earliest; null when it gives one return or none."
           },
           "misses": {
             "oneOf": [{"type": "integer", "minimum": 0}, {"const": "unknown"}, {"type": "null"}],
-            "description": "For a player who is out: the rounds he is expected to sit out from his club's next round, or unknown when nobody has said. Null for every other status."
+            "description": "For a player who is out: the fewest rounds he is expected to sit out from his club's next round, or unknown when no source gives an earliest return. Null for every other status."
+          },
+          "misses_to": {
+            "oneOf": [{"type": "integer", "minimum": 0}, {"const": "open"}, {"type": "null"}],
+            "description": "For a player who is out with a range: the most rounds he is expected to sit out; open when the source gives only the earliest return; null otherwise."
           },
           "next_game": {
             "oneOf": [{"type": "null"}, {"$ref": "#/$defs/next_game"}],

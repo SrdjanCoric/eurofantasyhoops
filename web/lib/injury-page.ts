@@ -22,9 +22,12 @@ export const INTRO =
 export const SOURCES_LINE = "From club announcements and press reports, each with a source link.";
 export const NOBODY_LISTED = "No players are listed right now.";
 export const NO_REASON = "Reason not disclosed.";
+/** What Return and Misses mean, counted only from what the linked source says. */
+export const MISSES_KEY =
+  'Return and Misses count only from what the linked source says. Misses is the number of rounds the player is expected to sit out; a range such as 3–5 comes from a source that gives a range, "5+" means at least 5, and "?" means the source gives no return date or round.';
 export const FOOTNOTE = SHOW_PREDICTIONS
-  ? 'Price is in credits. Next game shows the opponent, home (H) or away (A), and difficulty from 1 (easiest) to 5 (hardest). Misses is the number of rounds the player is expected to sit out; "?" means nobody has said. Click a column heading to sort.'
-  : 'Price is in credits. Next game shows the opponent, home (H) or away (A). Misses is the number of rounds the player is expected to sit out; "?" means nobody has said. Click a column heading to sort.';
+  ? `Price is in credits. Next game shows the opponent, home (H) or away (A), and difficulty from 1 (easiest) to 5 (hardest). ${MISSES_KEY} Click a column heading to sort.`
+  : `Price is in credits. Next game shows the opponent, home (H) or away (A). ${MISSES_KEY} Click a column heading to sort.`;
 export const COLLAPSED_TITLE = "Not in the last squad, no injury reported";
 export const COLUMNS = ["Player", "Club", "Pos", "Price", "Status", "Injury", "Return", "Misses", "Next game", "PIR"];
 
@@ -70,6 +73,8 @@ export type InjuryPageRow = {
   source: { href: string; host: string } | null;
   back: string;
   misses: string;
+  /** The number Misses sorts by: the fewest rounds, or the most when only that is known; null for none. */
+  missesValue: number | null;
   /** `level` is the difficulty chip, null while predictions are hidden; `date` the tip-off from games.json, null when not set. */
   next: { label: string; href: string; level: number | null; date: string | null } | null;
   pir: string;
@@ -105,14 +110,29 @@ export function host(url: string): string {
 
 const oneDecimal = (value: number | null) => (value === null ? DASH : numberText(value, 1));
 
-function backText(value: DataRow["return"]): string {
-  if (value === null) return DASH;
-  return value === "season_over" ? "Season over" : `R${value}`;
+const AFTER_LAST = "After last game";
+
+/** "R18", "R19–R21", "R21+", "By R28", "After last game", "Season over" or a dash. */
+export function backText(first: DataRow["return"], last: DataRow["return_to"]): string {
+  if (first === "season_over") return "Season over";
+  if (first === "after_last_game") return AFTER_LAST;
+  if (first === null) return typeof last === "number" ? `By R${last}` : DASH;
+  if (last === "open") return `R${first}+`;
+  if (last === "after_last_game") return `R${first}–${AFTER_LAST.toLowerCase()}`;
+  return last === null ? `R${first}` : `R${first}–R${last}`;
 }
 
-function missesText(value: DataRow["misses"]): string {
-  if (value === null) return DASH;
-  return value === "unknown" ? "?" : String(value);
+/** "2", "3–5", "5+", "Up to 12", "?" or a dash. */
+export function missesText(fewest: DataRow["misses"], most: DataRow["misses_to"]): string {
+  if (fewest === null) return DASH;
+  if (fewest === "unknown") return typeof most === "number" ? `Up to ${most}` : "?";
+  if (most === "open") return `${fewest}+`;
+  return most === null ? String(fewest) : `${fewest}–${most}`;
+}
+
+function missesValue(fewest: DataRow["misses"], most: DataRow["misses_to"]): number | null {
+  if (typeof fewest === "number") return fewest;
+  return typeof most === "number" ? most : null;
 }
 
 const byKey = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
@@ -172,8 +192,9 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
       status: e.status,
       note: e.note || NO_REASON,
       source: e.source.url === null ? null : { href: e.source.url, host: host(e.source.url) },
-      back: backText(r.return),
-      misses: missesText(r.misses),
+      back: backText(r.return, r.return_to),
+      misses: missesText(r.misses, r.misses_to),
+      missesValue: missesValue(r.misses, r.misses_to),
       next:
         next === null
           ? null
