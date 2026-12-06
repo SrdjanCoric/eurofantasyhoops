@@ -1,10 +1,32 @@
-# Runs the Python tests and the site checks on every push and every pull request.
+# Runs the Python tests and the site checks on pushes and pull requests that change more than
+# documentation, and on a manual start. Each full run costs about 25 of the private repository's
+# monthly Actions minutes, so runs that cannot find anything new are skipped or cancelled.
 # Needs only the repository's own files: no secrets, no call to the league or the fantasy game.
 name: checks
 
+# A run is skipped only when every changed file matches these patterns; keep the two lists equal.
 on:
   push:
+    paths-ignore:
+      - "**.md"
+      - "design/mockup-generators/**"
+      - "design/share-image.html"
+      - ".claude/**"
+      - "handoffs/**"
   pull_request:
+    paths-ignore:
+      - "**.md"
+      - "design/mockup-generators/**"
+      - "design/share-image.html"
+      - ".claude/**"
+      - "handoffs/**"
+  workflow_dispatch:
+
+# A newer push to a branch cancels the older push run still going; the event is in the group so a
+# manual start or a pull request run never cancels a push run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 # The run's built-in token may only read the repository.
 permissions:
@@ -12,6 +34,10 @@ permissions:
 
 jobs:
   checks:
+    # A pull request from a branch of this repository was already checked by that branch's push
+    # run on the same commit; pull requests from forks have no such run. A skipped job counts as
+    # passing.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

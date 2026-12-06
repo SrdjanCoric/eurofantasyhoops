@@ -766,10 +766,25 @@ date) no `source_url` or `checked` fails it, naming the entry. At build time a f
 check counts as unreadable. For the projections, `gtd` counts as doubtful, and there the daily
 report still wins over the manual file.
 
-**Automated checks.** On every push and every pull request, GitHub runs
-`.github/workflows/checks.yml`: the Python tests, the site type-check, the site tests, and a site
-build from the committed sample data. It uses no secrets and calls neither the league nor the
-fantasy game. To run the same four checks locally:
+**Automated checks.** GitHub runs `.github/workflows/checks.yml`: the Python tests, the site
+type-check, the site tests, and a site build from the committed sample data. It uses no secrets and
+calls neither the league nor the fantasy game. A full run takes about 25 of the private
+repository's monthly Actions minutes, so it runs only when it could find something new:
+
+- **Push or pull request**: runs, unless every changed file is documentation: a `.md` file
+  anywhere, or anything under `design/mockup-generators/`, `.claude/` or `handoffs/`, or
+  `design/share-image.html`. `design/mockup/` and `design/team-card/` still run the checks because
+  site tests read files in them.
+- **Newer push to the same branch**: cancels the older push run still going.
+- **Pull request from a branch of this repository**: skipped, because the branch's own push already
+  ran the checks on that commit. Pull requests from forks run.
+- **Manual start** (Actions tab, "Run workflow"): always runs in full.
+
+No branch requires the `checks` status today (the free plan has no branch protection for private
+repositories). If it ever does, a documentation-only change would leave that status waiting:
+follow GitHub's guide on handling skipped but required checks before turning it on.
+
+To run the same four checks locally:
 
 ```sh
 .venv/bin/python -m pytest -q
