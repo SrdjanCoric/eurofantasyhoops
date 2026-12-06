@@ -4,6 +4,29 @@ import { compareProps, DIARRA, editEntry, FOUR, HIFI, LLULL, renderCompare, text
 
 beforeEach(() => localStorage.clear());
 
+describe("a player who has left his club", () => {
+  // Joffrey Lauvergne's Partizan registration ended on 16 November 2026 (players.json `left_club_on`).
+  const LAUVERGNE = "joffrey-lauvergne";
+
+  it("carries the same 'left' mark after the club on his slot card, in the search list and on his ranks card", () => {
+    const props = compareProps();
+    expect(props.players.find((p) => p.slug === LAUVERGNE)!.club.left).toBe(true);
+    expect(props.players.find((p) => p.slug === WRIGHT)!.club.left).toBe(false);
+
+    const page = renderCompare({ players: [LAUVERGNE, WRIGHT] });
+    expect(text(page.slot(1).querySelector(".meta .left-club"))).toBe("left");
+    expect(page.slot(2).querySelector(".meta .left-club")).toBeNull();
+    const heads = page.$$(".pc-head .cs").map((s) => text(s));
+    expect(heads).toContain("C · PAR · left");
+    expect(heads).toContain("C · MIL");
+
+    // John Konchar's Olympiacos registration ended on 30 November 2026; a shown player is not offered again.
+    page.type(page.addBox(), "konchar");
+    const option = page.options().find((o) => text(o.querySelector(".sg-name")) === "John Konchar")!;
+    expect(text(option.querySelector("small"))).toBe("Olympiacos · F · left");
+  });
+});
+
 describe("/compare/: the four slots and the page address", () => {
   it("has the page heading with its Login tag, and the line", () => {
     const { $ } = renderCompare();

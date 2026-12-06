@@ -39,6 +39,8 @@ export type ListRow = {
   photo: string | null;
   /** "C · VIR" */
   sub: string;
+  /** He has left the club (players.json `left_club_on`): a "left" mark follows `sub`. */
+  left: boolean;
   credits: string;
   change: Change;
   why: string;
@@ -73,6 +75,8 @@ export type TableRow = {
   href: string;
   photo: string | null;
   sub: string;
+  /** He has left the club (players.json `left_club_on`): a "left" mark follows `sub`. */
+  left: boolean;
   credits: number;
   season: number | null;
   last: number | null;
@@ -176,7 +180,7 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
   };
   const who = (code: string) => {
     const player = players.get(code)!;
-    return { code, name: player.name, href: `/player/${player.slug}/`, photo: smallPhoto(player, image), sub: subOf(code) };
+    return { code, name: player.name, href: `/player/${player.slug}/`, photo: smallPhoto(player, image), sub: subOf(code), left: player.left_club_on !== null };
   };
 
   const list = (codes: string[], kind: "risers" | "fallers"): PriceList => {

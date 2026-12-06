@@ -23,7 +23,8 @@ export type ComparePlayer = {
   photo: string | null;
   href: string;
   position: string | null;
-  club: { abbreviation: string; shortName: string; crest: string | null };
+  /** `left`: he has left the club (players.json `left_club_on`), so a "left" mark follows its name. */
+  club: { abbreviation: string; shortName: string; crest: string | null; left: boolean };
   /** The fantasy game's abbreviation of his next opponent, or null with no next game. */
   nextOpponent: string | null;
   /** The one tag after his name, from his injuries.json status: Out, Doubtful or Game-time decision. */
@@ -61,7 +62,7 @@ export function comparePageProps(data: ComparePublic, compare: CompareData, imag
         photo: smallPhoto(person, image),
         href: `/player/${person.slug}/`,
         position: person.position ? person.position[0] : null,
-        club: { abbreviation: club.fantasy_code, shortName: club.short_name, crest: image(club.crest_file) },
+        club: { abbreviation: club.fantasy_code, shortName: club.short_name, crest: image(club.crest_file), left: person.left_club_on !== null },
         nextOpponent: stats.next ? (clubs.get(stats.next.opponent)?.fantasy_code ?? stats.next.opponent) : null,
         status: tableStatus(statuses.get(stats.code)),
         stats,

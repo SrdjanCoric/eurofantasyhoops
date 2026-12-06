@@ -89,6 +89,7 @@ function Cell({ row, column }: { row: TableRow; column: Key }) {
           <span className="who">
             <PlayerPhoto name={row.name} src={row.photo} />
             <a href={row.href}>{row.name}</a> <span className="mt">{row.sub}</span>
+            {row.left && <small className="left-club">left</small>}
           </span>
         </td>
       );
@@ -168,6 +169,7 @@ function ListCard({ id, list }: { id: string; list: PriceList }) {
               <div className="txt">
                 <div>
                   {r.name} <span className="mt">{r.sub}</span>
+                  {r.left && <small className="left-club">left</small>}
                 </div>
                 <div className="why">{r.why}</div>
               </div>

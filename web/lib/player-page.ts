@@ -129,8 +129,11 @@ export type PlayerCardProps = {
   crest: string | null;
   photo: string | null;
   season: string;
-  /** "<club full name> · <country>". */
-  clubLine: string;
+  /** The club's full name; `left` when he has left it (players.json `left_club_on`), marked "left". */
+  club: string;
+  left: boolean;
+  /** His country, or the dash. */
+  country: string;
   /** PIR, PTS, REB on the front. */
   front: CardStat[];
   /** PIR, PTS, REB, AST, MIN, GP on the back. */
@@ -194,7 +197,9 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
       crest,
       photo: image(player.photo_file),
       season,
-      clubLine: `${club.name} · ${p.country ?? MISSING}`,
+      club: club.name,
+      left: player.left_club_on !== null,
+      country: p.country ?? MISSING,
       front: [
         { label: "PIR", value: pir },
         { label: "PTS", value: pts },

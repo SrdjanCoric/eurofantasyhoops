@@ -892,6 +892,7 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 .phero .name{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:700}
 .phero .name h1{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.05;margin:0}
 .phero .name .club{display:inline-flex;align-items:center;gap:7px}
+.pr .left-club,.slot .meta .left-club,.pc-back .left-club{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;opacity:.8}
 .phero .name .left-club{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;opacity:.8}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .fact{background:var(--hero-tile);border-radius:10px;padding:7px 11px;min-width:58px}

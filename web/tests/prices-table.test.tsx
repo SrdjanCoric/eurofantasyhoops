@@ -42,6 +42,15 @@ describe("the price table", () => {
     expect(text(page.$("#pr-table-head h2"))).toBe("Price table");
   });
 
+  it("marks a player who has left his club after the club, as the players table does", () => {
+    // Justin Anderson's Dubai registration ended on 3 December 2026 (players.json `left_club_on`).
+    const page = renderPrices();
+    const anderson = page.row("Justin Anderson").querySelector("td:first-child")!;
+    expect(text(anderson.querySelector(".mt"))).toBe("F · DUB");
+    expect(text(anderson.querySelector(".left-club"))).toBe("left");
+    expect(page.row("Moses Wright").querySelector(".left-club")).toBeNull();
+  });
+
   it("shows the player with a link, position and club, and his credits", () => {
     const page = renderPrices();
     const name = page.cell("Aliou Diarra", "Player");

@@ -102,6 +102,7 @@ export default function CompareSearch({
                 <small>
                   {p.club.shortName}
                   {p.position ? ` · ${p.position}` : ""}
+                  {p.club.left ? " · left" : ""}
                 </small>
               </span>
             </li>

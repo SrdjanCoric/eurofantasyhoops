@@ -57,6 +57,7 @@ function FilledSlot({ slot, player: p, onRemove }: { slot: number; player: Compa
       <div className="meta">
         <ClubCrest abbreviation={p.club.abbreviation} src={p.club.crest} />
         {p.club.shortName}
+        {p.club.left && <small className="left-club">left</small>}
       </div>
       <div className="bot">
         <span className="meta">
