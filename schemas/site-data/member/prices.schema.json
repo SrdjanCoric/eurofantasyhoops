@@ -67,13 +67,11 @@
     },
     "risers": {
       "type": "array",
-      "maxItems": 5,
       "items": {"type": "string", "minLength": 1},
-      "description": "Likely risers, by code: credits 9.0 or more, played_recently, not out, expected_change +0.1 or more; highest expected_change_raw first, ties by name A to Z ignoring case and accents."
+      "description": "Likely risers, by code: credits 9.0 or more, played_recently, not out, expected_change +0.1 or more; highest expected_change_raw first, ties by name A to Z ignoring case and accents. The five best places and everyone exactly level with the fifth (the site's ranking rule)."
     },
     "fallers": {
       "type": "array",
-      "maxItems": 5,
       "items": {"type": "string", "minLength": 1},
       "description": "Likely fallers, by code: as risers but expected_change -0.1 or less, lowest expected_change_raw first."
     },

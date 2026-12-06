@@ -10,21 +10,18 @@
     "round": {"type": ["integer", "null"], "description": "The preview round, as round-preview.json gives it. Null when there is none, and every list is then empty."},
     "difficulty": {
       "type": "array",
-      "maxItems": 3,
       "items": {"$ref": "#/$defs/difficulty"},
-      "description": "Best player difficulty: the largest pct first; ties by higher season fantasy points per game, then display name A to Z. A player whose fixture has no level, or who has no fixture, is left out."
+      "description": "Best player difficulty: the largest pct first; ties by higher season fantasy points per game, then display name A to Z. A player whose fixture has no level, or who has no fixture, is left out. Holds the three best places and every player exactly level on both figures with the third (the site's ranking rule)."
     },
     "defence": {
       "type": "array",
-      "maxItems": 3,
       "items": {"$ref": "#/$defs/defence"},
-      "description": "Softest defence vs position: the opponent's best rank against his position first (1 gives up the most); ties by higher season fantasy points per game, then display name A to Z. A player with no figure for his position is left out."
+      "description": "Softest defence vs position: the opponent's best rank against his position first (1 gives up the most); ties by higher season fantasy points per game, then display name A to Z. A player with no figure for his position is left out. Holds the three best places and every player exactly level on both figures with the third (the site's ranking rule)."
     },
     "value": {
       "type": "array",
-      "maxItems": 3,
       "items": {"$ref": "#/$defs/value"},
-      "description": "Value for credits, only for games whose team difficulty in difficulty.json is 3 or lower: the highest value as shown first; ties by lower price, then display name A to Z. A player with no price, or whose club has no fixture, is left out."
+      "description": "Value for credits, only for games whose team difficulty in difficulty.json is 3 or lower: the highest exact value first (shown at two decimals); ties by lower price, then display name A to Z. A player with no price, or whose club has no fixture, is left out. Holds the three best places and every player exactly level on both figures with the third (the site's ranking rule)."
     }
   },
   "$defs": {

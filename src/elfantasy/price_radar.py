@@ -10,11 +10,11 @@ from __future__ import annotations
 
 from .fantasy_join import FantasyValues
 from .gamelog import Line
-from . import player_price
+from . import player_price, ranking
 from .round_picks import _club_last
 from .site_status import _name_key
 
-#: Who may be listed: this price or more, and at most this many per list.
+#: Who may be listed: this price or more; places per list (more when players are level with the last).
 MIN_CREDITS = 9.0
 LISTED = 5
 #: A change of this size or more, either way, lists a player.
@@ -67,10 +67,13 @@ def add(doc: dict, *, history: dict[str, dict[str, float]], played: dict[str, li
         for p in doc["players"]
     ]
     eligible = [p for p in rows if _eligible(p)]
-    risers = sorted((p for p in eligible if p["expected_change"] >= STEP),
-                    key=lambda p: (-p["expected_change_raw"], names.get(p["code"], "")))
-    fallers = sorted((p for p in eligible if p["expected_change"] <= -STEP),
-                     key=lambda p: (p["expected_change_raw"], names.get(p["code"], "")))
+    # The site's ranking rule: exact values, and everyone level with the last place is listed.
+    name = lambda p: (names.get(p["code"], ""),)
+    risers = [p for _, p in ranking.ranked((p for p in eligible if p["expected_change"] >= STEP),
+                                           lambda p: p["expected_change_raw"], top=LISTED, then=name)]
+    fallers = [p for _, p in ranking.ranked((p for p in eligible if p["expected_change"] <= -STEP),
+                                            lambda p: p["expected_change_raw"], top=LISTED, then=name,
+                                            higher_first=False)]
     first = (risers or fallers or [None])[0]
     featured = None
     if first is not None:
@@ -80,7 +83,7 @@ def add(doc: dict, *, history: dict[str, dict[str, float]], played: dict[str, li
                     "series": [{"round": r["round"], "credits": r["price"], "mark": r["move"]} for r in chart]}
     return doc | {
         "players": rows,
-        "risers": [p["code"] for p in risers[:LISTED]],
-        "fallers": [p["code"] for p in fallers[:LISTED]],
+        "risers": [p["code"] for p in risers],
+        "fallers": [p["code"] for p in fallers],
         "featured": featured,
     }

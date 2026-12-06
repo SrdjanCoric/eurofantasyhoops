@@ -14,7 +14,7 @@ import unicodedata
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Mapping
 
-from . import site_status
+from . import ranking, site_status
 
 #: Where a game is played, by game id: the schedule's venue name and the venue's postal address.
 Venues = Mapping[str, tuple[str | None, str | None]]
@@ -118,7 +118,7 @@ def _start_order(row: dict, names: Mapping[str, str]) -> tuple:
     return (level is None, level or 0, chance is None, -(chance or 0), _name_key(names[row["club"]]))
 
 
-#: Key games shown at most.
+#: Key game places (more when games are level with the last).
 KEY_GAMES = 3
 #: The standings places that count as "the top eight".
 TOP_PLACES = 8
@@ -137,9 +137,11 @@ def _key_games(listed: list[dict], rows: list[dict], standings: dict, names: Map
         if margin is None:
             continue
         both = g["home"] in top and g["away"] in top
-        order = (not both, abs(margin), g["date"] is None, g["date"] or "", _name_key(names[g["home"]]))
-        found.append((order, {"id": g["id"], "top_eight": both, "expected_margin": abs(margin)}))
-    return [game for _, game in sorted(found, key=lambda f: f[0])[:KEY_GAMES]]
+        then = (g["date"] is None, g["date"] or "", _name_key(names[g["home"]]))
+        found.append(((float(not both), abs(margin)), then, {"id": g["id"], "top_eight": both, "expected_margin": abs(margin)}))
+    # The site's ranking rule: a game level with the last key game on both figures is a key game too.
+    return [game for _, (_, _, game) in ranking.ranked(found, lambda f: f[0], top=KEY_GAMES,
+                                                       then=lambda f: f[1], higher_first=False)]
 
 
 def _applies(entry: dict) -> str:

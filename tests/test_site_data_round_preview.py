@@ -277,7 +277,6 @@ def _full_doc() -> dict:
         (lambda d: d["difficulty"][0].update(win_chance=101), "$.difficulty[0].win_chance"),
         (lambda d: d["difficulty"][0].update(extra=1), "$.difficulty[0]"),
         (lambda d: d["key_games"][0].update(expected_margin=-3.2), "$.key_games[0].expected_margin"),
-        (lambda d: d["key_games"].extend([d["key_games"][0]] * 3), "$.key_games"),
         (lambda d: d["absences"][0]["players"][0].update(status="injured"), "$.absences[0].players[0].status"),
         (lambda d: d["absences"][0]["players"][0].update(applies="R16"), "$.absences[0].players[0].applies"),
         (lambda d: d["absences"][0].update(extra=1), "$.absences[0]"),

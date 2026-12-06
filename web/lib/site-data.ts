@@ -284,7 +284,7 @@ export type RoundPreviewData = {
 };
 /** Who a pick is: league codes, his club's side and his position letter. */
 export type RoundPick = { player_code: string; club: string; opponent: string; home: boolean; position: "G" | "F" | "C" };
-/** member/round-picks.json: the round preview's three pick lists, each in its stated order, at most three rows; kept apart so they can be locked. */
+/** member/round-picks.json: the round preview's three pick lists, each in its stated order: the three best places plus anyone level with the third; kept apart so they can be locked. */
 export type RoundPicksData = {
   round: number | null;
   difficulty: (RoundPick & { level: number; pct: number })[];
