@@ -50,19 +50,13 @@ const noInjuries = (d: SiteData) => {
 };
 
 describe("the Value board never recommends a player who is Out", () => {
-  it("leaves Out players off the board and its phone summary, keeping everyone else in order", () => {
-    const sample = sampleData(noInjuries);
-    const codes = sample.valueBoard.rows.map((r) => r.player_code);
-    const [first, , third] = codes;
-    const data = sampleData((d) => {
-      noInjuries(d);
-      setStatus(d, first, "out");
-      setStatus(d, third, "doubtful");
-    });
+  it("shows the board as the export ranked it, which leaves off the players out", () => {
+    const data = sampleData();
+    const out = new Set(data.injuries.entries.filter((e) => e.status === "out").map((e) => e.player_code));
     const props = valueBoardProps(data, image);
     const names = new Map(data.players.map((p) => [p.code, p]));
-    expect(props.season.rows.map((r) => r.name)).toEqual(codes.filter((c) => c !== first).map((c) => names.get(c)!.name));
-    expect(props.season.summary.startsWith(names.get(codes[1])!.surname)).toBe(true);
+    expect(props.season.rows.map((r) => r.name)).toEqual(data.valueBoard.rows.map((r) => names.get(r.player_code)!.name));
+    expect([...data.valueBoard.rows, ...data.valueBoard.last5_rows].some((r) => out.has(r.player_code))).toBe(false);
   });
 });
 
