@@ -12,14 +12,14 @@ from __future__ import annotations
 import copy
 import dataclasses
 import json
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 
 import jsonschema
 import pytest
 
 import test_site_data
-from elfantasy import absences, gamelog, injury_list, onoff, onoff_files, playbyplay
+from elfantasy import absences, gamelog, onoff, onoff_files, playbyplay
 from elfantasy.models import Game
 from elfantasy.playbyplay import Event, LeftOut, Play, Stint, UsedGame
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
@@ -150,22 +150,29 @@ def test_teammates_are_every_other_player_on_his_clubs_current_roster_with_games
     assert all(missed[code] == 0 for code in zalgiris if code not in (gone, benched))
 
 
-def test_a_rostered_teammate_with_no_line_has_no_game_counted_before_he_plays_for_the_club(league, tmp_path,
-                                                                                           monkeypatch):
+@pytest.mark.parametrize("registered, counted", [
+    # On the club's list before its games: every game of the recorded round counts (the copies of
+    # game 1 and game 80, all of one round).
+    ("2026-08-12T00:00:00", len(CODES) + 1),
+    # Registered after them, with no box-score line: he was not on the roster for any of them.
+    ("2027-03-01T00:00:00", 0),
+])
+def test_a_rostered_teammate_with_no_line_counts_from_the_day_his_registration_starts(league, tmp_path,
+                                                                                      monkeypatch, registered,
+                                                                                      counted):
     games, _ = sample_season(league)
     zal = _club(league.feed, "ZAL")
     person = copy.deepcopy(league.feed["people"]["data"][0])
     person["person"]["code"], person["person"]["name"] = MIROTIC, "MIROTIC, NIKOLA"
-    person["club"] = zal
+    person["club"], person["startDate"] = zal, registered
     league.feed["people"]["data"].append(person)
     monkeypatch.setattr(absences, "load", lambda path=None: {(MIROTIC, games[0].round_number): "Knee injury"})
 
     assert test_site_data.run(tmp_path) == 0
     doc = onoff_file(tmp_path, VALANCIUNAS)
 
-    # No box score has him with the club, so the data does not say when he joined it.
     missed = {t["player_code"]: t["games_missed"] for t in doc["teammates"]}
-    assert missed[MIROTIC] == 0
+    assert missed[MIROTIC] == counted
 
 
 def test_left_out_games_are_counted(league, tmp_path):
@@ -238,7 +245,7 @@ def test_pir_change_is_rounded_from_the_unrounded_difference():
     # 41 minutes each side: 1 PIR together is 0.976 per 40, 3 without is 2.927; the change is -1.951.
     game = UsedGame(1, (Stint(2460, frozenset({A, B})), Stint(2460, frozenset({A}))),
                     _steals(1, {A, B}) + _steals(3, {A}))
-    files = onoff_files.build(PLAYERS, "E2026", {A, B, C}, [_game(1)], [game], [_line(A, 1), _line(B, 1)], excused={}, current={})
+    files = onoff_files.build(PLAYERS, "E2026", {A, B, C}, [_game(1)], [game], [_line(A, 1), _line(B, 1)], excused={}, now={}, joined={})
 
     [row] = files["member/onoff/a.json"]["rows"]
     assert (row["together"]["pir"], row["without"]["pir"]) == (1.0, 2.9)
@@ -249,7 +256,7 @@ def test_pir_change_is_rounded_from_the_unrounded_difference():
 def test_a_change_that_rounds_to_zero_is_written_as_plain_zero():
     game = UsedGame(1, (Stint(2400, frozenset({A, B})), Stint(2400, frozenset({A}))),
                     _steals(1, {A, B}) + _steals(1, {A}))
-    files = onoff_files.build(PLAYERS, "E2026", {A, B, C}, [_game(1)], [game], [_line(A, 1), _line(B, 1)], excused={}, current={})
+    files = onoff_files.build(PLAYERS, "E2026", {A, B, C}, [_game(1)], [game], [_line(A, 1), _line(B, 1)], excused={}, now={}, joined={})
 
     [row] = files["member/onoff/a.json"]["rows"]
     assert row["pir_change"] == 0.0
@@ -271,7 +278,7 @@ def test_games_missed_counts_the_clubs_games_he_missed_for_an_injury_or_an_illne
         (C, 4): "Knee injury",                      # the game is not played yet
         (C, 6): "Ruled out for Round 6 (coach's decision) after DNP in Round 3 (back)",  # round 6's own reason
     }
-    files = onoff_files.build(PLAYERS, "E2026", {A, B, C}, games, [], lines, excused=excused, current={})
+    files = onoff_files.build(PLAYERS, "E2026", {A, B, C}, games, [], lines, excused=excused, now={}, joined={})
 
     doc = files["member/onoff/a.json"]
     assert doc["teammates"] == [{"player_code": B, "games_missed": 2}, {"player_code": C, "games_missed": 1}]
@@ -282,7 +289,7 @@ def test_a_teammate_who_missed_games_only_for_a_coachs_decision_has_missed_none(
     lines = [_line(A, 1), _line(A, 2), _line(B, 1, minutes=0.0)]
     excused = {(B, 1): "DNP in Round 1 (coach's decision)", (B, 2): "Not included in 12-man roster"}
 
-    files = onoff_files.build(PLAYERS, "E2026", {A, B}, [_game(1), _game(2)], [], lines, excused=excused, current={})
+    files = onoff_files.build(PLAYERS, "E2026", {A, B}, [_game(1), _game(2)], [], lines, excused=excused, now={}, joined={})
 
     assert files["member/onoff/a.json"]["teammates"] == [{"player_code": B, "games_missed": 0}]
 
@@ -298,8 +305,9 @@ def _season(missed: set[int], first: int = 9) -> tuple[list[Game], list[gamelog.
     return games, lines
 
 
-def _counted(games, lines, excused, current=None) -> int:
-    files = onoff_files.build(PLAYERS, "E2026", {A, B}, games, [], lines, excused=excused, current=current or {})
+def _counted(games, lines, excused, now=()) -> int:
+    files = onoff_files.build(PLAYERS, "E2026", {A, B}, games, [], lines, excused=excused, now={B: list(now)},
+                              joined={})
     [mate] = files["member/onoff/a.json"]["teammates"]
     return mate["games_missed"]
 
@@ -331,41 +339,36 @@ def test_a_recorded_note_explains_its_round_when_it_gives_that_round_no_reason_o
 
 
 @pytest.mark.parametrize(
-    "missed, excused, day, counted",
+    "missed, excused, now, counted",
     [
-        # Josh Nebo: "Suffered a partial avulsion of the patellar tendon ... (out 3 to 4 months, 11.22)",
-        # no recorded reason; out since round 14 (24 Nov).
-        ({14, 15}, {}, date(2026, 11, 22), 2),
-        # Kevin Punter: "Suffered an ankle sprain in domestic league game (11.08)", reasons recorded for
-        # rounds 11 to 13 only; out since round 11.
+        # Josh Nebo: no recorded reason; out since round 14 (24 Nov).
+        ({14, 15}, {}, "Suffered a partial avulsion of the patellar tendon in his left knee (out 3 to 4 months, 11.22)",
+         2),
+        # Kevin Punter: reasons recorded for rounds 11 to 13 only; out since round 11.
         ({11, 12, 13, 14, 15}, {(B, r): "Suffered an ankle sprain in domestic league game (11.08)"
-                                for r in (11, 12, 13)}, date(2026, 11, 8), 5),
-        # Davide Casarin: "Out for eight weeks ... (bone bruise, 11.09)", out since round 10; the games
-        # before 9 Nov are not this injury's.
+                                for r in (11, 12, 13)}, "Suffered an ankle sprain in domestic league game (11.08)", 5),
+        # Davide Casarin: out since round 10; the games before 9 Nov are not this injury's.
         ({10, 11, 12, 13, 14, 15}, {(B, 12): "Out for eight weeks and at least until Round 21 (bone bruise, 11.09)"},
-         date(2026, 11, 9), 5),
-        # Braxton Key: no date; his absence from round 12 on starts with a recorded finger injury.
+         "Out for eight weeks and at least until Round 21 (bone bruise, 11.09)", 5),
+        # Braxton Key: no date now; his absence from round 12 on starts with a recorded finger injury.
         ({12, 13, 14, 15}, {(B, 12): "Ruled out for Round 12 after suffering a dislocated finger and a tear in "
-                                     "domestic league (11.15)"}, None, 4),
-        # No date and nothing recorded in the run: nothing says when this injury began.
-        ({13, 14, 15}, {}, None, 0),
+                                     "domestic league (11.15)"}, "Estimated return is Round 19-21", 4),
+        # No date, no round and nothing recorded: nothing says when this injury began.
+        ({13, 14, 15}, {}, "Knee injury", 0),
     ],
 )
-def test_a_player_listed_injured_now_has_his_current_absence_counted_from_its_known_start(missed, excused, day,
+def test_a_player_listed_injured_now_has_his_current_absence_counted_from_its_known_start(missed, excused, now,
                                                                                           counted):
     games, lines = _season(missed)
 
-    assert _counted(games, lines, excused, {B: day}) == counted
-    # Not listed now: only the recorded reasons count.
-    assert _counted(games, lines, excused) == sum(
-        injury_list.injury_or_illness(note) for (_, r), note in excused.items() if r in missed)
+    assert _counted(games, lines, excused, [now]) == counted
 
 
-def test_a_current_injury_does_not_reach_back_past_a_game_he_played():
+def test_a_dated_injury_ends_at_his_next_game_with_minutes():
     games, lines = _season({11, 12, 14, 15})
 
-    # He played round 13: the current absence is rounds 14 and 15 only.
-    assert _counted(games, lines, {}, {B: date(2026, 11, 1)}) == 2
+    # Hurt on 1 Nov, he played round 13: rounds 11 and 12 are the injury's; nothing explains 14 and 15.
+    assert _counted(games, lines, {}, ["Knee injury (11.01)"]) == 2
 
 
 def test_a_recorded_reason_dated_after_the_game_does_not_explain_it():
@@ -375,13 +378,13 @@ def test_a_recorded_reason_dated_after_the_game_does_not_explain_it():
     note = "DNP in Round 15 (thumb injury), underwent surgery 12.03"
     excused = {(B, 9): note, (B, 15): note}
 
-    files = onoff_files.build(PLAYERS, "E2026", {A, B}, games, [], lines, excused=excused, current={})
+    files = onoff_files.build(PLAYERS, "E2026", {A, B}, games, [], lines, excused=excused, now={}, joined={})
 
     assert files["member/onoff/a.json"]["teammates"] == [{"player_code": B, "games_missed": 1}]
 
 
 def test_only_players_on_the_current_roster_are_teammates():
-    files = onoff_files.build(PLAYERS, "E2026", {A, C}, [_game(1)], [], [_line(A, 1)], excused={}, current={})
+    files = onoff_files.build(PLAYERS, "E2026", {A, C}, [_game(1)], [], [_line(A, 1)], excused={}, now={}, joined={})
 
     assert [t["player_code"] for t in files["member/onoff/a.json"]["teammates"]] == [C]
     assert [t["player_code"] for t in files["member/onoff/z.json"]["teammates"]] == []

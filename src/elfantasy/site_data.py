@@ -378,7 +378,8 @@ def build(
         **shot_map.build(players, state.season, shots),
         **onoff_files.build(
             players, state.season, {p.code for p in state.players}, state.games, list(rebuilt), state.gamelog,
-            excused=state.excused, current=injury_list.injured_now(found, state.games)),
+            excused=state.excused, now=injury_list.said_now(found, state.games),
+            joined={p.code: p.start_date for p in state.players}),
     }
 
 
