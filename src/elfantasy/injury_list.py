@@ -866,16 +866,19 @@ def _current(claim: Claim, next_round: int | None, order: tuple[int, ...] = ()) 
 
 
 def _ordered(claims: list[Claim]) -> list[Claim]:
-    """Best rank first; within a rank newer facts first, then the more serious outcome.
+    """Best rank first; within a rank a clear status before ``unknown``, then newer facts first,
+    then the more serious outcome.
 
-    When any claim of a rank has no time, that rank is ordered by seriousness alone.
+    ``unknown`` means the source gave no status, so it never outranks a status another source of
+    the same rank gives, however new it is. When any claim of a rank has no time, that rank is
+    ordered by seriousness alone after that.
     """
     out: list[Claim] = []
     for rank in sorted({c.rank for c in claims}):
         same = [c for c in claims if c.rank == rank]
         timed = all(c.updated for c in same)
         out += sorted(same, key=lambda c: (
-            -_utc(c.updated).timestamp() if timed else 0, SERIOUSNESS.index(c.outcome),
+            c.outcome == "unknown", -_utc(c.updated).timestamp() if timed else 0, SERIOUSNESS.index(c.outcome),
         ))
     return out
 
@@ -989,12 +992,27 @@ def said_now(readings: list[Reading], games: list[Game]) -> dict[str, list[str]]
     return out
 
 
+def current_claims(readings: list[Reading], games: list[Game]) -> dict[str, list[Claim]]:
+    """Each listed player's claims still in date, by player code: what his entry is merged from."""
+    return _by_player(readings, games)
+
+
+def _season_year(games: list[Game]) -> int | None:
+    # "E2026": the season starts in 2026; dates in 2027 then carry their year.
+    years = sorted({int(g.season[-4:]) for g in games if g.season[-4:].isdigit()})
+    return years[0] if years else None
+
+
+def merged(claims: list[Claim], games: list[Game]) -> dict | None:
+    """One player's ``injuries.json`` entry from his claims still in date, as :func:`build` makes it;
+    ``None`` when they say he is fit."""
+    return _entry(claims, _season_year(games), _last_days(games).get(claims[0].club))
+
+
 def build(readings: list[Reading], games: list[Game], names: dict[str, str]) -> dict:
     """``injuries.json``: the per-source report and one entry per listed player."""
     by_player = _by_player(readings, games)
-    # "E2026": the season starts in 2026; dates in 2027 then carry their year.
-    years = sorted({int(g.season[-4:]) for g in games if g.season[-4:].isdigit()})
-    season_year = years[0] if years else None
+    season_year = _season_year(games)
     last = _last_days(games)
     entries = [
         e for e in (_entry(claims, season_year, last.get(claims[0].club)) for claims in by_player.values()) if e

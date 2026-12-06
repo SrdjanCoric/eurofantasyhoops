@@ -4,7 +4,7 @@
 // package; this module only joins, formats and words it. Tip-off times are formatted by the
 // components, which know whether the page has loaded.
 import { clubDomesticProps, type ClubDomesticProps } from "@/lib/domestic";
-import { STATUSES, tableStatus, type TableStatus } from "@/lib/injury-card";
+import { STATUSES, statusHint, tableStatus, type TableStatus } from "@/lib/injury-card";
 import { host } from "@/lib/injury-page";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
@@ -72,6 +72,8 @@ export type RosterRow = Omit<ClubRosterRow, "player_code"> & RosterFantasy & {
   position: string;
   /** His injury-list status when the table tags it, otherwise null. */
   status: TableStatus | null;
+  /** The tag's hover (long-press) text: an Uncertain tag's reason, else null (see statusHint). */
+  statusHint: string | null;
 };
 
 /** A row of the Standings tab: everything but `diff` from standings.json. */
@@ -337,6 +339,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       photo: smallPhoto(p, image),
       position: p.position === null ? DASH : p.position[0],
       status: tableStatus(entries.get(player_code)?.status),
+      statusHint: statusHint(entries.get(player_code)),
     };
   });
   const pirLeader = page.leaders.pir;

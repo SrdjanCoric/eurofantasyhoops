@@ -112,17 +112,17 @@ describe("the Absences card", () => {
       ["Codi Miller-McIntyre>/player/codi-miller-mcintyre/", "G", "[Expected|pill soft st-exp]", "Expected in round 15"],
     ]);
     expect(rows(away)).toHaveLength(7);
-    expect(rows(away)[4]).toEqual(["Juhann Begarin>/player/juhann-begarin/", "F", "[Unknown|pill soft st-unk]", "Applies to R15"]);
+    expect(rows(away)[4]).toEqual(["Juhann Begarin>/player/juhann-begarin/", "F", "[Uncertain|pill soft st-unk]", "Applies to R15"]);
   });
 
-  it("shows a status it does not know as Unknown and leaves out the letter of a player with no position", () => {
+  it("shows a status it does not know as Uncertain and leaves out the letter of a player with no position", () => {
     const doc = builtMatch(
       edit(SCHEDULED, (d) => {
         d.injuries.entries.find((e) => e.player_code === KARAGIANNIDIS)!.status = "hurt" as InjuryStatus;
         d.players.find((p) => p.code === KARAGIANNIDIS)!.position = null;
       }),
     );
-    expect(rows(halves(card(doc))[0])[0]).toEqual(["Antonis Karagiannidis>/player/antonis-karagiannidis/", "[Unknown|pill soft st-unk]", "Applies to R15"]);
+    expect(rows(halves(card(doc))[0])[0]).toEqual(["Antonis Karagiannidis>/player/antonis-karagiannidis/", "[Uncertain|pill soft st-unk]", "Applies to R15"]);
   });
 
   it("says when the game is not yet the club's next one, and when a club has nobody listed", () => {
@@ -135,7 +135,7 @@ describe("the Absences card", () => {
 
   it("explains every status under the list", () => {
     expect(text(card().querySelector(".status-key"))).toBe(
-      "Expected: Expected to play, but not confirmed. Game-time decision: The call is made just before the game. Not in squad: Was not in the squad for the last round played. The reason is unknown. This is not injury information. Doubtful: Unlikely to play, but there is a chance. Out: Will not play. Unknown: The status is unclear or not known yet.",
+      "Expected: Expected to play, but not confirmed. Game-time decision: The call is made just before the game. Not in squad: Was not in the squad for the last round played. The reason is unknown. This is not injury information. Doubtful: Unlikely to play, but there is a chance. Out: Will not play. Uncertain: The status is unclear or not known yet.",
     );
   });
 

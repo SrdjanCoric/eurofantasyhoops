@@ -82,7 +82,9 @@ function Cell({ row, column }: { row: FantasyRow; column: Key }) {
             {row.pill && (
               <>
                 {" "}
-                <span className={`pill soft ${row.pill.style}`}>{row.pill.label}</span>
+                <span className={`pill soft ${row.pill.style}`} title={row.pill.hint ?? undefined}>
+                  {row.pill.label}
+                </span>
               </>
             )}
           </span>

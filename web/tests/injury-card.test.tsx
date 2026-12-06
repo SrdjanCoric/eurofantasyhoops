@@ -64,7 +64,7 @@ describe("the Injury report card", () => {
     expect(name(first)).toBe("Abdu Kone C");
     expect(first.querySelector(".inj-name .mt")).toHaveTextContent(/^C$/);
     expect(first.querySelector(".inj-note")).toHaveTextContent(/^Coach's decision\. On the injury report for round 16\. No details given\.$/);
-    expect(pill(first)).toHaveTextContent(/^Unknown$/);
+    expect(pill(first)).toHaveTextContent(/^Uncertain$/);
     expect(first.querySelector("img.av.lg")).toHaveAttribute("src", "/images/players/012879.png");
     expect(first.lastElementChild).toHaveClass("crest");
     expect(first.lastElementChild).toHaveAttribute("src", "/images/clubs/BAR.png");
@@ -98,7 +98,7 @@ describe("the Injury report card", () => {
       ["Game-time decision", "pill st-gtd"],
       ["Expected", "pill st-exp"],
       ["Not in squad", "pill st-nis"],
-      ["Unknown", "pill st-unk"],
+      ["Uncertain", "pill st-unk"],
     ]);
   });
 
@@ -119,7 +119,7 @@ describe("the Injury report pickers", () => {
       "Not in squad (30)",
       "Doubtful (2)",
       "Out (38)",
-      "Unknown (41)",
+      "Uncertain (41)",
     ]);
   });
 

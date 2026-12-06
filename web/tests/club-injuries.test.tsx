@@ -66,13 +66,13 @@ describe("the Overview's Injury report card", () => {
     expect(entry("Markus Howard").querySelector(".pill")!.className).toBe("pill soft st-nis");
   });
 
-  it("uses the status table's pill text for every status, and Unknown for one it does not know", () => {
+  it("uses the status table's pill text for every status, and Uncertain for one it does not know", () => {
     const pill = (status: string) =>
       text(injuries(editEntry(KURUCS, (e) => (e.status = status as InjuryStatus))).entry("Rodions Kurucs").querySelector(".pill"));
     expect(pill("doubtful")).toBe("Doubtful");
     expect(pill("gtd")).toBe("Game-time decision");
-    expect(pill("unknown")).toBe("Unknown");
-    expect(pill("hurt")).toBe("Unknown");
+    expect(pill("unknown")).toBe("Uncertain");
+    expect(pill("hurt")).toBe("Uncertain");
   });
 
   it("leaves out the source link, the note, the applies-to line or the letter when the data has none", () => {

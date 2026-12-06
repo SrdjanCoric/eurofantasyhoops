@@ -60,7 +60,7 @@ function PlayerCell({ row, star }: { row: TableRow; star: Star }) {
         <PlayerPhoto name={row.name} src={row.photo} />
         <a href={row.href}>{row.name}</a>
         {row.data.small_sample && <span className="tag-small">Small sample</span>}
-        {pill && <span className={`pill ${pill.style}`}>{pill.label}</span>}
+        {pill && <span className={`pill ${pill.style}`} title={row.statusHint ?? undefined}>{pill.label}</span>}
       </span>
     </td>
   );

@@ -42,7 +42,7 @@ export const MEANINGS: { key: InjuryStatus; meaning: string }[] = [
 ];
 /** The statuses and their meanings on one line, for a list of absences away from the injury page. */
 export const STATUS_KEY = MEANINGS.map((m) => `${statusPill(m.key).label}: ${m.meaning}`).join(" ");
-export const STATUSES_SUMMARY = "Expected · game-time decision · not in squad · doubtful · out · unknown";
+export const STATUSES_SUMMARY = "Expected · game-time decision · not in squad · doubtful · out · uncertain";
 export const ABOUT =
   'Each row comes from a club announcement or a press report, linked as its source. "Not in squad" only means the player was left out of the squad in the last round played.';
 export const ABOUT_SUMMARY = "Sources and what “not in squad” means";

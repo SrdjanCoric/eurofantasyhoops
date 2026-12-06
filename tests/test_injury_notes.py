@@ -10,7 +10,7 @@ import pytest
 from elfantasy import injury_list as il
 from elfantasy.scrape import report_rows
 from test_injury_list import LATE, NAMES, PEOPLE, REPORT, TEAMS, claim, entries, game, read, report_row
-from test_injury_returns import listed  # noqa: F401  (fixture)
+from test_injury_returns import listed, report_only  # noqa: F401  (fixtures)
 
 FETCHED = datetime(2026, 12, 4, 8, 47, 19, tzinfo=timezone.utc)
 
@@ -256,11 +256,12 @@ def test_the_note_says_after_the_last_game_exactly_when_the_return_column_does(b
 def test_the_injury_named_is_the_one_the_linked_source_names(listed):
     maledon = listed["MALEDON"]
 
-    # BasketNews (the row's link): "DNP in Round 15 (right hamstring tendinosis), also dealing with
-    # recurring knee problems"; Basketballsphere's table says "Knee injury".
-    assert maledon["source"]["name"] == "BasketNews"
-    assert (maledon["reason"], maledon["injury_type"]) == ("injury", "Hamstring")
-    assert maledon["note"] == "Hamstring injury. On the injury report for round 16."
+    # Basketballsphere (the row's link, its "Out" deciding over BasketNews' "Uncertain"): "Knee
+    # injury"; BasketNews says "DNP in Round 15 (right hamstring tendinosis), also dealing with
+    # recurring knee problems", which is not borrowed.
+    assert maledon["source"]["name"] == "Basketballsphere"
+    assert (maledon["reason"], maledon["injury_type"]) == ("injury", "Knee injury")
+    assert maledon["note"] == "Knee injury. Out with no return date."
 
 
 @pytest.mark.parametrize(
@@ -278,8 +279,9 @@ def test_the_injury_named_is_the_one_the_linked_source_names(listed):
                      "Out for 2–3 weeks from 26 Nov: back between 10 Dec and 17 Dec."),
     ],
 )
-def test_a_source_that_gives_details_is_never_said_to_give_none(listed, player, note):
-    entry = listed[player]
+def test_a_source_that_gives_details_is_never_said_to_give_none(report_only, player, note):
+    # BasketNews' own rows: in the merged list Basketballsphere's clear status decides some of them.
+    entry = report_only[player]
 
     assert entry["source"]["name"] == "BasketNews"
     assert entry["note"] == note

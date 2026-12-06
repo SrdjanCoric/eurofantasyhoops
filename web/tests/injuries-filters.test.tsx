@@ -138,7 +138,7 @@ describe("the filter row", () => {
       "Not in squad",
       "Doubtful",
       "Out",
-      "Unknown",
+      "Uncertain",
     ]);
     await press(page, "Expected");
     await press(page, "Out");
@@ -150,7 +150,7 @@ describe("the filter row", () => {
     expect(shown(page)).toEqual({ main: set(JACKSON, SHENGELIA), extra: [MICIC] });
     await press(page, "Game-time decision");
     await press(page, "Doubtful");
-    await press(page, "Unknown");
+    await press(page, "Uncertain");
     expect(shown(page).main).toEqual(set(JACKSON, KONE, MIROTIC, VALANCIUNAS, SHENGELIA));
     await press(page, "Expected");
     expect(shown(page).main).toEqual(ALL_MAIN);

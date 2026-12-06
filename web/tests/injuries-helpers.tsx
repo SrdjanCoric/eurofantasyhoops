@@ -22,6 +22,7 @@ export function only(...specs: Spec[]) {
       club: s.club ?? players.get(s.code)!.club,
       status: s.status ?? "out",
       note: s.note ?? "A note.",
+      reason: s.reason ?? "none",
       rounds: s.rounds ?? [15],
       source: s.source === undefined ? { name: "BasketNews", url: "https://basketnews.com/report.html", kind: "report" } : s.source,
     }));

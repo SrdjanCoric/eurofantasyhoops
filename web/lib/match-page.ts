@@ -4,7 +4,7 @@
 // package; this module only joins, formats and words it. Times are formatted by the components,
 // which know whether the page has loaded.
 import { signed } from "@/lib/club-page";
-import { STATUSES, tableStatus } from "@/lib/injury-card";
+import { STATUSES, statusHint, tableStatus } from "@/lib/injury-card";
 import { CET_ZONE, centralEuropeanName } from "@/lib/fixtures";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { formatGameTime } from "@/lib/round-preview-page";
@@ -17,6 +17,7 @@ import type {
   GameResult,
   HeadToHeadPair,
   HeadToHeadPlayer,
+  InjuryEntry,
   InjuryStatus,
   MatchData,
   MatchClubEntry,
@@ -206,8 +207,11 @@ export type FantasyRow = {
   code: string;
   name: string;
   href: string;
-  /** Only Out, Doubtful or Game-time decision, and only when his status covers this game's round; null otherwise. */
-  pill: { label: string; style: string } | null;
+  /**
+   * Only Out, Doubtful, Game-time decision or Uncertain, and only when his status covers this game's
+   * round; null otherwise. `hint`: the tag's hover (long-press) text (see statusHint).
+   */
+  pill: { label: string; style: string; hint: string | null } | null;
   /** G, F or C; null with no position. */
   position: string | null;
   price: number | null;
@@ -243,10 +247,12 @@ export const DASH = "–";
 const PILLS = new Map(STATUSES.map((s) => [s.key, s]));
 const UNKNOWN = PILLS.get("unknown")!;
 
-/** The tag after a name in a player table: Out, Doubtful or Game-time decision, else none. */
-function tablePill(status: InjuryStatus | null) {
+/** The tag after a name in a player table: Out, Doubtful, Game-time decision or Uncertain, else none. */
+function tablePill(status: InjuryStatus | null, entry: InjuryEntry | undefined) {
   const shown = tableStatus(status ?? undefined);
-  return shown === null ? null : PILLS.get(shown)!;
+  if (shown === null) return null;
+  const { label, style } = PILLS.get(shown)!;
+  return { label, style, hint: entry?.status === status ? statusHint(entry) : null };
 }
 
 /** "OLY +6.4", "BAR −6.4", "OLY 0.0", or a dash. */
@@ -515,7 +521,7 @@ function coachLine(data: SiteData, code: string, gameCode: number): CoachLine {
  */
 function fantasyProps(data: SiteData, gameCode: number, round: number, codes: { home: string; away: string }, home: MatchClub, away: MatchClub) {
   const players = new Map(data.players.map((p) => [p.code, p]));
-  const covered = new Map(data.injuries.entries.map((e) => [e.player_code, e.rounds.includes(round)]));
+  const listed = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
   const fixtures = new Map(data.playerDifficulty.players.map((p) => [p.code, p.fixtures]));
   const ranked = Object.fromEntries(
     POSITIONS.map((p) => [p, data.defenceVsPosition.clubs.filter((c) => c[POSITION_NAMES[p]].rank !== null).length]),
@@ -533,7 +539,7 @@ function fantasyProps(data: SiteData, gameCode: number, round: number, codes: { 
           code: r.player,
           name: p.name,
           href: `/player/${p.slug}/`,
-          pill: covered.get(r.player) ? tablePill(r.status) : null,
+          pill: listed.get(r.player)?.rounds.includes(round) ? tablePill(r.status, listed.get(r.player)) : null,
           position: letter,
           price: r.price,
           last5: r.last5,

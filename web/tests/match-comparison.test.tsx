@@ -205,7 +205,7 @@ describe("the phone sections of the Comparison and Fantasy tabs", () => {
         data.matchClubs.clubs.OLY.players = [];
         data.matchClubs.clubs.ASV.players = [row(MILLS, 13, "out"), row(MONTERO, 12, "out")];
         // A status tags a name only when his entry covers this game's round (15).
-        data.injuries.entries.push({ player_code: MILLS, club: "ASV", status: "out", note: "Out.", rounds: [15], source: { name: "Test", url: null, kind: "report" } });
+        data.injuries.entries.push({ player_code: MILLS, club: "ASV", status: "out", note: "Out.", reason: "none", rounds: [15], source: { name: "Test", url: null, kind: "report" } });
       }),
     );
     expect(summary(doc, "mt-fan-oly")).toBe("No players listed");

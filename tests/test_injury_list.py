@@ -385,7 +385,7 @@ def test_the_best_rank_decides():
     [((EARLY, "out"), (LATE, "expected"), "expected"),   # newer facts decide
      ((LATE, "expected"), (EARLY, "out"), "expected"),
      ((LATE, "expected"), (LATE, "gtd"), "gtd"),          # equal times: the more serious
-     ((None, "unknown"), (LATE, "expected"), "unknown"),  # an unknown time: the more serious
+     ((None, "doubtful"), (LATE, "expected"), "doubtful"),  # an unknown time: the more serious
      ((LATE, "not_in_squad"), (LATE, "gtd"), "not_in_squad"),
      ((LATE, "doubtful"), (LATE, "not_in_squad"), "doubtful")],
 )
@@ -394,6 +394,90 @@ def test_between_two_sources_of_one_rank_newer_facts_then_the_more_serious_outco
     hoops = read(HOOPS, claim("P1", second[1], HOOPS, updated=second[0]))
 
     assert entries(report, hoops)["P1"]["status"] == decides
+
+
+@pytest.mark.parametrize(
+    "first, second, decides",
+    [((LATE, "unknown"), (EARLY, "out"), "out"),           # a clear status wins over a newer unknown
+     ((EARLY, "unknown"), (LATE, "doubtful"), "doubtful"),
+     ((LATE, "unknown"), (EARLY, "gtd"), "gtd"),
+     ((LATE, "unknown"), (EARLY, "expected"), "expected"),
+     ((None, "unknown"), (LATE, "expected"), "expected"),  # an unknown time changes nothing
+     ((LATE, "unknown"), (EARLY, "fit"), None),            # fit is a clear status too: no entry
+     ((LATE, "unknown"), (EARLY, "unknown"), "unknown"),   # all unknown: unknown
+     ((LATE, "out"), (EARLY, "expected"), "out")],         # two clear statuses: the newest, as before
+)
+def test_between_claims_of_one_rank_unknown_never_outranks_a_clear_status(first, second, decides):
+    report = read(il.BASKETNEWS, claim("P1", first[1], updated=first[0]))
+    hoops = read(HOOPS, claim("P1", second[1], HOOPS, updated=second[0]))
+
+    assert entries(report, hoops).get("P1", {}).get("status") == decides
+
+
+SPHERE_0612 = SAMPLES / "basketballsphere-injuries-2026-12-06.html"
+REPORT_0612 = SAMPLES / "basketnews-injury-report-2026-12-06.html"
+#: When the build of 6 December 2026 downloaded both pages (the copies in ``samples/``).
+FETCHED_0612 = datetime(2026, 12, 6, 15, 41, 39, tzinfo=timezone.utc)
+
+
+@pytest.fixture(scope="module")
+def export_0612() -> tuple[list[il.Reading], dict[str, dict]]:
+    """The 6 December 2026 copies of both report pages, merged on the season's schedule with
+    rounds 1 to 15 played: the readings and each entry by code ("MAD-MALEDON")."""
+    # Imported here: test_injury_returns imports this module's TEAMS.
+    import test_injury_returns as real
+
+    from elfantasy import basketballsphere as bbs
+
+    rows = report_rows(REPORT_0612.read_text(encoding="utf-8"), TEAMS)
+    page = bbs.read_page(SPHERE_0612.read_text(encoding="utf-8"))
+    people = real._people(rows, page)
+    readings = [
+        il.report_reading(rows, FETCHED_0612, people, il.last_played(real.GAMES)),
+        il.sphere_reading(page, FETCHED_0612, TEAMS, real.GAMES, people),
+    ]
+    doc = il.build(readings, real.GAMES, {code: spelling for code, spelling, _ in people})
+    return readings, {e["player_code"]: e for e in doc["entries"]}
+
+
+def test_the_real_maledon_pair_shows_basketballsphere_out_over_basketnews_newer_uncertain(export_0612):
+    readings, listed = export_0612
+    said = {r.source.name: c for r in readings for c in r.claims if c.player_code == "MAD-MALEDON"}
+    # The real pair: BasketNews "Uncertain", downloaded later; Basketballsphere "Out", updated earlier.
+    assert (said["BasketNews"].outcome, said["Basketballsphere"].outcome) == ("unknown", "out")
+    assert said["BasketNews"].updated > said["Basketballsphere"].updated
+
+    maledon = listed["MAD-MALEDON"]
+
+    assert maledon["status"] == "out"
+    assert maledon["source"]["name"] == "Basketballsphere"
+    assert maledon["updated"] == il._stamp(said["Basketballsphere"].updated)
+    # The note, reason and injury come from the Basketballsphere row the entry links to.
+    assert (maledon["note"], maledon["injury_type"]) == ("Knee injury. Out with no return date.", "Knee injury")
+
+
+@pytest.mark.parametrize("code, status", [
+    ("MAD-MALEDON", "out"), ("MAD-ABALDE", "out"), ("MIL-PETERS", "out"), ("HTA-CABOCLO", "out"),
+    ("ASV-BEGARIN", "out"), ("PAR-STEVENS", "out"), ("ZAL-WILLIAMS-GOSS", "out"), ("ULK-FORREST", "out"),
+    ("RED-JONES", "doubtful"), ("VIR-CARR", "gtd"), ("BAS-KURUCS", "gtd"),
+])
+def test_the_6_december_export_shows_the_players_basketnews_calls_uncertain_with_their_clear_status(
+    export_0612, code, status,
+):
+    assert listed_status(export_0612, code) == (status, "Basketballsphere")
+
+
+def listed_status(export, code: str) -> tuple[str, str]:
+    entry = export[1][code]
+    return entry["status"], entry["source"]["name"]
+
+
+def test_in_the_6_december_export_unknown_is_left_only_where_no_source_gives_a_clear_status(export_0612):
+    readings, listed = export_0612
+    clear = {c.player_code for r in readings for c in r.claims if c.outcome != "unknown"}
+    uncertain = {code for code, e in listed.items() if e["status"] == "unknown"}
+
+    assert uncertain and not uncertain & clear
 
 
 FANTASY_SAYS = {"out": "out", "doubtful": "doubtful", "nothing": None}

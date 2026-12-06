@@ -3,7 +3,7 @@
 // abbreviation and crest from clubs.json, the status tag from injuries.json and the next game from
 // games.json; this module only looks them up, rounds them for display and orders the rows.
 import { defenceProps, type DefenceProps } from "@/lib/defence-vs-position";
-import { tableStatus, type TableStatus } from "@/lib/injury-card";
+import { statusHint, tableStatus, type TableStatus } from "@/lib/injury-card";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
@@ -207,6 +207,8 @@ export type TableRow = {
   left: boolean;
   /** The one tag after his name, from his injuries.json status. */
   status: TableStatus | null;
+  /** The tag's hover (long-press) text: an Uncertain tag's reason, else null (see statusHint). */
+  statusHint: string | null;
   /** His club's next game, or null when it has none with a tip-off. */
   nextGame: NextGame | null;
   /** His next games from player-difficulty.json, in order; empty when he has none. */
@@ -247,7 +249,7 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
   const players = new Map(data.players.map((p) => [p.code, p]));
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const fixtures = new Map(data.playerDifficulty.players.map((p) => [p.code, p.fixtures]));
-  const statuses = new Map(data.injuries.entries.map((e) => [e.player_code, e.status]));
+  const listed = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
   const next = nextGames(data);
   const abbr = (code: string) => {
     const club = clubs.get(code);
@@ -271,7 +273,8 @@ export function allPlayersProps(data: SiteData, image: (file: string | null) => 
       abbr: club.fantasy_code,
       crest: image(club.crest_file),
       left,
-      status: tableStatus(statuses.get(r.code)),
+      status: tableStatus(listed.get(r.code)?.status),
+      statusHint: statusHint(listed.get(r.code)),
       nextGame: left ? null : (next.get(r.club) ?? null),
       next5: SHOW_PREDICTIONS ? (fixtures.get(r.code) ?? []).map((f) => chip(f, abbr(f.opponent))) : [],
       oppD: left || r.position === null ? null : (data.difficulty.clubs[r.club]?.[0]?.positions[r.position].conceded ?? null),

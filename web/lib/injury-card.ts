@@ -2,7 +2,7 @@
 // positions from players.json, the shown abbreviation from clubs.json and fantasy ownership from
 // all-players.json; this module only looks them up, orders, labels and counts them.
 import { smallPhoto } from "@/lib/player-image";
-import type { InjuryStatus, SiteData } from "@/lib/site-data";
+import type { InjuryEntry, InjuryStatus, SiteData } from "@/lib/site-data";
 
 /** Pill label and mock-up style per status key, in the order the status picker lists them. */
 export const STATUSES: { key: InjuryStatus; label: string; style: string }[] = [
@@ -11,16 +11,33 @@ export const STATUSES: { key: InjuryStatus; label: string; style: string }[] = [
   { key: "not_in_squad", label: "Not in squad", style: "st-nis" },
   { key: "doubtful", label: "Doubtful", style: "st-doubt" },
   { key: "out", label: "Out", style: "st-out" },
-  { key: "unknown", label: "Unknown", style: "st-unk" },
+  { key: "unknown", label: "Uncertain", style: "st-unk" },
 ];
 
-/** The statuses a player table shows as the one tag after a name; every other status shows none. */
-export type TableStatus = "out" | "doubtful" | "gtd";
-const TABLE_STATUSES: ReadonlySet<InjuryStatus> = new Set(["out", "doubtful", "gtd"]);
+/**
+ * The statuses a player table shows as the one tag after a name; every other status shows none.
+ * "unknown" is the Uncertain tag: on an injury report with no clear status (e.g. coach's decision).
+ */
+export type TableStatus = "out" | "doubtful" | "gtd" | "unknown";
+const TABLE_STATUSES: ReadonlySet<InjuryStatus> = new Set(["out", "doubtful", "gtd", "unknown"]);
 
 /** The tag a player table shows for an injury-list status, or null for none. */
 export const tableStatus = (status: InjuryStatus | undefined): TableStatus | null =>
   status !== undefined && TABLE_STATUSES.has(status) ? (status as TableStatus) : null;
+
+/** The injury-list fields a tag's hover text is made from. */
+export type HintSource = Pick<InjuryEntry, "status" | "note" | "reason">;
+
+/**
+ * An Uncertain tag's hover (long-press on a phone) text: the source's reason, which the note gives
+ * as its first sentence ("Coach's decision", "Hamstring injury"); null when the source gives none
+ * and for every other tag.
+ */
+export function statusHint(entry: HintSource | undefined): string | null {
+  if (!entry || entry.status !== "unknown" || entry.reason === "none") return null;
+  const first = entry.note.split(/(?<=\.)\s/)[0].replace(/\.$/, "").trim();
+  return first || null;
+}
 
 /** A status's pill label and style. */
 export const statusPill = (status: InjuryStatus) => STATUSES.find((s) => s.key === status)!;

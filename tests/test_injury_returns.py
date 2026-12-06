@@ -79,13 +79,23 @@ def _games_rows() -> list[dict]:
 def listed() -> dict[str, dict]:
     """Each listed player's injuries.json entry, with his injury page Return and Misses added, by
     code ("RED-JONES") and, when no one else listed has it, by surname ("PUNTER")."""
+    return _listed(with_sphere=True)
+
+
+@pytest.fixture(scope="module")
+def report_only() -> dict[str, dict]:
+    """As ``listed``, from the BasketNews copy alone: each entry as BasketNews' own row gives it,
+    also where Basketballsphere's clear status decides the merged list."""
+    return _listed(with_sphere=False)
+
+
+def _listed(with_sphere: bool) -> dict[str, dict]:
     rows = report_rows(REPORT, TEAMS)
     page = bbs.read_page(SPHERE)
     people = _people(rows, page)
-    readings = [
-        il.report_reading(rows, REPORT_FETCHED, people, il.last_played(GAMES)),
-        il.sphere_reading(page, SPHERE_FETCHED, TEAMS, GAMES, people),
-    ]
+    readings = [il.report_reading(rows, REPORT_FETCHED, people, il.last_played(GAMES))]
+    if with_sphere:
+        readings.append(il.sphere_reading(page, SPHERE_FETCHED, TEAMS, GAMES, people))
     names = {code: spelling for code, spelling, _ in people}
     doc = il.build(readings, GAMES, names)
     shown = injury_page.build(doc, [{"code": c, "position": "G"} for c, _, _ in people], _games_rows(), [], {},
@@ -164,8 +174,9 @@ def test_a_return_is_counted_only_from_what_the_linked_source_says(listed, playe
     assert entry["page"] == shown
 
 
-def test_a_length_with_an_injury_day_gives_a_range_for_a_player_not_listed_as_out(listed):
-    mitoglou = listed["MITOGLOU"]
+def test_a_length_with_an_injury_day_gives_a_range_for_a_player_not_listed_as_out(report_only):
+    # In the merged list Basketballsphere's "Out" decides; BasketNews' own row is read here.
+    mitoglou = report_only["MITOGLOU"]
 
     # BasketNews: "Injured ... (11.26). Out for 2-3 weeks": 10 to 17 Dec.
     assert mitoglou["expected_return"] == {

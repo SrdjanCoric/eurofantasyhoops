@@ -50,7 +50,9 @@ function FilledSlot({ slot, player: p, onRemove }: { slot: number; player: Compa
         {p.status && (
           <>
             {" "}
-            <span className={`pill ${statusPill(p.status).style}`}>{statusPill(p.status).label}</span>
+            <span className={`pill ${statusPill(p.status).style}`} title={p.statusHint ?? undefined}>
+              {statusPill(p.status).label}
+            </span>
           </>
         )}
       </div>

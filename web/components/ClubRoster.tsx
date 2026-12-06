@@ -38,7 +38,9 @@ function cell(key: RosterKey, row: RosterRow) {
             {row.status && (
               <>
                 {" "}
-                <span className={`pill ${statusPill(row.status).style}`}>{statusPill(row.status).label}</span>
+                <span className={`pill ${statusPill(row.status).style}`} title={row.statusHint ?? undefined}>
+                  {statusPill(row.status).label}
+                </span>
               </>
             )}
           </span>

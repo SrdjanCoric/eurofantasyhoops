@@ -136,6 +136,15 @@ def left_on(state: LeagueState, today: date) -> dict[str, date]:
     }
 
 
+def injury_readings(state: LeagueState, injuries: injury_list.Inputs,
+                    left: Mapping[str, date]) -> list[injury_list.Reading]:
+    """Every injury source's reading for a build; ``left`` holds the players who have left their club."""
+    # A player who has left his club is no club's player: no source can put him on its injury list.
+    people = [(code, spelling, club) for code, spelling, club, _, _ in _people(state) if code not in left]
+    rostered = [p for p in state.players if p.code not in left]
+    return injury_list.readings(injuries, state.teams, rostered, state.games, state.gamelog, people)
+
+
 def _people(state: LeagueState) -> list[tuple[str, str, str, str | None, str | None]]:
     """Who goes in players.json: (code, league spelling, club, position, shirt number).
 
@@ -269,10 +278,7 @@ def build(
     players = _players(state, entries, prices, left)
     names = {p["code"]: p["name"] for p in players}
     clubs = _clubs(state, club_table)
-    # A player who has left his club is no club's player: no source can put him on its injury list.
-    people = [(code, spelling, club) for code, spelling, club, _, _ in _people(state) if code not in left]
-    rostered = [p for p in state.players if p.code not in left]
-    found = injury_list.readings(injuries, state.teams, rostered, state.games, state.gamelog, people)
+    found = injury_readings(state, injuries, left)
     for line in injury_list.messages(found):
         say(line)
     injuries_doc = injury_list.build(found, state.games, names)

@@ -12,7 +12,9 @@ value and on its own never stops the build:
 - a ranked list whose ranks, membership, values or stated minimum fail is republished from the
   check's own recomputation;
 - a player whose registration at a club has ended is exported as having left it;
-- an injury value with no source phrase behind it is dropped, and the note gives the source's words.
+- an injury value with no source phrase behind it is dropped, and the note gives the source's words;
+- an injury status shown as unknown where a source of the deciding rank gives a clear status is
+  merged again without the unknown claims of that rank.
 
 Every failure is one warning in ``accuracy-warnings.json`` (check, item, shown, expected). When more
 than :data:`SYSTEMIC_SHARE` of the lines one check covers fail in one build (a source changed its
@@ -91,6 +93,8 @@ class Sources:
     #: League code -> round -> his price at the start of that round.
     round_prices: Mapping[str, Mapping[int, float]]
     today: date
+    #: League code -> his injury claims still in date, which his injury list entry is merged from.
+    injury_claims: Mapping[str, Sequence[injury_list.Claim]] = field(default_factory=dict)
 
 
 @dataclass
@@ -1176,10 +1180,48 @@ def _drop_injury_facts(code: str, drop_reason: bool, drop_return: bool) -> Calla
     return repair
 
 
+def _clear_status(code: str, claims: list[injury_list.Claim], games: Sequence[Game]) -> Callable[[dict], None]:
+    """The repair for an entry shown as unknown although a source of its rank gives a clear status:
+    the entry is merged again from ``claims`` (the unknown ones of that rank left out); with none
+    left to list, the player is taken off the list and the injury page."""
+    def repair(files: dict) -> None:
+        listed = files["injuries.json"]["entries"]
+        at = next(i for i, e in enumerate(listed) if e["player_code"] == code)
+        entry = injury_list.merged(claims, list(games))
+        if entry is None:
+            del listed[at]
+            files["injury-page.json"]["rows"] = [
+                r for r in files["injury-page.json"]["rows"] if r["player_code"] != code]
+        else:
+            listed[at] = entry
+    return repair
+
+
+def _unknown_over_clear(ex: _Export, entry: dict, out: Outcome) -> None:
+    """An entry shown as unknown is checked against its claims: no claim of the deciding (best) rank
+    may give a clear status, since unknown never outranks one."""
+    code = entry["player_code"]
+    claims = list(ex.src.injury_claims.get(code, ()))
+    if not claims:
+        return
+    out.covered += 1
+    best = min(c.rank for c in claims)
+    if entry["status"] != "unknown" or all(c.outcome == "unknown" for c in claims if c.rank == best):
+        return
+    kept = [c for c in claims if c.rank != best or c.outcome != "unknown"]
+    expected = injury_list.merged(kept, list(ex.src.games))
+    out.failures.append(Failure(INJURY, f"injuries.json {code} status", "unknown",
+                                expected["status"] if expected else injury_list.FIT, None,
+                                _clear_status(code, kept, ex.src.games)))
+
+
 def injury_claims(ex: _Export) -> Outcome:
     """Every reason and expected return on the injury list comes with the source words it was read
-    from; the injury page's Return and Misses follow from that return."""
+    from; the injury page's Return and Misses follow from that return. No status is unknown where a
+    source of the deciding rank gives a clear one."""
     out = Outcome(INJURY)
+    for entry in list(ex.files["injuries.json"]["entries"]):
+        _unknown_over_clear(ex, entry, out)
     for entry in ex.files["injuries.json"]["entries"]:
         code, words = entry["player_code"], entry["evidence"]
         for fact, has, said in (("reason", entry["reason"] != "none" or entry["injury_type"] is not None, words["reason"]),
@@ -1237,8 +1279,9 @@ def load_exceptions(path: Path | None = None) -> list[Exception_]:
     return out
 
 
-def sources(state, today: date) -> Sources:
-    """The sources of an export built from ``state`` (a :class:`.analyze.LeagueState`) on ``today``."""
+def sources(state, today: date, injury_readings: Sequence[injury_list.Reading] = ()) -> Sources:
+    """The sources of an export built from ``state`` (a :class:`.analyze.LeagueState`) on ``today``,
+    with the injury sources' readings it merged its injury list from."""
     from .site_data import _fantasy
 
     fantasy = _fantasy(state)
@@ -1246,6 +1289,7 @@ def sources(state, today: date) -> Sources:
         season=state.season, lines=list(state.gamelog), totals=list(state.team_totals), games=list(state.games),
         roster=list(state.players), prices={code: v.price for code, v in fantasy.items()},
         round_prices={code: v.price_log for code, v in fantasy.items()}, today=today,
+        injury_claims=injury_list.current_claims(list(injury_readings), list(state.games)),
     )
 
 

@@ -51,8 +51,8 @@ describe("the card 'Absences'", () => {
     const paris = clubCards(container).find((c) => c.getAttribute("data-fold-id") === "pv-abs-prs")!;
     expect(lines(paris)).toEqual([
       ["Tyson Etienne", "/player/tyson-etienne/", "Not in squad", "stt st-nis", "Applies to R16"],
-      ["Daulton Hommes", "/player/daulton-hommes/", "Unknown", "stt st-unk", "Applies to R16"],
-      ["Maozinha Pereira", "/player/maozinha-pereira/", "Unknown", "stt st-unk", "Applies to R16"],
+      ["Daulton Hommes", "/player/daulton-hommes/", "Uncertain", "stt st-unk", "Applies to R16"],
+      ["Maozinha Pereira", "/player/maozinha-pereira/", "Uncertain", "stt st-unk", "Applies to R16"],
     ]);
     expect(card(container).querySelector(".pill")).toBeNull();
   });
@@ -101,7 +101,7 @@ describe("the card 'Absences'", () => {
   it("explains every status under the list", () => {
     const { container } = renderPage();
     expect(card(container).querySelector("p.status-key")).toHaveTextContent(
-      "Expected: Expected to play, but not confirmed. Game-time decision: The call is made just before the game. Not in squad: Was not in the squad for the last round played. The reason is unknown. This is not injury information. Doubtful: Unlikely to play, but there is a chance. Out: Will not play. Unknown: The status is unclear or not known yet.",
+      "Expected: Expected to play, but not confirmed. Game-time decision: The call is made just before the game. Not in squad: Was not in the squad for the last round played. The reason is unknown. This is not injury information. Doubtful: Unlikely to play, but there is a chance. Out: Will not play. Uncertain: The status is unclear or not known yet.",
     );
   });
 

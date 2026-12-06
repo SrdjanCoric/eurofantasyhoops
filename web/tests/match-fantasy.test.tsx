@@ -47,7 +47,7 @@ function listed(data: SiteData, statuses: [string, MatchClubRow["status"]][], ro
   for (const [code, status] of statuses) {
     if (status === null) continue;
     data.injuries.entries = data.injuries.entries.filter((e) => e.player_code !== code);
-    data.injuries.entries.push({ player_code: code, club: "OLY", status, note: "A note.", rounds, source: { name: "Test", url: null, kind: "report" } });
+    data.injuries.entries.push({ player_code: code, club: "OLY", status, note: "A note.", reason: "none", rounds, source: { name: "Test", url: null, kind: "report" } });
   }
 }
 
@@ -112,10 +112,14 @@ describe("the Fantasy tab", () => {
     expect(first.querySelector(".fdr")!.className).toBe("fdr round f1");
   });
 
-  it("tags a name only with Out, Doubtful or Game-time decision, never Unknown, Not in squad or Expected", () => {
+  it("tags a name only with Out, Doubtful, Game-time decision or Uncertain, never Not in squad or Expected", () => {
     const doc = builtMatch(
       matchProps(SCHEDULED, (d) => {
         listed(d, [[MONTERO, "unknown"], [FOURNIER, "not_in_squad"], [JOSEPH, "expected"], [DORSEY, "out"], [KARAGIANNIDIS, "doubtful"]]);
+        Object.assign(d.injuries.entries.find((e) => e.player_code === MONTERO)!, {
+          reason: "injury",
+          note: "Hamstring injury. On the injury report for round 15.",
+        });
         d.matchClubs.clubs.OLY.players = [
           row(MONTERO, 13.9, 22.5, 22.23, "unknown"),
           row(FOURNIER, null, 18.04, 12.7, "not_in_squad"),
@@ -126,7 +130,9 @@ describe("the Fantasy tab", () => {
       }),
     );
     const pills = [...table(doc, "oly").querySelectorAll("tbody tr")].map((tr) => tr.querySelector(".pill")?.textContent ?? null);
-    expect(pills).toEqual([null, null, null, "Out", "Doubtful"]);
+    expect(pills).toEqual(["Uncertain", null, null, "Out", "Doubtful"]);
+    const hints = [...table(doc, "oly").querySelectorAll("tbody tr .pill")].map((p) => p.getAttribute("title"));
+    expect(hints).toEqual(["Hamstring injury", null, null]);
   });
 
   it("tags a name only on a game of a round his status covers, never on later games", () => {

@@ -74,14 +74,15 @@ describe("/compare/: the four slots and the page address", () => {
     expect(s.querySelector("button.x")).toHaveAttribute("aria-label", "Remove Sasha Vezenkov");
   });
 
-  it("tags a player Out, Doubtful or Game-time decision after his name, and shows no tag for any other status", () => {
+  it("tags a player Out, Doubtful, Game-time decision or Uncertain after his name; an Uncertain tag's hover gives the source's reason", () => {
     const props = compareProps((d) => {
       const code = (slug: string) => d.players.find((p) => p.slug === slug)!.code;
       const entry = (slug: string, status: "out" | "doubtful" | "gtd" | "unknown") => ({
         player_code: code(slug),
         club: d.players.find((p) => p.slug === slug)!.club,
         status,
-        note: "",
+        note: status === "unknown" ? "Coach's decision. On the injury report for round 15." : "",
+        reason: status === "unknown" ? ("coach" as const) : ("none" as const),
         rounds: [15],
         source: { name: "Club", url: null, kind: "report" as const },
       });
@@ -93,7 +94,10 @@ describe("/compare/: the four slots and the page address", () => {
     expect(tag(1)).toHaveClass("st-out");
     expect(text(tag(2))).toBe("Doubtful");
     expect(text(tag(3))).toBe("Game-time decision");
-    expect(tag(4)).toBeNull();
+    expect(tag(3)).not.toHaveAttribute("title");
+    expect(text(tag(4))).toBe("Uncertain");
+    expect(tag(4)).toHaveClass("st-unk");
+    expect(tag(4)).toHaveAttribute("title", "Coach's decision");
   });
 
   it("leaves out an unknown height or weight and shows — for missing credits", () => {

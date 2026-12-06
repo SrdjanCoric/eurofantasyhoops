@@ -32,7 +32,7 @@ describe("the header band", () => {
     ]);
   });
 
-  it("counts Out, Doubtful and Not in squad as out next round, Expected and Game-time decision as questionable, Unknown only as listed", () => {
+  it("counts Out, Doubtful and Not in squad as out next round, Expected and Game-time decision as questionable, Uncertain only as listed", () => {
     const statuses: InjuryStatus[] = ["out", "doubtful", "not_in_squad", "expected", "gtd", "unknown", "unknown"];
     const codes = [KONE, ABALDE, "012113", "002661", "003469", "008829", "012948"];
     const { container } = renderPage(
@@ -172,7 +172,7 @@ describe("the main table", () => {
       ["Game-time decision", "pill st-gtd"],
       ["Expected", "pill st-exp"],
       ["Not in squad", "pill st-nis"],
-      ["Unknown", "pill st-unk"],
+      ["Uncertain", "pill st-unk"],
     ]);
   });
 
@@ -305,7 +305,7 @@ describe("the two cards below", () => {
       ["pill st-nis", "Not in squadWas not in the squad for the last round played. The reason is unknown. This is not injury information."],
       ["pill st-doubt", "DoubtfulUnlikely to play, but there is a chance."],
       ["pill st-out", "OutWill not play."],
-      ["pill st-unk", "UnknownThe status is unclear or not known yet."],
+      ["pill st-unk", "UncertainThe status is unclear or not known yet."],
     ]);
   });
 
@@ -353,7 +353,7 @@ describe("on a phone", () => {
       expect(within(card).getByRole("button")).toHaveAttribute("aria-expanded", "false");
       return card.querySelector(".fold-sum")!.textContent;
     });
-    expect(summaries).toEqual(["Expected · game-time decision · not in squad · doubtful · out · unknown", "Sources and what “not in squad” means"]);
+    expect(summaries).toEqual(["Expected · game-time decision · not in squad · doubtful · out · uncertain", "Sources and what “not in squad” means"]);
   });
 
   it("keeps the visitor's choice for each section", async () => {
@@ -387,7 +387,7 @@ describe("the /injuries/ page", () => {
       "closed",
     ]);
     expect(["inj-statuses", "inj-about"].map((id) => doc.querySelector(`[data-fold-id="${id}"] > .fold-sum`)?.textContent)).toEqual([
-      "Expected · game-time decision · not in squad · doubtful · out · unknown",
+      "Expected · game-time decision · not in squad · doubtful · out · uncertain",
       "Sources and what “not in squad” means",
     ]);
     expect(doc.querySelectorAll("tr[data-row]")).toHaveLength(121);

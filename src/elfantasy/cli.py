@@ -687,7 +687,8 @@ def cmd_site_data(args: argparse.Namespace) -> int:
 
         files = build(state, lambda line: console.print(line, soft_wrap=True, markup=False))
         site_data.check(files)
-        warnings = accuracy.run(files, accuracy.sources(state, now.date()), accuracy.load_exceptions(),
+        found = site_data.injury_readings(state, injuries, site_data.left_on(state, now.date()))
+        warnings = accuracy.run(files, accuracy.sources(state, now.date(), found), accuracy.load_exceptions(),
                                 rebuild=rebuild)
         files[accuracy.WARNINGS_FILE] = {"warnings": warnings}
         # A repair must leave every file in its schema; one that does not is refused like any other.

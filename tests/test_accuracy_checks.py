@@ -565,6 +565,35 @@ def test_an_injury_value_with_no_source_words_is_dropped_and_the_note_gives_the_
     assert (page["return"], page["return_to"], page["misses"], page["misses_to"]) == (None, None, "unknown", None)
 
 
+def test_an_unknown_status_where_a_source_of_the_same_rank_gives_a_clear_one_is_set_to_that_status(export):
+    files, src = export
+    code, club = files["players.json"]["players"][0]["code"], files["players.json"]["players"][0]["club"]
+    other, other_club = files["players.json"]["players"][1]["code"], files["players.json"]["players"][1]["club"]
+    uncertain = til.claim(code, "unknown", club=club, rounds=(16,), updated=til.LATE)
+    out = til.claim(code, "out", injury_list.BASKETBALLSPHERE, club=club, rounds=(16,), updated=til.EARLY)
+    only_uncertain = til.claim(other, "unknown", club=other_club, rounds=(16,), updated=til.LATE)
+    # The export shows both as unknown; the claims it was merged from say the first is out.
+    files["injuries.json"]["entries"] = [
+        injury_entry(player_code=code, club=club, status="unknown", note="On the injury report for round 16.",
+                     reason="none", injury_type=None, expected_return=None,
+                     evidence={"said": None, "reason": None, "expected_return": None}),
+        injury_entry(player_code=other, club=other_club, status="unknown",
+                     note="On the injury report for round 16.", reason="none", injury_type=None,
+                     expected_return=None, evidence={"said": None, "reason": None, "expected_return": None}),
+    ]
+    files["injury-page.json"]["rows"] = []
+    src = dataclasses.replace(src, injury_claims={code: [uncertain, out], other: [only_uncertain]})
+
+    warnings = warned(accuracy.run(files, src), accuracy.INJURY)
+
+    assert [(w["item"], w["shown"], w["expected"]) for w in warnings] == [
+        (f"injuries.json {code} status", "unknown", "out"),
+    ]
+    entry, kept = files["injuries.json"]["entries"]
+    assert (entry["status"], entry["source"]["name"]) == ("out", "Basketballsphere")
+    assert kept["status"] == "unknown"
+
+
 # --- The warnings, the 2% rule and the exceptions -------------------------------------------
 
 

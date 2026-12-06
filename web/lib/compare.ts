@@ -1,7 +1,7 @@
 // The player comparison page (/compare/): who can be picked, the choice in the page address, the
 // search, and the table, chart, quick-read and rank numbers for the players shown. Every number
 // comes from member/compare.json; names, slugs, clubs and photos from players.json and clubs.json.
-import { tableStatus, type TableStatus } from "./injury-card";
+import { statusHint, tableStatus, type HintSource, type TableStatus } from "./injury-card";
 import { smallPhoto } from "./player-image";
 import { SHOW_PREDICTIONS } from "./predictions";
 import { seasonChip } from "./season";
@@ -27,13 +27,15 @@ export type ComparePlayer = {
   club: { abbreviation: string; shortName: string; crest: string | null; left: boolean };
   /** The fantasy game's abbreviation of his next opponent, or null with no next game. */
   nextOpponent: string | null;
-  /** The one tag after his name, from his injuries.json status: Out, Doubtful or Game-time decision. */
+  /** The one tag after his name, from his injuries.json status: Out, Doubtful, Game-time decision or Uncertain. */
   status: TableStatus | null;
+  /** The tag's hover (long-press) text: an Uncertain tag's reason, else null (see statusHint). */
+  statusHint: string | null;
   stats: CompareEntry;
 };
 
 /** The public facts the page joins to member/compare.json: people, clubs, the season and each listed player's status. */
-export type ComparePublic = Pick<SiteData, "players" | "clubs" | "meta"> & { injuries: { entries: Pick<InjuryEntry, "player_code" | "status">[] } };
+export type ComparePublic = Pick<SiteData, "players" | "clubs" | "meta"> & { injuries: { entries: (Pick<InjuryEntry, "player_code"> & HintSource)[] } };
 
 export type ComparePageProps = {
   /** "26/27". */
@@ -46,7 +48,7 @@ export type ComparePageProps = {
 /** The page's numbers from `compare` (member/compare.json, never read at build time), people and clubs from the public data. */
 export function comparePageProps(data: ComparePublic, compare: CompareData, image: (file: string | null) => string | null): ComparePageProps {
   const people = new Map(data.players.map((p) => [p.code, p]));
-  const statuses = new Map(data.injuries.entries.map((e) => [e.player_code, e.status]));
+  const listed = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
   const players = compare.players.flatMap((stats): ComparePlayer[] => {
     const person = people.get(stats.code);
@@ -64,7 +66,8 @@ export function comparePageProps(data: ComparePublic, compare: CompareData, imag
         position: person.position ? person.position[0] : null,
         club: { abbreviation: club.fantasy_code, shortName: club.short_name, crest: image(club.crest_file), left: person.left_club_on !== null },
         nextOpponent: stats.next ? (clubs.get(stats.next.opponent)?.fantasy_code ?? stats.next.opponent) : null,
-        status: tableStatus(statuses.get(stats.code)),
+        status: tableStatus(listed.get(stats.code)?.status),
+        statusHint: statusHint(listed.get(stats.code)),
         stats,
       },
     ];
