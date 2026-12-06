@@ -894,6 +894,95 @@ pnpm --dir web test
 pnpm --dir web build             # with SITE_DATA_DIR unset
 ```
 
+### Going live
+
+The live site is `https://eurofantasyhoops.com`, hosted on Cloudflare Pages (Cloudflare's hosting
+for static sites with small functions). `.github/workflows/deploy.yml` builds it on GitHub and
+uploads the finished files. Cloudflare is not connected to the repository, so it never sees the
+code.
+
+**When a deploy runs:**
+
+- **After the checks pass for a push to `main`.** It builds exactly the commit the checks passed,
+  even if `main` has moved on since. Failed checks, pull requests and other branches start nothing.
+  A push that changes only documentation skips the checks, so it deploys nothing either.
+- **When another workflow of this repository calls it** (the scheduled jobs). The caller may name
+  a commit in the input `ref`; empty means the commit the caller started on. The input `refresh`
+  is declared for the scheduled jobs and not read yet: a run with a non-empty `refresh` fails. The
+  caller passes the four secrets below by name, never `secrets: inherit`, and its job ends green
+  only when the deploy did.
+- **By hand**: the repository's "Actions" tab → "deploy" → "Run workflow" on `main`. It builds the
+  current `main`.
+
+Every run first checks that it runs on `main` and that the commit is on `main`'s history; if not,
+it builds nothing. One deploy runs at a time: a second waits, and a running upload is never
+cancelled. When a third arrives while one waits, GitHub cancels the waiting one and keeps the
+newest.
+
+**What a run does**, stopping at the first step that fails:
+
+1. checks out the commit;
+2. runs `elfantasy site-data` into a folder of the run, reading the league's public data and the
+   committed data files (no fantasy-game token);
+3. builds the site from that folder, with the two public Supabase settings;
+4. runs `pnpm --dir web check:html`;
+5. runs `pnpm --dir web check:deploy`, the last look: the main pages, `sitemap.xml` and
+   `robots.txt` exist; there are at least 100 player pages, 20 club pages and one match page; no
+   public file is a member file; the function's packed files include `projections.json`,
+   `compare.json` and `prices.json`; and no HTML page says "Sign-in is not set up on this build."
+   (the Supabase settings were missing);
+6. uploads `web/out/` and the function to the Pages project `eurofantasyhoops` as the production
+   version.
+
+Cloudflare switches the live site only after a complete upload, so a failed run leaves the site as
+it was. The run's summary page names the commit, how long each step took and, on success, the
+address Cloudflare gave the new version. The run takes at most 20 minutes and does not run the
+tests again: the checks already passed for that commit. When the data build writes accuracy
+warnings, the summary lists them and a small second job opens or updates one GitHub issue,
+"Accuracy warnings". The deploy goes ahead either way.
+
+To run the last look locally after a build from real data:
+
+```sh
+env SITE_DATA_DIR=/tmp/site-data pnpm --dir web check:deploy
+```
+
+**Secrets and settings** (names only; no value is ever written to the repository or printed):
+
+| Name | Kind | Stored in | Given to |
+| --- | --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | secret | GitHub Actions secrets | step 6 only |
+| `CLOUDFLARE_ACCOUNT_ID` | not secret, kept with the secrets | GitHub Actions secrets | step 6 only |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public values, kept with the secrets | GitHub Actions secrets | step 3 only |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | public values, stored encrypted | the Pages project's production settings | the function at run time |
+| `ELFANTASY_DUNKEST_TOKEN` (the fantasy-game token) | secret | GitHub Actions secrets | no step of the deploy; kept for the credits job |
+
+The run's own GitHub token may only read the repository. The one exception is the small job that
+files the accuracy warnings, which may write issues and nothing else.
+
+**Rolling back.** In the Cloudflare dashboard: "Workers & Pages" → `eurofantasyhoops` →
+"Deployments", pick an earlier production version, "…" → "Rollback to this deployment". The next
+deploy replaces it again, so fix or revert the cause on `main` too.
+
+**One-time setup** (done for this site; repeat only for a new account):
+
+1. **Pages project.** Cloudflare dashboard → "Workers & Pages" → "Create" → "Pages" → the
+   direct-upload option (not "Connect to Git") → project name `eurofantasyhoops`, production
+   branch `main`. In the project's "Settings → Variables and secrets", for Production, add
+   `SUPABASE_URL` and `SUPABASE_ANON_KEY`, stored encrypted.
+2. **API token.** "My Profile → API Tokens → Create Token → Custom token", name
+   "eurofantasyhoops deploy", exactly one permission, "Account → Cloudflare Pages → Edit", on your
+   own account only, no zone. Copy the token (it is shown once) and the Account ID from the
+   "Workers & Pages" overview.
+3. **GitHub secrets.** Repository → "Settings → Secrets and variables → Actions → New repository
+   secret", one each for `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `ELFANTASY_DUNKEST_TOKEN`.
+4. **Domain.** Add `eurofantasyhoops.com` as a site in Cloudflare and switch the registrar's
+   nameservers to the two Cloudflare shows. In the Pages project → "Custom domains", add
+   `eurofantasyhoops.com` and `www.eurofantasyhoops.com`. In "Rules → Redirect Rules", add one rule
+   sending `www.eurofantasyhoops.com/*` to `https://eurofantasyhoops.com/$1` with a 301. In
+   "SSL/TLS → Edge Certificates", switch on "Always Use HTTPS".
+
 ## Keeping it current
 
 ```sh

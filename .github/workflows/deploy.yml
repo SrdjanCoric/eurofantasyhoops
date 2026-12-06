@@ -1,0 +1,252 @@
+# Builds the site from the league's real data and uploads it to the Cloudflare Pages project
+# "eurofantasyhoops" (served at https://eurofantasyhoops.com) as its production version. A run that
+# fails at any step uploads nothing, so the live site stays as it was. The README's "Going live"
+# section has the triggers, the secrets and how to roll back.
+name: deploy
+
+on:
+  # After the checks finish for a push to main; the deploy job runs only when they passed.
+  workflow_run:
+    workflows: [checks]
+    types: [completed]
+    branches: [main]
+  # Called by the scheduled jobs of this repository, which pass the four secrets below by name.
+  workflow_call:
+    inputs:
+      refresh:
+        description: What the scheduled job refreshes; not read yet, so a non-empty value fails the run.
+        type: string
+        default: ""
+      ref:
+        description: The commit to build; empty builds the commit the calling run started on.
+        type: string
+        default: ""
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+      NEXT_PUBLIC_SUPABASE_URL:
+        required: true
+      NEXT_PUBLIC_SUPABASE_ANON_KEY:
+        required: true
+  # Started by hand from the Actions tab: builds the current main.
+  workflow_dispatch:
+
+# The run's built-in token may only read the repository.
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # A checks run that failed, came from a pull request or another branch, or ran for another
+    # repository's code starts no deploy.
+    if: >-
+      github.event_name != 'workflow_run' || (
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    # One deploy at a time, whatever started it. A running upload is never cancelled; GitHub keeps
+    # one waiting run and cancels an older waiting one when a newer arrives.
+    concurrency:
+      group: eurofantasyhoops-deploy
+      cancel-in-progress: false
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      warnings: ${{ steps.warnings.outputs.count }}
+    steps:
+      # Before anything is checked out: the run must be on main and the commit on main's history.
+      - name: Decide the commit to build
+        id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_REF: ${{ github.ref }}
+          EVENT: ${{ github.event_name }}
+          CHECKED_SHA: ${{ github.event.workflow_run.head_sha }}
+          CALL_REF: ${{ inputs.ref }}
+          REFRESH: ${{ inputs.refresh }}
+          RUN_SHA: ${{ github.sha }}
+        run: |
+          if [ -n "$REFRESH" ]; then
+            echo "::error::The refresh input is not read by this workflow yet; nothing was built."
+            exit 1
+          fi
+          if [ "$RUN_REF" != "refs/heads/main" ]; then
+            echo "::error::Deploys run only on main, not on $RUN_REF; nothing was built."
+            exit 1
+          fi
+          if [ "$EVENT" = "workflow_run" ]; then
+            wanted="$CHECKED_SHA"
+          elif [ -n "$CALL_REF" ]; then
+            wanted="$CALL_REF"
+          else
+            wanted="$RUN_SHA"
+          fi
+          if ! [[ "$wanted" =~ ^[A-Za-z0-9._/-]+$ ]] || [[ "$wanted" == *..* ]]; then
+            echo "::error::'$wanted' is not a commit or branch name; nothing was built."
+            exit 1
+          fi
+          sha="$(gh api "repos/$REPO/commits/$wanted" --jq .sha)"
+          # "identical" or "behind": the commit is main's tip or one of its ancestors.
+          status="$(gh api "repos/$REPO/compare/main...$sha" --jq .status)"
+          if [ "$status" != "identical" ] && [ "$status" != "behind" ]; then
+            echo "::error::Commit $sha is not on main's history; nothing was built."
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "### Deploy of commit \`$sha\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: 1. Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.commit.outputs.sha }}
+          persist-credentials: false
+
+      - name: Time step 1
+        run: |
+          echo "- 1. Check out the commit: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      # Reads the league's public data and the committed data files; needs no fantasy-game token.
+      # Installed in place because the package reads data/ and schemas/ from the checkout. The tests
+      # are not run again: the checks already passed for this commit or for its push to main.
+      - name: 2. Build the site data
+        run: |
+          python -m pip install -e .
+          elfantasy site-data --out "$RUNNER_TEMP/site-data" --previous-news https://eurofantasyhoops.com/data/news.json
+          echo "- 2. Build the site data: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      # Warnings never stop the deploy; the accuracy-warnings job below files them in one issue.
+      - name: List the accuracy warnings
+        id: warnings
+        run: |
+          file="$RUNNER_TEMP/site-data/accuracy-warnings.json"
+          count="$(jq '.warnings | length' "$file")"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" != "0" ]; then
+            {
+              echo "#### $count accuracy warnings"
+              jq -r '.warnings[] | "- \(.check) · \(.item): shown \(.shown | tojson), expected \(.expected | tojson)"' "$file"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Keep the accuracy warnings for the issue
+        if: steps.warnings.outputs.count != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: accuracy-warnings
+          path: ${{ runner.temp }}/site-data/accuracy-warnings.json
+          retention-days: 7
+
+      - name: Set up pnpm (version from web/package.json)
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+
+      - name: Set up Node (version from web/package.json)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/package.json
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: 3. Build the site
+        env:
+          SITE_DATA_DIR: ${{ runner.temp }}/site-data
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          # Node's default memory cap is too small for every page; the runner has 7 GB.
+          NODE_OPTIONS: --max-old-space-size=5120
+        run: |
+          pnpm --dir web install --frozen-lockfile
+          pnpm --dir web build
+          echo "- 3. Build the site: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: 4. Check the pages for search engines
+        env:
+          SITE_DATA_DIR: ${{ runner.temp }}/site-data
+        run: |
+          pnpm --dir web check:html
+          echo "- 4. Check the pages for search engines: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: 5. Last look before the upload
+        env:
+          SITE_DATA_DIR: ${{ runner.temp }}/site-data
+        run: |
+          pnpm --dir web check:deploy
+          echo "- 5. Last look before the upload: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      # Uploads out/ and the function in functions/ with its packed member files (.locked-data/).
+      # Cloudflare switches the live site to the new version only once the upload is complete.
+      - name: 6. Upload to Cloudflare Pages
+        working-directory: web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SHA: ${{ steps.commit.outputs.sha }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          pnpm exec wrangler pages deploy out --project-name eurofantasyhoops --branch main --commit-hash "$SHA" --commit-dirty=true | tee "$RUNNER_TEMP/upload.log"
+          address="$(grep -oE 'https://[a-z0-9-]+\.eurofantasyhoops\.pages\.dev' "$RUNNER_TEMP/upload.log" | tail -n 1)"
+          echo "- 6. Upload to Cloudflare Pages: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "New version: ${address:-not named in the upload output}" >> "$GITHUB_STEP_SUMMARY"
+
+  # Opens or updates the one "Accuracy warnings" issue. It cannot fail the run: the run, and a
+  # calling job, end with the deploy's result.
+  accuracy-warnings:
+    needs: deploy
+    if: always() && needs.deploy.outputs.warnings != '' && needs.deploy.outputs.warnings != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      issues: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get the accuracy warnings
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: accuracy-warnings
+          path: ${{ runner.temp }}/warnings
+
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="$RUNNER_TEMP/warnings/body.md"
+          {
+            echo "The latest deploy's data build found these. The deploy went ahead: $RUN_URL"
+            echo
+            jq -r '.warnings[] | "- \(.check) · \(.item): shown \(.shown | tojson), expected \(.expected | tojson)"' "$RUNNER_TEMP/warnings/accuracy-warnings.json"
+          } > "$body"
+          number="$(gh issue list --state open --search 'in:title "Accuracy warnings"' --json number,title \
+            --jq 'map(select(.title == "Accuracy warnings")) | .[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$body"
+          else
+            gh issue create --title "Accuracy warnings" --body-file "$body"
+          fi
