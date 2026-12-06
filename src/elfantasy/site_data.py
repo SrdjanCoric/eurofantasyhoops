@@ -174,6 +174,20 @@ def _fantasy(state: LeagueState) -> dict[str, fantasy_join.FantasyValues]:
     return fantasy_join.join(people)
 
 
+def _coaches(state: LeagueState, clubs: list[dict], games: list[dict], say: Callable[[str], None]) -> dict:
+    """``coaches.json``, with the game's own round scores of each head coach for points per credit."""
+    fantasy = overrides.fantasy()
+    ids = [int(r["id"]) for key in ("players", "unmatched") for r in fantasy.get(key, [])
+           if r.get("position") == "Head Coach" and r.get("id") is not None]
+    played: dict[str, set[int]] = defaultdict(set)
+    for g in games:
+        if g["played"]:
+            played[g["home"]].add(g["round"])
+            played[g["away"]].add(g["round"])
+    return coaches.build(clubs, fantasy, say=say, round_points=fantasy_join.coach_points(state.season, ids),
+                         played_rounds=played)
+
+
 def _game(game: Game) -> dict:
     return {
         "id": f"{game.season}-{game.game_code}",
@@ -290,7 +304,7 @@ def build(
             "generated_at": _utc(now.replace(microsecond=0)),
         },
         "clubs.json": {"clubs": clubs},
-        coaches.FILE: coaches.build(clubs, overrides.fantasy(), say=say),
+        coaches.FILE: _coaches(state, clubs, games, say),
         "players.json": {"players": players},
         "games.json": {"games": games},
         "status.json": site_status.build(games, state.gamelog, names),

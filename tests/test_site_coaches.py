@@ -33,16 +33,32 @@ def head_coach(doc: dict, fantasy_code: str) -> dict:
     return next(r for r in doc["unmatched"] if r["position"] == "Head Coach" and r["club"] == fantasy_code)
 
 
-def built(doc: dict) -> tuple[dict[str, dict], list[str]]:
-    """The entries by club, and the warning lines."""
+def scores_like_points(doc: dict) -> dict[int, dict[int, float]]:
+    """The game's round scores of every head-coach row: one round scored at the row's points."""
+    return {
+        int(r["id"]): {1: float(r["points"])}
+        for key in ("players", "unmatched") for r in doc.get(key, [])
+        if r.get("position") == "Head Coach" and r.get("id") is not None and isinstance(r.get("points"), (int, float))
+    }
+
+
+#: Every club has played round 1.
+PLAYED = {row["code"]: {1} for row in site_data.load_club_table()}
+
+
+def built(doc: dict, scores: dict | None = None) -> tuple[dict[str, dict], list[str]]:
+    """The entries by club, and the warning lines; the game's round scores are ``scores``, by
+    default one round at each row's points."""
     said: list[str] = []
-    out = coaches.build(site_data.load_club_table(), doc, say=said.append)
+    out = coaches.build(site_data.load_club_table(), doc, say=said.append,
+                        round_points=scores_like_points(doc) if scores is None else scores, played_rounds=PLAYED)
     jsonschema.Draft202012Validator(SCHEMA).validate(out)
     return {entry["club"]: entry for entry in out["coaches"]}, said
 
 
 def test_every_club_gets_one_entry_in_code_order_with_its_head_coach_row():
-    out = coaches.build(site_data.load_club_table(), sample(), say=lambda line: None)
+    out = coaches.build(site_data.load_club_table(), sample(), say=lambda line: None,
+                        round_points=scores_like_points(sample()), played_rounds=PLAYED)
 
     clubs = [row["code"] for row in site_data.load_club_table()]
     assert [entry["club"] for entry in out["coaches"]] == sorted(clubs)
@@ -187,6 +203,27 @@ def test_points_per_credit_is_points_over_credits_or_null_when_either_is_missing
     assert list(found["PAN"]) == FIELDS
 
 
+def test_points_per_credit_divides_the_exact_average_of_the_games_round_scores_not_the_rounded_one():
+    doc = sample()
+    head_coach(doc, "PAO").update(price=9.2, points=8.7)
+    # 130 points over 15 played rounds is 8.666…, which the game publishes as 8.7. Round 16 is not
+    # played yet, so its listed 0 is not counted.
+    scores = {3868: {**{r: 10.0 for r in range(1, 14)}, 14: 0.0, 15: 0.0, 16: 0.0}}
+
+    found, _ = coaches.build(site_data.load_club_table(), doc, say=lambda line: None, round_points=scores,
+                             played_rounds={"PAN": set(range(1, 16))}), None
+    pan = next(e for e in found["coaches"] if e["club"] == "PAN")
+
+    assert pan["points"] == 8.7
+    assert pan["points_per_credit"] == (130 / 15) / 9.2
+
+
+def test_points_per_credit_is_null_without_the_games_round_scores():
+    found, _ = built(sample(), scores={})
+
+    assert found["PAN"]["points"] == 11.0 and found["PAN"]["points_per_credit"] is None
+
+
 def test_points_per_credit_is_null_for_a_club_known_only_from_the_older_list():
     doc = sample()
     doc["unmatched"].remove(head_coach(doc, "PAO"))
@@ -208,6 +245,9 @@ def test_the_command_writes_coaches_from_the_fantasy_file_and_changes_no_tracked
     path = tmp_path / "fantasy-positions.json"
     path.write_text(json.dumps(doc), encoding="utf-8")
     monkeypatch.setattr(overrides, "FANTASY", path)
+    # The game's own round scores for the new coach. Zalgiris has played only round 8 in the feed,
+    # so round 9's listed score does not count.
+    league.coach_points = {9001: {8: 3.5, 9: 0.0}}
     before = snapshot(test_site_data.REPO)
 
     assert test_site_data.run(tmp_path / "out") == 0
@@ -218,7 +258,7 @@ def test_the_command_writes_coaches_from_the_fantasy_file_and_changes_no_tracked
     assert len(written["coaches"]) == 20
     by_club = {entry["club"]: entry for entry in written["coaches"]}
     assert by_club["ZAL"] == {"club": "ZAL", "fantasy_id": 9001, "name": "N. Coach", "credits": 6.3, "points": 3.3,
-                              "points_per_credit": 3.3 / 6.3}
+                              "points_per_credit": 3.5 / 6.3}
     assert [line for line in capsys.readouterr().out.splitlines() if "head-coach" in line] == [
         line for line in built(doc)[1]
     ]

@@ -99,6 +99,14 @@ def line_points(season: str, *, ttl: int | None = None) -> dict[tuple[str, int],
     }
 
 
+def coach_points(season: str, ids: Iterable[int], *, ttl: int | None = None) -> dict[int, dict[int, float]]:
+    """Fantasy id -> round -> the game's own score of a head coach, read like a player's
+    (:func:`.prices.player_round_scores`); none for a season the game does not cover."""
+    if season != config.CURRENT_SEASON:
+        return {}
+    return prices.player_round_scores(sorted(set(ids)), ttl=ttl)
+
+
 def _id(row: dict) -> int | None:
     return int(row["id"]) if row.get("id") is not None else None
 

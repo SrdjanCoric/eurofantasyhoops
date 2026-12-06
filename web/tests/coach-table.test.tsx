@@ -90,7 +90,7 @@ describe("the Coaches section of /prices/", () => {
   it("writes negative points and points per credit with a true minus sign, Pts/cr to two decimals", () => {
     const t = renderTable();
     const asvel = t.body().find((tr) => text(tr.children[0] as HTMLElement) === "T. Parker")!;
-    expect([...asvel.children].map((td) => text(td as HTMLElement))).toEqual(["T. Parker", "ASVEL", "4.0", "−4.7", "−1.18"]);
+    expect([...asvel.children].map((td) => text(td as HTMLElement))).toEqual(["T. Parker", "ASVEL", "4.0", "−4.7", "−1.17"]);
   });
 
   it.each([
@@ -122,7 +122,7 @@ describe("on a phone", () => {
     expect(t.headers()).toEqual(["Coach", "Pts/cr", "Fantasy pts", "Credits", "Club"]);
     expect(t.sortedBy()).toEqual([["Pts/cr", "descending"]]);
     const asvel = t.body().find((tr) => text(tr.children[0] as HTMLElement) === "T. Parker")!;
-    expect([...asvel.children].map((td) => text(td as HTMLElement))).toEqual(["T. Parker", "−1.18", "−4.7", "4.0", "ASVEL"]);
+    expect([...asvel.children].map((td) => text(td as HTMLElement))).toEqual(["T. Parker", "−1.17", "−4.7", "4.0", "ASVEL"]);
   });
 });
 

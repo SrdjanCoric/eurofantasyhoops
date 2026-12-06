@@ -20,7 +20,7 @@
      "name": {"type": ["string", "null"], "minLength": 1, "description": "The coach's name as the fantasy game writes it, or null with no row."},
      "credits": {"type": ["number", "null"], "description": "His current price in credits, or null when the row gives none."},
      "points": {"type": ["number", "null"], "description": "The fantasy game's own points per game for him, or null when the row gives none."},
-     "points_per_credit": {"type": ["number", "null"], "description": "points divided by credits, unrounded, or null when points are null or credits are null or 0."}
+     "points_per_credit": {"type": ["number", "null"], "description": "His exact points per game (the game's own round scores over the rounds his club has played, added and divided once; points is the same figure as the game rounds it) divided by credits, unrounded; null without those scores, when points are null or credits are null or 0."}
     }
    }
   }
