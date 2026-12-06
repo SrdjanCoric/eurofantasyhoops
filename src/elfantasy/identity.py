@@ -2,8 +2,10 @@
 
 It pins three things together for every league player: the league player code
 (the identity), the fantasy game's player id (for prices and ownership) and the
-page slug. Entries are added by hand and never removed, so a slug never changes
-owner; ``elfantasy identity-check`` says what is missing or inconsistent.
+page slug. Entries are never removed, so a slug never changes owner;
+``elfantasy identity-check`` says what is missing or inconsistent, and with
+``--write`` saves the links the site export makes by itself
+(:func:`.fantasy_join.auto_link`) for a person to commit.
 """
 
 from __future__ import annotations
@@ -305,6 +307,14 @@ def _read(path: Path, top: dict, lists: dict) -> dict:
     if reason:
         raise FileProblem(f"{path}: {reason}")
     return data
+
+
+def dump(doc: dict) -> str:
+    """The identity file's text for ``doc``: one entry per line, as the committed file is kept."""
+    def rows(key: str) -> str:
+        return ",\n".join(f"  {json.dumps(row, ensure_ascii=False)}" for row in doc[key])
+
+    return f'{{\n "players": [\n{rows("players")}\n ],\n "fantasy_only": [\n{rows("fantasy_only")}\n ]\n}}\n'
 
 
 def load_identity() -> dict:

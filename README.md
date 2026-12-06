@@ -227,7 +227,7 @@ cannot outweigh a season of real games.
 | `elfantasy export [--out F]` | JSON snapshot behind the report |
 | `elfantasy audit` | Cross-check every box score that was read |
 | `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
-| `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file |
+| `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file. With `--write`, first writes the links the site export makes by itself into that file |
 | `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; runs the accuracy checks (see **Accuracy checks** under Site) and writes their warnings to `accuracy-warnings.json`; writes nothing when a check fails; changes no tracked file |
 | `elfantasy earlier-seasons` | Loads the box scores of the earlier seasons into the cache and prints, per season, games, games played, box scores read and missing, and player lines; changes no tracked file. Run it once before the first `elfantasy site-data`, which needs the earlier seasons |
 
@@ -283,11 +283,26 @@ the table with its reason, when its statistics page cannot be read, has no table
 the club's lines do not add up to its calendar score within 1 point. If one of the four clubs is
 missing from the calendar, the command stops with a message naming it.
 
-**Adding a new player.** `data/player-identity.json` ties each league player code to
-his fantasy-game id and page slug. When `elfantasy identity-check` lists a new player,
-add a `players` entry by hand from what it prints (code, the matching fantasy id or
-`null`, a slug made from his name, the league name), in code order. Never remove or
-re-slug an entry.
+**New signings.** `data/player-identity.json` ties each league player code to his
+fantasy-game id and page slug. A player signed mid-season does not wait for that file:
+every `elfantasy site-data` run links a fantasy player the file does not hold to his league
+player when the linking rules (same club; full name, then surname and shirt number, then the
+only player with that surname) find exactly one league player with no fantasy id yet. He
+then shows his price, ownership and fantasy points, and gets a page slug made from his name
+(with his league code appended when that slug is taken). A league player the file does not
+hold gets an entry with no fantasy id, so the build never stops for a new name. Every case
+the rules cannot settle is a warning in `accuracy-warnings.json` under the check
+`Fantasy link`: `fantasy id conflict` (the league player already has another fantasy id, or
+two new fantasy players match him), `needs a person: tie`, `no league player` (nobody at
+that club matches, often a player the league has not registered yet), `unknown club` (the
+fantasy club is not in `data/club-codes.json`) and `no fantasy id` (a league player with
+games and no fantasy id). A warning never stops the build.
+
+The build does not write these links back. To keep them, run
+`elfantasy identity-check --write`: it writes the links and new entries into
+`data/player-identity.json`, prints them, then checks the file as usual. Review the diff
+and commit it. For a warning, edit the file by hand (code, fantasy id or `null`, slug,
+league name, in code order). Never remove or re-slug an entry.
 
 ## Site
 

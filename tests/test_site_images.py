@@ -17,7 +17,7 @@ import requests
 from PIL import Image
 
 from elfantasy import injury_list, site_data
-from test_site_data import FILES, REPO, TOP_LEVEL, League, league, read, run, snapshot, with_identity  # noqa: F401
+from test_site_data import FILES, REPO, TOP_LEVEL, League, league, read, run, snapshot, without_club  # noqa: F401
 
 def _small_png() -> bytes:
     buffer = io.BytesIO()
@@ -318,7 +318,7 @@ def test_a_refused_run_downloads_nothing_and_changes_nothing(server, league, mon
     out = tmp_path / "out"
     out.mkdir()
     (out / "notes.txt").write_text("kept\n")
-    with_identity(monkeypatch, tmp_path, lambda doc: doc["players"].pop(0))
+    without_club(monkeypatch, tmp_path, "ZAL")
 
     assert run(out) != 0
 

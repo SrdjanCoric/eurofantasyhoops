@@ -433,3 +433,43 @@ def test_the_command_fails_when_the_league_data_cannot_be_read(files, monkeypatc
     monkeypatch.setattr(identity, "league_players", unreachable)
     assert cli.main(["identity-check"]) == 1
     assert "league data could not be read" in capsys.readouterr().out
+
+
+# --- Writing the automatic links ---------------------------------------------------------
+
+def test_the_committed_file_is_written_back_byte_for_byte():
+    text = identity.IDENTITY.read_text(encoding="utf-8")
+    assert identity.dump(json.loads(text)) == text
+
+
+def test_write_saves_the_automatic_links_and_new_entries_for_a_person_to_commit(files, monkeypatch, capsys):
+    from elfantasy import cli
+
+    doc = json.loads(files["identity"].read_text())
+    doc["players"][0]["fantasy_id"] = None
+    files["identity"].write_text(identity.dump(doc))
+    newcomer = league("003", "HEZONJA, MARIO", "MAD")
+    monkeypatch.setattr(identity, "league_players", lambda season, *, ttl=None: [*clean()[3], newcomer])
+
+    assert cli.main(["identity-check", "--write"]) == 0
+
+    written = files["identity"].read_text()
+    assert written == identity.dump(json.loads(written))
+    entries = {e["code"]: e for e in json.loads(written)["players"]}
+    assert entries["001"]["fantasy_id"] == 10
+    assert entries["003"] == {"code": "003", "fantasy_id": None, "slug": "mario-hezonja", "name": "HEZONJA, MARIO"}
+    out = capsys.readouterr().out
+    assert "001" in out and "003" in out and "player-identity.json" in out
+
+
+def test_without_write_the_automatic_links_are_reported_and_nothing_is_written(files, capsys):
+    from elfantasy import cli
+
+    doc = json.loads(files["identity"].read_text())
+    doc["players"][0]["fantasy_id"] = None
+    files["identity"].write_text(identity.dump(doc))
+    before = snapshot_of(files)
+
+    assert cli.main(["identity-check"]) == 1
+
+    assert snapshot_of(files) == before

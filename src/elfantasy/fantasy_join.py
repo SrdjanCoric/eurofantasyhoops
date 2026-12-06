@@ -8,12 +8,17 @@ part: a missing price is visible, a price matched to the wrong namesake is not.
 What the files cannot answer is a warning, given once per run. The failing gate
 for the same gaps is ``elfantasy identity-check``, so a new signing does not stop
 the private report from being built.
+
+The site export does not wait for a person: :func:`auto_link` adds, for that build
+only, the links the identity file's own linking rules make unambiguously, and
+names every case it cannot settle as a warning.
 """
 
 from __future__ import annotations
 
 import json
 import logging
+from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Iterable
 
@@ -41,13 +46,14 @@ class FantasyValues:
     price_log: dict[int, float] = field(default_factory=dict)
 
 
-def join(players: Iterable[Player]) -> dict[str, FantasyValues]:
-    """Every player's fantasy values, keyed by his code.
+def join(players: Iterable[Player], doc: dict | None = None) -> dict[str, FantasyValues]:
+    """Every player's fantasy values, keyed by his code, through ``doc`` (the identity
+    file when not given).
 
     Raises :class:`identity.FileProblem` when the identity file or the round-player
     snapshot is missing or not in shape: prices are never guessed from names instead.
     """
-    doc = identity.load_identity()
+    doc = identity.load_identity() if doc is None else doc
     snapshot = identity.load_round_players()
     data = overrides.fantasy()
     rows = _rows(data)
@@ -81,22 +87,118 @@ def join(players: Iterable[Player]) -> dict[str, FantasyValues]:
     return out
 
 
-def line_points(season: str, *, ttl: int | None = None) -> dict[tuple[str, int], float]:
+def line_points(season: str, *, ttl: int | None = None, doc: dict | None = None) -> dict[tuple[str, int], float]:
     """(league player code, round) -> the fantasy game's own points for his line, for every
-    player the identity file links to a fantasy id, in every round the game has scored.
+    player ``doc`` (the identity file when not given) links to a fantasy id, in every round the
+    game has scored.
 
     Read from the game (:func:`.prices.player_round_scores`, cached for ``ttl`` seconds). The game
     covers the current season only, so any other season has none."""
     if season != config.CURRENT_SEASON:
         return {}
-    codes = {int(e["fantasy_id"]): e["code"] for e in identity.load_identity()["players"]
-             if e.get("fantasy_id") is not None}
+    doc = identity.load_identity() if doc is None else doc
+    codes = {int(e["fantasy_id"]): e["code"] for e in doc["players"] if e.get("fantasy_id") is not None}
     by_id = prices.player_round_scores(sorted(codes), ttl=ttl)
     return {
         (codes[fantasy_id], number): points
         for fantasy_id, rounds in by_id.items() if fantasy_id in codes
         for number, points in rounds.items()
     }
+
+
+#: The check name of the linking warnings in ``accuracy-warnings.json``; ``shown`` is one of the kinds below.
+LINK_CHECK = "Fantasy link"
+CONFLICT = "fantasy id conflict"
+TIE = "needs a person: tie"
+NO_LEAGUE_PLAYER = "no league player"
+UNKNOWN_CLUB = "unknown club"
+NO_FANTASY_ID = "no fantasy id"
+
+
+@dataclass
+class AutoLinks:
+    """The identity a build uses: the committed file plus the links it could make itself."""
+
+    #: The identity file with this build's links and new entries; the committed one is not changed.
+    doc: dict
+    #: The entries new or newly given a fantasy id, in code order, as they would be written.
+    added: list[dict]
+    #: One ``accuracy-warnings.json`` row per case left for a person.
+    warnings: list[dict]
+
+
+def auto_link(
+    doc: dict, snapshot: dict, clubs: list[dict], players: Iterable[identity.LeaguePlayer], played: set[str]
+) -> AutoLinks:
+    """Link every round-list player whose fantasy id the identity file does not hold, by
+    :func:`.identity.link`, and give every league player the file lacks an entry.
+
+    A fantasy player is linked only to exactly one league player at his club who has no fantasy id
+    and whom no other new fantasy player also matches; anything else is a warning. A new entry's slug
+    follows :func:`.identity.new_slugs`. ``clubs`` are the club code rows (league ``code``,
+    ``fantasy_code``); ``played`` the league codes with a played game, each warned about when he
+    still has no fantasy id.
+    """
+    players = list(players)
+    entries = {e["code"]: dict(e) for e in doc["players"]}
+    claimed = {e["fantasy_id"] for e in doc["players"]} | {e["fantasy_id"] for e in doc["fantasy_only"]}
+    to_league = {c["fantasy_code"]: c["code"] for c in clubs}
+    by_code = {p.code: p for p in players}
+    rows = sorted((r for r in snapshot["players"] if r["position"] != _HEAD_COACH and r["id"] not in claimed),
+                  key=lambda r: r["id"])
+    warnings: list[dict] = []
+
+    def warn(kind: str, item: str, expected: str) -> None:
+        warnings.append({"check": LINK_CHECK, "item": item, "shown": kind, "expected": expected})
+
+    def fantasy_item(row: dict) -> str:
+        return f"fantasy {row['id']} · {row['first_name']} {row['last_name']} · {row['club']}"
+
+    def league_item(player: identity.LeaguePlayer) -> str:
+        return f"{player.code} · {player.name} · {player.club}"
+
+    known = [r for r in rows if r["club"] in to_league]
+    links = identity.link(known, players, to_league)
+    matched: dict[str, list[int]] = defaultdict(list)
+    for fantasy_id, code in links.linked.items():
+        matched[code].append(fantasy_id)
+
+    linked: dict[str, int] = {}
+    for row in rows:
+        fantasy_id = row["id"]
+        if row["club"] not in to_league:
+            warn(UNKNOWN_CLUB, fantasy_item(row), f"a row for {row['club']} in data/club-codes.json")
+        elif fantasy_id in links.ties:
+            warn(TIE, fantasy_item(row), "one of " + ", ".join(league_item(p) for p in links.ties[fantasy_id]))
+        elif fantasy_id not in links.linked:
+            warn(NO_LEAGUE_PLAYER, fantasy_item(row), f"a league player at {to_league[row['club']]}")
+        else:
+            code = links.linked[fantasy_id]
+            held = entries.get(code, {}).get("fantasy_id")
+            if held is not None:
+                warn(CONFLICT, fantasy_item(row), f"{league_item(by_code[code])} already has fantasy id {held}")
+            elif len(matched[code]) > 1:
+                others = ", ".join(str(i) for i in matched[code] if i != fantasy_id)
+                warn(CONFLICT, fantasy_item(row), f"{league_item(by_code[code])} is also matched by fantasy id {others}")
+            else:
+                linked[code] = fantasy_id
+
+    newcomers = [(p.code, p.name) for p in players if p.code not in entries]
+    slugs = identity.new_slugs({e["slug"] for e in doc["players"]}, newcomers)
+    for code, name in newcomers:
+        entries[code] = {"code": code, "fantasy_id": None, "slug": slugs[code], "name": name}
+    for code, fantasy_id in linked.items():
+        entries[code]["fantasy_id"] = fantasy_id
+    added = sorted(set(linked) | {code for code, _ in newcomers})
+
+    for player in sorted(players, key=lambda p: p.code):
+        if player.code in played and entries[player.code]["fantasy_id"] is None:
+            warn(NO_FANTASY_ID, league_item(player), "a fantasy id in data/player-identity.json")
+    return AutoLinks(
+        doc={**doc, "players": [entries[code] for code in sorted(entries)]},
+        added=[entries[code] for code in added],
+        warnings=warnings,
+    )
 
 
 def coach_points(season: str, ids: Iterable[int], *, ttl: int | None = None) -> dict[int, dict[int, float]]:

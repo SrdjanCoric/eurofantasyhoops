@@ -8,6 +8,7 @@ folder as it was.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 from collections import defaultdict
@@ -18,7 +19,7 @@ from typing import Callable, Iterable, Mapping
 from jsonschema import Draft202012Validator
 
 from . import (all_players, box_scores, club_pages, coaches, compare, defence_vs_position, difficulty, domestic_file, fantasy_join, game_projections,
-               head_to_head, identity, injury_list,
+               gamelog, head_to_head, identity, injury_list,
                injury_page,
                leaders, match_clubs, match_pages, onoff_files, overrides, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
                player_profile, player_records, price_model, price_radar, projection_rounds, rising_minutes, round_awards, round_cards, round_pages, round_picks, round_preview, shot_map, site_status, standings,
@@ -187,13 +188,32 @@ def _players(state: LeagueState, entries: dict[str, dict], prices: dict[str, flo
     ]
 
 
-def _fantasy(state: LeagueState) -> dict[str, fantasy_join.FantasyValues]:
-    """Each player's fantasy values, through his fantasy id; all ``None`` where he has none."""
+def _fantasy(state: LeagueState, identity_doc: dict | None = None) -> dict[str, fantasy_join.FantasyValues]:
+    """Each player's fantasy values, through his fantasy id in ``identity_doc`` (the identity file
+    when not given); all ``None`` where he has none."""
     people = [
         Player(code=code, name=spelling, team_code=club, position=position or "")
         for code, spelling, club, position, _ in _people(state)
     ]
-    return fantasy_join.join(people)
+    return fantasy_join.join(people, doc=identity_doc)
+
+
+def with_new_links(
+    state: LeagueState, identity_doc: dict, club_table: list[dict], *, ttl: int | None = None
+) -> tuple[LeagueState, fantasy_join.AutoLinks]:
+    """The identity this export uses (:func:`.fantasy_join.auto_link` over the people of
+    ``players.json``), and ``state`` with the fantasy game's own scores of the lines of every
+    player it newly links."""
+    people = _people(state)
+    links = fantasy_join.auto_link(
+        identity_doc, identity.load_round_players(), club_table,
+        [identity.LeaguePlayer(code, spelling, club, shirt or "") for code, spelling, club, _, shirt in people],
+        {line.player_code for line in state.gamelog if line.played},
+    )
+    if any(entry["fantasy_id"] is not None for entry in links.added):
+        scores = fantasy_join.line_points(state.season, ttl=ttl, doc=links.doc)
+        state = dataclasses.replace(state, gamelog=gamelog.with_game_scores(state.gamelog, scores))
+    return state, links
 
 
 def _coaches(state: LeagueState, clubs: list[dict], games: list[dict], say: Callable[[str], None]) -> dict:
@@ -272,7 +292,7 @@ def build(
         (_game(g) for g in state.games),
         key=lambda g: (g["date"] is None, g["date"] or "", g["game_code"]),
     )
-    fantasy = _fantasy(state)
+    fantasy = _fantasy(state, identity_doc)
     prices = {c: v.price for c, v in fantasy.items()}
     left = left_on(state, now.date())
     players = _players(state, entries, prices, left)

@@ -296,3 +296,196 @@ def test_line_points_is_empty_for_a_season_the_game_does_not_cover(tmp_path, mon
     monkeypatch.setattr(prices, "player_round_scores", lambda ids, **k: pytest.fail("asked the game"))
 
     assert fantasy_join.line_points("E2025") == {}
+
+
+# --- New fantasy players linked by the export itself ------------------------------------
+
+CLUB_ROWS = [{"code": "OLY", "fantasy_code": "OLY"}, {"code": "MAD", "fantasy_code": "RMB"}]
+
+
+def league_player(code, name, club="OLY", jersey=""):
+    return identity.LeaguePlayer(code=code, name=name, club=club, jersey=jersey)
+
+
+def doc_of(entries=(), only=()):
+    return {"players": [dict(e) for e in entries], "fantasy_only": [dict(e) for e in only]}
+
+
+def round_list(*rows):
+    return {"fetched": "2026-12-06", "round": 16, "players": list(rows)}
+
+
+def auto(doc, rows, league_side, played=()):
+    return fantasy_join.auto_link(doc, round_list(*rows), CLUB_ROWS, league_side, set(played))
+
+
+def by_code(doc):
+    return {e["code"]: e for e in doc["players"]}
+
+
+def kinds_of(links):
+    return [(w["shown"], w["item"]) for w in links.warnings]
+
+
+def test_an_unlinked_fantasy_player_with_one_league_player_and_no_id_yet_is_linked():
+    committed = doc_of([entry("A1", None, "VEZENKOV, SASHA"), entry("B2", 11, "FOURNIER, EVAN")])
+    before = json.dumps(committed)
+
+    links = auto(committed, [snap(77, "Sasha", "Vezenkov", "OLY"), snap(11, "Evan", "Fournier", "OLY")],
+                 [league_player("A1", "VEZENKOV, SASHA"), league_player("B2", "FOURNIER, EVAN")])
+
+    assert by_code(links.doc)["A1"]["fantasy_id"] == 77
+    assert by_code(links.doc)["B2"]["fantasy_id"] == 11
+    assert links.added == [{"code": "A1", "fantasy_id": 77, "slug": "a1", "name": "VEZENKOV, SASHA"}]
+    assert links.warnings == []
+    # The committed file's contents are never changed by the build.
+    assert json.dumps(committed) == before
+
+
+def test_a_linked_league_player_with_no_entry_gets_one_with_a_new_slugs_slug():
+    committed = doc_of([{"code": "Z1", "fantasy_id": 5, "slug": "nigel-hayes", "name": "HAYES, NIGEL"}])
+
+    links = auto(committed, [snap(40, "Nigel", "Hayes", "RMB"), snap(41, "Tom", "New", "OLY")],
+                 [league_player("Z1", "HAYES, NIGEL", "OLY"), league_player("N9", "HAYES, NIGEL", "MAD"),
+                  league_player("N8", "NEW, TOM")])
+
+    entries = by_code(links.doc)
+    # His plain slug is taken by the committed entry, so his league code is appended.
+    assert entries["N9"] == {"code": "N9", "fantasy_id": 40, "slug": "nigel-hayes-N9", "name": "HAYES, NIGEL"}
+    assert entries["N8"] == {"code": "N8", "fantasy_id": 41, "slug": "tom-new", "name": "NEW, TOM"}
+    assert [e["code"] for e in links.doc["players"]] == ["N8", "N9", "Z1"]
+    assert [e["code"] for e in links.added] == ["N8", "N9"]
+
+
+def test_a_league_player_who_already_has_a_fantasy_id_is_a_conflict_and_not_linked():
+    committed = doc_of([entry("A1", 12, "VEZENKOV, SASHA")])
+
+    links = auto(committed, [snap(77, "Sasha", "Vezenkov", "OLY")], [league_player("A1", "VEZENKOV, SASHA")])
+
+    assert by_code(links.doc)["A1"]["fantasy_id"] == 12
+    assert links.added == []
+    [warning] = links.warnings
+    assert warning["check"] == fantasy_join.LINK_CHECK
+    assert warning["shown"] == fantasy_join.CONFLICT
+    assert "77" in warning["item"] and "Sasha Vezenkov" in warning["item"]
+    assert "A1" in warning["expected"] and "12" in warning["expected"]
+
+
+def test_two_new_fantasy_players_on_one_league_player_are_both_conflicts():
+    committed = doc_of([entry("A1", None, "VEZENKOV, SASHA")])
+
+    links = auto(committed, [snap(77, "Sasha", "Vezenkov", "OLY"), snap(78, "S.", "Vezenkov", "OLY")],
+                 [league_player("A1", "VEZENKOV, SASHA")])
+
+    assert by_code(links.doc)["A1"]["fantasy_id"] is None
+    assert [(w["shown"], "77" in w["item"] or "78" in w["item"]) for w in links.warnings] == [
+        (fantasy_join.CONFLICT, True), (fantasy_join.CONFLICT, True)]
+
+
+def test_a_tie_is_not_linked_and_names_the_candidates():
+    league_side = [league_player("C2", "LARKIN, SHANE", jersey="3"), league_player("C1", "LARKIN, SHANE", jersey="3")]
+
+    links = auto(doc_of([entry("C1", None, "LARKIN, SHANE"), entry("C2", None, "LARKIN, SHANE")]),
+                 [snap(90, "Shane", "Larkin", "OLY")], league_side)
+
+    assert all(e["fantasy_id"] is None for e in links.doc["players"])
+    [warning] = links.warnings
+    assert warning["shown"] == fantasy_join.TIE
+    assert "90" in warning["item"]
+    assert "C1" in warning["expected"] and "C2" in warning["expected"]
+
+
+def test_no_league_player_and_an_unknown_club_are_warnings_and_link_nobody():
+    links = auto(doc_of([entry("A1", None, "VEZENKOV, SASHA")]),
+                 [snap(91, "Not", "Registered", "OLY"), snap(92, "Sasha", "Vezenkov", "XYZ")],
+                 [league_player("A1", "VEZENKOV, SASHA")])
+
+    assert by_code(links.doc)["A1"]["fantasy_id"] is None
+    assert [w["shown"] for w in links.warnings] == [fantasy_join.NO_LEAGUE_PLAYER, fantasy_join.UNKNOWN_CLUB]
+    assert "91" in links.warnings[0]["item"] and "OLY" in links.warnings[0]["expected"]
+    assert "92" in links.warnings[1]["item"] and "XYZ" in links.warnings[1]["expected"]
+
+
+def test_a_league_player_with_games_and_no_fantasy_id_is_shown_and_warned():
+    committed = doc_of([entry("A1", None, "VEZENKOV, SASHA"), entry("B2", None, "BENCH, ONLY")])
+
+    links = auto(committed, [], [league_player("A1", "VEZENKOV, SASHA"), league_player("B2", "BENCH, ONLY"),
+                                 league_player("N1", "NEW, KID")], played={"A1", "N1"})
+
+    # A league player the file does not hold gets an entry with no fantasy id, so the export still runs.
+    assert by_code(links.doc)["N1"] == {"code": "N1", "fantasy_id": None, "slug": "kid-new", "name": "NEW, KID"}
+    assert [(w["shown"], w["item"]) for w in links.warnings] == [
+        (fantasy_join.NO_FANTASY_ID, "A1 · VEZENKOV, SASHA · OLY"),
+        (fantasy_join.NO_FANTASY_ID, "N1 · NEW, KID · OLY"),
+    ]
+
+
+def test_rows_the_file_accounts_for_and_head_coaches_are_left_alone():
+    committed = doc_of([entry("A1", 11, "VEZENKOV, SASHA"), entry("B2", None, "BARTZOKAS, GEORGIOS")],
+                       only=[{"fantasy_id": 30, "name": "Tyler Ennis", "club": "OLY", "reason": "not in the league feed"}])
+
+    links = auto(committed, [snap(11, "Sasha", "Vezenkov", "OLY"), snap(30, "Tyler", "Ennis", "OLY"),
+                             snap(50, "Georgios", "Bartzokas", "OLY", position="Head Coach")],
+                 [league_player("A1", "VEZENKOV, SASHA"), league_player("B2", "BARTZOKAS, GEORGIOS")])
+
+    assert links.doc == committed and links.added == [] and links.warnings == []
+
+
+def test_join_and_line_points_read_a_given_identity_instead_of_the_file(tmp_path, monkeypatch):
+    write(tmp_path, monkeypatch, rows=[{"player": "VEZENKOV, SASHA", "club": "OLY", "id": 77, "price": 20.0}],
+          entries=[entry("A1", None, "VEZENKOV, SASHA")], snapshot=[snap(77, "Sasha", "Vezenkov", "OLY")])
+    linked = doc_of([entry("A1", 77, "VEZENKOV, SASHA")])
+    monkeypatch.setattr(prices, "player_round_scores", lambda ids, *, ttl=None: {i: {3: 9.0} for i in ids})
+
+    assert fantasy_join.join([player("A1", "VEZENKOV, SASHA")], doc=linked)["A1"].price == 20.0
+    assert fantasy_join.line_points("E2026", doc=linked) == {("A1", 3): 9.0}
+    assert fantasy_join.line_points("E2026") == {}
+
+
+# --- The export runs the linking ----------------------------------------------------------
+
+from test_site_data import league as league_feed, no_network  # noqa: E402,F401  (fixtures)
+import test_site_data  # noqa: E402
+
+WRIGHT = "012606"
+
+
+def test_the_export_links_a_fantasy_player_the_file_does_not_hold_and_reads_his_scores(
+    league_feed, monkeypatch, tmp_path
+):
+    test_site_data.with_identity(monkeypatch, tmp_path, lambda doc: [
+        e.update(fantasy_id=None) for e in doc["players"] if e["code"] == WRIGHT])
+    league_feed.lines = [test_site_data.line(WRIGHT, "WRIGHT IV, MCKINLEY", "DUB", 1, 1)]
+    monkeypatch.setattr(fantasy_join, "line_points", lambda season, *, ttl=None, doc=None: {
+        (e["code"], 1): 31.0 for e in (doc or identity.load_identity())["players"] if e["fantasy_id"] == 4096})
+    out = tmp_path / "out"
+
+    assert test_site_data.run(out) == 0
+
+    [wright] = [p for p in test_site_data.read(out, "players")["players"] if p["code"] == WRIGHT]
+    assert wright["fantasy_id"] == 4096 and wright["credits"] == 10.7
+    [row] = [p for p in test_site_data.read(out, "all-players")["players"] if p["code"] == WRIGHT]
+    assert row["fantasy_points"] == 31.0
+    warnings = test_site_data.read(out, "accuracy-warnings")["warnings"]
+    assert not [w for w in warnings if w["check"] == fantasy_join.LINK_CHECK and WRIGHT in w["item"]]
+
+
+def test_the_export_writes_a_link_warning_and_still_builds(league_feed, monkeypatch, tmp_path):
+    def keep_out(doc):
+        for e in doc["players"]:
+            if e["code"] == WRIGHT:
+                e["fantasy_id"] = None
+        doc["fantasy_only"].append({"fantasy_id": 4096, "name": "Mckinley Wright", "club": "DUB", "reason": "test"})
+
+    test_site_data.with_identity(monkeypatch, tmp_path, keep_out)
+    league_feed.lines = [test_site_data.line(WRIGHT, "WRIGHT IV, MCKINLEY", "DUB", 1, 1)]
+    out = tmp_path / "out"
+
+    assert test_site_data.run(out) == 0
+
+    [wright] = [p for p in test_site_data.read(out, "players")["players"] if p["code"] == WRIGHT]
+    assert wright["fantasy_id"] is None and wright["credits"] is None
+    warnings = test_site_data.read(out, "accuracy-warnings")["warnings"]
+    [warning] = [w for w in warnings if WRIGHT in w["item"]]
+    assert (warning["check"], warning["item"], warning["shown"]) == (
+        fantasy_join.LINK_CHECK, f"{WRIGHT} · WRIGHT IV, MCKINLEY · DUB", fantasy_join.NO_FANTASY_ID)

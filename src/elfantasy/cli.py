@@ -619,8 +619,16 @@ def cmd_identity_check(args: argparse.Namespace) -> int:
         console.print(f"[red]The league data could not be read: {error}[/red]", soft_wrap=True)
         return 1
 
-    from . import overrides
+    from . import fantasy_join, overrides
 
+    if args.write:
+        links = fantasy_join.auto_link(doc, snapshot, clubs, league, set())
+        identity.IDENTITY.write_text(identity.dump(links.doc), encoding="utf-8")
+        doc = links.doc
+        console.print(f"Wrote {len(links.added)} new or linked entries to {identity.IDENTITY.name}", soft_wrap=True)
+        for entry in links.added:
+            console.print(f"  {entry['code']} · {entry['name']} · fantasy id {entry['fantasy_id']} · {entry['slug']}",
+                          soft_wrap=True, markup=False)
     problems = identity.check(doc, snapshot, clubs, league, identity.known_fantasy_ids(),
                               overrides.fantasy().get("players", []))
     if not problems:
@@ -657,6 +665,8 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     except (RuntimeError, OSError, ValueError) as error:
         console.print(f"[red]The league data could not be read: {error}[/red]", soft_wrap=True)
         return 1
+    state, links = site_data.with_new_links(state, identity_doc, club_table, ttl=0 if args.no_cache else None)
+    identity_doc = links.doc
     try:
         earlier = earlier_seasons.load()
     except earlier_seasons.ScheduleUnreadable as error:
@@ -688,8 +698,9 @@ def cmd_site_data(args: argparse.Namespace) -> int:
         files = build(state, lambda line: console.print(line, soft_wrap=True, markup=False))
         site_data.check(files)
         found = site_data.injury_readings(state, injuries, site_data.left_on(state, now.date()))
-        warnings = accuracy.run(files, accuracy.sources(state, now.date(), found), accuracy.load_exceptions(),
+        warnings = accuracy.run(files, accuracy.sources(state, now.date(), found, identity_doc), accuracy.load_exceptions(),
                                 rebuild=rebuild)
+        warnings = [*links.warnings, *warnings]
         files[accuracy.WARNINGS_FILE] = {"warnings": warnings}
         # A repair must leave every file in its schema; one that does not is refused like any other.
         site_data.check(files)
@@ -819,7 +830,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--top", type=int, default=15, help="biggest movers to list")
     p.set_defaults(func=cmd_prices)
 
-    p = sub.add_parser("identity-check", help="check the player identity file (changes no file)")
+    p = sub.add_parser("identity-check", help="check the player identity file (changes no file without --write)")
+    p.add_argument("--write", action="store_true",
+                   help="first write the links the site export makes by itself into data/player-identity.json")
     p.set_defaults(func=cmd_identity_check)
 
     p = sub.add_parser("site-data", help="write the public site's data files (changes no tracked file)")

@@ -21,7 +21,7 @@ import requests
 
 import test_injury_list as til
 import test_site_data
-from elfantasy import accuracy, analyze, box_scores, cli, config, gamelog, http, identity, injury_list, site_data
+from elfantasy import accuracy, analyze, box_scores, cli, config, fantasy_join, gamelog, http, identity, injury_list, site_data
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 
 #: The real checks: the shared fake-league fixture switches them off for the tests of other files.
@@ -721,7 +721,7 @@ REAL_CACHE = config.CACHE_DIR
 
 @pytest.mark.skipif(not REAL_CACHE.is_dir() or not any(REAL_CACHE.glob("*.json")),
                     reason="no local cache of the real season to export from")
-def test_the_current_real_export_passes_every_check_with_no_warning(monkeypatch, tmp_path):
+def test_the_current_real_export_passes_every_check_and_warns_only_of_unpriced_players(monkeypatch, tmp_path):
     # Only the cache: a page the cache does not hold fails as an unreachable network would.
     def offline(*args, **kwargs):
         raise requests.ConnectionError("offline: the test reads the local cache only")
@@ -734,7 +734,12 @@ def test_the_current_real_export_passes_every_check_with_no_warning(monkeypatch,
 
     assert cli.main(["site-data", "--out", str(tmp_path)]) == 0
 
-    assert test_site_data.read(tmp_path, "accuracy-warnings") == {"warnings": []}
+    # Left: league players with games whom the committed identity file holds with no fantasy id.
+    unpriced = {e["code"] for e in identity.load_identity()["players"] if e["fantasy_id"] is None}
+    warnings = test_site_data.read(tmp_path, "accuracy-warnings")["warnings"]
+    assert [w for w in warnings
+            if (w["check"], w["shown"]) != (fantasy_join.LINK_CHECK, fantasy_join.NO_FANTASY_ID)
+            or w["item"].split(" · ")[0] not in unpriced] == []
 
 
 def test_the_files_after_every_kind_of_repair_still_meet_their_schemas(export):

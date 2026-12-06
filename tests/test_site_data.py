@@ -155,6 +155,15 @@ def with_identity(monkeypatch, tmp_path: Path, edit) -> None:
     monkeypatch.setattr(identity, "IDENTITY", path)
 
 
+def without_club(monkeypatch, tmp_path: Path, code: str) -> None:
+    """Point the command at a copy of the club code table without club ``code``."""
+    doc = json.loads(identity.CLUB_CODES.read_text(encoding="utf-8"))
+    doc["clubs"] = [c for c in doc["clubs"] if c["code"] != code]
+    path = tmp_path / "club-codes.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    monkeypatch.setattr(identity, "CLUB_CODES", path)
+
+
 def earlier_run(out: Path) -> dict[str, bytes]:
     """A folder holding files from an earlier good run and one the command does not own."""
     out.mkdir(parents=True)
@@ -337,8 +346,8 @@ def test_a_rostered_player_with_no_position_anywhere_is_written_with_null(league
     monkeypatch.setattr(overrides, "positions", lambda *a, **k: {})
     real = fantasy_join.join
 
-    def join(players):
-        joined = real(players)
+    def join(players, doc=None):
+        joined = real(players, doc)
         joined["014277"] = dataclasses.replace(joined["014277"], position=None)
         return joined
 
@@ -506,27 +515,25 @@ def test_placeholder_players_for_unlisted_fantasy_rows_are_left_out(league, monk
     assert len(codes) == len({r["person"]["code"] for r in sample_players()})
 
 
-def test_a_player_with_no_identity_entry_stops_the_export_and_is_named(
-    league, monkeypatch, tmp_path, capsys
-):
+def test_a_player_with_no_identity_entry_gets_one_and_the_export_still_runs(league, monkeypatch, tmp_path):
     def drop(doc):
         doc["players"] = [e for e in doc["players"] if e["code"] not in ("012606", "000796")]
 
     with_identity(monkeypatch, tmp_path, drop)
     league.lines = [line("000796", "MIROTIC, NIKOLA", "MAD", 20, 2)]
-    out = tmp_path / "out"
-    earlier_run(out)
 
-    printed = refused(out, capsys)
+    assert run(tmp_path / "out") == 0
 
-    assert "012606 · WRIGHT IV, MCKINLEY · DUB" in printed
-    assert "000796 · MIROTIC, NIKOLA · MAD" in printed
+    by_code = {p["code"]: p for p in read(tmp_path / "out", "players")["players"]}
+    # Linked again by the export's own linking, at his plain slug, which no entry holds now.
+    assert (by_code["012606"]["fantasy_id"], by_code["012606"]["slug"]) == (4096, "mckinley-wright-iv")
+    assert (by_code["000796"]["fantasy_id"], by_code["000796"]["slug"]) == (None, "nikola-mirotic")
+    warnings = read(tmp_path / "out", "accuracy-warnings")["warnings"]
+    assert [w["shown"] for w in warnings if w["item"] == "000796 · MIROTIC, NIKOLA · MAD"] == ["no fantasy id"]
 
 
 def test_a_refusal_does_not_create_a_missing_output_folder(league, monkeypatch, tmp_path, capsys):
-    with_identity(monkeypatch, tmp_path, lambda doc: doc.update(players=[
-        e for e in doc["players"] if e["code"] != "012606"
-    ]))
+    without_club(monkeypatch, tmp_path, "ZAL")
 
     refused(tmp_path / "new", capsys)
 
@@ -547,11 +554,7 @@ def test_a_missing_or_unreadable_identity_file_is_named(league, monkeypatch, tmp
 
 
 def test_a_club_missing_from_the_club_table_is_named(league, monkeypatch, tmp_path, capsys):
-    doc = json.loads(identity.CLUB_CODES.read_text(encoding="utf-8"))
-    doc["clubs"] = [c for c in doc["clubs"] if c["code"] != "ZAL"]
-    path = tmp_path / "club-codes.json"
-    path.write_text(json.dumps(doc), encoding="utf-8")
-    monkeypatch.setattr(identity, "CLUB_CODES", path)
+    without_club(monkeypatch, tmp_path, "ZAL")
     out = tmp_path / "out"
     earlier_run(out)
 

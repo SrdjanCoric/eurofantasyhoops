@@ -1279,12 +1279,14 @@ def load_exceptions(path: Path | None = None) -> list[Exception_]:
     return out
 
 
-def sources(state, today: date, injury_readings: Sequence[injury_list.Reading] = ()) -> Sources:
+def sources(state, today: date, injury_readings: Sequence[injury_list.Reading] = (),
+            identity_doc: dict | None = None) -> Sources:
     """The sources of an export built from ``state`` (a :class:`.analyze.LeagueState`) on ``today``,
-    with the injury sources' readings it merged its injury list from."""
+    with the injury sources' readings it merged its injury list from and the identity it was built
+    with (the identity file when not given)."""
     from .site_data import _fantasy
 
-    fantasy = _fantasy(state)
+    fantasy = _fantasy(state, identity_doc)
     return Sources(
         season=state.season, lines=list(state.gamelog), totals=list(state.team_totals), games=list(state.games),
         roster=list(state.players), prices={code: v.price for code, v in fantasy.items()},

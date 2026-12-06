@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "accuracy-warnings.schema.json",
   "title": "accuracy-warnings.json",
-  "description": "What the accuracy checks of this export found: one warning per value, line or list that failed its check and was hidden, replaced by the official box score or republished. Written on every export; no page reads it.",
+  "description": "What the accuracy checks of this export found: one warning per value, line or list that failed its check and was hidden, replaced by the official box score or republished; and one per fantasy player the export could not link to a league player, or league player with games and no fantasy id (check \"Fantasy link\"). Written on every export; no page reads it.",
   "type": "object",
   "additionalProperties": false,
   "required": ["warnings"],
@@ -19,7 +19,7 @@
       "additionalProperties": false,
       "required": ["check", "item", "shown", "expected"],
       "properties": {
-        "check": {"type": "string", "minLength": 1, "description": "The check's name, as data/accuracy-exceptions.json names it."},
+        "check": {"type": "string", "minLength": 1, "description": "The check's name, as data/accuracy-exceptions.json names it, or \"Fantasy link\"."},
         "item": {"type": "string", "minLength": 1, "description": "The file, player, club or game and the field that failed."},
         "shown": {"description": "What the export held before the check acted on it."},
         "expected": {"description": "What the check worked out."}
