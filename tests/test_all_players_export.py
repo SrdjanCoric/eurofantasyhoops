@@ -389,7 +389,7 @@ def _full_doc() -> dict:
         (lambda d: d["players"][0].update(ownership_pct=101), "$.players[0].ownership_pct"),
         (lambda d: d["players"][0].update(games=0), "$.players[0].games"),
         (lambda d: d["players"][0].update(games=2.5), "$.players[0].games"),
-        (lambda d: d["players"][0].update(fantasy_points=None), "$.players[0].fantasy_points"),
+        (lambda d: d["players"][0].update(fantasy_points="12.5"), "$.players[0].fantasy_points"),
         (lambda d: d["players"][0].update(two_pct="50"), "$.players[0].two_pct"),
         (lambda d: d["players"][0].pop("last5_per_credit"), "$.players[0]"),
         (lambda d: d["players"][0].update(last5_per_credit="1.5"), "$.players[0].last5_per_credit"),

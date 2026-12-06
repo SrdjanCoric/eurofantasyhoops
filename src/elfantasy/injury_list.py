@@ -126,6 +126,8 @@ class Row:
     #: The source's own words about the player (a comment, an injury cell), for the teammate
     #: picker's injury count.
     said: str = ""
+    #: The source's words ``expected_return`` was read from; empty when it gives none.
+    return_said: str = ""
 
 
 @dataclass(frozen=True)
@@ -157,6 +159,10 @@ class Claim:
     commented: bool = False
     #: The source's own words, as :attr:`Row.said`.
     said: str = ""
+    #: The source's words ``reason`` and ``injury_type`` were read from, and ``expected_return``;
+    #: empty when there are none. The accuracy check drops a fact with no words behind it.
+    reason_said: str = ""
+    return_said: str = ""
 
 
 @dataclass
@@ -356,6 +362,8 @@ def rows_reading(source: Source, rows: list[Row], people: list[Person]) -> Readi
             rounds=rounds, open_ended=open_ended, reason=reason, injury_type=injury_type,
             type_from_field=bool(row.injury_type), expected_return=row.expected_return, note=row.note,
             commented=row.commented or bool(row.injury_type) or reason != "none", said=row.said,
+            reason_said=row.injury_type or (row.text.strip() if reason != "none" else ""),
+            return_said=row.return_said if row.expected_return else "",
         ))
     times = [c.updated for c in reading.claims if c.updated]
     reading.updated = max(times, default=None)
@@ -407,7 +415,7 @@ def manual_reading(doc: dict, people: list[Person], today: date) -> Reading:
             injury_type=e.get("body_part") or None,
             expected_return=Return(date=date.fromisoformat(e["return_date"])) if e.get("return_date") else None,
             updated=_midnight(e["checked"]), name=e["source"], url=e["source_url"],
-            note=e.get("note") or None, said=e.get("note") or "",
+            note=e.get("note") or None, said=e.get("note") or "", return_said=e.get("note") or "",
         )
         for e in current
     ]
@@ -503,7 +511,7 @@ def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list
         Row(player=r.player, club=r.club, value=r.status, round_label=r.round_label,
             text=f"{latest_reason(r.comment, (played or {}).get(r.club))} {r.round_label}", updated=fetched,
             expected_return=report_return(r.comment, r.round_label, today), commented=bool(r.comment.strip()),
-            said=r.comment)
+            said=r.comment, return_said=f"{r.comment} {r.round_label}".strip())
         for r in rows
     ], people)
     reading.updated = fetched
@@ -613,7 +621,8 @@ def sphere_reading(
             name=source.name, url=source.url, updated=as_of, rounds=covered[0], open_ended=covered[1],
             reason=reason, injury_type=injury_type,
             type_from_field=bool(injury_type), expected_return=back, commented=reason != "none",
-            said=row.injury,
+            said=row.injury, reason_said=row.injury.strip() if reason != "none" else "",
+            return_said=row.back.strip() if back is not None else "",
         ))
     return reading
 
@@ -941,6 +950,11 @@ def _entry(claims: list[Claim], season_year: int | None = None, last_day: date |
         "reason": reason,
         "injury_type": injury_type,
         "expected_return": _return_doc(back),
+        "evidence": {
+            "said": deciding.said.strip() or None,
+            "reason": (facts.reason_said.strip() or None) if facts else None,
+            "expected_return": (deciding.return_said.strip() or None) if _return_doc(back) else None,
+        },
         "source": {"name": deciding.name, "url": deciding.url, "kind": deciding.kind},
         "updated": _stamp(deciding.updated),
     }

@@ -87,14 +87,14 @@ describe("the Full table", () => {
     await user.click(head("W"));
     expect(head("PF")).not.toHaveAttribute("aria-sort");
     expect(head("W")).toHaveAttribute("aria-sort", "descending");
-    expect(clubs()).toEqual(sortedBy((r) => r.wins));
+    expect(clubs()).toEqual(sortedBy((r) => r.wins!));
   });
 
   it("sorts each column by its stated value", async () => {
     const { head, clubs, user } = await opened();
-    const share = (w: number, l: number) => (w + l ? w / (w + l) : 0);
+    const share = (w: number | null, l: number | null) => (w! + l! ? w! / (w! + l!) : 0);
     const cases: [string, (r: (typeof all)[number]) => number][] = [
-      ["L", (r) => r.losses],
+      ["L", (r) => r.losses!],
       ["%", (r) => r.pct ?? 0],
       ["Home", (r) => share(r.home_record.wins, r.home_record.losses)],
       ["Away", (r) => share(r.away_record.wins, r.away_record.losses)],

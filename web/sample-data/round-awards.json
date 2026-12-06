@@ -1,4 +1,5 @@
 {
+ "value_min_minutes": 15,
  "rounds": [
   {
    "round": 1,

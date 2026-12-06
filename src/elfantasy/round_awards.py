@@ -118,4 +118,4 @@ def build(
         prices = {code: log[rnd] for code, log in price_logs.items() if rnd in log}
         awards.append(_best_value(players, prices, names))
         rounds.append({"round": rnd, "awards": awards})
-    return {"rounds": rounds}
+    return {"value_min_minutes": VALUE_MIN_MINUTES, "rounds": rounds}

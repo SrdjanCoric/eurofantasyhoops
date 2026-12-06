@@ -89,4 +89,4 @@ def build(
             "top_scorers": _top_scorers(players, name),
             "best_value": _best_value(players, prices, name),
         })
-    return {"rounds": rounds}
+    return {"value_min_minutes": VALUE_MIN_MINUTES, "rounds": rounds}

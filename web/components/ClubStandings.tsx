@@ -15,6 +15,7 @@ import {
   type StandingsKey,
   type StandingsRow,
 } from "@/lib/club-page";
+import { countText } from "@/lib/standings";
 
 /** One of the two ten-row tables; each sorts on its own and opens in standings order, no column marked. */
 function StandingsTable({ rows }: { rows: StandingsRow[] }) {
@@ -44,9 +45,9 @@ function StandingsTable({ rows }: { rows: StandingsRow[] }) {
                   </span>
                 </a>
               </td>
-              <td>{r.games}</td>
-              <td>{r.wins}</td>
-              <td>{r.losses}</td>
+              <td>{countText(r.games)}</td>
+              <td>{countText(r.wins)}</td>
+              <td>{countText(r.losses)}</td>
               <td>
                 <b>{r.shareText}</b>
               </td>

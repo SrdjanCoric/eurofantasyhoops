@@ -41,6 +41,7 @@ const round = (n: number, won: string[]) => ({
 
 // Guardian twice, Conductor twice (once shared), MVP once, On fire once; never Rebounder or Best value.
 const DATA: RoundAwardsData = {
+  value_min_minutes: 15,
   rounds: [
     round(12, ["guardian"]),
     round(13, ["mvp", "conductor+"]),
@@ -77,7 +78,7 @@ describe("the Round awards card's left column", () => {
   });
 
   it("uses the left-column meanings for MVP and Best value", () => {
-    const all = { rounds: [round(3, KEYS), round(1, KEYS)] };
+    const all = { value_min_minutes: 15, rounds: [round(3, KEYS), round(1, KEYS)] };
     const props = awardsCardProps(all, HE, "De Colo", "2026-27");
 
     expect(props.won.map((w) => w.meaning)).toEqual([
@@ -176,6 +177,6 @@ describe("the Round awards card on the player page", () => {
   it("builds the summary line from the card's order, or says there are none", () => {
     expect(awardsCardProps(DATA, HE, "Wright", "2026-27").summary).toBe("Guardian 2× · Conductor 2× · MVP of the round 1× · On fire 1×");
     expect(awardsCardProps(DATA, "NOBODY", "Wright", "2026-27").summary).toBe("No round awards yet this season");
-    expect(awardsCardProps({ rounds: [] }, HE, "Wright", "2026-27").summary).toBe("No round awards yet this season");
+    expect(awardsCardProps({ value_min_minutes: 15, rounds: [] }, HE, "Wright", "2026-27").summary).toBe("No round awards yet this season");
   });
 });

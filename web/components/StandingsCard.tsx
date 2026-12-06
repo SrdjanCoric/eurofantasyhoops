@@ -8,7 +8,7 @@ import { useScrollEdges } from "@/components/ScrollFade";
 import StandingsFullTable from "@/components/StandingsFullTable";
 import StandingsSchedule from "@/components/StandingsSchedule";
 import { AwayIcon, HomeIcon } from "@/components/icons";
-import { pctText, zoneClass, type CardRow, type StandingsCardProps, type Venue } from "@/lib/standings";
+import { countText, pctText, zoneClass, type CardRow, type StandingsCardProps, type Venue } from "@/lib/standings";
 
 const VENUES: { venue: Exclude<Venue, "all">; label: string; Icon: () => React.JSX.Element }[] = [
   { venue: "home", label: "Home games only", Icon: HomeIcon },
@@ -38,8 +38,8 @@ function CompactTable({ rows, zones }: { rows: CardRow[]; zones: boolean }) {
                   <span className="tn">{r.team.name}</span>
                 </a>
               </td>
-              <td>{r.wins}</td>
-              <td>{r.losses}</td>
+              <td>{countText(r.wins)}</td>
+              <td>{countText(r.losses)}</td>
               <td>
                 <b>{pctText(r.pct)}</b>
               </td>

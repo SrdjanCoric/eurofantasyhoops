@@ -51,6 +51,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 1-15 (coach's decision)",
+    "reason": "DNP in Round 1-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -70,6 +75,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-149/",
@@ -89,6 +99,11 @@
    "reason": "injury",
    "injury_type": "Toe",
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 15 (left big toe flexor injury)",
+    "reason": "DNP in Round 15 (left big toe flexor injury) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -108,6 +123,11 @@
    "reason": "injury",
    "injury_type": "Hip",
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 14-15 (hip/psoas muscle injury)",
+    "reason": "DNP in Rounds 14-15 (hip/psoas muscle injury) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -127,6 +147,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Out indefinitely, as he's not included in official Euroleague roster",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -146,6 +171,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 10-15 (coach's decision)",
+    "reason": "DNP in Rounds 10-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -165,6 +195,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-144/",
@@ -184,6 +219,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-143/",
@@ -203,6 +243,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 1-15 (coach's decision). Played in the domestic league (11.22)",
+    "reason": "DNP in Rounds 1-15 (coach's decision). Played in the domestic league (11.22) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -222,6 +267,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-149/",
@@ -241,6 +291,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 7-15 (coach's decision). Played in the domestic league (12.05)",
+    "reason": "DNP in Rounds 7-15 (coach's decision). Played in the domestic league (12.05) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -260,6 +315,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Coach's decision. Out of round 15.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -279,6 +339,11 @@
    "reason": "injury",
    "injury_type": "Ankle",
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 14-15 (left ankle sprain)",
+    "reason": "DNP in Rounds 14-15 (left ankle sprain) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -298,6 +363,11 @@
    "reason": "injury",
    "injury_type": "Finger",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Finger injury. Out of round 16.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -317,6 +387,11 @@
    "reason": "injury",
    "injury_type": "Calf",
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 11-15 (calf tear). DNP in the domestic league (12.05)",
+    "reason": "DNP in Rounds 11-15 (calf tear). DNP in the domestic league (12.05) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -336,6 +411,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-143/",
@@ -355,6 +435,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -374,6 +459,11 @@
    "reason": "illness",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Illness. Expected to play in round 15.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -393,6 +483,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 15 (undisclosed)",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -412,6 +507,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 1-15 (coach's decision)",
+    "reason": "DNP in Rounds 1-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -431,6 +531,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-142/",
@@ -450,6 +555,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 11-15 (coach's decision)",
+    "reason": "DNP in Rounds 11-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -469,6 +579,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-136/",
@@ -488,6 +603,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-142/",
@@ -507,6 +627,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -526,6 +651,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Coach's decision. Game-time decision for round 15.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -545,6 +675,11 @@
    "reason": "injury",
    "injury_type": "Hamstring",
    "expected_return": null,
+   "evidence": {
+    "said": "Ruled out for Round 15 after DNP in Rounds 10-14 and is out indefinitely (hamstring injury)",
+    "reason": "Ruled out for Round 15 after DNP in Rounds 10-14 and is out indefinitely (hamstring injury) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -564,6 +699,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Not included in 12-man roster after in Rounds 8-15 (coach's decision)",
+    "reason": "Not included in 12-man roster after in Rounds 8-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -583,6 +723,11 @@
    "reason": "injury",
    "injury_type": "Ankle",
    "expected_return": null,
+   "evidence": {
+    "said": "Practiced at full strength ahead of Round 15 but DNP (ankle injury). Played in the domestic league (12.05)",
+    "reason": "Practiced at full strength ahead of Round 15 but DNP (ankle injury). Played in the domestic league (12.05) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -602,6 +747,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -621,6 +771,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 2-15 (coach's decision)",
+    "reason": "DNP in Rounds 2-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -640,6 +795,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Not included in 12-man roster in Rounds 8-15 (coach's decision)",
+    "reason": "Not included in 12-man roster in Rounds 8-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -659,6 +819,11 @@
    "reason": "injury",
    "injury_type": "Knee",
    "expected_return": null,
+   "evidence": {
+    "said": "Underwent knee surgery after an injury playing for national team (12.04). Will miss about five months",
+    "reason": "Underwent knee surgery after an injury playing for national team (12.04). Will miss about five months Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -678,6 +843,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Not included in 12-man roster in Rounds 9-15 (coach's decision)",
+    "reason": "Not included in 12-man roster in Rounds 9-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -697,6 +867,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-145/",
@@ -716,6 +891,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 15 (undisclosed)",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -735,6 +915,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -754,6 +939,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-145/",
@@ -773,6 +963,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 13-15 (coach's decision)",
+    "reason": "DNP in Round 13-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -792,6 +987,11 @@
    "reason": "injury",
    "injury_type": "Shoulder",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Shoulder injury. Out of round 16.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -811,6 +1011,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Not included in 12-man roster in Rounds 1-15 (coach's decision)",
+    "reason": "Not included in 12-man roster in Rounds 1-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -830,6 +1035,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Not included in 12-man roster in Rounds 1-15 (coach's decision)",
+    "reason": "Not included in 12-man roster in Rounds 1-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -849,6 +1059,11 @@
    "reason": "injury",
    "injury_type": "Quadriceps",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Quadriceps injury. Out of round 16.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -868,6 +1083,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -887,6 +1107,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-145/",
@@ -906,6 +1131,11 @@
    "reason": "injury",
    "injury_type": "Nose",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Nose injury. Expected to play in round 15.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -925,6 +1155,11 @@
    "reason": "injury",
    "injury_type": "Knee",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Knee injury. Out of round 15.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -944,6 +1179,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -963,6 +1203,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -982,6 +1227,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-140/",
@@ -1001,6 +1251,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-144/",
@@ -1020,6 +1275,11 @@
    "reason": "injury",
    "injury_type": "Knee",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Knee injury. Out of round 16.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1039,6 +1299,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1058,6 +1323,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-137/",
@@ -1077,6 +1347,11 @@
    "reason": "injury",
    "injury_type": "Knee",
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 15 (knee injury), expected to play in domestic league",
+    "reason": "DNP in Round 15 (knee injury), expected to play in domestic league Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1096,6 +1371,11 @@
    "reason": "injury",
    "injury_type": "Thigh",
    "expected_return": null,
+   "evidence": {
+    "said": "Left thigh injury, expected to be back on Monday (12.07)",
+    "reason": "Left thigh injury, expected to be back on Monday (12.07) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1115,6 +1395,11 @@
    "reason": "injury",
    "injury_type": "Ankle",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Ankle injury. Out of round 16.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1134,6 +1419,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 11-15 (coach's decision). Played in the domestic league (12.05)",
+    "reason": "DNP in Rounds 11-15 (coach's decision). Played in the domestic league (12.05) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1153,6 +1443,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 2-15 (coach's decision)",
+    "reason": "DNP in Rounds 2-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1172,6 +1467,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Coach's decision. Game-time decision for round 15.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1191,6 +1491,11 @@
    "reason": "injury",
    "injury_type": "Hamstring",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Hamstring injury. Out of round 15.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1210,6 +1515,11 @@
    "reason": "injury",
    "injury_type": "Knee",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Knee injury. Expected to play in round 15.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1229,6 +1539,11 @@
    "reason": "injury",
    "injury_type": "Calf",
    "expected_return": null,
+   "evidence": {
+    "said": "Could join the team soon (calf strain). DNP in the domestic league (12.05)",
+    "reason": "Could join the team soon (calf strain). DNP in the domestic league (12.05) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1248,6 +1563,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Coach's decision. On the injury report for round 15. No details given.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1267,6 +1587,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 11-15 (coach's decision)",
+    "reason": "DNP in Rounds 11-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1286,6 +1611,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1305,6 +1635,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 15 (undisclosed)",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1324,6 +1659,11 @@
    "reason": "injury",
    "injury_type": "Hand",
    "expected_return": null,
+   "evidence": {
+    "said": "Left hand injury suffered in Round 15 (fracture ruled out after MRI)",
+    "reason": "Left hand injury suffered in Round 15 (fracture ruled out after MRI) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1343,6 +1683,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Coach's decision. On the injury report for round 15. No details given.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1362,6 +1707,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-149/",
@@ -1381,6 +1731,11 @@
    "reason": "injury",
    "injury_type": "Thumb",
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 15 (thumb injury), underwent surgery 12.03",
+    "reason": "DNP in Round 15 (thumb injury), underwent surgery 12.03 Indefinitely",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1400,6 +1755,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-148/",
@@ -1419,6 +1779,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 1-15 (coach's decision)",
+    "reason": "DNP in Rounds 1-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1438,6 +1803,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 14-15 (coach's decision)",
+    "reason": "DNP in Round 14-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1457,6 +1827,11 @@
    "reason": "injury",
    "injury_type": "Foot",
    "expected_return": null,
+   "evidence": {
+    "said": "Out indefinitely after a complete rupture of the plantar fascia in left foot (10.30)",
+    "reason": "Out indefinitely after a complete rupture of the plantar fascia in left foot (10.30) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1476,6 +1851,11 @@
    "reason": "injury",
    "injury_type": "Achilles",
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Achilles injury. Out with no return date.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1495,6 +1875,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-136/",
@@ -1514,6 +1899,11 @@
    "reason": "injury",
    "injury_type": "Foot",
    "expected_return": null,
+   "evidence": {
+    "said": "Set to miss several months after undergoing foot surgery (12.03)",
+    "reason": "Set to miss several months after undergoing foot surgery (12.03) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1533,6 +1923,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 12-15 (coach's decision)",
+    "reason": "DNP in Rounds 12-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1552,6 +1947,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1571,6 +1971,11 @@
    "reason": "injury",
    "injury_type": "Hamstring",
    "expected_return": null,
+   "evidence": {
+    "said": "Ruled out for Round 15 ( Aggravated previous hamstring injury in Round 6 )",
+    "reason": "Ruled out for Round 15 ( Aggravated previous hamstring injury in Round 6 ) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1590,6 +1995,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-143/",
@@ -1609,6 +2019,11 @@
    "reason": "injury",
    "injury_type": "Quadriceps",
    "expected_return": null,
+   "evidence": {
+    "said": "Out for around a month after suffering a quadriceps muscle injury in a national team game last week (12.02)",
+    "reason": "Out for around a month after suffering a quadriceps muscle injury in a national team game last week (12.02) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1628,6 +2043,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-145/",
@@ -1647,6 +2067,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Out indefinitely, as he's not included in official Euroleague roster",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1666,6 +2091,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 14-15 (coach's decision)",
+    "reason": "DNP in Round 14-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1685,6 +2115,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 15 (coach's decision)",
+    "reason": "DNP in Round 15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1704,6 +2139,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-145/",
@@ -1723,6 +2163,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 1-15 (coach's decision)",
+    "reason": "DNP in Rounds 1-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1742,6 +2187,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-145/",
@@ -1761,6 +2211,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Not included in 12-man roster in Rounds 13-15 (coach's decision)",
+    "reason": "Not included in 12-man roster in Rounds 13-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1780,6 +2235,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Not included in 12-man roster in Round 15 as he traveled to the United States",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1799,6 +2259,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-148/",
@@ -1818,6 +2283,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-145/",
@@ -1837,6 +2307,11 @@
    "reason": "illness",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 15 (illness)",
+    "reason": "DNP in Round 15 (illness) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1856,6 +2331,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 1-15 (coach's decision)",
+    "reason": "DNP in Rounds 1-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1875,6 +2355,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-145/",
@@ -1894,6 +2379,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-145/",
@@ -1913,6 +2403,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Out indefinitely, as he's not included in official Euroleague roster",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1932,6 +2427,11 @@
    "reason": "injury",
    "injury_type": "Ankle",
    "expected_return": null,
+   "evidence": {
+    "said": "Out indefinitely after undergoing ankle surgery on Nov. 10",
+    "reason": "Out indefinitely after undergoing ankle surgery on Nov. 10 Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1951,6 +2451,11 @@
    "reason": "injury",
    "injury_type": "Thigh",
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 8-15 (right thigh injury). Expected to be back on Monday (12.07)",
+    "reason": "DNP in Rounds 8-15 (right thigh injury). Expected to be back on Monday (12.07) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1970,6 +2475,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 10-15 (coach's decision). Played in the domestic league (12.05)",
+    "reason": "DNP in Rounds 10-15 (coach's decision). Played in the domestic league (12.05) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -1989,6 +2499,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2008,6 +2523,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-148/",
@@ -2027,6 +2547,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Not included in 12-man roster in Round 15 after DNP in Round 14 (back)",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2046,6 +2571,11 @@
    "reason": "injury",
    "injury_type": "Oblique",
    "expected_return": null,
+   "evidence": {
+    "said": "Suffered oblique muscle tear (11.09)",
+    "reason": "Suffered oblique muscle tear (11.09) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2065,6 +2595,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 14-15 (undisclosed)",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2084,6 +2619,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Ruled out for Round 15 (coach's decision) after DNP in Rounds 6-14",
+    "reason": "Ruled out for Round 15 (coach's decision) after DNP in Rounds 6-14 Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2103,6 +2643,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-143/",
@@ -2122,6 +2667,11 @@
    "reason": "injury",
    "injury_type": "Abdominal",
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Round 12-15 (muscle strain of his left abdominal wall)",
+    "reason": "DNP in Round 12-15 (muscle strain of his left abdominal wall) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2141,6 +2691,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 2-15 (coach's decision). DNP in the domestic league (12.05)",
+    "reason": "DNP in Rounds 2-15 (coach's decision). DNP in the domestic league (12.05) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2160,6 +2715,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2179,6 +2739,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-149/",
@@ -2198,6 +2763,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2217,6 +2787,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "DNP in Rounds 12-15 (coach's decision)",
+    "reason": "DNP in Rounds 12-15 (coach's decision) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2236,6 +2811,11 @@
    "reason": "coach",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": "Coach's decision. On the injury report for round 15. No details given.",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2255,6 +2835,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-142/",
@@ -2274,6 +2859,11 @@
    "reason": "injury",
    "injury_type": "Knee",
    "expected_return": null,
+   "evidence": {
+    "said": "Out indefinitely, since he stepped away from team practices to improve fitness ( left knee injury )",
+    "reason": "Out indefinitely, since he stepped away from team practices to improve fitness ( left knee injury ) Round 16",
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2293,6 +2883,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "EuroLeague box score",
     "url": "/match/E2026-136/",
@@ -2312,6 +2907,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": null,
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
@@ -2331,6 +2931,11 @@
    "reason": "none",
    "injury_type": null,
    "expected_return": null,
+   "evidence": {
+    "said": "Was registered to 12-man roster in Round 15 but DNP (new signing)",
+    "reason": null,
+    "expected_return": null
+   },
    "source": {
     "name": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",

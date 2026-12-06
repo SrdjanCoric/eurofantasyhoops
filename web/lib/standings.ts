@@ -74,7 +74,7 @@ export function standingsCardProps(data: SiteData, crest: (file: string | null) 
     rounds,
     firstRound: data.status.next_round ?? rounds.at(-1)?.round ?? null,
     summary:
-      afterRound === null || !leader ? "No games played yet" : `${leader.team.name} lead at ${leader.wins}–${leader.losses}`,
+      afterRound === null || !leader ? "No games played yet" : `${leader.team.name} lead at ${countText(leader.wins)}–${countText(leader.losses)}`,
   };
 }
 
@@ -90,7 +90,10 @@ export function diffText(diff: number | null): string {
   return diff > 0 ? `+${numberText(diff, 1)}` : numberText(diff, 1);
 }
 
-export const recordText = (r: WinLoss) => `${r.wins}-${r.losses}`;
+/** A win or loss count, or "–" when the build's accuracy checks hid it. */
+export const countText = (n: number | null) => (n === null ? "–" : String(n));
+
+export const recordText = (r: WinLoss) => `${countText(r.wins)}-${countText(r.losses)}`;
 
 export const streakText = (s: OverallRow["streak"]) => (s === null ? "–" : `${s.result}${s.length}`);
 
@@ -103,9 +106,10 @@ export function zoneClass(position: number): "z1" | "z2" | undefined {
 
 export type FullColumn = "team" | "w" | "l" | "pct" | "home" | "away" | "pf" | "pa" | "diff" | "streak" | "form";
 
-const share = (r: WinLoss) => (r.wins + r.losses === 0 ? 0 : r.wins / (r.wins + r.losses));
-// A per-game number a club with no games does not have sorts below every real one.
+// A per-game number a club with no games does not have, or a hidden count, sorts below every real one.
 const orLowest = (n: number | null) => (n === null ? -Infinity : n);
+const share = (r: WinLoss) =>
+  r.wins === null || r.losses === null ? -Infinity : r.wins + r.losses === 0 ? 0 : r.wins / (r.wins + r.losses);
 
 /** The value a Full table column sorts by; the highest goes on top at the first click. */
 export function sortValue(row: OverallRow, column: FullColumn): number {
@@ -113,9 +117,9 @@ export function sortValue(row: OverallRow, column: FullColumn): number {
     case "team":
       return -row.position;
     case "w":
-      return row.wins;
+      return orLowest(row.wins);
     case "l":
-      return row.losses;
+      return orLowest(row.losses);
     case "pct":
       return row.pct ?? 0;
     case "home":

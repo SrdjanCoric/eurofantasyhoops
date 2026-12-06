@@ -112,7 +112,7 @@ function countCell(counts: BoxCounts, key: Exclude<Key, "name" | "seconds" | "fp
     case "pir":
       return (
         <td key={key}>
-          <span className="pirchip">{whole(counts.pir)}</span>
+          {counts.pir === null ? NONE : <span className="pirchip">{whole(counts.pir)}</span>}
         </td>
       );
     default:
@@ -143,7 +143,7 @@ function PlayerCell({ row, column }: { row: BoxRow; column: Key }) {
     case "fpt":
       return (
         <td>
-          <b>{oneDecimal(row.fpt)}</b>
+          <b>{row.fpt === null ? NONE : oneDecimal(row.fpt)}</b>
         </td>
       );
     case "plusMinus":

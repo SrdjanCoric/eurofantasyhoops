@@ -72,7 +72,7 @@ describe("checking the data files against the committed schemas", () => {
   it("checks standings.json and names a wrong number in it", () => {
     const dir = copyOfSample();
     editJson(path.join(dir, "standings.json"), (data) => (data.tables.all[0].wins = "11"));
-    expect(checkSiteData(dir)).toEqual(["standings.json: at /tables/all/0/wins must be integer"]);
+    expect(checkSiteData(dir)).toEqual(["standings.json: at /tables/all/0/wins must be integer,null"]);
     rmSync(path.join(dir, "standings.json"));
     expect(checkSiteData(dir)).toEqual(["standings.json: the file is missing"]);
   });

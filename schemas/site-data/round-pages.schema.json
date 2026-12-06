@@ -5,8 +5,9 @@
   "description": "What each finished round's page shows beyond games.json and round-awards.json: its top fantasy scorers and its most fantasy points per credit. A player's numbers in a round are the sums of his lines with minutes above 0 in its played games (a double round counts both); his club is the one he played for in it.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["rounds"],
+  "required": ["value_min_minutes", "rounds"],
   "properties": {
+    "value_min_minutes": {"type": "integer", "minimum": 1, "description": "Minutes a player needs in the round for the best_value list, which the card reads."},
     "rounds": {
       "type": "array",
       "items": {"$ref": "#/$defs/round"},

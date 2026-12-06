@@ -249,9 +249,9 @@ def test_an_award_whose_highest_value_is_0_or_below_has_no_winner():
 
 
 def test_with_no_finished_round_the_list_of_rounds_is_empty():
-    assert build([game(1, 1, played=False)], []) == {"rounds": []}
-    assert build([game(1, 1), game(2, 1, played=False)], [ln("A", 1, 1, pir=5)]) == {"rounds": []}
-    assert build([], []) == {"rounds": []}
+    assert build([game(1, 1, played=False)], []) == {"value_min_minutes": 15, "rounds": []}
+    assert build([game(1, 1), game(2, 1, played=False)], [ln("A", 1, 1, pir=5)]) == {"value_min_minutes": 15, "rounds": []}
+    assert build([], []) == {"value_min_minutes": 15, "rounds": []}
 
 
 def test_rounds_are_in_round_order_and_each_award_is_written_with_its_fields_in_a_fixed_order():
@@ -271,13 +271,14 @@ def test_rounds_are_in_round_order_and_each_award_is_written_with_its_fields_in_
 
 def _full_doc() -> dict:
     award = lambda key, value: {"key": key, "winners": ["A"], "value": value}  # noqa: E731
-    return {"rounds": [{"round": 1, "awards": [award(k, 2.5 if k == "best_value" else 3) for k in KEYS]}]}
+    return {"value_min_minutes": 15, "rounds": [{"round": 1, "awards": [award(k, 2.5 if k == "best_value" else 3) for k in KEYS]}]}
 
 
 @pytest.mark.parametrize(
     "edit",
     [
         lambda d: d.update(extra=1),
+        lambda d: d.pop("value_min_minutes"),
         lambda d: d["rounds"][0].update(extra=1),
         lambda d: d["rounds"][0]["awards"].pop(),
         lambda d: d["rounds"][0]["awards"][0].update(key="debutant"),

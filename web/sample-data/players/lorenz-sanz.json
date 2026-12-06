@@ -100,6 +100,7 @@
    "steals": 0.0,
    "blocks": 0.0,
    "fantasy_points": 1.0,
+   "fantasy_points_computed": true,
    "won": false,
    "started": false,
    "turnovers": 0.0,

@@ -30,14 +30,18 @@ export type GameEntry = {
   opponent: string;
   home: boolean;
   minutes: number;
-  pir: number;
+  /** Null when the build's accuracy checks hid it. */
+  pir: number | null;
   points: number;
   rebounds: number;
   assists: number;
   steals: number;
   blocks: number;
   // Optional: an export from before these fields shows a dash for each.
-  fantasy_points?: number;
+  /** Null when the build's accuracy checks hid it. */
+  fantasy_points?: number | null;
+  /** True when the fantasy game has not scored the game and the figure is computed from PIR. */
+  fantasy_points_computed?: boolean;
   won?: boolean;
   started?: boolean;
   turnovers?: number;
@@ -161,7 +165,7 @@ export function gamesCardProps(games: GameEntry[], clubs: Club[]): GamesCardProp
   return {
     rows,
     summary: last
-      ? `Last: R${last.round} ${last.home ? "vs" : "at"} ${last.abbreviation} · ${whole(Math.round(last.pir))} PIR, ${whole(Math.round(last.points))} PTS`
+      ? `Last: R${last.round} ${last.home ? "vs" : "at"} ${last.abbreviation} · ${last.pir === null ? MISSING : whole(Math.round(last.pir))} PIR, ${whole(Math.round(last.points))} PTS`
       : NO_GAMES.replace(/\.$/, ""),
   };
 }

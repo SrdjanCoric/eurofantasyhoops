@@ -95,6 +95,18 @@ describe("a club's box score", () => {
     expect(cells(card(doc).querySelector("tfoot tr")!).slice(7, 16)).toEqual(["–", "–", "12", "6", "9", "3", "–", "–", "–"]);
   });
 
+  it("shows a dash for a PIR or fantasy points the build's accuracy checks hid", () => {
+    const doc = builtMatch(
+      matchProps(FINAL, undefined, (box) => {
+        box.home.players![0].pir = null;
+        box.home.players![0].fantasy_points = null;
+      }),
+    );
+    const diarra = [...card(doc).querySelectorAll("tbody tr")].find((tr) => cells(tr)[0] === "Aliou Diarra")!;
+    expect(cells(diarra).slice(16)).toEqual(["–", "–"]);
+    expect(diarra.querySelector(".pirchip")).toBeNull();
+  });
+
   it("has the footnote under the second card", () => {
     const doc = builtMatch(matchProps(FINAL));
     const foot = card(doc, AWAY).nextElementSibling!;

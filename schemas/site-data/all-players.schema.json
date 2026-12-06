@@ -117,16 +117,25 @@
             "description": "Games played this season: games he was on court in."
           },
           "fantasy_points": {
-            "type": "number",
-            "description": "Mean fantasy points per game: PIR, plus a tenth of its size in a win."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Mean fantasy points per game: PIR, plus a tenth of its size in a win. Null when it fails its accuracy check (shown as –)."
           },
           "last3": {
-            "type": "number",
-            "description": "Mean fantasy points of his last 3 games by tip-off, or of all his games when fewer."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Mean fantasy points of his last 3 games by tip-off, or of all his games when fewer. Null when it fails its accuracy check (shown as –)."
           },
           "last5": {
-            "type": "number",
-            "description": "Mean fantasy points of his last 5 games by tip-off, or of all his games when fewer."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Mean fantasy points of his last 5 games by tip-off, or of all his games when fewer. Null when it fails its accuracy check (shown as –)."
           },
           "points_per_credit": {
             "type": [
@@ -150,88 +159,142 @@
             "description": "His season fantasy points divided by his season minutes on court, times 30, or null below 8 games played or with no minutes."
           },
           "minutes": {
-            "type": "number",
-            "description": "Minutes per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Minutes per game. Null when it fails its accuracy check (shown as –)."
           },
           "pir": {
-            "type": "number",
-            "description": "PIR per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "PIR per game. Null when it fails its accuracy check (shown as –)."
           },
           "points": {
-            "type": "number",
-            "description": "Points per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Points per game. Null when it fails its accuracy check (shown as –)."
           },
           "rebounds": {
-            "type": "number",
-            "description": "Rebounds per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Rebounds per game. Null when it fails its accuracy check (shown as –)."
           },
           "off_rebounds": {
-            "type": "number",
-            "description": "Offensive rebounds per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Offensive rebounds per game. Null when it fails its accuracy check (shown as –)."
           },
           "def_rebounds": {
-            "type": "number",
-            "description": "Defensive rebounds per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Defensive rebounds per game. Null when it fails its accuracy check (shown as –)."
           },
           "assists": {
-            "type": "number",
-            "description": "Assists per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Assists per game. Null when it fails its accuracy check (shown as –)."
           },
           "steals": {
-            "type": "number",
-            "description": "Steals per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Steals per game. Null when it fails its accuracy check (shown as –)."
           },
           "blocks": {
-            "type": "number",
-            "description": "Blocks per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Blocks per game. Null when it fails its accuracy check (shown as –)."
           },
           "turnovers": {
-            "type": "number",
-            "description": "Turnovers per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Turnovers per game. Null when it fails its accuracy check (shown as –)."
           },
           "fouls": {
-            "type": "number",
-            "description": "Fouls committed per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Fouls committed per game. Null when it fails its accuracy check (shown as –)."
           },
           "fouls_drawn": {
-            "type": "number",
-            "description": "Fouls drawn per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Fouls drawn per game. Null when it fails its accuracy check (shown as –)."
           },
           "points_per_shot": {
             "type": ["number", "null"],
             "description": "(2 x total 2PM + 3 x total 3PM) / (total 2PA + total 3PA); null with no field-goal attempt, never 0."
           },
           "two_made": {
-            "type": "number",
-            "description": "Two-pointers made per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Two-pointers made per game. Null when it fails its accuracy check (shown as –)."
           },
           "two_attempted": {
-            "type": "number",
-            "description": "Two-pointers tried per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Two-pointers tried per game. Null when it fails its accuracy check (shown as –)."
           },
           "two_pct": {
             "type": ["number", "null"],
             "description": "100 x total made / total tried; null with no attempt, never 0."
           },
           "three_made": {
-            "type": "number",
-            "description": "Three-pointers made per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Three-pointers made per game. Null when it fails its accuracy check (shown as –)."
           },
           "three_attempted": {
-            "type": "number",
-            "description": "Three-pointers tried per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Three-pointers tried per game. Null when it fails its accuracy check (shown as –)."
           },
           "three_pct": {
             "type": ["number", "null"],
             "description": "100 x total made / total tried; null with no attempt, never 0."
           },
           "ft_made": {
-            "type": "number",
-            "description": "Free throws made per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Free throws made per game. Null when it fails its accuracy check (shown as –)."
           },
           "ft_attempted": {
-            "type": "number",
-            "description": "Free throws tried per game."
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Free throws tried per game. Null when it fails its accuracy check (shown as –)."
           },
           "ft_pct": {
             "type": ["number", "null"],

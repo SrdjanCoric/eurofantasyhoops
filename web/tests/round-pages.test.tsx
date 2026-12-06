@@ -66,8 +66,8 @@ describe("which /round/<n>/ pages are built", () => {
   it("makes only the placeholder, which the build deletes, with no finished round and no next round", async () => {
     const dir = dataDirWith((d) => {
       noPreview(d);
-      d.roundPages = { rounds: [] };
-      d.roundAwards = { rounds: [] };
+      d.roundPages = { value_min_minutes: 15, rounds: [] };
+      d.roundAwards = { value_min_minutes: 15, rounds: [] };
     });
     expect(await generateStaticParams()).toEqual([{ n: NO_ROUND_PARAM }]);
     const out = mkdtempSync(path.join(os.tmpdir(), "efh-out-"));

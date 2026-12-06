@@ -22,7 +22,7 @@ from test_site_match_header import game
 SCHEMA = json.loads((test_site_data.SCHEMAS / "box-score.schema.json").read_text(encoding="utf-8"))
 ROW = ["player", "starter", "seconds", "points", "two_made", "two_attempted", "three_made", "three_attempted",
        "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir",
-       "fouls", "fouls_drawn", "off_rebounds", "def_rebounds", "fantasy_points", "plus_minus"]
+       "fouls", "fouls_drawn", "off_rebounds", "def_rebounds", "fantasy_points", "fantasy_points_computed", "plus_minus"]
 TEAM = ["points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made",
         "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir",
         "fouls", "fouls_drawn", "off_rebounds", "def_rebounds"]
@@ -101,7 +101,7 @@ def test_a_row_carries_the_lines_own_numbers_minutes_in_whole_seconds_and_fantas
         "player": codes[0], "starter": True, "seconds": 1476, "points": 17, "two_made": 4, "two_attempted": 7,
         "three_made": 2, "three_attempted": 5, "free_throws_made": 3, "free_throws_attempted": 4, "rebounds": 6,
         "assists": 3, "steals": 2, "turnovers": 1, "blocks": 1, "pir": -5, "fouls": 4, "fouls_drawn": 5,
-        "off_rebounds": 2, "def_rebounds": 4, "fantasy_points": -4.5, "plus_minus": -7,
+        "off_rebounds": 2, "def_rebounds": 4, "fantasy_points": -4.5, "fantasy_points_computed": True, "plus_minus": -7,
     }
     loser, unknown = files["home"]["players"]
     assert (loser["starter"], loser["seconds"], loser["pir"], loser["fantasy_points"]) == (False, 1415, 15, 15.0)
@@ -191,7 +191,7 @@ def test_the_command_says_how_many_box_scores_it_wrote(league, tmp_path, capsys)
     assert test_site_data.run(tmp_path) == 0
 
     said = " ".join(capsys.readouterr().out.split())
-    assert "head-to-head.json and 70 player files, 70 shot files, 70 on/off files and 22 box scores to" in said
+    assert "head-to-head.json, accuracy-warnings.json and 70 player files, 70 shot files, 70 on/off files and 22 box scores to" in said
 
 
 def test_the_committed_sample_has_a_checked_box_score_per_final_game_and_its_points_add_up():

@@ -24,6 +24,11 @@ describe("the standings card's Table tab", () => {
     expect(rows().map((r) => text(r.cells[0]))).toEqual(data.standings.tables.all.map((r) => names().get(r.club)));
   });
 
+  it("shows a dash for a win or loss count the build's accuracy checks hid", () => {
+    const { rows } = renderCard(sampleProps((d) => Object.assign(d.standings.tables.all[0], { wins: null, losses: null })));
+    expect([...rows()[0].cells].slice(1, 3).map((c) => c.textContent)).toEqual(["–", "–"]);
+  });
+
   it("shows crest and short name linked to the club page, then W, L, % and the form squares", () => {
     const { rows, tablePanel } = renderCard(sampleProps((d) => (d.clubs.find((c) => c.code === "OLY")!.crest_file = "images/clubs/OLY.png")));
     expect([...tablePanel().querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Team", "W", "L", "%", "Form"]);

@@ -25,6 +25,7 @@
     "off_rebounds": 0,
     "def_rebounds": 3,
     "fantasy_points": 38.5,
+    "fantasy_points_computed": false,
     "plus_minus": 37
    },
    {
@@ -49,6 +50,7 @@
     "off_rebounds": 0,
     "def_rebounds": 3,
     "fantasy_points": 38.5,
+    "fantasy_points_computed": false,
     "plus_minus": 21
    },
    {
@@ -73,6 +75,7 @@
     "off_rebounds": 1,
     "def_rebounds": 4,
     "fantasy_points": 27.5,
+    "fantasy_points_computed": false,
     "plus_minus": 39
    },
    {
@@ -97,6 +100,7 @@
     "off_rebounds": 1,
     "def_rebounds": 6,
     "fantasy_points": 17.6,
+    "fantasy_points_computed": false,
     "plus_minus": 30
    },
    {
@@ -121,6 +125,7 @@
     "off_rebounds": 1,
     "def_rebounds": 6,
     "fantasy_points": 16.5,
+    "fantasy_points_computed": false,
     "plus_minus": -9
    },
    {
@@ -145,6 +150,7 @@
     "off_rebounds": 2,
     "def_rebounds": 1,
     "fantasy_points": 13.2,
+    "fantasy_points_computed": false,
     "plus_minus": -5
    },
    {
@@ -169,6 +175,7 @@
     "off_rebounds": 0,
     "def_rebounds": 3,
     "fantasy_points": 6.6,
+    "fantasy_points_computed": false,
     "plus_minus": 20
    },
    {
@@ -193,6 +200,7 @@
     "off_rebounds": 0,
     "def_rebounds": 0,
     "fantasy_points": 2.2,
+    "fantasy_points_computed": false,
     "plus_minus": 10
    },
    {
@@ -217,6 +225,7 @@
     "off_rebounds": 0,
     "def_rebounds": 0,
     "fantasy_points": 2.2,
+    "fantasy_points_computed": false,
     "plus_minus": -4
    },
    {
@@ -241,6 +250,7 @@
     "off_rebounds": 0,
     "def_rebounds": 2,
     "fantasy_points": -0.9,
+    "fantasy_points_computed": false,
     "plus_minus": 11
    }
   ],
@@ -289,6 +299,7 @@
     "off_rebounds": 1,
     "def_rebounds": 2,
     "fantasy_points": 18.0,
+    "fantasy_points_computed": false,
     "plus_minus": -17
    },
    {
@@ -313,6 +324,7 @@
     "off_rebounds": 0,
     "def_rebounds": 1,
     "fantasy_points": 17.0,
+    "fantasy_points_computed": false,
     "plus_minus": -24
    },
    {
@@ -337,6 +349,7 @@
     "off_rebounds": 0,
     "def_rebounds": 1,
     "fantasy_points": 14.0,
+    "fantasy_points_computed": false,
     "plus_minus": -7
    },
    {
@@ -361,6 +374,7 @@
     "off_rebounds": 2,
     "def_rebounds": 4,
     "fantasy_points": 13.0,
+    "fantasy_points_computed": false,
     "plus_minus": -18
    },
    {
@@ -385,6 +399,7 @@
     "off_rebounds": 0,
     "def_rebounds": 1,
     "fantasy_points": 10.0,
+    "fantasy_points_computed": false,
     "plus_minus": -15
    },
    {
@@ -409,6 +424,7 @@
     "off_rebounds": 0,
     "def_rebounds": 4,
     "fantasy_points": 9.0,
+    "fantasy_points_computed": false,
     "plus_minus": 1
    },
    {
@@ -433,6 +449,7 @@
     "off_rebounds": 2,
     "def_rebounds": 4,
     "fantasy_points": 6.0,
+    "fantasy_points_computed": false,
     "plus_minus": -8
    },
    {
@@ -457,6 +474,7 @@
     "off_rebounds": 1,
     "def_rebounds": 0,
     "fantasy_points": 2.0,
+    "fantasy_points_computed": false,
     "plus_minus": -7
    },
    {
@@ -481,6 +499,7 @@
     "off_rebounds": 0,
     "def_rebounds": 0,
     "fantasy_points": 1.0,
+    "fantasy_points_computed": false,
     "plus_minus": -25
    },
    {
@@ -505,6 +524,7 @@
     "off_rebounds": 0,
     "def_rebounds": 0,
     "fantasy_points": 1.0,
+    "fantasy_points_computed": false,
     "plus_minus": 1
    },
    {
@@ -529,6 +549,7 @@
     "off_rebounds": 1,
     "def_rebounds": 2,
     "fantasy_points": 0.0,
+    "fantasy_points_computed": false,
     "plus_minus": -28
    },
    {
@@ -553,6 +574,7 @@
     "off_rebounds": 0,
     "def_rebounds": 0,
     "fantasy_points": -1.0,
+    "fantasy_points_computed": false,
     "plus_minus": -3
    }
   ],

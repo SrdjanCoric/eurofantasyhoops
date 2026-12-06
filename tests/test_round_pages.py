@@ -54,7 +54,7 @@ def test_every_round_with_awards_gets_an_entry_and_no_other_round_does():
 
 
 def test_with_no_finished_round_the_list_is_empty():
-    assert build([game(1, 1, played=False)], []) == {"rounds": []}
+    assert build([game(1, 1, played=False)], []) == {"value_min_minutes": 15, "rounds": []}
 
 
 # --- Top fantasy scorers -------------------------------------------------------------------
@@ -185,13 +185,15 @@ def test_rounds_are_in_round_order_with_fields_in_a_fixed_order_and_pass_the_sch
 def _full_doc() -> dict:
     scorer = {"player_code": "A", "rank": 1, "club": "VIR", "fantasy_points": 22.0, "pir": 20, "minutes": 30.5}
     value = {"player_code": "A", "rank": 1, "club": "VIR", "fantasy_points": 22.0, "credits": 10.0, "ratio": 2.2}
-    return {"rounds": [{"round": 1, "top_scorers": [scorer], "best_value": [value]}]}
+    return {"value_min_minutes": 15, "rounds": [{"round": 1, "top_scorers": [scorer], "best_value": [value]}]}
 
 
 @pytest.mark.parametrize(
     "edit",
     [
         lambda d: d.update(extra=1),
+        lambda d: d.pop("value_min_minutes"),
+        lambda d: d.update(value_min_minutes=0),
         lambda d: d["rounds"][0].update(extra=1),
         lambda d: d["rounds"][0].update(round=0),
         lambda d: d["rounds"][0]["top_scorers"][0].update(rank=0),

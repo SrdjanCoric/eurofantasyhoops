@@ -639,11 +639,12 @@ def cmd_identity_check(args: argparse.Namespace) -> int:
 
 def cmd_site_data(args: argparse.Namespace) -> int:
     """Write the data files the public site is built from; changes no tracked file."""
+    import dataclasses
     from datetime import date, datetime, timezone
     from pathlib import Path
 
-    from . import (box_scores, domestic, earlier_seasons, identity, injury_list, onoff_files, overrides, playbyplay,
-                   shot_map, shots, site_data, site_images)
+    from . import (accuracy, box_scores, domestic, earlier_seasons, identity, injury_list, onoff_files, overrides,
+                   playbyplay, shot_map, shots, site_data, site_images)
 
     try:
         images = site_images.enabled()
@@ -673,17 +674,32 @@ def cmd_site_data(args: argparse.Namespace) -> int:
         console.print(f"[red]{error}[/red]", soft_wrap=True)
         console.print("[red]Nothing written[/red]", soft_wrap=True)
         return 1
+    now = datetime.now(timezone.utc)
     try:
-        files = site_data.build(
-            state, identity_doc, club_table, now=datetime.now(timezone.utc), injuries=injuries, earlier=earlier,
-            shots=season_shots, rebuilt=rebuilt, domestic=leagues, say=lambda line: console.print(line, soft_wrap=True, markup=False),
-        )
+        def build(league_state, say) -> dict:
+            return site_data.build(
+                league_state, identity_doc, club_table, now=now, injuries=injuries, earlier=earlier,
+                shots=season_shots, rebuilt=rebuilt, domestic=leagues, say=say,
+            )
+
+        def rebuild(lines) -> dict:
+            return build(dataclasses.replace(state, gamelog=lines), lambda line: None)
+
+        files = build(state, lambda line: console.print(line, soft_wrap=True, markup=False))
+        site_data.check(files)
+        warnings = accuracy.run(files, accuracy.sources(state, now.date()), accuracy.load_exceptions(),
+                                rebuild=rebuild)
+        files[accuracy.WARNINGS_FILE] = {"warnings": warnings}
+        # A repair must leave every file in its schema; one that does not is refused like any other.
         site_data.check(files)
     except site_data.Refusal as refusal:
         for problem in refusal.problems:
             console.print(problem, soft_wrap=True, markup=False)
         console.print(f"[red]Nothing written: {len(refusal.problems)} problems[/red]", soft_wrap=True)
         return 1
+    for warning in warnings:
+        console.print(f"Accuracy warning · {warning['check']} · {warning['item']}: shown {warning['shown']!r}, "
+                      f"expected {warning['expected']!r}", soft_wrap=True, markup=False)
     out = Path(args.out)
     if images:
         saved, failed = site_images.save(files, state, out, lambda line: print(line, file=sys.stderr))

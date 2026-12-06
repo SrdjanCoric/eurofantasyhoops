@@ -55,12 +55,13 @@ export type Status = {
   leaders: { code: string; avg_pir: number; games: number }[];
 };
 export type GameResult = "W" | "L";
-export type WinLoss = { wins: number; losses: number };
+/** Wins and losses are null when the build's accuracy checks found they were not the counted results. */
+export type WinLoss = { wins: number | null; losses: number | null };
 export type VenueRow = {
   club: string;
   position: number;
-  wins: number;
-  losses: number;
+  wins: number | null;
+  losses: number | null;
   pct: number | null;
   form: GameResult[];
 };
@@ -86,14 +87,18 @@ export type RoundCardsData = {
 };
 export type AwardKey = "mvp" | "on_fire" | "guardian" | "conductor" | "rebounder" | "best_value";
 export type RoundAwardsData = {
+  /** The minutes a player needs in the round to take the best-value award. */
+  value_min_minutes: number;
   rounds: { round: number; awards: { key: AwardKey; winners: string[]; value: number | null }[] }[];
 };
 /** round-pages.json: each finished round's top fantasy scorers and fantasy points per credit, in round order. */
 export type RoundPagesData = {
+  /** The minutes a player needs in the round to be on the best-value list. */
+  value_min_minutes: number;
   rounds: {
     round: number;
     top_scorers: { player_code: string; rank: number; club: string; fantasy_points: number; pir: number; minutes: number }[];
-    /** Null when no player with 15 or more minutes has a price for the round. */
+    /** Null when no player with value_min_minutes or more minutes has a price for the round. */
     best_value: { player_code: string; rank: number; club: string; fantasy_points: number; credits: number; ratio: number }[] | null;
   }[];
 };
@@ -150,6 +155,7 @@ export type InjuryPageRow = {
 };
 export type InjuryPageData = { rows: InjuryPageRow[] };
 /** One row of all-players.json: a player's season numbers, unrounded (see its schema). */
+/** The per-game averages are null when the build's accuracy checks hid them. */
 export type AllPlayersRow = {
   code: string;
   position: "G" | "F" | "C" | null;
@@ -158,33 +164,33 @@ export type AllPlayersRow = {
   credits: number | null;
   ownership_pct: number | null;
   games: number;
-  fantasy_points: number;
-  last3: number;
-  last5: number;
+  fantasy_points: number | null;
+  last3: number | null;
+  last5: number | null;
   points_per_credit: number | null;
   last5_per_credit: number | null;
   fantasy_points_per_30: number | null;
-  minutes: number;
-  pir: number;
-  points: number;
-  rebounds: number;
-  off_rebounds: number;
-  def_rebounds: number;
-  assists: number;
-  steals: number;
-  blocks: number;
-  turnovers: number;
-  fouls: number;
-  fouls_drawn: number;
+  minutes: number | null;
+  pir: number | null;
+  points: number | null;
+  rebounds: number | null;
+  off_rebounds: number | null;
+  def_rebounds: number | null;
+  assists: number | null;
+  steals: number | null;
+  blocks: number | null;
+  turnovers: number | null;
+  fouls: number | null;
+  fouls_drawn: number | null;
   points_per_shot: number | null;
-  two_made: number;
-  two_attempted: number;
+  two_made: number | null;
+  two_attempted: number | null;
   two_pct: number | null;
-  three_made: number;
-  three_attempted: number;
+  three_made: number | null;
+  three_attempted: number | null;
   three_pct: number | null;
-  ft_made: number;
-  ft_attempted: number;
+  ft_made: number | null;
+  ft_attempted: number | null;
   ft_pct: number | null;
   true_shooting_pct: number | null;
   effective_fg_pct: number | null;
@@ -406,8 +412,20 @@ export type BoxScoreCounts = {
   off_rebounds?: number;
   def_rebounds?: number;
 };
-/** A player who played: time in whole seconds, his fantasy points to one decimal, and his plus-minus (null when the feed did not give it). */
-export type BoxScoreRow = BoxScoreCounts & { player: string; starter: boolean; seconds: number; fantasy_points: number; plus_minus?: number | null };
+/**
+ * A player who played: time in whole seconds, his fantasy points to one decimal (computed from PIR
+ * when fantasy_points_computed), and his plus-minus (null when the feed did not give it). PIR and
+ * fantasy points are null when the build's accuracy checks hid them.
+ */
+export type BoxScoreRow = Omit<BoxScoreCounts, "pir"> & {
+  player: string;
+  starter: boolean;
+  seconds: number;
+  pir: number | null;
+  fantasy_points: number | null;
+  fantasy_points_computed?: boolean;
+  plus_minus?: number | null;
+};
 /** One club of a box score; `players` (in the page's first order) and `team` are null when none has been read yet. */
 export type BoxScoreSide = { club: string; players: BoxScoreRow[] | null; team: BoxScoreCounts | null };
 /** box-scores/<game id>.json: one final game's box score (see box-score.schema.json). */

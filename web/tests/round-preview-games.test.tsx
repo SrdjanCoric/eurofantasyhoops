@@ -55,7 +55,7 @@ describe("the two routes", () => {
 
   it("builds no /round/<n>/ page with no round scheduled and none finished: the placeholder page is not found and the build deletes it", async () => {
     const dir = dataDirWith((d) => Object.assign(d, { round: null, games: [], difficulty: [], key_games: [], absences: [] }));
-    writeFileSync(path.join(dir, "round-pages.json"), JSON.stringify({ rounds: [] }));
+    writeFileSync(path.join(dir, "round-pages.json"), JSON.stringify({ value_min_minutes: 15, rounds: [] }));
     const out = mkdtempSync(path.join(os.tmpdir(), "efh-out-"));
     try {
       expect(await generateStaticParams()).toEqual([{ n: NO_ROUND_PARAM }]);

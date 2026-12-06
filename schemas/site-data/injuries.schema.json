@@ -32,7 +32,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["player_code", "club", "status", "note", "rounds", "open_ended", "reason", "injury_type", "expected_return", "source", "updated"],
+        "required": ["player_code", "club", "status", "note", "rounds", "open_ended", "reason", "injury_type", "expected_return", "evidence", "source", "updated"],
         "properties": {
           "player_code": {"type": "string", "minLength": 1, "description": "League player code; name, position, photo and page come from players.json."},
           "club": {"type": "string", "minLength": 1, "description": "League club code."},
@@ -43,6 +43,17 @@
           "reason": {"enum": ["injury", "illness", "coach", "none"], "description": "Why he is listed, when a source says."},
           "injury_type": {"type": ["string", "null"], "description": "A short label such as Ankle; null when unknown."},
           "expected_return": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/expected_return"}], "description": "When he is expected back; null when nothing is known."},
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["said", "reason", "expected_return"],
+            "description": "The linked source's own words behind the entry. A reason or return with no words behind it fails the accuracy check and is dropped.",
+            "properties": {
+              "said": {"type": ["string", "null"], "description": "What the source says about him (a comment, an injury cell, a manual note); null when it says nothing."},
+              "reason": {"type": ["string", "null"], "description": "The words reason and injury_type were read from; null when both are none."},
+              "expected_return": {"type": ["string", "null"], "description": "The words expected_return was read from; null when it is null."}
+            }
+          },
           "source": {
             "type": "object",
             "additionalProperties": false,

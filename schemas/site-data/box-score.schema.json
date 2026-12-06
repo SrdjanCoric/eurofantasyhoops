@@ -33,7 +33,7 @@
     "row": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player", "starter", "seconds", "points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir", "fouls", "fouls_drawn", "off_rebounds", "def_rebounds", "fantasy_points", "plus_minus"],
+      "required": ["player", "starter", "seconds", "points", "two_made", "two_attempted", "three_made", "three_attempted", "free_throws_made", "free_throws_attempted", "rebounds", "assists", "steals", "turnovers", "blocks", "pir", "fouls", "fouls_drawn", "off_rebounds", "def_rebounds", "fantasy_points", "fantasy_points_computed", "plus_minus"],
       "properties": {
         "player": {"type": "string", "minLength": 1, "description": "League player code."},
         "starter": {"type": "boolean", "description": "In the starting five."},
@@ -50,12 +50,13 @@
         "steals": {"type": "integer", "minimum": 0},
         "turnovers": {"type": "integer", "minimum": 0},
         "blocks": {"type": "integer", "minimum": 0},
-        "pir": {"type": "integer", "description": "The league's PIR for the game."},
+        "pir": {"type": ["integer", "null"], "description": "The league's PIR for the game; null when it fails the PIR accuracy check (shown as –)."},
         "fouls": {"type": "integer", "minimum": 0, "description": "Fouls committed."},
         "fouls_drawn": {"type": "integer", "minimum": 0},
         "off_rebounds": {"type": "integer", "minimum": 0},
         "def_rebounds": {"type": "integer", "minimum": 0},
-        "fantasy_points": {"type": "number", "description": "PIR, plus 10% of its size when his club won, one decimal."},
+        "fantasy_points": {"type": ["number", "null"], "description": "The fantasy game's own score of the line, or, before it has scored it, PIR plus 10% of its size when his club won; one decimal. Null when it fails its accuracy check (shown as –)."},
+        "fantasy_points_computed": {"type": "boolean", "description": "True when the fantasy game has not scored the line yet, so fantasy_points is the rule worked out here; false when it is the game's own score."},
         "plus_minus": {"type": ["integer", "null"], "description": "Points difference while he was on court; null when the feed does not give it (0 is a real plus-minus)."}
       }
     },

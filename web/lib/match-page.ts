@@ -103,11 +103,12 @@ export type BoxCounts = {
   blocks: number;
   fouls: number | null;
   fouls_drawn: number | null;
-  pir: number;
+  /** Null on a player row whose PIR the build's accuracy checks hid. */
+  pir: number | null;
 };
 
-/** `plusMinus` is null when the feed did not give it or the export is older than the field. */
-export type BoxRow = BoxCounts & { code: string; name: string; href: string; starter: boolean; seconds: number; fpt: number; plusMinus: number | null };
+/** `plusMinus` is null when the feed did not give it or the export is older than the field; `fpt` when the build's accuracy checks hid it. */
+export type BoxRow = BoxCounts & { code: string; name: string; href: string; starter: boolean; seconds: number; fpt: number | null; plusMinus: number | null };
 
 /** One club's box score; `rows` (in the first order) and `team` are null when it has not arrived yet. */
 export type BoxScoreCard = {
@@ -597,7 +598,7 @@ export function updatedText(at: string | null, timeZone: string | undefined): st
 
 const pair = (made: number, attempted: number): MadeAttempted => ({ made, attempted });
 
-function boxCounts(c: BoxScoreCounts): BoxCounts {
+function boxCounts(c: Omit<BoxScoreCounts, "pir"> & { pir: number | null }): BoxCounts {
   return {
     points: c.points,
     two: pair(c.two_made, c.two_attempted),
@@ -629,7 +630,9 @@ function boxScoreCard(data: SiteData, side: BoxScoreSide, club: MatchClub, start
     return [{ ...boxCounts(r), code: r.player, name: p.name, href: `/player/${p.slug}/`, starter: r.starter, seconds: r.seconds, fpt: r.fantasy_points, plusMinus: r.plus_minus ?? null }];
   });
   const top = rows[0];
-  const summary = top ? `${players.get(top.code)!.surname} ${numberText(top.fpt, 1)} fantasy pts · ${signedWhole(top.pir)} PIR` : "No players listed";
+  const summary = top
+    ? `${players.get(top.code)!.surname} ${top.fpt === null ? DASH : numberText(top.fpt, 1)} fantasy pts · ${top.pir === null ? DASH : signedWhole(top.pir)} PIR`
+    : "No players listed";
   return { id, club, starts, summary, rows, team: boxCounts(side.team) };
 }
 

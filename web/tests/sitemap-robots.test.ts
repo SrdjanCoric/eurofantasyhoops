@@ -50,7 +50,7 @@ describe("the sitemap", () => {
   it("lists no round page while no round is finished or scheduled", () => {
     const paths = sitemapPaths(sampleData((d) => {
       d.roundPreview.round = null;
-      d.roundPages = { rounds: [] };
+      d.roundPages = { value_min_minutes: 15, rounds: [] };
     }));
     expect(paths.filter((p) => p.startsWith("/round/"))).toEqual([]);
   });

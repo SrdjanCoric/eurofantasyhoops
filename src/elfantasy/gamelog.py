@@ -54,6 +54,8 @@ class Line:
     three_points_attempted: float = 0.0
     offensive_rebounds: float = 0.0
     defensive_rebounds: float = 0.0
+    #: Shots of his an opponent blocked: PIR counts them against him, and no page shows them.
+    blocks_against: float = 0.0
     #: None when the feed does not give it: 0 is a real plus-minus.
     plus_minus: float | None = None
     #: The fantasy game's own score of this line, where it published one; None otherwise.
@@ -144,6 +146,7 @@ def _lines(game: Game, payload: dict) -> list[Line]:
                 three_points_attempted=number("fieldGoalsAttempted3"),
                 offensive_rebounds=number("offensiveRebounds"),
                 defensive_rebounds=number("defensiveRebounds"),
+                blocks_against=number("blocksAgainst"),
                 plus_minus=_known(stats.get("plusMinus")),
             ))
     return lines
@@ -166,7 +169,7 @@ OFFICIAL_COUNTS = (
     "pir", "points", "rebounds", "assists", "steals", "turnovers", "blocks", "fouls_drawn",
     "fouls_committed", "free_throws_made", "free_throws_attempted", "two_points_made",
     "two_points_attempted", "three_points_made", "three_points_attempted", "offensive_rebounds",
-    "defensive_rebounds",
+    "defensive_rebounds", "blocks_against",
 )
 
 
@@ -392,6 +395,7 @@ def _live_lines(game: Game, payload: dict) -> list[Line]:
                 three_points_attempted=number("FieldGoalsAttempted3"),
                 offensive_rebounds=number("OffensiveRebounds"),
                 defensive_rebounds=number("DefensiveRebounds"),
+                blocks_against=number("BlocksAgainst"),
                 plus_minus=_known(entry.get("Plusminus")),
             ))
     return lines

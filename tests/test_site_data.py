@@ -20,13 +20,13 @@ import jsonschema
 import pytest
 import requests
 
-from elfantasy import analyze, api, cli, config, domestic, fantasy_join, gamelog, identity, injury_list, playbyplay, shots, site_data
+from elfantasy import accuracy, analyze, api, cli, config, domestic, fantasy_join, gamelog, identity, injury_list, playbyplay, shots, site_data
 from elfantasy.models import Game
 
 SAMPLES = Path(__file__).parent / "samples"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO / "schemas" / "site-data"
-FILES = ["all-players.json", "club-pages.json", "clubs.json", "coaches.json", "defence-vs-position.json", "difficulty.json", "domestic.json", "games.json", "head-to-head.json", "injuries.json", "injury-page.json", "leaders.json", "match-clubs.json", "matches.json", "member/compare.json", "member/game-projections.json", "member/prices.json", "member/projections.json", "member/round-picks.json", "meta.json", "player-difficulty.json", "players.json", "round-awards.json", "round-cards.json", "round-pages.json", "round-preview.json", "standings.json", "status.json", "rising-minutes.json", "team-advanced.json", "team-ratings.json", "value-board.json"]
+FILES = ["accuracy-warnings.json", "all-players.json", "club-pages.json", "clubs.json", "coaches.json", "defence-vs-position.json", "difficulty.json", "domestic.json", "games.json", "head-to-head.json", "injuries.json", "injury-page.json", "leaders.json", "match-clubs.json", "matches.json", "member/compare.json", "member/game-projections.json", "member/prices.json", "member/projections.json", "member/round-picks.json", "meta.json", "player-difficulty.json", "players.json", "round-awards.json", "round-cards.json", "round-pages.json", "round-preview.json", "standings.json", "status.json", "rising-minutes.json", "team-advanced.json", "team-ratings.json", "value-board.json"]
 #: The top-level entries of the output folder: each file of FILES or its folder, and the per-item folders.
 TOP_LEVEL = sorted({name.split("/")[0] for name in FILES} | {"players", "box-scores"})
 FEED = {
@@ -112,6 +112,9 @@ def league(monkeypatch) -> League:
         playbyplay, "fetch",
         lambda season, games, lines, **kwargs: list(served.playbyplay) if season == served.season else [],
     )
+    # The fake league's few made-up lines do not add up to the sample games' scores, so the accuracy
+    # checks would hide most of what these tests read; test_accuracy_checks runs them.
+    monkeypatch.setattr(accuracy, "RUN_ORDER", ())
     # Every Spanish club is covered with no game read; test_site_data_domestic reads the ACB samples.
     monkeypatch.setattr(domestic, "read", lambda teams, players, **kwargs: {
         team.code: domestic.ClubReport(team.code, domestic.LEAGUE if team.code in domestic.COVERED else None)
@@ -432,7 +435,7 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 6, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 5, "injury-page.schema.json": 3, "leaders.schema.json": 5, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 6, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "rising-minutes.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-pages.schema.json": 4, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
+OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 9, "defence-vs-position.schema.json": 6, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 6, "injury-page.schema.json": 3, "leaders.schema.json": 5, "match-clubs.schema.json": 7, "matches.schema.json": 6, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 6, "meta.schema.json": 1, "player-difficulty.schema.json": 3, "rising-minutes.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-pages.schema.json": 4, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():

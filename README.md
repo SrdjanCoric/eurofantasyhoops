@@ -228,7 +228,7 @@ cannot outweigh a season of real games.
 | `elfantasy audit` | Cross-check every box score that was read |
 | `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
 | `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file |
-| `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; writes nothing when a check fails; changes no tracked file |
+| `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; runs the accuracy checks (see **Accuracy checks** under Site) and writes their warnings to `accuracy-warnings.json`; writes nothing when a check fails; changes no tracked file |
 | `elfantasy earlier-seasons` | Loads the box scores of the earlier seasons into the cache and prints, per season, games, games played, box scores read and missing, and player lines; changes no tracked file. Run it once before the first `elfantasy site-data`, which needs the earlier seasons |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
@@ -358,6 +358,35 @@ env SITE_DATA_DIR=/tmp/site-data pnpm --dir web build
 Give an absolute path; a relative one is read from inside `web/`. Every build first checks each
 data file against its schema in `schemas/site-data/`. If a file is missing, is not valid JSON, or
 does not match, the build stops before writing any page and names the file and the first fault.
+
+**Accuracy checks.** Before it writes anything, `elfantasy site-data` checks the numbers the site
+will show against their sources and against each other. Each check recomputes a value from the
+official box-score lines and compares it with the file:
+
+* every number comes from one source: box-score rows and player game rows equal the official
+  lines, the "Team" row the official team total;
+* a box score adds up: the players' points, the team row's points and the score are one number;
+* the fantasy game's own score is shown where it has one, and a line it has not scored is marked
+  `fantasy_points_computed`;
+* PIR follows its formula, blocks against included; a computed fantasy figure is PIR plus 10% of
+  it in a win;
+* averages, points per credit, defence by position and the standings are their game lines'
+  recomputation;
+* no field holds a default where the source has nothing (a price, a height, a plus-minus, the
+  score of an unfinished game): it is null;
+* a player whose registration with a club has ended is shown as having left it;
+* every ranked list shares ranks between exactly level entries, keeps everyone level with the last
+  one shown, works from exact values before rounding, and states the minimum it applies;
+* an injury's reason and expected return are kept only when the source's own words say them
+  (`evidence` in `injuries.json`).
+
+A failing value is fixed the safe way: it is hidden (null, shown as "–"), a box score is rebuilt
+from the official lines, a list is republished from the recomputation, or a player is marked as
+having left. Each failure is written to `accuracy-warnings.json` (an empty list when every check
+passes) and printed. When more than 2% of the lines a check covers fail, the fault is in the
+export rather than the data: the command stops, names the check and its first failure, and writes
+nothing. A game the league itself publishes wrong can be let through one check by an entry in
+`data/accuracy-exceptions.json`: `{"game": <game code>, "check": "<check name>", "reason": "…"}`.
 
 When the export changes what it writes, refresh the sample in the same change, with images off so
 the sample stays free of pictures: `env EFH_IMAGES=off .venv/bin/elfantasy site-data --out web/sample-data`.

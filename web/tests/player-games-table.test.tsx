@@ -117,6 +117,11 @@ describe("the game-by-game table", () => {
     expect(rows()[0]).toEqual(["R14", `${abbr("ASV")} (A)`, "30.7", "35", "29", "8", "2", "3", "1", ...Array(8).fill("–")]);
   });
 
+  it("shows a dash for a PIR or fantasy points the build's accuracy checks hid", () => {
+    const { rows } = table([game(14, "ASV", false, 35, { pir: null, fantasy_points: null }), ...GAMES.slice(1)]);
+    expect([rows()[0][3], rows()[0][9]]).toEqual(["–", "–"]);
+  });
+
   it("sorts the new columns, a missing plus-minus last either way", () => {
     const { head, rows } = table();
     fireEvent.click(head("+/−"));

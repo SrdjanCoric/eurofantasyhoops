@@ -79,9 +79,10 @@ export type StandingsRow = {
   code: string;
   place: number;
   club: ClubSide & { href: string };
-  games: number;
-  wins: number;
-  losses: number;
+  /** Null, with wins and losses, when the build's accuracy checks hid the club's count. */
+  games: number | null;
+  wins: number | null;
+  losses: number | null;
   /** Share won as a number for sorting and as text (".786"). */
   share: number | null;
   shareText: string;
@@ -342,7 +343,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
 
   const table = data.standings.tables.all;
   const own = table.find((r) => r.club === code);
-  const anyPlayed = table.some((r) => r.wins + r.losses > 0);
+  const anyPlayed = table.some((r) => (r.wins ?? 0) + (r.losses ?? 0) > 0);
   const clubLink = (other: string) => ({ ...side(other), href: clubHref(other) });
   const standingsRows = anyPlayed
     ? table.map(
@@ -350,7 +351,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
           code: r.club,
           place: r.position,
           club: clubLink(r.club),
-          games: r.wins + r.losses,
+          games: r.wins === null || r.losses === null ? null : r.wins + r.losses,
           wins: r.wins,
           losses: r.losses,
           share: r.pct,
@@ -436,7 +437,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
         losses: page.record.losses,
         share: winShare(page.record.win_share),
         games: page.record.games,
-        pointDifference: own && own.wins + own.losses > 0 ? signedWhole(page.point_difference) : null,
+        pointDifference: own && (own.wins ?? 0) + (own.losses ?? 0) > 0 ? signedWhole(page.point_difference) : null,
       },
     },
     upcoming,

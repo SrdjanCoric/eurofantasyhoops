@@ -22,7 +22,8 @@ from test_standings import SEASON_FEED
 
 FANTASY_POINTS = ["average", "last3", "last5", "last10", "best", "credits", "points_per_credit", "chart"]
 GAME = ["round", "opponent", "home", "minutes", "pir", "points", "rebounds", "assists", "steals", "blocks",
-        "fantasy_points", "won", "started", "turnovers", "fouls", "fouls_drawn", "three_made", "plus_minus"]
+        "fantasy_points", "fantasy_points_computed", "won", "started", "turnovers", "fouls", "fouls_drawn", "three_made",
+        "plus_minus"]
 
 
 @pytest.fixture
@@ -195,15 +196,15 @@ def test_the_games_block_lists_each_game_played_newest_first_with_its_box_score(
     assert games == [
         {"round": 4, "opponent": "IST", "home": True, "minutes": 12.0, "pir": 9.0, "points": 8.0,
          "rebounds": 2.0, "assists": 3.0, "steals": 1.0, "blocks": 2.0,
-         "fantasy_points": pytest.approx(fpt(9.0, "OLY", 4)), "won": won("OLY", 4), "started": True,
+         "fantasy_points": pytest.approx(fpt(9.0, "OLY", 4)), "fantasy_points_computed": True, "won": won("OLY", 4), "started": True,
          "turnovers": 1.0, "fouls": 1.0, "fouls_drawn": 2.0, "three_made": 1.0, "plus_minus": None},
         {"round": 3, "opponent": "OLY", "home": True, "minutes": 31.25, "pir": -2.0, "points": 2.0,
          "rebounds": 1.0, "assists": 0.0, "steals": 0.0, "blocks": 1.0,
-         "fantasy_points": pytest.approx(fpt(-2.0, "VIR", 3)), "won": won("VIR", 3), "started": False,
+         "fantasy_points": pytest.approx(fpt(-2.0, "VIR", 3)), "fantasy_points_computed": True, "won": won("VIR", 3), "started": False,
          "turnovers": 0.0, "fouls": 5.0, "fouls_drawn": 0.0, "three_made": 0.0, "plus_minus": 0.0},
         {"round": 1, "opponent": "ULK", "home": False, "minutes": 18.5, "pir": 7.0, "points": 6.0,
          "rebounds": 3.0, "assists": 1.0, "steals": 2.0, "blocks": 0.0,
-         "fantasy_points": pytest.approx(fpt(7.0, "VIR", 1)), "won": won("VIR", 1), "started": True,
+         "fantasy_points": pytest.approx(fpt(7.0, "VIR", 1)), "fantasy_points_computed": True, "won": won("VIR", 1), "started": True,
          "turnovers": 2.0, "fouls": 3.0, "fouls_drawn": 4.0, "three_made": 2.0, "plus_minus": -6.0},
     ]
 

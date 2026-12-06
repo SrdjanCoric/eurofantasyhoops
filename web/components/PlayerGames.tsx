@@ -58,14 +58,14 @@ export default function PlayerGames({ rows, summary }: GamesCardProps) {
                   </td>
                   <td>{numberText(r.minutes, 1)}</td>
                   <td>
-                    <span className="pirchip">{whole(r.pir)}</span>
+                    {r.pir === null ? NONE : <span className="pirchip">{whole(r.pir)}</span>}
                   </td>
                   <td>{whole(r.points)}</td>
                   <td>{whole(r.rebounds)}</td>
                   <td>{whole(r.assists)}</td>
                   <td>{whole(r.steals)}</td>
                   <td>{whole(r.blocks)}</td>
-                  <td>{r.fantasy_points === undefined ? NONE : numberText(r.fantasy_points, 1)}</td>
+                  <td>{r.fantasy_points == null ? NONE : numberText(r.fantasy_points, 1)}</td>
                   <td>{yesNo(r.won, "W", "L")}</td>
                   <td>{yesNo(r.started, "Yes", "No")}</td>
                   <td>{count(r.turnovers)}</td>

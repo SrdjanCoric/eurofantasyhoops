@@ -26,8 +26,8 @@
       "additionalProperties": false,
       "required": ["wins", "losses"],
       "properties": {
-        "wins": {"type": "integer", "minimum": 0},
-        "losses": {"type": "integer", "minimum": 0}
+        "wins": {"type": ["integer", "null"], "minimum": 0, "description": "Null when it fails the standings accuracy check (shown as –)."},
+        "losses": {"type": ["integer", "null"], "minimum": 0, "description": "Null when it fails the standings accuracy check (shown as –)."}
       }
     },
     "streak": {
@@ -46,8 +46,8 @@
       "properties": {
         "club": {"type": "string", "minLength": 1, "description": "League club code."},
         "position": {"type": "integer", "minimum": 1},
-        "wins": {"type": "integer", "minimum": 0},
-        "losses": {"type": "integer", "minimum": 0},
+        "wins": {"type": ["integer", "null"], "minimum": 0, "description": "Null when it fails the standings accuracy check (shown as –)."},
+        "losses": {"type": ["integer", "null"], "minimum": 0, "description": "Null when it fails the standings accuracy check (shown as –)."},
         "pct": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Wins divided by games, three decimals; null with no games."},
         "form": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/result"}, "description": "The last five results in this table, oldest first."}
       }
@@ -59,8 +59,8 @@
       "properties": {
         "club": {"type": "string", "minLength": 1, "description": "League club code."},
         "position": {"type": "integer", "minimum": 1},
-        "wins": {"type": "integer", "minimum": 0},
-        "losses": {"type": "integer", "minimum": 0},
+        "wins": {"type": ["integer", "null"], "minimum": 0, "description": "Null when it fails the standings accuracy check (shown as –)."},
+        "losses": {"type": ["integer", "null"], "minimum": 0, "description": "Null when it fails the standings accuracy check (shown as –)."},
         "pct": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Wins divided by games, three decimals; null with no games."},
         "form": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/result"}, "description": "The last five results, oldest first."},
         "home_record": {"$ref": "#/$defs/record"},

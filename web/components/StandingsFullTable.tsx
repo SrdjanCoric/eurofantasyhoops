@@ -8,6 +8,7 @@ import type { OverallRow } from "@/lib/site-data";
 import {
   diffText,
   pctText,
+  countText,
   recordText,
   sortRows,
   streakText,
@@ -134,8 +135,8 @@ export default function StandingsFullTable({
                     {r.team.name}
                   </span>
                 </td>
-                <td>{r.wins}</td>
-                <td>{r.losses}</td>
+                <td>{countText(r.wins)}</td>
+                <td>{countText(r.losses)}</td>
                 <td>
                   <b>{pctText(r.pct)}</b>
                 </td>
