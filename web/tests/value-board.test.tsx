@@ -32,6 +32,7 @@ function props(edit?: (data: SiteData) => void): ValueBoardProps {
 
 const nobodyEligible = (d: SiteData) => {
   d.valueBoard.rows = [];
+  d.valueBoard.last5_rows = [];
 };
 
 function renderCard(p: ValueBoardProps = props(), width = 1280) {
@@ -105,11 +106,11 @@ describe("the Value board card", () => {
     expect(card().querySelector(".list")).toHaveClass("scroll", "value-list");
   });
 
-  it("says nobody has played 9 games yet in place of the rows", () => {
+  it("says No player qualifies. in place of the rows", () => {
     const { card, rows } = renderCard(props(nobodyEligible));
     expect(rows()).toHaveLength(0);
     expect(card().querySelector(".list")).toBeNull();
-    expect(card()).toHaveTextContent("No player has played 9 games yet.");
+    expect(card().querySelector(".empty-line")).toHaveTextContent(/^No player qualifies\.$/);
   });
 
   it("refuses a row for a player who is not in players.json", () => {
@@ -131,9 +132,9 @@ describe("the Value board card on a phone", () => {
     expect(card().querySelector(".fold-sum")).toHaveTextContent(/^Diarra 1\.62 · Maledon 1\.60$/);
   });
 
-  it("says nobody has played 9 games yet in the summary when nobody is listed", () => {
+  it("says No player qualifies. in the summary when nobody is listed", () => {
     const { card } = renderCard(props(nobodyEligible), 390);
-    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^No player has played 9 games yet\.$/);
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^No player qualifies\.$/);
   });
 
   it("opens when its title is pressed and remembers the choice", async () => {
@@ -168,6 +169,121 @@ describe("the Value board card in the built page", () => {
   });
 
   it("builds the summary line from the sample data", () => {
-    expect(props().summary).toBe("Diarra 1.62 · Maledon 1.60 · Diop 1.54");
+    expect(props().season.summary).toBe("Diarra 1.62 · Maledon 1.60 · Diop 1.54");
+  });
+});
+
+describe("the Season / Last 5 switch", () => {
+  const LAST5 = [
+    "Cory Joseph | 7.2 cr · OLY | 2.14",
+    "Wenyen Gabriel | 8.0 cr · BJK | 1.85",
+    "Marius Grigonis | 8.0 cr · ZAL | 1.82",
+    "Theo Maledon | 13.8 cr · RMB | 1.81",
+    "Aliou Diarra | 12.9 cr · VIR | 1.77",
+    "Jordan Loyd | 11.0 cr · EFS | 1.73",
+    "Evan Fournier | 10.4 cr · OLY | 1.73",
+    "Gabriele Procida | 5.2 cr · RMB | 1.70",
+    "Bruno Fernando | 10.7 cr · EFS | 1.69",
+    "Ousmane Diop | 5.2 cr · MIL | 1.69",
+    "Matthew Strazel | 11.8 cr · EFS | 1.67",
+    "Olek Balcerowski | 8.3 cr · BAR | 1.66",
+  ];
+  const button = (card: HTMLElement, name: string) => within(card).getByRole("button", { name });
+
+  it("has two buttons, Season and Last 5, and starts on Season", () => {
+    const { card, rows } = renderCard();
+    const group = within(card()).getByRole("group", { name: "Value board games" });
+    expect(group).toHaveClass("seg");
+    expect(within(group).getAllByRole("button").map((b) => b.textContent)).toEqual(["Season", "Last 5"]);
+    expect(button(card(), "Season")).toHaveAttribute("aria-pressed", "true");
+    expect(button(card(), "Last 5")).toHaveAttribute("aria-pressed", "false");
+    expect(rows().map(rowText)[0]).toBe("Aliou Diarra | 12.9 cr · VIR | 1.62");
+  });
+
+  it("shows the Last 5 list in the data's order and goes back to the Season list", async () => {
+    const user = userEvent.setup();
+    const { card, rows } = renderCard();
+    await user.click(button(card(), "Last 5"));
+    expect(button(card(), "Last 5")).toHaveAttribute("aria-pressed", "true");
+    expect(button(card(), "Season")).toHaveAttribute("aria-pressed", "false");
+    expect(rows().map(rowText)).toEqual(LAST5);
+    expect(rows()[0]).toHaveAttribute("href", "/player/cory-joseph/");
+    await user.click(button(card(), "Season"));
+    expect(rows().map(rowText)[0]).toBe("Aliou Diarra | 12.9 cr · VIR | 1.62");
+    expect(rows()).toHaveLength(12);
+  });
+
+  it("makes the phone summary follow the switch", async () => {
+    const user = userEvent.setup();
+    const { card } = renderCard(props(), 390);
+    await user.click(within(card()).getByRole("button", { name: /Value board/ }));
+    await user.click(button(card(), "Last 5"));
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^Joseph 2\.14 · Gabriel 1\.85 · Grigonis 1\.82$/);
+    expect(props().last5.summary).toBe("Joseph 2.14 · Gabriel 1.85 · Grigonis 1.82");
+  });
+
+  it("leaves Out players off the Last 5 list as well, showing fewer rows", async () => {
+    const user = userEvent.setup();
+    const data = sampleData();
+    const out = new Set(data.injuries.entries.filter((e) => e.status === "out").map((e) => e.player_code));
+    const kept = data.valueBoard.last5_rows.filter((r) => !out.has(r.player_code));
+    expect(kept.length).toBeLessThan(data.valueBoard.last5_rows.length);
+    const { card, rows } = renderCard(valueBoardProps(data, () => null));
+    await user.click(button(card(), "Last 5"));
+    expect(rows().map((a) => a.querySelector(".nm")!.textContent)).toEqual(
+      LAST5.map((l) => l.split(" | ")[0]).filter((n) => !["Wenyen Gabriel", "Theo Maledon"].includes(n)),
+    );
+    expect(rows()).toHaveLength(kept.length);
+  });
+
+  it("says No player qualifies. for an empty Last 5 list while the Season list keeps its rows", async () => {
+    const user = userEvent.setup();
+    const { card, rows } = renderCard(props((d) => (d.valueBoard.last5_rows = [])), 390);
+    await user.click(within(card()).getByRole("button", { name: /Value board/ }));
+    await user.click(button(card(), "Last 5"));
+    expect(rows()).toHaveLength(0);
+    expect(card().querySelector(".empty-line")).toHaveTextContent(/^No player qualifies\.$/);
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^No player qualifies\.$/);
+    await user.click(button(card(), "Season"));
+    expect(rows()).toHaveLength(12);
+  });
+
+  it("says No player qualifies. when every listed player is Out", async () => {
+    const user = userEvent.setup();
+    const data = sampleData((d) => {
+      d.valueBoard.last5_rows = d.valueBoard.last5_rows.filter((r) => d.injuries.entries.some((e) => e.player_code === r.player_code && e.status === "out"));
+    });
+    expect(data.valueBoard.last5_rows.length).toBeGreaterThan(0);
+    const { card, rows } = renderCard(valueBoardProps(data, () => null));
+    await user.click(button(card(), "Last 5"));
+    expect(rows()).toHaveLength(0);
+    expect(card()).toHaveTextContent("No player qualifies.");
+  });
+
+  it("does not save the choice: every visit starts on Season", async () => {
+    const user = userEvent.setup();
+    const first = renderCard();
+    await user.click(button(first.card(), "Last 5"));
+    const stored = Object.keys(localStorage);
+    expect(stored.filter((k) => !k.startsWith("efh-fold:"))).toEqual([]);
+    first.unmount();
+    const again = renderCard();
+    expect(button(again.card(), "Season")).toHaveAttribute("aria-pressed", "true");
+    expect(again.rows().map(rowText)[0]).toBe("Aliou Diarra | 12.9 cr · VIR | 1.62");
+  });
+
+  it("is in the built page on Season", () => {
+    const html = renderToStaticMarkup(
+      <FoldPage kind="dashboard">
+        <ValueBoard />
+      </FoldPage>,
+    );
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const card = doc.querySelector('[data-fold-id="dash-value"]')!;
+    const pressed = [...card.querySelectorAll('[role="group"] button')].map((b) => [b.textContent, b.getAttribute("aria-pressed")]);
+    expect(pressed).toEqual([
+      ["Season", "true"],
+      ["Last 5", "false"],
+    ]);
   });
 });

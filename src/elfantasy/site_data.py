@@ -293,7 +293,7 @@ def build(
         "round-awards.json": round_awards.build(
             games, state.gamelog, names, {c: v.price_log for c, v in fantasy.items()}),
         "leaders.json": leaders.build(state.gamelog, names),
-        "value-board.json": value_board.build(state.gamelog, prices, names),
+        "value-board.json": value_board.build(state.gamelog, prices, names, players, games),
         "injuries.json": injuries_doc,
         "injury-page.json": injury_page.build(
             injuries_doc, players, games, state.gamelog, prices, player_difficulty_doc, say=say),

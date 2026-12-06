@@ -54,6 +54,8 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
     price = values.price
     position = player["position"][0] if player["position"] else None
     minutes = per_game(lambda l: l.minutes)
+    season_minutes = total(lambda l: l.minutes)
+    last5 = _mean(fantasy[-5:])
     per30 = lambda number: per_game(number) / minutes * 30
     role = tags_and_roles.role(
         games=count, minutes=minutes, pts30=per30(lambda l: l.points), ast30=per30(lambda l: l.assists),
@@ -70,8 +72,12 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
         "games": count,
         "fantasy_points": fantasy_points,
         "last3": _mean(fantasy[-3:]),
-        "last5": _mean(fantasy[-5:]),
+        "last5": last5,
         "points_per_credit": fantasy_points / price if price else None,
+        "last5_per_credit": last5 / price if price else None,
+        "fantasy_points_per_30": (
+            None if tags_and_roles.small_sample(count) or not season_minutes else sum(fantasy) / season_minutes * 30
+        ),
         "minutes": minutes,
         "pir": per_game(lambda l: l.pir),
         "points": per_game(lambda l: l.points),

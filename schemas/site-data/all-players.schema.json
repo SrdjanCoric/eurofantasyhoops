@@ -27,6 +27,8 @@
           "last3",
           "last5",
           "points_per_credit",
+          "last5_per_credit",
+          "fantasy_points_per_30",
           "minutes",
           "pir",
           "points",
@@ -131,6 +133,20 @@
               "null"
             ],
             "description": "fantasy_points divided by credits, or null when credits is null or 0."
+          },
+          "last5_per_credit": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "last5 divided by credits, or null when credits is null or 0."
+          },
+          "fantasy_points_per_30": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "His season fantasy points divided by his season minutes on court, times 30, or null below 8 games played or with no minutes."
           },
           "minutes": {
             "type": "number",

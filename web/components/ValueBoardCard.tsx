@@ -1,10 +1,19 @@
+"use client";
+
+import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import ScrollFade from "@/components/ScrollFade";
 import type { ValueBoardProps } from "@/lib/value-board";
 
-/** The dashboard's "Value board" card: fantasy points per credit, best first. A collapsible section on a phone. */
-export default function ValueBoardCard({ rows, summary, empty }: ValueBoardProps) {
+/**
+ * The dashboard's "Value board" card: fantasy points per credit, best first, over the season or
+ * the last 5 games. Every visit starts on Season; the choice is not kept. A collapsible section on
+ * a phone.
+ */
+export default function ValueBoardCard({ season, last5, empty }: ValueBoardProps) {
+  const [recent, setRecent] = useState(false);
+  const { rows, summary } = recent ? last5 : season;
   return (
     <CollapsibleSection
       id="dash-value"
@@ -20,6 +29,14 @@ export default function ValueBoardCard({ rows, summary, empty }: ValueBoardProps
       headExtra={<span className="cs">best ratio</span>}
       className="card s6"
     >
+      <div className="seg value-seg" role="group" aria-label="Value board games">
+        <button type="button" aria-pressed={!recent} onClick={() => setRecent(false)}>
+          Season
+        </button>
+        <button type="button" aria-pressed={recent} onClick={() => setRecent(true)}>
+          Last 5
+        </button>
+      </div>
       {rows.length === 0 ? (
         <p className="empty-line">{empty}</p>
       ) : (

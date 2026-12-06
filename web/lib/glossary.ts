@@ -25,6 +25,8 @@ const ALL_GROUPS: GlossaryGroup[] = [
       { name: "Last 3", text: "Fantasy points per game over his last three games played." },
       { name: "Last 5", text: "Fantasy points per game over his last five games played." },
       { name: "Fantasy pts/cr", text: "Fantasy points for each credit you spend on him.", formula: "Fantasy pts ÷ Credits" },
+      { name: "Last 5 pts/cr", text: "Fantasy points per game over his last five games played, for each credit he costs now." },
+      { name: "Fantasy pts/30", text: "Fantasy points for every 30 minutes on court this season. Shown from 8 games played." },
       { name: "Own %", text: "Share of fantasy squads that hold him this round." },
       { name: "Next game", text: "His club's next opponent (@ means away) and the day it plays. Squads lock day by day." },
       {

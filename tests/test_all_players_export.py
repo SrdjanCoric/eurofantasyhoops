@@ -31,7 +31,7 @@ SCHEMA = json.loads((test_site_data.SCHEMAS / "all-players.schema.json").read_te
 
 FIELDS = [
     "code", "position", "club", "fantasy_id", "credits", "ownership_pct", "games", "fantasy_points",
-    "last3", "last5", "points_per_credit", "minutes", "pir", "points", "rebounds", "off_rebounds",
+    "last3", "last5", "points_per_credit", "last5_per_credit", "fantasy_points_per_30", "minutes", "pir", "points", "rebounds", "off_rebounds",
     "def_rebounds", "assists", "steals", "blocks", "turnovers", "fouls", "fouls_drawn",
     "points_per_shot", "two_made", "two_attempted", "two_pct", "three_made", "three_attempted",
     "three_pct", "ft_made", "ft_attempted", "ft_pct", "true_shooting_pct", "effective_fg_pct",
@@ -213,6 +213,53 @@ def test_a_price_of_zero_gives_no_ratio():
     assert (r["credits"], r["ownership_pct"], r["points_per_credit"]) == (0.0, 0.0, None)
 
 
+# --- Value on recent form --------------------------------------------------------------------
+
+
+def test_last_5_per_credit_is_his_last_5_average_over_current_credits():
+    # Six games: the first (PIR 100) falls out of his last five, which average 10.
+    lines = [line("A", 1, pir=100.0)] + [line("A", g, pir=float(g * 2)) for g in range(2, 7)]
+    r = row(build(lines, [player("A")], fantasy={"A": FantasyValues(fantasy_id=1, price=8.0)}), "A")
+
+    assert r["last5"] == pytest.approx(8.0)
+    assert r["last5_per_credit"] == pytest.approx(1.0)
+
+
+def test_with_fewer_than_5_games_last_5_per_credit_uses_the_games_he_has():
+    lines = [line("A", 1, pir=12.0), line("A", 2, pir=6.0)]
+    r = row(build(lines, [player("A")], fantasy={"A": FantasyValues(fantasy_id=1, price=4.5)}), "A")
+
+    assert r["last5_per_credit"] == pytest.approx(2.0)
+
+
+@pytest.mark.parametrize("values", [FantasyValues(), FantasyValues(fantasy_id=1), FantasyValues(fantasy_id=1, price=0.0)])
+def test_with_no_credits_or_credits_0_last_5_per_credit_is_null(values):
+    r = row(build([line("A", g) for g in range(1, 10)], [player("A")], fantasy={"A": values}), "A")
+
+    assert r["last5_per_credit"] is None
+    assert r["fantasy_points_per_30"] == pytest.approx(15.0)
+
+
+def test_fantasy_points_per_30_is_season_fantasy_points_over_season_minutes_times_30():
+    # Eight games: a win at PIR 20 in 40 minutes (22 fantasy points), seven losses at PIR 10 in 20.
+    lines = [line("A", 1, pir=20.0, won=True, minutes=40.0)] + [line("A", g, pir=10.0, minutes=20.0) for g in range(2, 9)]
+    # A game he was not on court for counts for neither.
+    lines.append(line("A", 9, pir=30.0, minutes=0.0))
+    r = row(build(lines, [player("A")]), "A")
+
+    # (22 + 7 * 10) / (40 + 7 * 20) * 30 = 92 / 180 * 30
+    assert r["fantasy_points_per_30"] == pytest.approx(92 / 180 * 30)
+    assert r["last5_per_credit"] is None
+
+
+def test_below_8_games_fantasy_points_per_30_is_null():
+    r = row(build([line("A", g) for g in range(1, 8)], [player("A")], fantasy={"A": FantasyValues(fantasy_id=1, price=5.0)}), "A")
+
+    assert r["games"] == 7
+    assert r["fantasy_points_per_30"] is None
+    assert r["last5_per_credit"] == pytest.approx(2.0)
+
+
 @pytest.mark.parametrize("position, letter", [("Guard", "G"), ("Forward", "F"), ("Center", "C"), (None, None)])
 def test_the_position_is_the_first_letter_of_players_json_position(position, letter):
     assert row(build([line("A", 1)], [player("A", position=position)]), "A")["position"] == letter
@@ -313,6 +360,10 @@ def _full_doc() -> dict:
         (lambda d: d["players"][0].update(games=2.5), "$.players[0].games"),
         (lambda d: d["players"][0].update(fantasy_points=None), "$.players[0].fantasy_points"),
         (lambda d: d["players"][0].update(two_pct="50"), "$.players[0].two_pct"),
+        (lambda d: d["players"][0].pop("last5_per_credit"), "$.players[0]"),
+        (lambda d: d["players"][0].update(last5_per_credit="1.5"), "$.players[0].last5_per_credit"),
+        (lambda d: d["players"][0].pop("fantasy_points_per_30"), "$.players[0]"),
+        (lambda d: d["players"][0].update(fantasy_points_per_30="1.5"), "$.players[0].fantasy_points_per_30"),
         (lambda d: d["players"][0].update(next_tipoff="2026-12-04 19:45"), "$.players[0].next_tipoff"),
         (lambda d: d["players"][0].update(status="gtd"), "$.players[0].status"),
         (lambda d: d["players"][0].pop("consistency"), "$.players[0]"),
@@ -348,7 +399,8 @@ def test_the_all_players_schema_is_strict(edit, where):
 def test_the_schema_allows_null_where_data_can_be_missing():
     doc = _full_doc()
     doc["players"][0].update(position=None, fantasy_id=None, credits=None, ownership_pct=None,
-                             points_per_credit=None, next_tipoff=None, status=None, role=None,
+                             points_per_credit=None, last5_per_credit=None, fantasy_points_per_30=None,
+                             next_tipoff=None, status=None, role=None,
                              usage_pct=None, **{f: None for f in ANALYSIS})
 
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)

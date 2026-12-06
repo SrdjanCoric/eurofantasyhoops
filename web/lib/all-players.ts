@@ -66,6 +66,8 @@ const ALL_COLUMNS: Column[] = [
   avg("f3", "Last 3", "Fantasy points, last 3 games played", "last3"),
   avg("f5", "Last 5", "Fantasy points, last 5 games played", "last5"),
   avg("val", "Fantasy pts/cr", "Fantasy points per credit", "points_per_credit", 2),
+  stat("v5", "Last 5 pts/cr", "Fantasy points per game over the last 5 games played, per credit", "last5_per_credit", 2),
+  stat("f30", "Fantasy pts/30", "Fantasy points per 30 minutes on court this season", "fantasy_points_per_30"),
   avg("own", "Own %", "Share of fantasy squads holding him", "ownership_pct"),
   { key: "next", label: "Next game", title: "His club's next game: the opponent (@ away) and the day", view: "both" },
   { key: "sched", label: "Next 5", title: "Next five opponents. Green is easier, red is harder", view: "analysis" },

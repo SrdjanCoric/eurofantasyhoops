@@ -76,7 +76,40 @@ def test_the_command_writes_a_value_board_that_passes_the_schema_and_changes_no_
             {"player_code": ABASS, "credits": 5.0, "fantasy_points_avg": 5.5, "games": 10, "ratio": 1.1},
             {"player_code": LONATI, "credits": 22.0, "fantasy_points_avg": 11.0, "games": 9, "ratio": 0.5},
         ],
+        # The sample lines are in games the season feed does not hold, so neither played lately.
+        "last5_rows": [],
     }
+
+
+#: VIR's played games in the captured season feed, by tip-off: (round, game code).
+VIR_GAMES = [(1, 9), (2, 16), (3, 23), (4, 33), (5, 50), (6, 59), (7, 61), (8, 80), (9, 89), (10, 98),
+             (11, 109), (12, 119), (13, 125), (14, 131), (15, 149)]
+
+
+def test_the_last_5_list_comes_from_his_latest_games_in_the_exported_games(season, monkeypatch, tmp_path):
+    def at(code: str, name: str, rnd: int, game_code: int, pir: float):
+        return dataclasses.replace(test_site_data.line(code, name, "VIR", game_code, rnd), pir=pir)
+
+    season.lines = (
+        # All fifteen: ten at PIR 5 (5.5 fantasy points), then five at PIR 10 (11.0).
+        [at(ABASS, "ABASS, AWUDU", r, g, 5.0 if r <= 10 else 10.0) for r, g in VIR_GAMES]
+        # The first nine only: none of his last five is among VIR's last three games.
+        + [at(LONATI, "LONATI, ACHILLE", r, g, 10.0) for r, g in VIR_GAMES[:9]]
+    )
+    with_prices(monkeypatch, tmp_path / "in", {ABASS: 5.0, LONATI: 22.0})
+
+    assert test_site_data.run(tmp_path / "out") == 0
+
+    doc = test_site_data.read(tmp_path / "out", "value-board")
+    jsonschema.Draft202012Validator(SCHEMA).validate(doc)
+    # Season: (10 * 5.5 + 5 * 11) / 15 = 7.33 over 5 credits; Last 5: 11.0 over 5 credits.
+    assert doc["rows"] == [
+        {"player_code": ABASS, "credits": 5.0, "fantasy_points_avg": 7.3, "games": 15, "ratio": 1.47},
+        {"player_code": LONATI, "credits": 22.0, "fantasy_points_avg": 11.0, "games": 9, "ratio": 0.5},
+    ]
+    assert doc["last5_rows"] == [
+        {"player_code": ABASS, "credits": 5.0, "fantasy_points_avg": 11.0, "games": 15, "ratio": 2.2},
+    ]
 
 
 def test_a_player_without_a_fantasy_row_is_not_listed(season, monkeypatch, tmp_path):
@@ -87,7 +120,7 @@ def test_a_player_without_a_fantasy_row_is_not_listed(season, monkeypatch, tmp_p
 
     assert test_site_data.run(tmp_path / "out") == 0
 
-    assert test_site_data.read(tmp_path / "out", "value-board") == {"min_games": 9, "rows": []}
+    assert test_site_data.read(tmp_path / "out", "value-board") == {"min_games": 9, "rows": [], "last5_rows": []}
 
 
 def test_the_fantasy_game_token_appears_in_no_output(season, monkeypatch, tmp_path, capsys, caplog):
@@ -106,7 +139,7 @@ def test_the_fantasy_game_token_appears_in_no_output(season, monkeypatch, tmp_pa
 
 def _full_doc() -> dict:
     row = {"player_code": "A", "credits": 12.1, "fantasy_points_avg": 20.2, "games": 14, "ratio": 1.67}
-    return {"min_games": 9, "rows": [dict(row) for _ in range(12)]}
+    return {"min_games": 9, "rows": [dict(row) for _ in range(12)], "last5_rows": [dict(row) for _ in range(12)]}
 
 
 @pytest.mark.parametrize(
@@ -126,6 +159,12 @@ def _full_doc() -> dict:
         (lambda d: d["rows"][0].update(games=0), "$.rows[0].games"),
         (lambda d: d["rows"][0].update(games=9.5), "$.rows[0].games"),
         (lambda d: d["rows"][0].update(ratio=None), "$.rows[0].ratio"),
+        (lambda d: d.pop("last5_rows"), "$"),
+        (lambda d: d["last5_rows"].append(dict(d["last5_rows"][0])), "$.last5_rows"),
+        (lambda d: d["last5_rows"][0].update(extra=1), "$.last5_rows[0]"),
+        (lambda d: d["last5_rows"][0].pop("games"), "$.last5_rows[0]"),
+        (lambda d: d["last5_rows"][0].update(credits=0), "$.last5_rows[0].credits"),
+        (lambda d: d["last5_rows"][0].update(ratio="1.5"), "$.last5_rows[0].ratio"),
     ],
 )
 def test_the_value_board_schema_is_strict(edit, where):
@@ -149,6 +188,10 @@ def test_the_committed_sample_value_board_names_sample_players_in_order():
     assert {r["player_code"] for r in rows} <= players
     assert [r["ratio"] for r in rows] == sorted((r["ratio"] for r in rows), reverse=True)
     assert all(r["games"] >= committed["min_games"] for r in rows)
+    recent = committed["last5_rows"]
+    assert len(recent) == 12 and {r["player_code"] for r in recent} <= players
+    assert [r["ratio"] for r in recent] == sorted((r["ratio"] for r in recent), reverse=True)
+    assert recent != rows
 
 
 def test_a_value_board_that_breaks_its_schema_is_refused_and_nothing_is_written(season, monkeypatch, tmp_path, capsys):

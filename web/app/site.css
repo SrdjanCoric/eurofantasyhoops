@@ -449,6 +449,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 /* ---------- dashboard value board (components/ValueBoardCard; mock-up #dash-value) ----------
    The list scrolls inside the card; the name is cut with an ellipsis (.lr .nm) so the ratio stays on the card. */
 .value-list{max-height:290px}
+.value-seg{margin-bottom:10px}
 .valnum{min-width:36px;text-align:center;background:var(--accent-deep);color:var(--on-accent);border-radius:9px;padding:0 6px;font-size:16px;font-weight:700;line-height:24px;box-shadow:var(--sh-chip);font-variant-numeric:tabular-nums}
 
 /* ---------- dashboard injury report (components/InjuryCard; mock-up #inj-card) ----------

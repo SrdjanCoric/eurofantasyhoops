@@ -88,9 +88,12 @@ export type LeadersData = {
   min_games: number;
   stats: Record<LeaderKey, { player_code: string; value: number; games: number }[]>;
 };
+type ValueBoardRow = { player_code: string; credits: number; fantasy_points_avg: number; games: number; ratio: number };
 export type ValueBoardData = {
   min_games: number;
-  rows: { player_code: string; credits: number; fantasy_points_avg: number; games: number; ratio: number }[];
+  rows: ValueBoardRow[];
+  /** The same board over each player's last 5 games played. */
+  last5_rows: ValueBoardRow[];
 };
 export type InjuryStatus = "out" | "doubtful" | "gtd" | "expected" | "not_in_squad" | "unknown";
 /** The fields of an injuries.json entry the pages use; the file holds more (see its schema). */
@@ -129,6 +132,8 @@ export type AllPlayersRow = {
   last3: number;
   last5: number;
   points_per_credit: number | null;
+  last5_per_credit: number | null;
+  fantasy_points_per_30: number | null;
   minutes: number;
   pir: number;
   points: number;

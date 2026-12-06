@@ -7,7 +7,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import AllPlayers from "@/components/AllPlayers";
 import AllPlayersTable from "@/components/AllPlayersTable";
 import FoldPage from "@/components/FoldPage";
-import { COLUMNS_KEY, PICKABLE_COLUMNS, allPlayersProps, type AllPlayersProps } from "@/lib/all-players";
+import { COLUMNS_KEY, DEFAULT_COLUMNS, PICKABLE_COLUMNS, allPlayersProps, type AllPlayersProps } from "@/lib/all-players";
 import type { AllPlayersRow, SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData, text } from "./standings-helpers";
@@ -30,7 +30,7 @@ afterEach(() => {
 // Every column the normal view can show; renderTable picks them all with the Columns button's
 // storage, so these tests see the whole table (tests/ui-fixes.test.tsx covers the default ten).
 const HEADERS = [
-  "Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game", "GP", "Min", "PIR", "Points",
+  "Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", "GP", "Min", "PIR", "Points",
   "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD", "PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%",
   "FTM", "FTA", "FT%", "TS%", "eFG%",
 ];
@@ -91,7 +91,7 @@ describe("the All players section", () => {
     );
   });
 
-  it("has the 35 column headers in order, each but Player and Club with its hover text", () => {
+  it("has the 37 column headers in order, each but Player and Club with its hover text", () => {
     const { headers, header } = renderTable();
     expect(headers().map(text)).toEqual(HEADERS);
     for (const h of headers()) {
@@ -138,7 +138,7 @@ describe("the All players section", () => {
     const code = sampleRows[0].code;
     const exact: Partial<AllPlayersRow> = {
       position: "F", credits: 20.1, ownership_pct: 52.44, games: 14, fantasy_points: 25.735714, last3: 28.96666,
-      last5: 28.7, points_per_credit: 1.2803837, minutes: 27.890476, pir: 23.857142, points: 20.214285,
+      last5: 28.7, points_per_credit: 1.2803837, last5_per_credit: 1.427860, fantasy_points_per_30: 27.682187, minutes: 27.890476, pir: 23.857142, points: 20.214285,
       rebounds: 6.142857, off_rebounds: 1.357142, def_rebounds: 4.785714, assists: 1.142857, steals: 0.714285,
       blocks: 0.142857, turnovers: 1.0, fouls: 0.857142, fouls_drawn: 3.285714, points_per_shot: 1.327586,
       two_made: 5.357142, two_attempted: 7.5, two_pct: 71.428571, three_made: 1.928571, three_attempted: 4.928571,
@@ -148,12 +148,12 @@ describe("the All players section", () => {
     const { rows } = renderTable(props((d) => Object.assign(rowOf(d, code), exact)));
     const cells = shownCells(rows()[0]).map(text);
     expect(cells.slice(1)).toEqual([
-      "F", sample.clubs.find((c) => c.code === sampleRows[0].club)!.fantasy_code, "20.1", "25.7", "29.0", "28.7", "1.28",
-      "52.4", expect.any(String), "14", "27.9", "23.9", "20.2", "6.1", "1.4", "4.8", "1.1", "0.7", "0.1", "1.0", "0.9", "3.3", "1.33", "5.4",
+      "F", sample.clubs.find((c) => c.code === sampleRows[0].club)!.fantasy_code, "20.1", "25.7", "29.0", "28.7", "1.28", "1.43",
+      "27.7", "52.4", expect.any(String), "14", "27.9", "23.9", "20.2", "6.1", "1.4", "4.8", "1.1", "0.7", "0.1", "1.0", "0.9", "3.3", "1.33", "5.4",
       "7.5", "71.4", "1.9", "4.9", "39.1", "3.7", "4.4", "85.2", "70.5", "66.4",
     ]);
     expect(shownCells(rows()[0])[4]).toHaveClass("hi");
-    expect(shownCells(rows()[0])[12].querySelector("b")).toHaveTextContent(/^23\.9$/);
+    expect(shownCells(rows()[0])[14].querySelector("b")).toHaveTextContent(/^23\.9$/);
   });
 
   it("shows a dash for missing credits, ownership, ratio and position, and 0.0 where nothing was tried", () => {
@@ -299,6 +299,79 @@ describe("sorting the table", () => {
   });
 });
 
+describe("value on recent form: Last 5 pts/cr and Fantasy pts/30", () => {
+  it("are offered by the Columns picker and are not default columns", async () => {
+    fakeMedia({ width: 1280, reduce: true });
+    const view = render(
+      <FoldPage kind="dashboard">
+        <AllPlayersTable {...props()} />
+      </FoldPage>,
+    );
+    const section = view.container.querySelector("#all-players") as HTMLElement;
+    const shownHeaders = () => [...section.querySelector("table")!.tHead!.rows[0].cells].filter((h) => !h.hidden).map(text);
+    expect(shownHeaders()).not.toContain("Last 5 pts/cr");
+    expect(shownHeaders()).not.toContain("Fantasy pts/30");
+    expect(DEFAULT_COLUMNS).toHaveLength(10);
+    const user = userEvent.setup();
+    await user.click(within(section).getByRole("button", { name: "Columns" }));
+    for (const label of ["Last 5 pts/cr", "Fantasy pts/30"]) {
+      const box = within(section).getByRole("checkbox", { name: label });
+      expect(box).not.toBeChecked();
+      await user.click(box);
+    }
+    expect(shownHeaders()).toEqual(expect.arrayContaining(["Last 5 pts/cr", "Fantasy pts/30"]));
+    expect(shownHeaders().indexOf("Last 5 pts/cr")).toBe(shownHeaders().indexOf("Fantasy pts/cr") + 1);
+  });
+
+  it("carry hover texts that say what they measure", () => {
+    const { header } = renderTable();
+    expect(header("Last 5 pts/cr")).toHaveAttribute("title", "Fantasy points per game over the last 5 games played, per credit");
+    expect(header("Fantasy pts/30")).toHaveAttribute("title", "Fantasy points per 30 minutes on court this season");
+  });
+
+  it("show two decimals and one decimal, and a dash where the export has no value", () => {
+    const [a, b] = [sampleRows[0].code, sampleRows[1].code];
+    const { column } = renderTable(
+      props((d) => {
+        Object.assign(rowOf(d, a), { last5_per_credit: 1.4251, fantasy_points_per_30: 31.96 });
+        Object.assign(rowOf(d, b), { last5_per_credit: null, fantasy_points_per_30: null });
+      }),
+    );
+    expect([column("Last 5 pts/cr")[0], column("Fantasy pts/30")[0]]).toEqual(["1.43", "32.0"]);
+    expect([column("Last 5 pts/cr")[1], column("Fantasy pts/30")[1]]).toEqual(["–", "–"]);
+  });
+
+  it.each([
+    ["Last 5 pts/cr", "last5_per_credit", [1.2, null, 2.5, 0.8], ["2.50", "1.20", "0.80", "–"], ["0.80", "1.20", "2.50", "–"]],
+    ["Fantasy pts/30", "fantasy_points_per_30", [null, 20, 35.5, 10], ["35.5", "20.0", "10.0", "–"], ["10.0", "20.0", "35.5", "–"]],
+  ] as const)("sort %s highest first with dashes last both ways", async (label, field, values, high, low) => {
+    const p = props((d) => {
+      d.allPlayers.players = d.allPlayers.players.slice(0, 4);
+      d.allPlayers.players.forEach((r, i) => (r[field] = values[i]));
+    });
+    const { header, column } = renderTable(p);
+    const user = userEvent.setup();
+    await user.click(header(label));
+    expect(header(label)).toHaveAttribute("aria-sort", "descending");
+    expect(column(label)).toEqual(high);
+    await user.click(header(label));
+    expect(column(label)).toEqual(low);
+  });
+
+  it("are explained in the glossary, one line each", () => {
+    const { section } = renderTable();
+    const entry = (name: string) =>
+      [...section().querySelectorAll("details.gloss dl > div")].find((e) => text(e.querySelector("dt")!) === name)!;
+    expect(text(entry("Last 5 pts/cr").querySelector("dd")!)).toBe(
+      "Fantasy points per game over his last five games played, for each credit he costs now.",
+    );
+    expect(text(entry("Fantasy pts/30").querySelector("dd")!)).toBe(
+      "Fantasy points for every 30 minutes on court this season. Shown from 8 games played.",
+    );
+    for (const name of ["Last 5 pts/cr", "Fantasy pts/30"]) expect(entry(name).querySelector("code")).toBeNull();
+  });
+});
+
 describe("arriving with ?sort= in the address", () => {
   const cases: [string, string][] = [
     ["pir", "PIR"], ["pts", "Points"], ["reb", "Reb"], ["oreb", "OReb"], ["dreb", "DReb"], ["ast", "Ast"],
@@ -404,9 +477,9 @@ describe("the dashboard", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     expect(doc.querySelector("#all-players h2")?.textContent).toBe("All players");
-    // Both views' columns: 35 in the normal view and 8 more in the fantasy analysis view (Next 5 is
+    // Both views' columns: 37 in the normal view and 8 more in the fantasy analysis view (Next 5 is
     // hidden with the predictions).
-    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(43);
+    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(45);
     expect(doc.querySelectorAll("#players-table tbody tr")).toHaveLength(sampleRows.length);
   });
 });

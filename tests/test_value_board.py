@@ -26,13 +26,26 @@ def games(code: str, count: int, **kwargs) -> list[gamelog.Line]:
     return [line(code, g, **kwargs) for g in range(1, count + 1)]
 
 
-def build(lines: list[gamelog.Line], prices: dict[str, float | None], names: dict[str, str] | None = None) -> dict:
+def game(code: int, date: str, *, home: str = "MAD", away: str = "BAR") -> dict:
+    """A played game as ``games.json`` holds it."""
+    return {"game_code": code, "date": date, "home": home, "away": away, "played": True}
+
+
+def build(lines: list[gamelog.Line], prices: dict[str, float | None], names: dict[str, str] | None = None,
+          games: list[dict] | None = None, clubs: dict[str, str] | None = None) -> dict:
+    """The board with players.json rows for every player in ``lines``, at ``clubs`` (default MAD), and,
+    unless ``games`` is given, one played MAD game a day apart for every game code, in code order.
+    """
     names = names if names is not None else {code: code for code in prices}
-    return value_board.build(list(lines), prices, names)
+    clubs = clubs or {}
+    players = [{"code": c, "name": names.get(c, c), "club": clubs.get(c, "MAD")} for c in sorted({l.player_code for l in lines})]
+    if games is None:
+        games = [game(g, f"2026-10-{g:02d}T18:00:00Z") for g in sorted({l.game_code for l in lines})]
+    return value_board.build(list(lines), prices, names, players, games)
 
 
-def codes(doc: dict) -> list[str]:
-    return [r["player_code"] for r in doc["rows"]]
+def codes(doc: dict, rows: str = "rows") -> list[str]:
+    return [r["player_code"] for r in doc[rows]]
 
 
 # --- The ratio and who is eligible ---------------------------------------------------------
@@ -41,7 +54,7 @@ def codes(doc: dict) -> list[str]:
 def test_the_file_holds_the_minimum_and_the_rows():
     doc = build([], {})
 
-    assert doc == {"min_games": 9, "rows": []}
+    assert doc == {"min_games": 9, "rows": [], "last5_rows": []}
 
 
 def test_the_ratio_is_fantasy_points_per_game_over_current_credits():
@@ -128,3 +141,95 @@ def test_level_on_ratio_and_fantasy_points_the_name_decides_ignoring_capitals_an
 
     assert codes(doc) == ["z", "x", "y"]
 
+
+
+# --- The Last 5 list -------------------------------------------------------------------------
+
+
+def test_a_last_5_row_is_his_average_over_his_last_5_games_against_current_credits():
+    # Ten games: five at PIR 10, then five more: a win at PIR 20 (22 points) and four at PIR 12.
+    lines = games("A", 5, pir=10) + [line("A", 6, pir=20, won=True)] + [line("A", g, pir=12) for g in range(7, 11)]
+    # A game he was not on court for is not one of his last five.
+    lines.append(line("A", 11, pir=50, minutes=0.0))
+
+    doc = build(lines, {"A": 8.0})
+
+    # (22 + 4 * 12) / 5 = 14.0, over 8 credits = 1.75.
+    assert doc["last5_rows"] == [{"player_code": "A", "credits": 8.0, "fantasy_points_avg": 14.0, "games": 10, "ratio": 1.75}]
+    assert list(doc["last5_rows"][0]) == ["player_code", "credits", "fantasy_points_avg", "games", "ratio"]
+    # The season board keeps his ten-game average: (5 * 10 + 22 + 4 * 12) / 10 = 12.0.
+    assert doc["rows"][0]["fantasy_points_avg"] == 12.0
+
+
+def test_his_last_5_games_are_the_latest_by_tip_off_then_game_code():
+    # Game 1 was postponed and played last; games 8 and 9 tipped off at the same moment.
+    dates = {1: "2026-11-30", 2: "2026-10-02", 3: "2026-10-03", 4: "2026-10-04", 5: "2026-10-05",
+             6: "2026-10-06", 7: "2026-10-07", 8: "2026-10-20", 9: "2026-10-20"}
+    played = [game(g, f"{d}T18:00:00Z") for g, d in dates.items()]
+    pir = {1: 30.0, 2: 2.0, 3: 3.0, 4: 4.0, 5: 5.0, 6: 6.0, 7: 7.0, 8: 8.0, 9: 9.0}
+    lines = [line("A", g, pir=v) for g, v in pir.items()]
+
+    doc = build(lines, {"A": 10.0}, games=played)
+
+    # Games 6, 7, 8, 9 and 1: (6 + 7 + 8 + 9 + 30) / 5 = 12.0.
+    assert doc["last5_rows"][0]["fantasy_points_avg"] == 12.0
+
+
+def test_the_last_5_list_uses_the_season_pool_nine_games_and_a_price_above_zero():
+    lines = (
+        games("nine", 9)
+        + games("eight", 8, pir=40)
+        + games("no_row", 9, pir=40)
+        + games("zero", 9, pir=40)
+        + games("unpriced", 9, pir=40)
+    )
+    prices = {"nine": 10.0, "eight": 5.0, "no_row": None, "zero": 0.0}
+
+    doc = build(lines, prices, {c: c for c in ["nine", "eight", "no_row", "zero", "unpriced"]})
+
+    assert codes(doc, "last5_rows") == ["nine"]
+
+
+def test_a_player_with_none_of_his_last_5_among_his_clubs_last_3_games_is_left_off_the_last_5_list():
+    # MAD played games 1 to 12. "Gone" stopped after game 9, so his club's last three (10, 11, 12)
+    # hold none of his games; "Back" missed 9 to 11 but played game 12.
+    lines = (
+        games("Gone", 9, pir=30)
+        + games("Back", 8, pir=20) + [line("Back", 12, pir=20)]
+        + [line("Other", g) for g in range(1, 13)]
+    )
+
+    doc = build(lines, {"Gone": 10.0, "Back": 10.0, "Other": 10.0})
+
+    assert codes(doc) == ["Gone", "Back", "Other"]
+    assert codes(doc, "last5_rows") == ["Back", "Other"]
+
+
+def test_lately_is_judged_by_his_current_clubs_last_3_games():
+    # He played MAD's games 1 to 9 and then moved to BAR, which has played games 10 to 12 without him.
+    played = [game(g, f"2026-10-{g:02d}T18:00:00Z") for g in range(1, 10)]
+    played += [game(g, f"2026-10-{g:02d}T18:00:00Z", home="BAR", away="OLY") for g in range(10, 13)]
+
+    doc = build(games("A", 9), {"A": 5.0}, games=played, clubs={"A": "BAR"})
+
+    assert codes(doc) == ["A"]
+    assert doc["last5_rows"] == []
+
+
+def test_the_last_5_list_holds_the_first_twelve_by_the_shown_ratio_then_average_then_name():
+    # Fourteen players at 10 credits; player i scores 10 + i fantasy points a game.
+    players = [f"p{i:02d}" for i in range(14)]
+    lines = [l for i, code in enumerate(players) for l in games(code, 9, pir=10 + i)]
+    # Rich: 15.0 / 10.0 = 1.500. Cheap: 6.01 / 4.0 = 1.5025. Both show 1.50; Rich goes first.
+    lines += games("Cheap", 9, pir=6.01) + games("Rich", 9, pir=15.0)
+    # Level on ratio and average: the name decides, ignoring capitals and accents.
+    lines += games("x", 9, pir=3) + games("z", 9, pir=3)
+    prices = {code: 10.0 for code in players} | {"Cheap": 4.0, "Rich": 10.0, "x": 1.0, "z": 1.0}
+    names = {c: c for c in prices} | {"x": "Émile Zan", "z": "ante Aa"}
+
+    doc = build(lines, prices, names)
+
+    # p05 and Rich both show 1.50 with 15.0 a game: "p05" comes before "Rich"; Cheap is 13th.
+    assert codes(doc, "last5_rows") == ["z", "x"] + players[::-1][:9] + ["Rich"]
+    rich = build(games("Cheap", 9, pir=6.01) + games("Rich", 9, pir=15.0), {"Cheap": 4.0, "Rich": 10.0})
+    assert [(r["player_code"], r["ratio"]) for r in rich["last5_rows"]] == [("Rich", 1.5), ("Cheap", 1.5)]

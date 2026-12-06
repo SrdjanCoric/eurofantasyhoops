@@ -61,8 +61,8 @@ describe("the Value board never recommends a player who is Out", () => {
     });
     const props = valueBoardProps(data, image);
     const names = new Map(data.players.map((p) => [p.code, p]));
-    expect(props.rows.map((r) => r.name)).toEqual(codes.filter((c) => c !== first).map((c) => names.get(c)!.name));
-    expect(props.summary.startsWith(names.get(codes[1])!.surname)).toBe(true);
+    expect(props.season.rows.map((r) => r.name)).toEqual(codes.filter((c) => c !== first).map((c) => names.get(c)!.name));
+    expect(props.season.summary.startsWith(names.get(codes[1])!.surname)).toBe(true);
   });
 });
 
