@@ -9,7 +9,7 @@
   "properties": {
     "round": {"type": ["integer", "null"], "description": "The last completed round: the highest round whose games have all been played, or that a later round has a played game past. Null when there is none."},
     "player_of_round": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/player_of_round"}], "description": "The highest PIR in the round; null with no completed round."},
-    "top": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/top_row"}, "description": "Up to five players of the round: PIR, then points, then display name A to Z ignoring capitals and accents. Empty with no completed round."},
+    "top": {"type": "array", "items": {"$ref": "#/$defs/top_row"}, "description": "The players of the round ranked on PIR, the five best ranks, so every player level with the fifth is listed too; inside a shared rank, more points, then display name A to Z ignoring capitals and accents. Empty with no completed round."},
     "surprise": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/surprise"}], "description": "The player of the round furthest above his season PIR per game, among players with 5 or more games; null when nobody is eligible or the largest margin is zero or below."},
     "season_best": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/season_best"}], "description": "The highest PIR per game this season among players with 8 or more games: the shown figure, then more games, then display name. Null when nobody has 8 games."}
   },
@@ -27,9 +27,10 @@
     "top_row": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["player_code", "pir", "points", "rebounds", "assists"],
+      "required": ["player_code", "rank", "pir", "points", "rebounds", "assists"],
       "properties": {
         "player_code": {"$ref": "#/$defs/code"},
+        "rank": {"type": "integer", "minimum": 1, "description": "1 plus the number of players of the round with a higher PIR; players level on PIR share it."},
         "pir": {"type": "integer"},
         "points": {"type": "integer", "minimum": 0},
         "rebounds": {"type": "integer", "minimum": 0},

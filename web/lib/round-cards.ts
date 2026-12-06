@@ -21,7 +21,7 @@ export type RoundCardsProps = {
   playerOfRound: (CardPlayer & { pir: number }) | null;
   seasonBest: (CardPlayer & { pirAvg: number }) | null;
   surprise: (CardPlayer & { pir: number; delta: number }) | null;
-  top: (CardPlayer & { pir: number; points: number; rebounds: number; assists: number })[];
+  top: (CardPlayer & { rank: number; pir: number; points: number; rebounds: number; assists: number })[];
   /** The line under "Round in numbers" while the section is closed on a phone. */
   summary: string;
 };
@@ -58,7 +58,7 @@ export function roundCardsProps(data: SiteData, photo: (file: string | null) => 
   };
 
   const { round, player_of_round: best, top, surprise, season_best: season } = data.roundCards;
-  const rows = top.map((r) => ({ ...player(r.player_code), pir: r.pir, points: r.points, rebounds: r.rebounds, assists: r.assists }));
+  const rows = top.map((r) => ({ ...player(r.player_code), rank: r.rank, pir: r.pir, points: r.points, rebounds: r.rebounds, assists: r.assists }));
   const surprised = surprise && { ...player(surprise.player_code), pir: surprise.pir, delta: surprise.delta };
   const first = rows[0];
   const lead = first ? `${first.surname} ${first.pir} PIR` : NO_ROUND;

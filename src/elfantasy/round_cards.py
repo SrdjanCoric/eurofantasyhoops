@@ -1,14 +1,17 @@
 """``round-cards.json``: player of the round, round in numbers and highest PIR this season.
 
 Built from the games as ``games.json`` writes them and the season's box-score lines. A player is
-one league code, so a player who changed clubs counts once across both. The site only shows these
-picks; every rule is applied here.
+one league code, so a player who changed clubs counts once across both. The round's top five
+follows the site's ranking rule (:mod:`.ranking`): players level on PIR share a rank, and a
+player level with the fifth is listed too. The site only shows these picks; every rule is
+applied here.
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
 
+from . import ranking
 from .gamelog import Line
 from .site_status import _name_key
 
@@ -69,14 +72,14 @@ def _surprise(in_round: list[Line], season: dict[str, list[Line]], names: dict[s
 
 def _season_best(season: dict[str, list[Line]], names: dict[str, str]) -> dict | None:
     rows = [
-        (code, round(sum(g.pir for g in games) / len(games), 1), len(games))
+        (code, sum(g.pir for g in games) / len(games), len(games))
         for code, games in season.items()
         if len(games) >= SEASON_MIN_GAMES
     ]
     if not rows:
         return None
-    code, avg, count = min(rows, key=lambda r: (-r[1], -r[2], _name_key(names[r[0]])))
-    return {"player_code": code, "pir_avg": avg, "games": count, "min_games": SEASON_MIN_GAMES}
+    code, avg, count = min(rows, key=lambda r: (-ranking.exact(r[1]), -r[2], _name_key(names[r[0]])))
+    return {"player_code": code, "pir_avg": round(avg, 1), "games": count, "min_games": SEASON_MIN_GAMES}
 
 
 def build(games: list[dict], lines: list[Line], names: dict[str, str]) -> dict:
@@ -88,12 +91,14 @@ def build(games: list[dict], lines: list[Line], names: dict[str, str]) -> dict:
     top = [
         {
             "player_code": l.player_code,
+            "rank": place,
             "pir": round(l.pir),
             "points": round(l.points),
             "rebounds": round(l.rebounds),
             "assists": round(l.assists),
         }
-        for l in ranked[:TOP]
+        for place, l in ranking.ranked(
+            in_round, lambda l: l.pir, top=TOP, then=lambda l: (-l.points, _name_key(names[l.player_code])))
     ]
     return {
         "round": rnd,

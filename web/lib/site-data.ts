@@ -75,7 +75,8 @@ export type Standings = {
 export type RoundCardsData = {
   round: number | null;
   player_of_round: { player_code: string; pir: number } | null;
-  top: { player_code: string; pir: number; points: number; rebounds: number; assists: number }[];
+  /** rank: 1 plus the players of the round with a higher PIR; players level on PIR share it. */
+  top: { player_code: string; rank: number; pir: number; points: number; rebounds: number; assists: number }[];
   surprise: { player_code: string; pir: number; season_avg: number; delta: number } | null;
   season_best: { player_code: string; pir_avg: number; games: number; min_games: number } | null;
 };

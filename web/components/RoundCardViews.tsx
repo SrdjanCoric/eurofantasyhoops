@@ -109,9 +109,9 @@ export function RoundInNumbersCard({ round, top, surprise, summary }: RoundCards
       )}
       {played && (
         <div className="list">
-          {top.map((r, i) => (
+          {top.map((r) => (
             <a key={r.href} className="lr" href={r.href}>
-              <span className="rk">{i + 1}</span>
+              <span className="rk">{r.rank}</span>
               <PlayerPhoto name={r.name} src={r.photo} />
               <span className="nm">{r.name}</span>
               <span className="val mt">

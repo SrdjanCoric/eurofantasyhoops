@@ -130,7 +130,8 @@ describe("the Round in numbers card", () => {
       "/player/lonnie-walker-iv/",
       "/player/evan-fournier/",
     ]);
-    expect(rows.map((r) => r.querySelector(".rk")!.textContent)).toEqual(["1", "2", "3", "4", "5"]);
+    // Shields and Walker both have 28 PIR, so they share 3rd and Fournier is 5th.
+    expect(rows.map((r) => r.querySelector(".rk")!.textContent)).toEqual(["1", "2", "3", "3", "5"]);
     expect(rows.map((r) => r.querySelector(".nm")!.textContent)).toEqual([
       "Moses Wright", "Cory Joseph", "Shavon Shields", "Lonnie Walker IV", "Evan Fournier",
     ]);
