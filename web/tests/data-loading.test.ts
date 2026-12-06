@@ -32,6 +32,14 @@ describe("which data folder the site reads", () => {
   });
 });
 
+describe("the news feed", () => {
+  it("is read from news.json with the other files", () => {
+    vi.stubEnv("SITE_DATA_DIR", undefined);
+    const sampleNews = JSON.parse(readFileSync(path.join(SAMPLE, "news.json"), "utf8"));
+    expect(readSiteData().news).toEqual(sampleNews);
+  });
+});
+
 describe("the committed sample data", () => {
   it("is a full export: the four files with a real season and data in each", () => {
     const read = (name: string) => JSON.parse(readFileSync(path.join(SAMPLE, name), "utf8"));

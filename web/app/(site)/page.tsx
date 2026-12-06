@@ -4,6 +4,7 @@ import DefenceCard from "@/components/DefenceCard";
 import DomesticLeagues from "@/components/DomesticLeagues";
 import FoldPage from "@/components/FoldPage";
 import InjuryReport from "@/components/InjuryReport";
+import LatestNews from "@/components/LatestNews";
 import { RoundInNumbers, RoundStack } from "@/components/RoundCards";
 import RisingMinutes from "@/components/RisingMinutes";
 import RoundPreview from "@/components/RoundPreview";
@@ -17,6 +18,7 @@ export const metadata: Metadata = pageMetadata(DASHBOARD);
 export default function Home() {
   return (
     <>
+      <LatestNews />
       <SeasonStatus />
       <FoldPage kind="dashboard" foldAll>
         {/* The mock-up draws no page heading; this one is read by screen readers and search engines only. */}

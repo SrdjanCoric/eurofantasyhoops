@@ -21,7 +21,7 @@ describe("season chip text", () => {
 describe("site header", () => {
   it("shows the brand linking home", () => {
     render(<SiteHeader season="E2026" />);
-    const brand = screen.getByRole("link", { name: /Euro Fantasy Hoops/ });
+    const brand = screen.getByRole("link", { name: /EuroLeague dashboard/ });
     expect(brand).toHaveAttribute("href", "/");
     expect(brand).toHaveTextContent("EuroLeague dashboard");
     expect(brand.querySelector(".mark svg")).not.toBeNull();
@@ -105,6 +105,17 @@ describe("site header", () => {
     expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
   });
 
+  it("links to the site's X page next to the theme button, in a new tab, with no X scripts", () => {
+    const { container } = render(<SiteHeader season="E2026" />);
+    const x = screen.getByRole("link", { name: "Euro Fantasy Hoops on X" });
+    expect(x).toHaveAttribute("href", "https://x.com/EFHoops");
+    expect(x).toHaveAttribute("target", "_blank");
+    expect(x).toHaveAttribute("rel", "noopener");
+    expect(x.nextElementSibling).toHaveAttribute("id", "mode-toggle");
+    expect(x.querySelector("svg")).not.toBeNull();
+    expect(container.querySelector("script, iframe")).toBeNull();
+  });
+
   // The stylesheet's grid places the header's items in source order and lifts the pill row out of
   // the header, so this order and nesting are what keep each width's layout in the mock-up's order.
   it("keeps the header's items in the mock-up's order with the pill row right after the header", () => {
@@ -119,7 +130,9 @@ describe("site header", () => {
     const slots = Array.from(header.children).map(
       (el) => (el.id ? `#${el.id}` : `.${el.classList[0]}`),
     );
-    expect(slots).toEqual([".brand", ".search", ".season", "#mode-toggle"]);
+    expect(slots).toEqual([".brand", ".search", ".season", ".hdr-acts"]);
+    const actions = Array.from(header.querySelector(".hdr-acts")!.children).map((el) => (el.id ? `#${el.id}` : `.${el.classList[0]}`));
+    expect(actions).toEqual([".iconbtn", "#mode-toggle"]);
   });
 });
 

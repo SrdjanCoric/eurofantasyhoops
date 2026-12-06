@@ -1765,3 +1765,121 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .rd-awards .aw-win a{color:var(--accent-text)}
 .rd-awards .chipv{margin-left:auto}
 .rd-top .txt,.rd-value .txt{display:flex;flex-direction:column;gap:1px}
+
+/* ================= X link (header and footer) ================= */
+.hdr-acts{display:flex;align-items:center;gap:8px}
+.iconbtn.xbtn svg{width:15px;height:15px}
+.iconbtn.xbtn:hover{color:var(--ink)}
+.ft-follow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0}
+.footer .ft-follow a{display:inline-flex;align-items:center;gap:8px;padding:2px 0;color:var(--ink2);font-weight:600}
+.footer .ft-follow a b{color:var(--ink)}
+.footer .ft-follow .fl-ic{width:26px;height:26px;border-radius:8px;background:var(--tile);box-shadow:var(--sh-chip);display:inline-grid;place-items:center;flex:none;color:var(--ink)}
+.ft-follow .fl-ic svg{width:13px;height:13px}
+@media (max-width:720px){.footer .ft-follow a{padding:8px 0}}
+
+/* ================= "Latest news" strip (dashboard), as in the approved mock-up ================= */
+.pill.st-back{color:color-mix(in srgb,var(--green) 75%,var(--ink));background:color-mix(in srgb,var(--green) 14%,transparent);border-color:color-mix(in srgb,var(--green) 38%,transparent)}
+.pill.st-avail{color:var(--ink2);background:var(--line);border-color:var(--line2)}
+.pill.was{opacity:.62;filter:saturate(.55)}
+
+.news{position:relative;padding:14px 16px 16px}
+.news-hd{align-items:center;margin-bottom:12px;flex-wrap:nowrap}
+.news-hd .ct{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.news-hd .ct .r{margin-left:0}
+.news-hd .news-cs{margin-right:auto;white-space:nowrap}
+.news-hd .backlink{margin-block:-6px;white-space:nowrap}
+.news-hd .ct+.backlink{margin-left:auto}
+
+.live{position:relative;width:8px;height:8px;border-radius:50%;background:var(--red-ink);flex:none}
+.live:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--red-ink);opacity:0;animation:news-ping 2.4s ease-out infinite}
+.live.off{background:var(--faint)}
+.live.off:after{display:none}
+@keyframes news-ping{0%{transform:scale(.5);opacity:.7}80%,100%{transform:scale(1.6);opacity:0}}
+
+.news-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 116px;gap:10px}
+.ni{position:relative;background:var(--tile);box-shadow:var(--sh-chip);border-radius:14px;padding:11px 12px 12px 14px;display:flex;flex-direction:column;gap:9px;min-width:0;overflow:hidden}
+.ni.big:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red-ink)}
+.ni.big.k-back:before{background:var(--green)}
+.ni.big.k-alert{background:linear-gradient(100deg,color-mix(in srgb,var(--red-ink) 11%,var(--tile)) 0%,var(--tile) 62%)}
+.ni.big.k-back{background:linear-gradient(100deg,color-mix(in srgb,var(--green) 12%,var(--tile)) 0%,var(--tile) 62%)}
+html[data-mode=light] .ni.big.k-alert{background:linear-gradient(100deg,color-mix(in srgb,var(--red-ink) 8%,var(--tile)) 0%,var(--tile) 62%)}
+
+.ni-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ni-time{font-size:11.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ni.big .ni-time{color:var(--ink)}
+.ni-rd{font-size:10.5px;font-weight:700;letter-spacing:.5px;color:var(--ink2);background:var(--card);border-radius:6px;padding:1px 6px;white-space:nowrap;box-shadow:0 0 0 1px var(--line2)}
+
+.ni-who{display:flex;align-items:center;gap:10px;min-width:0}
+.ni-who .av.lg{width:38px;height:38px;flex:none}
+.ni-id{display:flex;flex-direction:column;min-width:0;gap:2px}
+.ni-name{font-size:14px;font-weight:700;letter-spacing:-.1px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.ni-name:hover{color:var(--accent-text)}
+.ni-club{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap}
+
+.ni-chg{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ni-arrow{width:13px;height:13px;color:var(--faint);flex:none}
+.ni.big .ni-chg .pill:not(.was){box-shadow:0 0 0 3px color-mix(in srgb,currentColor 10%,transparent)}
+
+.ni-why{margin:0;font-size:12px;line-height:1.45;color:var(--ink2)}
+.ni-note{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ni-why .mt{color:var(--faint);font-size:11px;font-weight:600}
+.ni-why a.mt:hover{color:var(--accent-text)}
+
+.ni-more{list-style:none}
+.ni-more a{height:100%;border-radius:14px;border:1px dashed var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:10px;color:var(--ink2);font-size:11.5px;font-weight:600;line-height:1.3}
+.ni-more b{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.4px;line-height:1.1}
+.ni-more em{font-style:normal;color:var(--accent-text);font-weight:700;margin-top:8px}
+.ni-more a:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+
+.news-bar,.news-foot{display:none}
+
+.news-empty{display:flex;align-items:center;gap:12px;background:var(--tile);box-shadow:var(--sh-chip);border-radius:14px;padding:14px 16px}
+.news-empty svg{width:26px;height:26px;color:var(--green);flex:none}
+.news-empty p{margin:0;display:flex;flex-direction:column;gap:1px}
+.news-empty b{font-size:14px;font-weight:700}
+.news-empty span{font-size:12.5px;color:var(--ink2)}
+
+/* tablets and small laptops: the row scrolls sideways */
+@media (min-width:721px) and (max-width:1300px){
+  .news-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(236px,1fr);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .news-row>.ni-more{width:116px}
+  .news-hd .news-cs{display:none}
+  .news-hd .ct+.backlink,.news-hd .backlink{margin-left:auto}
+}
+
+/* phone: one line that opens the stacked list; the empty state stays unfolded */
+@media (max-width:720px){
+  .news:not(.is-empty){padding:0;border-radius:16px;overflow:hidden}
+  .news:not(.is-empty) .news-hd{display:none}
+  .news.is-empty{padding:12px 14px 14px}
+  .news.is-empty .news-hd{margin-bottom:10px}
+  .news-bar{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;background:0 0;border:0;padding:6px 8px 6px 14px;text-align:left;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+  .nb-dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--red-ink);flex:none}
+  .nb-dot:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--red-ink);opacity:0;animation:news-ping 2.4s ease-out infinite}
+  /* the window goes under the count, so a 390px phone still has room for the newest name */
+  .nb-txt{display:flex;flex-direction:column;white-space:nowrap;color:var(--ink2);font-weight:600;line-height:1.25}
+  .nb-txt b{color:var(--ink);font-weight:800}
+  .nb-sep{display:none}
+  .nb-win{font-size:11px;color:var(--faint)}
+  .nb-last{display:flex;align-items:center;gap:6px;min-width:0;flex:1;padding-left:9px;border-left:1px solid var(--line2);font-weight:700}
+  .nb-last .av.sm{width:22px;height:22px;flex:none}
+  .nb-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .nb-last .pill{flex:none;font-size:10px;padding:0 5px}
+  .nb-chev{margin-left:auto;width:32px;height:32px;border-radius:10px;background:var(--tile);box-shadow:var(--sh-chip);display:grid;place-items:center;flex:none;color:var(--ink2)}
+  .nb-chev svg{width:16px;height:16px;transition:transform .2s}
+  .news.open .nb-chev svg{transform:rotate(180deg)}
+  .news.open .nb-last{visibility:hidden}
+
+  .news .news-row{display:none}
+  .news.open .news-row{display:flex;flex-direction:column;gap:8px;padding:2px 10px 0}
+  .news.open .news-foot{display:flex;padding:10px 14px 12px;margin-top:10px;border-top:1px solid var(--line)}
+  .ni-more{display:none}
+
+  .ni{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who top" "chg chg" "why why";gap:8px 10px;padding:10px 12px 11px 13px;border-radius:12px}
+  .ni-who{grid-area:who}
+  .ni-top{grid-area:top;flex-direction:column;align-items:flex-end;gap:4px;align-self:start}
+  .ni-chg{grid-area:chg}
+  .ni-why{grid-area:why;font-size:12.5px}
+  .ni-rd{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){.live:after,.nb-dot:after{animation:none}.nb-chev svg{transition:none}}

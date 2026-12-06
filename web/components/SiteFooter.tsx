@@ -1,5 +1,6 @@
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
-import { BallIcon } from "./icons";
+import { X_HANDLE, X_URL } from "@/lib/social";
+import { BallIcon, XIcon } from "./icons";
 
 const PAGES = [
   ["Dashboard", "/"],
@@ -40,6 +41,14 @@ export default function SiteFooter() {
           </span>
         </a>
         <p>Stats, form, prices and injuries for EuroLeague fantasy managers. Updated after every game.</p>
+        <p className="ft-follow">
+          <a href={X_URL} target="_blank" rel="noopener">
+            <span className="fl-ic">
+              <XIcon />
+            </span>
+            Follow <b>{X_HANDLE}</b> on X
+          </a>
+        </p>
       </div>
       <Column title="Pages" links={PAGES} />
       <Column title="Site" links={SITE} />

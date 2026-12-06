@@ -685,6 +685,30 @@ export type DomesticData = {
   clubs: Record<string, DomesticClub>;
   players: Record<string, DomesticPlayer>;
 };
+/** A news.json status: the injuries.json status, or "fit" when the list has no entry for him. */
+export type NewsStatus = InjuryStatus | "fit";
+/** One news.json item: a change of a player's status between two runs (see its schema). */
+export type NewsItem = {
+  id: string;
+  /** When the run that found the change was made, UTC. */
+  seen_at: string;
+  player_code: string;
+  /** His players.json name when the item was written. */
+  player_name: string;
+  /** His players.json club (league code) when the item was written. */
+  club: string;
+  from: NewsStatus;
+  to: NewsStatus;
+  kind: "new" | "now" | "back";
+  big: boolean;
+  round: number | null;
+  reason: "injury" | "illness" | "coach" | "none" | null;
+  injury_type: string | null;
+  note: string | null;
+  source: { name: string; url: string | null } | null;
+};
+/** news.json: the feed of injury status changes, newest first. Its `statuses` are only read by the next export. */
+export type NewsData = { generated_at: string; items: NewsItem[] };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -713,6 +737,7 @@ export type SiteData = {
   coaches: CoachEntry[];
   headToHead: HeadToHeadData;
   domestic: DomesticData;
+  news: NewsData;
 };
 
 /** Folders of single files kept apart from the public ones (member/compare.json): each schema in the
@@ -850,5 +875,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     coaches: read("coaches.json").coaches as CoachEntry[],
     headToHead: read("head-to-head.json") as HeadToHeadData,
     domestic: read("domestic.json") as DomesticData,
+    news: read("news.json") as NewsData,
   };
 }

@@ -20,6 +20,15 @@ describe("site footer", () => {
     );
   });
 
+  it("links to the site's X page in a new tab, with no X scripts", () => {
+    const { container } = render(<SiteFooter />);
+    const x = within(screen.getByRole("contentinfo")).getByRole("link", { name: "Follow @EFHoops on X" });
+    expect(x).toHaveAttribute("href", "https://x.com/EFHoops");
+    expect(x).toHaveAttribute("target", "_blank");
+    expect(x).toHaveAttribute("rel", "noopener");
+    expect(container.querySelector("script, iframe")).toBeNull();
+  });
+
   it("lists the Pages column", () => {
     render(<SiteFooter />);
     expect(column("Pages")).toEqual([
