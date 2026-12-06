@@ -45,6 +45,15 @@ describe("the Ratings tab's Rebounds, fouls and free throws card", () => {
     );
   });
 
+  it("explains the possessions formula on the hover (long-press) of TOV% and Opp. TOV%, the headings built on possessions", () => {
+    const card = factors().card();
+    const titled = [...card.querySelectorAll("thead th")].filter((h) => h.hasAttribute("title")).map((h) => h.textContent);
+    expect(titled).toEqual(["TOV%", "Opp. TOV%"]);
+    expect(card.querySelector("thead th[title]")!.getAttribute("title")).toBe(
+      "The share of possessions that end in a turnover; possessions are calculated from the official box-score totals: two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers.",
+    );
+  });
+
   it("has the 12 columns in order and a table that scrolls sideways with Team pinned", () => {
     const { card } = factors();
     const table = card().querySelector("table")!;

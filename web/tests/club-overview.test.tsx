@@ -181,8 +181,16 @@ describe("Team ratings", () => {
       ["76.7", "Pace · 12th"],
     ]);
     expect(card.querySelector(".foot")!.textContent).toBe(
-      "Offence and defence are points per game with overtime included. Pace is the estimated number of possessions per game, worked out from the official team totals of the box scores.",
+      "Offence and defence are points per game with overtime included. Pace is the number of possessions per game, calculated from the official team totals of the box scores.",
     );
+  });
+
+  it("explains the possessions formula on the Pace tile's hover (long-press)", () => {
+    const card = renderClub().section("cl-ratings");
+    const titled = [...card.querySelectorAll(".tiles.c4 .tile[title]")];
+    expect(titled.map((t) => [t.querySelector("span")!.textContent, t.getAttribute("title")])).toEqual([
+      ["Pace · 12th", "Pace: possessions per game; possessions are calculated from the official box-score totals: two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers."],
+    ]);
   });
 
   it("signs a positive net with a plus and writes ranks 1st, 2nd, 3rd", () => {

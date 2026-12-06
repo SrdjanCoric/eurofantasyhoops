@@ -23,7 +23,9 @@ function Row({ row }: { row: CmpRow }) {
   return (
     <div className="cmp">
       <Value value={row.home} form={row.form} outer="l" />
-      <span className="c">{row.label}</span>
+      <span className="c" title={row.title}>
+        {row.label}
+      </span>
       <Value value={row.away} form={row.form} outer="r" />
     </div>
   );

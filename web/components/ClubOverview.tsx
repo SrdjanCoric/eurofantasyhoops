@@ -196,15 +196,15 @@ function Ratings({ tiles, summary }: ClubPageProps["ratings"]) {
     >
       <div className="tiles c4">
         {tiles.map((t) => (
-          <div className="tile" key={t.label}>
+          <div className="tile" key={t.label} title={t.title}>
             <b className="acc">{t.value}</b>
             <span>{t.label}</span>
           </div>
         ))}
       </div>
       <p className="foot">
-        Offence and defence are points per game with overtime included. Pace is the estimated number of possessions per game, worked out from
-        the official team totals of the box scores.
+        Offence and defence are points per game with overtime included. Pace is the number of possessions per game, calculated from the
+        official team totals of the box scores.
       </p>
     </CollapsibleSection>
   );

@@ -172,7 +172,7 @@ export default function AboutRoute() {
                 numbers only when at least 300 changes are there to learn from and the rule gets at least 90% of them exactly
                 right. The expected change uses his expected points for the next game; the break-even is the lowest score, in
                 steps of 0.1, that keeps his price from falling. The game publishes no break-even and no price rule, so both
-                are estimates from these past price changes.
+                are worked out from these past price changes.
               </p>
             </Formula>
           </>
@@ -185,15 +185,16 @@ export default function AboutRoute() {
               season&apos;s real price changes, and keep the pair that gets the most of them exactly right. The radar shows
               break-even scores only when at least 300 changes are there to learn from and the rule gets at least 90% of them
               exactly right. The break-even is the lowest score, in steps of 0.1, that keeps his price from falling. The game
-              publishes no break-even and no price rule, so it is an estimate from these past price changes.
+              publishes no break-even and no price rule, so it is worked out from these past price changes.
             </p>
           </Formula>
         )}
 
         <Formula title="Team advanced numbers">
           <p>
-            From the box scores, added up over the season first and divided once. Possessions = shots + 0.44 &times; free
-            throws &minus; offensive rebounds + turnovers, where shots are two- and three-point attempts. Pace is a
+            From the box scores, added up over the season first and divided once. The box scores do not count possessions,
+            so we calculate them: possessions = shots + 0.44 &times; free throws &minus; offensive rebounds + turnovers,
+            where shots are two- and three-point attempts and free throws are free-throw attempts. Pace is a
             club&apos;s possessions per game. Offensive rating is points scored per 100 possessions, defensive rating is
             points allowed per 100 opponent possessions, and net rating is the difference. eFG% is shooting percentage with
             a made three counted as one and a half makes. TOV% is the share of possessions that end in a turnover. OREB% and

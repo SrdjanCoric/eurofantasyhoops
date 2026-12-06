@@ -54,7 +54,12 @@ export default function ClubTeamRatings({ rows, summary }: ClubPageProps["teamRa
           <thead>
             <tr>
               {RATING_COLUMNS.map((c) => (
-                <th key={c.key} aria-sort={sort.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextColumnSort(sort, c.key, ["name"]))}>
+                <th
+                  key={c.key}
+                  title={c.title}
+                  aria-sort={sort.key === c.key ? sort.direction : undefined}
+                  onClick={() => setSort(nextColumnSort(sort, c.key, ["name"]))}
+                >
                   {c.label}
                 </th>
               ))}

@@ -28,6 +28,7 @@ import type {
 } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText, whole as signedWhole } from "@/lib/minus";
+import { possessionTitle } from "@/lib/possessions";
 
 type Image = (file: string | null) => string | null;
 
@@ -182,7 +183,8 @@ export type HeadToHeadProps = {
 
 /** One side of a comparison row: the shown value, its rank in the league, and whether it is the better one. */
 export type CmpValue = { text: string; rank: number | null; best: boolean };
-export type CmpRow = { label: string; home: CmpValue; away: CmpValue; form: boolean };
+/** `title`: the label's hover (long-press) text, for a number built on possessions. */
+export type CmpRow = { label: string; home: CmpValue; away: CmpValue; form: boolean; title?: string };
 
 export type ComparisonProps = {
   home: MatchClub;
@@ -459,7 +461,11 @@ function comparisonProps(
     away,
     basics: { rows, summary },
     advanced: {
-      rows: ADVANCED.map(([label, key, format, higher]) => advancedRow(label, hAdv && hAdv[key], aAdv && aAdv[key], format, higher)),
+      rows: ADVANCED.map(([label, key, format, higher]) => {
+        const row = advancedRow(label, hAdv && hAdv[key], aAdv && aAdv[key], format, higher);
+        const title = possessionTitle(key);
+        return title === undefined ? row : { ...row, title };
+      }),
       summary: `Net rating ${net(hAdv)} vs ${net(aAdv)}`,
     },
     defence: POSITIONS.map((p) => {

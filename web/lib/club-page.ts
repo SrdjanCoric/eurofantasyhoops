@@ -11,6 +11,7 @@ import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { AllPlayersRow, ClubLeader, ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText } from "@/lib/minus";
+import { POSSESSION_TITLES, possessionTitle } from "@/lib/possessions";
 
 type Image = (file: string | null) => string | null;
 
@@ -57,7 +58,8 @@ export type FormBar = {
 /** `players`: every leader, more than one when they are exactly level; empty when nobody qualifies. */
 export type LeaderRow = { label: string; players: { name: string; href: string }[]; value: string };
 
-export type RatingTile = { label: string; value: string };
+/** `title`: the hover (long-press) text of a tile built on possessions (Pace). */
+export type RatingTile = { label: string; value: string; title?: string };
 
 /** The roster's fantasy columns: credits from players.json, ownership from all-players.json, the points over his games for this club (fantasy points per credit is those points over his credits); null when not known. */
 export type RosterFantasy = { [K in "credits" | "fantasy_points" | "last5" | "points_per_credit" | "ownership_pct"]: AllPlayersRow[K] | null };
@@ -212,10 +214,11 @@ const RATINGS = [
   ["pace", "Pace"],
 ] as const;
 
-function tile(label: string, rating: TeamRating, net: boolean): RatingTile {
-  if (rating.value === null) return { label, value: DASH };
+function tile(label: string, rating: TeamRating, net: boolean, title?: string): RatingTile {
+  const extra = title === undefined ? {} : { title };
+  if (rating.value === null) return { label, value: DASH, ...extra };
   const value = net ? signed(rating.value) : decimal(rating.value);
-  return { label: rating.rank === null ? label : `${label} · ${ordinal(rating.rank)}`, value };
+  return { label: rating.rank === null ? label : `${label} · ${ordinal(rating.rank)}`, value, ...extra };
 }
 
 const PIR_TILES = [
@@ -307,7 +310,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
     .join(" · ");
 
   const rating = data.teamRatings.clubs.find((r) => r.club === code)!;
-  const tiles = RATINGS.map(([key, label]) => tile(label, rating[key], key === "net"));
+  const tiles = RATINGS.map(([key, label]) => tile(label, rating[key], key === "net", possessionTitle(key)));
   const ratingSummary =
     rating.net.value === null
       ? "No games played yet"
@@ -563,22 +566,22 @@ export const STANDINGS_COLUMNS: { key: StandingsKey; label: string }[] = [
 export const standingsValue = (row: StandingsRow, key: StandingsKey) => (key === "name" ? row.club.name : row[key]);
 
 export type RatingKey = "name" | "offence" | "defence" | "net" | "pace";
-export const RATING_COLUMNS: { key: RatingKey; label: string }[] = [
+export const RATING_COLUMNS: { key: RatingKey; label: string; title?: string }[] = [
   { key: "name", label: "Team" },
   { key: "offence", label: "Off" },
   { key: "defence", label: "Def" },
   { key: "net", label: "Net" },
-  { key: "pace", label: "Pace" },
+  { key: "pace", label: "Pace", title: POSSESSION_TITLES.pace },
 ];
 /** The ratings table opens by Net, highest first; rows arrive A to Z, so ties stay A to Z. */
 export const RATINGS_FIRST_SORT: ColumnSort<RatingKey> = { key: "net", direction: "descending" };
 export const ratingValue = (row: TeamRatingRow, key: RatingKey) => (key === "name" ? row.club.fullName : row[key]);
 
 export type FactorKey = "name" | FactorStat;
-export const FACTOR_COLUMNS: { key: FactorKey; label: string }[] = [
+export const FACTOR_COLUMNS: { key: FactorKey; label: string; title?: string }[] = [
   { key: "name", label: "Team" },
   { key: "efg_pct", label: "eFG%" },
-  { key: "tov_pct", label: "TOV%" },
+  { key: "tov_pct", label: "TOV%", title: POSSESSION_TITLES.tov_pct },
   { key: "oreb_pct", label: "OREB%" },
   { key: "dreb_pct", label: "DREB%" },
   { key: "opp_oreb", label: "Opp. OREB" },
@@ -587,7 +590,7 @@ export const FACTOR_COLUMNS: { key: FactorKey; label: string }[] = [
   { key: "fouls_drawn", label: "Fouls drawn" },
   { key: "ft_rate", label: "FT rate" },
   { key: "opp_ft_rate", label: "Opp. FT rate" },
-  { key: "opp_tov_pct", label: "Opp. TOV%" },
+  { key: "opp_tov_pct", label: "Opp. TOV%", title: POSSESSION_TITLES.opp_tov_pct },
 ];
 /** The table opens by eFG%, highest first; rows arrive A to Z, so ties stay A to Z. */
 export const FACTORS_FIRST_SORT: ColumnSort<FactorKey> = { key: "efg_pct", direction: "descending" };
