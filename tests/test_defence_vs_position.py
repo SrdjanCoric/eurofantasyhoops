@@ -112,7 +112,8 @@ def test_a_position_no_opposing_player_has_played_is_zero_and_ranked():
     for club in ("BAR", "MAD"):
         assert values(doc, club) == (0, 0, 0)
         assert entry(doc, club)["all"] == 0
-    assert ranks(doc, "guards") == {"BAR": 1, "MAD": 2}
+    # Both give up 0: level, so both are first.
+    assert ranks(doc, "guards") == {"BAR": 1, "MAD": 1}
 
 
 def test_a_club_that_has_played_no_game_has_every_value_rank_and_all_null():
@@ -123,13 +124,13 @@ def test_a_club_that_has_played_no_game_has_every_value_rank_and_all_null():
     assert pan["games"] == 0
     assert all(pan[p] == {"value": None, "rank": None} for p in POSITIONS)
     assert pan["all"] is None
-    assert ranks(doc, "centers") == {"BAR": 1, "MAD": 2, "PAN": None}
+    assert ranks(doc, "centers") == {"BAR": 1, "MAD": 1, "PAN": None}
 
 
 # --- Ranks ------------------------------------------------------------------------------------
 
 
-def test_rank_one_gives_up_the_most_and_clubs_level_on_the_unrounded_value_go_by_code():
+def test_rank_one_gives_up_the_most_and_clubs_exactly_level_share_a_rank():
     clubs = ["ASV", "BAR", "MAD", "OLY", "PAN"]
     games = [
         game(1, 1, "ASV", "BAR", played=True),
@@ -147,11 +148,31 @@ def test_rank_one_gives_up_the_most_and_clubs_level_on_the_unrounded_value_go_by
     ]
     doc = build(games, clubs=clubs, lines=lines, players=players)
 
-    assert ranks(doc, "guards") == {"ASV": 3, "BAR": 4, "MAD": 2, "OLY": 1, "PAN": 5}
-    assert ranks(doc, "forwards") == {"ASV": 1, "BAR": 2, "MAD": 3, "OLY": 4, "PAN": 5}
+    assert ranks(doc, "guards") == {"ASV": 3, "BAR": 3, "MAD": 2, "OLY": 1, "PAN": 5}
+    # Nobody gives up anything at forward: all five are level.
+    assert ranks(doc, "forwards") == {"ASV": 1, "BAR": 1, "MAD": 1, "OLY": 1, "PAN": 1}
 
 
-def test_twenty_clubs_that_have_all_played_rank_one_to_twenty_once_per_position():
+def test_clubs_with_the_same_pir_total_over_the_same_games_share_a_rank():
+    # Barcelona's and Bayern's players both scored 1362 PIR in 15 games: 90.8 each.
+    clubs = ["BAR", "MUN", "OLY"]
+    games = [game(n, n, home, "OLY" if home != "OLY" else "BAR", played=True)
+             for n, home in enumerate(["BAR"] * 15 + ["MUN"] * 15, start=1)]
+    players = [player("B", "Guard", "BAR"), player("U", "Guard", "MUN"), player("O", "Guard", "OLY")]
+    lines = (
+        [line("B", club="BAR", opponent="OLY", home=True, pir=pir, game_code=n)
+         for n, pir in enumerate([90.0] * 14 + [102.0], start=1)]
+        + [line("U", club="MUN", opponent="OLY", home=True, pir=pir, game_code=n)
+           for n, pir in enumerate([91.0] * 14 + [88.0], start=16)]
+    )
+    doc = build(games, clubs=clubs, lines=lines, players=players)
+
+    scored = {c["club"]: c["pir"]["scored"] for c in doc["clubs"]}
+    assert scored["BAR"]["value"] == scored["MUN"]["value"] == 90.8
+    assert scored["BAR"]["rank"] == scored["MUN"]["rank"] == 1
+
+
+def test_twenty_clubs_that_have_all_played_each_rank_by_how_many_clubs_give_up_more():
     clubs = [f"C{i:02d}" for i in range(20)]
     games = [game(i, 1, clubs[i], clubs[i + 1], played=True) for i in range(0, 20, 2)]
     players = [player(f"{p}{c}", position, c) for c in clubs for p, position in (("g", "Guard"), ("f", "Forward"), ("c", "Center"))]
@@ -165,7 +186,9 @@ def test_twenty_clubs_that_have_all_played_rank_one_to_twenty_once_per_position(
     doc = build(games, clubs=clubs, lines=lines, players=players)
 
     for position in POSITIONS:
-        assert sorted(ranks(doc, position).values()) == list(range(1, 21))
+        values = {c["club"]: c[position]["value"] for c in doc["clubs"]}
+        assert ranks(doc, position) == {
+            club: 1 + sum(1 for other in values.values() if other > value) for club, value in values.items()}
 
 
 # --- The last 5 games -------------------------------------------------------------------------
@@ -233,13 +256,13 @@ def test_last5_ranks_highest_first_among_clubs_with_games_and_a_club_with_none_i
         line("B", club="BAR", opponent="ASV", home=False, pir=10.0, game_code=1),
         line("B", club="BAR", opponent="ASV", home=False, pir=20.0, game_code=2),  # ASV: 15
         line("A", club="ASV", opponent="BAR", home=True, pir=15.0, game_code=1),
-        line("A", club="ASV", opponent="BAR", home=True, pir=15.0, game_code=2),  # BAR: 15, level, A to Z
+        line("A", club="ASV", opponent="BAR", home=True, pir=15.0, game_code=2),  # BAR: 15, level with ASV
         line("O", club="OLY", opponent="MAD", home=False, pir=30.0, game_code=3),  # MAD: 30
         line("M", club="MAD", opponent="OLY", home=True, pir=1.0, game_code=3),  # OLY: 1
     ]
     doc = build(games, clubs=["ASV", "BAR", "MAD", "OLY", "PAN"], lines=lines, players=players)
 
-    assert {c["club"]: c["last5"]["guards"]["rank"] for c in doc["clubs"]} == {"ASV": 2, "BAR": 3, "MAD": 1, "OLY": 4, "PAN": None}
+    assert {c["club"]: c["last5"]["guards"]["rank"] for c in doc["clubs"]} == {"ASV": 2, "BAR": 2, "MAD": 1, "OLY": 4, "PAN": None}
     pan = last5(doc, "PAN")
     assert pan == {"games": 0, **{k: {"value": None, "rank": None} for k in PIR_FIELDS}}
 
@@ -294,7 +317,7 @@ def test_defence_vs_position_that_breaks_its_schema_is_refused_and_nothing_is_wr
     assert "defence-vs-position.json $.clubs[0].games" in said
 
 
-def test_the_committed_sample_has_every_sample_club_ranked_one_to_twenty_per_position():
+def test_the_committed_sample_ranks_every_sample_club_with_level_clubs_sharing_a_rank():
     sample = test_site_data.REPO / "web" / "sample-data"
     read = lambda name: json.loads((sample / f"{name}.json").read_text(encoding="utf-8"))
     doc = read("defence-vs-position")
@@ -303,8 +326,13 @@ def test_the_committed_sample_has_every_sample_club_ranked_one_to_twenty_per_pos
     jsonschema.Draft202012Validator(schema()).validate(doc)
     assert [c["club"] for c in doc["clubs"]] == sorted(c["code"] for c in clubs)
     assert len(clubs) == 20 and all(c["games"] > 0 for c in doc["clubs"])
+    def shared(cells: dict[str, dict]) -> bool:
+        exact = {club: round(cell["value"], 9) for club, cell in cells.items()}
+        return all(cell["rank"] == 1 + sum(1 for v in exact.values() if v > exact[club]) for club, cell in cells.items())
+
     for position in POSITIONS:
-        assert sorted(ranks(doc, position).values()) == list(range(1, 21))
+        assert shared({c["club"]: c[position] for c in doc["clubs"]})
     assert all(1 <= c["last5"]["games"] <= min(5, c["games"]) for c in doc["clubs"])
     for key in PIR_FIELDS:
-        assert sorted(c["last5"][key]["rank"] for c in doc["clubs"]) == list(range(1, 21))
+        assert shared({c["club"]: c["pir"][key] for c in doc["clubs"]})
+        assert shared({c["club"]: c["last5"][key] for c in doc["clubs"]})
