@@ -26,7 +26,7 @@
           "minItems": 6,
           "maxItems": 6,
           "items": {"$ref": "#/$defs/award"},
-          "description": "The six awards in their fixed order: mvp (highest PIR; then more points, then name A to Z, never shared), on_fire (most points), guardian (most steals plus blocks), conductor (most assists), rebounder (most total rebounds), best_value (most PIR per credit at that round's price, 15 minutes or more). Ties in the last five go to the higher PIR, then fewer minutes, then are shared."
+          "description": "The six awards in their fixed order: mvp (highest PIR), on_fire (most points), guardian (most steals plus blocks), conductor (most assists), rebounder (most total rebounds), best_value (most PIR per credit at that round's price, 15 minutes or more). Everyone exactly level on the highest value wins (the site's ranking rule), so any award can be shared."
         }
       }
     },
@@ -36,7 +36,7 @@
       "required": ["key", "winners", "value"],
       "properties": {
         "key": {"enum": ["mvp", "on_fire", "guardian", "conductor", "rebounder", "best_value"]},
-        "winners": {"type": "array", "items": {"$ref": "#/$defs/code"}, "uniqueItems": true, "description": "The winners' league player codes in code order; more than one after a full tie, empty when the highest value is 0 or below or nobody can win."},
+        "winners": {"type": "array", "items": {"$ref": "#/$defs/code"}, "uniqueItems": true, "description": "The winners' league player codes, by display name A to Z; more than one when players are exactly level, empty when the highest value is 0 or below or nobody can win."},
         "value": {"type": ["number", "null"], "description": "The winning value: a whole number for the first five, PIR per credit to two decimals for best_value. Null when the award has no winner."}
       }
     }

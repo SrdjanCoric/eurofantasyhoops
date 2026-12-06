@@ -139,9 +139,8 @@ export default function AboutRoute() {
             After each finished round, six awards go to the round&apos;s leader in one category, all clubs together:{" "}
             <b>MVP</b> (highest PIR), <b>On fire</b> (most points), <b>Guardian</b> (most steals plus blocks),{" "}
             <b>Conductor</b> (most assists), <b>Rebounder</b> (most rebounds) and <b>Best value</b> (most PIR per credit of
-            his price going into the round, only for players with 15 minutes or more). A tie goes to the higher PIR, then
-            fewer minutes; players still level all win it, so the award is shared. An MVP tie goes to more points, then name, so MVP always has
-            one winner. The meanings are our reading of the box scores, not official rules.
+            his price going into the round, only for players with 15 minutes or more). Players exactly level all win it,
+            so an award can be shared. The meanings are our reading of the box scores, not official rules.
           </p>
         </Formula>
 

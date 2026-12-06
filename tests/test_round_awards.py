@@ -81,33 +81,30 @@ MEASURES = {
 
 
 @pytest.mark.parametrize("key", list(MEASURES))
-def test_a_tie_goes_to_the_higher_pir_then_fewer_minutes_and_is_shared_after_both(key):
+def test_everyone_exactly_level_on_the_measure_wins_whatever_their_pir_or_minutes(key):
     measure = MEASURES[key]
-    # B and C are level with A on the measure; B has the higher PIR; D is a long way back.
-    by_pir = [ln("A", 1, 1, pir=10, **measure(8)), ln("B", 2, 1, pir=12, **measure(8)), ln("D", 2, 1, pir=40, **measure(2))]
-    assert awards(build(ONE_ROUND, by_pir), 1)[key] == {"winners": ["B"], "value": 8}
+    # Round 1 of this season: Dan Oturu and Azuolas Tubelis both had 12 rebounds; a higher PIR or
+    # fewer minutes is no reason to leave one out. D is a long way back with the round's best PIR.
+    level = [ln("C", 1, 1, pir=12, minutes=25, **measure(8)), ln("A", 2, 1, pir=10, minutes=30, **measure(8)),
+             ln("B", 2, 1, pir=11, minutes=22.5, **measure(8)), ln("D", 2, 1, pir=40, **measure(2))]
+    assert awards(build(ONE_ROUND, level), 1)[key] == {"winners": ["A", "B", "C"], "value": 8}
 
-    by_minutes = [ln("A", 1, 1, pir=12, minutes=30, **measure(8)), ln("B", 2, 1, pir=12, minutes=25.5, **measure(8))]
-    assert awards(build(ONE_ROUND, by_minutes), 1)[key] == {"winners": ["B"], "value": 8}
-
-    level = [ln("C", 1, 1, pir=12, minutes=25, **measure(8)), ln("A", 2, 1, pir=12, minutes=25, **measure(8)),
-             ln("B", 2, 1, pir=11, minutes=25, **measure(8))]
-    assert awards(build(ONE_ROUND, level), 1)[key] == {"winners": ["A", "C"], "value": 8}
+    one_ahead = [ln("A", 1, 1, pir=30, **measure(8)), ln("B", 2, 1, pir=5, **measure(9))]
+    assert awards(build(ONE_ROUND, one_ahead), 1)[key] == {"winners": ["B"], "value": 9}
 
 
-def test_mvp_breaks_a_pir_tie_on_points_then_on_the_name_and_is_never_shared():
-    more_points = [ln("A", 1, 1, pir=25, points=10), ln("B", 2, 1, pir=25, points=14)]
-    assert awards(build(ONE_ROUND, more_points), 1)["mvp"] == {"winners": ["B"], "value": 25}
+def test_mvp_is_shared_by_everyone_on_the_highest_pir_listed_by_name():
+    # Round 3: Theo Maledon and Elijah Bryant both had 40 PIR; more points decides nothing.
+    more_points = [ln("A", 1, 1, pir=25, points=10), ln("B", 2, 1, pir=25, points=14), ln("C", 2, 1, pir=24, points=30)]
+    assert awards(build(ONE_ROUND, more_points), 1)["mvp"] == {"winners": ["A", "B"], "value": 25}
 
-    # The name is compared without case and accents: "élan" sorts before "Zed", "adam" before "Bob".
+    # Winners are listed by name, compared without case and accents: "adam", "Bob", "élan", "Zed".
     names = {"A": "Zed Zulu", "B": "élan Ernst", "C": "Bob Brown", "D": "adam Abel"}
-    level = [ln(code, 1 + i % 2, 1, pir=25, points=10, minutes=20 + i) for i, code in enumerate("ABC")]
-    assert awards(build(ONE_ROUND, level, names), 1)["mvp"] == {"winners": ["C"], "value": 25}
-    level.append(ln("D", 2, 1, pir=25, points=10))
-    assert awards(build(ONE_ROUND, level, names), 1)["mvp"] == {"winners": ["D"], "value": 25}
+    level = [ln(code, 1 + i % 2, 1, pir=25, points=10, minutes=20 + i) for i, code in enumerate("ABCD")]
+    assert awards(build(ONE_ROUND, level, names), 1)["mvp"] == {"winners": ["D", "C", "B", "A"], "value": 25}
 
 
-def test_mvp_is_the_dashboards_player_of_the_round():
+def test_mvp_is_the_dashboards_player_of_the_round_and_everyone_level_with_him():
     games = [game(1, 1), game(2, 1), game(3, 2), game(4, 2)]
     names = {"A": "Anton Ash", "B": "bruno Bell", "C": "Ćiro Cole"}
     lines = [
@@ -120,8 +117,9 @@ def test_mvp_is_the_dashboards_player_of_the_round():
     for rnd in (1, 2):
         upto = [g for g in games if g["round"] <= rnd]
         cards = round_cards.build(upto, [l for l in lines if l.round_number <= rnd], names)
-        assert awards(doc, rnd)["mvp"]["winners"] == [cards["player_of_round"]["player_code"]]
-    assert [awards(doc, r)["mvp"]["winners"] for r in (1, 2)] == [["B"], ["A"]]
+        assert cards["player_of_round"]["player_code"] in awards(doc, rnd)["mvp"]["winners"]
+    # Both rounds have two players level on the highest PIR, and both win, though one has more points.
+    assert [awards(doc, r)["mvp"]["winners"] for r in (1, 2)] == [["B", "C"], ["A", "B"]]
 
 
 def test_a_player_with_lines_in_two_games_of_the_round_counts_both():
@@ -166,19 +164,14 @@ def test_best_value_needs_15_minutes_a_fantasy_id_and_a_price_above_0():
     got = awards(build(ONE_ROUND, lines, price_logs=logs), 1)
 
     assert got["best_value"] == {"winners": ["E"], "value": 1.5}
-    assert got["mvp"]["winners"] == ["A"]
+    assert got["mvp"]["winners"] == ["A", "B", "C", "D"]
 
 
-def test_a_best_value_tie_goes_to_the_higher_pir_then_fewer_minutes_and_is_shared_after_both():
+def test_best_value_is_shared_by_everyone_exactly_level_on_pir_per_credit():
     logs = {"A": {1: 10.0}, "B": {1: 5.0}, "C": {1: 10.0}}
-    by_pir = [ln("A", 1, 1, pir=20), ln("B", 2, 1, pir=10)]
-    assert awards(build(ONE_ROUND, by_pir, price_logs=logs), 1)["best_value"] == {"winners": ["A"], "value": 2.0}
-
-    by_minutes = [ln("A", 1, 1, pir=20, minutes=30), ln("C", 2, 1, pir=20, minutes=22)]
-    assert awards(build(ONE_ROUND, by_minutes, price_logs=logs), 1)["best_value"] == {"winners": ["C"], "value": 2.0}
-
-    level = [ln("C", 1, 1, pir=20, minutes=22), ln("A", 2, 1, pir=20, minutes=22)]
-    assert awards(build(ONE_ROUND, level, price_logs=logs), 1)["best_value"] == {"winners": ["A", "C"], "value": 2.0}
+    # 20 / 10 and 10 / 5 are both 2.0: the higher PIR or fewer minutes decides nothing.
+    level = [ln("A", 1, 1, pir=20, minutes=30), ln("B", 2, 1, pir=10, minutes=22), ln("C", 2, 1, pir=19)]
+    assert awards(build(ONE_ROUND, level, price_logs=logs), 1)["best_value"] == {"winners": ["A", "B"], "value": 2.0}
 
 
 def test_the_best_value_figure_is_rounded_to_two_decimals_and_the_unrounded_one_decides():

@@ -5,9 +5,9 @@ every played game of it has box-score lines. Its awards are decided over its pla
 together, among the players with more than 0 minutes; a player's numbers in a round are the sums of
 his lines in it. The meanings are the site's own reading of the box scores.
 
-MVP is the dashboard's Player of the round order (PIR, then more points, then name A to Z) and is
-never shared. Every other award goes to the highest value, then the higher PIR, then fewer minutes,
-and is shared by everyone still level. An award whose highest value is 0 or below has no winner.
+Every award, MVP (highest PIR) included, goes to the highest value under the site's ranking rule
+(:mod:`.ranking`): everyone exactly level on it wins, listed by name A to Z. An award whose highest
+value is 0 or below has no winner.
 """
 
 from __future__ import annotations
@@ -16,16 +16,13 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Callable
 
+from . import ranking
 from .gamelog import Line
 from .round_cards import completed_rounds
 from .site_status import _name_key
 
 #: Minutes in the round a player needs to win Best value, so a short cameo at a low price cannot.
 VALUE_MIN_MINUTES = 15
-
-#: Values are compared at this many decimals, so float noise in PIR ÷ price cannot split a real tie.
-_PLACES = 9
-
 
 @dataclass
 class _Round:
@@ -78,29 +75,24 @@ def _award(key: str, winners: list[str], value: float | None) -> dict:
     return {"key": key, "winners": winners, "value": value}
 
 
-def _mvp(players: list[_Round], names: dict[str, str]) -> dict:
-    if not players:
-        return _award("mvp", [], None)
-    best = min(players, key=lambda p: (-p.pir, -p.points, _name_key(names[p.code])))
-    if best.pir <= 0:
-        return _award("mvp", [], None)
-    return _award("mvp", [best.code], round(best.pir))
-
-
-def _leaders(players: list[_Round], value: Callable[[_Round], float]) -> tuple[list[str], float | None]:
-    """The players with the highest value, then the higher PIR, then fewer minutes, and that value."""
-    scored = [(round(value(p), _PLACES), p) for p in players]
-    top = max((v for v, _ in scored), default=None)
-    if top is None or top <= 0:
+def _leaders(players: list[_Round], value: Callable[[_Round], float],
+             names: dict[str, str]) -> tuple[list[str], float | None]:
+    """Everyone exactly level on the highest value, by name A to Z, and that value; nobody when it
+    is 0 or below."""
+    first = ranking.ranked(players, value, top=1, then=lambda p: (_name_key(names[p.code]), p.code))
+    if not first or ranking.exact(value(first[0][1])) <= 0:
         return [], None
-    level = [p for v, p in scored if v == top]
-    rank = max((p.pir, -p.minutes) for p in level)
-    return sorted(p.code for p in level if (p.pir, -p.minutes) == rank), top
+    return [p.code for _, p in first], ranking.exact(value(first[0][1]))
 
 
-def _best_value(players: list[_Round], prices: dict[str, float]) -> dict:
+def _mvp(players: list[_Round], names: dict[str, str]) -> dict:
+    winners, top = _leaders(players, lambda p: p.pir, names)
+    return _award("mvp", winners, None if top is None else round(top))
+
+
+def _best_value(players: list[_Round], prices: dict[str, float], names: dict[str, str]) -> dict:
     eligible = [p for p in players if p.minutes >= VALUE_MIN_MINUTES and prices.get(p.code, 0) > 0]
-    winners, top = _leaders(eligible, lambda p: p.pir / prices[p.code])
+    winners, top = _leaders(eligible, lambda p: p.pir / prices[p.code], names)
     return _award("best_value", winners, None if top is None else round(top, 2))
 
 
@@ -121,9 +113,9 @@ def build(
         players = _players(lines, game_codes)
         awards = [_mvp(players, names)]
         for key, measure in MEASURES.items():
-            winners, top = _leaders(players, measure)
+            winners, top = _leaders(players, measure, names)
             awards.append(_award(key, winners, None if top is None else round(top)))
         prices = {code: log[rnd] for code, log in price_logs.items() if rnd in log}
-        awards.append(_best_value(players, prices))
+        awards.append(_best_value(players, prices, names))
         rounds.append({"round": rnd, "awards": awards})
     return {"rounds": rounds}
