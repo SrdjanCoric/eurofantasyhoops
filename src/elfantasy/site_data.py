@@ -341,7 +341,8 @@ def build(
         **box_scores.build(state.games, state.gamelog, names, state.team_totals),
         **shot_map.build(players, state.season, shots),
         **onoff_files.build(
-            players, state.season, {p.code for p in state.players}, state.games, list(rebuilt), state.gamelog),
+            players, state.season, {p.code for p in state.players}, state.games, list(rebuilt), state.gamelog,
+            excused=state.excused),
     }
 
 

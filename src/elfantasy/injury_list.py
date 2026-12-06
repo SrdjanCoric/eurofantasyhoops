@@ -282,16 +282,17 @@ def text_facts(text: str) -> tuple[str, str | None]:
 _ROUND_REASON = re.compile(r"rounds?\s*(\d+)(?:\s*[-–]\s*(\d+))?(\s*\([^()]*\))", re.I)
 
 
-def latest_reason(comment: str) -> str:
-    """``comment`` without the bracketed reasons it attaches to rounds before the latest round it
-    names: in "travelling with the team for Round 15 following DNP in Round 14 (national team
-    duties) and in Rounds 8-13 (coach's decision)" both reasons belong to earlier rounds, and the
-    source gives none for round 15. A bracket that follows no round is kept.
+def latest_reason(comment: str, round_number: int | None = None) -> str:
+    """``comment`` without the bracketed reasons it attaches to rounds other than ``round_number``,
+    by default the latest round it names: in "travelling with the team for Round 15 following DNP
+    in Round 14 (national team duties) and in Rounds 8-13 (coach's decision)" both reasons belong
+    to earlier rounds, and the source gives none for round 15. A bracket that follows no round is
+    kept.
     """
     named = [int(n) for found in _ROUNDS.finditer(comment) for n in found.groups() if n]
     if not named:
         return comment
-    latest = max(named)
+    latest = max(named) if round_number is None else round_number
 
     def kept(found: re.Match) -> str:
         first = int(found.group(1))
@@ -300,6 +301,14 @@ def latest_reason(comment: str) -> str:
         return whole if first <= latest <= last else whole[: len(whole) - len(found.group(3))]
 
     return _ROUND_REASON.sub(kept, comment)
+
+
+def injury_or_illness(reason: str, round_number: int | None = None) -> bool:
+    """Whether an injury-report reason for a missed game in ``round_number`` is an injury or an
+    illness: a body part (one or more), an injury word or an illness word, not a coach's decision,
+    national team duties, a suspension or a reason not given."""
+    text = latest_reason(reason, round_number)
+    return text_facts(text)[0] in ("injury", "illness") or len(_parts(text)) > 1
 
 
 # --- Which rounds a claim names -----------------------------------------------------

@@ -59,7 +59,7 @@
         "required": ["player_code", "games_missed"],
         "properties": {
           "player_code": {"type": "string", "minLength": 1, "description": "The teammate's league player code."},
-          "games_missed": {"type": "integer", "minimum": 0, "description": "The club's played EuroLeague games this season in which the teammate has no box-score line with minutes above zero, for any reason."}
+          "games_missed": {"type": "integer", "minimum": 0, "description": "The club's played EuroLeague games this season, from the teammate's first box-score line for the club on, in which he has no line with minutes above zero and the injury data gives an injury or an illness as the reason. Coach's decisions, national team duties, suspensions, reasons not given and games before he joined do not count."}
         }
       }
     }
