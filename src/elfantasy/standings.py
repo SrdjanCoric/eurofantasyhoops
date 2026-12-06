@@ -1,7 +1,9 @@
 """``standings.json``: the league table, worked out from the season's game results.
 
-Only played regular-season games count. The final score decides who won; every count of points
-uses the standings score, which leaves overtime points out (EuroLeague Bylaws, Article 19.4).
+Only played regular-season games count. The final score decides who won; the order of clubs
+level on wins uses the standings score, which leaves overtime points out (EuroLeague Bylaws,
+Article 19.4). Points scored and allowed per game, and their difference, count every point, overtime
+included, as the match and club pages do.
 Clubs level on wins and games played are ordered by Article 19.5, as written out in
 :meth:`_Order.rank`; clubs still level after every step go by short name, A to Z.
 """
@@ -28,8 +30,12 @@ class _Result:
     opponent: str
     home: bool
     won: bool
+    #: Standings score: overtime left out. Used to order level clubs.
     points_for: int
     points_against: int
+    #: Final score: every point, overtime included. Used for the per-game columns.
+    final_for: int
+    final_against: int
 
 
 def _results(games: Iterable[Game]) -> list[_Result]:
@@ -41,8 +47,10 @@ def _results(games: Iterable[Game]) -> list[_Result]:
     out = []
     for g in played:
         home_won = g.home_score > g.away_score
-        out.append(_Result(g.home_code, g.away_code, True, home_won, g.home_standings_score, g.away_standings_score))
-        out.append(_Result(g.away_code, g.home_code, False, not home_won, g.away_standings_score, g.home_standings_score))
+        out.append(_Result(g.home_code, g.away_code, True, home_won, g.home_standings_score, g.away_standings_score,
+                           g.home_score, g.away_score))
+        out.append(_Result(g.away_code, g.home_code, False, not home_won, g.away_standings_score, g.home_standings_score,
+                           g.away_score, g.home_score))
     return out
 
 
@@ -177,9 +185,9 @@ def _overall_row(club: str, position: int, results: list[_Result]) -> dict:
         **_row(club, position, results),
         "home_record": _record([r for r in results if r.home]),
         "away_record": _record([r for r in results if not r.home]),
-        "points_for_avg": _per_game(_scored(results), games),
-        "points_against_avg": _per_game(sum(r.points_against for r in results), games),
-        "diff_avg": _per_game(_diff(results), games),
+        "points_for_avg": _per_game(sum(r.final_for for r in results), games),
+        "points_against_avg": _per_game(sum(r.final_against for r in results), games),
+        "diff_avg": _per_game(sum(r.final_for - r.final_against for r in results), games),
         "streak": _streak(results),
     }
 

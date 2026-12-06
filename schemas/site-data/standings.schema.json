@@ -65,9 +65,9 @@
         "form": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/result"}, "description": "The last five results, oldest first."},
         "home_record": {"$ref": "#/$defs/record"},
         "away_record": {"$ref": "#/$defs/record"},
-        "points_for_avg": {"type": ["number", "null"], "description": "Standings points scored per game, one decimal; null with no games."},
-        "points_against_avg": {"type": ["number", "null"], "description": "Standings points allowed per game, one decimal; null with no games."},
-        "diff_avg": {"type": ["number", "null"], "description": "Point difference per game, one decimal; null with no games."},
+        "points_for_avg": {"type": ["number", "null"], "description": "Points scored per game from the final scores, overtime included, one decimal; null with no games."},
+        "points_against_avg": {"type": ["number", "null"], "description": "Points allowed per game from the final scores, overtime included, one decimal; null with no games."},
+        "diff_avg": {"type": ["number", "null"], "description": "Point difference per game from the final scores, overtime included, one decimal; null with no games."},
         "streak": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/streak"}], "description": "The latest result and how many in a row; null with no games."}
       }
     }

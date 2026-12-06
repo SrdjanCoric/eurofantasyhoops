@@ -256,15 +256,17 @@ def test_clubs_with_no_games_or_level_on_everything_go_by_short_name_ignoring_ca
     assert order(lg, "A", "B", names={"A": "zeta", "B": "Alpha"}) == ["B", "A"]
 
 
-def test_overtime_points_are_left_out_of_the_difference_but_the_winner_is_the_final_score():
+def test_overtime_points_are_left_out_of_the_order_but_count_in_the_per_game_columns():
     lg = League()
     lg.play("A", lg._filler(), 85, 85, final=(95, 90))
     lg.win("C", by=2)
 
+    # Level on wins, C goes first on the standings score (A's +0 without overtime against C's +2).
     assert order(lg, "A", "C") == ["C", "A"]
     rows = {r["club"]: r for r in table(lg)["tables"]["all"]}
     assert (rows["A"]["wins"], rows["A"]["losses"]) == (1, 0)
-    assert rows["A"]["diff_avg"] == 0.0
+    # The per-game columns count every point, as the match and club pages do.
+    assert (rows["A"]["points_for_avg"], rows["A"]["points_against_avg"], rows["A"]["diff_avg"]) == (95.0, 90.0, 5.0)
 
 
 def test_only_played_regular_season_games_count():
