@@ -256,7 +256,9 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
   const players = new Map(data.players.map((p) => [p.code, p]));
   const playerHref = (slug: string) => `/player/${slug}/`;
 
-  const place = [page.city, club.country].filter((p): p is string => p !== null).join(", ");
+  // The place reads as the arena's: club-pages.json gives the city only when the arena's own
+  // address names it, and the country goes with the city, never alone.
+  const place = page.city === null ? null : [page.city, club.country].filter((p): p is string => p !== null).join(", ");
   const facts = [place, page.arena, page.arena !== null && page.capacity !== null ? `${page.capacity.toLocaleString("en-GB")} seats` : null];
 
   const upcoming = page.upcoming.map((u): UpcomingRow => {

@@ -65,7 +65,8 @@ def test_every_club_has_an_entry_by_league_code_with_its_header_facts(season, tm
     assert list(doc["clubs"]) == sorted(clubs) and len(clubs) == 20
     bas = doc["clubs"]["BAS"]
     assert {k: bas[k] for k in ("city", "website", "arena", "capacity", "coaches")} == {
-        "city": "Vitoria-Gasteiz",
+        # Buesa Arena's address is "Ctra. Zurbano s/n, 01013 Vitoria": it does not name Vitoria-Gasteiz.
+        "city": None,
         "website": "http://www.baskonia.com",
         "arena": "Buesa Arena",
         "capacity": 15431,
@@ -81,9 +82,29 @@ def test_a_city_not_in_capitals_is_kept_and_a_missing_city_or_website_is_null(se
 
     clubs = written(tmp_path)["clubs"]
 
-    assert clubs["MIL"]["city"] == "Milan"
+    assert clubs["MUN"]["city"] == "Munich"
     assert clubs["PAM"]["city"] is None
     assert clubs["ZAL"]["website"] is None and clubs["MUN"]["website"] is None
+
+
+def test_the_city_is_given_only_when_the_arenas_own_address_names_it(season, tmp_path):
+    clubs = written(tmp_path)["clubs"]
+
+    # "…, 28009, Madrid" and "…, 46013 Valencia" name the club's city, recased from capitals.
+    assert (clubs["MAD"]["city"], clubs["PAM"]["city"]) == ("Madrid", "Valencia")
+    # Milan plays in Assago, Panathinaikos in Marousi, ASVEL in Décines-Charpieu; Maccabi's and
+    # Hapoel's arenas have no address. Beside the arena, the club's city would read as the arena's.
+    assert [clubs[c]["city"] for c in ("MIL", "PAN", "ASV", "TEL", "HTA")] == [None] * 5
+
+
+def test_a_club_with_no_arena_keeps_its_city(season, tmp_path):
+    for g in season.feed["games"]["data"]:
+        if g["local"]["club"]["code"] == "MIL":
+            g["venue"] = None
+
+    clubs = written(tmp_path)["clubs"]
+
+    assert (clubs["MIL"]["arena"], clubs["MIL"]["city"]) == (None, "Milan")
 
 
 def test_a_website_that_is_not_a_web_address_is_left_out(season, tmp_path):

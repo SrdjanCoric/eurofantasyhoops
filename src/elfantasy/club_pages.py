@@ -2,9 +2,10 @@
 
 Header facts come from the league feed: city and website from the club list, the arena from the
 venue of most of the club's home games this season in the league schedule, played or not, the head
-coaches from the people list. The record counts
-final scores with overtime. Roster rows are per-game averages over every game a player was on
-court this season, for any club, with the definitions of ``all-players.json``. The place is the
+coaches from the people list. The city is given only when that arena's own address names it (or
+when there is no arena), since the page shows it beside the arena. The record counts
+final scores with overtime. Roster rows are per-game averages over the games a player was on
+court this season for this club, with the definitions of ``all-players.json``. The place is the
 club's row in the all-games table of ``standings.json``; the point difference is the season total
 behind that table's per-game average. Facts other files already carry (club names and country,
 game dates, sides and scores, player names, standings rows, injury notes and sources) are referred
@@ -19,7 +20,7 @@ from typing import Callable, Iterable, Mapping
 from . import injury_list, standings, tags_and_roles
 from .gamelog import Line
 from .models import Coach, Game, Player, Team
-from .round_preview import STATUS_ORDER, recase
+from .round_preview import STATUS_ORDER, recase, venue_city
 from .site_status import MIN_GAMES, _name_key
 
 
@@ -38,23 +39,23 @@ def _website(address: str | None) -> str | None:
     return None
 
 
-def _arena(club: str, games: Iterable[Game]) -> tuple[str | None, int | None]:
+def _arena(club: str, games: Iterable[Game]) -> tuple[str | None, int | None, str | None]:
     """The venue of most of the club's home games this season, played or still to come (neutral
     venues left out), a tie going to the one of the latest game: a club that moves arena mid-season
-    shows where it plays its season, not where it played its first games. The capacity is the one
-    the schedule lists for that venue."""
+    shows where it plays its season, not where it played its first games. The capacity and address
+    are the ones the schedule lists for that venue."""
     home = sorted(
         (g for g in games if g.home_code == club and not g.neutral_venue and g.venue_name),
         key=_when,
     )
     if not home:
-        return None, None
+        return None, None, None
     key = lambda g: g.venue_name.casefold()
     counts = Counter(key(g) for g in home)
     latest = {key(g): (i, g) for i, g in enumerate(home)}
     chosen = max(counts, key=lambda k: (counts[k], latest[k][0]))
     game = latest[chosen][1]
-    return recase(game.venue_name), game.venue_capacity or None
+    return recase(game.venue_name), game.venue_capacity or None, game.venue_address
 
 
 def _coaches(club: str, coaches: Iterable[Coach], display_name: Callable[[str], str]) -> list[str]:
@@ -201,11 +202,14 @@ def _club(team: Team, games: list[Game], coaches: list[Coach], difficulty: dict,
           display_name: Callable[[str], str], players: list[Player], played: Mapping[str, list[Line]],
           names: Mapping[str, str], standings_doc: dict, differences: Mapping[str, int],
           injuries_doc: dict, next_rounds: Mapping[str, int]) -> dict:
-    arena, capacity = _arena(team.code, games)
+    arena, capacity, address = _arena(team.code, games)
+    # The page puts the city beside the arena, so it reads as the arena's place: the club's city
+    # is shown only when the arena's own address names it (Milan's arena is in Assago).
+    city = (venue_city(team.city, address) if arena else recase(team.city)) if team.city else None
     record = _record(team.code, games)
     roster = _roster(team.code, players, played, names)
     return {
-        "city": recase(team.city) if team.city else None,
+        "city": city,
         "website": _website(team.website),
         "arena": arena,
         "capacity": capacity,

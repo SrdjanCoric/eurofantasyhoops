@@ -1,7 +1,7 @@
 {
  "clubs": {
   "ASV": {
-   "city": "Lyon",
+   "city": null,
    "website": "https://ldlcasvel.com/",
    "arena": "LDLC Arena",
    "capacity": 12523,
@@ -796,7 +796,7 @@
    ]
   },
   "BAS": {
-   "city": "Vitoria-Gasteiz",
+   "city": null,
    "website": "http://www.baskonia.com",
    "arena": "Buesa Arena",
    "capacity": 15431,
@@ -1166,7 +1166,7 @@
    ]
   },
   "BES": {
-   "city": "Istanbul",
+   "city": null,
    "website": "http://www.bjk.com.tr",
    "arena": "Turkcell Basketball Development Center",
    "capacity": 10000,
@@ -1870,7 +1870,7 @@
    ]
   },
   "HTA": {
-   "city": "Tel Aviv",
+   "city": null,
    "website": "https://www.hapoeluta.org/",
    "arena": "Arena 8888 Sofia",
    "capacity": 12373,
@@ -2216,7 +2216,7 @@
    ]
   },
   "IST": {
-   "city": "Istanbul",
+   "city": null,
    "website": "https://www.anadoluefessk.org/",
    "arena": "Turkcell Basketball Development Center",
    "capacity": 10000,
@@ -3091,7 +3091,7 @@
    ]
   },
   "MIL": {
-   "city": "Milan",
+   "city": null,
    "website": "http://www.olimpiamilano.com",
    "arena": "Unipol Forum",
    "capacity": 12657,
@@ -4530,7 +4530,7 @@
    ]
   },
   "PAN": {
-   "city": "Athens",
+   "city": null,
    "website": "http://www.paobc.gr",
    "arena": "Telekom Center Athens",
    "capacity": 18500,
@@ -6002,7 +6002,7 @@
    ]
   },
   "TEL": {
-   "city": "Tel Aviv",
+   "city": null,
    "website": "http://www.maccabi.co.il",
    "arena": "Spyros Kyprianou Athletic Center",
    "capacity": 6552,
