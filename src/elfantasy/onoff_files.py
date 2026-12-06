@@ -2,14 +2,16 @@
 
 One file per player page, under ``member/`` apart from the public player files so it can be locked
 without being reshaped. The rows are :func:`.onoff.on_off`'s, rounded here; each teammate also
-carries how many of the club's played games he missed.
+carries how many of the club's played games he missed through injury or illness while on its roster.
 """
 
 from __future__ import annotations
 
-from typing import Iterable
+from datetime import datetime, timezone
+from typing import Iterable, Mapping
 
 from . import onoff
+from .injury_list import injury_or_illness
 from .gamelog import Line
 from .models import Game
 from .playbyplay import LeftOut, UsedGame
@@ -41,6 +43,26 @@ def _row(mate: onoff.Teammate) -> dict:
     }
 
 
+_UNDATED = datetime.max.replace(tzinfo=timezone.utc)
+
+
+def _missed(code: str, club_games: list[Game], lines_of: dict[str, list[Line]],
+            excused: Mapping[tuple[str, int], str]) -> int:
+    """The club's played games ``code`` missed for an injury or an illness the injury data gives,
+    from his first box-score line for the club on: before it, the data does not show him on its
+    roster. ``club_games`` are in the order the club played them."""
+    with_club = {line.game_code for line in lines_of.get(code, ())}
+    on_court = {line.game_code for line in lines_of.get(code, ()) if line.minutes > 0}
+    first = next((i for i, g in enumerate(club_games) if g.game_code in with_club), None)
+    if first is None:
+        return 0
+    return sum(
+        g.game_code not in on_court
+        and injury_or_illness(excused.get((code, g.round_number), ""), g.round_number)
+        for g in club_games[first:]
+    )
+
+
 def build(
     players: list[dict],
     season: str,
@@ -48,21 +70,29 @@ def build(
     games: Iterable[Game],
     rebuilt: list[UsedGame | LeftOut],
     lines: list[Line],
+    *,
+    excused: Mapping[tuple[str, int], str],
 ) -> dict[str, dict]:
     """One file per player of ``players.json``, keyed ``member/onoff/<slug>.json``.
 
     His teammates are the other players of ``roster`` (the codes on a current roster) whose club is
     his. ``rebuilt`` holds the season's games from :func:`.playbyplay.fetch`; ``games`` the schedule,
-    whose played games of his club are the ones a teammate can miss.
+    whose played games of his club are the ones a teammate can miss. ``excused`` is the injury
+    data's reason for each (player code, round) a player missed; a teammate's missed game counts
+    only when its reason is an injury or an illness.
     """
-    played = [g for g in games if g.played]
-    on_court = {(line.player_code, line.game_code) for line in lines if line.minutes > 0}
+    played = sorted((g for g in games if g.played),
+                    key=lambda g: (g.date or _UNDATED, g.round_number, g.game_code))
     files = {}
     for player in players:
         club = player["club"]
         mates = [p for p in players if p["club"] == club and p["code"] in roster and p["code"] != player["code"]]
         result = onoff.on_off(player["code"], club, {p["code"]: p["name"] for p in mates}, rebuilt, lines)
-        club_games = [g.game_code for g in played if club in (g.home_code, g.away_code)]
+        club_games = [g for g in played if club in (g.home_code, g.away_code)]
+        lines_of: dict[str, list[Line]] = {}
+        for line in lines:
+            if line.team_code == club:
+                lines_of.setdefault(line.player_code, []).append(line)
         files[f"{FOLDER}{player['slug']}.json"] = {
             "player_code": player["code"],
             "season": season,
@@ -70,8 +100,7 @@ def build(
             "games_excluded": len(result.games_excluded),
             "rows": [_row(mate) for mate in result.teammates],
             "teammates": [
-                {"player_code": p["code"],
-                 "games_missed": sum((p["code"], game) not in on_court for game in club_games)}
+                {"player_code": p["code"], "games_missed": _missed(p["code"], club_games, lines_of, excused)}
                 for p in mates
             ],
         }

@@ -103,7 +103,7 @@ def listed() -> dict[str, dict]:
 
 
 def test_the_excerpts_hold_the_rows_the_tests_use():
-    assert len(report_rows(REPORT, TEAMS)) == 31
+    assert len(report_rows(REPORT, TEAMS)) == 33
     assert bbs.read_page(SPHERE).as_of == datetime(2026, 12, 5, 15, 59, 46, tzinfo=timezone.utc)
 
 
@@ -127,9 +127,10 @@ def page(ret, ret_to, misses, misses_to) -> dict:
         # "(11.22) ... out 3 to 4 months": 22 Feb to 22 Mar.
         ("NEBO", "Out of round 16. Out for 3–4 months from 22 Nov: back between 22 Feb 2027 and "
                  "22 Mar 2027.", page(29, 33, 13, 17)),
-        # "Out for around a month ... (12.02)": about 2 Jan.
-        ("DJURISIC", "Out of round 16. Out for about 1 month from 2 Dec: back around 2 Jan 2027.",
-         page(21, None, 5, None)),
+        # "Out for around a month after suffering a ... injury in a national team game last week
+        # (12.02)": the injury came the week before 2 Dec, on a day the source does not give, so
+        # the month has no start and nothing is counted.
+        ("DJURISIC", "Out of round 16. Out for about 1 month.", page(None, None, "unknown", None)),
     ],
 )
 def test_a_return_is_counted_only_from_what_the_linked_source_says(listed, player, note, shown):
@@ -157,9 +158,36 @@ def test_a_month_the_linked_source_gives_is_shown_as_that_month(listed):
 
     # Basketballsphere, his only source: "Back for: Late January 2027".
     assert etienne["source"]["name"] == "Basketballsphere"
-    assert etienne["note"] == "Little finger fracture. Out of rounds 16–23. Expected back in late January 2027."
-    # Paris play round 24 on 21 Jan and round 26 on 2 Feb, the first games from the 21st and the 31st.
-    assert etienne["page"] == page(24, 26, 8, 10)
+    # Paris play round 22 on 12 Jan, round 24 on 21 Jan, round 23 on 26 Jan (moved), round 25 on
+    # 28 Jan and round 26 on 2 Feb. Before late January (21 Jan) come rounds 16-22: 7 games. Before
+    # its end (the first game from the 31st is round 26) come those, 24, 23 and 25: 10 games.
+    assert etienne["note"] == "Little finger fracture. Out of rounds 16–22. Expected back in late January 2027."
+    assert etienne["rounds"] == [16, 17, 18, 19, 20, 21, 22]
+    assert etienne["page"] == page(24, 26, 7, 10)
+
+
+def test_the_rounds_he_is_out_of_follow_the_clubs_own_game_order():
+    # Paris have played round 24 (21 Jan) but not round 23, moved to 26 Jan. A claim naming rounds
+    # 22 to 25 leaves the rounds Paris has still to play, in the order it plays them.
+    games = [replace(g, played=g.round_number <= 22 or g.game_code == 234) for g in GAMES]
+    said = il.Claim(player_code="PRS-X", club="PRS", outcome="out", rank=2, kind="report", name="BasketNews",
+                    url=None, updated=REPORT_FETCHED, rounds=(22, 23, 24, 25), reason="injury",
+                    injury_type="Ankle")
+    reading = il.Reading(il.BASKETNEWS, read=True, claims=[said])
+
+    entry = il.build([reading], games, {"PRS-X": "X"})["entries"][0]
+
+    assert entry["rounds"] == [23, 25]
+    assert entry["note"] == "Ankle injury. Out of rounds 23 and 25."
+
+
+@pytest.mark.parametrize("rounds, text", [
+    ([16], "round 16"),
+    ([16, 17, 18], "rounds 16–18"),
+    ([16, 17, 18, 19, 20, 21, 22, 24, 23], "rounds 16–22, 24 and 23"),
+])
+def test_rounds_are_named_in_the_order_the_club_plays_them(rounds, text):
+    assert il._rounds_text(rounds) == text
 
 
 @pytest.mark.parametrize(
@@ -200,12 +228,48 @@ def test_out_for_the_season_is_said_only_when_the_source_says_it(listed):
 
 
 @pytest.mark.parametrize(
+    "player, note",
+    [
+        # "Not included in 12-man roster after travelling with the team for Round 15 following DNP in
+        # Round 14 (national team duties) and in Rounds 8-13 (coach's decision)": no reason is given
+        # for round 15, his latest absence; each bracket belongs to the earlier rounds before it.
+        ("PREPELIC", "On the injury report for round 16."),
+        # "DNP in Round 1-15 (coach's decision)": the reason covers round 15.
+        ("KONE", "Coach's decision. On the injury report for round 16."),
+        # "Ruled out for Round 15 (coach's decision) after DNP in Rounds 6-14".
+        ("DORSEY", "Coach's decision. Doubtful for round 16."),
+    ],
+)
+def test_a_reason_is_given_only_for_the_rounds_the_source_attaches_it_to(listed, player, note):
+    assert listed[player]["note"] == note
+
+
+@pytest.mark.parametrize(
+    "comment, reason",
+    [
+        ("Not included for Round 15 following DNP in Round 14 (national team duties) and in Rounds 8-13 "
+         "(coach's decision)", ("none", None)),
+        ("DNP in Round 15 (right hamstring tendinosis), also dealing with recurring knee problems",
+         ("injury", "Hamstring")),
+        ("DNP in Round 12 (ankle), played in Round 13, DNP in Round 14-15 (illness)", ("illness", None)),
+        ("Out for 2-3 weeks (bone bruise, 11.09)", ("injury", None)),
+    ],
+)
+def test_the_reason_read_from_a_comment_is_the_one_for_its_latest_round(comment, reason):
+    assert il.text_facts(il.latest_reason(comment)) == reason
+
+
+@pytest.mark.parametrize(
     "comment, label, back",
     [
         ("Out for 2-3 weeks", "Round 16", il.Return(length="2–3 weeks")),           # no day to count from
         ("(11.20) Out for 2 weeks, re-checked on 12.01", "Round 16", il.Return(length="2 weeks")),  # two days
         ("Out for 2 weeks (11.20)", "Round 16",
          il.Return(date=date(2026, 12, 4), length="2 weeks", since=date(2026, 11, 20))),
+        # The day is when the news was written; the injury came before it, on a day not given.
+        ("Out for 2 weeks after an injury last week (11.20)", "Round 16", il.Return(length="2 weeks")),
+        ("Hurt his ankle a few days ago (11.20). Out for 2 weeks", "Round 16", il.Return(length="2 weeks")),
+        ("Injured yesterday (11.20), out for 2 weeks", "Round 16", il.Return(length="2 weeks")),
         ("Expected back in round 18", "Round 16", None),                            # no rule reads this
         ("DNP in Rounds 1-15 (coach's decision)", "Round 16", None),
         ("Suffered an Achilles tendon injury", "Out for season", il.Return(season_over=True)),

@@ -81,10 +81,11 @@ export function teammatesProps(file: OnOffFile, data: Pick<SiteData, "players" |
   };
 }
 
-/** What follows the picked teammate's bold name in the line under the heading. */
+/** What follows the picked teammate's bold name in the line under the heading. The count is of the
+ * club's games he missed through injury or illness while on its roster, as the export gives it. */
 export function pickedLine(option: TeammateOption, surname: string): string {
-  if (option.missed === 0) return "has not missed a game this season, so there is nothing to compare yet.";
-  const missed = `has missed ${plural(option.missed, "game")} this season.`;
+  if (option.missed === 0) return "has not missed a game through injury or illness this season, so there is nothing to compare yet.";
+  const missed = `has missed ${plural(option.missed, "game")} through injury or illness this season.`;
   return option.hasRow
     ? `${missed} His row is marked below where he shares the court with ${surname}.`
     : `${missed} He has not shared enough minutes with ${surname} to show a row.`;

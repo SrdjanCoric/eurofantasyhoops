@@ -231,6 +231,29 @@ def test_misses_counts_from_each_clubs_own_next_round():
     assert (row(doc, "A")["misses"], row(doc, "B")["misses"]) == (3, 2)
 
 
+#: MAD plays round 18 before round 17, as a club does when a game is moved.
+MOVED = [
+    game(1, 15, "2026-12-04T19:00:00Z", played=True),
+    game(2, 16, "2026-12-11T19:45:00Z"),
+    game(3, 18, "2026-12-15T19:45:00Z", away="OLY"),
+    game(4, 17, "2026-12-20T19:45:00Z", away="ZAL"),
+    game(5, 19, "2026-12-26T19:45:00Z", away="PAN"),
+]
+
+
+@pytest.mark.parametrize("expected, shown", [
+    # Back for round 17, played on 20 Dec: he misses rounds 16 and 18, the games before it.
+    (back(round=17), (17, None, 2, None)),
+    (back(round=18), (18, None, 1, None)),
+    # The first game from 16 Dec is round 17 (20 Dec); round 18 (15 Dec) comes before it.
+    (back(date="2026-12-16"), (17, None, 2, None)),
+    (back(date="2026-12-12", date_to="2026-12-21"), (18, 19, 1, 3)),
+])
+def test_misses_counts_the_clubs_games_before_his_return_in_date_order(expected, shown):
+    found = build([entry("A", back=expected)], games=MOVED)["rows"][0]
+    assert (found["return"], found["return_to"], found["misses"], found["misses_to"]) == shown
+
+
 # --- Players the identity file does not know --------------------------------------------------
 
 
