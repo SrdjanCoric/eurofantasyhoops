@@ -28,7 +28,8 @@ _CHOICE = re.compile(
 #: "Round 3", "Round 2-3", "Rounds 1-2", "Round 1 vs. Valencia".
 _ROUNDS = re.compile(r"rounds?\s+(\d+)(?:\s*-\s*(\d+))?", re.IGNORECASE)
 
-#: Report labels with no end: the absence covers every round so far.
+#: Report labels with no end: the absence covers every round so far, or, when the note names
+#: rounds, every round from the first it names.
 _OPEN = re.compile(r"indefinite|long-term|several weeks|season", re.IGNORECASE)
 
 
@@ -41,14 +42,17 @@ def rounds_covered(injury: Injury, up_to: int) -> set[int]:
     """The rounds an entry says the player missed or will miss.
 
     Both the round column and the note count: "DNP in Rounds 1-2 (ankle)"
-    filed under "Round 3" covers all three.
+    filed under "Round 3" covers all three. An open label ("Indefinitely")
+    covers the rounds from the first one the note names, and every round so
+    far only when the note names none: "DNP in Round 15 (thumb injury)" says
+    nothing about a game he missed in round 9.
     """
     rounds: set[int] = set()
     for text in (injury.round_label, injury.note):
         for start, end in _ROUNDS.findall(text):
             rounds.update(range(int(start), int(end or start) + 1))
     if _OPEN.search(injury.round_label):
-        rounds.update(range(1, up_to + 1))
+        rounds.update(range(min(rounds, default=1), up_to + 1))
     return {r for r in rounds if r <= up_to}
 
 

@@ -7,11 +7,12 @@ carries how many of the club's played games he missed through injury or illness 
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Iterable, Mapping
 
 from . import onoff
-from .injury_list import injury_or_illness
+from .analyze import LEAGUE_TIME
+from .injury_list import dated_after, injury_or_illness
 from .gamelog import Line
 from .models import Game
 from .playbyplay import LeftOut, UsedGame
@@ -46,8 +47,24 @@ def _row(mate: onoff.Teammate) -> dict:
 _UNDATED = datetime.max.replace(tzinfo=timezone.utc)
 
 
+def _day(game: Game) -> date | None:
+    return game.date.astimezone(LEAGUE_TIME).date() if game.date else None
+
+
+def _explains(note: str | None, game: Game, season_year: int) -> bool:
+    """Whether the injury data's recorded reason ``note`` explains ``game`` as an injury or an
+    illness. A note dated after the game was written about later events: it explains nothing
+    before them."""
+    if not note:
+        return False
+    day = _day(game)
+    if day is not None and dated_after(note, day, season_year):
+        return False
+    return injury_or_illness(note, game.round_number)
+
+
 def _missed(code: str, club_games: list[Game], lines_of: dict[str, list[Line]],
-            excused: Mapping[tuple[str, int], str]) -> int:
+            excused: Mapping[tuple[str, int], str], season_year: int) -> int:
     """The club's played games ``code`` missed for an injury or an illness the injury data gives,
     from his first box-score line for the club on: before it, the data does not show him on its
     roster. ``club_games`` are in the order the club played them."""
@@ -57,8 +74,7 @@ def _missed(code: str, club_games: list[Game], lines_of: dict[str, list[Line]],
     if first is None:
         return 0
     return sum(
-        g.game_code not in on_court
-        and injury_or_illness(excused.get((code, g.round_number), ""), g.round_number)
+        g.game_code not in on_court and _explains(excused.get((code, g.round_number)), g, season_year)
         for g in club_games[first:]
     )
 
@@ -83,6 +99,8 @@ def build(
     """
     played = sorted((g for g in games if g.played),
                     key=lambda g: (g.date or _UNDATED, g.round_number, g.game_code))
+    # "E2026": the season starts in 2026.
+    season_year = int(season[-4:])
     files = {}
     for player in players:
         club = player["club"]
@@ -100,7 +118,7 @@ def build(
             "games_excluded": len(result.games_excluded),
             "rows": [_row(mate) for mate in result.teammates],
             "teammates": [
-                {"player_code": p["code"], "games_missed": _missed(p["code"], club_games, lines_of, excused)}
+                {"player_code": p["code"], "games_missed": _missed(p["code"], club_games, lines_of, excused, season_year)}
                 for p in mates
             ],
         }

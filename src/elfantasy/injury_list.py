@@ -314,6 +314,19 @@ def injury_or_illness(reason: str, round_number: int | None = None) -> bool:
     return text_facts(text)[0] in ("injury", "illness") or len(_parts(text)) > 1
 
 
+def dated_after(note: str, day: date, season_year: int) -> bool:
+    """Whether every month.day date in a recorded note is after ``day``, the day of the game it is
+    recorded for: such a note was written about later events and cannot explain that game. Dates
+    from July on fall in ``season_year``, the rest in the year after."""
+    found = []
+    for month, number in _REPORT_DAY.findall(note):
+        try:
+            found.append(date(season_year if int(month) >= 7 else season_year + 1, int(month), int(number)))
+        except ValueError:
+            continue
+    return bool(found) and min(found) > day
+
+
 # --- Which rounds a claim names -----------------------------------------------------
 
 _OPEN_ENDED = ("indefinite", "long-term", "several weeks", "season")

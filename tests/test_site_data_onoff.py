@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import dataclasses
 import json
+from datetime import datetime
 from pathlib import Path
 
 import jsonschema
@@ -215,8 +216,9 @@ PLAYERS = [
 ]
 
 
-def _game(code: int, home: str = "RED", away: str = "ZAL", played: bool = True) -> Game:
-    return Game(game_code=code, season="E2026", round_number=code, phase="RS", date=None,
+def _game(code: int, home: str = "RED", away: str = "ZAL", played: bool = True, day: str | None = None) -> Game:
+    when = datetime.fromisoformat(f"{day}T19:00:00+00:00") if day else None
+    return Game(game_code=code, season="E2026", round_number=code, phase="RS", date=when,
                 home_code=home, away_code=away, played=played)
 
 
@@ -283,6 +285,18 @@ def test_a_teammate_who_missed_games_only_for_a_coachs_decision_has_missed_none(
     files = onoff_files.build(PLAYERS, "E2026", {A, B}, [_game(1), _game(2)], [], lines, excused=excused)
 
     assert files["member/onoff/a.json"]["teammates"] == [{"player_code": B, "games_missed": 0}]
+
+
+def test_a_recorded_reason_dated_after_the_game_does_not_explain_it():
+    # Bayern's Beauchamp: data/absences.json gives his round-9 game of 29 Oct the round-15 comment.
+    games = [_game(1, day="2026-10-02"), _game(9, day="2026-10-29"), _game(15, day="2026-12-03")]
+    lines = [_line(A, 1), _line(A, 9), _line(A, 15), _line(B, 1)]
+    note = "DNP in Round 15 (thumb injury), underwent surgery 12.03"
+    excused = {(B, 9): note, (B, 15): note}
+
+    files = onoff_files.build(PLAYERS, "E2026", {A, B}, games, [], lines, excused=excused)
+
+    assert files["member/onoff/a.json"]["teammates"] == [{"player_code": B, "games_missed": 1}]
 
 
 def test_only_players_on_the_current_roster_are_teammates():
