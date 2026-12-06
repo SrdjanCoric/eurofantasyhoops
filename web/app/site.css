@@ -658,6 +658,13 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .players-head .cs.push{margin-left:0;flex:1 0 100%}
   .foot{font-size:12.5px}
 }
+/* The Season / Last 5 switch above the clubs table, and the "3 games" note under a club that has
+   fewer than five games in the Last 5 view. */
+.seg.dvp-window{margin:0 0 10px}
+#dvp-table .dvp-n{display:block;font-size:11px;font-weight:500;color:var(--faint)}
+@media (max-width:720px){
+  .page .seg.dvp-window{display:inline-flex}
+}
 /* The dashboard card (components/DefenceCardView): three top-five lists side by side, one under
    another on a phone; "Full table" opens the clubs table above. */
 .dvp-tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px}

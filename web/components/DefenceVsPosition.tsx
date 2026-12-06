@@ -7,15 +7,23 @@ import {
   DEFENCE_FIRST_SORT,
   PIR_KEYS,
   defenceFirstDirection,
+  gamesNote,
   rankBand,
   sortDefence,
   valueText,
   type DefenceProps,
   type DefenceRow,
   type DefenceSort,
+  type DefenceWindow,
 } from "@/lib/defence-vs-position";
 
-function Row({ row, ranked }: { row: DefenceRow; ranked: number }) {
+const WINDOWS: { id: DefenceWindow; label: string }[] = [
+  { id: "pir", label: "Season" },
+  { id: "last5", label: "Last 5" },
+];
+
+function Row({ row, ranked, view }: { row: DefenceRow; ranked: number; view: DefenceWindow }) {
+  const note = view === "last5" ? gamesNote(row.last5Games) : null;
   return (
     <tr>
       <td>
@@ -23,9 +31,10 @@ function Row({ row, ranked }: { row: DefenceRow; ranked: number }) {
           <ClubCrest abbreviation={row.abbr} src={row.crest} />
           {row.name}
         </a>
+        {note && <> <small className="dvp-n">{note}</small></>}
       </td>
       {PIR_KEYS.map((k) => {
-        const { value, rank } = row.pir[k];
+        const { value, rank } = row[view][k];
         return [
           <td key={k} className={rank === 1 ? "hi" : undefined}>
             {valueText(value)}
@@ -43,11 +52,13 @@ function Row({ row, ranked }: { row: DefenceRow; ranked: number }) {
 /**
  * The "Defence vs position" view of the dashboard's players section: every club with the PIR it
  * scores and allows per game, and allows to guards, forwards and centers, each with its rank,
- * sortable by any column. `hidden` keeps it in the built page while the Players view shows.
+ * sortable by any column, over the season or the last 5 games. `hidden` keeps it in the built page
+ * while the Players view shows.
  */
 export default function DefenceVsPosition({ rows, ranked, hidden }: DefenceProps & { hidden: boolean }) {
   const [sort, setSort] = useState<DefenceSort>(DEFENCE_FIRST_SORT);
-  const order = sortDefence(rows, sort);
+  const [view, setView] = useState<DefenceWindow>("pir");
+  const order = sortDefence(rows, sort, view);
   const press = (key: DefenceSort["key"]) =>
     setSort({
       key,
@@ -56,6 +67,13 @@ export default function DefenceVsPosition({ rows, ranked, hidden }: DefenceProps
 
   return (
     <div id="p-dvp" hidden={hidden}>
+      <div className="seg dvp-window" role="group" aria-label="Games counted">
+        {WINDOWS.map((w) => (
+          <button key={w.id} type="button" aria-pressed={view === w.id} onClick={() => setView(w.id)}>
+            {w.label}
+          </button>
+        ))}
+      </div>
       <div className="card flush">
         <div className="tw">
           <table className="dt" id="dvp-table">
@@ -70,7 +88,7 @@ export default function DefenceVsPosition({ rows, ranked, hidden }: DefenceProps
             </thead>
             <tbody>
               {order.map((r) => (
-                <Row key={r.club} row={r} ranked={ranked} />
+                <Row key={r.club} row={r} ranked={ranked[view]} view={view} />
               ))}
             </tbody>
           </table>

@@ -1,7 +1,7 @@
 // The "Defence vs position" clubs table and dashboard card: data, columns and sorting. Every value
-// and rank comes from the `pir` block of defence-vs-position.json as `elfantasy site-data` computed
-// it, with the shown name and crest from clubs.json; this module only looks them up, rounds them
-// for display and orders the rows.
+// and rank comes from the `pir` block (or, in the table's Last 5 view, the `last5` block) of
+// defence-vs-position.json as `elfantasy site-data` computed it, with the shown name and crest from
+// clubs.json; this module only looks them up, rounds them for display and orders the rows.
 import { nameKey } from "@/lib/all-players";
 import type { DefencePirKey, DefencePosition, SiteData } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
@@ -28,10 +28,17 @@ export type DefenceRow = {
   href: string;
   /** PIR per game and its rank, unrounded; null for a club that has played no game. */
   pir: Record<DefencePirKey, DefencePosition>;
+  /** The same over the club's last 5 played games. */
+  last5: Record<DefencePirKey, DefencePosition>;
+  /** The games `last5` counts: at most 5, 0 when the club has played none. */
+  last5Games: number;
 };
 
-/** `ranked`: how many clubs hold a rank, which the colour bands are fifths of. */
-export type DefenceProps = { rows: DefenceRow[]; ranked: number };
+/** Which games the table's numbers count: the whole season (`pir`) or the last 5 (`last5`). */
+export type DefenceWindow = "pir" | "last5";
+
+/** `ranked`: how many clubs hold a rank in each view, which the colour bands are fifths of. */
+export type DefenceProps = { rows: DefenceRow[]; ranked: Record<DefenceWindow, number> };
 
 export type DefenceKey = "club" | DefencePirKey | `${DefencePirKey}-rank`;
 export type DefenceColumn = { key: DefenceKey; label: string };
@@ -75,10 +82,16 @@ export function defenceProps(data: SiteData, image: (file: string | null) => str
       crest: image(club.crest_file),
       href: clubHref(r.club),
       pir: r.pir,
+      last5: r.last5,
+      last5Games: r.last5.games,
     };
   });
-  return { rows, ranked: rows.filter((r) => r.pir.allowed.rank !== null).length };
+  const ranked = (view: DefenceWindow) => rows.filter((r) => r[view].allowed.rank !== null).length;
+  return { rows, ranked: { pir: ranked("pir"), last5: ranked("last5") } };
 }
+
+/** The Last 5 view's note on a club that counts fewer than five games, or null. */
+export const gamesNote = (games: number) => (games > 0 && games < 5 ? `${games} ${games === 1 ? "game" : "games"}` : null);
 
 /** The colour band 1 (green, gives up the most) to 5 (red) of a rank: league fifths of the ranked clubs. */
 export const rankBand = (rank: number, ranked: number) => Math.ceil((rank * 5) / ranked);
@@ -86,18 +99,18 @@ export const rankBand = (rank: number, ranked: number) => Math.ceil((rank * 5) /
 /** A value as shown: one decimal, or a dash when the club has played no game. */
 export const valueText = (value: number | null) => (value === null ? "–" : numberText(value, 1));
 
-function sortValue(row: DefenceRow, key: DefenceKey): number | string | null {
+function sortValue(row: DefenceRow, key: DefenceKey, view: DefenceWindow): number | string | null {
   if (key === "club") return row.nameKey;
-  if (key.endsWith("-rank")) return row.pir[key.slice(0, -"-rank".length) as DefencePirKey].rank;
-  return row.pir[key as DefencePirKey].value;
+  if (key.endsWith("-rank")) return row[view][key.slice(0, -"-rank".length) as DefencePirKey].rank;
+  return row[view][key as DefencePirKey].value;
 }
 
-/** `rows` sorted by `sort`, unrounded; rows with a dash go last either way, ties keep their order. */
-export function sortDefence(rows: DefenceRow[], sort: DefenceSort): DefenceRow[] {
+/** `rows` sorted by `sort` on `view`'s numbers, unrounded; rows with a dash go last either way, ties keep their order. */
+export function sortDefence(rows: DefenceRow[], sort: DefenceSort, view: DefenceWindow = "pir"): DefenceRow[] {
   const sign = sort.direction === "ascending" ? 1 : -1;
   return [...rows].sort((a, b) => {
-    const x = sortValue(a, sort.key);
-    const y = sortValue(b, sort.key);
+    const x = sortValue(a, sort.key, view);
+    const y = sortValue(b, sort.key, view);
     if (x === null || y === null) return Number(x === null) - Number(y === null);
     return sign * (x < y ? -1 : x > y ? 1 : 0);
   });

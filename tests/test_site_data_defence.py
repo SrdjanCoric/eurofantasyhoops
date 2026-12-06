@@ -40,7 +40,7 @@ def test_every_club_carries_a_pir_block_after_its_fantasy_point_fields():
     doc = build([game(1, 1, "MAD", "BAR", played=True)])
 
     for c in doc["clubs"]:
-        assert list(c) == ["club", "games", "guards", "forwards", "centers", "all", "pir"]
+        assert list(c) == ["club", "games", "guards", "forwards", "centers", "all", "pir", "last5"]
         assert list(c["pir"]) == list(KEYS)
         assert all(list(c["pir"][k]) == ["value", "rank"] for k in KEYS)
 

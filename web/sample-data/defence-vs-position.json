@@ -37,6 +37,29 @@
      "value": 26.466666666666665,
      "rank": 1
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 83.2,
+     "rank": 18
+    },
+    "allowed": {
+     "value": 122.2,
+     "rank": 1
+    },
+    "guards": {
+     "value": 57.0,
+     "rank": 1
+    },
+    "forwards": {
+     "value": 36.4,
+     "rank": 5
+    },
+    "centers": {
+     "value": 28.8,
+     "rank": 1
+    }
    }
   },
   {
@@ -75,6 +98,29 @@
     "centers": {
      "value": 18.8,
      "rank": 15
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 86.4,
+     "rank": 15
+    },
+    "allowed": {
+     "value": 88.8,
+     "rank": 11
+    },
+    "guards": {
+     "value": 36.0,
+     "rank": 13
+    },
+    "forwards": {
+     "value": 39.8,
+     "rank": 4
+    },
+    "centers": {
+     "value": 13.0,
+     "rank": 20
     }
    }
   },
@@ -115,6 +161,29 @@
      "value": 25.8,
      "rank": 3
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 90.0,
+     "rank": 11
+    },
+    "allowed": {
+     "value": 87.2,
+     "rank": 13
+    },
+    "guards": {
+     "value": 37.2,
+     "rank": 11
+    },
+    "forwards": {
+     "value": 23.6,
+     "rank": 18
+    },
+    "centers": {
+     "value": 26.4,
+     "rank": 2
+    }
    }
   },
   {
@@ -153,6 +222,29 @@
     "centers": {
      "value": 20.8,
      "rank": 8
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 81.6,
+     "rank": 20
+    },
+    "allowed": {
+     "value": 93.0,
+     "rank": 8
+    },
+    "guards": {
+     "value": 53.4,
+     "rank": 2
+    },
+    "forwards": {
+     "value": 24.8,
+     "rank": 15
+    },
+    "centers": {
+     "value": 14.8,
+     "rank": 19
     }
    }
   },
@@ -193,6 +285,29 @@
      "value": 22.2,
      "rank": 6
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 93.0,
+     "rank": 10
+    },
+    "allowed": {
+     "value": 88.2,
+     "rank": 12
+    },
+    "guards": {
+     "value": 45.4,
+     "rank": 7
+    },
+    "forwards": {
+     "value": 25.2,
+     "rank": 14
+    },
+    "centers": {
+     "value": 17.6,
+     "rank": 17
+    }
    }
   },
   {
@@ -231,6 +346,29 @@
     "centers": {
      "value": 23.333333333333332,
      "rank": 4
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 89.6,
+     "rank": 12
+    },
+    "allowed": {
+     "value": 97.0,
+     "rank": 5
+    },
+    "guards": {
+     "value": 49.2,
+     "rank": 6
+    },
+    "forwards": {
+     "value": 22.2,
+     "rank": 19
+    },
+    "centers": {
+     "value": 25.6,
+     "rank": 3
     }
    }
   },
@@ -271,6 +409,29 @@
      "value": 16.466666666666665,
      "rank": 18
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 104.0,
+     "rank": 2
+    },
+    "allowed": {
+     "value": 84.8,
+     "rank": 15
+    },
+    "guards": {
+     "value": 34.8,
+     "rank": 14
+    },
+    "forwards": {
+     "value": 28.6,
+     "rank": 11
+    },
+    "centers": {
+     "value": 21.4,
+     "rank": 10
+    }
    }
   },
   {
@@ -309,6 +470,29 @@
     "centers": {
      "value": 18.666666666666668,
      "rank": 17
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 100.4,
+     "rank": 4
+    },
+    "allowed": {
+     "value": 90.6,
+     "rank": 10
+    },
+    "guards": {
+     "value": 25.2,
+     "rank": 20
+    },
+    "forwards": {
+     "value": 45.6,
+     "rank": 1
+    },
+    "centers": {
+     "value": 19.8,
+     "rank": 14
     }
    }
   },
@@ -349,6 +533,29 @@
      "value": 20.733333333333334,
      "rank": 9
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 94.8,
+     "rank": 8
+    },
+    "allowed": {
+     "value": 82.6,
+     "rank": 17
+    },
+    "guards": {
+     "value": 38.6,
+     "rank": 10
+    },
+    "forwards": {
+     "value": 24.6,
+     "rank": 17
+    },
+    "centers": {
+     "value": 19.4,
+     "rank": 15
+    }
    }
   },
   {
@@ -387,6 +594,29 @@
     "centers": {
      "value": 25.933333333333334,
      "rank": 2
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 93.2,
+     "rank": 9
+    },
+    "allowed": {
+     "value": 104.4,
+     "rank": 4
+    },
+    "guards": {
+     "value": 52.6,
+     "rank": 3
+    },
+    "forwards": {
+     "value": 27.6,
+     "rank": 13
+    },
+    "centers": {
+     "value": 24.2,
+     "rank": 5
     }
    }
   },
@@ -427,6 +657,29 @@
      "value": 13.733333333333333,
      "rank": 20
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 116.6,
+     "rank": 1
+    },
+    "allowed": {
+     "value": 80.4,
+     "rank": 18
+    },
+    "guards": {
+     "value": 34.6,
+     "rank": 15
+    },
+    "forwards": {
+     "value": 28.6,
+     "rank": 12
+    },
+    "centers": {
+     "value": 17.2,
+     "rank": 18
+    }
    }
   },
   {
@@ -465,6 +718,29 @@
     "centers": {
      "value": 19.0,
      "rank": 14
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 84.6,
+     "rank": 16
+    },
+    "allowed": {
+     "value": 86.6,
+     "rank": 14
+    },
+    "guards": {
+     "value": 31.8,
+     "rank": 17
+    },
+    "forwards": {
+     "value": 32.0,
+     "rank": 6
+    },
+    "centers": {
+     "value": 22.8,
+     "rank": 8
     }
    }
   },
@@ -505,6 +781,29 @@
      "value": 20.533333333333335,
      "rank": 10
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 88.0,
+     "rank": 13
+    },
+    "allowed": {
+     "value": 75.0,
+     "rank": 20
+    },
+    "guards": {
+     "value": 30.4,
+     "rank": 18
+    },
+    "forwards": {
+     "value": 21.4,
+     "rank": 20
+    },
+    "centers": {
+     "value": 23.2,
+     "rank": 6
+    }
    }
   },
   {
@@ -543,6 +842,29 @@
     "centers": {
      "value": 18.8,
      "rank": 16
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 88.0,
+     "rank": 14
+    },
+    "allowed": {
+     "value": 77.6,
+     "rank": 19
+    },
+    "guards": {
+     "value": 28.6,
+     "rank": 19
+    },
+    "forwards": {
+     "value": 29.0,
+     "rank": 9
+    },
+    "centers": {
+     "value": 20.0,
+     "rank": 13
     }
    }
   },
@@ -583,6 +905,29 @@
      "value": 22.533333333333335,
      "rank": 5
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 95.4,
+     "rank": 6
+    },
+    "allowed": {
+     "value": 97.0,
+     "rank": 6
+    },
+    "guards": {
+     "value": 49.6,
+     "rank": 5
+    },
+    "forwards": {
+     "value": 24.8,
+     "rank": 16
+    },
+    "centers": {
+     "value": 22.6,
+     "rank": 9
+    }
    }
   },
   {
@@ -621,6 +966,29 @@
     "centers": {
      "value": 19.533333333333335,
      "rank": 11
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 84.2,
+     "rank": 17
+    },
+    "allowed": {
+     "value": 111.8,
+     "rank": 2
+    },
+    "guards": {
+     "value": 43.6,
+     "rank": 9
+    },
+    "forwards": {
+     "value": 45.2,
+     "rank": 2
+    },
+    "centers": {
+     "value": 23.0,
+     "rank": 7
     }
    }
   },
@@ -661,6 +1029,29 @@
      "value": 19.066666666666666,
      "rank": 13
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 83.0,
+     "rank": 19
+    },
+    "allowed": {
+     "value": 90.8,
+     "rank": 9
+    },
+    "guards": {
+     "value": 37.0,
+     "rank": 12
+    },
+    "forwards": {
+     "value": 28.8,
+     "rank": 10
+    },
+    "centers": {
+     "value": 25.0,
+     "rank": 4
+    }
    }
   },
   {
@@ -699,6 +1090,29 @@
     "centers": {
      "value": 21.4,
      "rank": 7
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 100.8,
+     "rank": 3
+    },
+    "allowed": {
+     "value": 84.0,
+     "rank": 16
+    },
+    "guards": {
+     "value": 33.4,
+     "rank": 16
+    },
+    "forwards": {
+     "value": 30.4,
+     "rank": 8
+    },
+    "centers": {
+     "value": 20.2,
+     "rank": 12
     }
    }
   },
@@ -739,6 +1153,29 @@
      "value": 19.266666666666666,
      "rank": 12
     }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 97.8,
+     "rank": 5
+    },
+    "allowed": {
+     "value": 96.8,
+     "rank": 7
+    },
+    "guards": {
+     "value": 45.2,
+     "rank": 8
+    },
+    "forwards": {
+     "value": 30.8,
+     "rank": 7
+    },
+    "centers": {
+     "value": 20.8,
+     "rank": 11
+    }
    }
   },
   {
@@ -777,6 +1214,29 @@
     "centers": {
      "value": 14.733333333333333,
      "rank": 19
+    }
+   },
+   "last5": {
+    "games": 5,
+    "scored": {
+     "value": 95.0,
+     "rank": 7
+    },
+    "allowed": {
+     "value": 110.8,
+     "rank": 3
+    },
+    "guards": {
+     "value": 51.0,
+     "rank": 4
+    },
+    "forwards": {
+     "value": 40.8,
+     "rank": 3
+    },
+    "centers": {
+     "value": 19.0,
+     "rank": 16
     }
    }
   }

@@ -30,6 +30,7 @@ const unplayed = (code: string) => (d: SiteData) => {
   const club = d.defenceVsPosition.clubs.find((c) => c.club === code)!;
   club.games = 0;
   for (const k of KEYS) club.pir[k] = { value: null, rank: null };
+  club.last5 = { games: 0, ...Object.fromEntries(KEYS.map((k) => [k, { value: null, rank: null }])) } as typeof club.last5;
   for (const p of ["guards", "forwards", "centers"] as const) club[p] = { value: null, rank: null };
   club.all = null;
 };
@@ -115,10 +116,13 @@ describe("the full table", () => {
     const rows = () => [...table().tBodies[0].rows];
     const names = () => rows().map((r) => text(r.cells[0]));
     const press = (i: number) => fireEvent.click(headers()[i]);
-    return { ...view, toggle, table, headers, rows, names, press };
+    const window = () => [...section().querySelectorAll('#p-dvp [role="group"] button')] as HTMLButtonElement[];
+    const choose = (label: string) => fireEvent.click(window().find((b) => text(b) === label)!);
+    const clubs = () => rows().map((r) => text(r.querySelector("a.who")));
+    return { ...view, toggle, table, headers, rows, names, press, window, choose, clubs };
   }
-  const order = (key: DefencePirKey, sign: 1 | -1) =>
-    [...sample().values()].sort((a, b) => sign * (a.pir[key].value! - b.pir[key].value!)).map((c) => shortName(c.club));
+  const order = (key: DefencePirKey, sign: 1 | -1, block: "pir" | "last5" = "pir") =>
+    [...sample().values()].sort((a, b) => sign * (a[block][key].value! - b[block][key].value!)).map((c) => shortName(c.club));
 
   it("has PIR scored, PIR allowed and allowed to G, F and C, each with its rank", () => {
     const v = renderFull();
@@ -165,6 +169,85 @@ describe("the full table", () => {
       v.press(i);
       expect(v.names().at(-1)).toBe("Olympiacos");
     }
+  });
+
+  describe("the Season / Last 5 switch", () => {
+    /** Each row's ten numbers in column order, as the export gives them for `block`. */
+    const cells = (block: "pir" | "last5") =>
+      [...sample().values()]
+        .sort((a, b) => b[block].allowed.value! - a[block].allowed.value!)
+        .map((c) => TABLE_KEYS.flatMap((k) => [one(c[block][k].value!), String(c[block][k].rank)]));
+
+    it("offers Season and Last 5, with Season chosen first", () => {
+      const v = renderFull();
+
+      expect(v.window().map(text)).toEqual(["Season", "Last 5"]);
+      expect(v.window().map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
+      expect(v.rows().map((r) => [...r.cells].slice(1).map(text))).toEqual(cells("pir"));
+    });
+
+    it("Last 5 swaps every number and rank for the last-5 ones, keeping the columns and the first sort", () => {
+      const v = renderFull();
+      v.choose("Last 5");
+
+      expect(v.window().map((b) => b.getAttribute("aria-pressed"))).toEqual(["false", "true"]);
+      expect(v.headers().map(text)).toEqual(HEADERS);
+      expect(v.headers()[1].getAttribute("aria-sort")).toBe("descending");
+      expect(v.clubs()).toEqual(order("allowed", -1, "last5"));
+      expect(v.rows().map((r) => [...r.cells].slice(1).map(text))).toEqual(cells("last5"));
+      // The sample differs between the two views, so the swap is visible.
+      expect(cells("last5")).not.toEqual(cells("pir"));
+
+      v.choose("Season");
+      expect(v.rows().map((r) => [...r.cells].slice(1).map(text))).toEqual(cells("pir"));
+    });
+
+    it("sorts every column by the last-5 numbers, and keeps the sort when the view changes", () => {
+      const v = renderFull();
+      v.choose("Last 5");
+
+      v.press(0);
+      for (const [i, key] of TABLE_KEYS.map((k, n) => [1 + 2 * n, k] as const)) {
+        v.press(i);
+        expect(v.clubs()).toEqual(order(key, -1, "last5"));
+        v.press(i);
+        expect(v.clubs()).toEqual(order(key, 1, "last5"));
+        v.press(i + 1);
+        expect(v.clubs()).toEqual(order(key, -1, "last5"));
+      }
+      v.press(7);
+      v.choose("Season");
+      expect(v.headers()[7].getAttribute("aria-sort")).toBe("descending");
+      expect(v.clubs()).toEqual(order("centers", -1));
+    });
+
+    it("says how many games a club with fewer than five counts, only in Last 5", () => {
+      const v = renderFull((d) => {
+        const club = d.defenceVsPosition.clubs.find((c) => c.club === "MAD")!;
+        club.last5.games = 3;
+        d.defenceVsPosition.clubs.find((c) => c.club === "BAR")!.last5.games = 1;
+      });
+      const row = (name: string) => v.rows().find((r) => text(r.querySelector("a.who")) === name)!;
+
+      expect(text(row(shortName("MAD")).cells[0])).toBe(shortName("MAD"));
+      v.choose("Last 5");
+      expect(text(row(shortName("MAD")).cells[0])).toBe(`${shortName("MAD")} 3 games`);
+      expect(text(row(shortName("BAR")).cells[0])).toBe(`${shortName("BAR")} 1 game`);
+      expect(text(row(shortName("OLY")).cells[0])).toBe(shortName("OLY"));
+    });
+
+    it("shows dashes in Last 5 for a club that has played no game and keeps it last whatever the sort", () => {
+      const v = renderFull(unplayed("OLY"));
+      v.choose("Last 5");
+
+      const last = v.rows().at(-1)!;
+      expect(text(last.querySelector("a.who"))).toBe("Olympiacos");
+      expect([...last.cells].slice(1).map(text)).toEqual(Array(10).fill("–"));
+      for (const i of [1, 1, 4, 4, 9, 9]) {
+        v.press(i);
+        expect(v.clubs().at(-1)).toBe("Olympiacos");
+      }
+    });
   });
 
   it("opens from the card's Full table link, and from the address on load", async () => {

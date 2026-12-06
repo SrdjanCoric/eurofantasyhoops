@@ -18,6 +18,7 @@ from test_difficulty import game, line, player
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 
 POSITIONS = ("guards", "forwards", "centers")
+PIR_FIELDS = ("scored", "allowed", *POSITIONS)
 
 
 def build(games, *, clubs=("BAR", "MAD"), lines=(), players=()) -> dict:
@@ -46,8 +47,10 @@ def test_every_club_is_listed_a_to_z_with_its_fields_in_the_stated_order():
     assert list(doc) == ["clubs"]
     assert [c["club"] for c in doc["clubs"]] == ["BAR", "MAD", "PAN"]
     for c in doc["clubs"]:
-        assert list(c) == ["club", "games", "guards", "forwards", "centers", "all", "pir"]
+        assert list(c) == ["club", "games", "guards", "forwards", "centers", "all", "pir", "last5"]
         assert all(list(c[p]) == ["value", "rank"] for p in POSITIONS)
+        assert list(c["last5"]) == ["games", "scored", "allowed", "guards", "forwards", "centers"]
+        assert all(list(c["last5"][k]) == ["value", "rank"] for k in PIR_FIELDS)
 
 
 def test_games_count_the_clubs_played_games_only():
@@ -165,6 +168,82 @@ def test_twenty_clubs_that_have_all_played_rank_one_to_twenty_once_per_position(
         assert sorted(ranks(doc, position).values()) == list(range(1, 21))
 
 
+# --- The last 5 games -------------------------------------------------------------------------
+
+
+def last5(doc: dict, club: str) -> dict:
+    return entry(doc, club)["last5"]
+
+
+def test_last5_holds_the_season_blocks_numbers_when_a_club_has_played_five_games_or_fewer():
+    games = [game(1, 1, "MAD", "BAR", played=True), game(2, 2, "BAR", "MAD", played=True), game(3, 3, "MAD", "BAR")]
+    players = [player("G1", "Guard", "BAR"), player("C1", "Center", "MAD")]
+    lines = [
+        line("G1", club="BAR", opponent="MAD", home=False, pir=10.0, game_code=1),
+        line("G1", club="BAR", opponent="MAD", home=True, pir=6.0, game_code=2),
+        line("C1", club="MAD", opponent="BAR", home=True, pir=4.0, game_code=1),
+        line("XX", club="MAD", opponent="BAR", home=False, pir=3.0, game_code=2),
+    ]
+    doc = build(games, lines=lines, players=players)
+
+    for club in ("BAR", "MAD"):
+        assert last5(doc, club) == {"games": 2, **entry(doc, club)["pir"]}
+    assert last5(doc, "MAD")["guards"] == {"value": 8.0, "rank": 1}
+    assert last5(doc, "BAR")["allowed"] == {"value": 3.5, "rank": 2}
+
+
+def test_last5_counts_only_a_clubs_five_latest_played_games_by_tip_off():
+    # MAD plays seven games; codes run against tip-off so the order must come from the date.
+    dates = ["2026-10-0%dT18:00:00Z" % d for d in (7, 6, 5, 4, 3, 2, 1)]
+    games = [game(code, code, "MAD", "BAR", date, played=True) for code, date in zip(range(1, 8), dates)]
+    games.append(game(8, 8, "MAD", "BAR", "2026-10-09T18:00:00Z"))  # not played: ignored
+    players = [player("G1", "Guard", "BAR"), player("F1", "Forward", "MAD")]
+    lines = [line("G1", club="BAR", opponent="MAD", home=False, pir=float(code), game_code=code) for code in range(1, 8)]
+    lines += [line("F1", club="MAD", opponent="BAR", home=True, pir=2.0 * code, game_code=code) for code in range(1, 8)]
+    doc = build(games, lines=lines, players=players)
+
+    # The latest five by tip-off are games 1 to 5.
+    mad = last5(doc, "MAD")
+    assert mad["games"] == 5
+    assert mad["guards"]["value"] == pytest.approx((1 + 2 + 3 + 4 + 5) / 5)
+    assert mad["allowed"]["value"] == pytest.approx(3.0)
+    assert mad["scored"]["value"] == pytest.approx(6.0)
+    assert last5(doc, "BAR")["forwards"]["value"] == pytest.approx(6.0)
+    assert entry(doc, "MAD")["pir"]["guards"]["value"] == pytest.approx(4.0)
+
+
+def test_last5_takes_a_played_game_with_no_tip_off_date_as_the_oldest():
+    games = [game(code, code, "MAD", "BAR", "2026-10-%02dT18:00:00Z" % code, played=True) for code in range(1, 6)]
+    games.append(game(6, 6, "MAD", "BAR", None, played=True))
+    lines = [line("G1", club="BAR", opponent="MAD", home=False, pir=float(code), game_code=code) for code in range(1, 7)]
+    doc = build(games, lines=lines, players=[player("G1", "Guard", "BAR")])
+
+    assert last5(doc, "MAD")["guards"]["value"] == pytest.approx(3.0)
+
+
+def test_last5_ranks_highest_first_among_clubs_with_games_and_a_club_with_none_is_null():
+    games = [
+        game(1, 1, "ASV", "BAR", played=True),
+        game(2, 2, "ASV", "BAR", played=True),
+        game(3, 1, "MAD", "OLY", played=True),
+        game(4, 9, "PAN", "MAD"),
+    ]
+    players = [player("A", "Guard", "ASV"), player("B", "Guard", "BAR"), player("M", "Guard", "MAD"), player("O", "Guard", "OLY")]
+    lines = [
+        line("B", club="BAR", opponent="ASV", home=False, pir=10.0, game_code=1),
+        line("B", club="BAR", opponent="ASV", home=False, pir=20.0, game_code=2),  # ASV: 15
+        line("A", club="ASV", opponent="BAR", home=True, pir=15.0, game_code=1),
+        line("A", club="ASV", opponent="BAR", home=True, pir=15.0, game_code=2),  # BAR: 15, level, A to Z
+        line("O", club="OLY", opponent="MAD", home=False, pir=30.0, game_code=3),  # MAD: 30
+        line("M", club="MAD", opponent="OLY", home=True, pir=1.0, game_code=3),  # OLY: 1
+    ]
+    doc = build(games, clubs=["ASV", "BAR", "MAD", "OLY", "PAN"], lines=lines, players=players)
+
+    assert {c["club"]: c["last5"]["guards"]["rank"] for c in doc["clubs"]} == {"ASV": 2, "BAR": 3, "MAD": 1, "OLY": 4, "PAN": None}
+    pan = last5(doc, "PAN")
+    assert pan == {"games": 0, **{k: {"value": None, "rank": None} for k in PIR_FIELDS}}
+
+
 # --- The command ------------------------------------------------------------------------------
 
 
@@ -226,3 +305,6 @@ def test_the_committed_sample_has_every_sample_club_ranked_one_to_twenty_per_pos
     assert len(clubs) == 20 and all(c["games"] > 0 for c in doc["clubs"])
     for position in POSITIONS:
         assert sorted(ranks(doc, position).values()) == list(range(1, 21))
+    assert all(1 <= c["last5"]["games"] <= min(5, c["games"]) for c in doc["clubs"])
+    for key in PIR_FIELDS:
+        assert sorted(c["last5"][key]["rank"] for c in doc["clubs"]) == list(range(1, 21))
