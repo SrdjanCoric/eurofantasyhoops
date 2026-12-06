@@ -66,8 +66,8 @@ def test_the_ratio_is_fantasy_points_per_game_over_current_credits():
     doc = build(lines, {"A": 12.0})
 
     # (5 * 22 + 4 * 10) / 9 = 16.666..., over 12 credits = 1.3888...
-    assert doc["rows"] == [{"player_code": "A", "credits": 12.0, "fantasy_points_avg": 16.7, "games": 9, "ratio": 1.39}]
-    assert list(doc["rows"][0]) == ["player_code", "credits", "fantasy_points_avg", "games", "ratio"]
+    assert doc["rows"] == [{"player_code": "A", "rank": 1, "credits": 12.0, "fantasy_points_avg": 16.7, "games": 9, "ratio": 1.39}]
+    assert list(doc["rows"][0]) == ["player_code", "rank", "credits", "fantasy_points_avg", "games", "ratio"]
 
 
 def test_credits_are_shown_with_one_decimal():
@@ -83,7 +83,7 @@ def test_a_player_who_changed_clubs_is_one_player_across_both():
     doc = build(lines, {"A": 7.0})
 
     # (5 * 10 + 4 * 19) / 9 = 14.0 over 7 credits.
-    assert doc["rows"] == [{"player_code": "A", "credits": 7.0, "fantasy_points_avg": 14.0, "games": 9, "ratio": 2.0}]
+    assert doc["rows"] == [{"player_code": "A", "rank": 1, "credits": 7.0, "fantasy_points_avg": 14.0, "games": 9, "ratio": 2.0}]
 
 
 def test_eligibility_needs_nine_games_and_a_price_above_zero():
@@ -123,14 +123,31 @@ def test_fewer_than_twelve_eligible_are_all_listed():
     assert codes(doc) == ["B", "A"]
 
 
-def test_level_on_the_shown_ratio_more_fantasy_points_a_game_go_first():
-    # Rich: 15.0 / 10.0 = 1.500. Cheap: 6.01 / 4.0 = 1.5025, the higher unrounded ratio. Both
-    # show 1.50, so Rich goes first for his higher fantasy points a game.
+def test_the_exact_ratio_decides_not_the_shown_one():
+    # Rich: 15.0 / 10.0 = 1.500. Cheap: 6.01 / 4.0 = 1.5025. Both show 1.50; Cheap's is higher.
     lines = games("Cheap", 9, pir=6.01) + games("Rich", 9, pir=15.0)
 
     doc = build(lines, {"Cheap": 4.0, "Rich": 10.0})
 
-    assert [(r["player_code"], r["ratio"]) for r in doc["rows"]] == [("Rich", 1.5), ("Cheap", 1.5)]
+    assert [(r["player_code"], r["rank"], r["ratio"]) for r in doc["rows"]] == [("Cheap", 1, 1.5), ("Rich", 2, 1.5)]
+
+
+def test_players_exactly_level_share_a_rank_and_more_fantasy_points_a_game_go_first():
+    lines = games("Cheap", 9, pir=6.0) + games("Rich", 9, pir=15.0)
+
+    doc = build(lines, {"Cheap": 4.0, "Rich": 10.0})
+
+    assert [(r["player_code"], r["rank"]) for r in doc["rows"]] == [("Rich", 1), ("Cheap", 1)]
+
+
+def test_a_player_the_injury_list_has_as_out_is_left_off_both_lists():
+    lines = games("A", 9, pir=10) + games("B", 9, pir=30)
+    players = [{"code": c, "name": c, "club": "MAD"} for c in "AB"]
+    played = [game(g, f"2026-10-{g:02d}T18:00:00Z") for g in range(1, 10)]
+
+    doc = value_board.build(lines, {"A": 5.0, "B": 5.0}, {"A": "A", "B": "B"}, players, played, out={"B"})
+
+    assert codes(doc) == codes(doc, "last5_rows") == ["A"]
 
 
 def test_level_on_ratio_and_fantasy_points_the_name_decides_ignoring_capitals_and_accents():
@@ -155,8 +172,8 @@ def test_a_last_5_row_is_his_average_over_his_last_5_games_against_current_credi
     doc = build(lines, {"A": 8.0})
 
     # (22 + 4 * 12) / 5 = 14.0, over 8 credits = 1.75.
-    assert doc["last5_rows"] == [{"player_code": "A", "credits": 8.0, "fantasy_points_avg": 14.0, "games": 10, "ratio": 1.75}]
-    assert list(doc["last5_rows"][0]) == ["player_code", "credits", "fantasy_points_avg", "games", "ratio"]
+    assert doc["last5_rows"] == [{"player_code": "A", "rank": 1, "credits": 8.0, "fantasy_points_avg": 14.0, "games": 10, "ratio": 1.75}]
+    assert list(doc["last5_rows"][0]) == ["player_code", "rank", "credits", "fantasy_points_avg", "games", "ratio"]
     # The season board keeps his ten-game average: (5 * 10 + 22 + 4 * 12) / 10 = 12.0.
     assert doc["rows"][0]["fantasy_points_avg"] == 12.0
 
@@ -216,11 +233,11 @@ def test_lately_is_judged_by_his_current_clubs_last_3_games():
     assert doc["last5_rows"] == []
 
 
-def test_the_last_5_list_holds_the_first_twelve_by_the_shown_ratio_then_average_then_name():
+def test_the_last_5_list_holds_the_twelve_best_ranks_on_the_exact_ratio_then_average_then_name():
     # Fourteen players at 10 credits; player i scores 10 + i fantasy points a game.
     players = [f"p{i:02d}" for i in range(14)]
     lines = [l for i, code in enumerate(players) for l in games(code, 9, pir=10 + i)]
-    # Rich: 15.0 / 10.0 = 1.500. Cheap: 6.01 / 4.0 = 1.5025. Both show 1.50; Rich goes first.
+    # Rich: 15.0 / 10.0 = 1.500. Cheap: 6.01 / 4.0 = 1.5025. Both show 1.50; Cheap's is higher.
     lines += games("Cheap", 9, pir=6.01) + games("Rich", 9, pir=15.0)
     # Level on ratio and average: the name decides, ignoring capitals and accents.
     lines += games("x", 9, pir=3) + games("z", 9, pir=3)
@@ -229,7 +246,10 @@ def test_the_last_5_list_holds_the_first_twelve_by_the_shown_ratio_then_average_
 
     doc = build(lines, prices, names)
 
-    # p05 and Rich both show 1.50 with 15.0 a game: "p05" comes before "Rich"; Cheap is 13th.
-    assert codes(doc, "last5_rows") == ["z", "x"] + players[::-1][:9] + ["Rich"]
+    # Cheap is 11th; p05 and Rich are exactly level at 1.5 with 15.0 a game, so both are 12th and
+    # both listed, "p05" before "Rich".
+    rows = doc["last5_rows"]
+    assert codes(doc, "last5_rows") == ["z", "x"] + players[::-1][:8] + ["Cheap", "p05", "Rich"]
+    assert [r["rank"] for r in rows] == [1, 1, *range(3, 11), 11, 12, 12]
     rich = build(games("Cheap", 9, pir=6.01) + games("Rich", 9, pir=15.0), {"Cheap": 4.0, "Rich": 10.0})
-    assert [(r["player_code"], r["ratio"]) for r in rich["last5_rows"]] == [("Rich", 1.5), ("Cheap", 1.5)]
+    assert [(r["player_code"], r["ratio"]) for r in rich["last5_rows"]] == [("Cheap", 1.5), ("Rich", 1.5)]

@@ -101,7 +101,8 @@ export type LeadersData = {
   min_games: number;
   stats: Record<Exclude<LeaderKey, "best_game">, LeaderRowData[]> & { best_game: BestGameRowData[] };
 };
-type ValueBoardRow = { player_code: string; credits: number; fantasy_points_avg: number; games: number; ratio: number };
+/** rank: 1 plus the players with a higher exact ratio; players exactly level share it. */
+type ValueBoardRow = { player_code: string; rank: number; credits: number; fantasy_points_avg: number; games: number; ratio: number };
 export type ValueBoardData = {
   min_games: number;
   rows: ValueBoardRow[];

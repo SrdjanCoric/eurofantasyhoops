@@ -154,14 +154,16 @@ describe("the Value board card in the built page", () => {
   );
   const doc = new DOMParser().parseFromString(html, "text/html");
 
-  it("contains the rows of value-board.json whose player is not Out", () => {
+  it("contains every row of value-board.json, which the export already ranked without the players out", () => {
     const card = doc.querySelector('[data-fold-id="dash-value"]')!;
     const sample = sampleData();
-    const out = new Set(sample.injuries.entries.filter((e) => e.status === "out").map((e) => e.player_code));
-    const kept = sample.valueBoard.rows.filter((r) => !out.has(r.player_code));
-    expect(kept.length).toBeLessThan(sample.valueBoard.rows.length);
-    expect(card.querySelectorAll(".list a.lr")).toHaveLength(kept.length);
-    expect(card.querySelector(".list a.lr .nm")?.textContent).toBe(sample.players.find((p) => p.code === kept[0].player_code)!.name);
+    expect(card.querySelectorAll(".list a.lr")).toHaveLength(sample.valueBoard.rows.length);
+    expect(card.querySelector(".list a.lr .nm")?.textContent).toBe(sample.players.find((p) => p.code === sample.valueBoard.rows[0].player_code)!.name);
+  });
+
+  it("states who can be listed: the games minimum and that players out are left off", () => {
+    const card = doc.querySelector('[data-fold-id="dash-value"]')!;
+    expect(card.querySelector(".leaders-min")?.textContent).toBe("min 9 games · players out left off");
   });
 
   it("marks the card as a collapsible section that starts closed", () => {
@@ -222,20 +224,6 @@ describe("the Season / Last 5 switch", () => {
     expect(props().last5.summary).toBe("Joseph 2.14 · Gabriel 1.85 · Grigonis 1.82");
   });
 
-  it("leaves Out players off the Last 5 list as well, showing fewer rows", async () => {
-    const user = userEvent.setup();
-    const data = sampleData();
-    const out = new Set(data.injuries.entries.filter((e) => e.status === "out").map((e) => e.player_code));
-    const kept = data.valueBoard.last5_rows.filter((r) => !out.has(r.player_code));
-    expect(kept.length).toBeLessThan(data.valueBoard.last5_rows.length);
-    const { card, rows } = renderCard(valueBoardProps(data, () => null));
-    await user.click(button(card(), "Last 5"));
-    expect(rows().map((a) => a.querySelector(".nm")!.textContent)).toEqual(
-      LAST5.map((l) => l.split(" | ")[0]).filter((n) => !["Wenyen Gabriel", "Theo Maledon"].includes(n)),
-    );
-    expect(rows()).toHaveLength(kept.length);
-  });
-
   it("says No player qualifies. for an empty Last 5 list while the Season list keeps its rows", async () => {
     const user = userEvent.setup();
     const { card, rows } = renderCard(props((d) => (d.valueBoard.last5_rows = [])), 390);
@@ -246,18 +234,6 @@ describe("the Season / Last 5 switch", () => {
     expect(card().querySelector(".fold-sum")).toHaveTextContent(/^No player qualifies\.$/);
     await user.click(button(card(), "Season"));
     expect(rows()).toHaveLength(12);
-  });
-
-  it("says No player qualifies. when every listed player is Out", async () => {
-    const user = userEvent.setup();
-    const data = sampleData((d) => {
-      d.valueBoard.last5_rows = d.valueBoard.last5_rows.filter((r) => d.injuries.entries.some((e) => e.player_code === r.player_code && e.status === "out"));
-    });
-    expect(data.valueBoard.last5_rows.length).toBeGreaterThan(0);
-    const { card, rows } = renderCard(valueBoardProps(data, () => null));
-    await user.click(button(card(), "Last 5"));
-    expect(rows()).toHaveLength(0);
-    expect(card()).toHaveTextContent("No player qualifies.");
   });
 
   it("does not save the choice: every visit starts on Season", async () => {

@@ -3,6 +3,7 @@
  "rows": [
   {
    "player_code": "014108",
+   "rank": 1,
    "credits": 12.9,
    "fantasy_points_avg": 20.9,
    "games": 15,
@@ -10,6 +11,7 @@
   },
   {
    "player_code": "007027",
+   "rank": 2,
    "credits": 13.8,
    "fantasy_points_avg": 22.0,
    "games": 12,
@@ -17,6 +19,7 @@
   },
   {
    "player_code": "013385",
+   "rank": 3,
    "credits": 5.2,
    "fantasy_points_avg": 8.0,
    "games": 9,
@@ -24,6 +27,7 @@
   },
   {
    "player_code": "011247",
+   "rank": 4,
    "credits": 10.0,
    "fantasy_points_avg": 15.0,
    "games": 15,
@@ -31,6 +35,7 @@
   },
   {
    "player_code": "009733",
+   "rank": 4,
    "credits": 9.7,
    "fantasy_points_avg": 14.5,
    "games": 11,
@@ -38,6 +43,7 @@
   },
   {
    "player_code": "014009",
+   "rank": 6,
    "credits": 8.5,
    "fantasy_points_avg": 12.0,
    "games": 9,
@@ -45,6 +51,7 @@
   },
   {
    "player_code": "012613",
+   "rank": 7,
    "credits": 5.7,
    "fantasy_points_avg": 7.9,
    "games": 9,
@@ -52,6 +59,7 @@
   },
   {
    "player_code": "003733",
+   "rank": 8,
    "credits": 5.9,
    "fantasy_points_avg": 8.1,
    "games": 14,
@@ -59,6 +67,7 @@
   },
   {
    "player_code": "010390",
+   "rank": 9,
    "credits": 8.8,
    "fantasy_points_avg": 12.1,
    "games": 12,
@@ -66,6 +75,7 @@
   },
   {
    "player_code": "008384",
+   "rank": 10,
    "credits": 5.2,
    "fantasy_points_avg": 7.0,
    "games": 11,
@@ -73,6 +83,7 @@
   },
   {
    "player_code": "006661",
+   "rank": 11,
    "credits": 9.5,
    "fantasy_points_avg": 12.7,
    "games": 14,
@@ -80,6 +91,7 @@
   },
   {
    "player_code": "002328",
+   "rank": 11,
    "credits": 8.0,
    "fantasy_points_avg": 10.7,
    "games": 14,
@@ -89,6 +101,7 @@
  "last5_rows": [
   {
    "player_code": "014316",
+   "rank": 1,
    "credits": 7.2,
    "fantasy_points_avg": 15.4,
    "games": 13,
@@ -96,6 +109,7 @@
   },
   {
    "player_code": "013383",
+   "rank": 2,
    "credits": 8.0,
    "fantasy_points_avg": 14.8,
    "games": 13,
@@ -103,6 +117,7 @@
   },
   {
    "player_code": "002328",
+   "rank": 3,
    "credits": 8.0,
    "fantasy_points_avg": 14.6,
    "games": 14,
@@ -110,6 +125,7 @@
   },
   {
    "player_code": "007027",
+   "rank": 4,
    "credits": 13.8,
    "fantasy_points_avg": 25.0,
    "games": 12,
@@ -117,6 +133,7 @@
   },
   {
    "player_code": "014108",
+   "rank": 5,
    "credits": 12.9,
    "fantasy_points_avg": 22.8,
    "games": 15,
@@ -124,6 +141,7 @@
   },
   {
    "player_code": "009754",
+   "rank": 6,
    "credits": 11.0,
    "fantasy_points_avg": 19.0,
    "games": 15,
@@ -131,6 +149,7 @@
   },
   {
    "player_code": "013380",
+   "rank": 6,
    "credits": 10.4,
    "fantasy_points_avg": 18.0,
    "games": 11,
@@ -138,6 +157,7 @@
   },
   {
    "player_code": "008384",
+   "rank": 8,
    "credits": 5.2,
    "fantasy_points_avg": 8.8,
    "games": 11,
@@ -145,6 +165,7 @@
   },
   {
    "player_code": "013667",
+   "rank": 9,
    "credits": 10.7,
    "fantasy_points_avg": 18.1,
    "games": 12,
@@ -152,6 +173,7 @@
   },
   {
    "player_code": "013385",
+   "rank": 9,
    "credits": 5.2,
    "fantasy_points_avg": 8.8,
    "games": 9,
@@ -159,6 +181,7 @@
   },
   {
    "player_code": "008099",
+   "rank": 11,
    "credits": 11.8,
    "fantasy_points_avg": 19.7,
    "games": 15,
@@ -166,6 +189,7 @@
   },
   {
    "player_code": "007553",
+   "rank": 12,
    "credits": 8.3,
    "fantasy_points_avg": 13.8,
    "games": 15,

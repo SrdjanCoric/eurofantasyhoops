@@ -1,7 +1,7 @@
 // The value board card's data and wording. The rows of both lists (Season and Last 5) come from
-// value-board.json in the order `elfantasy site-data` ranked them, with names, clubs and slugs from
-// players.json and clubs.json; this module only looks them up, leaves out players injuries.json has
-// as Out, and writes them out.
+// value-board.json in the order `elfantasy site-data` ranked them, without the players the injury
+// list has as out, with names, clubs and slugs from players.json and clubs.json; this module only
+// looks them up and writes them out.
 import { smallPhoto } from "@/lib/player-image";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
 import type { SiteData, ValueBoardData } from "@/lib/site-data";
@@ -29,6 +29,8 @@ export type ValueBoardProps = {
   last5: ValueList;
   /** Shown in place of the rows, and as the summary, when a list is empty. */
   empty: string;
+  /** Who can be listed, stated on the card: "min 9 games · players out left off". */
+  rule: string;
 };
 
 /** How many rows the phone summary names. */
@@ -37,16 +39,14 @@ const SUMMARY_ROWS = 3;
 const EMPTY = "No player qualifies.";
 
 /**
- * Everything the card shows, from the checked data, without the players who are Out: the board
- * recommends, so it never names someone who cannot play. `photo` turns a player's `photo_file` into
+ * Everything the card shows, from the checked data. `photo` turns a player's `photo_file` into
  * the address the page shows, or null for the placeholder.
  */
 export function valueBoardProps(data: SiteData, photo: (file: string | null) => string | null): ValueBoardProps {
   const players = new Map(data.players.map((p) => [p.code, p]));
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
-  const out = new Set(data.injuries.entries.filter((e) => e.status === "out").map((e) => e.player_code));
   const list = (rows: ValueBoardData["rows"]): ValueList => {
-    const listed = rows.filter((r) => !out.has(r.player_code)).map((r) => {
+    const listed = rows.map((r) => {
       const p = players.get(r.player_code);
       if (!p) throw new Error(`The value board names player ${r.player_code}, which players.json does not hold`);
       const club = clubs.get(p.club);
@@ -70,5 +70,11 @@ export function valueBoardProps(data: SiteData, photo: (file: string | null) => 
             .join(" · ");
     return { rows: listed.map((l) => l.row), summary };
   };
-  return { season: list(data.valueBoard.rows), last5: list(data.valueBoard.last5_rows), empty: EMPTY };
+  const min = data.valueBoard.min_games;
+  return {
+    season: list(data.valueBoard.rows),
+    last5: list(data.valueBoard.last5_rows),
+    empty: EMPTY,
+    rule: `min ${min} ${min === 1 ? "game" : "games"} · players out left off`,
+  };
 }

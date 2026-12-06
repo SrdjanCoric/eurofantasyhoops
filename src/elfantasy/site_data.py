@@ -295,7 +295,9 @@ def build(
         "round-pages.json": round_pages.build(
             games, state.gamelog, names, {c: v.price_log for c, v in fantasy.items()}),
         "leaders.json": leaders.build(state.gamelog, names, state.season),
-        "value-board.json": value_board.build(state.gamelog, prices, names, players, games),
+        "value-board.json": value_board.build(
+            state.gamelog, prices, names, players, games,
+            out={e["player_code"] for e in injuries_doc["entries"] if e["status"] == "out"}),
         "rising-minutes.json": rising_minutes.build(played, players, games),
         "injuries.json": injuries_doc,
         "injury-page.json": injury_page.build(
