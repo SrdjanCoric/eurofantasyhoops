@@ -282,17 +282,20 @@ def text_facts(text: str) -> tuple[str, str | None]:
 _ROUND_REASON = re.compile(r"rounds?\s*(\d+)(?:\s*[-–]\s*(\d+))?(\s*\([^()]*\))", re.I)
 
 
-def latest_reason(comment: str, round_number: int | None = None) -> str:
-    """``comment`` without the bracketed reasons it attaches to rounds other than ``round_number``,
-    by default the latest round it names: in "travelling with the team for Round 15 following DNP
-    in Round 14 (national team duties) and in Rounds 8-13 (coach's decision)" both reasons belong
-    to earlier rounds, and the source gives none for round 15. A bracket that follows no round is
-    kept.
+def latest_reason(comment: str, played: int | None = None) -> str:
+    """``comment`` without the bracketed reasons it attaches to rounds before the latest absence:
+    the later of the latest round it names and ``played``, the club's last played round. In
+    "travelling with the team for Round 15 following DNP in Round 14 (national team duties) and in
+    Rounds 8-13 (coach's decision)", and in "Not included in 12-man roster after DNP in Rounds 1-14
+    (coach's decision)" with round 15 played, every reason belongs to earlier rounds and the source
+    gives none for the latest absence. A bracket that follows no round is kept.
     """
     named = [int(n) for found in _ROUNDS.finditer(comment) for n in found.groups() if n]
+    if played is not None:
+        named.append(played)
     if not named:
         return comment
-    latest = max(named) if round_number is None else round_number
+    latest = max(named)
 
     def kept(found: re.Match) -> str:
         first = int(found.group(1))
@@ -487,14 +490,16 @@ def report_return(comment: str, round_label: str, today: date | None) -> Return 
     return Return(date=first, date_to=last, length=span.text(), since=since)
 
 
-def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list[Person]) -> Reading:
-    """BasketNews' rows, as of the moment the copy of the page in use was downloaded."""
+def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list[Person],
+                   played: Mapping[str, int] | None = None) -> Reading:
+    """BasketNews' rows, as of the moment the copy of the page in use was downloaded. ``played`` is
+    each club's last played round, the latest absence a comment can describe."""
     if not rows:
         return unread(BASKETNEWS, "no player rows could be read")
     today = _utc(fetched).date() if fetched else None
     reading = rows_reading(BASKETNEWS, [
         Row(player=r.player, club=r.club, value=r.status, round_label=r.round_label,
-            text=f"{latest_reason(r.comment)} {r.round_label}", updated=fetched,
+            text=f"{latest_reason(r.comment, (played or {}).get(r.club))} {r.round_label}", updated=fetched,
             expected_return=report_return(r.comment, r.round_label, today), commented=bool(r.comment.strip()))
         for r in rows
     ], people)
@@ -814,6 +819,14 @@ def _rounds_of(games: list[Game]) -> tuple[int, ...]:
     return tuple(dict.fromkeys(g.round_number for g in games))
 
 
+def last_played(games: list[Game]) -> dict[str, int]:
+    """Each club's last played round: the round of its latest played game by tip-off."""
+    rounds: dict[str, int] = {}
+    for g in sorted((g for g in games if g.played and g.date), key=lambda g: (_utc(g.date), g.game_code)):
+        rounds[g.home_code] = rounds[g.away_code] = g.round_number
+    return rounds
+
+
 def next_rounds(games: list[Game]) -> dict[str, int]:
     """Each club's next round: the round of its earliest unplayed game by tip-off."""
     undated = datetime.max.replace(tzinfo=timezone.utc)
@@ -1037,7 +1050,7 @@ def readings(inputs: Inputs, teams: list[Team], players: list[Player], games: li
         unread(MANUAL, inputs.manual) if isinstance(inputs.manual, str)
         else manual_reading(inputs.manual, people, inputs.today),
         unread(BASKETNEWS, inputs.report) if isinstance(inputs.report, str)
-        else report_reading(report_rows(inputs.report[0], teams), inputs.report[1], people),
+        else report_reading(report_rows(inputs.report[0], teams), inputs.report[1], people, last_played(games)),
         _sphere(inputs.sphere, teams, games, people),
     ]
     if isinstance(inputs.flags, str):

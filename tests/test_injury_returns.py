@@ -82,7 +82,7 @@ def listed() -> dict[str, dict]:
     page = bbs.read_page(SPHERE)
     people = _people(rows, page)
     readings = [
-        il.report_reading(rows, REPORT_FETCHED, people),
+        il.report_reading(rows, REPORT_FETCHED, people, il.last_played(GAMES)),
         il.sphere_reading(page, SPHERE_FETCHED, TEAMS, GAMES, people),
     ]
     names = {code: spelling for code, spelling, _ in people}
@@ -103,7 +103,7 @@ def listed() -> dict[str, dict]:
 
 
 def test_the_excerpts_hold_the_rows_the_tests_use():
-    assert len(report_rows(REPORT, TEAMS)) == 33
+    assert len(report_rows(REPORT, TEAMS)) == 34
     assert bbs.read_page(SPHERE).as_of == datetime(2026, 12, 5, 15, 59, 46, tzinfo=timezone.utc)
 
 
@@ -238,6 +238,9 @@ def test_out_for_the_season_is_said_only_when_the_source_says_it(listed):
         ("KONE", "Coach's decision. On the injury report for round 16."),
         # "Ruled out for Round 15 (coach's decision) after DNP in Rounds 6-14".
         ("DORSEY", "Coach's decision. Doubtful for round 16."),
+        # "Not included in 12-man roster after DNP in Rounds 1-14 (coach's decision)": the reason is
+        # for rounds 1-14; the source gives none for being left out of the round-15 roster.
+        ("AKSU", "Doubtful for round 16."),
     ],
 )
 def test_a_reason_is_given_only_for_the_rounds_the_source_attaches_it_to(listed, player, note):
@@ -253,10 +256,15 @@ def test_a_reason_is_given_only_for_the_rounds_the_source_attaches_it_to(listed,
          ("injury", "Hamstring")),
         ("DNP in Round 12 (ankle), played in Round 13, DNP in Round 14-15 (illness)", ("illness", None)),
         ("Out for 2-3 weeks (bone bruise, 11.09)", ("injury", None)),
+        ("Not included in 12-man roster after DNP in Rounds 1-14 (coach's decision)", ("none", None)),
+        ("Not included in 12-man roster in Round 15 after DNP in Round 14 (back)", ("none", None)),
+        ("Ruled out for Round 15 (ankle sprain) after DNP in Round 14 (coach's decision)", ("injury", "Ankle")),
+        ("Expected to be out for 6-8 weeks after undergoing surgery because of a meniscus.", ("injury", None)),
     ],
 )
 def test_the_reason_read_from_a_comment_is_the_one_for_its_latest_round(comment, reason):
-    assert il.text_facts(il.latest_reason(comment)) == reason
+    # Round 15 is the club's last played round.
+    assert il.text_facts(il.latest_reason(comment, 15)) == reason
 
 
 @pytest.mark.parametrize(

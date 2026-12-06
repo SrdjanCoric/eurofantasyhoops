@@ -728,7 +728,9 @@ tendinosis), also dealing with recurring knee problems" is a hamstring injury); 
 "tendonitis" or "bruise" with no body part gives "Injury.". A reason in brackets counts only for
 the rounds it follows: in "Not included for Round 15 following DNP in Round 14 (national team
 duties) and in Rounds 8-13 (coach's decision)" neither reason is for round 15, the latest round
-named, so the note gives none. "No details given" is said only when
+named, so the note gives none. The latest absence is the later of the latest round a comment names
+and the club's last played round: "Not included in 12-man roster after DNP in Rounds 1-14 (coach's
+decision)", read after round 15, gives no reason either. "No details given" is said only when
 the source wrote nothing about the player. A source that cannot be read (the page is down, a file is missing or broken) gives
 nothing this build; the command prints one line naming it, records it in the file's `sources`
 list, and builds the list from the rest. A name that matches no player, or more than one, is
