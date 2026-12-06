@@ -156,6 +156,16 @@ describe("the price table", () => {
     expect(page.names().at(-1)).toBe("Cee Three");
   });
 
+  it("says on the Break-even heading's hover that it is estimated from past price changes, and only there", () => {
+    const page = renderPrices();
+    const headings = [...page.$("#price-table")!.querySelectorAll("thead th")];
+    const breakEven = headings.find((th) => text(th) === "Break-even")!;
+    expect(breakEven.getAttribute("title")).toBe(
+      "Estimated from past price changes: the fantasy game publishes no break-even or price rule. About explains how.",
+    );
+    expect(headings.filter((th) => th.hasAttribute("title"))).toEqual([breakEven]);
+  });
+
   it("explains the table above it, naming round N and what a dash in Break-even means", () => {
     const page = renderPrices();
     const note = page.$("#pr-note")!;

@@ -171,7 +171,8 @@ export default function AboutRoute() {
                 season&apos;s real price changes, and keep the pair that gets the most of them exactly right. The radar shows
                 numbers only when at least 300 changes are there to learn from and the rule gets at least 90% of them exactly
                 right. The expected change uses his expected points for the next game; the break-even is the lowest score, in
-                steps of 0.1, that keeps his price from falling.
+                steps of 0.1, that keeps his price from falling. The game publishes no break-even and no price rule, so both
+                are estimates from these past price changes.
               </p>
             </Formula>
           </>
@@ -183,7 +184,8 @@ export default function AboutRoute() {
               below 4.0. On every update we try every slope from 0.030 to 0.050 and every k from 0.90 to 1.30 against this
               season&apos;s real price changes, and keep the pair that gets the most of them exactly right. The radar shows
               break-even scores only when at least 300 changes are there to learn from and the rule gets at least 90% of them
-              exactly right. The break-even is the lowest score, in steps of 0.1, that keeps his price from falling.
+              exactly right. The break-even is the lowest score, in steps of 0.1, that keeps his price from falling. The game
+              publishes no break-even and no price rule, so it is an estimate from these past price changes.
             </p>
           </Formula>
         )}

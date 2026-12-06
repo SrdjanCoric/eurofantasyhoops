@@ -13,6 +13,10 @@ import { numberText } from "@/lib/minus";
 type Image = (file: string | null) => string | null;
 
 export const DASH = "—";
+/** The Break-even heading's hover text: the game publishes no break-even, so it is our estimate. */
+export const BREAK_EVEN_TITLE =
+  "Estimated from past price changes: the fantasy game publishes no break-even or price rule. About explains how.";
+
 /** What a dash in the Break-even column means. */
 const NO_BREAK_EVEN = `${DASH} in Break-even = he is out or his club has no game next round, so there is no break-even.`;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
