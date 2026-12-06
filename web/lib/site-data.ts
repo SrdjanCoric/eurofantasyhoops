@@ -109,7 +109,7 @@ export type ValueBoardData = {
   /** The same board over each player's last 5 games played. */
   last5_rows: ValueBoardRow[];
 };
-/** rising-minutes.json: the Rising minutes card's two lists, up to ten rows each in the export's order. */
+/** rising-minutes.json: the Rising minutes card's two lists in the export's order, already cut and without the players out. */
 export type RisingMinutesData = {
   min_games: number;
   rising: { player_code: string; minutes_last3: number; minutes_season: number; change: number; games: number }[];

@@ -20,6 +20,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 
+from . import ranking
 from .gamelog import Line
 
 #: The file's position fields, by the first letter of a ``players.json`` position.
@@ -96,17 +97,10 @@ def _per_game(totals: dict[tuple[str, str], float], club: str, count: int) -> di
     return {k: {"value": totals[club, k] / count if count else None, "rank": None} for k in PIR_FIELDS}
 
 
-def _exact(value: float) -> float:
-    """A per-game value as ranks compare it: two clubs with the same total over the same games are
-    level even when float sums of fantasy points differ in the last bit."""
-    return round(value, 9)
-
-
 def _rank(rows: list[dict], keys: Iterable[str], cell: Callable[[dict, str], dict]) -> None:
-    """Set each ``cell(row, key)``'s rank: 1 plus the number of clubs with a higher value, so clubs
-    exactly level share a rank and nothing separates them."""
+    """Set each ``cell(row, key)``'s rank: 1 plus the number of clubs with a higher exact value
+    (the shared rule, :func:`.ranking.rank`), so clubs exactly level share a rank."""
     for key in keys:
-        values = [_exact(cell(r, key)["value"]) for r in rows]
+        values = [cell(r, key)["value"] for r in rows]
         for row in rows:
-            own = _exact(cell(row, key)["value"])
-            cell(row, key)["rank"] = 1 + sum(1 for other in values if other > own)
+            cell(row, key)["rank"] = ranking.rank(cell(row, key)["value"], values)

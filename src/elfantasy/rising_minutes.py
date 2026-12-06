@@ -6,13 +6,14 @@ last 3 are the last three of them and "before" is every earlier one. A player is
 at least 6 games and while playing lately: one of his games is among his club's (``players.json``
 club) last three played games, the rule Min L3 uses. The season average includes his last 3.
 
-The export writes up to ten rows per list so the site can still show five after it leaves out the
-players who are Out for the next round.
+Players the merged injury list has as out are left off: the card points at players to pick. Each
+list follows the site's ranking rule (:mod:`.ranking`) and keeps its five best ranks, so a player
+level with the fifth is listed too; the site only shows them.
 """
 
 from __future__ import annotations
 
-from . import fantasy_analysis
+from . import fantasy_analysis, ranking
 from .gamelog import Line
 from .site_status import _name_key
 
@@ -24,8 +25,8 @@ MIN_CHANGE = 3.0
 MIN_STARTS = 2
 #: A new starter started under this share of his games before.
 MAX_SHARE_BEFORE = 0.25
-#: Rows written per list.
-TOP = 10
+#: Ranks shown per list.
+TOP = 5
 
 
 def _rising(code: str, played: list[Line]) -> dict | None:
@@ -48,18 +49,21 @@ def _new_starter(code: str, played: list[Line]) -> dict | None:
             "games_before": len(before)}
 
 
-def build(played: dict[str, list[Line]], players: list[dict], games: list[dict]) -> dict:
+def build(played: dict[str, list[Line]], players: list[dict], games: list[dict],
+          out: set[str] = frozenset()) -> dict:
     """The content of ``rising-minutes.json``.
 
     ``played`` maps a league player code to his games, as :func:`.all_players.played_games` gives
-    them; ``players`` and ``games`` are the lists of ``players.json`` and ``games.json``.
+    them; ``players`` and ``games`` are the lists of ``players.json`` and ``games.json``; ``out``
+    holds the players the injury list has as out.
     """
     known = {p["code"]: p for p in players}
     club_last3 = fantasy_analysis.club_last_three(games)
     rising, starters = [], []
     for code, lines in played.items():
         player = known[code]
-        if len(lines) < MIN_GAMES or not fantasy_analysis.playing_lately(lines, club_last3.get(player["club"], set())):
+        if code in out or len(lines) < MIN_GAMES or not fantasy_analysis.playing_lately(
+                lines, club_last3.get(player["club"], set())):
             continue
         if (row := _rising(code, lines)) is not None:
             rising.append(row)
@@ -67,6 +71,9 @@ def build(played: dict[str, list[Line]], players: list[dict], games: list[dict])
             starters.append(row)
 
     name = lambda r: (_name_key(known[r["player_code"]]["name"]), r["player_code"])
-    rising.sort(key=lambda r: (-round(r["change"], 1), -r["minutes_last3"], *name(r)))
-    starters.sort(key=lambda r: (-r["starts_last3"], r["starts_before"] / r["games_before"], *name(r)))
-    return {"min_games": MIN_GAMES, "rising": rising[:TOP], "new_starters": starters[:TOP]}
+    rising = ranking.ranked(rising, lambda r: r["change"], top=TOP,
+                            then=lambda r: (-ranking.exact(r["minutes_last3"]), *name(r)))
+    # Ranked on both shown figures: more starts in his last 3, then the lower share before.
+    starters = ranking.ranked(starters, lambda r: (r["starts_last3"], -r["starts_before"] / r["games_before"]),
+                              top=TOP, then=name)
+    return {"min_games": MIN_GAMES, "rising": [r for _, r in rising], "new_starters": [r for _, r in starters]}

@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Iterable
 
+from . import ranking
 from .gamelog import Line, TeamTotal
 from .models import Game
 
@@ -27,11 +28,10 @@ def _possessions(line: TeamTotal | Line) -> float:
 
 
 def _ranks(values: dict[str, float | None], best_high: bool) -> dict[str, int | None]:
-    """1 for the best; a club level with others shares the best place among them."""
+    """1 for the best; clubs exactly level share a rank (the shared rule, :func:`.ranking.rank`)."""
     known = [v for v in values.values() if v is not None]
-    better = (lambda v, o: o > v) if best_high else (lambda v, o: o < v)
     return {
-        club: None if value is None else 1 + sum(1 for other in known if better(value, other))
+        club: None if value is None else ranking.rank(value, known, higher_first=best_high)
         for club, value in values.items()
     }
 

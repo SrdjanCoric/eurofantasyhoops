@@ -89,29 +89,44 @@ def test_one_of_his_clubs_last_three_played_games_is_enough_to_be_playing_lately
     assert codes(build(lines, [player("A")], games)["rising"]) == ["A"]
 
 
-def test_rising_is_ordered_by_change_at_one_decimal_then_minutes_last_3_then_name():
+def test_rising_is_ordered_by_exact_change_then_minutes_last_3_then_name():
     lines = (
         his("A", [10, 10, 10, 14, 14, 14])  # +2.0: off
         + his("B", [10, 10, 10, 20, 20, 20])  # +5.0, 20.0 last 3
         + his("C", [20, 20, 20, 30, 30, 30])  # +5.0, 30.0 last 3
         + his("D", [10, 10, 10, 24, 24, 24])  # +7.0
-        + his("E", [10.04, 10, 10, 20, 20, 20])  # +4.99: +5.0 shown, 20.0 last 3, name Émile
+        + his("E", [10.04, 10, 10, 20, 20, 20])  # +4.99: +5.0 shown but below the others, name Émile
         + his("F", [10, 10, 10, 20, 20, 20])  # +5.0, 20.0 last 3, name Zed
     )
     players = [player("A"), player("B", name="Bob"), player("C"), player("D"), player("E", name="Émile"),
                player("F", name="Zed")]
 
-    assert codes(build(lines, players)["rising"]) == ["D", "C", "B", "E", "F"]
+    assert codes(build(lines, players)["rising"]) == ["D", "C", "B", "F", "E"]
 
 
-def test_the_export_writes_at_most_ten_rows_per_list():
-    codes_ = [f"P{i:02d}" for i in range(12)]
-    lines = [l for c in codes_ for l in his(c, [10, 10, 10, 20, 20, 20], [False] * 3 + [True] * 3)]
+def test_each_list_keeps_its_five_best_ranks_and_everyone_level_with_the_fifth():
+    # P00 rises most; P04 to P06 are exactly level in fifth place; P07 is sixth and left off.
+    gains = [20, 19, 18, 17, 16, 16, 16, 15]
+    codes_ = [f"P{i:02d}" for i in range(len(gains))]
+    lines = [l for c, g in zip(codes_, gains) for l in his(c, [10, 10, 10, 10 + g, 10 + g, 10 + g])]
 
-    doc = build(lines, [player(c) for c in codes_])
+    assert codes(build(lines, [player(c) for c in codes_])["rising"]) == codes_[:7]
 
-    assert codes(doc["rising"]) == codes_[:10]
-    assert codes(doc["new_starters"]) == codes_[:10]
+    # Every new starter here started 3 of 3 after none before: all level, so all listed.
+    starters = [f"S{i:02d}" for i in range(7)]
+    lines = [l for c in starters for l in his(c, [20] * 6, [False] * 3 + [True] * 3)]
+    assert codes(build(lines, [player(c) for c in starters])["new_starters"]) == starters
+
+
+def test_a_player_the_injury_list_has_as_out_is_on_neither_list():
+    lines = his("A", [10, 10, 10, 20, 20, 20], [False] * 3 + [True] * 3) + his("B", [10, 10, 10, 20, 20, 20])
+    players = [player("A"), player("B")]
+    games = played_games(*sorted({l.game_code for l in lines}))
+
+    doc = rising_minutes.build(all_players.played_games(lines, players, games), players, games, out={"A"})
+
+    assert codes(doc["rising"]) == ["B"]
+    assert doc["new_starters"] == []
 
 
 # --- New starters -------------------------------------------------------------------------------
@@ -209,7 +224,8 @@ def test_the_command_writes_rising_minutes_that_pass_the_schema_and_change_no_tr
 def _full_doc() -> dict:
     up = {"player_code": "A", "minutes_last3": 24.1, "minutes_season": 17.8, "change": 6.3, "games": 9}
     start = {"player_code": "A", "starts_last3": 3, "starts_before": 1, "games_before": 9}
-    return {"min_games": 6, "rising": [dict(up) for _ in range(10)], "new_starters": [dict(start) for _ in range(10)]}
+    # Ties at the fifth place can make a list longer than five, so the schema sets no length.
+    return {"min_games": 6, "rising": [dict(up) for _ in range(12)], "new_starters": [dict(start) for _ in range(12)]}
 
 
 @pytest.mark.parametrize(
@@ -219,13 +235,11 @@ def _full_doc() -> dict:
         (lambda d: d.pop("min_games"), "$"),
         (lambda d: d.pop("rising"), "$"),
         (lambda d: d.pop("new_starters"), "$"),
-        (lambda d: d["rising"].append(dict(d["rising"][0])), "$.rising"),
         (lambda d: d["rising"][0].update(extra=1), "$.rising[0]"),
         (lambda d: d["rising"][0].pop("change"), "$.rising[0]"),
         (lambda d: d["rising"][0].update(player_code=""), "$.rising[0].player_code"),
         (lambda d: d["rising"][0].update(minutes_last3=None), "$.rising[0].minutes_last3"),
         (lambda d: d["rising"][0].update(games=5), "$.rising[0].games"),
-        (lambda d: d["new_starters"].append(dict(d["new_starters"][0])), "$.new_starters"),
         (lambda d: d["new_starters"][0].update(starts_last3=1), "$.new_starters[0].starts_last3"),
         (lambda d: d["new_starters"][0].update(starts_last3=4), "$.new_starters[0].starts_last3"),
         (lambda d: d["new_starters"][0].update(starts_before=-1), "$.new_starters[0].starts_before"),

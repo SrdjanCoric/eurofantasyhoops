@@ -1,7 +1,7 @@
 // The Rising minutes card's data and wording. Both lists come from rising-minutes.json in the order
-// `elfantasy site-data` ranked them, with names, clubs and slugs from players.json and clubs.json;
-// this module only looks them up, leaves out players injuries.json has as Out, keeps the first five
-// and writes them out.
+// `elfantasy site-data` ranked them, already without the players out and cut to the five best
+// places (plus anyone level with the fifth), with names, clubs and slugs from players.json and
+// clubs.json; this module only looks them up and writes them out.
 import { smallPhoto } from "@/lib/player-image";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
 import type { SiteData } from "@/lib/site-data";
@@ -29,25 +29,19 @@ export type RisingMinutesProps = {
   rule: string;
 };
 
-/** Rows each list shows. */
-const SHOWN = 5;
 /** How many rows the phone summary names. */
 const SUMMARY_ROWS = 3;
 const EMPTY = "No player this round.";
 
 /**
- * Everything the card shows, from the checked data, without the players who are Out: the card
- * points at players to pick, so it never names someone who cannot play. `photo` turns a player's
- * `photo_file` into the address the page shows, or null for the placeholder.
+ * Everything the card shows, from the checked data. `photo` turns a player's `photo_file` into the
+ * address the page shows, or null for the placeholder.
  */
 export function risingMinutesProps(data: SiteData, photo: (file: string | null) => string | null): RisingMinutesProps {
   const players = new Map(data.players.map((p) => [p.code, p]));
   const clubs = new Map(data.clubs.map((c) => [c.code, c]));
-  const out = new Set(data.injuries.entries.filter((e) => e.status === "out").map((e) => e.player_code));
   const list = <T extends { player_code: string }>(rows: T[], line: (row: T) => string) =>
     rows
-      .filter((r) => !out.has(r.player_code))
-      .slice(0, SHOWN)
       .map((r) => {
         const p = players.get(r.player_code);
         if (!p) throw new Error(`rising-minutes.json names player ${r.player_code}, which players.json does not hold`);

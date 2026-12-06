@@ -30,20 +30,28 @@ def rank(value: float, values: Iterable[float], *, higher_first: bool = True) ->
     return 1 + sum(1 for v in values if better(exact(v)))
 
 
+def _key(value: float | tuple[float, ...]) -> tuple[float, ...]:
+    """A value, or a tuple of values compared in turn, without float noise."""
+    return tuple(exact(v) for v in value) if isinstance(value, tuple) else (exact(value),)
+
+
 def ranked(
     items: Iterable[T],
-    value: Callable[[T], float],
+    value: Callable[[T], float | tuple[float, ...]],
     *,
     top: int | None = None,
     then: Callable[[T], tuple] = lambda item: (),
     higher_first: bool = True,
 ) -> list[tuple[int, T]]:
-    """``items`` best first, each with its rank; with ``top``, only those ranked ``top`` or better."""
+    """``items`` best first, each with its rank; with ``top``, only those ranked ``top`` or better.
+
+    ``value`` may give a tuple, compared in turn, for a list ranked on two shown figures: entries
+    are level only when every figure is."""
     sign = -1 if higher_first else 1
-    ordered = sorted(items, key=lambda item: (sign * exact(value(item)), *then(item)))
+    ordered = sorted(items, key=lambda item: (*(sign * v for v in _key(value(item))), *then(item)))
     out: list[tuple[int, T]] = []
     for position, item in enumerate(ordered, start=1):
-        level = out and exact(value(out[-1][1])) == exact(value(item))
+        level = out and _key(value(out[-1][1])) == _key(value(item))
         place = out[-1][0] if level else position
         if top is not None and place > top:
             break

@@ -241,6 +241,8 @@ def build(
         say(line)
     fantasy = _fantasy(state)
     injuries_doc = injury_list.build(found, state.games, names)
+    #: Players the merged injury list has as out: lists that recommend players leave them off.
+    out = {e["player_code"] for e in injuries_doc["entries"] if e["status"] == "out"}
     difficulty_doc = difficulty.build(games, state.gamelog, players, state.elo, [c["code"] for c in clubs])
     player_difficulty_doc = player_difficulty.build(games, state.gamelog, players, difficulty_doc)
     prices = {c: v.price for c, v in fantasy.items()}
@@ -295,10 +297,8 @@ def build(
         "round-pages.json": round_pages.build(
             games, state.gamelog, names, {c: v.price_log for c, v in fantasy.items()}),
         "leaders.json": leaders.build(state.gamelog, names, state.season),
-        "value-board.json": value_board.build(
-            state.gamelog, prices, names, players, games,
-            out={e["player_code"] for e in injuries_doc["entries"] if e["status"] == "out"}),
-        "rising-minutes.json": rising_minutes.build(played, players, games),
+        "value-board.json": value_board.build(state.gamelog, prices, names, players, games, out=out),
+        "rising-minutes.json": rising_minutes.build(played, players, games, out=out),
         "injuries.json": injuries_doc,
         "injury-page.json": injury_page.build(
             injuries_doc, players, games, state.gamelog, prices, player_difficulty_doc, say=say),

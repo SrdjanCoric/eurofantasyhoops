@@ -10,8 +10,7 @@
     "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to be listed: 6."},
     "rising": {
       "type": "array",
-      "maxItems": 10,
-      "description": "Up to ten players whose change, read at one decimal, is +3.0 minutes or more: change at one decimal highest first, then higher minutes_last3, then display name A to Z ignoring capitals and accents. The site leaves out players who are Out and shows five. Empty when nobody qualifies.",
+      "description": "The players whose change, read at one decimal, is +3.0 minutes or more, without the players the merged injury list has as out: exact change highest first, then higher minutes_last3, then display name A to Z ignoring capitals and accents. Holds the five best places and every player exactly level with the fifth (the site's ranking rule). Empty when nobody qualifies.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -27,8 +26,7 @@
     },
     "new_starters": {
       "type": "array",
-      "maxItems": 10,
-      "description": "Up to ten players who started 2 or 3 of their last 3 games and under a quarter of their games before: more starts_last3 first, then the lower share starts_before / games_before, then display name A to Z ignoring capitals and accents. The site leaves out players who are Out and shows five. Empty when nobody qualifies.",
+      "description": "The players who started 2 or 3 of their last 3 games and under a quarter of their games before, without the players the merged injury list has as out: more starts_last3 first, then the lower share starts_before / games_before, then display name A to Z ignoring capitals and accents. Holds the five best places and every player level with the fifth on both figures (the site's ranking rule). Empty when nobody qualifies.",
       "items": {
         "type": "object",
         "additionalProperties": false,

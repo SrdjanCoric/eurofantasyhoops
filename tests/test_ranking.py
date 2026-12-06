@@ -30,3 +30,18 @@ def test_the_order_inside_a_shared_rank_follows_then_and_lower_can_be_better():
     rows = [("b", 3.0), ("a", 3.0), ("c", 1.0)]
     assert ranking.ranked(rows, lambda r: r[1], then=lambda r: (r[0],), higher_first=False) == [
         (1, ("c", 1.0)), (2, ("a", 3.0)), (2, ("b", 3.0))]
+
+
+def test_club_ranks_use_the_same_rule_so_float_noise_never_splits_level_clubs():
+    from elfantasy import team_ratings
+
+    # 0.1 + 0.2 is 0.30000000000000004 in floats; the data makes it 0.3.
+    assert team_ratings._ranks({"A": 0.1 + 0.2, "B": 0.3, "C": 0.1, "D": None}, best_high=True) == {
+        "A": 1, "B": 1, "C": 3, "D": None}
+    assert team_ratings._ranks({"A": 0.1 + 0.2, "B": 0.3, "C": 0.1}, best_high=False) == {"A": 2, "B": 2, "C": 1}
+
+
+def test_a_list_can_rank_on_two_figures_level_only_when_both_are():
+    rows = [("a", 3, -0.5), ("b", 3, -0.25), ("c", 3, -0.25), ("d", 2, 0.0)]
+    assert [(r, code) for r, (code, *_) in ranking.ranked(rows, lambda r: (r[1], r[2]))] == [
+        (1, "b"), (1, "c"), (3, "a"), (4, "d")]
