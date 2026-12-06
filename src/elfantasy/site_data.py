@@ -157,9 +157,9 @@ def _players(state: LeagueState, entries: dict[str, dict], prices: dict[str, flo
             "club": club,
             "position": position,
             "shirt_number": shirt,
+            "credits": prices.get(code) or None,
             "photo_file": None,
             "thumb_file": None,
-            "credits": prices.get(code) or None,
         }
         for code, spelling, club, position, shirt in sorted(_people(state))
     ]

@@ -285,8 +285,8 @@ def test_players_are_every_rostered_player_in_code_order_with_identity_and_posit
     assert list(by_code["012606"].items()) == [
         ("code", "012606"), ("slug", "mckinley-wright-iv"), ("fantasy_id", 4096),
         ("name", "McKinley Wright IV"), ("surname", "Wright IV"), ("club", "DUB"),
-        ("position", "Guard"), ("shirt_number", "00"), ("photo_file", None), ("thumb_file", None),
-        ("credits", 10.7),
+        ("position", "Guard"), ("shirt_number", "00"), ("credits", 10.7), ("photo_file", None),
+        ("thumb_file", None),
     ]
     assert by_code["013699"]["shirt_number"] is None
     assert by_code["013699"]["surname"] == "Clark III"
