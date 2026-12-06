@@ -13,13 +13,14 @@
    "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["club", "fantasy_id", "name", "credits", "points"],
+    "required": ["club", "fantasy_id", "name", "credits", "points", "points_per_credit"],
     "properties": {
      "club": {"type": "string", "minLength": 1, "description": "League club code."},
      "fantasy_id": {"type": ["integer", "null"], "description": "The coach row's fantasy id, or null when the row has none or there is no row."},
      "name": {"type": ["string", "null"], "minLength": 1, "description": "The coach's name as the fantasy game writes it, or null with no row."},
      "credits": {"type": ["number", "null"], "description": "His current price in credits, or null when the row gives none."},
-     "points": {"type": ["number", "null"], "description": "The fantasy game's own points per game for him, or null when the row gives none."}
+     "points": {"type": ["number", "null"], "description": "The fantasy game's own points per game for him, or null when the row gives none."},
+     "points_per_credit": {"type": ["number", "null"], "description": "points divided by credits, unrounded, or null when points are null or credits are null or 0."}
     }
    }
   }

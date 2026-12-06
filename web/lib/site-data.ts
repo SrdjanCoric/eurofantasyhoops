@@ -421,7 +421,15 @@ export type MatchClubEntry = {
 /** match-clubs.json: the Comparison and Fantasy tabs' records and Fantasy rows (its `defence` numbers are unused), keyed by league club code. */
 export type MatchClubsData = { clubs: Record<string, MatchClubEntry> };
 /** One club's head coach in coaches.json, as the fantasy game sells him; null where the game gives nothing. */
-export type CoachEntry = { club: string; fantasy_id: number | null; name: string | null; credits: number | null; points: number | null };
+export type CoachEntry = {
+  club: string;
+  fantasy_id: number | null;
+  name: string | null;
+  credits: number | null;
+  points: number | null;
+  /** points ÷ credits, unrounded; null without points or without credits above 0. */
+  points_per_credit: number | null;
+};
 /** One player's numbers in member/compare.json: his all-players.json season values and the page's extras. */
 export type CompareNext = { round: number; opponent: string; home: boolean; difficulty: number | null };
 export type ComparePercentileKey = "fantasy_points" | "points_per_credit" | "points" | "rebounds" | "assists" | "steals_blocks" | "minutes";

@@ -53,6 +53,11 @@ export default function ValueBoardCard({ season, last5, empty }: ValueBoardProps
           ))}
         </ScrollFade>
       )}
+      <p className="leaders-more">
+        <a className="backlink" href="/prices/#coaches">
+          Coaches →
+        </a>
+      </p>
     </CollapsibleSection>
   );
 }

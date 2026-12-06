@@ -5,140 +5,160 @@
    "fantasy_id": 4014,
    "name": "T. Parker",
    "credits": 4.0,
-   "points": -4.7
+   "points": -4.7,
+   "points_per_credit": -1.175
   },
   {
    "club": "BAR",
    "fantasy_id": 3909,
    "name": "A. Sekulic",
    "credits": 6.8,
-   "points": 3.3
+   "points": 3.3,
+   "points_per_credit": 0.4852941176470588
   },
   {
    "club": "BAS",
    "fantasy_id": 3955,
    "name": "V. Perasovic",
    "credits": 4.7,
-   "points": -4.3
+   "points": -4.3,
+   "points_per_credit": -0.9148936170212765
   },
   {
    "club": "BES",
    "fantasy_id": 4086,
    "name": "D. Alimpijevic",
    "credits": 4.0,
-   "points": 0.0
+   "points": 0.0,
+   "points_per_credit": 0.0
   },
   {
    "club": "DUB",
    "fantasy_id": 7235,
    "name": "X. Pascual",
    "credits": 7.9,
-   "points": 6.7
+   "points": 6.7,
+   "points_per_credit": 0.8481012658227848
   },
   {
    "club": "HTA",
    "fantasy_id": 4172,
    "name": "D. Itoudis",
    "credits": 6.4,
-   "points": 2.0
+   "points": 2.0,
+   "points_per_credit": 0.3125
   },
   {
    "club": "IST",
    "fantasy_id": 3921,
    "name": "P. Laso",
    "credits": 5.9,
-   "points": 2.0
+   "points": 2.0,
+   "points_per_credit": 0.3389830508474576
   },
   {
    "club": "MAD",
    "fantasy_id": 3872,
    "name": "P. Martinez",
    "credits": 9.2,
-   "points": 8.7
+   "points": 8.7,
+   "points_per_credit": 0.9456521739130435
   },
   {
    "club": "MIL",
    "fantasy_id": 3924,
    "name": "L. Banchi",
    "credits": 4.8,
-   "points": -0.3
+   "points": -0.3,
+   "points_per_credit": -0.0625
   },
   {
    "club": "MUN",
    "fantasy_id": 3974,
    "name": "A. Gavel",
    "credits": 4.0,
-   "points": -3.0
+   "points": -3.0,
+   "points_per_credit": -0.75
   },
   {
    "club": "OLY",
    "fantasy_id": 3885,
    "name": "G. Bartzokas",
    "credits": 10.8,
-   "points": 12.0
+   "points": 12.0,
+   "points_per_credit": 1.111111111111111
   },
   {
    "club": "PAM",
    "fantasy_id": 4255,
    "name": "X. Albert",
    "credits": 8.3,
-   "points": 11.0
+   "points": 11.0,
+   "points_per_credit": 1.325301204819277
   },
   {
    "club": "PAN",
    "fantasy_id": 3868,
    "name": "Z. Obradovic",
    "credits": 10.4,
-   "points": 11.0
+   "points": 11.0,
+   "points_per_credit": 1.0576923076923077
   },
   {
    "club": "PAR",
    "fantasy_id": 3943,
    "name": "J. Penarroya",
    "credits": 6.7,
-   "points": 7.0
+   "points": 7.0,
+   "points_per_credit": 1.044776119402985
   },
   {
    "club": "PRS",
    "fantasy_id": 3995,
    "name": "M. Lefevre",
    "credits": 5.3,
-   "points": 3.7
+   "points": 3.7,
+   "points_per_credit": 0.6981132075471699
   },
   {
    "club": "RED",
    "fantasy_id": 3938,
    "name": "I. Navarro",
    "credits": 5.8,
-   "points": 3.3
+   "points": 3.3,
+   "points_per_credit": 0.5689655172413793
   },
   {
    "club": "TEL",
    "fantasy_id": 3961,
    "name": "O. Kattash",
    "credits": 4.0,
-   "points": -5.0
+   "points": -5.0,
+   "points_per_credit": -1.25
   },
   {
    "club": "ULK",
    "fantasy_id": 3897,
    "name": "S. Jasikevicius",
    "credits": 8.4,
-   "points": 7.7
+   "points": 7.7,
+   "points_per_credit": 0.9166666666666666
   },
   {
    "club": "VIR",
    "fantasy_id": 3964,
    "name": "A. Mumbru",
    "credits": 4.3,
-   "points": 1.0
+   "points": 1.0,
+   "points_per_credit": 0.23255813953488372
   },
   {
    "club": "ZAL",
    "fantasy_id": 4006,
    "name": "T. Masiulis",
    "credits": 6.3,
-   "points": 3.3
+   "points": 3.3,
+   "points_per_credit": 0.5238095238095238
   }
  ]
 }

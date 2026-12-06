@@ -27,6 +27,13 @@ def _number(value) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def _entry(club: str, fantasy_id: int | None, name, credits: float | None, points: float | None) -> dict:
+    """One coach entry; points per credit is unrounded, and null without points or without credits above 0."""
+    per_credit = points / credits if points is not None and credits is not None and credits > 0 else None
+    return {"club": club, "fantasy_id": fantasy_id, "name": name or None, "credits": credits, "points": points,
+            "points_per_credit": per_credit}
+
+
 def _head_coach_rows(fantasy: dict) -> list[dict]:
     return [
         row
@@ -63,12 +70,10 @@ def build(clubs: list[dict], fantasy: dict, *, say: Callable[[str], None]) -> di
                 f"the newest, {rows[-1]['id']}, is used")
         if rows:
             row = rows[-1]
-            out.append({"club": code, "fantasy_id": int(row["id"]), "name": row.get("name") or None,
-                        "credits": _number(row.get("price")), "points": _number(row.get("points"))})
+            out.append(_entry(code, int(row["id"]), row.get("name"), _number(row.get("price")), _number(row.get("points"))))
         elif code in older:
             entry = older[code]
-            out.append({"club": code, "fantasy_id": None, "name": entry.get("name") or None,
-                        "credits": _number(entry.get("price")), "points": None})
+            out.append(_entry(code, None, entry.get("name"), _number(entry.get("price")), None))
         else:
-            out.append({"club": code, "fantasy_id": None, "name": None, "credits": None, "points": None})
+            out.append(_entry(code, None, None, None, None))
     return {"coaches": out}

@@ -64,17 +64,18 @@ function lockOf(block: Element | null) {
 describe("the three tool pages as built", () => {
   // Accounts are switched off: the built pages show their numbers to everyone, with no lock.
   it.each([
-    ["/compare/", built.compare, "Player comparison", "#slots"],
-    ["/projections/", built.projections, "Expected points", "#proj-table tbody tr"],
-    ["/prices/", built.prices, "Price radar", "#price-table tbody tr"],
-  ])("%s shows its heading with no tag, its lead and its numbers open to everyone", (_, page, heading, numbers) => {
+    ["/compare/", built.compare, "Player comparison", "#slots", []],
+    ["/projections/", built.projections, "Expected points", "#proj-table tbody tr", []],
+    // The Coaches section follows the price radar; it is public data and was never locked.
+    ["/prices/", built.prices, "Price radar", "#price-table tbody tr", ["coaches"]],
+  ])("%s shows its heading with no tag, its lead and its numbers open to everyone", (_, page, heading, numbers, after) => {
     const doc = page();
     const main = doc.querySelector("main")!;
     expect(main.querySelector(".pagehead h1")!.textContent).toBe(heading);
     expect(main.querySelector(".pagehead h1 .tag-small")).toBeNull();
     expect(main.querySelector(".pagehead p")!.textContent).not.toBe("");
     expect(main.querySelector("[data-access], .locked")).toBeNull();
-    expect([...main.children].map((el) => el.className)).toEqual(["pagehead", "access-open"]);
+    expect([...main.children].map((el) => el.className)).toEqual(["pagehead", "access-open", ...after]);
     expect(main.querySelector(numbers)).not.toBeNull();
     expect(lockOf(main)).toBeNull();
   });

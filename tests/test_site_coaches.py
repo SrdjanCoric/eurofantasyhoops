@@ -21,8 +21,8 @@ from test_site_data import league, no_network  # noqa: F401  (fixtures)
 
 SAMPLE = test_site_data.SAMPLES / "fantasy-coaches.json"
 SCHEMA = json.loads((test_site_data.SCHEMAS / "coaches.schema.json").read_text(encoding="utf-8"))
-FIELDS = ["club", "fantasy_id", "name", "credits", "points"]
-NOTHING = {"fantasy_id": None, "name": None, "credits": None, "points": None}
+FIELDS = ["club", "fantasy_id", "name", "credits", "points", "points_per_credit"]
+NOTHING = {"fantasy_id": None, "name": None, "credits": None, "points": None, "points_per_credit": None}
 
 
 def sample() -> dict:
@@ -48,8 +48,10 @@ def test_every_club_gets_one_entry_in_code_order_with_its_head_coach_row():
     assert [entry["club"] for entry in out["coaches"]] == sorted(clubs)
     assert all(list(entry) == FIELDS for entry in out["coaches"])
     by_club = {entry["club"]: entry for entry in out["coaches"]}
-    assert by_club["PAN"] == {"club": "PAN", "fantasy_id": 3868, "name": "C. Coach01", "credits": 10.4, "points": 11.0}
-    assert by_club["ULK"] == {"club": "ULK", "fantasy_id": 3897, "name": "C. Coach03", "credits": 8.4, "points": 7.7}
+    assert by_club["PAN"] == {"club": "PAN", "fantasy_id": 3868, "name": "C. Coach01", "credits": 10.4, "points": 11.0,
+                               "points_per_credit": 11.0 / 10.4}
+    assert by_club["ULK"] == {"club": "ULK", "fantasy_id": 3897, "name": "C. Coach03", "credits": 8.4, "points": 7.7,
+                               "points_per_credit": 7.7 / 8.4}
     # Zero points is a value, not a missing one.
     assert by_club["BES"]["points"] == 0.0
 
@@ -75,17 +77,21 @@ def test_a_club_with_no_head_coach_row_with_an_id_takes_name_and_credits_from_th
     found, said = built(doc)
 
     # The older list says PAN where the head-coach row says PAO: it is matched on the league code.
-    assert found["PAN"] == {"club": "PAN", "fantasy_id": None, "name": "O. Coach01", "credits": 10.0, "points": None}
-    assert found["OLY"] == {"club": "OLY", "fantasy_id": None, "name": "O. Coach02", "credits": 10.0, "points": None}
+    assert found["PAN"] == {"club": "PAN", "fantasy_id": None, "name": "O. Coach01", "credits": 10.0, "points": None,
+                             "points_per_credit": None}
+    assert found["OLY"] == {"club": "OLY", "fantasy_id": None, "name": "O. Coach02", "credits": 10.0, "points": None,
+                             "points_per_credit": None}
     # Text that is not a number is no price.
-    assert found["MAD"] == {"club": "MAD", "fantasy_id": None, "name": "O. Coach03", "credits": None, "points": None}
+    assert found["MAD"] == {"club": "MAD", "fantasy_id": None, "name": "O. Coach03", "credits": None, "points": None,
+                             "points_per_credit": None}
     assert said == []
 
 
 def test_a_head_coach_row_wins_over_the_older_list():
     found, _ = built(sample())
 
-    assert found["HTA"] == {"club": "HTA", "fantasy_id": 4172, "name": "C. Coach08", "credits": 6.4, "points": 2.0}
+    assert found["HTA"] == {"club": "HTA", "fantasy_id": 4172, "name": "C. Coach08", "credits": 6.4, "points": 2.0,
+                             "points_per_credit": 2.0 / 6.4}
 
 
 def test_a_club_with_no_row_at_all_has_every_coach_field_null():
@@ -115,7 +121,8 @@ def test_two_head_coach_rows_for_one_club_keep_the_higher_fantasy_id_and_warn_on
 
     found, said = built(doc)
 
-    assert found["PAN"] == {"club": "PAN", "fantasy_id": 9000, "name": "N. Coach", "credits": 5.5, "points": 1.0}
+    assert found["PAN"] == {"club": "PAN", "fantasy_id": 9000, "name": "N. Coach", "credits": 5.5, "points": 1.0,
+                             "points_per_credit": 1.0 / 5.5}
     assert len(said) == 1 and "PAN" in said[0]
 
 
@@ -155,6 +162,41 @@ def test_player_rows_are_never_coaches():
     assert found["ASV"] == {"club": "ASV", **NOTHING}
 
 
+@pytest.mark.parametrize(
+    ("row", "expected"),
+    [
+        # Points per credit is points over credits, unrounded, and keeps the sign.
+        ({"price": 4.0, "points": -4.7}, -4.7 / 4.0),
+        ({"price": 6.9, "points": 0}, 0.0),
+        # No points, no credits or zero credits: nothing to divide, never zero.
+        ({"price": 6.9, "points": None}, None),
+        ({"price": None, "points": 3.0}, None),
+        ({"price": 0, "points": 3.0}, None),
+        ({"price": "0.0", "points": 3.0}, None),
+        # A row with no name keeps its numbers.
+        ({"name": "", "price": 5.0, "points": 2.5}, 0.5),
+    ],
+)
+def test_points_per_credit_is_points_over_credits_or_null_when_either_is_missing_or_credits_are_zero(row, expected):
+    doc = sample()
+    head_coach(doc, "PAO").update(row)
+
+    found, _ = built(doc)
+
+    assert found["PAN"]["points_per_credit"] == expected
+    assert list(found["PAN"]) == FIELDS
+
+
+def test_points_per_credit_is_null_for_a_club_known_only_from_the_older_list():
+    doc = sample()
+    doc["unmatched"].remove(head_coach(doc, "PAO"))
+
+    found, _ = built(doc)
+
+    assert found["PAN"]["credits"] == 10.0 and found["PAN"]["points"] is None
+    assert found["PAN"]["points_per_credit"] is None
+
+
 # --- The command ---------------------------------------------------------------------
 
 
@@ -175,7 +217,8 @@ def test_the_command_writes_coaches_from_the_fantasy_file_and_changes_no_tracked
     jsonschema.Draft202012Validator(SCHEMA).validate(written)
     assert len(written["coaches"]) == 20
     by_club = {entry["club"]: entry for entry in written["coaches"]}
-    assert by_club["ZAL"] == {"club": "ZAL", "fantasy_id": 9001, "name": "N. Coach", "credits": 6.3, "points": 3.3}
+    assert by_club["ZAL"] == {"club": "ZAL", "fantasy_id": 9001, "name": "N. Coach", "credits": 6.3, "points": 3.3,
+                              "points_per_credit": 3.3 / 6.3}
     assert [line for line in capsys.readouterr().out.splitlines() if "head-coach" in line] == [
         line for line in built(doc)[1]
     ]
