@@ -159,9 +159,10 @@ SETTLED_TTL = 365 * 24 * 3600
 
 #: The counted numbers of a line, which follow the league's official box score (the live feed)
 #: where the stats service differs from it: the stats service can leave a technical or
-#: unsportsmanlike foul out of fouls and PIR. Time on court and plus-minus come from the
-#: substitution log, and there the stats service agrees with the play-by-play, so they stay.
+#: unsportsmanlike foul out of fouls and PIR, and in some games it has its own time on court
+#: and plus-minus. The official box score is the authority for all of them.
 OFFICIAL_COUNTS = (
+    "minutes", "plus_minus",
     "pir", "points", "rebounds", "assists", "steals", "turnovers", "blocks", "fouls_drawn",
     "fouls_committed", "free_throws_made", "free_throws_attempted", "two_points_made",
     "two_points_attempted", "three_points_made", "three_points_attempted", "offensive_rebounds",

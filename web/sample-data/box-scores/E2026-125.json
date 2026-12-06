@@ -6,7 +6,7 @@
    {
     "player": "010545",
     "starter": true,
-    "seconds": 1284,
+    "seconds": 1285,
     "points": 20,
     "two_made": 9,
     "two_attempted": 13,
@@ -30,7 +30,7 @@
    {
     "player": "012608",
     "starter": true,
-    "seconds": 1457,
+    "seconds": 1516,
     "points": 20,
     "two_made": 5,
     "two_attempted": 12,
@@ -78,7 +78,7 @@
    {
     "player": "013384",
     "starter": false,
-    "seconds": 1428,
+    "seconds": 1369,
     "points": 12,
     "two_made": 1,
     "two_attempted": 7,
@@ -102,7 +102,7 @@
    {
     "player": "000796",
     "starter": false,
-    "seconds": 920,
+    "seconds": 919,
     "points": 11,
     "two_made": 2,
     "two_attempted": 6,
@@ -126,7 +126,7 @@
    {
     "player": "014741",
     "starter": false,
-    "seconds": 943,
+    "seconds": 884,
     "points": 3,
     "two_made": 0,
     "two_attempted": 2,
@@ -150,7 +150,7 @@
    {
     "player": "006643",
     "starter": false,
-    "seconds": 738,
+    "seconds": 739,
     "points": 7,
     "two_made": 2,
     "two_attempted": 2,
@@ -198,7 +198,7 @@
    {
     "player": "010581",
     "starter": true,
-    "seconds": 1358,
+    "seconds": 1357,
     "points": 0,
     "two_made": 0,
     "two_attempted": 3,
@@ -222,7 +222,7 @@
    {
     "player": "011706",
     "starter": true,
-    "seconds": 905,
+    "seconds": 964,
     "points": 2,
     "two_made": 1,
     "two_attempted": 2,
@@ -342,7 +342,7 @@
    {
     "player": "014108",
     "starter": false,
-    "seconds": 1057,
+    "seconds": 1058,
     "points": 9,
     "two_made": 4,
     "two_attempted": 6,
@@ -366,7 +366,7 @@
    {
     "player": "014802",
     "starter": false,
-    "seconds": 1013,
+    "seconds": 953,
     "points": 15,
     "two_made": 1,
     "two_attempted": 3,
@@ -390,7 +390,7 @@
    {
     "player": "014416",
     "starter": true,
-    "seconds": 1143,
+    "seconds": 1142,
     "points": 7,
     "two_made": 2,
     "two_attempted": 5,
@@ -438,7 +438,7 @@
    {
     "player": "015029",
     "starter": true,
-    "seconds": 1517,
+    "seconds": 1518,
     "points": 12,
     "two_made": 1,
     "two_attempted": 3,
@@ -462,7 +462,7 @@
    {
     "player": "001844",
     "starter": false,
-    "seconds": 1229,
+    "seconds": 1228,
     "points": 2,
     "two_made": 1,
     "two_attempted": 1,
@@ -486,7 +486,7 @@
    {
     "player": "014005",
     "starter": false,
-    "seconds": 618,
+    "seconds": 677,
     "points": 8,
     "two_made": 1,
     "two_attempted": 2,
@@ -534,7 +534,7 @@
    {
     "player": "014737",
     "starter": false,
-    "seconds": 1038,
+    "seconds": 1039,
     "points": 4,
     "two_made": 2,
     "two_attempted": 6,

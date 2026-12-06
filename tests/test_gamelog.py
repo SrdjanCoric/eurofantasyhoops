@@ -389,12 +389,28 @@ def test_counted_numbers_follow_the_official_box_score_where_the_stats_service_d
     by_code = _by_code(lines)
     assert (by_code["013363"].fouls_committed, by_code["013363"].pir) == (2, 7)
     assert (by_code["011927"].fouls_committed, by_code["011927"].pir) == (4, 5)
-    # Time on court and plus-minus stay the stats service's.
+    # Here the two feeds agree on time on court, plus-minus and starters.
     main = _by_code(gamelog._lines(SAMPLE_GAME, _main_sample()))
     for code, line in by_code.items():
         assert (line.minutes, line.plus_minus, line.started) == (
             main[code].minutes, main[code].plus_minus, main[code].started)
     assert len(lines) == len(main)
+
+
+GAME_10 = Game(10, "E2026", 1, "RS", datetime(2026, 9, 25, 18, 45, tzinfo=timezone.utc), "PAR", "MIL", True, 92, 76)
+GAME_125 = Game(125, "E2026", 13, "RS", datetime(2026, 11, 19, 20, tzinfo=timezone.utc), "PAM", "VIR", True, 92, 87)
+
+
+def test_plus_minus_and_minutes_follow_the_official_box_score(monkeypatch):
+    # Game 10: the stats service gives Willis +4 and Tanaskovic +9; the official box score +6 and +7.
+    _serve(monkeypatch, _sample("E2026-game-10-stats.json"), _sample("E2026-game-10-live-boxscore.json"))
+    ten = _by_code(gamelog.fetch_season("E2026", [GAME_10])[0])
+    assert (ten["009664"].plus_minus, ten["005637"].plus_minus) == (6, 7)
+    # Game 125: the stats service gives Shorts 24:17 and Bello 16:53; the official box score 25:16 and 15:53.
+    _serve(monkeypatch, _sample("E2026-game-125-stats.json"), _sample("E2026-game-125-live-boxscore.json"))
+    late = _by_code(gamelog.fetch_season("E2026", [GAME_125])[0])
+    assert round(late["012608"].minutes * 60) == 25 * 60 + 16
+    assert round(late["014802"].minutes * 60) == 15 * 60 + 53
 
 
 def test_team_totals_are_the_official_box_scores_with_team_rebounds_and_bench_fouls(monkeypatch):
