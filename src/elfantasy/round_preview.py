@@ -16,10 +16,10 @@ from typing import Mapping
 
 from . import site_status
 
-#: Where a game is played, by game id: the schedule's venue code and name.
+#: Where a game is played, by game id: the schedule's venue name and the venue's postal address.
 Venues = Mapping[str, tuple[str | None, str | None]]
-#: Each club's own venue code and city, by league club code, as the clubs feed writes them.
-Homes = Mapping[str, tuple[str | None, str | None]]
+#: Each club's city, by league club code, as the clubs feed writes it.
+Homes = Mapping[str, str | None]
 
 
 def recase(text: str) -> str:
@@ -29,12 +29,14 @@ def recase(text: str) -> str:
     return re.sub(r"(^|[\s-])(\w)", lambda m: m.group(1) + m.group(2).upper(), text.lower())
 
 
-def own_venue(game_venue: str | None, club_venue: str | None) -> bool:
-    """Whether a game's venue code is the club's: the same code, or it followed by digits only."""
-    if not game_venue or not club_venue:
-        return False
-    rest = game_venue[len(club_venue):] if game_venue.startswith(club_venue) else None
-    return rest is not None and (rest == "" or rest.isdigit())
+def venue_city(city: str | None, address: str | None) -> str | None:
+    """The home club's ``city`` when the venue's own ``address`` names it (as a whole word, capitals
+    and accents aside), else None: an arena outside the club's city (Milan's in Assago) gets no
+    city rather than the club's, and nothing is read out of a free-form address."""
+    if not city or not address:
+        return None
+    pattern = r"(?<!\w)" + re.escape(_name_key(city)) + r"(?!\w)"
+    return recase(city) if re.search(pattern, _name_key(address)) else None
 
 
 def one_decimal(value: float) -> float:
@@ -52,15 +54,14 @@ def _name_key(name: str) -> str:
 
 
 def _game(game: dict, venues: Venues, homes: Homes) -> dict:
-    code, name = venues.get(game["id"], (None, None))
-    club_venue, city = homes.get(game["home"], (None, None))
+    name, address = venues.get(game["id"], (None, None))
     return {
         "id": game["id"],
         "home": game["home"],
         "away": game["away"],
         "date": game["date"],
         "arena": recase(name) if name else None,
-        "city": recase(city) if city and own_venue(code, club_venue) else None,
+        "city": venue_city(homes.get(game["home"]), address),
     }
 
 

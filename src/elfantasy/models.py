@@ -155,6 +155,8 @@ class Game:
     venue_name: str | None = None
     #: Seats at the venue; ``None`` when the feed gives none or 0.
     venue_capacity: int | None = None
+    #: The venue's postal address as the schedule writes it; ``None`` when the feed gives none.
+    venue_address: str | None = None
     #: Played at a venue that is neither club's home.
     neutral_venue: bool = False
     #: False when the league has not confirmed the tip-off hour yet.

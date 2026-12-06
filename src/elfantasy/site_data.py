@@ -245,8 +245,8 @@ def build(
     player_difficulty_doc = player_difficulty.build(games, state.gamelog, players, difficulty_doc)
     prices = {c: v.price for c, v in fantasy.items()}
     short_names = {c["code"]: c["short_name"] for c in clubs}
-    venues = {f"{g.season}-{g.game_code}": (g.venue_code, g.venue_name) for g in state.games}
-    homes = {t.code: (t.venue_code, t.city) for t in state.teams}
+    venues = {f"{g.season}-{g.game_code}": (g.venue_name, g.venue_address) for g in state.games}
+    homes = {t.code: t.city for t in state.teams}
     standings_doc = standings.build(state.games, short_names)
     defence_doc = defence_vs_position.build(games, state.gamelog, players, [c["code"] for c in clubs])
     all_players_doc = all_players.build(state.gamelog, players, games, fantasy, injuries_doc)

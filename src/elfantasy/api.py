@@ -240,6 +240,7 @@ def get_games(season: str = config.CURRENT_SEASON, *, ttl: int | None = None) ->
                 venue_code=(row.get("venue") or {}).get("code") or None,
                 venue_name=(row.get("venue") or {}).get("name") or None,
                 venue_capacity=(row.get("venue") or {}).get("capacity") or None,
+                venue_address=((row.get("venue") or {}).get("address") or "").strip() or None,
                 neutral_venue=bool(row.get("isNeutralVenue")),
                 hour_confirmed=row.get("confirmedHour") is not False,
                 scores_known=home.get("score") is not None and away.get("score") is not None,

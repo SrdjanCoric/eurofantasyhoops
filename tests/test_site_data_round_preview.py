@@ -60,15 +60,17 @@ def test_the_preview_round_is_the_next_round_with_every_game_its_clubs_tipoff_an
         ("E2026-152", "ZAL", "BAS", "2026-12-10T18:00:00Z", "Zalgirio Arena", "Kaunas"),
         # Hapoel's home games are in Sofia, not at the Tel Aviv arena the clubs feed names.
         ("E2026-151", "HTA", "ASV", "2026-12-10T18:45:00Z", "Arena 8888 Sofia", None),
-        ("E2026-153", "MIL", "MUN", "2026-12-10T19:30:00Z", "Unipol Forum", "Milan"),
+        # The Unipol Forum's address is in Assago, not Milan: no city rather than the club's.
+        ("E2026-153", "MIL", "MUN", "2026-12-10T19:30:00Z", "Unipol Forum", None),
         ("E2026-157", "PAM", "RED", "2026-12-10T19:30:00Z", "Roig Arena", "Valencia"),
         # The schedule writes Paris's arena AVB11; the clubs feed gives the club AVB1.
         ("E2026-154", "PRS", "MAD", "2026-12-10T19:45:00Z", "Adidas Arena", "Paris"),
         ("E2026-156", "DUB", "BES", "2026-12-11T16:00:00Z", "Coca-Cola Arena", "Dubai"),
-        ("E2026-160", "PAN", "OLY", "2026-12-11T19:15:00Z", "Telekom Center Athens", "Athens"),
+        # Its address is in Marousi, not Athens.
+        ("E2026-160", "PAN", "OLY", "2026-12-11T19:15:00Z", "Telekom Center Athens", None),
         ("E2026-158", "VIR", "TEL", "2026-12-11T19:30:00Z", "Virtus Arena", "Bologna"),
-        # Partizan plays this one at the Aleksandar Nikolic Hall, not its own Belgrade Arena (ATM).
-        ("E2026-159", "PAR", "BAR", "2026-12-11T19:45:00Z", "Aleksandar Nikolic Hall", None),
+        # Partizan plays this one at the Aleksandar Nikolic Hall, whose address is in Belgrade too.
+        ("E2026-159", "PAR", "BAR", "2026-12-11T19:45:00Z", "Aleksandar Nikolic Hall", "Belgrade"),
     ]
     games = {g["id"]: g for g in test_site_data.read(tmp_path, "games")["games"]}
     assert all(games[g["id"]]["round"] == 16 and not games[g["id"]]["played"] for g in doc["games"])
@@ -97,19 +99,19 @@ def test_games_with_no_tipoff_go_last():
 
 def test_a_missing_venue_or_city_is_null(season, tmp_path):
     feed_game(season, 152)["venue"] = None
-    feed_game(season, 153)["venue"]["name"] = ""
+    feed_game(season, 155)["venue"]["name"] = ""
+    feed_game(season, 156)["venue"]["address"] = ""
     for club in season.feed["clubs"]["data"]:
         if club["code"] == "PAM":
             club["city"] = None
-        if club["code"] == "DUB":
-            club.pop("venueCode")
 
     games = {g["id"]: (g["arena"], g["city"]) for g in written(tmp_path)["games"]}
 
     assert games["E2026-152"] == (None, None)
-    # The venue code still matches Milan's own, so the city is known though the arena name is not.
-    assert games["E2026-153"] == (None, "Milan")
+    # The address still names Istanbul, so the city is known though the arena name is not.
+    assert games["E2026-155"] == (None, "Istanbul")
     assert games["E2026-157"] == ("Roig Arena", None)
+    # No address: nothing says where the arena is.
     assert games["E2026-156"] == ("Coca-Cola Arena", None)
 
 
@@ -130,20 +132,25 @@ def test_a_name_in_capitals_only_is_recased_and_any_other_is_kept(given, shown):
 
 
 @pytest.mark.parametrize(
-    "game_venue, club_venue, own",
+    "city, address, shown",
     [
-        ("ATJ", "ATJ", True),
-        ("AVB11", "AVB1", True),
-        ("ASF6", "ASF", True),
-        ("AVK1", "AQO", False),
-        ("AUF4", "ATM", False),
-        ("ASFX", "ASF", False),
-        ("ASF6", None, False),
-        (None, "ASF", False),
+        # Real venue addresses from the league schedule.
+        ("Kaunas", "Karaliaus Mindaugo Av. 50, 44287 Kaunas", "Kaunas"),
+        ("ISTANBUL", "Barbaros Mah. Ihlamur Sok. Batı Ataşehir, 34764 Istanbul, Turkiye ", "Istanbul"),
+        ("Milan", "Via G. Di Vittorio 6, 20090 Assago", None),
+        ("Athens", "37 Kifisias Avenue, 15123 Marousi", None),
+        ("Munich", "Toni-Merkens-Weg 4, 80809 Munich - Germany", "Munich"),
+        ("Lyon-Villeurbanne", "40/44 Av. Marcel Cerdan, 69100 Villeurbanne, France", None),
+        ("Bologna", "Via Nannetti 1, 40122 Bologna - Italy", "Bologna"),
+        # A whole word only, accents and capitals aside.
+        ("Bar", "Barbaros Mah. 34764 Istanbul", None),
+        ("Malaga", "Calle Mar 1, 29004 Málaga", "Malaga"),
+        ("Kaunas", None, None),
+        (None, "Karaliaus Mindaugo Av. 50, 44287 Kaunas", None),
     ],
 )
-def test_a_venue_is_the_home_clubs_own_when_its_code_is_the_clubs_followed_by_digits_only(game_venue, club_venue, own):
-    assert round_preview.own_venue(game_venue, club_venue) is own
+def test_the_city_is_the_home_clubs_only_when_the_venue_address_names_it(city, address, shown):
+    assert round_preview.venue_city(city, address) == shown
 
 
 # --- Opponent difficulty by team -------------------------------------------------------
