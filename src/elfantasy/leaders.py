@@ -3,7 +3,9 @@
 Most figures are per game: the season total over the games the player was on court. Best game is
 his highest fantasy points in one game, double-doubles a count, and plus-minus is per game over his
 games with a feed plus-minus. A player is one league code, so a player who changed clubs counts
-once across both. The site only shows these lists; every rule is applied here.
+once across both. Lists are ordered on the exact figure, not the one shown, and a player's rank is
+one more than the number of qualifying players with a higher exact figure, so players exactly
+level share a rank. The site only shows these lists; every rule is applied here.
 """
 
 from __future__ import annotations
@@ -43,9 +45,24 @@ def _top(season: dict[str, list[Line]], number: Callable[[Line], float], names: 
     return _ranked(rows, names)
 
 
+def _exact(value: float) -> float:
+    """A figure as ranks compare it: a season average to nine decimals, so two averages that are
+    the same number are level even when float sums of minutes differ in the last bit."""
+    return round(value, 9)
+
+
+def _rank(value: float, values: list[float]) -> int:
+    """1 + how many of ``values`` are higher than ``value``."""
+    return 1 + sum(1 for other in values if other > value)
+
+
 def _ranked(rows: list[tuple[str, float, int]], names: dict[str, str]) -> list[dict]:
-    rows.sort(key=lambda r: (-round(r[1], 1), -r[2], -r[1], _name_key(names[r[0]])))
-    return [{"player_code": code, "value": round(avg, 1), "games": count} for code, avg, count in rows[:TOP]]
+    rows.sort(key=lambda r: (-_exact(r[1]), -r[2], _name_key(names[r[0]])))
+    exact = [_exact(r[1]) for r in rows]
+    return [
+        {"player_code": code, "value": round(avg, 1), "games": count, "rank": _rank(_exact(avg), exact)}
+        for code, avg, count in rows[:TOP]
+    ]
 
 
 def _best_game(season: dict[str, list[Line]], names: dict[str, str], season_code: str) -> list[dict]:
@@ -54,12 +71,14 @@ def _best_game(season: dict[str, list[Line]], names: dict[str, str], season_code
         if len(played) < MIN_GAMES:
             continue
         # Level games: the earlier round, then the lower game code.
-        top = min(played, key=lambda l: (-round(l.game_points, 1), l.round_number, l.game_code))
+        top = min(played, key=lambda l: (-_exact(l.game_points), l.round_number, l.game_code))
         best.append((code, top, len(played)))
-    best.sort(key=lambda r: (-round(r[1].game_points, 1), -r[1].pir, _name_key(names[r[0]])))
+    best.sort(key=lambda r: (-_exact(r[1].game_points), -r[1].pir, _name_key(names[r[0]])))
+    exact = [_exact(top.game_points) for _, top, _ in best]
     return [
         {
-            "player_code": code, "value": round(top.game_points, 1), "games": count, "round": top.round_number,
+            "player_code": code, "value": round(top.game_points, 1), "games": count,
+            "rank": _rank(_exact(top.game_points), exact), "round": top.round_number,
             "opponent": top.opponent, "home": top.home, "game": f"{season_code}-{top.game_code}",
         }
         for code, top, count in best[:TOP]
@@ -74,7 +93,11 @@ def _double_doubles(season: dict[str, list[Line]], names: dict[str, str]) -> lis
     ]
     rows = [r for r in rows if r[1] > 0]
     rows.sort(key=lambda r: (-r[1], r[2], _name_key(names[r[0]])))
-    return [{"player_code": code, "value": count, "games": games} for code, count, games in rows[:TOP]]
+    counts = [r[1] for r in rows]
+    return [
+        {"player_code": code, "value": count, "games": games, "rank": _rank(count, counts)}
+        for code, count, games in rows[:TOP]
+    ]
 
 
 def _plus_minus(season: dict[str, list[Line]], names: dict[str, str]) -> list[dict]:

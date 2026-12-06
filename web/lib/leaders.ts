@@ -42,6 +42,8 @@ export type LeaderRow = {
   abbr: string;
   /** The figure as shown: one decimal, a whole count, or one decimal with its sign. */
   value: string;
+  /** Place in the list as leaders.json ranked it on the exact figure; players exactly level share it. */
+  rank: number;
   /** Best game only: "R7 vs OLY" (home) or "R7 @ OLY" (away), and its match page. */
   game?: { text: string; href: string };
 };
@@ -96,6 +98,7 @@ export function leadersProps(data: SiteData, photo: (file: string | null) => str
         photo: smallPhoto(p, photo),
         abbr: club(p.club, `Player ${p.code}`).fantasy_code,
         value: write(r.value, format),
+        rank: r.rank,
       };
       if ("game" in r) {
         const opponent = club(r.opponent, `The best game of player ${p.code}`).fantasy_code;

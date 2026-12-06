@@ -83,16 +83,17 @@ describe("the Season leaders card", () => {
   it("shows five rows of rank, photo, name, club abbreviation and the figure with one decimal, each linked to his page", () => {
     const { rows } = renderCard(props((d) => (d.players.find((p) => p.code === "012796")!.photo_file = "images/players/012796.png")));
     expect(rows()).toHaveLength(5);
+    // Valanciunas and Kabengele average exactly the same, so both are first and the next is third.
     expect(rows().map(rowText)).toEqual([
-      "1 | Mfiondu Kabengele | DUB | 8.9",
-      "2 | Jonas Valanciunas | ZAL | 8.8",
+      "1 | Jonas Valanciunas | ZAL | 8.6",
+      "1 | Mfiondu Kabengele | DUB | 8.6",
       "3 | Josh Nebo | BAR | 7.7",
       "4 | Aliou Diarra | VIR | 7.3",
       "5 | Walter Tavares | RMB | 6.9",
     ]);
-    expect(rows()[0]).toHaveAttribute("href", "/player/mfiondu-kabengele/");
-    expect(rows()[0].querySelector("img.av")).toHaveAttribute("src", "/images/players/012796.png");
-    expect(rows()[1].querySelector(".av.ph")).toHaveTextContent("JV");
+    expect(rows()[1]).toHaveAttribute("href", "/player/mfiondu-kabengele/");
+    expect(rows()[1].querySelector("img.av")).toHaveAttribute("src", "/images/players/012796.png");
+    expect(rows()[0].querySelector(".av.ph")).toHaveTextContent("JV");
   });
 
   it("writes a whole figure with one decimal", () => {
@@ -106,15 +107,15 @@ describe("the Season leaders card", () => {
     await user.selectOptions(picker(), "Points");
     expect(picker().value).toBe("pts");
     expect(rows().map(rowText)).toEqual([
-      "1 | Sasha Vezenkov | OLY | 20.2",
-      "2 | Nadir Hifi | PBB | 20.2",
-      "3 | Kendrick Nunn | PAO | 19.0",
+      "1 | Nadir Hifi | PBB | 20.2",
+      "2 | Sasha Vezenkov | OLY | 19.8",
+      "3 | Kendrick Nunn | PAO | 18.9",
       "4 | Theo Maledon | RMB | 16.8",
       "5 | TJ Shorts | VBC | 16.7",
     ]);
     await user.selectOptions(picker(), "Fantasy points");
     expect(rows()[0].querySelector(".nm")).toHaveTextContent("Sasha Vezenkov");
-    expect(rows()[0].querySelector(".val")).toHaveTextContent("25.7");
+    expect(rows()[0].querySelector(".val")).toHaveTextContent("25.1");
   });
 
   it("links Full list to the all-players table sorted by the chosen statistic", async () => {
@@ -172,11 +173,14 @@ describe("the Season leaders card", () => {
     const user = userEvent.setup();
     const { picker, rows } = renderCard(props((d) => (d.leaders.stats.pm[4].value = -3)));
     await user.selectOptions(picker(), "Threes made");
-    expect(rows().map(rowText)[0]).toBe("1 | Tyson Etienne | PBB | 3.1");
+    // Walker's 3.13 is above Etienne's 3.08, though both show 3.1.
+    expect(rows().map(rowText).slice(0, 2)).toEqual(["1 | Lonnie Walker IV | BJK | 3.1", "2 | Tyson Etienne | PBB | 3.1"]);
     await user.selectOptions(picker(), "Fouls drawn");
     expect(rows().map(rowText)[0]).toBe("1 | Nadir Hifi | PBB | 7.7");
     await user.selectOptions(picker(), "Double-doubles");
-    expect(rows().map((r) => r.querySelector(".val")?.textContent)).toEqual(["4", "3", "3", "3", "3"]);
+    expect(rows().map((r) => [r.querySelector(".rk")?.textContent, r.querySelector(".val")?.textContent])).toEqual([
+      ["1", "4"], ["2", "3"], ["2", "3"], ["2", "3"], ["2", "3"],
+    ]);
     await user.selectOptions(picker(), "Plus-minus");
     expect(rows().map((r) => r.querySelector(".val")?.textContent)).toEqual(["+12.8", "+12.1", "+9.2", "+8.8", "\u22123.0"]);
     expect(rows()[0]).toHaveAttribute("href", "/player/dwight-powell/");
@@ -208,7 +212,7 @@ describe("the Season leaders card on a phone", () => {
     expect(card()).toHaveAttribute("data-fold", "closed");
     expect(card()).toHaveClass("is-shut");
     expect(card().querySelector(".fold-body")).not.toBeVisible();
-    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^Rebounds · Kabengele 8\.9$/);
+    expect(card().querySelector(".fold-sum")).toHaveTextContent(/^Rebounds · Valanciunas 8\.6$/);
   });
 
   it("follows the picker in its summary", async () => {
@@ -244,7 +248,7 @@ describe("the Season leaders card in the built page", () => {
   it("contains five rows for Rebounds and a Full list link ending in #all-players", () => {
     const card = doc.querySelector('[data-fold-id="dash-leaders"]')!;
     expect(card.querySelectorAll(".list a.lr")).toHaveLength(5);
-    expect(card.querySelector(".list a.lr .nm")?.textContent).toBe("Mfiondu Kabengele");
+    expect(card.querySelector(".list a.lr .nm")?.textContent).toBe("Jonas Valanciunas");
     expect(card.querySelector(".leaders-more a.backlink")?.getAttribute("href")).toMatch(/#all-players$/);
   });
 
@@ -253,6 +257,6 @@ describe("the Season leaders card in the built page", () => {
   });
 
   it("builds the summary line from the sample data", () => {
-    expect(props().stats.find((s) => s.key === "reb")!.summary).toBe("Rebounds · Kabengele 8.9");
+    expect(props().stats.find((s) => s.key === "reb")!.summary).toBe("Rebounds · Valanciunas 8.6");
   });
 });
