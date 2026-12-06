@@ -5,6 +5,7 @@
 import { nameKey } from "@/lib/all-players";
 import { smallPhoto } from "@/lib/player-image";
 import type { AllPlayersRow, Club, ProjectionEntry, ProjectionRound, ProjectionsData, SiteData } from "@/lib/site-data";
+import { topWithTies } from "@/lib/ranking";
 
 type Image = (file: string | null) => string | null;
 type Letter = "G" | "F" | "C";
@@ -144,16 +145,16 @@ function pickLine(round: ProjectionRound, entry: ProjectionEntry, clubs: Map<str
   return `${where}${level}.${last5}`;
 }
 
-/** Who may be captain: a first-round number, not out or doubtful, priced. Order: number, last 5, name. */
+/** Who may be captain: a first-round number, not out or doubtful, priced. Order: number, last 5, name; five places, and anyone level with the fifth on the number. */
 function captainPicks(rows: ProjectionRow[], entries: Map<string, ProjectionEntry>, clubs: Map<string, Club>): CaptainPick[] {
   const last5 = (row: ProjectionRow) => entries.get(row.code)!.last5_points ?? -Infinity;
-  return rows
+  const picks = rows
     .filter((row) => {
       const status = entries.get(row.code)!.status;
       return row.cells[0]?.points != null && status !== "out" && status !== "doubtful";
     })
-    .sort((a, b) => b.cells[0].points! - a.cells[0].points! || last5(b) - last5(a) || byName(a.nameKey, b.nameKey))
-    .slice(0, 5)
+    .sort((a, b) => b.cells[0].points! - a.cells[0].points! || last5(b) - last5(a) || byName(a.nameKey, b.nameKey));
+  return topWithTies(picks, 5, (row) => row.cells[0].points!)
     .map((row) => {
       const entry = entries.get(row.code)!;
       const round = entry.rounds[0];

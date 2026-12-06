@@ -7,6 +7,7 @@ import { signedOneDecimal } from "@/lib/player-season";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, Player, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
+import { topWithTies } from "@/lib/ranking";
 
 type Image = (file: string | null) => string | null;
 
@@ -135,12 +136,14 @@ export function defenceCardProps(data: SiteData, code: string, image: Image): De
     const c = clubOf(club);
     return { club, abbr: c.fantasy_code, crest: image(c.crest_file), value: numberText(value, 1), chip: `${numberText(value, 1)} fantasy pts` };
   };
-  const easiest = [...valued].sort((a, b) => b.value - a.value || byRank(a, b)).slice(0, LIST_LENGTH);
+  // The site's ranking rule: a club level with the last one listed is listed too.
+  const easiest = topWithTies([...valued].sort((a, b) => b.value - a.value || byRank(a, b)), LIST_LENGTH, (c) => c.value);
   const taken = new Set(easiest.map((e) => e.club));
-  const toughest = valued
-    .filter((c) => !taken.has(c.club))
-    .sort((a, b) => a.value - b.value || byRank(a, b))
-    .slice(0, LIST_LENGTH);
+  const toughest = topWithTies(
+    valued.filter((c) => !taken.has(c.club)).sort((a, b) => a.value - b.value || byRank(a, b)),
+    LIST_LENGTH,
+    (c) => c.value,
+  );
   const easy = easiest.map(line);
   const hard = toughest.map(line);
   const parts = [
