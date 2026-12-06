@@ -56,6 +56,14 @@ def test_a_player_with_every_detail_keeps_them_all(monkeypatch):
     )
 
 
+def test_a_player_keeps_the_day_his_registration_with_the_club_starts(monkeypatch):
+    players = read(PEOPLE, monkeypatch)
+
+    # Bassoumba's ASVEL entry: "startDate": "2026-11-04T07:32:15.007".
+    assert players["014277"].start_date == date(2026, 11, 4)
+    assert read(edited("014277", lambda row: row.update(startDate=None)), monkeypatch)["014277"].start_date is None
+
+
 def test_a_player_with_no_head_shot_has_no_photo(monkeypatch):
     bassoumba = read(PEOPLE, monkeypatch)["014277"]
 

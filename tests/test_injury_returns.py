@@ -21,6 +21,7 @@ import pytest
 from elfantasy import api, injury_page
 from elfantasy import basketballsphere as bbs
 from elfantasy import injury_list as il
+from elfantasy.injury_games import is_injury
 from elfantasy import injury_returns as returns
 from elfantasy.scrape import match_team, report_rows
 from test_injury_list import TEAMS
@@ -102,7 +103,7 @@ def listed() -> dict[str, dict]:
     return found
 
 
-def test_the_players_listed_now_for_an_injury_or_an_illness_with_the_day_their_source_dates():
+def test_what_the_sources_say_now_about_each_listed_player_in_their_own_words():
     rows = report_rows(REPORT, TEAMS)
     page = bbs.read_page(SPHERE)
     people = _people(rows, page)
@@ -111,21 +112,16 @@ def test_the_players_listed_now_for_an_injury_or_an_illness_with_the_day_their_s
         il.sphere_reading(page, SPHERE_FETCHED, TEAMS, GAMES, people),
     ]
 
-    now = il.injured_now(readings, GAMES)
+    now = il.said_now(readings, GAMES)
 
-    # The one month.day date of the linked comment, whatever it dates: no game before it is this
-    # absence's for certain, and every game from it on is.
-    assert now["BAR-NEBO"] == date(2026, 11, 22)
-    assert now["BAR-PUNTER"] == date(2026, 11, 8)
-    assert now["ZAL-GIEDRAITIS"] == date(2026, 12, 4)
-    assert now["RED-DJURISIC"] == date(2026, 12, 2)
-    # "Left thigh injury, expected to be back on Monday (12.07)", read on 6 Dec: the coming Monday.
-    assert now["BAS-FARIED"] == date(2026, 12, 7)
-    # No date in the comment ("Estimated return is Round 19-21"), or a source with none.
-    assert now["ULK-KEY"] is None
-    assert now["PRS-ETIENNE"] is None
-    # Listed with no reason, or for a coach's decision: not injured as far as the source says.
-    assert "DUB-PREPELIC" not in now and "BAR-KONE" not in now and "BES-AKSU" not in now
+    # The whole comment, dates and earlier rounds included: the teammate picker reads the span of
+    # the absence from it.
+    assert any("11.22" in text for text in now["BAR-NEBO"])
+    assert any("Round 19-21" in text for text in now["ULK-KEY"])
+    # Basketballsphere's injury cell.
+    assert any(text and "(" not in text for text in now["PRS-ETIENNE"])
+    # Listed with no reason or for a coach's decision: their words name no injury.
+    assert not any(is_injury(text) for code in ("DUB-PREPELIC", "BAR-KONE", "BES-AKSU") for text in now.get(code, []))
 
 
 def test_the_excerpts_hold_the_rows_the_tests_use():
