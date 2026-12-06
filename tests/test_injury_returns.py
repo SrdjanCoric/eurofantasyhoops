@@ -127,9 +127,10 @@ def page(ret, ret_to, misses, misses_to) -> dict:
         # "(11.22) ... out 3 to 4 months": 22 Feb to 22 Mar.
         ("NEBO", "Out of round 16. Out for 3–4 months from 22 Nov: back between 22 Feb 2027 and "
                  "22 Mar 2027.", page(29, 33, 13, 17)),
-        # "Out for around a month ... (12.02)": about 2 Jan.
-        ("DJURISIC", "Out of round 16. Out for about 1 month from 2 Dec: back around 2 Jan 2027.",
-         page(21, None, 5, None)),
+        # "Out for around a month after suffering a ... injury in a national team game last week
+        # (12.02)": the injury came the week before 2 Dec, on a day the source does not give, so
+        # the month has no start and nothing is counted.
+        ("DJURISIC", "Out of round 16. Out for about 1 month.", page(None, None, "unknown", None)),
     ],
 )
 def test_a_return_is_counted_only_from_what_the_linked_source_says(listed, player, note, shown):
@@ -233,6 +234,10 @@ def test_out_for_the_season_is_said_only_when_the_source_says_it(listed):
         ("(11.20) Out for 2 weeks, re-checked on 12.01", "Round 16", il.Return(length="2 weeks")),  # two days
         ("Out for 2 weeks (11.20)", "Round 16",
          il.Return(date=date(2026, 12, 4), length="2 weeks", since=date(2026, 11, 20))),
+        # The day is when the news was written; the injury came before it, on a day not given.
+        ("Out for 2 weeks after an injury last week (11.20)", "Round 16", il.Return(length="2 weeks")),
+        ("Hurt his ankle a few days ago (11.20). Out for 2 weeks", "Round 16", il.Return(length="2 weeks")),
+        ("Injured yesterday (11.20), out for 2 weeks", "Round 16", il.Return(length="2 weeks")),
         ("Expected back in round 18", "Round 16", None),                            # no rule reads this
         ("DNP in Rounds 1-15 (coach's decision)", "Round 16", None),
         ("Suffered an Achilles tendon injury", "Out for season", il.Return(season_over=True)),
