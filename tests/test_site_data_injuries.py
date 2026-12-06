@@ -169,7 +169,8 @@ def test_an_in_date_manual_entry_wins_and_carries_its_own_source(league, sources
     hunter = next(e for e in doc["entries"] if e["player_code"] == "015398")
     assert (hunter["status"], hunter["injury_type"], hunter["reason"]) == ("gtd", "Calf", "injury")
     assert hunter["note"] == "Calf. Game-time decision for round 16. Expected back on 12 Dec."
-    assert hunter["expected_return"] == {"round": None, "date": "2026-12-12", "season_over": False}
+    assert hunter["expected_return"] == {"round": None, "round_to": None, "date": "2026-12-12", "date_to": None,
+                                         "at_least": False, "season_over": False}
     assert hunter["source"] == {"name": "club statement (4 Dec)", "url": "https://example.org/hunter", "kind": "report"}
     assert hunter["updated"] == "2026-12-04T00:00:00Z"
     assert by_name(doc)["Manual"]["updated"] == "2026-12-04T00:00:00Z"

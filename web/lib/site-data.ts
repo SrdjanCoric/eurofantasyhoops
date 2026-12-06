@@ -130,10 +130,14 @@ export type InjuryPageRow = {
   position: "G" | "F" | "C" | null;
   credits: number | null;
   pir: number | null;
-  /** The round he is expected back in, "season_over", or null when unknown. */
-  return: number | "season_over" | null;
-  /** For a player who is out: rounds he is expected to miss, or "unknown"; null for other statuses. */
+  /** The earliest round he is expected back in, "season_over" (the source says so), "after_last_game", or null when unknown. */
+  return: number | "season_over" | "after_last_game" | null;
+  /** The latest round of a range the source gives, "open" with only an earliest, or null for one return or none. */
+  return_to: number | "after_last_game" | "open" | null;
+  /** For a player who is out: the fewest rounds he is expected to miss, or "unknown"; null for other statuses. */
   misses: number | "unknown" | null;
+  /** For a player who is out with a range: the most rounds he is expected to miss, or "open"; null otherwise. */
+  misses_to: number | "open" | null;
   next_game: { game_code: number; opponent: string; home: boolean; level: number | null } | null;
 };
 export type InjuryPageData = { rows: InjuryPageRow[] };

@@ -63,11 +63,15 @@
     "expected_return": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["round", "date", "season_over"],
+      "description": "Only what the deciding source says: a round or range of rounds, a day or range of days (a stated date or month, or a stated length counted from the day the source dates the injury), or out for the season. Never counted from the day a page was updated.",
+      "required": ["round", "round_to", "date", "date_to", "at_least", "season_over"],
       "properties": {
-        "round": {"type": ["integer", "null"], "minimum": 1, "description": "The round he is expected back in, or null."},
-        "date": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The day he is expected back, or null."},
-        "season_over": {"type": "boolean", "description": "True when he is out for the rest of the season."}
+        "round": {"type": ["integer", "null"], "minimum": 1, "description": "The earliest round he is expected back in, or null."},
+        "round_to": {"type": ["integer", "null"], "minimum": 1, "description": "The latest round of a stated range of rounds, or null."},
+        "date": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The earliest day he is expected back, or null."},
+        "date_to": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The latest day he is expected back, or null; with no earliest day it is a return by that day at the latest."},
+        "at_least": {"type": "boolean", "description": "True when the source gives only the earliest return (\"at least until Round 21\", \"not before February\")."},
+        "season_over": {"type": "boolean", "description": "True when the source says he is out for the rest of the season."}
       }
     }
   }

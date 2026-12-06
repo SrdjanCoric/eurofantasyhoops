@@ -1,0 +1,227 @@
+"""When a listed player is back: only what the row's linked source says, never counted from the
+day a page was updated.
+
+The pages are real excerpts of the two copies the 6 December 2026 build read, kept as served:
+``samples/basketnews-injury-report-2026-12-05-excerpt.html`` (page stamp 2026-12-05 11:10,
+downloaded 6 December 09:05 UTC) and ``samples/basketballsphere-injuries-2026-12-05-excerpt.html``
+("Updated 5 December 2026, 16:59"). The schedule is the season's captured games feed with rounds
+1 to 15 played, so every club's next round is 16 and its last regular-season game is on 15 or 16
+April 2027. Nothing reaches the network.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import pytest
+
+from elfantasy import api, injury_page
+from elfantasy import basketballsphere as bbs
+from elfantasy import injury_list as il
+from elfantasy import injury_returns as returns
+from elfantasy.scrape import match_team, report_rows
+from test_injury_list import TEAMS
+
+SAMPLES = Path(__file__).parent / "samples"
+REPORT = (SAMPLES / "basketnews-injury-report-2026-12-05-excerpt.html").read_text(encoding="utf-8")
+SPHERE = (SAMPLES / "basketballsphere-injuries-2026-12-05-excerpt.html").read_text(encoding="utf-8")
+REPORT_FETCHED = datetime(2026, 12, 6, 9, 5, tzinfo=timezone.utc)
+SPHERE_FETCHED = datetime(2026, 12, 6, 9, 5, tzinfo=timezone.utc)
+
+
+def _games() -> list:
+    feed = json.loads((SAMPLES / "E2026-games-season.json").read_text(encoding="utf-8"))["data"]
+    original = api._paged
+    api._paged = lambda *args, **kwargs: iter(feed)
+    try:
+        games = api.get_games("E2026")
+    finally:
+        api._paged = original
+    return [replace(g, played=g.round_number <= 15) for g in games]
+
+
+GAMES = _games()
+
+
+def _people(rows, page) -> list[tuple[str, str, str]]:
+    """One made-up player code per name the two pages list, spelled as the league spells names."""
+    people: dict[tuple[str, str], str] = {}
+
+    def add(name: str, club: str) -> None:
+        words = name.split()
+        surname = words[-1].upper()
+        if (surname, club) not in people:
+            people[(surname, club)] = f"{surname}, {' '.join(words[:-1]).upper()}"
+
+    for r in rows:
+        add(r.player, r.club)
+    for r in page.rows:
+        team = match_team(r.club, TEAMS)
+        if team and r.player:
+            add(r.player, team.code)
+    return [(f"{club}-{surname}", spelling, club) for (surname, club), spelling in people.items()]
+
+
+def _games_rows() -> list[dict]:
+    return [
+        {"game_code": g.game_code, "season": g.season, "round": g.round_number, "phase": g.phase,
+         "date": g.date.isoformat().replace("+00:00", "Z") if g.date else None,
+         "home": g.home_code, "away": g.away_code, "played": g.played}
+        for g in GAMES
+    ]
+
+
+@pytest.fixture(scope="module")
+def listed() -> dict[str, dict]:
+    """Each listed player's injuries.json entry, with his injury page Return and Misses added."""
+    rows = report_rows(REPORT, TEAMS)
+    page = bbs.read_page(SPHERE)
+    people = _people(rows, page)
+    readings = [
+        il.report_reading(rows, REPORT_FETCHED, people),
+        il.sphere_reading(page, SPHERE_FETCHED, TEAMS, GAMES, people),
+    ]
+    names = {code: spelling for code, spelling, _ in people}
+    doc = il.build(readings, GAMES, names)
+    shown = injury_page.build(doc, [{"code": c, "position": "G"} for c, _, _ in people], _games_rows(), [], {},
+                              {"players": []})
+    pages = {r["player_code"]: r for r in shown["rows"]}
+    return {
+        e["player_code"].split("-", 1)[1]: {**e, "page": {k: pages[e["player_code"]][k] for k in (
+            "return", "return_to", "misses", "misses_to")}}
+        for e in doc["entries"]
+    }
+
+
+def test_the_excerpts_hold_the_rows_the_tests_use():
+    assert len(report_rows(REPORT, TEAMS)) == 31
+    assert bbs.read_page(SPHERE).as_of == datetime(2026, 12, 5, 15, 59, 46, tzinfo=timezone.utc)
+
+
+def page(ret, ret_to, misses, misses_to) -> dict:
+    return {"return": ret, "return_to": ret_to, "misses": misses, "misses_to": misses_to}
+
+
+@pytest.mark.parametrize(
+    "player, note, shown",
+    [
+        # "set to be out for six weeks until Round 18": the round it names.
+        ("PUNTER", "Out of round 16. Expected back in round 18.", page(18, None, 2, None)),
+        # "Out for eight weeks and at least until Round 21": round 21 or later.
+        ("CASARIN", "Out of round 16. Expected back in round 21 at the earliest.", page(21, "open", 5, "open")),
+        # "Out for up to three months (11.06)": by 6 Feb at the latest.
+        ("BOOKER", "Out of round 16. Out for up to 3 months from 6 Nov: back by 6 Feb 2027.",
+         page(None, 28, "unknown", 12)),
+        # "(12.04). Will miss about five months": about 4 May, after the last round.
+        ("GIEDRAITIS", "Out of round 16. Out for about 5 months from 4 Dec: back around 4 May 2027, "
+                       "after the club's last game.", page("after_last_game", None, 23, None)),
+        # "(11.22) ... out 3 to 4 months": 22 Feb to 22 Mar.
+        ("NEBO", "Out of round 16. Out for 3–4 months from 22 Nov: back between 22 Feb 2027 and "
+                 "22 Mar 2027.", page(29, 33, 13, 17)),
+        # "Out for around a month ... (12.02)": about 2 Jan.
+        ("DJURISIC", "Out of round 16. Out for about 1 month from 2 Dec: back around 2 Jan 2027.",
+         page(21, None, 5, None)),
+    ],
+)
+def test_a_return_is_counted_only_from_what_the_linked_source_says(listed, player, note, shown):
+    entry = listed[player]
+
+    assert entry["source"]["name"] == "BasketNews"
+    assert entry["note"].endswith(note)
+    assert entry["page"] == shown
+
+
+def test_a_length_with_an_injury_day_gives_a_range_for_a_player_not_listed_as_out(listed):
+    mitoglou = listed["MITOGLOU"]
+
+    # BasketNews: "Injured ... (11.26). Out for 2-3 weeks": 10 to 17 Dec.
+    assert mitoglou["expected_return"] == {
+        "round": None, "round_to": None, "date": "2026-12-10", "date_to": "2026-12-17", "at_least": False,
+        "season_over": False,
+    }
+    assert "Out for 2–3 weeks from 26 Nov: back between 10 Dec and 17 Dec." in mitoglou["note"]
+    assert "19 Dec" not in mitoglou["note"]
+
+
+def test_a_month_the_linked_source_gives_is_shown_as_that_month(listed):
+    etienne = listed["ETIENNE"]
+
+    # Basketballsphere, his only source: "Back for: Late January 2027".
+    assert etienne["source"]["name"] == "Basketballsphere"
+    assert etienne["note"] == "Little finger fracture. Out of rounds 16–23. Expected back in late January 2027."
+    # Paris play round 24 on 21 Jan and round 26 on 2 Feb, the first games from the 21st and the 31st.
+    assert etienne["page"] == page(24, 26, 8, 10)
+
+
+@pytest.mark.parametrize(
+    "player, sentence, shown",
+    [
+        ("KEY", "Expected back in rounds 19–21.", page(19, 21, 3, 5)),
+        ("MELLI", "Expected back in rounds 19–21.", page(19, 21, 3, 5)),
+        ("DECK", "Expected back between mid-February and mid-March 2027.", page(28, 33, 12, 17)),
+        ("LUNDBERG", "Not expected back before February 2027.", page(26, "open", 10, "open")),
+        ("REUVERS", "Out for several months.", page(None, None, "unknown", None)),
+    ],
+)
+def test_a_range_or_a_month_the_source_gives_is_carried_over(listed, player, sentence, shown):
+    entry = listed[player]
+
+    assert entry["source"]["name"] == "BasketNews"
+    assert entry["note"].endswith(sentence)
+    assert entry["page"] == shown
+
+
+def test_a_return_after_the_last_game_does_not_say_his_season_is_over(listed):
+    montero = listed["MONTERO"]
+
+    # BasketNews: "expected to be sidelined until the end of April"; the regular season ends 16 Apr.
+    assert montero["note"].endswith(
+        "Out of round 16. Expected back at the end of April 2027, after the club's last game."
+    )
+    assert "rest of the season" not in montero["note"]
+    assert montero["expected_return"]["season_over"] is False
+    assert montero["page"] == page("after_last_game", None, 23, None)
+
+
+def test_out_for_the_season_is_said_only_when_the_source_says_it(listed):
+    james = listed["JAMES"]
+
+    assert james["note"].endswith("Out for the rest of the season.")
+    assert james["page"] == page("season_over", None, 23, None)
+
+
+@pytest.mark.parametrize(
+    "comment, label, back",
+    [
+        ("Out for 2-3 weeks", "Round 16", il.Return(length="2–3 weeks")),           # no day to count from
+        ("(11.20) Out for 2 weeks, re-checked on 12.01", "Round 16", il.Return(length="2 weeks")),  # two days
+        ("Out for 2 weeks (11.20)", "Round 16",
+         il.Return(date=date(2026, 12, 4), length="2 weeks", since=date(2026, 11, 20))),
+        ("Expected back in round 18", "Round 16", None),                            # no rule reads this
+        ("DNP in Rounds 1-15 (coach's decision)", "Round 16", None),
+        ("Suffered an Achilles tendon injury", "Out for season", il.Return(season_over=True)),
+    ],
+)
+def test_the_report_rules(comment, label, back):
+    assert il.report_return(comment, label, date(2026, 12, 6)) == back
+
+
+@pytest.mark.parametrize(
+    "text, first, last, words",
+    [
+        ("mid-February/mid-March.", date(2027, 2, 11), date(2027, 3, 20), "mid-February to mid-March 2027"),
+        ("December to January", date(2026, 12, 1), date(2027, 1, 31), "December 2026 to January 2027"),
+        ("the end of April", date(2027, 4, 21), date(2027, 4, 30), "end of April 2027"),
+        ("Late January 2027", date(2027, 1, 21), date(2027, 1, 31), "late January 2027"),
+    ],
+)
+def test_a_window_is_the_days_its_words_name(text, first, last, words):
+    assert returns.window(text, date(2026, 12, 6)) == returns.Window(first, last, words)
+
+
+@pytest.mark.parametrize("text", ["he may return", "Round 16", "Marcus Carr", "decision"])
+def test_words_that_only_look_like_a_month_give_no_window(text):
+    assert returns.window(text, date(2026, 12, 6)) is None

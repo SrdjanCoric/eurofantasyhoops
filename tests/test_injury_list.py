@@ -445,8 +445,24 @@ def test_facts_come_from_the_deciding_claim_or_else_the_next_claim_that_has_them
 
     # Rank 2 in time order: Hoops Wire (newer) has no injury type, BasketNews has one.
     assert (listed["P1"]["reason"], listed["P1"]["injury_type"]) == ("injury", "Ankle")
-    assert listed["P1"]["expected_return"] == {"round": None, "date": "2026-12-07", "season_over": False}
     assert (listed["P3"]["injury_type"], listed["P3"]["expected_return"]) == ("Knee", None)
+
+
+def test_the_return_comes_only_from_the_deciding_claim_whose_source_the_row_links_to():
+    manual = read(il.MANUAL, claim("P1", "out", il.MANUAL))
+    hoops = read(HOOPS, claim("P1", "out", HOOPS, expected_return=il.Return(date=date(2026, 12, 7)), updated=LATE),
+                 claim("P3", "out", HOOPS, expected_return=il.Return(date=date(2026, 12, 7)), updated=LATE))
+
+    listed = entries(manual, hoops)
+
+    # The manual entry decides P1 and gives no return: Hoops Wire's date is not shown under its link.
+    assert listed["P1"]["source"]["name"] == "Manual"
+    assert listed["P1"]["expected_return"] is None
+    assert "Expected back" not in listed["P1"]["note"]
+    assert listed["P3"]["expected_return"] == {
+        "round": None, "round_to": None, "date": "2026-12-07", "date_to": None, "at_least": False,
+        "season_over": False,
+    }
 
 
 def test_a_made_up_report_source_slots_in_with_only_its_table_rank_facts_and_name():

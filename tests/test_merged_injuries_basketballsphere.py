@@ -55,11 +55,12 @@ def test_the_real_page_joins_the_merged_list_with_our_status_and_our_note(league
     )
     assert theis["source"] == {"name": "Basketballsphere", "url": injury_list.BASKETBALLSPHERE.url, "kind": "report"}
     assert theis["updated"] == "2026-12-04T20:43:34Z"
-    # A club table's "8 weeks", counted from the page's as-of day.
+    # A club table's "8 weeks" has no starting day on the page: it stays a length and is never
+    # counted from the day the page was updated.
     casarin = listed["Davide Casarin"]
-    assert casarin["expected_return"] == {"round": None, "date": "2027-01-29", "season_over": False}
-    assert (casarin["injury_type"], casarin["note"].split(". ")[0]) == ("Bone bruise", "Bone bruise")
-    assert casarin["note"].endswith("Expected back on 29 Jan 2027.")
+    assert casarin["source"]["name"] == "Basketballsphere"
+    assert casarin["expected_return"] is None
+    assert (casarin["injury_type"], casarin["note"]) == ("Bone bruise", "Bone bruise. Out of round 16. Out for 8 weeks.")
 
 
 def _prose(page: str) -> list[str]:

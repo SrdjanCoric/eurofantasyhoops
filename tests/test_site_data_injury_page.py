@@ -23,7 +23,8 @@ from test_site_data import league, no_network  # noqa: F401  (fixtures)
 from test_site_data_injuries import sources  # noqa: F401  (fixture)
 
 SCHEMA = json.loads((test_site_data.SCHEMAS / "injury-page.schema.json").read_text(encoding="utf-8"))
-FIELDS = ["player_code", "list", "position", "credits", "pir", "return", "misses", "next_game"]
+FIELDS = ["player_code", "list", "position", "credits", "pir", "return", "return_to", "misses", "misses_to",
+          "next_game"]
 
 
 def game(code: int, rnd: int, date: str | None, *, home: str = "MAD", away: str = "BAR",
@@ -56,8 +57,10 @@ def entry(code: str, status: str = "out", *, kind: str = "report", reason: str =
     }
 
 
-def back(round: int | None = None, date: str | None = None, season_over: bool = False) -> dict:
-    return {"round": round, "date": date, "season_over": season_over}
+def back(round: int | None = None, date: str | None = None, season_over: bool = False, *,
+         round_to: int | None = None, date_to: str | None = None, at_least: bool = False) -> dict:
+    return {"round": round, "round_to": round_to, "date": date, "date_to": date_to, "at_least": at_least,
+            "season_over": season_over}
 
 
 def fixtures(*by_player: tuple[str, list[dict]]) -> dict:
@@ -157,11 +160,31 @@ def test_the_next_game_is_the_first_fixture_of_his_player_difficulty_entry():
     # Round 15 has no date, so the first game on or after 11 Dec is round 16.
     (back(date="2026-12-11"), 16),
     (back(date="2027-01-02"), 19),
-    (back(date="2027-01-03"), "season_over"),
+    # A date after the club's last game is not the end of his season: no source said that.
+    (back(date="2027-01-03"), "after_last_game"),
     (None, None),
 ])
 def test_return_follows_its_decision_table(expected, shown):
-    assert build([entry("A", back=expected)])["rows"][0]["return"] == shown
+    row = build([entry("A", back=expected)])["rows"][0]
+    assert (row["return"], row["return_to"]) == (shown, None)
+
+
+@pytest.mark.parametrize("expected, shown", [
+    # A range the source gives stays a range.
+    (back(round=17, round_to=19), (17, 19)),
+    (back(date="2026-12-12", date_to="2026-12-26"), (17, 18)),
+    (back(date="2026-12-12", date_to="2026-12-14"), (17, None)),        # both ends in the same round
+    (back(date="2026-12-26", date_to="2027-03-01"), (18, "after_last_game")),
+    (back(date="2027-01-03", date_to="2027-03-01"), ("after_last_game", None)),
+    # Only an earliest return: open at the far end.
+    (back(round=17, at_least=True), (17, "open")),
+    (back(date="2026-12-12", at_least=True), (17, "open")),
+    # Only a latest return ("up to three months"): no earliest.
+    (back(date_to="2026-12-26"), (None, 18)),
+])
+def test_a_range_or_an_earliest_return_gives_both_ends(expected, shown):
+    row = build([entry("A", back=expected)])["rows"][0]
+    assert (row["return"], row["return_to"]) == shown
 
 
 @pytest.mark.parametrize("status, expected, misses", [
@@ -182,7 +205,21 @@ def test_return_follows_its_decision_table(expected, shown):
     ("unknown", None, None),
 ])
 def test_misses_follows_its_decision_table(status, expected, misses):
-    assert build([entry("A", status, back=expected)])["rows"][0]["misses"] == misses
+    row = build([entry("A", status, back=expected)])["rows"][0]
+    assert (row["misses"], row["misses_to"]) == (misses, None)
+
+
+@pytest.mark.parametrize("status, expected, misses", [
+    # The club's next round is 16; its unplayed regular-season rounds are 15 to 18.
+    ("out", back(round=17, round_to=18), (1, 2)),
+    ("out", back(round=18, at_least=True), (2, "open")),
+    ("out", back(date="2026-12-26", date_to="2027-03-01"), (2, 4)),
+    ("out", back(date_to="2026-12-26"), ("unknown", 2)),
+    ("doubtful", back(round=17, round_to=18), (None, None)),
+])
+def test_misses_of_a_range_gives_the_fewest_and_the_most(status, expected, misses):
+    row = build([entry("A", status, back=expected)])["rows"][0]
+    assert (row["misses"], row["misses_to"]) == misses
 
 
 def test_misses_counts_from_each_clubs_own_next_round():
@@ -212,13 +249,16 @@ def test_a_listed_player_not_in_the_identity_file_is_left_out_and_reported():
 def test_the_built_file_passes_its_schema_with_every_kind_of_value():
     entries = [
         entry("A", back=back(round=18)), entry("B", back=back(season_over=True)), entry("C"),
-        entry("D", "doubtful", kind="squad_rule", reason="none"),
+        entry("D", "doubtful", kind="squad_rule", reason="none"), entry("E", back=back(round=17, round_to=18)),
+        entry("F", back=back(round=17, at_least=True)), entry("G", back=back(date="2027-03-01")),
     ]
     doc = build(entries, prices={"A": 9.5}, lines=[line("A", 1)],
                 difficulty=fixtures(("A", [fixture(3, "OLY", True, 4)]), ("B", [fixture(3, "OLY", True, None)])))
 
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
-    assert {r["misses"] for r in doc["rows"]} == {2, 4, "unknown", None}
+    assert {r["misses"] for r in doc["rows"]} == {1, 2, 4, "unknown", None}
+    assert {r["misses_to"] for r in doc["rows"]} == {2, "open", None}
+    assert {r["return_to"] for r in doc["rows"]} == {18, "open", None}
 
 
 @pytest.mark.parametrize("edit", [
@@ -229,6 +269,10 @@ def test_the_built_file_passes_its_schema_with_every_kind_of_value():
     lambda r: r.update(misses=-1),
     lambda r: r.update(misses="?"),
     lambda r: r.update({"return": "R18"}),
+    lambda r: r.update({"return": "open"}),
+    lambda r: r.update(return_to="season_over"),
+    lambda r: r.update(misses_to="unknown"),
+    lambda r: r.pop("misses_to"),
     lambda r: r.update(next_game={"game_code": 3, "opponent": "OLY", "home": True}),
 ])
 def test_the_schema_is_strict(edit):

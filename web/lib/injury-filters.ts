@@ -117,7 +117,7 @@ export function sortValue(row: InjuryPageRow, col: number): string | number | nu
     case "Return":
       return text(row.back);
     case "Misses":
-      return shownNumber(row.misses);
+      return row.missesValue;
     case "Next game":
       // By difficulty while predictions are shown, otherwise by tip-off (ISO times sort as text).
       return SHOW_PREDICTIONS ? (row.next?.level ?? null) : (row.next?.date ?? null);

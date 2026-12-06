@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Iterable, Mapping
 
 from . import basketballsphere, config, http
+from . import injury_returns as returns
 from .analyze import LEAGUE_TIME
 from .models import Game, Player, Team
 from .scrape import ReportRow, match_team, report_rows
@@ -67,14 +68,36 @@ SQUAD = Source("Squad rule", 4, "squad_rule", None)
 
 @dataclass(frozen=True)
 class Return:
-    """When a source says a player is expected back."""
+    """When a source says a player is expected back, only as far as the source itself says it.
+
+    ``round`` and ``date`` are the earliest return, ``round_to`` and ``date_to`` the latest when the
+    source gives a range ("Round 19-21", "2-3 weeks from 26 Nov", "late January"); ``at_least``
+    marks an earliest return with no latest ("at least until Round 21", "not before February").
+    A length is turned into dates only from a day the source gives (``since``); ``length`` and
+    ``period`` keep our wording of what was said, for the note.
+    """
 
     round: int | None = None
     date: date | None = None
     season_over: bool = False
-    #: A date, with no round, that falls after the club's last scheduled game. Basketballsphere sets
-    #: it when reading; ``build`` sets it for every source by the injury page's Return rule.
+    #: The earliest return is a date, with no round, after the club's last scheduled game. ``build``
+    #: sets it for every source by the injury page's Return rule.
     after_last_game: bool = False
+    round_to: int | None = None
+    date_to: date | None = None
+    at_least: bool = False
+    #: A month or part of one, as "late January 2027" or "mid-February to mid-March 2027".
+    period: str | None = None
+    #: A length of absence, as "2–3 weeks", "about 5 months" or "several months".
+    length: str | None = None
+    #: The day the source counts ``length`` from (the day it dates the injury or the news).
+    since: date | None = None
+
+    def counted(self) -> bool:
+        """True when it gives a round or a date to count rounds from, or says the season is over."""
+        return self.season_over or any(
+            v is not None for v in (self.round, self.date, self.round_to, self.date_to)
+        )
 
 
 @dataclass(frozen=True)
@@ -333,13 +356,77 @@ def manual_reading(doc: dict, people: list[Person], today: date) -> Reading:
     return reading
 
 
+_SEASON_OVER = re.compile(r"\bout\s+for\s+(?:the\s+)?(?:rest\s+of\s+the\s+)?season\b|\brest\s+of\s+the\s+season\b", re.I)
+_RETURN_ROUNDS = re.compile(r"\breturn\s+(?:is\s+|in\s+|for\s+)?round\s*(\d+)(?:\s*[-–]\s*(\d+))?", re.I)
+_UNTIL_ROUND = re.compile(r"\b(at\s+least\s+)?until\s+round\s*(\d+)", re.I)
+_UNTIL = re.compile(r"\buntil\s+", re.I)
+_NOT_BEFORE = re.compile(r"\b(?:not\b[^.]*?\bbefore|no\s+earlier\s+than)\s+", re.I)
+#: BasketNews dates an injury or a piece of news as month.day: "(11.26)".
+_REPORT_DAY = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})(?![\d.])")
+
+
+def _report_days(text: str, today: date) -> set[date]:
+    """The month.day dates in ``text``, each in the latest year that is not after ``today``."""
+    found = set()
+    for month, day in _REPORT_DAY.findall(text):
+        for year in (today.year, today.year - 1):
+            try:
+                moment = date(year, int(month), int(day))
+            except ValueError:
+                break
+            if moment <= today:
+                found.add(moment)
+                break
+    return found
+
+
+def report_return(comment: str, round_label: str, today: date | None) -> Return | None:
+    """What a BasketNews row says about the return, by the fixed rules, or ``None``.
+
+    In order: out for the season; a return round or range ("Estimated return is Round 19-21");
+    "until Round 18" (with "at least": no latest); a month ("until the end of April", "not ...
+    before February"); a length of absence, counted from the row's month.day date when it has
+    exactly one ("(11.26). Out for 2-3 weeks"), else kept as a length with no date. ``today`` is
+    the day the page was read; it only places a month or a month.day in its year.
+    """
+    if _SEASON_OVER.search(f"{comment} {round_label}"):
+        return Return(season_over=True)
+    found = _RETURN_ROUNDS.search(comment)
+    if found:
+        first, last = int(found.group(1)), int(found.group(2)) if found.group(2) else None
+        return Return(round=first, round_to=last if last not in (None, first) else None)
+    found = _UNTIL_ROUND.search(comment)
+    if found:
+        return Return(round=int(found.group(2)), at_least=bool(found.group(1)))
+    if today is not None:
+        for pattern, at_least in ((_NOT_BEFORE, True), (_UNTIL, False)):
+            for lead in pattern.finditer(comment):
+                span = returns.window(comment[lead.end():], today, at_start=True)
+                if span is None:
+                    continue
+                if at_least:
+                    return Return(date=span.first, at_least=True, period=span.text)
+                return Return(date=span.first, date_to=span.last, period=span.text)
+    span = returns.length(comment)
+    if span is None:
+        return None
+    days = _report_days(comment, today) if today is not None else set()
+    if len(days) != 1:
+        return Return(length=span.text())
+    since = days.pop()
+    first, last = returns.dates_after(since, span)
+    return Return(date=first, date_to=last, length=span.text(), since=since)
+
+
 def report_reading(rows: list[ReportRow], fetched: datetime | None, people: list[Person]) -> Reading:
     """BasketNews' rows, as of the moment the copy of the page in use was downloaded."""
     if not rows:
         return unread(BASKETNEWS, "no player rows could be read")
+    today = _utc(fetched).date() if fetched else None
     reading = rows_reading(BASKETNEWS, [
         Row(player=r.player, club=r.club, value=r.status, round_label=r.round_label,
-            text=f"{r.comment} {r.round_label}", updated=fetched)
+            text=f"{r.comment} {r.round_label}", updated=fetched,
+            expected_return=report_return(r.comment, r.round_label, today))
         for r in rows
     ], people)
     reading.updated = fetched
@@ -374,7 +461,7 @@ def _sphere_rounds(
     """
     if outcome != "out":
         return (), False
-    if back is None or next_round is None:
+    if back is None or next_round is None or (back.round is None and back.date is None):
         return (), True
     if back.round is not None:
         back_round = back.round
@@ -421,19 +508,23 @@ def sphere_reading(
         if outcome is None:
             outcome = "unknown"
             reading.unmatched.append(f"{source.name}: status {row.status!r} not recognised ({row.player}, {row.club})")
-        round_number, day = basketballsphere.when_back(row.back, as_of_day, durations=not row.league_wide)
+        said = basketballsphere.when_back(row.back, as_of_day, durations=not row.league_wide)
+        round_number, day = said.round, said.date
+        first, last = (said.window.first, said.window.last) if said.window else (day, None)
         if round_number is not None and not 1 <= round_number <= last_round:
             round_number = None
         if outcome != "out":
             next_round = upcoming.get(team.code)
             if round_number is not None and next_round is not None and round_number < next_round:
                 round_number = None
-            if day is not None and day < as_of_day:
-                day = None
-        after_last = bool(day) and not any(
-            team.code in (g.home_code, g.away_code) and g.date and _utc(g.date).date() >= day for g in games
+            if (last or first) is not None and (last or first) < as_of_day:
+                first = last = None
+        period = said.window.text if said.window and first else None
+        length = said.length.text() if said.length else None
+        back = (
+            Return(round=round_number, date=first, date_to=last, period=period, length=length)
+            if round_number is not None or first or length else None
         )
-        back = Return(round=round_number, date=day, after_last_game=after_last) if round_number is not None or day else None
         covered = _sphere_rounds(outcome, back, team.code, games, upcoming.get(team.code))
         if covered is None:
             continue
@@ -525,6 +616,52 @@ def _rounds_text(rounds: list[int]) -> str:
     return f"round {rounds[0]}" if len(rounds) == 1 else f"rounds {rounds[0]}–{rounds[-1]}"
 
 
+def _day_text(day: date, season_year: int | None) -> str:
+    year = f" {day.year}" if season_year is not None and day.year != season_year else ""
+    return f"{day.day} {day:%b}{year}"
+
+
+def _period_sentence(period: str, at_least: bool, after: str) -> str:
+    if at_least:
+        return f"Not expected back before {period}{after}."
+    if " to " in period:
+        first, last = period.split(" to ", 1)
+        return f"Expected back between {first} and {last}{after}."
+    if period.startswith("end of"):
+        return f"Expected back at the {period}{after}."
+    return f"Expected back in {period}{after}."
+
+
+def return_sentence(back: Return, season_year: int | None = None) -> str | None:
+    """The note's sentence for a return: what the source said, and the dates that follow from it."""
+    def day(moment: date) -> str:
+        return _day_text(moment, season_year)
+
+    after = ", after the club's last game" if back.after_last_game else ""
+    if back.season_over:
+        return "Out for the rest of the season."
+    if back.length and back.since and (back.date or back.date_to):
+        start = f"Out for {back.length} from {day(back.since)}"
+        if back.date and back.date_to:
+            return f"{start}: back between {day(back.date)} and {day(back.date_to)}{after}."
+        if back.date:
+            return f"{start}: back around {day(back.date)}{after}."
+        return f"{start}: back by {day(back.date_to)}."
+    if back.period:
+        return _period_sentence(back.period, back.at_least, after)
+    if back.round is not None and back.date is None:
+        if back.at_least:
+            return f"Expected back in round {back.round} at the earliest."
+        if back.round_to is not None:
+            return f"Expected back in rounds {back.round}–{back.round_to}."
+        return f"Expected back in round {back.round}."
+    if back.date:
+        return f"Expected back on {day(back.date)}{after}."
+    if back.length:
+        return f"Out for {back.length}."
+    return None
+
+
 def note(
     status: str, rounds: list[int], open_ended: bool, *, reason: str = "none",
     injury_type: str | None = None, type_from_field: bool = False,
@@ -537,6 +674,7 @@ def note(
     carries its year ("5 Jun 2027"), so it does not read as a past date in December.
     """
     parts: list[str] = []
+    back = expected_return
     season_said = False
     if own_note:
         parts.append(own_note)
@@ -550,11 +688,11 @@ def note(
         elif reason == "coach":
             parts.append("Coach's decision.")
         r = _rounds_text(rounds)
-        season_said = status == "out" and bool(expected_return and expected_return.after_last_game)
+        season_said = status == "out" and bool(back and back.season_over)
         parts.append({
             "out": (
                 "Out for the rest of the season." if season_said
-                else "Out with no return date." if open_ended else f"Out of {r}."
+                else "Out with no return date." if open_ended and back is None else f"Out of {r}."
             ),
             "doubtful": f"Doubtful for {r}.",
             "gtd": f"Game-time decision for {r}.",
@@ -562,19 +700,10 @@ def note(
             "unknown": f"On the injury report for {r}. No details given.",
             "not_in_squad": f"Not in the round {squad_round} squad. No reason given.",
         }[status])
-    if expected_return:
-        back = expected_return.date
-        if expected_return.season_over:
-            if not season_said:
-                parts.append("Out for the rest of the season.")
-        elif season_said:
-            # The date falls after the club's last game; "back on" it would contradict the season being over.
-            pass
-        elif back:
-            year = f" {back.year}" if season_year is not None and back.year != season_year else ""
-            parts.append(f"Expected back on {back.day} {back:%b}{year}.")
-        elif expected_return.round is not None:
-            parts.append(f"Expected back in round {expected_return.round}.")
+    if back and not season_said:
+        sentence = return_sentence(back, season_year)
+        if sentence:
+            parts.append(sentence)
     if fantasy_out:
         parts.append("The fantasy game lists him as out.")
     return " ".join(parts)
@@ -639,9 +768,22 @@ def _last_days(games: list[Game]) -> dict[str, date]:
 
 def _after_last_game(back: Return, last_day: date | None) -> Return:
     """``back`` marked as after the club's last game when the injury page's Return would read
-    "Season over" for it: a date and no round, with no club game on or after that date."""
+    "After last game" for it: an earliest date and no round, with no club game on or after it."""
     after = back.round is None and back.date is not None and (last_day is None or back.date > last_day)
     return replace(back, after_last_game=after)
+
+
+def _return_doc(back: Return | None) -> dict | None:
+    if back is None or not back.counted():
+        return None
+    return {
+        "round": back.round,
+        "round_to": back.round_to,
+        "date": back.date.isoformat() if back.date else None,
+        "date_to": back.date_to.isoformat() if back.date_to else None,
+        "at_least": back.at_least,
+        "season_over": back.season_over,
+    }
 
 
 def _entry(claims: list[Claim], season_year: int | None = None, last_day: date | None = None) -> dict | None:
@@ -656,7 +798,8 @@ def _entry(claims: list[Claim], season_year: int | None = None, last_day: date |
     )
     status = "out" if upgraded else deciding.outcome
     facts = next((c for c in ordered if c.reason != "none" or c.injury_type), None)
-    back = next((c.expected_return for c in ordered if c.expected_return), None)
+    # Only the source the row links to: its return, never one read from another source.
+    back = deciding.expected_return
     if back is not None:
         back = _after_last_game(back, last_day)
     reason = facts.reason if facts else "none"
@@ -676,11 +819,7 @@ def _entry(claims: list[Claim], season_year: int | None = None, last_day: date |
         "open_ended": deciding.open_ended,
         "reason": reason,
         "injury_type": injury_type,
-        "expected_return": None if back is None else {
-            "round": back.round,
-            "date": back.date.isoformat() if back.date else None,
-            "season_over": back.season_over,
-        },
+        "expected_return": _return_doc(back),
         "source": {"name": deciding.name, "url": deciding.url, "kind": deciding.kind},
         "updated": _stamp(deciding.updated),
     }

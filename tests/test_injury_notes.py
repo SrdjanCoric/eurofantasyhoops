@@ -101,13 +101,30 @@ def test_the_reason_comes_first(facts, text):
     "back, text",
     [
         (il.Return(date=date(2026, 12, 7)), "Out of round 16. Expected back on 7 Dec."),
-        (il.Return(round=18, date=date(2027, 1, 2)), "Out of round 16. Expected back on 2 Jan."),
+        (il.Return(round=18, date=date(2027, 1, 2)), "Out of round 16. Expected back on 2 Jan 2027."),
         (il.Return(round=18), "Out of round 16. Expected back in round 18."),
-        (il.Return(season_over=True), "Out of round 16. Out for the rest of the season."),
+        (il.Return(round=19, round_to=21), "Out of round 16. Expected back in rounds 19–21."),
+        (il.Return(round=21, at_least=True), "Out of round 16. Expected back in round 21 at the earliest."),
+        (il.Return(season_over=True), "Out for the rest of the season."),
+        (il.Return(date=date(2027, 1, 21), date_to=date(2027, 1, 31), period="late January 2027"),
+         "Out of round 16. Expected back in late January 2027."),
+        (il.Return(date=date(2027, 4, 21), date_to=date(2027, 4, 30), period="end of April 2027"),
+         "Out of round 16. Expected back at the end of April 2027."),
+        (il.Return(date=date(2027, 2, 11), date_to=date(2027, 3, 20), period="mid-February to mid-March 2027"),
+         "Out of round 16. Expected back between mid-February and mid-March 2027."),
+        (il.Return(date=date(2027, 2, 1), at_least=True, period="February 2027"),
+         "Out of round 16. Not expected back before February 2027."),
+        (il.Return(date=date(2026, 12, 10), date_to=date(2026, 12, 17), length="2–3 weeks", since=date(2026, 11, 26)),
+         "Out of round 16. Out for 2–3 weeks from 26 Nov: back between 10 Dec and 17 Dec."),
+        (il.Return(date=date(2027, 1, 2), length="about 1 month", since=date(2026, 12, 2)),
+         "Out of round 16. Out for about 1 month from 2 Dec: back around 2 Jan 2027."),
+        (il.Return(date_to=date(2027, 2, 6), length="up to 3 months", since=date(2026, 11, 6)),
+         "Out of round 16. Out for up to 3 months from 6 Nov: back by 6 Feb 2027."),
+        (il.Return(length="several months"), "Out of round 16. Out for several months."),
     ],
 )
 def test_each_form_of_expected_return_has_its_sentence(back, text):
-    assert il.note("out", [16], False, expected_return=back) == text
+    assert il.note("out", [16], False, expected_return=back, season_year=2026) == text
 
 
 @pytest.mark.parametrize(
@@ -121,9 +138,11 @@ def test_a_return_date_in_the_next_calendar_year_carries_its_year(back, text):
     assert il.note("out", [16], False, expected_return=il.Return(date=back), season_year=2026) == text
 
 
-def test_out_for_the_rest_of_the_season_says_no_return_date():
+def test_a_return_date_after_the_last_game_says_so_and_does_not_end_his_season():
     back = il.Return(date=date(2027, 7, 5), after_last_game=True)
-    assert il.note("out", [16], True, expected_return=back, season_year=2026) == "Out for the rest of the season."
+    assert il.note("out", [16], True, expected_return=back, season_year=2026) == (
+        "Out of round 16. Expected back on 5 Jul 2027, after the club's last game."
+    )
 
 
 def test_a_manual_note_replaces_the_reason_and_status_but_keeps_the_return_and_fantasy_sentences():
@@ -194,15 +213,18 @@ def _page_return(entry: dict) -> int | str | None:
 @pytest.mark.parametrize(
     "back, note, page",
     [
-        # A date after the club's last game: Return reads "Season over", and so does the note.
-        (il.Return(date=date(2027, 6, 5)), "Knee injury. Out for the rest of the season.", "season_over"),
+        # A date after the club's last game: Return reads "After last game", and the note says so.
+        (il.Return(date=date(2027, 6, 5)),
+         "Knee injury. Out of round 16. Expected back on 5 Jun 2027, after the club's last game.",
+         ("after_last_game", None)),
         # A date with a game after it: a round on the page, the date in the note.
-        (il.Return(date=date(2026, 12, 7)), "Knee injury. Out of round 16. Expected back on 7 Dec.", 14),
+        (il.Return(date=date(2026, 12, 7)), "Knee injury. Out of round 16. Expected back on 7 Dec.", (14, None)),
         # A round wins over a late date on the page, so the note keeps the round's wording too.
-        (il.Return(round=17, date=date(2027, 6, 5)), "Knee injury. Out of round 16. Expected back on 5 Jun 2027.", 17),
+        (il.Return(round=17, date=date(2027, 6, 5)), "Knee injury. Out of round 16. Expected back on 5 Jun 2027.",
+         (17, None)),
     ],
 )
-def test_the_note_says_season_over_exactly_when_the_return_column_does(back, note, page):
+def test_the_note_says_after_the_last_game_exactly_when_the_return_column_does(back, note, page):
     entry = entries(read(il.MANUAL, claim(
         "P1", "out", il.MANUAL, rounds=(16,), reason="injury", injury_type="Knee", expected_return=back,
     )))["P1"]
