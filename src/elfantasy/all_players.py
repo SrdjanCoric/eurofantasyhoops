@@ -9,10 +9,11 @@ sorts. Credits and ownership come from the fantasy join; a missing price is ``nu
 from __future__ import annotations
 
 from collections import defaultdict
+from typing import Iterable
 
 from . import fantasy_analysis, tags_and_roles
 from .fantasy_join import FantasyValues
-from .gamelog import Line
+from .gamelog import Line, TeamTotal
 from .site_status import _name_key
 
 #: Injury statuses the table shows; every other status shows nothing.
@@ -133,16 +134,17 @@ def played_games(lines: list[Line], players: list[dict], games: list[dict]) -> d
 
 
 def build(lines: list[Line], players: list[dict], games: list[dict], fantasy: dict[str, FantasyValues],
-          injuries: dict) -> dict:
+          injuries: dict, team_totals: Iterable[TeamTotal]) -> dict:
     """The content of ``all-players.json``.
 
     ``players``, ``games`` and ``injuries`` are the content of ``players.json`` (its list),
     ``games.json`` (its list) and ``injuries.json``; ``fantasy`` maps a league player code to his
-    fantasy values, as :func:`.fantasy_join.join` gives them.
+    fantasy values, as :func:`.fantasy_join.join` gives them; ``team_totals`` are the clubs'
+    official totals of each game, which usage divides by.
     """
     known = {p["code"]: p for p in players}
     next_tipoff = _next_tipoffs(games)
-    clubs = tags_and_roles.club_games(lines)
+    clubs = tags_and_roles.club_games(lines, team_totals)
     status = {e["player_code"]: e["status"] for e in injuries["entries"] if e["status"] in SHOWN_STATUSES}
     last3 = fantasy_analysis.club_last_three(games)
 

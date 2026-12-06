@@ -290,7 +290,7 @@
               "null"
             ],
             "minimum": 0,
-            "description": "Our usage %: 100 x his attacks finished x his clubs' game lengths / (his minutes x his clubs' attacks finished), over his games; an attack finished is a field-goal attempt, 0.44 of a free-throw attempt or a turnover, and a game length is the club's player minutes / 5. Null when his minutes or the club attacks add up to 0."
+            "description": "Our usage %: 100 x his attacks finished x his clubs' game lengths / (his minutes x his clubs' attacks finished), over his games; an attack finished is a field-goal attempt, 0.44 of a free-throw attempt or a turnover, his clubs' attacks are their official team totals of the game (turnovers credited to the team included), and a game length is the club's player minutes / 5. A game without the club's official totals is left out. Null when his minutes or the club attacks add up to 0."
           },
           "minutes_last3": {
             "type": [

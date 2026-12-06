@@ -19,6 +19,7 @@ import test_site_data
 from elfantasy import all_players, compare
 from elfantasy.fantasy_join import FantasyValues
 from elfantasy.models import Player
+from test_all_players_export import totals_of
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 from test_site_data_value_board import ABASS, LONATI, with_prices
 from test_site_player_fantasy_points import abass, game_line, season  # noqa: F401  (fixture)
@@ -64,7 +65,7 @@ def build(lines, games=None, people=None, prices=None, clubs=None, difficulty=No
     people = people or [person(code) for code in dict.fromkeys(l.player_code for l in lines)]
     games = games if games is not None else [game(r) for r in sorted({l.round_number for l in lines})]
     fantasy = {code: FantasyValues(price=price) for code, price in (prices or {}).items()}
-    rows = all_players.build(lines, people, games, fantasy, {"entries": []})
+    rows = all_players.build(lines, people, games, fantasy, {"entries": []}, totals_of(lines))
     played = all_players.played_games(lines, people, games)
     clubs = clubs or {}
     difficulty = difficulty or {"players": []}

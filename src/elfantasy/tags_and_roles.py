@@ -9,7 +9,9 @@ from __future__ import annotations
 import statistics
 from collections import defaultdict
 
-from .gamelog import Line
+from typing import Iterable
+
+from .gamelog import Line, TeamTotal
 
 
 def consistency(fantasy_points: list[float]) -> str:
@@ -56,30 +58,35 @@ def role(*, games: int, minutes: float, pts30: float, ast30: float, reb30: float
     return "helper"
 
 
-def attacks(line: Line) -> float:
-    """Attacks a player finished in a game: field-goal attempts + 0.44 × free-throw attempts + turnovers."""
+def attacks(line: Line | TeamTotal) -> float:
+    """Attacks finished in a game: field-goal attempts + 0.44 × free-throw attempts + turnovers."""
     return line.two_points_attempted + line.three_points_attempted + 0.44 * line.free_throws_attempted + line.turnovers
 
 
-def club_games(lines: list[Line]) -> dict[tuple[int, str], tuple[float, float]]:
-    """``(game code, club) -> (attacks finished, game length in minutes)`` over every player line.
+def club_games(lines: list[Line], team_totals: Iterable[TeamTotal]) -> dict[tuple[int, str], tuple[float, float]]:
+    """``(game code, club) -> (attacks finished, game length in minutes)``.
 
-    The length is the club's player minutes ÷ 5, so an overtime game is longer than 40.
+    The attacks are the club's official totals of the game, so turnovers the scorer credits to the
+    team count, as in the team ratings. The length is the club's player minutes ÷ 5, so an overtime
+    game is longer than 40. A game with no official totals for the club is left out.
     """
-    totals: dict[tuple[int, str], list[float]] = defaultdict(lambda: [0.0, 0.0])
+    minutes: dict[tuple[int, str], float] = defaultdict(float)
     for line in lines:
-        total = totals[(line.game_code, line.team_code)]
-        total[0] += attacks(line)
-        total[1] += line.minutes
-    return {key: (finished, minutes / 5) for key, (finished, minutes) in totals.items()}
+        minutes[(line.game_code, line.team_code)] += line.minutes
+    return {
+        (total.game_code, total.team_code): (attacks(total), minutes[(total.game_code, total.team_code)] / 5)
+        for total in team_totals
+        if (total.game_code, total.team_code) in minutes
+    }
 
 
 def usage_pct(played: list[Line], clubs: dict[tuple[int, str], tuple[float, float]]) -> float | None:
     """His share of the attacks his club finished while he was on court, over his games played.
 
-    Each game counts the club he played for in it. None when his minutes or the club attacks add
-    up to 0.
+    Each game counts the club he played for in it; a game without the club's official totals is
+    left out. None when his minutes or the club attacks add up to 0.
     """
+    played = [line for line in played if (line.game_code, line.team_code) in clubs]
     his_attacks = sum(attacks(line) for line in played)
     his_minutes = sum(line.minutes for line in played)
     club_attacks = sum(clubs[(line.game_code, line.team_code)][0] for line in played)

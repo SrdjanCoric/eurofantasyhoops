@@ -78,10 +78,29 @@ def injury(code: str, status: str) -> dict:
     return {"player_code": code, "club": "MAD", "status": status}
 
 
-def build(lines, players, games=None, fantasy=None, injuries=None) -> dict:
+#: The box-score numbers usage reads from a club's official totals.
+ATTACK_FIELDS = ("two_points_attempted", "three_points_attempted", "free_throws_attempted", "turnovers")
+
+
+def totals_of(lines, team_turnovers: dict | None = None) -> list[gamelog.TeamTotal]:
+    """Each club's official totals of each game: its players' numbers added up, plus the turnovers
+    ``team_turnovers`` credits to the team by ``(game, club)``."""
+    sums: dict = {}
+    for l in lines:
+        key = (l.game_code, l.team_code)
+        sums.setdefault(key, dict.fromkeys(ATTACK_FIELDS, 0.0))
+        for name in ATTACK_FIELDS:
+            sums[key][name] += getattr(l, name)
+    for key, extra in (team_turnovers or {}).items():
+        sums[key]["turnovers"] += extra
+    return [test_site_data.total(club, game, **numbers) for (game, club), numbers in sums.items()]
+
+
+def build(lines, players, games=None, fantasy=None, injuries=None, team_totals=None) -> dict:
     games = games if games is not None else played_games(*sorted({l.game_code for l in lines}))
     fantasy = fantasy if fantasy is not None else {}
-    return all_players.build(list(lines), players, games, fantasy, {"entries": injuries or []})
+    team_totals = totals_of(lines) if team_totals is None else team_totals
+    return all_players.build(list(lines), players, games, fantasy, {"entries": injuries or []}, team_totals)
 
 
 def row(doc: dict, code: str) -> dict:

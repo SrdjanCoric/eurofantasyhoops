@@ -10,7 +10,7 @@ from __future__ import annotations
 import pytest
 
 from elfantasy import tags_and_roles
-from test_all_players_export import build, line, player, row
+from test_all_players_export import build, line, player, row, totals_of
 
 
 # --- Consistency tag ------------------------------------------------------------------------
@@ -117,6 +117,32 @@ def test_usage_is_his_share_of_his_clubs_attacks_while_on_court_over_all_his_gam
     his_attacks, club_length = 14.2 + 8.0, 40.0 + 45.0
     his_minutes, club_attacks = 30.0 + 40.0, (14.2 + 11.0 + 5.0) + (8.0 + 12.2)
     assert row(doc, "A")["usage_pct"] == pytest.approx(100 * his_attacks * club_length / (his_minutes * club_attacks))
+
+
+def test_the_club_attacks_are_its_official_totals_with_the_turnovers_credited_to_the_team():
+    # Sylvain Francisco's case: the scorer credits turnovers to the team (a shot-clock violation),
+    # which no player line holds. They are attacks the club finished, as in the team ratings.
+    lines = [
+        line("A", 1, minutes=40.0, two_points_attempted=10.0, turnovers=2.0),  # 12 attacks
+        line("B", 1, minutes=160.0, two_points_attempted=36.0),  # 36
+    ]
+    totals = totals_of(lines, team_turnovers={(1, "MAD"): 2.0})  # 50 attacks for the club
+
+    doc = build(lines, [player("A"), player("B")], team_totals=totals)
+
+    assert row(doc, "A")["usage_pct"] == pytest.approx(100 * 12 * 40 / (40 * 50))
+
+
+def test_a_game_without_the_clubs_official_totals_is_left_out_of_his_usage():
+    lines = [
+        line("A", 1, minutes=20.0, two_points_attempted=5.0), line("B", 1, minutes=180.0, two_points_attempted=15.0),
+        line("A", 2, minutes=30.0, two_points_attempted=20.0), line("B", 2, minutes=170.0, two_points_attempted=20.0),
+    ]
+    totals = [t for t in totals_of(lines) if t.game_code == 1]
+
+    doc = build(lines, [player("A"), player("B")], team_totals=totals)
+
+    assert row(doc, "A")["usage_pct"] == pytest.approx(100 * 5 * 40 / (20 * 20))
 
 
 def test_usage_is_0_when_he_finished_no_attack_and_null_when_his_club_finished_none():

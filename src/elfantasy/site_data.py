@@ -269,7 +269,7 @@ def build(
     homes = {t.code: t.city for t in state.teams}
     standings_doc = standings.build(state.games, short_names)
     defence_doc = defence_vs_position.build(games, state.gamelog, players, [c["code"] for c in clubs])
-    all_players_doc = all_players.build(state.gamelog, players, games, fantasy, injuries_doc)
+    all_players_doc = all_players.build(state.gamelog, players, games, fantasy, injuries_doc, state.team_totals)
     played = all_players.played_games(state.gamelog, players, games)
     fantasy_blocks = player_fantasy.build(players, played, games, all_players_doc, fantasy)
     card_blocks = player_cards.build(players, played, all_players_doc, standings_doc)
