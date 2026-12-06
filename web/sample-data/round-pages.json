@@ -1,0 +1,938 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "top_scorers": [
+    {
+     "player_code": "013369",
+     "club": "PAR",
+     "fantasy_points": 36.3,
+     "pir": 33,
+     "minutes": 26.9
+    },
+    {
+     "player_code": "011286",
+     "club": "DUB",
+     "fantasy_points": 34.1,
+     "pir": 31,
+     "minutes": 29.1
+    },
+    {
+     "player_code": "003469",
+     "club": "OLY",
+     "fantasy_points": 33.0,
+     "pir": 30,
+     "minutes": 19.0
+    },
+    {
+     "player_code": "012788",
+     "club": "HTA",
+     "fantasy_points": 32.0,
+     "pir": 32,
+     "minutes": 29.1
+    },
+    {
+     "player_code": "009849",
+     "club": "OLY",
+     "fantasy_points": 31.9,
+     "pir": 29,
+     "minutes": 22.8
+    }
+   ],
+   "best_value": null
+  },
+  {
+   "round": 2,
+   "top_scorers": [
+    {
+     "player_code": "009846",
+     "club": "HTA",
+     "fantasy_points": 34.1,
+     "pir": 31,
+     "minutes": 36.6
+    },
+    {
+     "player_code": "013369",
+     "club": "PAR",
+     "fantasy_points": 28.6,
+     "pir": 26,
+     "minutes": 23.3
+    },
+    {
+     "player_code": "003469",
+     "club": "OLY",
+     "fantasy_points": 28.6,
+     "pir": 26,
+     "minutes": 24.7
+    },
+    {
+     "player_code": "009862",
+     "club": "BAR",
+     "fantasy_points": 28.0,
+     "pir": 28,
+     "minutes": 25.7
+    },
+    {
+     "player_code": "007975",
+     "club": "PAN",
+     "fantasy_points": 27.5,
+     "pir": 25,
+     "minutes": 19.6
+    }
+   ],
+   "best_value": null
+  },
+  {
+   "round": 3,
+   "top_scorers": [
+    {
+     "player_code": "009846",
+     "club": "HTA",
+     "fantasy_points": 44.0,
+     "pir": 40,
+     "minutes": 31.6
+    },
+    {
+     "player_code": "007027",
+     "club": "MAD",
+     "fantasy_points": 40.0,
+     "pir": 40,
+     "minutes": 25.7
+    },
+    {
+     "player_code": "014108",
+     "club": "VIR",
+     "fantasy_points": 33.0,
+     "pir": 30,
+     "minutes": 25.2
+    },
+    {
+     "player_code": "012707",
+     "club": "VIR",
+     "fantasy_points": 33.0,
+     "pir": 30,
+     "minutes": 24.5
+    },
+    {
+     "player_code": "012731",
+     "club": "OLY",
+     "fantasy_points": 29.0,
+     "pir": 29,
+     "minutes": 20.0
+    }
+   ],
+   "best_value": null
+  },
+  {
+   "round": 4,
+   "top_scorers": [
+    {
+     "player_code": "003842",
+     "club": "PAN",
+     "fantasy_points": 33.0,
+     "pir": 30,
+     "minutes": 23.1
+    },
+    {
+     "player_code": "012878",
+     "club": "MIL",
+     "fantasy_points": 32.0,
+     "pir": 32,
+     "minutes": 27.0
+    },
+    {
+     "player_code": "014735",
+     "club": "BAS",
+     "fantasy_points": 31.0,
+     "pir": 31,
+     "minutes": 26.3
+    },
+    {
+     "player_code": "014737",
+     "club": "VIR",
+     "fantasy_points": 30.8,
+     "pir": 28,
+     "minutes": 24.4
+    },
+    {
+     "player_code": "013402",
+     "club": "HTA",
+     "fantasy_points": 29.0,
+     "pir": 29,
+     "minutes": 30.3
+    }
+   ],
+   "best_value": null
+  },
+  {
+   "round": 5,
+   "top_scorers": [
+    {
+     "player_code": "010042",
+     "club": "OLY",
+     "fantasy_points": 38.5,
+     "pir": 35,
+     "minutes": 30.8
+    },
+    {
+     "player_code": "011052",
+     "club": "TEL",
+     "fantasy_points": 31.0,
+     "pir": 31,
+     "minutes": 26.8
+    },
+    {
+     "player_code": "004554",
+     "club": "BES",
+     "fantasy_points": 28.0,
+     "pir": 28,
+     "minutes": 20.2
+    },
+    {
+     "player_code": "003112",
+     "club": "IST",
+     "fantasy_points": 28.0,
+     "pir": 28,
+     "minutes": 32.9
+    },
+    {
+     "player_code": "015143",
+     "club": "PRS",
+     "fantasy_points": 27.0,
+     "pir": 27,
+     "minutes": 27.8
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "011247",
+     "club": "MAD",
+     "fantasy_points": 26.4,
+     "credits": 6.4,
+     "ratio": 4.12
+    },
+    {
+     "player_code": "001255",
+     "club": "OLY",
+     "fantasy_points": 14.3,
+     "credits": 4.1,
+     "ratio": 3.49
+    },
+    {
+     "player_code": "011052",
+     "club": "TEL",
+     "fantasy_points": 31.0,
+     "credits": 9.3,
+     "ratio": 3.33
+    },
+    {
+     "player_code": "014005",
+     "club": "VIR",
+     "fantasy_points": 24.2,
+     "credits": 8.1,
+     "ratio": 2.99
+    },
+    {
+     "player_code": "010042",
+     "club": "OLY",
+     "fantasy_points": 38.5,
+     "credits": 13.5,
+     "ratio": 2.85
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "top_scorers": [
+    {
+     "player_code": "003469",
+     "club": "OLY",
+     "fantasy_points": 41.8,
+     "pir": 38,
+     "minutes": 30.7
+    },
+    {
+     "player_code": "012201",
+     "club": "RED",
+     "fantasy_points": 34.1,
+     "pir": 31,
+     "minutes": 20.2
+    },
+    {
+     "player_code": "011247",
+     "club": "MAD",
+     "fantasy_points": 33.0,
+     "pir": 30,
+     "minutes": 25.2
+    },
+    {
+     "player_code": "012731",
+     "club": "OLY",
+     "fantasy_points": 30.8,
+     "pir": 28,
+     "minutes": 24.2
+    },
+    {
+     "player_code": "011286",
+     "club": "DUB",
+     "fantasy_points": 29.7,
+     "pir": 27,
+     "minutes": 24.6
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "011247",
+     "club": "MAD",
+     "fantasy_points": 33.0,
+     "credits": 7.2,
+     "ratio": 4.58
+    },
+    {
+     "player_code": "012731",
+     "club": "OLY",
+     "fantasy_points": 30.8,
+     "credits": 8.7,
+     "ratio": 3.54
+    },
+    {
+     "player_code": "001288",
+     "club": "MUN",
+     "fantasy_points": 28.0,
+     "credits": 8.0,
+     "ratio": 3.5
+    },
+    {
+     "player_code": "000229",
+     "club": "ASV",
+     "fantasy_points": 14.0,
+     "credits": 4.1,
+     "ratio": 3.41
+    },
+    {
+     "player_code": "014783",
+     "club": "MIL",
+     "fantasy_points": 27.0,
+     "credits": 8.1,
+     "ratio": 3.33
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "top_scorers": [
+    {
+     "player_code": "012608",
+     "club": "PAM",
+     "fantasy_points": 37.4,
+     "pir": 34,
+     "minutes": 24.2
+    },
+    {
+     "player_code": "008987",
+     "club": "HTA",
+     "fantasy_points": 36.3,
+     "pir": 33,
+     "minutes": 29.6
+    },
+    {
+     "player_code": "013384",
+     "club": "PAM",
+     "fantasy_points": 31.9,
+     "pir": 29,
+     "minutes": 19.5
+    },
+    {
+     "player_code": "012796",
+     "club": "DUB",
+     "fantasy_points": 31.9,
+     "pir": 29,
+     "minutes": 26.4
+    },
+    {
+     "player_code": "013369",
+     "club": "PAR",
+     "fantasy_points": 30.8,
+     "pir": 28,
+     "minutes": 36.7
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "003733",
+     "club": "MAD",
+     "fantasy_points": 19.8,
+     "credits": 4.4,
+     "ratio": 4.5
+    },
+    {
+     "player_code": "008173",
+     "club": "BAS",
+     "fantasy_points": 18.0,
+     "credits": 5.4,
+     "ratio": 3.33
+    },
+    {
+     "player_code": "013384",
+     "club": "PAM",
+     "fantasy_points": 31.9,
+     "credits": 10.0,
+     "ratio": 3.19
+    },
+    {
+     "player_code": "015161",
+     "club": "ASV",
+     "fantasy_points": 14.0,
+     "credits": 4.5,
+     "ratio": 3.11
+    },
+    {
+     "player_code": "014107",
+     "club": "BAS",
+     "fantasy_points": 12.0,
+     "credits": 4.0,
+     "ratio": 3.0
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "top_scorers": [
+    {
+     "player_code": "013402",
+     "club": "HTA",
+     "fantasy_points": 38.5,
+     "pir": 35,
+     "minutes": 22.2
+    },
+    {
+     "player_code": "009846",
+     "club": "HTA",
+     "fantasy_points": 38.5,
+     "pir": 35,
+     "minutes": 29.4
+    },
+    {
+     "player_code": "012774",
+     "club": "PAN",
+     "fantasy_points": 28.6,
+     "pir": 26,
+     "minutes": 22.8
+    },
+    {
+     "player_code": "011305",
+     "club": "RED",
+     "fantasy_points": 28.6,
+     "pir": 26,
+     "minutes": 22.5
+    },
+    {
+     "player_code": "012788",
+     "club": "HTA",
+     "fantasy_points": 27.5,
+     "pir": 25,
+     "minutes": 26.0
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "011305",
+     "club": "RED",
+     "fantasy_points": 28.6,
+     "credits": 6.4,
+     "ratio": 4.47
+    },
+    {
+     "player_code": "013402",
+     "club": "HTA",
+     "fantasy_points": 38.5,
+     "credits": 9.7,
+     "ratio": 3.97
+    },
+    {
+     "player_code": "003733",
+     "club": "MAD",
+     "fantasy_points": 15.4,
+     "credits": 5.0,
+     "ratio": 3.08
+    },
+    {
+     "player_code": "012611",
+     "club": "PRS",
+     "fantasy_points": 15.4,
+     "credits": 5.3,
+     "ratio": 2.91
+    },
+    {
+     "player_code": "014178",
+     "club": "PRS",
+     "fantasy_points": 24.2,
+     "credits": 8.9,
+     "ratio": 2.72
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "top_scorers": [
+    {
+     "player_code": "013403",
+     "club": "BES",
+     "fantasy_points": 39.6,
+     "pir": 36,
+     "minutes": 28.4
+    },
+    {
+     "player_code": "007027",
+     "club": "MAD",
+     "fantasy_points": 38.5,
+     "pir": 35,
+     "minutes": 24.2
+    },
+    {
+     "player_code": "012640",
+     "club": "PRS",
+     "fantasy_points": 33.0,
+     "pir": 30,
+     "minutes": 26.2
+    },
+    {
+     "player_code": "012201",
+     "club": "RED",
+     "fantasy_points": 31.9,
+     "pir": 29,
+     "minutes": 19.9
+    },
+    {
+     "player_code": "015162",
+     "club": "ASV",
+     "fantasy_points": 31.9,
+     "pir": 29,
+     "minutes": 22.6
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "013403",
+     "club": "BES",
+     "fantasy_points": 39.6,
+     "credits": 10.3,
+     "ratio": 3.84
+    },
+    {
+     "player_code": "007464",
+     "club": "BAR",
+     "fantasy_points": 26.4,
+     "credits": 7.0,
+     "ratio": 3.77
+    },
+    {
+     "player_code": "015162",
+     "club": "ASV",
+     "fantasy_points": 31.9,
+     "credits": 8.8,
+     "ratio": 3.62
+    },
+    {
+     "player_code": "007027",
+     "club": "MAD",
+     "fantasy_points": 38.5,
+     "credits": 12.1,
+     "ratio": 3.18
+    },
+    {
+     "player_code": "006482",
+     "club": "RED",
+     "fantasy_points": 16.5,
+     "credits": 5.3,
+     "ratio": 3.11
+    }
+   ]
+  },
+  {
+   "round": 10,
+   "top_scorers": [
+    {
+     "player_code": "012640",
+     "club": "PRS",
+     "fantasy_points": 42.9,
+     "pir": 39,
+     "minutes": 24.7
+    },
+    {
+     "player_code": "013278",
+     "club": "MUN",
+     "fantasy_points": 35.2,
+     "pir": 32,
+     "minutes": 23.7
+    },
+    {
+     "player_code": "009846",
+     "club": "HTA",
+     "fantasy_points": 35.0,
+     "pir": 35,
+     "minutes": 27.8
+    },
+    {
+     "player_code": "012774",
+     "club": "PAN",
+     "fantasy_points": 34.1,
+     "pir": 31,
+     "minutes": 23.7
+    },
+    {
+     "player_code": "003842",
+     "club": "PAN",
+     "fantasy_points": 33.0,
+     "pir": 30,
+     "minutes": 31.0
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "013385",
+     "club": "MIL",
+     "fantasy_points": 18.0,
+     "credits": 4.0,
+     "ratio": 4.5
+    },
+    {
+     "player_code": "003733",
+     "club": "MAD",
+     "fantasy_points": 23.0,
+     "credits": 5.4,
+     "ratio": 4.26
+    },
+    {
+     "player_code": "013278",
+     "club": "MUN",
+     "fantasy_points": 35.2,
+     "credits": 9.5,
+     "ratio": 3.71
+    },
+    {
+     "player_code": "009992",
+     "club": "BAR",
+     "fantasy_points": 20.9,
+     "credits": 5.7,
+     "ratio": 3.67
+    },
+    {
+     "player_code": "001288",
+     "club": "MUN",
+     "fantasy_points": 30.8,
+     "credits": 8.7,
+     "ratio": 3.54
+    }
+   ]
+  },
+  {
+   "round": 11,
+   "top_scorers": [
+    {
+     "player_code": "000898",
+     "club": "ZAL",
+     "fantasy_points": 39.6,
+     "pir": 36,
+     "minutes": 25.2
+    },
+    {
+     "player_code": "014124",
+     "club": "ULK",
+     "fantasy_points": 33.0,
+     "pir": 33,
+     "minutes": 31.8
+    },
+    {
+     "player_code": "013380",
+     "club": "OLY",
+     "fantasy_points": 30.8,
+     "pir": 28,
+     "minutes": 25.6
+    },
+    {
+     "player_code": "009754",
+     "club": "IST",
+     "fantasy_points": 30.8,
+     "pir": 28,
+     "minutes": 23.9
+    },
+    {
+     "player_code": "015165",
+     "club": "ASV",
+     "fantasy_points": 30.0,
+     "pir": 30,
+     "minutes": 25.9
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "008384",
+     "club": "MAD",
+     "fantasy_points": 24.2,
+     "credits": 4.5,
+     "ratio": 5.38
+    },
+    {
+     "player_code": "006591",
+     "club": "PRS",
+     "fantasy_points": 23.1,
+     "credits": 6.2,
+     "ratio": 3.73
+    },
+    {
+     "player_code": "013380",
+     "club": "OLY",
+     "fantasy_points": 30.8,
+     "credits": 8.4,
+     "ratio": 3.67
+    },
+    {
+     "player_code": "009754",
+     "club": "IST",
+     "fantasy_points": 30.8,
+     "credits": 9.4,
+     "ratio": 3.28
+    },
+    {
+     "player_code": "015165",
+     "club": "ASV",
+     "fantasy_points": 30.0,
+     "credits": 9.7,
+     "ratio": 3.09
+    }
+   ]
+  },
+  {
+   "round": 12,
+   "top_scorers": [
+    {
+     "player_code": "003469",
+     "club": "OLY",
+     "fantasy_points": 45.1,
+     "pir": 41,
+     "minutes": 39.5
+    },
+    {
+     "player_code": "003958",
+     "club": "MUN",
+     "fantasy_points": 34.0,
+     "pir": 34,
+     "minutes": 32.8
+    },
+    {
+     "player_code": "012640",
+     "club": "PRS",
+     "fantasy_points": 31.9,
+     "pir": 29,
+     "minutes": 27.2
+    },
+    {
+     "player_code": "006540",
+     "club": "DUB",
+     "fantasy_points": 29.7,
+     "pir": 27,
+     "minutes": 23.7
+    },
+    {
+     "player_code": "007200",
+     "club": "ULK",
+     "fantasy_points": 28.6,
+     "pir": 26,
+     "minutes": 15.5
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "000229",
+     "club": "ASV",
+     "fantasy_points": 20.0,
+     "credits": 4.0,
+     "ratio": 5.0
+    },
+    {
+     "player_code": "014785",
+     "club": "BES",
+     "fantasy_points": 26.4,
+     "credits": 6.6,
+     "ratio": 4.0
+    },
+    {
+     "player_code": "008325",
+     "club": "BAS",
+     "fantasy_points": 19.0,
+     "credits": 4.8,
+     "ratio": 3.96
+    },
+    {
+     "player_code": "007553",
+     "club": "BAR",
+     "fantasy_points": 28.0,
+     "credits": 7.4,
+     "ratio": 3.78
+    },
+    {
+     "player_code": "014733",
+     "club": "ULK",
+     "fantasy_points": 27.5,
+     "credits": 8.4,
+     "ratio": 3.27
+    }
+   ]
+  },
+  {
+   "round": 13,
+   "top_scorers": [
+    {
+     "player_code": "012878",
+     "club": "MIL",
+     "fantasy_points": 39.6,
+     "pir": 36,
+     "minutes": 28.8
+    },
+    {
+     "player_code": "013370",
+     "club": "MUN",
+     "fantasy_points": 36.3,
+     "pir": 33,
+     "minutes": 22.2
+    },
+    {
+     "player_code": "011981",
+     "club": "OLY",
+     "fantasy_points": 33.0,
+     "pir": 30,
+     "minutes": 22.0
+    },
+    {
+     "player_code": "011305",
+     "club": "RED",
+     "fantasy_points": 33.0,
+     "pir": 30,
+     "minutes": 29.0
+    },
+    {
+     "player_code": "009992",
+     "club": "BAR",
+     "fantasy_points": 31.0,
+     "pir": 31,
+     "minutes": 30.1
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "009992",
+     "club": "BAR",
+     "fantasy_points": 31.0,
+     "credits": 6.2,
+     "ratio": 5.0
+    },
+    {
+     "player_code": "008325",
+     "club": "BAS",
+     "fantasy_points": 25.0,
+     "credits": 5.4,
+     "ratio": 4.63
+    },
+    {
+     "player_code": "011305",
+     "club": "RED",
+     "fantasy_points": 33.0,
+     "credits": 7.9,
+     "ratio": 4.18
+    },
+    {
+     "player_code": "007960",
+     "club": "RED",
+     "fantasy_points": 17.6,
+     "credits": 4.6,
+     "ratio": 3.83
+    },
+    {
+     "player_code": "015161",
+     "club": "ASV",
+     "fantasy_points": 17.0,
+     "credits": 4.6,
+     "ratio": 3.7
+    }
+   ]
+  },
+  {
+   "round": 14,
+   "top_scorers": [
+    {
+     "player_code": "012878",
+     "club": "MIL",
+     "fantasy_points": 38.5,
+     "pir": 35,
+     "minutes": 30.7
+    },
+    {
+     "player_code": "014316",
+     "club": "OLY",
+     "fantasy_points": 34.1,
+     "pir": 31,
+     "minutes": 37.8
+    },
+    {
+     "player_code": "007831",
+     "club": "ULK",
+     "fantasy_points": 30.8,
+     "pir": 28,
+     "minutes": 34.3
+    },
+    {
+     "player_code": "014108",
+     "club": "VIR",
+     "fantasy_points": 29.7,
+     "pir": 27,
+     "minutes": 20.5
+    },
+    {
+     "player_code": "015160",
+     "club": "PRS",
+     "fantasy_points": 29.7,
+     "pir": 27,
+     "minutes": 23.3
+    }
+   ],
+   "best_value": [
+    {
+     "player_code": "014316",
+     "club": "OLY",
+     "fantasy_points": 34.1,
+     "credits": 6.1,
+     "ratio": 5.59
+    },
+    {
+     "player_code": "014107",
+     "club": "BAS",
+     "fantasy_points": 20.9,
+     "credits": 4.0,
+     "ratio": 5.22
+    },
+    {
+     "player_code": "011085",
+     "club": "PAN",
+     "fantasy_points": 16.5,
+     "credits": 4.2,
+     "ratio": 3.93
+    },
+    {
+     "player_code": "002328",
+     "club": "ZAL",
+     "fantasy_points": 26.0,
+     "credits": 7.3,
+     "ratio": 3.56
+    },
+    {
+     "player_code": "015142",
+     "club": "BAR",
+     "fantasy_points": 21.0,
+     "credits": 5.9,
+     "ratio": 3.56
+    }
+   ]
+  }
+ ]
+}

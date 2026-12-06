@@ -152,3 +152,13 @@ export function roundMeta(data: SiteData): PageMeta {
     path: `/round/${round}/`,
   };
 }
+
+/** /round/<n>/ for a finished round other than the preview round, or null for any other round. */
+export function pastRoundMeta(data: SiteData, round: number): PageMeta | null {
+  if (round === data.roundPreview.round || !data.roundPages.rounds.some((r) => r.round === round)) return null;
+  return {
+    title: `Round ${round} results: EuroLeague fantasy`,
+    description: `EuroLeague round ${round} results: every final score, the top fantasy scorers, the round awards and fantasy points per credit.`,
+    path: `/round/${round}/`,
+  };
+}

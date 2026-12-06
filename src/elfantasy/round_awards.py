@@ -49,7 +49,7 @@ MEASURES: dict[str, Callable[[_Round], float]] = {
 }
 
 
-def _finished(games: list[dict], lines: list[Line]) -> dict[int, set[int]]:
+def finished_rounds(games: list[dict], lines: list[Line]) -> dict[int, set[int]]:
     """Each finished round, in order, with the codes of its played games."""
     with_lines = {line.game_code for line in lines}
     played: dict[int, set[int]] = defaultdict(set)
@@ -117,7 +117,7 @@ def build(
     fantasy id).
     """
     rounds = []
-    for rnd, game_codes in _finished(games, lines).items():
+    for rnd, game_codes in finished_rounds(games, lines).items():
         players = _players(lines, game_codes)
         awards = [_mvp(players, names)]
         for key, measure in MEASURES.items():

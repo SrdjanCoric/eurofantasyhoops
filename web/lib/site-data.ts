@@ -83,6 +83,15 @@ export type AwardKey = "mvp" | "on_fire" | "guardian" | "conductor" | "rebounder
 export type RoundAwardsData = {
   rounds: { round: number; awards: { key: AwardKey; winners: string[]; value: number | null }[] }[];
 };
+/** round-pages.json: each finished round's top fantasy scorers and fantasy points per credit, in round order. */
+export type RoundPagesData = {
+  rounds: {
+    round: number;
+    top_scorers: { player_code: string; club: string; fantasy_points: number; pir: number; minutes: number }[];
+    /** Null when no player with 15 or more minutes has a price for the round. */
+    best_value: { player_code: string; club: string; fantasy_points: number; credits: number; ratio: number }[] | null;
+  }[];
+};
 export type LeaderKey = "pir" | "pts" | "reb" | "oreb" | "dreb" | "ast" | "stl" | "blk" | "min" | "fpt";
 export type LeadersData = {
   min_games: number;
@@ -641,6 +650,7 @@ export type SiteData = {
   standings: Standings;
   roundCards: RoundCardsData;
   roundAwards: RoundAwardsData;
+  roundPages: RoundPagesData;
   leaders: LeadersData;
   valueBoard: ValueBoardData;
   risingMinutes: RisingMinutesData;
@@ -777,6 +787,7 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     standings: read("standings.json") as Standings,
     roundCards: read("round-cards.json") as RoundCardsData,
     roundAwards: read("round-awards.json") as RoundAwardsData,
+    roundPages: read("round-pages.json") as RoundPagesData,
     leaders: read("leaders.json") as LeadersData,
     valueBoard: read("value-board.json") as ValueBoardData,
     risingMinutes: read("rising-minutes.json") as RisingMinutesData,

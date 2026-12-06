@@ -11,7 +11,7 @@ import NavPills from "./NavPills";
  * Accounts are switched off, so the header has no sign-in button (components/AccountButton.tsx is kept
  * for when they come back).
  */
-export default function SiteHeader({ season }: { season: string }) {
+export default function SiteHeader({ season, previewRound = null }: { season: string; previewRound?: number | null }) {
   return (
     <div className="masthead">
       <header className="topbar">
@@ -30,7 +30,7 @@ export default function SiteHeader({ season }: { season: string }) {
         </span>
         <ModeToggle />
       </header>
-      <NavPills />
+      <NavPills previewRound={previewRound} />
     </div>
   );
 }

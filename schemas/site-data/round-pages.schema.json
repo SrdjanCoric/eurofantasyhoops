@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "round-pages.schema.json",
+  "title": "round-pages.json",
+  "description": "What each finished round's page shows beyond games.json and round-awards.json: its top fantasy scorers and its most fantasy points per credit. A player's numbers in a round are the sums of his lines with minutes above 0 in its played games (a double round counts both); his club is the one he played for in it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rounds"],
+  "properties": {
+    "rounds": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/round"},
+      "description": "One entry per finished round, in round order: the same rounds as round-awards.json. Empty when no round is finished."
+    }
+  },
+  "$defs": {
+    "code": {"type": "string", "minLength": 1},
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["round", "top_scorers", "best_value"],
+      "properties": {
+        "round": {"type": "integer", "minimum": 1},
+        "top_scorers": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {"$ref": "#/$defs/scorer"},
+          "description": "Up to five players with the most fantasy points in the round: fantasy points at one decimal highest first, then higher PIR, then display name A to Z ignoring capitals and accents."
+        },
+        "best_value": {
+          "type": ["array", "null"],
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {"$ref": "#/$defs/value"},
+          "description": "Up to five players with the most fantasy points per credit at their price at the start of the round, among players with 15 minutes or more in it and a price above 0 for it: ratio at two decimals highest first, then more fantasy points at one decimal, then display name A to Z. Null when no such player has a price for the round."
+        }
+      }
+    },
+    "scorer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "club", "fantasy_points", "pir", "minutes"],
+      "properties": {
+        "player_code": {"$ref": "#/$defs/code", "description": "League player code."},
+        "club": {"$ref": "#/$defs/code", "description": "League code of the club he played for in the round."},
+        "fantasy_points": {"type": "number", "description": "His fantasy points in the round, to one decimal."},
+        "pir": {"type": "integer", "description": "His PIR in the round."},
+        "minutes": {"type": "number", "exclusiveMinimum": 0, "description": "His minutes in the round, to one decimal."}
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_code", "club", "fantasy_points", "credits", "ratio"],
+      "properties": {
+        "player_code": {"$ref": "#/$defs/code", "description": "League player code."},
+        "club": {"$ref": "#/$defs/code", "description": "League code of the club he played for in the round."},
+        "fantasy_points": {"type": "number", "description": "His fantasy points in the round, to one decimal."},
+        "credits": {"type": "number", "exclusiveMinimum": 0, "description": "His price at the start of the round."},
+        "ratio": {"type": "number", "description": "His unrounded fantasy points divided by credits, to two decimals."}
+      }
+    }
+  }
+}

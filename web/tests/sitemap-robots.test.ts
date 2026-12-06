@@ -20,7 +20,8 @@ describe("the sitemap", () => {
       `${SITE}/about/`,
       `${SITE}/privacy/`,
     ]);
-    expect(urls).toHaveLength(7 + data.players.length + data.clubs.length + data.games.length);
+    const past = data.roundPages.rounds.length;
+    expect(urls).toHaveLength(7 + data.players.length + data.clubs.length + data.games.length + past);
     expect(urls).toContain(`${SITE}/player/moses-wright/`);
     expect(urls).toContain(`${SITE}/club/bas/`);
     expect(urls).toContain(`${SITE}/match/E2026-2/`);
@@ -33,9 +34,24 @@ describe("the sitemap", () => {
     expect(paths.filter((p) => /login|account|404|not-found/.test(p))).toEqual([]);
   });
 
-  it("lists /round-preview/ and no round page while no round is scheduled", () => {
+  it("lists every past round page", () => {
+    const paths = sitemapPaths(sampleData());
+    // Rounds 1 to 14 are finished in the sample; 16 is the next round's preview.
+    const rounds = Array.from({ length: 14 }, (_, i) => `/round/${i + 1}/`);
+    expect(paths.filter((p) => p.startsWith("/round/")).sort()).toEqual([...rounds, "/round/16/"].sort());
+  });
+
+  it("lists /round-preview/ and only the past round pages while no round is scheduled", () => {
     const paths = sitemapPaths(sampleData((d) => (d.roundPreview.round = null)));
     expect(paths).toContain("/round-preview/");
+    expect(paths.filter((p) => p.startsWith("/round/"))).toEqual(Array.from({ length: 14 }, (_, i) => `/round/${i + 1}/`));
+  });
+
+  it("lists no round page while no round is finished or scheduled", () => {
+    const paths = sitemapPaths(sampleData((d) => {
+      d.roundPreview.round = null;
+      d.roundPages = { rounds: [] };
+    }));
     expect(paths.filter((p) => p.startsWith("/round/"))).toEqual([]);
   });
 });

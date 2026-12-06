@@ -1,0 +1,24 @@
+import FoldPage from "@/components/FoldPage";
+import PastRoundPage from "@/components/PastRoundPage";
+import { imageSrc } from "@/lib/images";
+import { pastRoundPageProps } from "@/lib/past-round-page";
+import { readSiteData } from "@/lib/site-data";
+
+/** /round/<n>/ for a finished round, built from the site data. */
+export default function PastRoundRoute({ round }: { round: number }) {
+  const props = pastRoundPageProps(readSiteData(), round, (file) => imageSrc(file));
+  return (
+    <FoldPage
+      kind="round"
+      className="stack"
+      foldAll
+      backlink={
+        <a className="backlink" href="/">
+          ← Back to dashboard
+        </a>
+      }
+    >
+      <PastRoundPage {...props} />
+    </FoldPage>
+  );
+}

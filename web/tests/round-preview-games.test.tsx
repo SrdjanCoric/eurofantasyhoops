@@ -48,13 +48,14 @@ function dataDirWith(edit: (doc: SiteData["roundPreview"]) => void): string {
 }
 
 describe("the two routes", () => {
-  it("builds /round/<n>/ for the preview round only", async () => {
+  it("builds /round/<n>/ for the preview round and the finished rounds (see round-pages.test)", async () => {
     expect(dynamicParams).toBe(false);
-    expect(await generateStaticParams()).toEqual([{ n: "16" }]);
+    expect(await generateStaticParams()).toContainEqual({ n: "16" });
   });
 
-  it("builds no /round/<n>/ page when no round is scheduled: the placeholder page is not found and the build deletes it", async () => {
+  it("builds no /round/<n>/ page with no round scheduled and none finished: the placeholder page is not found and the build deletes it", async () => {
     const dir = dataDirWith((d) => Object.assign(d, { round: null, games: [], difficulty: [], key_games: [], absences: [] }));
+    writeFileSync(path.join(dir, "round-pages.json"), JSON.stringify({ rounds: [] }));
     const out = mkdtempSync(path.join(os.tmpdir(), "efh-out-"));
     try {
       expect(await generateStaticParams()).toEqual([{ n: NO_ROUND_PARAM }]);
@@ -113,7 +114,13 @@ describe("the two routes", () => {
       expect(main.hasAttribute("data-fold-all")).toBe(false);
       expect([...main.children].map((el) => el.className)).toEqual(["backlink", "card pv-title"]);
       expect(main.querySelector("h1")!.textContent).toBe("Round preview");
-      expect([...main.querySelector(".card")!.children].map((el) => el.textContent)).toEqual(["EuroLeague · Preview", "Round preview", "No round is scheduled."]);
+      // The link back to the last finished round (round 14 in the sample) stays.
+      expect([...main.querySelector(".card")!.children].map((el) => el.textContent)).toEqual([
+        "EuroLeague · Preview",
+        "Round preview",
+        "No round is scheduled.",
+        "← Round 14",
+      ]);
       expect(doc.querySelector("[data-fold-id]")).toBeNull();
       expect((await previewMetadata()).alternates?.canonical).toBe("https://eurofantasyhoops.com/round-preview/");
     } finally {

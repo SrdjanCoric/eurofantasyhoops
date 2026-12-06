@@ -1736,3 +1736,13 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 
 /* A star press the account refused (components/FollowSaveError): at the bottom of the screen, wherever the star was. */
 .save-toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;margin:0;max-width:calc(100vw - 32px);background:var(--card);color:var(--red-ink);box-shadow:var(--sh-card),inset 0 0 0 1px color-mix(in srgb,var(--red-ink) 45%,transparent);border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:700}
+
+/* Past round pages (/round/<n>/ for a finished round), and the round links the preview shares. */
+.roundnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+.roundnav .fwd{margin-left:auto}
+.gm .mid .score{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.rd-awards .aw-name{flex:0 0 40%;min-width:0}
+.rd-awards .aw-win{flex:1;min-width:0;overflow-wrap:anywhere}
+.rd-awards .aw-win a{color:var(--accent-text)}
+.rd-awards .chipv{margin-left:auto}
+.rd-top .txt,.rd-value .txt{display:flex;flex-direction:column;gap:1px}

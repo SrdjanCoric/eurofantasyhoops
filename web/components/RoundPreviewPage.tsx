@@ -5,6 +5,7 @@ import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { LockProps } from "@/components/LockedBlock";
 import { AbsencesCard, PicksCard } from "@/components/RoundPreviewCards";
+import RoundNav from "@/components/RoundNav";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
@@ -26,15 +27,17 @@ import {
   type PreviewGame,
   type RoundPreviewPageProps,
 } from "@/lib/round-preview-page";
+import type { RoundNav as RoundLinks } from "@/lib/round-pages";
 
 const clubHref = (club: PreviewClub) => `/club/${club.code.toLowerCase()}/`;
 
-function TitleCard({ round }: { round: number | null }) {
+function TitleCard({ round, nav }: { round: number | null; nav?: RoundLinks }) {
   return (
     <section className="card pv-title">
       <div className="eyebrow">EuroLeague · Preview</div>
       <h1 className="h1">{round === null ? "Round preview" : `Round preview: Round ${round}`}</h1>
       {round === null && <p className="pv-none">{NO_ROUND}</p>}
+      {nav && <RoundNav {...nav} />}
     </section>
   );
 }
@@ -149,12 +152,13 @@ export default function RoundPreviewPage({
   injuriesUpdatedAt,
   keyGames,
   picksLock,
-}: RoundPreviewPageProps & { picksLock?: LockProps }) {
+  nav,
+}: RoundPreviewPageProps & { picksLock?: LockProps; nav?: RoundLinks }) {
   const zone = useTipoffZone();
-  if (round === null) return <TitleCard round={null} />;
+  if (round === null) return <TitleCard round={null} nav={nav} />;
   return (
     <>
-      <TitleCard round={round} />
+      <TitleCard round={round} nav={nav} />
       <CollapsibleSection
         id="pv-games"
         starts="open"

@@ -3,7 +3,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import RoundRoute from "@/app/(site)/round/[n]/page";
 import { checkHtml, FOOTER_LINE } from "@/lib/check-html";
+import { pastRoundMeta } from "@/lib/page-meta";
+import { sampleData } from "./standings-helpers";
 
 const SITE = "https://eurofantasyhoops.com";
 const SUFFIX = " | Euro Fantasy Hoops";
@@ -181,6 +185,47 @@ describe("check:html on a correct build", () => {
     );
     const routes = SITEMAP_ROUTES.map((r) => (r === "/round/16/" ? "/round-preview/" : r));
     expect(checkHtml(build(pages, routes))).toEqual([]);
+  });
+});
+
+/** Past round pages as the site builds them from the sample data: its title, description, address and main content. */
+async function withPastRounds(rounds: number[]): Promise<{ pages: Record<string, Page>; routes: string[] }> {
+  const data = sampleData();
+  const pages = goodPages();
+  const routes = [...SITEMAP_ROUTES];
+  for (const n of rounds) {
+    const meta = pastRoundMeta(data, n)!;
+    const main = renderToStaticMarkup(await RoundRoute({ params: Promise.resolve({ n: String(n) }) }));
+    pages[`round/${n}/index.html`] = publicPage(meta.path, meta.title, [], main, meta.description);
+    routes.push(meta.path);
+  }
+  return { pages, routes };
+}
+
+describe("check:html on past round pages", () => {
+  it("accepts them as the site builds them: one heading, a data row or card, in the sitemap", async () => {
+    const { pages, routes } = await withPastRounds([1, 2, 14]);
+    expect(checkHtml(build(pages, routes))).toEqual([]);
+  });
+
+  it("gives every past round its own title and a description under 160 characters", () => {
+    const data = sampleData();
+    const metas = data.roundPages.rounds.map((r) => pastRoundMeta(data, r.round)!);
+    expect(new Set(metas.map((m) => m.title)).size).toBe(metas.length);
+    expect(new Set(metas.map((m) => m.description)).size).toBe(metas.length);
+    expect(metas.every((m) => m.description.length < 160)).toBe(true);
+    expect(pastRoundMeta(data, 15)).toBeNull();
+  });
+
+  it("fails two past round pages sharing a description", async () => {
+    const { pages, routes } = await withPastRounds([1, 2]);
+    pages["round/2/index.html"] = { ...pages["round/2/index.html"], description: pages["round/1/index.html"].description };
+    expect(failures(build(pages, routes))).toEqual(
+      expect.arrayContaining([
+        ["round/1/index.html", "description"],
+        ["round/2/index.html", "description"],
+      ]),
+    );
   });
 });
 

@@ -4,6 +4,7 @@ import RoundPreviewPage from "@/components/RoundPreviewPage";
 import { imageSrc } from "@/lib/images";
 import { readMemberFile } from "@/lib/open-data";
 import { pageMetadata, roundMeta } from "@/lib/page-meta";
+import { roundNav } from "@/lib/round-pages";
 import { roundPreviewPageProps } from "@/lib/round-preview-page";
 import { readSiteData, type RoundPicksData } from "@/lib/site-data";
 
@@ -28,7 +29,7 @@ export default function RoundPreviewRoute() {
         </a>
       }
     >
-      <RoundPreviewPage {...props} />
+      <RoundPreviewPage {...props} nav={roundNav(data, props.round)} />
     </FoldPage>
   );
 }

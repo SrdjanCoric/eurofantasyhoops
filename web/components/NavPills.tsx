@@ -15,10 +15,10 @@ const NAV = [
   { label: "Price radar", href: "/prices/" },
 ].filter((pill) => SHOW_PREDICTIONS || pill.href !== "/projections/");
 
-/** A round page (/round/<n>/) shows the same preview as /round-preview/, so it marks that pill; a player page marks Players. */
-const isCurrent = (href: string, pathname: string) =>
+/** The preview round's page (/round/<n>/) shows the same preview as /round-preview/, so it marks that pill; a past round's page marks none; a player page marks Players. */
+const isCurrent = (href: string, pathname: string, previewRound: number | null) =>
   href === pathname ||
-  (href === "/round-preview/" && pathname.startsWith("/round/")) ||
+  (href === "/round-preview/" && previewRound !== null && pathname === `/round/${previewRound}/`) ||
   (href === "/#all-players" && pathname.startsWith("/player/"));
 
 /** On a phone the row scrolls sideways; centre the current pill when it starts out of view. */
@@ -39,7 +39,7 @@ function markEdges(row: HTMLElement) {
   row.classList.toggle("more-r", max > 4 && row.scrollLeft < max - 4);
 }
 
-export default function NavPills() {
+export default function NavPills({ previewRound = null }: { previewRound?: number | null }) {
   const pathname = usePathname();
   const row = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function NavPills() {
     <nav className="navpills" aria-label="Main" ref={row}>
       {NAV.map(({ label, href }) => (
         // A #part never equals a pathname, so Players is current only on a player page.
-        <a key={href} href={href} aria-current={isCurrent(href, pathname) ? "page" : undefined}>
+        <a key={href} href={href} aria-current={isCurrent(href, pathname, previewRound) ? "page" : undefined}>
           {label}
         </a>
       ))}

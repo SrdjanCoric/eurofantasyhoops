@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const { meta } = readSiteData();
+  const { meta, roundPreview } = readSiteData();
   return (
     // The head script sets data-mode before React hydrates, so the server markup never carries it.
     <html lang="en" suppressHydrationWarning>
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <div className="page">
-          <SiteHeader season={meta.season} />
+          <SiteHeader season={meta.season} previewRound={roundPreview.round} />
           {children}
           <SiteFooter />
         </div>

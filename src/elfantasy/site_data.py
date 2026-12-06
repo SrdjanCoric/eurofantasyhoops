@@ -21,7 +21,7 @@ from . import (all_players, box_scores, club_pages, coaches, compare, defence_vs
                head_to_head, identity, injury_list,
                injury_page,
                leaders, match_clubs, match_pages, onoff_files, overrides, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
-               player_profile, player_records, price_model, price_radar, projection_rounds, rising_minutes, round_awards, round_cards, round_picks, round_preview, shot_map, site_status, standings,
+               player_profile, player_records, price_model, price_radar, projection_rounds, rising_minutes, round_awards, round_cards, round_pages, round_picks, round_preview, shot_map, site_status, standings,
                team_advanced, team_ratings, value_board)
 from .analyze import LeagueState
 from .domestic import ClubReport
@@ -291,6 +291,8 @@ def build(
         "standings.json": standings_doc,
         "round-cards.json": round_cards.build(games, state.gamelog, names),
         "round-awards.json": round_awards.build(
+            games, state.gamelog, names, {c: v.price_log for c, v in fantasy.items()}),
+        "round-pages.json": round_pages.build(
             games, state.gamelog, names, {c: v.price_log for c, v in fantasy.items()}),
         "leaders.json": leaders.build(state.gamelog, names),
         "value-board.json": value_board.build(state.gamelog, prices, names, players, games),
