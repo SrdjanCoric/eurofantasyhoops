@@ -82,11 +82,11 @@ def test_a_player_with_no_game_has_zero_games_and_nulls(season, tmp_path):  # no
     }
 
 
-def test_a_player_with_games_but_no_shot_has_true_shooting_zero(season, tmp_path):  # noqa: F811
+def test_a_player_with_games_but_no_shot_has_no_true_shooting(season, tmp_path):  # noqa: F811
     season.lines = [played(DIOUF, "VIR", 1, points=0, two_points_attempted=0, three_points_attempted=0,
                            free_throws_attempted=0)]
 
-    assert rows(written(tmp_path), "VIR")[DIOUF]["true_shooting_pct"] == 0.0
+    assert rows(written(tmp_path), "VIR")[DIOUF]["true_shooting_pct"] is None
 
 
 @pytest.mark.parametrize("games, small", [(7, True), (8, False)])

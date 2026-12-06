@@ -321,7 +321,7 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
+     "true_shooting_pct": null,
      "small_sample": true
     },
     {
@@ -664,7 +664,7 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
+     "true_shooting_pct": null,
      "small_sample": true
     },
     {
@@ -3092,7 +3092,7 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
+     "true_shooting_pct": null,
      "small_sample": true
     },
     {
@@ -3105,7 +3105,7 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
+     "true_shooting_pct": null,
      "small_sample": true
     },
     {
@@ -6078,7 +6078,7 @@
      "assists": 0.0,
      "steals": 0.0,
      "blocks": 0.0,
-     "true_shooting_pct": 0.0,
+     "true_shooting_pct": null,
      "small_sample": true
     }
    ]

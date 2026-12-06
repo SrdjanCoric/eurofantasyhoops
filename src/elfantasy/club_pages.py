@@ -119,11 +119,11 @@ AVERAGES = {
 LEADERS = ("pir", "points", "rebounds", "assists")
 
 
-def _true_shooting(lines: list[Line]) -> float:
-    """As ``all-players.json`` works it out: 0 when he tried no shot."""
+def _true_shooting(lines: list[Line]) -> float | None:
+    """As ``all-players.json`` works it out: None when he tried no shot, which has no percentage."""
     points = sum(l.points for l in lines)
     tries = sum(l.two_points_attempted + l.three_points_attempted + 0.44 * l.free_throws_attempted for l in lines)
-    return 100 * points / (2 * tries) if tries else 0.0
+    return 100 * points / (2 * tries) if tries else None
 
 
 def _row(code: str, lines: list[Line]) -> dict:

@@ -123,7 +123,7 @@
               "assists": {"$ref": "#/$defs/average"},
               "steals": {"$ref": "#/$defs/average"},
               "blocks": {"$ref": "#/$defs/average"},
-              "true_shooting_pct": {"type": ["number", "null"], "description": "points ÷ (2 × (field-goal attempts + 0.44 × free-throw attempts)) × 100 from season totals, 0 when he tried no shot; null when he has played no game."},
+              "true_shooting_pct": {"type": ["number", "null"], "description": "points ÷ (2 × (field-goal attempts + 0.44 × free-throw attempts)) × 100 from season totals; null when he tried no shot or has played no game, never 0."},
               "small_sample": {"type": "boolean", "description": "True when he has played fewer than 8 games."}
             }
           }
