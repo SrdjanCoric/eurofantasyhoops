@@ -15,6 +15,7 @@ from . import (
     api,
     config,
     fantasy,
+    fantasy_join,
     gamelog,
     overrides,
     preseason as preseason_stats,
@@ -436,6 +437,7 @@ def load(
     # Built from each game's box score, which is out within minutes; the
     # league's season table can trail a whole round behind.
     box_lines = gamelog.fetch(season, games, ttl=ttl) if season != stats_season else []
+    box_lines = gamelog.with_game_scores(box_lines, fantasy_join.line_points(season))
     current = gamelog.averages(box_lines, season) or ({
         row.player_code: row
         for row in _current_stats(season)

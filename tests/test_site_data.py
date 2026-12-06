@@ -20,7 +20,7 @@ import jsonschema
 import pytest
 import requests
 
-from elfantasy import analyze, api, cli, config, domestic, gamelog, identity, injury_list, playbyplay, shots, site_data
+from elfantasy import analyze, api, cli, config, domestic, fantasy_join, gamelog, identity, injury_list, playbyplay, shots, site_data
 from elfantasy.models import Game
 
 SAMPLES = Path(__file__).parent / "samples"
@@ -65,6 +65,8 @@ class League:
         self.season = "E2026"
         #: The cache lifetime each box-score read was asked for.
         self.ttls: list[int | None] = []
+        #: The fantasy game's own score of a line: (player code, round) -> points.
+        self.line_points: dict[tuple[str, int], float] = {}
 
     def rows(self, name: str, code: str) -> list[dict]:
         """The sample rows of ``name`` for player or game ``code``."""
@@ -92,6 +94,7 @@ def league(monkeypatch) -> League:
     monkeypatch.setattr(api, "get_json", get_json)
     monkeypatch.setattr(api, "get_player_stats", lambda *a, **k: [])
     monkeypatch.setattr(gamelog, "fetch", fetch)
+    monkeypatch.setattr(fantasy_join, "line_points", lambda *a, **k: dict(served.line_points))
     monkeypatch.setattr(
         shots, "fetch", lambda season, games, **kwargs: list(served.shots) if season == served.season else []
     )
@@ -669,3 +672,11 @@ def test_the_export_creates_changes_or_deletes_no_file_in_the_repository(league,
 
     assert snapshot(REPO) == before
     assert sorted(p.name for p in (tmp_path / "out").iterdir()) == TOP_LEVEL
+
+
+def test_the_games_own_score_of_a_line_is_the_fantasy_points_the_export_shows(league, tmp_path):
+    league.lines = [line("011196", "SAMPLE, PLAYER", "BAR", 1, 1)]
+    league.line_points = {("011196", 1): 8.0}
+    assert run(tmp_path) == 0
+    rows = {r["code"]: r for r in read(tmp_path, "all-players")["players"]}
+    assert rows["011196"]["fantasy_points"] == 8.0

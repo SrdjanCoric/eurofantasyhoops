@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import logging
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 
 from . import config
@@ -56,6 +56,8 @@ class Line:
     defensive_rebounds: float = 0.0
     #: None when the feed does not give it: 0 is a real plus-minus.
     plus_minus: float | None = None
+    #: The fantasy game's own score of this line, where it published one; None otherwise.
+    fantasy_points: float | None = None
 
     @property
     def played(self) -> bool:
@@ -63,8 +65,25 @@ class Line:
 
     @property
     def game_points(self) -> float:
-        """The fantasy game's score: PIR, plus a tenth of its size in a win."""
+        """The fantasy game's score: its own published score of the line when there is one,
+        otherwise its rule, PIR plus a tenth of its size in a win."""
+        if self.fantasy_points is not None:
+            return self.fantasy_points
         return self.pir + (abs(self.pir) * 0.1 if self.won else 0.0)
+
+
+def with_game_scores(lines: list[Line], scores: dict[tuple[str, int], float]) -> list[Line]:
+    """``lines`` with the fantasy game's own score set on every played line it scored.
+
+    ``scores`` maps (player code, round) to the game's points. The game sometimes scores a line
+    from a different count than the league's box score (a technical foul left out, say); its
+    own figure is what it paid, so it wins over the rule.
+    """
+    return [
+        replace(line, fantasy_points=float(scores[(line.player_code, line.round_number)]))
+        if line.played and (line.player_code, line.round_number) in scores else line
+        for line in lines
+    ]
 
 
 def _known(value) -> float | None:

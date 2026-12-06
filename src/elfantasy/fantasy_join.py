@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Iterable
 
 from . import identity, overrides, prices
@@ -79,6 +80,31 @@ def join(players: Iterable[Player]) -> dict[str, FantasyValues]:
                       "fantasy-positions.json, so he has no current price, ownership or points")
         out[player.code] = _values(fantasy_id, row, history)
     return out
+
+
+#: The fantasy game's own score of each line it published, by round and fantasy id.
+LINE_POINTS = overrides._DATA / "fantasy-line-points.json"
+
+
+def line_points(season: str, path: Path | None = None) -> dict[tuple[str, int], float]:
+    """(league player code, round) -> the game's own score of his line in ``season``, for every
+    published score whose fantasy id the identity file links to a league player. Empty without
+    the file or when it holds another season."""
+    path = path or LINE_POINTS
+    if not path.exists():
+        return {}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if doc.get("season") != season:
+        return {}
+    rounds = doc.get("rounds", {})
+    codes = {e["fantasy_id"]: e["code"] for e in identity.load_identity()["players"]
+             if e.get("fantasy_id") is not None}
+    return {
+        (codes[int(fantasy_id)], int(number)): float(points)
+        for number, scores in rounds.items()
+        for fantasy_id, points in scores.items()
+        if int(fantasy_id) in codes
+    }
 
 
 def _id(row: dict) -> int | None:

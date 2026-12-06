@@ -334,3 +334,18 @@ def test_every_earlier_value_of_a_sample_line_is_unchanged(read, sample, expecte
         assert line.opponent == ("ZAL" if line.home else "RED")
         assert line.won == (line.team_code == "ZAL")
         assert line.played
+
+
+def test_the_games_own_score_of_a_line_wins_over_the_rule():
+    # Game 1 in the official box score: Nwora 7 PIR in a loss, which the rule makes 7.0;
+    # the fantasy game scored the line 8 (it left his technical foul out).
+    lines = gamelog._live_lines(SAMPLE_GAME, _live_sample())
+    scored = _by_code(gamelog.with_game_scores(lines, {("013363", 1): 8, ("013363", 2): 3}))
+    assert scored["013363"].pir == 7 and scored["013363"].game_points == 8.0
+    # A line the game has no score for keeps the rule.
+    assert scored["000898"].game_points == pytest.approx(26.4)
+
+
+def test_the_games_own_score_is_not_set_on_a_line_not_played():
+    benched = _line("a", "X", "Y", 1, 0, minutes=0)
+    assert gamelog.with_game_scores([benched], {("a", 1): 5})[0].fantasy_points is None
