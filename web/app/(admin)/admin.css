@@ -40,3 +40,8 @@ button.x{padding:0;width:32px;height:34px;font-weight:500;color:var(--ink2)}
 .warn{color:var(--bad)}
 canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#000}
 #msg{min-height:1.4em;font-size:13px;color:var(--accent-text)}
+.pick{position:fixed;z-index:50;margin:0;padding:4px;list-style:none;max-height:min(360px,50vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #0008}
+.pick li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:14px}
+.pick li .m{color:var(--ink2);font-size:12px;white-space:nowrap}
+.pick li.on,.pick li:hover{background:var(--field)}
+.pick li.none{cursor:default;color:var(--ink2)}

@@ -144,7 +144,44 @@ export function cardTotals(card: TeamCard): CardTotals {
   const warnings: string[] = [];
   if (over) warnings.push("The team costs more than the budget.");
   if (card.cap < 0 || !card.S[card.cap]?.name) warnings.push("No captain is picked.");
+  const counts = positionCounts(card);
+  for (const pos of ["G", "F", "C"] as const) {
+    if (counts[pos] > POSITION_CAP[pos]) warnings.push(`Too many ${POSITION_PLURAL[pos]}: ${counts[pos]} (the game allows ${POSITION_CAP[pos]}).`);
+  }
+  for (const name of duplicateNames(card)) warnings.push(`${name} is in the team twice.`);
   return { used, budget, left, filled: slots.filter((s) => s.name).length, over, warnings };
+}
+
+/** The fantasy game's squad limits: 4 guards, 4 forwards, 2 centers (and one head coach). */
+export const POSITION_CAP = { G: 4, F: 4, C: 2 } as const;
+const POSITION_PLURAL = { G: "guards", F: "forwards", C: "centers" } as const;
+
+/** How many player slots (not the coach) hold a named player of each position. */
+export function positionCounts(card: TeamCard): Record<"G" | "F" | "C", number> {
+  const counts = { G: 0, F: 0, C: 0 };
+  for (const g of ["S", "X", "B"] as const) {
+    for (const s of card[g]) if (s.name.trim() && (s.pos === "G" || s.pos === "F" || s.pos === "C")) counts[s.pos] += 1;
+  }
+  return counts;
+}
+
+/** Player names (with club) that fill more than one player slot. */
+export function duplicateNames(card: TeamCard): string[] {
+  const seen = new Map<string, number>();
+  for (const g of ["S", "X", "B"] as const) {
+    for (const s of card[g]) {
+      const key = `${s.name.trim().toLowerCase()}|${s.club.trim().toUpperCase()}`;
+      if (s.name.trim()) seen.set(key, (seen.get(key) ?? 0) + 1);
+    }
+  }
+  const out: string[] = [];
+  for (const g of ["S", "X", "B"] as const) {
+    for (const s of card[g]) {
+      const key = `${s.name.trim().toLowerCase()}|${s.club.trim().toUpperCase()}`;
+      if ((seen.get(key) ?? 0) > 1 && !out.includes(s.name.trim())) out.push(s.name.trim());
+    }
+  }
+  return out;
 }
 
 /** "round-16-100-credit-team.png": round and title, lower case, each run of other characters one dash. */

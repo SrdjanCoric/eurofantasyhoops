@@ -14,6 +14,8 @@ import {
   type Slot,
   type TeamCard,
   type TeamCardData,
+  POSITION_CAP,
+  positionCounts,
 } from "@/lib/team-card";
 
 const fmt = (n: number) => (Math.round(n * 10) / 10).toFixed(1);
@@ -36,11 +38,28 @@ export function byPosition(players: PickOption[], pos: string): PickOption[] {
     .sort((a, b) => (Number.parseFloat(b.slot.cr) || 0) - (Number.parseFloat(a.slot.cr) || 0));
 }
 
-/** The pick list a name field uses: coaches for the coach slot, the slot's position when it has one, else everyone. */
-export function listFor(group: Group, pos: string): string {
-  if (group === "HC") return "dl-coaches";
-  return pos === "G" || pos === "F" || pos === "C" ? `dl-players-${pos}` : "dl-players";
+/**
+ * What a name field's dropdown offers: the coaches for the coach slot; otherwise the slot's position
+ * (everyone when it has none), most expensive first, without players already in another slot, and
+ * narrowed to names or club codes containing the typed text.
+ */
+export function pickList(
+  options: { players: PickOption[]; coaches: PickOption[] },
+  group: Group,
+  pos: string,
+  query: string,
+  taken: (o: PickOption) => boolean,
+): PickOption[] {
+  const base =
+    group === "HC"
+      ? options.coaches
+      : pos === "G" || pos === "F" || pos === "C"
+        ? byPosition(options.players, pos)
+        : options.players.slice().sort((a, b) => (Number.parseFloat(b.slot.cr) || 0) - (Number.parseFloat(a.slot.cr) || 0));
+  const q = query.trim().toLowerCase();
+  return base.filter((o) => !taken(o) && (!q || o.label.toLowerCase().includes(q)));
 }
+
 
 export default function TeamCardMaker({ players, coaches, example, asOf }: TeamCardData) {
   const [card, setCard] = useState<TeamCard>(example);
@@ -74,12 +93,24 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
       // A browser that refuses storage still gets a working form, only not kept between visits.
     }
   };
+  const [open, setOpen] = useState<{ g: Group; i: number; query: string; active: number; top: number; left: number; width: number } | null>(null);
+  const counts = positionCounts(card);
   const setSlot = (group: Group, i: number, slot: Slot) => change({ ...card, [group]: card[group].map((s, k) => (k === i ? slot : s)) });
 
   const typeName = (group: Group, i: number, value: string) => {
     const options: PickOption[] = group === "HC" ? coaches : players;
     const hit = options.find((o) => o.label.toLowerCase() === value.trim().toLowerCase());
     setSlot(group, i, hit ? { ...hit.slot } : { ...card[group][i], name: value });
+  };
+
+  /** A player already in a slot other than this one (picking him again would put him in the team twice). */
+  const takenElsewhere = (o: PickOption, group: Group, i: number) =>
+    group !== "HC" &&
+    (["S", "X", "B"] as const).some((g) => card[g].some((s, k) => !(g === group && k === i) && s.name === o.slot.name && s.club === o.slot.club));
+
+  const choose = (group: Group, i: number, o: PickOption) => {
+    setSlot(group, i, { ...o.slot, pos: group === "HC" ? o.slot.pos : o.slot.pos || card[group][i].pos });
+    setOpen(null);
   };
 
   const emptyOne = (group: Group, i: number) => {
@@ -135,7 +166,37 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
           );
           return (
             <Fragment key={i}>
-              {input("name", { placeholder: isHC ? "Coach name" : p.pos ? `${POS_NAME[p.pos] ?? "Player"} name or club` : "Player name or club", autoComplete: "off", list: listFor(g, p.pos) })}
+              {input("name", {
+                placeholder: isHC ? "Coach name" : p.pos ? `${POS_NAME[p.pos] ?? "Player"} name or club` : "Player name or club",
+                autoComplete: "off",
+                role: "combobox",
+                "aria-expanded": open?.g === g && open.i === i,
+                "aria-controls": "pick-list",
+                onFocus: (e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.select();
+                  setOpen({ g, i, query: "", active: 0, top: r.bottom + 4, left: r.left, width: Math.max(r.width, 300) });
+                },
+                onBlur: () => setOpen(null),
+                onInput: (e) => {
+                  const value = (e.target as HTMLInputElement).value;
+                  setOpen((o) => (o && o.g === g && o.i === i ? { ...o, query: value, active: 0 } : o));
+                },
+                onKeyDown: (e) => {
+                  if (!open || open.g !== g || open.i !== i) return;
+                  const list = pickList({ players, coaches }, g, p.pos, open.query, (o) => takenElsewhere(o, g, i));
+                  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    const step = e.key === "ArrowDown" ? 1 : -1;
+                    setOpen({ ...open, active: Math.min(Math.max(open.active + step, 0), Math.max(list.length - 1, 0)) });
+                  } else if (e.key === "Enter" && list[open.active]) {
+                    e.preventDefault();
+                    choose(g, i, list[open.active]);
+                  } else if (e.key === "Escape") {
+                    setOpen(null);
+                  }
+                },
+              })}
               {isHC ? (
                 <>
                   <div />
@@ -145,8 +206,8 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
                 <>
                   <select id={`${g}${i}-pos`} aria-label="position" value={p.pos} onChange={(e) => setSlot(g, i, { ...p, pos: e.target.value })}>
                     {p.pos === "" && <option value="">–</option>}
-                    {["G", "F", "C"].map((v) => (
-                      <option key={v} value={v}>
+                    {(["G", "F", "C"] as const).map((v) => (
+                      <option key={v} value={v} disabled={p.pos !== v && counts[v] >= POSITION_CAP[v]}>
                         {v}
                       </option>
                     ))}
@@ -192,7 +253,7 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
           <div>
             <h1>Team Card Maker</h1>
             <p>
-              Choose the slot&apos;s position first: the list then shows only that position, most expensive first. Type a name or a club code (e.g. MAD) and pick from the list. Club, number, position, credits and next game fill in by
+              Choose the slot&apos;s position first: the list then shows only that position, most expensive first, without players already in the team. Click a name field to see the list; type a name or club code to narrow it. The game&apos;s limits apply: 4 guards, 4 forwards, 2 centers, 1 coach. Type a name or a club code (e.g. MAD) and pick from the list. Club, number, position, credits and next game fill in by
               themselves. You can change any of them.
             </p>
           </div>
@@ -267,23 +328,30 @@ export default function TeamCardMaker({ players, coaches, example, asOf }: TeamC
           </div>
         </section>
       </main>
-      <datalist id="dl-players">
-        {players.map((o, i) => (
-          <option key={i} value={o.label} label={o.hint} />
-        ))}
-      </datalist>
-      {(["G", "F", "C"] as const).map((pos) => (
-        <datalist key={pos} id={`dl-players-${pos}`}>
-          {byPosition(players, pos).map((o, i) => (
-            <option key={i} value={o.label} label={o.hint} />
-          ))}
-        </datalist>
-      ))}
-      <datalist id="dl-coaches">
-        {coaches.map((o, i) => (
-          <option key={i} value={o.label} label={o.hint} />
-        ))}
-      </datalist>
+      {open && (() => {
+        const slot = card[open.g][open.i];
+        const list = pickList({ players, coaches }, open.g, slot.pos, open.query, (o) => takenElsewhere(o, open.g, open.i));
+        return (
+          <ul id="pick-list" role="listbox" className="pick" style={{ top: open.top, left: open.left, width: open.width }}>
+            {list.length === 0 && <li className="none">No player left to pick here.</li>}
+            {list.map((o, k) => (
+              <li
+                key={o.label}
+                role="option"
+                aria-selected={k === open.active}
+                className={k === open.active ? "on" : undefined}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  choose(open.g, open.i, o);
+                }}
+              >
+                <span className="n">{o.label}</span>
+                <span className="m">{o.hint}</span>
+              </li>
+            ))}
+          </ul>
+        );
+      })()}
     </>
   );
 }

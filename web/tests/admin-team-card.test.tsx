@@ -13,13 +13,15 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import TeamCardMaker, { byPosition, listFor } from "@/components/TeamCardMaker";
+import TeamCardMaker, { byPosition, pickList } from "@/components/TeamCardMaker";
 import { checkHtml } from "@/lib/check-html";
 import { MODE_INIT_SCRIPT } from "@/lib/theme";
 import type { SiteData } from "@/lib/site-data";
 import { drawCard } from "@/lib/team-card-draw";
 import {
   cardTotals,
+  duplicateNames,
+  positionCounts,
   creditsValue,
   emptyCard,
   fileName,
@@ -177,9 +179,11 @@ describe("the team card's data, read from the site data at build time", () => {
 });
 
 const slot = (name: string, cr: string, pos = "G"): Slot => ({ name, pos, no: "", club: "", cr, next: "" });
+/** A legal squad's positions in form order: 4 guards, 4 forwards, 2 centers. */
+const LEGAL_POSITIONS = ["G", "G", "F", "F", "C", "F", "G", "G", "F", "C"];
 /** A card with credits `crs` in the eleven slots, in form order: five starters, sixth man, four bench, coach. */
 function cardWith(crs: string[], edit: Partial<TeamCard> = {}): TeamCard {
-  const s = crs.map((cr, i) => slot(cr === "" && i % 2 ? "" : `P${i}`, cr));
+  const s = crs.map((cr, i) => slot(cr === "" && i % 2 ? "" : `P${i}`, cr, LEGAL_POSITIONS[i] ?? "G"));
   return { title: "", kicker: "", budget: "", cap: 0, S: s.slice(0, 5), X: s.slice(5, 6), B: s.slice(6, 10), HC: [{ ...s[10], pos: "HC" }], ...edit };
 }
 
@@ -391,6 +395,11 @@ describe("the card drawing", () => {
 
 const field = (id: string) => document.getElementById(id) as HTMLInputElement;
 const type = (id: string, value: string) => fireEvent.input(field(id), { target: { value } });
+/** Click into a name field and read its dropdown: each row's label and hint. */
+const dropdown = (id: string) => {
+  fireEvent.focus(field(id));
+  return [...document.querySelectorAll("#pick-list li[role=option]")].map((li) => [li.querySelector(".n")!.textContent, li.querySelector(".m")!.textContent]);
+};
 const saved = () => JSON.parse(localStorage.getItem("efh-team-card-v2")!) as TeamCard;
 const totalsText = () => document.getElementById("totals")!.textContent;
 const checksText = () => document.getElementById("checks")!.textContent;
@@ -435,14 +444,34 @@ describe("the Team Card Maker form", () => {
     expect([canvas.width, canvas.height]).toEqual([1080, 1350]);
   });
 
-  it("offers every player in the player slots and every coach in the coach slot, with the price as the hint", () => {
+  it("a name field's dropdown offers the slot's position, most expensive first, without players in other slots; the coach slot offers the coaches", () => {
     const { props } = renderMaker();
-    const s0pos = (document.getElementById("S0-pos") as HTMLSelectElement).value;
-    expect(field("S0-name").getAttribute("list")).toBe(s0pos ? `dl-players-${s0pos}` : "dl-players");
-    expect(field("HC0-name").getAttribute("list")).toBe("dl-coaches");
-    const options = (id: string) => [...document.querySelectorAll(`#${id} option`)].map((o) => [o.getAttribute("value"), o.getAttribute("label")]);
-    expect(options("dl-players")).toEqual(props.players.map((o) => [o.label, o.hint]));
-    expect(options("dl-coaches")).toEqual(props.coaches.map((o) => [o.label, o.hint]));
+    const pos = (document.getElementById("S0-pos") as HTMLSelectElement).value;
+    const onCard = new Set(
+      (["S", "X", "B"] as const).flatMap((g) =>
+        [0, 1, 2, 3, 4].filter((i) => document.getElementById(`${g}${i}-name`)).map((i) => `${field(`${g}${i}-name`).value}|${field(`${g}${i}-club`).value}`),
+      ),
+    );
+    const s0 = `${field("S0-name").value}|${field("S0-club").value}`;
+    const expected = byPosition(props.players, pos).filter((o) => { const k = `${o.slot.name}|${o.slot.club}`; return k === s0 || !onCard.has(k); });
+    expect(dropdown("S0-name")).toEqual(expected.map((o) => [o.label, o.hint]));
+    fireEvent.blur(field("S0-name"));
+    expect(document.getElementById("pick-list")).toBeNull();
+    expect(dropdown("HC0-name")).toEqual(props.coaches.map((o) => [o.label, o.hint]));
+  });
+
+  it("typing narrows the dropdown by name or club code, and clicking a row fills the slot", () => {
+    const { props } = renderMaker();
+    fireEvent.focus(field("S1-name"));
+    const club = props.players[0].slot.club;
+    type("S1-name", club);
+    const rows = [...document.querySelectorAll("#pick-list li[role=option] .n")].map((n) => n.textContent!);
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((r) => r.toLowerCase().includes(club.toLowerCase()))).toBe(true);
+    fireEvent.mouseDown(document.querySelector("#pick-list li[role=option]")!);
+    expect(field("S1-name").value).not.toBe(club);
+    expect(field("S1-club").value).toBe(club);
+    expect(document.getElementById("pick-list")).toBeNull();
   });
 
   it("opens with the example team on a first visit, and draws it", () => {
@@ -665,7 +694,8 @@ describe("the /admin/team-card/ page", () => {
       "Prices and next games come from the site data of 9 Jan 2027. Check them against the game before you post.",
     );
     expect(doc.querySelector("#f-kicker")!.getAttribute("value")).toBe("Round 18");
-    expect(doc.querySelector('#dl-players option[value="Kendrick Nunn (PAN)"]')!.getAttribute("label")).toBe("G · 14.9 cr");
+    // The name lists are built in the browser when a field is clicked, not written into the page.
+    expect(doc.querySelector("datalist")).toBeNull();
   });
 
   it("is not linked from the header or the footer, and is not in the sitemap", () => {
@@ -751,17 +781,64 @@ describe("picking a player by position", () => {
     expect(total).toBe(d.players.filter((o) => ["G", "F", "C"].includes(o.slot.pos)).length);
   });
 
-  it("a slot with a position uses that position's list; no position, everyone; the coach slot, coaches", () => {
-    expect(listFor("S", "G")).toBe("dl-players-G");
-    expect(listFor("B", "C")).toBe("dl-players-C");
-    expect(listFor("X", "")).toBe("dl-players");
-    expect(listFor("HC", "HC")).toBe("dl-coaches");
+  it("pickList: every player when the slot has no position, most expensive first; the typed text narrows it", () => {
+    const d = data();
+    const all = pickList(d, "X", "", "", () => false);
+    expect(all).toHaveLength(d.players.length);
+    const credits = all.map((o) => Number.parseFloat(o.slot.cr) || 0);
+    expect(credits).toEqual([...credits].sort((a, b) => b - a));
+    const q = d.players[0].slot.club.toLowerCase();
+    expect(pickList(d, "X", "", q, () => false).every((o) => o.label.toLowerCase().includes(q))).toBe(true);
+    expect(pickList(d, "HC", "HC", "", () => false)).toEqual(d.coaches);
+  });
+});
+
+describe("the game's squad limits on the card", () => {
+  const ELEVEN = ["14.9", "10.0", "13.5", "8.0", "12.9", "10.6", "9.5", "5.2", "5.2", "4.7", "5.3"];
+
+  it("a legal squad of 4 guards, 4 forwards and 2 centers gets no limit warning", () => {
+    const card = cardWith(ELEVEN);
+    expect(positionCounts(card)).toEqual({ G: 4, F: 4, C: 2 });
+    expect(cardTotals(card).warnings).toEqual([]);
   });
 
-  it("renders one list per position next to the full list", () => {
-    const { container } = renderMaker();
-    for (const id of ["dl-players", "dl-players-G", "dl-players-F", "dl-players-C", "dl-coaches"]) {
-      expect(container.querySelector(`datalist#${id}`)).not.toBeNull();
-    }
+  it("warns when a position goes over its limit", () => {
+    const card = cardWith(ELEVEN);
+    card.B[3] = { ...card.B[3], pos: "C" };
+    card.X[0] = { ...card.X[0], pos: "C" };
+    expect(positionCounts(card)).toEqual({ G: 4, F: 3, C: 3 });
+    expect(cardTotals(card).warnings).toContain("Too many centers: 3 (the game allows 2).");
+  });
+
+  it("warns when the same player is in two slots, and not for two players of the same name at different clubs", () => {
+    const card = cardWith(ELEVEN);
+    card.B[0] = { ...card.S[0] };
+    expect(duplicateNames(card)).toEqual(["P0"]);
+    expect(cardTotals(card).warnings).toContain("P0 is in the team twice.");
+    card.B[0] = { ...card.S[0], club: "OTHER" };
+    expect(duplicateNames(card)).toEqual([]);
+  });
+
+  it("disables a full position in the other slots' position menus, and drops picked players from the name lists", () => {
+    const { props } = renderMaker();
+    const g = byPosition(props.players, "G");
+    const c = byPosition(props.players, "C");
+    // Fill both center slots: S4 and B3 become centers with real centers picked.
+    fireEvent.change(document.getElementById("S4-pos")!, { target: { value: "C" } });
+    type("S4-name", c[0].label);
+    fireEvent.change(document.getElementById("B3-pos")!, { target: { value: "C" } });
+    type("B3-name", c[1].label);
+    const centerOption = (id: string) => document.querySelector(`#${id}-pos option[value="C"]`) as HTMLOptionElement;
+    expect(centerOption("S0").disabled).toBe(true);
+    expect(centerOption("S4").disabled).toBe(false);
+    const listed = (id: string) => dropdown(id).map(([label]) => label);
+    expect(listed("S0-name")).not.toContain(c[0].label);
+    fireEvent.blur(field("S0-name"));
+    fireEvent.change(document.getElementById("X0-pos")!, { target: { value: "C" } });
+    expect(listed("X0-name")).not.toContain(c[1].label);
+    fireEvent.blur(field("X0-name"));
+    expect(listed("S4-name")).toContain(c[0].label);
+    fireEvent.blur(field("S4-name"));
+    expect(g.length).toBeGreaterThan(0);
   });
 });
