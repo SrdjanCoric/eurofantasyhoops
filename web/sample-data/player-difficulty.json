@@ -1908,58 +1908,7 @@
   {
    "code": "004194",
    "average": 0.5,
-   "fixtures": [
-    {
-     "game_code": 159,
-     "round": 16,
-     "opponent": "BAR",
-     "home": true,
-     "level": 3,
-     "pct": 0,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 169,
-     "round": 17,
-     "opponent": "IST",
-     "home": false,
-     "level": 3,
-     "pct": -2,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 180,
-     "round": 18,
-     "opponent": "OLY",
-     "home": false,
-     "level": 5,
-     "pct": -10,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 182,
-     "round": 19,
-     "opponent": "HTA",
-     "home": false,
-     "level": 3,
-     "pct": -1,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 194,
-     "round": 20,
-     "opponent": "ZAL",
-     "home": true,
-     "level": 3,
-     "pct": -2,
-     "points": 0.0,
-     "reason": null
-    }
-   ]
+   "fixtures": []
   },
   {
    "code": "004508",
@@ -2300,58 +2249,7 @@
   {
    "code": "005596",
    "average": null,
-   "fixtures": [
-    {
-     "game_code": 157,
-     "round": 16,
-     "opponent": "RED",
-     "home": true,
-     "level": 3,
-     "pct": -3,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 162,
-     "round": 17,
-     "opponent": "DUB",
-     "home": true,
-     "level": 4,
-     "pct": -5,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 174,
-     "round": 18,
-     "opponent": "MAD",
-     "home": false,
-     "level": 3,
-     "pct": -1,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 188,
-     "round": 19,
-     "opponent": "ZAL",
-     "home": false,
-     "level": 3,
-     "pct": -2,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 192,
-     "round": 20,
-     "opponent": "BAS",
-     "home": false,
-     "level": 2,
-     "pct": 6,
-     "points": null,
-     "reason": null
-    }
-   ]
+   "fixtures": []
   },
   {
    "code": "005637",
@@ -2636,58 +2534,7 @@
   {
    "code": "005793",
    "average": 1.7,
-   "fixtures": [
-    {
-     "game_code": 159,
-     "round": 16,
-     "opponent": "BAR",
-     "home": true,
-     "level": 3,
-     "pct": 0,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 169,
-     "round": 17,
-     "opponent": "IST",
-     "home": false,
-     "level": 3,
-     "pct": -2,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 180,
-     "round": 18,
-     "opponent": "OLY",
-     "home": false,
-     "level": 5,
-     "pct": -10,
-     "points": -0.2,
-     "reason": null
-    },
-    {
-     "game_code": 182,
-     "round": 19,
-     "opponent": "HTA",
-     "home": false,
-     "level": 3,
-     "pct": -1,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 194,
-     "round": 20,
-     "opponent": "ZAL",
-     "home": true,
-     "level": 3,
-     "pct": -2,
-     "points": 0.0,
-     "reason": null
-    }
-   ]
+   "fixtures": []
   },
   {
    "code": "005844",
@@ -9860,58 +9707,7 @@
   {
    "code": "011948",
    "average": 0.7,
-   "fixtures": [
-    {
-     "game_code": 152,
-     "round": 16,
-     "opponent": "ZAL",
-     "home": false,
-     "level": 3,
-     "pct": -2,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 168,
-     "round": 17,
-     "opponent": "BAR",
-     "home": true,
-     "level": 3,
-     "pct": 0,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 177,
-     "round": 18,
-     "opponent": "PRS",
-     "home": true,
-     "level": 2,
-     "pct": 6,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 186,
-     "round": 19,
-     "opponent": "RED",
-     "home": false,
-     "level": 3,
-     "pct": -3,
-     "points": 0.0,
-     "reason": null
-    },
-    {
-     "game_code": 192,
-     "round": 20,
-     "opponent": "PAM",
-     "home": true,
-     "level": 3,
-     "pct": -2,
-     "points": 0.0,
-     "reason": null
-    }
-   ]
+   "fixtures": []
   },
   {
    "code": "011949",
@@ -11764,58 +11560,7 @@
   {
    "code": "012795",
    "average": null,
-   "fixtures": [
-    {
-     "game_code": 147,
-     "round": 15,
-     "opponent": "ZAL",
-     "home": false,
-     "level": 3,
-     "pct": -2,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 156,
-     "round": 16,
-     "opponent": "BES",
-     "home": true,
-     "level": 2,
-     "pct": 6,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 162,
-     "round": 17,
-     "opponent": "PAM",
-     "home": false,
-     "level": 3,
-     "pct": -2,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 172,
-     "round": 18,
-     "opponent": "ASV",
-     "home": false,
-     "level": 1,
-     "pct": 12,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 187,
-     "round": 19,
-     "opponent": "PAN",
-     "home": true,
-     "level": 5,
-     "pct": -11,
-     "points": null,
-     "reason": null
-    }
-   ]
+   "fixtures": []
   },
   {
    "code": "012796",
@@ -14116,58 +13861,7 @@
   {
    "code": "013943",
    "average": 2.3,
-   "fixtures": [
-    {
-     "game_code": 155,
-     "round": 16,
-     "opponent": "ULK",
-     "home": false,
-     "level": 5,
-     "pct": -10,
-     "points": -0.2,
-     "reason": null
-    },
-    {
-     "game_code": 169,
-     "round": 17,
-     "opponent": "PAR",
-     "home": true,
-     "level": 4,
-     "pct": -7,
-     "points": -0.2,
-     "reason": null
-    },
-    {
-     "game_code": 176,
-     "round": 18,
-     "opponent": "MIL",
-     "home": true,
-     "level": 2,
-     "pct": 2,
-     "points": 0.1,
-     "reason": null
-    },
-    {
-     "game_code": 189,
-     "round": 19,
-     "opponent": "TEL",
-     "home": false,
-     "level": 2,
-     "pct": 5,
-     "points": 0.1,
-     "reason": null
-    },
-    {
-     "game_code": 197,
-     "round": 20,
-     "opponent": "BAR",
-     "home": true,
-     "level": 3,
-     "pct": 0,
-     "points": 0.0,
-     "reason": null
-    }
-   ]
+   "fixtures": []
   },
   {
    "code": "014005",
@@ -19212,58 +18906,7 @@
   {
    "code": "015402",
    "average": null,
-   "fixtures": [
-    {
-     "game_code": 150,
-     "round": 15,
-     "opponent": "ASV",
-     "home": true,
-     "level": 1,
-     "pct": 12,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 160,
-     "round": 16,
-     "opponent": "PAN",
-     "home": false,
-     "level": 5,
-     "pct": -11,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 165,
-     "round": 17,
-     "opponent": "PRS",
-     "home": false,
-     "level": 2,
-     "pct": 6,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 180,
-     "round": 18,
-     "opponent": "PAR",
-     "home": true,
-     "level": 4,
-     "pct": -7,
-     "points": null,
-     "reason": null
-    },
-    {
-     "game_code": 184,
-     "round": 19,
-     "opponent": "MUN",
-     "home": false,
-     "level": 1,
-     "pct": 11,
-     "points": null,
-     "reason": null
-    }
-   ]
+   "fixtures": []
   },
   {
    "code": "015405",

@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Callable, Iterable, Mapping
 
@@ -125,6 +125,17 @@ def _clubs(state: LeagueState, table: list[dict]) -> list[dict]:
     ]
 
 
+def left_on(state: LeagueState, today: date) -> dict[str, date]:
+    """League code -> the day the league ended his registration at his club, for each player whose
+    only roster entry is no longer active and whose end date has passed: he is no club's player
+    any more, though players.json keeps the club he last played for."""
+    return {
+        p.code: p.end_date
+        for p in state.players
+        if p.code and not p.active and p.end_date is not None and p.end_date <= today
+    }
+
+
 def _people(state: LeagueState) -> list[tuple[str, str, str, str | None, str | None]]:
     """Who goes in players.json: (code, league spelling, club, position, shirt number).
 
@@ -143,10 +154,11 @@ def _people(state: LeagueState) -> list[tuple[str, str, str, str | None, str | N
     return [*people.values(), *latest.values()]
 
 
-def _players(state: LeagueState, entries: dict[str, dict], prices: dict[str, float | None]) -> list[dict]:
+def _players(state: LeagueState, entries: dict[str, dict], prices: dict[str, float | None],
+             left: dict[str, date]) -> list[dict]:
     """Every player of the league's people list; ``credits`` is his price in the fantasy game's
     current-round data, games played or not, None where the game lists none (or 0, which is no
-    price)."""
+    price); ``left_club_on`` the day he left his club (:func:`left_on`), or None."""
     return [
         {
             "code": code,
@@ -158,6 +170,7 @@ def _players(state: LeagueState, entries: dict[str, dict], prices: dict[str, flo
             "position": position,
             "shirt_number": shirt,
             "credits": prices.get(code) or None,
+            "left_club_on": left[code].isoformat() if code in left else None,
             "photo_file": None,
             "thumb_file": None,
         }
@@ -252,11 +265,14 @@ def build(
     )
     fantasy = _fantasy(state)
     prices = {c: v.price for c, v in fantasy.items()}
-    players = _players(state, entries, prices)
+    left = left_on(state, now.date())
+    players = _players(state, entries, prices, left)
     names = {p["code"]: p["name"] for p in players}
     clubs = _clubs(state, club_table)
-    people = [(code, spelling, club) for code, spelling, club, _, _ in _people(state)]
-    found = injury_list.readings(injuries, state.teams, state.players, state.games, state.gamelog, people)
+    # A player who has left his club is no club's player: no source can put him on its injury list.
+    people = [(code, spelling, club) for code, spelling, club, _, _ in _people(state) if code not in left]
+    rostered = [p for p in state.players if p.code not in left]
+    found = injury_list.readings(injuries, state.teams, rostered, state.games, state.gamelog, people)
     for line in injury_list.messages(found):
         say(line)
     injuries_doc = injury_list.build(found, state.games, names)

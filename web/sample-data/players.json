@@ -10,6 +10,7 @@
    "position": "Forward",
    "shirt_number": "11",
    "credits": 4.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -23,6 +24,7 @@
    "position": "Forward",
    "shirt_number": "33",
    "credits": 11.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -36,6 +38,7 @@
    "position": "Center",
    "shirt_number": "17",
    "credits": 16.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -49,6 +52,7 @@
    "position": "Forward",
    "shirt_number": "23",
    "credits": 9.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -62,6 +66,7 @@
    "position": "Forward",
    "shirt_number": "16",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -75,6 +80,7 @@
    "position": "Forward",
    "shirt_number": "11",
    "credits": 8.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -88,6 +94,7 @@
    "position": "Forward",
    "shirt_number": "17",
    "credits": 4.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -101,6 +108,7 @@
    "position": "Forward",
    "shirt_number": "5",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -114,6 +122,7 @@
    "position": "Guard",
    "shirt_number": "23",
    "credits": 4.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -127,6 +136,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 9.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -140,6 +150,7 @@
    "position": "Forward",
    "shirt_number": "40",
    "credits": 8.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -153,6 +164,7 @@
    "position": "Forward",
    "shirt_number": "92",
    "credits": 5.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -166,6 +178,7 @@
    "position": "Guard",
    "shirt_number": "22",
    "credits": 12.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -179,6 +192,7 @@
    "position": "Guard",
    "shirt_number": "7",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -192,6 +206,7 @@
    "position": "Forward",
    "shirt_number": "51",
    "credits": 6.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -205,6 +220,7 @@
    "position": "Forward",
    "shirt_number": "4",
    "credits": 7.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -218,6 +234,7 @@
    "position": "Guard",
    "shirt_number": "13",
    "credits": 9.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -231,6 +248,7 @@
    "position": "Center",
    "shirt_number": "5",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -244,6 +262,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -257,6 +276,7 @@
    "position": "Center",
    "shirt_number": "42",
    "credits": 4.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -270,6 +290,7 @@
    "position": "Forward",
    "shirt_number": "11",
    "credits": 4.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -283,6 +304,7 @@
    "position": "Forward",
    "shirt_number": "5",
    "credits": 14.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -296,6 +318,7 @@
    "position": "Forward",
    "shirt_number": "8",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -309,6 +332,7 @@
    "position": "Forward",
    "shirt_number": "14",
    "credits": 20.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -322,6 +346,7 @@
    "position": "Forward",
    "shirt_number": "23",
    "credits": 4.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -335,6 +360,7 @@
    "position": "Forward",
    "shirt_number": "50",
    "credits": 4.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -348,6 +374,7 @@
    "position": "Forward",
    "shirt_number": "6",
    "credits": 5.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -361,6 +388,7 @@
    "position": "Guard",
    "shirt_number": "6",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -374,6 +402,7 @@
    "position": "Center",
    "shirt_number": "26",
    "credits": 15.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -387,6 +416,7 @@
    "position": "Center",
    "shirt_number": "33",
    "credits": 12.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -400,6 +430,7 @@
    "position": "Center",
    "shirt_number": "32",
    "credits": 10.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -413,6 +444,7 @@
    "position": "Guard",
    "shirt_number": "23",
    "credits": 8.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -426,6 +458,7 @@
    "position": "Forward",
    "shirt_number": "13",
    "credits": 4.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -439,6 +472,7 @@
    "position": "Center",
    "shirt_number": "23",
    "credits": 10.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -452,6 +486,7 @@
    "position": "Center",
    "shirt_number": "77",
    "credits": 5.9,
+   "left_club_on": "2026-11-16",
    "photo_file": null,
    "thumb_file": null
   },
@@ -465,6 +500,7 @@
    "position": "Guard",
    "shirt_number": "13",
    "credits": 9.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -478,6 +514,7 @@
    "position": "Center",
    "shirt_number": "41",
    "credits": 10.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -491,6 +528,7 @@
    "position": "Guard",
    "shirt_number": "9",
    "credits": 4.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -504,6 +542,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -517,6 +556,7 @@
    "position": "Forward",
    "shirt_number": "21",
    "credits": 11.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -530,6 +570,7 @@
    "position": "Forward",
    "shirt_number": "4",
    "credits": 7.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -543,6 +584,7 @@
    "position": "Center",
    "shirt_number": "77",
    "credits": 5.0,
+   "left_club_on": "2026-11-19",
    "photo_file": null,
    "thumb_file": null
   },
@@ -556,6 +598,7 @@
    "position": "Center",
    "shirt_number": "10",
    "credits": 7.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -569,6 +612,7 @@
    "position": "Guard",
    "shirt_number": "21",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -582,6 +626,7 @@
    "position": "Forward",
    "shirt_number": "7",
    "credits": 5.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -595,6 +640,7 @@
    "position": "Forward",
    "shirt_number": "30",
    "credits": 6.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -608,6 +654,7 @@
    "position": "Center",
    "shirt_number": "22",
    "credits": 14.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -621,6 +668,7 @@
    "position": "Forward",
    "shirt_number": null,
    "credits": null,
+   "left_club_on": "2026-11-10",
    "photo_file": null,
    "thumb_file": null
   },
@@ -634,6 +682,7 @@
    "position": "Center",
    "shirt_number": "9",
    "credits": 5.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -647,6 +696,7 @@
    "position": "Guard",
    "shirt_number": "7",
    "credits": 12.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -660,6 +710,7 @@
    "position": "Forward",
    "shirt_number": "2",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -673,6 +724,7 @@
    "position": "Guard",
    "shirt_number": "55",
    "credits": 14.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -686,6 +738,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -699,6 +752,7 @@
    "position": "Forward",
    "shirt_number": "33",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -712,6 +766,7 @@
    "position": "Guard",
    "shirt_number": "44",
    "credits": 4.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -725,6 +780,7 @@
    "position": "Guard",
    "shirt_number": "7",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -738,6 +794,7 @@
    "position": "Guard",
    "shirt_number": "13",
    "credits": 11.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -751,6 +808,7 @@
    "position": "Guard",
    "shirt_number": "6",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -764,6 +822,7 @@
    "position": "Guard",
    "shirt_number": "5",
    "credits": 6.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -777,6 +836,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 5.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -790,6 +850,7 @@
    "position": "Guard",
    "shirt_number": "12",
    "credits": 9.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -803,6 +864,7 @@
    "position": "Guard",
    "shirt_number": "11",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -816,6 +878,7 @@
    "position": "Guard",
    "shirt_number": "66",
    "credits": 7.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -829,6 +892,7 @@
    "position": "Forward",
    "shirt_number": "32",
    "credits": 8.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -842,6 +906,7 @@
    "position": "Forward",
    "shirt_number": "35",
    "credits": 5.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -855,6 +920,7 @@
    "position": "Center",
    "shirt_number": "33",
    "credits": 7.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -868,6 +934,7 @@
    "position": "Forward",
    "shirt_number": "1",
    "credits": 12.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -881,6 +948,7 @@
    "position": "Guard",
    "shirt_number": "43",
    "credits": 4.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -894,6 +962,7 @@
    "position": "Guard",
    "shirt_number": "11",
    "credits": 4.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -907,6 +976,7 @@
    "position": "Guard",
    "shirt_number": "12",
    "credits": 13.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -920,6 +990,7 @@
    "position": "Guard",
    "shirt_number": "91",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -933,6 +1004,7 @@
    "position": "Guard",
    "shirt_number": "12",
    "credits": 5.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -946,6 +1018,7 @@
    "position": "Center",
    "shirt_number": "31",
    "credits": 7.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -959,6 +1032,7 @@
    "position": "Center",
    "shirt_number": "11",
    "credits": 8.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -972,6 +1046,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 11.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -985,6 +1060,7 @@
    "position": "Center",
    "shirt_number": "7",
    "credits": 6.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -998,6 +1074,7 @@
    "position": "Forward",
    "shirt_number": "8",
    "credits": 10.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1011,6 +1088,7 @@
    "position": "Forward",
    "shirt_number": "44",
    "credits": 8.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1024,6 +1102,7 @@
    "position": "Forward",
    "shirt_number": "12",
    "credits": 8.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1037,6 +1116,7 @@
    "position": "Guard",
    "shirt_number": "9",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1050,6 +1130,7 @@
    "position": "Guard",
    "shirt_number": "31",
    "credits": 8.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1063,6 +1144,7 @@
    "position": "Guard",
    "shirt_number": "7",
    "credits": 6.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1076,6 +1158,7 @@
    "position": "Center",
    "shirt_number": "22",
    "credits": 8.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1089,6 +1172,7 @@
    "position": "Center",
    "shirt_number": "16",
    "credits": 4.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1102,6 +1186,7 @@
    "position": "Forward",
    "shirt_number": "7",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1115,6 +1200,7 @@
    "position": "Forward",
    "shirt_number": "19",
    "credits": 4.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1128,6 +1214,7 @@
    "position": "Forward",
    "shirt_number": "31",
    "credits": 13.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1141,6 +1228,7 @@
    "position": "Forward",
    "shirt_number": "44",
    "credits": 5.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1154,6 +1242,7 @@
    "position": "Forward",
    "shirt_number": "17",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1167,6 +1256,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 6.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1180,6 +1270,7 @@
    "position": "Forward",
    "shirt_number": "7",
    "credits": 4.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1193,6 +1284,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 13.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1206,6 +1298,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 8.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1219,6 +1312,7 @@
    "position": "Guard",
    "shirt_number": "12",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1232,6 +1326,7 @@
    "position": "Forward",
    "shirt_number": "72",
    "credits": 4.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1245,6 +1340,7 @@
    "position": "Guard",
    "shirt_number": "32",
    "credits": 11.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1258,6 +1354,7 @@
    "position": "Forward",
    "shirt_number": "97",
    "credits": 5.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1271,6 +1368,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 5.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1284,6 +1382,7 @@
    "position": "Guard",
    "shirt_number": "23",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1297,6 +1396,7 @@
    "position": "Center",
    "shirt_number": "22",
    "credits": 6.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1310,6 +1410,7 @@
    "position": "Forward",
    "shirt_number": "10",
    "credits": 13.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1323,6 +1424,7 @@
    "position": "Center",
    "shirt_number": "34",
    "credits": 6.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1336,6 +1438,7 @@
    "position": "Forward",
    "shirt_number": "9",
    "credits": 5.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1349,6 +1452,7 @@
    "position": "Center",
    "shirt_number": "93",
    "credits": 6.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1362,6 +1466,7 @@
    "position": "Forward",
    "shirt_number": "25",
    "credits": 9.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1375,6 +1480,7 @@
    "position": "Guard",
    "shirt_number": "44",
    "credits": 6.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1388,6 +1494,7 @@
    "position": "Guard",
    "shirt_number": "5",
    "credits": 5.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1401,6 +1508,7 @@
    "position": "Forward",
    "shirt_number": "11",
    "credits": 12.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1414,6 +1522,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 8.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1427,6 +1536,7 @@
    "position": "Forward",
    "shirt_number": "16",
    "credits": 12.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1440,6 +1550,7 @@
    "position": "Forward",
    "shirt_number": "14",
    "credits": 6.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1453,6 +1564,7 @@
    "position": "Forward",
    "shirt_number": "21",
    "credits": 8.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1466,6 +1578,7 @@
    "position": "Center",
    "shirt_number": "21",
    "credits": 9.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1479,6 +1592,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 9.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1492,6 +1606,7 @@
    "position": "Forward",
    "shirt_number": "44",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1505,6 +1620,7 @@
    "position": "Guard",
    "shirt_number": "7",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1518,6 +1634,7 @@
    "position": "Guard",
    "shirt_number": "21",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1531,6 +1648,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 7.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1544,6 +1662,7 @@
    "position": "Guard",
    "shirt_number": "9",
    "credits": 8.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1557,6 +1676,7 @@
    "position": "Forward",
    "shirt_number": "35",
    "credits": 6.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1570,6 +1690,7 @@
    "position": "Forward",
    "shirt_number": "9",
    "credits": 7.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1583,6 +1704,7 @@
    "position": "Center",
    "shirt_number": "23",
    "credits": 9.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1596,6 +1718,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 11.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1609,6 +1732,7 @@
    "position": "Forward",
    "shirt_number": "50",
    "credits": 10.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1622,6 +1746,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 17.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1635,6 +1760,7 @@
    "position": "Guard",
    "shirt_number": "22",
    "credits": 11.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1648,6 +1774,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 13.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1661,6 +1788,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 13.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1674,6 +1802,7 @@
    "position": "Guard",
    "shirt_number": "8",
    "credits": 6.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1687,6 +1816,7 @@
    "position": "Guard",
    "shirt_number": "8",
    "credits": 13.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1700,6 +1830,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 4.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1713,6 +1844,7 @@
    "position": "Guard",
    "shirt_number": "9",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1726,6 +1858,7 @@
    "position": "Guard",
    "shirt_number": "17",
    "credits": 4.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1739,6 +1872,7 @@
    "position": "Guard",
    "shirt_number": "23",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1752,6 +1886,7 @@
    "position": "Forward",
    "shirt_number": "28",
    "credits": 12.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1765,6 +1900,7 @@
    "position": "Center",
    "shirt_number": "13",
    "credits": 8.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1778,6 +1914,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 7.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1791,6 +1928,7 @@
    "position": "Forward",
    "shirt_number": "4",
    "credits": 8.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1804,6 +1942,7 @@
    "position": "Forward",
    "shirt_number": "20",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1817,6 +1956,7 @@
    "position": "Center",
    "shirt_number": "13",
    "credits": 10.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1830,6 +1970,7 @@
    "position": "Forward",
    "shirt_number": "41",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1843,6 +1984,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 11.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1856,6 +1998,7 @@
    "position": "Forward",
    "shirt_number": "8",
    "credits": 6.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1869,6 +2012,7 @@
    "position": "Guard",
    "shirt_number": "8",
    "credits": 4.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1882,6 +2026,7 @@
    "position": "Guard",
    "shirt_number": "23",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1895,6 +2040,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 7.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1908,6 +2054,7 @@
    "position": "Guard",
    "shirt_number": "26",
    "credits": 10.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1921,6 +2068,7 @@
    "position": "Guard",
    "shirt_number": "13",
    "credits": 7.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1934,6 +2082,7 @@
    "position": "Forward",
    "shirt_number": "17",
    "credits": 4.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1947,6 +2096,7 @@
    "position": "Center",
    "shirt_number": "0",
    "credits": 7.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1960,6 +2110,7 @@
    "position": "Guard",
    "shirt_number": "45",
    "credits": 6.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1973,6 +2124,7 @@
    "position": "Forward",
    "shirt_number": "30",
    "credits": 11.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1986,6 +2138,7 @@
    "position": "Center",
    "shirt_number": "45",
    "credits": 10.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -1999,6 +2152,7 @@
    "position": "Center",
    "shirt_number": "32",
    "credits": 11.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2012,6 +2166,7 @@
    "position": "Guard",
    "shirt_number": "22",
    "credits": 7.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2025,6 +2180,7 @@
    "position": "Guard",
    "shirt_number": "22",
    "credits": 8.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2038,6 +2194,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2051,6 +2208,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 11.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2064,6 +2222,7 @@
    "position": "Center",
    "shirt_number": "41",
    "credits": 7.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2077,6 +2236,7 @@
    "position": "Forward",
    "shirt_number": "1",
    "credits": 11.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2090,6 +2250,7 @@
    "position": "Guard",
    "shirt_number": "34",
    "credits": 7.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2103,6 +2264,7 @@
    "position": "Center",
    "shirt_number": "9",
    "credits": 11.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2116,6 +2278,7 @@
    "position": "Forward",
    "shirt_number": "4",
    "credits": 8.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2129,6 +2292,7 @@
    "position": "Forward",
    "shirt_number": "1",
    "credits": 8.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2142,6 +2306,7 @@
    "position": "Guard",
    "shirt_number": "24",
    "credits": 10.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2155,6 +2320,7 @@
    "position": "Center",
    "shirt_number": "35",
    "credits": 10.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2168,6 +2334,7 @@
    "position": "Forward",
    "shirt_number": "3",
    "credits": 14.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2181,6 +2348,7 @@
    "position": "Guard",
    "shirt_number": "11",
    "credits": 8.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2194,6 +2362,7 @@
    "position": "Center",
    "shirt_number": "52",
    "credits": 8.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2207,6 +2376,7 @@
    "position": "Guard",
    "shirt_number": "5",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2220,6 +2390,7 @@
    "position": "Forward",
    "shirt_number": "45",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2233,6 +2404,7 @@
    "position": "Center",
    "shirt_number": "21",
    "credits": 6.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2246,6 +2418,7 @@
    "position": "Center",
    "shirt_number": "3",
    "credits": 6.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2259,6 +2432,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 8.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2272,6 +2446,7 @@
    "position": "Forward",
    "shirt_number": "14",
    "credits": 6.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2285,6 +2460,7 @@
    "position": "Center",
    "shirt_number": "55",
    "credits": 5.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2298,6 +2474,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": null,
+   "left_club_on": "2026-10-15",
    "photo_file": null,
    "thumb_file": null
   },
@@ -2311,6 +2488,7 @@
    "position": "Forward",
    "shirt_number": "34",
    "credits": 4.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2324,6 +2502,7 @@
    "position": "Forward",
    "shirt_number": "77",
    "credits": 6.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2337,6 +2516,7 @@
    "position": "Center",
    "shirt_number": "88",
    "credits": 10.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2350,6 +2530,7 @@
    "position": "Forward",
    "shirt_number": "37",
    "credits": 7.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2363,6 +2544,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 11.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2376,6 +2558,7 @@
    "position": "Forward",
    "shirt_number": "3",
    "credits": 9.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2389,6 +2572,7 @@
    "position": "Center",
    "shirt_number": "51",
    "credits": 6.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2402,6 +2586,7 @@
    "position": "Guard",
    "shirt_number": "22",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2415,6 +2600,7 @@
    "position": "Guard",
    "shirt_number": "39",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2428,6 +2614,7 @@
    "position": "Forward",
    "shirt_number": "95",
    "credits": 14.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2441,6 +2628,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2454,6 +2642,7 @@
    "position": "Center",
    "shirt_number": "15",
    "credits": 8.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2467,6 +2656,7 @@
    "position": "Forward",
    "shirt_number": "44",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2480,6 +2670,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 6.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2493,6 +2684,7 @@
    "position": "Guard",
    "shirt_number": "44",
    "credits": 6.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2506,6 +2698,7 @@
    "position": "Guard",
    "shirt_number": "25",
    "credits": 11.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2519,6 +2712,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 17.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2532,6 +2726,7 @@
    "position": "Forward",
    "shirt_number": "17",
    "credits": 10.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2545,6 +2740,7 @@
    "position": "Forward",
    "shirt_number": "3",
    "credits": 8.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2558,6 +2754,7 @@
    "position": "Guard",
    "shirt_number": "7",
    "credits": 6.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2571,6 +2768,7 @@
    "position": "Forward",
    "shirt_number": "20",
    "credits": 5.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2584,6 +2782,7 @@
    "position": "Forward",
    "shirt_number": "10",
    "credits": 5.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2597,6 +2796,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 16.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2610,6 +2810,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 8.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2623,6 +2824,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 9.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2636,6 +2838,7 @@
    "position": "Forward",
    "shirt_number": "24",
    "credits": 6.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2649,6 +2852,7 @@
    "position": "Forward",
    "shirt_number": "41",
    "credits": 9.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2662,6 +2866,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 9.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2675,6 +2880,7 @@
    "position": "Forward",
    "shirt_number": "24",
    "credits": 8.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2688,6 +2894,7 @@
    "position": "Forward",
    "shirt_number": "3",
    "credits": 8.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2701,6 +2908,7 @@
    "position": "Guard",
    "shirt_number": "15",
    "credits": 5.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2714,6 +2922,7 @@
    "position": "Guard",
    "shirt_number": "25",
    "credits": 14.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2727,6 +2936,7 @@
    "position": "Center",
    "shirt_number": "25",
    "credits": 13.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2740,6 +2950,7 @@
    "position": "Forward",
    "shirt_number": "1",
    "credits": 5.0,
+   "left_club_on": "2026-12-03",
    "photo_file": null,
    "thumb_file": null
   },
@@ -2753,6 +2964,7 @@
    "position": "Center",
    "shirt_number": "17",
    "credits": 15.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2766,6 +2978,7 @@
    "position": "Guard",
    "shirt_number": "30",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2779,6 +2992,7 @@
    "position": "Guard",
    "shirt_number": "42",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2792,6 +3006,7 @@
    "position": "Center",
    "shirt_number": "5",
    "credits": 15.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2805,6 +3020,7 @@
    "position": "Center",
    "shirt_number": "41",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2818,6 +3034,7 @@
    "position": "Forward",
    "shirt_number": "5",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2831,6 +3048,7 @@
    "position": "Guard",
    "shirt_number": "13",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2844,6 +3062,7 @@
    "position": "Guard",
    "shirt_number": "4",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2857,6 +3076,7 @@
    "position": "Guard",
    "shirt_number": "5",
    "credits": 8.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2870,6 +3090,7 @@
    "position": "Forward",
    "shirt_number": "0",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2883,6 +3104,7 @@
    "position": "Center",
    "shirt_number": "50",
    "credits": 10.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2896,6 +3118,7 @@
    "position": "Forward",
    "shirt_number": "12",
    "credits": 6.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2909,6 +3132,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 8.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2922,6 +3146,7 @@
    "position": "Center",
    "shirt_number": "21",
    "credits": 7.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2935,6 +3160,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 7.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2948,6 +3174,7 @@
    "position": "Forward",
    "shirt_number": "33",
    "credits": 13.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2961,6 +3188,7 @@
    "position": "Guard",
    "shirt_number": "11",
    "credits": 8.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2974,6 +3202,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 15.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -2987,6 +3216,7 @@
    "position": "Guard",
    "shirt_number": "4",
    "credits": 10.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3000,6 +3230,7 @@
    "position": "Forward",
    "shirt_number": "4",
    "credits": 4.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3013,6 +3244,7 @@
    "position": "Center",
    "shirt_number": "35",
    "credits": 8.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3026,6 +3258,7 @@
    "position": "Guard",
    "shirt_number": "94",
    "credits": 10.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3039,6 +3272,7 @@
    "position": "Forward",
    "shirt_number": "11",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3052,6 +3286,7 @@
    "position": "Center",
    "shirt_number": "32",
    "credits": 8.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3065,6 +3300,7 @@
    "position": "Guard",
    "shirt_number": "12",
    "credits": 10.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3078,6 +3314,7 @@
    "position": "Center",
    "shirt_number": "6",
    "credits": 5.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3091,6 +3328,7 @@
    "position": "Guard",
    "shirt_number": "7",
    "credits": 7.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3104,6 +3342,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 9.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3117,6 +3356,7 @@
    "position": "Guard",
    "shirt_number": "4",
    "credits": 11.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3130,6 +3370,7 @@
    "position": "Guard",
    "shirt_number": "16",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3143,6 +3384,7 @@
    "position": "Forward",
    "shirt_number": "2",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3156,6 +3398,7 @@
    "position": "Center",
    "shirt_number": "1",
    "credits": 8.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3169,6 +3412,7 @@
    "position": "Guard",
    "shirt_number": "37",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3182,6 +3426,7 @@
    "position": "Forward",
    "shirt_number": "11",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3195,6 +3440,7 @@
    "position": "Forward",
    "shirt_number": "17",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3208,6 +3454,7 @@
    "position": "Center",
    "shirt_number": "20",
    "credits": 10.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3221,6 +3468,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 9.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3234,6 +3482,7 @@
    "position": "Center",
    "shirt_number": "2",
    "credits": 5.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3247,6 +3496,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 9.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3260,6 +3510,7 @@
    "position": "Forward",
    "shirt_number": "14",
    "credits": 9.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3273,6 +3524,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 8.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3286,6 +3538,7 @@
    "position": "Guard",
    "shirt_number": "11",
    "credits": 7.6,
+   "left_club_on": "2026-12-01",
    "photo_file": null,
    "thumb_file": null
   },
@@ -3299,6 +3552,7 @@
    "position": "Forward",
    "shirt_number": "21",
    "credits": 8.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3312,6 +3566,7 @@
    "position": "Forward",
    "shirt_number": "8",
    "credits": 8.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3325,6 +3580,7 @@
    "position": "Guard",
    "shirt_number": "5",
    "credits": 12.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3338,6 +3594,7 @@
    "position": "Forward",
    "shirt_number": "11",
    "credits": 8.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3351,6 +3608,7 @@
    "position": "Center",
    "shirt_number": "13",
    "credits": 9.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3364,6 +3622,7 @@
    "position": "Forward",
    "shirt_number": "22",
    "credits": 7.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3377,6 +3636,7 @@
    "position": "Center",
    "shirt_number": "5",
    "credits": 5.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3390,6 +3650,7 @@
    "position": "Forward",
    "shirt_number": "25",
    "credits": 5.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3403,6 +3664,7 @@
    "position": "Center",
    "shirt_number": "21",
    "credits": 7.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3416,6 +3678,7 @@
    "position": "Center",
    "shirt_number": "15",
    "credits": 6.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3429,6 +3692,7 @@
    "position": "Guard",
    "shirt_number": "11",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3442,6 +3706,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3455,6 +3720,7 @@
    "position": "Center",
    "shirt_number": "88",
    "credits": 8.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3468,6 +3734,7 @@
    "position": "Forward",
    "shirt_number": "13",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3481,6 +3748,7 @@
    "position": "Forward",
    "shirt_number": "6",
    "credits": 5.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3494,6 +3762,7 @@
    "position": "Center",
    "shirt_number": "31",
    "credits": 12.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3507,6 +3776,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": 5.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3520,6 +3790,7 @@
    "position": "Forward",
    "shirt_number": "4",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3533,6 +3804,7 @@
    "position": "Guard",
    "shirt_number": "21",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3546,6 +3818,7 @@
    "position": "Guard",
    "shirt_number": "8",
    "credits": 13.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3559,6 +3832,7 @@
    "position": "Forward",
    "shirt_number": "10",
    "credits": 9.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3572,6 +3846,7 @@
    "position": "Forward",
    "shirt_number": "0",
    "credits": 7.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3585,6 +3860,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 8.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3598,6 +3874,7 @@
    "position": "Guard",
    "shirt_number": "6",
    "credits": 8.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3611,6 +3888,7 @@
    "position": "Forward",
    "shirt_number": "12",
    "credits": 7.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3624,6 +3902,7 @@
    "position": "Guard",
    "shirt_number": "8",
    "credits": 9.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3637,6 +3916,7 @@
    "position": "Guard",
    "shirt_number": "10",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3650,6 +3930,7 @@
    "position": "Forward",
    "shirt_number": "20",
    "credits": 10.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3663,6 +3944,7 @@
    "position": "Guard",
    "shirt_number": "22",
    "credits": 9.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3676,6 +3958,7 @@
    "position": "Forward",
    "shirt_number": "24",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3689,6 +3972,7 @@
    "position": "Center",
    "shirt_number": "30",
    "credits": 5.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3702,6 +3986,7 @@
    "position": "Forward",
    "shirt_number": "13",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3715,6 +4000,7 @@
    "position": "Forward",
    "shirt_number": "93",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3728,6 +4014,7 @@
    "position": "Guard",
    "shirt_number": "34",
    "credits": 7.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3741,6 +4028,7 @@
    "position": "Forward",
    "shirt_number": "5",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3754,6 +4042,7 @@
    "position": "Guard",
    "shirt_number": "27",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3767,6 +4056,7 @@
    "position": "Guard",
    "shirt_number": "15",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3780,6 +4070,7 @@
    "position": "Forward",
    "shirt_number": "9",
    "credits": 8.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3793,6 +4084,7 @@
    "position": "Guard",
    "shirt_number": "42",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3806,6 +4098,7 @@
    "position": "Guard",
    "shirt_number": "43",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3819,6 +4112,7 @@
    "position": "Center",
    "shirt_number": "16",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3832,6 +4126,7 @@
    "position": "Guard",
    "shirt_number": "7",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3845,6 +4140,7 @@
    "position": "Center",
    "shirt_number": "17",
    "credits": null,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3858,6 +4154,7 @@
    "position": "Center",
    "shirt_number": "24",
    "credits": 8.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3871,6 +4168,7 @@
    "position": "Guard",
    "shirt_number": "6",
    "credits": 4.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3884,6 +4182,7 @@
    "position": "Forward",
    "shirt_number": "3",
    "credits": 9.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3897,6 +4196,7 @@
    "position": "Forward",
    "shirt_number": "9",
    "credits": 8.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3910,6 +4210,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 7.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3923,6 +4224,7 @@
    "position": "Guard",
    "shirt_number": "5",
    "credits": 9.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3936,6 +4238,7 @@
    "position": "Guard",
    "shirt_number": "12",
    "credits": 6.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3949,6 +4252,7 @@
    "position": "Guard",
    "shirt_number": "8",
    "credits": 9.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3962,6 +4266,7 @@
    "position": "Center",
    "shirt_number": "34",
    "credits": 8.6,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3975,6 +4280,7 @@
    "position": "Forward",
    "shirt_number": "16",
    "credits": 6.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -3988,6 +4294,7 @@
    "position": "Guard",
    "shirt_number": "20",
    "credits": 6.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4001,6 +4308,7 @@
    "position": "Guard",
    "shirt_number": "7",
    "credits": 4.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4014,6 +4322,7 @@
    "position": "Guard",
    "shirt_number": "5",
    "credits": 8.7,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4027,6 +4336,7 @@
    "position": "Forward",
    "shirt_number": "0",
    "credits": 7.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4040,6 +4350,7 @@
    "position": "Guard",
    "shirt_number": "24",
    "credits": 6.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4053,6 +4364,7 @@
    "position": "Forward",
    "shirt_number": "2",
    "credits": 7.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4066,6 +4378,7 @@
    "position": "Guard",
    "shirt_number": "24",
    "credits": 8.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4079,6 +4392,7 @@
    "position": "Forward",
    "shirt_number": "45",
    "credits": 8.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4092,6 +4406,7 @@
    "position": "Guard",
    "shirt_number": "0",
    "credits": 8.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4105,6 +4420,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 9.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4118,6 +4434,7 @@
    "position": "Guard",
    "shirt_number": "17",
    "credits": 7.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4131,6 +4448,7 @@
    "position": "Guard",
    "shirt_number": "2",
    "credits": 5.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4144,6 +4462,7 @@
    "position": "Center",
    "shirt_number": "30",
    "credits": 7.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4157,6 +4476,7 @@
    "position": "Center",
    "shirt_number": "29",
    "credits": 5.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4170,6 +4490,7 @@
    "position": "Forward",
    "shirt_number": "2",
    "credits": 8.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4183,6 +4504,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 7.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4196,6 +4518,7 @@
    "position": "Forward",
    "shirt_number": "13",
    "credits": 6.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4209,6 +4532,7 @@
    "position": "Forward",
    "shirt_number": "20",
    "credits": 7.9,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4222,6 +4546,7 @@
    "position": "Forward",
    "shirt_number": "24",
    "credits": 6.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4235,6 +4560,7 @@
    "position": "Guard",
    "shirt_number": "9",
    "credits": 8.8,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4248,6 +4574,7 @@
    "position": "Forward",
    "shirt_number": "0",
    "credits": 7.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4261,6 +4588,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 5.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4274,6 +4602,7 @@
    "position": "Forward",
    "shirt_number": "7",
    "credits": 9.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4287,6 +4616,7 @@
    "position": "Guard",
    "shirt_number": "12",
    "credits": 4.0,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4300,6 +4630,7 @@
    "position": "Forward",
    "shirt_number": "24",
    "credits": 9.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4313,6 +4644,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 5.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4326,6 +4658,7 @@
    "position": "Guard",
    "shirt_number": "3",
    "credits": 9.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4339,6 +4672,7 @@
    "position": "Guard",
    "shirt_number": "8",
    "credits": 12.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4352,6 +4686,7 @@
    "position": "Guard",
    "shirt_number": "25",
    "credits": 9.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4365,6 +4700,7 @@
    "position": "Guard",
    "shirt_number": "51",
    "credits": 9.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4378,6 +4714,7 @@
    "position": "Forward",
    "shirt_number": "99",
    "credits": 9.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4391,6 +4728,7 @@
    "position": "Forward",
    "shirt_number": "1",
    "credits": 10.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4404,6 +4742,7 @@
    "position": "Guard",
    "shirt_number": "1",
    "credits": 6.5,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4417,6 +4756,7 @@
    "position": "Center",
    "shirt_number": "35",
    "credits": 10.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4430,6 +4770,7 @@
    "position": "Guard",
    "shirt_number": "12",
    "credits": 6.2,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4443,6 +4784,7 @@
    "position": "Center",
    "shirt_number": "40",
    "credits": 4.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4456,6 +4798,7 @@
    "position": "Forward",
    "shirt_number": "8",
    "credits": 7.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4469,6 +4812,7 @@
    "position": "Forward",
    "shirt_number": "55",
    "credits": null,
+   "left_club_on": "2026-11-30",
    "photo_file": null,
    "thumb_file": null
   },
@@ -4482,6 +4826,7 @@
    "position": "Center",
    "shirt_number": "16",
    "credits": 8.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4495,6 +4840,7 @@
    "position": "Center",
    "shirt_number": "44",
    "credits": 8.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4508,6 +4854,7 @@
    "position": "Center",
    "shirt_number": "12",
    "credits": 7.4,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4521,6 +4868,7 @@
    "position": "Guard",
    "shirt_number": "9",
    "credits": 5.1,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   },
@@ -4534,6 +4882,7 @@
    "position": "Guard",
    "shirt_number": "23",
    "credits": 4.3,
+   "left_club_on": null,
    "photo_file": null,
    "thumb_file": null
   }

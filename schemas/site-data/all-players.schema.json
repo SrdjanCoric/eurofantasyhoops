@@ -251,7 +251,7 @@
               "null"
             ],
             "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
-            "description": "UTC tip-off of his club's earliest unplayed game that has a known tip-off, or null when there is none."
+            "description": "UTC tip-off of his club's earliest unplayed game that has a known tip-off, or null when there is none or he has left his club (players.json left_club_on)."
           },
           "status": {
             "enum": [

@@ -137,6 +137,7 @@ def get_players(season: str = config.CURRENT_SEASON) -> list[Player]:
                 height=person.get("height"),
                 age=_age_from(person.get("birthDate")),
                 active=bool(row.get("active", True)),
+                end_date=end.date() if (end := _parse_date(row.get("endDate"))) else None,
                 # The feed sends weight 0 for people it has no weight for.
                 weight=person.get("weight") or None,
                 birth_date=birth.date() if birth else None,

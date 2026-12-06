@@ -543,6 +543,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .dt.sticky th:first-child,.dt.sticky td:first-child{position:sticky;left:0;z-index:1}
 .dt.sticky td:first-child{background:var(--card);box-shadow:7px 0 9px -7px var(--line2)}
 .dt .who.end{justify-content:flex-end}
+.dt .who .left-club{font-size:10px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.3px}
 .players-section{margin-top:14px}
 .players-head{margin-bottom:10px}
 .players-title{color:var(--accent-text);font-size:22px}

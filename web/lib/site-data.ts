@@ -28,6 +28,8 @@ export type Player = {
   thumb_file: string | null;
   /** His price in the fantasy game's current-round data, played or not; null when it lists none. */
   credits: number | null;
+  /** The day (YYYY-MM-DD) the league ended his registration at `club`, the club he last played for; null while he is there. */
+  left_club_on: string | null;
 };
 export type Game = {
   id: string;

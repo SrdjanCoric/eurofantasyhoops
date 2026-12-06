@@ -213,6 +213,30 @@ describe("the status pill and the Next game column", () => {
   });
 });
 
+describe("a player who has left his club", () => {
+  // Markus Howard: the league ended his registration at Baskonia on 15 October (players.json
+  // left_club_on). He is no club's player: no next game, no fixtures, and his old club says "left".
+  const HOWARD = "011948";
+
+  it("shows his old club marked left, with no next game and no Opp D", () => {
+    const row = props().rows.find((r) => r.code === HOWARD)!;
+    expect(row.left).toBe(true);
+    expect(row.nextGame).toBeNull();
+    expect(row.oppD).toBeNull();
+    const { rows } = renderTable();
+    const tr = rows().find((r) => r.querySelector(`a[href="/player/markus-howard/"]`))!;
+    expect(tr.querySelector(".left-club")).toHaveTextContent(/^left$/);
+  });
+
+  it("keeps the next game of a player still at his club", () => {
+    const row = props((d) => {
+      d.players.find((p) => p.code === HOWARD)!.left_club_on = null;
+    }).rows.find((r) => r.code === HOWARD)!;
+    expect(row.left).toBe(false);
+    expect(row.nextGame).not.toBeNull();
+  });
+});
+
 describe("sorting the table", () => {
   /** Rows A, B, C, D with these values in one column; everything else as in the sample. */
   function four(edit: (rows: AllPlayersRow[], d: SiteData) => void) {

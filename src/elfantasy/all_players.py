@@ -153,7 +153,7 @@ def build(lines: list[Line], players: list[dict], games: list[dict], fantasy: di
         player = known[code]
         rows.append(_row(
             player, played, fantasy.get(code, FantasyValues()),
-            next_tipoff.get(player["club"]), status.get(code), tags_and_roles.usage_pct(played, clubs),
+            None if player.get("left_club_on") else next_tipoff.get(player["club"]), status.get(code), tags_and_roles.usage_pct(played, clubs),
             last3.get(player["club"], set()),
         ))
     rows.sort(key=lambda r: (-r["fantasy_points"], _name_key(known[r["code"]]["name"]), r["code"]))

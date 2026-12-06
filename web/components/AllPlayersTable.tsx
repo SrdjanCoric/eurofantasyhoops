@@ -97,6 +97,7 @@ function Cell({ column, row, zone, star, hidden, sorted }: CellProps) {
         <span className="who end">
           <ClubCrest abbreviation={row.abbr} src={row.crest} size="sm" />
           {row.abbr}
+          {row.left && <small className="left-club">left</small>}
         </span>
       </td>
     );

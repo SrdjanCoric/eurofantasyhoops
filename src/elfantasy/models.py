@@ -68,6 +68,9 @@ class Player:
     height: int | None = None
     age: int | None = None
     active: bool = True
+    #: The day the league's people list ends his registration at the club: a contract end while he
+    #: is active, the day he left when he is not. ``None`` when the feed gives none.
+    end_date: date | None = None
     #: Bio and photo details. ``None`` is "not known": the feed gave nothing usable.
     weight: int | None = None
     birth_date: date | None = None
