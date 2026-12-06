@@ -12,7 +12,7 @@ import ClubTabs from "./ClubTabs";
 import ClubTeamRatings from "./ClubTeamRatings";
 import FoldPage from "./FoldPage";
 
-/** One club's page: the back link, the header band, the tab bar over the Overview, Standings and Ratings tabs, then the domestic league card under every tab. "Schedule strength" shows only while predictions are shown. */
+/** One club's page: the back link, the header band, the tab bar over the Overview, Standings and Ratings tabs, then the domestic league card under every tab when the club's league is covered. "Schedule strength" shows only while predictions are shown. */
 export default function ClubPage({ header, upcoming, form, leaders, ratings, teamPir, roster, standings, teamRatings, factors, schedule, injuries, domestic }: ClubPageProps) {
   return (
     <FoldPage
@@ -45,7 +45,7 @@ export default function ClubPage({ header, upcoming, form, leaders, ratings, tea
           </>
         }
       />
-      <ClubDomestic {...domestic} />
+      {domestic && <ClubDomestic {...domestic} />}
     </FoldPage>
   );
 }

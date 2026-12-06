@@ -56,7 +56,7 @@ const busy = (data: SiteData) => {
 };
 
 function props(edit: (data: SiteData) => void) {
-  return dashboardDomesticProps(sampleData(edit), image);
+  return dashboardDomesticProps(sampleData(edit), image)!;
 }
 
 const built = (edit: (data: SiteData) => void) =>
@@ -119,7 +119,7 @@ describe("the dashboard's Domestic leagues between rounds card", () => {
   });
 
   it("ends with the coverage line", () => {
-    expect(words([...built(busy).querySelectorAll("p.muted")].at(-1)!)).toBe("Domestic data covers Liga ACB only for now.");
+    expect(words([...built(busy).querySelectorAll("p.muted")].at(-1)!)).toBe("Domestic data covers Liga ACB.");
   });
 });
 
@@ -129,7 +129,7 @@ describe("the dashboard card with nothing to list", () => {
     expect(card.querySelector(".dom-club")).toBeNull();
     expect([...card.querySelectorAll("p")].map(words)).toEqual([
       "No club played a domestic game since round 15.",
-      "Domestic data covers Liga ACB only for now.",
+      "Domestic data covers Liga ACB.",
     ]);
   });
 
@@ -150,7 +150,7 @@ describe("the dashboard card with nothing to list", () => {
     expect(words(card.querySelector("h2"))).toBe("Domestic leagues between rounds");
     expect(card.querySelector("h2 .r")).toBeNull();
     expect(card.querySelector(".dom-club")).toBeNull();
-    expect([...card.querySelectorAll("p")].map(words)).toEqual(["No round is scheduled.", "Domestic data covers Liga ACB only for now."]);
+    expect([...card.querySelectorAll("p")].map(words)).toEqual(["No round is scheduled.", "Domestic data covers Liga ACB."]);
   });
 });
 

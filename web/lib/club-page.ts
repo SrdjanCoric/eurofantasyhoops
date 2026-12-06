@@ -8,7 +8,7 @@ import { STATUSES, tableStatus, type TableStatus } from "@/lib/injury-card";
 import { host } from "@/lib/injury-page";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
-import type { ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
+import type { AllPlayersRow, ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText } from "@/lib/minus";
 
@@ -58,7 +58,10 @@ export type LeaderRow = { label: string; player: { name: string; href: string } 
 
 export type RatingTile = { label: string; value: string };
 
-export type RosterRow = Omit<ClubRosterRow, "player_code"> & {
+/** The all-players.json numbers the roster repeats, so both tables always agree; null when the player has no row there. */
+export type RosterFantasy = { [K in "credits" | "fantasy_points" | "last5" | "points_per_credit" | "ownership_pct"]: AllPlayersRow[K] | null };
+
+export type RosterRow = Omit<ClubRosterRow, "player_code"> & RosterFantasy & {
   code: string;
   name: string;
   href: string;
@@ -157,7 +160,8 @@ export type ClubPageProps = {
   factors: { rows: FactorRow[]; summary: string };
   schedule: { rows: ScheduleRow[]; summary: string };
   injuries: { rows: ClubInjuryRow[]; summary: string };
-  domestic: ClubDomesticProps;
+  /** Null when the club's league is not covered. */
+  domestic: ClubDomesticProps | null;
 };
 
 const DASH = "–";
@@ -305,10 +309,17 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       : `Net ${signed(rating.net.value)}${rating.net.rank === null ? "" : ` · ${ordinal(rating.net.rank)} of ${data.teamRatings.clubs.length}`}`;
 
   const entries = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
+  const fantasy = new Map(data.allPlayers.players.map((r) => [r.code, r]));
   const rows = page.roster.map(({ player_code, ...numbers }): RosterRow => {
     const p = players.get(player_code)!;
+    const f = fantasy.get(player_code);
     return {
       ...numbers,
+      credits: f?.credits ?? null,
+      fantasy_points: f?.fantasy_points ?? null,
+      last5: f?.last5 ?? null,
+      points_per_credit: f?.points_per_credit ?? null,
+      ownership_pct: f?.ownership_pct ?? null,
       code: player_code,
       name: p.name,
       href: playerHref(p.slug),
@@ -443,7 +454,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
   };
 }
 
-export type RosterKey = "name" | "position" | "games" | "minutes" | "pir" | "points" | "rebounds" | "assists" | "steals" | "blocks" | "true_shooting_pct";
+export type RosterKey = "name" | "position" | "games" | "minutes" | "pir" | "points" | "rebounds" | "assists" | "steals" | "blocks" | "true_shooting_pct" | keyof RosterFantasy;
 export type RosterSort = { key: RosterKey; direction: "descending" | "ascending" };
 
 export const ROSTER_COLUMNS: { key: RosterKey; label: string }[] = [
@@ -458,9 +469,31 @@ export const ROSTER_COLUMNS: { key: RosterKey; label: string }[] = [
   { key: "steals", label: "Stl" },
   { key: "blocks", label: "Blk" },
   { key: "true_shooting_pct", label: "TS%" },
+  { key: "credits", label: "Credits" },
+  { key: "fantasy_points", label: "Fantasy pts" },
+  { key: "last5", label: "Last 5" },
+  { key: "points_per_credit", label: "Fantasy pts/cr" },
+  { key: "ownership_pct", label: "Own %" },
 ];
 /** On a phone the columns after Player come in this order, then the rest. */
-export const ROSTER_PHONE_ORDER: RosterKey[] = ["name", "pir", "points", "rebounds", "assists", "minutes", "games", "position", "steals", "blocks", "true_shooting_pct"];
+export const ROSTER_PHONE_ORDER: RosterKey[] = [
+  "name",
+  "pir",
+  "points",
+  "rebounds",
+  "assists",
+  "minutes",
+  "games",
+  "position",
+  "steals",
+  "blocks",
+  "true_shooting_pct",
+  "credits",
+  "fantasy_points",
+  "last5",
+  "points_per_credit",
+  "ownership_pct",
+];
 
 /** The table first shows the export's order: PIR, highest first, players with no game last by name. */
 export const ROSTER_FIRST_SORT: RosterSort = { key: "pir", direction: "descending" };

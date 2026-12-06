@@ -52,7 +52,7 @@ const gapGames = (data: SiteData) => {
 
 function props(edit: (data: SiteData) => void, club = "MAD") {
   const data = sampleData(edit);
-  return clubDomesticProps(data, club);
+  return clubDomesticProps(data, club)!;
 }
 
 const built = (edit: (data: SiteData) => void, club?: string) =>
@@ -145,13 +145,6 @@ describe("the club page's Domestic league card", () => {
 });
 
 describe("the club card's empty states", () => {
-  it("says the league is not read, with no league name in the heading", () => {
-    const card = built(() => {}, "ZAL");
-    expect(words(card.querySelector("h2"))).toBe("Domestic league");
-    expect(words(card.querySelector(".empty-line"))).toBe("No domestic data. We do not read this club's league yet.");
-    expect(card.querySelector("table")).toBeNull();
-  });
-
   it("says no game is read yet for a covered club with none", () => {
     const card = built(madrid(() => []));
     expect(words(card.querySelector("h2 .r"))).toBe("Liga ACB");
@@ -175,7 +168,6 @@ describe("the club card on a phone", () => {
     ["no game in the gap", madrid((data) => gapGames(data).slice(0, 1)), "MAD", "4 players · no game since R15"],
     ["no gap", madrid(gapGames, null), "MAD", "4 players"],
     ["no game read", madrid(() => []), "MAD", "No domestic game read yet"],
-    ["not covered", () => {}, "ZAL", "No domestic data"],
   ])("summarises %s", (_, edit, club, summary) => {
     expect(words(loaded(edit, club, 390).querySelector(".fold-sum"))).toBe(summary);
   });
@@ -191,9 +183,5 @@ describe("the built club page", () => {
     expect(card.closest('[id^="tab-"]')).toBeNull();
     const tabs = doc.querySelector("#tab-overview")!;
     expect(tabs.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it("says No domestic data on a club whose league is not read", () => {
-    expect(words(builtClub(clubProps("ZAL")).querySelector('[data-fold-id="cl-domestic"]'))).toContain("No domestic data");
   });
 });

@@ -188,16 +188,26 @@ describe("the Career table on a phone", () => {
 });
 
 describe("the Career and opponents cards on the player page", () => {
-  it("sit in their rows: Career alone at full width in row 8, the opponents card beside the domestic card in row 10", async () => {
-    const doc = await route("moses-wright");
+  it.each([
+    // Real Madrid's league is covered, so its players have the domestic card.
+    ["walter-tavares", true],
+    // Moses Wright's club has no covered league: no domestic card, and the opponents card fills its row.
+    ["moses-wright", false],
+  ])("sit in their rows for %s: Career alone at full width in row 8, the opponents card beside the domestic card when there is one", async (slug, domestic) => {
+    const doc = await route(slug);
     const grids = [...doc.querySelectorAll("main .grid")];
     const rowOf = (id: string) => doc.querySelector(`[data-fold-id="${id}"]`)!.closest(".grid")!;
     const career = rowOf("pl-career");
     expect([...career.children].map((s) => s.className)).toEqual(["slot s12"]);
     expect(grids.indexOf(career)).toBe(grids.indexOf(rowOf("pl-averages")) + 1);
     const opponents = rowOf("pl-opponents");
-    expect([...opponents.children].map((s) => s.className)).toEqual(["slot s6", "slot s6"]);
-    expect(opponents.children[1].querySelector('[data-fold-id="pl-domestic"]')).not.toBeNull();
+    if (domestic) {
+      expect([...opponents.children].map((s) => s.className)).toEqual(["slot s6", "slot s6"]);
+      expect(opponents.children[1].querySelector('[data-fold-id="pl-domestic"]')).not.toBeNull();
+    } else {
+      expect([...opponents.children].map((s) => s.className)).toEqual(["slot"]);
+      expect(doc.querySelector('[data-fold-id="pl-domestic"]')).toBeNull();
+    }
     expect(grids.indexOf(opponents)).toBeGreaterThan(grids.indexOf(career));
   });
 

@@ -32,7 +32,7 @@ function madrid(games: (data: SiteData) => DomesticGame[], gap: typeof GAP | nul
 
 function props(edit: (data: SiteData) => void, name = "Walter Tavares") {
   const data = sampleData(edit);
-  return playerDomesticProps(data, data.players.find((p) => p.name === name)!);
+  return playerDomesticProps(data, data.players.find((p) => p.name === name)!)!;
 }
 
 /** The card as built, before any script runs (times in CET). */
@@ -149,14 +149,6 @@ describe("the player card's gap for special cases", () => {
 });
 
 describe("the player card's empty states", () => {
-  it("says the league is not read for a club outside the covered leagues", () => {
-    const card = built(() => {}, "Jonas Valanciunas");
-    expect(words(card.querySelector("h2"))).toBe("Domestic league");
-    expect(words(card.querySelector(".empty-line"))).toBe("No domestic data. We do not read this club's league yet.");
-    expect(card.querySelector("table")).toBeNull();
-    expect(words(card)).not.toContain("Between rounds");
-  });
-
   it("says no game is read yet for a covered club with none", () => {
     const card = built(madrid(() => [], GAP, null));
     expect(words(card.querySelector(".empty-line"))).toBe("No domestic game read yet this season.");
@@ -189,7 +181,6 @@ describe("the player card on a phone", () => {
 
   it.each([
     ["one game", madrid(season, GAP, averages(1, 6, 12)), "Walter Tavares", "Liga ACB · 6.0 PIR in 1 game"],
-    ["not covered", () => {}, "Jonas Valanciunas", "No domestic data"],
     ["no game played", madrid(season, GAP, null), "Walter Tavares", "No domestic game played"],
     ["no game read", madrid(() => [], GAP, null), "Walter Tavares", "No domestic game played"],
   ])("summarises %s", (_, edit, name, summary) => {

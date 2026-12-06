@@ -56,7 +56,7 @@ export function playerCards(props: PlayerPageProps, locks: PlayerLocks | null = 
     { slot: "pl-career", card: <PlayerCareer {...props.career} /> },
     { slot: "pl-awards", card: <PlayerAwards {...props.awards} /> },
     { slot: "pl-opponents", card: <PlayerOpponents {...props.opponents} /> },
-    { slot: "pl-domestic", card: <PlayerDomestic {...props.domestic} /> },
+    ...(props.domestic ? [{ slot: "pl-domestic" as const, card: <PlayerDomestic {...props.domestic} /> }] : []),
     { slot: "pl-teammates", card: teammates },
   ];
 }

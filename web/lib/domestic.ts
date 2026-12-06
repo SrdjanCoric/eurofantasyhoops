@@ -1,11 +1,11 @@
 // Props for the three "Domestic league" cards (player page, club page, dashboard), from
 // domestic.json. Every average and the gap come from the export; this module picks, orders and
-// words them. Dates stay UTC strings: the components write them in the site's time rule.
+// words them. Dates stay UTC strings: the components write them in the site's time rule. A club
+// whose league is not one of domestic.json's `leagues` gets no card at all, rather than an empty one.
 import { nameKey } from "@/lib/all-players";
 import type { DomesticClub, DomesticGame, Player, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 
-export const NOT_COVERED = "No domestic data. We do not read this club's league yet.";
 export const NO_GAME_READ = "No domestic game read yet this season.";
 export const NOT_PLAYED = "He has not played a domestic game this season.";
 
@@ -82,7 +82,7 @@ export type PlayerGapRow = { round: number; opponent: string; date: string; play
 
 export type PlayerDomesticProps = {
   summary: string;
-  /** The one sentence shown in place of the card's body, when the club's league is not read or no game is read. */
+  /** The one sentence shown in place of the card's body, when no game is read. */
   empty: string | null;
   league: string;
   leagueCount: number;
@@ -94,11 +94,12 @@ export type PlayerDomesticProps = {
   gap: (GapTimes & { club: string; clubPlayed: boolean; games: PlayerGapRow[] }) | null;
 };
 
-export function playerDomesticProps(data: SiteData, player: Player): PlayerDomesticProps {
+/** His card's props; null when his club's league is not covered, so the page shows no card. */
+export function playerDomesticProps(data: SiteData, player: Player): PlayerDomesticProps | null {
   const club = data.domestic.clubs[player.club];
   const league = leagueName(data, club);
-  const base = { league: league ?? "", leagueCount: data.domestic.leagues.length, season: null, last5: [], footnote: null, gap: null };
-  if (!club || league === null) return { ...base, summary: "No domestic data", empty: NOT_COVERED };
+  if (!club || league === null) return null;
+  const base = { league, leagueCount: data.domestic.leagues.length, season: null, last5: [], footnote: null, gap: null };
   if (club.games.length === 0) return { ...base, summary: "No domestic game played", empty: NO_GAME_READ };
 
   const stats = data.domestic.players[player.code] ?? null;
@@ -149,18 +150,19 @@ export type ClubPlayerRow = DomesticName & { games: number; minutes: number; pir
 
 export type ClubDomesticProps = {
   summary: string;
-  /** Shown on the right of the heading; null when the club's league is not read. */
-  league: string | null;
+  /** Shown on the right of the heading. */
+  league: string;
   empty: string | null;
   players: ClubPlayerRow[];
   /** The "Between rounds" part; null when the club has no gap. */
   gap: (GapTimes & { games: GapGame[] }) | null;
 };
 
-export function clubDomesticProps(data: SiteData, code: string): ClubDomesticProps {
+/** The club's card props; null when its league is not covered, so the page shows no card. */
+export function clubDomesticProps(data: SiteData, code: string): ClubDomesticProps | null {
   const club = data.domestic.clubs[code];
   const league = leagueName(data, club);
-  if (!club || league === null) return { summary: "No domestic data", league: null, empty: NOT_COVERED, players: [], gap: null };
+  if (!club || league === null) return null;
   if (club.games.length === 0) return { summary: "No domestic game read yet", league, empty: NO_GAME_READ, players: [], gap: null };
 
   const players = new Map(data.players.map((p) => [p.code, p]));
@@ -209,8 +211,10 @@ function listed(names: string[]): string {
   return names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-export function dashboardDomesticProps(data: SiteData, crest: (file: string | null) => string | null): DomesticDashboardProps {
-  const coverage = `Domestic data covers ${listed(data.domestic.leagues.map((l) => l.name))} only for now.`;
+/** The dashboard card's props; null when no club has a covered league, so the dashboard shows no card. */
+export function dashboardDomesticProps(data: SiteData, crest: (file: string | null) => string | null): DomesticDashboardProps | null {
+  if (data.clubs.every((c) => leagueName(data, data.domestic.clubs[c.code]) === null)) return null;
+  const coverage = `Domestic data covers ${listed(data.domestic.leagues.map((l) => l.name))}.`;
   const next = data.status.next_round;
   if (next === null) return { summary: "No round is scheduled", nextRound: null, blocks: [], empty: "No round is scheduled.", coverage };
 

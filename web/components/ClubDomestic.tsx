@@ -15,13 +15,7 @@ export default function ClubDomestic({ summary, league, empty, players, gap }: C
       summary={summary}
       title={
         <>
-          Domestic league
-          {league !== null && (
-            <>
-              {" "}
-              <span className="r">{league}</span>
-            </>
-          )}
+          Domestic league <span className="r">{league}</span>
         </>
       }
       titleClassName="ct"

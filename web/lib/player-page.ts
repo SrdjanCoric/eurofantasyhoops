@@ -228,7 +228,8 @@ export type PlayerPageProps = {
   career: CareerCardProps;
   awards: AwardsCardProps;
   opponents: OpponentsCardProps;
-  domestic: PlayerDomesticProps;
+  /** Null when his club's league is not covered. */
+  domestic: PlayerDomesticProps | null;
   /** The shot map, shot choice and on/off cards' numbers: null when `member` holds no file for them. */
   shotMap: ShotMapProps | null;
   shotZones: ShotZonesProps | null;

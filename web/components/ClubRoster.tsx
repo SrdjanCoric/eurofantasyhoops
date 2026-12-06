@@ -17,6 +17,7 @@ import {
 import { usePhone } from "@/lib/fold";
 import { statusPill } from "@/lib/injury-card";
 import { oneDecimal } from "@/lib/fixtures";
+import { numberText } from "@/lib/minus";
 
 function cell(key: RosterKey, row: RosterRow) {
   switch (key) {
@@ -51,6 +52,8 @@ function cell(key: RosterKey, row: RosterRow) {
       return (
         <td key={key}>{row.pir === null ? "–" : <span className="pirchip">{oneDecimal(row.pir)}</span>}</td>
       );
+    case "points_per_credit":
+      return <td key={key}>{row[key] === null ? "–" : numberText(row[key], 2)}</td>;
     default:
       return <td key={key}>{oneDecimal(row[key])}</td>;
   }
