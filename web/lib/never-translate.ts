@@ -4,8 +4,8 @@
 import type { SiteData } from "./site-data.ts";
 
 /**
- * The owner's list: PIR, the box-score short forms, the positions, the league, the fantasy game and
- * the site's own name. Club codes and player, club and coach names stay too: see `dataTerms`.
+ * The owner's list: PIR, the box-score short forms, the positions, the league, the fantasy game, the
+ * site's own name and the word "fantasy" itself. Club codes and player, club and coach names stay too: see `dataTerms`.
  */
 export const NEVER_TRANSLATED: readonly string[] = [
   "PIR",
@@ -26,6 +26,7 @@ export const NEVER_TRANSLATED: readonly string[] = [
   "Euroleague",
   "Dunkest",
   "Euro Fantasy Hoops",
+  "fantasy",
 ];
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

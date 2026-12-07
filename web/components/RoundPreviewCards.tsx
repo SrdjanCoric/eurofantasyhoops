@@ -8,6 +8,7 @@ import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { timeAgo } from "@/lib/injury-page";
 import { NO_ABSENCES, NO_PICKS, type AbsenceClub, type Pick, type PickList } from "@/lib/round-preview-cards";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 function PickRow({ pick }: { pick: Pick }) {
   const value = (
@@ -94,7 +95,7 @@ export function AbsencesCard({ clubs, summary, updatedAt }: { clubs: AbsenceClub
       titleClassName="ct"
       headClassName="ch"
       headExtra={
-        <a className="backlink" href="/injuries/">
+        <a className="backlink" href={localPath("/injuries/")}>
           {t("roundPreview.fullReport")}
         </a>
       }
@@ -110,7 +111,7 @@ export function AbsencesCard({ clubs, summary, updatedAt }: { clubs: AbsenceClub
             summary={c.summary}
             titleLevel={3}
             title={
-              <a href={`/club/${c.club.code.toLowerCase()}/`}>
+              <a href={localPath(`/club/${c.club.code.toLowerCase()}/`)}>
                 <ClubCrest abbreviation={c.club.abbr} src={c.club.crest} />
                 {c.club.name}
               </a>

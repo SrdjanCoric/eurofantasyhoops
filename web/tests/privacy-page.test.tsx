@@ -111,9 +111,9 @@ describe("the privacy page", () => {
     expect(sitemapPaths(sampleData())).toContain("/privacy/");
   });
 
-  it("passes every check:html rule as a known page type", () => {
+  it("passes every check:html rule as a known page type", async () => {
     const dir = builtTextPage("/privacy/", metadata, <PrivacyRoute />);
     dirs.push(dir);
-    expect(checkHtml(dir)).toEqual([]);
+    expect(await checkHtml(dir)).toEqual([]);
   });
 });

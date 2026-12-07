@@ -3,6 +3,7 @@
 // injuries.json, names and positions from players.json. Every number is computed by the Python
 // package; this module only joins, formats and words it. Times are formatted by the components,
 // which know whether the page has loaded.
+import { SITE_LANG } from "@/lib/language";
 import { signed } from "@/lib/club-page";
 import { STATUSES, statusHint, tableStatus } from "@/lib/injury-card";
 import { appliesText } from "@/lib/injury-note";
@@ -32,7 +33,8 @@ import { clubHref, resultLetter } from "@/lib/standings";
 import { MINUS, numberText, whole as signedWhole } from "@/lib/minus";
 import { teamStatTitle } from "@/lib/team-stat-titles";
 import { t } from "@/lib/text";
-import { calendarDayText, dateYearClockText, dateYearText, percentText } from "@/lib/format-language";
+import { dateYearText, percentText, sentenceDayText, sentenceMomentText, seasonLabelText } from "@/lib/format-language";
+import { localPath } from "@/lib/language";
 
 type Image = (file: string | null) => string | null;
 
@@ -272,8 +274,8 @@ function tablePill(status: InjuryStatus | null, entry: InjuryEntry | undefined) 
 /** "OLY +6.4", "BAR −6.4", "OLY 0.0", or a dash. */
 export function marginText(abbr: string, margin: number | null): string {
   if (margin === null) return DASH;
-  const shown = Math.abs(margin).toFixed(1);
-  if (shown === "0.0") return `${abbr} 0.0`;
+  const shown = numberText(Math.abs(margin), 1);
+  if (shown === numberText(0, 1)) return `${abbr} ${shown}`;
   return `${abbr} ${margin > 0 ? "+" : MINUS}${shown}`;
 }
 
@@ -284,14 +286,14 @@ const games = (n: number) => t("club.games", { count: n });
 
 /** "+3.3", "−3.3", or "0.0" when it rounds to nothing. */
 export function signedMargin(margin: number): string {
-  const shown = Math.abs(margin).toFixed(1);
-  if (shown === "0.0") return shown;
+  const shown = numberText(Math.abs(margin), 1);
+  if (shown === numberText(0, 1)) return shown;
   return `${margin > 0 ? "+" : MINUS}${shown}`;
 }
 
 /** "16 Jan 2026": the day of `iso` in `timeZone`, or the runtime's own zone when not given. */
 export function meetingDate(iso: string, timeZone: string | undefined): string {
-  return dateYearText(iso, "en", timeZone);
+  return dateYearText(iso, SITE_LANG, timeZone);
 }
 
 /** "Robinson 14.3 fantasy pts · Punter 12.8" (the two best fantasy averages), "Tavares 18.1 fantasy pts in 6 games", or a line for none. */
@@ -318,7 +320,7 @@ function headToHeadProps(data: SiteData, codes: { home: string; away: string }, 
     list.flatMap((r) => {
       const p = players.get(r.player);
       if (!p) return [];
-      return [{ code: r.player, name: p.name, surname: p.surname, href: `/player/${p.slug}/`, games: r.games, pir: r.pir, fpt: r.fantasy_points }];
+      return [{ code: r.player, name: p.name, surname: p.surname, href: localPath(`/player/${p.slug}/`), games: r.games, pir: r.pir, fpt: r.fantasy_points }];
     });
   const card = (club: MatchClub, list: HeadToHeadPlayer[]): VsCard => {
     const rows = vsRows(list);
@@ -336,15 +338,15 @@ function headToHeadProps(data: SiteData, codes: { home: string; away: string }, 
       homeScore: m.home_score,
       awayScore: m.away_score,
       date: m.date,
-      context: t("match.meetingContext", { season: m.season_label, stage: stageText(m.phase, m.round, true) }),
+      context: t("match.meetingContext", { season: seasonLabelText(m.season_label), stage: stageText(m.phase, m.round, true) }),
       result: t("match.meetingResult", { club: winner.name, high, low }),
-      href: m.season === data.meta.season ? `/match/${m.id}/` : null,
+      href: m.season === data.meta.season ? localPath(`/match/${m.id}/`) : null,
     };
   });
   const [leader, won, lost] = ours.wins >= theirs.wins ? [home.name, ours.wins, theirs.wins] : [away.name, theirs.wins, ours.wins];
   const met = pair.games > 0 && ours.average_points !== null && theirs.average_points !== null && ours.average_margin !== null;
   return {
-    span: t("match.seasonsSpan", { first: h2h.first_season_label, last: h2h.last_season_label }),
+    span: t("match.seasonsSpan", { first: seasonLabelText(h2h.first_season_label), last: seasonLabelText(h2h.last_season_label) }),
     record: met
       ? {
           home,
@@ -559,7 +561,7 @@ function fantasyProps(data: SiteData, gameCode: number, round: number, codes: { 
         {
           code: r.player,
           name: p.name,
-          href: `/player/${p.slug}/`,
+          href: localPath(`/player/${p.slug}/`),
           pill: listed.get(r.player)?.rounds.includes(round) ? tablePill(r.status, listed.get(r.player)) : null,
           position: letter,
           price: r.price,
@@ -607,9 +609,9 @@ const PLAIN_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 export function updatedText(at: string | null, timeZone: string | undefined): string | null {
   if (at === null) return null;
   const plain = at.match(PLAIN_DATE);
-  if (plain) return calendarDayText(at, true);
-  const shown = dateYearClockText(at, "en", timeZone);
-  return timeZone === CET_ZONE ? t("match.timeZone", { time: shown, zone: centralEuropeanName(at) }) : shown;
+  if (plain) return sentenceDayText(at, true);
+  const shown = sentenceMomentText(at, true, SITE_LANG, timeZone);
+  return timeZone === CET_ZONE ? t("match.updatedZone", { time: shown, zone: centralEuropeanName(at) }) : shown;
 }
 
 const pair = (made: number, attempted: number): MadeAttempted => ({ made, attempted });
@@ -643,7 +645,7 @@ function boxScoreCard(data: SiteData, side: BoxScoreSide, club: MatchClub, start
   const rows = side.players.flatMap((r): BoxRow[] => {
     const p = players.get(r.player);
     if (!p) return [];
-    return [{ ...boxCounts(r), code: r.player, name: p.name, href: `/player/${p.slug}/`, starter: r.starter, seconds: r.seconds, fpt: r.fantasy_points, plusMinus: r.plus_minus ?? null }];
+    return [{ ...boxCounts(r), code: r.player, name: p.name, href: localPath(`/player/${p.slug}/`), starter: r.starter, seconds: r.seconds, fpt: r.fantasy_points, plusMinus: r.plus_minus ?? null }];
   });
   const top = rows[0];
   const summary = top
@@ -695,7 +697,7 @@ export function matchPageProps(
   const comparison = comparisonProps(data, game, home, away, projection, final);
 
   const header: MatchHeaderProps = {
-    title: t("match.title", { stage: stageText(game.phase, game.round), season: data.meta.season_label }),
+    title: t("match.title", { stage: stageText(game.phase, game.round), season: seasonLabelText(data.meta.season_label) }),
     heading: t("meta.match.clubs", { home: home.name, away: away.name }),
     home: { ...home, form: match.home.form },
     away: { ...away, form: match.away.form },
@@ -743,7 +745,7 @@ export function matchPageProps(
               {
                 code: player_code,
                 name: p.name,
-                href: `/player/${p.slug}/`,
+                href: localPath(`/player/${p.slug}/`),
                 position: p.position === null ? "" : p.position[0],
                 pill: PILLS.get(entry.status) ?? UNKNOWN,
                 applies: appliesText(applies),

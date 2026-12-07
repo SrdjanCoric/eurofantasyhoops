@@ -3,8 +3,9 @@
 import type { StripGame } from "@/lib/fixtures";
 import { formatDay } from "@/lib/fixtures";
 import type { Club, GameResult, OverallRow, SiteData, VenueRow, WinLoss } from "@/lib/site-data";
-import { MISSING, decimalText } from "@/lib/format-language";
+import { MISSING, decimalText, winShareText } from "@/lib/format-language";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 export type Team = { code: string; name: string; abbr: string; crest: string | null; href: string };
 export type CardRow<R extends VenueRow = VenueRow> = R & { team: Team };
@@ -23,7 +24,7 @@ export type StandingsCardProps = {
 };
 
 /** The club's page address: the league code in lower case. */
-export const clubHref = (code: string) => `/club/${code.toLowerCase()}/`;
+export const clubHref = (code: string) => localPath(`/club/${code.toLowerCase()}/`);
 
 const byTipoff = (a: StripGame & { code: number }, b: StripGame & { code: number }) =>
   a.date === b.date ? a.code - b.code : a.date === null ? 1 : b.date === null ? -1 : a.date < b.date ? -1 : 1;
@@ -81,11 +82,8 @@ export function standingsCardProps(data: SiteData, crest: (file: string | null) 
   };
 }
 
-/** ".714", "1.000", and ".000" when there are no games. */
-export function pctText(pct: number | null): string {
-  if (pct === null) return ".000";
-  return pct >= 1 ? "1.000" : decimalText(pct, 3).replace(/^0/, "");
-}
+/** ".714", "1.000", and ".000" when there are no games; "0,714", "1,000" in Serbian. */
+export const pctText = (pct: number | null) => winShareText(pct);
 
 /** "+9.1", "−6.2", "0.0", or the missing-value dash when there are no games. */
 export function diffText(diff: number | null): string {

@@ -4,6 +4,7 @@ import CollapsibleSection from "@/components/CollapsibleSection";
 import InjuryNote from "@/components/InjuryNote";
 import type { ClubPageProps } from "@/lib/club-page";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** The Overview's "Injury report" card: the club's players on the injury list, each with our note and its source. */
 export default function ClubInjuries({ rows, summary }: ClubPageProps["injuries"]) {
@@ -16,7 +17,7 @@ export default function ClubInjuries({ rows, summary }: ClubPageProps["injuries"
       titleClassName="ct"
       headClassName="ch"
       headExtra={
-        <a className="backlink" href="/injuries/">
+        <a className="backlink" href={localPath("/injuries/")}>
           {t("club.fullReport")}
         </a>
       }

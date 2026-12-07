@@ -8,6 +8,7 @@ import { injuriesMeta, pageMetadata } from "@/lib/page-meta";
 import { readSiteData } from "@/lib/site-data";
 import { injuriesJsonLd } from "@/lib/structured-data";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata(injuriesMeta(readSiteData()));
@@ -22,7 +23,7 @@ export default function InjuriesRoute() {
         kind="injuries"
         className="stack"
         backlink={
-          <a className="backlink" href="/">
+          <a className="backlink" href={localPath("/")}>
             {t("nav.back")}
           </a>
         }

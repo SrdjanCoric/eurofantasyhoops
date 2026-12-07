@@ -122,7 +122,7 @@ function leftovers(root: ParentNode): string[] {
   const walker = document.createTreeWalker(root as Node, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     // Photo and crest placeholders show a name's initials.
-    if (node.parentElement?.closest("script, style, .av.ph, .crest.ph")) continue;
+    if (node.parentElement?.closest("script, style, .av.ph, .crest.ph, [data-as-written]")) continue;
     // A marked-up part of a text ("⟦Follow <b>@EFHoops</b> on X⟧") is inside the marks of an element around it.
     let left = unlisted(node.textContent ?? "");
     for (let up = node.parentElement; left && up && up !== root; up = up.parentElement) {

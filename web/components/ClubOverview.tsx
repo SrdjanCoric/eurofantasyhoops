@@ -9,8 +9,9 @@ import { CET_ZONE, centralEuropeanName, formatClock, formatDate } from "@/lib/fi
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { AS_WRITTEN, t, textParts } from "@/lib/text";
 import TextParts from "@/components/TextParts";
+import { localPath } from "@/lib/language";
 
-const matchHref = (id: string) => `/match/${id}/`;
+const matchHref = (id: string) => localPath(`/match/${id}/`);
 
 /** "10 Dec 19:00"; the date only when the hour is not confirmed; "TBC" with no date. */
 function tipoff(row: UpcomingRow, zone: string | undefined): string {

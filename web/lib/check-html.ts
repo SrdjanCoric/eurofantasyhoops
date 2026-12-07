@@ -1,22 +1,37 @@
 // check:html: reads every HTML file of a built site as text, without running its scripts, and
-// reports each page that breaks a search-engine rule. Imported by a build script, which Node runs
+// reports each page that breaks a search-engine rule. English pages sit at the plain address and
+// every other finished language's pages under its prefix (sr/player/<slug>/index.html); each page is
+// held to the same rules, in its own language's words. Imported by a build script, which Node runs
 // directly, so this module imports only Node built-ins, packages and Node-safe modules.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { JSDOM } from "jsdom";
-import { SITE_URL } from "./page-meta.ts";
+import { localPath, SITE_LANGS, type SiteLang } from "./language.ts";
+import { MAX_DESCRIPTION, SITE_URL } from "./page-meta.ts";
+import { TEXT_LISTS, type TextKey } from "./text.ts";
 
-/** The footer's last line, which every page must show word for word. */
-export const FOOTER_LINE =
-  "Unofficial fan site. Not affiliated with or endorsed by Euroleague Basketball or the EuroLeague Fantasy Challenge. Club crests and player photos belong to their owners.";
+/** A text of `lang`'s list as written, placeholders and all. */
+const listed = (lang: SiteLang, key: TextKey) => TEXT_LISTS[lang][key] as string;
 
-/** The lines that stand in for a page's main content: a player with no game, no round scheduled. */
-const NO_GAMES = "No games played this season.";
-const NO_ROUND = "No round is scheduled.";
+/** The footer's last line, which every page must show word for word in its language. */
+export const footerLine = (lang: SiteLang) => listed(lang, "footer.legal");
+export const FOOTER_LINE = footerLine("en");
+
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** `key`'s text as a pattern, each placeholder matching what `holes` gives for it (any text by default). */
+function textPattern(lang: SiteLang, key: TextKey, holes: Record<string, string> = {}): string {
+  return listed(lang, key)
+    .split(/\{(\w+)\}/)
+    .map((piece, i) => (i % 2 === 1 ? (holes[piece] ?? "(.+)") : escapeRegExp(piece)))
+    .join("");
+}
+
+/** A page title: the page's own title and the site name after " | ". */
+const titlePattern = (own: string) => new RegExp(`^${own} \\| `);
 /** The site layout's link to the RSS feed of status changes (lib/news-rss.ts serves it at /news.xml). */
 const FEED_LINK = 'link[rel="alternate"][type="application/rss+xml"][href="/news.xml"]';
 const SHARE_TAGS = ["og:title", "og:description", "og:url", "og:type", "og:site_name", "og:image", "twitter:card"];
-const MAX_DESCRIPTION = 160;
 const MIN_ROSTER_NAMES = 5;
 
 /** One broken rule: the file (relative to the output folder), the rule's name and what is wrong. */
@@ -46,7 +61,25 @@ const TYPES: [RegExp, PageType][] = [
   [/^(404\.html|404\/index\.html|_not-found\/index\.html)$/, "not-found"],
 ];
 
-type Page = { file: string; type: PageType | null; route: string | null; doc: Document };
+/** What the site-wide rules read from a page; each page's own rules run while it is parsed. */
+type Page = {
+  file: string;
+  lang: SiteLang;
+  type: PageType | null;
+  route: string | null;
+  title: string;
+  description: string;
+  canonical: string;
+  /** Each hreflang link's language and address. */
+  languageLinks: Map<string | null, string>;
+};
+
+/** The language of a file by its first folder ("sr/…" is Serbian, anything else English) and the file within the language. */
+function splitLanguage(file: string): { lang: SiteLang; rest: string } {
+  const [first, ...rest] = file.split("/");
+  const lang = SITE_LANGS.find((l) => l !== "en" && l === first);
+  return lang === undefined ? { lang: "en", rest: file } : { lang, rest: rest.join("/") };
+}
 
 const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 
@@ -82,7 +115,7 @@ const canonicalOf = (doc: Document) => doc.querySelector('link[rel="canonical"]'
 /** The round preview while it shows a round page: its canonical address is that page's, not its own. */
 function mirroredRoute(page: Page): string | null {
   if (page.type !== "round-preview") return null;
-  const canonical = canonicalOf(page.doc);
+  const { canonical } = page;
   const own = `${SITE_URL}${page.route}`;
   return canonical.startsWith(`${SITE_URL}/`) && canonical !== own ? canonical.slice(SITE_URL.length) : null;
 }
@@ -109,35 +142,39 @@ function hasTextSection(main: Element, scope = (heading: Element) => heading.par
 }
 
 /** Why the page's main content is not in its HTML, or null when it is. */
-function mainContentProblem(page: Page): string | null {
-  const { doc, type } = page;
+function mainContentProblem(page: Page, doc: Document): string | null {
+  const { type, lang, title } = page;
   const main = doc.querySelector("main") ?? doc.body;
   if (main.querySelector('[data-access="member"], [data-access="paid"]')) return null;
   const text = textOf(main);
-  const title = titleOf(doc);
   switch (type) {
     case "dashboard":
       if (!hasDataRow(main.querySelector('[data-fold-id="standings-card"]'))) return "has no standings row";
       return hasDataRow(main.querySelector("#players-table")) ? null : "has no player row";
     case "player": {
-      const name = /^(.+) fantasy stats, price and form \| /.exec(title)?.[1];
+      const name = titlePattern(textPattern(lang, "meta.player.title")).exec(title)?.[1];
       if (!name || !text.includes(name)) return "does not show the player's name";
-      if (hasDataRow(main.querySelector("#games-table")) || text.includes(NO_GAMES)) return null;
-      return `has no game-log row and no line "${NO_GAMES}"`;
+      const noGames = listed(lang, "player.noGames");
+      if (hasDataRow(main.querySelector("#games-table")) || text.includes(noGames)) return null;
+      return `has no game-log row and no line "${noGames}"`;
     }
     case "club": {
-      const names = [...main.querySelectorAll("#roster-table tbody tr")].filter((tr) => textOf(tr.querySelector('a[href^="/player/"]')) !== "");
+      const players = `a[href^="${localPath("/player/", lang)}"]`;
+      const names = [...main.querySelectorAll("#roster-table tbody tr")].filter((tr) => textOf(tr.querySelector(players)) !== "");
       return names.length >= MIN_ROSTER_NAMES ? null : `shows ${names.length} roster names, fewer than ${MIN_ROSTER_NAMES}`;
     }
     case "match": {
-      const clubs = /^(.+) v (.+): Round \d+ \| /.exec(title);
-      if (!clubs) return "has no club names in its title to look for";
-      const missing = [clubs[1], clubs[2]].filter((name) => !text.includes(name));
+      const clubs = textPattern(lang, "meta.match.clubs");
+      const clubNames = titlePattern(textPattern(lang, "meta.match.title", { clubs, round: "\\d+" })).exec(title);
+      if (!clubNames) return "has no club names in its title to look for";
+      const missing = [clubNames[1], clubNames[2]].filter((name) => !text.includes(name));
       return missing.length === 0 ? null : `does not show ${missing.join(" or ")}`;
     }
-    case "round-preview":
-      if (mirroredRoute(page) === null) return text.includes(NO_ROUND) ? null : `has no line "${NO_ROUND}"`;
+    case "round-preview": {
+      const noRound = listed(lang, "roundPreview.noRound");
+      if (mirroredRoute(page) === null) return text.includes(noRound) ? null : `has no line "${noRound}"`;
       return hasRowOrCard(main) ? null : "has no data row or card";
+    }
     case "round":
     case "list":
       return hasRowOrCard(main) ? null : "has no data row or card";
@@ -165,10 +202,14 @@ function titleHints(doc: Document): Element[] {
 }
 
 /** Every rule that one page breaks on its own. */
-function pageFailures(page: Page): HtmlFailure[] {
-  const { file, doc, type } = page;
+function pageFailures(page: Page, doc: Document): HtmlFailure[] {
+  const { file, type, lang } = page;
   const failures: HtmlFailure[] = [];
   const fail = (rule: string, problem: string) => failures.push({ file, rule, problem });
+  if (type === "admin" && lang !== "en") {
+    fail("page type", "is an admin page in another language; /admin/ is built in English only");
+    return failures;
+  }
   if (type === null) {
     fail("page type", "is a page type the check does not know; teach lib/check-html.ts its rules");
     return failures;
@@ -176,7 +217,7 @@ function pageFailures(page: Page): HtmlFailure[] {
   if (titleOf(doc) === "") fail("title", "has no title");
   const headings = [...doc.querySelectorAll("h1")];
   if (headings.length !== 1 || textOf(headings[0]) === "") fail("heading", `has ${headings.length} top-level headings; needs exactly one, with text`);
-  if (doc.documentElement.getAttribute("lang") !== "en") fail("lang", 'does not say lang="en"');
+  if (doc.documentElement.getAttribute("lang") !== lang) fail("lang", `does not say lang="${lang}"`);
   const noindexMissing = () => UNINDEXED.includes(type) && !/\bnoindex\b/.test(metaContent(doc, 'meta[name="robots"]'));
   // An admin page is a bare tool: no footer, description, canonical address or share tags to check.
   if (type === "admin") {
@@ -184,7 +225,7 @@ function pageFailures(page: Page): HtmlFailure[] {
     return failures;
   }
   for (const el of titleHints(doc)) fail("title hint", `has browser hover text on <${el.tagName.toLowerCase()}> "${textOf(el)}"; use the shared hint`);
-  if (!textOf(doc.body).includes(FOOTER_LINE)) fail("footer line", "does not show the footer line word for word");
+  if (!textOf(doc.body).includes(footerLine(lang))) fail("footer line", "does not show the footer line word for word");
   if (doc.head.querySelector(FEED_LINK) === null) fail("feed link", "has no alternate link to the status changes feed /news.xml in its head");
   if (type === "not-found") return failures;
 
@@ -198,7 +239,7 @@ function pageFailures(page: Page): HtmlFailure[] {
   const missing = SHARE_TAGS.filter((tag) => metaContent(doc, tag.startsWith("og:") ? `meta[property="${tag}"]` : `meta[name="${tag}"]`) === "");
   if (missing.length > 0) fail("share tags", `has no ${missing.join(", ")}`);
   if (noindexMissing()) fail("do not index", 'has no "noindex" robots tag');
-  const problem = mainContentProblem(page);
+  const problem = mainContentProblem(page, doc);
   if (problem !== null) fail("main content", problem);
   return failures;
 }
@@ -246,20 +287,66 @@ function sitemapFailures(dir: string, pages: Page[]): HtmlFailure[] {
 }
 
 /** Every rule broken by the built site in `dir`; an empty list means the build passes. */
-export function checkHtml(dir: string): HtmlFailure[] {
-  const pages: Page[] = htmlFiles(dir).map((file) => ({
-    file,
-    type: TYPES.find(([pattern]) => pattern.test(file))?.[1] ?? null,
-    route: routeOf(file),
+export async function checkHtml(dir: string): Promise<HtmlFailure[]> {
+  const own: HtmlFailure[] = [];
+  const pages: Page[] = [];
+  for (const file of htmlFiles(dir)) {
+    const { lang, rest } = splitLanguage(file);
     // JSDOM runs no scripts unless told to, so the check sees only what the HTML itself carries.
-    doc: new JSDOM(readFileSync(path.join(dir, file), "utf8")).window.document,
-  }));
+    const dom = new JSDOM(readFileSync(path.join(dir, file), "utf8"));
+    const doc = dom.window.document;
+    const page: Page = {
+      file,
+      lang,
+      type: TYPES.find(([pattern]) => pattern.test(rest))?.[1] ?? null,
+      route: routeOf(file),
+      title: titleOf(doc),
+      description: descriptionOf(doc),
+      canonical: canonicalOf(doc),
+      languageLinks: new Map([...doc.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => [l.getAttribute("hreflang"), l.getAttribute("href") ?? ""])),
+    };
+    own.push(...pageFailures(page, doc));
+    pages.push(page);
+    // A closed window is freed only once the event loop turns; without this every page of every
+    // language stays in memory and the check runs out of it.
+    dom.window.close();
+    await new Promise((resolve) => setImmediate(resolve));
+  }
   const known = pages.filter((p) => p.type !== null);
   const described = known.filter((p) => p.type !== "not-found");
+  // Titles and descriptions must differ between the pages of one language; the same page in two languages is a different page.
+  const byLanguage = (list: Page[]) => SITE_LANGS.map((lang) => list.filter((p) => p.lang === lang));
   return [
-    ...pages.flatMap(pageFailures),
-    ...sharedFailures(known, "title", (p) => titleOf(p.doc)),
-    ...sharedFailures(described, "description", (p) => descriptionOf(p.doc)),
+    ...own,
+    ...byLanguage(known).flatMap((list) => sharedFailures(list, "title", (p) => p.title)),
+    ...byLanguage(described).flatMap((list) => sharedFailures(list, "description", (p) => p.description)),
+    ...languageLinkFailures(pages),
     ...sitemapFailures(dir, pages),
   ];
+}
+
+/** The route of a page in another language: "/sr/injuries/" for "/injuries/" in Serbian. */
+const routeIn = (page: Page, lang: SiteLang) => localPath(page.route!.slice(localPath("/", page.lang).length - 1), lang);
+
+/**
+ * A page search engines index links the same page in every finished language (hreflang), English as
+ * x-default, and each of those pages was built when its language was (a build missing a whole
+ * language fails the sitemap rule instead).
+ */
+function languageLinkFailures(pages: Page[]): HtmlFailure[] {
+  const built = new Set(pages.map((p) => p.route));
+  const builtLangs = new Set(pages.map((p) => p.lang));
+  const failures: HtmlFailure[] = [];
+  for (const page of pages) {
+    if (!belongsInSitemap(page) || page.route === null) continue;
+    const fail = (problem: string) => failures.push({ file: page.file, rule: "language links", problem });
+    for (const lang of [...SITE_LANGS, "x-default" as const]) {
+      const want = `${SITE_URL}${routeIn(page, lang === "x-default" ? "en" : lang)}`;
+      const found = page.languageLinks.get(lang);
+      if (found === undefined) fail(`has no hreflang="${lang}" link`);
+      else if (found !== want) fail(`links hreflang="${lang}" to ${found}, not ${want}`);
+      else if (builtLangs.has(lang === "x-default" ? "en" : lang) && !built.has(want.slice(SITE_URL.length))) fail(`links hreflang="${lang}" to ${want}, which was not built`);
+    }
+  }
+  return failures;
 }

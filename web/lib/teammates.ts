@@ -5,6 +5,8 @@ import { smallPhoto } from "@/lib/player-image";
 import type { OnOffFile, OnOffSide, Player, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
+import { seasonLabelText } from "@/lib/format-language";
 
 type Image = (file: string | null) => string | null;
 
@@ -41,7 +43,7 @@ function sideCells(minutes: number, side: OnOffSide): string[] {
 function change(value: number): TeammateRow["change"] {
   if (value > 0) return { text: `+${numberText(value, 1)}`, tone: "up" };
   if (value < 0) return { text: numberText(value, 1), tone: "down" };
-  return { text: "0.0", tone: null };
+  return { text: numberText(0, 1), tone: null };
 }
 
 /** The card's props for the player whose surname is `surname`. */
@@ -57,7 +59,7 @@ export function teammatesProps(file: OnOffFile, data: Pick<SiteData, "players" |
     return {
       code: p.code,
       name: p.name,
-      href: `/player/${p.slug}/`,
+      href: localPath(`/player/${p.slug}/`),
       photo: smallPhoto(p, image),
       together: sideCells(row.minutes_together, row.together),
       without: sideCells(row.minutes_without, row.without),
@@ -80,7 +82,7 @@ export function teammatesProps(file: OnOffFile, data: Pick<SiteData, "players" |
 
   return {
     surname,
-    countLine: t("mates.countLine", { mates: t("mates.count", { count: rows.length }), season: data.meta.season_label }),
+    countLine: t("mates.countLine", { mates: t("mates.count", { count: rows.length }), season: seasonLabelText(data.meta.season_label) }),
     rows,
     options,
     footnote:

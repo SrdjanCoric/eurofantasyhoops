@@ -8,6 +8,7 @@ import { roundNav } from "@/lib/round-pages";
 import { roundPreviewPageProps } from "@/lib/round-preview-page";
 import { readSiteData, type RoundPicksData } from "@/lib/site-data";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** The preview round's own address, or /round-preview/ when no round is scheduled. */
 export function previewMetadata(): Metadata {
@@ -25,7 +26,7 @@ export default function RoundPreviewRoute() {
       className="stack"
       foldAll={props.round !== null}
       backlink={
-        <a className="backlink" href="/">
+        <a className="backlink" href={localPath("/")}>
           {t("nav.back")}
         </a>
       }

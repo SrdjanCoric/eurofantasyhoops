@@ -69,7 +69,7 @@ export default function CompareTable({ shown, season }: { shown: Shown[]; season
           </table>
         </div>
       </div>
-      <p className="foot">Highlighted = best of the players shown.</p>
+      <p className="foot">{t("compare.tableNote")}</p>
     </section>
   );
 }

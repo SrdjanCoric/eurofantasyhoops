@@ -119,7 +119,7 @@ describe("the /login/ page as built", () => {
     expect(parts(doc).map(([what]) => what)).toEqual(["a.brand", "div", "p.lead", "p.unset", "p.fine"]);
   });
 
-  it("is not listed in the sitemap", () => {
+  it("is not listed in the sitemap", async () => {
     expect(sitemapPaths(sampleData())).not.toContain("/login/");
   });
 });
@@ -128,23 +128,23 @@ describe("check:html on /login/", () => {
   it.each([
     ["with the settings", () => {}],
     ["without them", () => vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "")],
-  ])("knows the page and passes it %s", (_, setup) => {
+  ])("knows the page and passes it %s", async (_, setup) => {
     setup();
     const dir = builtTextPage("/login/", metadata, <LoginRoute />, { listed: false });
     dirs.push(dir);
-    expect(checkHtml(dir)).toEqual([]);
+    expect(await checkHtml(dir)).toEqual([]);
   });
 
-  it("fails it without the do-not-index tag", () => {
+  it("fails it without the do-not-index tag", async () => {
     const dir = builtTextPage("/login/", { ...metadata, robots: undefined }, <LoginRoute />, { listed: false });
     dirs.push(dir);
-    expect(checkHtml(dir)).toEqual([{ file: "login/index.html", rule: "do not index", problem: 'has no "noindex" robots tag' }]);
+    expect(await checkHtml(dir)).toEqual([{ file: "login/index.html", rule: "do not index", problem: 'has no "noindex" robots tag' }]);
   });
 
-  it("fails it when the sitemap lists it", () => {
+  it("fails it when the sitemap lists it", async () => {
     const dir = builtTextPage("/login/", metadata, <LoginRoute />);
     dirs.push(dir);
-    expect(checkHtml(dir)).toEqual([{ file: "login/index.html", rule: "sitemap", problem: "is listed in sitemap.xml but must not be" }]);
+    expect(await checkHtml(dir)).toEqual([{ file: "login/index.html", rule: "sitemap", problem: "is listed in sitemap.xml but must not be" }]);
   });
 });
 

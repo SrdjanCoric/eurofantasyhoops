@@ -6,6 +6,7 @@ import PlayerPhoto from "@/components/PlayerPhoto";
 import ScrollFade from "@/components/ScrollFade";
 import { t } from "@/lib/text";
 import type { ValueBoardProps } from "@/lib/value-board";
+import { localPath } from "@/lib/language";
 
 /**
  * The dashboard's "Value board" card: fantasy points per credit, best first, over the season or
@@ -57,7 +58,7 @@ export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoar
       )}
       <p className="leaders-more">
         <span className="cs leaders-min">{rule}</span>
-        <a className="backlink" href="/prices/#coaches">
+        <a className="backlink" href={localPath("/prices/#coaches")}>
           {t("value.coaches")}
         </a>
       </p>

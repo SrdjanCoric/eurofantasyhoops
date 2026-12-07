@@ -113,7 +113,8 @@ describe("site header", () => {
     expect(x).toHaveAttribute("href", "https://x.com/EFHoops");
     expect(x).toHaveAttribute("target", "_blank");
     expect(x).toHaveAttribute("rel", "noopener");
-    expect(x.nextElementSibling).toHaveAttribute("id", "mode-toggle");
+    expect(x.nextElementSibling).toHaveClass("langmenu");
+    expect(x.nextElementSibling?.nextElementSibling).toHaveAttribute("id", "mode-toggle");
     expect(x.querySelector("svg")).not.toBeNull();
     expect(container.querySelector("script, iframe")).toBeNull();
   });
@@ -134,7 +135,7 @@ describe("site header", () => {
     );
     expect(slots).toEqual([".brand", ".search", ".season", ".hdr-acts"]);
     const actions = Array.from(header.querySelector(".hdr-acts")!.children).map((el) => (el.id ? `#${el.id}` : `.${el.classList[0]}`));
-    expect(actions).toEqual([".tipbtn", ".iconbtn", "#mode-toggle"]);
+    expect(actions).toEqual([".tipbtn", ".iconbtn", ".langmenu", "#mode-toggle"]);
   });
 });
 

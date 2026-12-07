@@ -840,10 +840,7 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
   .tw>table.dt.inj tr[data-row] td.nt{grid-column:1/-1;grid-row:3;font-size:13.5px;line-height:1.45;color:var(--ink);min-width:0;max-width:none}
   .dt.inj tr[data-row] td:nth-child(7){grid-column:1/3;grid-row:4}
   .dt.inj tr[data-row] td:nth-child(8){grid-column:3/-1;grid-row:4}
-  .dt.inj tr[data-row] td:nth-child(3)::before{content:"Pos "}
-  .dt.inj tr[data-row] td:nth-child(4)::before{content:"Price "}
-  .dt.inj tr[data-row] td:nth-child(10)::before{content:"PIR "}
-  .dt.inj tr[data-row] td::before,.dt.inj .card-label{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--faint);margin-right:3px}
+  .dt.inj .card-label{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--faint);margin-right:3px}
   .dt.inj tr[data-row] td:nth-child(3),.dt.inj tr[data-row] td:nth-child(4),.dt.inj tr[data-row] td:nth-child(10),.dt.inj tr[data-row] td:nth-child(7),.dt.inj tr[data-row] td:nth-child(8){font-weight:700;color:var(--ink)}
 }
 
@@ -2019,3 +2016,14 @@ th .hint,.colpick-grid .hint{cursor:inherit}
   .hint-i::before{content:"i"}
   .hint-i[aria-expanded="true"]{color:var(--accent-text);border-color:var(--accent)}
 }
+
+/* Language menu in the header: a plain list of links, one per finished language */
+.langmenu{position:relative}
+.langmenu>summary{list-style:none;cursor:pointer;width:40px;height:40px;border-radius:14px;background:var(--card);box-shadow:var(--sh-cell);display:grid;place-items:center;color:var(--ink2);font-size:12px;font-weight:700;letter-spacing:.4px}
+.langmenu>summary::-webkit-details-marker{display:none}
+.langmenu>summary:hover{color:var(--ink)}
+.langmenu ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--sh-card);z-index:30}
+.langmenu a{display:block;padding:7px 9px;border-radius:10px;font-size:12.5px;font-weight:600;line-height:1.25}
+.langmenu a:hover,.langmenu a:focus-visible{background:var(--tile)}
+.langmenu a[aria-current]{font-weight:800;color:var(--ink)}
+@media (max-width:720px){.topbar .langmenu>summary{border-radius:12px}}

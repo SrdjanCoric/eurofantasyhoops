@@ -51,11 +51,15 @@ function Pill({ status }: { status: InjuryStatus }) {
   return <span className={`pill ${pill.style}`}>{pill.label}</span>;
 }
 
-/** The card layout's label for a cell: the table headings are hidden there, so the explanation sits on this. */
-function CardLabel({ column }: { column: "Return" | "Misses" | "Next game" }) {
+/**
+ * The card layout's label for a cell: the table headings are hidden there, so the label, and for
+ * the return, misses and next game columns the explanation, sit on the cell.
+ */
+function CardLabel({ column }: { column: "Pos" | "Price" | "Return" | "Misses" | "Next game" | "PIR" }) {
+  const explained = column === "Return" || column === "Misses" || column === "Next game";
   return (
     <span className="card-label only-narrow">
-      <Hint text={COLUMN_TITLES[column]}>{COLUMN_LABELS[column]}</Hint>{" "}
+      {explained ? <Hint text={COLUMN_TITLES[column]}>{COLUMN_LABELS[column]}</Hint> : COLUMN_LABELS[column]}{" "}
     </span>
   );
 }
@@ -78,8 +82,14 @@ function Row({ row }: { row: InjuryPageRow }) {
           {row.clubAbbr}
         </a>
       </td>
-      <td>{row.position}</td>
-      <td>{row.price}</td>
+      <td>
+        <CardLabel column="Pos" />
+        {row.position}
+      </td>
+      <td>
+        <CardLabel column="Price" />
+        {row.price}
+      </td>
       <td>
         <Pill status={row.status} />
       </td>
@@ -113,7 +123,10 @@ function Row({ row }: { row: InjuryPageRow }) {
           "—"
         )}
       </td>
-      <td>{row.pir}</td>
+      <td>
+        <CardLabel column="PIR" />
+        {row.pir}
+      </td>
     </tr>
   );
 }

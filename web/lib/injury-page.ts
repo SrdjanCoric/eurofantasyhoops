@@ -2,6 +2,7 @@
 // injuries.json entry (status, note, source, club), players.json (name, page, photo) and
 // clubs.json (short name, abbreviation, crest); this module only looks them up, formats,
 // groups and counts them.
+import { SITE_LANG } from "@/lib/language";
 import { nameKey } from "@/lib/all-players";
 import { noteSentences, type NoteSentence } from "@/lib/injury-note";
 import { timeAgoText, wholeText } from "@/lib/format-language";
@@ -13,6 +14,7 @@ import type { InjuryPageRow as DataRow, InjuryStatus, SiteData } from "@/lib/sit
 import { clubHref } from "@/lib/standings";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { localPath, sourceHref } from "@/lib/language";
 
 /** The site's own address, for naming the host of a source that is one of the site's pages. */
 const SITE = "https://eurofantasyhoops.com/";
@@ -108,7 +110,7 @@ export type InjuryPageProps = {
 };
 
 /** "5 minutes ago", "2 hours ago", "3 days ago"; under a minute counts as one minute. */
-export const timeAgo = (iso: string, now: number): string => timeAgoText(iso, now, "en");
+export const timeAgo = (iso: string, now: number): string => timeAgoText(iso, now, SITE_LANG);
 
 /** The host a source link names: "basketnews.com"; a site page names the site. */
 export function host(url: string): string {
@@ -198,7 +200,7 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
       price: oneDecimal(r.credits),
       status: e.status,
       note: noteSentences(e.note_parts),
-      source: e.source.url === null ? null : { href: e.source.url, host: host(e.source.url) },
+      source: e.source.url === null ? null : { href: sourceHref(e.source.url), host: host(e.source.url) },
       back: backText(r.return, r.return_to),
       misses: missesText(r.misses, r.misses_to),
       missesValue: missesValue(r.misses, r.misses_to),
@@ -207,7 +209,7 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
           ? null
           : {
               label: next.home ? t("game.home", { club: opponent! }) : t("game.away", { club: opponent! }),
-              href: `/match/${data.meta.season}-${next.game_code}/`,
+              href: localPath(`/match/${data.meta.season}-${next.game_code}/`),
               level: SHOW_PREDICTIONS ? next.level : null,
               date: tipoffs.get(`${data.meta.season}-${next.game_code}`) ?? null,
             },

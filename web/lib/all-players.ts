@@ -12,6 +12,7 @@ import { MISSING, decimalText, percentText } from "@/lib/format-language";
 import { glossaryLine } from "@/lib/glossary";
 import { MINUS } from "@/lib/minus";
 import { t, type TextKey } from "@/lib/text";
+import { SITE_LANG } from "@/lib/language";
 
 type NumberField = {
   [F in keyof AllPlayersRow]: AllPlayersRow[F] extends number | null ? F : never;
@@ -63,10 +64,15 @@ function meaningWords(text: string): string[] {
 
 /**
  * Whether a glossary sentence only says the full name again: one holds the other, they start with
- * the same five words, or at least half the sentence's words are already in the name. (English
- * rules: the site is English only.)
+ * the same five words, or at least half the sentence's words are already in the name. Those rules
+ * know English words; in any other language a sentence goes only when its words, in order, are
+ * already in the name, so no sentence that adds something is ever dropped.
  */
 function sayTheSame(sentence: string, name: string): boolean {
+  if (SITE_LANG !== "en") {
+    const plain = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    return plain(name).includes(plain(sentence));
+  }
   const said = meaningWords(name);
   const words = meaningWords(sentence);
   const [a, b] = [said.join(" "), words.join(" ")];

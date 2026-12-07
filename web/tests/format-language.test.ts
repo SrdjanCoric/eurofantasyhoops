@@ -157,6 +157,7 @@ describe("terms that are never translated", () => {
       "Euroleague",
       "Dunkest",
       "Euro Fantasy Hoops",
+      "fantasy",
     ]);
   });
 

@@ -14,7 +14,9 @@ import { MINUS, numberText } from "@/lib/minus";
 import { POSSESSION_TITLES, possessionTitle } from "@/lib/possessions";
 import { TEAM_STAT_TITLES } from "@/lib/team-stat-titles";
 import { t } from "@/lib/text";
-import { groupedText, ordinalText } from "@/lib/format-language";
+import { groupedText, ordinalText, winShareText, seasonLabelText } from "@/lib/format-language";
+import { localPath, sourceHref } from "@/lib/language";
+import { placeName } from "@/lib/place-names";
 
 type Image = (file: string | null) => string | null;
 
@@ -179,10 +181,8 @@ const DASH = "–";
 /** "1st", "2nd", "3rd", "4th", "11th", "22nd". */
 export const ordinal = (n: number) => ordinalText(n);
 
-/** wins ÷ games to three decimals with no leading zero (".143", "1.000"); a dash with no games. */
-export function winShare(share: number | null): string {
-  return share === null ? DASH : numberText(share, 3).replace(/^0\./, ".");
-}
+/** wins ÷ games to three decimals (".143", "1.000"; "0,143" in Serbian); a dash with no games. */
+export const winShare = (share: number | null) => (share === null ? DASH : winShareText(share));
 
 const decimal = (value: number) => numberText(value, 1);
 
@@ -259,12 +259,12 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
   };
   const games = new Map(data.games.map((g) => [g.id, g]));
   const players = new Map(data.players.map((p) => [p.code, p]));
-  const playerHref = (slug: string) => `/player/${slug}/`;
+  const playerHref = (slug: string) => localPath(`/player/${slug}/`);
 
   // The place reads as the arena's: club-pages.json gives the city only when the arena's own
   // address names it, and the country goes with the city, never alone.
-  const place = page.city === null ? null : [page.city, club.country].filter((p): p is string => p !== null).join(", ");
-  const seats = page.arena !== null && page.capacity !== null ? t("club.seats", { count: groupedText(page.capacity) }) : null;
+  const place = page.city === null ? null : [page.city, club.country].filter((p): p is string => p !== null).map((p) => placeName(p)).join(", ");
+  const seats = page.arena !== null && page.capacity !== null ? t("club.seats", { seats: groupedText(page.capacity), count: page.capacity }) : null;
 
   const upcoming = page.upcoming.map((u): UpcomingRow => {
     const g = games.get(u.game)!;
@@ -417,7 +417,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
         out: entry.status === "out",
         applies: applies === null ? null : appliesText(applies),
         note: noteSentences(entry.note_parts),
-        source: entry.source.url === null ? null : { href: entry.source.url, host: host(entry.source.url) },
+        source: entry.source.url === null ? null : { href: sourceHref(entry.source.url), host: host(entry.source.url) },
       },
     ];
   });
@@ -438,8 +438,8 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       crest: image(club.crest_file),
       season:
         page.place === null
-          ? t("club.season", { season: data.meta.season_label })
-          : t("club.seasonPlace", { season: data.meta.season_label, place: ordinal(page.place) }),
+          ? t("club.season", { season: seasonLabelText(data.meta.season_label) })
+          : t("club.seasonPlace", { season: seasonLabelText(data.meta.season_label), place: ordinal(page.place) }),
       place: place === "" ? null : place,
       arena: page.arena === "" ? null : page.arena,
       seats,

@@ -1,16 +1,19 @@
 // Each page's title, description and one true address, and the tags search engines and social
 // networks read from them. Imported by the check:html build script, which Node runs directly, so
 // this module imports only Node-safe modules.
+import { LOCALE, localPath, SITE_LANG, SITE_LANGS, type Lang } from "./language.ts";
 import type { Metadata } from "next";
 import { CET_ZONE } from "./fixtures.ts";
 import { decimalText, longDateText, ordinalText } from "./format-language.ts";
 import { SHOW_PREDICTIONS } from "./predictions.ts";
-import type { InjuryStatus, SiteData } from "./site-data.ts";
+import type { InjuryEntry, InjuryStatus, SiteData } from "./site-data.ts";
 import { t } from "./text.ts";
 
 /** The site's address: a fixed constant, not a setting, because there is one site. */
 export const SITE_URL = "https://eurofantasyhoops.com";
 export const SITE_NAME = "Euro Fantasy Hoops";
+/** The longest description search engines show whole; the build's HTML check fails a longer one. */
+export const MAX_DESCRIPTION = 160;
 /** The one site-wide share picture, 1200 by 630, committed in public/. */
 const SHARE_IMAGE = { url: `${SITE_URL}/share.png`, width: 1200, height: 630 };
 
@@ -19,14 +22,26 @@ export type PageMeta = { title: string; description: string; path: string };
 
 const titled = (title: string) => t("meta.titled", { title, site: SITE_NAME });
 
-/** Title, description, canonical address and the seven social-share tags of one page. */
+/** The full address of a site path ("/injuries/") in `lang`, by default this build's language. */
+export const pageUrl = (path: string, lang: Lang = SITE_LANG) => `${SITE_URL}${localPath(path, lang)}`;
+
+/** The same page in every finished language, and English as the choice for any other language. */
+export function languageAlternates(path: string): Record<string, string> {
+  return { ...Object.fromEntries(SITE_LANGS.map((lang) => [lang, pageUrl(path, lang)])), "x-default": pageUrl(path, "en") };
+}
+
+/**
+ * Title, description, canonical address, the address of the page in every other language and the
+ * seven social-share tags of one page. `path` is the page's path in English; each language's page
+ * lives at its own prefix.
+ */
 export function pageMetadata({ title, description, path }: PageMeta): Metadata {
   const full = titled(title);
-  const url = `${SITE_URL}${path}`;
+  const url = pageUrl(path);
   return {
     title: full,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: languageAlternates(path) },
     openGraph: { title: full, description, url, type: "website", siteName: SITE_NAME, images: [SHARE_IMAGE] },
     twitter: { card: "summary_large_image" },
   };
@@ -94,6 +109,34 @@ const STATUS_WORDS: Partial<Record<InjuryStatus, string>> = {
   unknown: t("injury.unknown"),
 };
 
+/**
+ * A label (a status, a position) inside a player's description: English capitalises it as the tables
+ * do ("Forward", "Out"); other languages write a common word in lower case mid-sentence ("krilo", "ne igra").
+ */
+const inSentence = (label: string) => (SITE_LANG === "en" ? label : label.charAt(0).toLocaleLowerCase(LOCALE[SITE_LANG]) + label.slice(1));
+
+/**
+ * The injury a player's description (and the injury report's list for search engines) names in
+ * brackets, lower case: the source's short label in English ("knee"); other languages take the list's
+ * own words for the body part or named injury ("koleno", "povreda meniskusa"), and name none for an
+ * injury only the source's English words give.
+ */
+export function injuryWords(entry: InjuryEntry): string | null {
+  if (entry.injury_type === null) return null;
+  if (SITE_LANG === "en") return entry.injury_type.toLowerCase();
+  const reason = entry.note_parts.reason;
+  const words =
+    (reason?.kind === "part" || reason?.kind === "injury") && reason.part !== null
+      ? t(`note.part.${reason.part}`)
+      : reason?.kind === "named"
+        ? t(`note.named.${reason.injury}`)
+        : null;
+  if (words === null) return null;
+  const bare = words.replace(/\.$/, "");
+  // A word made from a name keeps its capital ("Ahilova tetiva").
+  return /^Ahil/.test(bare) ? bare : inSentence(bare);
+}
+
 /** A position as players.json gives it, in words: "Guard", "Forward", "Center". */
 export const positionName = (position: "Guard" | "Forward" | "Center") => t(`position.${position}`);
 
@@ -103,19 +146,24 @@ export function playerMeta(data: SiteData, slug: string): PageMeta | null {
   const club = player && data.clubs.find((c) => c.code === player.club);
   if (!player || !club) return null;
   const where = player.left_club_on !== null ? t("meta.player.left", { club: club.name }) : club.name;
-  const about = player.position === null ? where : t("meta.player.wherePosition", { where, position: positionName(player.position) });
+  const about = player.position === null ? where : t("meta.player.wherePosition", { where, position: inSentence(positionName(player.position)) });
   const entry = data.injuries.entries.find((e) => e.player_code === player.code);
-  const word = entry && STATUS_WORDS[entry.status];
+  const label = entry && STATUS_WORDS[entry.status];
+  const word = label && inSentence(label);
   const who = t("meta.player.who", { name: player.name, about });
-  const status = !word ? null : entry.injury_type === null ? word : t("meta.player.statusType", { status: word, type: entry.injury_type.toLowerCase() });
+  const injury = entry ? injuryWords(entry) : null;
+  const status = !word ? null : injury === null ? word : t("meta.player.statusType", { status: word, type: injury });
   const said = status === null ? who : t("meta.player.withStatus", { who, status });
   const average = data.allPlayers.players.find((r) => r.code === player.code)?.fantasy_points ?? null;
   const credits = player.credits === null ? null : t("meta.player.credits", { credits: decimalText(player.credits) });
   const points = average === null ? null : t("meta.player.average", { average: decimalText(average) });
   const facts = credits !== null && points !== null ? t("meta.player.facts", { credits, points }) : (credits ?? points);
+  const plain = t("meta.player.description", { said });
+  const withFacts = facts === null ? null : t("meta.player.descriptionFacts", { said, facts });
   return {
     title: t("meta.player.title", { name: player.name }),
-    description: facts === null ? t("meta.player.description", { said }) : t("meta.player.descriptionFacts", { said, facts }),
+    // A long name, club and injury leave no room for the price and average in some languages.
+    description: withFacts !== null && withFacts.length <= MAX_DESCRIPTION ? withFacts : plain,
     path: `/player/${player.slug}/`,
   };
 }
@@ -144,7 +192,7 @@ export function clubMeta(data: SiteData, code: string): PageMeta | null {
 }
 
 /** "24 September 2026": the day of a UTC time (or of a plain YYYY-MM-DD day) in Central European time. */
-const matchDay = (iso: string) => longDateText(iso, "en", CET_ZONE);
+const matchDay = (iso: string) => longDateText(iso, SITE_LANG, CET_ZONE);
 
 /** "10 December 2026", "10–11 December 2026" or "30 December 2026 – 2 January 2027": the days from the first to the last time. */
 function dayRange(times: string[]): string {
@@ -153,7 +201,8 @@ function dayRange(times: string[]): string {
   const last = matchDay(sorted[sorted.length - 1]);
   if (first === last) return first;
   const [day, ...monthYear] = first.split(" ");
-  return monthYear.join(" ") === last.split(" ").slice(1).join(" ") ? `${day}–${last}` : `${first} – ${last}`;
+  // Serbian's ordinal dot stays only on the last day: "10–11. decembra 2026".
+  return monthYear.join(" ") === last.split(" ").slice(1).join(" ") ? `${day.replace(/\.$/, "")}–${last}` : `${first} – ${last}`;
 }
 
 /** The injury report, naming the next round and the day of the latest injury news when the data has them. */

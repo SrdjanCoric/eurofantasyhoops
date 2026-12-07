@@ -8,6 +8,7 @@ import { usePhone } from "@/lib/fold";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { NO_GAMES, roundPreviewSummary, type RoundPreviewCardProps } from "@/lib/round-preview";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** Rows a phone shows before "Show all N games" is tapped. */
 const PHONE_ROWS = 4;
@@ -51,7 +52,7 @@ export default function RoundPreviewCard(props: RoundPreviewCardProps) {
       ) : (
         <div className="list gap">
           {shown.map((g) => (
-            <a key={g.id} className="lr sunk" href={`/match/${g.id}/`}>
+            <a key={g.id} className="lr sunk" href={localPath(`/match/${g.id}/`)}>
               <ClubCrest abbreviation={g.home.abbr} src={g.home.crest} />
               <span className="nm">{g.home.abbr}</span>
               <span className="mt pv-time">
@@ -69,7 +70,7 @@ export default function RoundPreviewCard(props: RoundPreviewCardProps) {
         </button>
       )}
       <p className="end">
-        <a className="backlink" href="/round-preview/">
+        <a className="backlink" href={localPath("/round-preview/")}>
           {t("preview.open")}
         </a>
       </p>

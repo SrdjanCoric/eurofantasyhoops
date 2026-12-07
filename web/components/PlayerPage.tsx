@@ -3,6 +3,7 @@ import FoldPage from "./FoldPage";
 import PlayerHeader from "./PlayerHeader";
 import PlayerSlots, { type PlacedCard } from "./PlayerSlots";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** One player's page: the back link, the header band, then the cards in their slots. */
 export default function PlayerPage({ header, cards }: PlayerPageProps & { cards: PlacedCard[] }) {
@@ -12,7 +13,7 @@ export default function PlayerPage({ header, cards }: PlayerPageProps & { cards:
       foldAll
       className="stack"
       backlink={
-        <a className="backlink" href="/#all-players">
+        <a className="backlink" href={localPath("/#all-players")}>
           {t("player.back")}
         </a>
       }

@@ -7,10 +7,9 @@ import { signedOneDecimal } from "@/lib/player-season";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, Player, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
-import { shortDate } from "@/lib/prices";
 import { topWithTies } from "@/lib/ranking";
 import { t } from "@/lib/text";
-import { percentText } from "@/lib/format-language";
+import { percentText, sentenceDayText } from "@/lib/format-language";
 
 type Image = (file: string | null) => string | null;
 
@@ -90,8 +89,11 @@ function matchup(points: number | null): Matchup | null {
   return { text, tone: sign > 0 ? "up" : sign < 0 ? "dn" : "zero" };
 }
 
+/** The day he left, as a sentence names it: "3 Dec 2026", "3. decembra 2026". */
+const leftOn = (day: string) => sentenceDayText(day, true);
+
 /** "He left Milan on 3 Dec 2026, so he has no games to come.": the card of a player whose registration ended. */
-export const leftClubLine = (club: string, day: string) => t("nextGames.leftLine", { club, day: shortDate(day) });
+export const leftClubLine = (club: string, day: string) => t("nextGames.leftLine", { club, day: leftOn(day) });
 
 /**
  * His current club's first five unplayed fixtures with the four marks of the card. A player who has
@@ -101,7 +103,7 @@ export function nextGamesCardProps(data: SiteData, code: string, image: Image): 
   const { player, clubOf, position } = lookups(data, code);
   const own = clubOf(player.club);
   if (player.left_club_on !== null) {
-    return { explanation: null, rows: [], empty: leftClubLine(own.short_name, player.left_club_on), summary: t("nextGames.leftSummary", { club: own.short_name, day: shortDate(player.left_club_on) }) };
+    return { explanation: null, rows: [], empty: leftClubLine(own.short_name, player.left_club_on), summary: t("nextGames.leftSummary", { club: own.short_name, day: leftOn(player.left_club_on) }) };
   }
   const explanation = SHOW_PREDICTIONS
     ? t("nextGames.explanation", { club: own.short_name })

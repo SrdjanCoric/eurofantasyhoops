@@ -7,6 +7,7 @@ import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { DASH, type CmpRow, type CmpValue, type ComparisonProps } from "@/lib/match-page";
 import ClubCrest from "./ClubCrest";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** A value with its rank on the outer side, so both clubs' values sit next to the centre label. */
 function Value({ value, form, outer }: { value: CmpValue; form: boolean; outer: "l" | "r" }) {
@@ -82,7 +83,7 @@ export default function MatchComparison({
           <Row key={r.label} row={r} />
         ))}
         <p className="foot">
-          <a href="/about/#match-advanced">{t("club.whatTheseMean")}</a>
+          <a href={localPath("/about/#match-advanced")}>{t("club.whatTheseMean")}</a>
         </p>
       </CollapsibleSection>
       <CollapsibleSection

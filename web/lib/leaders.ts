@@ -7,6 +7,7 @@ import { signedOneDecimal } from "@/lib/player-season";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
 import type { LeaderKey, SiteData } from "@/lib/site-data";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** How a statistic's figure is written. */
 type Format = "decimal" | "whole" | "signed";
@@ -75,7 +76,7 @@ const TABLE_SORT: Partial<Record<LeaderKey, string>> = {
 /** Where "Full list →" goes: the all-players table, sorted by this statistic when it has the column. */
 export function fullListHref(key: LeaderKey): string {
   const sort = TABLE_SORT[key];
-  return sort ? `/?sort=${sort}#all-players` : "/#all-players";
+  return localPath(sort ? `/?sort=${sort}#all-players` : "/#all-players");
 }
 
 /**
@@ -106,7 +107,7 @@ export function leadersProps(data: SiteData, photo: (file: string | null) => str
       };
       if ("game" in r) {
         const opponent = club(r.opponent, `The best game of player ${p.code}`).fantasy_code;
-        row.game = { text: t(r.home ? "leaders.gameHome" : "leaders.gameAway", { round: r.round, club: opponent }), href: `/match/${r.game}/` };
+        row.game = { text: t(r.home ? "leaders.gameHome" : "leaders.gameAway", { round: r.round, club: opponent }), href: localPath(`/match/${r.game}/`) };
       }
       return { row, surname: p.surname };
     });

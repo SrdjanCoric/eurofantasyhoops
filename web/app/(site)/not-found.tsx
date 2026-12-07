@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { NOT_FOUND_METADATA } from "@/lib/page-meta";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 export const metadata: Metadata = NOT_FOUND_METADATA;
 
@@ -21,7 +22,7 @@ export default function NotFound() {
           {LINKS.map(([label, href], i) => (
             <span key={href}>
               {i > 0 && " · "}
-              <a href={href}>{label}</a>
+              <a href={localPath(href)}>{label}</a>
             </span>
           ))}
         </p>

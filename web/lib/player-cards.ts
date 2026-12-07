@@ -74,7 +74,7 @@ export function minutesCardProps(block: MinutesTrendBlock): MinutesCardProps {
   ];
   if (block.trend === null) return { tiles, chip: null, summary: NONE };
   const sign = roundedSign(block.trend);
-  const size = Math.abs(block.trend).toFixed(1);
+  const size = numberText(Math.abs(block.trend), 1);
   return {
     tiles,
     chip: { text: t("player.min.chip", { change: signedOneDecimal(block.trend) }), tone: sign > 0 ? "up" : sign < 0 ? "down" : null },
@@ -132,8 +132,9 @@ export function shootingCardProps(block: ShootingBlock, games: number): Shooting
 // ---- Splits ----
 
 const SPLIT_ROWS: { key: keyof SplitsBlock; label: string; inLine?: string }[] = [
-  { key: "home", label: t("roundPreview.home"), inLine: t("roundPreview.legendHome") },
-  { key: "away", label: t("roundPreview.away"), inLine: t("roundPreview.legendAway") },
+  // A player plays at home or away; the round preview's "Home"/"Away" name a club as host or guest.
+  { key: "home", label: t("standings.homeCol"), inLine: t("standings.home") },
+  { key: "away", label: t("standings.awayCol"), inLine: t("standings.away") },
   { key: "wins", label: t("player.split.wins") },
   { key: "losses", label: t("player.split.losses") },
   { key: "starter", label: t("player.split.starter") },

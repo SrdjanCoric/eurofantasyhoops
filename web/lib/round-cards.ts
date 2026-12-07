@@ -5,6 +5,7 @@ import { smallPhoto } from "@/lib/player-image";
 import type { Club, Player, SiteData } from "@/lib/site-data";
 import { decimalText } from "@/lib/format-language";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 export type CardPlayer = {
   name: string;
@@ -32,7 +33,7 @@ export const NO_ROUND = t("rounds.noRound");
 export const NO_SEASON_BEST = t("rounds.noSeasonBest");
 
 /** The player's page address. */
-export const playerHref = (slug: string) => `/player/${slug}/`;
+export const playerHref = (slug: string) => localPath(`/player/${slug}/`);
 
 /** One decimal, as the export rounded it: 24 -> "24.0". */
 export const oneDecimal = (n: number) => decimalText(n, 1);

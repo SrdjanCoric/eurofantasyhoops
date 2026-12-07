@@ -4,6 +4,7 @@ import { imageSrc } from "@/lib/images";
 import { pastRoundPageProps } from "@/lib/past-round-page";
 import { readSiteData } from "@/lib/site-data";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** /round/<n>/ for a finished round, built from the site data. */
 export default function PastRoundRoute({ round }: { round: number }) {
@@ -14,7 +15,7 @@ export default function PastRoundRoute({ round }: { round: number }) {
       className="stack"
       foldAll
       backlink={
-        <a className="backlink" href="/">
+        <a className="backlink" href={localPath("/")}>
           {t("nav.back")}
         </a>
       }

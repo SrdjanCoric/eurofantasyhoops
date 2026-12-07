@@ -1,10 +1,11 @@
 // Reading the text lists: `t("status.untilRound", { round: 16 })` is "Until round 16". Placeholders
 // are filled by name, so a language can order the words its own way; an entry with plural forms is
-// chosen by its `count` with the language's own plural rules. The site is English only for now, so
-// `t` reads the English list; `makeText` reads any language's list. Plain functions: the build
-// scripts that write page titles and descriptions run this under Node too.
-import { LOCALE, type Lang } from "./format-language.ts";
+// chosen by its `count` with the language's own plural rules. `t` reads the list of the language
+// this build writes (lib/language.ts); `makeText` reads any language's list. Plain functions: the
+// build scripts that write page titles and descriptions run this under Node too.
+import { LOCALE, SITE_LANG, type Lang, type SiteLang } from "./language.ts";
 import { EN } from "./text-en.ts";
+import { SR } from "./text-sr.ts";
 
 /** Plural forms by the language's plural category; `other` always, the rest as the language needs. */
 export type PluralForms = { zero?: string; one?: string; two?: string; few?: string; many?: string; other: string };
@@ -34,6 +35,14 @@ export type TextArgs<K extends TextKey, V = TextValue> = [EntryHoles<K>] extends
 export const AS_WRITTEN = "data-as-written";
 
 const HOLE = /\{(\w+)\}/g;
+/**
+ * A year written as an ordinal ("2026.", as Serbian dates write it) right before another punctuation
+ * mark: the year's own dot goes, so "5. decembra 2026." ends a sentence with one dot and "2026," and
+ * "2026:" carry none.
+ */
+const YEAR_DOT = /(?<![\d.])(\d{4})\.(?=[.,;:!?)])/g;
+const YEAR_DOT_END = /(?<![\d.])(\d{4})\.$/;
+const PUNCTUATION_START = /^[.,;:!?)]/;
 
 export function makeText(lang: Lang, list: TextList) {
   const plural = new Intl.PluralRules(LOCALE[lang]);
@@ -56,7 +65,8 @@ export function makeText(lang: Lang, list: TextList) {
   /** The text of `key` in this language, its placeholders filled. */
   function t<K extends TextKey>(key: K, ...args: TextArgs<K>): string {
     const params = args[0] as Record<string, unknown> | undefined;
-    return pick(key, params).replace(HOLE, (_, name: string) => String(value(key, params, name)));
+    const text = pick(key, params).replace(HOLE, (_, name: string) => String(value(key, params, name)));
+    return lang === "en" ? text : text.replace(YEAR_DOT, "$1");
   }
 
   /**
@@ -67,15 +77,23 @@ export function makeText(lang: Lang, list: TextList) {
     const params = args[0] as Record<string, unknown> | undefined;
     const pieces = pick(key, params).split(HOLE);
     // split() with a capture group puts each placeholder's name at the odd places.
-    return pieces.flatMap((piece, i) => (i % 2 === 1 ? [value(key, params, piece) as string | V] : piece === "" ? [] : [piece]));
+    const filled = pieces.flatMap((piece, i) => (i % 2 === 1 ? [value(key, params, piece) as string | V] : piece === "" ? [] : [piece]));
+    if (lang === "en") return filled;
+    return filled.map((item, i) => {
+      const next = filled.slice(i + 1).find((later) => later !== "");
+      return typeof item === "string" && typeof next === "string" && PUNCTUATION_START.test(next) ? (item.replace(YEAR_DOT_END, "$1") as string | V) : item;
+    });
   }
 
   return { t, parts };
 }
 
-const english = makeText("en", EN);
+/** Every finished language's text list. */
+export const TEXT_LISTS: Record<SiteLang, TextList> = { en: EN, sr: SR };
 
-/** The English text of `key`, its placeholders filled. */
-export const t = english.t;
-/** The English text of `key` cut at its placeholders, for marking part of it up. */
-export const textParts = english.parts;
+const built = makeText(SITE_LANG, TEXT_LISTS[SITE_LANG]);
+
+/** The text of `key` in this build's language, its placeholders filled. */
+export const t = built.t;
+/** The text of `key` in this build's language cut at its placeholders, for marking part of it up. */
+export const textParts = built.parts;

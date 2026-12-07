@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import RoundRoute from "@/app/(site)/round/[n]/page";
 import { checkHtml, FOOTER_LINE } from "@/lib/check-html";
 import { pastRoundMeta } from "@/lib/page-meta";
+import { SR } from "@/lib/text-sr";
 import { sampleData } from "./standings-helpers";
 
 const SITE = "https://eurofantasyhoops.com";
@@ -27,13 +28,23 @@ type Page = {
   footer: string | null;
   /** The status changes feed's alternate link in the head; every site page carries it unless this is false. */
   feed?: boolean;
+  /** The links to the page in every finished language (hreflang); every page with an address carries them unless this is false. */
+  languages?: boolean;
 };
+
+/** The page at `canonical` in English and Serbian, English as x-default, as Next writes them from the page metadata. */
+function languageLinks(canonical: string): string[] {
+  const route = canonical.slice(SITE.length).replace(/^\/sr\//, "/");
+  const at = { en: `${SITE}${route}`, sr: `${SITE}/sr${route}`, "x-default": `${SITE}${route}` };
+  return Object.entries(at).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}"/>`);
+}
 
 function html(p: Page): string {
   const head = [
     p.title === null ? "" : `<title>${p.title}</title>`,
     p.description === null ? "" : `<meta name="description" content="${p.description}"/>`,
     p.canonical === null ? "" : `<link rel="canonical" href="${p.canonical}"/>`,
+    ...(p.canonical === null || p.languages === false ? [] : languageLinks(p.canonical)),
     ...p.share.map((tag) =>
       tag.startsWith("og:") ? `<meta property="${tag}" content="${tag} value"/>` : `<meta name="${tag}" content="${tag} value"/>`,
     ),
@@ -151,7 +162,7 @@ function build(pages: Record<string, Page>, routes: string[] | null = SITEMAP_RO
 }
 
 /** The (file, rule) pairs the check reports for a build. */
-const failures = (dir: string) => checkHtml(dir).map((f) => [f.file, f.rule]);
+const failures = async (dir: string) => (await checkHtml(dir)).map((f) => [f.file, f.rule]);
 
 function withPage(file: string, edit: Partial<Page>): Record<string, Page> {
   const pages = goodPages();
@@ -160,34 +171,34 @@ function withPage(file: string, edit: Partial<Page>): Record<string, Page> {
 }
 
 describe("check:html on a correct build", () => {
-  it("passes a build with every known page type", () => {
-    expect(checkHtml(build(goodPages()))).toEqual([]);
+  it("passes a build with every known page type", async () => {
+    expect(await checkHtml(build(goodPages()))).toEqual([]);
   });
 
-  it("lets hover text stay off headings, column headers and tiles: on links, body cells and a heading repeating its own text", () => {
+  it("lets hover text stay off headings, column headers and tiles: on links, body cells and a heading repeating its own text", async () => {
     const pages = withPage("prices/index.html", {
       main: `<table id="price-table"><thead><tr><th>Player</th></tr></thead><tbody><tr><td><a href="/player/x/" title="Moses Wright">Moses Wright</a> <span class="pill" title="Ankle injury">Out</span></td></tr></tbody></table>`,
     });
     const dir = build(pages);
     const player = path.join(dir, "player/moses-wright/index.html");
     writeFileSync(player, readFileSync(player, "utf8").replace("<h1>Moses Wright</h1>", `<h1 title="Moses Wright"><span class="nw">Moses</span> <span class="nw">Wright</span></h1>`));
-    expect(checkHtml(dir)).toEqual([]);
+    expect(await checkHtml(dir)).toEqual([]);
   });
 
   it("checks the footer's legal line word for word", () => {
     expect(FOOTER_LINE).toBe(LEGAL);
   });
 
-  it("accepts a page whose body is one block with the access marker, locked or not", () => {
+  it("accepts a page whose body is one block with the access marker, locked or not", async () => {
     for (const level of ["member", "paid"]) {
       const pages = withPage("projections/index.html", { main: `<section data-access="${level}"></section>` });
-      expect(checkHtml(build(pages))).toEqual([]);
+      expect(await checkHtml(build(pages))).toEqual([]);
     }
     const club = withPage("club/bas/index.html", { main: `<div data-access="paid"></div>` });
-    expect(checkHtml(build(club))).toEqual([]);
+    expect(await checkHtml(build(club))).toEqual([]);
   });
 
-  it("accepts /round-preview/ with no round scheduled: its own address, in the sitemap, with its line", () => {
+  it("accepts /round-preview/ with no round scheduled: its own address, in the sitemap, with its line", async () => {
     const pages = goodPages();
     delete pages["round/16/index.html"];
     pages["round-preview/index.html"] = publicPage(
@@ -197,7 +208,7 @@ describe("check:html on a correct build", () => {
       `<section class="card pv-title"><p>No round is scheduled.</p></section>`,
     );
     const routes = SITEMAP_ROUTES.map((r) => (r === "/round/16/" ? "/round-preview/" : r));
-    expect(checkHtml(build(pages, routes))).toEqual([]);
+    expect(await checkHtml(build(pages, routes))).toEqual([]);
   });
 });
 
@@ -218,7 +229,7 @@ async function withPastRounds(rounds: number[]): Promise<{ pages: Record<string,
 describe("check:html on past round pages", () => {
   it("accepts them as the site builds them: one heading, a data row or card, in the sitemap", async () => {
     const { pages, routes } = await withPastRounds([1, 2, 14]);
-    expect(checkHtml(build(pages, routes))).toEqual([]);
+    expect(await checkHtml(build(pages, routes))).toEqual([]);
   });
 
   it("gives every past round its own title and a description under 160 characters", () => {
@@ -233,7 +244,7 @@ describe("check:html on past round pages", () => {
   it("fails two past round pages sharing a description", async () => {
     const { pages, routes } = await withPastRounds([1, 2]);
     pages["round/2/index.html"] = { ...pages["round/2/index.html"], description: pages["round/1/index.html"].description };
-    expect(failures(build(pages, routes))).toEqual(
+    expect(await failures(build(pages, routes))).toEqual(
       expect.arrayContaining([
         ["round/1/index.html", "description"],
         ["round/2/index.html", "description"],
@@ -295,20 +306,20 @@ describe("check:html fails, naming the file and the rule", () => {
       "title hint",
     ]),
     ["a page type the check does not know", { ...goodPages(), "terms/index.html": publicPage("/terms/", "Terms", ["Terms"], "<p>Text.</p>") }, "terms/index.html", "page type"],
-  ])("%s", (_, pages, file, rule) => {
-    expect(failures(build(pages))).toContainEqual([file, rule]);
+  ])("%s", async (_, pages, file, rule) => {
+    expect(await failures(build(pages))).toContainEqual([file, rule]);
   });
 
-  it.each(SHARE_TAGS)("a page without %s", (tag) => {
+  it.each(SHARE_TAGS)("a page without %s", async (tag) => {
     const pages = withPage("prices/index.html", { share: SHARE_TAGS.filter((t) => t !== tag) });
-    expect(failures(build(pages))).toEqual([["prices/index.html", "share tags"]]);
+    expect(await failures(build(pages))).toEqual([["prices/index.html", "share tags"]]);
   });
 
-  it("two pages sharing a title, and two sharing a description", () => {
+  it("two pages sharing a title, and two sharing a description", async () => {
     const pages = goodPages();
     pages["prices/index.html"] = { ...pages["prices/index.html"], title: pages["injuries/index.html"].title };
     pages["projections/index.html"] = { ...pages["projections/index.html"], description: pages["compare/index.html"].description };
-    expect(failures(build(pages))).toEqual(
+    expect(await failures(build(pages))).toEqual(
       expect.arrayContaining([
         ["injuries/index.html", "title"],
         ["prices/index.html", "title"],
@@ -318,11 +329,11 @@ describe("check:html fails, naming the file and the rule", () => {
     );
   });
 
-  it("the round preview sharing a title with a round page it does not mirror", () => {
+  it("the round preview sharing a title with a round page it does not mirror", async () => {
     const pages = goodPages();
     pages["round-preview/index.html"] = { ...pages["round-preview/index.html"], canonical: `${SITE}/round-preview/` };
     const routes = [...SITEMAP_ROUTES, "/round-preview/"];
-    expect(failures(build(pages, routes))).toEqual(
+    expect(await failures(build(pages, routes))).toEqual(
       expect.arrayContaining([
         ["round-preview/index.html", "title"],
         ["round/16/index.html", "title"],
@@ -330,36 +341,143 @@ describe("check:html fails, naming the file and the rule", () => {
     );
   });
 
-  it("/round-preview/ with no round scheduled and without its line", () => {
+  it("/round-preview/ with no round scheduled and without its line", async () => {
     const pages = goodPages();
     delete pages["round/16/index.html"];
     pages["round-preview/index.html"] = publicPage("/round-preview/", "Round preview", ["Round preview"], `<section class="card pv-title"></section>`);
     const routes = SITEMAP_ROUTES.map((r) => (r === "/round/16/" ? "/round-preview/" : r));
-    expect(failures(build(pages, routes))).toEqual([["round-preview/index.html", "main content"]]);
+    expect(await failures(build(pages, routes))).toEqual([["round-preview/index.html", "main content"]]);
   });
 
-  it("a text page with a heading and no paragraph under it", () => {
+  it("a text page with a heading and no paragraph under it", async () => {
     const pages = withPage("compare/index.html", { headings: ["Player comparison"] });
     const dir = build(pages);
     writeFileSync(path.join(dir, "compare/index.html"), html(pages["compare/index.html"]).replace("</main>", `<div class="slots"><article class="card slot empty">Empty slot</article></div></main>`));
-    expect(failures(dir)).toEqual([["compare/index.html", "main content"]]);
+    expect(await failures(dir)).toEqual([["compare/index.html", "main content"]]);
   });
 
-  it("a page left out of the sitemap", () => {
+  it("a page left out of the sitemap", async () => {
     const routes = SITEMAP_ROUTES.filter((r) => r !== "/club/bas/");
-    expect(failures(build(goodPages(), routes))).toEqual([["club/bas/index.html", "sitemap"]]);
+    expect(await failures(build(goodPages(), routes))).toEqual([["club/bas/index.html", "sitemap"]]);
   });
 
-  it("a sitemap listing a page that was not built", () => {
-    expect(failures(build(goodPages(), [...SITEMAP_ROUTES, "/club/zzz/"]))).toEqual([["sitemap.xml", "sitemap"]]);
+  it("a sitemap listing a page that was not built", async () => {
+    expect(await failures(build(goodPages(), [...SITEMAP_ROUTES, "/club/zzz/"]))).toEqual([["sitemap.xml", "sitemap"]]);
   });
 
-  it("a sitemap listing /round-preview/ while it mirrors a round page", () => {
-    expect(failures(build(goodPages(), [...SITEMAP_ROUTES, "/round-preview/"]))).toEqual([["round-preview/index.html", "sitemap"]]);
+  it("a sitemap listing /round-preview/ while it mirrors a round page", async () => {
+    expect(await failures(build(goodPages(), [...SITEMAP_ROUTES, "/round-preview/"]))).toEqual([["round-preview/index.html", "sitemap"]]);
   });
 
-  it("a build with no sitemap", () => {
-    expect(failures(build(goodPages(), null))).toContainEqual(["sitemap.xml", "sitemap"]);
+  it("a build with no sitemap", async () => {
+    expect(await failures(build(goodPages(), null))).toContainEqual(["sitemap.xml", "sitemap"]);
+  });
+});
+
+/** The Serbian build of `goodPages`, as Next writes it under sr/: Serbian lang, footer, titles and links. */
+function serbianPages(): Record<string, Page> {
+  const toSr = (url: string) => url.replace(SITE, `${SITE}/sr`);
+  const titles: Record<string, string> = {
+    "player/moses-wright/index.html": "Moses Wright: fantasy statistika, cena i forma",
+    "player/nemo-nobody/index.html": "Nemo Nobody: fantasy statistika, cena i forma",
+    "match/E2026-2/index.html": "Dubai – Real Madrid: 1. kolo",
+  };
+  return Object.fromEntries(
+    Object.entries(goodPages()).map(([file, p]) => [
+      `sr/${file}`,
+      {
+        ...p,
+        lang: "sr",
+        footer: p.footer === null ? null : SR["footer.legal"],
+        canonical: p.canonical === null ? null : toSr(p.canonical),
+        title: p.title === null ? null : `${titles[file] ?? `${p.title.replace(SUFFIX, "")} (sr)`}${SUFFIX}`,
+        main:
+          file === "compare/index.html"
+            ? "<p>Izaberite do četiri igrača.</p>"
+            : p.main.replaceAll('href="/player/', 'href="/sr/player/').replace("No games played this season.", SR["player.noGames"]),
+      },
+    ]),
+  );
+}
+
+const SR_ROUTES = SITEMAP_ROUTES.map((r) => `/sr${r}`);
+const bothLanguages = (edit: (sr: Record<string, Page>) => void = () => {}) => {
+  const sr = serbianPages();
+  edit(sr);
+  return { ...goodPages(), ...sr };
+};
+const buildBoth = (pages = bothLanguages(), routes = [...SITEMAP_ROUTES, ...SR_ROUTES]) => build(pages, routes);
+
+describe("check:html on the pages of every language", () => {
+  it("passes English and Serbian pages together, each held to its own language's words", async () => {
+    expect(await checkHtml(buildBoth())).toEqual([]);
+  });
+
+  it("fails a Serbian page that does not say lang=sr", async () => {
+    const pages = bothLanguages((sr) => (sr["sr/injuries/index.html"].lang = "en"));
+    expect(await checkHtml(buildBoth(pages))).toEqual([{ file: "sr/injuries/index.html", rule: "lang", problem: 'does not say lang="sr"' }]);
+  });
+
+  it("fails a Serbian page showing the English footer line", async () => {
+    const pages = bothLanguages((sr) => (sr["sr/prices/index.html"].footer = LEGAL));
+    expect(await failures(buildBoth(pages))).toEqual([["sr/prices/index.html", "footer line"]]);
+  });
+
+  it("fails a Serbian player page with only the English line for no games", async () => {
+    const pages = bothLanguages((sr) => (sr["sr/player/nemo-nobody/index.html"].main = `<section class="card"><p>No games played this season.</p></section>`));
+    expect(await failures(buildBoth(pages))).toEqual([["sr/player/nemo-nobody/index.html", "main content"]]);
+  });
+
+  it("fails a Serbian player or match page whose title is not the Serbian one", async () => {
+    const pages = bothLanguages((sr) => {
+      sr["sr/player/moses-wright/index.html"].title = `Moses Wright fantasy stats, price and form${SUFFIX}`;
+      sr["sr/match/E2026-2/index.html"].title = `Dubai v Real Madrid: Round 1${SUFFIX}`;
+    });
+    expect(await failures(buildBoth(pages))).toEqual([
+      ["sr/match/E2026-2/index.html", "main content"],
+      ["sr/player/moses-wright/index.html", "main content"],
+    ]);
+  });
+
+  it("fails a Serbian club page whose roster links the English player pages", async () => {
+    const pages = bothLanguages((sr) => (sr["sr/club/bas/index.html"].main = roster(ROSTER)));
+    expect(await failures(buildBoth(pages))).toEqual([["sr/club/bas/index.html", "main content"]]);
+  });
+
+  it("fails two Serbian pages sharing a title", async () => {
+    const pages = bothLanguages((sr) => (sr["sr/prices/index.html"].title = sr["sr/injuries/index.html"].title));
+    expect(await failures(buildBoth(pages))).toEqual([
+      ["sr/injuries/index.html", "title"],
+      ["sr/prices/index.html", "title"],
+    ]);
+  });
+
+  it("fails a Serbian page left out of the sitemap", async () => {
+    const routes = [...SITEMAP_ROUTES, ...SR_ROUTES.filter((r) => r !== "/sr/prices/")];
+    expect(await failures(buildBoth(bothLanguages(), routes))).toEqual([["sr/prices/index.html", "sitemap"]]);
+  });
+
+  it("fails a page with no link to its Serbian version, a link to another page, or a link to a Serbian page that was not built", async () => {
+    const pages = bothLanguages((sr) => {
+      sr["sr/injuries/index.html"].languages = false;
+      delete sr["sr/compare/index.html"];
+    });
+    const dir = buildBoth(pages, [...SITEMAP_ROUTES, ...SR_ROUTES.filter((r) => r !== "/sr/compare/")]);
+    const prices = path.join(dir, "prices/index.html");
+    writeFileSync(prices, readFileSync(prices, "utf8").replace(`hreflang="sr" href="${SITE}/sr/prices/"`, `hreflang="sr" href="${SITE}/sr/"`));
+    const found = (await checkHtml(dir)).filter((f) => f.rule === "language links");
+    expect(found.map((f) => [f.file, f.problem])).toEqual([
+      ["compare/index.html", `links hreflang="sr" to ${SITE}/sr/compare/, which was not built`],
+      ["prices/index.html", `links hreflang="sr" to ${SITE}/sr/, not ${SITE}/sr/prices/`],
+      ["sr/injuries/index.html", 'has no hreflang="en" link'],
+      ["sr/injuries/index.html", 'has no hreflang="sr" link'],
+      ["sr/injuries/index.html", 'has no hreflang="x-default" link'],
+    ]);
+  });
+
+  it("fails an admin page built under a language", async () => {
+    const pages = { ...bothLanguages(), "sr/admin/team-card/index.html": { ...NOT_FOUND, lang: "sr" } };
+    expect(await failures(buildBoth(pages))).toEqual([["sr/admin/team-card/index.html", "page type"]]);
   });
 });
 

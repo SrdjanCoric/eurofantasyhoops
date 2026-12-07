@@ -12,7 +12,7 @@ export const viewport: Viewport = siteViewport;
  */
 export default function GlobalNotFound() {
   return (
-    <SiteLayout>
+    <SiteLayout notFound>
       <NotFound />
     </SiteLayout>
   );

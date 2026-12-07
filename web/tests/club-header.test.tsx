@@ -67,7 +67,7 @@ describe("the header band", () => {
     expect(lines).toEqual([
       "Season 2026-27 · 20th in the standings",
       "Vitoria-Gasteiz, Spain · Buesa Arena · 15,431 seats · official site",
-      "Coach: Paolo Galbiati, Velimir Perasovic (more than one coach this season)",
+      "Coaches: Paolo Galbiati, Velimir Perasovic (more than one coach this season)",
     ]);
     const site = band().querySelector(".meta a")!;
     expect(site).toHaveTextContent("official site");

@@ -3,6 +3,7 @@
 import { rmSync } from "node:fs";
 import path from "node:path";
 import { readSiteData, siteDataDir, type SiteData } from "./site-data.ts";
+import { localPath, SITE_LANGS } from "./language.ts";
 
 /**
  * Next's static export refuses a dynamic route that makes no page, so with no finished round and no
@@ -31,14 +32,14 @@ export function roundParams(dataDir: string = siteDataDir()): { n: string }[] {
 /** When the route made only the placeholder, deletes the round/ folder of the built site; says whether it did. */
 export function dropUnscheduledRound(dataDir: string, outDir: string): boolean {
   if (roundParams(dataDir)[0]?.n !== NO_ROUND_PARAM) return false;
-  rmSync(path.join(outDir, "round"), { recursive: true, force: true });
+  for (const lang of SITE_LANGS) rmSync(path.join(outDir, localPath("/round", lang)), { recursive: true, force: true });
   return true;
 }
 
 export type RoundLink = { round: number; href: string };
 export type RoundNav = { prev: RoundLink | null; next: RoundLink | null };
 
-const link = (round: number): RoundLink => ({ round, href: `/round/${round}/` });
+const link = (round: number): RoundLink => ({ round, href: localPath(`/round/${round}/`) });
 
 /**
  * The links on round `round`'s page. A past round links back to the round before when it has a page,

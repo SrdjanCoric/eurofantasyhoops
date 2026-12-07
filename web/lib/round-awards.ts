@@ -19,6 +19,13 @@ export const AWARDS: { key: AwardKey; name: string; meaning: string; wonMeaning:
 export const NO_AWARDS = t("awards.none");
 const NOTE = t("awards.note");
 
+/** The rounds of a chip: "6, 12, 18" in English, "6., 12. i 18." in Serbian. */
+function roundList(rounds: number[]): string {
+  const each = rounds.map((round) => t("awards.roundEach", { round }));
+  if (each.length === 1) return each[0];
+  return t("awards.roundsAnd", { list: each.slice(0, -1).join(", "), last: each[each.length - 1] });
+}
+
 export type WonAward = { name: string; meaning: string; chip: string };
 export type AwardTile = { name: string; meaning: string; won: boolean };
 export type AwardsCardProps = {
@@ -47,7 +54,7 @@ export function awardsCardProps(data: RoundAwardsData, code: string, surname: st
     won: won.map(({ award, rounds: list }) => ({
       name: award.name,
       meaning: award.wonMeaning,
-      chip: t("awards.chip", { count: list.length, rounds: list.join(", ") }),
+      chip: t("awards.chip", { count: list.length, rounds: roundList(list) }),
     })),
     tiles: AWARDS.map((a) => ({ name: a.name, meaning: a.meaning, won: rounds.get(a.key)!.length > 0 })),
     note: won.length > 0 ? t("awards.noteWon", { name: surname }) : NOTE,

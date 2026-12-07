@@ -8,6 +8,7 @@ import { formatClock } from "@/lib/fixtures";
 import { MISSING } from "@/lib/format-language";
 import { scheduleDays, type ScheduleRound } from "@/lib/standings";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /**
  * The standings card's fixture list: a round picker and the chosen round's games under day
@@ -67,7 +68,7 @@ export default function StandingsSchedule({
             {day}
           </div>,
           ...games.map((g) => (
-            <a key={g.id} className="lr sgame" href={`/match/${g.id}/`}>
+            <a key={g.id} className="lr sgame" href={localPath(`/match/${g.id}/`)}>
               <ClubCrest abbreviation={g.home.abbr} src={g.home.crest} />
               <span className="nm">{g.home.abbr}</span>
               <span className="mid">

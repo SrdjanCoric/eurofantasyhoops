@@ -169,9 +169,9 @@ describe("the about page", () => {
     expect(sitemapPaths(sampleData())).toContain("/about/");
   });
 
-  it("passes every check:html rule as a known page type", () => {
+  it("passes every check:html rule as a known page type", async () => {
     const dir = builtTextPage("/about/", metadata, <AboutRoute />);
     dirs.push(dir);
-    expect(checkHtml(dir)).toEqual([]);
+    expect(await checkHtml(dir)).toEqual([]);
   });
 });

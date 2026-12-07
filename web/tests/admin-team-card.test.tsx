@@ -701,7 +701,8 @@ describe("the /admin/team-card/ page", () => {
 
   it("is not linked from the header or the footer, and is not in the sitemap", () => {
     for (const html of [renderToStaticMarkup(<SiteHeader season="2026-27" />), renderToStaticMarkup(<SiteFooter />)]) {
-      expect(parseHtml(html).querySelectorAll('a[href*="admin"]')).toHaveLength(0);
+      // The language menu repeats the address of the page it is on; the admin pages never show it.
+      expect(parseHtml(html).querySelectorAll('a[href*="admin"]:not(.langmenu a)')).toHaveLength(0);
     }
     expect(sitemap().filter((e) => e.url.includes("/admin"))).toEqual([]);
   });
@@ -715,7 +716,7 @@ describe("the not-found page with the admin pages' own layout", () => {
   it("is the site's not-found page inside the site layout, header, footer and theme script included", () => {
     expect(renderToStaticMarkup(<GlobalNotFound />)).toBe(
       renderToStaticMarkup(
-        <SiteLayout>
+        <SiteLayout notFound>
           <NotFound />
         </SiteLayout>,
       ),
@@ -743,25 +744,25 @@ describe("check:html on admin pages", () => {
   }
   const withHead = (html: string, head: string) => html.replace('<html lang="en">', `<html lang="en"><head>${head}</head>`);
   const HEAD = '<title>Team Card Maker | Euro Fantasy Hoops</title><meta name="robots" content="noindex"/>';
-  const failures = (dir: string) => checkHtml(dir).map((f) => [f.file, f.rule]);
+  const failures = async (dir: string) => (await checkHtml(dir)).map((f) => [f.file, f.rule]);
 
-  it("accepts an admin page with a title, one heading and the do-not-index tag, without footer line, description, canonical or share tags", () => {
-    expect(checkHtml(build(HEAD))).toEqual([]);
+  it("accepts an admin page with a title, one heading and the do-not-index tag, without footer line, description, canonical or share tags", async () => {
+    expect(await checkHtml(build(HEAD))).toEqual([]);
   });
 
-  it("requires the do-not-index tag, a title and one heading, and keeps admin pages out of the sitemap", () => {
+  it("requires the do-not-index tag, a title and one heading, and keeps admin pages out of the sitemap", async () => {
     const F = "admin/team-card/index.html";
-    expect(failures(build("<title>Team Card Maker | Euro Fantasy Hoops</title>"))).toEqual([[F, "do not index"]]);
-    expect(failures(build('<meta name="robots" content="noindex"/>'))).toEqual([[F, "title"]]);
-    expect(failures(build(HEAD, adminPage().replace("</main>", "<h1>Two</h1></main>")))).toEqual([[F, "heading"]]);
-    expect(failures(build(HEAD, adminPage(), ["/admin/team-card/"]))).toEqual([[F, "sitemap"]]);
+    expect(await failures(build("<title>Team Card Maker | Euro Fantasy Hoops</title>"))).toEqual([[F, "do not index"]]);
+    expect(await failures(build('<meta name="robots" content="noindex"/>'))).toEqual([[F, "title"]]);
+    expect(await failures(build(HEAD, adminPage().replace("</main>", "<h1>Two</h1></main>")))).toEqual([[F, "heading"]]);
+    expect(await failures(build(HEAD, adminPage(), ["/admin/team-card/"]))).toEqual([[F, "sitemap"]]);
   });
 
-  it("knows an admin page at any depth under /admin/", () => {
+  it("knows an admin page at any depth under /admin/", async () => {
     const dir = build(HEAD);
     mkdirSync(path.join(dir, "admin/other"), { recursive: true });
     writeFileSync(path.join(dir, "admin/other/index.html"), `<!DOCTYPE html>${withHead(adminPage(), '<title>Other | Euro Fantasy Hoops</title><meta name="robots" content="noindex"/>')}`);
-    expect(checkHtml(dir)).toEqual([]);
+    expect(await checkHtml(dir)).toEqual([]);
   });
 });
 

@@ -66,6 +66,8 @@ import { siteDataDir, type OnOffFile, type ShotsFile, type SiteData } from "@/li
 import { teammatesProps, type TeammatesProps } from "@/lib/teammates";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { placeName } from "@/lib/place-names";
+import { seasonLabelText } from "@/lib/format-language";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
 export type PlayerProfile = {
@@ -164,7 +166,7 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
   if (!club) throw new Error(`clubs.json has no club ${player.club}`);
   const p = file.profile;
   const position = player.position === null ? MISSING : player.position[0];
-  const season = data.meta.season_label;
+  const season = seasonLabelText(data.meta.season_label);
   const pir = oneDecimal(p.pir);
   const pts = oneDecimal(p.points);
   const reb = oneDecimal(p.rebounds);
@@ -185,7 +187,7 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
       { label: t("player.fact.height"), value: whole(p.height_cm) },
       { label: t("player.fact.weight"), value: whole(p.weight_kg) },
       { label: t("player.fact.jersey"), value: player.shirt_number === null ? MISSING : `#${player.shirt_number}` },
-      { label: t("player.fact.country"), value: p.country ?? MISSING, wide: true, asWritten: p.country !== null },
+      { label: t("player.fact.country"), value: p.country === null ? MISSING : placeName(p.country), wide: true, asWritten: p.country !== null },
       { label: t("career.games"), value: whole(p.games) },
       { label: t("player.kpi.price"), value: oneDecimal(p.credits) },
       { label: t("career.col.season"), value: season },
@@ -204,7 +206,7 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
       season,
       club: club.name,
       left: player.left_club_on !== null,
-      country: p.country ?? MISSING,
+      country: p.country === null ? MISSING : placeName(p.country),
       front: [
         { label: "PIR", value: pir },
         { label: "PTS", value: pts },
@@ -280,9 +282,9 @@ export function playerPageProps(
     averages: averagesCardProps(file.averages),
     trend: trendCardProps(file.trend),
     career: careerCardProps(file.career, data.clubs, image),
-    awards: awardsCardProps(data.roundAwards, player.code, file.profile.surname, data.meta.season_label),
+    awards: awardsCardProps(data.roundAwards, player.code, file.profile.surname, seasonLabelText(data.meta.season_label)),
     opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
-    shotMap: member?.shots ? shotMapProps(member.shots, data.meta.season_label) : null,
+    shotMap: member?.shots ? shotMapProps(member.shots, seasonLabelText(data.meta.season_label)) : null,
     shotZones: member?.shots ? shotZonesProps(member.shots.zones) : null,
     teammates: member?.onoff ? teammatesProps(member.onoff, data, file.profile.surname, image) : null,
   };

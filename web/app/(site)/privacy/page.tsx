@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_LANG } from "@/lib/language";
 import TextParts from "@/components/TextParts";
 import { longDateText } from "@/lib/format-language";
 import { pageMetadata, PRIVACY } from "@/lib/page-meta";
@@ -22,7 +23,7 @@ export default function PrivacyRoute() {
         <div className="eyebrow">{t("page.site")}</div>
         <h1 className="h1">{t("meta.privacy.title")}</h1>
         <p className="small muted">
-          <TextParts parts={textParts("privacy.changed", { day: <time dateTime={CHANGED}>{longDateText(`${CHANGED}T12:00:00Z`, "en", "UTC")}</time> })} />
+          <TextParts parts={textParts("privacy.changed", { day: <time dateTime={CHANGED}>{longDateText(`${CHANGED}T12:00:00Z`, SITE_LANG, "UTC")}</time> })} />
         </p>
       </div>
 

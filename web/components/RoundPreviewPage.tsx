@@ -29,8 +29,9 @@ import {
 } from "@/lib/round-preview-page";
 import type { RoundNav as RoundLinks } from "@/lib/round-pages";
 import { AS_WRITTEN, t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
-const clubHref = (club: PreviewClub) => `/club/${club.code.toLowerCase()}/`;
+const clubHref = (club: PreviewClub) => localPath(`/club/${club.code.toLowerCase()}/`);
 
 function TitleCard({ round, nav }: { round: number | null; nav?: RoundLinks }) {
   return (
@@ -46,7 +47,7 @@ function TitleCard({ round, nav }: { round: number | null; nav?: RoundLinks }) {
 /** A game as a row: the tip-off and, under it, `note` (the venue unless given). */
 function GameRow({ game, zone, note }: { game: PreviewGame; zone: string | undefined; note?: string }) {
   return (
-    <a className="gm" href={`/match/${game.id}/`}>
+    <a className="gm" href={localPath(`/match/${game.id}/`)}>
       <span className="side">
         <ClubCrest abbreviation={game.home.abbr} src={game.home.crest} size="md" />
         <span className="nm">{game.home.name}</span>

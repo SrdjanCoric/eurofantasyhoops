@@ -5,6 +5,7 @@ import type { Kpi } from "@/lib/player-season";
 import type { Club } from "@/lib/site-data";
 import { numberText, whole as signedWhole } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { seasonLabelText } from "@/lib/format-language";
 
 type Image = (file: string | null) => string | null;
 
@@ -92,7 +93,7 @@ const noStop = (line: string) => line.replace(/\.$/, "");
 export const oneDecimal = (value: number | null) => (value === null ? "—" : numberText(value, 1));
 export const whole = (value: number) => signedWhole(Math.round(value));
 
-export const noGamesSince = (firstSeason: string) => t("career.noGamesSince", { season: firstSeason });
+export const noGamesSince = (firstSeason: string) => t("career.noGamesSince", { season: seasonLabelText(firstSeason) });
 
 function shownClub(code: string, formerName: string | null, clubs: Club[], image: Image): ShownClub {
   const club = clubs.find((c) => c.code === code);
@@ -118,7 +119,7 @@ export function careerCardProps(block: CareerBlock, clubs: Club[], image: Image)
     ],
     rows: block.rows.map((r) => ({
       key: `${r.season}-${r.club}`,
-      season: r.season_label,
+      season: seasonLabelText(r.season_label),
       seasonCode: r.season,
       current: r.current,
       club: shownClub(r.club, r.club_name, clubs, image),
@@ -162,7 +163,7 @@ export function opponentsCardProps(block: OpponentsBlock, firstSeason: string, c
   const count = t("career.opponents", { count: rows.length });
   const next = rows.find((r) => r.next);
   return {
-    line: t("career.opponentsLine", { opponents: count, count: block.season_labels.length, seasons: block.season_labels.join(", ") }),
+    line: t("career.opponentsLine", { opponents: count, count: block.season_labels.length, seasons: block.season_labels.map((label) => seasonLabelText(label)).join(", ") }),
     rows,
     empty: null,
     summary: next ? t("career.opponentsNext", { opponents: count, club: next.club.name, points: oneDecimal(next.points) }) : count,

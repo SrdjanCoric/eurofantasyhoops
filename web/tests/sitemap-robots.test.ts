@@ -21,7 +21,10 @@ describe("the sitemap", () => {
       `${SITE}/privacy/`,
     ]);
     const past = data.roundPages.rounds.length;
-    expect(urls).toHaveLength(7 + data.players.length + data.clubs.length + data.games.length + past);
+    const perLanguage = 7 + data.players.length + data.clubs.length + data.games.length + past;
+    // Every page in English, then every page in Serbian.
+    expect(urls).toHaveLength(2 * perLanguage);
+    expect(urls.slice(perLanguage)).toEqual(urls.slice(0, perLanguage).map((url) => url.replace(SITE, `${SITE}/sr`)));
     expect(urls).toContain(`${SITE}/player/moses-wright/`);
     expect(urls).toContain(`${SITE}/club/bas/`);
     expect(urls).toContain(`${SITE}/match/E2026-2/`);

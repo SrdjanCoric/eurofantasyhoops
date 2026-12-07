@@ -7,6 +7,7 @@ import ScrollingRow, { dupProps } from "@/components/ScrollingRow";
 import { oneDecimal, roundLabel } from "@/lib/fixtures";
 import { MISSING } from "@/lib/format-language";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 export type LeaderChip = { slug: string; name: string; surname: string; avgPir: number; photo: string | null };
 
@@ -64,7 +65,7 @@ export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir,
             <ScrollingRow
               renderItems={(dup) =>
                 leaders.map((l) => (
-                  <a key={`${dup}-${l.slug}`} href={`/player/${l.slug}/`} {...dupProps(dup, "tchip")}>
+                  <a key={`${dup}-${l.slug}`} href={localPath(`/player/${l.slug}/`)} {...dupProps(dup, "tchip")}>
                     <PlayerPhoto name={l.name} src={l.photo} size="sm" />
                     {l.name} <em>{oneDecimal(l.avgPir)}</em>
                   </a>

@@ -16,6 +16,7 @@ import {
 import { usePhone } from "@/lib/fold";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 const DASH = "–";
 
@@ -72,7 +73,7 @@ export default function ClubFactors({ rows, summary }: ClubPageProps["factors"])
         </table>
       </div>
       <p className="foot">
-        <a href="/about/#team-factors">{t("club.whatTheseMean")}</a>
+        <a href={localPath("/about/#team-factors")}>{t("club.whatTheseMean")}</a>
       </p>
     </CollapsibleSection>
   );

@@ -8,6 +8,7 @@ import MatchHeader from "./MatchHeader";
 import MatchOverview from "./MatchOverview";
 import MatchTabs from "./MatchTabs";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** One game's page: the back link, the header card, then the tab bar over the Overview, Head to head, Comparison and (before the game) Fantasy tabs. The "Game projection" card is open to everyone unless `projectionLock` makes it a locked block (accounts on). */
 export default function MatchPage({
@@ -23,7 +24,7 @@ export default function MatchPage({
       kind="match"
       className="stack match"
       backlink={
-        <a className="backlink" href="/">
+        <a className="backlink" href={localPath("/")}>
           {t("nav.back")}
         </a>
       }

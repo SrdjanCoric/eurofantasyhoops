@@ -28,7 +28,8 @@ function expected(title: string, description: string, route: string) {
   return {
     title,
     description,
-    alternates: { canonical: url },
+    // The same page in every finished language, and English for any other.
+    alternates: { canonical: url, languages: { en: url, sr: `https://eurofantasyhoops.com/sr${route}`, "x-default": url } },
     openGraph: { title, description, url, type: "website", siteName: "Euro Fantasy Hoops", images: [SHARE] },
     twitter: { card: "summary_large_image" },
   };
@@ -101,6 +102,17 @@ describe("titles, descriptions and canonical addresses", () => {
         `Alberto Abalde (Real Madrid, Forward)${shown} 5.9 credits, 8.1 fantasy pts per game. EuroLeague fantasy stats.`,
       );
     }
+  });
+
+  it("leaves out the price and average when they would take the description past 160 characters", () => {
+    const named = (name: string) => sampleData((d) => (d.players.find((p) => p.slug === "alberto-abalde")!.name = name));
+    // 160 characters with them: kept.
+    const fits = playerMeta(named(`Alberto ${"A".repeat(51)}`), "alberto-abalde")!.description;
+    expect(fits).toHaveLength(160);
+    expect(fits).toContain("5.9 credits, 8.1 fantasy pts per game.");
+    expect(playerMeta(named(`Alberto ${"A".repeat(52)}`), "alberto-abalde")!.description).toBe(
+      `Alberto ${"A".repeat(52)} (Real Madrid, Forward) — Out (toe). EuroLeague fantasy stats.`,
+    );
   });
 
   it("shows no status the player tables leave untagged (not in squad, expected)", () => {

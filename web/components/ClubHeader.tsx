@@ -35,7 +35,7 @@ export default function ClubHeader({ name, abbreviation, crest, season, place, a
   if (coaches.length > 0) {
     lines.push(
       <>
-        <TextParts parts={textParts("club.coach", { names: <span {...asWritten}>{coaches.join(", ")}</span> })} />
+        <TextParts parts={textParts("club.coach", { names: <span {...asWritten}>{coaches.join(", ")}</span>, count: coaches.length })} />
         {coaches.length > 1 && (
           <>
             {" "}

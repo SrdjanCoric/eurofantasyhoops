@@ -6,10 +6,11 @@ import RoundNav from "@/components/RoundNav";
 import { NO_WINNER, NOT_PLAYED, noPrices, type PastRoundPageProps, type ResultGame } from "@/lib/past-round-page";
 import { t, textParts } from "@/lib/text";
 import TextParts from "@/components/TextParts";
+import { localPath } from "@/lib/language";
 
 function ResultRow({ game }: { game: ResultGame }) {
   return (
-    <a className="gm" href={`/match/${game.id}/`}>
+    <a className="gm" href={localPath(`/match/${game.id}/`)}>
       <span className="side">
         <ClubCrest abbreviation={game.home.abbr} src={game.home.crest} size="md" />
         <span className="nm">{game.home.name}</span>

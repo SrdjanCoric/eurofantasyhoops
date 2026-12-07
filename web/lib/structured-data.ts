@@ -2,16 +2,19 @@
 // data at build time. Each states only measured facts and is dated with the data's update time.
 import { STATUSES } from "@/lib/injury-card";
 import { numberText } from "@/lib/minus";
-import { clubMeta, DASHBOARD, injuriesMeta, INJURIES, playerMeta, SITE_NAME, SITE_URL } from "@/lib/page-meta";
+import { SITE_LANG } from "@/lib/language";
+import { clubMeta, DASHBOARD, injuriesMeta, INJURIES, injuryWords, pageUrl, playerMeta, SITE_NAME } from "@/lib/page-meta";
 import { SEARCH_PARAM } from "@/lib/search";
 import type { Club, Player, SiteData } from "@/lib/site-data";
+import { t } from "@/lib/text";
+import { seasonLabelText } from "@/lib/format-language";
 
 const CONTEXT = "https://schema.org";
-const HOME = `${SITE_URL}/`;
+const HOME = pageUrl("/");
 const SITE = { "@type": "WebSite", name: SITE_NAME, url: HOME };
 
-const playerUrl = (player: Player) => `${SITE_URL}/player/${player.slug}/`;
-const clubUrl = (club: Club) => `${SITE_URL}/club/${club.code.toLowerCase()}/`;
+const playerUrl = (player: Player) => pageUrl(`/player/${player.slug}/`);
+const clubUrl = (club: Club) => pageUrl(`/club/${club.code.toLowerCase()}/`);
 const team = (club: Club) => ({ "@type": "SportsTeam", name: club.name, url: clubUrl(club), sport: "Basketball" });
 
 /** The page around a main entity: its address, title, date and the site it belongs to. */
@@ -19,7 +22,7 @@ function webPage(data: SiteData, type: string, meta: { title: string; path: stri
   return {
     "@context": CONTEXT,
     "@type": type,
-    url: `${SITE_URL}${meta.path}`,
+    url: pageUrl(meta.path),
     name: meta.title,
     dateModified: data.meta.generated_at,
     isPartOf: SITE,
@@ -35,7 +38,7 @@ export function websiteJsonLd(data: SiteData) {
     name: SITE_NAME,
     url: HOME,
     description: DASHBOARD.description,
-    inLanguage: "en",
+    inLanguage: SITE_LANG,
     dateModified: data.meta.generated_at,
     potentialAction: {
       "@type": "SearchAction",
@@ -50,20 +53,20 @@ function seasonLine(data: SiteData, player: Player): string | null {
   const row = data.allPlayers.players.find((r) => r.code === player.code);
   const parts: string[] = [];
   if (row && row.games > 0) {
-    const averages: [number | null, string][] = [
-      [row.fantasy_points, "fantasy pts"],
-      [row.pir, "PIR"],
-      [row.points, "points"],
-      [row.rebounds, "rebounds"],
-      [row.assists, "assists"],
+    const averages: [number | null, "ld.fantasyPts" | "ld.pir" | "ld.points" | "ld.rebounds" | "ld.assists"][] = [
+      [row.fantasy_points, "ld.fantasyPts"],
+      [row.pir, "ld.pir"],
+      [row.points, "ld.points"],
+      [row.rebounds, "ld.rebounds"],
+      [row.assists, "ld.assists"],
     ];
-    const shown = averages.flatMap(([value, label]) => (value === null ? [] : [`${numberText(value)} ${label}`]));
+    const shown = averages.flatMap(([value, key]) => (value === null ? [] : [t(key, { value: numberText(value) })]));
     if (shown.length > 0) {
-      const listed = shown.length === 1 ? shown[0] : `${shown.slice(0, -1).join(", ")} and ${shown[shown.length - 1]}`;
-      parts.push(`${data.meta.season_label} EuroLeague season: ${row.games} ${row.games === 1 ? "game" : "games"}, ${listed} per game.`);
+      const listed = shown.length === 1 ? shown[0] : t("ld.and", { list: shown.slice(0, -1).join(", "), last: shown[shown.length - 1] });
+      parts.push(t("ld.season", { season: seasonLabelText(data.meta.season_label), games: t("ld.games", { count: row.games }), averages: listed }));
     }
   }
-  if (player.credits !== null) parts.push(`${player.credits.toFixed(1)} credits.`);
+  if (player.credits !== null) parts.push(t("ld.credits", { credits: numberText(player.credits, 1) }));
   return parts.length > 0 ? parts.join(" ") : null;
 }
 
@@ -104,7 +107,8 @@ export function injuriesJsonLd(data: SiteData) {
     const player = data.players.find((p) => p.code === entry.player_code);
     const club = data.clubs.find((c) => c.code === entry.club);
     if (!player) return [];
-    const injury = entry.injury_type === null ? "" : ` (${entry.injury_type.toLowerCase()})`;
+    const words = injuryWords(entry);
+    const injury = words === null ? "" : ` (${words})`;
     const description = [`${STATUS_LABEL.get(entry.status)}${injury}`, club?.name].filter(Boolean).join(", ");
     return [{ name: player.name, url: playerUrl(player), description }];
   });

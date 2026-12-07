@@ -5,6 +5,7 @@ import { SITE_NAME } from "@/lib/page-meta";
 import { t, textParts } from "@/lib/text";
 import { BallIcon, CupIcon, RssIcon, XIcon } from "./icons";
 import TextParts from "./TextParts";
+import { localPath } from "@/lib/language";
 
 const PAGES = [
   [t("page.dashboard"), "/"],
@@ -24,7 +25,7 @@ function Column({ title, links }: { title: string; links: string[][] }) {
     <div>
       <h4>{title}</h4>
       {links.map(([label, href]) => (
-        <a key={href} href={href}>
+        <a key={href} href={localPath(href)}>
           {label}
         </a>
       ))}
@@ -48,7 +49,7 @@ export default function SiteFooter() {
         </a>
       </div>
       <div>
-        <a className="brand" href="/">
+        <a className="brand" href={localPath("/")}>
           <span className="mark">
             <BallIcon />
           </span>

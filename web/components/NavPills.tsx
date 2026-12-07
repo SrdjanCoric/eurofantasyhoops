@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** The pills; Projections only while predictions are shown. */
 const NAV = [
@@ -64,7 +65,7 @@ export default function NavPills({ previewRound = null }: { previewRound?: numbe
     <nav className="navpills" aria-label={t("nav.label")} ref={row}>
       {NAV.map(({ label, href }) => (
         // A #part never equals a pathname, so Players is current only on a player page.
-        <a key={href} href={href} aria-current={isCurrent(href, pathname, previewRound) ? "page" : undefined}>
+        <a key={href} href={localPath(href)} aria-current={isCurrent(href, pathname, previewRound) ? "page" : undefined}>
           {label}
         </a>
       ))}

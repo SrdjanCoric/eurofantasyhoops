@@ -7,6 +7,7 @@ import { AWARDS } from "@/lib/round-awards";
 import { roundNav, type RoundNav } from "@/lib/round-pages";
 import type { SiteData } from "@/lib/site-data";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 export const NOT_PLAYED = t("pastRound.notPlayed");
 export const NO_WINNER = t("pastRound.noWinner");
@@ -48,7 +49,7 @@ export function pastRoundPageProps(data: SiteData, round: number, image: (file: 
   const player = (code: string, clubCode: string): Omit<RoundPlayer, "rank"> => {
     const p = players.get(code);
     if (!p) throw new Error(`Round ${round} names player ${code}, which players.json does not hold`);
-    return { name: p.name, href: `/player/${p.slug}/`, photo: smallPhoto(p, image), club: club(clubCode).name };
+    return { name: p.name, href: localPath(`/player/${p.slug}/`), photo: smallPhoto(p, image), club: club(clubCode).name };
   };
 
   const games = data.games
@@ -70,7 +71,7 @@ export function pastRoundPageProps(data: SiteData, round: number, image: (file: 
     const winners = (award?.winners ?? []).map((code) => {
       const p = players.get(code);
       if (!p) throw new Error(`Round ${round} awards player ${code}, which players.json does not hold`);
-      return { name: p.name, href: `/player/${p.slug}/` };
+      return { name: p.name, href: localPath(`/player/${p.slug}/`) };
     });
     const value = award?.value ?? null;
     const shown = winners.length === 0 || value === null ? null : numberText(value, key === "best_value" ? 2 : 0);

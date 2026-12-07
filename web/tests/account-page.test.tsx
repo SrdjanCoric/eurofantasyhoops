@@ -123,22 +123,22 @@ describe("the /account/ page as built", () => {
 });
 
 describe("check:html on /account/", () => {
-  it("knows the page and passes it", () => {
+  it("knows the page and passes it", async () => {
     const dir = builtTextPage("/account/", metadata, <AccountRoute />, { listed: false });
     dirs.push(dir);
-    expect(checkHtml(dir)).toEqual([]);
+    expect(await checkHtml(dir)).toEqual([]);
   });
 
-  it("fails it without the do-not-index tag", () => {
+  it("fails it without the do-not-index tag", async () => {
     const dir = builtTextPage("/account/", { ...metadata, robots: undefined }, <AccountRoute />, { listed: false });
     dirs.push(dir);
-    expect(checkHtml(dir)).toEqual([{ file: "account/index.html", rule: "do not index", problem: 'has no "noindex" robots tag' }]);
+    expect(await checkHtml(dir)).toEqual([{ file: "account/index.html", rule: "do not index", problem: 'has no "noindex" robots tag' }]);
   });
 
-  it("fails it when the sitemap lists it", () => {
+  it("fails it when the sitemap lists it", async () => {
     const dir = builtTextPage("/account/", metadata, <AccountRoute />);
     dirs.push(dir);
-    expect(checkHtml(dir)).toEqual([{ file: "account/index.html", rule: "sitemap", problem: "is listed in sitemap.xml but must not be" }]);
+    expect(await checkHtml(dir)).toEqual([{ file: "account/index.html", rule: "sitemap", problem: "is listed in sitemap.xml but must not be" }]);
   });
 });
 

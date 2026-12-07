@@ -21,6 +21,7 @@ import {
 } from "@/lib/news-changes";
 import { stripItem, type NewsFeed, type NewsLookups } from "@/lib/news-strip";
 import type { NewsItem } from "@/lib/site-data";
+import { sourceHref } from "@/lib/language";
 import { t, textParts } from "@/lib/text";
 import TextParts from "@/components/TextParts";
 
@@ -60,7 +61,7 @@ function Row({ item, lookups, now, today, hidden }: { item: NewsItem; lookups: N
           <>
             {shown.note && " "}
             {shown.source.url ? (
-              <a className="mt ni-src" href={shown.source.url} target="_blank" rel="noopener" title={t("news.sourceTitle", { name: shown.source.name })}>
+              <a className="mt ni-src" href={sourceHref(shown.source.url)} target="_blank" rel="noopener" title={t("news.sourceTitle", { name: shown.source.name })}>
                 {t("news.source")}
               </a>
             ) : (

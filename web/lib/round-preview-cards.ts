@@ -7,6 +7,7 @@ import { appliesText } from "@/lib/injury-note";
 import type { InjuryStatus, RoundPick, RoundPicksData, RoundPreviewAbsence, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** A club as the cards show it; the same shape as the page's other clubs. */
 export type CardClub = { code: string; name: string; abbr: string; crest: string | null };
@@ -76,7 +77,7 @@ export function pickLists(people: PickPerson[], picks: RoundPicksData, club: (co
     const opponent = club(row.opponent).name;
     return {
       code: p.code,
-      href: `/player/${p.slug}/`,
+      href: localPath(`/player/${p.slug}/`),
       name: p.name,
       club: club(row.club),
       meta: t("roundPreview.pickMeta", { position: row.position, game: t(row.home ? "game.vs" : "roundPreview.atSign", { club: opponent }) }),
@@ -127,7 +128,7 @@ export function previewCards(data: SiteData, picks: RoundPicksData | null, club:
     const listed = c.players.map((a): AbsenceLine => {
       const p = player(a.player_code);
       const status = STATUS.get(a.status)!;
-      return { code: p.code, href: `/player/${p.slug}/`, name: p.name, status: status.label, style: status.style, applies: appliesText({ kind: a.applies, round: round ?? 0 }) };
+      return { code: p.code, href: localPath(`/player/${p.slug}/`), name: p.name, status: status.label, style: status.style, applies: appliesText({ kind: a.applies, round: round ?? 0 }) };
     });
     const out = outCount(c.players.map((a) => a.status));
     return { club: club(c.club), players: listed, summary: listed.length === 0 ? t("roundPreview.noAbsencesShort") : withOut(t("roundPreview.listed", { count: listed.length }), out) };

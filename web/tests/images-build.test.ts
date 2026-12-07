@@ -227,7 +227,7 @@ describe("the build steps", () => {
   it("runs after the Next.js build in pnpm build", () => {
     const scripts = JSON.parse(readFileSync(path.resolve("package.json"), "utf8")).scripts;
     expect(scripts.build).toBe(
-      "node scripts/check-data.ts && node scripts/pack-locked-data.ts && next build && node scripts/copy-images.ts && node scripts/publish-news.ts && node scripts/publish-injuries.ts && node scripts/publish-status.ts && node scripts/drop-unscheduled-round.ts && node scripts/page-fingerprints.ts && node scripts/check-html.ts",
+      "node scripts/check-data.ts && node scripts/pack-locked-data.ts && next build && node scripts/build-languages.ts && node scripts/copy-images.ts && node scripts/publish-news.ts && node scripts/publish-injuries.ts && node scripts/publish-status.ts && node scripts/drop-unscheduled-round.ts && node scripts/page-fingerprints.ts && node scripts/check-html.ts",
     );
   });
 });

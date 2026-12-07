@@ -10,7 +10,8 @@ import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, PriceEntry, PricesData, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
-import { calendarDayText } from "@/lib/format-language";
+import { sentenceDayText } from "@/lib/format-language";
+import { localPath } from "@/lib/language";
 
 type Image = (file: string | null) => string | null;
 
@@ -103,12 +104,10 @@ const NOTICES = SHOW_PREDICTIONS
   ? { too_few_moves: t("prices.notice.fewPredicted"), poor_fit: t("prices.notice.poorFitPredicted") }
   : { too_few_moves: t("prices.notice.few"), poor_fit: t("prices.notice.poorFit") };
 
-/** "2026-11-26" -> "26 Nov 2026". */
-export const shortDate = (iso: string) => calendarDayText(iso, true);
 
 export function change(value: number): Change {
   const text = signedOneDecimal(value);
-  return { text, tone: text === "0.0" ? "flat" : value > 0 ? "up" : "dn" };
+  return { text, tone: text === numberText(0, 1) ? "flat" : value > 0 ? "up" : "dn" };
 }
 
 const tone = (value: number | null): Tile["tone"] => {
@@ -146,7 +145,7 @@ export function pricesLead(n: number | null): string {
 /** The public data the price radar needs: people, clubs and the schedule. */
 /** "Prices as of 4 Dec 2026" for status.json's `prices_as_of`, or null when it has no date. */
 export function pricesAsOf(day: string | null): string | null {
-  return day === null ? null : t("prices.asOf", { day: shortDate(day) });
+  return day === null ? null : t("prices.asOf", { day: sentenceDayText(day, true) });
 }
 
 export type PricesPublic = Pick<SiteData, "players" | "clubs" | "games">;
@@ -169,7 +168,7 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
   };
   const who = (code: string) => {
     const player = players.get(code)!;
-    return { code, name: player.name, href: `/player/${player.slug}/`, photo: smallPhoto(player, image), sub: subOf(code), left: player.left_club_on !== null };
+    return { code, name: player.name, href: localPath(`/player/${player.slug}/`), photo: smallPhoto(player, image), sub: subOf(code), left: player.left_club_on !== null };
   };
 
   const list = (codes: string[], kind: "risers" | "fallers"): PriceList => {

@@ -129,7 +129,7 @@ export default function CompareChart({ shown }: { shown: Shown[] }) {
         ))}
       </div>
       <Lines shown={shown} />
-      <p className="foot">A gap means he did not play that round.</p>
+      <p className="foot">{t("compare.chartNote")}</p>
     </CollapsibleSection>
   );
 }

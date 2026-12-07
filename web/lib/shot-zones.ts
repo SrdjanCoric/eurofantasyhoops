@@ -1,7 +1,7 @@
 // The player page's "Shot choice · by zone" card: the zones block of member/shots/<slug>.json turned
 // into its lines. Every count, rate and rank comes from the Python export; this module only formats.
 import type { ShotZoneRow, ShotZones } from "@/lib/site-data";
-import { numberText } from "@/lib/minus";
+import { givenNumber, numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
 import { percentText } from "@/lib/format-language";
 
@@ -47,13 +47,14 @@ export type ShotZonesProps = {
 };
 
 const twoDecimals = (value: number | null) => (value === null ? "—" : numberText(value, 2));
+const given = (value: number | null) => (value === null ? "—" : givenNumber(value));
 
 function zoneBlock(row: ShotZoneRow): ZoneBlock {
   const shots = t("shots.count", { count: row.shots });
   const ranked = row.frequency_percentile !== null && row.payoff_percentile !== null;
   return {
     name: ZONE_NAMES[row.zone],
-    line: row.shots === 0 ? shots : t("zones.line", { shots, share: String(row.share), made: String(row.made_pct) }),
+    line: row.shots === 0 ? shots : t("zones.line", { shots, share: given(row.share), made: given(row.made_pct) }),
     pointsPerShot: twoDecimals(row.points_per_shot),
     league: t("zones.league", { value: twoDecimals(row.league_points_per_shot) }),
     tone: row.versus_league === "above" ? "up" : row.versus_league === "below" ? "down" : null,

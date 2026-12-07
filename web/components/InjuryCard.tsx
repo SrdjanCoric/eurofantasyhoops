@@ -9,6 +9,7 @@ import { useScrollEdges } from "@/components/ScrollFade";
 import { usePhone } from "@/lib/fold";
 import { NOBODY_LISTED, STATUSES, type InjuryCardProps, type InjuryOption } from "@/lib/injury-card";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 const PILL = new Map(STATUSES.map((s) => [s.key, s]));
 
@@ -89,7 +90,7 @@ export default function InjuryCard({ rows, statusOptions, clubOptions, summary }
         {shown.length === 0 && <p className="empty">{rows.length === 0 ? NOBODY_LISTED : t("injury.noMatch")}</p>}
       </div>
       <p className="inj-more">
-        <a className="backlink" href="/injuries/">
+        <a className="backlink" href={localPath("/injuries/")}>
           {t("injury.full")}
         </a>
       </p>

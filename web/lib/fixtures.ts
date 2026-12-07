@@ -1,6 +1,7 @@
 // Formatting for the status bar and the fixtures strip. Every number they show is computed by
 // `elfantasy site-data`; this module only writes it out.
 
+import { SITE_LANG } from "./language.ts";
 import { MISSING, clockText, dateText, dayText, decimalText, tipoffText, weekdayText } from "./format-language.ts";
 import { whole } from "./minus.ts";
 import { t } from "./text.ts";
@@ -25,19 +26,19 @@ export function countdownParts(ms: number): { hm: string; s: string } {
 }
 
 /** "Thu 18:30": short weekday and 24-hour time in `timeZone`, or the runtime's own zone when not given. */
-export const formatTipoff = (iso: string, timeZone?: string) => tipoffText(iso, "en", timeZone);
+export const formatTipoff = (iso: string, timeZone?: string) => tipoffText(iso, SITE_LANG, timeZone);
 
 /** "Thu 4 Dec": short weekday, day and month in `timeZone`, or the runtime's own zone when not given. */
-export const formatDay = (iso: string, timeZone?: string) => dayText(iso, "en", timeZone);
+export const formatDay = (iso: string, timeZone?: string) => dayText(iso, SITE_LANG, timeZone);
 
 /** "Thu": the short weekday in `timeZone`, or the runtime's own zone when not given. */
-export const formatWeekday = (iso: string, timeZone?: string) => weekdayText(iso, "en", timeZone);
+export const formatWeekday = (iso: string, timeZone?: string) => weekdayText(iso, SITE_LANG, timeZone);
 
 /** "20:30": 24-hour time in `timeZone`, or the runtime's own zone when not given. */
-export const formatClock = (iso: string, timeZone?: string) => clockText(iso, "en", timeZone);
+export const formatClock = (iso: string, timeZone?: string) => clockText(iso, SITE_LANG, timeZone);
 
 /** "4 Dec": day and short month in `timeZone`, or the runtime's own zone when not given. */
-export const formatDate = (iso: string, timeZone?: string) => dateText(iso, "en", timeZone);
+export const formatDate = (iso: string, timeZone?: string) => dateText(iso, SITE_LANG, timeZone);
 
 function parts(iso: string, timeZone: string | undefined, options: Intl.DateTimeFormatOptions) {
   const list = new Intl.DateTimeFormat("en-GB", { ...options, timeZone }).formatToParts(new Date(iso));

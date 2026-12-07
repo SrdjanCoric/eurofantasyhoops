@@ -2,6 +2,8 @@
 // runs on it in the browser.
 import { smallPhoto } from "./player-image";
 import type { SiteData } from "./site-data";
+import { localPath } from "./language";
+import { t } from "./text";
 
 /** The address parameter of a search started from outside the site, /?q=<text>: the site's search action for search engines. */
 export const SEARCH_PARAM = "q";
@@ -26,15 +28,15 @@ export function buildSearchIndex(data: SiteData, image: (file: string | null) =>
     kind: "player",
     name: p.name,
     // A player who has left his club (players.json `left_club_on`) is marked, as the players table does.
-    sub: [abbreviation.get(p.club)!, p.position?.[0], p.left_club_on !== null && "left"].filter(Boolean).join(" · "),
-    href: `/player/${p.slug}/`,
+    sub: [abbreviation.get(p.club)!, p.position?.[0], p.left_club_on !== null && t("players.left")].filter(Boolean).join(" · "),
+    href: localPath(`/player/${p.slug}/`),
     image: smallPhoto(p, image),
   }));
   const clubs = data.clubs.map<SearchEntry>((c) => ({
     kind: "club",
     name: c.name,
     sub: c.fantasy_code,
-    href: `/club/${c.code.toLowerCase()}/`,
+    href: localPath(`/club/${c.code.toLowerCase()}/`),
     image: image(c.crest_file),
   }));
   return [...players, ...clubs];

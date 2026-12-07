@@ -8,6 +8,8 @@ import PlayerPhoto from "@/components/PlayerPhoto";
 import { CET_ZONE, formatClock, formatDay } from "@/lib/fixtures";
 import { timeAgo } from "@/lib/injury-page";
 import { CHANGES_HREF, STRIP_MAX, changesCount, recentItems, stripItem, type NewsFeed, type NewsLookups, type StripItem } from "@/lib/news-strip";
+import { sentenceMomentText } from "@/lib/format-language";
+import { SITE_LANG, sourceHref } from "@/lib/language";
 import { t, textParts } from "@/lib/text";
 import { useLiveNews } from "@/lib/use-live-news";
 import TextParts from "@/components/TextParts";
@@ -18,11 +20,11 @@ const exact = (iso: string, zone?: string) => `${formatDay(iso, zone)} ${formatC
  * A time the strip shows: the day and time in Central European time in the built page; once loaded,
  * how long ago ("2 hours ago") with the exact time in the visitor's zone on hover (long-press).
  */
-function NewsTime({ iso, now, className }: { iso: string; now: number | null; className?: string }) {
+function NewsTime({ iso, now, className, inSentence = false }: { iso: string; now: number | null; className?: string; inSentence?: boolean }) {
   if (now === null) {
     return (
       <time className={className} dateTime={iso}>
-        {exact(iso, CET_ZONE)}
+        {inSentence ? sentenceMomentText(iso, false, SITE_LANG, CET_ZONE) : exact(iso, CET_ZONE)}
       </time>
     );
   }
@@ -68,7 +70,7 @@ function Item({ item, now }: { item: StripItem; now: number | null }) {
         )}
         {item.source &&
           (item.source.url ? (
-            <a className="mt ni-src" href={item.source.url} target="_blank" rel="noopener" title={t("news.sourceTitle", { name: item.source.name })}>
+            <a className="mt ni-src" href={sourceHref(item.source.url)} target="_blank" rel="noopener" title={t("news.sourceTitle", { name: item.source.name })}>
               {t("news.source")}
             </a>
           ) : (
@@ -118,7 +120,7 @@ export default function NewsStrip({ feed, builtAt, lookups }: { feed: NewsFeed; 
           <p>
             <b>{t("news.none")}</b>{" "}
             <span>
-              <TextParts parts={textParts("news.lastChecked", { time: <NewsTime iso={shown.generated_at} now={now} /> })} />
+              <TextParts parts={textParts("news.lastChecked", { time: <NewsTime iso={shown.generated_at} now={now} inSentence /> })} />
             </span>
           </p>
         </div>

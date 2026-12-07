@@ -2,10 +2,12 @@ import { SITE_NAME } from "@/lib/page-meta";
 import { seasonChip } from "@/lib/season";
 import { SUPPORT_URL, X_URL } from "@/lib/social";
 import HeaderSearch from "./HeaderSearch";
+import LanguageMenu from "./LanguageMenu";
 import { BallIcon, CalendarIcon, CupIcon, XIcon } from "./icons";
 import ModeToggle from "./ModeToggle";
 import NavPills from "./NavPills";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /**
  * The nav row sits outside <header> so that on a phone only the slim header sticks while the pills
@@ -14,11 +16,12 @@ import { t } from "@/lib/text";
  * Accounts are switched off, so the header has no sign-in button (components/AccountButton.tsx is kept
  * for when they come back). The coffee button, the X link and the theme button share one grid cell.
  */
-export default function SiteHeader({ season, previewRound = null }: { season: string; previewRound?: number | null }) {
+/** `notFound`: the not-found page, whose language menu links each language's dashboard. */
+export default function SiteHeader({ season, previewRound = null, notFound = false }: { season: string; previewRound?: number | null; notFound?: boolean }) {
   return (
     <div className="masthead">
       <header className="topbar">
-        <a className="brand" href="/">
+        <a className="brand" href={localPath("/")}>
           <span className="mark">
             <BallIcon />
           </span>
@@ -39,6 +42,7 @@ export default function SiteHeader({ season, previewRound = null }: { season: st
           <a className="iconbtn xbtn" href={X_URL} target="_blank" rel="noopener" aria-label={t("header.onX", { site: SITE_NAME })}>
             <XIcon />
           </a>
+          <LanguageMenu home={notFound} />
           <ModeToggle />
         </span>
       </header>

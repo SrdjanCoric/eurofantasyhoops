@@ -9,6 +9,7 @@ import MatchBoxScore from "./MatchBoxScore";
 import MatchFinalScore from "./MatchFinalScore";
 import { useTipoffZone } from "./TipoffTime";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 function ClubTitle({ club }: { club: MatchClub }) {
   return (
@@ -136,7 +137,7 @@ export default function MatchOverview(props: MatchOverviewProps) {
         titleClassName="ct"
         headClassName="ch"
         headExtra={
-          <a className="backlink" href="/injuries/">
+          <a className="backlink" href={localPath("/injuries/")}>
             {t("roundPreview.fullReport")}
           </a>
         }

@@ -1,6 +1,7 @@
 // The round preview page's data, wording and table sorting. The round, its games, their order and
 // every difficulty number come from round-preview.json as `elfantasy site-data` computed them; this
 // module only looks clubs up, writes values out and reorders the table when a heading is clicked.
+import { SITE_LANG } from "@/lib/language";
 import { nameKey } from "@/lib/all-players";
 import { CET_ZONE, formatTipoff } from "@/lib/fixtures";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
@@ -9,6 +10,7 @@ import type { RoundPicksData, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
 import { fullTipoffText, percentText } from "@/lib/format-language";
+import { placeName } from "@/lib/place-names";
 
 export type PreviewClub = {
   /** League club code, lower case in /club/<code>/. */
@@ -79,7 +81,7 @@ export function roundPreviewPageProps(
     home: club(g.home),
     away: club(g.away),
     date: g.date,
-    venue: [g.arena, g.city].filter((part) => part !== null).join(", ") || null,
+    venue: [g.arena, g.city === null ? null : placeName(g.city)].filter((part) => part !== null).join(", ") || null,
   }));
   const byId = new Map(shown.map((g) => [g.id, g]));
   const cards = previewCards(data, SHOW_PREDICTIONS ? picks : null, club);
@@ -109,7 +111,7 @@ export function roundPreviewPageProps(
 /** "Thu 3 Dec 2026, 18:30" in `timeZone` (the runtime's own when not given), or "Date to be confirmed". */
 export function formatGameTime(iso: string | null, timeZone?: string): string {
   if (iso === null) return t("roundPreview.dateTbc");
-  return fullTipoffText(iso, "en", timeZone);
+  return fullTipoffText(iso, SITE_LANG, timeZone);
 }
 
 /** The sub-heading: Central European time in the built page, the visitor's zone once loaded. */

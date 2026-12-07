@@ -1,6 +1,8 @@
 node_modules/
 .next/
 out/
+# a language build before scripts/build-languages.ts moves it into out/<lang>/
+out-*/
 *.tsbuildinfo
 # written by `next build` and `next dev`; points into .next/
 next-env.d.ts

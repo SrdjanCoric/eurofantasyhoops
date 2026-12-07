@@ -67,14 +67,14 @@ const decimals = (value: number | null, places: number) => (value === null ? MIS
 const oneDecimal = (value: number | null) => decimals(value, 1);
 
 /** One decimal without a trailing ".0", true minus sign: 19, 18.7, −1.8. */
-export const trimmed = (value: number) => numberText(value, 1).replace(/\.0$/, "");
+export const trimmed = (value: number) => numberText(value, 1).replace(/[.,]0$/, "");
 
 /** One decimal with its sign: "+1.1", "−0.4", "0.0". */
 export function signedOneDecimal(value: number | null): string {
   if (value === null) return MISSING;
   const rounded = Number(value.toFixed(1));
-  if (rounded === 0) return "0.0";
-  return `${rounded > 0 ? "+" : MINUS}${Math.abs(rounded).toFixed(1)}`;
+  if (rounded === 0) return numberText(0, 1);
+  return `${rounded > 0 ? "+" : MINUS}${numberText(Math.abs(rounded), 1)}`;
 }
 
 // An empty chart keeps the label it had before the text list instead of throwing.
@@ -169,7 +169,7 @@ export function gamesCardProps(games: GameEntry[], clubs: Club[]): GamesCardProp
     summary: last
       ? t("player.gamesSummary", {
           round: last.round,
-          game: t(last.home ? "game.vs" : "game.at", { club: last.abbreviation }),
+          game: t(last.home ? "game.vsCode" : "game.atCode", { club: last.abbreviation }),
           pir: last.pir === null ? MISSING : whole(Math.round(last.pir)),
           points: whole(Math.round(last.points)),
         })

@@ -6,8 +6,10 @@ import { t } from "@/lib/text";
 import ClubCrest from "./ClubCrest";
 import { SearchIcon } from "./icons";
 import PlayerPhoto from "./PlayerPhoto";
+import { localPath } from "@/lib/language";
 
-const INDEX_URL = "/search-index.json";
+/** Each language build writes its own index, with its own words and page addresses. */
+const INDEX_URL = localPath("/search-index.json");
 const LIST_ID = "site-sugg";
 
 type IndexState = { status: "idle" | "loading" | "failed" } | { status: "ready"; entries: SearchEntry[] };

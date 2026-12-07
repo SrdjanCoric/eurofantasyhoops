@@ -7,7 +7,7 @@ import { memberFilesInOutput } from "../lib/locked-output.ts";
 import { siteDataDir } from "../lib/site-data.ts";
 
 const dir = path.resolve(process.argv[2] ?? "out");
-const failures = checkHtml(dir);
+const failures = await checkHtml(dir);
 if (failures.length > 0) {
   process.stderr.write(`check:html found ${failures.length} problems in ${dir}:\n${failures.map((f) => `  ${f.file}: ${f.rule}: ${f.problem}\n`).join("")}`);
 }

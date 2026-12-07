@@ -141,8 +141,8 @@ describe("the main table", () => {
     expect(club.querySelector("a")).toHaveAttribute("href", "/club/bar/");
     expect(club.querySelector("img.crest.sm")).toHaveAttribute("src", "/images/clubs/BAR.png");
     expect(club).toHaveTextContent(/^BAR$/);
-    expect(pos).toHaveTextContent(/^G$/);
-    expect(price).toHaveTextContent(/^9\.8$/);
+    expect(pos).toHaveTextContent(/^Pos G$/);
+    expect(price).toHaveTextContent(/^Price 9\.8$/);
     expect(status.querySelector(".pill")).toHaveClass("pill", "st-doubt");
     expect(status).toHaveTextContent(/^Doubtful$/);
     expect(injury).toHaveClass("nt");
@@ -154,10 +154,12 @@ describe("the main table", () => {
     expect(link).toHaveAttribute("title", "Source: basketnews.com (opens in a new tab)");
     expect(back).toHaveTextContent(/^Return R18$/);
     expect(misses).toHaveTextContent(/^Misses 2$/);
+    // The labels show only in the phone card layout, where the table headings are hidden.
+    for (const cell of [pos, price, back, misses, pir]) expect(cell.querySelector(".card-label.only-narrow")).not.toBeNull();
     expect(within(next).getByRole("link", { name: "PAR (A)" })).toHaveAttribute("href", "/match/E2026-159/");
     // No difficulty chip while predictions are hidden.
     expect(next.querySelector(".fdr")).toBeNull();
-    expect(pir).toHaveTextContent(/^11\.0$/);
+    expect(pir).toHaveTextContent(/^PIR 11\.0$/);
   });
 
   it("labels and styles each of the six statuses like the dashboard card", () => {

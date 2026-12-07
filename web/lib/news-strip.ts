@@ -7,13 +7,14 @@ import { smallPhoto } from "@/lib/player-image";
 import { playerHref } from "@/lib/round-cards";
 import type { Club, NewsData, NewsItem, NewsStatus, Player } from "@/lib/site-data";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 /** How far back the strip looks, from the build's time in the built page and the visitor's clock once loaded. */
 export const NEWS_WINDOW_MS = 48 * 3_600_000;
 /** The most items the desktop row shows; a last card counts the rest. */
 export const STRIP_MAX = 5;
 /** The injury report's list of every change. */
-export const CHANGES_HREF = "/injuries/#changes";
+export const CHANGES_HREF = localPath("/injuries/#changes");
 /** Where the built site serves news.json (lib/news.ts publishes it there). */
 export const NEWS_URL = "/data/news.json";
 

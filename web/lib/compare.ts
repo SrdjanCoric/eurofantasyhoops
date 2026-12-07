@@ -8,6 +8,7 @@ import { seasonChip } from "./season";
 import type { CompareData, CompareEntry, CompareNext, ComparePercentileKey, InjuryEntry, SiteData } from "./site-data";
 import { numberText, shownValue as readShown } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { localPath } from "@/lib/language";
 
 export const SLOTS = 4;
 export const SEARCH_LIMIT = 8;
@@ -63,7 +64,7 @@ export function comparePageProps(data: ComparePublic, compare: CompareData, imag
         firstNames: stats.first_names,
         surname: stats.surname,
         photo: smallPhoto(person, image),
-        href: `/player/${person.slug}/`,
+        href: localPath(`/player/${person.slug}/`),
         position: person.position ? person.position[0] : null,
         club: { abbreviation: club.fantasy_code, shortName: club.short_name, crest: image(club.crest_file), left: person.left_club_on !== null },
         nextOpponent: stats.next ? (clubs.get(stats.next.opponent)?.fantasy_code ?? stats.next.opponent) : null,
@@ -206,7 +207,7 @@ function statRow(stat: Stat, shown: Shown[]): TableRow {
   };
 }
 
-export const nextText = (next: CompareNext, opponent: string) => t(next.home ? "game.vs" : "game.at", { club: opponent });
+export const nextText = (next: CompareNext, opponent: string) => t(next.home ? "game.vsCode" : "game.atCode", { club: opponent });
 
 /** The comparison table's groups and rows for the shown players, in slot order. */
 export function tableGroups(shown: Shown[]): TableGroup[] {

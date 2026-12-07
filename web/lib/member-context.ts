@@ -7,6 +7,7 @@ import type { CardClub, PickPerson } from "./round-preview-cards";
 import type { PricesPublic } from "./prices";
 import type { ProjectionsPublic } from "./projections";
 import type { SiteData } from "./site-data";
+import { seasonLabelText } from "./format-language";
 
 type Image = (file: string | null) => string | null;
 
@@ -70,7 +71,7 @@ export function playerSources(data: SiteData, slug: string, surname: string, ima
   if (!player) return null;
   const mates = data.players.filter((p) => p.club === player.club);
   return {
-    shots: { file: `shots/${slug}.json`, season: data.meta.season_label },
+    shots: { file: `shots/${slug}.json`, season: seasonLabelText(data.meta.season_label) },
     teammates: { file: `onoff/${slug}.json`, data: { players: mates, meta: data.meta }, surname, images: imageMap(mates, [], image) },
   };
 }

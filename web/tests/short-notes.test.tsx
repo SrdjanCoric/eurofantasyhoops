@@ -11,6 +11,7 @@ import PricesRoute from "@/app/(site)/prices/page";
 import RoundRoute, { generateStaticParams as roundParams } from "@/app/(site)/round/[n]/page";
 import RoundPreviewRoute from "@/app/(site)/round-preview/page";
 import { pickedLine } from "@/lib/teammates";
+import { t } from "@/lib/text";
 import { FOUR, renderCompare } from "./compare-helpers";
 import { hintText } from "./hint-helpers";
 import { layoutHtml, parse, squash } from "./text-page-helpers";
@@ -55,7 +56,8 @@ beforeAll(async () => {
   for (const p of await roundParams()) pages.set(`round ${p.n}`, html(await RoundRoute({ params: Promise.resolve(p) })));
   for (const slug of PLAYERS) pages.set(`player ${slug}`, html(await PlayerRoute({ params: Promise.resolve({ slug }) })));
   about = parse(layoutHtml(<AboutRoute />));
-}, 120000);
+  // Every page is rendered while the other full-site files (English and Serbian) run beside it.
+}, 300000);
 
 describe("every page note is one short sentence", () => {
   it("keeps every note on every page to one line, at most two stops", () => {
@@ -70,7 +72,7 @@ describe("every page note is one short sentence", () => {
   it("keeps the comparison table's note and the teammate line short once players are picked", () => {
     const view = renderCompare({ players: FOUR });
     const foot = [...view.container.querySelectorAll("p.foot")].map((p) => squash(p.textContent));
-    expect(foot).toContain("Highlighted = best of the players shown.");
+    expect(foot).toContain(t("compare.tableNote"));
     for (const t of foot) expect(t.length).toBeLessThanOrEqual(MAX_NOTE_LENGTH);
     const option = { code: "x", name: "Tornike Shengelia", label: "", missed: 12, hasRow: false };
     for (const o of [option, { ...option, hasRow: true }, { ...option, missed: 0 }]) {

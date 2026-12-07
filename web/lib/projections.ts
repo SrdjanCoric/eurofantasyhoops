@@ -6,6 +6,7 @@ import { nameKey } from "@/lib/all-players";
 import { smallPhoto } from "@/lib/player-image";
 import type { AllPlayersRow, Club, ProjectionEntry, ProjectionRound, ProjectionsData, SiteData } from "@/lib/site-data";
 import { topWithTies } from "@/lib/ranking";
+import { localPath } from "@/lib/language";
 
 type Image = (file: string | null) => string | null;
 type Letter = "G" | "F" | "C";
@@ -191,7 +192,7 @@ export function projectionsPageProps(data: ProjectionsPublic, projections: Proje
         code: entry.code,
         name: player.name,
         nameKey: nameKey(player.name),
-        href: `/player/${player.slug}/`,
+        href: localPath(`/player/${player.slug}/`),
         photo: smallPhoto(player, image),
         position: player.position === null ? null : LETTER[player.position],
         club: { code: player.club, abbr: club?.fantasy_code ?? player.club, crest: image(club?.crest_file ?? null) },

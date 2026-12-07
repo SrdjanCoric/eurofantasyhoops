@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { t } from "@/lib/text";
 import { compareProps, editEntry, FOUR, HIFI, renderCompare, text, VEZENKOV, WRIGHT } from "./compare-helpers";
 
 beforeEach(() => localStorage.clear());
@@ -15,7 +16,7 @@ describe("/compare/: Fantasy points by round", () => {
     const card = view.section("cmp-chart-card")!;
     expect(text(card.querySelector("h2"))).toBe("Fantasy points by round R4–R15");
     expect(text(card.querySelector("h2 .r"))).toBe("R4–R15");
-    expect(text(card.querySelector("p.foot"))).toBe("A gap means he did not play that round.");
+    expect(text(card.querySelector("p.foot"))).toBe(t("compare.chartNote"));
   });
 
   it("draws one line per player in his slot colour with a dot on each game", () => {

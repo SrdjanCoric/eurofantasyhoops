@@ -3,14 +3,10 @@
 // script) and Greek follow their own local custom: a decimal comma, local day and month names and a
 // 24-hour clock. A missing value is the same dash in every language. Imported by modules the build
 // scripts run under Node, so it imports only Node-safe modules.
+import { LOCALE, SITE_LANG, type Lang } from "./language.ts";
 import { MINUS, numberText } from "./minus.ts";
 
-/** The site's languages: English, Spanish (Spain), Serbian (Latin script), Greek. */
-export const LANGS = ["en", "es", "sr", "el"] as const;
-export type Lang = (typeof LANGS)[number];
-
-/** The locale each language formats with. Serbian is pinned to Latin script: never Cyrillic. */
-export const LOCALE: Record<Lang, string> = { en: "en-GB", es: "es-ES", sr: "sr-Latn-RS", el: "el-GR" };
+export { LANGS, LOCALE, type Lang } from "./language.ts";
 
 /** What every language shows for a value that is missing. */
 export const MISSING = "–";
@@ -29,36 +25,47 @@ function localNumber(value: number, digits: number, lang: Lang, style: "decimal"
 }
 
 /** `value` with `digits` decimals ("12.5", "12,5"), a true minus sign, and no "−0.0"; MISSING when there is none. */
-export function decimalText(value: Maybe, digits = 1, lang: Lang = "en"): string {
+export function decimalText(value: Maybe, digits = 1, lang: Lang = SITE_LANG): string {
   if (value == null) return MISSING;
-  return lang === "en" ? numberText(value, digits) : localNumber(value, digits, lang);
+  return lang === "en" ? numberText(value, digits, "en") : localNumber(value, digits, lang);
 }
 
 /** A whole number with a true minus sign; MISSING when there is none. */
-export const wholeText = (value: Maybe, lang: Lang = "en") => decimalText(value, 0, lang);
+export const wholeText = (value: Maybe, lang: Lang = SITE_LANG) => decimalText(value, 0, lang);
 
 /** Always signed: "+1.2", "−1.2", and "0.0" when it rounds to zero; MISSING when there is none. */
-export function signedText(value: Maybe, digits = 1, lang: Lang = "en"): string {
+export function signedText(value: Maybe, digits = 1, lang: Lang = SITE_LANG): string {
   if (value == null) return MISSING;
   const shown = decimalText(value, digits, lang);
   return shown.startsWith(MINUS) || shown === decimalText(0, digits, lang) ? shown : `+${shown}`;
 }
 
 /** "1st", "22nd" in English; "1." elsewhere until the language tasks give each its own form. */
-export function ordinalText(n: number, lang: Lang = "en"): string {
+export function ordinalText(n: number, lang: Lang = SITE_LANG): string {
   if (lang !== "en") return `${n}.`;
   const tens = n % 100;
   if (tens >= 11 && tens <= 13) return `${n}th`;
   return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 }
 
+/**
+ * A win share from 0 to 1 with three decimals: English writes it the American way (".714", "1.000",
+ * ".000" with no games); other languages keep the leading zero and their decimal comma ("0,714",
+ * "1,000").
+ */
+export function winShareText(share: number | null, lang: Lang = SITE_LANG): string {
+  if (lang !== "en") return decimalText(share ?? 0, 3, lang);
+  if (share === null) return ".000";
+  return share >= 1 ? "1.000" : decimalText(share, 3, lang).replace(/^0/, "");
+}
+
 /** A whole number with the language's thousands separator: "12,500", "12.500". */
-export const groupedText = (value: number, lang: Lang = "en") => value.toLocaleString(LOCALE[lang]);
+export const groupedText = (value: number, lang: Lang = SITE_LANG) => value.toLocaleString(LOCALE[lang]);
 
 /** A percentage given as 0 to 100: "45%" in English, "45 %" in Spanish; MISSING when there is none. */
-export function percentText(value: Maybe, digits = 0, lang: Lang = "en"): string {
+export function percentText(value: Maybe, digits = 0, lang: Lang = SITE_LANG): string {
   if (value == null) return MISSING;
-  return lang === "en" ? `${numberText(value, digits)}%` : localNumber(value, digits, lang, "percent");
+  return lang === "en" ? `${numberText(value, digits, "en")}%` : localNumber(value, digits, lang, "percent");
 }
 
 function parts(iso: string, lang: Lang, timeZone: string | undefined, options: Intl.DateTimeFormatOptions) {
@@ -66,38 +73,48 @@ function parts(iso: string, lang: Lang, timeZone: string | undefined, options: I
   return (type: Intl.DateTimeFormatPartTypes) => list.find((p) => p.type === type)?.value ?? "";
 }
 
-/** The whole date as the language's own pattern writes it. */
+/**
+ * The whole date as the language's own pattern writes it. Serbian writes the year as an ordinal, with
+ * its dot ("5. jan 2027."); the text lists drop that dot where another punctuation mark follows (see
+ * lib/text.ts).
+ */
 const local = (iso: string, lang: Lang, timeZone: string | undefined, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(LOCALE[lang], { ...options, timeZone }).format(new Date(iso));
 
 const CLOCK: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
 
 /** "Thu 4 Dec", "jue, 4 dic": short weekday, day and short month in `timeZone` (the runtime's own when not given). */
-export function dayText(iso: string, lang: Lang = "en", timeZone?: string): string {
+export function dayText(iso: string, lang: Lang = SITE_LANG, timeZone?: string): string {
   const options: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short" };
   if (lang !== "en") return local(iso, lang, timeZone, options);
   const part = parts(iso, lang, timeZone, options);
   return `${part("weekday")} ${part("day")} ${part("month")}`;
 }
 
+/**
+ * A season as the data labels it ("2026-27"): Serbian writes the two years with a slash ("2026/27");
+ * English keeps the label as it is.
+ */
+export const seasonLabelText = (label: string, lang: Lang = SITE_LANG) => (lang === "en" ? label : label.replace(/^(\d{4})-(\d{2})$/, "$1/$2"));
+
 /** "Thu", "jue": the short weekday in `timeZone`. */
-export const weekdayText = (iso: string, lang: Lang = "en", timeZone?: string) => parts(iso, lang, timeZone, { weekday: "short" })("weekday");
+export const weekdayText = (iso: string, lang: Lang = SITE_LANG, timeZone?: string) => parts(iso, lang, timeZone, { weekday: "short" })("weekday");
 
 /** "20:30": the 24-hour time in `timeZone`, in every language. */
-export function clockText(iso: string, lang: Lang = "en", timeZone?: string): string {
+export function clockText(iso: string, lang: Lang = SITE_LANG, timeZone?: string): string {
   const part = parts(iso, lang, timeZone, CLOCK);
   return `${part("hour")}:${part("minute")}`;
 }
 
 /** "Thu 18:30": short weekday and 24-hour time in `timeZone`. */
-export function tipoffText(iso: string, lang: Lang = "en", timeZone?: string): string {
+export function tipoffText(iso: string, lang: Lang = SITE_LANG, timeZone?: string): string {
   if (lang !== "en") return local(iso, lang, timeZone, { weekday: "short", ...CLOCK });
   const part = parts(iso, lang, timeZone, { weekday: "short", ...CLOCK });
   return `${part("weekday")} ${part("hour")}:${part("minute")}`;
 }
 
 /** "Thu 3 Dec 2026, 18:30": short weekday, day, short month, year and 24-hour time in `timeZone`. */
-export function fullTipoffText(iso: string, lang: Lang = "en", timeZone?: string): string {
+export function fullTipoffText(iso: string, lang: Lang = SITE_LANG, timeZone?: string): string {
   const options: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short", year: "numeric", ...CLOCK };
   if (lang !== "en") return local(iso, lang, timeZone, options);
   const part = parts(iso, lang, timeZone, options);
@@ -105,7 +122,7 @@ export function fullTipoffText(iso: string, lang: Lang = "en", timeZone?: string
 }
 
 /** "16 Jan 2026": day, short month and year in `timeZone`. */
-export function dateYearText(iso: string, lang: Lang = "en", timeZone?: string): string {
+export function dateYearText(iso: string, lang: Lang = SITE_LANG, timeZone?: string): string {
   const options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" };
   if (lang !== "en") return local(iso, lang, timeZone, options);
   const part = parts(iso, lang, timeZone, options);
@@ -113,7 +130,7 @@ export function dateYearText(iso: string, lang: Lang = "en", timeZone?: string):
 }
 
 /** "3 Dec 2026, 18:40": day, short month, year and 24-hour time in `timeZone`. */
-export function dateYearClockText(iso: string, lang: Lang = "en", timeZone?: string): string {
+export function dateYearClockText(iso: string, lang: Lang = SITE_LANG, timeZone?: string): string {
   const options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric", ...CLOCK };
   if (lang !== "en") return local(iso, lang, timeZone, options);
   const part = parts(iso, lang, timeZone, options);
@@ -121,7 +138,7 @@ export function dateYearClockText(iso: string, lang: Lang = "en", timeZone?: str
 }
 
 /** "4 Dec": day and short month in `timeZone`. */
-export function dateText(iso: string, lang: Lang = "en", timeZone?: string): string {
+export function dateText(iso: string, lang: Lang = SITE_LANG, timeZone?: string): string {
   const options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
   if (lang !== "en") return local(iso, lang, timeZone, options);
   const part = parts(iso, lang, timeZone, options);
@@ -132,7 +149,7 @@ export function dateText(iso: string, lang: Lang = "en", timeZone?: string): str
  * A calendar day ("2026-12-05"): "5 Dec", or "5 Dec 2027" `withYear`. English months are their first
  * three letters ("5 Sep"), as the injury notes always wrote them.
  */
-export function calendarDayText(day: string, withYear: boolean, lang: Lang = "en"): string {
+export function calendarDayText(day: string, withYear: boolean, lang: Lang = SITE_LANG): string {
   const options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}) };
   const iso = `${day}T12:00:00Z`;
   if (lang !== "en") return local(iso, lang, "UTC", options);
@@ -140,23 +157,62 @@ export function calendarDayText(day: string, withYear: boolean, lang: Lang = "en
   return `${Number(day.slice(8, 10))} ${month}${withYear ? ` ${day.slice(0, 4)}` : ""}`;
 }
 
-/** "24 September 2026", "24 de septiembre de 2026": day, full month and year in `timeZone`. */
-export const longDateText = (iso: string, lang: Lang = "en", timeZone?: string) =>
-  local(iso, lang, timeZone, { day: "numeric", month: "long", year: "numeric" });
+/**
+ * A calendar day ("2026-12-05") as a running sentence names it: Serbian writes the full month in the
+ * genitive ("5. decembra", "5. decembra 2027"); every other language as `calendarDayText`.
+ */
+export function sentenceDayText(day: string, withYear: boolean, lang: Lang = SITE_LANG): string {
+  if (lang !== "sr") return calendarDayText(day, withYear, lang);
+  const month = monthInSentence(Number(day.slice(5, 7)) - 1, lang);
+  return `${Number(day.slice(8, 10))}. ${month}${withYear ? ` ${day.slice(0, 4)}.` : ""}`;
+}
+
+/**
+ * "24 September 2026", "24 de septiembre de 2026": day, full month and year in `timeZone`, as a
+ * sentence names a day; Serbian takes the genitive month ("24. septembra 2026").
+ */
+export function longDateText(iso: string, lang: Lang = SITE_LANG, timeZone?: string): string {
+  if (lang !== "sr") return local(iso, lang, timeZone, { day: "numeric", month: "long", year: "numeric" });
+  const part = parts(iso, lang, timeZone, { day: "numeric", month: "numeric", year: "numeric" });
+  return `${Number(part("day"))}. ${monthInSentence(Number(part("month")) - 1, lang)} ${part("year")}.`;
+}
+
+/**
+ * A day and time in `timeZone` as a sentence names them: Serbian "7. decembra u 12:23", with the year
+ * "7. decembra 2026. u 12:23"; other languages as their compact form ("Mon 7 Dec 12:23", with the
+ * year "7 Dec 2026, 12:23").
+ */
+export function sentenceMomentText(iso: string, withYear: boolean, lang: Lang = SITE_LANG, timeZone?: string): string {
+  if (lang !== "sr") return withYear ? dateYearClockText(iso, lang, timeZone) : `${dayText(iso, lang, timeZone)} ${clockText(iso, lang, timeZone)}`;
+  const part = parts(iso, lang, timeZone, { day: "numeric", month: "numeric", year: "numeric" });
+  const day = `${Number(part("day"))}. ${monthInSentence(Number(part("month")) - 1, lang)}`;
+  return `${withYear ? `${day} ${part("year")}.` : day} u ${clockText(iso, lang, timeZone)}`;
+}
 
 /** A month's name, January as 0: "December", "diciembre"; `short` gives "Dec", "dic". */
-export function monthName(month: number, lang: Lang = "en", width: "long" | "short" = "long"): string {
+export function monthName(month: number, lang: Lang = SITE_LANG, width: "long" | "short" = "long"): string {
   return new Intl.DateTimeFormat(LOCALE[lang], { month: width, timeZone: "UTC" }).format(Date.UTC(2026, month, 15));
 }
 
+/**
+ * A month's name as a sentence uses it after a word such as "early" or "before", January as 0:
+ * "December" in English; Serbian takes the genitive ("početkom decembra"), made from Intl's name
+ * ("decembar" → "decembra", "mart" → "marta").
+ */
+export function monthInSentence(month: number, lang: Lang = SITE_LANG): string {
+  const name = monthName(month, lang);
+  if (lang !== "sr") return name;
+  return name.endsWith("bar") ? `${name.slice(0, -3)}bra` : `${name}a`;
+}
+
 /** A weekday's name, Sunday as 0: "Thursday", "jueves"; `short` gives "Thu", "jue". */
-export function weekdayName(day: number, lang: Lang = "en", width: "long" | "short" = "long"): string {
+export function weekdayName(day: number, lang: Lang = SITE_LANG, width: "long" | "short" = "long"): string {
   // 4 January 2026 is a Sunday.
   return new Intl.DateTimeFormat(LOCALE[lang], { weekday: width, timeZone: "UTC" }).format(Date.UTC(2026, 0, 4 + day));
 }
 
 /** "2 hours ago", "hace 2 horas": at least a minute, then whole hours under a day, then whole days. */
-export function timeAgoText(iso: string, now: number, lang: Lang = "en"): string {
+export function timeAgoText(iso: string, now: number, lang: Lang = SITE_LANG): string {
   const minutes = Math.max(1, Math.floor((now - Date.parse(iso)) / 60_000));
   const say = new Intl.RelativeTimeFormat(lang === "en" ? "en" : LOCALE[lang], { numeric: "always" });
   if (minutes < 60) return say.format(-minutes, "minute");

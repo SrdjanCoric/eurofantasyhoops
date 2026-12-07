@@ -3,7 +3,8 @@
 // the never-translated terms. Source wording and owner notes, which stay as written in every
 // language, are marked by the page itself with AS_WRITTEN so the guard can tell them apart. Used by
 // the tests that render every page with the marked list.
-import { monthName, weekdayName } from "./format-language.ts";
+import { SITE_LANG } from "./language.ts";
+import { monthInSentence, monthName, weekdayName } from "./format-language.ts";
 import { NEVER_TRANSLATED, termPattern } from "./never-translate.ts";
 import { AS_WRITTEN } from "./text.ts";
 
@@ -19,10 +20,10 @@ export function markedList<T extends Record<string, unknown>>(list: T): T {
   ) as T;
 }
 
-/** Day and month names: lib/format-language writes them, not the list. */
+/** Day and month names in this build's language: lib/format-language writes them, not the list. */
 const DAY_AND_MONTH_NAMES = [...Array(7).keys()]
-  .flatMap((d) => [weekdayName(d, "en"), weekdayName(d, "en", "short")])
-  .concat([...Array(12).keys()].flatMap((m) => [monthName(m, "en"), monthName(m, "en", "short")]))
+  .flatMap((d) => [weekdayName(d, SITE_LANG), weekdayName(d, SITE_LANG, "short")])
+  .concat([...Array(12).keys()].flatMap((m) => [monthName(m, SITE_LANG), monthName(m, SITE_LANG, "short"), monthInSentence(m, SITE_LANG)]))
   .sort((a, b) => b.length - a.length);
 
 /**

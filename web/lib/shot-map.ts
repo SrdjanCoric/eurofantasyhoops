@@ -70,6 +70,7 @@ export function shotSummary(marks: Pick<ShotMark, "made" | "three">[]): string {
     made: made.length,
     percent: percentText(percent(made.length, marks.length)),
     points,
+    count: points,
   });
 }
 

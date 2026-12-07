@@ -18,7 +18,7 @@ export const squash = (text: string | null | undefined) => (text ?? "").replace(
 
 const attr = (value: unknown) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
-/** The head tags Next writes from a page's metadata: title, description, canonical address and share tags. */
+/** The head tags Next writes from a page's metadata: title, description, canonical address, other languages and share tags. */
 function headTags(metadata: Metadata): string {
   const og = (metadata.openGraph ?? {}) as Record<string, unknown>;
   const image = (og.images as { url: string }[] | undefined)?.[0]?.url;
@@ -35,6 +35,7 @@ function headTags(metadata: Metadata): string {
     `<title>${String(metadata.title)}</title>`,
     `<meta name="description" content="${attr(metadata.description)}"/>`,
     `<link rel="canonical" href="${attr(metadata.alternates?.canonical)}"/>`,
+    ...Object.entries(metadata.alternates?.languages ?? {}).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${attr(href)}"/>`),
     ...ogTags.filter(([, v]) => v !== undefined).map(([k, v]) => `<meta property="${k}" content="${attr(v)}"/>`),
     twitter.card === undefined ? "" : `<meta name="twitter:card" content="${attr(twitter.card)}"/>`,
     (metadata.robots as { index?: boolean } | undefined)?.index === false ? '<meta name="robots" content="noindex"/>' : "",
