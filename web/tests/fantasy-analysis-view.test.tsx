@@ -29,7 +29,7 @@ const TITLES: Record<string, string> = {
   "Min L3": "Minutes per game, last 3 games",
   "Δ L3": "Last 3 minus season fantasy points. Plus means he is heating up",
   FPI: "Top-fifth score: he has beaten this in about one game out of five",
-  "USG%": "Share of his club's attacks he finishes while on court",
+  "USG%": "How much of the attack runs through him",
   Diff: "Fantasy points minus price",
   "Hit 1×": "Share of games where his fantasy points reached his price",
   "Hit 1.5×": "Share of games where his fantasy points reached 1.5 times his price",

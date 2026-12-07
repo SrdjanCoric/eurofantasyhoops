@@ -122,7 +122,7 @@ describe("the All players section", () => {
       else expect(hintText(h)).toBeTruthy();
     }
     expect(hintText(header("Fantasy pts"))).toBe("Fantasy points per game");
-    expect(hintText(header("Credits"))).toBe("Price in the fantasy game. What the player costs in the fantasy game right now.");
+    expect(hintText(header("Credits"))).toBe("Price, in credits. What he costs in the fantasy game right now. It changes between rounds with his form.");
     expect(hintText(header("PF"))).toBe("Fouls committed per game. Fewer is better.");
     expect(hintText(header("eFG%"))).toBe("Effective field-goal percentage. Field-goal percentage where a three counts as one and a half twos.");
     expect(hintText(header("TS%"))).toBe("True shooting percentage. True shooting: one number for twos, threes and free throws together.");
@@ -199,7 +199,7 @@ describe("a column's help text", () => {
 
   it("is the full name, then the glossary line when it adds something", () => {
     expect(help("ts")).toBe("True shooting percentage. True shooting: one number for twos, threes and free throws together.");
-    expect(help("cr")).toBe("Price in the fantasy game. What the player costs in the fantasy game right now.");
+    expect(help("cr")).toBe("Price, in credits. What he costs in the fantasy game right now. It changes between rounds with his form.");
   });
 
   it("is the full name alone when the glossary line only says it again", () => {
@@ -541,7 +541,7 @@ describe("the table on a phone", () => {
     expect(credits).toHaveAttribute("aria-sort", "descending");
     expect(tip()).not.toBeVisible();
     tap(info);
-    expect(tip()).toHaveTextContent("Price in the fantasy game");
+    expect(tip()).toHaveTextContent("Price, in credits");
     expect(tip().hidden).toBe(false);
     expect(credits).toHaveAttribute("aria-sort", "descending");
     expect(header("Player").querySelector("button.hint-i")).toBeNull();
