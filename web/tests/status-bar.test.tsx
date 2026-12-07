@@ -32,22 +32,35 @@ describe("the status bar", () => {
     expect(kv(cells[0])).toBe("Round | R14");
     expect(within(cells[1]).getByText("Until round 15")).toHaveClass("k");
     expect(cells[2]).toHaveClass("two");
-    expect([...cells[2].querySelectorAll(".k")].map(text)).toEqual(["Avg PIR", "Best PIR"]);
-    expect([...cells[2].querySelectorAll(".v")].map(text)).toEqual(["8.6", "24.0"]);
+    expect([...cells[2].querySelectorAll(".k")].map(text)).toEqual(["Season avg PIR", "Best season avg"]);
+    expect([...cells[2].querySelectorAll(".v")].map(text)).toEqual(["8.6", "24.0 · Last1"]);
     expect(text(section.querySelector(".ticker .lab") as Element)).toBe("PIR leaders min 5 games");
   });
 
-  it("states the games a player needs on the Best PIR tile and on the leaders row", () => {
+  it("keeps each label with its value and explains each one in a sentence on hover", () => {
+    const { cells } = bar({ minGames: 5 });
+    const pairs = [...cells[2].querySelectorAll(".pair")];
+    expect(pairs.map((p) => `${text(p.querySelector(".k") as Element)} | ${text(p.querySelector(".v") as Element)}`)).toEqual([
+      "Season avg PIR | 8.6",
+      "Best season avg | 24.0 · Last1",
+    ]);
+    expect(pairs[0]).toHaveAttribute("title", "Average PIR of every player game this season.");
+    expect(pairs[1]).toHaveAttribute("title", "Highest per-game PIR average this season, min 5 games.");
+    const one = bar({ minGames: 1 });
+    expect(one.cells[2].querySelectorAll(".pair")[1]).toHaveAttribute("title", "Highest per-game PIR average this season, min 1 game.");
+  });
+
+  it("states the games a player needs on the best season average tile and on the leaders row", () => {
     const { section, cells } = bar({ minGames: 5 });
-    expect(text(cells[2].querySelector(".min") as Element)).toBe("Best PIR: min 5 games");
+    expect(text(cells[2].querySelector(".min") as Element)).toBe("Best season avg: min 5 games");
     expect(text(section.querySelector(".ticker .lab .min") as Element)).toBe("min 5 games");
     const one = bar({ minGames: 1 });
-    expect(text(one.cells[2].querySelector(".min") as Element)).toBe("Best PIR: min 1 game");
+    expect(text(one.cells[2].querySelector(".min") as Element)).toBe("Best season avg: min 1 game");
   });
 
   it("shows one decimal even for a whole number", () => {
     const { cells } = bar({ avgPir: 9, leaders: leaderChips(1).map((l) => ({ ...l, avgPir: 17 })) });
-    expect([...cells[2].querySelectorAll(".v")].map(text)).toEqual(["9.0", "17.0"]);
+    expect([...cells[2].querySelectorAll(".v")].map(text)).toEqual(["9.0", "17.0 · Last1"]);
   });
 
   it("gives each leader a chip with his photo, name and average PIR, linking to his page", () => {
@@ -85,7 +98,7 @@ describe("the status bar", () => {
     expect(section.querySelector(".ticker .run")).toBeEmptyDOMElement();
   });
 
-  it("shows – for Best PIR when nobody qualifies", () => {
+  it("shows – and no name for the best season average when nobody qualifies", () => {
     const { cells } = bar({ avgPir: 8.2, leaders: [] });
     expect([...cells[2].querySelectorAll(".v")].map(text)).toEqual(["8.2", "–"]);
   });
@@ -113,8 +126,13 @@ describe("the status bar built from the sample data", () => {
     expect(chips[0].querySelector("em")?.textContent).toBe(status.leaders[0].avg_pir.toFixed(1));
   });
 
+  it("names the best season average's player by his surname from the export", () => {
+    const best = players.get(status.leaders[0].code) as { surname: string };
+    expect(doc.querySelectorAll(".statusbar .cell.two .v")[1]?.textContent).toBe(`${status.leaders[0].avg_pir.toFixed(1)} · ${best.surname}`);
+  });
+
   it("states the export's minimum games on the tile and the leaders row", () => {
-    expect(doc.querySelector(".statusbar .cell.two .min")?.textContent).toBe(`Best PIR: min ${status.min_games} games`);
+    expect(doc.querySelector(".statusbar .cell.two .min")?.textContent).toBe(`Best season avg: min ${status.min_games} games`);
     expect(doc.querySelector(".ticker .lab .min")?.textContent).toBe(`min ${status.min_games} games`);
   });
 

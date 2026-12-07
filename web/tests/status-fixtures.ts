@@ -6,6 +6,7 @@ export function leaderChips(n: number): LeaderChip[] {
   return Array.from({ length: n }, (_, i) => ({
     slug: `player-${i + 1}`,
     name: `First${i + 1} Last${i + 1}`,
+    surname: `Last${i + 1}`,
     avgPir: 24 - i,
     photo: i === 0 ? "/images/players/000001.png" : null,
   }));

@@ -23,7 +23,7 @@ export default function SeasonStatus() {
 
   const leaders: LeaderChip[] = status.leaders.map((l) => {
     const p = player(l.code);
-    return { slug: p.slug, name: p.name, avgPir: l.avg_pir, photo: smallPhoto(p, imageSrc) };
+    return { slug: p.slug, name: p.name, surname: p.surname, avgPir: l.avg_pir, photo: smallPhoto(p, imageSrc) };
   });
 
   return (

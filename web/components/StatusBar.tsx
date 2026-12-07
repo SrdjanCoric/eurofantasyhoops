@@ -5,7 +5,7 @@ import PlayerPhoto from "@/components/PlayerPhoto";
 import ScrollingRow, { dupProps } from "@/components/ScrollingRow";
 import { oneDecimal, roundLabel } from "@/lib/fixtures";
 
-export type LeaderChip = { slug: string; name: string; avgPir: number; photo: string | null };
+export type LeaderChip = { slug: string; name: string; surname: string; avgPir: number; photo: string | null };
 
 export type StatusBarProps = {
   latestRound: number | null;
@@ -13,16 +13,19 @@ export type StatusBarProps = {
   /** The next round's earliest known tip-off, UTC; the countdown counts to it. */
   firstTipoff: string | null;
   avgPir: number | null;
-  /** Best first; Best PIR is the first one's average. */
+  /** Best first; the best season average tile shows the first one. */
   leaders: LeaderChip[];
   /** Games a player needs to be a leader (status.json min_games), stated on the tile and the row. */
   minGames: number;
 };
 
-/** The row under the header: round, countdown to the next round, Avg / Best PIR and the PIR leaders. */
+/** The row under the header: round, countdown to the next round, season average / best season average PIR and the PIR leaders. */
 export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir, leaders, minGames }: StatusBarProps) {
   const counting = nextRound !== null && firstTipoff !== null;
   const minimum = `min ${minGames} ${minGames === 1 ? "game" : "games"}`;
+  const avgHint = "Average PIR of every player game this season.";
+  const bestHint = `Highest per-game PIR average this season, ${minimum}.`;
+  const best = leaders[0];
   return (
     <section className="statusbar" aria-label="Season status">
       <div className="cell">
@@ -34,15 +37,15 @@ export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir,
         {counting ? <Countdown target={firstTipoff} /> : <span className="v">–</span>}
       </div>
       <div className="cell two">
-        <div className="col">
-          <span className="k">Avg PIR</span>
-          <span className="k">Best PIR</span>
-        </div>
-        <div className="col">
+        <div className="pair" title={avgHint}>
+          <span className="k">Season avg PIR</span>
           <span className="v">{oneDecimal(avgPir)}</span>
-          <span className="v">{oneDecimal(leaders[0]?.avgPir)}</span>
         </div>
-        <span className="min">Best PIR: {minimum}</span>
+        <div className="pair" title={bestHint}>
+          <span className="k">Best season avg</span>
+          <span className="v">{best ? `${oneDecimal(best.avgPir)} · ${best.surname}` : oneDecimal(null)}</span>
+        </div>
+        <span className="min">Best season avg: {minimum}</span>
       </div>
       <div className="ticker">
         <span className="lab">
