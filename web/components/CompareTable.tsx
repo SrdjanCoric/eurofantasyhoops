@@ -1,8 +1,8 @@
 import { Fragment } from "react";
+import Hint from "@/components/Hint";
 import NameWords from "@/components/NameWords";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { tableGroups, type Shown, type TableCell } from "@/lib/compare";
-import { SHOW_PREDICTIONS } from "@/lib/predictions";
 
 function Cell({ cell }: { cell: TableCell }) {
   if (cell.kind === "next") {
@@ -14,6 +14,11 @@ function Cell({ cell }: { cell: TableCell }) {
   }
   return <>{cell.text}</>;
 }
+
+/** The row headings' hover (long-press on a phone) texts, by label. */
+const ROW_TITLES: Record<string, string> = {
+  Consistency: "How far his PIR swings from game to game (±, its standard deviation); it needs 5 games",
+};
 
 /** A surname word this long may break near its middle with a hyphen on a phone, where four columns share the screen. */
 const LONG_HEADING = 10;
@@ -47,7 +52,9 @@ export default function CompareTable({ shown, season }: { shown: Shown[]; season
                   </tr>
                   {g.rows.map((r) => (
                     <tr key={r.label}>
-                      <td>{r.label}</td>
+                      <td>
+                        <Hint text={ROW_TITLES[r.label]}>{r.label}</Hint>
+                      </td>
                       {r.cells.map((c, i) => (
                         <td key={shown[i].slot} className={r.best[i] ? "hi" : undefined}>
                           <Cell cell={c} />
@@ -61,11 +68,7 @@ export default function CompareTable({ shown, season }: { shown: Shown[]; season
           </table>
         </div>
       </div>
-      <p className="foot">
-        Highlighted = best of the players shown. For credits and turnovers, lower is better.
-        {SHOW_PREDICTIONS && " Difficulty runs from 1 (easiest) to 5 (hardest)."} Consistency = how far his PIR swings from game to game
-        (±, its standard deviation); it needs 5 games.
-      </p>
+      <p className="foot">Highlighted = best of the players shown.</p>
     </section>
   );
 }

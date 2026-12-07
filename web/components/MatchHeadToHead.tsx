@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import type { HeadToHeadProps, MatchClub, MeetingRow, VsCard, VsRow } from "@/lib/match-page";
 import { meetingDate, VS_FANTASY_NOTE } from "@/lib/match-page";
 import { nextSort, type Sort } from "@/lib/player-career";
@@ -11,11 +12,12 @@ import { numberText } from "@/lib/minus";
 
 type VsKey = "name" | "games" | "pir" | "fpt";
 
-const COLUMNS: { key: VsKey; label: string }[] = [
+/** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
+const COLUMNS: { key: VsKey; label: string; title?: string }[] = [
   { key: "name", label: "Player" },
-  { key: "games", label: "GP" },
+  { key: "games", label: "GP", title: "Games played against this opponent" },
   { key: "pir", label: "PIR" },
-  { key: "fpt", label: "Fantasy pts" },
+  { key: "fpt", label: "Fantasy pts", title: "Fantasy points per game" },
 ];
 
 const collator = new Intl.Collator("en", { sensitivity: "base" });
@@ -91,7 +93,9 @@ function PlayersCard({ card }: { card: VsCard }) {
                 <tr>
                   {COLUMNS.map((c) => (
                     <th key={c.key} aria-sort={sort?.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextSort(sort, c.key, "name"))}>
-                      {c.label}
+                      <Hint text={c.title} sortable>
+                        {c.label}
+                      </Hint>
                     </th>
                   ))}
                 </tr>
@@ -182,7 +186,6 @@ export default function MatchHeadToHead({ span, record, summary, meetings, playe
       )}
       <PlayersCard card={players.home} />
       <PlayersCard card={players.away} />
-      <p className="foot">GP = games played against this opponent. Fantasy pts = fantasy points per game.</p>
     </>
   );
 }

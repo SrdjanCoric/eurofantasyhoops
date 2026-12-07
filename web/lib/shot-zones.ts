@@ -17,8 +17,7 @@ const MIN_ATTEMPTS = 20;
 export const TOO_FEW_ATTEMPTS = "Too few attempts for a league rank.";
 export const POOL_TOO_SMALL = "Not enough players for a league rank yet.";
 export const NO_SHOTS_SEASON = "No shots recorded this season.";
-export const ZONES_NOTE =
-  "The big number is points per shot from that zone. The bars rank him (0–100) against players with 20 or more shots from there. Payoff ranks are pulled toward the league average when the sample is small.";
+export const ZONES_NOTE = "Big number = points per shot from that zone.";
 
 export type ZoneBlock = {
   name: string;
@@ -76,15 +75,10 @@ function foldSummary(zones: ShotZones): string {
 
 export function shotZonesProps(zones: ShotZones): ShotZonesProps {
   const pps = twoDecimals(zones.points_per_shot);
-  const unplaced = zones.total_shots - zones.placed_shots;
-  const cover =
-    unplaced === 0
-      ? "The zones cover all of them."
-      : `The zones cover ${zones.placed_shots} of them; ${unplaced} had no court position recorded.`;
   return {
     empty: zones.total_shots === 0,
     headline: zones.total_shots === 0 ? null : `${pps} points per shot`,
-    intro: `${plural(zones.total_shots, "shot", "shots")} this season at ${pps} points each. ${cover} Free throws are left out.`,
+    intro: `${plural(zones.total_shots, "shot", "shots")} this season at ${pps} points each.`,
     zones: zones.by_zone.map(zoneBlock),
     foldSummary: foldSummary(zones),
   };

@@ -5,7 +5,7 @@ import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
-import { STATUS_KEY, timeAgo } from "@/lib/injury-page";
+import { timeAgo } from "@/lib/injury-page";
 import { NO_ABSENCES, NO_PICKS, type AbsenceClub, type Pick, type PickList } from "@/lib/round-preview-cards";
 
 function PickRow({ pick }: { pick: Pick }) {
@@ -130,11 +130,7 @@ export function AbsencesCard({ clubs, summary, updatedAt }: { clubs: AbsenceClub
           </CollapsibleSection>
         ))}
       </div>
-      <p className="foot">
-        Collected from club announcements and press reports.{updated && ` Updated ${updated}.`} The{" "}
-        <a href="/injuries/">injury report</a> has the note and source for each player.
-      </p>
-      <p className="foot status-key">{STATUS_KEY}</p>
+      {updated && <p className="foot">Updated {updated}.</p>}
     </CollapsibleSection>
   );
 }

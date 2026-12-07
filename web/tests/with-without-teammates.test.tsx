@@ -109,20 +109,17 @@ describe("the With and without teammates card", () => {
     expect([change(2).textContent, change(2).className]).toEqual(["0.0", ""]);
   });
 
-  it("ends with the footnote, adding the left-out sentence only when games were left out", () => {
+  it("ends with the footnote: the source, or how many games were left out when some were", () => {
     const foot = (edit?: (f: OnOffFile) => void) => [...card(edit).section.querySelectorAll(".foot")].map((p) => p.textContent);
-    const base = "Wright's numbers per 40 minutes, split by whether each teammate was on the court with him. Worked out from the play-by-play record.";
-    expect(foot()).toEqual([base]);
-    expect(foot((f) => (f.games_excluded = 1))).toEqual([`${base} 1 game left out because the play-by-play record is incomplete.`]);
-    expect(foot((f) => (f.games_excluded = 3))).toEqual([`${base} 3 games left out because the play-by-play record is incomplete.`]);
+    expect(foot()).toEqual(["Worked out from the play-by-play record."]);
+    expect(foot((f) => (f.games_excluded = 1))).toEqual(["1 game left out: incomplete play-by-play record."]);
+    expect(foot((f) => (f.games_excluded = 3))).toEqual(["3 games left out: incomplete play-by-play record."]);
   });
 
   it("replaces the table with the empty-state sentence when there are no rows", () => {
     const { section } = card((f) => (f.rows = []));
     expect(section.querySelector("table")).toBeNull();
-    expect(section.textContent).toContain(
-      "Not enough shared minutes yet. A teammate appears here after 40 minutes on the court with Wright and 40 without.",
-    );
+    expect(section.querySelector(".empty-line")!.textContent).toBe("Not enough shared minutes yet.");
     expect([...section.querySelectorAll(".inline-meta")][0].textContent).toBe("0 teammates · season 2026-27");
     expect(section.querySelector("select")).not.toBeNull();
   });
@@ -178,33 +175,33 @@ describe("the When injured picker", () => {
   it("for a teammate who has not missed a game, says so and marks his row", () => {
     const { note, marked, pick, b } = card();
     pick(b.code);
-    expect(note().innerHTML).toBe(`<b>${b.name}</b> has not missed a game through injury or illness this season, so there is nothing to compare yet.`);
+    expect(note().innerHTML).toBe(`<b>${b.name}</b> has missed no game injured or ill.`);
     expect(marked()).toEqual([b.name]);
   });
 
   it("for a teammate who missed games and has a row, counts them and marks his row; 'game' is singular for 1", () => {
     const { note, marked, pick, a, c } = card();
     pick(a.code);
-    expect(note().innerHTML).toBe(`<b>${a.name}</b> has missed 1 game through injury or illness this season. His row is marked below where he shares the court with Wright.`);
+    expect(note().innerHTML).toBe(`<b>${a.name}</b> missed 1 game injured or ill; his row is marked below.`);
     expect(marked()).toEqual([a.name]);
     pick(c.code);
-    expect(note().innerHTML).toBe(`<b>${c.name}</b> has missed 2 games through injury or illness this season. His row is marked below where he shares the court with Wright.`);
+    expect(note().innerHTML).toBe(`<b>${c.name}</b> missed 2 games injured or ill; his row is marked below.`);
     expect(marked()).toEqual([c.name]);
   });
 
   it("for a teammate who missed games and has no row, says he has not shared enough minutes and marks no row", () => {
     const { note, marked, pick, d, e } = card();
     pick(d.code);
-    expect(note().innerHTML).toBe(`<b>${d.name}</b> has missed 13 games through injury or illness this season. He has not shared enough minutes with Wright to show a row.`);
+    expect(note().innerHTML).toBe(`<b>${d.name}</b> missed 13 games injured or ill; too few shared minutes.`);
     expect(marked()).toEqual([]);
     pick(e.code);
-    expect(note().innerHTML).toBe(`<b>${e.name}</b> has missed 1 game through injury or illness this season. He has not shared enough minutes with Wright to show a row.`);
+    expect(note().innerHTML).toBe(`<b>${e.name}</b> missed 1 game injured or ill; too few shared minutes.`);
   });
 
   it("for a teammate with no missed game and no row, gives the not-missed line and marks no row", () => {
     const { note, marked, pick, d } = card((f) => (f.teammates.find((t) => t.player_code === cast(sampleData()).d.code)!.games_missed = 0));
     pick(d.code);
-    expect(note().innerHTML).toBe(`<b>${d.name}</b> has not missed a game through injury or illness this season, so there is nothing to compare yet.`);
+    expect(note().innerHTML).toBe(`<b>${d.name}</b> has missed no game injured or ill.`);
     expect(marked()).toEqual([]);
   });
 

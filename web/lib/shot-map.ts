@@ -26,8 +26,7 @@ const SITUATION_LABELS: Record<ShotSituation["situation"], string> = {
 };
 
 export const SHOT_LEGEND_NOTE = "free throws not shown · court shown to just past the three-point line";
-export const SITUATION_NOTE =
-  "One basket can count in two rows (a fast break after a steal, say), so the rows add up to more than his total. Free throws are left out.";
+export const SITUATION_NOTE = "One basket can count in two rows.";
 export const NO_SHOTS_SEASON = "No shots recorded this season.";
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));

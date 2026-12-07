@@ -1,6 +1,7 @@
 import { fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MatchClubRow, PlayerFixture, SiteData } from "@/lib/site-data";
+import { hintText } from "./hint-helpers";
 import { builtMatch, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
 import { sampleData } from "./standings-helpers";
 
@@ -80,16 +81,23 @@ const cells = (t: Element) => [...t.querySelectorAll("tbody tr")].map((tr) => [.
 const names = (t: Element) => [...t.querySelectorAll("tbody tr")].map((tr) => text(tr.querySelector("td a")));
 
 describe("the Fantasy tab", () => {
-  it("has one card per club, home first, each headed by crest and short name, then the footnote", () => {
+  it("has one card per club, home first, each headed by crest and short name, its headings explained on hover (long-press) and no footnote", () => {
     const panel = builtMatch().getElementById("tab-fantasy")!;
     const cards = [...panel.querySelectorAll("[data-fold-id]")];
     expect(cards.map((c) => c.getAttribute("data-fold-id"))).toEqual(["mt-fan-oly", "mt-fan-asv"]);
     expect(cards.map((c) => text(c.querySelector(".ct")))).toEqual(["Olympiacos", "ASVEL"]);
     expect(cards.every((c) => c.querySelector(".ct .crest") !== null)).toBe(true);
     expect(cards.map((c) => headers(c.querySelector("table")!))).toEqual([HEADERS, HEADERS]);
-    expect(text(panel.querySelector(":scope > .foot"))).toBe(
-      "Fantasy pts = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared with an average opponent (1 is easiest); the % is the expected gap to his average. Defence vs position: fantasy points the opponent allows to that position (#1 is the weakest defence).",
-    );
+    expect(panel.querySelector(":scope > .foot")).toBeNull();
+    expect([...cards[0].querySelectorAll("thead th")].map(hintText)).toEqual([
+      null,
+      null,
+      null,
+      "Fantasy points per game over his last 5 games",
+      "Fantasy points per game this season",
+      "How hard this game is for him, from how many fantasy points the opponent gives up compared with an average opponent (1 is easiest); the % is the expected gap to his average",
+      "Fantasy points the opponent allows to that position (#1 is the weakest defence)",
+    ]);
   });
 
   it("lists the export's rows in its order with pills, position, price, form, difficulty and defence vs position", () => {

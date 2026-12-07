@@ -181,9 +181,7 @@ describe("Team ratings", () => {
       ["−8.3", "Net · 20th"],
       ["76.7", "Pace · 12th"],
     ]);
-    expect(card.querySelector(".foot")!.textContent).toBe(
-      "Offence and defence are points per game with overtime included. Pace is the number of possessions per game, calculated from the official team totals of the box scores.",
-    );
+    expect(card.querySelector(".foot")!.textContent).toBe("Points per game, overtime included.");
   });
 
   it("explains the possessions formula on the Pace tile's hover (long-press)", () => {

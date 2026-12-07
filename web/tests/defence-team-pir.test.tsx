@@ -335,9 +335,7 @@ describe("the match page", () => {
         ["OLY", "ASV"].map((c) => [one(clubs.get(c)![p].value!), `#${clubs.get(c)![p].rank}`]),
       ),
     );
-    expect(text(card.querySelector("p"))).toBe(
-      "Club totals per game: everything opposing guards, forwards and centers score. Rank 1 allows the most, the weakest defence, as in the defence-vs-position table.",
-    );
+    expect(text(card.querySelector("p"))).toBe("Fantasy points allowed per game. Rank 1 = weakest defence.");
   });
 
   it("shows each player the opponent's club total for his position and its rank in the Fantasy tab", () => {

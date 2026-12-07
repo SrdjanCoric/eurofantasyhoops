@@ -101,9 +101,7 @@ function shownClub(code: string, formerName: string | null, clubs: Club[], image
 }
 
 export function careerCardProps(block: CareerBlock, clubs: Club[], image: Image): CareerCardProps {
-  const note =
-    "Averages per game played. A season with two clubs gets one row per club. The season with a dot is still being played, " +
-    `so its row will change. Covers EuroLeague seasons from ${block.first_season_label}.`;
+  const note = "Per-game averages. ● = current season.";
   if (block.rows.length === 0) {
     const empty = noGamesSince(block.first_season_label);
     return { chip: null, kpis: [], rows: [], total: null, note, empty, summary: noStop(empty) };
@@ -226,7 +224,7 @@ export const OPPONENT_COLUMNS: { key: OpponentKey; label: string }[] = [
 export const OPPONENT_PHONE_ORDER: OpponentKey[] = ["opponent", "games", "pir", "points", "minutes", "rebounds", "assists", "maxPir"];
 
 /** The columns in the order a phone or a wider screen shows them. */
-export function ordered<K extends string>(columns: { key: K; label: string }[], phoneOrder: K[], phone: boolean) {
+export function ordered<K extends string, C extends { key: K; label: string }>(columns: C[], phoneOrder: K[], phone: boolean): C[] {
   return phone ? phoneOrder.map((key) => columns.find((c) => c.key === key)!) : columns;
 }
 

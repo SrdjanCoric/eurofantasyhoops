@@ -3,7 +3,6 @@
 // clubs.json (short name, abbreviation, crest); this module only looks them up, formats,
 // groups and counts them.
 import { nameKey } from "@/lib/all-players";
-import { statusPill } from "@/lib/injury-card";
 import { newsLookups, type NewsFeed, type NewsLookups } from "@/lib/news-strip";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
@@ -20,17 +19,21 @@ export const PHONE_CAP = 20;
 
 export const INTRO = "Players who may miss their next game. Each line links to its source.";
 /** Opens the "What each status means" card. */
-export const LIST_RULE = "A player drops off the list when his return date passes. A player who is fit is not on it.";
+export const LIST_RULE = "A player drops off the list when his return date passes.";
 export const NOBODY_LISTED = "No players are listed right now.";
 export const NO_REASON = "Reason not disclosed.";
-/** What Return and Misses mean, counted only from what the linked source says. */
-export const MISSES_KEY =
-  'Return and Misses count only from what the linked source says. Misses is the number of rounds the player is expected to sit out; a range such as 3–5 comes from a source that gives a range, "5+" means at least 5, and "?" means the source gives no return date or round.';
-export const FOOTNOTE = SHOW_PREDICTIONS
-  ? `Price is in credits. Next game shows the opponent, home (H) or away (A), and difficulty from 1 (easiest) to 5 (hardest). ${MISSES_KEY} Click a column heading to sort.`
-  : `Price is in credits. Next game shows the opponent, home (H) or away (A). ${MISSES_KEY} Click a column heading to sort.`;
 export const COLLAPSED_TITLE = "Not in the last squad, no injury reported";
 export const COLUMNS = ["Player", "Club", "Pos", "Price", "Status", "Injury", "Return", "Misses", "Next game", "PIR"];
+/** The headings' hover (long-press on a phone) texts, by column. */
+export const COLUMN_TITLES: Partial<Record<(typeof COLUMNS)[number], string>> = {
+  Price: "In credits",
+  Return: "Only from what the linked source says",
+  Misses:
+    'Rounds he is expected to sit out, from the linked source: 3–5 is a range the source gives, "5+" means at least 5, "?" means no return date or round given',
+  "Next game": SHOW_PREDICTIONS
+    ? "The opponent, home (H) or away (A), and difficulty from 1 (easiest) to 5 (hardest)"
+    : "The opponent, home (H) or away (A)",
+};
 
 /** The six statuses in the "What each status means" card's order, with the mock-up's meanings. */
 export const MEANINGS: { key: InjuryStatus; meaning: string }[] = [
@@ -41,18 +44,14 @@ export const MEANINGS: { key: InjuryStatus; meaning: string }[] = [
   { key: "out", meaning: "Will not play." },
   { key: "unknown", meaning: "The status is unclear or not known yet." },
 ];
-/** The statuses and their meanings on one line, for a list of absences away from the injury page. */
-export const STATUS_KEY = MEANINGS.map((m) => `${statusPill(m.key).label}: ${m.meaning}`).join(" ");
 export const STATUSES_SUMMARY = "Expected · game-time decision · not in squad · doubtful · out · uncertain";
-export const ABOUT =
-  'Each row comes from a club announcement or a press report, linked as its source. "Not in squad" only means the player was left out of the squad in the last round played.';
-export const ABOUT_SUMMARY = "Sources and what “not in squad” means";
+export const ABOUT = "Each row links to its source: a club announcement or a press report.";
+export const ABOUT_SUMMARY = "Where each row comes from";
 
 export const OUT_NEXT_ROUND = new Set<InjuryStatus>(["out", "doubtful", "not_in_squad"]);
 export const QUESTIONABLE = new Set<InjuryStatus>(["expected", "gtd"]);
 /** What the header's two counts and the matching quick views take in, by status. */
-export const GROUPS_LINE =
-  "Out next round and the Next round view count Out, Doubtful and Not in squad. Questionable counts Expected and Game-time decision.";
+export const GROUPS_LINE = "Out next round counts Out, Doubtful and Not in squad.";
 
 export type InjuryPageRow = {
   code: string;

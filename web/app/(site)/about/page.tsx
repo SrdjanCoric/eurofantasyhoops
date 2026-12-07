@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ABOUT_NOTES } from "@/lib/about-notes";
 import { ABOUT, pageMetadata } from "@/lib/page-meta";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 
@@ -204,6 +205,19 @@ export default function AboutRoute() {
             </p>
           </Formula>
         )}
+      </section>
+
+      <section className="card" id="page-notes">
+        <h2 className="h2">Notes on the tables and cards</h2>
+        <p>The longer explanations behind the short notes on each page.</p>
+        {ABOUT_NOTES.map((note) => (
+          <div className="formula" id={note.id} key={note.id}>
+            <div className="ch">
+              <h3 className="h3">{note.title}</h3>
+            </div>
+            <p>{note.sentences.join(" ")}</p>
+          </div>
+        ))}
       </section>
 
       <section className="card">

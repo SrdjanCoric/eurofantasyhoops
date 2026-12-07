@@ -4,9 +4,8 @@ import { builtMatch, FINAL, matchProps, renderMatch, SCHEDULED, text } from "./m
 
 // Olympiacos v ASVEL tips off at 19:15 UTC on 4 December 2026 in the sample, its hour confirmed.
 const TIPOFF = "2026-12-04T19:15:00Z";
-const BEFORE_TEXT = "This game has not been played yet. The score and box scores appear here after it ends and the data arrives.";
-const PROGRESS_TEXT =
-  "This game has started or has just ended. There are no live scores here. The final score and box scores appear after the next data update.";
+const BEFORE_TEXT = "Not played yet: the score and box scores appear here after the game.";
+const PROGRESS_TEXT = "No live scores here: the final score appears after the next data update.";
 
 const at = (iso: string, offsetMs = 0) => vi.setSystemTime(new Date(Date.parse(iso) + offsetMs));
 const cards = (root: Document | HTMLElement) => [...root.querySelectorAll("#tab-overview > section")].map((s) => s.getAttribute("data-fold-id"));
@@ -35,7 +34,7 @@ describe("which view the Overview shows", () => {
       expect(cards(container)).toEqual(["mt-before", "mt-absences"]);
       expect(text(first(container).querySelector("h2"))).toBe("Game in progress");
       expect(text(first(container).querySelector("p"))).toBe(PROGRESS_TEXT);
-      expect(container.textContent).not.toContain("has not been played yet");
+      expect(container.textContent).not.toContain("Not played yet");
       expect(head().querySelector(".vs")!.textContent).toBe("VS");
       expect(head().querySelector(".score")).toBeNull();
       expect(head().querySelector(".fin")).toBeNull();

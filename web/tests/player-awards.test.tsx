@@ -50,7 +50,7 @@ const DATA: RoundAwardsData = {
   ],
 };
 
-const NOTE = "Each award goes to the round's leader in one category. The meanings are our reading of the box scores, not official rules.";
+const NOTE = "Each award goes to the round's leader in one category.";
 
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
 const route = async (slug: string) => parse(renderToStaticMarkup(await PlayerRoute({ params: Promise.resolve({ slug }) })));
@@ -112,9 +112,9 @@ describe("the Round awards card's key and footnote", () => {
     expect(tiles.map((t) => t.classList.contains("won"))).toEqual([true, true, true, true, false, false]);
   });
 
-  it("ends the footnote with the outlined-tiles sentence only when he has won an award", () => {
+  it("says in the footnote which tiles are outlined only when he has won an award", () => {
     const won = card(<PlayerAwards {...awardsCardProps(DATA, HE, "Wright", "2026-27")} />);
-    expect(text(won.querySelector("p.note"))).toBe(`${NOTE} Outlined tiles are the ones Wright has won.`);
+    expect(text(won.querySelector("p.note"))).toBe("Each award goes to a round's leader. Outlined = won by Wright.");
 
     const none = card(<PlayerAwards {...awardsCardProps(DATA, "NOBODY", "Wright", "2026-27")} />);
     expect(text(none.querySelector("p.note"))).toBe(NOTE);
@@ -151,7 +151,7 @@ describe("the Round awards card on the player page", () => {
     const section = doc.querySelector('[data-fold-id="pl-awards"]')!;
     expect(section.getAttribute("data-fold")).toBe("closed");
     const shown = section.textContent!;
-    for (const label of ["Round awards", `Won by ${file.profile.surname}`, "All six awards", "our reading of the box scores", ...NAMES]) {
+    for (const label of ["Round awards", `Won by ${file.profile.surname}`, "All six awards", "round's leader", ...NAMES]) {
       expect(shown).toContain(label);
     }
     expect(section.querySelectorAll(".award").length).toBeGreaterThan(0);

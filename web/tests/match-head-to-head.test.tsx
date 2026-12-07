@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { fireEvent } from "@testing-library/react";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { HeadToHeadMeeting, HeadToHeadPair, HeadToHeadPlayer, SiteData } from "@/lib/site-data";
+import { hintText } from "./hint-helpers";
 import { builtMatch, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
 
 // The visitor's own time zone for this file: far from Central Europe, so the two cannot agree.
@@ -91,16 +92,21 @@ const panel = (doc: Document | HTMLElement) => doc.querySelector("#tab-h2h")!;
 const card = (doc: Document | HTMLElement, id: string) => doc.querySelector(`[data-fold-id="${id}"]`) as HTMLElement | null;
 
 describe("the Head to head tab", () => {
-  it("holds the record, the last meetings and the two player cards stacked, home club first, then one footnote", () => {
+  it("holds the record, the last meetings and the two player cards stacked, home club first, GP and Fantasy pts explained on hover (long-press)", () => {
     const tab = panel(builtMatch(withPair()));
     expect([...tab.children].map((c) => c.getAttribute("data-fold-id") ?? c.className)).toEqual([
       "mt-h2h",
       "mt-meetings",
       "mt-vs-oly",
       "mt-vs-asv",
-      "foot",
     ]);
-    expect(text(tab.querySelector(":scope > p.foot"))).toBe("GP = games played against this opponent. Fantasy pts = fantasy points per game.");
+    const headings = [...card(tab as HTMLElement, "mt-vs-oly")!.querySelectorAll("thead th")];
+    expect(headings.map((th) => [text(th), hintText(th)])).toEqual([
+      ["Player", null],
+      ["GP", "Games played against this opponent"],
+      ["PIR", null],
+      ["Fantasy pts", "Fantasy points per game"],
+    ]);
   });
 });
 
@@ -253,9 +259,7 @@ describe("the Players against this opponent cards", () => {
     // Tamir Blatt's 15.9 against ASVEL on match/E2026-151 includes past-season games, for which the
     // game publishes no score.
     const oly = card(builtMatch(withPair()), "mt-vs-oly")!;
-    expect(text(oly.querySelector("p.note"))).toBe(
-      "Fantasy pts: the fantasy game's own scores this season. Earlier seasons have none, so their points are worked out from the box score with the game's rule: PIR, plus 10% in a win.",
-    );
+    expect(text(oly.querySelector("p.note"))).toBe("Earlier seasons' fantasy points are worked out from the box score.");
     expect(card(builtMatch(withPair()), "mt-vs-asv")!.querySelector("p.note")).toBeNull();
   });
 

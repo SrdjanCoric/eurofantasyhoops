@@ -23,7 +23,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { NO_SHOTS_SEASON } from "@/lib/shot-map";
 import { sitemapPaths } from "@/lib/sitemap";
-import { emptyLine } from "@/lib/teammates";
+import { NO_SHARED_MINUTES } from "@/lib/teammates";
 import { small } from "./all-players-helpers";
 import { FINAL, SCHEDULED } from "./match-helpers";
 import { sampleData } from "./standings-helpers";
@@ -161,7 +161,7 @@ describe("every stat that was locked is open to everyone", () => {
     expect(doc.querySelector(LOCK)).toBeNull();
     expect(doc.querySelector('[data-fold-id="pl-shotmap"] .empty-line')!.textContent).toBe(NO_SHOTS_SEASON);
     expect(doc.querySelector('[data-fold-id="pl-shotchoice"] .empty-line')!.textContent).toBe(NO_SHOTS_SEASON);
-    expect(doc.querySelector(".pl-teammates .empty-line")!.textContent).toBe(emptyLine("Wright"));
+    expect(doc.querySelector(".pl-teammates .empty-line")!.textContent).toBe(NO_SHARED_MINUTES);
   });
 });
 

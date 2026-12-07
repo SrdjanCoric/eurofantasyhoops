@@ -71,26 +71,25 @@ export function teammatesProps(file: OnOffFile, data: Pick<SiteData, "players" |
       return { code: t.player_code, name, missed: t.games_missed, label: `${name} (${t.games_missed} missed)`, hasRow: rank.has(t.player_code) };
     })
     .sort((a, b) => (rank.get(a.code) ?? Infinity) - (rank.get(b.code) ?? Infinity) || collator.compare(a.name, b.name));
-  const leftOut = file.games_excluded > 0 ? ` ${plural(file.games_excluded, "game")} left out because the play-by-play record is incomplete.` : "";
+
   return {
     surname,
     countLine: `${plural(rows.length, "teammate")} · season ${data.meta.season_label}`,
     rows,
     options,
-    footnote: `${surname}'s numbers per 40 minutes, split by whether each teammate was on the court with him. Worked out from the play-by-play record.${leftOut}`,
+    footnote:
+      file.games_excluded > 0
+        ? `${plural(file.games_excluded, "game")} left out: incomplete play-by-play record.`
+        : "Worked out from the play-by-play record.",
   };
 }
 
 /** What follows the picked teammate's bold name in the line under the heading. The count is of the
  * club's games he missed through injury or illness while on its roster, as the export gives it. */
-export function pickedLine(option: TeammateOption, surname: string): string {
-  if (option.missed === 0) return "has not missed a game through injury or illness this season, so there is nothing to compare yet.";
-  const missed = `has missed ${plural(option.missed, "game")} through injury or illness this season.`;
-  return option.hasRow
-    ? `${missed} His row is marked below where he shares the court with ${surname}.`
-    : `${missed} He has not shared enough minutes with ${surname} to show a row.`;
+export function pickedLine(option: TeammateOption): string {
+  if (option.missed === 0) return "has missed no game injured or ill.";
+  const missed = `missed ${plural(option.missed, "game")} injured or ill`;
+  return option.hasRow ? `${missed}; his row is marked below.` : `${missed}; too few shared minutes.`;
 }
 
-export function emptyLine(surname: string): string {
-  return `Not enough shared minutes yet. A teammate appears here after 40 minutes on the court with ${surname} and 40 without.`;
-}
+export const NO_SHARED_MINUTES = "Not enough shared minutes yet.";

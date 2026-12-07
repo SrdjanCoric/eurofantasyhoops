@@ -121,9 +121,7 @@ describe("the Comparison tab", () => {
     const doc = builtMatch(matchProps(SCHEDULED, known));
     const card = doc.querySelector('[data-fold-id="mt-dvp"]')!;
     expect(text(card.querySelector(".ct"))).toBe("Defence vs position fantasy points allowed");
-    expect(text(card.querySelector("p"))).toBe(
-      "Club totals per game: everything opposing guards, forwards and centers score. Rank 1 allows the most, the weakest defence, as in the defence-vs-position table.",
-    );
+    expect(text(card.querySelector("p"))).toBe("Fantasy points allowed per game. Rank 1 = weakest defence.");
     expect(rows(doc, "mt-dvp")).toEqual([
       {
         label: "Fantasy points allowed to guards",

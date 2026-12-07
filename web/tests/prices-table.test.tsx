@@ -166,28 +166,21 @@ describe("the price table", () => {
     expect(page.names().at(-1)).toBe("Cee Three");
   });
 
-  it("says on the Break-even heading's hover that it is estimated from past price changes, and only there", () => {
+  it("says on the Break-even heading's hover that it is estimated from past price changes, and on Last-4 average's what it averages", () => {
     const page = renderPrices();
     const headings = [...page.$("#price-table")!.querySelectorAll("thead th")];
     const breakEven = headings.find((th) => text(th) === "Break-even")!;
     expect(hintText(breakEven)).toBe(
       "Estimated from past price changes: the fantasy game publishes no break-even or price rule. About explains how.",
     );
-    expect(headings.filter((th) => hintText(th) !== null)).toEqual([breakEven]);
+    const last4 = headings.find((th) => text(th) === "Last-4 average")!;
+    expect(hintText(last4)).toBe("His average fantasy points over his last four games");
+    expect(headings.filter((th) => hintText(th) !== null)).toEqual([last4, breakEven]);
     expect(headings.filter((th) => th.hasAttribute("title"))).toEqual([]);
   });
 
-  it("explains the table above it, naming round N and what a dash in Break-even means", () => {
-    const page = renderPrices();
-    const note = page.$("#pr-note")!;
-    expect(note.compareDocumentPosition(page.$("#price-table")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(text(note)).toBe(
-      "Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. " +
-        "Score less and it goes down. Any = he is at the lowest price, 4.0 credits, so he holds it whatever he does. " +
-        "Last-4 average = his average fantasy points over his last four games. Out = ruled out of round 16; a player who " +
-        "does not play loses 0.1. The expected change uses our projection for his next game and the price rule fitted on " +
-        "this season's price changes. — in Break-even = he is out or his club has no game next round, so there is no break-even.",
-    );
+  it("has no note above the table", () => {
+    expect(renderPrices().$("#pr-note")).toBeNull();
   });
 
   it("scrolls the table inside its card so the pinned headings stay in view", () => {

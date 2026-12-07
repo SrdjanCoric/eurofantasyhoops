@@ -42,9 +42,7 @@ describe("the Overview of a game not yet played", () => {
   it("says the game has not been played yet", () => {
     const card = builtMatch().querySelector('[data-fold-id="mt-before"]')!;
     expect(text(card.querySelector("h2"))).toBe("Before the game");
-    expect(text(card.querySelector("p"))).toBe(
-      "This game has not been played yet. The score and box scores appear here after it ends and the data arrives.",
-    );
+    expect(text(card.querySelector("p"))).toBe("Not played yet: the score and box scores appear here after the game.");
   });
 });
 
@@ -133,36 +131,34 @@ describe("the Absences card", () => {
     expect(text(halves(card(empty))[0].querySelector(".ab-none"))).toBe("No absences listed.");
   });
 
-  it("explains every status under the list", () => {
-    expect(text(card().querySelector(".status-key"))).toBe(
-      "Expected: Expected to play, but not confirmed. Game-time decision: The call is made just before the game. Not in squad: Was not in the squad for the last round played. The reason is unknown. This is not injury information. Doubtful: Unlikely to play, but there is a chance. Out: Will not play. Uncertain: The status is unclear or not known yet.",
-    );
+  it("has no status key under the list", () => {
+    expect(card().querySelector(".status-key")).toBeNull();
   });
 
   it("dates the list in Central European time in the built page", () => {
     expect(text(card().querySelector(".foot"))).toBe(
-      "Collected from club announcements and press reports. Updated 4 Dec 2026, 16:24 CET.",
+      "Updated 4 Dec 2026, 16:24 CET.",
     );
     const summer = builtMatch(edit(SCHEDULED, (d) => (d.matches.updated_at = "2027-04-15T16:30:00Z")));
     expect(text(card(summer).querySelector(".foot"))).toBe(
-      "Collected from club announcements and press reports. Updated 15 Apr 2027, 18:30 CEST.",
+      "Updated 15 Apr 2027, 18:30 CEST.",
     );
   });
 
   it("dates the list in the visitor's own zone with no label after the page loads", () => {
     const { container } = renderMatch();
     expect(text(card(container).querySelector(".foot"))).toBe(
-      "Collected from club announcements and press reports. Updated 5 Dec 2026, 00:24.",
+      "Updated 5 Dec 2026, 00:24.",
     );
   });
 
   it("shows a plain date as the date only, before and after load, and leaves the time out with none", () => {
     const plain = edit(SCHEDULED, (d) => (d.matches.updated_at = "2026-12-03"));
-    const line = "Collected from club announcements and press reports. Updated 3 Dec 2026.";
+    const line = "Updated 3 Dec 2026.";
     expect(text(card(builtMatch(plain)).querySelector(".foot"))).toBe(line);
     expect(text(card(renderMatch(plain).container).querySelector(".foot"))).toBe(line);
     const none = builtMatch(edit(SCHEDULED, (d) => (d.matches.updated_at = null)));
-    expect(text(card(none).querySelector(".foot"))).toBe("Collected from club announcements and press reports.");
+    expect(card(none).querySelector(".foot")).toBeNull();
   });
 });
 

@@ -53,11 +53,12 @@ describe("the about page", () => {
     expect(doc.querySelector('.statusbar, [aria-label="Fixtures"]')).toBeNull();
   });
 
-  it("has the four sections in order", () => {
+  it("has the five sections in order", () => {
     expect([...main().querySelectorAll("section > h2, section > .ch > h2")].map((h) => squash(h.textContent))).toEqual([
       "Where the data comes from",
       "Fantasy points",
       "Our own numbers",
+      "Notes on the tables and cards",
       "What these numbers are not",
     ]);
   });

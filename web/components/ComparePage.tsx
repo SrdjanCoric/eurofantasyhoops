@@ -92,7 +92,7 @@ export default function ComparePage({ lock, data, view = SIGNED_OUT_VIEW }: { lo
           Player comparison
           <LockTag lock={lock} />
         </h1>
-        <p className="small muted">Pick up to four players and see them side by side. The best value in each row is highlighted.</p>
+        <p className="small muted">Pick up to four players to see them side by side.</p>
       </div>
       {data ? (
         <div className="access-open" data-access={lock?.access.level}>
@@ -160,10 +160,7 @@ function CompareBody({ season, rankedPlayers, players }: ComparePageProps) {
         <button className="btn sm ghost" id="compare-clear" type="button" onClick={() => change(emptySlots())}>
           Clear all
         </button>
-        <p className="foot">
-          An empty slot shows a search box. Type a name, pick the player from the list, and he fills the slot. The table, chart and bars
-          update at once.
-        </p>
+        <p className="foot">Type a name in an empty slot to add a player.</p>
       </section>
 
       {used > 0 && (

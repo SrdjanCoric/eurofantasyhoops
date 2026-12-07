@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { clubProps, renderClub, text } from "./club-helpers";
+import { hintText } from "./hint-helpers";
 
 beforeEach(() => localStorage.clear());
 
@@ -40,7 +41,10 @@ describe("the Roster card", () => {
     expect(text(card().querySelector("h2"))).toBe("Roster Baskonia");
     expect(card().querySelector(".cs")!.textContent).toBe("per-game averages · click a column to sort");
     expect(card()).toHaveClass("card flush");
-    expect(card().querySelector(".foot")!.textContent).toBe("GP = games played. TS% = true shooting, which counts twos, threes and free throws together.");
+    expect(card().querySelector(".foot")).toBeNull();
+    const heading = (label: string) => [...card().querySelectorAll("thead th")].find((th) => th.querySelector(".hint")?.textContent === label)!;
+    expect(hintText(heading("GP"))).toBe("Games played");
+    expect(hintText(heading("TS%"))).toBe("True shooting, which counts twos, threes and free throws together");
   });
 
   it("has the sixteen columns and starts sorted by PIR, highest first, players with no game last by name", () => {

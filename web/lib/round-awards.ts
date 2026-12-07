@@ -16,7 +16,7 @@ export const AWARDS: { key: AwardKey; name: string; meaning: string; wonMeaning:
 ];
 
 export const NO_AWARDS = "No round awards yet this season";
-const NOTE = "Each award goes to the round's leader in one category. The meanings are our reading of the box scores, not official rules.";
+const NOTE = "Each award goes to the round's leader in one category.";
 
 export type WonAward = { name: string; meaning: string; chip: string };
 export type AwardTile = { name: string; meaning: string; won: boolean };
@@ -49,7 +49,7 @@ export function awardsCardProps(data: RoundAwardsData, code: string, surname: st
       chip: `${list.length}× · ${list.length === 1 ? "round" : "rounds"} ${list.join(", ")}`,
     })),
     tiles: AWARDS.map((a) => ({ name: a.name, meaning: a.meaning, won: rounds.get(a.key)!.length > 0 })),
-    note: won.length > 0 ? `${NOTE} Outlined tiles are the ones ${surname} has won.` : NOTE,
+    note: won.length > 0 ? `Each award goes to a round's leader. Outlined = won by ${surname}.` : NOTE,
     summary: won.length > 0 ? won.map((w) => `${w.award.name} ${w.rounds.length}×`).join(" · ") : NO_AWARDS,
   };
 }

@@ -49,7 +49,7 @@ export default function DefenceCardView({ lists, summary, empty }: DefenceCardPr
           ))}
         </div>
       )}
-      <p className="foot">Rank 1 allows the most PIR to that position, the weakest defence. Club totals per game, from the games played.</p>
+      <p className="foot">Club totals per game. Rank 1 = weakest defence.</p>
     </CollapsibleSection>
   );
 }

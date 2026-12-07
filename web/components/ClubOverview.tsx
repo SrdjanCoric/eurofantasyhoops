@@ -205,10 +205,7 @@ function Ratings({ tiles, summary }: ClubPageProps["ratings"]) {
           </div>
         ))}
       </div>
-      <p className="foot">
-        Offence and defence are points per game with overtime included. Pace is the number of possessions per game, calculated from the
-        official team totals of the box scores.
-      </p>
+      <p className="foot">Points per game, overtime included.</p>
     </CollapsibleSection>
   );
 }
@@ -237,10 +234,7 @@ function TeamPir({ tiles, summary }: ClubPageProps["teamPir"]) {
           </div>
         ))}
       </div>
-      <p className="foot">
-        PIR its players make, PIR all its opponents make, and PIR opposing guards, forwards and centers make, per game played. Rank 1 is the
-        highest: for what it allows, the weakest defence.
-      </p>
+      <p className="foot">Per game. Rank 1 = highest.</p>
     </CollapsibleSection>
   );
 }

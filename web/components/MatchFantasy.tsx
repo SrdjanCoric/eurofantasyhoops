@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import { oneDecimal } from "@/lib/fixtures";
 import { usePhone } from "@/lib/fold";
 import { type CoachLine, DASH, type FantasyCard, type FantasyRow } from "@/lib/match-page";
@@ -14,14 +15,20 @@ type Key = "name" | "position" | "price" | "last5" | "season" | "difficulty" | "
 
 /** Player difficulty only while predictions are shown. */
 const shown = (key: Key) => SHOW_PREDICTIONS || key !== "difficulty";
-const COLUMNS: { key: Key; label: string }[] = [
+/** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
+const COLUMNS: { key: Key; label: string; title?: string }[] = [
   { key: "name" as const, label: "Player" },
   { key: "position" as const, label: "Pos" },
   { key: "price" as const, label: "Price" },
-  { key: "last5" as const, label: "Fantasy pts last 5" },
-  { key: "season" as const, label: "Fantasy pts season" },
-  { key: "difficulty" as const, label: "Player difficulty" },
-  { key: "dvp" as const, label: "Defence vs position" },
+  { key: "last5" as const, label: "Fantasy pts last 5", title: "Fantasy points per game over his last 5 games" },
+  { key: "season" as const, label: "Fantasy pts season", title: "Fantasy points per game this season" },
+  {
+    key: "difficulty" as const,
+    label: "Player difficulty",
+    title:
+      "How hard this game is for him, from how many fantasy points the opponent gives up compared with an average opponent (1 is easiest); the % is the expected gap to his average",
+  },
+  { key: "dvp" as const, label: "Defence vs position", title: "Fantasy points the opponent allows to that position (#1 is the weakest defence)" },
 ].filter((c) => shown(c.key));
 const PHONE_ORDER: Key[] = (["name", "price", "last5", "season", "difficulty", "dvp", "position"] as Key[]).filter(shown);
 
@@ -185,7 +192,9 @@ function Card({ card }: { card: FantasyCard }) {
             <tr>
               {columns.map((c) => (
                 <th key={c.key} aria-sort={sort?.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextSort(sort, c.key, "name"))}>
-                  {c.label}
+                  <Hint text={c.title} sortable>
+                    {c.label}
+                  </Hint>
                 </th>
               ))}
             </tr>
@@ -206,23 +215,12 @@ function Card({ card }: { card: FantasyCard }) {
   );
 }
 
-/** The Fantasy tab: one table per club, the home club first, then the footnote. */
+/** The Fantasy tab: one table per club, the home club first. */
 export default function MatchFantasy({ home, away }: { home: FantasyCard; away: FantasyCard }) {
   return (
     <>
       <Card card={home} />
       <Card card={away} />
-      {SHOW_PREDICTIONS ? (
-        <p className="foot">
-          Fantasy pts = fantasy points per game. Player difficulty: how hard this game is for him, from how many fantasy points the opponent gives up compared
-          with an average opponent (1 is easiest); the % is the expected gap to his average. Defence vs position: fantasy points the opponent allows to
-          that position (#1 is the weakest defence).
-        </p>
-      ) : (
-        <p className="foot">
-          Fantasy pts = fantasy points per game. Defence vs position: fantasy points the opponent allows to that position (#1 is the weakest defence).
-        </p>
-      )}
     </>
   );
 }

@@ -7,7 +7,7 @@ import AllPlayers from "@/components/AllPlayers";
 import { renderTable } from "./all-players-helpers";
 import { text } from "./standings-helpers";
 
-const INTRO = "Every short name used in the table above. Numbers are per-game averages unless it says otherwise.";
+const INTRO = "Every short name used in the table above.";
 // No Next 5 entry and no difficulty levels while predictions are hidden.
 const OWN = "FPI and the hit rates are Euro Fantasy Hoops' own measures.";
 

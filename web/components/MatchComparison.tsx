@@ -81,8 +81,7 @@ export default function MatchComparison({
           <Row key={r.label} row={r} />
         ))}
         <p className="foot">
-          Ratings are points per 100 possessions. eFG% gives extra weight to threes. TOV% is the share of possessions lost to turnovers. OREB% and
-          DREB% are the share of available rebounds taken.
+          <a href="/about/#match-advanced">What these mean →</a>
         </p>
       </CollapsibleSection>
       <CollapsibleSection
@@ -98,10 +97,7 @@ export default function MatchComparison({
         headClassName="ch"
         className="card"
       >
-        <p className="small muted cmp-note">
-          Club totals per game: everything opposing guards, forwards and centers score. Rank 1 allows the most, the weakest defence, as in the
-          defence-vs-position table.
-        </p>
+        <p className="small muted cmp-note">Fantasy points allowed per game. Rank 1 = weakest defence.</p>
         {defence.map((r) => (
           <Row key={r.label} row={r} />
         ))}

@@ -61,7 +61,7 @@ describe("clicking a column heading", () => {
     expect(heading(page.mainTable(), "Price")).toHaveAttribute("aria-sort", "descending");
     expect(heading(page.extraTable(), "Price")).toHaveAttribute("aria-sort", "descending");
     expect(note(page)).toHaveTextContent(
-      /^Sorted by price \(high to low\), so clubs are not grouped\. The Club column says who plays where\.Group by club again$/,
+      /^Sorted by price \(high to low\), so clubs are not grouped\.Group by club again$/,
     );
 
     await click(page, "Price");

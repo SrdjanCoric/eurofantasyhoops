@@ -6,7 +6,7 @@ import NameWords from "@/components/NameWords";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import type { LockLevel } from "@/lib/access";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
-import { PICK_PROMPT, emptyLine, pickedLine, type TeammatesProps } from "@/lib/teammates";
+import { NO_SHARED_MINUTES, PICK_PROMPT, pickedLine, type TeammatesProps } from "@/lib/teammates";
 
 const TONE = { up: "up-t", down: "dn-t" } as const;
 const HEADS = ["Min", "PTS", "REB", "AST", "PIR"];
@@ -18,8 +18,8 @@ const BACKDROP: Backdrop = { headings: ["Teammate", ...HEADS, ...HEADS, "PIR cha
  * each teammate, and the "When injured" picker that marks a teammate's row. Never folded. Without
  * `lock` (accounts off) it is open to everyone: `data` is drawn in the built page, and null means the
  * export has no on/off file for him. With `lock` it is a locked block: its numbers come only from
- * `data` handed to it in the browser, and without them `view` says what shows. `surname` words the
- * "no data" line.
+ * `data` handed to it in the browser, and without them `view` says what shows. With `surname`, a
+ * player without data gets the "not enough shared minutes" line.
  */
 export default function PlayerTeammates({
   lock,
@@ -40,7 +40,7 @@ export default function PlayerTeammates({
     </h2>
   );
   if (!data) {
-    const empty = surname ? <p className="empty-line">{emptyLine(surname)}</p> : undefined;
+    const empty = surname ? <p className="empty-line">{NO_SHARED_MINUTES}</p> : undefined;
     return (
       <section className="card pl-teammates" data-access={level}>
         <div className="ch">{title}</div>
@@ -54,7 +54,6 @@ export default function PlayerTeammates({
 function TeammatesBody({
   title,
   level,
-  surname,
   countLine,
   rows,
   options,
@@ -82,12 +81,12 @@ function TeammatesBody({
       <p className="inline-meta wo-note" aria-live="polite">
         {option && (
           <>
-            <b>{option.name}</b> {pickedLine(option, surname)}
+            <b>{option.name}</b> {pickedLine(option)}
           </>
         )}
       </p>
       {rows.length === 0 ? (
-        <p className="empty-line">{emptyLine(surname)}</p>
+        <p className="empty-line">{NO_SHARED_MINUTES}</p>
       ) : (
         <div className="tw">
           <table className="dt plain" data-nosort="">

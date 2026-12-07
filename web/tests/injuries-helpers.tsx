@@ -56,7 +56,12 @@ export function renderPage(p: InjuryPageProps = props(), width = 1280) {
   const extraTable = () => q("#inj-extra-table") as HTMLTableElement | null;
   const playerRows = (t: HTMLTableElement | null) => [...(t?.querySelectorAll<HTMLTableRowElement>("tbody tr[data-row]") ?? [])].filter((r) => !r.hidden);
   const groupRows = (t: HTMLTableElement | null) => [...(t?.querySelectorAll<HTMLTableRowElement>("tbody tr.grp") ?? [])].filter((r) => !r.hidden);
-  const cells = (r: HTMLTableRowElement) => [...r.cells].map((c) => c.textContent);
+  const cells = (r: HTMLTableRowElement) =>
+    [...r.cells].map((c) => {
+      const copy = c.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll(".card-label").forEach((l) => l.remove());
+      return copy.textContent;
+    });
   return { ...view, q, mainTable, extraTable, playerRows, groupRows, cells };
 }
 

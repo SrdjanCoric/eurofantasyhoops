@@ -29,7 +29,7 @@ import type {
 } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText, whole as signedWhole } from "@/lib/minus";
-import { possessionTitle } from "@/lib/possessions";
+import { teamStatTitle } from "@/lib/team-stat-titles";
 
 type Image = (file: string | null) => string | null;
 
@@ -157,8 +157,7 @@ export type VsRow = { code: string; name: string; surname: string; href: string;
  * Under each "Players against this opponent" table: the fantasy game publishes scores for this
  * season only, so earlier seasons' fantasy points are worked out from the official box score.
  */
-export const VS_FANTASY_NOTE =
-  "Fantasy pts: the fantasy game's own scores this season. Earlier seasons have none, so their points are worked out from the box score with the game's rule: PIR, plus 10% in a win.";
+export const VS_FANTASY_NOTE = "Earlier seasons' fantasy points are worked out from the box score.";
 
 /** One "Players against this opponent" card: the players of `club`. */
 export type VsCard = { id: string; club: MatchClub; rows: VsRow[]; summary: string };
@@ -470,7 +469,7 @@ function comparisonProps(
     advanced: {
       rows: ADVANCED.map(([label, key, format, higher]) => {
         const row = advancedRow(label, hAdv && hAdv[key], aAdv && aAdv[key], format, higher);
-        const title = possessionTitle(key);
+        const title = teamStatTitle(key);
         return title === undefined ? row : { ...row, title };
       }),
       summary: `Net rating ${net(hAdv)} vs ${net(aAdv)}`,

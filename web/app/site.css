@@ -832,9 +832,7 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
   .dt.inj tr[data-row] td:nth-child(3)::before{content:"Pos "}
   .dt.inj tr[data-row] td:nth-child(4)::before{content:"Price "}
   .dt.inj tr[data-row] td:nth-child(10)::before{content:"PIR "}
-  .dt.inj tr[data-row] td:nth-child(7)::before{content:"Return "}
-  .dt.inj tr[data-row] td:nth-child(8)::before{content:"Misses "}
-  .dt.inj tr[data-row] td::before{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--faint);margin-right:3px}
+  .dt.inj tr[data-row] td::before,.dt.inj .card-label{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--faint);margin-right:3px}
   .dt.inj tr[data-row] td:nth-child(3),.dt.inj tr[data-row] td:nth-child(4),.dt.inj tr[data-row] td:nth-child(10),.dt.inj tr[data-row] td:nth-child(7),.dt.inj tr[data-row] td:nth-child(8){font-weight:700;color:var(--ink)}
 }
 

@@ -3,7 +3,7 @@
 import { formatDay } from "@/lib/fixtures";
 import type { NewsItem } from "@/lib/site-data";
 
-export const CHANGES_KEY = "The status is shown as the source reported it. Times are when this site first saw each change.";
+export const CHANGES_KEY = "Times are when this site first saw each change.";
 export const NO_CHANGES = "No status changes in the last 30 days.";
 
 export type ChangeKind = "newout" | "back" | "other";

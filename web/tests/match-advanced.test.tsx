@@ -31,18 +31,17 @@ const summary = (doc: ParentNode) => doc.querySelector('[data-fold-id="mt-advanc
 const club = (d: SiteData, code: string) => d.teamAdvanced.clubs.find((c) => c.club === code)!;
 
 describe("the Comparison tab's Advanced stats card", () => {
-  it("sits after Basics and before Defence vs position, with its heading and footnote", () => {
+  it("sits after Basics and before Defence vs position, with its heading and a link to About in place of a key", () => {
     const cards = [...builtMatch().querySelectorAll("#tab-compare [data-fold-id]")].map((c) => c.getAttribute("data-fold-id"));
     expect(cards.indexOf("mt-advanced")).toBe(cards.indexOf("mt-basics") + 1);
     expect(cards.indexOf("mt-dvp")).toBe(cards.indexOf("mt-advanced") + 1);
     const card = builtMatch().querySelector('[data-fold-id="mt-advanced"]')!;
     expect(text(card.querySelector(".ct"))).toBe("Advanced stats");
-    expect(text(card.querySelector(".foot"))).toBe(
-      "Ratings are points per 100 possessions. eFG% gives extra weight to threes. TOV% is the share of possessions lost to turnovers. OREB% and DREB% are the share of available rebounds taken.",
-    );
+    expect(text(card.querySelector(".foot"))).toBe("What these mean →");
+    expect(card.querySelector(".foot a")!.getAttribute("href")).toBe("/about/#match-advanced");
   });
 
-  it("explains the possessions formula on hover (long-press) of each label built on possessions, and only those", () => {
+  it("explains every label on hover (long-press), with the possessions formula on each one built on possessions", () => {
     const labels = [...builtMatch().querySelectorAll('[data-fold-id="mt-advanced"] .cmp .c')];
     expect(labels.filter((l) => l.hasAttribute("title"))).toEqual([]);
     const titled = labels.filter((l) => hintText(l) !== null).map((l) => [text(l), hintText(l)]);
@@ -52,7 +51,15 @@ describe("the Comparison tab's Advanced stats card", () => {
       ["Offensive rating", `Points scored per 100 possessions; ${F}`],
       ["Defensive rating", `Points allowed per 100 opponent possessions; ${F}`],
       ["Net rating", `Offensive minus defensive rating, per 100 possessions; ${F}`],
+      ["eFG%", "Effective field-goal percentage: shooting percentage that gives extra weight to threes"],
       ["TOV%", `The share of possessions that end in a turnover; ${F}`],
+      ["OREB%", "The share of available offensive rebounds the team gets"],
+      ["DREB%", "The share of available defensive rebounds the team gets"],
+      ["Opponent offensive rebounds", "Offensive rebounds its opponents get per game"],
+      ["Free-throw rate", "Free-throw rate: free throws attempted per field-goal attempt"],
+      ["Opponent free-throw rate", "Free throws its opponents attempt per field-goal attempt"],
+      ["Fouls per game", "Fouls the team commits per game"],
+      ["Fouls drawn", "Fouls the team draws per game"],
       ["Forced TOV%", `The share of opponent possessions that end in a turnover; ${F}`],
     ]);
   });

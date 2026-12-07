@@ -168,9 +168,7 @@ describe("the Shot map card: under the court", () => {
       ["Second chance", "10", "20"],
       ["Off turnovers", "10", "21"],
     ]);
-    expect(section.textContent).toContain(
-      "One basket can count in two rows (a fast break after a steal, say), so the rows add up to more than his total. Free throws are left out.",
-    );
+    expect(section.textContent).toContain("One basket can count in two rows.");
   });
 
   it("keeps the situation table whatever the filter", () => {

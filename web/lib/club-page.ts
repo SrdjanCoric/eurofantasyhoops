@@ -11,6 +11,7 @@ import type { AllPlayersRow, ClubLeader, ClubRosterRow, InjuryStatus, SiteData, 
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText } from "@/lib/minus";
 import { POSSESSION_TITLES, possessionTitle } from "@/lib/possessions";
+import { TEAM_STAT_TITLES } from "@/lib/team-stat-titles";
 
 type Image = (file: string | null) => string | null;
 
@@ -467,10 +468,11 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
 export type RosterKey = "name" | "position" | "games" | "minutes" | "pir" | "points" | "rebounds" | "assists" | "steals" | "blocks" | "true_shooting_pct" | keyof RosterFantasy;
 export type RosterSort = { key: RosterKey; direction: "descending" | "ascending" };
 
-export const ROSTER_COLUMNS: { key: RosterKey; label: string }[] = [
+/** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
+export const ROSTER_COLUMNS: { key: RosterKey; label: string; title?: string }[] = [
   { key: "name", label: "Player" },
   { key: "position", label: "Pos" },
-  { key: "games", label: "GP" },
+  { key: "games", label: "GP", title: "Games played" },
   { key: "minutes", label: "Min" },
   { key: "pir", label: "PIR" },
   { key: "points", label: "Pts" },
@@ -478,7 +480,7 @@ export const ROSTER_COLUMNS: { key: RosterKey; label: string }[] = [
   { key: "assists", label: "Ast" },
   { key: "steals", label: "Stl" },
   { key: "blocks", label: "Blk" },
-  { key: "true_shooting_pct", label: "TS%" },
+  { key: "true_shooting_pct", label: "TS%", title: "True shooting, which counts twos, threes and free throws together" },
   { key: "credits", label: "Credits" },
   { key: "fantasy_points", label: "Fantasy pts" },
   { key: "last5", label: "Last 5" },
@@ -580,17 +582,17 @@ export const ratingValue = (row: TeamRatingRow, key: RatingKey) => (key === "nam
 export type FactorKey = "name" | FactorStat;
 export const FACTOR_COLUMNS: { key: FactorKey; label: string; title?: string }[] = [
   { key: "name", label: "Team" },
-  { key: "efg_pct", label: "eFG%" },
-  { key: "tov_pct", label: "TOV%", title: POSSESSION_TITLES.tov_pct },
-  { key: "oreb_pct", label: "OREB%" },
-  { key: "dreb_pct", label: "DREB%" },
-  { key: "opp_oreb", label: "Opp. OREB" },
-  { key: "opp_oreb_pct", label: "Opp. OREB%" },
-  { key: "fouls", label: "Fouls" },
-  { key: "fouls_drawn", label: "Fouls drawn" },
-  { key: "ft_rate", label: "FT rate" },
-  { key: "opp_ft_rate", label: "Opp. FT rate" },
-  { key: "opp_tov_pct", label: "Opp. TOV%", title: POSSESSION_TITLES.opp_tov_pct },
+  { key: "efg_pct", label: "eFG%", title: TEAM_STAT_TITLES.efg_pct },
+  { key: "tov_pct", label: "TOV%", title: TEAM_STAT_TITLES.tov_pct },
+  { key: "oreb_pct", label: "OREB%", title: TEAM_STAT_TITLES.oreb_pct },
+  { key: "dreb_pct", label: "DREB%", title: TEAM_STAT_TITLES.dreb_pct },
+  { key: "opp_oreb", label: "Opp. OREB", title: TEAM_STAT_TITLES.opp_oreb },
+  { key: "opp_oreb_pct", label: "Opp. OREB%", title: TEAM_STAT_TITLES.opp_oreb_pct },
+  { key: "fouls", label: "Fouls", title: TEAM_STAT_TITLES.fouls },
+  { key: "fouls_drawn", label: "Fouls drawn", title: TEAM_STAT_TITLES.fouls_drawn },
+  { key: "ft_rate", label: "FT rate", title: TEAM_STAT_TITLES.ft_rate },
+  { key: "opp_ft_rate", label: "Opp. FT rate", title: TEAM_STAT_TITLES.opp_ft_rate },
+  { key: "opp_tov_pct", label: "Opp. TOV%", title: TEAM_STAT_TITLES.opp_tov_pct },
 ];
 /** The table opens by eFG%, highest first; rows arrive A to Z, so ties stay A to Z. */
 export const FACTORS_FIRST_SORT: ColumnSort<FactorKey> = { key: "efg_pct", direction: "descending" };

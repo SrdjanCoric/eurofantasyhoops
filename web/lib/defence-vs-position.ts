@@ -42,7 +42,8 @@ export type DefenceWindow = "pir" | "last5";
 export type DefenceProps = { rows: DefenceRow[]; ranked: Record<DefenceWindow, number> };
 
 export type DefenceKey = "club" | DefencePirKey | `${DefencePirKey}-rank`;
-export type DefenceColumn = { key: DefenceKey; label: string };
+/** `title`: the heading's hover (long-press on a phone) text. */
+export type DefenceColumn = { key: DefenceKey; label: string; title?: string };
 
 const LABEL: Record<DefencePirKey, string> = {
   scored: "PIR scored",
@@ -52,11 +53,20 @@ const LABEL: Record<DefencePirKey, string> = {
   centers: "vs Centers",
 };
 
+const TITLE: Record<DefencePirKey, string> = {
+  scored: "PIR the club's own players make per game",
+  allowed: "PIR all its opponents make per game",
+  guards: "PIR opposing guards make per game",
+  forwards: "PIR opposing forwards make per game",
+  centers: "PIR opposing centers make per game",
+};
+const RANK_TITLE = "Rank 1 is the highest; in PIR allowed and the vs columns, the weakest defence";
+
 export const DEFENCE_COLUMNS: DefenceColumn[] = [
   { key: "club", label: "Club" },
   ...PIR_KEYS.flatMap((k): DefenceColumn[] => [
-    { key: k, label: LABEL[k] },
-    { key: `${k}-rank`, label: "Rank" },
+    { key: k, label: LABEL[k], title: TITLE[k] },
+    { key: `${k}-rank`, label: "Rank", title: RANK_TITLE },
   ]),
 ];
 

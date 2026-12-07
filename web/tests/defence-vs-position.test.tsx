@@ -4,11 +4,11 @@ import { describe, expect, it } from "vitest";
 import AllPlayers from "@/components/AllPlayers";
 import type { SiteData } from "@/lib/site-data";
 import { props, renderTable } from "./all-players-helpers";
+import { hintText } from "./hint-helpers";
 import { text } from "./standings-helpers";
 
 const HEADERS = ["Club", "PIR allowed", "Rank", "vs Guards", "Rank", "vs Forwards", "Rank", "vs Centers", "Rank", "PIR scored", "Rank"];
-const FOOTNOTE =
-  "PIR per game from the games played. PIR scored is what the club's own players make; PIR allowed is what all its opponents make, and the vs columns what opposing guards, forwards and centers make. Rank 1 is the highest, so in PIR allowed and the vs columns it is the weakest defence.";
+const FOOTNOTE = "PIR allowed per game";
 /** The number columns in table order. */
 const KEYS = ["allowed", "guards", "forwards", "centers", "scored"] as const;
 
@@ -100,10 +100,24 @@ describe("the Defence vs position button", () => {
 });
 
 describe("the clubs table", () => {
-  it("has the eleven columns and the footnote", () => {
+  it("has the eleven columns, each but Club explained on its hover (long-press), and the footnote", () => {
     const v = renderDefence();
 
     expect(v.clubHeaders().map(text)).toEqual(HEADERS);
+    const rank = "Rank 1 is the highest; in PIR allowed and the vs columns, the weakest defence";
+    expect(v.clubHeaders().map(hintText)).toEqual([
+      null,
+      "PIR all its opponents make per game",
+      rank,
+      "PIR opposing guards make per game",
+      rank,
+      "PIR opposing forwards make per game",
+      rank,
+      "PIR opposing centers make per game",
+      rank,
+      "PIR the club's own players make per game",
+      rank,
+    ]);
     expect(text(v.footnote()!)).toBe(FOOTNOTE);
   });
 

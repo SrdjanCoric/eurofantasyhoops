@@ -41,17 +41,17 @@ describe("the Ratings tab's Rebounds, fouls and free throws card", () => {
     expect(card.classList.contains("s6")).toBe(false);
     expect(text(card.querySelector("h2"))).toBe("Rebounds, fouls and free throws");
     expect(text(card.querySelector(".cs"))).toBe("per-game averages · all teams");
-    expect(text(card.querySelector(".foot"))).toBe(
-      'eFG% = shooting percentage that gives extra weight to threes. TOV% = share of possessions that end in a turnover. OREB% and DREB% = share of available offensive and defensive rebounds the team gets. FT rate = free throws attempted per field-goal attempt. "Opp." = what opponents do against the team.',
-    );
+    expect(text(card.querySelector(".foot"))).toBe("What these mean →");
+    expect(card.querySelector(".foot a")!.getAttribute("href")).toBe("/about/#team-factors");
   });
 
-  it("explains the possessions formula on the hover (long-press) of TOV% and Opp. TOV%, the headings built on possessions", () => {
+  it("explains every heading but Team on its hover (long-press), the possessions formula on TOV% and Opp. TOV%", () => {
     const card = factors().card();
     expect([...card.querySelectorAll("thead th[title]")]).toEqual([]);
     const titled = [...card.querySelectorAll("thead th")].filter((h) => hintText(h) !== null);
-    expect(titled.map((h) => h.textContent)).toEqual(["TOV%", "Opp. TOV%"]);
-    expect(hintText(titled[0])).toBe(
+    expect(titled.map((h) => h.textContent)).toEqual(["eFG%", "TOV%", "OREB%", "DREB%", "Opp. OREB", "Opp. OREB%", "Fouls", "Fouls drawn", "FT rate", "Opp. FT rate", "Opp. TOV%"]);
+    expect(hintText(titled[0])).toBe("Effective field-goal percentage: shooting percentage that gives extra weight to threes");
+    expect(hintText(titled[1])).toBe(
       "The share of possessions that end in a turnover; possessions are calculated from the official box-score totals: two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers.",
     );
   });

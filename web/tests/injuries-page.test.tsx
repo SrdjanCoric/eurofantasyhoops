@@ -6,6 +6,7 @@ import InjuriesRoute from "@/app/(site)/injuries/page";
 import { timeAgo } from "@/lib/injury-page";
 import type { InjuryStatus } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
+import { hintText } from "./hint-helpers";
 import { ABALDE, KONE, nums, only, props, renderPage } from "./injuries-helpers";
 
 afterEach(() => {
@@ -46,9 +47,7 @@ describe("the header band", () => {
 
   it("says which statuses each count and quick view takes in", () => {
     const { q } = renderPage();
-    expect(q(".card.band .inj-groups")).toHaveTextContent(
-      /^Out next round and the Next round view count Out, Doubtful and Not in squad\. Questionable counts Expected and Game-time decision\.$/,
-    );
+    expect(q(".card.band .inj-groups")).toHaveTextContent(/^Out next round counts Out, Doubtful and Not in squad\.$/);
   });
 
   it("shows 0 for all three counts with no rows", () => {
@@ -152,8 +151,8 @@ describe("the main table", () => {
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener");
     expect(link).toHaveAttribute("title", "Source: basketnews.com (opens in a new tab)");
-    expect(back).toHaveTextContent(/^R18$/);
-    expect(misses).toHaveTextContent(/^2$/);
+    expect(back).toHaveTextContent(/^Return R18$/);
+    expect(misses).toHaveTextContent(/^Misses 2$/);
     expect(within(next).getByRole("link", { name: "PAR (A)" })).toHaveAttribute("href", "/match/E2026-159/");
     // No difficulty chip while predictions are hidden.
     expect(next.querySelector(".fdr")).toBeNull();
@@ -285,11 +284,22 @@ describe("the collapsed list", () => {
     expect(second.q("details.extra")).toBeNull();
   });
 
-  it("is followed in the main card by the footnote", () => {
-    const { q } = renderPage();
-    expect(q(".card.flush > p.foot:last-child")).toHaveTextContent(
-      /^Price is in credits\. Next game shows the opponent, home \(H\) or away \(A\)\. Return and Misses count only from what the linked source says\. Misses is the number of rounds the player is expected to sit out; a range such as 3–5 comes from a source that gives a range, "5\+" means at least 5, and "\?" means the source gives no return date or round\. Click a column heading to sort\.$/,
-    );
+  it("has no key paragraph under the table: Price, Return, Misses and Next game explain themselves on hover (long-press)", () => {
+    const { q, mainTable } = renderPage();
+    expect(q(".card.flush > p.foot.inj-foot")).toBeNull();
+    const titles = Object.fromEntries([...mainTable()!.querySelectorAll("thead th")].map((th) => [th.textContent, hintText(th)]));
+    expect(titles).toEqual({
+      Player: null,
+      Club: null,
+      Pos: null,
+      Price: "In credits",
+      Status: null,
+      Injury: null,
+      Return: "Only from what the linked source says",
+      Misses: 'Rounds he is expected to sit out, from the linked source: 3–5 is a range the source gives, "5+" means at least 5, "?" means no return date or round given',
+      "Next game": "The opponent, home (H) or away (A)",
+      PIR: null,
+    });
   });
 });
 
@@ -299,7 +309,7 @@ describe("the two cards below", () => {
     const card = q('[data-fold-id="inj-statuses"]')!;
     expect(within(card).getByRole("heading", { level: 2 })).toHaveTextContent(/^What each status means$/);
     expect(card.querySelector(".fold-body > p:first-child")).toHaveTextContent(
-      /^A player drops off the list when his return date passes\. A player who is fit is not on it\.$/,
+      /^A player drops off the list when his return date passes\.$/,
     );
     expect([...card.querySelectorAll(".defs > div")].map((d) => [d.querySelector(".pill")!.className, d.textContent])).toEqual([
       ["pill st-exp", "ExpectedExpected to play, but not confirmed."],
@@ -316,7 +326,7 @@ describe("the two cards below", () => {
     const card = q('[data-fold-id="inj-about"]')!;
     expect(within(card).getByRole("heading", { level: 2 })).toHaveTextContent(/^About this report$/);
     expect(card.querySelector("p")).toHaveTextContent(
-      /^Each row comes from a club announcement or a press report, linked as its source\. "Not in squad" only means the player was left out of the squad in the last round played\.$/,
+      /^Each row links to its source: a club announcement or a press report\.$/,
     );
   });
 });
@@ -355,7 +365,7 @@ describe("on a phone", () => {
       expect(within(card).getByRole("button")).toHaveAttribute("aria-expanded", "false");
       return card.querySelector(".fold-sum")!.textContent;
     });
-    expect(summaries).toEqual(["Expected · game-time decision · not in squad · doubtful · out · uncertain", "Sources and what “not in squad” means"]);
+    expect(summaries).toEqual(["Expected · game-time decision · not in squad · doubtful · out · uncertain", "Where each row comes from"]);
   });
 
   it("keeps the visitor's choice for each section", async () => {
@@ -390,7 +400,7 @@ describe("the /injuries/ page", () => {
     ]);
     expect(["inj-statuses", "inj-about"].map((id) => doc.querySelector(`[data-fold-id="${id}"] > .fold-sum`)?.textContent)).toEqual([
       "Expected · game-time decision · not in squad · doubtful · out · uncertain",
-      "Sources and what “not in squad” means",
+      "Where each row comes from",
     ]);
     expect(doc.querySelectorAll("tr[data-row]")).toHaveLength(121);
     expect(doc.querySelector("h1")!.textContent).toBe("Injury report");

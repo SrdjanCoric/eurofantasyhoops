@@ -4,7 +4,6 @@ import { useSyncExternalStore } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { AbsenceHalf, MatchClub, MatchOverviewProps, OutlookHalf } from "@/lib/match-page";
 import { updatedText } from "@/lib/match-page";
-import { STATUS_KEY } from "@/lib/injury-page";
 import ClubCrest from "./ClubCrest";
 import MatchBoxScore from "./MatchBoxScore";
 import MatchFinalScore from "./MatchFinalScore";
@@ -77,13 +76,13 @@ function FirstCard({ started }: { started: boolean }) {
   return started ? (
     <CollapsibleSection id="mt-before" starts="open" summary="Game in progress" title="Game in progress" titleClassName="ct" headClassName="ch" className="card">
       <p className="small muted mt-note">
-        This game has started or has just ended. There are no live scores here. The final score and box scores appear after the next data update.
+        No live scores here: the final score appears after the next data update.
       </p>
     </CollapsibleSection>
   ) : (
     <CollapsibleSection id="mt-before" starts="open" summary="Not played yet" title="Before the game" titleClassName="ct" headClassName="ch" className="card">
       <p className="small muted mt-note">
-        This game has not been played yet. The score and box scores appear here after it ends and the data arrives.
+        Not played yet: the score and box scores appear here after the game.
       </p>
     </CollapsibleSection>
   );
@@ -96,7 +95,7 @@ function AfterView({ finalScore, boxScores }: Extract<MatchOverviewProps, { stat
       <MatchFinalScore {...finalScore} />
       <MatchBoxScore card={boxScores.home} />
       <MatchBoxScore card={boxScores.away} />
-      <p className="foot">S = starter. Fantasy pts are the fantasy game&apos;s own scores. Players who did not play are not listed.</p>
+      <p className="foot">S = starter; players who did not play are not listed.</p>
     </>
   );
 }
@@ -146,10 +145,7 @@ export default function MatchOverview(props: MatchOverviewProps) {
           <Absences half={absences.home} />
           <Absences half={absences.away} />
         </div>
-        <p className="foot">
-          Collected from club announcements and press reports.{updated !== null && ` Updated ${updated}.`}
-        </p>
-        <p className="foot status-key">{STATUS_KEY}</p>
+        {updated !== null && <p className="foot">Updated {updated}.</p>}
       </CollapsibleSection>
     </>
   );

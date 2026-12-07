@@ -24,7 +24,7 @@ const COLUMNS: Record<Key, Column> = {
   season: { key: "season", label: "This season" },
   last: { key: "last", label: "Last change" },
   expected: { key: "expected", label: "Expected next" },
-  last4: { key: "last4", label: "Last-4 average" },
+  last4: { key: "last4", label: "Last-4 average", title: "His average fantasy points over his last four games" },
   breakEven: { key: "breakEven", label: "Break-even", title: BREAK_EVEN_TITLE },
 };
 /** Expected next only while predictions are shown. */
@@ -308,7 +308,7 @@ export default function PricesPage({
  * shows only when the break-even cannot be worked out. On a phone the cards fold and the table's
  * columns change order.
  */
-function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) {
+function PricesBody({ estimate, notice, rows, opensBy }: PricesPageProps) {
   const phone = usePhone();
   const [sort, setSort] = useState<Sort>({ key: opensBy, direction: "descending" });
   const cols = (phone ? PHONE : DESKTOP).map((k) => COLUMNS[k]);
@@ -343,9 +343,6 @@ function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) 
           </div>
           <span className="cs push">credits · click a column to sort</span>
         </div>
-        <p className="foot" id="pr-note">
-          {note}
-        </p>
         <div className="card flush">
           <div className="tw scroll prices-scroll" ref={box}>
             <table className="dt sticky" id="price-table">

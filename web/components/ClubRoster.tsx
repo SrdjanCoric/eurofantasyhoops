@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import NameWords from "@/components/NameWords";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import {
@@ -87,7 +88,9 @@ export default function ClubRoster({ club, rows, summary }: ClubPageProps["roste
             <tr>
               {columns.map((c) => (
                 <th key={c.key} aria-sort={sort.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextRosterSort(sort, c.key))}>
-                  {c.label}
+                  <Hint text={c.title} sortable>
+                    {c.label}
+                  </Hint>
                 </th>
               ))}
             </tr>
@@ -99,7 +102,6 @@ export default function ClubRoster({ club, rows, summary }: ClubPageProps["roste
           </tbody>
         </table>
       </div>
-      <p className="foot">GP = games played. TS% = true shooting, which counts twos, threes and free throws together.</p>
     </CollapsibleSection>
   );
 }

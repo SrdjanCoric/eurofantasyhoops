@@ -259,7 +259,7 @@ describe("under the list", () => {
     openChanges(container);
     const section = changes(container);
     expect(section.querySelector(".chg-foot > p.small")).toHaveTextContent(
-      /^The status is shown as the source reported it\. Times are when this site first saw each change\.$/,
+      /^Times are when this site first saw each change\.$/,
     );
     const x = within(section).getByRole("link", { name: /Also posted on X @EFHoops/ });
     expect([x.getAttribute("href"), x.getAttribute("target"), x.getAttribute("rel")]).toEqual(["https://x.com/EFHoops", "_blank", "noopener"]);

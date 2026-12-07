@@ -18,7 +18,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { allPlayersProps } from "@/lib/all-players";
 import { GLOSSARY, GLOSSARY_OWN } from "@/lib/glossary";
 import { PHONE_SORTS, sortValue } from "@/lib/injury-filters";
-import { COLUMNS, FOOTNOTE, injuryPageProps } from "@/lib/injury-page";
+import { COLUMNS, COLUMN_TITLES, injuryPageProps } from "@/lib/injury-page";
 import { quickRead, shownPlayers, slotsFromAddress } from "@/lib/compare";
 import { clubMeta, PRICES, roundMeta } from "@/lib/page-meta";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
@@ -101,9 +101,7 @@ describe("no page shows a prediction", () => {
     const nextCells = [...doc.querySelectorAll("#inj-table tbody td a[href^='/match/']")];
     expect(nextCells.length).toBeGreaterThan(0);
     expect(doc.querySelector("#inj-table .fdr")).toBeNull();
-    expect(FOOTNOTE).toBe(
-      'Price is in credits. Next game shows the opponent, home (H) or away (A). Return and Misses count only from what the linked source says. Misses is the number of rounds the player is expected to sit out; a range such as 3–5 comes from a source that gives a range, "5+" means at least 5, and "?" means the source gives no return date or round. Click a column heading to sort.',
-    );
+    expect(COLUMN_TITLES["Next game"]).toBe("The opponent, home (H) or away (A)");
   });
 
   it("the injury report sorts Next game by tip-off, soonest first, not by difficulty", () => {
@@ -257,7 +255,7 @@ describe("the price radar shows only measured prices and the break-even", () => 
   it("has a lead about measured prices", () => {
     const doc = built.prices();
     expect(doc.querySelector(".pagehead p")!.textContent).toBe(
-      "Credits now, the real price changes so far this season, and the break-even: the fantasy points each player needs in his next game to hold his price.",
+      "Credits now, the real price changes this season, and the break-even.",
     );
   });
 
@@ -272,8 +270,7 @@ describe("the price radar shows only measured prices and the break-even", () => 
     expect(view.header("Credits now")).toHaveAttribute("aria-sort", "descending");
     expect(text(view.cell("Moses Wright", "Break-even"))).toBe("15.7");
     expect(view.$("#price-table .st-out")).toBeNull();
-    expect(text(view.$("#pr-note"))).not.toMatch(FORECAST);
-    expect(text(view.$("#pr-note"))).toMatch(/^Break-even = the fantasy points he needs in his next game to hold his price\./);
+    expect(view.$("#pr-note")).toBeNull();
     expect(view.container.textContent).not.toMatch(FORECAST);
   });
 

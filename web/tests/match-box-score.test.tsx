@@ -1,6 +1,7 @@
 import { fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { BoxScoreCounts, BoxScoreFile, BoxScoreRow } from "@/lib/site-data";
+import { hintText } from "./hint-helpers";
 import { builtMatch, FINAL, matchProps, renderMatch, text } from "./match-helpers";
 
 beforeEach(() => localStorage.clear());
@@ -24,7 +25,7 @@ const VIRTUS = [
   "Marcus Carr",
   "Tommaso Baldasso",
 ];
-const FOOT = "S = starter. Fantasy pts are the fantasy game's own scores. Players who did not play are not listed.";
+const FOOT = "S = starter; players who did not play are not listed.";
 
 const card = (root: Document | HTMLElement, id = HOME) => root.querySelector(`[data-fold-id="${id}"]`) as HTMLElement;
 const heads = (el: HTMLElement) => [...el.querySelectorAll("thead th")].map((th) => text(th));
@@ -73,9 +74,7 @@ describe("a club's box score", () => {
     const doc = builtMatch(matchProps(FINAL));
     const team = card(doc).querySelector("tfoot tr")!;
     expect(cells(team)).toEqual(["Team", "", "83", "23–43", "6–25", "19–24", "32", "12", "20", "12", "6", "9", "3", "24", "26", "–", "82", ""]);
-    expect(card(doc).querySelector(".mt-note")!.textContent).toBe(
-      "Team is the league's team total: it also counts rebounds and turnovers credited to the team and fouls on the bench.",
-    );
+    expect(card(doc).querySelector(".mt-note")!.textContent).toBe("Team row: the league's team total.");
   });
 
   it("shows a dash for a plus-minus the feed did not give and for a number an older export does not have", () => {
@@ -107,8 +106,10 @@ describe("a club's box score", () => {
     expect(diarra.querySelector(".pirchip")).toBeNull();
   });
 
-  it("has the footnote under the second card", () => {
+  it("has the footnote under the second card, and says on the Fantasy pts heading's hover (long-press) whose scores they are", () => {
     const doc = builtMatch(matchProps(FINAL));
+    const fpt = [...card(doc).querySelectorAll("thead th")].find((th) => text(th) === "Fantasy pts")!;
+    expect(hintText(fpt)).toBe("The fantasy game's own scores");
     const foot = card(doc, AWAY).nextElementSibling!;
     expect(foot.matches("p.foot")).toBe(true);
     expect(text(foot)).toBe(FOOT);

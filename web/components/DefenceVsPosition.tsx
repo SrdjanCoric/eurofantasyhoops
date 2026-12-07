@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
+import Hint from "@/components/Hint";
 import {
   DEFENCE_COLUMNS,
   DEFENCE_FIRST_SORT,
@@ -81,7 +82,9 @@ export default function DefenceVsPosition({ rows, ranked, hidden }: DefenceProps
               <tr>
                 {DEFENCE_COLUMNS.map((c) => (
                   <th key={c.key} aria-sort={sort.key === c.key ? sort.direction : undefined} onClick={() => press(c.key)}>
-                    {c.label}
+                    <Hint text={c.title} sortable>
+                      {c.label}
+                    </Hint>
                   </th>
                 ))}
               </tr>
@@ -94,11 +97,7 @@ export default function DefenceVsPosition({ rows, ranked, hidden }: DefenceProps
           </table>
         </div>
       </div>
-      <p className="foot">
-        PIR per game from the games played. PIR scored is what the club&apos;s own players make; PIR allowed is what all its opponents make,
-        and the vs columns what opposing guards, forwards and centers make. Rank 1 is the highest, so in PIR allowed and the vs columns it is the
-        weakest defence.
-      </p>
+      <p className="foot">PIR allowed per game</p>
     </div>
   );
 }

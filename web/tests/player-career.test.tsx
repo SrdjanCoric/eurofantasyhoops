@@ -121,13 +121,12 @@ describe("the Career card", () => {
     expect(club(2).querySelector(".who")!.lastChild!.textContent).toBe("MCO");
   });
 
-  it("ends with the Career row of total games and career averages, and the note naming the first loaded season", () => {
+  it("ends with the Career row of total games and career averages, and the short note", () => {
     const section = card(<PlayerCareer {...careerCardProps(CAREER, CLUBS, image)} />);
     const total = section.querySelector("tfoot tr.total")!;
     expect(cells(total)).toEqual(["Career", "average", "91", "19.7", "13.6", "10.8", "4.9", "0.8"]);
     expect(section.querySelector("p.note")!.textContent).toBe(
-      "Averages per game played. A season with two clubs gets one row per club. The season with a dot is still being played, " +
-        "so its row will change. Covers EuroLeague seasons from 2023-24.",
+      "Per-game averages. ● = current season.",
     );
   });
 
@@ -211,7 +210,7 @@ describe("the Career and opponents cards on the player page", () => {
     expect(new Set(file.career.rows.map((r) => r.season)).size).toBeGreaterThan(1);
     const doc = await route("moses-wright");
     const text = doc.body.textContent!;
-    for (const label of ["Career PIR", "Covers EuroLeague seasons from 2023-24", "Against each opponent"]) expect(text).toContain(label);
+    for (const label of ["Career PIR", "Per-game averages. ● = current season.", "Against each opponent"]) expect(text).toContain(label);
     expect(doc.querySelector('#career-table i.live[title="Season in progress"]')).not.toBeNull();
     const labels = new Set([...doc.querySelectorAll("#career-table tbody tr td:first-child")].map((td) => td.textContent));
     expect(labels.size).toBeGreaterThan(1);

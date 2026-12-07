@@ -71,9 +71,7 @@ export default function ClubFactors({ rows, summary }: ClubPageProps["factors"])
         </table>
       </div>
       <p className="foot">
-        eFG% = shooting percentage that gives extra weight to threes. TOV% = share of possessions that end in a turnover. OREB% and DREB% = share
-        of available offensive and defensive rebounds the team gets. FT rate = free throws attempted per field-goal attempt. &quot;Opp.&quot; =
-        what opponents do against the team.
+        <a href="/about/#team-factors">What these mean →</a>
       </p>
     </CollapsibleSection>
   );

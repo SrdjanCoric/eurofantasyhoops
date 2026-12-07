@@ -33,7 +33,7 @@ describe("/compare/: the four slots and the page address", () => {
     expect(text($(".pagehead .eyebrow"))).toBe("Tools");
     expect(text($(".pagehead h1"))).toBe("Player comparison Login");
     expect(text($(".pagehead h1 .tag-small"))).toBe("Login");
-    expect(text($(".pagehead p"))).toBe("Pick up to four players and see them side by side. The best value in each row is highlighted.");
+    expect(text($(".pagehead p"))).toBe("Pick up to four players to see them side by side.");
   });
 
   it("fills the slots from the left in address order", () => {

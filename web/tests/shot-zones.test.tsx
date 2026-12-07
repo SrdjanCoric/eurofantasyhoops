@@ -95,18 +95,9 @@ describe("the Shot choice card", () => {
     expect(section.querySelector(".ch .ct .tag-small")!.textContent).toBe("Login");
   });
 
-  it("opens with the intro line naming the shots with no court position", () => {
+  it("opens with the intro line: his shots and his points per shot", () => {
     const { section } = card();
-    expect(section.querySelector(".foot")!.textContent).toBe(
-      "120 shots this season at 1.21 points each. The zones cover 117 of them; 3 had no court position recorded. Free throws are left out.",
-    );
-  });
-
-  it("says the zones cover all of them when every shot has a position", () => {
-    const { section } = card({ ...ZONES, total_shots: 117 });
-    expect(section.querySelector(".foot")!.textContent).toBe(
-      "117 shots this season at 1.21 points each. The zones cover all of them. Free throws are left out.",
-    );
+    expect(section.querySelector(".foot")!.textContent).toBe("120 shots this season at 1.21 points each.");
   });
 
   it("lists the five zones in order, each with its line, his points per shot coloured by versus_league and the league's", () => {
@@ -148,9 +139,7 @@ describe("the Shot choice card", () => {
 
   it("ends with the closing note", () => {
     const notes = [...card().section.querySelectorAll(".foot")];
-    expect(notes.at(-1)!.textContent).toBe(
-      "The big number is points per shot from that zone. The bars rank him (0–100) against players with 20 or more shots from there. Payoff ranks are pulled toward the league average when the sample is small.",
-    );
+    expect(notes.at(-1)!.textContent).toBe("Big number = points per shot from that zone.");
   });
 
   it("shows only its header without the figure and 'No shots recorded this season.' for a player with no shots", () => {

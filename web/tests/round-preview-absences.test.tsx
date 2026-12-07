@@ -86,32 +86,26 @@ describe("the card 'Absences'", () => {
     expect(paris.querySelector(".fold-body")).toHaveTextContent(/^No absences reported\.$/);
   });
 
-  it("ends with the footer sentence, its time worked out in the browser, and its link to the injury report", () => {
+  it("ends with the update time, worked out in the browser, and links to the injury report from its heading", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-04T15:29:50Z"));
     const { container } = renderPage();
     const foot = card(container).querySelector("p.foot")!;
-    expect(foot).toHaveTextContent(
-      /^Collected from club announcements and press reports\. Updated 5 minutes ago\. The injury report has the note and source for each player\.$/,
-    );
-    const link = within(foot as HTMLElement).getByRole("link", { name: "injury report" });
+    expect(foot).toHaveTextContent(/^Updated 5 minutes ago\.$/);
+    const link = within(card(container) as HTMLElement).getByRole("link", { name: "Full injury report →" });
     expect(link).toHaveAttribute("href", "/injuries/");
   });
 
-  it("explains every status under the list", () => {
+  it("has no status key under the list", () => {
     const { container } = renderPage();
-    expect(card(container).querySelector("p.status-key")).toHaveTextContent(
-      "Expected: Expected to play, but not confirmed. Game-time decision: The call is made just before the game. Not in squad: Was not in the squad for the last round played. The reason is unknown. This is not injury information. Doubtful: Unlikely to play, but there is a chance. Out: Will not play. Uncertain: The status is unclear or not known yet.",
-    );
+    expect(card(container).querySelector("p.status-key")).toBeNull();
   });
 
-  it("leaves the time out of the footer when the injury list has none, and out of the built page", () => {
+  it("leaves the footer out when the injury list has no time, and out of the built page", () => {
     const { container } = renderPage(props((d) => (d.injuries.updated_at = null)));
-    expect(card(container).querySelector("p.foot")).toHaveTextContent(
-      /^Collected from club announcements and press reports\. The injury report has the note and source for each player\.$/,
-    );
+    expect(card(container).querySelector("p.foot")).toBeNull();
     const doc = parse(renderToStaticMarkup(<RoundPreviewRoute />));
-    expect(doc.querySelector('[data-fold-id="pv-absences"] p.foot')!.textContent).not.toMatch(/Updated/);
+    expect(doc.querySelector('[data-fold-id="pv-absences"] p.foot')).toBeNull();
   });
 });
 

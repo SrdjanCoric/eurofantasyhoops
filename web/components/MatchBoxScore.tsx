@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import { oneDecimal, whole } from "@/lib/fixtures";
 import { usePhone } from "@/lib/fold";
 import type { BoxCounts, BoxRow, BoxScoreCard, MadeAttempted } from "@/lib/match-page";
@@ -28,7 +29,8 @@ type Key =
   | "pir"
   | "fpt";
 
-const COLUMNS: { key: Key; label: string }[] = [
+/** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
+const COLUMNS: { key: Key; label: string; title?: string }[] = [
   { key: "name", label: "Player" },
   { key: "seconds", label: "Min" },
   { key: "points", label: "Pts" },
@@ -46,7 +48,7 @@ const COLUMNS: { key: Key; label: string }[] = [
   { key: "fouls_drawn", label: "FD" },
   { key: "plusMinus", label: "+/−" },
   { key: "pir", label: "PIR" },
-  { key: "fpt", label: "Fantasy pts" },
+  { key: "fpt", label: "Fantasy pts", title: "The fantasy game's own scores" },
 ];
 const PHONE_ORDER: Key[] = [
   ...["name", "fpt", "pir", "points", "seconds", "two", "three", "ft", "rebounds", "off_rebounds", "def_rebounds"],
@@ -196,7 +198,9 @@ export default function MatchBoxScore({ card }: { card: BoxScoreCard }) {
               <tr>
                 {columns.map((c) => (
                   <th key={c.key} aria-sort={sort?.key === c.key ? sort.direction : undefined} onClick={() => setSort(nextSort(sort, c.key, "name"))}>
-                    {c.label}
+                    <Hint text={c.title} sortable>
+                      {c.label}
+                    </Hint>
                   </th>
                 ))}
               </tr>
@@ -218,9 +222,7 @@ export default function MatchBoxScore({ card }: { card: BoxScoreCard }) {
               </tr>
             </tfoot>
           </table>
-          <p className="small muted mt-note">
-            Team is the league&apos;s team total: it also counts rebounds and turnovers credited to the team and fouls on the bench.
-          </p>
+          <p className="small muted mt-note">Team row: the league&apos;s team total.</p>
         </div>
       )}
     </CollapsibleSection>

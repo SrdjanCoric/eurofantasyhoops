@@ -109,7 +109,7 @@ export default function PastRoundPage({ round, nav, games, topScorers, awards, v
             ))}
           </div>
         )}
-        <p className="foot">Fantasy points in the round for each credit of his price at its start; players with 15 or more minutes.</p>
+        <p className="foot">Fantasy points per credit; players with 15 or more minutes.</p>
       </CollapsibleSection>
     </>
   );

@@ -8,8 +8,7 @@ import { SHOW_PREDICTIONS } from "@/lib/predictions";
 export type GlossaryEntry = { name: string; text: string; formula?: string };
 export type GlossaryGroup = { heading: string; entries: GlossaryEntry[] };
 
-export const GLOSSARY_INTRO =
-  "Every short name used in the table above. Numbers are per-game averages unless it says otherwise.";
+export const GLOSSARY_INTRO = "Every short name used in the table above.";
 
 export const GLOSSARY_OWN = SHOW_PREDICTIONS
   ? "The difficulty levels 1 to 5, FPI and the hit rates are Euro Fantasy Hoops' own measures."

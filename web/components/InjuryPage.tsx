@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import InjuryFilterRow from "@/components/InjuryFilterRow";
 import NewsChanges from "@/components/NewsChanges";
 import PlayerPhoto from "@/components/PlayerPhoto";
@@ -23,7 +24,7 @@ import {
   ABOUT,
   COLLAPSED_TITLE,
   COLUMNS,
-  FOOTNOTE,
+  COLUMN_TITLES,
   GROUPS_LINE,
   INTRO,
   LIST_RULE,
@@ -44,6 +45,15 @@ const PILL = new Map(STATUSES.map((s) => [s.key, s]));
 function Pill({ status }: { status: InjuryStatus }) {
   const pill = PILL.get(status)!;
   return <span className={`pill ${pill.style}`}>{pill.label}</span>;
+}
+
+/** The card layout's label for a cell: the table headings are hidden there, so the explanation sits on this. */
+function CardLabel({ column }: { column: "Return" | "Misses" | "Next game" }) {
+  return (
+    <span className="card-label only-narrow">
+      <Hint text={COLUMN_TITLES[column]}>{column}</Hint>{" "}
+    </span>
+  );
 }
 
 function Row({ row }: { row: InjuryPageRow }) {
@@ -80,9 +90,16 @@ function Row({ row }: { row: InjuryPageRow }) {
           </>
         )}
       </td>
-      <td>{row.back}</td>
-      <td>{row.misses}</td>
       <td>
+        <CardLabel column="Return" />
+        {row.back}
+      </td>
+      <td>
+        <CardLabel column="Misses" />
+        {row.misses}
+      </td>
+      <td>
+        <CardLabel column="Next game" />
         {row.next ? (
           <span className="who">
             <a href={row.next.href}>{row.next.label}</a>
@@ -118,7 +135,9 @@ function InjuryTable({ id, list, cap, sort, onSort }: TableProps) {
           <tr>
             {COLUMNS.map((c, i) => (
               <th key={c} aria-sort={sort?.col === i ? sort.dir : undefined} onClick={() => onSort(i)}>
-                {c}
+                <Hint text={COLUMN_TITLES[c]} sortable>
+                  {c}
+                </Hint>
               </th>
             ))}
           </tr>
@@ -283,7 +302,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
         {sort && (
           <p className="sortnote" id="inj-sortnote">
             <span>
-              Sorted by <b id="inj-sortcol">{sortLabel(sort)}</b>, so clubs are not grouped. The Club column says who plays where.
+              Sorted by <b id="inj-sortcol">{sortLabel(sort)}</b>, so clubs are not grouped.
             </span>
             <button type="button" className="linkbtn" id="inj-group" onClick={() => setSort(null)}>
               Group by club again
@@ -300,7 +319,6 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
             Show all {shownMain.total} players
           </button>
         )}
-        <p className="foot inj-foot">{FOOTNOTE}</p>
       </section>
 
       {shownExtra.total > 0 && (

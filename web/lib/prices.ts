@@ -17,8 +17,6 @@ export const DASH = "—";
 export const BREAK_EVEN_TITLE =
   "Estimated from past price changes: the fantasy game publishes no break-even or price rule. About explains how.";
 
-/** What a dash in the Break-even column means. */
-const NO_BREAK_EVEN = `${DASH} in Break-even = he is out or his club has no game next round, so there is no break-even.`;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const LETTER: Record<string, string> = { Guard: "G", Forward: "F", Center: "C" };
 
@@ -100,7 +98,6 @@ export type PricesPageProps = {
   rows: TableRow[];
   /** The table's opening sort: expected change with an estimate, else credits. */
   opensBy: "expected" | "credits";
-  note: string;
 };
 
 export const NO_ROUNDS = "No rounds are left to play this season.";
@@ -156,7 +153,7 @@ export function pricesLead(n: number | null): string {
   if (n === null) return NO_ROUNDS;
   return SHOW_PREDICTIONS
     ? `Who is likely to cost more or less after round ${n}. Buy the risers before they go up. Sell the fallers before they drop.`
-    : "Credits now, the real price changes so far this season, and the break-even: the fantasy points each player needs in his next game to hold his price.";
+    : "Credits now, the real price changes this season, and the break-even.";
 }
 
 /** The public data the price radar needs: people, clubs and the schedule. */
@@ -232,17 +229,6 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
     notice,
     rows,
     opensBy: forecast ? "expected" : "credits",
-    note: !SHOW_PREDICTIONS
-      ? "Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. " +
-        "Score less and it goes down. Any = he is at the lowest price, 4.0 credits, so he holds it whatever he does. " +
-        "Last-4 average = his average fantasy points over his last four games. " +
-        NO_BREAK_EVEN
-      : "Break-even = the fantasy points he needs in his next game to hold his price. Score more and the price goes up. " +
-      "Score less and it goes down. Any = he is at the lowest price, 4.0 credits, so he holds it whatever he does. " +
-      `Last-4 average = his average fantasy points over his last four games. Out = ruled out of ${n === null ? "the next round" : `round ${n}`}; ` +
-      "a player who does not play loses 0.1. The expected change uses our projection for his next game and the price rule " +
-      "fitted on this season's price changes. " +
-      NO_BREAK_EVEN,
   };
 }
 

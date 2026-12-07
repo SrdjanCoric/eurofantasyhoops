@@ -10,7 +10,7 @@ import { compareSource, picksSource, playerSources, pricesSource, projectionsSou
 import { NO_PICKS } from "@/lib/round-preview-cards";
 import { NO_SHOTS_SEASON } from "@/lib/shot-map";
 import { readSiteData } from "@/lib/site-data";
-import { emptyLine } from "@/lib/teammates";
+import { NO_SHARED_MINUTES } from "@/lib/teammates";
 import { image } from "./club-helpers";
 import { fakeMedia } from "./fold-helpers";
 import { lockFor } from "./member-helpers";
@@ -176,7 +176,7 @@ const SPECS: Spec[] = [
   {
     id: "with-without",
     file: `onoff/${SLUG}.json`,
-    empty: emptyLine(PLAYER.teammates.surname),
+    empty: NO_SHARED_MINUTES,
     element: (B, lock) => <B.TeammatesBlock lock={lock} source={PLAYER.teammates} />,
     loaded: has(".wo-pick select"),
   },
