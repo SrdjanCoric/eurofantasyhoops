@@ -12,9 +12,10 @@ export const DRAG_START = 5;
  * text and drags no link; while dragging it carries `dragging` (grabbing hand, no column snap in
  * site.css). A drag also ends when the window loses focus, a context menu opens, or a move finds
  * the button already up, since the release may then never reach the page. Touch and pen are left to the browser's own swipe, and a press on the box's own
- * scrollbar to the scrollbar.
+ * scrollbar to the scrollbar. A press inside an element matching `skip` (a CSS selector) is left
+ * alone too, for another drag to handle.
  */
-export function useDragScroll(ref: RefObject<HTMLElement | null>) {
+export function useDragScroll(ref: RefObject<HTMLElement | null>, skip?: string) {
   useEffect(() => {
     const box = ref.current;
     if (!box) return;
@@ -55,12 +56,13 @@ export function useDragScroll(ref: RefObject<HTMLElement | null>) {
     };
     const down = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || e.button !== 0 || e.target === box) return;
-      press = { x: e.clientX, y: e.clientY, left: box.scrollLeft, top: box.scrollTop };
       // A drag that never ended (no release reached the page) ends here.
       dragged = false;
       box.classList.remove("dragging");
       clearTimeout(unswallow);
       swallow = false;
+      if (skip && e.target instanceof Element && e.target.closest(skip)) return release();
+      press = { x: e.clientX, y: e.clientY, left: box.scrollLeft, top: box.scrollTop };
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", release);
       window.addEventListener("pointercancel", release);
@@ -89,5 +91,5 @@ export function useDragScroll(ref: RefObject<HTMLElement | null>) {
       box.removeEventListener("selectstart", hold);
       box.removeEventListener("dragstart", hold);
     };
-  }, [ref]);
+  }, [ref, skip]);
 }

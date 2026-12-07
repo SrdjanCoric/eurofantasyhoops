@@ -87,10 +87,15 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
     if (open) place();
   }, [open]);
 
+  // A column being moved by dragging its header (components/HeaderDrag) opens no hint on the way.
+  const dragging = () => label.current?.closest(".col-dragging") != null;
   const onPointerEnter = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     stopTimer();
-    timer.current = setTimeout(() => setOpen(true), HINT_DELAY_MS);
+    if (dragging()) return;
+    timer.current = setTimeout(() => {
+      if (!dragging()) setOpen(true);
+    }, HINT_DELAY_MS);
   };
   const onPointerLeave = (e: PointerEvent) => {
     if (e.pointerType === "mouse") close();

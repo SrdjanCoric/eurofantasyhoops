@@ -4,8 +4,9 @@ import { fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { snapTail } from "@/components/ColumnSnap";
-import { phoneColumns } from "@/lib/all-players";
+import { defaultOrder, orderKey, phoneColumns } from "@/lib/all-players";
 import { props, renderTable } from "./all-players-helpers";
+import { text } from "./standings-helpers";
 
 const css = readFileSync(path.resolve("app", "site.css"), "utf8");
 /** Every rule inside the stylesheet's `@media (max-width:720px)` blocks, joined. */
@@ -180,5 +181,42 @@ describe("the measured pinned width and end room", () => {
     const box = v.table().closest<HTMLElement>(".players-scroll")!;
     expect(box.style.getPropertyValue("--pin")).toBe("");
     expect(box.style.getPropertyValue("--tail")).toBe("");
+  });
+});
+
+describe("column order on a touch screen", () => {
+  afterEach(() => localStorage.clear());
+
+  /** A saved normal-view order with PIR moved to second, as a desktop in this browser would leave it. */
+  const saveDesktopOrder = () => {
+    const order = defaultOrder(false).filter((k) => k !== "pir");
+    localStorage.setItem(orderKey(false), JSON.stringify(["name", "pir", ...order.slice(1)]));
+  };
+  const phoneHeaders = () => phoneColumns().filter((c) => c.view !== "analysis").map((c) => (c.key === "cr" ? "Cr" : c.label));
+
+  it("keeps the phone column order and ignores an order saved on a desktop, offering no reset", () => {
+    saveDesktopOrder();
+    const v = renderTable(props(), 390);
+    expect(v.headers().filter((h) => !h.hidden).map(text)).toEqual(phoneHeaders());
+    expect(v.button(/^Reset column order$/)).toBeNull();
+    expect(localStorage.getItem(orderKey(false))).not.toBeNull();
+  });
+
+  it("never reorders: a header drag or Alt+arrow moves nothing, and a tap on a header sorts", () => {
+    const v = renderTable(props(), 390);
+    const shown = () => v.headers().filter((h) => !h.hidden).map(text);
+    fireEvent.click(v.header("Reb"));
+    expect(v.header("Reb")).toHaveAttribute("aria-sort", "descending");
+    const pir = v.header("PIR");
+    expect(pir).not.toHaveAttribute("data-move");
+    for (const pointerType of ["touch", "mouse"]) {
+      fireEvent.pointerDown(pir, { pointerType, button: 0, buttons: 1, clientX: 300, clientY: 20 });
+      fireEvent.pointerMove(pir, { pointerType, buttons: 1, clientX: 120, clientY: 22 });
+      expect(v.headers().some((h) => h.dataset.drop)).toBe(false);
+      fireEvent.pointerUp(pir, { pointerType, clientX: 120, clientY: 22 });
+    }
+    fireEvent.keyDown(pir.querySelector(".hint")!, { key: "ArrowLeft", altKey: true });
+    expect(shown()).toEqual(phoneHeaders());
+    expect(localStorage.getItem(orderKey(false))).toBeNull();
   });
 });

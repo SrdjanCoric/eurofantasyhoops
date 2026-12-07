@@ -1,4 +1,4 @@
-import { fireEvent, render, within } from "@testing-library/react";
+import { act, fireEvent, render, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -7,7 +7,15 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import AllPlayers from "@/components/AllPlayers";
 import AllPlayersTable from "@/components/AllPlayersTable";
 import FoldPage from "@/components/FoldPage";
-import { COLUMNS_KEY, DEFAULT_COLUMNS, PICKABLE_COLUMNS, allPlayersProps, type AllPlayersProps } from "@/lib/all-players";
+import {
+  LEADING_COLUMNS,
+  OLD_COLUMNS_KEY,
+  allPlayersProps,
+  defaultOrder,
+  mergeOrder,
+  orderKey,
+  type AllPlayersProps,
+} from "@/lib/all-players";
 import type { AllPlayersRow, SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData, text } from "./standings-helpers";
@@ -29,10 +37,9 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
 });
 
-// Every column the normal view can show; renderTable picks them all with the Columns button's
-// storage, so these tests see the whole table (tests/ui-fixes.test.tsx covers the default ten).
+// Every column of the normal view, in its default order: the ten leading columns, then the rest.
 const HEADERS = [
-  "Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", "GP", "Min", "PIR", "Points",
+  "Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game", "Last 5 pts/cr", "Fantasy pts/30", "GP", "Min", "PIR", "Points",
   "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD", "PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%",
   "FTM", "FTA", "FT%", "TS%", "eFG%", "Min L3", "Starts L3",
 ];
@@ -52,7 +59,6 @@ const nameOf = (d: SiteData, code: string) => d.players.find((p) => p.code === c
 
 function renderTable(p: AllPlayersProps = props(), width = 1280) {
   const media = fakeMedia({ width, reduce: true });
-  localStorage.setItem(COLUMNS_KEY, JSON.stringify(PICKABLE_COLUMNS.map((c) => c.key)));
   const view = render(
     <FoldPage kind="dashboard">
       <AllPlayersTable {...p} />
@@ -151,8 +157,8 @@ describe("the All players section", () => {
     const { rows } = renderTable(props((d) => Object.assign(rowOf(d, code), exact)));
     const cells = shownCells(rows()[0]).map(text);
     expect(cells.slice(1)).toEqual([
-      "F", sample.clubs.find((c) => c.code === sampleRows[0].club)!.fantasy_code, "20.1", "25.7", "29.0", "28.7", "1.28", "1.43",
-      "27.7", "52.4", expect.any(String), "14", "27.9", "23.9", "20.2", "6.1", "1.4", "4.8", "1.1", "0.7", "0.1", "1.0", "0.9", "3.3", "1.33", "5.4",
+      "F", sample.clubs.find((c) => c.code === sampleRows[0].club)!.fantasy_code, "20.1", "25.7", "29.0", "28.7", "1.28", "52.4",
+      expect.any(String), "1.43", "27.7", "14", "27.9", "23.9", "20.2", "6.1", "1.4", "4.8", "1.1", "0.7", "0.1", "1.0", "0.9", "3.3", "1.33", "5.4",
       "7.5", "71.4", "1.9", "4.9", "39.1", "3.7", "4.4", "85.2", "70.5", "66.4", "30.1", "2",
     ]);
     expect(shownCells(rows()[0])[4]).toHaveClass("hi");
@@ -327,27 +333,10 @@ describe("sorting the table", () => {
 });
 
 describe("value on recent form: Last 5 pts/cr and Fantasy pts/30", () => {
-  it("are offered by the Columns picker and are not default columns", async () => {
-    fakeMedia({ width: 1280, reduce: true });
-    const view = render(
-      <FoldPage kind="dashboard">
-        <AllPlayersTable {...props()} />
-      </FoldPage>,
-    );
-    const section = view.container.querySelector("#all-players") as HTMLElement;
-    const shownHeaders = () => [...section.querySelector("table")!.tHead!.rows[0].cells].filter((h) => !h.hidden).map(text);
-    expect(shownHeaders()).not.toContain("Last 5 pts/cr");
-    expect(shownHeaders()).not.toContain("Fantasy pts/30");
-    expect(DEFAULT_COLUMNS).toHaveLength(10);
-    const user = userEvent.setup();
-    await user.click(within(section).getByRole("button", { name: "Columns" }));
-    for (const label of ["Last 5 pts/cr", "Fantasy pts/30"]) {
-      const box = within(section).getByRole("checkbox", { name: label });
-      expect(box).not.toBeChecked();
-      await user.click(box);
-    }
-    expect(shownHeaders()).toEqual(expect.arrayContaining(["Last 5 pts/cr", "Fantasy pts/30"]));
-    expect(shownHeaders().indexOf("Last 5 pts/cr")).toBe(shownHeaders().indexOf("Fantasy pts/cr") + 1);
+  it("are shown in the normal view right after the ten leading columns", () => {
+    const { headers } = renderTable();
+    expect(LEADING_COLUMNS).toHaveLength(10);
+    expect(headers().map(text).slice(10, 12)).toEqual(["Last 5 pts/cr", "Fantasy pts/30"]);
   });
 
   it("carry hover texts that say what they measure", () => {
@@ -400,25 +389,9 @@ describe("value on recent form: Last 5 pts/cr and Fantasy pts/30", () => {
 });
 
 describe("rising minutes: Min L3 and Starts L3", () => {
-  it("are offered by the Columns picker and are not default columns", async () => {
-    fakeMedia({ width: 1280, reduce: true });
-    const view = render(
-      <FoldPage kind="dashboard">
-        <AllPlayersTable {...props()} />
-      </FoldPage>,
-    );
-    const section = view.container.querySelector("#all-players") as HTMLElement;
-    const shownHeaders = () => [...section.querySelector("table")!.tHead!.rows[0].cells].filter((h) => !h.hidden).map(text);
-    expect(shownHeaders()).not.toContain("Min L3");
-    expect(shownHeaders()).not.toContain("Starts L3");
-    const user = userEvent.setup();
-    await user.click(within(section).getByRole("button", { name: "Columns" }));
-    for (const label of ["Min L3", "Starts L3"]) {
-      const box = within(section).getByRole("checkbox", { name: label });
-      expect(box).not.toBeChecked();
-      await user.click(box);
-    }
-    expect(shownHeaders().slice(-2)).toEqual(["Min L3", "Starts L3"]);
+  it("are the normal view's last two columns", () => {
+    const { headers } = renderTable();
+    expect(headers().map(text).slice(-2)).toEqual(["Min L3", "Starts L3"]);
   });
 
   it("carry hover texts that say what they measure", () => {
@@ -498,11 +471,11 @@ describe("arriving with ?sort= in the address", () => {
 });
 
 describe("the table on a phone", () => {
-  it("puts the leading columns in phone order, labels Credits Cr, and keeps the rest in the normal order", () => {
+  it("puts the leading columns in phone order, labels Credits Cr, and keeps the rest in table order", () => {
     const { headers } = renderTable(props(), 390);
     const labels = headers().map(text);
     expect(labels.slice(0, 8)).toEqual(PHONE_LEAD);
-    expect(labels.slice(8)).toEqual(HEADERS.filter((h) => !["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr"].includes(h)));
+    expect(labels.slice(8)).toEqual(["Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", ...HEADERS.slice(12)]);
   });
 
   it("sorts on a tap of a header's label, and opens its hint from the header's info button without sorting", () => {
@@ -645,12 +618,12 @@ describe("dragging the table with a mouse", () => {
     return { ...v, box, sorted };
   }
 
-  it("scrolls the box sideways and down with the pointer, wherever the press starts", () => {
-    const { box, rows, header } = setUp();
+  it("scrolls the box sideways and down with the pointer, wherever in the body the press starts", () => {
+    const { box, rows } = setUp();
     drag(rows()[3].cells[5], -60, -40);
     expect(box.scrollLeft).toBe(260);
     expect(box.scrollTop).toBe(340);
-    drag(header("PIR"), 30, 0);
+    drag(rows()[0].cells[0], 30, 0);
     expect(box.scrollLeft).toBe(230);
   });
 
@@ -698,14 +671,16 @@ describe("dragging the table with a mouse", () => {
   });
 
   it("lets the next click through after a drag, and ignores the right button", () => {
-    const { box, header, sorted } = setUp();
+    const { box, header, rows, sorted } = setUp();
     drag(header("PIR"), -20, 0);
     fireEvent.click(header("PIR"));
     fireEvent.click(header("PIR"));
     expect(text(sorted())).toBe("PIR");
-    fireEvent.pointerDown(header("Points"), { pointerType: "mouse", button: 2, buttons: 2, clientX: 100, clientY: 100 });
-    fireEvent.pointerMove(header("Points"), { pointerType: "mouse", buttons: 2, clientX: 40, clientY: 100 });
-    expect(box.scrollLeft).toBe(220);
+    const cell = rows()[1].cells[3];
+    const left = box.scrollLeft;
+    fireEvent.pointerDown(cell, { pointerType: "mouse", button: 2, buttons: 2, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(cell, { pointerType: "mouse", buttons: 2, clientX: 40, clientY: 100 });
+    expect(box.scrollLeft).toBe(left);
   });
 
   it("leaves touch and pen to the browser's own swipe", () => {
@@ -766,6 +741,373 @@ describe("dragging the table with a mouse", () => {
     const { box } = setUp();
     drag(box, -60, 0);
     expect(box.scrollLeft).toBe(200);
+  });
+});
+
+describe("every column of the normal view, with no Columns picker", () => {
+  it("shows all the normal view's columns, the ten leading ones first, and has no Columns button", () => {
+    const { headers, section } = renderTable();
+    expect(headers().map(text)).toEqual(HEADERS);
+    expect(headers().slice(0, 10).map((h) => h.dataset.col)).toEqual(LEADING_COLUMNS);
+    expect(within(section()).queryByRole("button", { name: "Columns" })).toBeNull();
+    expect(section().querySelector(".colpick")).toBeNull();
+  });
+
+  it("ignores and removes the old picker's saved choice", () => {
+    localStorage.setItem(OLD_COLUMNS_KEY, JSON.stringify(["pir"]));
+    const { headers } = renderTable();
+    expect(headers().map(text)).toEqual(HEADERS);
+    expect(localStorage.getItem(OLD_COLUMNS_KEY)).toBeNull();
+  });
+
+  it("builds the page with every normal-view column in the default order", () => {
+    const html = renderToStaticMarkup(<AllPlayersTable {...props()} />);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const shown = [...doc.querySelectorAll("#players-table thead th")].filter((h) => !h.hasAttribute("hidden")).map(text);
+    expect(shown).toEqual(HEADERS);
+  });
+});
+
+/**
+ * Lays the header row out in a 600px box at the window's left: Player pinned at 0 to 100, then
+ * each shown header 100px wide, moved left by the box's scroll.
+ */
+function layOutHeaders() {
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+    if (this.classList.contains("players-scroll")) return DOMRect.fromRect({ x: 0, width: 600, height: 500 });
+    if (this instanceof HTMLTableCellElement && this.closest("thead")) {
+      const cells = [...this.parentElement!.children].filter((c) => !(c as HTMLElement).hidden);
+      const i = cells.indexOf(this);
+      const scroll = this.closest<HTMLElement>(".players-scroll")!.scrollLeft;
+      return DOMRect.fromRect({ x: i === 0 ? 0 : i * 100 - scroll, width: 100, height: 40 });
+    }
+    return DOMRect.fromRect();
+  });
+  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
+    return this.classList.contains("players-scroll") ? 600 : 0;
+  });
+}
+
+/** Presses the mouse on `on` at x 300, moves through each x in turn and releases at the last. */
+function dragHeader(on: Element, ...xs: number[]) {
+  fireEvent.pointerDown(on, { pointerType: "mouse", button: 0, buttons: 1, clientX: 300, clientY: 20 });
+  for (const x of xs) fireEvent.pointerMove(on, { pointerType: "mouse", buttons: 1, clientX: x, clientY: 22 });
+  fireEvent.pointerUp(on, { pointerType: "mouse", clientX: xs.at(-1) ?? 300, clientY: 22 });
+}
+
+/** HEADERS with `label` taken out and put back at `at`. */
+function moved(label: string, at: number) {
+  const rest = HEADERS.filter((h) => h !== label);
+  return [...rest.slice(0, at), label, ...rest.slice(at)];
+}
+
+function setUpOrder() {
+  layOutHeaders();
+  const v = renderTable();
+  const box = v.table().parentElement as HTMLElement;
+  const sorted = () => v.headers().find((h) => h.hasAttribute("aria-sort"))!;
+  const dropMark = () => v.headers().filter((h) => h.dataset.drop).map((h) => `${h.dataset.drop} ${text(h)}`);
+  const reset = () => within(v.section()).queryByRole("button", { name: "Reset column order" });
+  const analysisButton = () => within(v.section()).getByRole("button", { name: /^Fantasy analysis$/ });
+  return { ...v, box, sorted, dropMark, reset, analysisButton };
+}
+
+describe("reordering columns by dragging a header with the mouse", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("moves the column where it is dropped, its cells with it, showing where it will land while dragging", () => {
+    const { header, headers, column, box, dropMark } = setUpOrder();
+    const [pirCells, clubCells] = [column("PIR"), column("Club")];
+    const pir = header("PIR");
+    fireEvent.pointerDown(pir, { pointerType: "mouse", button: 0, buttons: 1, clientX: 300, clientY: 20 });
+    fireEvent.pointerMove(pir, { pointerType: "mouse", buttons: 1, clientX: 240, clientY: 22 });
+    expect(box).toHaveClass("col-dragging");
+    expect(pir).toHaveAttribute("data-moving");
+    // Club spans 200 to 300: left of its middle, PIR lands before it.
+    expect(dropMark()).toEqual(["before Club"]);
+    // Right of Pos's middle (150) is still before Club.
+    fireEvent.pointerMove(pir, { pointerType: "mouse", buttons: 1, clientX: 160, clientY: 22 });
+    expect(dropMark()).toEqual(["before Club"]);
+    fireEvent.pointerUp(pir, { pointerType: "mouse", clientX: 160, clientY: 22 });
+    expect(headers().map(text)).toEqual(moved("PIR", 2));
+    expect(column("PIR")).toEqual(pirCells);
+    expect(column("Club")).toEqual(clubCells);
+    expect(dropMark()).toEqual([]);
+    expect(box).not.toHaveClass("col-dragging");
+    expect(pir).not.toHaveAttribute("data-moving");
+    expect(box.scrollLeft).toBe(0);
+  });
+
+  it("never drops before the Player column", () => {
+    const { header, headers, dropMark } = setUpOrder();
+    const pir = header("PIR");
+    fireEvent.pointerDown(pir, { pointerType: "mouse", button: 0, buttons: 1, clientX: 300, clientY: 20 });
+    fireEvent.pointerMove(pir, { pointerType: "mouse", buttons: 1, clientX: 145, clientY: 22 });
+    expect(dropMark()).toEqual(["before Pos"]);
+    fireEvent.pointerUp(pir, { pointerType: "mouse", clientX: 145, clientY: 22 });
+    expect(headers().map(text)).toEqual(moved("PIR", 1));
+    expect(text(headers()[0])).toBe("Player");
+  });
+
+  it("drops after the last column when released past its middle", () => {
+    const { header, headers, box, dropMark } = setUpOrder();
+    // The 39th column starts at 3800; scrolled by 3300 it spans 500 to 600.
+    box.scrollLeft = 3300;
+    const credits = header("Credits");
+    fireEvent.pointerDown(credits, { pointerType: "mouse", button: 0, buttons: 1, clientX: 300, clientY: 20 });
+    fireEvent.pointerMove(credits, { pointerType: "mouse", buttons: 1, clientX: 552, clientY: 22 });
+    expect(dropMark()).toEqual(["after Starts L3"]);
+    fireEvent.pointerUp(credits, { pointerType: "mouse", clientX: 552, clientY: 22 });
+    expect(headers().map(text)).toEqual(moved("Credits", HEADERS.length - 1));
+  });
+
+  it("sorts on a press that moves under 5px, and never sorts after a header drag", () => {
+    const { header, sorted } = setUpOrder();
+    dragHeader(header("PIR"), 303);
+    fireEvent.click(header("PIR"));
+    expect(text(sorted())).toBe("PIR");
+    dragHeader(header("Reb"), 250);
+    fireEvent.click(header("Reb"));
+    expect(text(sorted())).toBe("PIR");
+    // Only the click the release makes is dropped.
+    fireEvent.click(header("Reb"));
+    expect(text(sorted())).toBe("Reb");
+  });
+
+  it("never moves the Player column: a drag on its header does nothing, not even sort or scroll", () => {
+    const { header, headers, box, sorted, dropMark } = setUpOrder();
+    box.scrollLeft = 200;
+    const player = header("Player");
+    fireEvent.pointerDown(player, { pointerType: "mouse", button: 0, buttons: 1, clientX: 50, clientY: 20 });
+    fireEvent.pointerMove(player, { pointerType: "mouse", buttons: 1, clientX: 350, clientY: 22 });
+    expect(dropMark()).toEqual([]);
+    expect(box).not.toHaveClass("col-dragging");
+    fireEvent.pointerUp(player, { pointerType: "mouse", clientX: 350, clientY: 22 });
+    fireEvent.click(player);
+    expect(headers().map(text)).toEqual(HEADERS);
+    expect(text(sorted())).toBe("Fantasy pts");
+    expect(box.scrollLeft).toBe(200);
+    expect(player).not.toHaveAttribute("data-move");
+    expect(header("Pos")).toHaveAttribute("data-move");
+  });
+
+  it("scrolls the box while the dragged header is held near its right or left edge", async () => {
+    const { header, box } = setUpOrder();
+    box.scrollLeft = 1000;
+    const pir = header("PIR");
+    fireEvent.pointerDown(pir, { pointerType: "mouse", button: 0, buttons: 1, clientX: 300, clientY: 20 });
+    fireEvent.pointerMove(pir, { pointerType: "mouse", buttons: 1, clientX: 350, clientY: 22 });
+    expect(box.scrollLeft).toBe(1000);
+    fireEvent.pointerMove(pir, { pointerType: "mouse", buttons: 1, clientX: 590, clientY: 22 });
+    const right = box.scrollLeft;
+    expect(right).toBeGreaterThan(1000);
+    await act(() => new Promise((r) => setTimeout(r, 80)));
+    expect(box.scrollLeft).toBeGreaterThan(right);
+    // Just right of the pinned Player column is the left edge.
+    fireEvent.pointerMove(pir, { pointerType: "mouse", buttons: 1, clientX: 115, clientY: 22 });
+    const left = box.scrollLeft;
+    await act(() => new Promise((r) => setTimeout(r, 80)));
+    expect(box.scrollLeft).toBeLessThan(left);
+    fireEvent.pointerUp(pir, { pointerType: "mouse", clientX: 115, clientY: 22 });
+    const done = box.scrollLeft;
+    await act(() => new Promise((r) => setTimeout(r, 50)));
+    expect(box.scrollLeft).toBe(done);
+  });
+
+  it("opens no header's hover text while a header is being dragged over it", async () => {
+    const { header } = setUpOrder();
+    const label = header("Reb").querySelector<HTMLElement>(".hint")!;
+    const tip = () => document.getElementById(label.getAttribute("aria-describedby")!)!;
+    const pir = header("PIR");
+    fireEvent.pointerDown(pir, { pointerType: "mouse", button: 0, buttons: 1, clientX: 300, clientY: 20 });
+    fireEvent.pointerMove(pir, { pointerType: "mouse", buttons: 1, clientX: 250, clientY: 22 });
+    fireEvent.pointerEnter(label, { pointerType: "mouse" });
+    await act(() => new Promise((r) => setTimeout(r, 400)));
+    expect(tip()).toHaveAttribute("hidden");
+    fireEvent.pointerUp(pir, { pointerType: "mouse", clientX: 250, clientY: 22 });
+    // Once the drag is over, resting on a header opens its hover text again.
+    fireEvent.pointerLeave(label, { pointerType: "mouse" });
+    fireEvent.pointerEnter(label, { pointerType: "mouse" });
+    await act(() => new Promise((r) => setTimeout(r, 400)));
+    expect(tip()).not.toHaveAttribute("hidden");
+  });
+
+  it("opens no hover text when a drag starts while its timer runs", async () => {
+    const { header } = setUpOrder();
+    const label = header("PIR").querySelector<HTMLElement>(".hint")!;
+    const tip = () => document.getElementById(label.getAttribute("aria-describedby")!)!;
+    fireEvent.pointerEnter(label, { pointerType: "mouse" });
+    fireEvent.pointerDown(label, { pointerType: "mouse", button: 0, buttons: 1, clientX: 300, clientY: 20 });
+    fireEvent.pointerMove(label, { pointerType: "mouse", buttons: 1, clientX: 250, clientY: 22 });
+    await act(() => new Promise((r) => setTimeout(r, 400)));
+    expect(tip()).toHaveAttribute("hidden");
+    fireEvent.pointerUp(label, { pointerType: "mouse", clientX: 250, clientY: 22 });
+  });
+
+  it("cancels the drag, dropping nothing, when the window loses focus", () => {
+    const { header, headers, dropMark } = setUpOrder();
+    const pir = header("PIR");
+    fireEvent.pointerDown(pir, { pointerType: "mouse", button: 0, buttons: 1, clientX: 300, clientY: 20 });
+    fireEvent.pointerMove(pir, { pointerType: "mouse", buttons: 1, clientX: 160, clientY: 22 });
+    fireEvent.blur(window);
+    expect(dropMark()).toEqual([]);
+    fireEvent.pointerUp(pir, { pointerType: "mouse", clientX: 160, clientY: 22 });
+    expect(headers().map(text)).toEqual(HEADERS);
+  });
+
+  it("leaves a touch on a header to the browser: no reorder, and a tap still sorts", () => {
+    const { header, headers, sorted, dropMark } = setUpOrder();
+    const pir = header("PIR");
+    fireEvent.pointerDown(pir, { pointerType: "touch", button: 0, clientX: 300, clientY: 20 });
+    fireEvent.pointerMove(pir, { pointerType: "touch", clientX: 160, clientY: 22 });
+    expect(dropMark()).toEqual([]);
+    fireEvent.pointerUp(pir, { pointerType: "touch", clientX: 160, clientY: 22 });
+    expect(headers().map(text)).toEqual(HEADERS);
+    fireEvent.click(pir);
+    expect(text(sorted())).toBe("PIR");
+  });
+});
+
+describe("the remembered column order", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("is saved in the browser and kept after a reload", () => {
+    const v = setUpOrder();
+    dragHeader(v.header("PIR"), 160);
+    expect(JSON.parse(localStorage.getItem(orderKey(false))!)[2]).toBe("pir");
+    v.unmount();
+    const again = renderTable();
+    expect(again.headers().map(text)).toEqual(moved("PIR", 2));
+  });
+
+  it("is kept separately for the normal view and the Fantasy analysis view", async () => {
+    const v = setUpOrder();
+    const user = userEvent.setup();
+    dragHeader(v.header("PIR"), 160);
+    await user.click(v.analysisButton());
+    const analysisHeaders = defaultOrder(true);
+    expect(v.headers().map((h) => h.dataset.col)).toEqual(analysisHeaders);
+    dragHeader(v.header("Min L3"), 160);
+    expect(v.headers().map((h) => h.dataset.col)).toEqual(["name", "pos", "minl3", ...analysisHeaders.slice(2).filter((k) => k !== "minl3")]);
+    expect(JSON.parse(localStorage.getItem(orderKey(true))!)[2]).toBe("minl3");
+    await user.click(v.analysisButton());
+    expect(v.headers().map(text)).toEqual(moved("PIR", 2));
+  });
+
+  it("puts columns new to the site at their default place and drops ones that no longer exist", () => {
+    // Saved before Starts L3 existed, with a column the site has since dropped.
+    const saved = ["name", "pir", "gone", ...defaultOrder(false).slice(1).filter((k) => k !== "pir" && k !== "sl3")];
+    localStorage.setItem(orderKey(false), JSON.stringify(saved));
+    const { headers } = renderTable();
+    expect(headers().map(text)).toEqual(moved("PIR", 1));
+  });
+
+  it("merges a saved order with the defaults: Player first, unknown and repeated keys out, missing keys after their default neighbour", () => {
+    const defaults = ["name", "a", "b", "c", "d"];
+    expect(mergeOrder(["c", "zzz", "a"], defaults)).toEqual(["name", "c", "d", "a", "b"]);
+    expect(mergeOrder(["b", "name", "b", "a"], defaults)).toEqual(["name", "b", "c", "d", "a"]);
+    expect(mergeOrder(["d"], defaults)).toEqual(["name", "a", "b", "c", "d"]);
+    expect(mergeOrder("{not a list", defaults)).toEqual(defaults);
+    expect(mergeOrder(null, defaults)).toEqual(defaults);
+    expect(mergeOrder([1, "c"], defaults)).toEqual(["name", "a", "b", "c", "d"]);
+  });
+
+  it("ignores a stored order it cannot read", () => {
+    localStorage.setItem(orderKey(false), "{not json");
+    const { headers } = renderTable();
+    expect(headers().map(text)).toEqual(HEADERS);
+  });
+
+  it("offers Reset column order only while the current view's order differs from the default; it restores the default", async () => {
+    const v = setUpOrder();
+    const user = userEvent.setup();
+    expect(v.reset()).toBeNull();
+    dragHeader(v.header("PIR"), 160);
+    expect(v.reset()).not.toBeNull();
+    expect(v.reset()).toHaveClass("linkbtn");
+    expect(v.section().querySelector(".players-head")!.contains(v.reset())).toBe(true);
+    // The analysis view still has its default order.
+    await user.click(v.analysisButton());
+    expect(v.reset()).toBeNull();
+    await user.click(v.analysisButton());
+    v.reset()!.focus();
+    await user.keyboard("{Enter}");
+    expect(v.headers().map(text)).toEqual(HEADERS);
+    // The button is gone; the keyboard focus moves to the table's box instead of the page.
+    expect(document.activeElement).toBe(v.box);
+    expect(localStorage.getItem(orderKey(false))).toBeNull();
+    expect(v.reset()).toBeNull();
+  });
+
+  it("forgets the saved order when a column is moved back to its default place", () => {
+    const v = setUpOrder();
+    dragHeader(v.header("PIR"), 160);
+    // PIR now sits third; eleven places right puts it back after Min.
+    fireEvent.keyDown(v.header("PIR").querySelector(".hint")!, { key: "ArrowRight", altKey: true });
+    expect(v.headers().map(text)).toEqual(moved("PIR", 3));
+    for (let i = 3; i < 14; i++) fireEvent.keyDown(v.header("PIR").querySelector(".hint")!, { key: "ArrowRight", altKey: true });
+    expect(v.headers().map(text)).toEqual(HEADERS);
+    expect(localStorage.getItem(orderKey(false))).toBeNull();
+    expect(v.reset()).toBeNull();
+  });
+});
+
+describe("moving a column from the keyboard", () => {
+  it("moves a focused header one place with Alt+← or Alt+→, keeping the focus on it", () => {
+    const { header, headers } = renderTable();
+    const label = header("PIR").querySelector<HTMLElement>(".hint")!;
+    label.focus();
+    fireEvent.keyDown(label, { key: "ArrowLeft", altKey: true });
+    expect(headers().map(text)).toEqual(moved("PIR", 13));
+    expect(document.activeElement).toBe(label);
+    fireEvent.keyDown(label, { key: "ArrowRight", altKey: true });
+    fireEvent.keyDown(label, { key: "ArrowRight", altKey: true });
+    expect(headers().map(text)).toEqual(moved("PIR", 15));
+    expect(document.activeElement).toBe(label);
+    expect(JSON.parse(localStorage.getItem(orderKey(false))!)[15]).toBe("pir");
+  });
+
+  it("does nothing without Alt, past either end, or on the Player column", () => {
+    const { header, headers } = renderTable();
+    const pos = header("Pos").querySelector(".hint")!;
+    fireEvent.keyDown(pos, { key: "ArrowRight" });
+    fireEvent.keyDown(pos, { key: "ArrowLeft", altKey: true });
+    fireEvent.keyDown(header("Starts L3").querySelector(".hint")!, { key: "ArrowRight", altKey: true });
+    fireEvent.keyDown(header("Player"), { key: "ArrowRight", altKey: true });
+    expect(headers().map(text)).toEqual(HEADERS);
+  });
+
+  it("lets the Club header, which has no hover text, take the focus and move", () => {
+    const { header, headers } = renderTable();
+    const club = header("Club");
+    expect(club).toHaveAttribute("tabindex", "0");
+    expect(header("Player")).not.toHaveAttribute("tabindex");
+    expect(header("Pos")).not.toHaveAttribute("tabindex");
+    club.focus();
+    fireEvent.keyDown(club, { key: "ArrowRight", altKey: true });
+    expect(headers().map(text)).toEqual(moved("Club", 3));
+    expect(document.activeElement).toBe(club);
+  });
+
+  it("tells assistive technology which keys move a header", () => {
+    const { header } = renderTable();
+    expect(header("PIR")).toHaveAttribute("aria-keyshortcuts", "Alt+ArrowLeft Alt+ArrowRight");
+    expect(header("Player")).not.toHaveAttribute("aria-keyshortcuts");
+  });
+});
+
+describe("the reorder look", () => {
+  const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+
+  it("marks the drop place with an accent line and dims the header being moved", () => {
+    expect(css).toContain('#players-table th[data-drop="before"]{box-shadow:inset 3px 0 0 var(--accent),inset 0 -1px 0 var(--line2)}');
+    expect(css).toContain('#players-table th[data-drop="after"]{box-shadow:inset -3px 0 0 var(--accent),inset 0 -1px 0 var(--line2)}');
+    expect(css).toContain("#players-table th[data-moving]{opacity:.55}");
+    expect(css).toContain(".players-scroll.col-dragging,.players-scroll.col-dragging *{cursor:grabbing}");
+  });
+
+  it("no longer carries the Columns picker's styles", () => {
+    expect(css).not.toContain(".colpick");
   });
 });
 

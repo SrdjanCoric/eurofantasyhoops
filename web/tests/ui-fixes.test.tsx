@@ -8,7 +8,7 @@ import AllPlayersTable from "@/components/AllPlayersTable";
 import FoldPage from "@/components/FoldPage";
 import RoundPreview from "@/components/RoundPreview";
 import SeasonStatus from "@/components/SeasonStatus";
-import { COLUMNS_KEY, DEFAULT_COLUMNS, allPlayersProps, type AllPlayersProps } from "@/lib/all-players";
+import { LEADING_COLUMNS, allPlayersProps, type AllPlayersProps } from "@/lib/all-players";
 import { injuryCardProps } from "@/lib/injury-card";
 import type { InjuryStatus, SiteData } from "@/lib/site-data";
 import { valueBoardProps } from "@/lib/value-board";
@@ -216,12 +216,14 @@ describe("the dashboard's fixtures", () => {
 });
 
 describe("the all-players table's columns", () => {
-  const DEFAULT_HEADERS = ["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game"];
+  const LEADING_HEADERS = ["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game"];
 
-  it("shows ten columns by default", () => {
+  it("leads with the ten columns it used to open on, every other column after them", () => {
     const view = renderTable(tableProps());
-    expect(view.headers()).toEqual(DEFAULT_HEADERS);
-    expect(DEFAULT_COLUMNS).toHaveLength(10);
+    expect(view.headers().slice(0, 10)).toEqual(LEADING_HEADERS);
+    expect(view.headers()).toContain("PIR");
+    expect(view.headers()).toContain("Starts L3");
+    expect(LEADING_COLUMNS).toHaveLength(10);
   });
 
   it("gives fantasy points and real points different names", () => {
@@ -232,72 +234,7 @@ describe("the all-players table's columns", () => {
     expect(all).not.toContain("Pts");
     expect(all).not.toContain("Pts/cr");
   });
-
-  it("lets the visitor show any other column with the Columns button, and saves the choice in the browser", async () => {
-    const user = userEvent.setup();
-    const view = renderTable(tableProps());
-    const button = within(view.section()).getByRole("button", { name: "Columns" });
-    expect(button).toHaveAttribute("aria-expanded", "false");
-    await user.click(button);
-    expect(button).toHaveAttribute("aria-expanded", "true");
-    const pir = within(view.section()).getByRole("checkbox", { name: "PIR" });
-    expect(pir).not.toBeChecked();
-    expect(within(view.section()).queryByRole("checkbox", { name: "Fantasy pts" })).toBeNull();
-    await user.click(pir);
-    expect(view.headers()).toEqual([...DEFAULT_HEADERS.slice(0, 10), "PIR"].sort(byTableOrder(view)));
-    expect(JSON.parse(localStorage.getItem(COLUMNS_KEY)!)).toEqual(["pir"]);
-    view.unmount();
-
-    const again = renderTable(tableProps());
-    expect(again.headers()).toContain("PIR");
-  });
-
-  it("slides the Columns list left when it would run past the right edge of the window", async () => {
-    vi.stubGlobal("innerWidth", 600);
-    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-      const left = Number.parseFloat(this.style.left || "0") + 482;
-      return this.classList.contains("colpick-list")
-        ? ({ left, right: left + 440, width: 440 } as DOMRect)
-        : ({ left: 0, right: 0, width: 0 } as DOMRect);
-    });
-    const user = userEvent.setup();
-    const view = renderTable(tableProps());
-    await user.click(within(view.section()).getByRole("button", { name: "Columns" }));
-    const list = view.section().querySelector<HTMLElement>(".colpick-list")!;
-    expect(list.style.left).toBe("-338px");
-    rect.mockRestore();
-  });
-
-  it("puts the default columns back with Reset", async () => {
-    localStorage.setItem(COLUMNS_KEY, JSON.stringify(["pir", "reb"]));
-    const user = userEvent.setup();
-    const view = renderTable(tableProps());
-    expect(view.headers()).toContain("Reb");
-    await user.click(within(view.section()).getByRole("button", { name: "Columns" }));
-    await user.click(within(view.section()).getByRole("button", { name: "Reset columns" }));
-    expect(view.headers()).toEqual(DEFAULT_HEADERS);
-    expect(JSON.parse(localStorage.getItem(COLUMNS_KEY)!)).toEqual([]);
-  });
-
-  it("ignores a stored choice it cannot read", () => {
-    localStorage.setItem(COLUMNS_KEY, "{not json");
-    const view = renderTable(tableProps());
-    expect(view.headers()).toEqual(DEFAULT_HEADERS);
-  });
-
-  it("builds the page with the default columns only", () => {
-    const html = renderToStaticMarkup(<AllPlayersTable {...tableProps()} />);
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    const shown = [...doc.querySelectorAll("#players-table thead th")].filter((h) => !h.hasAttribute("hidden")).map((h) => h.textContent);
-    expect(shown).toEqual(DEFAULT_HEADERS);
-  });
 });
-
-/** Sorts header labels into the table's own left-to-right order. */
-function byTableOrder(view: ReturnType<typeof renderTable>) {
-  const order = [...view.table().tHead!.rows[0].cells].map((h) => h.textContent ?? "");
-  return (x: string, y: string) => order.indexOf(x) - order.indexOf(y);
-}
 
 describe("the club page's upcoming games", () => {
   it("wraps a long arena name to a second row, inside a box that ends before the date", () => {

@@ -263,8 +263,7 @@ export const EN = {
   "players.follow": "Follow {name}",
   "players.smallSample": "Small sample",
   "players.left": "left",
-  "players.columns": "Columns",
-  "players.resetColumns": "Reset columns",
+  "players.resetOrder": "Reset column order",
   "players.analysisNote":
     "{next5} shows how hard each of the next five games is for this player. It comes from how many fantasy points the opponent gives up compared with an average opponent, measured on this season's results: 1 means the opponent should lift him about 8% or more above his average, 3 about his average, 5 about 9% or more below. A grey chip means the opponent has played too few games to tell. CAPITALS are home games and lower case away games. Hover a chip for the round.",
   "players.noFollowed": "You do not follow anyone yet. Click a star next to a player to follow him.",

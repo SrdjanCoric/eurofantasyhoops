@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { createElement, type ComponentType, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { orderKey } from "@/lib/all-players";
 import { monthName, weekdayName } from "@/lib/format-language";
 import { NEVER_TRANSLATED, dataTerms, termPattern } from "@/lib/never-translate";
 import { readSiteData } from "@/lib/site-data";
@@ -182,6 +183,20 @@ describe("every header, footer and dashboard text comes from the text list", () 
     await user.type(screen.getByRole("searchbox"), "zzzz");
     expect(container.querySelector(".sugg")?.textContent).toBe("⟦Nothing found for “zzzz”.⟧");
     expect(leftovers(container)).toEqual([]);
+  });
+
+  it("takes the players table's Reset column order button from the list", async () => {
+    localStorage.setItem(orderKey(false), JSON.stringify(["name", "pir", "pos"]));
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 404 })));
+    try {
+      const { container } = render(createElement(page.default));
+      await act(async () => {});
+      expect(container.querySelector("#all-players .players-head .linkbtn")?.textContent).toBe("⟦Reset column order⟧");
+      container.querySelectorAll("time, .statusbar .cd .v").forEach((el) => el.remove());
+      expect(leftovers(container)).toEqual([]);
+    } finally {
+      localStorage.clear();
+    }
   });
 
   it("leaves nothing unlisted in the all-players table's empty answers", async () => {

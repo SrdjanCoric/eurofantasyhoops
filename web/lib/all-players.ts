@@ -109,7 +109,7 @@ const ALL_COLUMNS: Column[] = [
   stat("ftp", "ft_pct"),
   stat("ts", "true_shooting_pct"),
   stat("efg", "effective_fg_pct"),
-  // In both views: Fantasy analysis shows it, and the Columns picker offers it in the normal view.
+  // In both views.
   avg("minl3", "minutes_last3"),
   stat("sl3", "starts_last3", 0),
   { ...analysis("dl3", "last3_change"), format: "signed" },
@@ -130,43 +130,109 @@ const ALL_COLUMNS: Column[] = [
 /** The columns the table shows: Next 5 (difficulty chips) only while predictions are shown. */
 export const COLUMNS: Column[] = ALL_COLUMNS.filter((column) => SHOW_PREDICTIONS || column.key !== "sched");
 
-/** The normal view's columns before the visitor picks more. */
-export const DEFAULT_COLUMNS: ColumnKey[] = ["name", "pos", "club", "cr", "fpt", "f3", "f5", "val", "own", "next"];
-
-/** The normal view's other columns, in table order: the ones the Columns button can add. */
-export const PICKABLE_COLUMNS: Column[] = COLUMNS.filter((c) => c.view !== "analysis" && !DEFAULT_COLUMNS.includes(c.key));
+/** The normal view's leading columns, in this order; its other columns follow in table order. */
+export const LEADING_COLUMNS: ColumnKey[] = ["name", "pos", "club", "cr", "fpt", "f3", "f5", "val", "own", "next"];
 
 /**
- * Whether `column` is on screen. The analysis view shows its own set; the normal view shows the
- * default columns, the ones in `picked`, and the column the table is sorted by, so a sort chosen
- * from the Sort picker or a link is never invisible.
+ * A view's default column order on a desktop: the normal view's leading columns, then its others
+ * in table order; the analysis view's columns in table order.
  */
-export function isShown(column: Column, analysis: boolean, picked: ReadonlySet<ColumnKey>, sortKey: ColumnKey): boolean {
-  // The sorted column always shows, in either view, so a sort never orders rows by a hidden number.
-  if (column.key === sortKey) return true;
-  if (!inView(column, analysis)) return false;
-  return analysis || DEFAULT_COLUMNS.includes(column.key) || picked.has(column.key);
+export function defaultOrder(analysis: boolean): ColumnKey[] {
+  const keys = COLUMNS.filter((c) => inView(c, analysis)).map((c) => c.key);
+  return analysis ? keys : [...LEADING_COLUMNS, ...keys.filter((k) => !LEADING_COLUMNS.includes(k))];
 }
 
-/** The browser storage key for the picked columns: a JSON list of column keys. */
-export const COLUMNS_KEY = "efh-columns";
+/**
+ * The desktop columns in a view's `order`, then every other column (hidden unless it is the
+ * sorted one, see isShown).
+ */
+export function tableColumns(order: ColumnKey[]): Column[] {
+  const byKey = new Map(COLUMNS.map((c) => [c.key, c]));
+  const listed = order.flatMap((key) => byKey.get(key) ?? []);
+  return [...listed, ...COLUMNS.filter((c) => !order.includes(c.key))];
+}
 
-/** The picked columns kept in this browser; anything unreadable, or a browser that refuses storage, counts as none. */
-export function readPickedColumns(): ColumnKey[] {
+/**
+ * Whether `column` is on screen: every column of the view, and the column the table is sorted by,
+ * so a sort chosen from the other view, the Sort picker or a link is never invisible.
+ */
+export function isShown(column: Column, analysis: boolean, sortKey: ColumnKey): boolean {
+  return column.key === sortKey || inView(column, analysis);
+}
+
+/**
+ * A saved order made fit for today's `defaults`: Player first, keys that are not columns any more
+ * (or repeated) left out, and each column it lacks put back right after the column before it in
+ * `defaults`. Anything that is not a list counts as no saved order.
+ */
+export function mergeOrder(saved: unknown, defaults: ColumnKey[]): ColumnKey[] {
+  if (!Array.isArray(saved)) return defaults;
+  const [first, ...rest] = defaults;
+  const order: ColumnKey[] = [];
+  for (const key of saved) if (typeof key === "string" && rest.includes(key) && !order.includes(key)) order.push(key);
+  rest.forEach((key, i) => {
+    if (order.includes(key)) return;
+    order.splice(i === 0 ? 0 : order.indexOf(rest[i - 1]) + 1, 0, key);
+  });
+  return [first, ...order];
+}
+
+/**
+ * `order` with `key` taken out and put back before `before`, or last when `before` is null. The
+ * first column (Player) never moves and nothing goes before it.
+ */
+export function moveColumn(order: ColumnKey[], key: ColumnKey, before: ColumnKey | null): ColumnKey[] {
+  if (key === order[0] || before === order[0] || key === before || !order.includes(key)) return order;
+  const rest = order.filter((k) => k !== key);
+  const at = before === null ? rest.length : rest.indexOf(before);
+  if (at < 0) return order;
+  return [...rest.slice(0, at), key, ...rest.slice(at)];
+}
+
+/** `order` with `key` moved one place left (-1) or right (1); never before Player, never past the end. */
+export function stepColumn(order: ColumnKey[], key: ColumnKey, step: -1 | 1): ColumnKey[] {
+  const at = order.indexOf(key);
+  const to = at + step;
+  if (at <= 0 || to <= 0 || to >= order.length) return order;
+  const next = [...order];
+  [next[at], next[to]] = [next[to], next[at]];
+  return next;
+}
+
+export const sameOrder = (a: ColumnKey[], b: ColumnKey[]) => a.length === b.length && a.every((k, i) => k === b[i]);
+
+/** The browser storage key for a view's column order: a JSON list of column keys. */
+export const orderKey = (analysis: boolean) => `efh-column-order:${analysis ? "analysis" : "stats"}`;
+
+/** The old Columns picker's storage key, removed on load. */
+export const OLD_COLUMNS_KEY = "efh-columns";
+
+/** A view's column order kept in this browser, fit to today's columns; the default when none is kept or storage is refused. */
+export function readOrder(analysis: boolean): ColumnKey[] {
+  const defaults = defaultOrder(analysis);
   try {
-    const value: unknown = JSON.parse(window.localStorage.getItem(COLUMNS_KEY) ?? "[]");
-    if (!Array.isArray(value)) return [];
-    return PICKABLE_COLUMNS.map((c) => c.key).filter((key) => value.includes(key));
+    return mergeOrder(JSON.parse(window.localStorage.getItem(orderKey(analysis)) ?? "null"), defaults);
   } catch {
-    return [];
+    return defaults;
   }
 }
 
-export function writePickedColumns(keys: ColumnKey[]) {
+/** Keeps a view's column order in this browser; the default order is kept as no order at all. */
+export function saveOrder(analysis: boolean, order: ColumnKey[]) {
   try {
-    window.localStorage.setItem(COLUMNS_KEY, JSON.stringify(keys));
+    if (sameOrder(order, defaultOrder(analysis))) window.localStorage.removeItem(orderKey(analysis));
+    else window.localStorage.setItem(orderKey(analysis), JSON.stringify(order));
   } catch {
-    // No storage: the choice holds until the page is closed.
+    // No storage: the order holds until the page is closed.
+  }
+}
+
+/** Removes the old Columns picker's choice: every column now shows. */
+export function forgetPickedColumns() {
+  try {
+    window.localStorage.removeItem(OLD_COLUMNS_KEY);
+  } catch {
+    // No storage: nothing was kept.
   }
 }
 

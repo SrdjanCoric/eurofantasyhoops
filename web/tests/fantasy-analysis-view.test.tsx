@@ -1,9 +1,8 @@
-import { within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import AllPlayers from "@/components/AllPlayers";
-import { PICKABLE_COLUMNS, type AllPlayersProps } from "@/lib/all-players";
+import { defaultOrder, type AllPlayersProps } from "@/lib/all-players";
 import { t } from "@/lib/text";
 import type { SiteData } from "@/lib/site-data";
 import { props, renderTable, small } from "./all-players-helpers";
@@ -13,9 +12,12 @@ import { text } from "./standings-helpers";
 // These tests cover predictions, which the site hides; they keep the code tested for when they come back.
 vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
 
-// The columns of both views; the normal view shows only these until the visitor picks more.
+// The columns both views lead with; the normal view follows them with its statistic columns.
 const BOTH = ["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game"];
-const STATS_HEADERS = BOTH;
+const STATS_HEADERS = [
+  ...BOTH, "Last 5 pts/cr", "Fantasy pts/30", "GP", "Min", "PIR", "Points", "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD",
+  "PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%", "FTM", "FTA", "FT%", "TS%", "eFG%", "Min L3", "Starts L3",
+];
 const ANALYSIS_HEADERS = [
   ...BOTH, "Next 5", "Opp D", "GP", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×",
   "Min PIR", "Max PIR", "Spread", "Above avg",
@@ -378,15 +380,13 @@ describe("sorting in the analysis view", () => {
     expect(v.headers()[v.index("Spread")]).toHaveAttribute("aria-sort", "descending");
   });
 
-  it("offers the four consistency columns neither in the Sort by menu nor in the normal view's Columns picker", async () => {
+  it("offers the four consistency columns neither in the Sort by menu nor in the normal view", () => {
     const v = renderAnalysis();
-    await userEvent.setup().click(within(v.section()).getByRole("button", { name: "Columns" }));
-    expect(within(v.section()).getAllByRole("checkbox").length).toBeGreaterThan(0);
-    for (const label of CONSISTENCY_HEADERS) expect(within(v.section()).queryByRole("checkbox", { name: label })).toBeNull();
+    for (const label of CONSISTENCY_HEADERS) expect(v.shownHeaders()).not.toContain(label);
     const sortOptions = [...v.picker("Sort by")!.options].map((o) => o.textContent ?? "");
     for (const label of CONSISTENCY_HEADERS) expect(sortOptions.filter((o) => o.includes(label))).toEqual([]);
     expect(sortOptions.filter((o) => /PIR consistency|spread|above avg|min pir|max pir/i.test(o))).toEqual([]);
-    for (const label of CONSISTENCY_HEADERS) expect(PICKABLE_COLUMNS.map((c) => c.label)).not.toContain(label);
+    for (const key of ["minp", "maxp", "spr", "abv"]) expect(defaultOrder(false)).not.toContain(key);
   });
 
   it("sorts Opp D high to low first, dashes last", async () => {

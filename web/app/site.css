@@ -616,6 +616,11 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .players-scroll:focus-visible{outline-offset:-2px}
 .players-scroll.dragging,.players-scroll.dragging *{cursor:grabbing;user-select:none}
 #all-players .players-scroll.dragging{scroll-snap-type:none}
+/* Moving a column by dragging its header: the header dims and an accent line marks where it lands. */
+.players-scroll.col-dragging,.players-scroll.col-dragging *{cursor:grabbing}
+#players-table th[data-moving]{opacity:.55}
+#players-table th[data-drop="before"]{box-shadow:inset 3px 0 0 var(--accent),inset 0 -1px 0 var(--line2)}
+#players-table th[data-drop="after"]{box-shadow:inset -3px 0 0 var(--accent),inset 0 -1px 0 var(--line2)}
 #all-players .players-scroll{-webkit-mask-image:none;mask-image:none}
 #players-table thead th{position:sticky;top:0;z-index:2}
 #players-table thead th:first-child{z-index:3}
@@ -686,12 +691,6 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .pillbtn svg{width:13px;height:13px}
 .pillbtn[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .players-head .dvp-btn{margin-left:18px}
-/* The "Columns" button beside it, and its list of extra columns under it. */
-.colpick{position:relative}
-.colpick-list{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:min(440px,calc(100vw - 32px));padding:12px;box-shadow:var(--sh-card)}
-.colpick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px 10px;margin-bottom:10px}
-.colpick-grid label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 0;cursor:pointer}
-.colpick-grid input{accent-color:var(--accent);margin:0}
 .fdr{display:inline-grid;place-items:center;min-width:28px;height:26px;border-radius:8px;font-size:13px;font-weight:800;color:var(--fdr-ink);box-shadow:var(--sh-chip);font-variant-numeric:tabular-nums;padding:0 6px}
 /* White on the two end colours is mixed a fifth toward --fdr-ink (as the loss badge), above 4.5:1. */
 .f1{background:color-mix(in srgb,var(--fdr1) 80%,var(--fdr-ink));color:var(--on-accent)}.f2{background:var(--fdr2)}.f3{background:var(--fdr3)}.f4{background:var(--fdr4)}.f5{background:color-mix(in srgb,var(--fdr5) 80%,var(--fdr-ink));color:var(--on-accent)}
