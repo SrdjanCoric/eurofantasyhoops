@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
 import { useColumnSnap } from "@/components/ColumnSnap";
@@ -14,6 +14,7 @@ import PlayerPhoto from "@/components/PlayerPhoto";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
   FIRST_SORT,
+  PICKABLE_KEYS,
   cellText,
   defaultOrder,
   firstDirection,
@@ -24,8 +25,10 @@ import {
   moveColumn,
   nextGameText,
   phoneColumns,
+  readHidden,
   readOrder,
   sameOrder,
+  saveHidden,
   saveOrder,
   sortFromAddress,
   sortRows,
@@ -51,10 +54,6 @@ import TextParts from "@/components/TextParts";
 
 /** Rows a phone shows before "Show all" is tapped. */
 const PHONE_ROWS = 30;
-
-/** The middle of the line beside the heading, per view. */
-const STATS_LINE = t("players.statsLine");
-const ANALYSIS_LINE = SHOW_PREDICTIONS ? t("players.analysisLinePredictions") : t("players.analysisLine");
 
 type Star = { on: boolean; toggle: () => void };
 
@@ -100,10 +99,10 @@ function Cell({ column, row, zone, star, hidden, sorted }: CellProps) {
         {nextGameText(row.nextGame, (iso) => formatWeekday(iso, zone))}
       </td>
     );
-  if (column.key === "pos") return <td>{row.position ?? MISSING}</td>;
+  if (column.key === "pos") return <td hidden={hidden}>{row.position ?? MISSING}</td>;
   if (column.key === "club")
     return (
-      <td className="lcol">
+      <td hidden={hidden} className="lcol">
         <span className="who">
           <ClubCrest abbreviation={row.abbr} src={row.crest} size="sm" />
           {row.abbr}
@@ -141,6 +140,77 @@ function Cell({ column, row, zone, star, hidden, sorted }: CellProps) {
   return <td hidden={hidden}>{shown}</td>;
 }
 
+type PickerProps = {
+  /** The columns it offers, in the table's current order. */
+  columns: Column[];
+  hidden: ReadonlySet<ColumnKey>;
+  onToggle: (key: ColumnKey) => void;
+  onReset: () => void;
+};
+
+/**
+ * The "Columns" button and its menu: a checkbox per normal-view column but Player, in the table's
+ * order, and "Reset columns". Closes on a second press, Escape, or a click outside it.
+ */
+function ColumnPicker({ columns, hidden, onToggle, onReset }: PickerProps) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  // The menu hangs from the button's left edge, so on a narrow window it would pass the right edge;
+  // measured on opening and again whenever the window is resized while it is open.
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!open || !el) return;
+    const fit = () => {
+      el.style.left = "0px";
+      const over = el.getBoundingClientRect().right - (window.innerWidth - 16);
+      if (over > 0) el.style.left = `${-over}px`;
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: MouseEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const escape = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      // A focused checkbox is about to be hidden: the focus goes back to the button, not the page.
+      if (list.current?.contains(document.activeElement)) button.current?.focus();
+      setOpen(false);
+    };
+    document.addEventListener("mousedown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  return (
+    <div className="colpick" ref={box}>
+      <button type="button" ref={button} className="pillbtn" aria-expanded={open} aria-controls="col-list" onClick={() => setOpen(!open)}>
+        {t("players.columns")}
+      </button>
+      <div className="card colpick-list" id="col-list" ref={list} hidden={!open}>
+        <div className="colpick-grid">
+          {columns.map((c) => (
+            <label key={c.key} title={c.title}>
+              <input type="checkbox" checked={!hidden.has(c.key)} onChange={() => onToggle(c.key)} />
+              {c.label}
+            </label>
+          ))}
+        </div>
+        <button type="button" className="btn sm ghost" onClick={onReset}>
+          {t("players.resetColumns")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** The note above the table in the analysis view: what Next 5 means, with five sample chips. */
 function AnalysisNote({ hidden }: { hidden: boolean }) {
   return (
@@ -165,14 +235,17 @@ const DVP_HASH = "#p-dvp";
  * load. The filter bar hides the rows that fail a chosen filter; followed players are read from
  * the visitor's browser after load, and from his account once it is read when he is signed in. On a phone the leading columns change order and 30 of the
  * rows that pass show until "Show all" is tapped. The "Defence vs position" button swaps the players
- * table, its count line and the filter bar for the clubs table; the page opens on the players unless the address
+ * table and the filter bar for the clubs table; the page opens on the players unless the address
  * ends in #p-dvp, where the dashboard card's "Full table" link points. The "Fantasy
  * analysis" button shows the analysis columns instead of the statistic ones; both sets are in the
- * built page and the page always opens in the normal view. Each view shows all its columns; on a
- * desktop a mouse drag of a header (or Alt+← / Alt+→ on a focused one) moves its column, the
- * Player column staying first, and each view's order is kept in the visitor's browser until
- * "Reset column order". A phone always uses its own column order. A player who is Out keeps his
- * row, dimmed.
+ * built page and the page always opens in the normal view. The normal view opens on all its
+ * columns; its "Columns" button (on every screen size) hides or shows any of them but Player, and
+ * "Reset columns" there brings them all back in the default order. The analysis view always shows
+ * all its columns. On a desktop a mouse drag of a header (or Alt+← / Alt+→ on a focused one)
+ * moves its column, the Player column staying first; each view's order, and the normal view's
+ * ticked columns, are kept in the visitor's browser. The analysis view's "Reset column order"
+ * shows while its order has changed. A phone always uses its own column order. A player who is Out
+ * keeps his row, dimmed.
  */
 export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlayersProps & { followSyncer?: FollowSyncer }) {
   const zone = useTipoffZone();
@@ -185,6 +258,8 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   // Each view's desktop column order: the default in the built page, the visitor's own after load.
   const [orders, setOrders] = useState(() => ({ stats: defaultOrder(false), analysis: defaultOrder(true) }));
+  // The normal view's unticked columns: none in the built page, the visitor's own after load.
+  const [hidden, setHidden] = useState<ReadonlySet<ColumnKey>>(() => new Set());
   const clubs = useMemo(() => clubChoices(rows), [rows]);
   const { codes: followedCodes, toggle: toggleFollow, saveFailed } = useFollowed(followSyncer);
   const followed = useMemo(() => new Set(followedCodes), [followedCodes]);
@@ -199,6 +274,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   useEffect(() => {
     forgetPickedColumns();
     setOrders({ stats: readOrder(false), analysis: readOrder(true) });
+    setHidden(new Set(readHidden()));
   }, []);
 
   // The dashboard card's "Full table" link points at #p-dvp, which is hidden until this view shows.
@@ -233,11 +309,13 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   const orderChanged = !sameOrder(viewOrder, defaultOrder(analysis));
   useHeaderDrag(box, !phone, (key, before) => reorder(moveColumn(viewOrder, key, before)));
   const movable = (key: ColumnKey) => !phone && key !== viewOrder[0] && viewOrder.includes(key);
+  const shown = (c: Column) => isShown(c, analysis, sort.key, hidden);
   const stepKey = (key: ColumnKey) => (e: KeyboardEvent) => {
     if (!e.altKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
     // Alt+← is the browser's Back.
     e.preventDefault();
-    reorder(stepColumn(viewOrder, key, e.key === "ArrowLeft" ? -1 : 1));
+    const onScreen = (k: ColumnKey) => columns.some((c) => c.key === k && shown(c));
+    reorder(stepColumn(viewOrder, key, e.key === "ArrowLeft" ? -1 : 1, onScreen));
   };
 
   useEffect(() => {
@@ -245,11 +323,23 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
     if (!asked) return;
     setSort(asked);
     setOrder(sortRows(rows, asked));
+    tick(asked.key);
   }, [rows]);
 
+  // A sort that lands on an unticked column ticks it, so the Columns menu and the table agree. The
+  // update reads the latest choice, so it also holds for ?sort= read in the same pass as the choice.
+  const tick = (key: ColumnKey) =>
+    setHidden((current) => {
+      if (!current.has(key)) return current;
+      const next = new Set(current);
+      next.delete(key);
+      saveHidden([...next]);
+      return next;
+    });
   const sortBy = (next: Sort) => {
     setSort(next);
     setOrder((current) => sortRows(current, next));
+    tick(next.key);
   };
 
   // A sort picked from Sort by scrolls the table sideways, either way, to bring its column into view:
@@ -259,7 +349,8 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
     if (!reveal.current) return;
     reveal.current = false;
     const scroller = box.current;
-    const th = scroller?.querySelector<HTMLTableCellElement>("#players-table th[aria-sort]");
+    // A sorted column the visitor has hidden (the first sort, after unticking Fantasy pts) has nothing to show.
+    const th = scroller?.querySelector<HTMLTableCellElement>("#players-table th[aria-sort]:not([hidden])");
     if (!scroller || !th) return;
     if (th.cellIndex === 0) return;
     // Screen positions, so the page margin around the box does not count.
@@ -276,18 +367,39 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   const press = (key: string) =>
     sortBy({ key, direction: sort.key === key ? (sort.direction === "descending" ? "ascending" : "descending") : firstDirection(key) });
 
+  // Hiding the sorted column puts the rows back in the first sort, without ticking Fantasy pts.
+  const pickColumns = (next: ReadonlySet<ColumnKey>) => {
+    const isFirst = sort.key === FIRST_SORT.key && sort.direction === FIRST_SORT.direction;
+    if (next.has(sort.key) && !isFirst) {
+      setSort(FIRST_SORT);
+      setOrder((current) => sortRows(current, FIRST_SORT));
+    }
+    setHidden(next);
+    saveHidden([...next]);
+  };
+  const toggleColumn = (key: ColumnKey) => {
+    const next = new Set(hidden);
+    if (!next.delete(key)) next.add(key);
+    pickColumns(next);
+  };
+  const resetColumns = () => {
+    pickColumns(new Set());
+    reorder(defaultOrder(false));
+  };
+
   const pressAnalysis = () => {
     setAnalysis(dvp || !analysis);
     leaveDvp();
   };
 
   const columns = phone ? phoneColumns() : tableColumns(viewOrder);
+  const pickable = columns.filter((c) => PICKABLE_KEYS.includes(c.key));
   // A sorted column from the other view is shown as an extra one (see isShown).
   const sortedColumn = columns.find((c) => c.key === sort.key);
   const passing = order.filter((r) => passes(r, filters, followed));
   const followedInTable = rows.filter((r) => followed.has(r.code)).length;
   const capped = phone && !showAll && passing.length > PHONE_ROWS;
-  const shown = capped ? passing.slice(0, PHONE_ROWS) : passing;
+  const visibleRows = capped ? passing.slice(0, PHONE_ROWS) : passing;
 
   return (
     <section id="all-players" className="players-section">
@@ -316,21 +428,8 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
             <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
           </svg>
         </button>
-        <span className="cs push" hidden={dvp}>
-          <TextParts
-            parts={textParts("players.headLine", {
-              count: (
-                <b>
-                  {passing.length === rows.length
-                    ? t("players.count", { count: rows.length })
-                    : t("players.countOf", { shown: passing.length, count: rows.length })}
-                </b>
-              ),
-              line: analysis ? ANALYSIS_LINE : STATS_LINE,
-            })}
-          />
-        </span>
-        {!dvp && !phone && orderChanged && (
+        {!dvp && !analysis && <ColumnPicker columns={pickable} hidden={hidden} onToggle={toggleColumn} onReset={resetColumns} />}
+        {!dvp && analysis && !phone && orderChanged && (
           <button type="button" className="linkbtn col-reset" onClick={resetOrder}>
             {t("players.resetOrder")}
           </button>
@@ -351,7 +450,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                   {columns.map((c) => (
                     <th
                       key={c.key}
-                      hidden={!isShown(c, analysis, sort.key)}
+                      hidden={!shown(c)}
                       className={c.key === "club" ? "lcol" : undefined}
                       aria-sort={sort.key === c.key ? sort.direction : undefined}
                       onClick={() => press(c.key)}
@@ -372,7 +471,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                 </tr>
               </thead>
               <tbody>
-                {shown.map((r) => (
+                {visibleRows.map((r) => (
                   <tr key={r.code} data-code={r.code} className={r.status === "out" ? "out" : undefined}>
                     {columns.map((c) => (
                       <Cell
@@ -380,7 +479,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                         column={c}
                         row={r}
                         zone={zone}
-                        hidden={!isShown(c, analysis, sort.key)}
+                        hidden={!shown(c)}
                         sorted={sort.key === c.key}
                         star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }}
                       />

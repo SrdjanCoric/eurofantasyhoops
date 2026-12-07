@@ -10,8 +10,11 @@ import FoldPage from "@/components/FoldPage";
 import {
   LEADING_COLUMNS,
   OLD_COLUMNS_KEY,
+  HIDDEN_KEY,
+  PICKABLE_KEYS,
   allPlayersProps,
   defaultOrder,
+  mergeHidden,
   mergeOrder,
   orderKey,
   type AllPlayersProps,
@@ -92,11 +95,19 @@ describe("the All players section", () => {
     expect(section().querySelector(".eyebrow")).toHaveTextContent(/^Player statistics$/);
   });
 
-  it("says how many players it lists beside the heading", () => {
+  it("has no count line beside the heading, in either view, filtered or not", async () => {
     const { section } = renderTable();
-    expect(text(section().querySelector(".rowbar .cs")!)).toBe(
-      `${sampleRows.length} players · per-game averages · fantasy points as the fantasy game scores them · click a column to sort`,
-    );
+    const user = userEvent.setup();
+    const head = () => section().querySelector(".players-head") as HTMLElement;
+    const noLine = () => {
+      expect(head().querySelector(".cs")).toBeNull();
+      expect(text(head())).not.toMatch(/\d+ players|per-game averages|click a column to sort|measures built from/);
+    };
+    noLine();
+    await user.type(within(section()).getByRole("searchbox", { name: "Search players by name" }), "a");
+    noLine();
+    await user.click(within(section()).getByRole("button", { name: /^Fantasy analysis$/ }));
+    noLine();
   });
 
   it("has the 39 column headers in order, each but Player and Club with its hover text", () => {
@@ -744,13 +755,296 @@ describe("dragging the table with a mouse", () => {
   });
 });
 
-describe("every column of the normal view, with no Columns picker", () => {
-  it("shows all the normal view's columns, the ten leading ones first, and has no Columns button", () => {
-    const { headers, section } = renderTable();
+/** The Columns button, its menu, a column's checkbox in it by label, every checkbox, and Reset columns. */
+function columnPicker(section: () => HTMLElement) {
+  const button = () => within(section()).getByRole("button", { name: "Columns" });
+  const menu = () => section().querySelector<HTMLElement>(".colpick-list")!;
+  const box = (label: string) => within(menu()).getByRole("checkbox", { name: label }) as HTMLInputElement;
+  const boxes = () => within(menu()).getAllByRole("checkbox") as HTMLInputElement[];
+  const label = (b: HTMLInputElement) => text(b.closest("label")!);
+  const reset = () => within(menu()).getByRole("button", { name: "Reset columns" });
+  return { button, menu, box, boxes, label, reset };
+}
+
+/** A saved normal-view order with `key` moved to place `at`, the rest in the default order. */
+function saveOrderWith(key: string, at: number) {
+  const rest = defaultOrder(false).filter((k) => k !== key);
+  localStorage.setItem(orderKey(false), JSON.stringify([...rest.slice(0, at), key, ...rest.slice(at)]));
+}
+
+describe("the Columns picker", () => {
+  it("opens on every normal-view column, in the default order", () => {
+    const { headers, rows } = renderTable();
     expect(headers().map(text)).toEqual(HEADERS);
     expect(headers().slice(0, 10).map((h) => h.dataset.col)).toEqual(LEADING_COLUMNS);
+    for (const r of rows()) expect(shownCells(r)).toHaveLength(HEADERS.length);
+  });
+
+  it("builds the page with every normal-view column", () => {
+    const html = renderToStaticMarkup(<AllPlayersTable {...props()} />);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const shown = [...doc.querySelectorAll("#players-table thead th")].filter((h) => !h.hasAttribute("hidden")).map(text);
+    expect(shown).toEqual(HEADERS);
+  });
+
+  it("lists every normal-view column but Player in the current order, all ticked", async () => {
+    saveOrderWith("pir", 2);
+    const { section } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    expect(p.button()).toHaveAttribute("aria-expanded", "false");
+    expect(p.menu()).toHaveAttribute("hidden");
+    await user.click(p.button());
+    expect(p.button()).toHaveAttribute("aria-expanded", "true");
+    expect(p.menu()).not.toHaveAttribute("hidden");
+    expect(p.boxes().map(p.label)).toEqual(moved("PIR", 2).slice(1));
+    expect(p.boxes().every((b) => b.checked)).toBe(true);
+    expect(within(p.menu()).queryByRole("checkbox", { name: "Player" })).toBeNull();
+    expect(PICKABLE_KEYS).not.toContain("name");
+  });
+
+  it("hides an unticked column and shows it again at its place in the saved order when ticked", async () => {
+    saveOrderWith("pir", 2);
+    const { section, headers, rows, column } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    await user.click(p.button());
+    await user.click(p.box("Credits"));
+    await user.click(p.box("Own %"));
+    await user.click(p.box("PIR"));
+    const rest = moved("PIR", 2).filter((h) => h !== "Credits" && h !== "Own %");
+    expect(headers().map(text)).toEqual(rest.filter((h) => h !== "PIR"));
+    for (const r of rows()) expect(shownCells(r)).toHaveLength(rest.length - 1);
+    expect(p.box("Credits").checked).toBe(false);
+    await user.click(p.box("PIR"));
+    expect(headers().map(text)).toEqual(rest);
+    expect(text(headers()[2])).toBe("PIR");
+    expect(column("PIR")).toHaveLength(sampleRows.length);
+    for (const b of p.boxes()) if (b.checked) await user.click(b);
+    expect(headers().map(text)).toEqual(["Player"]);
+    for (const r of rows()) expect(shownCells(r)).toHaveLength(1);
+    await user.click(p.box("Credits"));
+    expect(headers().map(text)).toEqual(["Player", "Credits"]);
+  });
+
+  it("closes on a second press, on Escape and on a click outside it", async () => {
+    const { section } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    await user.click(p.button());
+    await user.click(p.button());
+    expect(p.menu()).toHaveAttribute("hidden");
+    await user.click(p.button());
+    await user.keyboard("{Escape}");
+    expect(p.menu()).toHaveAttribute("hidden");
+    expect(p.button()).toHaveAttribute("aria-expanded", "false");
+    await user.click(p.button());
+    await user.click(p.box("PIR"));
+    expect(p.menu()).not.toHaveAttribute("hidden");
+    await user.click(section().querySelector(".players-title")!);
+    expect(p.menu()).toHaveAttribute("hidden");
+  });
+
+  it("gives the keyboard focus back to the Columns button when Escape closes it from inside", async () => {
+    const { section } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    await user.click(p.button());
+    p.box("Reb").focus();
+    await user.keyboard("{Escape}");
+    expect(p.menu()).toHaveAttribute("hidden");
+    expect(document.activeElement).toBe(p.button());
+  });
+
+  it("slides its menu again when the window is resized while it is open", async () => {
+    vi.stubGlobal("innerWidth", 1200);
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const left = Number.parseFloat(this.style.left || "0") + 482;
+      return this.classList.contains("colpick-list") ? ({ left, right: left + 440, width: 440 } as DOMRect) : ({ left: 0, right: 0, width: 0 } as DOMRect);
+    });
+    const { section } = renderTable();
+    const p = columnPicker(section);
+    await userEvent.setup().click(p.button());
+    expect(p.menu().style.left).toBe("0px");
+    vi.stubGlobal("innerWidth", 600);
+    act(() => void window.dispatchEvent(new Event("resize")));
+    expect(p.menu().style.left).toBe("-338px");
+    vi.stubGlobal("innerWidth", 1200);
+    act(() => void window.dispatchEvent(new Event("resize")));
+    expect(p.menu().style.left).toBe("0px");
+    rect.mockRestore();
+  });
+
+  it("slides its menu left when it would run past the right edge of the window", async () => {
+    vi.stubGlobal("innerWidth", 600);
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const left = Number.parseFloat(this.style.left || "0") + 482;
+      return this.classList.contains("colpick-list") ? ({ left, right: left + 440, width: 440 } as DOMRect) : ({ left: 0, right: 0, width: 0 } as DOMRect);
+    });
+    const { section } = renderTable();
+    const p = columnPicker(section);
+    await userEvent.setup().click(p.button());
+    expect(p.menu().style.left).toBe("-338px");
+    rect.mockRestore();
+  });
+
+  it("falls back to the first sort, fantasy points high to low, when the sorted column is hidden", async () => {
+    const { section, header, headers, rows, column } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    const sorted = () => headers().filter((h) => h.hasAttribute("aria-sort"));
+    const fantasyHighToLow = () => {
+      const values = column("Fantasy pts").map(Number);
+      expect(values).toEqual([...values].sort((a, b) => b - a));
+    };
+    await user.click(header("Reb"));
+    await user.click(p.button());
+    // Hiding another column keeps the sort.
+    await user.click(p.box("Own %"));
+    expect(header("Reb")).toHaveAttribute("aria-sort", "descending");
+    await user.click(p.box("Reb"));
+    expect(sorted()).toEqual([header("Fantasy pts")]);
+    expect(header("Fantasy pts")).toHaveAttribute("aria-sort", "descending");
+    fantasyHighToLow();
+    // Fantasy pts itself, sorted low to high, hides too and the rows go back to high to low.
+    await user.click(header("Fantasy pts"));
+    expect(header("Fantasy pts")).toHaveAttribute("aria-sort", "ascending");
+    // The click on the header, outside the menu, closed it.
+    await user.click(p.button());
+    await user.click(p.box("Fantasy pts"));
+    expect(headers().map(text)).not.toContain("Fantasy pts");
+    const fpt = rows().map((r) => sampleRows.find((s) => nameOf(sample, s.code) === r.querySelector("a")!.textContent)!.fantasy_points ?? 0);
+    expect(fpt).toEqual([...fpt].sort((a, b) => b - a));
+  });
+
+  it("ticks an unticked column when the Sort by menu sorts by it, so the menu and the table agree", async () => {
+    const { section, headers } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    await user.click(p.button());
+    await user.click(p.box("PIR"));
+    expect(headers().map(text)).not.toContain("PIR");
+    await user.selectOptions(within(section()).getByRole("combobox", { name: "Sort by" }), "pir");
+    expect(headers().find((h) => text(h) === "PIR")).toHaveAttribute("aria-sort", "descending");
+    await user.click(p.button());
+    expect(p.box("PIR").checked).toBe(true);
+    expect(localStorage.getItem(HIDDEN_KEY)).toBeNull();
+  });
+
+  it("ticks an unticked column when ?sort= in the address sorts by it", async () => {
+    localStorage.setItem(HIDDEN_KEY, JSON.stringify(["pir", "reb"]));
+    window.history.replaceState(null, "", "/?sort=pir");
+    const { section, headers } = renderTable();
+    const p = columnPicker(section);
+    expect(headers().find((h) => text(h) === "PIR")).toHaveAttribute("aria-sort", "descending");
+    expect(headers().map(text)).not.toContain("Reb");
+    await userEvent.setup().click(p.button());
+    expect(p.box("PIR").checked).toBe(true);
+    expect(p.box("Reb").checked).toBe(false);
+    expect(JSON.parse(localStorage.getItem(HIDDEN_KEY)!)).toEqual(["reb"]);
+  });
+
+  it("keeps Fantasy pts hidden when the visitor unticks it, though the rows stay in its order", async () => {
+    const { section, headers } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    await user.click(p.button());
+    await user.click(p.box("Fantasy pts"));
+    expect(headers().map(text)).not.toContain("Fantasy pts");
+    // Unticking the sorted Reb falls back to the first sort without ticking Fantasy pts again.
+    await user.click(p.box("Fantasy pts"));
+    await user.click(headers().find((h) => text(h) === "Reb")!);
+    await user.click(p.button());
+    await user.click(p.box("Fantasy pts"));
+    await user.click(p.box("Reb"));
+    expect(headers().map(text)).not.toContain("Fantasy pts");
+    expect(headers().map(text)).not.toContain("Reb");
+    expect(p.box("Fantasy pts").checked).toBe(false);
+    expect(JSON.parse(localStorage.getItem(HIDDEN_KEY)!)).toEqual(["fpt", "reb"]);
+  });
+
+  it("ticks an unticked column when a sort in the Fantasy analysis view lands on it", async () => {
+    const { section, headers } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    const analysisButton = () => within(section()).getByRole("button", { name: /^Fantasy analysis$/ });
+    await user.click(p.button());
+    await user.click(p.box("Fantasy pts"));
+    await user.click(analysisButton());
+    await user.click(headers().find((h) => text(h) === "Fantasy pts")!);
+    expect(headers().find((h) => text(h) === "Fantasy pts")).toHaveAttribute("aria-sort", "ascending");
+    await user.click(analysisButton());
+    expect(headers().find((h) => text(h) === "Fantasy pts")).toHaveAttribute("aria-sort", "ascending");
+    await user.click(p.button());
+    expect(p.box("Fantasy pts").checked).toBe(true);
+    expect(localStorage.getItem(HIDDEN_KEY)).toBeNull();
+  });
+
+  it("keeps the unticked columns in the browser with the order, after a reload", async () => {
+    const v = renderTable();
+    const p = columnPicker(v.section);
+    const user = userEvent.setup();
+    await user.click(p.button());
+    await user.click(p.box("Reb"));
+    await user.click(p.box("Credits"));
+    fireEvent.keyDown(v.header("PIR").querySelector(".hint")!, { key: "ArrowLeft", altKey: true });
+    const shown = moved("PIR", 13).filter((h) => h !== "Reb" && h !== "Credits");
+    expect(v.headers().map(text)).toEqual(shown);
+    expect(JSON.parse(localStorage.getItem(HIDDEN_KEY)!)).toEqual(["cr", "reb"]);
+    expect(localStorage.getItem(orderKey(false))).not.toBeNull();
+    v.unmount();
+    const again = renderTable();
+    expect(again.headers().map(text)).toEqual(shown);
+  });
+
+  it("merges a saved choice with today's columns: columns new to the site shown, gone and repeated ones dropped", () => {
+    expect(mergeHidden(["reb", "gone", "cr", "reb", 3])).toEqual(["cr", "reb"]);
+    expect(mergeHidden(["name"])).toEqual([]);
+    for (const junk of [null, "x", { cr: true }, 3]) expect(mergeHidden(junk)).toEqual([]);
+  });
+
+  it("ignores a stored choice it cannot read", () => {
+    localStorage.setItem(HIDDEN_KEY, "{not json");
+    expect(renderTable().headers().map(text)).toEqual(HEADERS);
+  });
+
+  it("brings every column back in the default order with Reset columns, forgetting the saved choice and order", async () => {
+    saveOrderWith("pir", 2);
+    localStorage.setItem(HIDDEN_KEY, JSON.stringify(["cr", "reb"]));
+    const { section, headers } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    expect(headers().map(text)).not.toContain("Credits");
+    await user.click(p.button());
+    await user.click(p.reset());
+    expect(headers().map(text)).toEqual(HEADERS);
+    expect(p.boxes().every((b) => b.checked)).toBe(true);
+    expect(localStorage.getItem(HIDDEN_KEY)).toBeNull();
+    expect(localStorage.getItem(orderKey(false))).toBeNull();
+  });
+
+  it("forgets the saved choice once every column is ticked again", async () => {
+    const { section } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    await user.click(p.button());
+    await user.click(p.box("Reb"));
+    expect(localStorage.getItem(HIDDEN_KEY)).not.toBeNull();
+    await user.click(p.box("Reb"));
+    expect(localStorage.getItem(HIDDEN_KEY)).toBeNull();
+  });
+
+  it("is in the normal view only, with no Reset column order beside it; the Fantasy analysis view keeps all its columns", async () => {
+    saveOrderWith("pir", 2);
+    localStorage.setItem(HIDDEN_KEY, JSON.stringify(["cr"]));
+    const { section, headers } = renderTable();
+    const user = userEvent.setup();
+    const head = section().querySelector(".players-head") as HTMLElement;
+    expect(within(head).queryByRole("button", { name: "Reset column order" })).toBeNull();
+    expect(head.querySelector(".colpick")!.previousElementSibling).toHaveClass("dvp-btn");
+    await user.click(within(section()).getByRole("button", { name: /^Fantasy analysis$/ }));
     expect(within(section()).queryByRole("button", { name: "Columns" })).toBeNull();
-    expect(section().querySelector(".colpick")).toBeNull();
+    expect(headers().map((h) => h.dataset.col)).toEqual(defaultOrder(true));
   });
 
   it("ignores and removes the old picker's saved choice", () => {
@@ -758,13 +1052,6 @@ describe("every column of the normal view, with no Columns picker", () => {
     const { headers } = renderTable();
     expect(headers().map(text)).toEqual(HEADERS);
     expect(localStorage.getItem(OLD_COLUMNS_KEY)).toBeNull();
-  });
-
-  it("builds the page with every normal-view column in the default order", () => {
-    const html = renderToStaticMarkup(<AllPlayersTable {...props()} />);
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    const shown = [...doc.querySelectorAll("#players-table thead th")].filter((h) => !h.hasAttribute("hidden")).map(text);
-    expect(shown).toEqual(HEADERS);
   });
 });
 
@@ -1018,25 +1305,30 @@ describe("the remembered column order", () => {
     expect(headers().map(text)).toEqual(HEADERS);
   });
 
-  it("offers Reset column order only while the current view's order differs from the default; it restores the default", async () => {
+  it("offers Reset column order in the Fantasy analysis view only while its order differs from the default, where the Columns button sits", async () => {
     const v = setUpOrder();
     const user = userEvent.setup();
+    await user.click(v.analysisButton());
+    expect(v.reset()).toBeNull();
+    dragHeader(v.header("Min L3"), 160);
+    expect(v.reset()).toHaveClass("linkbtn");
+    expect(v.reset()!.previousElementSibling).toHaveClass("dvp-btn");
+    // The normal view has the Columns button there instead, and its order resets from the picker.
+    await user.click(v.analysisButton());
     expect(v.reset()).toBeNull();
     dragHeader(v.header("PIR"), 160);
-    expect(v.reset()).not.toBeNull();
-    expect(v.reset()).toHaveClass("linkbtn");
-    expect(v.section().querySelector(".players-head")!.contains(v.reset())).toBe(true);
-    // The analysis view still has its default order.
-    await user.click(v.analysisButton());
     expect(v.reset()).toBeNull();
     await user.click(v.analysisButton());
     v.reset()!.focus();
     await user.keyboard("{Enter}");
-    expect(v.headers().map(text)).toEqual(HEADERS);
+    expect(v.headers().map((h) => h.dataset.col)).toEqual(defaultOrder(true));
     // The button is gone; the keyboard focus moves to the table's box instead of the page.
     expect(document.activeElement).toBe(v.box);
-    expect(localStorage.getItem(orderKey(false))).toBeNull();
+    expect(localStorage.getItem(orderKey(true))).toBeNull();
     expect(v.reset()).toBeNull();
+    // The normal view's order is its own.
+    await user.click(v.analysisButton());
+    expect(v.headers().map(text)).toEqual(moved("PIR", 2));
   });
 
   it("forgets the saved order when a column is moved back to its default place", () => {
@@ -1048,7 +1340,6 @@ describe("the remembered column order", () => {
     for (let i = 3; i < 14; i++) fireEvent.keyDown(v.header("PIR").querySelector(".hint")!, { key: "ArrowRight", altKey: true });
     expect(v.headers().map(text)).toEqual(HEADERS);
     expect(localStorage.getItem(orderKey(false))).toBeNull();
-    expect(v.reset()).toBeNull();
   });
 });
 
@@ -1089,6 +1380,21 @@ describe("moving a column from the keyboard", () => {
     expect(document.activeElement).toBe(club);
   });
 
+  it("steps over hidden columns, never past the last shown one", () => {
+    // Only the ten leading columns and PIR ticked.
+    localStorage.setItem(HIDDEN_KEY, JSON.stringify(PICKABLE_KEYS.filter((k) => !LEADING_COLUMNS.includes(k) && k !== "pir")));
+    const DEFAULT_HEADERS = HEADERS.slice(0, 10);
+    const { header, headers } = renderTable();
+    const step = (label: string, key: string) => fireEvent.keyDown(header(label).querySelector(".hint")!, { key, altKey: true });
+    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS, "PIR"]);
+    step("Next game", "ArrowRight");
+    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS.slice(0, 9), "PIR", "Next game"]);
+    step("Next game", "ArrowRight");
+    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS.slice(0, 9), "PIR", "Next game"]);
+    step("PIR", "ArrowLeft");
+    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS.slice(0, 8), "PIR", "Own %", "Next game"]);
+  });
+
   it("tells assistive technology which keys move a header", () => {
     const { header } = renderTable();
     expect(header("PIR")).toHaveAttribute("aria-keyshortcuts", "Alt+ArrowLeft Alt+ArrowRight");
@@ -1106,8 +1412,9 @@ describe("the reorder look", () => {
     expect(css).toContain(".players-scroll.col-dragging,.players-scroll.col-dragging *{cursor:grabbing}");
   });
 
-  it("no longer carries the Columns picker's styles", () => {
-    expect(css).not.toContain(".colpick");
+  it("hangs the Columns menu under its button, above the table, never wider than the window", () => {
+    expect(css).toContain(".colpick{position:relative}");
+    expect(css).toContain(".colpick-list{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:min(440px,calc(100vw - 32px));");
   });
 });
 

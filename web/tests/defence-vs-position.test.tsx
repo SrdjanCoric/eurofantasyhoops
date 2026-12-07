@@ -27,9 +27,9 @@ function renderDefence(edit?: (data: SiteData) => void, width = 1280) {
   const press = (i: number) => userEvent.click(clubHeaders()[i]);
   const eyebrow = () => text(section().querySelector(".players-head .eyebrow")!);
   const heading = () => text(section().querySelector(".players-head h2")!);
-  const countLine = () => section().querySelector(".players-head .cs");
+  const columnsButton = () => section().querySelector(".players-head .colpick");
   const footnote = () => section().querySelector("#p-dvp .foot");
-  return { ...view, toggle, clubs, clubHeaders, clubRows, clubNames, cells, press, eyebrow, heading, countLine, footnote };
+  return { ...view, toggle, clubs, clubHeaders, clubRows, clubNames, cells, press, eyebrow, heading, columnsButton, footnote };
 }
 
 /** The sample's clubs as the table lists them: name, unrounded values and ranks, by club code. */
@@ -47,7 +47,7 @@ describe("the Defence vs position button", () => {
     expect(text(v.toggle())).toBe("Defence vs position");
     expect(v.toggle().getAttribute("aria-pressed")).toBe("false");
     expect(shown(v.table())).toBe(true);
-    expect(shown(v.countLine())).toBe(true);
+    expect(v.columnsButton()).not.toBeNull();
     expect(shown(v.clubs())).toBe(false);
     expect(shown(v.footnote())).toBe(false);
   });
@@ -64,7 +64,7 @@ describe("the Defence vs position button", () => {
     expect(shown(v.clubs())).toBe(true);
     expect(shown(v.footnote())).toBe(true);
     expect(shown(v.table())).toBe(false);
-    expect(shown(v.countLine())).toBe(false);
+    expect(v.columnsButton()).toBeNull();
     // The name, position, role and price filters do not apply to a clubs table.
     expect(shown(v.bar())).toBe(false);
 
@@ -75,7 +75,7 @@ describe("the Defence vs position button", () => {
     expect(text(v.toggle())).toBe("Defence vs position");
     expect(v.toggle().getAttribute("aria-pressed")).toBe("false");
     expect(shown(v.table())).toBe(true);
-    expect(shown(v.countLine())).toBe(true);
+    expect(v.columnsButton()).not.toBeNull();
     expect(shown(v.bar())).toBe(true);
     expect(shown(v.clubs())).toBe(false);
   });

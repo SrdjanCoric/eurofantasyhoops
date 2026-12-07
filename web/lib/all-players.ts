@@ -133,6 +133,9 @@ export const COLUMNS: Column[] = ALL_COLUMNS.filter((column) => SHOW_PREDICTIONS
 /** The normal view's leading columns, in this order; its other columns follow in table order. */
 export const LEADING_COLUMNS: ColumnKey[] = ["name", "pos", "club", "cr", "fpt", "f3", "f5", "val", "own", "next"];
 
+/** The normal view's columns the Columns picker offers, in table order: every one but Player, which always shows. */
+export const PICKABLE_KEYS: ColumnKey[] = COLUMNS.filter((c) => inView(c, false) && c.key !== "name").map((c) => c.key);
+
 /**
  * A view's default column order on a desktop: the normal view's leading columns, then its others
  * in table order; the analysis view's columns in table order.
@@ -153,11 +156,15 @@ export function tableColumns(order: ColumnKey[]): Column[] {
 }
 
 /**
- * Whether `column` is on screen: every column of the view, and the column the table is sorted by,
- * so a sort chosen from the other view, the Sort picker or a link is never invisible.
+ * Whether `column` is on screen: the view's columns, less the normal view's ones in `hidden` (the
+ * visitor's unticked ones), and the column the table is sorted by when it belongs to the other
+ * view, so a sort chosen there, from the Sort picker or a link is never invisible. (A sort that
+ * lands on an unticked column ticks it, so the sorted column is never in `hidden` but after the
+ * visitor unticks Fantasy pts, the first sort.)
  */
-export function isShown(column: Column, analysis: boolean, sortKey: ColumnKey): boolean {
-  return column.key === sortKey || inView(column, analysis);
+export function isShown(column: Column, analysis: boolean, sortKey: ColumnKey, hidden: ReadonlySet<ColumnKey>): boolean {
+  if (!inView(column, analysis)) return column.key === sortKey;
+  return analysis || !hidden.has(column.key);
 }
 
 /**
@@ -189,14 +196,19 @@ export function moveColumn(order: ColumnKey[], key: ColumnKey, before: ColumnKey
   return [...rest.slice(0, at), key, ...rest.slice(at)];
 }
 
-/** `order` with `key` moved one place left (-1) or right (1); never before Player, never past the end. */
-export function stepColumn(order: ColumnKey[], key: ColumnKey, step: -1 | 1): ColumnKey[] {
+/**
+ * `order` with `key` moved past its nearest `shown` neighbour to the left (-1) or right (1), the
+ * hidden columns between staying where they are; never before Player, never past the last shown one.
+ */
+export function stepColumn(order: ColumnKey[], key: ColumnKey, step: -1 | 1, shown: (key: ColumnKey) => boolean = () => true): ColumnKey[] {
   const at = order.indexOf(key);
-  const to = at + step;
-  if (at <= 0 || to <= 0 || to >= order.length) return order;
-  const next = [...order];
-  [next[at], next[to]] = [next[to], next[at]];
-  return next;
+  if (at <= 0) return order;
+  let to = at + step;
+  while (to > 0 && to < order.length && !shown(order[to])) to += step;
+  if (to <= 0 || to >= order.length) return order;
+  const rest = order.filter((k) => k !== key);
+  const place = rest.indexOf(order[to]) + (step === 1 ? 1 : 0);
+  return [...rest.slice(0, place), key, ...rest.slice(place)];
 }
 
 export const sameOrder = (a: ColumnKey[], b: ColumnKey[]) => a.length === b.length && a.every((k, i) => k === b[i]);
@@ -204,8 +216,44 @@ export const sameOrder = (a: ColumnKey[], b: ColumnKey[]) => a.length === b.leng
 /** The browser storage key for a view's column order: a JSON list of column keys. */
 export const orderKey = (analysis: boolean) => `efh-column-order:${analysis ? "analysis" : "stats"}`;
 
-/** The old Columns picker's storage key, removed on load. */
+/** An earlier Columns picker's storage key (a list of added columns), removed on load. */
 export const OLD_COLUMNS_KEY = "efh-columns";
+
+/**
+ * The browser storage key for the normal view's unticked columns: a JSON list of column keys. It
+ * sits beside the view's order (orderKey).
+ */
+export const HIDDEN_KEY = "efh-column-hidden:stats";
+
+/**
+ * The normal view's hidden columns, in table order, from a saved list fit to today's columns: keys
+ * that are not columns the picker offers (any more) or are repeated are dropped, so a column new
+ * to the site shows. Anything that is not a list counts as none hidden.
+ */
+export function mergeHidden(saved: unknown): ColumnKey[] {
+  if (!Array.isArray(saved)) return [];
+  return PICKABLE_KEYS.filter((key) => saved.includes(key));
+}
+
+/** The normal view's hidden columns kept in this browser; none when none are kept or storage is refused. */
+export function readHidden(): ColumnKey[] {
+  try {
+    return mergeHidden(JSON.parse(window.localStorage.getItem(HIDDEN_KEY) ?? "null"));
+  } catch {
+    return [];
+  }
+}
+
+/** Keeps the normal view's unticked columns in this browser; with every column ticked nothing is kept. */
+export function saveHidden(hidden: ColumnKey[]) {
+  try {
+    const keys = mergeHidden(hidden);
+    if (keys.length === 0) window.localStorage.removeItem(HIDDEN_KEY);
+    else window.localStorage.setItem(HIDDEN_KEY, JSON.stringify(keys));
+  } catch {
+    // No storage: the choice holds until the page is closed.
+  }
+}
 
 /** A view's column order kept in this browser, fit to today's columns; the default when none is kept or storage is refused. */
 export function readOrder(analysis: boolean): ColumnKey[] {
@@ -227,7 +275,7 @@ export function saveOrder(analysis: boolean, order: ColumnKey[]) {
   }
 }
 
-/** Removes the old Columns picker's choice: every column now shows. */
+/** Removes the earlier Columns picker's choice, which this picker does not read. */
 export function forgetPickedColumns() {
   try {
     window.localStorage.removeItem(OLD_COLUMNS_KEY);

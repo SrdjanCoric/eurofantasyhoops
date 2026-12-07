@@ -141,7 +141,7 @@ describe("where the followed players are remembered", () => {
 
 describe("the Followed (n) button", () => {
   it("counts the followed players at once and switches the followed-only filter on and off", async () => {
-    const { star, followed, names, count } = renderFour();
+    const { star, followed, names } = renderFour();
     const user = userEvent.setup();
     expect(followed()).toHaveAttribute("aria-pressed", "false");
     await user.click(star("P1"));
@@ -150,11 +150,9 @@ describe("the Followed (n) button", () => {
     await user.click(followed());
     expect(followed()).toHaveAttribute("aria-pressed", "true");
     expect(names()).toEqual(["P1", "P3"]);
-    expect(count()).toBe("2 of 4 players");
     await user.click(followed());
     expect(followed()).toHaveAttribute("aria-pressed", "false");
     expect(names()).toEqual(["P1", "P2", "P3", "P4"]);
-    expect(count()).toBe("4 players");
   });
 
   it("combines with the other filters", async () => {
@@ -164,12 +162,11 @@ describe("the Followed (n) button", () => {
       r.position = (["G", "F", "G", "G"] as const)[i];
     });
     window.localStorage.setItem(KEY, JSON.stringify(["C1", "C2", "C4"]));
-    const { button, picker, names, count } = renderTable(p);
+    const { button, picker, names } = renderTable(p);
     const user = userEvent.setup();
     await user.click(button(/Followed \(/)!);
     await user.selectOptions(picker("Position")!, "Guard");
     expect(names()).toEqual(["P1", "P4"]);
-    expect(count()).toBe("2 of 4 players");
   });
 
   it("hides a row at once when its player is un-followed while the filter is on", async () => {

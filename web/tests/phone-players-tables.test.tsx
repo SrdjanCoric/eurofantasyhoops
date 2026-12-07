@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { fireEvent } from "@testing-library/react";
+import { fireEvent, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { snapTail } from "@/components/ColumnSnap";
-import { defaultOrder, orderKey, phoneColumns } from "@/lib/all-players";
+import { HIDDEN_KEY, defaultOrder, orderKey, phoneColumns } from "@/lib/all-players";
 import { props, renderTable } from "./all-players-helpers";
 import { text } from "./standings-helpers";
 
@@ -218,5 +218,31 @@ describe("column order on a touch screen", () => {
     fireEvent.keyDown(pir.querySelector(".hint")!, { key: "ArrowLeft", altKey: true });
     expect(shown()).toEqual(phoneHeaders());
     expect(localStorage.getItem(orderKey(false))).toBeNull();
+  });
+});
+
+describe("the Columns picker on a phone", () => {
+  afterEach(() => localStorage.clear());
+
+  /** The phone's headers for every normal-view column, in phone order. */
+  const defaultPhone = () => phoneColumns().filter((c) => c.view !== "analysis").map((c) => (c.key === "cr" ? "Cr" : c.label));
+
+  it("opens on every column in phone order, lists every column but Player in that order, and hides an unticked one", async () => {
+    const v = renderTable(props(), 390);
+    const user = userEvent.setup();
+    const shown = () => v.headers().filter((h) => !h.hidden).map(text);
+    expect(shown()).toEqual(defaultPhone());
+    await user.click(v.button(/^Columns$/)!);
+    const menu = v.section().querySelector<HTMLElement>(".colpick-list")!;
+    expect(menu).not.toHaveAttribute("hidden");
+    const boxes = within(menu).getAllByRole("checkbox") as HTMLInputElement[];
+    const normal = phoneColumns().filter((c) => c.view !== "analysis" && c.key !== "name");
+    expect(boxes.map((b) => text(b.closest("label")!))).toEqual(normal.map((c) => c.label));
+    await user.click(within(menu).getByRole("checkbox", { name: "Last 5" }));
+    expect(shown()).toEqual(defaultPhone().filter((h) => h !== "Last 5"));
+    for (const r of v.rows()) expect([...r.cells].filter((c) => !c.hidden)).toHaveLength(defaultPhone().length - 1);
+    await user.click(within(menu).getByRole("checkbox", { name: "PIR" }));
+    expect(shown()).not.toContain("PIR");
+    expect(JSON.parse(localStorage.getItem(HIDDEN_KEY)!)).toEqual(["f5", "pir"]);
   });
 });

@@ -21,7 +21,7 @@ describe("the English text list", () => {
     expect(t("status.untilRound", { round: 16 })).toBe("Until round 16");
     expect(t("header.season", { season: "26/27" })).toBe("Season 26/27");
     expect(t("countdown.long", { days: 4, time: "21:55" })).toBe("4d 21:55");
-    expect(t("players.countOf", { shown: 12, count: 300 })).toBe("12 of 300 players");
+    expect(t("players.nextHome", { club: "OLY", day: "Fri" })).toBe("vs OLY · Fri");
     expect(t("search.nothing", { query: "zzz" })).toBe("Nothing found for “zzz”.");
   });
 
@@ -43,16 +43,21 @@ describe("the English text list", () => {
   });
 });
 
+/** The button in `root` whose whole text is `label`. */
+function screenButton(root: Element, label: string): HTMLButtonElement {
+  return [...root.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent === label)!;
+}
+
 describe("another language's list", () => {
   // Serbian-style forms: one (1, 21), few (2-4, 22-24) and other (5-20), and its own word order.
   const sr = makeText("sr", {
     ...EN,
     "news.changes": { one: "{count} promena statusa", few: "{count} promene statusa", other: "{count} promena statusa" },
-    "players.countOf": "Od {count} igrača prikazano {shown}",
+    "players.nextHome": "{day} · protiv {club}",
   } as TextList);
 
   it("can put the placeholders in its own order", () => {
-    expect(sr.t("players.countOf", { shown: 12, count: 300 })).toBe("Od 300 igrača prikazano 12");
+    expect(sr.t("players.nextHome", { club: "OLY", day: "Pet" })).toBe("Pet · protiv OLY");
   });
 
   it("can have more plural forms than English, chosen by its own rules", () => {
@@ -67,7 +72,7 @@ describe("another language's list", () => {
   });
 
   it("writes its numbers with its own digits grouping", () => {
-    expect(sr.t("players.count", { count: 1234 })).toBe("1.234 players");
+    expect(sr.t("players.showAll", { count: 1234 })).toBe("Show all 1.234 players");
   });
 });
 
@@ -185,18 +190,32 @@ describe("every header, footer and dashboard text comes from the text list", () 
     expect(leftovers(container)).toEqual([]);
   });
 
-  it("takes the players table's Reset column order button from the list", async () => {
-    localStorage.setItem(orderKey(false), JSON.stringify(["name", "pir", "pos"]));
+  it("takes the players table's Columns picker and Reset column order button from the list", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(orderKey(true), JSON.stringify(["name", "minl3", "pos"]));
     vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 404 })));
     try {
       const { container } = render(createElement(page.default));
       await act(async () => {});
-      expect(container.querySelector("#all-players .players-head .linkbtn")?.textContent).toBe("⟦Reset column order⟧");
+      const head = () => container.querySelector("#all-players .players-head")!;
+      await user.click(head().querySelector<HTMLButtonElement>(".colpick > button")!);
+      expect(head().querySelector(".colpick > button")?.textContent).toBe("⟦Columns⟧");
+      expect(head().querySelector(".colpick-list button")?.textContent).toBe("⟦Reset columns⟧");
       container.querySelectorAll("time, .statusbar .cd .v").forEach((el) => el.remove());
       expect(leftovers(container)).toEqual([]);
+      await user.click(screenButton(container, "⟦Fantasy analysis⟧"));
+      expect(head().querySelector(".linkbtn")?.textContent).toBe("⟦Reset column order⟧");
     } finally {
       localStorage.clear();
     }
+  });
+
+  it("has no count line texts any more", () => {
+    for (const key of ["players.count", "players.countOf", "players.headLine", "players.statsLine", "players.analysisLine", "players.analysisLinePredictions"])
+      expect(Object.keys(EN)).not.toContain(key);
+    expect(EN["players.columns"]).toBe("Columns");
+    expect(EN["players.resetColumns"]).toBe("Reset columns");
+    expect(EN["players.resetOrder"]).toBe("Reset column order");
   });
 
   it("leaves nothing unlisted in the all-players table's empty answers", async () => {

@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import AllPlayers from "@/components/AllPlayers";
 import { defaultOrder, type AllPlayersProps } from "@/lib/all-players";
-import { t } from "@/lib/text";
 import type { SiteData } from "@/lib/site-data";
 import { props, renderTable, small } from "./all-players-helpers";
 import { hintText } from "./hint-helpers";
@@ -39,8 +38,6 @@ const TITLES: Record<string, string> = {
   Spread: "How far his PIR swings from game to game (±); needs 5 games",
   "Above avg": "Share of his games with a PIR above his season average; needs 5 games",
 };
-const STATS_LINE = "per-game averages · fantasy points as the fantasy game scores them";
-const ANALYSIS_LINE = "schedule, form and value measures built from fantasy points, and PIR consistency";
 
 /** True when neither the element nor anything around it carries `hidden`. */
 const shown = (el: Element | null) => el !== null && el.closest("[hidden]") === null;
@@ -53,9 +50,8 @@ function renderAnalysis(p: AllPlayersProps = props(), width = 1280) {
   const column = (label: string) => view.rows().map((r) => text(r.cells[index(label)]));
   const cell = (row: number, label: string) => view.rows()[row].cells[index(label)];
   const note = () => view.section().querySelector(".anote");
-  const countLine = () => text(view.section().querySelector(".players-head .cs")!);
   const dvp = () => view.section().querySelector(".players-head button") as HTMLButtonElement;
-  return { ...view, toggle, shownHeaders, index, column, cell, note, countLine, dvp };
+  return { ...view, toggle, shownHeaders, index, column, cell, note, dvp };
 }
 
 type Fixture = SiteData["playerDifficulty"]["players"][number]["fixtures"][number];
@@ -94,11 +90,10 @@ describe("the Fantasy analysis button", () => {
     expect(keep).toContain(v.picker("Sort by"));
   });
 
-  it("opens in the normal view: statistic columns, no note, the per-game count line", () => {
+  it("opens in the normal view: statistic columns, no note", () => {
     const v = renderAnalysis();
     expect(v.shownHeaders()).toEqual(STATS_HEADERS);
     expect(shown(v.note())).toBe(false);
-    expect(v.countLine()).toContain(` · ${STATS_LINE} · `);
   });
 
   it("swaps the statistic columns for the analysis columns, and back on a second press", async () => {
@@ -110,7 +105,6 @@ describe("the Fantasy analysis button", () => {
     expect(v.toggle()).toHaveAttribute("aria-pressed", "true");
     expect(v.shownHeaders()).toEqual(ANALYSIS_HEADERS);
     expect(shown(v.note())).toBe(true);
-    expect(v.countLine()).toBe(`${v.rows().length} players · ${ANALYSIS_LINE} · click a column to sort`);
     for (const r of v.rows()) expect([...r.cells].filter(shown)).toHaveLength(ANALYSIS_HEADERS.length);
 
     await user.click(v.toggle());
@@ -118,7 +112,6 @@ describe("the Fantasy analysis button", () => {
     expect(v.toggle()).toHaveAttribute("aria-pressed", "false");
     expect(v.shownHeaders()).toEqual(STATS_HEADERS);
     expect(shown(v.note())).toBe(false);
-    expect(v.countLine()).toContain(STATS_LINE);
   });
 
   it("gives each new header the mock-up's hover text", () => {
@@ -172,7 +165,7 @@ describe("the Fantasy analysis button", () => {
     expect(v.shownHeaders()).toEqual(ANALYSIS_HEADERS);
   });
 
-  it("keeps filters, the count, follow stars and the phone 30-row limit in the analysis view", async () => {
+  it("keeps filters, follow stars and the phone 30-row limit in the analysis view", async () => {
     const v = renderAnalysis(props(), 390);
     const user = userEvent.setup();
     await user.click(v.toggle());
@@ -180,13 +173,9 @@ describe("the Fantasy analysis button", () => {
     expect(v.more()).not.toBeNull();
     await user.type(v.search(), "a");
     const passing = v.rows().length;
-    expect(v.countLine()).toMatch(new RegExp(`^\\d+ of ${props().rows.length} players · ${ANALYSIS_LINE}`));
+    expect(passing).toBeLessThan(props().rows.length);
     expect(passing).toBeLessThanOrEqual(30);
     expect(v.rows()[0].querySelector(".star")).not.toBeNull();
-  });
-
-  it("words the count line without predictions as form and value measures and PIR consistency", () => {
-    expect(t("players.analysisLine")).toBe("form and value measures built from fantasy points, and PIR consistency");
   });
 
   it("is in the built page with both column sets; the analysis set, the note and the pressed state are off", () => {
@@ -202,7 +191,7 @@ describe("the Fantasy analysis button", () => {
       expect(h.hasAttribute("hidden")).toBe(!STATS_HEADERS.includes(label));
     }
     expect(doc.querySelector(".anote")!.closest("[hidden]")).not.toBeNull();
-    expect(html).toContain(STATS_LINE);
+    expect(doc.querySelector(".players-head .cs")).toBeNull();
   });
 });
 

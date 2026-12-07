@@ -390,26 +390,14 @@ describe("Clear filters", () => {
   });
 });
 
-describe("the live count and the empty table", () => {
-  it("reads <n> players while every row shows and <m> of <n> players while filters hide some", async () => {
-    const p = small(5, (r, i) => (r.position = (["G", "F", "G", "C", "G"] as const)[i]));
-    const { picker, count } = renderTable(p);
-    expect(count()).toBe("5 players");
-    const user = userEvent.setup();
-    await user.selectOptions(picker("Position")!, "Guard");
-    expect(count()).toBe("3 of 5 players");
-    await user.selectOptions(picker("Position")!, "Position");
-    expect(count()).toBe("5 players");
-  });
-
+describe("the empty table", () => {
   it("with no matching row empties the body and says no players match", async () => {
-    const { search, rows, empty, count, table } = renderTable(small(3));
+    const { search, rows, empty, table } = renderTable(small(3));
     expect(empty()).toBeNull();
     await userEvent.setup().type(search(), "nobody");
     expect(rows()).toHaveLength(0);
     expect(table().tHead!.rows).toHaveLength(1);
     expect(empty()).toHaveTextContent(/^No players match these filters\.$/);
-    expect(count()).toBe("0 of 3 players");
   });
 
   it("with the followed filter on and nobody followed says how to follow", async () => {

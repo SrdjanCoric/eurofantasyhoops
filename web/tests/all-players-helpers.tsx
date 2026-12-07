@@ -42,8 +42,7 @@ export function renderTable(p: AllPlayersProps = props(), width = 1280) {
   const search = () => within(section()).getByRole("searchbox", { name: "Search players by name" }) as HTMLInputElement;
   const picker = (name: string) => within(section()).queryByRole("combobox", { name }) as HTMLSelectElement | null;
   const button = (name: RegExp) => within(section()).queryByRole("button", { name });
-  const count = () => text(section().querySelector(".players-head .cs b")!);
   const empty = () => section().querySelector(".empty");
   const more = () => button(/^Show all/);
-  return { ...view, media, section, bar, table, headers, header, rows, names, search, picker, button, count, empty, more };
+  return { ...view, media, section, bar, table, headers, header, rows, names, search, picker, button, empty, more };
 }
