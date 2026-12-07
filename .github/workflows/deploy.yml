@@ -50,7 +50,9 @@ jobs:
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The first deploy reads every page from the league feed slowly (about 30 minutes); later ones
+    # reuse the kept cache and take a few minutes.
+    timeout-minutes: 60
     permissions:
       contents: read
     # One deploy at a time, whatever started it. A running upload is never cancelled; GitHub keeps
@@ -125,17 +127,45 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
 
+      # The league feed's answers kept from earlier deploys: the newest saved cache of this branch.
+      # It holds only pages read from public sites; the deploy has no fantasy-game token, so none is
+      # ever written into it. Each answer keeps its file time, so the code's own freshness rules
+      # decide, as on a laptop, which answers are reused and which are asked for again.
+      - name: Restore the league cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/league-cache
+          key: league-cache-${{ github.run_id }}
+          restore-keys: league-cache-
+
       # Reads the league's public data and the committed data files; needs no fantasy-game token (the
       # game's round points come from data/fantasy-round-points.json). Fails, so nothing is uploaded,
-      # when a played game's box score still cannot be read after the rate-limit waits.
+      # when a played game's box score still cannot be read after the rate-limit waits. Requests to
+      # one site go out at most every 2 seconds, under the feed's rate limit. Its own time limit
+      # leaves room for the cache to be saved when it runs out.
       # Installed in place because the package reads data/ and schemas/ from the checkout. The tests
       # are not run again: the checks already passed for this commit or for its push to main.
       - name: 2. Build the site data
+        timeout-minutes: 45
+        env:
+          ELFANTASY_CACHE: ${{ runner.temp }}/league-cache
+          ELFANTASY_REQUEST_SPACING: "2"
         run: |
           python -m pip install -e .
           elfantasy site-data --out "$RUNNER_TEMP/site-data" --previous-news https://eurofantasyhoops.com/data/news.json
           echo "- 2. Build the site data: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
           echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      # Saved even when step 2 failed or ran out of time, so the next run carries on from what this
+      # one read. A failed save never stops the deploy. The upload below still runs only after every
+      # earlier step passed.
+      - name: Save the league cache
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/league-cache
+          key: league-cache-${{ github.run_id }}
 
       # Warnings never stop the deploy; the accuracy-warnings job below files them in one issue.
       - name: List the accuracy warnings

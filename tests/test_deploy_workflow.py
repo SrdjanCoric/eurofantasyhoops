@@ -136,11 +136,15 @@ def test_the_steps_run_in_order_and_check_out_the_decided_commit():
     assert "--previous-news https://eurofantasyhoops.com/data/news.json" in "\n".join(_step("deploy", "2. "))
 
 
-def test_no_step_continues_after_a_failure_or_runs_on_failure():
-    deploy = "\n".join(_job("deploy"))
+def test_no_step_continues_after_a_failure_or_runs_on_failure_except_the_cache_save():
+    # Only saving the league cache runs after a failure, and its own failure is ignored; it
+    # uploads nothing, and every step after it still needs all earlier steps to have passed.
+    others = "\n".join(line for name, lines in _steps("deploy") if name != "Save the league cache" for line in lines)
+    save = _step("deploy", "Save the league cache")
 
-    assert "continue-on-error" not in deploy
-    assert "always()" not in deploy and "failure()" not in deploy
+    assert "continue-on-error" not in others
+    assert "always()" not in others and "failure()" not in others
+    assert "        if: always()" in save and "        continue-on-error: true" in save
 
 
 def test_each_secret_reaches_only_its_step():
@@ -180,7 +184,7 @@ def test_deploys_run_one_at_a_time_and_a_running_upload_is_never_cancelled():
 
     assert deploy[start + 1 : start + 3] == ["      group: eurofantasyhoops-deploy", "      cancel-in-progress: false"]
     assert "concurrency:" not in "\n".join(LINES[: LINES.index("jobs:")])
-    assert "    timeout-minutes: 20" in deploy
+    assert "    timeout-minutes: 60" in deploy
 
 
 def test_every_action_is_githubs_own_or_pnpm_setup_pinned_to_a_full_commit():
@@ -188,7 +192,7 @@ def test_every_action_is_githubs_own_or_pnpm_setup_pinned_to_a_full_commit():
 
     assert uses
     for action in uses:
-        assert re.match(r"^(actions/[\w-]+|pnpm/action-setup)@[0-9a-f]{40}( #.*)?$", action), action
+        assert re.match(r"^(actions/[\w-]+|actions/cache/(restore|save)|pnpm/action-setup)@[0-9a-f]{40}( #.*)?$", action), action
 
 
 def test_the_html_check_runs_once_as_the_end_of_the_build():
@@ -208,3 +212,23 @@ def test_the_issue_says_the_deploy_went_ahead_only_when_it_did():
     assert "${{" not in run
     assert 'if [ "$DEPLOY_RESULT" = "success" ]; then' in run
     assert "The deploy went ahead" in run and "The deploy did not finish" in run
+
+
+def test_the_league_cache_is_restored_before_the_data_build_and_saved_after_it():
+    names = [name for name, _ in _steps("deploy")]
+    restore, build, save = (_step("deploy", n) for n in ("Restore the league cache", "2. ", "Save the league cache"))
+
+    assert names.index("Restore the league cache") + 1 == names.index("2. Build the site data")
+    assert names.index("Save the league cache") == names.index("2. Build the site data") + 1
+    for lines in (restore, save):
+        assert "          path: ${{ runner.temp }}/league-cache" in lines
+        assert "          key: league-cache-${{ github.run_id }}" in lines
+    assert "          restore-keys: league-cache-" in restore
+    assert "uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0" in "\n".join(restore)
+    assert "uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0" in "\n".join(save)
+    # The build reads and writes that same folder, and asks the feed at most every 2 seconds.
+    assert "          ELFANTASY_CACHE: ${{ runner.temp }}/league-cache" in build
+    assert '          ELFANTASY_REQUEST_SPACING: "2"' in build
+    # Its own limit leaves time inside the job's 60 minutes to save what it read.
+    assert "        timeout-minutes: 45" in build
+    assert "ELFANTASY_REQUEST_SPACING" not in "\n".join(line for name, lines in _steps("deploy") if not name.startswith("2. ") for line in lines)

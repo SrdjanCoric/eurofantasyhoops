@@ -939,8 +939,19 @@ newest.
 
 Cloudflare switches the live site only after a complete upload, so a failed run leaves the site as
 it was. The run's summary page names the commit, how long each step took and, on success, the
-address Cloudflare gave the new version. The run takes at most 20 minutes and does not run the
-tests again: the checks already passed for that commit. When the data build writes accuracy
+address Cloudflare gave the new version. The run has a 60-minute limit and does not run the
+tests again: the checks already passed for that commit.
+
+**The league cache.** The data build keeps the league feed's answers between deploys in a GitHub
+Actions cache (`league-cache-…`): it starts from the newest one and saves what it read at the end,
+also when it failed or ran out of time, so the next run carries on from there. It holds only
+public pages; the deploy has no fantasy-game token. Each answer keeps its time, so the same
+freshness rules apply as on a laptop: games more than two days old are kept for a year; newer
+games, the schedule, rosters and injury pages are asked again after 6 hours; and an injury page
+that cannot be read is never replaced by an old copy. The build asks the
+feed at most every 2 seconds, under its rate limit, so the **first deploy is slow, about 30
+minutes**; later ones reuse the cache and take a few minutes. To start from an empty cache, delete
+the `league-cache-…` entries on the repository's "Actions" tab → "Caches" page. When the data build writes accuracy
 warnings, the summary lists them and a small second job opens or updates one GitHub issue,
 "Accuracy warnings". The deploy goes ahead either way.
 
