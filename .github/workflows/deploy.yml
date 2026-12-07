@@ -5,11 +5,17 @@
 name: deploy
 
 on:
-  # After the checks finish for a push to main; the deploy job runs only when they passed.
-  workflow_run:
-    workflows: [checks]
-    types: [completed]
+  # Every push to main that changes more than documentation. The tests are not run on GitHub: they
+  # run on the owner's machine before every push. Keep the list equal to the documentation line
+  # in checks.yml's changes job.
+  push:
     branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "design/mockup-generators/**"
+      - "design/share-image.html"
+      - ".claude/**"
+      - "handoffs/**"
   # Called by the scheduled jobs of this repository, which pass the four secrets below by name.
   # The calling job must grant `permissions: contents: read`, `issues: write` (the
   # accuracy-warnings job below needs it) and `actions: write` (the prune-league-cache job below
@@ -42,14 +48,6 @@ permissions:
 
 jobs:
   deploy:
-    # A checks run that failed, came from a pull request or another branch, or ran for another
-    # repository's code starts no deploy.
-    if: >-
-      github.event_name != 'workflow_run' || (
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'push' &&
-      github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     # The first deploy reads every page from the league feed slowly (about 30 minutes); later ones
     # reuse the kept cache and take a few minutes.
@@ -57,7 +55,8 @@ jobs:
     permissions:
       contents: read
     # One deploy at a time, whatever started it. A running upload is never cancelled; GitHub keeps
-    # one waiting run and cancels an older waiting one when a newer arrives.
+    # one waiting run and cancels an older waiting one when a newer arrives, so a burst of pushes
+    # costs one or two deploys.
     concurrency:
       group: eurofantasyhoops-deploy
       cancel-in-progress: false
@@ -75,8 +74,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_REF: ${{ github.ref }}
-          EVENT: ${{ github.event_name }}
-          CHECKED_SHA: ${{ github.event.workflow_run.head_sha }}
           CALL_REF: ${{ inputs.ref }}
           REFRESH: ${{ inputs.refresh }}
           RUN_SHA: ${{ github.sha }}
@@ -89,9 +86,7 @@ jobs:
             echo "::error::Deploys run only on main, not on $RUN_REF; nothing was built."
             exit 1
           fi
-          if [ "$EVENT" = "workflow_run" ]; then
-            wanted="$CHECKED_SHA"
-          elif [ -n "$CALL_REF" ]; then
+          if [ -n "$CALL_REF" ]; then
             wanted="$CALL_REF"
           else
             wanted="$RUN_SHA"
@@ -146,7 +141,7 @@ jobs:
       # one site go out at most every 2 seconds, under the feed's rate limit. Its own time limit
       # leaves room for the cache to be saved when it runs out.
       # Installed in place because the package reads data/ and schemas/ from the checkout. The tests
-      # are not run again: the checks already passed for this commit or for its push to main.
+      # are not run here: they run on the owner's machine before every push.
       # Kept answers follow the code's normal freshness rules, so every deploy reads the injury
       # reports, the schedule and new games again once their kept copies are old. The command's
       # closing "network:" line goes to the summary, also when it failed.

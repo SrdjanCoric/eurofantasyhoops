@@ -11,6 +11,8 @@ keys, and the deploy job's steps split at their `- name:` lines.
 import re
 from pathlib import Path
 
+import pytest
+
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "deploy.yml"
 TEXT = WORKFLOW.read_text()
 LINES = TEXT.splitlines()
@@ -65,17 +67,57 @@ def _step(job, prefix):
     return next(lines for name, lines in _steps(job) if name.startswith(prefix))
 
 
-def test_the_triggers_are_the_checks_run_a_call_and_a_hand_start():
+DOCS_ONLY = [
+    "**.md",
+    "design/mockup-generators/**",
+    "design/share-image.html",
+    ".claude/**",
+    "handoffs/**",
+]
+
+
+def test_the_triggers_are_a_push_to_main_a_call_and_a_hand_start():
     on = _section("on")
 
-    assert _keys(on, 2) == ["workflow_run", "workflow_call", "workflow_dispatch"]
+    assert _keys(on, 2) == ["push", "workflow_call", "workflow_dispatch"]
+    assert "workflow_run" not in TEXT
+    # A push to main alone; a push that changes only documentation deploys nothing.
     assert [line.strip() for line in on[: on.index("  workflow_call:")]][1:] == [
-        "workflows: [checks]",
-        "types: [completed]",
         "branches: [main]",
+        "paths-ignore:",
+        *(f'- "{pattern}"' for pattern in DOCS_ONLY),
     ]
     # A hand start takes no inputs.
     assert on[-1] == "  workflow_dispatch:"
+
+
+def _github_glob(pattern):
+    """GitHub's filter globs: `**` crosses folders, `*` stays inside one."""
+    out = ""
+    for token in re.split(r"(\*\*|\*)", pattern):
+        out += {"**": ".*", "*": "[^/]*"}.get(token, re.escape(token))
+    return re.compile(out + r"\Z")
+
+
+@pytest.mark.parametrize(
+    ("changed", "skipped"),
+    [
+        (["README.md"], True),
+        (["web/README.md", "data/minutes-shift.md"], True),
+        (["design/mockup-generators/a.py", "design/share-image.html"], True),
+        ([".claude/workflows/task-loop.js", "handoffs/note.txt"], True),
+        (["design/mockup/site.css"], False),
+        (["README.md", "src/elfantasy/site_data.py"], False),
+        (["data/players.json"], False),
+        ([".github/workflows/deploy.yml"], False),
+        (["web/app/page.tsx"], False),
+        (["handoffs.md.txt"], False),
+    ],
+)
+def test_a_push_deploys_nothing_only_when_every_file_is_documentation(changed, skipped):
+    patterns = [_github_glob(p) for p in DOCS_ONLY]
+
+    assert all(any(p.match(path) for p in patterns) for path in changed) is skipped
 
 
 def test_a_call_declares_refresh_and_ref_and_requires_exactly_the_four_secrets():
@@ -90,17 +132,10 @@ def test_a_call_declares_refresh_and_ref_and_requires_exactly_the_four_secrets()
     assert [line.strip() for line in secrets if "required" in line] == ["required: true"] * 4
 
 
-def test_a_checks_run_starts_a_deploy_only_when_it_passed_for_a_push_to_main_of_this_repository():
-    deploy = _job("deploy")
-    condition = " ".join(line.strip() for line in deploy[deploy.index("    if: >-") + 1 : deploy.index("    runs-on: ubuntu-latest")])
-
-    assert condition == (
-        "github.event_name != 'workflow_run' || ( "
-        "github.event.workflow_run.conclusion == 'success' && "
-        "github.event.workflow_run.event == 'push' && "
-        "github.event.workflow_run.head_branch == 'main' && "
-        "github.event.workflow_run.head_repository.full_name == github.repository)"
-    )
+def test_the_deploy_job_has_no_condition_of_its_own():
+    # Every start is checked by the first step instead: on main, and a commit on main's history.
+    assert _keys(_job("deploy"), 4)[0] == "runs-on"
+    assert not any(line.startswith("    if:") for line in _job("deploy"))
 
 
 def test_the_first_step_refuses_a_run_off_main_and_a_commit_not_on_mains_history():
@@ -109,7 +144,9 @@ def test_the_first_step_refuses_a_run_off_main_and_a_commit_not_on_mains_history
 
     assert name == "Decide the commit to build"
     assert 'if [ "$RUN_REF" != "refs/heads/main" ]' in script
-    assert "CHECKED_SHA: ${{ github.event.workflow_run.head_sha }}" in script
+    assert "CHECKED_SHA" not in script and "EVENT" not in script
+    # A push or a hand start builds the commit it started on; a call may name another.
+    assert "RUN_SHA: ${{ github.sha }}" in script and 'wanted="$RUN_SHA"' in script
     assert 'gh api "repos/$REPO/compare/main...$sha" --jq .status' in script
     assert 'if [ -n "$REFRESH" ]; then' in script
     # Inputs reach the script only through the environment, never pasted into its text.

@@ -1,10 +1,9 @@
-"""The `checks` workflow runs only when a change could alter behaviour.
+"""The `checks` workflow runs only when started by hand.
 
 The repository is private on GitHub's free plan, so every run spends from a monthly allowance of
-Actions minutes and one full run takes about 40 of them. These tests pin when the workflow runs,
-never what it checks: documentation-only changes skip it, a newer push cancels the older run, a
-pull request from this repository does not repeat the run its branch pushes already made, a push
-runs only the jobs whose files it changed, and a push to main leaves the sample build to the deploy.
+Actions minutes and one full run takes about 40 of them. The tests already run on the owner's
+machine before every push, so GitHub no longer runs them on its own. These tests pin when the
+workflow runs and that a hand start still checks everything: both jobs and the sample build.
 
 No YAML library is installed, so the file is read with a small reader for the block-style subset
 the trigger and concurrency sections use; it fails on anything else rather than guessing.
@@ -18,6 +17,8 @@ from pathlib import Path
 import pytest
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "checks.yml"
+
+DEPLOY = WORKFLOW.parent / "deploy.yml"
 
 DOCS_ONLY = [
     "**.md",
@@ -95,63 +96,14 @@ def _job_keys(job):
     return keys
 
 
-def _github_glob(pattern):
-    """GitHub's filter globs: `**` crosses folders, `*` stays inside one."""
-    out = ""
-    for token in re.split(r"(\*\*|\*)", pattern):
-        out += {"**": ".*", "*": "[^/]*"}.get(token, re.escape(token))
-    return re.compile(out + r"\Z")
-
-
-def _skipped(changed_files, ignore):
-    """A path-ignored run is skipped only when every changed file matches an ignore pattern."""
-    patterns = [_github_glob(p) for p in ignore]
-    return all(any(p.match(path) for p in patterns) for path in changed_files)
-
-
-def test_push_pull_request_and_manual_start_are_the_only_triggers():
+def test_only_a_hand_start_runs_the_checks():
     triggers = _read_block(_top_level_section("on"))
 
-    assert set(triggers) == {"push", "pull_request", "workflow_dispatch"}
-    # A manual start always runs the checks in full.
-    assert triggers["workflow_dispatch"] is None
+    # No push or pull request trigger: GitHub never starts a run on its own.
+    assert triggers == {"workflow_dispatch": None}
 
 
-@pytest.mark.parametrize("event", ["push", "pull_request"])
-def test_only_documentation_paths_are_ignored(event):
-    filters = _read_block(_top_level_section("on"))[event]
-
-    # Any other filter (branches, paths) would skip runs that change behaviour.
-    assert filters == {"paths-ignore": DOCS_ONLY}
-
-
-@pytest.mark.parametrize(
-    ("changed", "skipped"),
-    [
-        (["README.md"], True),
-        (["web/README.md", "data/minutes-shift.md"], True),
-        (["design/mockup/site.css"], False),
-        (["design/mockup/player.html"], False),
-        (["design/mockup-generators/a.py", "design/share-image.html"], True),
-        (["design/team-card/team-card-maker.html"], False),
-        ([".claude/workflows/task-loop.js", "handoffs/note.txt"], True),
-        (["README.md", "src/elfantasy/site_data.py"], False),
-        (["data/players.json"], False),
-        (["schemas/site-data/players.schema.json"], False),
-        ([".github/workflows/checks.yml"], False),
-        (["pyproject.toml"], False),
-        (["web/src/app/page.tsx"], False),
-        (["tests/test_checks_workflow.py"], False),
-        (["handoffs.md.txt"], False),
-    ],
-)
-def test_a_change_skips_the_checks_only_when_every_file_is_documentation(changed, skipped):
-    filters = _read_block(_top_level_section("on"))["push"]
-
-    assert _skipped(changed, filters["paths-ignore"]) is skipped
-
-
-def test_a_newer_push_cancels_the_older_run_of_the_same_event_and_branch():
+def test_a_newer_start_cancels_the_older_run_of_the_same_event_and_branch():
     concurrency = _read_block(_top_level_section("concurrency"))
 
     group = concurrency["group"]
@@ -174,14 +126,6 @@ def _job_text(job):
             break
         body.append(line)
     return "\n".join(body)
-
-
-def test_a_pull_request_from_this_repository_reuses_its_push_run():
-    # The two checking jobs need the changes job, so they are skipped with it.
-    assert _job_keys("changes")["if"] == (
-        "github.event_name != 'pull_request' || "
-        "github.event.pull_request.head.repo.full_name != github.repository"
-    )
 
 
 def test_each_checking_job_runs_only_when_the_changes_job_says_so():
@@ -215,19 +159,6 @@ def test_the_jobs_only_read_the_repository_and_get_no_secret():
     assert text.count("persist-credentials: false") == 3
 
 
-def test_no_file_a_site_test_reads_from_design_is_skipped():
-    filters = _read_block(_top_level_section("on"))["push"]["paths-ignore"]
-    tests_dir = WORKFLOW.parents[2] / "web" / "tests"
-    read = {
-        match
-        for path in tests_dir.rglob("*.ts*")
-        for match in re.findall(r"design/[\w./-]+\.(?:css|html)", path.read_text())
-    }
-
-    assert read
-    assert [name for name in sorted(read) if _skipped([name], filters)] == []
-
-
 CHECKOUT = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
 
 
@@ -251,18 +182,6 @@ def _changes_step():
             env[match.group(1)] = match.group(2)
     script = [line[10:] for line in lines[run_at + 1 :] if not line.strip() or line.startswith(" " * 10)]
     return env, "\n".join(script) + "\n"
-
-
-def test_the_changes_step_reads_the_push_from_the_event():
-    env, _ = _changes_step()
-
-    assert env == {
-        "EVENT": "${{ github.event_name }}",
-        "FORCED": "${{ github.event.forced }}",
-        "BEFORE": "${{ github.event.before }}",
-        "AFTER": "${{ github.sha }}",
-        "GIT_NO_LAZY_FETCH": '"1"',
-    }
 
 
 def _git(repo, *args):
@@ -305,38 +224,6 @@ def _decide(tmp_path, changed, event="push", forced="false", before=None):
 
 
 @pytest.mark.parametrize(
-    ("changed", "python", "site"),
-    [
-        # Data, Python code and Python tests: the site checks read none of them.
-        (["data/news-backfill.json"], True, False),
-        (["src/elfantasy/news_feed.py", "tests/test_news_feed.py"], True, False),
-        (["pyproject.toml", "scripts/x_posts.py"], True, False),
-        (["README.md", "data/players.json"], True, False),
-        (["handoffs/note.txt", "data/players.json"], True, False),
-        # The site alone: nothing outside web/ changed.
-        (["web/app/page.tsx", "web/tests/page.test.tsx"], False, True),
-        (["data/minutes-shift.md", "web/lib/news.ts"], False, True),
-        (["web/app/a b.tsx"], False, True),
-        # web/ files the Python tests read.
-        (["web/sample-data/players.json"], True, True),
-        (["web/package.json"], True, True),
-        # Everything else runs both: schemas, workflows, files the site tests read.
-        (["schemas/site-data/news.schema.json"], True, True),
-        ([".github/workflows/checks.yml"], True, True),
-        ([".github/workflows/scheduled.yml"], True, True),
-        (["access-levels.json"], True, True),
-        (["design/mockup/site.css"], True, True),
-        (["supabase/migrations/1_x.sql"], True, True),
-        (["refresh.sh"], True, True),
-        # Documentation alone never starts a run; if the lists drift and it does, check everything.
-        (["README.md"], True, True),
-    ],
-)
-def test_a_push_runs_only_the_jobs_whose_files_it_changed(tmp_path, changed, python, site):
-    assert _decide(tmp_path, changed) == (python, site)
-
-
-@pytest.mark.parametrize(
     ("event", "forced", "before"),
     [
         ("pull_request", "false", None),
@@ -347,11 +234,23 @@ def test_a_push_runs_only_the_jobs_whose_files_it_changed(tmp_path, changed, pyt
         ("push", "false", "1234567890" * 4),
     ],
 )
-def test_anything_but_a_plain_push_with_a_known_earlier_commit_runs_both_jobs(tmp_path, event, forced, before):
+def test_a_hand_start_and_anything_but_a_plain_push_runs_both_jobs(tmp_path, event, forced, before):
     assert _decide(tmp_path, ["data/players.json"], event, forced, before) == (True, True)
 
 
-def test_the_documentation_line_matches_the_trigger_lists():
+def test_the_deploys_paths_ignore_list_is_the_documentation_list():
+    lines = DEPLOY.read_text().splitlines()
+    start = lines.index("    paths-ignore:")
+    listed = []
+    for line in lines[start + 1 :]:
+        if not line.startswith("      - "):
+            break
+        listed.append(_unquote(line.strip()[2:]))
+
+    assert listed == DOCS_ONLY
+
+
+def test_the_documentation_line_matches_the_deploys_paths_ignore_list():
     _, script = _changes_step()
     line = next(line.strip() for line in script.splitlines() if line.strip().startswith("*.md|"))
     as_case = [p.replace("**.md", "*.md").replace("/**", "/*") for p in DOCS_ONLY]
@@ -359,39 +258,11 @@ def test_the_documentation_line_matches_the_trigger_lists():
     assert line == "|".join(as_case) + ") ;;"
 
 
-def _web_code():
-    web = WORKFLOW.parents[2] / "web"
-    for folder in ("app", "lib", "scripts", "tests", "functions", "components"):
-        for path in (web / folder).rglob("*"):
-            if path.suffix in {".ts", ".tsx", ".js", ".mjs"}:
-                yield path.read_text()
-
-
-def test_the_site_checks_read_nothing_a_python_only_change_touches():
-    # Python-only paths in the changes step skip the site job, so no site file may read them.
-    top_level = set()
-    for text in _web_code():
-        top_level.update(re.findall(r"""resolve\(\s*["']\.\.["'],\s*["']([^"']+)["']""", text))
-        top_level.update(re.findall(r"""["']\.\./([\w.-]+)""", text))
-    assert "schemas" in top_level
-    for name in ("src", "tests", "data", "scripts", "pyproject.toml"):
-        assert name not in top_level
-
-
-def test_the_python_tests_read_only_the_web_files_that_start_them():
-    # A change to web/package.json or web/sample-data/ runs the Python tests; one test reads the
-    # site tests to keep the trigger lists honest, and runs with the next Python change.
-    read = set()
-    for path in (WORKFLOW.parents[2] / "tests").glob("*.py"):
-        read.update(re.findall(r'"web" / "([\w.-]+)"', path.read_text()))
-
-    assert read == {"package.json", "sample-data", "tests"}
-
-
-def test_a_push_to_main_leaves_the_sample_build_to_the_deploy():
+def test_a_hand_start_runs_the_sample_build():
     site = _job_text("site").splitlines()
     at = site.index("      - name: Site build from the committed sample data")
 
+    # Skipped only on a push to main, which never starts this workflow now.
     assert site[at + 1] == "        if: github.event_name != 'push' || github.ref != 'refs/heads/main'"
     # Every other step runs on every run of the job.
     steps = "\n".join(site[:at])

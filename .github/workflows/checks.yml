@@ -1,34 +1,15 @@
-# Runs the Python tests and the site checks on pushes and pull requests that change more than
-# documentation, and on a manual start. The repository is private, so every minute a run takes is
-# paid from the monthly Actions allowance: runs and jobs that cannot find anything new are skipped
-# or cancelled. A push runs only the jobs whose files it changed: a data or Python change runs the
-# Python tests alone, a site change runs the site checks alone. A push to main skips the site build
-# from the sample data, because the deploy builds the site straight after and uploads nothing when
-# that build fails. Needs only the repository's own files: no secrets, no call to the league or the
+# Runs the Python tests and the site checks, only when started by hand from the Actions tab ("Run
+# workflow"). It no longer runs on pushes or pull requests: the tests already run on the owner's
+# machine before every push, and the repository is private, so every minute a run takes is paid
+# from the monthly Actions allowance. A hand start runs both jobs and the site build from the
+# sample data. Needs only the repository's own files: no secrets, no call to the league or the
 # fantasy game.
 name: checks
 
-# A run is skipped only when every changed file matches these patterns; keep the two lists equal,
-# and equal to the documentation line in the changes job below.
 on:
-  push:
-    paths-ignore:
-      - "**.md"
-      - "design/mockup-generators/**"
-      - "design/share-image.html"
-      - ".claude/**"
-      - "handoffs/**"
-  pull_request:
-    paths-ignore:
-      - "**.md"
-      - "design/mockup-generators/**"
-      - "design/share-image.html"
-      - ".claude/**"
-      - "handoffs/**"
   workflow_dispatch:
 
-# A newer push to a branch cancels the older push run still going; the event is in the group so a
-# manual start or a pull request run never cancels a push run.
+# A newer start on the same branch cancels the older run still going.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
@@ -38,13 +19,13 @@ permissions:
   contents: read
 
 jobs:
-  # A few seconds: lists the files the push changed and decides which of the two jobs below run.
-  # A skipped job counts as passing, so the run still passes, and a push to main still deploys,
-  # when one of them is skipped.
+  # A few seconds: decides which of the two jobs below run. A hand start always runs both; the
+  # file-by-file choice below is only used if a push trigger is ever added back. A skipped job
+  # counts as passing.
   changes:
-    # A pull request from a branch of this repository was already checked by that branch's push
-    # run on the same commit; pull requests from forks have no such run. When this job is skipped,
-    # the two jobs that need it are skipped too.
+    # Always true on a hand start. Kept for a pull request trigger: one from a branch of this
+    # repository is skipped, one from a fork runs. When this job is skipped, the two jobs that
+    # need it are skipped too.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -62,11 +43,11 @@ jobs:
           filter: blob:none
           sparse-checkout: .github
 
-      # A pull request, a manual start, a new branch, a forced push or an earlier commit that cannot
-      # be found runs both jobs. Otherwise documentation is left out, as in the trigger lists
-      # above; the Python tests run when anything outside web/ changed or one of the web/ files
-      # they read did; the site checks run when anything changed except src/, tests/, data/,
-      # scripts/ and pyproject.toml, which the site checks never read.
+      # A hand start, a pull request, a new branch, a forced push or an earlier commit that cannot
+      # be found runs both jobs. Otherwise documentation is left out, as in the deploy's
+      # paths-ignore list; the Python tests run when anything outside web/ changed or one of the
+      # web/ files they read did; the site checks run when anything changed except src/, tests/,
+      # data/, scripts/ and pyproject.toml, which the site checks never read.
       - name: Decide which jobs run
         id: decide
         env:
@@ -94,7 +75,7 @@ jobs:
                 *) python=true; site=true ;;
               esac
             done < <(git diff --no-renames --name-only "$BEFORE" "$AFTER")
-            # Only reached when the lists above drift from the trigger lists: check everything.
+            # Only reached when a push changed documentation alone: check everything.
             if [ "$python" = false ] && [ "$site" = false ]; then
               python=true
               site=true
@@ -162,9 +143,8 @@ jobs:
       - name: Site tests
         run: pnpm --dir web test
 
-      # SITE_DATA_DIR is left unset, so the build reads web/sample-data/. Skipped on a push to
-      # main: the deploy that follows builds the site from the real data and uploads nothing when
-      # that build fails, so the same break still never reaches the live site.
+      # SITE_DATA_DIR is left unset, so the build reads web/sample-data/. Runs on a hand start;
+      # skipped only on a push to main, where the deploy builds the site from the real data.
       - name: Site build from the committed sample data
         if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         # Node's default memory cap is too small for every player, club and match page;

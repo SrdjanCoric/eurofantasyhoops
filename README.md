@@ -868,35 +868,15 @@ this run's statuses and no items. Every run prints how many new items it found. 
 live file's address drops the feed's history, so every deploy that runs the export passes
 `--previous-news https://eurofantasyhoops.com/data/news.json`.
 
-**Automated checks.** GitHub runs `.github/workflows/checks.yml`: the Python tests, the site
-type-check, the site tests, and a site build from the committed sample data. It uses no secrets and
-calls neither the league nor the fantasy game. A full run takes about 40 of the private
-repository's monthly Actions minutes, so it runs only what could find something new:
+**Automated checks.** The tests run on your own machine before every push, not on GitHub.
+`.github/workflows/checks.yml` still holds the same checks (the Python tests, the site type-check,
+the site tests, and a site build from the committed sample data), but GitHub no longer starts it on
+a push or a pull request. The repository is private and a full run takes about 40 of its monthly
+Actions minutes, so running the same tests twice was not worth it.
 
-- **Push or pull request**: runs, unless every changed file is documentation: a `.md` file
-  anywhere, or anything under `design/mockup-generators/`, `.claude/` or `handoffs/`, or
-  `design/share-image.html`. `design/mockup/` and `design/team-card/` still run the checks because
-  site tests read files in them.
-- **Which jobs a push runs**: a first job of a few seconds lists the files the push changed,
-  documentation left out. The Python tests (about 13 minutes) run when anything outside `web/`
-  changed, or `web/package.json` or `web/sample-data/`, which they read. The site checks (about 18
-  minutes) run when anything changed except `src/`, `tests/`, `data/`, `scripts/` and
-  `pyproject.toml`, which they never read. So a data or Python change runs only the Python tests,
-  a change inside `web/` only the site checks, and a change to `schemas/` or the workflows both. A
-  skipped job counts as passing, so the deploy still follows. A new branch, a forced push, a pull
-  request and a manual start run both.
-- **Push to `main`**: skips the site build from the sample data (about 9 minutes). The deploy builds
-  the site from the real data straight after and uploads nothing when that build fails, so a
-  broken build still never reaches the live site. Other branches, pull requests and manual starts
-  still run it.
-- **Newer push to the same branch**: cancels the older push run still going.
-- **Pull request from a branch of this repository**: skipped, because the branch's own push already
-  ran the checks on that commit. Pull requests from forks run.
-- **Manual start** (Actions tab, "Run workflow"): always runs in full.
-
-No branch requires the `checks` status today (the free plan has no branch protection for private
-repositories). If it ever does, a documentation-only change would leave that status waiting:
-follow GitHub's guide on handling skipped but required checks before turning it on.
+To run it on GitHub anyway: the repository's "Actions" tab, then "checks", then "Run workflow". A
+start by hand always runs everything. It uses no secrets and calls neither the league nor the
+fantasy game.
 
 To run the same four checks locally:
 
@@ -917,9 +897,10 @@ code.
 
 **When a deploy runs:**
 
-- **After the checks pass for a push to `main`.** It builds exactly the commit the checks passed,
-  even if `main` has moved on since. Failed checks, pull requests and other branches start nothing.
-  A push that changes only documentation skips the checks, so it deploys nothing either.
+- **On every push to `main`.** It builds the commit that was pushed. Pull requests and other
+  branches start nothing. A push that changes only documentation (a `.md` file anywhere, or
+  anything under `design/mockup-generators/`, `.claude/` or `handoffs/`, or
+  `design/share-image.html`) deploys nothing.
 - **When another workflow of this repository calls it** (the scheduled jobs). The caller may name
   a commit in the input `ref`; empty means the commit the caller started on. The input `refresh`
   is declared for the scheduled jobs and not read yet: a run with a non-empty `refresh` fails. The
@@ -932,7 +913,7 @@ code.
 Every run first checks that it runs on `main` and that the commit is on `main`'s history; if not,
 it builds nothing. One deploy runs at a time: a second waits, and a running upload is never
 cancelled. When a third arrives while one waits, GitHub cancels the waiting one and keeps the
-newest.
+newest, so a burst of pushes costs one or two deploys.
 
 **What a run does**, stopping at the first step that fails:
 
@@ -953,7 +934,7 @@ newest.
 Cloudflare switches the live site only after a complete upload, so a failed run leaves the site as
 it was. The run's summary page names the commit, how long each step took and, on success, the
 address Cloudflare gave the new version. The run has a 60-minute limit and does not run the
-tests again: the checks already passed for that commit.
+tests: they run on your own machine before every push.
 
 **The league cache.** Between runs the deploy keeps the package's download folder, with every
 league answer, player photo and club crest it read, in a GitHub Actions cache (`league-cache-…`).
