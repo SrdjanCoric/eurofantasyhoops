@@ -2,7 +2,7 @@ import { act, fireEvent, render, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import AllPlayers from "@/components/AllPlayers";
 import AllPlayersTable from "@/components/AllPlayersTable";
@@ -538,6 +538,36 @@ describe("the table on a phone", () => {
     expect(sub).toHaveTextContent(first.position ? `${first.position} · ${first.abbr}` : first.abbr);
     // in view: the sorted Fantasy pts column comes right after Credits
     expect(headers()[2]).toHaveAttribute("aria-sort", "descending");
+  });
+
+  it("ticks a ?sort= column the phone had hidden, even when the page is taken over from the built HTML", () => {
+    localStorage.setItem(PHONE_HIDDEN_KEY, JSON.stringify(["pos", "club", "reb"]));
+    window.history.replaceState(null, "", "/?sort=reb");
+    const page = (
+      <FoldPage kind="dashboard">
+        <AllPlayersTable {...props()} />
+      </FoldPage>
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(page);
+    document.body.appendChild(container);
+    fakeMedia({ width: 390, reduce: true });
+    const view = render(page, { container, hydrate: true });
+    const shown = [...view.container.querySelectorAll<HTMLElement>("#players-table thead th")].filter((h) => !h.hidden);
+    expect(shown.find((h) => text(h) === "Reb")).toHaveAttribute("aria-sort", "descending");
+    // back to the phone's default (Pos and Club off), so nothing is kept; the desktop's choice is untouched
+    expect(localStorage.getItem(PHONE_HIDDEN_KEY)).toBeNull();
+    expect(localStorage.getItem(HIDDEN_KEY)).toBeNull();
+    view.unmount();
+    container.remove();
+  });
+
+  it("carries a choice kept before phones had their own over to the phone, Pos and Club unticked as well", () => {
+    localStorage.setItem(HIDDEN_KEY, JSON.stringify(["reb"]));
+    const { headers } = renderTable(props(), 390);
+    const cols = headers().map((h) => h.dataset.col);
+    for (const key of ["reb", "pos", "club"]) expect(cols).not.toContain(key);
+    expect(cols).toContain("ast");
   });
 
   it("can still show Pos and Club from the Columns picker, which then drops the line under the name", async () => {

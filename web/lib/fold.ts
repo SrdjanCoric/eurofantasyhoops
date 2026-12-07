@@ -47,11 +47,16 @@ function subscribePhone(onChange: () => void) {
   return () => mq.removeEventListener("change", onChange);
 }
 
+/** True at 720px and narrower right now, for code that runs before usePhone has caught up with the screen. */
+export function isPhoneNow(): boolean {
+  return typeof window.matchMedia === "function" && window.matchMedia(PHONE_QUERY).matches;
+}
+
 /** True at 720px and narrower. Always false in the built HTML, so it carries the desktop markup. */
 export function usePhone(): boolean {
   return useSyncExternalStore(
     subscribePhone,
-    () => typeof window.matchMedia === "function" && window.matchMedia(PHONE_QUERY).matches,
+    isPhoneNow,
     () => false,
   );
 }

@@ -56,10 +56,25 @@ describe("hover and press feedback, on a mouse only", () => {
   });
 
   it("tints a table row solid (5% text colour over the card), the sorted cell 17% accent, so the pinned Player cell stays opaque", () => {
-    const row = rules.find((r) => inHover(r) && /\.dt tbody tr(:not\(\.grp\))?:hover td$/.test(r.selector));
+    const row = rules.find((r) => inHover(r) && /\.dt tbody tr:not\(\.grp[^)]*\):hover td$/.test(r.selector));
     expect(row?.body).toBe("background-color:color-mix(in srgb,var(--ink) 5%,var(--card))");
-    const hi = rules.find((r) => inHover(r) && /\.dt tbody tr(:not\(\.grp\))?:hover td\.hi$/.test(r.selector));
+    const hi = rules.find((r) => inHover(r) && /\.dt tbody tr:not\(\.grp[^)]*\):hover td\.hi$/.test(r.selector));
     expect(hi?.body).toBe("background-color:color-mix(in srgb,var(--accent) 17%,var(--card))");
+  });
+
+  it("keeps the marker rows (next game, your team, a pick) in their own accent tint on hover, a shade deeper", () => {
+    for (const marker of [".next", ".me", ".pick"]) {
+      const plain = rules.find((r) => inHover(r) && /\.dt tbody tr:not\(\.grp[^)]*\):hover td$/.test(r.selector))!;
+      expect(plain.selector, marker).toMatch(new RegExp(`:not\\([^)]*\\${marker}[,)]`));
+      const own = rules.find((r) => inHover(r) && r.selector.includes(`tr${marker}:hover td`) && !r.selector.includes("td.hi"));
+      expect(own?.body, marker).toBe("background-color:color-mix(in srgb,var(--accent) 16%,var(--card))");
+    }
+  });
+
+  it("fades a row tint in on hover only, so a new sort never fades the sorted column", () => {
+    const fading = rules.filter((r) => /transition:/.test(r.body)).flatMap((r) => r.selector.split(",").map((s) => s.trim()));
+    for (const s of fading) if (/^\.dt (tbody )?(td|th)$/.test(s) || /^\.dt tbody tr td$/.test(s)) throw new Error(`${s} fades without a hover`);
+    expect(fading).toContain(".dt tbody tr:hover td");
   });
 
   it("gives nav pills and unpressed segment and chip buttons the line background and full text colour", () => {

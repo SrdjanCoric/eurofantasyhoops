@@ -25,8 +25,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 a[href],button:not(:disabled),summary,select,label:has(>input[type=checkbox]),[role=button]{cursor:pointer}
 .arw{display:inline-block}
 @media (hover:hover){
-  .dt tbody tr:not(.grp):hover td{background-color:color-mix(in srgb,var(--ink) 5%,var(--card))}
-  .dt tbody tr:not(.grp):hover td.hi{background-color:color-mix(in srgb,var(--accent) 17%,var(--card))}
+  .dt tbody tr:not(.grp,.next,.me,.pick):hover td{background-color:color-mix(in srgb,var(--ink) 5%,var(--card))}
+  .dt tbody tr:not(.grp,.next,.me,.pick):hover td.hi{background-color:color-mix(in srgb,var(--accent) 17%,var(--card))}
+  /* a marker row (next game, your team, a pick) keeps its own accent tint, a shade deeper */
+  .dt tbody tr.next:hover td,.dt tbody tr.me:hover td,.dt tbody tr.pick:hover td{background-color:color-mix(in srgb,var(--accent) 16%,var(--card))}
   .dt tbody tr:not(.grp):hover .who>a{color:var(--accent-text)}
   table.dt:not([data-nosort]):not(.cmp) th:not([aria-sort]):hover{color:var(--ink)}
   .navpills a:not([aria-current]):hover{background:var(--line);color:var(--ink)}
@@ -41,7 +43,8 @@ a[href],button:not(:disabled),summary,select,label:has(>input[type=checkbox]),[r
   .backlink:hover,.dvp-full:hover,.linkbtn:hover{text-decoration:underline;text-underline-offset:3px}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .dt tbody td,.dt .who>a,a.lr,a.lr .nm,.navpills a,.seg button,.chips button,.ptabs button,.ptabs a,.dt .star,.dt th{transition:background-color .12s ease,color .12s ease}
+  /* the row and header fades start on hover only, so a new sort switches the sorted column at once */
+  .dt tbody tr:hover td,.dt tbody tr:hover .who>a,a.lr,a.lr .nm,.navpills a,.seg button,.chips button,.ptabs button,.ptabs a,.dt .star,.dt th:hover{transition:background-color .12s ease,color .12s ease}
   .navpills a,.seg button,.chips button,.ptabs button,.ptabs a,.btn,.pillbtn,.tgl,.morebtn,.icobtn,.iconbtn,.fold-btn,.rpick button{transition:background-color .12s ease,color .12s ease,transform .12s ease}
   .arw{transition:transform .15s ease}
   a:hover .arw{transform:translateX(3px)}
@@ -166,6 +169,7 @@ a[href],button:not(:disabled),summary,select,label:has(>input[type=checkbox]),[r
 .crest{width:22px;height:22px;object-fit:contain;flex:none;background:var(--crest-tile);border-radius:6px;padding:2px;box-shadow:0 0 0 1px var(--crest-ring)}
 .crest.lg{width:56px;height:56px;border-radius:13px;padding:6px}.crest.md{width:32px;height:32px;border-radius:8px;padding:3px}.crest.sm{width:17px;height:17px;border-radius:4.5px;padding:1.5px}
 .crest.ph{display:inline-grid;place-items:center;background:var(--raise);color:var(--ink2);font-size:var(--fs-label);font-weight:700;letter-spacing:0;padding:0;box-shadow:0 0 0 1px var(--line2)}
+/* .crest.ph.sm is under the 11px floor on purpose: decorative initials in a 17px tile, hidden from screen readers */
 .crest.ph.lg{font-size:18px}.crest.ph.md{font-size:var(--fs-label)}.crest.ph.sm{font-size:7px}
 .av{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:var(--raise);flex:none;box-shadow:0 0 0 1.5px var(--line2)}
 .av.lg{width:40px;height:40px}.av.sq{border-radius:10px;width:40px;height:40px}.av.sm{width:22px;height:22px}
@@ -367,9 +371,11 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   main:has(>.foldall.beside)>.backlink{align-self:flex-start}
   .foldall-btn{min-height:40px;border:0;background:none;padding:0 2px;font:700 var(--fs-row) var(--font);color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
   /* The body slides open and shut: one grid row going from 0fr to 1fr, the body clipped
-     (.fold-anim) only while it moves. Bottom space inside a body is a margin, not padding, so a
+     (.fold-anim) only while it moves, and only a tap moves it (.is-sliding): Expand all and a link
+     into the section open at once. Bottom space inside a body is a margin, not padding, so a
      shut row is truly 0px. */
-  .foldsec>.fold-slide{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s cubic-bezier(.3,0,.2,1)}
+  .foldsec>.fold-slide{display:grid;grid-template-rows:1fr}
+  .foldsec>.fold-slide.is-sliding{transition:grid-template-rows .22s cubic-bezier(.3,0,.2,1)}
   .foldsec.is-shut>.fold-slide{grid-template-rows:0fr}
   .foldsec>.fold-slide>.fold-body{display:block;min-width:0;min-height:0}
 
@@ -446,7 +452,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 }
 /* The mock-up keeps the season chip and the "Sign in" label down to 481px, but the row then needs
    about 515px. Dropping the chip first keeps the label; the label goes at 480px as in the mock-up. */
-@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}.foldsec>.fold-slide{transition:none}}
+@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}.foldsec>.fold-slide.is-sliding{transition:none}}
 
 @media (max-width:560px){
   .topbar .season{display:none}

@@ -45,7 +45,7 @@ import {
   type TableRow,
 } from "@/lib/all-players";
 import { NO_FILTERS, clubChoices, passes, sortChoice, type Filters } from "@/lib/all-players-filters";
-import { usePhone } from "@/lib/fold";
+import { isPhoneNow, usePhone } from "@/lib/fold";
 import { statusPill } from "@/lib/injury-card";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { useFollowed, type FollowSyncer } from "@/lib/use-followed";
@@ -340,18 +340,20 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
     if (!asked) return;
     setSort(asked);
     setOrder(sortRows(rows, asked));
-    tick(asked.key);
+    // Read the screen now: this runs in the pass that takes over the built page, where usePhone is still false.
+    tick(asked.key, isPhoneNow());
   }, [rows]);
 
   // A sort that lands on an unticked column ticks it, so the Columns menu and the table agree. The
   // update reads the latest choice, so it also holds for ?sort= read in the same pass as the choice.
-  const tick = (key: ColumnKey) =>
-    setHidden((current) => {
-      if (!current.has(key)) return current;
+  const tick = (key: ColumnKey, onPhone = phone) =>
+    setHiddenSets((sets) => {
+      const current = onPhone ? sets.phone : sets.desk;
+      if (!current.has(key)) return sets;
       const next = new Set(current);
       next.delete(key);
-      saveHidden([...next], phone);
-      return next;
+      saveHidden([...next], onPhone);
+      return onPhone ? { ...sets, phone: next } : { ...sets, desk: next };
     });
   const sortBy = (next: Sort) => {
     setSort(next);

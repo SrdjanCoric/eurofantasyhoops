@@ -192,7 +192,7 @@ export default function CollapsibleSection({
       {head}
       {!phone && summary && <span className="fold-sum fold-sum-pre">{summary}</span>}
       {/* .fold-slide is the grid whose one row slides between 0fr and 1fr on a phone; above 720px both wrappers drop out of the layout. */}
-      <div className="fold-slide">
+      <div className={cx("fold-slide", sliding && "is-sliding")}>
         <div
           className={cx("fold-body", sliding && "fold-anim")}
           id={phone ? bodyId : undefined}

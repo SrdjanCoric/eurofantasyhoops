@@ -265,9 +265,11 @@ describe("motion, redraw and links into a closed section", () => {
       expect(body()).toBeVisible();
       // clipped while the row grows, then free again (a sticky heading or a menu inside may overflow it)
       expect(body()).toHaveClass("fold-anim");
+      expect(slide()).toHaveClass("is-sliding");
       act(() => vi.advanceTimersByTime(300));
       expect(body()).not.toHaveClass("fold-anim");
       expect(body()).not.toHaveAttribute("inert");
+      expect(slide()).not.toHaveClass("is-sliding");
 
       fireEvent.click(toggle());
       expect(section()).toHaveClass("is-shut");
@@ -287,10 +289,12 @@ describe("motion, redraw and links into a closed section", () => {
   it("styles the slide: grid row 0fr to 1fr over 0.22 s, off under reduced motion", () => {
     const site = readFileSync(path.resolve("app", "site.css"), "utf8");
     expect(site).toMatch(/^\.fold-slide\{display:contents\}/m);
-    expect(site).toContain("  .foldsec>.fold-slide{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s cubic-bezier(.3,0,.2,1)}");
+    expect(site).toContain("  .foldsec>.fold-slide{display:grid;grid-template-rows:1fr}");
+    // Only a tap slides; Expand all and a link into the section open at once, so nothing paints over the cards below.
+    expect(site).toContain("  .foldsec>.fold-slide.is-sliding{transition:grid-template-rows .22s cubic-bezier(.3,0,.2,1)}");
     expect(site).toContain("  .foldsec.is-shut>.fold-slide{grid-template-rows:0fr}");
     expect(site).toContain("  .foldsec>.fold-slide>.fold-body{display:block;min-width:0;min-height:0}");
-    expect(site).toContain("@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}.foldsec>.fold-slide{transition:none}}");
+    expect(site).toContain("@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}.foldsec>.fold-slide.is-sliding{transition:none}}");
   });
 
   it("opens and closes at once when the system asks for reduced motion", () => {
@@ -351,6 +355,9 @@ describe("motion, redraw and links into a closed section", () => {
     fireEvent(window, new HashChangeEvent("hashchange"));
     expect(outer()).toHaveAttribute("aria-expanded", "true");
     expect(inner()).toHaveAttribute("aria-expanded", "true");
+    // opened at once: no slide, so the body never paints over the cards below
+    for (const s of document.querySelectorAll(".fold-slide")) expect(s).not.toHaveClass("is-sliding");
+    for (const b of document.querySelectorAll(".fold-body")) expect(b).not.toHaveClass("fold-anim");
     expect(anim.calls).toHaveLength(0);
   });
 });
@@ -434,7 +441,7 @@ describe("the built HTML", () => {
     // The mock-up's small sizes are written as the site's type tokens.
     const tokenised = (rule: string) => rule.replace(/13px/g, "var(--fs-row)").replace(/12\.5px/g, "var(--fs-detail)");
     for (const rule of rules) expect(site, rule).toContain(tokenised(rule));
-    expect(site).toContain("@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}.foldsec>.fold-slide{transition:none}}");
+    expect(site).toContain("@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}.foldsec>.fold-slide.is-sliding{transition:none}}");
     expect(site).toMatch(/^\.fold-body\{display:contents\}/m);
     expect(site).toContain(".foldsec>.fold-slide>.fold-body{display:block;min-width:0;min-height:0}");
   });

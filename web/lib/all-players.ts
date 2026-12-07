@@ -297,7 +297,10 @@ export const defaultHidden = (phone: boolean): ColumnKey[] => (phone ? mergeHidd
 export function readHidden(phone = false): ColumnKey[] {
   try {
     const kept = window.localStorage.getItem(phone ? PHONE_HIDDEN_KEY : HIDDEN_KEY);
-    return kept === null ? defaultHidden(phone) : mergeHidden(JSON.parse(kept));
+    if (kept !== null) return mergeHidden(JSON.parse(kept));
+    // A phone with no choice of its own yet takes the one kept before phones had their own, Pos and Club unticked as well.
+    const shared = phone ? window.localStorage.getItem(HIDDEN_KEY) : null;
+    return shared === null ? defaultHidden(phone) : mergeHidden([...PHONE_HIDDEN, ...mergeHidden(JSON.parse(shared))]);
   } catch {
     return defaultHidden(phone);
   }
