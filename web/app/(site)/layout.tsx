@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import SideScrollCues from "@/components/SideScrollCues";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { RSS_PATH } from "@/lib/news-rss";
 import { readSiteData } from "@/lib/site-data";
 import { MODE_INIT_SCRIPT } from "@/lib/theme";
 import "../tokens.css";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MODE_INIT_SCRIPT }} />
+        <link rel="alternate" type="application/rss+xml" href={RSS_PATH} />
       </head>
       <body>
         <div className="page">

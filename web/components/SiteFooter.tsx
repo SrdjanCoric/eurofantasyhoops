@@ -1,6 +1,7 @@
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { SUPPORT_URL, X_HANDLE, X_URL } from "@/lib/social";
-import { BallIcon, CupIcon, XIcon } from "./icons";
+import { RSS_PATH } from "@/lib/news-rss";
+import { BallIcon, CupIcon, RssIcon, XIcon } from "./icons";
 
 const PAGES = [
   ["Dashboard", "/"],
@@ -59,6 +60,12 @@ export default function SiteFooter() {
               <XIcon />
             </span>
             Follow <b>{X_HANDLE}</b> on X
+          </a>
+          <a href={RSS_PATH}>
+            <span className="fl-ic">
+              <RssIcon />
+            </span>
+            Status changes feed (RSS)
           </a>
         </p>
       </div>

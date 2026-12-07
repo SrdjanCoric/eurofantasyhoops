@@ -1,4 +1,5 @@
-import { XIcon } from "@/components/icons";
+import { RssIcon, XIcon } from "@/components/icons";
+import { RSS_PATH } from "@/lib/news-rss";
 import type { StripItem } from "@/lib/news-strip";
 import { X_HANDLE, X_URL } from "@/lib/social";
 
@@ -15,10 +16,16 @@ export function ChangeTags({ item }: { item: StripItem }) {
   );
 }
 
-/** "Also posted on X @EFHoops", under the Changes list and in the dashboard strip's opened phone list. */
+/**
+ * The RSS feed's icon, then "Also posted on X @EFHoops": under the Changes list and in the dashboard
+ * strip's opened phone list.
+ */
 export function FollowX() {
   return (
     <p className="follow">
+      <a className="fl-ic" href={RSS_PATH} title="RSS feed of status changes" aria-label="RSS feed">
+        <RssIcon />
+      </a>
       <a className="fl-x" href={X_URL} target="_blank" rel="noopener">
         <span className="fl-ic">
           <XIcon />

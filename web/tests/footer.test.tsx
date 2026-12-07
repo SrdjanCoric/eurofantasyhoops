@@ -31,6 +31,18 @@ describe("site footer", () => {
     expect(container.querySelector("script, iframe")).toBeNull();
   });
 
+  it("links to the status changes feed beside the X link", () => {
+    render(<SiteFooter />);
+    const follow = screen.getByRole("contentinfo").querySelector(".ft-follow")!;
+    const links = [...follow.querySelectorAll("a")];
+    expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["Follow @EFHoops on X", "https://x.com/EFHoops"],
+      ["Status changes feed (RSS)", "/news.xml"],
+    ]);
+    expect(links[1].querySelector(".fl-ic svg[aria-hidden='true']")).not.toBeNull();
+    expect(links[1]).not.toHaveAttribute("target");
+  });
+
   it("lists the Pages column", () => {
     render(<SiteFooter />);
     expect(column("Pages")).toEqual([

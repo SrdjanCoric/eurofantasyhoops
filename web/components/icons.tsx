@@ -83,6 +83,16 @@ export function XIcon() {
 }
 
 /** The coffee cup of the "Buy me a coffee" links; the steam lifts on hover (site.css). */
+/** The RSS feed mark, as in the news mock-up. */
+export function RssIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+      <path d="M5 11a8 8 0 0 1 8 8M5 4a15 15 0 0 1 15 15" />
+      <circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function CupIcon() {
   return (
     <svg className="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

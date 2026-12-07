@@ -25,6 +25,8 @@ type Page = {
   headings: string[];
   main: string;
   footer: string | null;
+  /** The status changes feed's alternate link in the head; every site page carries it unless this is false. */
+  feed?: boolean;
 };
 
 function html(p: Page): string {
@@ -35,6 +37,7 @@ function html(p: Page): string {
     ...p.share.map((tag) =>
       tag.startsWith("og:") ? `<meta property="${tag}" content="${tag} value"/>` : `<meta name="${tag}" content="${tag} value"/>`,
     ),
+    p.feed === false ? "" : `<link rel="alternate" type="application/rss+xml" href="/news.xml"/>`,
   ].join("");
   const headings = p.headings.map((h) => `<h1>${h}</h1>`).join("");
   const footer = p.footer === null ? "" : `<footer class="footer"><p class="legal">${p.footer}</p></footer>`;
@@ -257,6 +260,8 @@ describe("check:html fails, naming the file and the rule", () => {
     ["no footer, even with the line in a script", withPage("prices/index.html", { footer: null }), "prices/index.html", "footer line"],
     ["a footer line changed by one word", withPage("prices/index.html", { footer: LEGAL.replace("Unofficial", "Official") }), "prices/index.html", "footer line"],
     ["a not-found page with no footer line", withPage("404.html", { footer: null }), "404.html", "footer line"],
+    ["no link to the status changes feed", withPage("prices/index.html", { feed: false }), "prices/index.html", "feed link"],
+    ["a not-found page with no link to the status changes feed", withPage("404.html", { feed: false }), "404.html", "feed link"],
     ["a player page with no game row and no empty line", withPage(P, { main: `<table id="games-table">${rows([])}</table>` }), P, "main content"],
     ["a player page whose name is not on it", withPage(P, { headings: ["Somebody Else"] }), P, "main content"],
     ["a club page with four roster names", withPage("club/bas/index.html", { main: roster(ROSTER.slice(0, 4)) }), "club/bas/index.html", "main content"],

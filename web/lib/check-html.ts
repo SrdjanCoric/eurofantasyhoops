@@ -13,6 +13,8 @@ export const FOOTER_LINE =
 /** The lines that stand in for a page's main content: a player with no game, no round scheduled. */
 const NO_GAMES = "No games played this season.";
 const NO_ROUND = "No round is scheduled.";
+/** The site layout's link to the RSS feed of status changes (lib/news-rss.ts serves it at /news.xml). */
+const FEED_LINK = 'link[rel="alternate"][type="application/rss+xml"][href="/news.xml"]';
 const SHARE_TAGS = ["og:title", "og:description", "og:url", "og:type", "og:site_name", "og:image", "twitter:card"];
 const MAX_DESCRIPTION = 160;
 const MIN_ROSTER_NAMES = 5;
@@ -183,6 +185,7 @@ function pageFailures(page: Page): HtmlFailure[] {
   }
   for (const el of titleHints(doc)) fail("title hint", `has browser hover text on <${el.tagName.toLowerCase()}> "${textOf(el)}"; use the shared hint`);
   if (!textOf(doc.body).includes(FOOTER_LINE)) fail("footer line", "does not show the footer line word for word");
+  if (doc.head.querySelector(FEED_LINK) === null) fail("feed link", "has no alternate link to the status changes feed /news.xml in its head");
   if (type === "not-found") return failures;
 
   const description = descriptionOf(doc);

@@ -73,6 +73,18 @@ const withNews = (items: NewsItem[], generated_at = "2026-12-06T11:00:00Z") =>
     d.news = { generated_at, items };
   });
 
+/** The follow line: an icon-only RSS link to /news.xml (as in the mock-up), then the X link. */
+function expectRssFirst(follow: Element) {
+  const links = [...follow.querySelectorAll("a")];
+  expect(links.map((a) => a.getAttribute("href"))).toEqual(["/news.xml", "https://x.com/EFHoops"]);
+  const rss = within(follow as HTMLElement).getByRole("link", { name: "RSS feed" });
+  expect(rss).toBe(links[0]);
+  expect(rss).toHaveClass("fl-ic");
+  expect(rss).toHaveAttribute("title", "RSS feed of status changes");
+  expect(rss.querySelector("svg[aria-hidden='true']")).not.toBeNull();
+  expect(rss).not.toHaveAttribute("target");
+}
+
 const page = (p: InjuryPageProps) => (
   <FoldPage kind="injuries">
     <InjuryPage {...p} />
@@ -250,6 +262,12 @@ describe("under the list", () => {
     expect([x.getAttribute("href"), x.getAttribute("target"), x.getAttribute("rel")]).toEqual(["https://x.com/EFHoops", "_blank", "noopener"]);
   });
 
+  it("puts the RSS feed link before the X link in the follow line", async () => {
+    const { container } = await loaded();
+    openChanges(container);
+    expectRssFirst(changes(container).querySelector(".chg-foot .follow")!);
+  });
+
   it("says there were no changes when news.json has none", async () => {
     const { container } = await loaded([]);
     expect(tabs(container)[1]).toHaveTextContent(/^Changes 0$/);
@@ -323,5 +341,6 @@ describe("the dashboard strip on a phone", () => {
     const foot = container.querySelector(".news-foot")!;
     const x = within(foot as HTMLElement).getByRole("link", { name: /Also posted on X @EFHoops/ });
     expect([x.getAttribute("href"), x.getAttribute("target"), x.getAttribute("rel")]).toEqual(["https://x.com/EFHoops", "_blank", "noopener"]);
+    expectRssFirst(foot.querySelector(".follow")!);
   });
 });
