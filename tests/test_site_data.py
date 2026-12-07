@@ -478,6 +478,21 @@ def test_every_schema_has_its_row_in_the_schema_folders_readme():
         assert f"| `{path.relative_to(SCHEMAS).as_posix()}` |" in readme, path.name
 
 
+def test_news_items_carry_their_picture_post_line_and_page_and_the_readme_names_them():
+    schema = json.loads((SCHEMAS / "news.schema.json").read_text(encoding="utf-8"))
+    item = schema["properties"]["items"]["items"]
+    assert {"image", "post_text", "page_url"} <= set(item["required"])
+    check = jsonschema.Draft202012Validator(item["properties"]["image"])
+    assert check.is_valid("images/news/20261206T070000Z-005985.png") and check.is_valid(None)
+    assert not check.is_valid("images/players/005985.png") and not check.is_valid("../news/x.png")
+    check = jsonschema.Draft202012Validator(item["properties"]["page_url"])
+    assert check.is_valid("https://eurofantasyhoops.com/player/shane-hunter/") and check.is_valid(None)
+    assert not check.is_valid("https://example.com/player/shane-hunter/")
+    readme = (SCHEMAS / "README.md").read_text(encoding="utf-8")
+    (news_row,) = [line for line in readme.splitlines() if line.startswith("| `news.json` |")]
+    assert all(f"`{field}`" in news_row for field in ("image", "post_text", "page_url"))
+
+
 def test_every_file_written_passes_its_schema(league, tmp_path):
     assert run(tmp_path) == 0
     for name in FILES:

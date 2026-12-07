@@ -36,6 +36,39 @@ function dataWithImages() {
   return { dir, photo, crest, players, clubs };
 }
 
+/** Adds to `dir` a news.json item whose picture is saved, and a left-over picture named by no item. */
+function withNewsPicture(dir: string, player: { code: string; name: string; club: string }) {
+  const id = `20261206T070000Z-${player.code}`;
+  const picture = `images/news/${id}.png`;
+  editJson(path.join(dir, "news.json"), (data) => {
+    data.items = [
+      {
+        id,
+        seen_at: "2026-12-06T07:00:00Z",
+        player_code: player.code,
+        player_name: player.name,
+        club: player.club,
+        from: "fit",
+        to: "out",
+        kind: "new",
+        big: true,
+        round: 17,
+        reason: "injury",
+        injury_type: "Knee",
+        note: "Knee injury. Out of round 17.",
+        source: { name: "BasketNews", url: "https://basketnews.com/news-1.html" },
+        image: picture,
+        post_text: `🚨 ${player.name} is Out for round 17 — knee. Source: BasketNews`,
+        page_url: null,
+      },
+    ];
+  });
+  mkdirSync(path.join(dir, "images", "news"), { recursive: true });
+  writeFileSync(path.join(dir, picture), "news picture bytes");
+  writeFileSync(path.join(dir, "images", "news", "20261101T070000Z-000001.png"), "old picture");
+  return picture;
+}
+
 function filesUnder(dir: string): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { recursive: true, withFileTypes: true })
@@ -95,6 +128,24 @@ describe("copying images into the site output", () => {
     expect(filesUnder(out)).toEqual([crest, photo].sort());
     expect(readFileSync(path.join(out, photo), "utf8")).toBe("photo bytes");
     expect(readFileSync(path.join(out, crest), "utf8")).toBe("crest bytes");
+  });
+
+  it("copies the picture of each news item news.json names, at the same path", () => {
+    const { dir, photo, crest, players } = dataWithImages();
+    const picture = withNewsPicture(dir, players[0]);
+    const out = mkdtempSync(path.join(tmpdir(), "efh-out-"));
+    expect(copyImages(dir, out)).toEqual([crest, picture, photo].sort());
+    expect(filesUnder(out)).toEqual([crest, picture, photo].sort());
+    expect(readFileSync(path.join(out, picture), "utf8")).toBe("news picture bytes");
+  });
+
+  it("copies no news picture when images are off", () => {
+    const { dir, players } = dataWithImages();
+    withNewsPicture(dir, players[0]);
+    vi.stubEnv("EFH_IMAGES", "off");
+    const out = mkdtempSync(path.join(tmpdir(), "efh-out-"));
+    expect(copyImages(dir, out)).toEqual([]);
+    expect(existsSync(path.join(out, "images"))).toBe(false);
   });
 
   it("skips a named file that is not in the data folder without failing", () => {

@@ -55,6 +55,9 @@ function item(over: Partial<NewsItem> & Pick<NewsItem, "seen_at" | "player_code"
     injury_type: "Knee",
     note: "Knee injury. Out of round 16.",
     source: SOURCE,
+    image: null,
+    post_text: "A post line.",
+    page_url: null,
     ...over,
   };
 }

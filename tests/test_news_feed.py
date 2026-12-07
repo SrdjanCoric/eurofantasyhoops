@@ -26,6 +26,7 @@ SCHEMA = json.loads((test_site_data.SCHEMAS / "news.schema.json").read_text(enco
 PLAYER_ROW = json.loads((SAMPLE / "players.json").read_text(encoding="utf-8"))["players"][0]
 ENTRY = json.loads((SAMPLE / "injuries.json").read_text(encoding="utf-8"))["entries"][0]
 INJURIES_DOC = json.loads((SAMPLE / "injuries.json").read_text(encoding="utf-8"))
+CLUBS_DOC = json.loads((SAMPLE / "clubs.json").read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 6, 7, 0, 0, tzinfo=timezone.utc)
 EARLIER = "2026-12-05T07:00:00Z"
 REPORT = {"name": "BasketNews", "url": "https://basketnews.com/news-1.html"}
@@ -67,8 +68,8 @@ def row(status: str, club: str = "PAR", source=REPORT) -> dict:
 HUNTER = player("005985", "Shane Hunter")
 
 
-def feed(before: dict | None, after_entries=(), people=(HUNTER,)) -> dict:
-    doc = news_feed.build(before, players_doc(*people), injuries_doc(*after_entries), NOW)
+def feed(before: dict | None, after_entries=(), people=(HUNTER,), clubs=CLUBS_DOC) -> dict:
+    doc = news_feed.build(before, players_doc(*people), injuries_doc(*after_entries), NOW, clubs)
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     return doc
 
@@ -182,7 +183,9 @@ def test_an_item_carries_the_new_entrys_facts_and_his_players_json_name_and_club
         "player_code": "005985", "player_name": "Shane Hunter", "club": "PAR",
         "from": "gtd", "to": "out", "kind": "now", "big": True, "round": 16,
         "reason": "injury", "injury_type": "Ankle", "note": "Ankle injury. Out of rounds 16 to 17.",
-        "source": SPHERE,
+        "source": SPHERE, "image": None,
+        "post_text": "\U0001f6a8 Shane Hunter (Partizan) is Out for round 16 \u2014 ankle. Source: Basketballsphere",
+        "page_url": "https://eurofantasyhoops.com/player/shane-hunter/",
     }]
 
 
@@ -212,7 +215,8 @@ def test_new_items_come_by_name_before_the_previous_ones_which_are_copied_unchan
     assert [i["id"] for i in doc["items"]] == ["20261206T070000Z-005985", "20261206T070000Z-003733",
                                                "20261205T070000Z-005985"]
     assert [i["kind"] for i in doc["items"][:2]] == ["back", "new"]
-    assert doc["items"][2] == older
+    # The fields made on every run are made from the stored item, so its stored name stays.
+    assert doc["items"][2] == {**older, "post_text": older["post_text"].replace("Shane Hunter", "Old Spelling")}
 
 
 def test_items_seen_more_than_30_days_before_the_run_are_dropped():
@@ -226,6 +230,88 @@ def test_items_seen_more_than_30_days_before_the_run_are_dropped():
     doc = feed(previous({"005985": row("out")}, [kept, dropped]), [entry("005985", "out")])
 
     assert doc["items"] == [kept]
+
+
+# --- The post line and the page link ------------------------------------------------------------
+
+#: (previous status, new entry fields or None for no entry, the post line).
+POSTS = [
+    ("fit", dict(status="out", rounds=(17,), reason="injury", injury_type="Knee"),
+     "\U0001f6a8 Shane Hunter (Partizan) is Out for round 17 \u2014 knee. Source: BasketNews"),
+    ("fit", dict(status="out", rounds=(17,), reason="injury", injury_type="Meniscus injury"),
+     "\U0001f6a8 Shane Hunter (Partizan) is Out for round 17 \u2014 meniscus injury. Source: BasketNews"),
+    ("fit", dict(status="doubtful", rounds=(17,), reason="illness", injury_type=None),
+     "\U0001f6a8 Shane Hunter (Partizan) is Doubtful for round 17 \u2014 illness. Source: BasketNews"),
+    ("out", dict(status="gtd", rounds=(17,), reason="coach", injury_type=None),
+     "\U0001f6a8 Shane Hunter (Partizan) is a game-time decision for round 17 \u2014 coach's decision. "
+     "Source: BasketNews"),
+    ("fit", dict(status="out", rounds=(17,), reason="none", injury_type=None),
+     "\U0001f6a8 Shane Hunter (Partizan) is Out for round 17. Source: BasketNews"),
+    ("fit", dict(status="out", rounds=(17,), reason="injury", injury_type=None),
+     "\U0001f6a8 Shane Hunter (Partizan) is Out for round 17. Source: BasketNews"),
+    ("out", None, "\u2705 Shane Hunter (Partizan) is no longer on the injury report. Source: BasketNews"),
+    ("out", dict(status="expected", rounds=(18, 19), reason="injury", injury_type="Knee"),
+     "\u2705 Shane Hunter (Partizan) is listed as expected to play in round 18. Source: BasketNews"),
+]
+
+
+@pytest.mark.parametrize(("before", "fields", "line"), POSTS)
+def test_each_kind_of_item_gets_its_post_line(before, fields, line):
+    entries = [] if fields is None else [entry("005985", **fields)]
+    doc = feed(previous({"005985": row(before)}), entries)
+
+    (item,) = doc["items"]
+    assert item["post_text"] == line
+
+
+def test_a_post_line_leaves_out_the_round_and_the_source_the_item_does_not_have():
+    stored = feed(previous({"005985": row("fit")}), [entry("005985", "out")])["items"][0]
+    bare = {**stored, "id": "20261205T070000Z-005985", "seen_at": EARLIER, "round": None, "reason": None,
+            "injury_type": None, "source": None}
+    back = {**bare, "id": "20261205T060000Z-005985", "from": "out", "to": "expected", "kind": "back"}
+
+    doc = feed(previous({"005985": row("out")}, [bare, back]), [entry("005985", "out")])
+
+    assert [i["post_text"] for i in doc["items"]] == [
+        "\U0001f6a8 Shane Hunter (Partizan) is Out.",
+        "\u2705 Shane Hunter (Partizan) is listed as expected to play.",
+    ]
+
+
+def test_a_club_not_in_clubs_json_is_named_by_its_code():
+    doc = feed(previous({"005985": row("fit", "XYZ")}), [entry("005985", "out", club="XYZ", rounds=(17,))],
+               people=(player("005985", "Shane Hunter", "XYZ"),))
+
+    assert doc["items"][0]["post_text"].startswith("\U0001f6a8 Shane Hunter (XYZ) is Out for round 17")
+
+
+def test_the_page_link_is_his_player_page_and_null_once_he_is_gone():
+    stored = feed(previous({"005985": row("fit")}), [entry("005985", "out")])["items"][0]
+    gone = {**stored, "id": "20261205T070000Z-999999", "seen_at": EARLIER, "player_code": "999999",
+            "player_name": "Gone Player"}
+
+    doc = feed(previous({"005985": row("out")}, [gone]), [entry("005985", "out")])
+
+    (item,) = doc["items"]
+    assert item["page_url"] is None
+    assert item["post_text"].startswith("\U0001f6a8 Gone Player (Partizan) is Out")
+    assert stored["page_url"] == "https://eurofantasyhoops.com/player/shane-hunter/"
+
+
+def test_items_of_a_file_written_before_the_post_fields_are_read_and_gain_them(tmp_path):
+    stored = feed(previous({"005985": row("fit")}), [entry("005985", "out", rounds=(17,))])["items"][0]
+    older = {k: v for k, v in stored.items() if k not in ("image", "post_text", "page_url")}
+    older = {**older, "id": "20261205T070000Z-005985", "seen_at": EARLIER}
+    path = tmp_path / "news.json"
+    path.write_text(json.dumps({"generated_at": EARLIER, "statuses": {"005985": row("out")}, "items": [older]}),
+                    encoding="utf-8")
+
+    before, why = news_feed.read_previous(str(path))
+    assert why is None
+    doc = feed(before, [entry("005985", "out", rounds=(17,))])
+
+    (item,) = doc["items"]
+    assert item == {**older, "image": None, "post_text": stored["post_text"], "page_url": stored["page_url"]}
 
 
 # --- Reading the previous state -----------------------------------------------------------------
@@ -356,15 +442,16 @@ def test_the_command_drops_a_new_item_whose_status_is_not_the_players_and_warns(
     from elfantasy import accuracy
     real = news_feed.build
 
-    def wrong(previous, players, injuries, now):
+    def wrong(previous, players, injuries, now, clubs):
         """The real feed with one item of this run whose status is not the player's."""
-        doc = real(previous, players, injuries, now)
+        doc = real(previous, players, injuries, now, clubs)
         code = next(iter(doc["statuses"]))
         doc["items"] = [{
             "id": "X-" + code, "seen_at": doc["generated_at"], "player_code": code, "player_name": "Someone",
             "club": doc["statuses"][code]["club"], "from": "fit",
             "to": "gtd" if doc["statuses"][code]["status"] != "gtd" else "out", "kind": "new", "big": True,
             "round": None, "reason": None, "injury_type": None, "note": None, "source": None,
+            "image": None, "post_text": "\U0001f6a8 Someone is Out.", "page_url": None,
         }]
         return doc
 

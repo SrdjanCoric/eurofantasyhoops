@@ -1,5 +1,6 @@
-// Player photos and club crests. `elfantasy site-data` downloads them into the data folder; the
-// build only copies the ones the data names into out/, and never touches the network. Imported by
+// Player photos, club crests and the news items' pictures for X. `elfantasy site-data` saves them
+// into the data folder; the build only copies the ones the data names into out/, and never touches
+// the network. Imported by
 // the build scripts, which Node runs directly, so this module imports only Node built-ins and
 // packages.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
@@ -35,7 +36,8 @@ function namedImages(dataDir: string): string[] {
     p.thumb_file,
   ]);
   const crests = (read("clubs.json").clubs as { crest_file: string | null }[]).map((c) => c.crest_file);
-  return [...photos, ...crests].filter((file): file is string => file !== null);
+  const news = (read("news.json").items as { image: string | null }[]).map((item) => item.image);
+  return [...photos, ...crests, ...news].filter((file): file is string => file !== null);
 }
 
 /**

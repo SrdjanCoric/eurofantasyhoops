@@ -662,8 +662,8 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     from datetime import date, datetime, timezone
     from pathlib import Path
 
-    from . import (accuracy, box_scores, domestic, earlier_seasons, identity, injury_list, news_feed, onoff_files,
-                   overrides, playbyplay, shot_map, shots, site_data, site_images)
+    from . import (accuracy, box_scores, domestic, earlier_seasons, identity, injury_list, news_feed, news_images,
+                   onoff_files, overrides, playbyplay, shot_map, shots, site_data, site_images)
 
     try:
         images = site_images.enabled()
@@ -718,7 +718,8 @@ def cmd_site_data(args: argparse.Namespace) -> int:
         sources, exceptions = accuracy.sources(state, now.date(), found, identity_doc), accuracy.load_exceptions()
         warnings = accuracy.run(files, sources, exceptions, rebuild=rebuild)
         # Built from the list as the checks left it, so its statuses are the ones injuries.json shows.
-        files[news_feed.FILE] = news_feed.build(previous_news, files["players.json"], files["injuries.json"], now)
+        files[news_feed.FILE] = news_feed.build(previous_news, files["players.json"], files["injuries.json"], now,
+                                                   files["clubs.json"])
         warnings += accuracy.run(files, sources, exceptions, checks=(accuracy.news_items,))
         warnings = [*links.warnings, *warnings]
         files[accuracy.WARNINGS_FILE] = {"warnings": warnings}
@@ -736,6 +737,7 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     out = Path(args.out)
     if images:
         saved, failed = site_images.save(files, state, out, lambda line: print(line, file=sys.stderr))
+        drawn, not_drawn = news_images.save(files, out, lambda line: print(line, file=sys.stderr))
     site_data.write(files, out)
     per_player = [name for name in files if name.startswith(site_data.PLAYER_FOLDER)]
     per_game = [name for name in files if name.startswith(box_scores.FOLDER)]
@@ -753,6 +755,7 @@ def cmd_site_data(args: argparse.Namespace) -> int:
     )
     if images:
         console.print(f"Images: {saved} saved, {failed} failed", soft_wrap=True)
+        console.print(f"News images: {drawn} drawn, {not_drawn} failed", soft_wrap=True)
     return 0
 
 

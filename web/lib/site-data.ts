@@ -706,6 +706,12 @@ export type NewsItem = {
   injury_type: string | null;
   note: string | null;
   source: { name: string; url: string | null } | null;
+  /** The item's picture for X (images/news/<id>.png); null when it was not drawn. */
+  image: string | null;
+  /** One factual line ready for X. */
+  post_text: string;
+  /** His player page; null when he is no longer in players.json. */
+  page_url: string | null;
 };
 /** news.json: the feed of injury status changes, newest first. Its `statuses` are only read by the next export. */
 export type NewsData = { generated_at: string; items: NewsItem[] };

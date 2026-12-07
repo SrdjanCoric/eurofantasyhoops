@@ -24,7 +24,7 @@ elfantasy = "elfantasy.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-elfantasy = ["report_template.html"]
+elfantasy = ["report_template.html", "fonts/*.woff", "fonts/LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

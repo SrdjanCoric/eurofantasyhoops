@@ -4,6 +4,11 @@ Each run compares the injury list it just built with the statuses of the ``news.
 published last time (``--previous-news``), and writes the changes as items in front of the earlier
 items. A player is his league code in ``players.json``; his status is his ``injuries.json`` status,
 or ``fit`` when the list has no entry for him. Only out, doubtful and game-time decision make news.
+
+Every item, this run's and the carried ones, also gets ``post_text`` (one factual line ready for
+X), ``page_url`` (his player page) and ``image`` (null here; :mod:`.news_images` fills it in when
+it draws the item's picture). They are made again on every run from the item's own fields, so an
+item of a file written before they existed gains them, and a player who has left loses his link.
 """
 
 from __future__ import annotations
@@ -29,6 +34,19 @@ TIMEOUT = 20
 NEWS = ("out", "doubtful", "gtd")
 _BACK = (FIT, "expected")
 _SCHEMA = SCHEMAS / "news.schema.json"
+#: The item fields each run makes again; a previous file without them is still read.
+MADE_EACH_RUN = ("image", "post_text", "page_url")
+SITE = "https://eurofantasyhoops.com"
+_IS = {"out": "is Out", "doubtful": "is Doubtful", "gtd": "is a game-time decision"}
+_WHY = {"illness": "illness", "coach": "coach's decision"}
+
+
+def _previous_schema() -> dict:
+    """The published schema without :data:`MADE_EACH_RUN` among an item's required fields."""
+    schema = json.loads(_SCHEMA.read_text(encoding="utf-8"))
+    item = schema["properties"]["items"]["items"]
+    item["required"] = [name for name in item["required"] if name not in MADE_EACH_RUN]
+    return schema
 
 
 def read_previous(where: str | None) -> tuple[dict | None, str | None]:
@@ -52,7 +70,7 @@ def read_previous(where: str | None) -> tuple[dict | None, str | None]:
         doc = json.loads(text)
     except ValueError as error:
         return None, f"{where} is not valid JSON: {error}"
-    problem = next(Draft202012Validator(json.loads(_SCHEMA.read_text(encoding="utf-8"))).iter_errors(doc), None)
+    problem = next(Draft202012Validator(_previous_schema()).iter_errors(doc), None)
     if problem is not None:
         return None, f"{where} does not match the news.json schema: {problem.json_path}: {problem.message}"
     return doc, None
@@ -115,6 +133,40 @@ def _item(now: str, player: dict, before: dict, after: dict, entry: dict | None,
     }
 
 
+def post_text(item: dict, club_name: str) -> str:
+    """The item's line for X, from its own fields and its club's ``club_name``; a part whose field
+    the item lacks (round, reason, source) is left out."""
+    who = f"{item['player_name']} ({club_name})"
+    if item["kind"] == "back":
+        if item["to"] == FIT:
+            line = f"\u2705 {who} is no longer on the injury report"
+        else:
+            line = f"\u2705 {who} is listed as expected to play"
+            if item["round"] is not None:
+                line += f" in round {item['round']}"
+    else:
+        line = f"\U0001f6a8 {who} {_IS[item['to']]}"
+        if item["round"] is not None:
+            line += f" for round {item['round']}"
+        why = item["injury_type"].lower() if item["injury_type"] else _WHY.get(item["reason"])
+        if why:
+            line += f" \u2014 {why}"
+    line += "."
+    if item["source"] is not None:
+        line += f" Source: {item['source']['name']}"
+    return line
+
+
+def _made_each_run(item: dict, slugs: dict[str, str], club_names: dict[str, str]) -> dict:
+    slug = slugs.get(item["player_code"])
+    return {
+        **{key: value for key, value in item.items() if key not in MADE_EACH_RUN},
+        "image": None,
+        "post_text": post_text(item, club_names.get(item["club"], item["club"])),
+        "page_url": None if slug is None else f"{SITE}/player/{slug}/",
+    }
+
+
 def new_items(doc: dict) -> list[dict]:
     """The items of ``doc`` found by the run that wrote it."""
     return [item for item in doc["items"] if item["seen_at"] == doc["generated_at"]]
@@ -124,9 +176,9 @@ def _seen(item: dict) -> datetime:
     return datetime.strptime(item["seen_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
-def build(previous: dict | None, players: dict, injuries: dict, now: datetime) -> dict:
+def build(previous: dict | None, players: dict, injuries: dict, now: datetime, clubs: dict) -> dict:
     """``news.json`` for this run: ``previous`` is the last published file, ``None`` for a new
-    baseline (no items, this run's statuses only)."""
+    baseline (no items, this run's statuses only); ``clubs`` is this run's ``clubs.json``."""
     now = now.replace(microsecond=0)
     generated_at = _utc(now)
     after = statuses(players, injuries)
@@ -144,4 +196,7 @@ def build(previous: dict | None, players: dict, injuries: dict, now: datetime) -
             new.append(_item(generated_at, player, before, after[code], listed.get(code), *found))
     new.sort(key=lambda item: (_name_key(item["player_name"]), item["player_code"]))
     kept = [item for item in previous["items"] if now - _seen(item) <= KEEP]
-    return {"generated_at": generated_at, "statuses": after, "items": [*new, *kept]}
+    slugs = {player["code"]: player["slug"] for player in players["players"]}
+    club_names = {club["code"]: club["short_name"] for club in clubs["clubs"]}
+    items = [_made_each_run(item, slugs, club_names) for item in [*new, *kept]]
+    return {"generated_at": generated_at, "statuses": after, "items": items}

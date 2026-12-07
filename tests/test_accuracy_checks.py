@@ -608,7 +608,7 @@ def with_news(files: dict) -> dict:
                "injury_type": None, "note": None, "source": None}
     previous = {"generated_at": "2026-11-01T07:00:00Z", "statuses": before, "items": [earlier]}
     files[news_feed.FILE] = news_feed.build(previous, files["players.json"], files["injuries.json"],
-                                            datetime(2026, 11, 20, 7, 0, tzinfo=timezone.utc))
+                                            datetime(2026, 11, 20, 7, 0, tzinfo=timezone.utc), files["clubs.json"])
     return files[news_feed.FILE]
 
 

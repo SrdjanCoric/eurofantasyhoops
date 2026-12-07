@@ -29,7 +29,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "seen_at", "player_code", "player_name", "club", "from", "to", "kind", "big", "round", "reason", "injury_type", "note", "source"],
+        "required": ["id", "seen_at", "player_code", "player_name", "club", "from", "to", "kind", "big", "round", "reason", "injury_type", "note", "source", "image", "post_text", "page_url"],
         "properties": {
           "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$", "description": "The run time and the player code, e.g. 20261206T070000Z-005985; never changes."},
           "seen_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "The time of the run that found the change, UTC."},
@@ -44,7 +44,10 @@
           "reason": {"enum": ["injury", "illness", "coach", "none", null], "description": "The new entry's reason; null for Back to fit."},
           "injury_type": {"type": ["string", "null"], "description": "The new entry's injury label; null when it gives none, and for Back to fit."},
           "note": {"type": ["string", "null"], "minLength": 1, "description": "The new entry's note; null for Back to fit."},
-          "source": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/source"}], "description": "The new entry's deciding source; for Back to fit, the source of his previous status; null when none is known."}
+          "source": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/source"}], "description": "The new entry's deciding source; for Back to fit, the source of his previous status; null when none is known."},
+          "image": {"type": ["string", "null"], "pattern": "^images/news/[A-Za-z0-9-]+\\.png$", "description": "The item's 1200 x 675 picture for X, relative to the data folder (images/news/<id>.png); null when this run did not draw it (EFH_IMAGES=off, or the drawing failed). Made again on every run."},
+          "post_text": {"type": "string", "minLength": 1, "description": "One short factual line for X, from the item's own fields and its club's clubs.json short name. Made again on every run."},
+          "page_url": {"type": ["string", "null"], "pattern": "^https://eurofantasyhoops\\.com/player/[a-z0-9-]+/$", "description": "His player page; null when he is no longer in players.json. Made again on every run."}
         }
       }
     }
