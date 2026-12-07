@@ -1,8 +1,9 @@
 {
   "_comment": [
-    "Injury status changes that no run of the news feed saw as a change, added by hand with",
-    "the time the site first showed the new status. A run with a previous news.json adds each",
-    "one it does not already carry; each drops out 30 days after its seen_at."
+    "Injury status changes that no run of the news feed saw as a change, added by hand and",
+    "dated to when a source first reported the new status (or, failing that, when the site",
+    "first showed it). A run with a previous news.json adds each one it does not already",
+    "carry; each drops out 30 days after its seen_at."
   ],
   "items": [
     {
@@ -19,6 +20,424 @@
       "reason": "injury",
       "injury_type": "Ankle injury",
       "note": "Ankle injury. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-003733",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "003733",
+      "player_name": "Alberto Abalde",
+      "club": "MAD",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "none",
+      "injury_type": null,
+      "note": "Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-008829",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "008829",
+      "player_name": "Alec Peters",
+      "club": "MIL",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Psoas injury",
+      "note": "Psoas injury. Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-013402",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "013402",
+      "player_name": "Antonio Blakeney",
+      "club": "HTA",
+      "from": "fit",
+      "to": "doubtful",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Knee discomfort",
+      "note": "Knee discomfort. Doubtful for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-014738",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "014738",
+      "player_name": "Bo Klintman",
+      "club": "VIR",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Left ankle sprain",
+      "note": "Left ankle sprain. Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-012096",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "012096",
+      "player_name": "Bruno Caboclo",
+      "club": "HTA",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Minor calf tear",
+      "note": "Minor calf tear. Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-012201",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "012201",
+      "player_name": "Chima Moneke",
+      "club": "RED",
+      "from": "fit",
+      "to": "gtd",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Rib injury",
+      "note": "Rib injury. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-010568",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "010568",
+      "player_name": "Chris Jones",
+      "club": "RED",
+      "from": "unknown",
+      "to": "doubtful",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "none",
+      "injury_type": null,
+      "note": "Doubtful for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-003458",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "003458",
+      "player_name": "Davis Bertans",
+      "club": "DUB",
+      "from": "doubtful",
+      "to": "out",
+      "kind": "now",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Hamstring injury",
+      "note": "Hamstring injury. Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-008161",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "008161",
+      "player_name": "Juhann Begarin",
+      "club": "ASV",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "none",
+      "injury_type": null,
+      "note": "Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-011284",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "011284",
+      "player_name": "Kenneth Faried",
+      "club": "BAS",
+      "from": "expected",
+      "to": "gtd",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Left thigh injury",
+      "note": "Left thigh injury. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-007866",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "007866",
+      "player_name": "Konstantinos Mitoglou",
+      "club": "PAN",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Groin injury",
+      "note": "Groin injury. Out of round 16. Out for 2–3 weeks.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-014009",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "014009",
+      "player_name": "Lamar Stevens",
+      "club": "PAR",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Calf strain",
+      "note": "Calf strain. Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-012707",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "012707",
+      "player_name": "Marcus Carr",
+      "club": "VIR",
+      "from": "unknown",
+      "to": "gtd",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Left hand injury",
+      "note": "Left hand injury. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-003091",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "003091",
+      "player_name": "Metecan Birsen",
+      "club": "BES",
+      "from": "fit",
+      "to": "gtd",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Neck injury",
+      "note": "Neck injury. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-010391",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "010391",
+      "player_name": "Nick Weiler-Babb",
+      "club": "RED",
+      "from": "fit",
+      "to": "gtd",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "illness",
+      "injury_type": null,
+      "note": "Illness. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-007982",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "007982",
+      "player_name": "Nigel Williams-Goss",
+      "club": "ZAL",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Hamstring injury",
+      "note": "Hamstring injury. Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-005713",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "005713",
+      "player_name": "Rodions Kurucs",
+      "club": "BAS",
+      "from": "unknown",
+      "to": "gtd",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "illness",
+      "injury_type": null,
+      "note": "Illness. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-007230",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "007230",
+      "player_name": "Tadas Sedekerskis",
+      "club": "BAS",
+      "from": "expected",
+      "to": "gtd",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Thigh injury",
+      "note": "Thigh injury. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-007027",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "007027",
+      "player_name": "Theo Maledon",
+      "club": "MAD",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Knee injury",
+      "note": "Knee injury. Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-013367",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "013367",
+      "player_name": "Trent Forrest",
+      "club": "ULK",
+      "from": "unknown",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "none",
+      "injury_type": null,
+      "note": "Out with no return date.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-011981",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "011981",
+      "player_name": "Tyrique Jones",
+      "club": "OLY",
+      "from": "fit",
+      "to": "gtd",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Knee injury",
+      "note": "Knee injury. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    },
+    {
+      "id": "20261206T133231Z-015143",
+      "seen_at": "2026-12-06T13:32:31Z",
+      "player_code": "015143",
+      "player_name": "Tyson Etienne",
+      "club": "PRS",
+      "from": "fit",
+      "to": "out",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Little finger fracture",
+      "note": "Little finger fracture. Out of rounds 16–22. Expected back in late January 2027.",
       "source": {
         "name": "Basketballsphere",
         "url": "https://basketballsphere.com/en/injuries/euroleague/"
