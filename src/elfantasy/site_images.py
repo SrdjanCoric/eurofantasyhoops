@@ -6,6 +6,10 @@ photo must not block a site update. The files come from another party and are se
 our site, so only ``https://`` addresses and PNG, JPEG or WebP files up to 10 MB are kept
 (SVG can carry scripts). The site build reads the same ``EFH_IMAGES`` setting.
 
+Each downloaded image is also kept in the package's download folder (``ELFANTASY_CACHE``) under
+its address. A later run copies the kept file instead of downloading it again: a kept image is never
+refreshed while its address stays the same. A failed download keeps nothing, so it is tried again.
+
 Each saved player photo also gets a 128 x 128 WebP thumbnail of the head and shoulders for the
 site's small pictures (:func:`make_thumbnail`). A photo that cannot be read or cropped gets none:
 a warning and a ``null`` ``thumb_file``, and the full photo stands in.
@@ -13,7 +17,9 @@ a warning and a ``null`` ``thumb_file``, and the full photo stands in.
 
 from __future__ import annotations
 
+import hashlib
 import os
+import shutil
 import tempfile
 from pathlib import Path
 from typing import Callable, Mapping
@@ -97,6 +103,48 @@ def _download(url: str, folder: Path, stem: str) -> Path:
         answer.close()
 
 
+def _kept_stem(url: str) -> str:
+    return hashlib.sha256(url.encode()).hexdigest()[:32]
+
+
+def _kept(url: str) -> Path | None:
+    """The image kept for ``url`` in the download folder, or None."""
+    folder = config.CACHE_DIR / "images"
+    for extension in TYPES.values():
+        path = folder / f"{_kept_stem(url)}.{extension}"
+        if path.is_file():
+            return path
+    return None
+
+
+def _copy(source: Path, folder: Path, name: str) -> Path:
+    """Copy ``source`` to ``folder/name`` through a temporary name, so the copy is whole or absent."""
+    folder.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(prefix=f".{name}.", suffix=".part", dir=folder)
+    os.close(handle)
+    try:
+        shutil.copyfile(source, temporary)
+        target = folder / name
+        os.replace(temporary, target)
+        return target
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def _fetch(url: str, folder: Path, stem: str) -> Path:
+    """Save ``url`` as ``folder/<stem>.<ext>`` from the kept copy when there is one; otherwise
+    download it and keep it. Raise :class:`_Failed` with the reason."""
+    kept = _kept(url)
+    if kept is not None:
+        target = _copy(kept, folder, f"{stem}{kept.suffix}")
+        http.counts.kept += 1
+        return target
+    target = _download(url, folder, stem)
+    _copy(target, config.CACHE_DIR / "images", f"{_kept_stem(url)}{target.suffix}")
+    return target
+
+
 def crop_box(width: int, height: int) -> tuple[int, int, int, int]:
     """The head-and-shoulders square of a photo: 26 %-74 % of the width, from 1 % of the height
     down by the same length (48 % of the width). Every league photo has the same framing."""
@@ -154,7 +202,7 @@ def save(
         if not url:
             continue
         try:
-            target = _download(url, out / "images" / folder, stem)
+            target = _fetch(url, out / "images" / folder, stem)
         except _Failed as reason:
             failed += 1
             warn(f"Image not saved for {kind} {row['code']}: {reason}")

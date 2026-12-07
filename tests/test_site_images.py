@@ -16,7 +16,7 @@ import pytest
 import requests
 from PIL import Image
 
-from elfantasy import injury_list, site_data
+from elfantasy import config, http, injury_list, site_data
 from test_site_data import FILES, REPO, TOP_LEVEL, League, league, read, run, snapshot, without_club  # noqa: F401
 
 def _small_png() -> bytes:
@@ -72,9 +72,11 @@ class Server:
 
 
 @pytest.fixture
-def server(monkeypatch, league) -> Server:
+def server(monkeypatch, league, tmp_path_factory) -> Server:
     served = Server()
     monkeypatch.setattr(requests.Session, "request", served.request)
+    # An empty download folder, so no image kept by a real run or another test is used.
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path_factory.mktemp("download-folder"))
 
     def no_report(ttl=None):
         raise OSError("the injury report is not served in these tests")
@@ -111,7 +113,8 @@ def club(out: Path, code: str) -> dict:
 
 
 def warnings(capsys) -> list[str]:
-    return [line for line in capsys.readouterr().err.splitlines() if line.strip()]
+    """The error output's lines but the closing ``network:`` line."""
+    return [line for line in capsys.readouterr().err.splitlines() if line.strip() and not line.startswith("network: ")]
 
 
 # A rostered player and a club whose sample rows carry an image address.
@@ -259,6 +262,84 @@ def test_the_closing_line_counts_saved_and_failed_images(server, league, tmp_pat
     assert "Images: 86 saved, 2 failed" in out
 
 
+# --- Images kept in the download folder between runs ------------------------------------
+
+
+def kept_images() -> list[Path]:
+    folder = config.CACHE_DIR / "images"
+    return sorted(folder.iterdir()) if folder.exists() else []
+
+
+def forget_kept_images() -> None:
+    for path in kept_images():
+        path.unlink()
+
+
+def test_a_kept_image_is_copied_into_the_output_and_not_downloaded_again(server, league, tmp_path):
+    server.answers[crest_url(league, CLUB)] = lambda: response(b"webp bytes", kind="image/webp")
+    assert run(tmp_path / "first") == 0
+    assert len(kept_images()) == len(server.asked) == 69 + 20
+    server.asked.clear()
+
+    assert run(tmp_path / "second") == 0
+
+    assert server.asked == []
+    assert read(tmp_path / "second", "players") == read(tmp_path / "first", "players")
+    assert read(tmp_path / "second", "clubs") == read(tmp_path / "first", "clubs")
+    assert club(tmp_path / "second", CLUB)["crest_file"] == "images/clubs/oly.webp"
+    assert (tmp_path / "second" / "images" / "clubs" / "oly.webp").read_bytes() == b"webp bytes"
+    first = sorted(p.relative_to(tmp_path / "first") for p in (tmp_path / "first" / "images").rglob("*"))
+    second = sorted(p.relative_to(tmp_path / "second") for p in (tmp_path / "second" / "images").rglob("*"))
+    assert second == first
+    assert (tmp_path / "second" / player(tmp_path / "second", PLAYER)["photo_file"]).read_bytes() == PNG
+
+
+def test_a_kept_image_counts_as_answered_from_a_kept_copy(server, league, tmp_path, capsys):
+    assert run(tmp_path / "first") == 0
+    capsys.readouterr()
+
+    assert run(tmp_path / "second") == 0
+
+    assert capsys.readouterr().err.splitlines()[-1].startswith("network: 0 requests, ")
+    assert http.counts.kept >= 69 + 20
+
+
+def test_a_new_address_is_downloaded_even_when_the_old_one_is_kept(server, league, tmp_path):
+    assert run(tmp_path / "first") == 0
+    server.asked.clear()
+    feed_club(league, CLUB)["images"]["crest"] = "https://media.example/new-crest.png"
+    server.answers["https://media.example/new-crest.png"] = lambda: response(b"new crest")
+
+    assert run(tmp_path / "second") == 0
+
+    assert server.asked == ["https://media.example/new-crest.png"]
+    assert (tmp_path / "second" / "images" / "clubs" / "oly.png").read_bytes() == b"new crest"
+
+
+def test_a_failed_image_is_not_kept_and_is_tried_again_next_run(server, league, tmp_path):
+    server.answers[photo_url(league, PLAYER)] = lambda: response(status=404, reason="Not Found")
+    assert run(tmp_path / "first") == 0
+    assert len(kept_images()) == 69 + 20 - 1
+    server.answers.pop(photo_url(league, PLAYER))
+    server.asked.clear()
+
+    assert run(tmp_path / "second") == 0
+
+    assert server.asked == [photo_url(league, PLAYER)]
+    assert player(tmp_path / "second", PLAYER)["photo_file"] == f"images/players/{PLAYER}.png"
+    assert len(kept_images()) == 69 + 20
+
+
+def test_a_refused_type_or_partial_download_leaves_nothing_in_the_download_folder(server, league, tmp_path):
+    server.answers[photo_url(league, PLAYER)] = lambda: response(b"<svg/>", kind="image/svg+xml")
+    server.answers[crest_url(league, CLUB)] = requests.Timeout("slow")
+
+    assert run(tmp_path) == 0
+
+    assert len(kept_images()) == 69 + 20 - 2
+    assert all(not p.name.startswith(".") for p in kept_images())
+
+
 # --- Earlier runs, partial files and refusals ----------------------------------------
 
 
@@ -269,6 +350,7 @@ def test_a_failed_download_keeps_the_good_file_from_an_earlier_run_and_leaves_no
     good = tmp_path / "images" / "players" / f"{PLAYER}.png"
     assert good.read_bytes() == PNG
 
+    forget_kept_images()
     server.answers[photo_url(league, PLAYER)] = lambda: response(b"x" * (10 * MB + 1))
     assert run(tmp_path) == 0
 

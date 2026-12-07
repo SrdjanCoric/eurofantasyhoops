@@ -229,7 +229,7 @@ cannot outweigh a season of real games.
 | `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
 | `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file. With `--write`, first writes the links the site export makes by itself into that file |
 | `elfantasy round-points [--cached-only]` | Writes the fantasy game's own points per round for every linked player and head coach to `data/fantasy-round-points.json`, which a build with no token (the deploy) reads; from the cache, then the game when a token is set. `--cached-only` uses only the cached answers and never reads the token |
-| `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; runs the accuracy checks (see **Accuracy checks** under Site) and writes their warnings to `accuracy-warnings.json`; writes nothing when a check fails; changes no tracked file |
+| `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; runs the accuracy checks (see **Accuracy checks** under Site) and writes their warnings to `accuracy-warnings.json`; writes nothing when a check fails; changes no tracked file; ends, also after a failure, with `network: <n> requests, <m> answered from kept copies` on its error output (requests really sent, images and retries included, and reads answered from the cache) |
 | `elfantasy site-data --out <dir> --previous-news <path or https URL>` | The same, and the news feed `news.json` lists the injury status changes since the `news.json` given (the one the site published last time, `https://eurofantasyhoops.com/data/news.json`); without it, or when it cannot be read, the feed starts a new baseline with no items (see **The news feed** under The site's injury list) |
 | `elfantasy earlier-seasons` | Loads the box scores of the earlier seasons into the cache and prints, per season, games, games played, box scores read and missing, and player lines; changes no tracked file. Run it once before the first `elfantasy site-data`, which needs the earlier seasons |
 
@@ -942,16 +942,20 @@ it was. The run's summary page names the commit, how long each step took and, on
 address Cloudflare gave the new version. The run has a 60-minute limit and does not run the
 tests again: the checks already passed for that commit.
 
-**The league cache.** The data build keeps the league feed's answers between deploys in a GitHub
-Actions cache (`league-cache-…`): it starts from the newest one and saves what it read at the end,
-also when it failed or ran out of time, so the next run carries on from there. It holds only
-public pages; the deploy has no fantasy-game token. Each answer keeps its time, so the same
-freshness rules apply as on a laptop: games more than two days old are kept for a year; newer
-games, the schedule, rosters and injury pages are asked again after 6 hours; and an injury page
-that cannot be read is never replaced by an old copy. The build asks the
-feed at most every 2 seconds, under its rate limit, so the **first deploy is slow, about 30
-minutes**; later ones reuse the cache and take a few minutes. To start from an empty cache, delete
-the `league-cache-…` entries on the repository's "Actions" tab → "Caches" page. When the data build writes accuracy
+**The league cache.** Between runs the deploy keeps the package's download folder, with every
+league answer, player photo and club crest it read, in a GitHub Actions cache (`league-cache-…`).
+If GitHub drops it, nothing breaks: the next run reads everything again and is only slow. Each run
+starts from the newest one and saves what it read at the end, also when it failed or ran out of
+time, so the next run carries on from there; a small third job then deletes the older ones, so the
+repository stays under GitHub's 10 GB cache limit. It holds only public pages and images: the
+deploy has no fantasy-game token, and the run refuses to save a folder holding a `dunkest-token`
+file. The data build follows the normal freshness rules for kept answers, so the injury
+reports, the schedule and new games are read again once their kept copies are old. Its last output line,
+`network: <n> requests, <m> answered from kept copies`, is repeated on the run's summary page.
+The build asks the feed at most every 2 seconds, under its rate limit, so the **first deploy is
+slow, about 30 minutes**; later ones reuse the cache and take a few minutes. To start from an
+empty cache, delete the `league-cache-…` entries on the repository's "Actions" tab → "Caches"
+page. When the data build writes accuracy
 warnings, the summary lists them and a small second job opens or updates one GitHub issue,
 "Accuracy warnings". The deploy goes ahead either way.
 
@@ -1025,6 +1029,9 @@ python3 -m venv .venv
 
 Responses are cached on disk for six hours (`ELFANTASY_CACHE`,
 `ELFANTASY_CACHE_TTL`); a stale entry is served if a source is down.
+`ELFANTASY_CACHE_ANY_AGE=1` uses every cached response however old and fetches only what is
+missing (`0` or not set: the normal lifetimes). Player photos and club crests are kept in the same
+folder under their address and downloaded again only when the address changes.
 
 ## Layout
 

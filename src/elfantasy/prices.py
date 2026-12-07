@@ -176,7 +176,7 @@ def player_round_scores(
                             "cached copies and %s are used; other lines follow the box score",
                             type(exc).__name__, ROUND_POINTS.name)
         if text is None and path.exists():
-            text = path.read_text(encoding="utf-8")
+            text = http.read_kept(path)
         rounds = dict(saved.get(player, {}))
         if text is not None:
             rounds.update(round_scores(json.loads(text)))

@@ -657,7 +657,18 @@ def cmd_identity_check(args: argparse.Namespace) -> int:
 
 
 def cmd_site_data(args: argparse.Namespace) -> int:
-    """Write the data files the public site is built from; changes no tracked file."""
+    """Write the data files the public site is built from; changes no tracked file. Ends, also
+    after a failure, with the ``network:`` line on the error output (:data:`http.counts`)."""
+    from . import http
+
+    http.reset_counts()
+    try:
+        return _site_data(args)
+    finally:
+        print(http.counts.line(), file=sys.stderr)
+
+
+def _site_data(args: argparse.Namespace) -> int:
     import dataclasses
     from datetime import date, datetime, timezone
     from pathlib import Path
@@ -898,8 +909,13 @@ def main(argv: list[str] | None = None) -> int:
         level=logging.INFO if args.verbose else logging.WARNING,
         format="%(levelname)s %(name)s: %(message)s",
     )
-    from . import identity
+    from . import http, identity
 
+    try:
+        http.any_age()
+    except http.SettingError as error:
+        print(error, file=sys.stderr)
+        return 1
     try:
         return args.func(args)
     except identity.FileProblem as error:

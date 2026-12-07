@@ -11,8 +11,9 @@ on:
     types: [completed]
     branches: [main]
   # Called by the scheduled jobs of this repository, which pass the four secrets below by name.
-  # The calling job must grant `permissions: contents: read` and `issues: write` (the
-  # accuracy-warnings job below needs the second); without it GitHub refuses to start the caller.
+  # The calling job must grant `permissions: contents: read`, `issues: write` (the
+  # accuracy-warnings job below needs it) and `actions: write` (the prune-league-cache job below
+  # needs it); without them GitHub refuses to start the caller.
   workflow_call:
     inputs:
       refresh:
@@ -65,6 +66,7 @@ jobs:
         shell: bash
     outputs:
       warnings: ${{ steps.warnings.outputs.count }}
+      cache-saved: ${{ steps.save.outcome == 'success' }}
     steps:
       # Before anything is checked out: the run must be on main and the commit on main's history.
       - name: Decide the commit to build
@@ -127,10 +129,10 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
 
-      # The league feed's answers kept from earlier deploys: the newest saved cache of this branch.
-      # It holds only pages read from public sites; the deploy has no fantasy-game token, so none is
-      # ever written into it. Each answer keeps its file time, so the code's own freshness rules
-      # decide, as on a laptop, which answers are reused and which are asked for again.
+      # The league feed's answers, player photos and club crests kept from earlier deploys: the
+      # newest saved cache of this branch. None found (the first run, or GitHub dropped it) only
+      # means a slow run that reads everything. It holds only pages and images read from public
+      # sites; the deploy has no fantasy-game token, and the check before the save refuses one.
       - name: Restore the league cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -145,22 +147,43 @@ jobs:
       # leaves room for the cache to be saved when it runs out.
       # Installed in place because the package reads data/ and schemas/ from the checkout. The tests
       # are not run again: the checks already passed for this commit or for its push to main.
+      # Kept answers follow the code's normal freshness rules, so every deploy reads the injury
+      # reports, the schedule and new games again once their kept copies are old. The command's
+      # closing "network:" line goes to the summary, also when it failed.
       - name: 2. Build the site data
+        id: data
         timeout-minutes: 45
         env:
           ELFANTASY_CACHE: ${{ runner.temp }}/league-cache
           ELFANTASY_REQUEST_SPACING: "2"
         run: |
           python -m pip install -e .
-          elfantasy site-data --out "$RUNNER_TEMP/site-data" --previous-news https://eurofantasyhoops.com/data/news.json
-          echo "- 2. Build the site data: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          elfantasy site-data --out "$RUNNER_TEMP/site-data" --previous-news https://eurofantasyhoops.com/data/news.json 2>&1 | tee "$RUNNER_TEMP/site-data.log" || status=$?
+          network="$(grep -E '^network: ' "$RUNNER_TEMP/site-data.log" | tail -n 1 || true)"
+          echo "- 2. Build the site data: $(( $(date +%s) - STAGE_START )) s, ${network:-no network line}" >> "$GITHUB_STEP_SUMMARY"
           echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
+          exit "$status"
+
+      # The fantasy-game token must never enter the saved cache. The deploy never has it; this
+      # guards against a later change writing the token file there. Looked for by name only.
+      - name: Check the league cache holds no token file
+        id: guard
+        if: always() && steps.data.outcome != 'skipped'
+        env:
+          LEAGUE_CACHE: ${{ runner.temp }}/league-cache
+        run: |
+          if [ -d "$LEAGUE_CACHE" ] && [ -n "$(find "$LEAGUE_CACHE" -name dunkest-token -print -quit)" ]; then
+            echo "::error::The league cache holds a file named dunkest-token; the cache was not saved."
+            exit 1
+          fi
 
       # Saved even when step 2 failed or ran out of time, so the next run carries on from what this
-      # one read. A failed save never stops the deploy. The upload below still runs only after every
-      # earlier step passed.
+      # one read; never when the check above failed. A failed save never stops the deploy. The
+      # upload below still runs only after every earlier step passed.
       - name: Save the league cache
-        if: always()
+        id: save
+        if: always() && steps.guard.outcome == 'success'
         continue-on-error: true
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -284,3 +307,31 @@ jobs:
           else
             gh issue create --title "Accuracy warnings" --body-file "$body"
           fi
+
+  # Each run saves a new league cache of a few hundred MB. Once this run saved its own, the ones
+  # saved before it are deleted, so the repository stays under GitHub's 10 GB cache limit and the
+  # pip and pnpm caches are never pushed out. A newer one, from a deploy that started meanwhile,
+  # is left alone. It cannot fail the run.
+  prune-league-cache:
+    needs: deploy
+    if: always() && needs.deploy.outputs.cache-saved == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      actions: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Delete the older league caches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          KEEP: league-cache-${{ github.run_id }}
+        run: |
+          gh cache list --key league-cache- --limit 1000 --json id,key,createdAt \
+            --jq '(map(select(.key == env.KEEP))[0].createdAt) as $saved | .[] | select(.key != env.KEEP and .createdAt < $saved) | .id' |
+            while read -r id; do
+              gh cache delete "$id"
+            done

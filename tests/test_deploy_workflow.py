@@ -136,15 +136,23 @@ def test_the_steps_run_in_order_and_check_out_the_decided_commit():
     assert "--previous-news https://eurofantasyhoops.com/data/news.json" in "\n".join(_step("deploy", "2. "))
 
 
-def test_no_step_continues_after_a_failure_or_runs_on_failure_except_the_cache_save():
-    # Only saving the league cache runs after a failure, and its own failure is ignored; it
-    # uploads nothing, and every step after it still needs all earlier steps to have passed.
-    others = "\n".join(line for name, lines in _steps("deploy") if name != "Save the league cache" for line in lines)
-    save = _step("deploy", "Save the league cache")
+GUARD = "Check the league cache holds no token file"
+
+
+def test_no_step_continues_after_a_failure_or_runs_on_failure_except_the_cache_save_and_its_guard():
+    # Only saving the league cache, and the token check before it, run after a failure; the save's
+    # own failure is ignored, the check's never is. Neither uploads anything, and every step after
+    # them still needs all earlier steps to have passed.
+    exempt = {"Save the league cache", GUARD}
+    others = "\n".join(line for name, lines in _steps("deploy") if name not in exempt for line in lines)
+    save, guard = _step("deploy", "Save the league cache"), _step("deploy", GUARD)
 
     assert "continue-on-error" not in others
     assert "always()" not in others and "failure()" not in others
-    assert "        if: always()" in save and "        continue-on-error: true" in save
+    assert "        if: always() && steps.guard.outcome == 'success'" in save
+    assert "        continue-on-error: true" in save
+    assert "        if: always() && steps.data.outcome != 'skipped'" in guard
+    assert "continue-on-error" not in "\n".join(guard)
 
 
 def test_each_secret_reaches_only_its_step():
@@ -161,13 +169,14 @@ def test_each_secret_reaches_only_its_step():
     assert "secrets: inherit" not in TEXT
 
 
-def test_the_token_reads_the_repository_and_only_the_issue_job_writes_issues():
+def test_the_token_reads_the_repository_only_the_issue_job_writes_issues_and_only_the_prune_job_caches():
     assert _section("permissions") == ["  contents: read"]
-    deploy, issue = _job("deploy"), _job("accuracy-warnings")
+    deploy, issue, prune = _job("deploy"), _job("accuracy-warnings"), _job("prune-league-cache")
     assert deploy[deploy.index("    permissions:") + 1] == "      contents: read"
     assert issue[issue.index("    permissions:") + 1] == "      issues: write"
+    assert prune[prune.index("    permissions:") + 1] == "      actions: write"
     grants = [line.strip() for line in LINES if re.match(r"^\s+[\w-]+: (read|write)$", line)]
-    assert sorted(grants) == ["contents: read", "contents: read", "issues: write"]
+    assert sorted(grants) == ["actions: write", "contents: read", "contents: read", "issues: write"]
     assert "pull_request" not in TEXT
 
 
@@ -219,7 +228,8 @@ def test_the_league_cache_is_restored_before_the_data_build_and_saved_after_it()
     restore, build, save = (_step("deploy", n) for n in ("Restore the league cache", "2. ", "Save the league cache"))
 
     assert names.index("Restore the league cache") + 1 == names.index("2. Build the site data")
-    assert names.index("Save the league cache") == names.index("2. Build the site data") + 1
+    assert names.index(GUARD) == names.index("2. Build the site data") + 1
+    assert names.index("Save the league cache") == names.index(GUARD) + 1
     for lines in (restore, save):
         assert "          path: ${{ runner.temp }}/league-cache" in lines
         assert "          key: league-cache-${{ github.run_id }}" in lines
@@ -232,3 +242,44 @@ def test_the_league_cache_is_restored_before_the_data_build_and_saved_after_it()
     # Its own limit leaves time inside the job's 60 minutes to save what it read.
     assert "        timeout-minutes: 45" in build
     assert "ELFANTASY_REQUEST_SPACING" not in "\n".join(line for name, lines in _steps("deploy") if not name.startswith("2. ") for line in lines)
+
+
+def test_the_data_build_keeps_the_normal_freshness_rules_and_shows_the_network_line():
+    build = _step("deploy", "2. ")
+    script = "\n".join(build)
+
+    assert "        id: data" in build
+    # Kept copies of any age would freeze the live injuries and schedule: no step sets it.
+    assert "ELFANTASY_CACHE_ANY_AGE" not in "\n".join(line for _, lines in _steps("deploy") for line in lines)
+    # The command's output is kept, its exit code still decides the step, and its closing
+    # network: line reaches the run's summary also when it failed.
+    assert '2>&1 | tee "$RUNNER_TEMP/site-data.log" || status=$?' in script
+    assert "grep -E '^network: ' \"$RUNNER_TEMP/site-data.log\" | tail -n 1" in script
+    assert script.index('>> "$GITHUB_STEP_SUMMARY"') < script.index('exit "$status"')
+
+
+def test_the_save_is_refused_when_the_league_cache_holds_a_token_file():
+    guard = _step("deploy", GUARD)
+    script = "\n".join(guard)
+
+    assert "        id: guard" in guard
+    assert "          LEAGUE_CACHE: ${{ runner.temp }}/league-cache" in guard
+    assert 'find "$LEAGUE_CACHE" -name dunkest-token -print -quit' in script
+    assert "exit 1" in script
+    assert "        id: save" in _step("deploy", "Save the league cache")
+
+
+def test_the_prune_job_deletes_only_older_league_caches_after_this_run_saved_one():
+    keys = {line.strip().split(":", 1)[0]: line.split(":", 1)[1].strip() for line in _job("prune-league-cache") if re.match(r"^ {4}[\w-]+: \S", line)}
+    deploy = _job("deploy")
+    script = "\n".join(_step("prune-league-cache", "Delete the older league caches"))
+
+    assert "      cache-saved: ${{ steps.save.outcome == 'success' }}" in deploy
+    assert keys["needs"] == "deploy"
+    assert keys["if"] == "always() && needs.deploy.outputs.cache-saved == 'true'"
+    assert keys["continue-on-error"] == "true"
+    assert "          KEEP: league-cache-${{ github.run_id }}" in script
+    assert "gh cache list --key league-cache- " in script
+    # Only caches saved before this run's own: never the pip or pnpm caches, never a newer one.
+    assert ".createdAt < $saved" in script and "select(.key == env.KEEP)" in script
+    assert "uses:" not in script
