@@ -12,7 +12,7 @@ on either side stops the build.
 | `coaches.json` | each club's head coach as the fantasy game sells him, by club code A to Z: his fantasy id, the game's spelling of his name, his price in credits, the game's points per game and those points per credit (null without points or without credits above 0), from the game's head-coach row linked through the club table's `fantasy_code` or, with no such row, the older coach list (no id or points); every field null for a club with neither | `coaches.schema.json` |
 | `players.json` | every player, with identity | `players.schema.json` |
 | `games.json` | every game of the season, played or not | `games.schema.json` |
-| `status.json` | the latest and next round with their games, Avg PIR and the PIR leaders | `status.schema.json` |
+| `status.json` | the latest and next round with their games, Avg PIR and the PIR leaders; and, for the hourly check `elfantasy due`, when the data was built (`built_at`), the newest download time of the injury press pages read (`injuries_updated_at`), the played games with box-score lines (`games_with_stats`) and the highest round with prices (`price_round`); also published by the site build at `/status.json` | `status.schema.json` |
 | `standings.json` | the league table after the latest round: overall, home and away; a club's wins and losses are null when the accuracy checks found them wrong | `standings.schema.json` |
 | `round-cards.json` | player of the round, the round's top five and surprise, and the highest PIR per game this season | `round-cards.schema.json` |
 | `round-awards.json` | the six round awards (MVP of the round, On fire, Guardian, Conductor, Rebounder, Best value) of every finished round: each award's winners and winning value, and the minutes the Best value award needs (`value_min_minutes`) | `round-awards.schema.json` |
@@ -69,6 +69,7 @@ on either side stops the build.
    one schema (`box-score.schema.json`) for all of them.
 7. **Stable output.** Lists are in a stated order, object keys are written in a fixed order, times
    are UTC ending in `Z`, and text is UTF-8 with real characters (not `\u` escapes). Two runs on the
-   same inputs differ only in `meta.json` `generated_at`.
+   same inputs differ only in `meta.json` `generated_at` and `status.json` `built_at`, which hold the
+   same moment.
 8. **Nothing private.** The files hold only what the public site may show. The user's own fantasy
    squads and the fantasy-game token never appear in them.

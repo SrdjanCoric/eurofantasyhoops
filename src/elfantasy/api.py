@@ -35,15 +35,23 @@ def _v3_stats(kind: str, endpoint: str) -> str:
 
 
 def _paged(
-    url: str, params: dict[str, Any] | None = None, *, ttl: int | None = None
+    url: str, params: dict[str, Any] | None = None, *, ttl: int | None = None, fresh: bool = False,
+    max_pages: int | None = None,
 ) -> Iterator[dict]:
-    """Yield every row of a paginated ``{"total": n, "data": [...]}`` response."""
+    """Yield every row of a paginated ``{"total": n, "data": [...]}`` response.
+
+    ``fresh`` reads every page from the network (:func:`.http.get_text`). With ``max_pages``, a
+    response that needs more pages than that raises instead of asking for them.
+    """
     params = dict(params or {})
     params.setdefault("limit", 500)
-    offset = 0
+    offset = pages = 0
     while True:
+        if max_pages is not None and pages == max_pages:
+            raise RuntimeError(f"{url} needs more than {max_pages} pages")
         params["offset"] = offset
-        payload = get_json(url, params, ttl=ttl)
+        payload = get_json(url, params, ttl=ttl, fresh=fresh)
+        pages += 1
         rows = payload.get("data") or []
         yield from rows
         offset += len(rows)
@@ -217,10 +225,12 @@ def _periods(side: dict) -> tuple[int, ...] | None:
     return tuple([*quarters, *(extra[k] or 0 for k in sorted(extra, key=int))])
 
 
-def get_games(season: str = config.CURRENT_SEASON, *, ttl: int | None = None) -> list[Game]:
-    """Full schedule for ``season``, played and unplayed."""
+def get_games(
+    season: str = config.CURRENT_SEASON, *, ttl: int | None = None, fresh: bool = False, max_pages: int | None = None
+) -> list[Game]:
+    """Full schedule for ``season``, played and unplayed (``fresh`` and ``max_pages`` as in :func:`_paged`)."""
     games: list[Game] = []
-    for row in _paged(_v2(season, "games"), ttl=ttl):
+    for row in _paged(_v2(season, "games"), ttl=ttl, fresh=fresh, max_pages=max_pages):
         home, away = row.get("local") or {}, row.get("road") or {}
         home_club, away_club = home.get("club") or {}, away.get("club") or {}
         if not home_club.get("code") or not away_club.get("code"):

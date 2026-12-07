@@ -74,7 +74,7 @@ def network(monkeypatch, league, tmp_path_factory) -> Network:
     monkeypatch.setattr(requests.Session, "request", site.request)
     monkeypatch.setattr(config, "CACHE_DIR", net.cache)
 
-    def through_the_cache(url, params=None, *, ttl=None):
+    def through_the_cache(url, params=None, *, ttl=None, fresh=False):
         net.reads += 1
         return http.get_json(url, params, ttl=ttl)
 
@@ -147,7 +147,7 @@ def test_a_mixed_run_fetches_only_what_is_missing(network, monkeypatch, tmp_path
 
 
 def test_a_failed_run_still_ends_with_the_line(network, monkeypatch, tmp_path, capsys):
-    def unreadable(url, params=None, *, ttl=None):
+    def unreadable(url, params=None, *, ttl=None, fresh=False):
         raise RuntimeError(f"GET {url} failed after 3 attempts")
 
     monkeypatch.setattr(api, "get_json", unreadable)

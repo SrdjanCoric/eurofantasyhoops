@@ -1,7 +1,9 @@
-"""``status.json``: what the status bar and the fixtures strip show.
+"""``status.json``: what the status bar and the fixtures strip show, and what the hourly check
+(``elfantasy due``) compares with the fixture list.
 
 Built from the games as ``games.json`` writes them and the season's box-score
-lines. The site only shows these numbers; every rule is applied here.
+lines. The site only shows these numbers; every rule is applied here. The site build also
+publishes the file at ``/status.json``.
 """
 
 from __future__ import annotations
@@ -87,4 +89,19 @@ def build(games: list[dict], lines: list[Line], names: dict[str, str]) -> dict:
         "avg_pir": avg_pir(lines),
         "min_games": needed,
         "leaders": leaders(lines, names, needed),
+    }
+
+
+def refresh_fields(
+    built_at: str, injuries_updated_at: str | None, games: list[dict], lines: list[Line], price_rounds: list[int]
+) -> dict:
+    """The fields the hourly check reads: when the data was built, when the injury press pages in
+    use were downloaded, the played games whose box-score lines are in the build (by id, sorted),
+    and the highest round with prices (``None`` with none)."""
+    with_lines = {line.game_code for line in lines}
+    return {
+        "built_at": built_at,
+        "injuries_updated_at": injuries_updated_at,
+        "games_with_stats": sorted(g["id"] for g in games if g["played"] and g["game_code"] in with_lines),
+        "price_round": max(price_rounds, default=None),
     }

@@ -323,6 +323,7 @@ def _decide(tmp_path, changed, event="push", forced="false", before=None):
         # Everything else runs both: schemas, workflows, files the site tests read.
         (["schemas/site-data/news.schema.json"], True, True),
         ([".github/workflows/checks.yml"], True, True),
+        ([".github/workflows/scheduled.yml"], True, True),
         (["access-levels.json"], True, True),
         (["design/mockup/site.css"], True, True),
         (["supabase/migrations/1_x.sql"], True, True),

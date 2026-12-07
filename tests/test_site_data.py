@@ -418,9 +418,10 @@ def test_two_runs_on_the_same_inputs_differ_only_in_the_build_time(league, tmp_p
     for name in FILES:
         one = (tmp_path / "one" / name).read_bytes()
         two = (tmp_path / "two" / name).read_bytes()
-        if name in ("meta.json", "news.json"):
+        if name in ("meta.json", "news.json", "status.json"):
             one_meta, two_meta = json.loads(one), json.loads(two)
-            one_meta.pop("generated_at"), two_meta.pop("generated_at")
+            stamp = "built_at" if name == "status.json" else "generated_at"
+            one_meta.pop(stamp), two_meta.pop(stamp)
             assert one_meta == two_meta
         else:
             assert one == two

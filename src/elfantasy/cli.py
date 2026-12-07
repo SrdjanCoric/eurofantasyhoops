@@ -770,6 +770,35 @@ def _site_data(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_due(args: argparse.Namespace) -> int:
+    """Print which refreshes are due as one JSON object; exit 1, with no decision, when the fixture
+    list cannot be read. Reads no token."""
+    import json
+    from datetime import datetime, timezone
+
+    from . import api, due
+
+    now = args.now or datetime.now(timezone.utc).replace(microsecond=0)
+    try:
+        games = api.get_games(args.season, fresh=True, max_pages=due.FIXTURE_PAGES)
+    except (RuntimeError, ValueError) as error:
+        print(f"The fixture list could not be read: {error}", file=sys.stderr)
+        return 1
+    print(json.dumps(due.decide(now, due.fixtures(games), due.read_status(args.status)), ensure_ascii=False))
+    return 0
+
+
+def _utc_time(text: str):
+    """A ``--now`` value: an ISO time, read as UTC when it names no offset."""
+    from datetime import datetime, timezone
+
+    try:
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(f"not a time: {text!r}") from error
+    return moment.replace(tzinfo=timezone.utc) if moment.tzinfo is None else moment.astimezone(timezone.utc)
+
+
 def cmd_earlier_seasons(args: argparse.Namespace) -> int:
     """Load the earlier seasons' box scores (filling the cache) and count what was read."""
     from . import earlier_seasons
@@ -796,6 +825,8 @@ def cmd_earlier_seasons(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    from .due import STATUS_ADDRESS
+
     parser = argparse.ArgumentParser(prog="elfantasy", description=__doc__)
     parser.add_argument("--season", default=config.CURRENT_SEASON)
     parser.add_argument("--no-cache", action="store_true", help="bypass the disk cache")
@@ -881,6 +912,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--previous-news", help="the news.json the site published last time: a local path or an https "
                    "address; without it the news feed starts a new baseline")
     p.set_defaults(func=cmd_site_data)
+
+    p = sub.add_parser("due", help="decide which refreshes are due: the hourly check (needs no token)")
+    p.add_argument("--status", default=STATUS_ADDRESS,
+                   help="the live site's status.json: an https address or a local path")
+    p.add_argument("--now", type=_utc_time, help="the moment to decide for, UTC (default: now; for dry runs)")
+    p.set_defaults(func=cmd_due)
 
     p = sub.add_parser(
         "earlier-seasons", help="load earlier seasons' box scores into the cache (changes no tracked file)"

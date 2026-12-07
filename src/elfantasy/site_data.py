@@ -391,17 +391,23 @@ def build(
         }
         for code in fantasy_blocks
     }
+    built_at = _utc(now.replace(microsecond=0))
+    press = injury_list.press_downloaded_at(injuries, found)
     return {
         "meta.json": {
             "season": state.season,
             "season_label": season_label(state.season),
-            "generated_at": _utc(now.replace(microsecond=0)),
+            "generated_at": built_at,
         },
         "clubs.json": {"clubs": clubs},
         coaches.FILE: _coaches(state, clubs, games, say),
         "players.json": {"players": players},
         "games.json": {"games": games},
-        "status.json": site_status.build(games, state.gamelog, names),
+        "status.json": {
+            **site_status.build(games, state.gamelog, names),
+            **site_status.refresh_fields(
+                built_at, None if press is None else _utc(press), games, state.gamelog, history_rounds),
+        },
         "standings.json": standings_doc,
         "round-cards.json": round_cards.build(games, state.gamelog, names),
         "round-awards.json": round_awards.build(

@@ -231,6 +231,7 @@ cannot outweigh a season of real games.
 | `elfantasy round-points [--cached-only]` | Writes the fantasy game's own points per round for every linked player and head coach to `data/fantasy-round-points.json`, which a build with no token (the deploy) reads; from the cache, then the game when a token is set. `--cached-only` uses only the cached answers and never reads the token |
 | `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; runs the accuracy checks (see **Accuracy checks** under Site) and writes their warnings to `accuracy-warnings.json`; writes nothing when a check fails; changes no tracked file; ends, also after a failure, with `network: <n> requests, <m> answered from kept copies` on its error output (requests really sent, images and retries included, and reads answered from the cache) |
 | `elfantasy site-data --out <dir> --previous-news <path or https URL>` | The same, and the news feed `news.json` lists the injury status changes since the `news.json` given (the one the site published last time, `https://eurofantasyhoops.com/data/news.json`); without it, or when it cannot be read, the feed starts a new baseline with no items (see **The news feed** under The site's injury list) |
+| `elfantasy due [--status <https URL or path>] [--now <UTC time>]` | The hourly check: reads the league's fixture list fresh (never from the cache) and the live site's status file (default `https://eurofantasyhoops.com/status.json`), and prints one JSON object saying whether each refresh (`injuries`, `stats`, `credits`) is due, with one plain sentence why; `--now` decides for another moment, for dry runs. At most 3 requests; needs no token; exits 0 whether or not anything is due, and 1 with no decision when the fixture list cannot be read (see **Updates**) |
 | `elfantasy earlier-seasons` | Loads the box scores of the earlier seasons into the cache and prints, per season, games, games played, box scores read and missing, and player lines; changes no tracked file. Run it once before the first `elfantasy site-data`, which needs the earlier seasons |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
@@ -1016,6 +1017,52 @@ deploy replaces it again, so fix or revert the cause on `main` too.
    `eurofantasyhoops.com` and `www.eurofantasyhoops.com`. In "Rules → Redirect Rules", add one rule
    sending `www.eurofantasyhoops.com/*` to `https://eurofantasyhoops.com/$1` with a 301. In
    "SSL/TLS → Edge Certificates", switch on "Always Use HTTPS".
+
+## Updates
+
+Once an hour, at minute 17 from 06:17 to 22:17 UTC (07:17 to 23:17 Belgrade time in winter, 08:17 to
+00:17 in summer; nothing overnight), the GitHub workflow "scheduled"
+(`.github/workflows/scheduled.yml`) runs one small job, "check". It runs `elfantasy due`, writes the
+decision to the run's summary page, and gives three answers, `injuries`, `stats` and `credits`
+(`true` or `false`), that the refresh jobs read. It can also be started by hand from the "Actions" tab. It reads only the repository and
+uses no secret.
+
+The check keeps no record of its own. It compares the league's fixture list with what the live site
+already has, the four fields at the end of `/status.json`: `built_at` (when the data was built),
+`injuries_updated_at` (when the injury press pages in use were downloaded), `games_with_stats` (the
+played games whose box scores are on the site) and `price_round` (the highest round with prices). A
+refresh whose upload failed leaves that file as it was, so the next check finds the same thing due.
+When the file cannot be read, it counts as empty.
+
+All times are UTC. "Now" is when the check really starts; GitHub starts scheduled runs 5 to 30
+minutes late.
+
+| Refresh | Due when |
+| --- | --- |
+| `injuries`, slot `daily` | now is 06:00 to 08:59, and the injuries were last downloaded before 06:00 today |
+| `injuries`, slot `before-6h` | now is from 6h30 to 2h30 before the next round's first tip-off, and the injuries were last downloaded before the 6h30 mark |
+| `injuries`, slot `before-2h` | now is from 2h30 before the next round's first tip-off up to the tip-off, and the injuries were last downloaded before the 2h30 mark |
+| `stats` | a game is marked played, its box score is not on the site, and its game day (all games tipping off on that UTC date) is complete: every game is marked played or tipped off more than 4 hours ago |
+| `credits` | round R, the highest round whose games are all marked played, is followed by round R + 1 in the fixture list, and the site has no prices for round R + 1 yet. A game moved more than 4 days after its round's first tip-off does not hold the round open |
+
+The first injury slot that is due is the one reported; each opens half an hour early to absorb
+the hourly rhythm and late starts. A stats or credits refresh that has been due for more than 24
+hours is tried only at 00, 06, 12 and 18 UTC; the schedule has no 00 UTC run, so one that keeps
+failing costs three scheduled runs a day. A game with no tip-off time is left out until the league sets one.
+
+Until the refresh jobs exist, a due part is only reported.
+
+The repository is private and has 2,000 free Actions minutes a month; GitHub bills each job
+rounded up to a whole minute. The check has a time limit of 3 minutes and normally ends within one.
+
+| What | Runs a month | Minutes each | Minutes a month |
+| --- | --- | --- | --- |
+| The check (17 a day) | about 530 | 1 | about 530 |
+| Injury refreshes (daily, plus two per round) | about 50 | 3 | about 150 |
+| Stats refreshes (one per game day) | about 12 | 4 | about 50 |
+| Credits tries (hourly after each round until prices appear) | about 50 | 2 | about 100 |
+| Deploys from pushes | about 30 | 4 | about 120 |
+| **Total** | | | **about 950** |
 
 ## Keeping it current
 

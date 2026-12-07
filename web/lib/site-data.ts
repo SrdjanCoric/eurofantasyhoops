@@ -53,6 +53,11 @@ export type Status = {
   avg_pir: number | null;
   min_games: number;
   leaders: { code: string; avg_pir: number; games: number }[];
+  /** The fields the hourly check reads from /status.json; no page shows them. */
+  built_at: string;
+  injuries_updated_at: string | null;
+  games_with_stats: string[];
+  price_round: number | null;
 };
 export type GameResult = "W" | "L";
 /** Wins and losses are null when the build's accuracy checks found they were not the counted results. */

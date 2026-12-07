@@ -1101,6 +1101,19 @@ def fetch_sphere(ttl: int | None = None) -> tuple[str, datetime | None]:
     return page, http.saved_at(url, suffix=".html")
 
 
+def press_downloaded_at(inputs: Inputs, found: list[Reading]) -> datetime | None:
+    """The newest download time among the press pages whose source was read in this build, or
+    ``None`` when none was. A page answered from a kept copy carries that copy's download time. The
+    manual file and the fantasy game's flags are not press pages and never count."""
+    read = {r.source.name for r in found if r.read}
+    times = [
+        page[1]
+        for source, page in ((BASKETNEWS, inputs.report), (BASKETBALLSPHERE, inputs.sphere))
+        if source.name in read and not isinstance(page, str) and page[1] is not None
+    ]
+    return max(times, default=None)
+
+
 def _fetched(fetch, ttl: int | None) -> tuple[str, datetime | None] | str:
     try:
         return fetch(ttl)
