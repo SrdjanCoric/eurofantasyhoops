@@ -11,15 +11,17 @@ export const CET_ZONE = "Europe/Berlin";
 const two = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Time left, split into a big part and a small last part. Under a day: "HH:MM" and ":SS". A day or
- * more: "4d 21h" and " 55m", so a long wait never reads as a pile of hours. Nothing below zero.
+ * Time left, split into a big part and a small last part, the seconds always ticking. Under a day:
+ * "HH:MM" and ":SS". A day or more: "4d 21:55" and ":38", so a long wait never reads as a pile of
+ * hours. Nothing below zero.
  */
 export function countdownParts(ms: number): { hm: string; s: string } {
   const left = Math.max(0, Math.floor(ms / 1000));
   const hours = Math.floor(left / 3600);
   const minutes = Math.floor((left % 3600) / 60);
-  if (hours >= 24) return { hm: t("countdown.long", { days: Math.floor(hours / 24), hours: hours % 24 }), s: t("countdown.minutes", { minutes }) };
-  return { hm: `${two(hours)}:${two(minutes)}`, s: `:${two(left % 60)}` };
+  const s = `:${two(left % 60)}`;
+  if (hours >= 24) return { hm: t("countdown.long", { days: Math.floor(hours / 24), time: `${two(hours % 24)}:${two(minutes)}` }), s };
+  return { hm: `${two(hours)}:${two(minutes)}`, s };
 }
 
 /** "Thu 18:30": short weekday and 24-hour time in `timeZone`, or the runtime's own zone when not given. */

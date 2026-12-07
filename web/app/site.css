@@ -339,7 +339,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .statusbar .cell .k{font-size:10.5px;letter-spacing:.2px;white-space:nowrap}
   .statusbar .cell .v{font-size:19px}
   .statusbar .cell .v small{font-size:11px}
-  /* the countdown reads "4d 21h 55m" on one line, so its cell takes a little more of the row */
+  /* the countdown reads "4d 21:55:38" on one line, so its cell takes a little more of the row */
   .statusbar .cell.cd{flex-grow:1.4}
   /* too narrow for side by side: each label sits over its value and may wrap to two lines */
   .statusbar .cell.two{grid-template-columns:minmax(0,1fr);gap:0}

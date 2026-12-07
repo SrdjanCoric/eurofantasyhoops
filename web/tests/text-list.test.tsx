@@ -19,7 +19,7 @@ describe("the English text list", () => {
   it("fills a text's placeholders by name", () => {
     expect(t("status.untilRound", { round: 16 })).toBe("Until round 16");
     expect(t("header.season", { season: "26/27" })).toBe("Season 26/27");
-    expect(t("countdown.long", { days: 4, hours: 21 }) + t("countdown.minutes", { minutes: 55 })).toBe("4d 21h 55m");
+    expect(t("countdown.long", { days: 4, time: "21:55" })).toBe("4d 21:55");
     expect(t("players.countOf", { shown: 12, count: 300 })).toBe("12 of 300 players");
     expect(t("search.nothing", { query: "zzz" })).toBe("Nothing found for “zzz”.");
   });
