@@ -1,10 +1,15 @@
 # Runs the Python tests and the site checks on pushes and pull requests that change more than
-# documentation, and on a manual start. Each full run costs about 30 of the private repository's
-# monthly Actions minutes, so runs that cannot find anything new are skipped or cancelled.
-# Needs only the repository's own files: no secrets, no call to the league or the fantasy game.
+# documentation, and on a manual start. The repository is private, so every minute a run takes is
+# paid from the monthly Actions allowance: runs and jobs that cannot find anything new are skipped
+# or cancelled. A push runs only the jobs whose files it changed: a data or Python change runs the
+# Python tests alone, a site change runs the site checks alone. A push to main skips the site build
+# from the sample data, because the deploy builds the site straight after and uploads nothing when
+# that build fails. Needs only the repository's own files: no secrets, no call to the league or the
+# fantasy game.
 name: checks
 
-# A run is skipped only when every changed file matches these patterns; keep the two lists equal.
+# A run is skipped only when every changed file matches these patterns; keep the two lists equal,
+# and equal to the documentation line in the changes job below.
 on:
   push:
     paths-ignore:
@@ -33,14 +38,77 @@ permissions:
   contents: read
 
 jobs:
-  # Two jobs side by side, each with its own time limit: the Python tests alone take about 12
-  # minutes, and the site's checks and build follow in a job of their own. The run passes, and a
-  # push to main deploys, only when both pass.
-  python:
+  # A few seconds: lists the files the push changed and decides which of the two jobs below run.
+  # A skipped job counts as passing, so the run still passes, and a push to main still deploys,
+  # when one of them is skipped.
+  changes:
     # A pull request from a branch of this repository was already checked by that branch's push
-    # run on the same commit; pull requests from forks have no such run. A skipped job counts as
-    # passing.
+    # run on the same commit; pull requests from forks have no such run. When this job is skipped,
+    # the two jobs that need it are skipped too.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      python: ${{ steps.decide.outputs.python }}
+      site: ${{ steps.decide.outputs.site }}
+    steps:
+      # The whole history without file contents, and only .github/ written to disk: enough to list
+      # the files that differ between two commits.
+      - name: Check out the repository's history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github
+
+      # A pull request, a manual start, a new branch, a forced push or an earlier commit that cannot
+      # be found runs both jobs. Otherwise documentation is left out, as in the trigger lists
+      # above; the Python tests run when anything outside web/ changed or one of the web/ files
+      # they read did; the site checks run when anything changed except src/, tests/, data/,
+      # scripts/ and pyproject.toml, which the site checks never read.
+      - name: Decide which jobs run
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          FORCED: ${{ github.event.forced }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          # The checkout left no credentials: never try to download a missing object.
+          GIT_NO_LAZY_FETCH: "1"
+        run: |
+          python=false
+          site=false
+          if [ "$EVENT" != push ] || [ "$FORCED" = true ] || [ -z "$BEFORE" ] \
+            || [ "$BEFORE" = 0000000000000000000000000000000000000000 ] \
+            || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            python=true
+            site=true
+          else
+            while IFS= read -r file; do
+              case "$file" in
+                *.md|design/mockup-generators/*|design/share-image.html|.claude/*|handoffs/*) ;;
+                web/package.json|web/sample-data/*) python=true; site=true ;;
+                web/*) site=true ;;
+                src/*|tests/*|data/*|scripts/*|pyproject.toml) python=true ;;
+                *) python=true; site=true ;;
+              esac
+            done < <(git diff --no-renames --name-only "$BEFORE" "$AFTER")
+            # Only reached when the lists above drift from the trigger lists: check everything.
+            if [ "$python" = false ] && [ "$site" = false ]; then
+              python=true
+              site=true
+            fi
+          fi
+          echo "Python tests: $python. Site checks: $site."
+          echo "python=$python" >> "$GITHUB_OUTPUT"
+          echo "site=$site" >> "$GITHUB_OUTPUT"
+
+  # The two jobs run side by side, each with its own time limit: the Python tests alone take about
+  # 12 minutes, and the site's checks and build follow in a job of their own.
+  python:
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -63,8 +131,8 @@ jobs:
         run: python -m pytest -q
 
   site:
-    # The same rule as the Python job above.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -94,8 +162,11 @@ jobs:
       - name: Site tests
         run: pnpm --dir web test
 
-      # SITE_DATA_DIR is left unset, so the build reads web/sample-data/.
+      # SITE_DATA_DIR is left unset, so the build reads web/sample-data/. Skipped on a push to
+      # main: the deploy that follows builds the site from the real data and uploads nothing when
+      # that build fails, so the same break still never reaches the live site.
       - name: Site build from the committed sample data
+        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         # Node's default memory cap is too small for every player, club and match page;
         # the runner has 7 GB.
         env:

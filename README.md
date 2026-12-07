@@ -869,13 +869,25 @@ live file's address drops the feed's history, so every deploy that runs the expo
 
 **Automated checks.** GitHub runs `.github/workflows/checks.yml`: the Python tests, the site
 type-check, the site tests, and a site build from the committed sample data. It uses no secrets and
-calls neither the league nor the fantasy game. A full run takes about 25 of the private
-repository's monthly Actions minutes, so it runs only when it could find something new:
+calls neither the league nor the fantasy game. A full run takes about 40 of the private
+repository's monthly Actions minutes, so it runs only what could find something new:
 
 - **Push or pull request**: runs, unless every changed file is documentation: a `.md` file
   anywhere, or anything under `design/mockup-generators/`, `.claude/` or `handoffs/`, or
   `design/share-image.html`. `design/mockup/` and `design/team-card/` still run the checks because
   site tests read files in them.
+- **Which jobs a push runs**: a first job of a few seconds lists the files the push changed,
+  documentation left out. The Python tests (about 13 minutes) run when anything outside `web/`
+  changed, or `web/package.json` or `web/sample-data/`, which they read. The site checks (about 18
+  minutes) run when anything changed except `src/`, `tests/`, `data/`, `scripts/` and
+  `pyproject.toml`, which they never read. So a data or Python change runs only the Python tests,
+  a change inside `web/` only the site checks, and a change to `schemas/` or the workflows both. A
+  skipped job counts as passing, so the deploy still follows. A new branch, a forced push, a pull
+  request and a manual start run both.
+- **Push to `main`**: skips the site build from the sample data (about 9 minutes). The deploy builds
+  the site from the real data straight after and uploads nothing when that build fails, so a
+  broken build still never reaches the live site. Other branches, pull requests and manual starts
+  still run it.
 - **Newer push to the same branch**: cancels the older push run still going.
 - **Pull request from a branch of this repository**: skipped, because the branch's own push already
   ran the checks on that commit. Pull requests from forks run.
