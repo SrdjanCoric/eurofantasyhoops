@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { snapTail } from "@/components/ColumnSnap";
@@ -80,6 +81,33 @@ describe("the players table's sideways swipe on a phone", () => {
     expect(phoneRule("#players-table thead th:first-child")).toBe(
       "box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 24%,transparent),inset -1px 0 0 var(--line2),7px 0 9px -7px var(--line2)",
     );
+  });
+});
+
+describe("the players table's scroll box on a phone", () => {
+  it("is one screen tall less the sticky site header, its Player column pinned", () => {
+    const { table } = renderTable(props(), 390);
+    const box = table().closest<HTMLElement>(".players-scroll")!;
+    expect(box).toHaveClass("tw", "scroll");
+    expect(phoneRule(".players-scroll")).toBe("max-height:calc(100svh - 56px - env(safe-area-inset-top,0px) - 16px)");
+    expect(css).toContain(".dt.sticky th:first-child,.dt.sticky td:first-child{position:sticky;left:0;z-index:1}");
+  });
+
+  it("leaves a finger's swipe to the browser, so the swipe still snaps to whole columns", () => {
+    const { table } = renderTable(props(), 390);
+    const box = table().closest<HTMLElement>(".players-scroll")!;
+    const cell = table().tBodies[0].rows[2].cells[3];
+    fireEvent.pointerDown(cell, { pointerType: "touch", button: 0, clientX: 300, clientY: 100 });
+    fireEvent.pointerMove(cell, { pointerType: "touch", clientX: 120, clientY: 100 });
+    expect(box).not.toHaveClass("dragging");
+    expect(box.scrollLeft).toBe(0);
+    expect(fireEvent(cell, new Event("selectstart", { bubbles: true, cancelable: true }))).toBe(true);
+    fireEvent.pointerUp(cell, { pointerType: "touch", clientX: 120, clientY: 100 });
+    expect(phoneRule("#all-players .players-scroll")).toBe("scroll-snap-type:x mandatory;scroll-padding-inline-start:var(--pin,0px)");
+  });
+
+  it("lets a mouse drag the snapping box freely, the snap returning when the button is released", () => {
+    expect(css).toContain("#all-players .players-scroll.dragging{scroll-snap-type:none}");
   });
 });
 

@@ -571,11 +571,201 @@ describe("the table's look", () => {
     expect(css).toContain(".dt.sticky th:first-child,.dt.sticky td:first-child{position:sticky;left:0;z-index:1}");
   });
 
+  it("scrolls in its own box, one screen tall less the sticky site header, its header row and Player column pinned", () => {
+    const { table } = renderTable();
+    const box = table().parentElement!;
+    expect(box).toHaveClass("tw", "scroll", "players-scroll");
+    // No fixed pixel cap: the box follows the screen's height. The site header sticks only on a phone (56px).
+    expect(css).toContain(".players-scroll{max-height:calc(100svh - 16px);overscroll-behavior-y:auto}");
+    expect(css).toMatch(/@media \(max-width:720px\)\{[^@]*\.players-scroll\{max-height:calc\(100svh - 56px - env\(safe-area-inset-top,0px\) - 16px\)\}/);
+    expect(css).not.toMatch(/\.players-scroll\{max-height:min\(/);
+    expect(css).toContain(".masthead>.topbar{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;position:sticky;");
+    expect(css).toContain("#players-table thead th{position:sticky;top:0;z-index:2}");
+    expect(css).toContain("#players-table thead th:first-child{z-index:3}");
+    // The pinned Player column's rule starts a line unindented, outside any screen-width rule: desktop and phone alike.
+    expect(css).toContain("\n.dt.sticky th:first-child,.dt.sticky td:first-child{position:sticky;left:0;z-index:1}");
+  });
+
+  it("never fades its edges, so its own scrollbars stay in full view; other scrolling boxes still fade", () => {
+    // The colour tokens too: a fade names var(--ink), and a value with an unknown variable computes to none.
+    const sheet = document.createElement("style");
+    sheet.textContent = readFileSync(path.resolve("app", "tokens.css"), "utf8") + css;
+    document.head.append(sheet);
+    try {
+      const { table, container } = renderTable();
+      const box = table().parentElement!;
+      const other = document.createElement("div");
+      other.className = "tw scroll";
+      container.append(other);
+      const mask = (el: Element) => getComputedStyle(el).getPropertyValue("mask-image") || getComputedStyle(el).getPropertyValue("-webkit-mask-image");
+      for (const marks of [["more-b"], ["more-t"], ["more-r"], ["more-t", "more-b"], ["more-r", "more-b"], ["more-r", "more-t"], ["more-r", "more-t", "more-b"]]) {
+        box.classList.remove("more-t", "more-b", "more-r");
+        box.classList.add(...marks);
+        other.className = ["tw", "scroll", ...marks].join(" ");
+        expect(mask(box), marks.join(" ")).toMatch(/^(none)?$/);
+        expect(mask(other), marks.join(" ")).toContain("linear-gradient");
+      }
+    } finally {
+      sheet.remove();
+    }
+  });
+
+  it("can be focused and scrolled from the keyboard, named for screen readers", () => {
+    const { table } = renderTable();
+    const box = table().parentElement!;
+    expect(box).toHaveAttribute("tabindex", "0");
+    expect(box).toHaveAttribute("role", "region");
+    expect(box).toHaveAccessibleName("All players");
+  });
+
   it("marks unsorted headers with ↕ on a desktop and not on a phone", () => {
     const { table } = renderTable();
     expect(table()).not.toHaveAttribute("data-nosort");
     expect(css).toContain('table.dt:not([data-nosort]) thead tr:last-child th:not([aria-sort]):not(:empty)::after{content:" \\2195"');
     expect(css).toMatch(/@media \(max-width:720px\)\{[^@]*#players-table th:not\(\[aria-sort\]\)::after\{content:""\}/);
+  });
+});
+
+describe("dragging the table with a mouse", () => {
+  const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+
+  /** Presses at (100, 100) on `on`, moves by (dx, dy) and releases there; `kind` is the pointer's type. */
+  function drag(on: Element, dx: number, dy: number, kind = "mouse") {
+    fireEvent.pointerDown(on, { pointerType: kind, button: 0, buttons: 1, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(on, { pointerType: kind, buttons: 1, clientX: 100 + dx, clientY: 100 + dy });
+    fireEvent.pointerUp(on, { pointerType: kind, clientX: 100 + dx, clientY: 100 + dy });
+  }
+
+  function setUp() {
+    const v = renderTable();
+    const box = v.table().parentElement as HTMLElement;
+    box.scrollLeft = 200;
+    box.scrollTop = 300;
+    const sorted = () => v.headers().find((h) => h.hasAttribute("aria-sort"))!;
+    return { ...v, box, sorted };
+  }
+
+  it("scrolls the box sideways and down with the pointer, wherever the press starts", () => {
+    const { box, rows, header } = setUp();
+    drag(rows()[3].cells[5], -60, -40);
+    expect(box.scrollLeft).toBe(260);
+    expect(box.scrollTop).toBe(340);
+    drag(header("PIR"), 30, 0);
+    expect(box.scrollLeft).toBe(230);
+  });
+
+  it("shows the grabbing hand and selects no text while dragging, and stops when the button is released", () => {
+    const { box, rows } = setUp();
+    const cell = rows()[2].cells[4];
+    fireEvent.pointerDown(cell, { pointerType: "mouse", button: 0, buttons: 1, clientX: 100, clientY: 100 });
+    expect(fireEvent(cell, new Event("selectstart", { bubbles: true, cancelable: true }))).toBe(false);
+    fireEvent.pointerMove(cell, { pointerType: "mouse", buttons: 1, clientX: 80, clientY: 100 });
+    expect(box).toHaveClass("dragging");
+    fireEvent.pointerUp(cell, { pointerType: "mouse", clientX: 80, clientY: 100 });
+    expect(box).not.toHaveClass("dragging");
+    fireEvent.pointerMove(cell, { pointerType: "mouse", buttons: 1, clientX: 0, clientY: 100 });
+    expect(box.scrollLeft).toBe(220);
+    expect(css).toContain(".players-scroll.dragging,.players-scroll.dragging *{cursor:grabbing;user-select:none}");
+  });
+
+  it("never opens a link, sorts or follows when the button is released after a drag", () => {
+    const { rows, header, sorted } = setUp();
+    const link = rows()[0].querySelector("td:first-child a")!;
+    drag(link, -20, 0);
+    expect(fireEvent.click(link)).toBe(false);
+
+    drag(header("PIR"), -20, 0);
+    fireEvent.click(header("PIR"));
+    expect(text(sorted())).toBe("Fantasy pts");
+
+    const star = rows()[0].querySelector("button.star")!;
+    drag(star, 0, 12);
+    fireEvent.click(star);
+    expect(star).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("treats a press that moves under 5px as a normal click", () => {
+    const { box, rows, header, sorted } = setUp();
+    drag(header("PIR"), 3, 3);
+    expect(box.scrollLeft).toBe(200);
+    expect(box).not.toHaveClass("dragging");
+    fireEvent.click(header("PIR"));
+    expect(text(sorted())).toBe("PIR");
+
+    const link = rows()[0].querySelector("td:first-child a")!;
+    drag(link, 4, 0);
+    expect(fireEvent.click(link)).toBe(true);
+  });
+
+  it("lets the next click through after a drag, and ignores the right button", () => {
+    const { box, header, sorted } = setUp();
+    drag(header("PIR"), -20, 0);
+    fireEvent.click(header("PIR"));
+    fireEvent.click(header("PIR"));
+    expect(text(sorted())).toBe("PIR");
+    fireEvent.pointerDown(header("Points"), { pointerType: "mouse", button: 2, buttons: 2, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(header("Points"), { pointerType: "mouse", buttons: 2, clientX: 40, clientY: 100 });
+    expect(box.scrollLeft).toBe(220);
+  });
+
+  it("leaves touch and pen to the browser's own swipe", () => {
+    const { box, rows, header, sorted } = setUp();
+    drag(rows()[3].cells[5], -60, -40, "touch");
+    drag(rows()[3].cells[5], -60, -40, "pen");
+    expect(box.scrollLeft).toBe(200);
+    expect(box.scrollTop).toBe(300);
+    expect(box).not.toHaveClass("dragging");
+    drag(header("PIR"), -60, 0, "touch");
+    fireEvent.click(header("PIR"));
+    expect(text(sorted())).toBe("PIR");
+  });
+
+  it("stops when the button is found up, the window loses focus or a context menu opens, though no release arrived", () => {
+    const { box, rows } = setUp();
+    const cell = rows()[2].cells[4];
+    const start = () => {
+      fireEvent.pointerDown(cell, { pointerType: "mouse", button: 0, buttons: 1, clientX: 100, clientY: 100 });
+      fireEvent.pointerMove(cell, { pointerType: "mouse", buttons: 1, clientX: 80, clientY: 100 });
+      expect(box).toHaveClass("dragging");
+    };
+    const stopped = () => {
+      expect(box).not.toHaveClass("dragging");
+      const left = box.scrollLeft;
+      fireEvent.pointerMove(cell, { pointerType: "mouse", buttons: 1, clientX: 0, clientY: 100 });
+      expect(box.scrollLeft).toBe(left);
+    };
+
+    start();
+    fireEvent.pointerMove(cell, { pointerType: "mouse", buttons: 0, clientX: 60, clientY: 100 });
+    expect(box.scrollLeft).toBe(220);
+    stopped();
+
+    start();
+    fireEvent.blur(window);
+    stopped();
+
+    start();
+    fireEvent.contextMenu(cell);
+    stopped();
+  });
+
+  it("starts each press afresh, even after a drag that never ended", () => {
+    const { box, rows, header, sorted } = setUp();
+    const cell = rows()[2].cells[4];
+    fireEvent.pointerDown(cell, { pointerType: "mouse", button: 0, buttons: 1, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(cell, { pointerType: "mouse", buttons: 1, clientX: 80, clientY: 100 });
+    // A new press with no release before it: it is a click unless it moves.
+    fireEvent.pointerDown(header("PIR"), { pointerType: "mouse", button: 0, buttons: 1, clientX: 100, clientY: 100 });
+    expect(box).not.toHaveClass("dragging");
+    fireEvent.pointerUp(header("PIR"), { pointerType: "mouse", clientX: 100, clientY: 100 });
+    fireEvent.click(header("PIR"));
+    expect(text(sorted())).toBe("PIR");
+  });
+
+  it("leaves a press on the box's own scrollbar alone", () => {
+    const { box } = setUp();
+    drag(box, -60, 0);
+    expect(box.scrollLeft).toBe(200);
   });
 });
 

@@ -58,9 +58,10 @@ describe("the sideways scroll cue", () => {
     expect(css).toContain(`.tw.scroll.more-r.more-b{-webkit-mask-image:${bottom},${right};-webkit-mask-composite:source-in;mask-image:${bottom},${right};mask-composite:intersect}`);
     expect(css).toMatch(/\.tw\.scroll\.more-r\.more-t\{[^}]*mask-composite:intersect\}/);
     expect(css).toMatch(/\.tw\.scroll\.more-r\.more-t\.more-b\{[^}]*mask-composite:intersect\}/);
-    // The players and price tables never fade their top (the pinned header row sits there).
-    expect(css).toContain(`.players-scroll.tw.scroll.more-r.more-t,.prices-scroll.tw.scroll.more-r.more-t{-webkit-mask-image:${right};mask-image:${right}}`);
-    expect(css).toContain(`.players-scroll.tw.scroll.more-r.more-t.more-b,.prices-scroll.tw.scroll.more-r.more-t.more-b{-webkit-mask-image:${bottom},${right};`);
+    // The price table never fades its top (the pinned header row sits there); the players table fades
+    // no edge at all (tests/all-players-table.test.tsx).
+    expect(css).toContain(`.prices-scroll.tw.scroll.more-r.more-t{-webkit-mask-image:${right};mask-image:${right}}`);
+    expect(css).toContain(`.prices-scroll.tw.scroll.more-r.more-t.more-b{-webkit-mask-image:${bottom},${right};`);
   });
 
   it("picks up a table box that appears later, such as a tab opened", async () => {

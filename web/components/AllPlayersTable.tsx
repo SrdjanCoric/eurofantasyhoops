@@ -5,11 +5,11 @@ import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
 import { useColumnSnap } from "@/components/ColumnSnap";
 import DefenceVsPosition from "@/components/DefenceVsPosition";
+import { useDragScroll } from "@/components/DragScroll";
 import FollowSaveError from "@/components/FollowSaveError";
 import Glossary from "@/components/Glossary";
 import Hint from "@/components/Hint";
 import PlayerPhoto from "@/components/PlayerPhoto";
-import { useScrollEdges } from "@/components/ScrollFade";
 import { useTipoffZone } from "@/components/TipoffTime";
 import {
   COLUMNS,
@@ -236,10 +236,11 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   const { codes: followedCodes, toggle: toggleFollow, saveFailed } = useFollowed(followSyncer);
   const followed = useMemo(() => new Set(followedCodes), [followedCodes]);
 
-  // The table scrolls inside its card, its header pinned and its bottom edge faded while rows hide below.
+  // The table scrolls inside its card, its header pinned and no edge faded (its scrollbars show
+  // there is more); a mouse can drag it either way.
   const box = useRef<HTMLDivElement>(null);
-  useScrollEdges(box);
   useColumnSnap(box, phone);
+  useDragScroll(box);
 
   useEffect(() => setPicked(new Set(readPickedColumns())), []);
 
@@ -360,7 +361,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
       <div id="p-players" hidden={dvp}>
         {SHOW_PREDICTIONS && <AnalysisNote hidden={!analysis} />}
         <div className="card flush">
-          <div className="tw scroll players-scroll" ref={box}>
+          <div className="tw scroll players-scroll" ref={box} tabIndex={0} role="region" aria-label={t("players.title")}>
             <table
               className="dt sticky"
               id="players-table"

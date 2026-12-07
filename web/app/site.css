@@ -606,25 +606,33 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   #players-table td:first-child .who,.prices #price-table td:first-child .who{flex-wrap:wrap;row-gap:3px;max-width:220px;white-space:normal}
   #players-table td:first-child .who>a,.prices #price-table td:first-child .who>a{flex:1 1 calc(100% - 76px);min-width:0}
 }
-/* The table scrolls inside its card (about thirteen rows), sideways and down, with the header row
-   pinned. Only the bottom edge fades: a faded top would dim the pinned header. */
-.players-scroll{max-height:min(780px,calc(100vh - 110px));overscroll-behavior-y:auto}
+/* The table scrolls inside its card, sideways and down, with the header row and the Player column
+   pinned. The box is at most one screen tall (less the site header, which sticks only on a phone, and
+   16px of room), so its sideways scrollbar is on screen whenever its bottom is; at either end of the
+   box the page scrolls on. No edge fades: a fade would dim the box's own scrollbars, which show there
+   is more (and a faded top would dim the pinned header). A mouse drags it either way (components/DragScroll): a grabbing hand, no text selected, and on a
+   phone-width window no column snap until the button is released. */
+.players-scroll{max-height:calc(100svh - 16px);overscroll-behavior-y:auto}
+.players-scroll:focus-visible{outline-offset:-2px}
+.players-scroll.dragging,.players-scroll.dragging *{cursor:grabbing;user-select:none}
+#all-players .players-scroll.dragging{scroll-snap-type:none}
+#all-players .players-scroll{-webkit-mask-image:none;mask-image:none}
 #players-table thead th{position:sticky;top:0;z-index:2}
 #players-table thead th:first-child{z-index:3}
-.players-scroll.scroll.more-t,.prices-scroll.scroll.more-t{-webkit-mask-image:none;mask-image:none}
-.players-scroll.scroll.more-t.more-b,.prices-scroll.scroll.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent)}
+.prices-scroll.scroll.more-t{-webkit-mask-image:none;mask-image:none}
+.prices-scroll.scroll.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent)}
 /* A table box that scrolls down and sideways: the right fade joins the top and bottom fade, the two
    masks intersected, so columns hidden to the right are cued as well as rows below. */
 .tw.scroll.more-r{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)}
 .tw.scroll.more-r.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
 .tw.scroll.more-r.more-t{-webkit-mask-image:linear-gradient(to top,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to top,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
 .tw.scroll.more-r.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,transparent,var(--ink) 36px,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,var(--ink) 36px,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
-.players-scroll.tw.scroll.more-r.more-t,.prices-scroll.tw.scroll.more-r.more-t{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)}
-.players-scroll.tw.scroll.more-r.more-t.more-b,.prices-scroll.tw.scroll.more-r.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
+.prices-scroll.tw.scroll.more-r.more-t{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)}
+.prices-scroll.tw.scroll.more-r.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
 @media (max-width:720px){
   #players-table th{padding:13px 6px}
   #players-table td{padding:7px 6px}
-  .players-scroll{max-height:min(680px,calc(100svh - 140px))}
+  .players-scroll{max-height:calc(100svh - 56px - env(safe-area-inset-top,0px) - 16px)}
   #players-table th:not([aria-sort])::after{content:""}
   #players-table td:first-child,#players-table th:first-child{max-width:none;padding-left:6px;padding-right:6px}
   #players-table td:first-child .who{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;position:relative}
