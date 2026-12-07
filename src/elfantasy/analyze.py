@@ -91,6 +91,8 @@ class LeagueState:
     excused: dict[tuple[str, int], str] = field(default_factory=dict)
     #: This season's head coaches, every club.
     coaches: list[Coach] = field(default_factory=list)
+    #: Played games whose box-score lines were left out by the points check (``load(check_points=True)``).
+    box_problems: list["gamelog.Problem"] = field(default_factory=list)
     _injury_index: dict[str, Injury] = field(default_factory=dict)
 
     def team(self, code: str) -> Team | None:
@@ -418,6 +420,8 @@ def load(
     ttl: int | None = None,
     read_only: bool = False,
     strict: bool = False,
+    fresh: bool = False,
+    check_points: bool = False,
 ) -> LeagueState:
     """Fetch and assemble the full league state.
 
@@ -427,10 +431,16 @@ def load(
 
     ``strict`` raises when a played game's box score, this season's or last season's, cannot be
     read (:func:`.gamelog.fetch_season`), instead of leaving the game out.
+
+    ``fresh`` downloads this season's fixture list, clubs and rosters, and the box scores of its
+    games not yet settled, never answering from a kept copy; a game whose box score cannot be read
+    is then left out instead of raising. ``check_points`` leaves out the lines of every played game
+    of this season whose box score is unusable (:func:`.gamelog.add_up`) and names them in
+    ``box_problems``.
     """
-    teams = api.get_teams(season)
-    players = overrides.supplement(overrides.apply(api.get_players(season)))
-    games = api.get_games(season)
+    teams = api.get_teams(season, fresh=fresh)
+    players = overrides.supplement(overrides.apply(api.get_players(season, fresh=fresh)))
+    games = api.get_games(season, fresh=fresh)
     log.info("%d teams, %d players, %d games", len(teams), len(players), len(games))
 
     stats_season = config.BASELINE_SEASON
@@ -442,7 +452,13 @@ def load(
     log.info("baseline stats from %s (%d players)", stats_season, len(stats))
     # Built from each game's box score, which is out within minutes; the
     # league's season table can trail a whole round behind.
-    box_lines, team_totals = gamelog.fetch_season(season, games, ttl=ttl, strict=strict) if season != stats_season else ([], [])
+    unread: dict[int, str] | None = {} if fresh else None
+    box_lines, team_totals = gamelog.fetch_season(
+        season, games, ttl=ttl, strict=strict, fresh=fresh, unread=unread) if season != stats_season else ([], [])
+    box_problems: list[gamelog.Problem] = []
+    if check_points and season != stats_season:
+        checked = gamelog.add_up(box_lines, team_totals, games, unread)
+        box_lines, team_totals, box_problems = checked.lines, checked.totals, checked.problems
     box_lines = gamelog.with_game_scores(box_lines, fantasy_join.line_points(season, ttl=ttl))
     current = gamelog.averages(box_lines, season) or ({
         row.player_code: row
@@ -505,6 +521,7 @@ def load(
         baseline_log=baseline_log,
         excused=excused,
         coaches=api.get_coaches(season),
+        box_problems=box_problems,
         _injury_index=_index_injuries(injuries, players),
     )
 

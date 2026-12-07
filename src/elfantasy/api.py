@@ -68,9 +68,10 @@ def _parse_date(raw: str | None) -> datetime | None:
         return None
 
 
-def get_teams(season: str = config.CURRENT_SEASON) -> list[Team]:
-    """All clubs competing in ``season``, each with its crest and home venue."""
-    venues = _home_venues(_paged(_v2(season, "games")))
+def get_teams(season: str = config.CURRENT_SEASON, *, fresh: bool = False) -> list[Team]:
+    """All clubs competing in ``season``, each with its crest and home venue (``fresh`` as in
+    :func:`_paged`, for the clubs and the fixture list the venues come from)."""
+    venues = _home_venues(_paged(_v2(season, "games"), fresh=fresh))
     return [
         Team(
             code=row["code"],
@@ -83,7 +84,7 @@ def get_teams(season: str = config.CURRENT_SEASON) -> list[Team]:
             venue_code=row.get("venueCode") or None,
             website=row.get("website") or None,
         )
-        for row in _paged(_v2(season, "clubs"))
+        for row in _paged(_v2(season, "clubs"), fresh=fresh)
     ]
 
 
@@ -115,15 +116,15 @@ def _home_venues(games: Iterable[dict]) -> dict[str, Venue | None]:
     return venues
 
 
-def get_players(season: str = config.CURRENT_SEASON) -> list[Player]:
-    """Every rostered player in ``season``.
+def get_players(season: str = config.CURRENT_SEASON, *, fresh: bool = False) -> list[Player]:
+    """Every rostered player in ``season`` (``fresh`` as in :func:`_paged`).
 
     The ``people`` endpoint also returns coaches and staff, which are filtered
     out here. Rosters fill up through the summer, so early-season calls will
     legitimately return short squads for some clubs.
     """
     rows: list[tuple[str, Player]] = []
-    for row in _paged(_v2(season, "people")):
+    for row in _paged(_v2(season, "people"), fresh=fresh):
         if row.get("typeName") != "Player":
             continue
         person = row.get("person") or {}

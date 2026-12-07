@@ -24,8 +24,8 @@ on:
     inputs:
       refresh:
         description: >-
-          What the scheduled job refreshes, passed to `elfantasy site-data --refresh` (only `injuries`
-          so far); empty refreshes nothing.
+          What the scheduled job refreshes, passed to `elfantasy site-data --refresh`: `injuries`,
+          `stats` or `injuries,stats`; empty refreshes nothing.
         type: string
         default: ""
       ref:
@@ -137,7 +137,8 @@ jobs:
 
       # Reads the league's public data and the committed data files; needs no fantasy-game token (the
       # game's round points come from data/fantasy-round-points.json). Fails, so nothing is uploaded,
-      # when a played game's box score still cannot be read after the rate-limit waits. Requests to
+      # when a played game's box score still cannot be read after the rate-limit waits, except with
+      # `stats`, where that game is a problem game and the others go on. Requests to
       # one site go out at most every 2 seconds, under the feed's rate limit. Its own time limit
       # leaves room for the cache to be saved when it runs out.
       # Installed in place because the package reads data/ and schemas/ from the checkout. The tests
@@ -146,8 +147,9 @@ jobs:
       # reads the injury reports, the schedule and new games again once their kept copies are old.
       # A refresh (`--refresh`) downloads the parts it names and answers everything else from kept
       # copies however old; with `injuries` it fails, so nothing is uploaded, when no injury press
-      # page could be read. The command's closing "network:" line and its per-source injury report
-      # go to the summary, also when it failed.
+      # page could be read, and with `stats` when the fixture list, the clubs or a roster could not
+      # be read. The command's closing "network:" line, its per-source injury report and the played
+      # games whose box-score lines it left out (problem games) go to the summary, also when it failed.
       - name: 2. Build the site data
         id: data
         timeout-minutes: 45
@@ -165,6 +167,13 @@ jobs:
             echo
             echo "#### Injury sources"
             grep -E '^Injury source · ' "$RUNNER_TEMP/site-data.log" | sed 's/^/- /' || echo "No per-source report."
+            echo
+            echo "#### Problem games"
+            if [ "$status" != "0" ]; then
+              echo "Not known: nothing was built, so no game was added."
+            else
+              grep -E '^Box score problem · ' "$RUNNER_TEMP/site-data.log" | sed 's/^Box score problem · /- /' || echo "None."
+            fi
             echo
           } >> "$GITHUB_STEP_SUMMARY"
           echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
@@ -216,6 +225,22 @@ jobs:
           name: accuracy-warnings
           path: ${{ runner.temp }}/site-data/accuracy-warnings.json
           retention-days: 7
+
+      # The games whose box scores this build puts on the site: in its status.json's games_with_stats
+      # and not in the live site's, read before the upload replaces it. A live file that cannot be
+      # read is said so and stops nothing.
+      - name: List the games added
+        run: |
+          {
+            echo "#### Games added"
+            if curl -fsS --max-time 30 -o "$RUNNER_TEMP/live-status.json" https://eurofantasyhoops.com/status.json; then
+              added="$(jq -r --slurpfile live "$RUNNER_TEMP/live-status.json" \
+                '(.games_with_stats - ($live[0].games_with_stats // [])) | .[] | "- \(.)"' "$RUNNER_TEMP/site-data/status.json")"
+              echo "${added:-None.}"
+            else
+              echo "Not known: the live site's status.json could not be read."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up pnpm (version from web/package.json)
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -308,6 +333,24 @@ jobs:
             exit 1
           fi
           echo "- 7. Every injury source was read" >> "$GITHUB_STEP_SUMMARY"
+
+      # Only a run that refreshes stats: after the site went up with the games whose box scores are
+      # good, the run still ends failed when step 2 left a played game's lines out (the problem
+      # games in the summary), so the owner hears of it; /status.json does not list such a game, so
+      # the hourly check tries it again. Other runs never fail on a box score.
+      - name: 8. Check the box scores
+        env:
+          REFRESH: ${{ inputs.refresh }}
+        run: |
+          case ",$REFRESH," in
+            *,stats,*) ;;
+            *) exit 0 ;;
+          esac
+          if grep -qE '^Box score problem · ' "$RUNNER_TEMP/site-data.log"; then
+            echo "::error::A played game's box score is missing or does not add up; the site went up without its lines."
+            exit 1
+          fi
+          echo "- 8. Every played game's box score is on the site" >> "$GITHUB_STEP_SUMMARY"
 
   # Opens or updates the one "Accuracy warnings" issue. It cannot fail the run: the run, and a
   # calling job, end with the deploy's result.

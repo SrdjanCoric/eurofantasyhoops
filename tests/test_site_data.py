@@ -115,6 +115,9 @@ def league(monkeypatch) -> League:
     # The fake league's few made-up lines do not add up to the sample games' scores, so the accuracy
     # checks would hide most of what these tests read; test_accuracy_checks runs them.
     monkeypatch.setattr(accuracy, "RUN_ORDER", ())
+    # For the same reason the points check keeps every line; test_site_data_refresh_stats runs it.
+    monkeypatch.setattr(gamelog, "add_up", lambda lines, totals, games, unread=None: gamelog.AddUp(
+        list(lines), list(totals), []))
     # Every Spanish club is covered with no game read; test_site_data_domestic reads the ACB samples.
     monkeypatch.setattr(domestic, "read", lambda teams, players, **kwargs: {
         team.code: domestic.ClubReport(team.code, domestic.LEAGUE if team.code in domestic.COVERED else None)

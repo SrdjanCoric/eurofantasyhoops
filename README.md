@@ -233,6 +233,7 @@ cannot outweigh a season of real games.
 | `elfantasy site-data --out <dir> --previous-news <path or https URL>` | The same, and the news feed `news.json` lists the injury status changes since the `news.json` given (the one the site published last time, `https://eurofantasyhoops.com/data/news.json`); without it, or when it cannot be read, the feed starts a new baseline with no items (see **The news feed** under The site's injury list) |
 | `elfantasy due [--status <https URL or path>] [--now <UTC time>]` | The hourly check: reads the league's fixture list fresh (never from the cache) and the live site's status file (default `https://eurofantasyhoops.com/status.json`), and prints one JSON object saying whether each refresh (`injuries`, `stats`, `credits`) is due, with one plain sentence why; `--now` decides for another moment, for dry runs. At most 3 requests; needs no token; exits 0 whether or not anything is due, and 1 with no decision when the fixture list cannot be read (see **Updates**) |
 | `elfantasy site-data --out <dir> --refresh injuries` | The same for a scheduled refresh: the two injury press pages (BasketNews and Basketballsphere) are downloaded even when a fresh copy is kept, a page that cannot be downloaded is a source not read (never answered from a kept copy), and every other read is answered from a kept copy however old, as with `ELFANTASY_CACHE_ANY_AGE=1`. Like every `site-data` run, it prints the injury per-source report, one `Injury source · ...` line per source. Exits 1 and writes nothing when neither press page could be read; the manual file and the fantasy game's flags do not count. An unknown part is refused before anything is read |
+| `elfantasy site-data --out <dir> --refresh stats` | The same for the stats job: the fixture list, the clubs and their rosters, the box scores of the played games not yet settled (both feeds), their shot positions and play-by-play, and the Liga ACB games are downloaded even when a fresh copy is kept; everything else comes from kept copies however old. Exits 1 and writes nothing when the fixture list, the clubs or a roster cannot be read. A played game whose box score cannot be read, is empty or does not add up is printed as one `Box score problem · <game id> · <reason>` line and its lines are left out; that does not change the exit code. Every `site-data` run prints those lines and leaves those games' lines out. Parts combine: `--refresh injuries,stats` |
 | `elfantasy earlier-seasons` | Loads the box scores of the earlier seasons into the cache and prints, per season, games, games played, box scores read and missing, and player lines; changes no tracked file. Run it once before the first `elfantasy site-data`, which needs the earlier seasons |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
@@ -904,7 +905,7 @@ code.
   `design/share-image.html`) deploys nothing.
 - **When another workflow of this repository calls it** (the scheduled jobs). The caller may name
   a commit in the input `ref`; empty means the commit the caller started on. The input `refresh`
-  is passed to `elfantasy site-data --refresh` (see **The injury job** under Updates); empty
+  is passed to `elfantasy site-data --refresh` (see **The injury job** and **The stats job** under Updates); empty
   refreshes nothing. The caller passes the four secrets below by name, never `secrets: inherit`,
   and its job ends green only when the deploy did. The calling job must set `permissions:
   contents: read`, `issues: write` and `actions: write`; without the last two, GitHub refuses to
@@ -1033,8 +1034,9 @@ the hourly rhythm and late starts. A stats or credits refresh that has been due 
 hours is tried only at 00, 06, 12 and 18 UTC; the schedule has no 00 UTC run, so one that keeps
 failing costs three scheduled runs a day. A game with no tip-off time is left out until the league sets one.
 
-A due `injuries` refresh starts the injury job below. A due `stats` or `credits` refresh is only
-reported until its job exists.
+A due `injuries` refresh starts the injury job below, and a due `stats` refresh the stats job below;
+when both are due, one deploy run does both. A due `credits` refresh is only reported until its job
+exists.
 
 The repository is private and has 2,000 free Actions minutes a month; GitHub bills each job
 rounded up to a whole minute. The check has a time limit of 3 minutes and normally ends within one.
@@ -1051,7 +1053,8 @@ rounded up to a whole minute. The check has a time limit of 3 minutes and normal
 ### The injury job
 
 When the check reports `injuries` due, the "scheduled" run's second job, "refresh", calls the
-deploy workflow once with its input `refresh` set to `injuries` and its input `ref` set to `main`,
+deploy workflow once with its input `refresh` set to `injuries` (`injuries,stats` when stats are due
+too) and its input `ref` set to `main`,
 so it builds main's newest commit at the moment the deploy runs, never an older one (a push deploy
 may go up while the refresh waits for its turn). That is once a day and about 6 and 2 hours before
 each round's first game. The deploy passes the input to `elfantasy site-data
@@ -1082,6 +1085,59 @@ page was really downloaded and the upload worked, so after a failure the next ho
 `injuries` due again within the same slot. The manual file and the fantasy game's flags never count
 as read or failed here. A run whose `refresh` does not contain `injuries` (a push, a hand start)
 never fails on an injury source.
+
+### The stats job
+
+When the check reports `stats` due, after the last game of a game day is final, the same "refresh"
+job calls the deploy workflow once with `refresh` set to `stats` (`injuries,stats` when the injuries
+are due too) and `ref` set to `main`. The deploy runs `elfantasy site-data --refresh stats`, rebuilds
+the whole site and uploads it. It passes the four deploy secrets by name, has no fantasy-game token
+and commits nothing.
+
+What it refreshes, downloaded even when a fresh copy is kept, and never answered from a kept copy
+when the download fails:
+
+- the fixture list with results, the clubs and their rosters;
+- the box score of every played game not yet kept as settled (a game more than two days old keeps
+  its box score; newer ones are downloaded again, because the league corrects them), from both the
+  league's box-score feed and its live feed;
+- for the same games, the shot positions and the play-by-play record;
+- the Liga ACB calendar and the pages of its games not yet settled.
+
+It does not refresh the injury press pages or the prices: they come from kept copies however old.
+
+What visibly changes: results and standings, the status bar and round cards, the players table and
+leaders, every player page, club pages, the played games' match pages, difficulty, projections and
+the next round's preview.
+
+The run takes the games from the fixture list it downloads itself:
+
+| Game in the fresh fixture list | Result |
+| --- | --- |
+| Played, box score present, and each club's players' points add up to its score within 1 | its lines are on the site; its id is in `games_with_stats` |
+| Played, but the box score is missing, empty, or does not add up | shown as played with its score and **no player lines**; its id is not in `games_with_stats`; it is a problem game |
+| In progress, or not started | shown as not played, as before |
+
+A box score counts as present when the league's box-score feed has lines for the game, or, when that
+feed cannot give them, the live feed has the finished game. Lines from either pass the same check.
+The points check is not only for this job: every `site-data` build leaves out the lines of a league
+game that does not add up, so no run ever publishes one. Only points are checked, not minutes.
+
+| Case | Site | The run |
+| --- | --- | --- |
+| Every played game the site lacked now has good lines | rebuilt and uploaded | ends green |
+| Some have good lines, at least one is a problem game | rebuilt and uploaded with the good ones | ends **failed** after the upload: its last step, "8. Check the box scores", fails; the summary names each problem game and why |
+| The fixture list, the clubs or a roster cannot be read | **nothing is uploaded**; the live site keeps its last good numbers | ends **failed** at "2. Build the site data", which says what could not be read |
+| One game's box score cannot be read from either feed | that game is a problem game, named with the reason; the others go on | as the row above it with a problem game |
+| Shot positions, the play-by-play record or a Liga ACB page cannot be read | each follows its own missing-data rule (the shot map or on/off numbers are left out for that game; the Liga ACB game is left out). A Liga ACB calendar that cannot be downloaded leaves every club with no Liga ACB games in this build | not a problem game; no change to the result |
+| The download worked but the build, a check or the upload failed | nothing is uploaded | ends failed |
+
+Because `games_with_stats` only lists a game whose lines are really on the uploaded site, the next
+check reports `stats` due again for a problem game, hourly for a day and then four times a day.
+
+Every run's summary lists the games added (in the new `/status.json`'s `games_with_stats` and not in
+the live one's, read before the upload), the problem games, and the `network:` line. A normal run
+sends well under 120 requests.
 
 ## Keeping it current
 

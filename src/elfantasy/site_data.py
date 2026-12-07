@@ -365,10 +365,13 @@ def build(
     defence_doc = defence_vs_position.build(games, state.gamelog, players, [c["code"] for c in clubs])
     all_players_doc = all_players.build(state.gamelog, players, games, fantasy, injuries_doc, state.team_totals)
     played = all_players.played_games(state.gamelog, players, games)
-    fantasy_blocks = player_fantasy.build(players, played, games, all_players_doc, fantasy)
+    #: A problem game is neither played nor missed for a player: its round stays off his charts.
+    unsettled = {p.game_code for p in state.box_problems}
+    charted_games = [g for g in games if g["game_code"] not in unsettled]
+    fantasy_blocks = player_fantasy.build(players, played, charted_games, all_players_doc, fantasy)
     card_blocks = player_cards.build(players, played, all_players_doc, standings_doc)
     percentile_blocks = player_percentiles.build(players, played, all_players_doc)
-    record_blocks = player_records.build(players, played, games, all_players_doc)
+    record_blocks = player_records.build(players, played, charted_games, all_players_doc)
     history_rounds = fantasy_join.history_rounds()
     price_history = fantasy_join._history()
     next_opponents = {club: fixtures[0]["opponent"] for club, fixtures in difficulty_doc["clubs"].items() if fixtures}

@@ -183,14 +183,16 @@ def calendar(page: str) -> list[CalendarGame]:
 # --- The statistics page ------------------------------------------------------------------------
 
 
-def statistics(url: str, *, ttl: int | None = None) -> tuple[list[PlayerLine], list[PlayerLine]] | None:
+def statistics(
+    url: str, *, ttl: int | None = None, fresh: bool = False
+) -> tuple[list[PlayerLine], list[PlayerLine]] | None:
     """Home and away player lines, or ``None`` when the page cannot be read.
 
     A side the page has no table for is an empty list. The ``Team`` row (team rebounds) is no
     player and is left out.
     """
     try:
-        box = _acb_live(url, ttl=ttl)
+        box = _acb_live(url, ttl=ttl, fresh=fresh)
     except Exception as exc:  # noqa: BLE001 - one unreadable game, not a failed season
         log.warning("could not read ACB statistics %s: %s", url, exc)
         return None
@@ -303,25 +305,36 @@ def club_game(
 
 
 def read(
-    teams: list[Team], players: list[Player], *, ttl: int | None = None, now: datetime | None = None
+    teams: list[Team], players: list[Player], *, ttl: int | None = None, now: datetime | None = None,
+    fresh: bool = False,
 ) -> dict[str, ClubReport]:
     """Every league club's domestic games, by club code.
 
     One calendar request (``ttl`` as for every source), then one statistics page per finished game
     of a covered club; a game started more than two days before ``now`` is kept in the cache for a
-    year.
+    year. ``fresh`` downloads the calendar and the page of every game not yet settled, never
+    answering from a kept copy; a calendar that cannot be downloaded then leaves every club with no
+    games, as a page that cannot be read leaves out its game.
     """
     now = now or datetime.now(timezone.utc)
-    games = calendar(get_text(CALENDAR_URL, ttl=ttl, suffix=".html"))
     reports = {
         team.code: ClubReport(team.code, LEAGUE if team.code in COVERED else None) for team in teams
     }
+    try:
+        page = get_text(CALENDAR_URL, ttl=ttl, suffix=".html", fresh=fresh)
+    except Exception as exc:  # noqa: BLE001 - a fresh read is never answered from a kept copy
+        if not fresh:
+            raise
+        log.warning("could not read the %s calendar %s: %s", LEAGUE, CALENDAR_URL, exc)
+        return reports
+    games = calendar(page)
     for game in games:
         clubs = [code for code in (game.home_club, game.away_club) if code in reports]
         if not clubs:
             continue
         settled = now - game.start > SETTLED_AFTER
-        sides = statistics(game.url, ttl=SETTLED_TTL if settled else ttl) if game.url else None
+        sides = (statistics(game.url, ttl=SETTLED_TTL if settled else ttl, fresh=fresh and not settled)
+                 if game.url else None)
         for club in clubs:
             roster = [player for player in players if player.team_code == club]
             result = club_game(game, club, sides, roster)

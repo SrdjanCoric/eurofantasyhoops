@@ -266,11 +266,12 @@ def _with_official_counts(lines: list[Line], official: list[Line]) -> list[Line]
     return out + list(by_key.values())
 
 
-def _read_official(season: str, game: Game, ttl: int | None) -> dict | None:
-    """The game's official box score, or None while it is not the finished game."""
+def _read_official(season: str, game: Game, ttl: int | None, fresh: bool = False) -> dict | None:
+    """The game's official box score, or None while it is not the finished game (``fresh`` as
+    in :func:`.http.get_text`)."""
     url = _live_url(season, game.game_code)
-    payload = get_json(url, ttl=ttl)
-    if not _final(game, payload) and ttl != 0:
+    payload = get_json(url, ttl=ttl, fresh=fresh)
+    if not _final(game, payload) and ttl != 0 and not fresh:
         payload = get_json(url, ttl=0)
     return payload if _final(game, payload) else None
 
@@ -294,6 +295,8 @@ def fetch_season(
     ttl: int | None = None,
     now: datetime | None = None,
     strict: bool = False,
+    fresh: bool = False,
+    unread: dict[int, str] | None = None,
 ) -> tuple[list[Line], list[TeamTotal]]:
     """Box-score lines and team totals for every played game of ``season``, oldest first.
 
@@ -304,6 +307,11 @@ def fetch_season(
     ``strict`` raises when either box score of a played game cannot be read, instead of skipping
     the game or keeping it without its official counts, for a caller that must not pass on
     partial data. An official box score that is read but not final yet is not a failure.
+
+    ``fresh`` downloads both box scores of every game not yet settled (:data:`SETTLED_AFTER`), never
+    answering from a kept copy. With ``unread``, a game neither box score can be read for is
+    recorded there (game code -> reason) and left out instead of raising, and a game whose stats
+    service cannot be read takes its lines from the finished official box score.
     """
     now = now or datetime.now(timezone.utc)
     lines: list[Line] = []
@@ -312,21 +320,29 @@ def fetch_season(
         if not game.played:
             continue
         settled = game.date is not None and now - game.date > SETTLED_AFTER
+        anew = fresh and not settled
+        payload: dict | None = None
         try:
-            payload = get_json(_url(season, game.game_code), ttl=SETTLED_TTL if settled else ttl)
+            payload = get_json(_url(season, game.game_code), ttl=SETTLED_TTL if settled else ttl, fresh=anew)
             if settled and not _lines(game, payload):
                 # Cached before the stats service had the game: ask again.
-                payload = get_json(_url(season, game.game_code), ttl=0)
+                payload = get_json(_url(season, game.game_code), ttl=0, fresh=fresh)
         except Exception as error:  # one missing box score must not sink the rest
-            if strict:
-                raise
-            log.warning("no box score for game %s: %s", game.game_code, error)
-            continue
-        found = _lines(game, payload)
+            if unread is None:
+                if strict:
+                    raise
+                log.warning("no box score for game %s: %s", game.game_code, error)
+                continue
+            failed = error
+        found = _lines(game, payload) if payload is not None else []
         try:
-            official = _read_official(season, game, SETTLED_TTL if settled and found else (ttl if found else 0))
+            official = _read_official(season, game, SETTLED_TTL if settled and found else (ttl if found else 0),
+                                      fresh=anew or (fresh and not found))
         except Exception as error:
-            if strict:
+            if payload is None:
+                unread[game.game_code] = f"the box score could not be read: {failed}; nor the live one: {error}"
+                continue
+            if strict and unread is None:
                 raise
             log.warning("no official box score for game %s: %s", game.game_code, error)
             official = None
@@ -335,10 +351,69 @@ def fetch_season(
             # official one has it from the final buzzer.
             found = _with_official_counts(found, _live_lines(game, official))
             totals.extend(_official_totals(game, official))
-        else:
+        elif payload is not None:
             totals.extend(_service_totals(game, payload))
+        else:
+            unread[game.game_code] = f"the box score could not be read: {failed}; the live one is not final"
+            continue
         lines.extend(found)
     return lines, totals
+
+
+@dataclass(frozen=True)
+class Problem:
+    """A played game whose lines are left out of the build, and why."""
+
+    game_code: int
+    reason: str
+
+
+@dataclass(frozen=True)
+class AddUp:
+    """What :func:`add_up` keeps, and the games it left out."""
+
+    lines: list[Line]
+    totals: list[TeamTotal]
+    problems: list[Problem]
+
+
+#: How far a club's players' points may be from its score in the fixture list.
+POINTS_SLACK = 1
+
+
+def add_up(
+    lines: list[Line], totals: list[TeamTotal], games: list[Game], unread: dict[int, str] | None = None
+) -> AddUp:
+    """``lines`` and ``totals`` without the played games of ``games`` whose box score is unusable: it
+    could not be read (``unread``, game code -> reason), it has no lines, or a club's players'
+    points are more than :data:`POINTS_SLACK` from its score. Only points are checked. Each left-out
+    game is a :class:`Problem`, in fixture order; its score stays in ``games``."""
+    unread = unread or {}
+    points: dict[tuple[int, str], float] = defaultdict(float)
+    with_lines: set[int] = set()
+    for line in lines:
+        points[line.game_code, line.team_code] += line.points
+        with_lines.add(line.game_code)
+    problems: list[Problem] = []
+    for game in sorted(games, key=lambda g: (g.round_number, g.game_code)):
+        if not game.played:
+            continue
+        if game.game_code in unread:
+            problems.append(Problem(game.game_code, unread[game.game_code]))
+        elif game.game_code not in with_lines:
+            problems.append(Problem(game.game_code, "no box-score lines"))
+        else:
+            home, away = points[game.game_code, game.home_code], points[game.game_code, game.away_code]
+            if abs(home - game.home_score) > POINTS_SLACK or abs(away - game.away_score) > POINTS_SLACK:
+                problems.append(Problem(game.game_code, (
+                    f"the players' points add up to {game.home_code} {home:g}, {game.away_code} {away:g}; "
+                    f"the score is {game.home_score}-{game.away_score}")))
+    left_out = {problem.game_code for problem in problems}
+    return AddUp(
+        [line for line in lines if line.game_code not in left_out],
+        [total for total in totals if total.game_code not in left_out],
+        problems,
+    )
 
 
 def _live_url(season: str, game_code: int) -> str:

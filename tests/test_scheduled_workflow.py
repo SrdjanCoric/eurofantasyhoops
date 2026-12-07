@@ -73,14 +73,31 @@ def test_two_jobs_the_check_on_main_only_with_a_3_minute_limit_and_the_refresh()
     assert "    timeout-minutes: 3" in _job("check")
 
 
-def test_the_refresh_calls_the_deploy_once_with_injuries_when_the_check_says_so():
+def _expression(text: str, injuries: bool, stats: bool):
+    """A GitHub expression of the two answers, worked out as GitHub does: `&&` before `||`, each
+    giving one of its operands, and a non-empty string counting as true."""
+    body = text.strip().removeprefix("${{").removesuffix("}}")
+    for part, value in (("injuries", injuries), ("stats", stats)):
+        body = body.replace(f"needs.check.outputs.{part} == 'true'", str(value))
+    assert set(re.sub(r"'[^']*'|True|False|&&|\|\||\s", "", body)) == set(), body
+    return eval(body.replace("&&", " and ").replace("||", " or "))
+
+
+def test_the_refresh_calls_the_deploy_once_when_injuries_or_stats_are_due():
     refresh = _job("refresh")
-    assert refresh[:2] == ["    needs: check", "    if: needs.check.outputs.injuries == 'true'"]
+    assert refresh[0] == "    needs: check"
+    condition = refresh[1].removeprefix("    if: ")
     assert "    uses: ./.github/workflows/deploy.yml" in refresh
     with_ = refresh[refresh.index("    with:") + 1 : refresh.index("    secrets:")]
+    assert len(with_) == 2 and with_[0].startswith("      refresh: ")
     # `main`, not empty: the deploy resolves main's tip once it holds the deploy slot, so a refresh
     # that waited behind a push deploy never uploads the older commit the hourly run started on.
-    assert with_ == ["      refresh: injuries", "      ref: main"]
+    assert with_[1] == "      ref: main"
+    parts = with_[0].removeprefix("      refresh: ")
+    for injuries, stats, wanted in [(True, False, "injuries"), (False, True, "stats"), (True, True, "injuries,stats")]:
+        assert _expression("${{ " + condition + " }}", injuries, stats)
+        assert _expression(parts, injuries, stats) == wanted
+    assert not _expression("${{ " + condition + " }}", False, False)
 
 
 def test_the_refresh_passes_exactly_the_four_deploy_secrets_by_name_and_nothing_else():
@@ -169,6 +186,6 @@ def test_the_summary_and_the_outputs_follow_the_decision(tmp_path, now):
     assert f"Checked at {now}." in text
     for part in ("injuries", "stats", "credits"):
         row = next(line for line in text.splitlines() if line.startswith(f"| {part} |"))
-        started = "due, refresh started" if part == "injuries" else "due, no job attached"
+        started = "due, refresh started" if part in ("injuries", "stats") else "due, no job attached"
         assert (started in row) is decision[part]["due"]
         assert len(re.findall(r"(?<!\\)\|", row)) == 5

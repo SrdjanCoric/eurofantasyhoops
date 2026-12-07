@@ -101,12 +101,13 @@ def _mismatch(game: Game, rows: list[dict]) -> str | None:
 
 
 def fetch(
-    season: str, games: list[Game], *, ttl: int | None = None, now: datetime | None = None
+    season: str, games: list[Game], *, ttl: int | None = None, now: datetime | None = None, fresh: bool = False
 ) -> list[Shot]:
     """Every field-goal attempt of every played game of ``season``, oldest game first.
 
     Cached like box scores (``gamelog.fetch``): a game settled more than two days ago is kept for a
-    year whatever ``ttl`` says, and a kept answer with no shots is asked for again.
+    year whatever ``ttl`` says, and a kept answer with no shots is asked for again. ``fresh`` downloads
+    every game not yet settled, never answering from a kept copy (:func:`.http.get_text`).
     """
     now = now or datetime.now(timezone.utc)
     found: list[Shot] = []
@@ -115,10 +116,11 @@ def fetch(
             continue
         settled = game.date is not None and now - game.date > SETTLED_AFTER
         try:
-            rows = _rows(get_text(_url(season, game.game_code), ttl=SETTLED_TTL if settled else ttl, suffix=".json"))
+            rows = _rows(get_text(_url(season, game.game_code), ttl=SETTLED_TTL if settled else ttl, suffix=".json",
+                                  fresh=fresh and not settled))
             if settled and not _shots(game, rows):
                 # Kept before the feed had the game: ask again.
-                rows = _rows(get_text(_url(season, game.game_code), ttl=0, suffix=".json"))
+                rows = _rows(get_text(_url(season, game.game_code), ttl=0, suffix=".json", fresh=fresh))
         except Exception as error:  # one unreadable game must not sink the rest
             log.warning("no shot locations for game %s: %s", game.game_code, error)
             continue

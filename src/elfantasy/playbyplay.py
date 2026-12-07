@@ -154,16 +154,18 @@ def _url(season: str, game_code: int) -> str:
     return f"https://live.euroleague.net/api/PlayByPlay?gamecode={game_code}&seasoncode={season}"
 
 
-def read(season: str, game: Game, *, ttl: int | None = None, now: datetime | None = None) -> list[Event]:
+def read(
+    season: str, game: Game, *, ttl: int | None = None, now: datetime | None = None, fresh: bool = False
+) -> list[Event]:
     """The game's events, cached like box scores (``gamelog.fetch``): a game settled more than two
     days ago is kept for a year whatever ``ttl`` says, and a kept answer with no events is asked
-    for again."""
+    for again. ``fresh`` downloads a game not yet settled, never answering from a kept copy."""
     now = now or datetime.now(timezone.utc)
     settled = game.date is not None and now - game.date > SETTLED_AFTER
     url = _url(season, game.game_code)
-    events = parse(get_text(url, ttl=SETTLED_TTL if settled else ttl, suffix=".json"))
+    events = parse(get_text(url, ttl=SETTLED_TTL if settled else ttl, suffix=".json", fresh=fresh and not settled))
     if settled and not events:
-        events = parse(get_text(url, ttl=0, suffix=".json"))
+        events = parse(get_text(url, ttl=0, suffix=".json", fresh=fresh))
     return events
 
 
@@ -253,16 +255,18 @@ def check(game: Game, events: list[Event], lines: list[Line]) -> UsedGame | Left
 
 
 def fetch(
-    season: str, games: list[Game], lines: list[Line], *, ttl: int | None = None, now: datetime | None = None
+    season: str, games: list[Game], lines: list[Line], *, ttl: int | None = None, now: datetime | None = None,
+    fresh: bool = False,
 ) -> list[UsedGame | LeftOut]:
     """Every played game of ``games``, oldest first, rebuilt and checked against its box-score
-    ``lines``. A feed that cannot be read leaves its game out as ``no-play-by-play``."""
+    ``lines`` (``fresh`` as in :func:`read`). A feed that cannot be read leaves its game out as
+    ``no-play-by-play``."""
     results: list[UsedGame | LeftOut] = []
     for game in sorted(games, key=lambda g: (g.round_number, g.game_code)):
         if not game.played:
             continue
         try:
-            events = read(season, game, ttl=ttl, now=now)
+            events = read(season, game, ttl=ttl, now=now, fresh=fresh)
         except Exception as error:  # one unreadable game must not sink the rest
             log.warning("no play-by-play for game %s: %s", game.game_code, error)
             events = []

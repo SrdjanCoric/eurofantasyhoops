@@ -174,6 +174,7 @@ def test_the_steps_run_in_order_and_check_out_the_decided_commit():
         "5. Upload to Cloudflare Pages",
         "6. Tell search engines which pages changed",
         "7. Check the injury sources",
+        "8. Check the box scores",
     ]
     assert names.index("Decide the commit to build") < names.index("1. Check out the commit")
     checkout = _step("deploy", "1. ")
@@ -428,7 +429,7 @@ def test_the_source_check_is_the_last_step_after_the_upload_and_reads_the_input_
     lines = _step("deploy", SOURCE_CHECK)
     script = "\n".join(lines)
 
-    assert names[-1] == SOURCE_CHECK and names.index("5. Upload to Cloudflare Pages") < names.index(SOURCE_CHECK)
+    assert names[-2] == SOURCE_CHECK and names.index("5. Upload to Cloudflare Pages") < names.index(SOURCE_CHECK)
     # No `if:` and no continue-on-error: it runs only when the upload passed, and its failure is the run's.
     assert not any(line.strip().startswith("if:") for line in lines)
     assert "continue-on-error" not in script
@@ -549,3 +550,146 @@ def test_injuries_among_other_parts_still_checks(tmp_path):
     sources = [_source("BasketNews", False, "blocked"), _source("Basketballsphere", True)]
 
     assert _source_check(tmp_path, "stats,injuries", sources)[0] == 1
+
+
+# --- The stats refresh: games added, problem games ------------------------------------------------
+
+BOX_CHECK = "8. Check the box scores"
+GAMES_ADDED = "List the games added"
+
+PROBLEM_LOG = """Injury source · Manual · read · 17 rows read, 0 rows skipped
+Box score problem · E2026-151 · the players' points add up to MAD 80, BAR 74; the score is 84-74
+Box score problem · E2026-152 · no box-score lines
+network: 40 requests, 3236 answered from kept copies
+"""
+
+
+def test_the_data_build_lists_the_problem_games(tmp_path):
+    code, summary, _ = _data_build(tmp_path, "stats", PROBLEM_LOG, 0)
+
+    assert code == 0
+    assert "#### Problem games" in summary
+    assert "- E2026-151 · the players' points add up to MAD 80, BAR 74; the score is 84-74" in summary
+    assert "- E2026-152 · no box-score lines" in summary
+
+
+def test_the_data_build_with_no_problem_game_says_none(tmp_path):
+    code, summary, _ = _data_build(tmp_path, "stats", FAILED_LOG, 0)
+
+    assert code == 0
+    problems = summary[summary.index("#### Problem games"):]
+    assert problems.splitlines()[1] == "None."
+
+
+def test_a_failed_data_build_says_no_game_was_added(tmp_path):
+    code, summary, _ = _data_build(tmp_path, "stats", "network: 3 requests, 0 answered from kept copies\n", 1)
+
+    assert code == 1
+    problems = summary[summary.index("#### Problem games"):]
+    assert "nothing was built, so no game was added" in problems.splitlines()[1]
+
+
+def test_the_games_added_are_listed_after_the_data_build_and_before_the_upload_from_the_environment():
+    names = [name for name, _ in _steps("deploy")]
+    lines = _step("deploy", GAMES_ADDED)
+    script = "\n".join(lines)
+
+    assert names.index("2. Build the site data") < names.index(GAMES_ADDED) < names.index("5. Upload to Cloudflare Pages")
+    assert not any(line.strip().startswith("if:") for line in lines)
+    assert "continue-on-error" not in script and "${{" not in script and "secrets." not in script
+    assert "https://eurofantasyhoops.com/status.json" in script
+
+
+def _games_added(tmp_path, built: list[str], live: list[str] | None) -> tuple[int, str]:
+    """Run the games-added step with a stand-in `curl` serving the live status.json, or failing when
+    ``live`` is None: exit code, summary."""
+    lines = _step("deploy", GAMES_ADDED)
+    script = "\n".join(line[10:] for line in lines[lines.index("        run: |") + 1 :])
+    (tmp_path / "site-data").mkdir()
+    (tmp_path / "site-data" / "status.json").write_text(json.dumps({"games_with_stats": built}), encoding="utf-8")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    if live is None:
+        curl = "#!/bin/sh\nexit 22\n"
+    else:
+        (tmp_path / "live.json").write_text(json.dumps({"games_with_stats": live}), encoding="utf-8")
+        curl = (f'#!/bin/sh\nwhile [ $# -gt 0 ]; do [ "$1" = "-o" ] && cp "{tmp_path}/live.json" "$2"; shift; done\n')
+    (bin_dir / "curl").write_text(curl)
+    (bin_dir / "curl").chmod(0o755)
+    summary = tmp_path / "summary.md"
+    summary.touch()
+    env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "RUNNER_TEMP": str(tmp_path),
+           "GITHUB_STEP_SUMMARY": str(summary)}
+    done = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                          env=env, capture_output=True, text=True)
+    return done.returncode, summary.read_text()
+
+
+def test_the_games_added_are_those_the_live_site_lacked(tmp_path):
+    code, summary = _games_added(tmp_path, ["E2026-149", "E2026-150", "E2026-151"], ["E2026-149"])
+
+    assert code == 0
+    assert summary.splitlines() == ["#### Games added", "- E2026-150", "- E2026-151"]
+
+
+def test_no_game_added_says_none(tmp_path):
+    code, summary = _games_added(tmp_path, ["E2026-149"], ["E2026-149"])
+
+    assert code == 0
+    assert summary.splitlines() == ["#### Games added", "None."]
+
+
+def test_a_live_status_that_cannot_be_read_is_said_so_and_stops_nothing(tmp_path):
+    code, summary = _games_added(tmp_path, ["E2026-149"], None)
+
+    assert code == 0
+    assert summary.splitlines()[0] == "#### Games added"
+    assert "could not be read" in summary.splitlines()[1]
+
+
+def test_the_box_score_check_is_the_last_step_after_the_upload_and_reads_the_input_from_the_environment():
+    names = [name for name, _ in _steps("deploy")]
+    lines = _step("deploy", BOX_CHECK)
+    script = "\n".join(lines)
+
+    assert names[-1] == BOX_CHECK and names.index("5. Upload to Cloudflare Pages") < names.index(BOX_CHECK)
+    assert not any(line.strip().startswith("if:") for line in lines)
+    assert "continue-on-error" not in script
+    assert "          REFRESH: ${{ inputs.refresh }}" in lines
+    assert "${{" not in script[script.index("run: |") :]
+    assert "secrets." not in script
+
+
+def _box_check(tmp_path, refresh: str, log: str) -> tuple[int, str, str]:
+    """Run the box-score check's script on a data-build log: exit code, summary, output."""
+    lines = _step("deploy", BOX_CHECK)
+    script = "\n".join(line[10:] for line in lines[lines.index("        run: |") + 1 :])
+    (tmp_path / "site-data.log").write_text(log, encoding="utf-8")
+    summary = tmp_path / "summary.md"
+    summary.touch()
+    env = {**os.environ, "RUNNER_TEMP": str(tmp_path), "GITHUB_STEP_SUMMARY": str(summary), "REFRESH": refresh}
+    done = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                          env=env, capture_output=True, text=True)
+    return done.returncode, summary.read_text(), done.stdout
+
+
+@pytest.mark.parametrize("refresh", ["stats", "injuries,stats", "stats,injuries"])
+def test_a_stats_refresh_with_a_problem_game_fails_after_the_upload(tmp_path, refresh):
+    code, _, out = _box_check(tmp_path, refresh, PROBLEM_LOG)
+
+    assert code == 1
+    assert "::error::" in out
+
+
+def test_a_stats_refresh_with_every_box_score_good_passes(tmp_path):
+    code, summary, _ = _box_check(tmp_path, "stats", FAILED_LOG)
+
+    assert code == 0
+    assert "8. Every played game's box score is on the site" in summary
+
+
+@pytest.mark.parametrize("refresh", ["", "injuries"])
+def test_a_run_without_stats_never_fails_on_a_box_score(tmp_path, refresh):
+    code, summary, _ = _box_check(tmp_path, refresh, PROBLEM_LOG)
+
+    assert code == 0 and summary == ""

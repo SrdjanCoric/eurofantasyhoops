@@ -165,7 +165,7 @@ def test_a_strict_box_score_read_fails_instead_of_skipping_a_game(monkeypatch):
                 date=datetime(2026, 10, 1, tzinfo=timezone.utc), home_code="ASV",
                 away_code="OLY", played=True, home_score=80, away_score=70)
 
-    def unreachable(url, params=None, *, ttl=None):
+    def unreachable(url, params=None, *, ttl=None, **_):
         raise RuntimeError("GET failed after 3 attempts")
 
     monkeypatch.setattr(gamelog, "get_json", unreachable)

@@ -85,10 +85,10 @@ def no_network(monkeypatch):
 @pytest.fixture
 def league(monkeypatch):
     """A two-club league with one injury-explained miss, and no network."""
-    monkeypatch.setattr(api, "get_teams", lambda season: list(TEAMS))
-    monkeypatch.setattr(api, "get_players", lambda season: list(PLAYERS))
+    monkeypatch.setattr(api, "get_teams", lambda season, **k: list(TEAMS))
+    monkeypatch.setattr(api, "get_players", lambda season, **k: list(PLAYERS))
     monkeypatch.setattr(
-        api, "get_games", lambda season: list(GAMES if season == "E2026" else BASELINE_GAMES)
+        api, "get_games", lambda season, **k: list(GAMES if season == "E2026" else BASELINE_GAMES)
     )
     monkeypatch.setattr(api, "get_player_stats", lambda season, *a, **k: [])
     monkeypatch.setattr(api, "get_coaches", lambda season: [])

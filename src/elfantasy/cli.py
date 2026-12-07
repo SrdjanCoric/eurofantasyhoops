@@ -657,7 +657,7 @@ def cmd_identity_check(args: argparse.Namespace) -> int:
 
 
 #: The parts ``site-data --refresh`` can download fresh.
-REFRESH_PARTS = ("injuries",)
+REFRESH_PARTS = ("injuries", "stats")
 
 
 def _refresh_parts(text: str) -> frozenset[str]:
@@ -704,8 +704,10 @@ def _site_data(args: argparse.Namespace) -> int:
     identity_doc, club_table = identity.load_identity(), site_data.load_club_table()
     try:
         # Strict: a box score still unreadable after the retries (the league feed's rate limit on an
-        # empty cache) stops the export, so a thinner one is never written.
-        state = _state(args, with_injuries=False, with_preseason=False, read_only=True, strict=True)
+        # empty cache) stops the export, so a thinner one is never written; with stats refreshed,
+        # that game is named as a problem game instead and the others go on.
+        state = _state(args, with_injuries=False, with_preseason=False, read_only=True, strict=True,
+                       fresh="stats" in (args.refresh or ()), check_points=True)
     except (RuntimeError, OSError, ValueError) as error:
         console.print(f"[red]The league data could not be read: {error}[/red]", soft_wrap=True)
         return 1
@@ -717,15 +719,17 @@ def _site_data(args: argparse.Namespace) -> int:
         console.print(f"[red]{error}[/red]", soft_wrap=True)
         return 1
     refresh = args.refresh or frozenset()
+    stats = "stats" in refresh
     injuries = injury_list.load_inputs(
         overrides.INJURIES, overrides.GAME_INJURIES,
         ttl=0 if args.no_cache else None, today=date.today(), fresh="injuries" in refresh,
     )
     state, identity_doc = site_data.with_injured_fantasy_only(state, identity_doc, club_table, injuries)
-    season_shots = shots.fetch(state.season, state.games, ttl=0 if args.no_cache else None)
-    rebuilt = playbyplay.fetch(state.season, state.games, state.gamelog, ttl=0 if args.no_cache else None)
+    season_shots = shots.fetch(state.season, state.games, ttl=0 if args.no_cache else None, fresh=stats)
+    rebuilt = playbyplay.fetch(state.season, state.games, state.gamelog, ttl=0 if args.no_cache else None,
+                               fresh=stats)
     try:
-        leagues = domestic.read(state.teams, state.players, ttl=0 if args.no_cache else None)
+        leagues = domestic.read(state.teams, state.players, ttl=0 if args.no_cache else None, fresh=stats)
     except domestic.MissingClub as error:
         console.print(f"[red]{error}[/red]", soft_wrap=True)
         console.print("[red]Nothing written[/red]", soft_wrap=True)
@@ -768,6 +772,9 @@ def _site_data(args: argparse.Namespace) -> int:
     console.print(f"News feed: {len(news_feed.new_items(files[news_feed.FILE]))} new items", soft_wrap=True)
     for row in injury_list.report_lines(files["injuries.json"]):
         console.print(row, soft_wrap=True, markup=False)
+    for problem in state.box_problems:
+        console.print(f"Box score problem · {state.season}-{problem.game_code} · {problem.reason}",
+                      soft_wrap=True, markup=False)
     if "injuries" in refresh and not injury_list.press_read(files["injuries.json"]):
         console.print("[red]Nothing written: no injury press source could be read[/red]", soft_wrap=True)
         return 1
@@ -940,7 +947,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--refresh", type=_refresh_parts, metavar="PARTS",
                    help="download these parts fresh and answer every other read from kept copies however "
                    f"old; comma-separated, of: {', '.join(REFRESH_PARTS)}. With injuries, exits 1 and "
-                   "writes nothing when no injury press page could be read")
+                   "writes nothing when no injury press page could be read; with stats, when the fixture "
+                   "list, the clubs or the rosters could not be read")
     p.set_defaults(func=cmd_site_data)
 
     p = sub.add_parser("due", help="decide which refreshes are due: the hourly check (needs no token)")

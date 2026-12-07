@@ -233,6 +233,7 @@ def _column_table(
     rebounds_header: str | None = None,
     assists_header: str | None = None,
     ttl: int | None = None,
+    fresh: bool = False,
 ) -> BoxScore:
     """Read box scores from tables that publish a ready-made rating column.
 
@@ -240,7 +241,7 @@ def _column_table(
     source inserting a column does not silently shift the rating.
     """
     box = BoxScore(source, url)
-    for table in _TABLE.findall(get_text(url, ttl=ttl, suffix=".html")):
+    for table in _TABLE.findall(get_text(url, ttl=ttl, suffix=".html", fresh=fresh)):
         rows = _ROW.findall(table)
         if len(rows) < 2:
             continue
@@ -430,7 +431,7 @@ def _euroleague_live(url: str) -> BoxScore:
 # --- ACB live match statistics ---------------------------------------------
 
 
-def _acb_live(url: str, *, ttl: int | None = None) -> BoxScore:
+def _acb_live(url: str, *, ttl: int | None = None, fresh: bool = False) -> BoxScore:
     """Read ``live.acb.com``'s statistics tab, which renders both sides' tables.
 
     The page carries two empty skeleton tables (no header, skipped), the home
@@ -444,6 +445,7 @@ def _acb_live(url: str, *, ttl: int | None = None) -> BoxScore:
         points_header="Pts", rebounds_header="TR", assists_header="As",
         team_from=lambda header, table: f"team {next(counter) + 1}",
         ttl=ttl,
+        fresh=fresh,
     )
     seen: list[tuple] = []
     teams: dict[str, list[PlayerLine]] = {}
