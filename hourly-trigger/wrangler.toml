@@ -1,0 +1,13 @@
+# A Cloudflare Worker whose only job is to start the GitHub "scheduled" workflow on the hour,
+# because GitHub's own schedule did not fire reliably. It has no route: nobody can call it over
+# the web, only Cloudflare's cron runs it. Deploy with `wrangler deploy` from this folder; the
+# GitHub token is a Worker secret named GITHUB_TOKEN (fine-grained, this repository only,
+# Actions: read and write), set in the Cloudflare dashboard, never in this file.
+name = "efh-hourly-trigger"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+# Same times as the workflow's own schedule (UTC): minute 17, 06:00-23:00.
+crons = ["17 6-23 * * *"]

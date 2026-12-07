@@ -292,3 +292,8 @@ def test_the_summary_and_the_output_follow_the_comparison(tmp_path, verdict):
     assert outputs.read_text().splitlines() == [f"changed={'true' if verdict['changed'] else 'false'}"]
     assert summary.read_text() == f"## Injury check\n\n{verdict['summary']}\n"
     assert ran.stdout.strip() == verdict["summary"]
+
+
+def test_a_second_start_in_the_same_hour_waits_for_the_first_and_is_never_cancelled():
+    # GitHub's timer and the Cloudflare Worker can both start the workflow in one hour.
+    assert _section("concurrency") == ["  group: scheduled", "  cancel-in-progress: false"]

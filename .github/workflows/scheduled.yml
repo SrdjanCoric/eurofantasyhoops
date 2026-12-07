@@ -17,7 +17,15 @@ name: scheduled
 on:
   schedule:
     - cron: "17 6-23 * * *"
+  # Also started on the same times by the Cloudflare Worker in hourly-trigger/, because GitHub's own
+  # schedule did not fire reliably.
   workflow_dispatch:
+
+# A second start in the same hour (GitHub's timer and the Worker both firing) waits for the first
+# and then finds nothing due, because the first one's deploy has already updated /status.json.
+concurrency:
+  group: scheduled
+  cancel-in-progress: false
 
 # The run's built-in token may only read the repository.
 permissions:
