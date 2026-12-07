@@ -228,6 +228,7 @@ cannot outweigh a season of real games.
 | `elfantasy audit` | Cross-check every box score that was read |
 | `elfantasy missing [--team X]` | Played fixtures still without per-player numbers |
 | `elfantasy identity-check` | Players missing from `data/player-identity.json`, and any mistake in it; changes no file. With `--write`, first writes the links the site export makes by itself into that file |
+| `elfantasy round-points [--cached-only]` | Writes the fantasy game's own points per round for every linked player and head coach to `data/fantasy-round-points.json`, which a build with no token (the deploy) reads; from the cache, then the game when a token is set. `--cached-only` uses only the cached answers and never reads the token |
 | `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; runs the accuracy checks (see **Accuracy checks** under Site) and writes their warnings to `accuracy-warnings.json`; writes nothing when a check fails; changes no tracked file |
 | `elfantasy site-data --out <dir> --previous-news <path or https URL>` | The same, and the news feed `news.json` lists the injury status changes since the `news.json` given (the one the site published last time, `https://eurofantasyhoops.com/data/news.json`); without it, or when it cannot be read, the feed starts a new baseline with no items (see **The news feed** under The site's injury list) |
 | `elfantasy earlier-seasons` | Loads the box scores of the earlier seasons into the cache and prints, per season, games, games played, box scores read and missing, and player lines; changes no tracked file. Run it once before the first `elfantasy site-data`, which needs the earlier seasons |
@@ -910,7 +911,8 @@ code.
   a commit in the input `ref`; empty means the commit the caller started on. The input `refresh`
   is declared for the scheduled jobs and not read yet: a run with a non-empty `refresh` fails. The
   caller passes the four secrets below by name, never `secrets: inherit`, and its job ends green
-  only when the deploy did.
+  only when the deploy did. The calling job must set `permissions: contents: read` and
+  `issues: write`; without the second, GitHub refuses to start the calling workflow.
 - **By hand**: the repository's "Actions" tab → "deploy" → "Run workflow" on `main`. It builds the
   current `main`.
 
@@ -923,15 +925,16 @@ newest.
 
 1. checks out the commit;
 2. runs `elfantasy site-data` into a folder of the run, reading the league's public data and the
-   committed data files (no fantasy-game token);
-3. builds the site from that folder, with the two public Supabase settings;
-4. runs `pnpm --dir web check:html`;
-5. runs `pnpm --dir web check:deploy`, the last look: the main pages, `sitemap.xml` and
+   committed data files (no fantasy-game token). It stops, and nothing is uploaded, when any played
+   game's box score still cannot be read after waiting out the league feed's rate limit;
+3. builds the site from that folder, with the two public Supabase settings; the build ends with
+   the HTML check, `pnpm --dir web check:html`;
+4. runs `pnpm --dir web check:deploy`, the last look: the main pages, `sitemap.xml` and
    `robots.txt` exist; there are at least 100 player pages, 20 club pages and one match page; no
    public file is a member file; the function's packed files include `projections.json`,
    `compare.json` and `prices.json`; and no HTML page says "Sign-in is not set up on this build."
    (the Supabase settings were missing);
-6. uploads `web/out/` and the function to the Pages project `eurofantasyhoops` as the production
+5. uploads `web/out/` and the function to the Pages project `eurofantasyhoops` as the production
    version.
 
 Cloudflare switches the live site only after a complete upload, so a failed run leaves the site as
@@ -940,6 +943,10 @@ address Cloudflare gave the new version. The run takes at most 20 minutes and do
 tests again: the checks already passed for that commit. When the data build writes accuracy
 warnings, the summary lists them and a small second job opens or updates one GitHub issue,
 "Accuracy warnings". The deploy goes ahead either way.
+
+The fantasy game's own points per round come from `data/fantasy-round-points.json`, since the deploy
+has no fantasy-game token. Refresh it after `elfantasy prices` with `elfantasy round-points` (add
+`--cached-only` to use only the cached answers and never the token), then commit it.
 
 To run the last look locally after a build from real data:
 
@@ -951,8 +958,8 @@ env SITE_DATA_DIR=/tmp/site-data pnpm --dir web check:deploy
 
 | Name | Kind | Stored in | Given to |
 | --- | --- | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | secret | GitHub Actions secrets | step 6 only |
-| `CLOUDFLARE_ACCOUNT_ID` | not secret, kept with the secrets | GitHub Actions secrets | step 6 only |
+| `CLOUDFLARE_API_TOKEN` | secret | GitHub Actions secrets | step 5 only |
+| `CLOUDFLARE_ACCOUNT_ID` | not secret, kept with the secrets | GitHub Actions secrets | step 5 only |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public values, kept with the secrets | GitHub Actions secrets | step 3 only |
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | public values, stored encrypted | the Pages project's production settings | the function at run time |
 | `ELFANTASY_DUNKEST_TOKEN` (the fantasy-game token) | secret | GitHub Actions secrets | no step of the deploy; kept for the credits job |

@@ -1,5 +1,5 @@
 # Runs the Python tests and the site checks on pushes and pull requests that change more than
-# documentation, and on a manual start. Each full run costs about 25 of the private repository's
+# documentation, and on a manual start. Each full run costs about 30 of the private repository's
 # monthly Actions minutes, so runs that cannot find anything new are skipped or cancelled.
 # Needs only the repository's own files: no secrets, no call to the league or the fantasy game.
 name: checks
@@ -33,13 +33,16 @@ permissions:
   contents: read
 
 jobs:
-  checks:
+  # Two jobs side by side, each with its own time limit: the Python tests alone take about 12
+  # minutes, and the site's checks and build follow in a job of their own. The run passes, and a
+  # push to main deploys, only when both pass.
+  python:
     # A pull request from a branch of this repository was already checked by that branch's push
     # run on the same commit; pull requests from forks have no such run. A skipped job counts as
     # passing.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,6 +61,17 @@ jobs:
 
       - name: Python tests
         run: python -m pytest -q
+
+  site:
+    # The same rule as the Python job above.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up pnpm (version from web/package.json)
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1

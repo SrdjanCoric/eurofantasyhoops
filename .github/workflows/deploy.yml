@@ -11,6 +11,8 @@ on:
     types: [completed]
     branches: [main]
   # Called by the scheduled jobs of this repository, which pass the four secrets below by name.
+  # The calling job must grant `permissions: contents: read` and `issues: write` (the
+  # accuracy-warnings job below needs the second); without it GitHub refuses to start the caller.
   workflow_call:
     inputs:
       refresh:
@@ -123,7 +125,9 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
 
-      # Reads the league's public data and the committed data files; needs no fantasy-game token.
+      # Reads the league's public data and the committed data files; needs no fantasy-game token (the
+      # game's round points come from data/fantasy-round-points.json). Fails, so nothing is uploaded,
+      # when a played game's box score still cannot be read after the rate-limit waits.
       # Installed in place because the package reads data/ and schemas/ from the checkout. The tests
       # are not run again: the checks already passed for this commit or for its push to main.
       - name: 2. Build the site data
@@ -167,6 +171,7 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
 
+      # The build ends with the HTML check for search engines (`check:html`), so it is not run again.
       - name: 3. Build the site
         env:
           SITE_DATA_DIR: ${{ runner.temp }}/site-data
@@ -180,25 +185,17 @@ jobs:
           echo "- 3. Build the site: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
           echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
 
-      - name: 4. Check the pages for search engines
-        env:
-          SITE_DATA_DIR: ${{ runner.temp }}/site-data
-        run: |
-          pnpm --dir web check:html
-          echo "- 4. Check the pages for search engines: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
-          echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
-
-      - name: 5. Last look before the upload
+      - name: 4. Last look before the upload
         env:
           SITE_DATA_DIR: ${{ runner.temp }}/site-data
         run: |
           pnpm --dir web check:deploy
-          echo "- 5. Last look before the upload: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 4. Last look before the upload: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
           echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
 
       # Uploads out/ and the function in functions/ with its packed member files (.locked-data/).
       # Cloudflare switches the live site to the new version only once the upload is complete.
-      - name: 6. Upload to Cloudflare Pages
+      - name: 5. Upload to Cloudflare Pages
         working-directory: web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -208,7 +205,7 @@ jobs:
         run: |
           pnpm exec wrangler pages deploy out --project-name eurofantasyhoops --branch main --commit-hash "$SHA" --commit-dirty=true | tee "$RUNNER_TEMP/upload.log"
           address="$(grep -oE 'https://[a-z0-9-]+\.eurofantasyhoops\.pages\.dev' "$RUNNER_TEMP/upload.log" | tail -n 1)"
-          echo "- 6. Upload to Cloudflare Pages: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 5. Upload to Cloudflare Pages: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
           echo "New version: ${address:-not named in the upload output}" >> "$GITHUB_STEP_SUMMARY"
 
   # Opens or updates the one "Accuracy warnings" issue. It cannot fail the run: the run, and a
@@ -236,10 +233,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          # success, failure or cancelled: the deploy job's own result.
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
         run: |
           body="$RUNNER_TEMP/warnings/body.md"
+          if [ "$DEPLOY_RESULT" = "success" ]; then
+            outcome="The deploy went ahead"
+          else
+            outcome="The deploy did not finish"
+          fi
           {
-            echo "The latest deploy's data build found these. The deploy went ahead: $RUN_URL"
+            echo "The latest deploy's data build found these. $outcome: $RUN_URL"
             echo
             jq -r '.warnings[] | "- \(.check) · \(.item): shown \(.shown | tojson), expected \(.expected | tojson)"' "$RUNNER_TEMP/warnings/accuracy-warnings.json"
           } > "$body"
