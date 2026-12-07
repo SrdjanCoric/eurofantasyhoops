@@ -44,6 +44,9 @@ const HOLE = /\{(\w+)\}/g;
 const YEAR_DOT = /(?<![\d.])(\d{4})\.(?=[.,;:!?)])/g;
 const YEAR_DOT_END = /(?<![\d.])(\d{4})\.$/;
 const PUNCTUATION_START = /^[.,;:!?)]/;
+/** Spanish "de el" and "a el" ("en la pista de el Real Madrid", once a club's article is filled in): "del", "al". */
+const SPANISH_CONTRACTION = /(?<!\p{L})([Dd]e|[Aa]) el(?=\s)/gu;
+const contract = (text: string) => text.replace(SPANISH_CONTRACTION, (_, word: string) => `${word.charAt(0)}${word.length === 2 ? "el" : "l"}`);
 
 export function makeText(lang: Lang, list: TextList) {
   const plural = new Intl.PluralRules(LOCALE[lang]);
@@ -67,7 +70,9 @@ export function makeText(lang: Lang, list: TextList) {
   function t<K extends TextKey>(key: K, ...args: TextArgs<K>): string {
     const params = args[0] as Record<string, unknown> | undefined;
     const text = pick(key, params).replace(HOLE, (_, name: string) => String(value(key, params, name)));
-    return lang === "en" ? text : text.replace(YEAR_DOT, "$1");
+    if (lang === "en") return text;
+    const dotted = text.replace(YEAR_DOT, "$1");
+    return lang === "es" ? contract(dotted) : dotted;
   }
 
   /**

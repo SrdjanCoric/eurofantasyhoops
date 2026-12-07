@@ -5,6 +5,7 @@ import { formatDay } from "@/lib/fixtures";
 import type { Club, GameResult, OverallRow, SiteData, VenueRow, WinLoss } from "@/lib/site-data";
 import { MISSING, decimalText, winShareText } from "@/lib/format-language";
 import { t } from "@/lib/text";
+import { clubInSentence } from "@/lib/club-in-sentence";
 import { localPath } from "@/lib/language";
 
 export type Team = { code: string; name: string; abbr: string; crest: string | null; href: string };
@@ -78,7 +79,7 @@ export function standingsCardProps(data: SiteData, crest: (file: string | null) 
     summary:
       afterRound === null || !leader
         ? t("standings.none")
-        : t("standings.lead", { team: leader.team.name, wins: countText(leader.wins), losses: countText(leader.losses) }),
+        : t("standings.lead", { team: clubInSentence(leader.team.name, true), wins: countText(leader.wins), losses: countText(leader.losses) }),
   };
 }
 

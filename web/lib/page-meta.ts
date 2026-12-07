@@ -9,6 +9,7 @@ import { translatedPhrase } from "./injury-phrases-sr.ts";
 import { SHOW_PREDICTIONS } from "./predictions.ts";
 import type { InjuryEntry, InjuryStatus, SiteData } from "./site-data.ts";
 import { t } from "./text.ts";
+import { clubInSentence } from "./club-in-sentence.ts";
 
 /** The site's address: a fixed constant, not a setting, because there is one site. */
 export const SITE_URL = "https://eurofantasyhoops.com";
@@ -148,7 +149,7 @@ export function playerMeta(data: SiteData, slug: string): PageMeta | null {
   const player = data.players.find((p) => p.slug === slug);
   const club = player && data.clubs.find((c) => c.code === player.club);
   if (!player || !club) return null;
-  const where = player.left_club_on !== null ? t("meta.player.left", { club: club.name }) : club.name;
+  const where = player.left_club_on !== null ? t("meta.player.left", { club: clubInSentence(club.name) }) : club.name;
   const about = player.position === null ? where : t("meta.player.wherePosition", { where, position: inSentence(positionName(player.position)) });
   const entry = data.injuries.entries.find((e) => e.player_code === player.code);
   const label = entry && STATUS_WORDS[entry.status];

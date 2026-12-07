@@ -30,6 +30,14 @@ describe("the English text list", () => {
     expect(t("news.changes", { count: 3 })).toBe("3 status changes");
     expect(t("games.min", { count: 1 })).toBe("min 1 game");
     expect(t("games.min", { count: 8 })).toBe("min 8 games");
+    expect([t("preview.games", { count: 1 }), t("preview.games", { count: 9 })]).toEqual(["1 game", "9 games"]);
+    expect(t("preview.gamesFirst", { count: 1, time: "Thu 18:30" })).toBe("1 game · tip-off Thu 18:30");
+    expect(t("preview.gamesFirst", { count: 9, time: "Thu 18:30" })).toBe("9 games · first tip-off Thu 18:30");
+    expect([t("roundPreview.listedAt", { players: 2, count: 1 }), t("roundPreview.listedAt", { players: 30, count: 12 })]).toEqual([
+      "2 listed at 1 club",
+      "30 listed at 12 clubs",
+    ]);
+    expect(t("mates.option", { name: "Doe", missed: 1, count: 1 })).toBe("Doe (1 missed)");
     expect(() => (t as (key: string) => string)("news.changes")).toThrow(/needs a count/);
   });
 

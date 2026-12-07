@@ -7,6 +7,7 @@ import { appliesText } from "@/lib/injury-note";
 import type { InjuryStatus, RoundPick, RoundPicksData, RoundPreviewAbsence, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { clubInSentence } from "@/lib/club-in-sentence";
 import { percentSign } from "@/lib/format-language";
 import { localPath } from "@/lib/language";
 
@@ -81,7 +82,7 @@ export function pickLists(people: PickPerson[], picks: RoundPicksData, club: (co
       href: localPath(`/player/${p.slug}/`),
       name: p.name,
       club: club(row.club),
-      meta: t("roundPreview.pickMeta", { position: row.position, game: t(row.home ? "game.vs" : "roundPreview.atSign", { club: opponent }) }),
+      meta: t("roundPreview.pickMeta", { position: row.position, game: t(row.home ? "game.vs" : "roundPreview.atSign", { club: row.home ? clubInSentence(opponent) : opponent }) }),
       level: null,
       value,
       caption,
@@ -140,7 +141,7 @@ export function previewCards(data: SiteData, picks: RoundPicksData | null, club:
   return {
     picks: lists,
     absences: cards,
-    absencesSummary: withOut(t("roundPreview.listedAt", { count: everyone.length, clubs: withSomeone }), outCount(everyone.map((a) => a.status))),
+    absencesSummary: withOut(t("roundPreview.listedAt", { players: everyone.length, count: withSomeone }), outCount(everyone.map((a) => a.status))),
     injuriesUpdatedAt: data.injuries.updated_at,
     keyGames: key_games.map((k) => ({
       id: k.id,

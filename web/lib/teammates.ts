@@ -74,7 +74,7 @@ export function teammatesProps(file: OnOffFile, data: Pick<SiteData, "players" |
         code: mate.player_code,
         name,
         missed: mate.games_missed,
-        label: t("mates.option", { name, missed: mate.games_missed }),
+        label: t("mates.option", { name, missed: mate.games_missed, count: mate.games_missed }),
         hasRow: rank.has(mate.player_code),
       };
     })

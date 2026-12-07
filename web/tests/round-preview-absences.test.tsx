@@ -136,7 +136,7 @@ describe("the Absences card on a phone", () => {
       }),
       390,
     );
-    expect(card(container).querySelector(".fold-sum")).toHaveTextContent(/^3 listed at 1 clubs$/);
+    expect(card(container).querySelector(".fold-sum")).toHaveTextContent(/^3 listed at 1 club$/);
   });
 
   it("sums up each club card as '<n> listed · <out> out', without ' · 0 out', or 'No absences reported'", () => {

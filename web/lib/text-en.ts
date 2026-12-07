@@ -120,8 +120,8 @@ export const EN = {
   "preview.subPredictions": "Win chances, absences and difficulty for every game",
   "preview.sub": "Tip-off times for every game of the round",
   "preview.noGames": "No games scheduled",
-  "preview.games": "{count} games",
-  "preview.gamesFirst": "{count} games · first tip-off {time}",
+  "preview.games": { one: "{count} game", other: "{count} games" },
+  "preview.gamesFirst": { one: "{count} game · tip-off {time}", other: "{count} games · first tip-off {time}" },
   "preview.showAll": "Show all {count} games",
   "preview.open": "Open round preview →",
 
@@ -1214,7 +1214,7 @@ export const EN = {
   "roundPreview.credits": "{credits} cr",
   "roundPreview.noAbsencesShort": "No absences reported",
   "roundPreview.listed": "{count} listed",
-  "roundPreview.listedAt": "{count} listed at {clubs} clubs",
+  "roundPreview.listedAt": { one: "{players} listed at {count} club", other: "{players} listed at {count} clubs" },
   "roundPreview.keyTopEight": "Both teams in the top eight · expected margin {margin} points",
   "roundPreview.keyMargin": "Expected margin {margin} points",
   "roundPreview.eyebrow": "EuroLeague · Preview",
@@ -1762,7 +1762,7 @@ export const EN = {
 
   // Player page: teammates
   "mates.pick": "Pick a teammate",
-  "mates.option": "{name} ({missed} missed)",
+  "mates.option": { one: "{name} ({missed} missed)", other: "{name} ({missed} missed)" },
   "mates.count": { one: "{count} teammate", other: "{count} teammates" },
   "mates.countLine": "{mates} · season {season}",
   "mates.excluded": "{games} left out: incomplete play-by-play record.",

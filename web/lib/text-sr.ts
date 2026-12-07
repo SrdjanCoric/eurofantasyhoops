@@ -1210,7 +1210,7 @@ export const SR = {
   "roundPreview.credits": "{credits} kr",
   "roundPreview.noAbsencesShort": "Nema prijavljenih odsustava",
   "roundPreview.listed": "Na listi: {count}",
-  "roundPreview.listedAt": "Na listi: {count} · klubova: {clubs}",
+  "roundPreview.listedAt": "Na listi: {players} · klubova: {count}",
   "roundPreview.keyTopEight": "Oba tima u prvih osam · očekivana razlika {margin} poena",
   "roundPreview.keyMargin": "Očekivana razlika {margin} poena",
   "roundPreview.eyebrow": "EuroLeague · Najava",

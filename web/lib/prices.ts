@@ -10,6 +10,7 @@ import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, PriceEntry, PricesData, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { clubInSentence } from "@/lib/club-in-sentence";
 import { sentenceDayText } from "@/lib/format-language";
 import { localPath } from "@/lib/language";
 
@@ -264,7 +265,7 @@ function featuredProps(
     ? t("prices.featured.holds", { credits })
     : p.break_even === null || !opponent
       ? ""
-      : t(home ? "prices.featured.needsHome" : "prices.featured.needsAway", { points: numberText(p.break_even, 1), club: opponent.short_name, credits });
+      : t(home ? "prices.featured.needsHome" : "prices.featured.needsAway", { points: numberText(p.break_even, 1), club: clubInSentence(opponent.short_name), credits });
   const expected = signedOneDecimal(p.expected_change);
   const lastRound = prices.prices_round === null ? null : prices.prices_round - 1;
 

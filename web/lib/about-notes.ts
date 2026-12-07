@@ -4,6 +4,10 @@
 import { statusPill } from "@/lib/injury-card";
 import { MEANINGS } from "@/lib/injury-page";
 import { t } from "@/lib/text";
+import { LOCALE, SITE_LANG } from "@/lib/language";
+
+/** A status's meaning after the colon: Spanish starts it in lower case ("Baja: no jugará."). */
+const afterColon = (meaning: string) => (SITE_LANG === "es" ? meaning.charAt(0).toLocaleLowerCase(LOCALE.es) + meaning.slice(1) : meaning);
 
 export type AboutNote = { id: string; title: string; sentences: string[] };
 
@@ -42,7 +46,7 @@ export const ABOUT_NOTES: AboutNote[] = [
   {
     id: "injury-statuses",
     title: t("about.note.injuryStatuses.title"),
-    sentences: MEANINGS.map((m) => t("about.note.statusMeaning", { label: statusPill(m.key).label, meaning: m.meaning })),
+    sentences: MEANINGS.map((m) => t("about.note.statusMeaning", { label: statusPill(m.key).label, meaning: afterColon(m.meaning) })),
   },
   {
     id: "absences",

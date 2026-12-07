@@ -33,6 +33,7 @@ import { clubHref, resultLetter } from "@/lib/standings";
 import { MINUS, numberText, whole as signedWhole } from "@/lib/minus";
 import { teamStatTitle } from "@/lib/team-stat-titles";
 import { t } from "@/lib/text";
+import { clubInSentence } from "@/lib/club-in-sentence";
 import { dateYearText, percentText, sentenceDayText, sentenceMomentText, seasonLabelText } from "@/lib/format-language";
 import { localPath } from "@/lib/language";
 
@@ -480,7 +481,7 @@ function comparisonProps(
       summary +=
         hp === ap
           ? t("match.cmp.bothScore", { points: numberText(hp, 1) })
-          : t("match.cmp.scores", { club: hp > ap ? home.name : away.name, points: numberText(hp > ap ? hp : ap, 1) });
+          : t("match.cmp.scores", { club: clubInSentence(hp > ap ? home.name : away.name), points: numberText(hp > ap ? hp : ap, 1) });
     }
   }
   const advanced = (code: string) => data.teamAdvanced.clubs.find((c) => c.club === code) ?? null;

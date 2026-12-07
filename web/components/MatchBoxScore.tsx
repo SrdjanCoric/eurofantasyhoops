@@ -9,6 +9,7 @@ import type { BoxCounts, BoxRow, BoxScoreCard, MadeAttempted } from "@/lib/match
 import { nextSort, ordered, type Sort } from "@/lib/player-career";
 import ClubCrest from "./ClubCrest";
 import { t } from "@/lib/text";
+import { clubInSentence } from "@/lib/club-in-sentence";
 
 type Key =
   | "name"
@@ -183,7 +184,7 @@ export default function MatchBoxScore({ card }: { card: BoxScoreCard }) {
       title={
         <>
           <ClubCrest abbreviation={card.club.abbr} src={card.club.crest} />
-          {t("box.title", { club: card.club.name })}
+          {t("box.title", { club: clubInSentence(card.club.name) })}
         </>
       }
       titleClassName="ct"

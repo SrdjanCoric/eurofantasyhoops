@@ -293,7 +293,48 @@ describe("the Spanish pages", () => {
     round.roundPreview.games = round.roundPreview.games.slice(0, 2).map((g, i) => ({ ...g, date: i === 0 ? "2026-12-10T17:45:00Z" : "2026-12-11T19:45:00Z" }));
     expect(roundMeta(round).description).toContain("10–11 de diciembre de 2026:");
     const { leftClubLine } = await import("@/lib/player-next-games");
-    expect(leftClubLine("Efes", "2026-12-01")).toBe("Dejó Efes el 1 de diciembre de 2026, así que no tiene próximos partidos.");
+    expect(leftClubLine("Efes", "2026-12-01")).toBe("Dejó el Efes el 1 de diciembre de 2026, así que no tiene próximos partidos.");
+  });
+
+  it("name a club in a sentence with its article, as Spain's press does: \"el\", \"la Virtus\", \"del\" and \"al\"", async () => {
+    const { clubInSentence } = await import("@/lib/club-in-sentence");
+    const { t } = await import("@/lib/text");
+    expect([clubInSentence("Real Madrid"), clubInSentence("Virtus"), clubInSentence("Virtus Bologna"), clubInSentence("Real Madrid", true)]).toEqual([
+      "el Real Madrid",
+      "la Virtus",
+      "la Virtus Bologna",
+      "El Real Madrid",
+    ]);
+    expect([clubInSentence("Real Madrid", false, "en"), clubInSentence("Virtus", true, "sr")]).toEqual(["Real Madrid", "Virtus"]);
+    expect(t("game.vs", { club: clubInSentence("Barcelona") })).toBe("contra el Barcelona");
+    expect(t("game.at", { club: clubInSentence("Barcelona") })).toBe("en la pista del Barcelona");
+    expect(t("game.at", { club: clubInSentence("Virtus") })).toBe("en la pista de la Virtus");
+    expect(t("box.title", { club: clubInSentence("Real Madrid") })).toBe("Estadísticas del Real Madrid");
+    expect(t("standings.lead", { team: clubInSentence("Virtus", true), wins: 10, losses: 2 })).toBe("La Virtus lidera con 10–2");
+    // A club code keeps no article.
+    expect(t("players.nextHome", { club: "ASV", day: "jue" })).toBe("vs. ASV · jue");
+    const { standingsCardProps } = await import("@/lib/standings");
+    expect(standingsCardProps(data, () => null).summary).toMatch(/^(El|La) \S.* lidera con \d/);
+  });
+
+  it("count one game, one club and one missed game in the singular", async () => {
+    const { t } = await import("@/lib/text");
+    expect([t("preview.games", { count: 1 }), t("preview.games", { count: 9 })]).toEqual(["1 partido", "9 partidos"]);
+    expect(t("preview.gamesFirst", { count: 9, time: "jue 18:30" })).toBe("9 partidos · el primero: jue 18:30");
+    expect(t("roundPreview.listedAt", { players: 2, count: 1 })).toBe("2 en la lista de 1 club");
+    expect(t("roundPreview.listedAt", { players: 30, count: 12 })).toBe("30 en la lista de 12 clubes");
+    expect([0, 1, 3].map((n) => t("mates.option", { name: "Doe", missed: n, count: n }))).toEqual([
+      "Doe (0 partidos de baja)",
+      "Doe (1 partido de baja)",
+      "Doe (3 partidos de baja)",
+    ]);
+  });
+
+  it("start a status's meaning after the colon in lower case", async () => {
+    const { ABOUT_NOTES } = await import("@/lib/about-notes");
+    const sentences = ABOUT_NOTES.find((n) => n.id === "injury-statuses")!.sentences;
+    expect(sentences.length).toBeGreaterThan(3);
+    for (const s of sentences) expect(s).toMatch(/: \p{Ll}/u);
   });
 
   it("keep the news strip's header on one line on a 390px phone: its link stays as short as English's", () => {

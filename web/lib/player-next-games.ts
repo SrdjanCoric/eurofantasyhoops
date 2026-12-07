@@ -9,6 +9,7 @@ import type { Club, Player, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 import { topWithTies } from "@/lib/ranking";
 import { t } from "@/lib/text";
+import { clubInSentence } from "@/lib/club-in-sentence";
 import { percentText, sentenceDayText } from "@/lib/format-language";
 
 type Image = (file: string | null) => string | null;
@@ -93,7 +94,7 @@ function matchup(points: number | null): Matchup | null {
 const leftOn = (day: string) => sentenceDayText(day, true);
 
 /** "He left Milan on 3 Dec 2026, so he has no games to come.": the card of a player whose registration ended. */
-export const leftClubLine = (club: string, day: string) => t("nextGames.leftLine", { club, day: leftOn(day) });
+export const leftClubLine = (club: string, day: string) => t("nextGames.leftLine", { club: clubInSentence(club), day: leftOn(day) });
 
 /**
  * His current club's first five unplayed fixtures with the four marks of the card. A player who has
@@ -103,10 +104,10 @@ export function nextGamesCardProps(data: SiteData, code: string, image: Image): 
   const { player, clubOf, position } = lookups(data, code);
   const own = clubOf(player.club);
   if (player.left_club_on !== null) {
-    return { explanation: null, rows: [], empty: leftClubLine(own.short_name, player.left_club_on), summary: t("nextGames.leftSummary", { club: own.short_name, day: leftOn(player.left_club_on) }) };
+    return { explanation: null, rows: [], empty: leftClubLine(own.short_name, player.left_club_on), summary: t("nextGames.leftSummary", { club: clubInSentence(own.short_name), day: leftOn(player.left_club_on) }) };
   }
   const explanation = SHOW_PREDICTIONS
-    ? t("nextGames.explanation", { club: own.short_name })
+    ? t("nextGames.explanation", { club: clubInSentence(own.short_name) })
     : null;
   const fixtures = (data.difficulty.clubs[player.club] ?? []).slice(0, NEXT_GAMES);
   if (fixtures.length === 0) return { explanation, rows: [], empty: NO_GAMES_LEFT, summary: noStop(NO_GAMES_LEFT) };
@@ -135,7 +136,7 @@ export function nextGamesCardProps(data: SiteData, code: string, image: Image): 
     };
   });
   const mean = fixtures.reduce((sum, f) => sum + f.team.level, 0) / fixtures.length;
-  const next = t(fixtures[0].home ? "game.vs" : "game.at", { club: rows[0].opponent });
+  const next = t(fixtures[0].home ? "game.vs" : "game.at", { club: clubInSentence(rows[0].opponent) });
   return {
     explanation,
     rows,

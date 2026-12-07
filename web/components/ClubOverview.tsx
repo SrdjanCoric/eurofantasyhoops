@@ -8,6 +8,7 @@ import type { ClubPageProps, UpcomingRow } from "@/lib/club-page";
 import { CET_ZONE, centralEuropeanName, formatClock, formatDate } from "@/lib/fixtures";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { AS_WRITTEN, t, textParts } from "@/lib/text";
+import { clubInSentence } from "@/lib/club-in-sentence";
 import TextParts from "@/components/TextParts";
 import { localPath } from "@/lib/language";
 
@@ -29,7 +30,7 @@ function zoneLabel(rows: UpcomingRow[], zone: string | undefined): string {
 function upcomingSummary(rows: UpcomingRow[], zone: string | undefined): string {
   const next = rows[0];
   if (!next) return t("club.noGamesLeft");
-  return t(next.away ? "club.nextAway" : "club.nextHome", { club: next.opponent.name, time: tipoff(next, zone) });
+  return t(next.away ? "club.nextAway" : "club.nextHome", { club: clubInSentence(next.opponent.name), time: tipoff(next, zone) });
 }
 
 function Upcoming({ rows }: { rows: UpcomingRow[] }) {

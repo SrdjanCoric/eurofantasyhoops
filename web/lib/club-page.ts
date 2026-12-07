@@ -14,6 +14,7 @@ import { MINUS, numberText } from "@/lib/minus";
 import { POSSESSION_TITLES, possessionTitle } from "@/lib/possessions";
 import { TEAM_STAT_TITLES } from "@/lib/team-stat-titles";
 import { t } from "@/lib/text";
+import { clubInSentence } from "@/lib/club-in-sentence";
 import { groupedText, ordinalText, winShareText, seasonLabelText } from "@/lib/format-language";
 import { localPath, sourceHref } from "@/lib/language";
 import { placeName } from "@/lib/place-names";
@@ -287,7 +288,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
     const opponent = side(away ? g.home : g.away);
     const own = (away ? g.away_score : g.home_score) ?? 0;
     const theirs = (away ? g.home_score : g.away_score) ?? 0;
-    return { id, opponent, away, round: g.round, own, theirs, win: own > theirs, title: t(away ? "club.formAt" : "club.formVs", { club: opponent.name, own, theirs }) };
+    return { id, opponent, away, round: g.round, own, theirs, win: own > theirs, title: t(away ? "club.formAt" : "club.formVs", { club: clubInSentence(opponent.name), own, theirs }) };
   });
   const wins = bars.filter((b) => b.win).length;
 
