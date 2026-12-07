@@ -136,6 +136,78 @@ def test_injuries_never_updated_are_treated_as_older_than_any_slot():
     assert injuries("2026-12-10T12:17:00Z", None)["slot"] == "before-6h"
 
 
+# --- The injury check -----------------------------------------------------------------------
+
+
+def check(now: str, fixtures=ROUNDS, updated: str | None = "now") -> dict:
+    """The injury check at ``now``; by default the injuries were just updated, so no slot is due."""
+    return decide(now, fixtures, site(now if updated == "now" else updated, PLAYED, 16))["injury_check"]
+
+
+@pytest.mark.parametrize(
+    "now, due_",
+    [
+        # 10 December has round 16's first games: every hour from 10:00 to 22:00 Belgrade (UTC+1).
+        ("2026-12-10T09:17:00Z", True),
+        ("2026-12-10T10:17:00Z", True),
+        ("2026-12-10T14:17:00Z", True),
+        ("2026-12-10T21:59:59Z", True),
+        ("2026-12-10T08:59:59Z", False),
+        ("2026-12-10T22:17:00Z", False),
+        ("2026-12-10T23:17:00Z", False),
+        # 8 December has no game: the even hours 10, 12, ... 22 only.
+        ("2026-12-08T09:17:00Z", True),
+        ("2026-12-08T10:17:00Z", False),
+        ("2026-12-08T11:17:00Z", True),
+        ("2026-12-08T20:17:00Z", False),
+        ("2026-12-08T21:17:00Z", True),
+        ("2026-12-08T08:17:00Z", False),
+        ("2026-12-08T22:17:00Z", False),
+    ],
+)
+def test_the_injury_check_runs_hourly_on_a_game_day_and_every_2_hours_otherwise_from_10_to_22_belgrade(now, due_):
+    assert check(now)["due"] is due_
+
+
+def test_in_summer_belgrade_time_is_utc_plus_2():
+    summer = [fx(301, 33, "2027-04-15T18:00:00Z")]
+
+    assert check("2027-04-15T08:17:00Z", summer)["due"] is True
+    assert check("2027-04-15T07:17:00Z", summer)["due"] is False
+    assert check("2027-04-14T09:17:00Z", summer)["due"] is False
+    assert check("2027-04-14T10:17:00Z", summer)["due"] is True
+
+
+def test_a_game_day_is_the_belgrade_date_of_a_tipoff():
+    # 23:30 UTC on 10 December is 00:30 on 11 December in Belgrade.
+    late = [fx(401, 16, "2026-12-10T23:30:00Z")]
+
+    assert check("2026-12-11T10:17:00Z", late)["due"] is True
+    assert check("2026-12-10T10:17:00Z", late)["due"] is False
+
+
+def test_a_game_with_no_tipoff_makes_no_game_day():
+    assert check("2026-12-08T10:17:00Z", [fx(501, 16, None)])["due"] is False
+
+
+def test_no_injury_check_while_a_full_injury_refresh_is_due():
+    # 15:17 UTC on 10 December is in round 16's 2-hour slot and injuries were last read at 07:00.
+    result = decide("2026-12-10T15:17:00Z", ROUNDS, site("2026-12-10T07:00:00Z", PLAYED, 16))
+
+    assert result["injuries"]["due"] is True
+    assert result["injury_check"]["due"] is False
+    assert "full injury refresh is due" in result["injury_check"]["reason"]
+
+
+def test_the_injury_check_says_the_belgrade_time_the_day_and_the_rhythm():
+    assert check("2026-12-10T13:17:00Z")["reason"] == (
+        "An injury check is due: it is 14:17 Belgrade time on a game day, and the checks run every hour "
+        "from 10:00 to 22:00.")
+    assert check("2026-12-08T10:17:00Z")["reason"] == (
+        "No injury check this hour: it is 11:17 Belgrade time on a day with no game, and the checks run "
+        "every 2 hours from 10:00 to 22:00.")
+
+
 # --- Stats ----------------------------------------------------------------------------------
 
 
@@ -386,13 +458,14 @@ def run_due(capsys, *flags: str) -> tuple[int, str, str]:
     return code, printed.out, printed.err
 
 
-def test_the_command_prints_one_json_object_with_the_three_parts_and_exits_0(served, capsys):
+def test_the_command_prints_one_json_object_with_the_four_parts_and_exits_0(served, capsys):
     code, out, _ = run_due(capsys, "--status", str(SAMPLE_STATUS), "--now", "2026-12-08T13:17:00Z")
 
     assert code == 0
     assert len(out.strip().splitlines()) == 1
     decision = json.loads(out)
-    assert list(decision) == ["now", "injuries", "stats", "credits"]
+    assert list(decision) == ["now", "injuries", "stats", "credits", "injury_check"]
+    assert list(decision["injury_check"]) == ["due", "reason"]
     assert decision["now"] == "2026-12-08T13:17:00Z"
     assert list(decision["injuries"]) == ["due", "slot", "reason"]
     assert list(decision["stats"]) == ["due", "games", "reason"]

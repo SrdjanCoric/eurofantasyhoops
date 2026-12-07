@@ -14,3 +14,14 @@ export function publishNews(dataDir: string, outDir: string): void {
   mkdirSync(path.dirname(target), { recursive: true });
   copyFileSync(path.join(dataDir, "news.json"), target);
 }
+
+/** Where the built site serves the injury list: https://eurofantasyhoops.com/data/injuries.json. */
+export const INJURIES_PATH = "data/injuries.json";
+
+/** Copy the data folder's injuries.json, unchanged, to data/injuries.json in the site output.
+ * The hourly injury check compares a fresh build with this published copy. */
+export function publishInjuries(dataDir: string, outDir: string): void {
+  const target = path.join(outDir, INJURIES_PATH);
+  mkdirSync(path.dirname(target), { recursive: true });
+  copyFileSync(path.join(dataDir, "injuries.json"), target);
+}

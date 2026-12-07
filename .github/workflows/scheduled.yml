@@ -1,16 +1,20 @@
-# Once an hour, decides which refresh is due: injuries, stats or credits (see "Updates" in
-# README.md). The check reads the league's public fixture list and the live site's public
-# /status.json, writes the decision to the run's summary page, and gives the three answers as job
-# outputs. It uses no secret, and the run's token may only read the repository. When injuries or
-# stats are due, the refresh job calls the deploy workflow once with refresh "injuries", "stats" or
-# "injuries,stats"; it alone passes the four deploy secrets, by name.
+# Once an hour, decides which refresh is due: injuries, stats or credits, and whether the injury
+# check runs (see "Updates" in README.md). The check reads the league's public fixture list and the
+# live site's public /status.json, writes the decision to the run's summary page, and gives the four
+# answers as job outputs. When the injury check is due, the injury-check job builds the injury list
+# from freshly downloaded press pages and compares it with the live site's public
+# /data/injuries.json. Neither uses a secret, and the run's token may only read the repository. When
+# injuries or stats are due, or the injury check found a change, the refresh job calls the deploy
+# workflow once with refresh "injuries", "stats" or "injuries,stats"; it alone passes the four
+# deploy secrets, by name.
 name: scheduled
 
-# Hourly through the Belgrade day: GitHub's timer runs on UTC, so 06:17-22:17 UTC covers
-# both winter (07:17-23:17 local) and summer (08:17-00:17 local) time. Nothing runs overnight.
+# Hourly through the Belgrade day: GitHub's timer runs on UTC, so 06:17-23:17 UTC covers
+# both winter (07:17-00:17 local) and summer (08:17-01:17 local) time, late games included.
+# Nothing runs overnight.
 on:
   schedule:
-    - cron: "17 6-22 * * *"
+    - cron: "17 6-23 * * *"
   workflow_dispatch:
 
 # The run's built-in token may only read the repository.
@@ -28,6 +32,7 @@ jobs:
       injuries: ${{ steps.due.outputs.injuries }}
       stats: ${{ steps.due.outputs.stats }}
       credits: ${{ steps.due.outputs.credits }}
+      injury_check: ${{ steps.due.outputs.injury_check }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,6 +63,7 @@ jobs:
               "injuries": decision["injuries"]["slot"] or "",
               "stats": ", ".join(decision["stats"]["games"]),
               "credits": "" if decision["credits"]["round"] is None else f"round {decision['credits']['round']}",
+              "injury_check": "",
           }
           rows = [
               f"Checked at {decision['now']}.",
@@ -66,14 +72,79 @@ jobs:
               "| --- | --- | --- | --- |",
           ]
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
-              for part in ("injuries", "stats", "credits"):
+              for part in ("injuries", "stats", "credits", "injury_check"):
                   due = decision[part]["due"] is True
                   outputs.write(f"{part}={'true' if due else 'false'}\n")
-                  started = "due, refresh started" if part in ("injuries", "stats") else "due, no job attached"
+                  started = {"injuries": "due, refresh started",
+                             "stats": "due, refresh started",
+                             "injury_check": "due, injury list compared below"}.get(part, "due, no job attached")
                   cells = [part, started if due else "no", details[part], decision[part]["reason"]]
                   rows.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
               summary.write("## What is due\n\n" + "\n".join(rows) + "\n")
+          PY
+
+  # Builds the site data as the injury refresh would, with the injury press pages downloaded fresh
+  # and every other read from the deploy's kept league cache, and uploads nothing: only its
+  # injuries.json is compared with the live one. No cache found, or a build that fails (no press
+  # page read, a timeout), counts as no change, and the next check tries again.
+  injury-check:
+    needs: check
+    if: needs.check.outputs.injury_check == 'true'
+    runs-on: ubuntu-latest
+    # About a minute on a warm cache; new games' box scores missing from it take longer.
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the Python package
+        run: python -m pip install -e .
+
+      # The newest league cache a deploy saved; read only, never saved back.
+      - name: Restore the league cache
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/league-cache
+          key: league-cache-${{ github.run_id }}
+          restore-keys: league-cache-
+
+      - name: Build the injury list
+        if: steps.cache.outputs.cache-matched-key != ''
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          EFH_IMAGES: "off"
+          ELFANTASY_CACHE: ${{ runner.temp }}/league-cache
+          ELFANTASY_REQUEST_SPACING: "2"
+        run: elfantasy site-data --out "$RUNNER_TEMP/injury-check" --refresh injuries
+
+      # The verdict is read as data by Python, never pasted into a shell command.
+      - name: Compare with the live injury list
+        id: compare
+        run: |
+          elfantasy injury-changes --built "$RUNNER_TEMP/injury-check" > verdict.json
+          python - <<'PY'
+          import json, os
+
+          verdict = json.load(open("verdict.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
+              outputs.write(f"changed={'true' if verdict['changed'] is True else 'false'}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Injury check\n\n" + verdict["summary"] + "\n")
+          print(verdict["summary"])
           PY
 
   # One deploy run that downloads fresh what is due (the injury press pages, the new games' results
@@ -84,15 +155,15 @@ jobs:
   # The deploy's issue and cache-prune jobs need issues: write and actions: write from the caller;
   # GitHub refuses to start a called workflow whose jobs ask for more than the caller grants.
   refresh:
-    needs: check
-    if: needs.check.outputs.injuries == 'true' || needs.check.outputs.stats == 'true'
+    needs: [check, injury-check]
+    if: ${{ !cancelled() && needs.check.result == 'success' && (needs.check.outputs.injuries == 'true' || needs.check.outputs.stats == 'true' || needs.injury-check.outputs.changed == 'true') }}
     permissions:
       contents: read
       issues: write
       actions: write
     uses: ./.github/workflows/deploy.yml
     with:
-      refresh: ${{ needs.check.outputs.injuries == 'true' && needs.check.outputs.stats == 'true' && 'injuries,stats' || needs.check.outputs.injuries == 'true' && 'injuries' || 'stats' }}
+      refresh: ${{ (needs.check.outputs.injuries == 'true' || needs.injury-check.outputs.changed == 'true') && needs.check.outputs.stats == 'true' && 'injuries,stats' || (needs.check.outputs.injuries == 'true' || needs.injury-check.outputs.changed == 'true') && 'injuries' || 'stats' }}
       ref: main
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

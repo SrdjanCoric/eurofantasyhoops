@@ -4,9 +4,12 @@ It compares the league's fixture list, read fresh, with what the live site alrea
 refresh fields of ``/status.json`` (:func:`.site_status.refresh_fields`), and decides for each of
 ``injuries``, ``stats`` and ``credits`` whether a refresh is due, with one plain sentence why. It
 keeps no record of its own: a refresh whose upload failed leaves the live status as it was, so the
-next check finds the same thing due. It runs nothing and needs no token.
+next check finds the same thing due. It runs nothing and needs no token. It also says whether the
+injury check is due this hour: the workflow then builds the injury list and starts the injury
+refresh only when the list changed (:mod:`.injury_changes`).
 
-Every time is UTC. A game with no tip-off time is left out of every rule until the league sets one.
+Every time is UTC except the injury check's hours, which are Belgrade time. A game with no tip-off
+time is left out of every rule until the league sets one.
 """
 
 from __future__ import annotations
@@ -16,6 +19,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 from jsonschema import Draft202012Validator
@@ -42,6 +46,9 @@ FINAL_AFTER = timedelta(hours=4)
 ROUND_WINDOW = timedelta(days=4)
 #: A part due for longer than this is tried only at the quiet hours.
 HOURLY_FOR = timedelta(hours=24)
+#: The injury check's clock: every hour from 10 to 22 on a game day, the even hours on other days.
+BELGRADE = ZoneInfo("Europe/Belgrade")
+CHECK_FROM, CHECK_UNTIL = 10, 22
 
 
 @dataclass(frozen=True)
@@ -213,6 +220,19 @@ def _credits(now: datetime, games: list[Fixture], status: SiteStatus) -> tuple[b
                              f"round {following} yet.")
 
 
+def _injury_check(now: datetime, games: list[Fixture], injuries_due: bool) -> tuple[bool, str]:
+    if injuries_due:
+        return False, "No injury check: a full injury refresh is due this hour."
+    local = now.astimezone(BELGRADE)
+    game_day = any(g.tipoff.astimezone(BELGRADE).date() == local.date() for g in games)
+    rhythm = "every hour" if game_day else "every 2 hours"
+    words = (f"it is {local:%H:%M} Belgrade time on {'a game day' if game_day else 'a day with no game'}, "
+             f"and the checks run {rhythm} from {CHECK_FROM}:00 to {CHECK_UNTIL}:00.")
+    if CHECK_FROM <= local.hour <= CHECK_UNTIL and (game_day or local.hour % 2 == 0):
+        return True, f"An injury check is due: {words}"
+    return False, f"No injury check this hour: {words}"
+
+
 def _with_problem(reason: str, problem: str | None) -> str:
     if problem is None:
         return reason
@@ -220,14 +240,17 @@ def _with_problem(reason: str, problem: str | None) -> str:
 
 
 def decide(now: datetime, games: list[Fixture], status: SiteStatus) -> dict:
-    """The decision as the command prints it: ``now`` and, per part, whether it is due and why."""
+    """The decision as the command prints it: ``now`` and, per part, whether it is due and why; the
+    injury check is never due while a full injury refresh is."""
     dated = [g for g in games if g.tipoff is not None]
     injuries_due, slot, injuries_why = _injuries(now, dated, status)
     stats_due, listed, stats_why = _stats(now, dated, status)
     credits_due, rnd, credits_why = _credits(now, dated, status)
+    check_due, check_why = _injury_check(now, dated, injuries_due)
     return {
         "now": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "injuries": {"due": injuries_due, "slot": slot, "reason": _with_problem(injuries_why, status.problem)},
         "stats": {"due": stats_due, "games": listed, "reason": _with_problem(stats_why, status.problem)},
         "credits": {"due": credits_due, "round": rnd, "reason": _with_problem(credits_why, status.problem)},
+        "injury_check": {"due": check_due, "reason": check_why},
     }

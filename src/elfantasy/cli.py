@@ -821,6 +821,18 @@ def cmd_due(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_injury_changes(args: argparse.Namespace) -> int:
+    """Print whether the injury list built into ``--built`` differs from the live one, as one JSON
+    object; exits 0 either way."""
+    import json
+    from pathlib import Path
+
+    from . import injury_changes
+
+    print(json.dumps(injury_changes.verdict(Path(args.built), args.live), ensure_ascii=False))
+    return 0
+
+
 def _utc_time(text: str):
     """A ``--now`` value: an ISO time, read as UTC when it names no offset."""
     from datetime import datetime, timezone
@@ -859,6 +871,7 @@ def cmd_earlier_seasons(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     from .due import STATUS_ADDRESS
+    from .injury_changes import LIVE_ADDRESS as INJURIES_ADDRESS
 
     parser = argparse.ArgumentParser(prog="elfantasy", description=__doc__)
     parser.add_argument("--season", default=config.CURRENT_SEASON)
@@ -956,6 +969,13 @@ def build_parser() -> argparse.ArgumentParser:
                    help="the live site's status.json: an https address or a local path")
     p.add_argument("--now", type=_utc_time, help="the moment to decide for, UTC (default: now; for dry runs)")
     p.set_defaults(func=cmd_due)
+
+    p = sub.add_parser("injury-changes", help="compare a freshly built injury list with the live one: the "
+                       "hourly injury check (needs no token)")
+    p.add_argument("--built", required=True, help="the folder `site-data --out` wrote")
+    p.add_argument("--live", default=INJURIES_ADDRESS,
+                   help="the live site's injuries.json: an https address or a local path")
+    p.set_defaults(func=cmd_injury_changes)
 
     p = sub.add_parser(
         "earlier-seasons", help="load earlier seasons' box scores into the cache (changes no tracked file)"

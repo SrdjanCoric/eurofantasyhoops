@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { NEWS_PATH, publishNews } from "@/lib/news";
+import { INJURIES_PATH, NEWS_PATH, publishNews } from "@/lib/news";
 
 const SAMPLE = path.resolve("sample-data");
 const SCRIPTS = path.resolve("scripts");
@@ -44,5 +44,26 @@ describe("publishing the news feed", () => {
     expect(steps).toContain("node scripts/publish-news.ts");
     expect(steps.indexOf("node scripts/publish-news.ts")).toBeGreaterThan(steps.indexOf("next build"));
     expect(existsSync(path.join(SCRIPTS, "publish-news.ts"))).toBe(true);
+  });
+});
+
+describe("publishing the injury list", () => {
+  it("copies injuries.json to data/injuries.json, where the hourly injury check reads it", () => {
+    expect(INJURIES_PATH).toBe("data/injuries.json");
+    const out = mkdtempSync(path.join(tmpdir(), "efh-out-"));
+    const result = spawnSync(process.execPath, [path.join(SCRIPTS, "publish-injuries.ts"), out], {
+      encoding: "utf8",
+      env: { ...process.env, SITE_DATA_DIR: SAMPLE } as NodeJS.ProcessEnv,
+    });
+
+    expect(result.status).toBe(0);
+    expect(readFileSync(path.join(out, "data", "injuries.json"), "utf8")).toBe(
+      readFileSync(path.join(SAMPLE, "injuries.json"), "utf8"),
+    );
+  });
+
+  it("runs as part of pnpm build, after the pages are built", () => {
+    const steps: string[] = JSON.parse(readFileSync("package.json", "utf8")).scripts.build.split(" && ");
+    expect(steps.indexOf("node scripts/publish-injuries.ts")).toBeGreaterThan(steps.indexOf("next build"));
   });
 });
