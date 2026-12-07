@@ -7,24 +7,30 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.page{max-width:1600px;margin:0 auto;padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+/* The site's spacing in one place: --gap between any two cards (in a row, between rows, between
+   stacked blocks), --break before a new part of a page (the players table), --title under a page's
+   title card, and --side, the page's left and right margin. */
+:root{--gap:16px;--break:28px;--title:24px;--side:24px}
+@media (min-width:721px) and (max-width:1100px){:root{--side:20px}}
+@media (max-width:720px){:root{--gap:12px;--break:20px;--title:16px;--side:16px}}
+.page{max-width:1600px;margin:0 auto;padding-block:14px 40px;padding-left:max(var(--side),env(safe-area-inset-left,0px));padding-right:max(var(--side),env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:var(--gap)}
 
 /* ---------- top bar ----------
    The nav row is a sibling of <header>, not a child, so only the slim header sticks on a phone.
    Above 720px the header's box is dropped and the wrapper's grid places all five items (six with the
    sign-in button, which is off while accounts are: add one auto column to each grid below to bring it back).
    From 1301px everything sits on one row, pills in the middle, the search box at its full 230px
-   (its track gives up a pixel for each pixel of window below about 1466px, to make room for the
+   (its track gives up a pixel for each pixel of window below about 1482px, to make room for the
    "Buy me a coffee" button; below 1440px the season chip also drops to its calendar icon). From 721px to 1300px (tablets and small laptops) the pills take a full-width row of their
    own under the brand and search, as on a phone. */
 .masthead>.topbar{display:contents}
 @media (min-width:721px){
-  .masthead{display:grid;grid-template-columns:auto minmax(120px,clamp(120px,100vw - 1236px,230px)) minmax(0,1fr) auto auto;align-items:center;gap:12px}
+  .masthead{display:grid;grid-template-columns:auto minmax(120px,clamp(120px,100vw - 1252px,230px)) minmax(0,1fr) auto auto;align-items:center;gap:12px}
   .masthead .search{min-width:0}
   .masthead>.navpills{grid-row:1;grid-column:3}
 }
 @media (min-width:1301px) and (max-width:1439px){
-  .masthead{grid-template-columns:auto minmax(120px,clamp(120px,100vw - 1124px,230px)) minmax(0,1fr) auto auto}
+  .masthead{grid-template-columns:auto minmax(120px,clamp(120px,100vw - 1140px,230px)) minmax(0,1fr) auto auto}
 }
 @media (min-width:721px) and (max-width:1300px){
   .masthead{grid-template-columns:auto minmax(150px,1fr) auto auto;row-gap:10px}
@@ -98,10 +104,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ticker .run::-webkit-scrollbar{display:none}
 .tchip{flex:none;display:flex;align-items:center;gap:8px;background:var(--tile);border-radius:99px;padding:6px 12px 6px 8px;box-shadow:var(--sh-chip);font-size:12.5px;font-weight:700}
 .tchip em{font-style:normal;color:var(--green);font-size:12px;font-variant-numeric:tabular-nums}
-.rowbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rowbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rowbar .push{margin-left:auto}
 .ptabs{display:inline-flex;gap:2px}
-.ptabs button,.ptabs a{border:0;background:transparent;border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.ptabs button,.ptabs a{border:0;background:transparent;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--ink2)}
 .ptabs [aria-pressed="true"],.ptabs [aria-current="page"],.ptabs [aria-selected="true"]{background:var(--card);color:var(--accent-text);box-shadow:var(--sh-chip)}
 /* Two copies of the items in a row, so the slow scroll loops without a jump (components/ScrollingRow).
    flex:none keeps the row at its full width inside the flex .run: shrunk, the -50% step would not
@@ -129,16 +135,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .av.ph{display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--ink2)}
 
 /* ---------- grid, cards, tables (ported from design/mockup/site.css) ---------- */
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:stretch}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:stretch}
 .s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s12{grid-column:span 12}
 @media (max-width:1100px){.s3,.s4,.s5{grid-column:span 6}.s7{grid-column:span 12}}
 /* Tablet player page: a card left alone on its line spans it, rather than sitting at half width
    beside a gap (the half after a full-width .s7, and the third of three halves); the half-width
-   .s6 cards (averages, form trend, opponents, domestic) hold charts and tables too wide for half,
+   .s6 cards (averages, form trend) hold charts and tables too wide for half,
    so they span the line too. */
 @media (min-width:721px) and (max-width:1100px){.grid.eq>.s7+.slot:last-child,.grid.eq>.slot:nth-child(3):last-child,.grid.eq>.slot.s6{grid-column:1/-1}}
 .card{background:var(--card);border-radius:22px;padding:16px 17px;box-shadow:var(--sh-card);min-width:0}
-.ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;min-height:28px}
 .ct{font-size:11.5px;font-weight:700;letter-spacing:1.035px;text-transform:uppercase;color:var(--ink);margin:0}
 .ct .r{margin-left:6px;color:var(--ink2);letter-spacing:.3px}
 .cs{font-size:11.5px;font-weight:600;color:var(--faint)}
@@ -168,6 +174,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:11px;font-weight:700;color:var(--ink2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .legend i.z1{background:var(--accent)}.legend i.z2{background:var(--green)}
+/* A legend too wide for its card wraps: each part moves to the next line whole, never cut at the
+   edge. The W and L squares are spaced by a margin, not the flex gap, so they never touch. */
+.legend>*{flex:none;max-width:100%}
+.legend .form{gap:0}
+.legend .form i{margin:0}
+.legend .form i+i{margin-left:3px}
 .tw{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 /* A table or chart wider than its card scrolls sideways; while columns still hide past the right
    edge, that edge fades, at any width (components/SideScrollCues sets .more-r; a box that also
@@ -185,11 +197,15 @@ table.dt:not([data-nosort]) thead tr:last-child th:not([aria-sort]):not(:empty):
 table.dt[data-nosort] th{cursor:default}
 .dt td{padding:12px 11px;text-align:right;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
 .dt td:first-child{text-align:left;color:var(--ink);padding-left:16px}
+/* A crest + club name column that is not the first: crests in one straight line, names from one edge. */
+.dt th.lcol,.dt td.lcol{text-align:left}
 .dt tr:last-child td{border-bottom:0}
 .dt td b{color:var(--ink)}
 .dt td .up-t{color:var(--green)}.dt td .dn-t{color:var(--red-ink)}
-.dt .who{display:flex;align-items:center;gap:9px;font-weight:700;font-size:12.5px}
-.dt.plain th{background:transparent;color:var(--ink2);border-bottom:1px solid var(--line2);padding:8px 10px;border-radius:0;box-shadow:none}
+.dt .who{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+/* The compact standings tables keep the smaller club names, so the codes fit the narrow card. */
+.dt.compact .who{font-size:12.5px}
+.dt.plain th{background:transparent;color:var(--ink2);border-bottom:1px solid var(--line2);padding:11px 10px;border-radius:0;box-shadow:none}
 .dt.plain th:first-child{padding-left:10px;border-radius:0}
 .dt.plain td{padding:10px}
 .dt.plain td:first-child{padding-left:10px}
@@ -199,13 +215,16 @@ table.dt[data-nosort] th{cursor:default}
 .dt.compact .form{gap:3px}
 .dt.plain th[aria-sort]{background:transparent;color:var(--accent-text);box-shadow:none}
 .seg{display:inline-flex;background:var(--tile);border-radius:12px;padding:3px;gap:2px;box-shadow:var(--sh-chip);flex-wrap:wrap}
-.seg button{border:0;background:transparent;border-radius:9px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--ink2)}
+.seg button{border:0;background:transparent;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--ink2)}
 .seg button[aria-pressed="true"]{background:var(--accent-deep);color:var(--on-accent)}
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--sh-cell)}
 .btn.gold{background:var(--amber);color:var(--gold-ink);box-shadow:var(--sh-chip)}
 
 /* ---------- dashboard top row and the standings card (components/StandingsCard; mock-up #standings-card) ---------- */
 .topgrid .fillcard{display:flex;flex-direction:column}
+/* Every top-row card header is as tall as the tallest one (the Standings buttons, 37px), so the four
+   cards start their content on one line. */
+@media (min-width:721px){.topgrid .ch{min-height:37px}}
 .topgrid .fill{flex:1 1 0;min-height:250px;overflow-y:auto}
 /* The four top cards sit in one row from 1301px; below that two by two, so the Standings table (about
    320px with its five form squares) and the Round preview club codes are never cut. */
@@ -224,7 +243,7 @@ table.dt[data-nosort] th{cursor:default}
 .standings .dt .who{gap:7px}
 .standings .tn{min-width:0;max-width:96px;overflow:hidden;text-overflow:ellipsis}
 .standings .dt.compact .form i{width:16px;height:16px}
-.standings .legend .form i{width:16px;height:16px;margin:0;border-radius:5px;font-size:10px}
+.standings .legend .form i{width:16px;height:16px;border-radius:5px;font-size:10px}
 .standings .dt tr.z1 td:first-child,.modal .dt tr.z1 td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .standings .dt tr.z2 td:first-child,.modal .dt tr.z2 td:first-child{box-shadow:inset 3px 0 0 var(--green)}
 .standings .dt td:first-child .who{overflow:hidden;text-overflow:ellipsis}
@@ -243,7 +262,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 
 /* ================= phone layout (720px and narrower) ================= */
 @media (max-width:720px){
-  .page{gap:10px;padding-block:0 32px}
+  .page{padding-block:0 32px}
   .footer{grid-template-columns:1fr;gap:14px;padding-top:16px}
   .footer a{padding:10px 0}
 
@@ -338,8 +357,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 
   /* ---- cards, tables and the standings card ---- */
   .s3,.s4,.s5,.s6{grid-column:span 12}
-  .grid{gap:10px}
-  .card{padding:14px;border-radius:18px}
+  .card{padding:16px;border-radius:18px}
   .ch{margin-bottom:10px}
   .legend{gap:6px 12px;font-size:11.5px}
   .lr{min-height:44px;flex-shrink:0;font-size:13.5px}
@@ -364,7 +382,8 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .tw>table.dt td:first-child,.tw>table.dt.plain th:first-child{background:var(--card)}
   .tw>table.dt td:first-child,.tw>table.dt th:first-child{max-width:148px}
   .tw>table.dt td:first-child{overflow:hidden;text-overflow:ellipsis}
-  .dt .who{font-size:12.5px;gap:7px}
+  .dt .who{font-size:13px;gap:7px}
+  .dt.compact .who{font-size:12.5px}
   .standings .tn{max-width:98px}
   .topgrid .fill{max-height:392px}
   .sgame .nm{width:40px}
@@ -400,7 +419,9 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 /* ---------- dashboard round cards (components/RoundCardViews; mock-up hero card, season best and #dash-round) ----------
    Names are cut with an ellipsis (.cut, .lr .nm) so the number always stays on the card. */
 .s6{grid-column:span 6}
-.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+/* A page's title card (injuries .band, player and club .phero) stands apart from the working area. */
+.stack>.band,.stack>.phero{margin-bottom:calc(var(--title) - var(--gap))}
 .h2{font-size:16px;font-weight:700;letter-spacing:-.5px;line-height:1.25;margin:0;text-wrap:balance}
 .muted{color:var(--ink2)}.small{font-size:12.5px}
 .hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);border-radius:22px;padding:18px 17px;box-shadow:var(--sh-card);display:flex;flex-direction:column;gap:14px}
@@ -427,7 +448,6 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .lr .val.big{font-size:15px;font-weight:800}
 @media (max-width:720px){
   .s6{grid-column:span 12}
-  .stack{gap:10px}
   /* phone order, as in the mock-up: player of the round first */
   .topgrid>.stack{display:contents}
   .topgrid>.stack>*{grid-column:1/-1}
@@ -439,7 +459,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 }
 
 /* ---------- dashboard season leaders (components/SeasonLeadersCard; mock-up #dash-leaders) ---------- */
-.sel{height:34px;border:0;border-radius:10px;background:var(--tile);color:var(--ink);font:700 12px var(--font);padding:0 30px 0 12px;box-shadow:var(--sh-chip);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 15px) 14px,calc(100% - 10px) 14px;background-size:5px 5px;background-repeat:no-repeat}
+.sel{height:36px;border:0;border-radius:10px;background:var(--tile);color:var(--ink);font:700 12.5px var(--font);padding:0 30px 0 12px;box-shadow:var(--sh-chip);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 15px) 14px,calc(100% - 10px) 14px;background-size:5px 5px;background-repeat:no-repeat}
 .topgrid .stack>.card:last-child{flex:1}
 .leaders-more{margin:12px 0 0}
 .leaders-min{margin-right:auto;padding-right:12px}
@@ -517,7 +537,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 
 /* ---------- dashboard all-players table (components/AllPlayersTable; mock-up #players-section) ----------
    The table scrolls sideways in its card with the Player column pinned. On a phone the Player
-   column is narrow: the name on one line, cut with an ellipsis, and the tags wrap under it. */
+   column has a set width (the phone players tables rule, further down) and the tags wrap under the name. */
 .card.flush{padding:0;overflow:hidden}
 .h1{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.6px;line-height:1.15;margin:0;text-wrap:balance}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent-text)}
@@ -546,13 +566,17 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .dt td.hi{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--accent) 11%,transparent)}
 .dt.sticky th:first-child,.dt.sticky td:first-child{position:sticky;left:0;z-index:1}
 .dt.sticky td:first-child{background:var(--card);box-shadow:7px 0 9px -7px var(--line2)}
-.dt .who.end{justify-content:flex-end}
 .dt .who .left-club{font-size:10px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.3px}
-.players-section{margin-top:14px}
-.players-head{margin-bottom:10px}
+.players-section{margin-top:calc(var(--break) - var(--gap))}
+.players-head{margin-bottom:14px}
 .players-title{color:var(--accent-text);font-size:22px}
 .players-more{margin-top:10px}
-#players-table td{padding-block:8px;height:56px}
+#players-table td{padding-block:8px}
+/* One header height and one player-row height for the tables of players: dashboard, prices,
+   injuries and the club roster. A cell's height is its row's least height. */
+#players-table thead th,#price-table thead th,#inj-table thead th,#inj-extra-table thead th,#roster-table thead th{height:43px}
+#players-table td,#price-table td,#roster-table td{height:56px}
+@media (min-width:721px){.dt.inj tr[data-row] td{height:56px}}
 /* A player who is Out stays in the table, lightly faded so his numbers stay readable; his Out tag
    keeps full strength. The pinned name cell keeps its solid background, so only its link and photo fade. */
 /* .9, not less: the grey numbers on white and the red and green Δ L3 and Diff numbers in dark stay above 4.5:1. */
@@ -597,15 +621,14 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .players-scroll.tw.scroll.more-r.more-t,.prices-scroll.tw.scroll.more-r.more-t{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)}
 .players-scroll.tw.scroll.more-r.more-t.more-b,.prices-scroll.tw.scroll.more-r.more-t.more-b{-webkit-mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,var(--ink) calc(100% - 36px),transparent),linear-gradient(to right,var(--ink) calc(100% - 30px),transparent);mask-composite:intersect}
 @media (max-width:720px){
-  .players-section{margin-top:10px}
   #players-table th{padding:13px 6px}
   #players-table td{padding:7px 6px}
   .players-scroll{max-height:min(680px,calc(100svh - 140px))}
   #players-table th:not([aria-sort])::after{content:""}
   #players-table td:first-child,#players-table th:first-child{max-width:none;padding-left:6px;padding-right:6px}
-  #players-table td:first-child .who{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;position:relative;width:36vw;max-width:148px}
+  #players-table td:first-child .who{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;position:relative}
   #players-table .who .av{width:26px;height:26px}
-  /* A long name wraps to a second line rather than being cut, so the pinned column can stay narrow. */
+  /* A long name wraps to a second line rather than being cut, so the pinned column keeps its set width. */
   #players-table td:first-child .who>a{flex:0 0 calc(100% - 30px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;line-height:1.2;font-size:13px}
   #players-table .who .tag,#players-table .who .tag-small,#players-table .who .pill{flex:none;font-size:10.5px;line-height:1.45;padding:0 4px;letter-spacing:0;border-radius:5px;white-space:nowrap}
 }
@@ -613,12 +636,12 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 /* ---------- dashboard all-players filters and follow stars (components/AllPlayersFilters; mock-up #all-players) ----------
    On a phone the bar is a two-column grid: the search box, "Filters" and Sort by (.keep) stay in
    view, and the rest shows only while the bar is .open. */
-.players-filters{margin-bottom:14px}
+.players-filters{margin-bottom:16px}
 .pfind{position:relative;flex:1 1 220px;min-width:170px}
-.pfind input{width:100%;height:34px;border:0;border-radius:10px;background:var(--tile);box-shadow:var(--sh-inset);color:var(--ink);font:400 13px var(--font);padding:0 12px 0 34px}
+.pfind input{width:100%;height:36px;border:0;border-radius:10px;background:var(--tile);box-shadow:var(--sh-inset);color:var(--ink);font:400 13px var(--font);padding:0 12px 0 34px}
 .pfind input::placeholder{color:var(--faint)}
-.pfind svg{position:absolute;left:11px;top:9px;width:15px;height:15px;color:var(--faint)}
-.tgl{height:34px;border:1px solid var(--line2);border-radius:10px;background:var(--tile);color:var(--ink);font:700 12px var(--font);padding:0 12px;box-shadow:var(--sh-chip);white-space:nowrap}
+.pfind svg{position:absolute;left:11px;top:10px;width:15px;height:15px;color:var(--faint)}
+.tgl{height:36px;border:1px solid var(--line2);border-radius:10px;background:var(--tile);color:var(--ink);font:700 12px var(--font);padding:0 12px;box-shadow:var(--sh-chip);white-space:nowrap}
 .tgl[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent);color:var(--on-accent)}
 .follow-btn{margin-left:auto}
 .fold-btn{height:40px;border:1px solid var(--line2);border-radius:12px;background:var(--tile);color:var(--ink);font:700 13px var(--font);padding:0 12px;box-shadow:var(--sh-chip);white-space:nowrap}
@@ -628,7 +651,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 #players-table .star{cursor:pointer;line-height:1}
 #players-table .star[aria-pressed="true"]{color:var(--amber)}
 @media (max-width:720px){
-  .players-filters{margin-bottom:10px}
+  .players-filters{margin-bottom:12px}
   .filters.fold{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .filters.fold>*{min-width:0;width:100%;margin:0!important}
   .filters.fold>.keep,.filters.fold>.fold-btn{order:-1}
@@ -696,7 +719,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .n5 i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.2px;min-width:33px;text-align:center;border-radius:6px;padding:2px 4px;line-height:1.5}
 .n5 i.nd{background:var(--tile);color:var(--ink2);box-shadow:var(--sh-chip)}
 .anote .n5{margin-left:6px}
-.gloss{margin-top:14px}
+.gloss{margin-top:var(--gap)}
 .gloss summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px}
 .gloss summary::-webkit-details-marker{display:none}
 .gloss summary::before{content:"▸";color:var(--ink2)}
@@ -729,7 +752,7 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .dt.inj td{padding:8px 10px;vertical-align:middle}
 .dt.inj td.nt{white-space:normal;min-width:270px;max-width:380px;font-size:12.5px;line-height:1.4;color:var(--ink)}
 .dt.inj .who small{display:block;font-size:11px;font-weight:500;color:var(--faint)}
-.dt.inj tr.grp td{background:var(--raise);color:var(--ink);font-weight:700;font-size:12.5px;padding:7px 14px}
+.dt.inj tr.grp td{background:var(--raise);color:var(--ink);font-weight:700;font-size:12.5px;padding:10px 14px}
 .dt.inj tr.grp .n{margin-left:8px;color:var(--ink2);font-weight:600}
 a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-space:nowrap}
 .extra summary{cursor:pointer;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px;list-style:none}
@@ -747,7 +770,7 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 /* injury page filters and sorting (mock-up injuries.html) */
 .seg.pillseg button[aria-pressed="true"]{border-radius:99px}
 .chips{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--tile);border-radius:12px;padding:3px;box-shadow:var(--sh-chip)}
-.chips button{border:0;background:transparent;border-radius:9px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--ink2)}
+.chips button{border:0;background:transparent;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--ink2)}
 .chips button[aria-pressed="true"]{background:var(--accent-deep);color:var(--on-accent)}
 .linkbtn{border:0;background:none;padding:4px 6px;font-size:12px;font-weight:700;color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
 .sortnote{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;padding:0 16px 10px;font-size:12px;color:var(--ink2)}
@@ -1046,13 +1069,9 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .pl-dvp .note{font-size:12.5px;text-align:left}
 }
 
-/* the player page's "Role what he does on court" and "Player statistics" cards (components/PlayerRole,
-   PlayerStatistics; mock-up #pl-role, #pl-stats). Bars and grade colours come from the design tokens;
+/* the percentile bars (components/CompareRanks) and the player page's "Player statistics" card
+   (PlayerStatistics; mock-up #pl-stats). Bars and grade colours come from the design tokens;
    a row with no percentile keeps an empty track. */
-.role-chips{display:flex;gap:6px;flex-wrap:wrap}
-.tag-role{background:var(--role-bg);color:var(--role-ink);font-size:11px;font-weight:700;border-radius:7px;padding:3px 8px}
-.tag-role.def{background:var(--role-def-bg);color:var(--role-def-ink)}
-.pl-role .sub{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2);margin:12px 0 8px}
 .bars{display:flex;flex-direction:column;gap:9px}
 .bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 34px;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--ink2)}
 .bar .track{height:5px;border-radius:99px;background:var(--line2);overflow:hidden}
@@ -1198,7 +1217,7 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .cband .rc.l{background:color-mix(in srgb,var(--red) 80%,var(--fdr-ink));color:var(--on-accent)}
 .leaders .lr{font-size:13px;padding:10px 12px}
 .leaders .lr .k{font-weight:800}
-.ovgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:14px;align-items:start}
+.ovgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:var(--gap);align-items:start}
 .ovgrid .wide{grid-column:2/4}
 .ovgrid .tall{grid-row:span 2}
 .up .lr{padding:10px 2px}
@@ -1289,14 +1308,24 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .ir .top a{display:inline-block;padding-block:11px;margin-block:-11px}
   .tw>table.dt tr.me td:first-child{background:color-mix(in srgb,var(--accent) 11%,var(--card))}
   /* The pinned roster name wraps between words beside the photo, so a phone shows the whole name;
-     Small sample and the status tag drop under it. The name box is a set 136px (the 148px cell inside
-     its padding), so the squeezed table cannot narrow it: about 101px beside the photo, wider than the
-     longest surname word (about 90px). */
-  #roster-table td:first-child .who{flex-wrap:wrap;row-gap:3px;white-space:normal;width:136px}
+     Small sample and the status tag drop under it. Its width is set with the players table's below. */
+  #roster-table td:first-child .who{flex-wrap:wrap;row-gap:3px;white-space:normal}
   #roster-table td:first-child .who>a{flex:1 1 calc(100% - 35px);min-width:0;line-height:1.25}
   /* Team ratings: 5px cell padding takes the table from 356px to about 306px, inside the 330px card. */
   #tab-ratings #ratings-table th,#tab-ratings #ratings-table td{padding:7px 5px}
   #roster-table .who>.pill,#roster-table .who>.tag-small{flex:none;font-size:10.5px;line-height:1.45;padding:0 4px;letter-spacing:0;border-radius:5px}
+}
+
+/* Phone players tables (dashboard, club roster): the Player column stays pinned at a set, comfortable
+   width (most names on one line, the tags under them), and every other column scrolls sideways behind
+   it at its natural width with room on both sides, the right edge fading while columns hide there
+   (.tw.more-r). Rows get a thin line, the header row a slightly stronger one. */
+@media (max-width:720px){
+  #players-table td:first-child,#players-table th:first-child,#roster-table td:first-child,#roster-table th:first-child{max-width:none}
+  #players-table td:first-child .who,#roster-table td:first-child .who{width:min(46vw,172px);max-width:none}
+  #players-table th:not(:first-child),#players-table td:not(:first-child),#roster-table th:not(:first-child),#roster-table td:not(:first-child){padding-inline:10px;white-space:nowrap}
+  #players-table td,#roster-table td{border-bottom:1px solid var(--line2)}
+  #players-table thead th,#roster-table thead th{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 24%,transparent)}
 }
 
 /* ---- match page (match.html): header card, full-width tab bar, two-sided cards ---- */
@@ -1410,7 +1439,7 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .bar.low .track i{background:var(--red)}
 .compare .pagehead{padding:20px 4px 8px}
 .compare .pagehead p{margin:6px 0 0;max-width:90ch}
-.compare .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.compare .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 @media (max-width:1000px){.compare .slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .compare .slot{position:relative;display:flex;flex-direction:column;gap:10px;min-height:172px}
 .compare .slot>*{flex:none}
@@ -1469,7 +1498,6 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 @media (max-width:1000px){.compare .slots.pc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){
   .compare .pagehead{padding:14px 2px 4px}
-  .compare .slots{gap:10px}
   .compare .slots.pc{grid-template-columns:minmax(0,1fr)}
   /* player slots: small photo beside the name, so four slots take about a third of a screen */
   .compare .slot:not(.empty){min-height:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 8px;align-items:center;padding:12px}
@@ -1627,42 +1655,6 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   .pl-teammates .wo-pick{flex-basis:100%;min-width:0;white-space:nowrap}
   .pl-teammates .wo-pick .sel{flex:1 1 0;width:0;min-width:0}
   .tw>table.dt tr.pick td:first-child{background:color-mix(in srgb,var(--accent) 11%,var(--card))}
-}
-
-/* the "Domestic league" cards: player page (components/PlayerDomestic, mock-up #pl-domestic), club page
-   (ClubDomestic, mock-up #domestic) and dashboard (DomesticDashboard, mock-up #dash-domestic). The
-   mock-up shows only the empty gap; the game blocks under "Between rounds" are ours. */
-.pl-domestic .ch{margin-bottom:4px}
-#domestic-table td:first-child,#domestic-players td:first-child{font-weight:700}
-/* A long name ("Timothe Luwawu-Cabarrot") wraps between words, so it no longer sets the table wider
-   than its half of the card and hides the Pts column under the edge fade. */
-#domestic-players td:first-child{white-space:normal;line-height:1.3}
-#domestic-table .dom-day{font-weight:500}
-.dom-gap{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
-.dom-gap .lab{color:var(--ink)}
-.dom-gap .foot{margin:0}
-.dom-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:12.5px;color:var(--ink)}
-.domgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px 26px;align-items:start}
-.domgrid h3{margin:0 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
-.domgrid .dom-none{margin:10px 0 0}
-.dom-game{margin-top:10px;font-size:12.5px}
-.dom-line{margin:0;font-weight:700}
-.dom-played{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
-.dom-played a,.dom-dnp a{font-weight:700}
-.dom-played a:hover,.dom-dnp a:hover{color:var(--accent-text)}
-.dom-dnp{margin:4px 0 0;color:var(--ink2)}
-.dom-clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px 26px}
-.dom-club-head{display:flex;align-items:center;gap:8px;font-size:13px}
-.dom-club-head b{color:var(--ink)}
-.dom-cover{margin:10px 0 0}
-.dash-domestic{margin-top:14px}
-.dash-domestic .dom-none{margin:0}
-
-@media (max-width:720px){
-  .domgrid,.dom-clubs{grid-template-columns:minmax(0,1fr)}
-  #domestic-table td:first-child{white-space:normal;min-width:118px}
-  .dom-game,.dom-list{font-size:13px}
-  .dash-domestic{margin-top:10px}
 }
 
 /* ---------- text pages (app/about, app/privacy): one reading column of cards ---------- */

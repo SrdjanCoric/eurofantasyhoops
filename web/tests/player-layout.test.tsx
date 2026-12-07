@@ -19,13 +19,13 @@ describe("the slot table", () => {
     expect(PLAYER_ROWS.map((row) => row.map(([slot, width]) => `${slot}:${width}`).join(" "))).toEqual([
       "pl-fpts:7 pl-price:5",
       "pl-minutes:3 pl-consistency:3 pl-shooting:3 pl-splits:3",
-      "pl-next:5 pl-dvp:3 pl-role:4",
+      "pl-next:7 pl-dvp:5",
       "pl-games:7 pl-records:5",
       "pl-shotmap:5 pl-stats:4 pl-shotchoice:3",
       "pl-averages:6 pl-trend:6",
       "pl-career:12",
       "pl-awards:12",
-      "pl-opponents:6 pl-domestic:6",
+      "pl-opponents:12",
       "pl-teammates:12",
     ]);
   });
@@ -55,19 +55,19 @@ describe("placing cards", () => {
   });
 
   it("shares a row with an empty slot among its cards in proportion to their widths", () => {
-    const { rows, placed } = layout(["pl-dvp", "pl-next"]);
+    const { rows, placed } = layout(["pl-shotchoice", "pl-shotmap"]);
     expect(rows[0].className).toBe("grid eq part");
     expect(rows[0].style.getPropertyValue("--cols")).toBe("8");
     expect(placed(rows[0])).toEqual([
-      ["pl-next", "slot", "--w: 5;"],
-      ["pl-dvp", "slot", "--w: 3;"],
+      ["pl-shotmap", "slot", "--w: 5;"],
+      ["pl-shotchoice", "slot", "--w: 3;"],
     ]);
   });
 
   it("shows a lone card of a row across the whole row", () => {
-    const { rows, placed } = layout(["pl-role"]);
+    const { rows, placed } = layout(["pl-stats"]);
     expect(rows[0].style.getPropertyValue("--cols")).toBe("4");
-    expect(placed(rows[0])).toEqual([["pl-role", "slot", "--w: 4;"]]);
+    expect(placed(rows[0])).toEqual([["pl-stats", "slot", "--w: 4;"]]);
   });
 
   it("takes no space at all with no cards", () => {

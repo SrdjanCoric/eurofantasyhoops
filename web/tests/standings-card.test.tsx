@@ -1,5 +1,7 @@
 import { within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import FoldPage from "@/components/FoldPage";
@@ -171,5 +173,32 @@ describe("the standings card in the built page", () => {
     expect(section.querySelectorAll(".st-table tbody tr")).toHaveLength(20);
     expect(section.querySelector(".st-sched")).not.toBeNull();
     expect(html).toContain("<dialog");
+  });
+});
+
+describe("the standings legends", () => {
+  const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+  /** The declarations of the first rule whose selector list is exactly `selector`. */
+  const rule = (selector: string) => {
+    const at = css.indexOf(`${selector}{`);
+    return at < 0 ? "" : css.slice(at + selector.length + 1, css.indexOf("}", at));
+  };
+
+  it("wrap onto a second line instead of running past the card edge: each part moves down whole, never cut", () => {
+    expect(rule(".legend")).toContain("flex-wrap:wrap");
+    expect(rule(".legend>*")).toBe("flex:none;max-width:100%");
+    const { section } = renderCard();
+    const legend = section().querySelector(".st-legend")!;
+    expect(legend).toHaveClass("legend");
+    expect(getComputedStyle(legend).overflow).not.toBe("hidden");
+  });
+
+  it("space the W and L squares apart with a margin, as the table rows' squares are spaced, whatever the browser's flex gap support", () => {
+    expect(rule(".legend .form")).toBe("gap:0");
+    expect(rule(".legend .form i")).toBe("margin:0");
+    expect(rule(".legend .form i+i")).toBe("margin-left:3px");
+    expect(css).not.toMatch(/\.standings \.legend \.form i\{[^}]*margin/);
+    const { section } = renderCard();
+    expect([...section().querySelectorAll(".st-legend .form i")].map((i) => i.textContent)).toEqual(["W", "L"]);
   });
 });

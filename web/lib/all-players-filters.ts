@@ -6,14 +6,13 @@ import type { ColumnKey, Sort, TableRow } from "@/lib/all-players";
 export type Filters = {
   query: string;
   position: string;
-  role: string;
   club: string;
   minGames: string;
   maxPrice: string;
   followedOnly: boolean;
 };
 
-export const NO_FILTERS: Filters = { query: "", position: "", role: "", club: "", minGames: "", maxPrice: "", followedOnly: false };
+export const NO_FILTERS: Filters = { query: "", position: "", club: "", minGames: "", maxPrice: "", followedOnly: false };
 
 type Choice = { value: string; label: string };
 
@@ -21,15 +20,6 @@ export const POSITIONS: Choice[] = [
   { value: "G", label: "Guard" },
   { value: "F", label: "Forward" },
   { value: "C", label: "Center" },
-];
-
-/** The role values all-players.json may carry, with the mock-up's names. */
-export const ROLES: Choice[] = [
-  { value: "creator", label: "Creator" },
-  { value: "scorer", label: "Go-to scorer" },
-  { value: "shooter", label: "Shooter" },
-  { value: "inside", label: "Inside scorer" },
-  { value: "helper", label: "Role player" },
 ];
 
 export const MIN_GAMES: Choice[] = [5, 10].map((n) => ({ value: String(n), label: `${n}+` }));
@@ -66,17 +56,14 @@ export function sortChoice(sort: Sort): string {
 /** The clubs in the table by their shown abbreviation, A to Z, once each. */
 export const clubChoices = (rows: TableRow[]) => [...new Set(rows.map((r) => r.abbr))].sort();
 
-export const hasRoles = (rows: TableRow[]) => rows.some((r) => r.role !== null);
-
 /**
- * Whether `row` passes every chosen filter. A missing position, role or price never matches a
+ * Whether `row` passes every chosen filter. A missing position or price never matches a
  * chosen one; the followed filter keeps only the codes in `followed`.
  */
 export function passes(row: TableRow, f: Filters, followed: ReadonlySet<string>): boolean {
   const query = f.query.trim().toLowerCase();
   if (query && !row.name.toLowerCase().includes(query)) return false;
   if (f.position && row.position !== f.position) return false;
-  if (f.role && row.role !== f.role) return false;
   if (f.club && row.abbr !== f.club) return false;
   if (f.minGames && row.data.games < Number(f.minGames)) return false;
   if (f.maxPrice && (row.data.credits === null || row.data.credits > Number(f.maxPrice))) return false;
@@ -84,9 +71,9 @@ export function passes(row: TableRow, f: Filters, followed: ReadonlySet<string>)
   return true;
 }
 
-/** How many of the folded filters are in use: the five pickers and the followed filter. */
+/** How many of the folded filters are in use: the four pickers and the followed filter. */
 export function foldedInUse(f: Filters): number {
-  return [f.position, f.role, f.club, f.minGames, f.maxPrice].filter(Boolean).length + Number(f.followedOnly);
+  return [f.position, f.club, f.minGames, f.maxPrice].filter(Boolean).length + Number(f.followedOnly);
 }
 
 /** Whether any filter is in use, the search box and the followed filter included. */

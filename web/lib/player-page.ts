@@ -29,10 +29,7 @@ import {
   type PriceBlock,
 } from "@/lib/player-season";
 import {
-  roleCardProps,
   statsCardProps,
-  type RoleCardProps,
-  type RoleProfileBlock,
   type StatPercentilesBlock,
   type StatsCardProps,
 } from "@/lib/player-percentiles";
@@ -66,7 +63,6 @@ import { shotMapProps, type ShotMapProps } from "@/lib/shot-map";
 import { shotZonesProps, type ShotZonesProps } from "@/lib/shot-zones";
 import { siteDataDir, type OnOffFile, type ShotsFile, type SiteData } from "@/lib/site-data";
 import { teammatesProps, type TeammatesProps } from "@/lib/teammates";
-import { playerDomesticProps, type PlayerDomesticProps } from "@/lib/domestic";
 import { numberText } from "@/lib/minus";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
@@ -95,7 +91,6 @@ export type PlayerFile = {
   consistency: ConsistencyBlock;
   shooting: ShootingBlock;
   splits: SplitsBlock;
-  role_profile: RoleProfileBlock;
   stat_percentiles: StatPercentilesBlock;
   records: RecordsBlock;
   averages: AveragesBlock;
@@ -236,7 +231,6 @@ export type PlayerPageProps = {
   splits: SplitsCardProps;
   nextGames: NextGamesCardProps;
   defence: DefenceCardProps;
-  role: RoleCardProps;
   statistics: StatsCardProps;
   records: RecordsCardProps;
   averages: AveragesCardProps;
@@ -244,8 +238,6 @@ export type PlayerPageProps = {
   career: CareerCardProps;
   awards: AwardsCardProps;
   opponents: OpponentsCardProps;
-  /** Null when his club's league is not covered. */
-  domestic: PlayerDomesticProps | null;
   /** The shot map, shot choice and on/off cards' numbers: null when `member` holds no file for them. */
   shotMap: ShotMapProps | null;
   shotZones: ShotZonesProps | null;
@@ -278,7 +270,6 @@ export function playerPageProps(
     splits: splitsCardProps(file.splits, data.standings),
     nextGames: nextGamesCardProps(data, player.code, image),
     defence: defenceCardProps(data, player.code, image),
-    role: roleCardProps(file.role_profile),
     statistics: statsCardProps(file.stat_percentiles, header.card.back, player.position, file.profile.games),
     records: recordsCardProps(file.records),
     averages: averagesCardProps(file.averages),
@@ -286,7 +277,6 @@ export function playerPageProps(
     career: careerCardProps(file.career, data.clubs, image),
     awards: awardsCardProps(data.roundAwards, player.code, file.profile.surname, data.meta.season_label),
     opponents: opponentsCardProps(file.opponents, file.career.first_season_label, data.clubs, image),
-    domestic: playerDomesticProps(data, player),
     shotMap: member?.shots ? shotMapProps(member.shots, data.meta.season_label) : null,
     shotZones: member?.shots ? shotZonesProps(member.shots.zones) : null,
     teammates: member?.onoff ? teammatesProps(member.onoff, data, file.profile.surname, image) : null,

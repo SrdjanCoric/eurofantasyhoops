@@ -242,7 +242,7 @@ describe("the Next five games explanation", () => {
 });
 
 describe("the Next five games and Defence vs position cards on the player page", () => {
-  it("sit in row 4, Next five games 5 wide then Defence vs position 3 wide, closed in the built HTML", async () => {
+  it("sit in row 4, Next five games 7 wide then Defence vs position 5 wide, closed in the built HTML", async () => {
     const doc = await route("moses-wright");
     const next = doc.querySelector('[data-fold-id="pl-next"]')!;
     const dvp = doc.querySelector('[data-fold-id="pl-dvp"]')!;
@@ -250,9 +250,8 @@ describe("the Next five games and Defence vs position cards on the player page",
     const row = next.closest(".grid")!;
     expect(dvp.closest(".grid")).toBe(row);
     const slots = [...row.children] as HTMLElement[];
-    // The role card fills the row's third slot, so the row uses the shared width classes.
-    expect(slots.map((s) => s.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-next", "pl-dvp", "pl-role"]);
-    expect(slots.map((s) => s.className)).toEqual(["slot s5", "slot s3", "slot s4"]);
+    expect(slots.map((s) => s.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-next", "pl-dvp"]);
+    expect(slots.map((s) => s.className)).toEqual(["slot s7", "slot s5"]);
     // Row 4: the header band, the two charts, the four small cards, then this row.
     expect(row.previousElementSibling!.querySelector('[data-fold-id="pl-minutes"]')).not.toBeNull();
   });

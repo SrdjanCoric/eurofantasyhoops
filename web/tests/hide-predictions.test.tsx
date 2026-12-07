@@ -192,7 +192,6 @@ describe("no page shows a prediction", () => {
     const sections = [...doc.querySelectorAll("[data-formula] h3")].map((h) => h.textContent);
     expect(sections).toEqual([
       "Defence vs position",
-      "Player roles",
       "Consistency numbers",
       "Round awards",
       "Price radar: break-even",

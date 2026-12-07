@@ -2,7 +2,6 @@ import PlayerAverages from "@/components/PlayerAverages";
 import PlayerAwards from "@/components/PlayerAwards";
 import PlayerCareer from "@/components/PlayerCareer";
 import PlayerConsistency from "@/components/PlayerConsistency";
-import PlayerDomestic from "@/components/PlayerDomestic";
 import PlayerDefence from "@/components/PlayerDefence";
 import PlayerFantasyPoints from "@/components/PlayerFantasyPoints";
 import PlayerGames from "@/components/PlayerGames";
@@ -11,7 +10,6 @@ import PlayerNextGames from "@/components/PlayerNextGames";
 import PlayerOpponents from "@/components/PlayerOpponents";
 import PlayerPrice from "@/components/PlayerPrice";
 import PlayerRecords from "@/components/PlayerRecords";
-import PlayerRole from "@/components/PlayerRole";
 import PlayerShooting from "@/components/PlayerShooting";
 import PlayerShotMap from "@/components/PlayerShotMap";
 import PlayerShotZones from "@/components/PlayerShotZones";
@@ -45,7 +43,6 @@ export function playerCards(props: PlayerPageProps, locks: PlayerLocks | null = 
     { slot: "pl-splits", card: <PlayerSplits {...props.splits} /> },
     { slot: "pl-next", card: <PlayerNextGames {...props.nextGames} /> },
     { slot: "pl-dvp", card: <PlayerDefence {...props.defence} /> },
-    { slot: "pl-role", card: <PlayerRole {...props.role} /> },
     { slot: "pl-games", card: <PlayerGames {...props.games} /> },
     { slot: "pl-records", card: <PlayerRecords {...props.records} /> },
     { slot: "pl-shotmap", card: shotMap },
@@ -56,7 +53,6 @@ export function playerCards(props: PlayerPageProps, locks: PlayerLocks | null = 
     { slot: "pl-career", card: <PlayerCareer {...props.career} /> },
     { slot: "pl-awards", card: <PlayerAwards {...props.awards} /> },
     { slot: "pl-opponents", card: <PlayerOpponents {...props.opponents} /> },
-    ...(props.domestic ? [{ slot: "pl-domestic" as const, card: <PlayerDomestic {...props.domestic} /> }] : []),
     { slot: "pl-teammates", card: teammates },
   ];
 }

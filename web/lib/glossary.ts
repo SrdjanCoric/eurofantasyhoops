@@ -12,8 +12,8 @@ export const GLOSSARY_INTRO =
   "Every short name used in the table above. Numbers are per-game averages unless it says otherwise.";
 
 export const GLOSSARY_OWN = SHOW_PREDICTIONS
-  ? "The roles, the difficulty levels 1 to 5, FPI and the hit rates are Euro Fantasy Hoops' own measures."
-  : "The roles, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
+  ? "The difficulty levels 1 to 5, FPI and the hit rates are Euro Fantasy Hoops' own measures."
+  : "FPI and the hit rates are Euro Fantasy Hoops' own measures.";
 
 const ALL_GROUPS: GlossaryGroup[] = [
   {
@@ -32,10 +32,6 @@ const ALL_GROUPS: GlossaryGroup[] = [
       {
         name: "Out, Doubtful, Game-time decision",
         text: "His status on the injury list, shown after his name. A player who is Out stays in the table, faded.",
-      },
-      {
-        name: "Role",
-        text: "The filter groups players by how they play: creator, go-to scorer, shooter, inside scorer or role player.",
       },
     ],
   },

@@ -1,4 +1,6 @@
 import { cleanup, fireEvent, render } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import PricesRoute from "@/app/(site)/prices/page";
@@ -7,6 +9,7 @@ import FoldPage from "@/components/FoldPage";
 import ValueBoardCard from "@/components/ValueBoardCard";
 import { coachRows, type CoachRow } from "@/lib/coaches";
 import { valueBoardProps } from "@/lib/value-board";
+import { props as playersProps, renderTable as renderPlayers } from "./all-players-helpers";
 import { image, text } from "./club-helpers";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData, type SampleData } from "./standings-helpers";
@@ -176,5 +179,40 @@ describe("the Value board card", () => {
     const link = view.container.querySelector<HTMLAnchorElement>('[data-fold-id="dash-value"] a[href="/prices/#coaches"]');
     expect(link).not.toBeNull();
     expect(text(link)).toBe("Coaches →");
+  });
+});
+
+describe("the Club column's alignment", () => {
+  const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+
+  it.each([
+    ["desktop", 1280],
+    ["phone", 390],
+  ])("starts every crest and club name at the cell's left edge on %s, heading included", (_, width) => {
+    const t = renderTable(rows(), width);
+    const index = t.headers().indexOf("Club");
+    const heading = t.container.querySelectorAll("#coaches thead th")[index];
+    expect(heading).toHaveClass("lcol");
+    for (const tr of t.body()) {
+      const cell = tr.children[index];
+      expect(cell).toHaveClass("lcol");
+      expect(cell.querySelector(".who")).not.toHaveClass("end");
+    }
+    expect(css).toContain(".dt th.lcol,.dt td.lcol{text-align:left}");
+  });
+});
+
+describe("the All players table's Club column", () => {
+  it.each([
+    ["desktop", 1280],
+    ["phone", 390],
+  ])("starts every crest at the cell's left edge on %s, so a player who left his club does not shift his crest", (_, width) => {
+    const t = renderPlayers(playersProps((d) => (d.players.find((p) => p.code === d.allPlayers.players[0].code)!.left_club_on = "2026-11-20")), width);
+    const index = t.headers().findIndex((h) => text(h) === "Club");
+    expect(t.headers()[index]).toHaveClass("lcol");
+    for (const tr of t.rows()) {
+      expect(tr.cells[index]).toHaveClass("lcol");
+      expect(tr.cells[index].querySelector(".who")).not.toHaveClass("end");
+    }
   });
 });

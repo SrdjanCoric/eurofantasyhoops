@@ -1,9 +1,7 @@
-import { within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AllPlayersRow } from "@/lib/site-data";
 import { props, renderTable, small } from "./all-players-helpers";
 import { sampleData } from "./standings-helpers";
 
@@ -29,13 +27,13 @@ describe("the filter bar's controls", () => {
   });
 
   it("puts the controls in the task's order, with Followed (n) last at the right end of the bar", () => {
-    const { bar } = renderTable(small(2, (r) => (r.role = "creator")));
+    const { bar } = renderTable(small(2));
     const css = readFileSync(path.resolve("app", "site.css"), "utf8");
     const controls = [...bar().querySelectorAll("input, select, button:not(.only-phone)")].map(
       (el) => el.getAttribute("aria-label") ?? el.textContent,
     );
     expect(controls).toEqual([
-      "Search players by name", "Position", "Role", "Club", "Minimum games", "Maximum price", "Sort by", "Fantasy analysis",
+      "Search players by name", "Position", "Club", "Minimum games", "Maximum price", "Sort by", "Fantasy analysis",
       "Clear filters", "☆ Followed (0)",
     ]);
     expect(bar().lastElementChild).toHaveClass("follow-btn");
@@ -153,46 +151,6 @@ describe("missing values", () => {
     expect(names()).toEqual(["P1", "P2", "P3"]);
     await userEvent.setup().selectOptions(picker("Maximum price")!, "≤ 22");
     expect(names()).toEqual(["P1"]);
-  });
-});
-
-describe("the Role picker", () => {
-  it("is not shown while no row carries a role", () => {
-    expect(renderTable(small(2, (r) => (r.role = null))).picker("Role")).toBeNull();
-  });
-
-  it("shows with the sample's roles, in the stated order, and keeps exactly the players of the chosen role", async () => {
-    const { picker, names, rows } = renderTable();
-    const role = picker("Role")!;
-    expect(optionTexts(role)).toEqual(["Role", "Creator", "Go-to scorer", "Shooter", "Inside scorer", "Role player"]);
-    const data = sampleData();
-    const nameOf = new Map(data.players.map((p) => [p.code, p.name]));
-    const user = userEvent.setup();
-    for (const [label, value] of [["Creator", "creator"], ["Go-to scorer", "scorer"], ["Shooter", "shooter"], ["Inside scorer", "inside"], ["Role player", "helper"]]) {
-      await user.selectOptions(role, label);
-      const expected = data.allPlayers.players.filter((r) => r.role === value).map((r) => nameOf.get(r.code));
-      expect(expected.length).toBeGreaterThan(0);
-      expect(names()).toEqual(expected);
-    }
-    await user.selectOptions(role, "Role");
-    expect(rows()).toHaveLength(data.allPlayers.players.length);
-  });
-
-  it("shows with the five roles once rows carry one, and keeps the players of the chosen role", async () => {
-    const roles: AllPlayersRow["role"][] = ["creator", "scorer", "shooter", "inside", "helper", null, "scorer"];
-    const { picker, names, section } = renderTable(small(7, (r, i) => (r.role = roles[i])));
-    const role = picker("Role")!;
-    expect(optionTexts(role)).toEqual(["Role", "Creator", "Go-to scorer", "Shooter", "Inside scorer", "Role player"]);
-    expect(role.selectedIndex).toBe(0);
-    const order = [...within(section()).getAllByRole("combobox")].map((s) => s.getAttribute("aria-label"));
-    expect(order.slice(0, 3)).toEqual(["Position", "Role", "Club"]);
-    const user = userEvent.setup();
-    await user.selectOptions(role, "Go-to scorer");
-    expect(names()).toEqual(["P2", "P7"]);
-    await user.selectOptions(role, "Role player");
-    expect(names()).toEqual(["P5"]);
-    await user.selectOptions(role, "Role");
-    expect(names()).toHaveLength(7);
   });
 });
 
@@ -369,18 +327,11 @@ describe("Clear filters", () => {
     expect(clear(view.button)).not.toBeNull();
   });
 
-  it("shows when a Role is chosen", async () => {
-    const view = renderTable(small(3, (r, i) => (r.role = (["creator", "scorer", null] as const)[i])));
-    await userEvent.setup().selectOptions(view.picker("Role")!, "Creator");
-    expect(clear(view.button)).not.toBeNull();
-  });
-
   it("empties the search, resets the pickers and the followed filter, keeps the sort and the followed players", async () => {
     window.localStorage.setItem("efh-follow", JSON.stringify(["C1"]));
     const p = small(4, (r, i, d) => {
       const pl = d.players.find((x) => x.code === r.code)!;
       r.code = pl.code = `C${i + 1}`;
-      r.role = "creator";
       r.position = "G";
       r.games = 12;
       r.credits = 9;
@@ -391,13 +342,13 @@ describe("Clear filters", () => {
     const user = userEvent.setup();
     await user.click(header("PIR"));
     await user.type(search(), "p");
-    for (const [name, choice] of [["Position", "Guard"], ["Role", "Creator"], ["Minimum games", "10+"], ["Maximum price", "≤ 10"]])
+    for (const [name, choice] of [["Position", "Guard"], ["Minimum games", "10+"], ["Maximum price", "≤ 10"]])
       await user.selectOptions(picker(name)!, choice);
     await user.selectOptions(picker("Club")!, picker("Club")!.options[1].value);
     await user.click(button(/Followed \(/)!);
     await user.click(clear(button)!);
     expect(search()).toHaveValue("");
-    for (const name of ["Position", "Role", "Club", "Minimum games", "Maximum price"]) expect(picker(name)!.selectedIndex).toBe(0);
+    for (const name of ["Position", "Club", "Minimum games", "Maximum price"]) expect(picker(name)!.selectedIndex).toBe(0);
     expect(button(/Followed \(/)).toHaveAttribute("aria-pressed", "false");
     expect(button(/Followed \(/)).toHaveTextContent("★ Followed (1)");
     expect(header("PIR")).toHaveAttribute("aria-sort", "descending");
@@ -455,12 +406,12 @@ describe("the filter bar on a phone", () => {
   const phoneCss = () => css.match(/@media \(max-width:720px\)\{[^@]*\.filters\.fold[^@]*/)?.[0] ?? "";
 
   it("keeps the search box and Sort by in view and folds the other pickers and Followed behind Filters", () => {
-    const { bar, search, picker, button } = renderTable(small(3, (r) => (r.role = "creator")), 390);
+    const { bar, search, picker, button } = renderTable(small(3), 390);
     expect(bar()).toHaveClass("filters", "fold");
     expect(bar()).not.toHaveClass("open");
     expect(search().closest(".keep")).not.toBeNull();
     expect(picker("Sort by")).toHaveClass("keep");
-    for (const name of ["Position", "Role", "Club", "Minimum games", "Maximum price"]) expect(picker(name)).not.toHaveClass("keep");
+    for (const name of ["Position", "Club", "Minimum games", "Maximum price"]) expect(picker(name)).not.toHaveClass("keep");
     expect(button(/Followed \(/)).not.toHaveClass("keep");
     const filters = button(/^Filters/)!;
     expect(filters).toHaveClass("fold-btn", "only-phone");
@@ -493,7 +444,7 @@ describe("the filter bar on a phone", () => {
   });
 
   it("counts the folded filters in use on the Filters button and hides the count at zero", async () => {
-    const view = renderTable(small(3, (r) => (r.role = "creator")), 390);
+    const view = renderTable(small(3), 390);
     const { button, picker, search } = view;
     const badge = () => button(/^Filters/)!.querySelector(".fcount") as HTMLElement;
     expect(badge()).not.toBeVisible();
@@ -504,12 +455,11 @@ describe("the filter bar on a phone", () => {
     await user.selectOptions(picker("Position")!, "Guard");
     expect(badge()).toBeVisible();
     expect(badge()).toHaveTextContent(/^1$/);
-    await user.selectOptions(picker("Role")!, "Creator");
     await user.selectOptions(picker("Club")!, picker("Club")!.options[1].value);
     await user.selectOptions(picker("Minimum games")!, "5+");
     await user.selectOptions(picker("Maximum price")!, "≤ 8");
     await user.click(button(/Followed \(/)!);
-    expect(badge()).toHaveTextContent(/^6$/);
+    expect(badge()).toHaveTextContent(/^5$/);
     await user.click(button(/^Clear filters$/)!);
     expect(badge()).not.toBeVisible();
   });

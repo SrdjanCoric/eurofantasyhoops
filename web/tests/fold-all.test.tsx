@@ -112,7 +112,7 @@ describe("Expand all / Collapse all", () => {
 
 describe("the dashboard", () => {
   it("opts in: its main element carries data-fold-all in the built HTML", () => {
-    expect(renderToStaticMarkup(<Home />)).toMatch(/<main id="main" data-fold-all="">/);
+    expect(renderToStaticMarkup(<Home />)).toMatch(/<main id="main" class="stack" data-fold-all="">/);
   });
 });
 

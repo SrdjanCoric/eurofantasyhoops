@@ -114,18 +114,6 @@ export default function AboutRoute() {
           </p>
         </Formula>
 
-        <Formula title="Player roles">
-          <p>
-            The first role that fits, from his games this season. With fewer than 4 games, or under 9 minutes a game, he
-            gets no role. <b>Go-to scorer</b>: usage of 23.5% or more and 15 points or more per 30 minutes.{" "}
-            <b>Creator</b>: 4.3 assists or more per 30 minutes. <b>Inside scorer</b>: under 33% of his shots are threes, and
-            he is a center or takes 5.5 rebounds or more per 30 minutes. <b>Shooter</b>: 40% or more of his shots are
-            threes. Anyone else is a <b>Role player</b>. Usage is the share of his club&apos;s attacks he finishes while on
-            court, where an attack finished is a shot, 0.44 of a free throw, or a turnover. The club&apos;s attacks come from its
-            official box-score totals, so turnovers the league credits to the team count too.
-          </p>
-        </Formula>
-
         <Formula title="Consistency numbers">
           <p>
             Measured from his PIR in each game he played this season. <b>Min PIR</b> and <b>Max PIR</b> are his lowest and

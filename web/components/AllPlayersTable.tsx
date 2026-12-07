@@ -33,7 +33,7 @@ import {
   type Sort,
   type TableRow,
 } from "@/lib/all-players";
-import { NO_FILTERS, clubChoices, hasRoles, passes, sortChoice, type Filters } from "@/lib/all-players-filters";
+import { NO_FILTERS, clubChoices, passes, sortChoice, type Filters } from "@/lib/all-players-filters";
 import { usePhone } from "@/lib/fold";
 import { statusPill } from "@/lib/injury-card";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
@@ -94,8 +94,8 @@ function Cell({ column, row, zone, star, hidden, sorted }: CellProps) {
   if (column.key === "pos") return <td>{row.position ?? "–"}</td>;
   if (column.key === "club")
     return (
-      <td>
-        <span className="who end">
+      <td className="lcol">
+        <span className="who">
           <ClubCrest abbreviation={row.abbr} src={row.crest} size="sm" />
           {row.abbr}
           {row.left && <small className="left-club">left</small>}
@@ -317,7 +317,6 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
         filters={filters}
         onChange={setFilters}
         clubs={clubs}
-        roles={hasRoles(rows)}
         sort={sortChoice(sort)}
         onSort={(key) => {
           reveal.current = true;
@@ -361,6 +360,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                     <th
                       key={c.key}
                       hidden={!isShown(c, analysis, picked, sort.key)}
+                      className={c.key === "club" ? "lcol" : undefined}
                       aria-sort={sort.key === c.key ? sort.direction : undefined}
                       onClick={() => press(c.key)}
                     >

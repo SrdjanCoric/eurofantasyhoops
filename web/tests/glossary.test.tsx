@@ -9,13 +9,13 @@ import { text } from "./standings-helpers";
 
 const INTRO = "Every short name used in the table above. Numbers are per-game averages unless it says otherwise.";
 // No Next 5 entry and no difficulty levels while predictions are hidden.
-const OWN = "The roles, FPI and the hit rates are Euro Fantasy Hoops' own measures.";
+const OWN = "FPI and the hit rates are Euro Fantasy Hoops' own measures.";
 
 /** Each group's heading and its entries' short names, in order. */
 const GROUPS: [string, string[]][] = [
   [
     "Fantasy and price",
-    ["Pos", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", "Out, Doubtful, Game-time decision", "Role"],
+    ["Pos", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", "Out, Doubtful, Game-time decision"],
   ],
   [
     "Box score, per game",
@@ -38,7 +38,6 @@ const MUST_SAY: Record<string, string[]> = {
   "Own %": ["share of fantasy squads", "this round"],
   "Next game": ["next opponent", "@ means away", "the day it plays", "squads lock day by day"],
   "Out, Doubtful, Game-time decision": ["injury list", "after his name", "out stays in the table, faded"],
-  Role: ["creator", "go-to scorer", "shooter", "inside scorer", "role player"],
   GP: ["games played this season"],
   Min: ["minutes on court"],
   PIR: ["euroleague's rating", "points, rebounds, assists, steals, blocks, fouls drawn", "missed shots, turnovers, shots blocked, fouls"],
@@ -140,7 +139,7 @@ describe("the Glossary block", () => {
     const lists = [...g.querySelectorAll("dl")];
     expect(lists.map((dl) => [...dl.querySelectorAll("dt")].map(text))).toEqual(GROUPS.map(([, names]) => names));
     for (const [i, dl] of lists.entries()) expect(dl.previousElementSibling).toBe(g.querySelectorAll("h3")[i]);
-    expect(v.entries()).toHaveLength(46);
+    expect(v.entries()).toHaveLength(45);
     expect(text(g.lastElementChild!)).toBe(OWN);
     expect(g.lastElementChild!.previousElementSibling).toBe(lists[3]);
   });
@@ -154,7 +153,7 @@ describe("the Glossary block", () => {
       const sentence = [...dd.childNodes].filter((n) => n.nodeName !== "CODE").map((n) => n.textContent).join("");
       expect(sentence.split(/[.!?](\s|$)/).filter((s) => s.trim()).length, name).toBeLessThanOrEqual(2);
     }
-    expect(Object.keys(MUST_SAY)).toHaveLength(46);
+    expect(Object.keys(MUST_SAY)).toHaveLength(45);
   });
 
   it("words FPI as a measured score, never a ceiling or a best case", () => {
@@ -190,7 +189,7 @@ describe("the Glossary block", () => {
     expect(shown(v.glossary())).toBe(false);
   });
 
-  it("is in the built page, closed, after the players table, with 46 entries and works without JavaScript", () => {
+  it("is in the built page, closed, after the players table, with 45 entries and works without JavaScript", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     const g = doc.querySelector("details.gloss")!;
@@ -198,7 +197,7 @@ describe("the Glossary block", () => {
     expect(g.hasAttribute("open")).toBe(false);
     expect(g.firstElementChild!.tagName).toBe("SUMMARY");
     expect(doc.querySelector("#players-table")!.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(g.querySelectorAll("dl > div")).toHaveLength(46);
+    expect(g.querySelectorAll("dl > div")).toHaveLength(45);
   });
 });
 

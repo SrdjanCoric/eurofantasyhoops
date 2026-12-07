@@ -9,7 +9,7 @@ import FoldPage from "@/components/FoldPage";
 import PlayerPage from "@/components/PlayerPage";
 import { playerCards } from "@/components/PlayerCards";
 import PlayerStatistics from "@/components/PlayerStatistics";
-import { playerPageProps, readPlayerFile } from "@/lib/player-page";
+import { playerPageProps } from "@/lib/player-page";
 import { statsCardProps, type StatPercentilesBlock } from "@/lib/player-percentiles";
 import { fakeMedia } from "./fold-helpers";
 import { SAMPLE, sampleData } from "./standings-helpers";
@@ -192,64 +192,48 @@ describe("the Player statistics card", () => {
   });
 });
 
-describe("the two percentile cards on the player page", () => {
-  it("sit in their slots: role in row 3 right (width 4), statistics in row 5 middle, between the shot map and shot choice", async () => {
+describe("the percentile card on the player page", () => {
+  it("sits in row 5 middle, between the shot map and shot choice, after the games row", async () => {
     const doc = await route("moses-wright");
-    const role = doc.querySelector('[data-fold-id="pl-role"]')!;
-    const roleRow = role.closest(".grid")!;
-    expect([...roleRow.children].map((slot) => slot.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-next", "pl-dvp", "pl-role"]);
-    expect([...roleRow.children].map((slot) => slot.className)).toEqual(["slot s5", "slot s3", "slot s4"]);
     const stats = doc.querySelector('[data-fold-id="pl-stats"]')!;
     const statsRow = stats.closest(".grid")!;
     expect([...statsRow.children].map((slot) => slot.firstElementChild!.getAttribute("data-fold-id"))).toEqual(["pl-shotmap", "pl-stats", "pl-shotchoice"]);
     expect(statsRow.className).toBe("grid eq");
     const rows = [...doc.querySelectorAll("main .grid.eq")];
     const games = doc.querySelector('[data-fold-id="pl-games"]')!.closest(".grid")!;
-    expect(rows.indexOf(roleRow)).toBe(rows.indexOf(games) - 1);
     expect(rows.indexOf(statsRow)).toBe(rows.indexOf(games) + 1);
   });
 
-  it("carry the collapsible-section marking, closed at first, with the labels in the built HTML of a ranked player", async () => {
-    expect(readPlayerFile("moses-wright", SAMPLE).role_profile.ranked).toBe(true);
+  it("carries the collapsible-section marking, closed at first, with the labels in the built HTML of a ranked player", async () => {
     const doc = await route("moses-wright");
-    for (const id of ["pl-role", "pl-stats"]) expect(doc.querySelector(`[data-fold-id="${id}"]`)!.getAttribute("data-fold")).toBe("closed");
+    expect(doc.querySelector('[data-fold-id="pl-stats"]')!.getAttribute("data-fold")).toBe("closed");
     const text = doc.body.textContent!;
-    for (const label of ["Inside scorer", "Ball thief", "Percentile vs", "Assists per turnover"]) expect(text).toContain(label);
+    for (const label of ["Percentile vs", "Assists per turnover"]) expect(text).toContain(label);
     expect(text).toMatch(/league best|very good|average|weak/);
   });
 
-  it("start closed on a phone with their summary lines from the live data, and remember the visitor's choice", () => {
+  it("starts closed on a phone with its summary line from the live data, and remembers the visitor's choice", () => {
     fakeMedia({ width: 390 });
     const data = sampleData();
     const props = playerPageProps(data, "moses-wright", image, SAMPLE)!;
     const first = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
     const toggle = (c: HTMLElement, id: string) => c.querySelector(`[data-fold-id="${id}"] .fold-tg`) as HTMLButtonElement;
-    expect(["pl-role", "pl-stats"].map((id) => toggle(first.container, id).getAttribute("aria-expanded"))).toEqual(["false", "false"]);
+    expect(toggle(first.container, "pl-stats").getAttribute("aria-expanded")).toBe("false");
     const sum = (id: string) => toggle(first.container, id).querySelector(".fold-sum")!.textContent;
-    expect(sum("pl-role")).toBe(props.role.summary);
-    expect(sum("pl-role")).toMatch(/^[A-Z][a-z -]+ \d+ · [a-z -]+ \d+$/);
     expect(sum("pl-stats")).toBe(props.statistics.summary);
     expect(sum("pl-stats")).toMatch(/^-?\d+\.\d PIR · \d+\.\d PTS · \d+\.\d REB$/);
-    toggle(first.container, "pl-role").click();
+    toggle(first.container, "pl-stats").click();
     first.unmount();
     const again = render(<PlayerPage {...props} cards={playerCards(props, playerLocks("moses-wright"))} />);
-    expect(toggle(again.container, "pl-role").getAttribute("aria-expanded")).toBe("true");
+    expect(toggle(again.container, "pl-stats").getAttribute("aria-expanded")).toBe("true");
   });
 
-  it("use the header band's per-game values and the players.json position", () => {
+  it("uses the header band's per-game values and the players.json position", () => {
     const data = sampleData();
     const props = playerPageProps(data, "moses-wright", image, SAMPLE)!;
     expect(props.statistics.perGame).toEqual(props.header.card.back);
     const position = data.players.find((p) => p.slug === "moses-wright")!.position!;
     expect(props.statistics.vs).toBe(`Percentile vs ${position.toLowerCase()}s`);
-  });
-
-  it("show the not-ranked text for a sample player with fewer than five games", async () => {
-    const data = sampleData();
-    const few = data.allPlayers.players.find((r) => r.games < 5)!;
-    const slug = data.players.find((p) => p.code === few.code)!.slug;
-    const doc = await route(slug);
-    expect(doc.querySelector('[data-fold-id="pl-role"] .empty-line')!.textContent).toContain("Not enough games for percentiles yet");
   });
 });
 

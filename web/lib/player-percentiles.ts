@@ -1,23 +1,10 @@
-// The player page's two cards of percentile bars: "Role what he does on court" and "Player
-// statistics". The role_profile and stat_percentiles blocks of players/<slug>.json hold every
-// score, percentile and grade; this module only labels, formats and colours them.
+// The player page's "Player statistics" card of percentile bars. The stat_percentiles block of
+// players/<slug>.json holds every percentile and grade; this module only labels, formats and
+// colours them.
 import type { CardStat } from "@/lib/player-page";
 import { NO_GAMES, signedOneDecimal } from "@/lib/player-season";
 import type { Player } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
-
-const PROFILES = [
-  { key: "inside_scorer", label: "Inside scorer", defence: false },
-  { key: "go_to_scorer", label: "Go-to scorer", defence: false },
-  { key: "creator", label: "Creator", defence: false },
-  { key: "shooter", label: "Shooter", defence: false },
-  { key: "shot_blocker", label: "Shot blocker", defence: true },
-  { key: "defensive_rebounder", label: "Defensive rebounder", defence: true },
-  { key: "ball_thief", label: "Ball thief", defence: true },
-] as const;
-
-export type ProfileKey = (typeof PROFILES)[number]["key"];
-export type RoleProfileBlock = { ranked: boolean; scores: Record<ProfileKey, number | null>; chips: ProfileKey[] };
 
 export type Grade = "league_best" | "very_good" | "average" | "weak";
 export type StatEntry = { value: number | null; percentile: number | null; grade: Grade | null };
@@ -73,52 +60,6 @@ const GROUPS = [
 
 export type StatKey = (typeof GROUPS)[number]["rows"][number]["key"];
 export type StatPercentilesBlock = Record<StatKey, StatEntry>;
-
-// ---- Role what he does on court ----
-
-export const NOT_RANKED_TEXT = "Not enough games for percentiles yet (needs five games and ten minutes a game).";
-export const DEFENCE_BARS_NOTE =
-  "Box scores only record blocks, steals and rebounds, so the defence bars show what he puts on the sheet, not how well he guards.";
-/** The footnote's example number when he has no score. */
-const EXAMPLE_SCORE = 87;
-
-export type RoleBar = { label: string; score: number | null; text: string };
-export type RoleCardProps = {
-  ranked: boolean;
-  chips: { label: string; defence: boolean }[];
-  offence: RoleBar[];
-  defence: RoleBar[];
-  footnote: string;
-  summary: string;
-};
-
-export function roleCardProps(block: RoleProfileBlock): RoleCardProps {
-  const bars = PROFILES.map((p) => {
-    const score = block.scores[p.key];
-    return { ...p, score, text: score === null ? "—" : String(score) };
-  });
-  const scored = bars.filter((b): b is (typeof bars)[number] & { score: number } => b.score !== null);
-  // A stable sort keeps the profile table's order among equal scores.
-  const top = [...scored].sort((a, b) => b.score - a.score).slice(0, 2);
-  const best = top.length === 0 ? EXAMPLE_SCORE : top[0].score;
-  const bar = ({ label, score, text }: RoleBar) => ({ label, score, text });
-  return {
-    ranked: block.ranked,
-    chips: block.chips.map((key) => {
-      const p = PROFILES.find((profile) => profile.key === key)!;
-      return { label: p.label, defence: p.defence };
-    }),
-    offence: bars.filter((b) => !b.defence).map(bar),
-    defence: bars.filter((b) => b.defence).map(bar),
-    footnote: block.ranked
-      ? `A percentile of ${best} means he beats ${best}% of players with at least five games and ten minutes a game. ${DEFENCE_BARS_NOTE}`
-      : DEFENCE_BARS_NOTE,
-    summary:
-      !block.ranked || top.length === 0
-        ? NOT_RANKED_TEXT.replace(/ \(.*$/, "")
-        : top.map((b, i) => `${i === 0 ? b.label : b.label.toLowerCase()} ${b.score}`).join(" · "),
-  };
-}
 
 // ---- Player statistics ----
 

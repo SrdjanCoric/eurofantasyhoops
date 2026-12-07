@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import AllPlayers from "@/components/AllPlayers";
 import DefenceCard from "@/components/DefenceCard";
-import DomesticLeagues from "@/components/DomesticLeagues";
 import FoldPage from "@/components/FoldPage";
 import InjuryReport from "@/components/InjuryReport";
 import LatestNews from "@/components/LatestNews";
@@ -20,7 +19,7 @@ export default function Home() {
     <>
       <LatestNews />
       <SeasonStatus />
-      <FoldPage kind="dashboard" foldAll>
+      <FoldPage kind="dashboard" foldAll className="stack">
         {/* The mock-up draws no page heading; this one is read by screen readers and search engines only. */}
         <h1 className="sr-only">EuroLeague Fantasy Dashboard</h1>
         <div className="grid topgrid">
@@ -35,7 +34,6 @@ export default function Home() {
           <RisingMinutes />
           <DefenceCard />
         </div>
-        <DomesticLeagues />
         <AllPlayers />
       </FoldPage>
     </>

@@ -92,7 +92,6 @@ describe("the about page", () => {
       "Difficulty for a position",
       "Player difficulty and “vs average”",
       "Defence vs position",
-      "Player roles",
       "Consistency numbers",
       "Round awards",
       "Expected points for the next three rounds",
@@ -123,12 +122,7 @@ describe("the about page", () => {
     for (const phrase of ["guards, forwards and centers", "per game", "Rank 1 gives up the most", "softest"]) expect(text).toContain(phrase);
   });
 
-  it("explains roles and consistency with their real thresholds", () => {
-    const roles = formula("Player roles");
-    for (const phrase of ["fewer than 4 games", "9 minutes", "23.5%", "15 points", "4.3 assists", "33%", "5.5 rebounds", "40%", "0.44"]) {
-      expect(roles).toContain(phrase);
-    }
-    for (const label of ["Go-to scorer", "Creator", "Inside scorer", "Shooter", "Role player"]) expect(roles).toContain(label);
+  it("explains consistency with its real thresholds", () => {
     const consistency = formula("Consistency numbers");
     for (const phrase of ["standard deviation", "fewer than 5 games", "fewer than 8 games", "Small sample"]) expect(consistency).toContain(phrase);
   });

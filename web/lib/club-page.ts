@@ -3,7 +3,6 @@
 // standings.json, injury statuses, notes and sources from injuries.json. Every number is computed by the Python
 // package; this module only joins, formats and words it. Tip-off times are formatted by the
 // components, which know whether the page has loaded.
-import { clubDomesticProps, type ClubDomesticProps } from "@/lib/domestic";
 import { STATUSES, statusHint, tableStatus, type TableStatus } from "@/lib/injury-card";
 import { host } from "@/lib/injury-page";
 import { smallPhoto } from "@/lib/player-image";
@@ -167,8 +166,6 @@ export type ClubPageProps = {
   factors: { rows: FactorRow[]; summary: string };
   schedule: { rows: ScheduleRow[]; summary: string };
   injuries: { rows: ClubInjuryRow[]; summary: string };
-  /** Null when the club's league is not covered. */
-  domestic: ClubDomesticProps | null;
 };
 
 const DASH = "–";
@@ -464,7 +461,6 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
     factors: { rows: factorRows, summary: `All ${factorRows.length} teams · eFG%, turnovers, rebounds, fouls` },
     schedule: { rows: scheduleRows, summary: "Points allowed to guards, forwards, centers" },
     injuries: { rows: injuryRows, summary: injurySummary },
-    domestic: clubDomesticProps(data, code),
   };
 }
 

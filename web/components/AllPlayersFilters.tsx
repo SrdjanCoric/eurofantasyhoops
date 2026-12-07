@@ -7,7 +7,6 @@ import {
   MIN_GAMES,
   NO_FILTERS,
   POSITIONS,
-  ROLES,
   SORT_CHOICES,
   anyInUse,
   foldedInUse,
@@ -21,8 +20,6 @@ type Props = {
   onChange: (next: Filters) => void;
   /** The Club picker's abbreviations, A to Z. */
   clubs: string[];
-  /** False hides the Role picker: no row carries a role yet. */
-  roles: boolean;
   /** The Sort by picker's value: a listed column key, or "" for the plain "Sort by". */
   sort: string;
   onSort: (key: string) => void;
@@ -35,10 +32,10 @@ type Props = {
   hidden?: boolean;
 };
 
-type PickerField = "position" | "role" | "club" | "minGames" | "maxPrice";
+type PickerField = "position" | "club" | "minGames" | "maxPrice";
 
 /** The all-players filter card, as in the mock-up's #all-players card. */
-export default function AllPlayersFilters({ filters, onChange, clubs, roles, sort, onSort, followed, analysis, onAnalysis, hidden = false }: Props) {
+export default function AllPlayersFilters({ filters, onChange, clubs, sort, onSort, followed, analysis, onAnalysis, hidden = false }: Props) {
   const [open, setOpen] = useState(false);
   // A phone's half-width boxes are too narrow for the long wording.
   const phone = usePhone();
@@ -86,7 +83,6 @@ export default function AllPlayersFilters({ filters, onChange, clubs, roles, sor
           </span>
         </button>
         {picker("position", "Position", "Position", POSITIONS)}
-        {roles && picker("role", "Role", "Role", ROLES)}
         {picker("club", "Club", "Club", clubs.map((c) => ({ value: c, label: c })))}
         {picker("minGames", "Minimum games", "Min. games", MIN_GAMES)}
         {picker("maxPrice", "Maximum price", "Max. price", MAX_PRICES)}

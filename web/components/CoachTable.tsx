@@ -23,8 +23,8 @@ function Cell({ row, column }: { row: CoachRow; column: CoachKey }) {
       return <td>{row.name ?? <span className="flat">{COACH_DASH}</span>}</td>;
     case "club":
       return (
-        <td>
-          <a className="who end" href={row.href}>
+        <td className="lcol">
+          <a className="who" href={row.href}>
             <ClubCrest abbreviation={row.abbr} src={row.crest} />
             {row.clubName}
           </a>
@@ -63,7 +63,12 @@ export default function CoachTable({ rows }: { rows: CoachRow[] }) {
             <thead>
               <tr>
                 {columns.map((key) => (
-                  <th key={key} aria-sort={sort.key === key ? sort.direction : undefined} onClick={() => setSort(nextCoachSort(sort, key))}>
+                  <th
+                    key={key}
+                    className={key === "club" ? "lcol" : undefined}
+                    aria-sort={sort.key === key ? sort.direction : undefined}
+                    onClick={() => setSort(nextCoachSort(sort, key))}
+                  >
                     {COACH_LABELS[key]}
                   </th>
                 ))}

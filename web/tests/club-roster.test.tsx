@@ -29,10 +29,9 @@ describe("the Roster card", () => {
     expect(rule).not.toMatch(/ellipsis|nowrap/);
   });
 
-  it("never lets the table squeeze the name column below the name: a set 136px box on a phone, uncut words in any table", () => {
+  it("never lets the table squeeze the name column below the name: a set box on a phone, uncut words in any table", () => {
     const css = readFileSync(resolve(__dirname, "../app/site.css"), "utf8");
-    expect(css).toMatch(/#roster-table td:first-child \.who\{[^}]*;width:136px\}/);
-    expect(css).not.toMatch(/#roster-table td:first-child \.who\{[^}]*max-width/);
+    expect(css).toContain("#roster-table td:first-child .who{width:min(46vw,172px);max-width:none}");
     expect(css).toContain("\n.dt .nw{max-width:none;overflow:visible}");
   });
 

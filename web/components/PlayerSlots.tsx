@@ -8,13 +8,13 @@ import type { CSSProperties, ReactNode } from "react";
 export const PLAYER_ROWS = [
   [["pl-fpts", 7], ["pl-price", 5]],
   [["pl-minutes", 3], ["pl-consistency", 3], ["pl-shooting", 3], ["pl-splits", 3]],
-  [["pl-next", 5], ["pl-dvp", 3], ["pl-role", 4]],
+  [["pl-next", 7], ["pl-dvp", 5]],
   [["pl-games", 7], ["pl-records", 5]],
   [["pl-shotmap", 5], ["pl-stats", 4], ["pl-shotchoice", 3]],
   [["pl-averages", 6], ["pl-trend", 6]],
   [["pl-career", 12]],
   [["pl-awards", 12]],
-  [["pl-opponents", 6], ["pl-domestic", 6]],
+  [["pl-opponents", 12]],
   [["pl-teammates", 12]],
 ] as const;
 
