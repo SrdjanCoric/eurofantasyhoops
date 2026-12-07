@@ -309,7 +309,9 @@ describe("the Serbian pages", () => {
     };
     expect(listed({ kind: "injury", part: "knee" }, "Knee")).toBe("Ne igra (koleno), Real Madrid");
     expect(listed({ kind: "named", injury: "meniscus" }, "Meniscus injury")).toBe("Ne igra (povreda meniskusa), Real Madrid");
-    expect(listed({ kind: "written", text: "Calf strain" }, "Calf strain")).toBe("Ne igra, Real Madrid");
+    // The source's own words: the reviewed phrase list's Serbian, or no bracket for words it lacks.
+    expect(listed({ kind: "written", text: "Calf strain" }, "Calf strain")).toBe("Ne igra (istegnuće lista), Real Madrid");
+    expect(listed({ kind: "written", text: "Sore toe after a dunk" }, "Sore toe after a dunk")).toBe("Ne igra, Real Madrid");
   });
 
   it("write a range with od … do, and the round an entry applies to as a full clause", async () => {
@@ -542,10 +544,11 @@ describe("the Serbian pages", () => {
     expect(withReason({ kind: "named", injury: "meniscus" }, "Meniscus injury")).toContain(" – ne igra (povreda meniskusa).");
     expect(withReason({ kind: "named", injury: "torn_acl" }, "Torn ACL")).toContain(" – ne igra (pokidan prednji ukršteni ligament).");
     expect(withReason({ kind: "injury", part: "achilles" }, "Achilles")).toContain(" – ne igra (Ahilova tetiva).");
-    // The source's own English words have no Serbian entry: the bracket is left out.
-    const written = withReason({ kind: "written", text: "Calf strain" }, "Calf strain");
+    // The source's own English words: the reviewed phrase list's Serbian; words it lacks leave the bracket out.
+    expect(withReason({ kind: "written", text: "Calf strain" }, "Calf strain")).toContain(" – ne igra (istegnuće lista).");
+    const written = withReason({ kind: "written", text: "Sore toe after a dunk" }, "Sore toe after a dunk");
     expect(written).toContain(" – ne igra.");
-    expect(written).not.toMatch(/calf|strain|ne igra \(/i);
+    expect(written).not.toMatch(/sore|toe|dunk|ne igra \(/i);
   });
 
   it("write injury notes in Serbian from the same parts as English, the owner's and the source's words as written", async () => {

@@ -1,0 +1,44 @@
+// The sources' own injury wording ("Knee discomfort", "Left ankle sprain") in Serbian, reviewed by
+// hand. Every phrase a Serbian page showed as the source wrote it is here; a phrase not listed still
+// shows as written. Keys are the English phrase as `phraseKey` writes it (lower case, single spaces,
+// no full stop); values are lower case, and the caller capitalises one that starts a sentence.
+// Latin script, ekavian; left/right are levo/desno.
+import type { Lang } from "./language.ts";
+
+export const INJURY_PHRASES_SR: Readonly<Record<string, string>> = {
+  "achilles injury": "povreda Ahilove tetive",
+  "ankle injury": "povreda skočnog zgloba",
+  "calf strain": "istegnuće lista",
+  "elbow injury": "povreda lakta",
+  "groin injury": "povreda prepona",
+  "hamstring injury": "povreda zadnje lože",
+  "knee discomfort": "tegobe sa kolenom",
+  "knee injury": "povreda kolena",
+  "left ankle sprain": "uganuće levog skočnog zgloba",
+  "left hand injury": "povreda leve šake",
+  "left thigh injury": "povreda leve butine",
+  "little finger fracture": "prelom malog prsta",
+  "minor calf tear": "manja ruptura mišića lista",
+  "neck injury": "povreda vrata",
+  "psoas injury": "povreda psoasa",
+  "rib injury": "povreda rebra",
+  "thigh injury": "povreda butine",
+};
+
+/** A phrase as the list keys it: lower case, spaces collapsed, no full stop at the end. */
+export const phraseKey = (text: string) =>
+  text
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\.$/, "");
+
+/** The phrase in the page's language, lower case; null when English or when the list lacks it. */
+export function translatedPhrase(text: string, lang: Lang): string | null {
+  if (lang !== "sr") return null;
+  return INJURY_PHRASES_SR[phraseKey(text)] ?? null;
+}
+
+/** "povreda kolena" → "Povreda kolena": a phrase that starts a sentence. */
+export const sentenceStart = (text: string) => text.charAt(0).toLocaleUpperCase("sr-Latn") + text.slice(1);

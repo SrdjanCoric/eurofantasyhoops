@@ -5,6 +5,7 @@ import { LOCALE, localPath, SITE_LANG, SITE_LANGS, type Lang } from "./language.
 import type { Metadata } from "next";
 import { CET_ZONE } from "./fixtures.ts";
 import { decimalText, longDateText, ordinalText } from "./format-language.ts";
+import { translatedPhrase } from "./injury-phrases-sr.ts";
 import { SHOW_PREDICTIONS } from "./predictions.ts";
 import type { InjuryEntry, InjuryStatus, SiteData } from "./site-data.ts";
 import { t } from "./text.ts";
@@ -118,8 +119,8 @@ const inSentence = (label: string) => (SITE_LANG === "en" ? label : label.charAt
 /**
  * The injury a player's description (and the injury report's list for search engines) names in
  * brackets, lower case: the source's short label in English ("knee"); other languages take the list's
- * own words for the body part or named injury ("koleno", "povreda meniskusa"), and name none for an
- * injury only the source's English words give.
+ * own words for the body part or named injury ("koleno", "povreda meniskusa") or the reviewed phrase
+ * list's for the source's own words ("tegobe sa kolenom"), and name none for words the list lacks.
  */
 export function injuryWords(entry: InjuryEntry): string | null {
   if (entry.injury_type === null) return null;
@@ -130,7 +131,9 @@ export function injuryWords(entry: InjuryEntry): string | null {
       ? t(`note.part.${reason.part}`)
       : reason?.kind === "named"
         ? t(`note.named.${reason.injury}`)
-        : null;
+        : reason?.kind === "written"
+          ? translatedPhrase(reason.text, SITE_LANG)
+          : null;
   if (words === null) return null;
   const bare = words.replace(/\.$/, "");
   // A word made from a name keeps its capital ("Ahilova tetiva").
