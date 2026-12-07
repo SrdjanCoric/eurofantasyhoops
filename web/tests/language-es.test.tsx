@@ -280,6 +280,16 @@ describe("the Spanish pages", () => {
     expect(leftClubLine("Efes", "2026-12-01")).toBe("Dejó Efes el 1 de diciembre de 2026, así que no tiene próximos partidos.");
   });
 
+  it("keep the news strip's header on one line on a 390px phone: its link stays as short as English's", () => {
+    // "Todos los cambios →" pushed the dashboard 29px wider than a 390px screen.
+    expect(ES["news.allChanges"].length).toBeLessThanOrEqual(EN["news.allChanges"].length);
+  });
+
+  it("keep a finished round's description within the 160 characters a search result shows", async () => {
+    const { t } = await import("@/lib/text");
+    expect(t("meta.past.description", { round: 34 }).length).toBeLessThanOrEqual(160);
+  });
+
   it("write countries and cities in Spanish, arenas and unknown places as the data writes them", async () => {
     const { placeName } = await import("@/lib/place-names");
     expect(["France", "Serbia", "United States of America", "Belgrade", "Munich", "Piraeus", "Atlantis"].map((name) => placeName(name))).toEqual([
