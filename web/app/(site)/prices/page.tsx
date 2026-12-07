@@ -5,7 +5,7 @@ import PricesPage from "@/components/PricesPage";
 import { coachRows } from "@/lib/coaches";
 import { imageSrc } from "@/lib/images";
 import { readMemberFile } from "@/lib/open-data";
-import { pricesLead, pricesPageProps } from "@/lib/prices";
+import { pricesAsOf, pricesLead, pricesPageProps } from "@/lib/prices";
 import { coveredRounds } from "@/lib/projections";
 import { PRICES, pageMetadata } from "@/lib/page-meta";
 import { readSiteData, type PricesData } from "@/lib/site-data";
@@ -21,7 +21,11 @@ export default function PricesRoute() {
   const prices = readMemberFile<PricesData>("prices.json");
   return (
     <FoldPage kind="prices" className="stack prices">
-      <PricesPage lead={pricesLead(coveredRounds(data)[0] ?? null)} data={prices && pricesPageProps(data, prices, (file) => imageSrc(file))} />
+      <PricesPage
+        lead={pricesLead(coveredRounds(data)[0] ?? null)}
+        asOf={pricesAsOf(data.status.prices_as_of)}
+        data={prices && pricesPageProps(data, prices, (file) => imageSrc(file))}
+      />
       <CoachTable rows={coachRows(data, (file) => imageSrc(file))} />
     </FoldPage>
   );

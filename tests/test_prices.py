@@ -436,3 +436,72 @@ def test_round_point_ids_cover_the_identity_file_the_round_list_and_the_coaches(
     assert linked and coaches
     assert linked <= ids and coaches <= ids
     assert {r["id"] for r in identity.load_round_players()["players"]} <= ids
+
+
+# --- The command's two token endings -----------------------------------------------------
+
+SECRET = "s3cret-token-value"
+#: The game's player table with its columns and no rows.
+EMPTY_TABLE = {"data": {"columns": ["name", "team", "quotation", "fpt", "position"], "players": []},
+               "meta": {"last_page": 1}}
+
+
+@pytest.fixture
+def run_prices(tmp_path, monkeypatch, capsys):
+    """Run ``elfantasy prices`` against a game that answers ``answer(url)``; nothing is written."""
+    from elfantasy import cli, overrides
+
+    fantasy = tmp_path / "fantasy.json"
+    fantasy.write_text(json.dumps({"players": [], "unmatched": []}))
+    monkeypatch.setattr(overrides, "FANTASY", fantasy)
+    monkeypatch.setattr(prices, "TOKEN_FILE", tmp_path / "dunkest-token")
+    monkeypatch.delenv("ELFANTASY_DUNKEST_TOKEN", raising=False)
+
+    def run(answer=None) -> tuple[int, str]:
+        class Session:
+            def get(self, url, **kwargs):
+                response = requests.Response()
+                response.status_code, response.url = answer(url), url
+                response._content = json.dumps(EMPTY_TABLE if "/table" in url else {"data": []}).encode()
+                return response
+
+        monkeypatch.setattr(prices, "session", lambda: Session())
+        code = cli.main(["prices"])
+        printed = capsys.readouterr()
+        return code, printed.out + printed.err
+
+    return run
+
+
+def test_without_a_token_the_command_fails_saying_it_is_missing(run_prices):
+    asked = []
+    code, out = run_prices(lambda url: asked.append(url) or 200)
+
+    assert code != 0
+    assert "The fantasy-game token is missing." in out
+    assert "GitHub secret ELFANTASY_DUNKEST_TOKEN" in out
+    assert str(prices.TOKEN_FILE) in out
+    assert "refused" not in out
+    assert asked == []
+
+
+@pytest.mark.parametrize("status", [401, 403])
+@pytest.mark.parametrize("refusing", ["table", "matchdays"])
+def test_a_refused_token_fails_saying_it_was_refused_without_printing_it(run_prices, monkeypatch, status, refusing):
+    monkeypatch.setenv("ELFANTASY_DUNKEST_TOKEN", f"Bearer {SECRET}")
+
+    code, out = run_prices(lambda url: status if f"/{refusing}" in url else 200)
+
+    assert code != 0
+    assert "The fantasy game refused the token. It has probably expired." in out
+    assert "GitHub secret ELFANTASY_DUNKEST_TOKEN" in out
+    assert str(prices.TOKEN_FILE) in out
+    assert "missing" not in out
+    assert SECRET not in out
+
+
+def test_a_refused_token_is_not_mistaken_for_another_failure(run_prices, monkeypatch):
+    monkeypatch.setenv("ELFANTASY_DUNKEST_TOKEN", SECRET)
+
+    with pytest.raises(requests.HTTPError):
+        run_prices(lambda url: 500)

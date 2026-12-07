@@ -83,7 +83,7 @@ describe("the three tool pages as built", () => {
   it.each([
     ["the player comparison", (lock: LockProps) => <ComparePage lock={lock} data={null} />, "compare", "/compare/"],
     ["projections", (lock: LockProps) => <ProjectionsPage lock={lock} intro="x" data={null} />, "projections", "/projections/"],
-    ["the price radar", (lock: LockProps) => <PricesPage lock={lock} lead="x" data={null} />, "price-radar", "/prices/"],
+    ["the price radar", (lock: LockProps) => <PricesPage lock={lock} lead="x" asOf={null} data={null} />, "price-radar", "/prices/"],
   ] as const)("with a lock (accounts on) and no numbers, %s is one locked block with the Login tag and the access marker", (label, page, id, path) => {
     const doc = parse(renderToStaticMarkup(<FoldPage kind="compare">{page(lockFor(id, path))}</FoldPage>));
     expect(doc.querySelector(".pagehead h1 .tag-small")!.textContent).toBe("Login");

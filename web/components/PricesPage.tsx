@@ -263,16 +263,18 @@ const BACKDROP: Backdrop = { headings: DESKTOP.map((k) => COLUMNS[k].label) };
  * The /prices/ page: the heading and its `lead`, then the price radar. Without `lock` (accounts off)
  * it is open to everyone and `data` is drawn in the built page. With `lock` the radar draws its
  * numbers only from `data` handed to it in the browser; without them `view` says what stands for it.
- * The "Prices as of" line comes from the same data, so it shows only with them.
+ * `asOf` is the "Prices as of" line, from the public status.json, so it shows with or without `data`.
  */
 export default function PricesPage({
   lock,
   lead,
+  asOf,
   data,
   view = SIGNED_OUT_VIEW,
 }: {
   lock?: LockProps;
   lead: string;
+  asOf: string | null;
   data: PricesPageProps | null;
   view?: MemberView;
 }) {
@@ -285,7 +287,7 @@ export default function PricesPage({
           <LockTag lock={lock} />
         </h1>
         <p className="small muted lead">{lead}</p>
-        {data?.asOf && <p className="small muted asof">{data.asOf}</p>}
+        {asOf && <p className="small muted asof">{asOf}</p>}
       </div>
       {data ? (
         <div className="access-open" data-access={lock?.access.level}>

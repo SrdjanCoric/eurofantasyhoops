@@ -31,7 +31,7 @@ const EMPTY: PriceBlock = { current: null, season_change: null, highest: null, l
 function card(block: PriceBlock, fantasyId: number | null = 4096) {
   const { container } = render(
     <FoldPage kind="player">
-      <PlayerPrice {...priceCardProps(block, fantasyId)} />
+      <PlayerPrice {...priceCardProps(block, fantasyId)} asOf={null} />
     </FoldPage>,
   );
   const section = container.querySelector("section")!;

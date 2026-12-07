@@ -1,10 +1,10 @@
 import ChartCardBody from "@/components/ChartCardBody";
 import CollapsibleSection from "@/components/CollapsibleSection";
-import type { ChartCardProps } from "@/lib/player-season";
+import type { PriceCardProps } from "@/lib/player-page";
 import { t } from "@/lib/text";
 
-/** The player page's "Price through the season" card. A collapsible section on a phone, closed at first. */
-export default function PlayerPrice({ summary, ...body }: ChartCardProps) {
+/** The player page's "Price through the season" card, ending in the "Prices as of" line. A collapsible section on a phone, closed at first. */
+export default function PlayerPrice({ summary, asOf, ...body }: PriceCardProps) {
   return (
     <CollapsibleSection
       id="pl-price"
@@ -21,6 +21,7 @@ export default function PlayerPrice({ summary, ...body }: ChartCardProps) {
       className="card"
     >
       <ChartCardBody {...body} />
+      {asOf && <p className="foot asof">{asOf}</p>}
     </CollapsibleSection>
   );
 }

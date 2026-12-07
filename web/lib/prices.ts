@@ -88,8 +88,6 @@ export type TableRow = {
 
 export type PricesPageProps = {
   lead: string;
-  /** "Prices as of 4 Dec 2026", or null when the price list gives no date. */
-  asOf: string | null;
   /** The lists and the featured cards, or null: always while predictions are hidden, else when the notice replaces them. */
   estimate: { risers: PriceList; fallers: PriceList; featured: Featured | null } | null;
   /** Why the radar shows no estimate (no break-even while predictions are hidden), or null. */
@@ -146,6 +144,11 @@ export function pricesLead(n: number | null): string {
 }
 
 /** The public data the price radar needs: people, clubs and the schedule. */
+/** "Prices as of 4 Dec 2026" for status.json's `prices_as_of`, or null when it has no date. */
+export function pricesAsOf(day: string | null): string | null {
+  return day === null ? null : t("prices.asOf", { day: shortDate(day) });
+}
+
 export type PricesPublic = Pick<SiteData, "players" | "clubs" | "games">;
 
 /** Everything the page shows: numbers from `prices` (member/prices.json, never read at build time), people and clubs from the public data. */
@@ -207,7 +210,6 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
 
   return {
     lead: pricesLead(n),
-    asOf: prices.prices_as_of === null ? null : t("prices.asOf", { day: shortDate(prices.prices_as_of) }),
     estimate: forecast
       ? {
           risers: list(prices.risers, "risers"),

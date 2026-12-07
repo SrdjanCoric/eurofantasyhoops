@@ -68,9 +68,9 @@ export function ProjectionsBlock({ lock, intro, source }: { lock: LockProps; int
   return <ProjectionsPage lock={lock} intro={intro} data={data} view={view} />;
 }
 
-export function PricesBlock({ lock, lead, source }: { lock: LockProps; lead: string; source: PricesSource }) {
+export function PricesBlock({ lock, lead, asOf, source }: { lock: LockProps; lead: string; asOf: string | null; source: PricesSource }) {
   const { data, view } = useMemberData("prices.json", lock, (raw) => pricesPageProps(source.data, raw as PricesData, imageFrom(source.images)));
-  return <PricesPage lock={lock} lead={lead} data={data} view={view} />;
+  return <PricesPage lock={lock} lead={lead} asOf={asOf} data={data} view={view} />;
 }
 
 export function PicksBlock({ lock, source }: { lock: LockProps; source: PicksSource }) {

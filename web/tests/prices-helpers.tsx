@@ -2,7 +2,7 @@ import { fireEvent, render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import FoldPage from "@/components/FoldPage";
 import PricesPage from "@/components/PricesPage";
-import { pricesPageProps, type PricesPageProps } from "@/lib/prices";
+import { pricesAsOf, pricesPageProps, type PricesPageProps } from "@/lib/prices";
 import type { PriceEntry, PricesData } from "@/lib/site-data";
 import { image, text } from "./club-helpers";
 import { fakeMedia } from "./fold-helpers";
@@ -44,9 +44,12 @@ export function pricesProps(...edits: ((data: SampleData) => void)[]): PricesPag
   return pricesPageProps(data, data.prices, image);
 }
 
+/** The sample status.json's "Prices as of" line. */
+const AS_OF = pricesAsOf(sampleData().status.prices_as_of);
+
 const page = (props: PricesPageProps) => (
   <FoldPage kind="prices" className="stack prices">
-    <PricesPage lock={lockFor("price-radar", "/prices/")} lead={props.lead} data={props} />
+    <PricesPage lock={lockFor("price-radar", "/prices/")} lead={props.lead} asOf={AS_OF} data={props} />
   </FoldPage>
 );
 

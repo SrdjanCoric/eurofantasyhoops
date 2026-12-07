@@ -281,7 +281,7 @@ def test_the_command_writes_status_json_that_passes_its_schema_and_refers_to_kno
 )
 def test_the_status_schema_is_strict(edit, where):
     games = [game(1, 1, played=True), game(2, 2)]
-    status = {**build(games), **site_status.refresh_fields("2026-12-04T06:00:00Z", None, games, [], [])}
+    status = {**build(games), **site_status.refresh_fields("2026-12-04T06:00:00Z", None, games, [], []), "prices_as_of": None}
     edit(status)
     schema = json.loads((test_site_data.SCHEMAS / "status.schema.json").read_text(encoding="utf-8"))
 

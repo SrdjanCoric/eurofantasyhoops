@@ -410,6 +410,7 @@ def build(
             **site_status.build(games, state.gamelog, names),
             **site_status.refresh_fields(
                 built_at, None if press is None else _utc(press), games, state.gamelog, history_rounds),
+            "prices_as_of": overrides.fantasy().get("fetched"),
         },
         "standings.json": standings_doc,
         "round-cards.json": round_cards.build(games, state.gamelog, names),

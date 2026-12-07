@@ -58,6 +58,7 @@ import {
   type OpponentsBlock,
   type OpponentsCardProps,
 } from "@/lib/player-career";
+import { pricesAsOf } from "@/lib/prices";
 import { awardsCardProps, type AwardsCardProps } from "@/lib/round-awards";
 import { shotMapProps, type ShotMapProps } from "@/lib/shot-map";
 import { shotZonesProps, type ShotZonesProps } from "@/lib/shot-zones";
@@ -221,10 +222,13 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
   };
 }
 
+/** The price card's chart and numbers, and its "Prices as of" line from status.json (null without a date). */
+export type PriceCardProps = ChartCardProps & { asOf: string | null };
+
 export type PlayerPageProps = {
   header: PlayerHeaderProps;
   fantasyPoints: ChartCardProps;
-  price: ChartCardProps;
+  price: PriceCardProps;
   games: GamesCardProps;
   minutes: MinutesCardProps;
   consistency: ConsistencyCardProps;
@@ -263,7 +267,7 @@ export function playerPageProps(
   return {
     header,
     fantasyPoints: fantasyPointsCardProps(file.fantasy_points),
-    price: priceCardProps(file.price, player.fantasy_id),
+    price: { ...priceCardProps(file.price, player.fantasy_id), asOf: pricesAsOf(data.status.prices_as_of) },
     games: gamesCardProps(file.games, data.clubs),
     minutes: minutesCardProps(file.minutes_trend),
     consistency: consistencyCardProps(file.consistency),

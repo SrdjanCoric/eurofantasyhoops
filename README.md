@@ -1013,7 +1013,7 @@ workflow "scheduled" (`.github/workflows/scheduled.yml`) runs one small job, "ch
 uses no secret; only the refresh job below passes the deploy's secrets on.
 
 The check keeps no record of its own. It compares the league's fixture list with what the live site
-already has, the four fields at the end of `/status.json`: `built_at` (when the data was built),
+already has, four fields of `/status.json`: `built_at` (when the data was built),
 `injuries_updated_at` (when the injury press pages in use were downloaded), `games_with_stats` (the
 played games whose box scores are on the site) and `price_round` (the highest round with prices). A
 refresh whose upload failed leaves that file as it was, so the next check finds the same thing due.

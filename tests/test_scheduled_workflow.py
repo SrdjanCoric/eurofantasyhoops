@@ -69,7 +69,8 @@ def test_the_token_only_reads_the_repository_and_the_checks_name_no_secret():
 
 def test_three_jobs_the_check_on_main_only_with_a_3_minute_limit_the_injury_check_and_the_refresh():
     jobs = _section("jobs")
-    assert [line.strip() for line in jobs if re.match(r"^  [\w-]+:", line)] == ["check:", "injury-check:", "refresh:"]
+    assert [line.strip() for line in jobs if re.match(r"^  [\w-]+:", line)] == [
+        "check:", "injury-check:", "refresh:", "credits:", "deploy-credits:"]
     assert "    if: github.ref == 'refs/heads/main'" in _job("check")
     assert "    timeout-minutes: 3" in _job("check")
 
@@ -108,13 +109,18 @@ def test_the_refresh_calls_the_deploy_once_when_injuries_or_stats_are_due_or_the
     assert not _expression(condition, False, False, False)
 
 
-def test_the_refresh_passes_exactly_the_four_deploy_secrets_by_name_and_nothing_else():
-    refresh = _job("refresh")
-    secrets = refresh[refresh.index("    secrets:") + 1 :]
-    assert secrets == [f"      {name}: ${{{{ secrets.{name} }}}}" for name in DEPLOY_SECRETS]
-    assert re.findall(r"secrets\.(\w+)", TEXT) == DEPLOY_SECRETS
+@pytest.mark.parametrize("name", ["refresh", "deploy-credits"])
+def test_the_calling_jobs_pass_exactly_the_four_deploy_secrets_by_name_and_nothing_else(name):
+    job = _job(name)
+    secrets = job[job.index("    secrets:") + 1 :]
+    assert secrets == [f"      {n}: ${{{{ secrets.{n} }}}}" for n in DEPLOY_SECRETS]
     assert "secrets: inherit" not in TEXT
-    assert "ELFANTASY_DUNKEST_TOKEN" not in TEXT
+
+
+def test_the_fantasy_game_token_is_on_exactly_one_step_of_the_credits_job():
+    assert sorted(re.findall(r"secrets\.(\w+)", TEXT)) == sorted(DEPLOY_SECRETS * 2 + ["ELFANTASY_DUNKEST_TOKEN"])
+    assert "secrets.ELFANTASY_DUNKEST_TOKEN" in "\n".join(_job("credits"))
+    assert "ELFANTASY_DUNKEST_TOKEN" not in "\n".join(_job("deploy-credits"))
 
 
 def test_the_refresh_grants_the_deploy_only_what_its_jobs_ask_for():
@@ -126,9 +132,19 @@ def test_the_refresh_grants_the_deploy_only_what_its_jobs_ask_for():
         "      contents: read", "      issues: write", "      actions: write", "    uses: ./.github/workflows/deploy.yml"]
 
 
-def test_nothing_commits_pushes_or_adds_a_trigger():
-    assert "git push" not in TEXT and "git commit" not in TEXT
-    assert "contents: write" not in TEXT
+def test_only_the_credits_job_writes_and_it_commits_exactly_the_four_files_without_forcing():
+    assert TEXT.count("contents: write") == 1
+    assert "contents: write" in "\n".join(_job("credits"))
+    assert "contents: read" in "\n".join(_job("deploy-credits"))
+    assert TEXT.count("git push") == 2 and TEXT.count("git commit") == 1
+    assert "force" not in TEXT and "set -x" not in TEXT and "printenv" not in TEXT
+    assert "git add data/price-history.json data/fantasy-positions.json data/game-injuries.json " \
+        "data/fantasy-round-players.json" in TEXT
+    assert "cache/" not in "\n".join(_job("credits"))
+    assert "      ref: ${{ needs.credits.outputs.sha }}" in _job("deploy-credits")
+    # Nothing committed but a deploy wanted: the deploy builds main as the credits job checked it out.
+    assert "      sha: ${{ steps.push.outputs.sha || steps.decide.outputs.sha }}" in _job("credits")
+    assert 'sha={head}' in "\n".join(_job("credits"))
 
 
 PARTS = ("injuries", "stats", "credits", "injury_check")
@@ -143,12 +159,13 @@ def test_the_job_exposes_the_four_answers_as_outputs():
 def test_every_action_is_githubs_own_pinned_to_a_full_commit_and_the_only_workflow_called_is_the_deploy():
     uses = [line.split("uses:", 1)[1].split("#")[0].strip() for line in LINES if "uses:" in line]
     actions = [u for u in uses if u != "./.github/workflows/deploy.yml"]
-    assert actions and len(uses) == len(actions) + 1
+    assert actions and len(uses) == len(actions) + 2
     assert all(re.fullmatch(r"actions/[\w-]+(/[\w-]+)?@[0-9a-f]{40}", action) for action in actions)
 
 
-def test_the_checkout_keeps_no_credentials():
-    assert "persist-credentials: false" in TEXT
+def test_the_checkout_keeps_no_credentials_except_in_the_credits_job_which_pushes():
+    assert "persist-credentials: false" in "\n".join(_job("check"))
+    assert "persist-credentials" not in "\n".join(_job("credits"))
 
 
 def _decide_step() -> str:
@@ -196,10 +213,10 @@ def test_the_summary_and_the_outputs_follow_the_decision(tmp_path, now):
     assert outputs.read_text().splitlines() == expected
     text = summary.read_text()
     assert f"Checked at {now}." in text
-    started_by = {"injuries": "due, refresh started", "stats": "due, refresh started", "injury_check": "due, injury list compared below"}
+    started_by = {"injury_check": "due, injury list compared below"}
     for part in PARTS:
         row = next(line for line in text.splitlines() if line.startswith(f"| {part} |"))
-        started = started_by.get(part, "due, no job attached")
+        started = started_by.get(part, "due, refresh started")
         assert (started in row) is decision[part]["due"]
         assert len(re.findall(r"(?<!\\)\|", row)) == 5
 

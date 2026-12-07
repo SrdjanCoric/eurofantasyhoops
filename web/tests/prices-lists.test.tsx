@@ -35,16 +35,6 @@ describe("the price radar heading", () => {
     expect(text(page.$(".pagehead .asof"))).toBe("Prices as of 4 Dec 2026");
     expect(page.container.textContent).not.toMatch(/example/i);
   });
-
-  it("writes the date with the month's short name and no leading zero", () => {
-    const page = renderPrices({ props: pricesProps(file({ prices_as_of: "2026-11-26" })) });
-    expect(text(page.$(".pagehead .asof"))).toBe("Prices as of 26 Nov 2026");
-  });
-
-  it("leaves the date line out when the price list gives no date", () => {
-    const page = renderPrices({ props: pricesProps(file({ prices_as_of: null })) });
-    expect(page.$(".pagehead .asof")).toBeNull();
-  });
 });
 
 describe("the likely risers and fallers", () => {

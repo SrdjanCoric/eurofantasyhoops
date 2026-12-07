@@ -60,6 +60,14 @@ class MissingToken(RuntimeError):
     """No signed-in token was found."""
 
 
+class TokenRefused(RuntimeError):
+    """The game answered the token with "not authorised" or "forbidden"."""
+
+
+#: HTTP statuses with which the game refuses a token.
+REFUSED = (401, 403)
+
+
 @dataclass(frozen=True)
 class Row:
     id: int
@@ -87,7 +95,8 @@ def token() -> str:
         value = TOKEN_FILE.read_text(encoding="utf-8").strip()
     if not value:
         raise MissingToken(
-            f"no token: set ELFANTASY_DUNKEST_TOKEN or write it to {TOKEN_FILE}"
+            "The fantasy-game token is missing. Add it as the GitHub secret ELFANTASY_DUNKEST_TOKEN"
+            f" (on this machine: set ELFANTASY_DUNKEST_TOKEN or write it to {TOKEN_FILE})."
         )
     return value.removeprefix("Bearer ").strip()
 
@@ -506,24 +515,32 @@ def refresh(path: Path | None = None) -> list[Change]:
     data = json.loads(path.read_text(encoding="utf-8"))
     competition = int(data.get("competition", 49))
     bearer = token()
-    rows = fetch(competition, bearer)
-    rounds = priced_rounds(competition, bearer)
-    number, round_rows = rounds[-1] if rounds else (0, [])
-    if round_rows:
-        ROUND_PLAYERS.write_text(_snapshot_text(round_snapshot(*covering_every_club(rounds))), encoding="utf-8")
-        round_prices = {int(r["id"]): float(r["quotation"]) for r in round_rows}
-        rows = with_round_prices(rows, round_prices, ownership(round_rows))
-        record(number, round_prices)
-        data["round"] = number
-        clubs = _club_codes(data, rows)
-        flags = game_injuries(number, round_rows, clubs)
-        pending = _still_to_play(number - 1)
-        if pending:
-            previous = matchday_rows(competition, FIRST_MATCHDAY + number - 2, bearer)
-            flags = merge_flags(flags, game_injuries(number - 1, previous, clubs), pending)
-        overrides.GAME_INJURIES.write_text(
-            json.dumps(flags, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
+    try:
+        rows = fetch(competition, bearer)
+        rounds = priced_rounds(competition, bearer)
+        number, round_rows = rounds[-1] if rounds else (0, [])
+        if round_rows:
+            ROUND_PLAYERS.write_text(_snapshot_text(round_snapshot(*covering_every_club(rounds))), encoding="utf-8")
+            round_prices = {int(r["id"]): float(r["quotation"]) for r in round_rows}
+            rows = with_round_prices(rows, round_prices, ownership(round_rows))
+            record(number, round_prices)
+            data["round"] = number
+            clubs = _club_codes(data, rows)
+            flags = game_injuries(number, round_rows, clubs)
+            pending = _still_to_play(number - 1)
+            if pending:
+                previous = matchday_rows(competition, FIRST_MATCHDAY + number - 2, bearer)
+                flags = merge_flags(flags, game_injuries(number - 1, previous, clubs), pending)
+            overrides.GAME_INJURIES.write_text(
+                json.dumps(flags, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+    except requests.HTTPError as error:
+        if error.response is not None and error.response.status_code in REFUSED:
+            raise TokenRefused(
+                "The fantasy game refused the token. It has probably expired. Paste a fresh one into the"
+                f" GitHub secret ELFANTASY_DUNKEST_TOKEN (on this machine: into {TOKEN_FILE})."
+            ) from None
+        raise
     changes = apply(data, rows)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     return changes

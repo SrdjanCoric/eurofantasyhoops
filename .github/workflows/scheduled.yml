@@ -5,7 +5,9 @@
 # from freshly downloaded press pages and compares it with the live site's public
 # /data/injuries.json. Neither uses a secret, and the run's token may only read the repository. When
 # injuries or stats are due, or the injury check found a change, the refresh job calls the deploy
-# workflow once with refresh "injuries", "stats" or "injuries,stats"; it alone passes the four
+# workflow once with refresh "injuries", "stats" or "injuries,stats". When credits are due, the
+# credits job reads the fantasy game's prices and commits a new round's files to main (the only job
+# that writes), and the deploy-credits job calls the deploy. The two calling jobs alone pass the four
 # deploy secrets, by name.
 name: scheduled
 
@@ -75,9 +77,7 @@ jobs:
               for part in ("injuries", "stats", "credits", "injury_check"):
                   due = decision[part]["due"] is True
                   outputs.write(f"{part}={'true' if due else 'false'}\n")
-                  started = {"injuries": "due, refresh started",
-                             "stats": "due, refresh started",
-                             "injury_check": "due, injury list compared below"}.get(part, "due, no job attached")
+                  started = {"injury_check": "due, injury list compared below"}.get(part, "due, refresh started")
                   cells = [part, started if due else "no", details[part], decision[part]["reason"]]
                   rows.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
@@ -165,6 +165,143 @@ jobs:
     with:
       refresh: ${{ (needs.check.outputs.injuries == 'true' || needs.injury-check.outputs.changed == 'true') && needs.check.outputs.stats == 'true' && 'injuries,stats' || (needs.check.outputs.injuries == 'true' || needs.injury-check.outputs.changed == 'true') && 'injuries' || 'stats' }}
       ref: main
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+
+  # Asks the fantasy game for its prices. A new round's files are committed to main (only the four
+  # named paths, one commit per round); anything else changed fails the run. Contents: write is
+  # granted here and nowhere else. The fantasy-game token is given to the one step that runs the
+  # command. The download folder is empty and thrown away with the run: no kept copy is restored or saved.
+  credits:
+    needs: check
+    if: needs.check.outputs.credits == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      deploy: ${{ steps.decide.outputs.deploy }}
+      # The pushed commit, or main as this job checked it out when nothing was committed.
+      sha: ${{ steps.push.outputs.sha || steps.decide.outputs.sha }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the Python package
+        run: python -m pip install -e .
+
+      - name: Read the fantasy game's prices
+        env:
+          ELFANTASY_DUNKEST_TOKEN: ${{ secrets.ELFANTASY_DUNKEST_TOKEN }}
+          ELFANTASY_CACHE: ${{ runner.temp }}/empty-download-folder
+        run: |
+          mkdir -p "$ELFANTASY_CACHE"
+          if ! elfantasy prices > prices-output.txt 2>&1; then
+            { echo "## Prices not read"; echo; echo '```'; head -n 5 prices-output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::elfantasy prices failed; nothing was committed."
+            exit 1
+          fi
+          rm prices-output.txt
+
+      # Compares the round in main with the round just read and the round on the live site.
+      - name: Decide what to commit and deploy
+        id: decide
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys, urllib.request
+
+          ALLOWED = {
+              "data/price-history.json",
+              "data/fantasy-positions.json",
+              "data/game-injuries.json",
+              "data/fantasy-round-players.json",
+          }
+
+          def top_round(text):
+              return max(int(k) for k in json.loads(text))
+
+          changed = [line[3:] for line in subprocess.run(
+              ["git", "status", "--porcelain"], capture_output=True, text=True, check=True).stdout.splitlines()]
+          stray = sorted(set(changed) - ALLOWED)
+          if stray:
+              print("::error::Other files changed, so nothing is committed: " + ", ".join(stray))
+              sys.exit(1)
+          committed = top_round(subprocess.run(
+              ["git", "show", "HEAD:data/price-history.json"], capture_output=True, text=True, check=True).stdout)
+          read = top_round(open("data/price-history.json", encoding="utf-8").read())
+          with urllib.request.urlopen("https://eurofantasyhoops.com/status.json", timeout=30) as response:
+              live = json.load(response).get("price_round")
+
+          head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+
+          def out(commit, deploy):
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+                  handle.write(f"commit={commit}\ndeploy={deploy}\nround={read}\nsha={head}\n")
+
+          if read > committed:
+              out("true", "true")
+          elif live is None or live < read:
+              subprocess.run(["git", "checkout", "--", *ALLOWED], check=True)
+              out("false", "true")
+          else:
+              subprocess.run(["git", "checkout", "--", *ALLOWED], check=True)
+              out("false", "false")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write(f"No new prices yet. The fantasy game still shows round {read}.\n")
+          PY
+
+      # One commit for the round. A rejected push gets one rebase and one more push; a conflict
+      # in one of the four files stops the job without pushing.
+      - name: Commit the new round to main
+        id: push
+        if: steps.decide.outputs.commit == 'true'
+        env:
+          ROUND: ${{ steps.decide.outputs.round }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/price-history.json data/fantasy-positions.json data/game-injuries.json data/fantasy-round-players.json
+          git commit -m "data: fantasy prices for round $ROUND"
+          if ! git push origin HEAD:main; then
+            git fetch origin main
+            if ! git rebase origin/main; then
+              conflicted="$(git diff --name-only --diff-filter=U | tr '\n' ' ')"
+              git rebase --abort
+              echo "::error::Nothing was pushed: main changed meanwhile and these files conflict: $conflicted"
+              exit 1
+            fi
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # Calls the deploy with the commit the credits job pushed, or with the commit the run started on
+  # when the files were already in main. The fantasy-game token is not passed.
+  deploy-credits:
+    needs: credits
+    if: needs.credits.outputs.deploy == 'true'
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      refresh: ""
+      ref: ${{ needs.credits.outputs.sha }}
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

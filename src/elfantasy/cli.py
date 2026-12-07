@@ -587,8 +587,8 @@ def cmd_prices(args: argparse.Namespace) -> int:
 
     try:
         changes = prices.refresh()
-    except prices.MissingToken as error:
-        console.print(f"[red]{error}[/red]")
+    except (prices.MissingToken, prices.TokenRefused) as error:
+        console.print(str(error), style="red", markup=False, soft_wrap=True)
         return 1
     console.print(f"Updated [bold]{len(changes)}[/bold] prices")
     movers = sorted(

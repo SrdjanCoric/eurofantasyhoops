@@ -58,6 +58,8 @@ export type Status = {
   injuries_updated_at: string | null;
   games_with_stats: string[];
   price_round: number | null;
+  /** The day the current prices were read from the fantasy game (YYYY-MM-DD), or null: the "Prices as of" lines. */
+  prices_as_of: string | null;
 };
 export type GameResult = "W" | "L";
 /** Wins and losses are null when the build's accuracy checks found they were not the counted results. */

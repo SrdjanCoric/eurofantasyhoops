@@ -48,6 +48,6 @@ describe("publishing the status file", () => {
 
   it("carries the four fields the hourly check reads in the sample data", () => {
     const status = JSON.parse(readFileSync(path.join(SAMPLE, "status.json"), "utf8"));
-    expect(Object.keys(status).slice(-4)).toEqual(["built_at", "injuries_updated_at", "games_with_stats", "price_round"]);
+    expect(Object.keys(status).slice(-5, -1)).toEqual(["built_at", "injuries_updated_at", "games_with_stats", "price_round"]);
   });
 });

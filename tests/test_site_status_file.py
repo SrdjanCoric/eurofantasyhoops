@@ -1,7 +1,8 @@
 """``status.json`` tells the hourly check what the live site already has.
 
 The four fields after the status bar's: when the data was built, when the injury press pages in use
-were downloaded, which played games have box-score lines, and the highest round with prices. The
+were downloaded, which played games have box-score lines, and the highest round with prices; then
+the day the prices were read, which the "Prices as of" lines show. The
 command runs on the captured season feed as in ``test_site_data``; the press pages are served
 locally, through the package's own download folder where a test needs real download times.
 Nothing reaches the network.
@@ -17,7 +18,7 @@ import jsonschema
 import pytest
 
 import test_site_data
-from elfantasy import config, http, injury_list, prices
+from elfantasy import config, http, injury_list, overrides, prices
 from test_injury_list import REPORT
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 from test_site_data_injuries import DOWNLOADED, EMPTY_SPHERE, sources  # noqa: F401  (fixtures)
@@ -45,7 +46,7 @@ def test_the_four_fields_follow_the_status_bars_and_pass_the_schema(league, sour
     doc = status(tmp_path)
 
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
-    assert list(doc)[-4:] == REFRESH_FIELDS
+    assert list(doc)[-5:-1] == REFRESH_FIELDS
     assert doc["built_at"] == test_site_data.read(tmp_path / "out", "meta")["generated_at"]
 
 
@@ -119,6 +120,36 @@ def test_the_price_round_is_null_without_a_price_history(league, sources, tmp_pa
     assert status(tmp_path)["price_round"] is None
 
 
+def positions_fetched(monkeypatch, tmp_path, fetched: str | None) -> None:
+    """Point the command at a copy of ``fantasy-positions.json`` read on ``fetched``, or with no date."""
+    doc = json.loads(overrides.FANTASY.read_text(encoding="utf-8"))
+    doc.pop("fetched", None)
+    if fetched is not None:
+        doc["fetched"] = fetched
+    path = tmp_path / "fantasy-positions.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    monkeypatch.setattr(overrides, "FANTASY", path)
+
+
+def test_prices_are_dated_by_the_day_the_price_list_was_read(league, sources, tmp_path, monkeypatch):
+    positions_fetched(monkeypatch, tmp_path, "2026-11-26")
+
+    doc = status(tmp_path)
+
+    jsonschema.Draft202012Validator(SCHEMA).validate(doc)
+    assert doc["prices_as_of"] == "2026-11-26"
+    assert list(doc)[-1] == "prices_as_of"
+
+
+def test_prices_are_undated_when_the_price_list_has_no_date(league, sources, tmp_path, monkeypatch):
+    positions_fetched(monkeypatch, tmp_path, None)
+
+    doc = status(tmp_path)
+
+    jsonschema.Draft202012Validator(SCHEMA).validate(doc)
+    assert doc["prices_as_of"] is None
+
+
 @pytest.mark.parametrize(
     "field, value, where",
     [
@@ -126,6 +157,8 @@ def test_the_price_round_is_null_without_a_price_history(league, sources, tmp_pa
         ("injuries_updated_at", "yesterday", "$.injuries_updated_at"),
         ("games_with_stats", ["141"], "$.games_with_stats[0]"),
         ("price_round", "15", "$.price_round"),
+        ("prices_as_of", "26 Nov 2026", "$.prices_as_of"),
+        ("prices_as_of", "2026-11-26T06:00:00Z", "$.prices_as_of"),
     ],
 )
 def test_the_schema_refuses_a_malformed_refresh_field(league, sources, tmp_path, field, value, where):
@@ -137,7 +170,7 @@ def test_the_schema_refuses_a_malformed_refresh_field(league, sources, tmp_path,
     assert [e.json_path for e in errors] == [where]
 
 
-@pytest.mark.parametrize("field", REFRESH_FIELDS)
+@pytest.mark.parametrize("field", [*REFRESH_FIELDS, "prices_as_of"])
 def test_the_schema_requires_each_refresh_field(league, sources, tmp_path, field):
     doc = status(tmp_path)
     doc.pop(field)
@@ -145,13 +178,13 @@ def test_the_schema_requires_each_refresh_field(league, sources, tmp_path, field
     assert list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(doc))
 
 
-def test_the_committed_sample_status_carries_the_four_fields():
+def test_the_committed_sample_status_carries_the_four_fields_and_the_prices_date():
     sample = json.loads((test_site_data.REPO / "web" / "sample-data" / "status.json").read_text(encoding="utf-8"))
     meta = json.loads((test_site_data.REPO / "web" / "sample-data" / "meta.json").read_text(encoding="utf-8"))
     games = json.loads((test_site_data.REPO / "web" / "sample-data" / "games.json").read_text(encoding="utf-8"))
 
     jsonschema.Draft202012Validator(SCHEMA).validate(sample)
-    assert list(sample)[-4:] == REFRESH_FIELDS
+    assert list(sample)[-5:] == [*REFRESH_FIELDS, "prices_as_of"]
     assert sample["built_at"] == meta["generated_at"]
     played = {g["id"] for g in games["games"] if g["played"]}
     assert set(sample["games_with_stats"]) <= played

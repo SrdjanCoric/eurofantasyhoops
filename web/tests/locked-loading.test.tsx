@@ -142,7 +142,7 @@ const SPECS: Spec[] = [
     id: "price-radar",
     file: "prices.json",
     empty: "No data for this yet.",
-    element: (B, lock) => <B.PricesBlock lock={lock} lead="Lead." source={pricesSource(DATA, image)} />,
+    element: (B, lock) => <B.PricesBlock lock={lock} lead="Lead." asOf={null} source={pricesSource(DATA, image)} />,
     loaded: has(".access-open table"),
   },
   {
