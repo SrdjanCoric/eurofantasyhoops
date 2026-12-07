@@ -127,6 +127,7 @@ def test_the_steps_run_in_order_and_check_out_the_decided_commit():
         "3. Build the site",
         "4. Last look before the upload",
         "5. Upload to Cloudflare Pages",
+        "6. Tell search engines which pages changed",
     ]
     assert names.index("Decide the commit to build") < names.index("1. Check out the commit")
     checkout = _step("deploy", "1. ")
@@ -137,18 +138,21 @@ def test_the_steps_run_in_order_and_check_out_the_decided_commit():
 
 
 GUARD = "Check the league cache holds no token file"
+INDEXNOW = "6. Tell search engines which pages changed"
+LIVE_PRINTS = "Keep the live site's page fingerprints"
 
 
 def test_no_step_continues_after_a_failure_or_runs_on_failure_except_the_cache_save_and_its_guard():
     # Only saving the league cache, and the token check before it, run after a failure; the save's
     # own failure is ignored, the check's never is. Neither uploads anything, and every step after
     # them still needs all earlier steps to have passed.
-    exempt = {"Save the league cache", GUARD}
+    exempt = {"Save the league cache", GUARD, INDEXNOW}
     others = "\n".join(line for name, lines in _steps("deploy") if name not in exempt for line in lines)
     save, guard = _step("deploy", "Save the league cache"), _step("deploy", GUARD)
 
     assert "continue-on-error" not in others
     assert "always()" not in others and "failure()" not in others
+    assert "always()" not in "\n".join(_step("deploy", INDEXNOW)) and "failure()" not in "\n".join(_step("deploy", INDEXNOW))
     assert "        if: always() && steps.guard.outcome == 'success'" in save
     assert "        continue-on-error: true" in save
     assert "        if: always() && steps.data.outcome != 'skipped'" in guard
@@ -283,3 +287,44 @@ def test_the_prune_job_deletes_only_older_league_caches_after_this_run_saved_one
     # Only caches saved before this run's own: never the pip or pnpm caches, never a newer one.
     assert ".createdAt < $saved" in script and "select(.key == env.KEEP)" in script
     assert "uses:" not in script
+
+
+def test_the_live_sites_page_fingerprints_are_kept_before_the_upload_and_a_failed_read_stops_nothing():
+    names = [name for name, _ in _steps("deploy")]
+    lines = _step("deploy", LIVE_PRINTS)
+    script = "\n".join(lines)
+    run = script[script.index("run: |") :]
+
+    assert names.index("4. Last look before the upload") < names.index(LIVE_PRINTS) < names.index("5. Upload to Cloudflare Pages")
+    assert "https://eurofantasyhoops.com/data/page-fingerprints.json" in run
+    assert '-o "$RUNNER_TEMP/live-page-fingerprints.json"' in run
+    # A first deploy, or a site that does not answer, leaves no file: every page then counts as changed.
+    assert "page-fingerprints.json ||" in run and "--max-time" in run
+    assert "secrets." not in script and "${{" not in run
+
+
+def test_indexnow_hears_of_the_changed_pages_only_after_a_successful_upload_and_cannot_fail_the_deploy():
+    names = [name for name, _ in _steps("deploy")]
+    lines = _step("deploy", INDEXNOW)
+    script = "\n".join(lines)
+    run = script[script.index("run: |") :]
+
+    assert names[-1] == INDEXNOW and names.index("5. Upload to Cloudflare Pages") + 1 == names.index(INDEXNOW)
+    # No `if:`: like every step, it runs only when all earlier ones passed, the upload included.
+    assert not any(line.strip().startswith("if:") for line in lines)
+    assert "        continue-on-error: true" in lines
+    assert "        timeout-minutes: 5" in lines
+    assert "        working-directory: web" in lines
+    assert 'pnpm --silent indexnow "$RUNNER_TEMP/live-page-fingerprints.json"' in run
+    # No secret, token or new permission: the IndexNow key is public by design.
+    assert "secrets." not in script and "GH_TOKEN" not in script and "${{" not in run
+    assert "uses:" not in script
+
+
+def test_the_page_fingerprints_are_written_by_the_build_before_its_html_check():
+    package = (WORKFLOW.parents[2] / "web" / "package.json").read_text()
+    build = package.split('"build":', 1)[1].split("\n", 1)[0]
+
+    assert "node scripts/page-fingerprints.ts && node scripts/check-html.ts" in build
+    assert build.index("drop-unscheduled-round.ts") < build.index("page-fingerprints.ts")
+    assert '"indexnow": "node scripts/indexnow.ts"' in package

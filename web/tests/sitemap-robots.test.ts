@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import robots from "@/app/robots";
+import { dynamic as robotsDynamic, GET as robotsGet } from "@/app/robots.txt/route";
 import sitemap from "@/app/sitemap";
 import { sitemapPaths } from "@/lib/sitemap";
 import { sampleData } from "./standings-helpers";
@@ -57,10 +57,54 @@ describe("the sitemap", () => {
 });
 
 describe("the robots rules", () => {
-  it("allow everything for every crawler except the locked-data path and the admin pages, and name the sitemap", () => {
-    expect(robots()).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
-      sitemap: `${SITE}/sitemap.xml`,
-    });
+  async function robotsTxt() {
+    const response = robotsGet();
+    expect(response.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
+    return response.text();
+  }
+
+  it("is a static file", () => {
+    expect(robotsDynamic).toBe("force-static");
+  });
+
+  it("allow every crawler, and by name every search and AI assistant crawler, everything but the locked-data path and the admin pages", async () => {
+    const text = await robotsTxt();
+    const groups = text.trim().split(/\n\n+/);
+    const group = groups[0].split("\n");
+    const agents = group.filter((l) => l.startsWith("User-agent: ")).map((l) => l.slice("User-agent: ".length));
+    // One group: every agent named in it reads the same rules (a crawler named in no group reads "*").
+    expect(agents).toEqual(expect.arrayContaining([
+      "*",
+      "Googlebot",
+      "Bingbot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "GPTBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "ClaudeBot",
+      "anthropic-ai",
+      "Claude-Web",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Google-Extended",
+      "Applebot",
+      "Applebot-Extended",
+      "CCBot",
+      "Amazonbot",
+      "meta-externalagent",
+    ]));
+    expect(group.slice(agents.length)).toEqual([
+      "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
+      "Allow: /",
+      "Disallow: /api/",
+      "Disallow: /admin/",
+    ]);
+    expect(groups.slice(1)).toEqual([`Sitemap: ${SITE}/sitemap.xml`]);
+  });
+
+  it("refuse no crawler anything else", async () => {
+    const text = await robotsTxt();
+    expect(text.match(/^Disallow: .*$/gm)).toEqual(["Disallow: /api/", "Disallow: /admin/"]);
   });
 });

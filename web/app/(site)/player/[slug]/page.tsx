@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import { playerCards } from "@/components/PlayerCards";
 import PlayerPage from "@/components/PlayerPage";
 import { imageSrc } from "@/lib/images";
@@ -7,6 +8,7 @@ import { readPlayerMemberFiles } from "@/lib/open-data";
 import { pageMetadata, playerMeta } from "@/lib/page-meta";
 import { playerPageProps } from "@/lib/player-page";
 import { readSiteData } from "@/lib/site-data";
+import { playerJsonLd } from "@/lib/structured-data";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -33,5 +35,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 /** /player/<slug>/: one player's page, built from the site data at build time, his shot map, shot choice and on/off numbers included. */
 export default async function PlayerRoute(route: Params) {
   const page = await props(route);
-  return <PlayerPage {...page} cards={playerCards(page)} />;
+  return (
+    <>
+      <PlayerPage {...page} cards={playerCards(page)} />
+      <JsonLd data={playerJsonLd(readSiteData(), (await route.params).slug)!} />
+    </>
+  );
 }

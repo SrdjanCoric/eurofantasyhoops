@@ -12,7 +12,7 @@ import Home from "@/app/(site)/page";
 import PlayerRoute from "@/app/(site)/player/[slug]/page";
 import PricesRoute from "@/app/(site)/prices/page";
 import PrivacyRoute from "@/app/(site)/privacy/page";
-import robots from "@/app/robots";
+import { GET as robotsGet } from "@/app/robots.txt/route";
 import RoundPreviewRoute from "@/app/(site)/round-preview/page";
 import AllPlayersTable from "@/components/AllPlayersTable";
 import FoldPage from "@/components/FoldPage";
@@ -101,10 +101,10 @@ describe("no sign-in or account entry", () => {
     }
   });
 
-  it("lists neither page in the sitemap or in robots.txt", () => {
+  it("lists neither page in the sitemap or in robots.txt", async () => {
     const paths = sitemapPaths(sampleData());
     expect(paths.filter((p) => p.startsWith("/login") || p.startsWith("/account"))).toEqual([]);
-    const rules = JSON.stringify(robots());
+    const rules = await robotsGet().text();
     expect(rules).not.toMatch(/login|account/);
   });
 });

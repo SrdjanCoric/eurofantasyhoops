@@ -83,6 +83,7 @@ describe("/compare/: the four slots and the page address", () => {
         status,
         note: status === "unknown" ? "Coach's decision. On the injury report for round 15." : "",
         reason: status === "unknown" ? ("coach" as const) : ("none" as const),
+        injury_type: null,
         rounds: [15],
         source: { name: "Club", url: null, kind: "report" as const },
       });

@@ -23,6 +23,7 @@ export function only(...specs: Spec[]) {
       status: s.status ?? "out",
       note: s.note ?? "A note.",
       reason: s.reason ?? "none",
+      injury_type: s.injury_type ?? null,
       rounds: s.rounds ?? [15],
       source: s.source === undefined ? { name: "BasketNews", url: "https://basketnews.com/report.html", kind: "report" } : s.source,
     }));

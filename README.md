@@ -475,7 +475,7 @@ describes how it works when it is on. To switch accounts back on:
    (`ACCOUNT_SYNC` from `web/lib/follow-sync.ts`) through a client component;
 4. in each route that shows a block of `access-levels.json`, stop reading its `member/` file and
    hand the block its `lock` again, with the browser fetch of `web/components/MemberBlocks.tsx`;
-5. put `/login/` and `/account/` back in `web/app/robots.ts`, and rewrite `/privacy/` for accounts.
+5. put `/login/` and `/account/` back in `web/lib/robots.ts`, and rewrite `/privacy/` for accounts.
 
 The Supabase project, the email sender and the Google sign-in client stay set up but unused.
 

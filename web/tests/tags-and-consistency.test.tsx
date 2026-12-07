@@ -38,7 +38,7 @@ function setStatus(d: SiteData, code: string, status: InjuryStatus) {
     return;
   }
   const club = d.players.find((p) => p.code === code)!.club;
-  d.injuries.entries.push({ player_code: code, club, status, note: "Test note.", reason: "none", rounds: [15], source: { name: "Test", url: null, kind: "report" } });
+  d.injuries.entries.push({ player_code: code, club, status, note: "Test note.", reason: "none", injury_type: null, rounds: [15], source: { name: "Test", url: null, kind: "report" } });
 }
 
 /** The text of every element after the linked name in a name cell's `.who`. */

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ClubPage from "@/components/ClubPage";
+import JsonLd from "@/components/JsonLd";
 import { clubPageProps } from "@/lib/club-page";
 import { imageSrc } from "@/lib/images";
 import { clubMeta, pageMetadata } from "@/lib/page-meta";
 import { readSiteData } from "@/lib/site-data";
+import { clubJsonLd } from "@/lib/structured-data";
 
 type Params = { params: Promise<{ code: string }> };
 
@@ -30,5 +32,11 @@ export async function generateMetadata(route: Params): Promise<Metadata> {
 
 /** /club/<code>/: one club's page, built from the site data at build time. */
 export default async function ClubRoute(route: Params) {
-  return <ClubPage {...await props(route)} />;
+  const page = await props(route);
+  return (
+    <>
+      <ClubPage {...page} />
+      <JsonLd data={clubJsonLd(readSiteData(), (await route.params).code.toUpperCase())!} />
+    </>
+  );
 }

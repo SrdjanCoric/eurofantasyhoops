@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
-import { clubsFirst, matchSearch, type SearchEntry } from "@/lib/search";
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
+import { clubsFirst, matchSearch, SEARCH_PARAM, type SearchEntry } from "@/lib/search";
 import { t } from "@/lib/text";
 import ClubCrest from "./ClubCrest";
 import { SearchIcon } from "./icons";
@@ -54,7 +54,8 @@ function Group({ title, entries }: { title: string; entries: SearchEntry[] }) {
 /**
  * The header's search box. The first focus fetches /search-index.json, which is kept for the rest
  * of the visit; typing lists matching players and clubs as links, and the arrow keys, Enter and
- * Escape move through and leave the list as in the mock-up.
+ * Escape move through and leave the list as in the mock-up. An address with ?q=<text> (the site's
+ * search action for search engines) opens it with that text.
  */
 export default function HeaderSearch() {
   const [query, setQuery] = useState("");
@@ -71,6 +72,13 @@ export default function HeaderSearch() {
       () => setIndex({ status: "failed" }),
     );
   };
+
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get(SEARCH_PARAM)?.trim();
+    if (!asked) return;
+    setQuery(asked);
+    box.current?.focus();
+  }, []);
 
   const shown = open && query.trim() !== "" && (index.status === "ready" || index.status === "failed");
 

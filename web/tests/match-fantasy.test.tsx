@@ -48,7 +48,7 @@ function listed(data: SiteData, statuses: [string, MatchClubRow["status"]][], ro
   for (const [code, status] of statuses) {
     if (status === null) continue;
     data.injuries.entries = data.injuries.entries.filter((e) => e.player_code !== code);
-    data.injuries.entries.push({ player_code: code, club: "OLY", status, note: "A note.", reason: "none", rounds, source: { name: "Test", url: null, kind: "report" } });
+    data.injuries.entries.push({ player_code: code, club: "OLY", status, note: "A note.", reason: "none", injury_type: null, rounds, source: { name: "Test", url: null, kind: "report" } });
   }
 }
 

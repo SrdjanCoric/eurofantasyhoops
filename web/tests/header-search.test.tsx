@@ -271,3 +271,25 @@ describe("loading the search index", () => {
     expect(resultLinks(list)).toHaveLength(3);
   });
 });
+
+describe("a search address (/?q=…), the target of the site's search action for search engines", () => {
+  afterEach(() => window.history.replaceState(null, "", "/"));
+
+  it("opens the search with the address's text in the box and its matches listed", async () => {
+    window.history.replaceState(null, "", "/?q=moses");
+    const { box, list } = setup();
+    expect(box).toHaveValue("moses");
+    expect(box).toHaveFocus();
+    await waitFor(() => expect(list).toBeVisible());
+    expect(resultLinks(list).map((a) => a.getAttribute("href"))).toEqual(["/player/moses-wright/"]);
+  });
+
+  it("leaves the search closed and the index unfetched with no text in the address", async () => {
+    window.history.replaceState(null, "", "/?q=%20");
+    const { box } = setup();
+    await act(async () => {});
+    expect(box).toHaveValue("");
+    expect(box).not.toHaveFocus();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});

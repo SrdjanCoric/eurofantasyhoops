@@ -10,6 +10,7 @@ import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { AllPlayersRow, ClubLeader, ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText } from "@/lib/minus";
+import { ordinal } from "@/lib/ordinal";
 import { POSSESSION_TITLES, possessionTitle } from "@/lib/possessions";
 import { TEAM_STAT_TITLES } from "@/lib/team-stat-titles";
 
@@ -170,13 +171,6 @@ export type ClubPageProps = {
 };
 
 const DASH = "–";
-
-/** "1st", "2nd", "3rd", "4th", "11th", "22nd". */
-export function ordinal(n: number): string {
-  const tens = n % 100;
-  if (tens >= 11 && tens <= 13) return `${n}th`;
-  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
-}
 
 /** wins ÷ games to three decimals with no leading zero (".143", "1.000"); a dash with no games. */
 export function winShare(share: number | null): string {

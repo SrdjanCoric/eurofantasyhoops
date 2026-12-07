@@ -9,7 +9,7 @@ import TeamCardRoute, { metadata as teamCardMetadata } from "@/app/(admin)/admin
 import SiteLayout from "@/app/(site)/layout";
 import NotFound, { metadata as notFoundMetadata } from "@/app/(site)/not-found";
 import GlobalNotFound, { metadata as globalNotFoundMetadata } from "@/app/global-not-found";
-import robots from "@/app/robots";
+import { GET as robotsGet } from "@/app/robots.txt/route";
 import sitemap from "@/app/sitemap";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -706,11 +706,8 @@ describe("the /admin/team-card/ page", () => {
     expect(sitemap().filter((e) => e.url.includes("/admin"))).toEqual([]);
   });
 
-  it("is kept out by the generated robots rules", () => {
-    expect(robots()).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
-      sitemap: "https://eurofantasyhoops.com/sitemap.xml",
-    });
+  it("is kept out by the robots rules", async () => {
+    expect((await robotsGet().text()).split("\n")).toContain("Disallow: /admin/");
   });
 });
 

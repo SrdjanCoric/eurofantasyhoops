@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { generateMetadata as clubMetadata } from "@/app/(site)/club/[code]/page";
 import { metadata as compareMetadata } from "@/app/(site)/compare/page";
-import { metadata as injuriesMetadata } from "@/app/(site)/injuries/page";
+import { generateMetadata as injuriesMetadata } from "@/app/(site)/injuries/page";
 import * as layout from "@/app/(site)/layout";
 import { generateMetadata as matchMetadata } from "@/app/(site)/match/[id]/page";
 import { metadata as homeMetadata } from "@/app/(site)/page";
@@ -13,7 +13,7 @@ import { metadata as pricesMetadata } from "@/app/(site)/prices/page";
 import { metadata as projectionsMetadata } from "@/app/(site)/_projections/page";
 import { generateMetadata as roundMetadata } from "@/app/(site)/round/[n]/page";
 import { generateMetadata as previewMetadata } from "@/app/(site)/round-preview/page";
-import { clubMeta, matchMeta, playerMeta, SITE_URL } from "@/lib/page-meta";
+import { clubMeta, injuriesMeta, matchMeta, playerMeta, roundMeta, SITE_URL } from "@/lib/page-meta";
 import { SAMPLE, sampleData } from "./standings-helpers";
 
 afterEach(() => {
@@ -48,13 +48,6 @@ describe("titles, descriptions and canonical addresses", () => {
       "/",
     ],
     [
-      "the injury report",
-      injuriesMetadata,
-      "EuroLeague injury report | Euro Fantasy Hoops",
-      "Who is out, doubtful or back for every EuroLeague club, with sources.",
-      "/injuries/",
-    ],
-    [
       "the comparison",
       compareMetadata,
       "Player Comparison | Euro Fantasy Hoops",
@@ -83,39 +76,102 @@ describe("titles, descriptions and canonical addresses", () => {
     expect("metadata" in layout).toBe(false);
   });
 
-  it("gives a player page his name in First Last order, his club's full name and his position", async () => {
+  it("gives a player page his facts in one line: club, position, price and fantasy points per game", async () => {
     expect(await playerMetadata({ params: Promise.resolve({ slug: "moses-wright" }) })).toEqual(
       expected(
         "Moses Wright fantasy stats, price and form | Euro Fantasy Hoops",
-        "Moses Wright (Armani Olimpia Milan, Center): fantasy points, price, form, game log and upcoming games in the EuroLeague.",
+        "Moses Wright (Armani Olimpia Milan, Center). 15.5 credits, 18.0 fantasy pts per game. EuroLeague fantasy stats.",
         "/player/moses-wright/",
       ),
     );
   });
 
-  it("says a player has left his club and promises no upcoming games", () => {
-    expect(playerMeta(sampleData(), "justin-anderson")!.description).toBe(
-      "Justin Anderson (left Dubai Basketball, Forward): fantasy points, price, form and game log in the EuroLeague.",
+  it("puts a listed player's status first, with the injury when the source names one", () => {
+    expect(playerMeta(sampleData(), "alberto-abalde")!.description).toBe(
+      "Alberto Abalde (Real Madrid, Forward) — Out (toe). 5.9 credits, 8.1 fantasy pts per game. EuroLeague fantasy stats.",
     );
+    const statuses = [
+      ["doubtful", null, " — Doubtful."],
+      ["gtd", "Ankle", " — Game-time decision (ankle)."],
+      ["unknown", null, " — Uncertain."],
+    ] as const;
+    for (const [status, injury, shown] of statuses) {
+      const data = sampleData((d) => Object.assign(d.injuries.entries.find((e) => e.player_code === "003733")!, { status, injury_type: injury }));
+      expect(playerMeta(data, "alberto-abalde")!.description).toBe(
+        `Alberto Abalde (Real Madrid, Forward)${shown} 5.9 credits, 8.1 fantasy pts per game. EuroLeague fantasy stats.`,
+      );
+    }
+  });
+
+  it("shows no status the player tables leave untagged (not in squad, expected)", () => {
+    for (const status of ["not_in_squad", "expected"] as const) {
+      const data = sampleData((d) => (d.injuries.entries.find((e) => e.player_code === "003733")!.status = status));
+      expect(playerMeta(data, "alberto-abalde")!.description).toBe(
+        "Alberto Abalde (Real Madrid, Forward). 5.9 credits, 8.1 fantasy pts per game. EuroLeague fantasy stats.",
+      );
+    }
+  });
+
+  it("says a player has left his club and leaves out a price or average the data does not give", () => {
+    expect(playerMeta(sampleData(), "justin-anderson")!.description).toBe(
+      "Justin Anderson (left Dubai Basketball, Forward). 5.0 credits. EuroLeague fantasy stats.",
+    );
+    const bare = sampleData((d) => {
+      d.players.find((p) => p.slug === "moses-wright")!.credits = null;
+      d.allPlayers.players.find((p) => p.code === "012878")!.fantasy_points = null;
+    });
+    expect(playerMeta(bare, "moses-wright")!.description).toBe("Moses Wright (Armani Olimpia Milan, Center). EuroLeague fantasy stats.");
   });
 
   it("leaves the position out of a player's description when players.json has none", () => {
     const data = sampleData((d) => (d.players.find((p) => p.slug === "moses-wright")!.position = null));
     expect(playerMeta(data, "moses-wright")!.description).toBe(
-      "Moses Wright (Armani Olimpia Milan): fantasy points, price, form, game log and upcoming games in the EuroLeague.",
+      "Moses Wright (Armani Olimpia Milan). 15.5 credits, 18.0 fantasy pts per game. EuroLeague fantasy stats.",
     );
     expect(playerMeta(data, "nobody")).toBeNull();
   });
 
-  it("titles a club page with the short name and describes it with the full name", async () => {
+  it("titles a club page with the short name and describes it with the full name, its place and its record", async () => {
     expect(await clubMetadata({ params: Promise.resolve({ code: "bas" }) })).toEqual(
       expected(
         "Baskonia: EuroLeague club profile | Euro Fantasy Hoops",
-        "Kosner Baskonia Vitoria-Gasteiz: roster, fantasy numbers, schedule, standings and injuries.",
+        "Kosner Baskonia Vitoria-Gasteiz: 20th in the EuroLeague standings, 3 wins and 12 losses. Roster, fantasy numbers, schedule and injuries.",
         "/club/bas/",
       ),
     );
     expect(clubMeta(sampleData(), "XXX")).toBeNull();
+  });
+
+  it("describes a club with no place yet as before", () => {
+    const data = sampleData((d) => (d.clubPages.clubs.BAS.place = null));
+    expect(clubMeta(data, "BAS")!.description).toBe("Kosner Baskonia Vitoria-Gasteiz: roster, fantasy numbers, schedule, standings and injuries.");
+  });
+
+  it("names the next round and the day of the latest injury news on the injury report", async () => {
+    expect(await injuriesMetadata()).toEqual(
+      expected(
+        "EuroLeague injury report for round 16 | Euro Fantasy Hoops",
+        "Who is out, doubtful or back for every EuroLeague club before round 16, with sources. Updated 4 December 2026.",
+        "/injuries/",
+      ),
+    );
+    // 23:30 UTC on 4 December is already 5 December in Central Europe.
+    const late = sampleData((d) => (d.injuries.updated_at = "2026-12-04T23:30:00Z"));
+    expect(injuriesMeta(late).description).toContain("Updated 5 December 2026.");
+    const plainDay = sampleData((d) => (d.injuries.updated_at = "2026-12-03"));
+    expect(injuriesMeta(plainDay).description).toContain("Updated 3 December 2026.");
+  });
+
+  it("leaves the round or the day out of the injury report's title and description when the data has none", () => {
+    const none = sampleData((d) => {
+      d.status.next_round = null;
+      d.injuries.updated_at = null;
+    });
+    expect(injuriesMeta(none)).toEqual({
+      title: "EuroLeague injury report",
+      description: "Who is out, doubtful or back for every EuroLeague club, with sources.",
+      path: "/injuries/",
+    });
   });
 
   it("titles a match page with both short names and the round, and dates it in Central European time", async () => {
@@ -142,11 +198,25 @@ describe("titles, descriptions and canonical addresses", () => {
   it("gives /round-preview/ and /round/<n>/ the round page's title, description and address", async () => {
     const round = expected(
       "Round 16 preview: EuroLeague fantasy | Euro Fantasy Hoops",
-      "EuroLeague round 16: games, tip-off times and absences.",
+      "EuroLeague round 16, 10–11 December 2026: games, tip-off times and absences.",
       "/round/16/",
     );
     expect(await previewMetadata()).toEqual(round);
     expect(await roundMetadata({ params: Promise.resolve({ n: "16" }) })).toEqual(round);
+  });
+
+  it("dates a round played on one day, across two months, or with no game dated yet, in Central European time", () => {
+    const dated = (dates: (string | null)[]) =>
+      roundMeta(sampleData((d) => (d.roundPreview.games = d.roundPreview.games.slice(0, dates.length).map((g, i) => ({ ...g, date: dates[i] }))))).description;
+    expect(dated(["2026-12-10T17:45:00Z", "2026-12-10T19:45:00Z"])).toBe("EuroLeague round 16, 10 December 2026: games, tip-off times and absences.");
+    // 23:30 UTC on 31 December is 1 January in Central Europe.
+    expect(dated(["2026-12-30T18:00:00Z", "2026-12-31T23:30:00Z"])).toBe(
+      "EuroLeague round 16, 30 December 2026 – 1 January 2027: games, tip-off times and absences.",
+    );
+    expect(dated(["2026-12-30T18:00:00Z", "2027-01-02T19:00:00Z", null])).toBe(
+      "EuroLeague round 16, 30 December 2026 – 2 January 2027: games, tip-off times and absences.",
+    );
+    expect(dated([null])).toBe("EuroLeague round 16: games, tip-off times and absences.");
   });
 
   it("with no round scheduled, gives /round-preview/ its own title, description and address", async () => {
@@ -174,6 +244,8 @@ describe("titles, descriptions and canonical addresses", () => {
     const all = [
       ...data.players.map((p) => playerMeta(data, p.slug)!.description),
       ...data.clubs.map((c) => clubMeta(data, c.code)!.description),
+      injuriesMeta(data).description,
+      roundMeta(data).description,
       ...data.games.map((g) => matchMeta(data, g.id)!.description),
     ];
     expect(all.filter((d) => d.length > 160)).toEqual([]);

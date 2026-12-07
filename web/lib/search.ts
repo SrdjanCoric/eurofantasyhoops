@@ -3,6 +3,9 @@
 import { smallPhoto } from "./player-image";
 import type { SiteData } from "./site-data";
 
+/** The address parameter of a search started from outside the site, /?q=<text>: the site's search action for search engines. */
+export const SEARCH_PARAM = "q";
+
 export type SearchEntry = {
   kind: "player" | "club";
   /** As the player page shows it, or the club's full name. */

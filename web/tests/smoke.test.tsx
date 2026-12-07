@@ -17,9 +17,10 @@ describe("the web project", () => {
     expect(pkg.scripts).toEqual({
       dev: "next dev",
       build:
-        "node scripts/check-data.ts && node scripts/pack-locked-data.ts && next build && node scripts/copy-images.ts && node scripts/publish-news.ts && node scripts/drop-unscheduled-round.ts && node scripts/check-html.ts",
+        "node scripts/check-data.ts && node scripts/pack-locked-data.ts && next build && node scripts/copy-images.ts && node scripts/publish-news.ts && node scripts/drop-unscheduled-round.ts && node scripts/page-fingerprints.ts && node scripts/check-html.ts",
       "check:html": "node scripts/check-html.ts",
       "check:deploy": "node scripts/check-deploy.ts",
+      indexnow: "node scripts/indexnow.ts",
       preview: "wrangler pages dev out --port 8788 --compatibility-date 2026-11-01",
       test: "vitest run",
       typecheck: "tsc --noEmit --incremental false",

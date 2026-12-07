@@ -3,8 +3,9 @@
 // this module imports only Node-safe modules.
 import type { Metadata } from "next";
 import { CET_ZONE } from "./fixtures.ts";
+import { ordinal } from "./ordinal.ts";
 import { SHOW_PREDICTIONS } from "./predictions.ts";
-import type { SiteData } from "./site-data.ts";
+import type { InjuryStatus, SiteData } from "./site-data.ts";
 import { t } from "./text.ts";
 
 /** The site's address: a fixed constant, not a setting, because there is one site. */
@@ -87,20 +88,33 @@ export const ACCOUNT: PageMeta = {
   path: "/account/",
 };
 
-/** /player/<slug>/, or null when no player has the slug. */
+/** The statuses a player's description names, as the player tables tag them; the others name none. */
+const STATUS_WORDS: Partial<Record<InjuryStatus, string>> = {
+  out: t("injury.out"),
+  doubtful: t("injury.doubtful"),
+  gtd: t("injury.gtd"),
+  unknown: t("injury.unknown"),
+};
+
+/** /player/<slug>/, or null when no player has the slug. The description states his current facts in one line. */
 export function playerMeta(data: SiteData, slug: string): PageMeta | null {
   const player = data.players.find((p) => p.slug === slug);
   const club = player && data.clubs.find((c) => c.code === player.club);
   if (!player || !club) return null;
-  // A player who has left his club (players.json `left_club_on`) has no upcoming games.
-  const left = player.left_club_on !== null;
-  const where = left ? `left ${club.name}` : club.name;
+  const where = player.left_club_on !== null ? `left ${club.name}` : club.name;
   const about = player.position === null ? where : `${where}, ${player.position}`;
+  const entry = data.injuries.entries.find((e) => e.player_code === player.code);
+  const word = entry && STATUS_WORDS[entry.status];
+  const status = word ? ` — ${word}${entry.injury_type === null ? "" : ` (${entry.injury_type.toLowerCase()})`}` : "";
+  const average = data.allPlayers.players.find((r) => r.code === player.code)?.fantasy_points ?? null;
+  const numbers = [
+    player.credits === null ? null : `${player.credits.toFixed(1)} credits`,
+    average === null ? null : `${average.toFixed(1)} fantasy pts per game`,
+  ].filter((part) => part !== null);
+  const facts = numbers.length > 0 ? ` ${numbers.join(", ")}.` : "";
   return {
     title: `${player.name} fantasy stats, price and form`,
-    description: left
-      ? `${player.name} (${about}): fantasy points, price, form and game log in the EuroLeague.`
-      : `${player.name} (${about}): fantasy points, price, form, game log and upcoming games in the EuroLeague.`,
+    description: `${player.name} (${about})${status}.${facts} EuroLeague fantasy stats.`,
     path: `/player/${player.slug}/`,
   };
 }
@@ -109,18 +123,52 @@ export function playerMeta(data: SiteData, slug: string): PageMeta | null {
 export function clubMeta(data: SiteData, code: string): PageMeta | null {
   const club = data.clubs.find((c) => c.code === code);
   if (!club) return null;
+  const page = data.clubPages.clubs[club.code];
+  const title = `${club.short_name}: EuroLeague club profile`;
+  const path = `/club/${club.code.toLowerCase()}/`;
+  if (page && page.place !== null) {
+    const { wins, losses } = page.record;
+    const record = `${wins} ${wins === 1 ? "win" : "wins"} and ${losses} ${losses === 1 ? "loss" : "losses"}`;
+    return {
+      title,
+      description: `${club.name}: ${ordinal(page.place)} in the EuroLeague standings, ${record}. Roster, fantasy numbers, schedule and injuries.`,
+      path,
+    };
+  }
   return {
-    title: `${club.short_name}: EuroLeague club profile`,
+    title,
     description: SHOW_PREDICTIONS
       ? `${club.name}: roster, fantasy numbers, schedule difficulty, standings and injuries.`
       : `${club.name}: roster, fantasy numbers, schedule, standings and injuries.`,
-    path: `/club/${club.code.toLowerCase()}/`,
+    path,
   };
 }
 
-/** "24 September 2026": the tip-off's date in Central European time. */
+/** "24 September 2026": the day of a UTC time (or of a plain YYYY-MM-DD day) in Central European time. */
 function matchDay(iso: string): string {
   return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: CET_ZONE }).format(new Date(iso));
+}
+
+/** "10 December 2026", "10–11 December 2026" or "30 December 2026 – 2 January 2027": the days from the first to the last time. */
+function dayRange(times: string[]): string {
+  const sorted = [...times].sort();
+  const first = matchDay(sorted[0]);
+  const last = matchDay(sorted[sorted.length - 1]);
+  if (first === last) return first;
+  const [day, ...monthYear] = first.split(" ");
+  return monthYear.join(" ") === last.split(" ").slice(1).join(" ") ? `${day}–${last}` : `${first} – ${last}`;
+}
+
+/** The injury report, naming the next round and the day of the latest injury news when the data has them. */
+export function injuriesMeta(data: SiteData): PageMeta {
+  const round = data.status.next_round;
+  const updated = data.injuries.updated_at;
+  const before = round === null ? "" : ` before round ${round}`;
+  return {
+    title: round === null ? INJURIES.title : `${INJURIES.title} for round ${round}`,
+    description: `Who is out, doubtful or back for every EuroLeague club${before}, with sources.${updated === null ? "" : ` Updated ${matchDay(updated)}.`}`,
+    path: INJURIES.path,
+  };
 }
 
 /** /match/<id>/, or null when no game has the id. A game with no date yet leaves the date out. */
@@ -150,11 +198,13 @@ export function roundMeta(data: SiteData): PageMeta {
       path: "/round-preview/",
     };
   }
+  const times = data.roundPreview.games.map((g) => g.date).filter((d) => d !== null);
+  const when = times.length === 0 ? "" : `, ${dayRange(times)}`;
   return {
     title: `Round ${round} preview: EuroLeague fantasy`,
     description: SHOW_PREDICTIONS
-      ? `EuroLeague round ${round}: games, difficulty for every club, fantasy picks and absences.`
-      : `EuroLeague round ${round}: games, tip-off times and absences.`,
+      ? `EuroLeague round ${round}${when}: games, difficulty for every club, fantasy picks and absences.`
+      : `EuroLeague round ${round}${when}: games, tip-off times and absences.`,
     path: `/round/${round}/`,
   };
 }

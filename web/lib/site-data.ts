@@ -133,6 +133,8 @@ export type InjuryEntry = {
   note: string;
   /** Why he is listed, as the source says: "injury", "illness", "coach" or "none" (no reason given). */
   reason: "injury" | "illness" | "coach" | "none";
+  /** A short label such as "Ankle"; null when unknown. */
+  injury_type: string | null;
   /** The rounds the status covers that have not passed, lowest first. */
   rounds: number[];
   source: { name: string; url: string | null; kind: "report" | "fantasy_game" | "squad_rule" };

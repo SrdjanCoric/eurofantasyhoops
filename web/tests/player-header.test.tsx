@@ -106,7 +106,7 @@ describe("the header band", () => {
         const code = d.players.find((p) => p.slug === "moses-wright")!.code;
         d.injuries.entries = [
           ...d.injuries.entries.filter((e) => e.player_code !== code),
-          { player_code: code, club: "MIL", status, note: "Knee injury. Out of round 16.", reason: "injury", rounds: [16],
+          { player_code: code, club: "MIL", status, note: "Knee injury. Out of round 16.", reason: "injury", injury_type: null, rounds: [16],
             source: { name: "BasketNews", url: null, kind: "report" }, ...fields },
         ];
       },

@@ -246,6 +246,13 @@ jobs:
           echo "- 4. Last look before the upload: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
           echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
 
+      # The live site's page fingerprints, read before the upload replaces them, for step 6. No file
+      # (the first deploy, or the site did not answer) means step 6 counts every page as changed.
+      - name: Keep the live site's page fingerprints
+        run: |
+          curl -fsS --max-time 30 -o "$RUNNER_TEMP/live-page-fingerprints.json" https://eurofantasyhoops.com/data/page-fingerprints.json ||
+            { rm -f "$RUNNER_TEMP/live-page-fingerprints.json"; echo "No live page fingerprints; every page counts as changed."; }
+
       # Uploads out/ and the function in functions/ with its packed member files (.locked-data/).
       # Cloudflare switches the live site to the new version only once the upload is complete.
       - name: 5. Upload to Cloudflare Pages
@@ -260,6 +267,19 @@ jobs:
           address="$(grep -oE 'https://[a-z0-9-]+\.eurofantasyhoops\.pages\.dev' "$RUNNER_TEMP/upload.log" | tail -n 1)"
           echo "- 5. Upload to Cloudflare Pages: $(( $(date +%s) - STAGE_START )) s" >> "$GITHUB_STEP_SUMMARY"
           echo "New version: ${address:-not named in the upload output}" >> "$GITHUB_STEP_SUMMARY"
+
+      # Sends api.indexnow.org the addresses of the pages whose words changed, so Bing and the other
+      # IndexNow search engines read them again soon. Its key is public by design (served at
+      # /<key>.txt). Runs only after the upload passed and never fails the deploy.
+      - name: 6. Tell search engines which pages changed
+        working-directory: web
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          status=0
+          pnpm --silent indexnow "$RUNNER_TEMP/live-page-fingerprints.json" 2>&1 | tee "$RUNNER_TEMP/indexnow.log" || status=$?
+          echo "- 6. $(tail -n 1 "$RUNNER_TEMP/indexnow.log")" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
 
   # Opens or updates the one "Accuracy warnings" issue. It cannot fail the run: the run, and a
   # calling job, end with the deploy's result.
