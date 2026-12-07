@@ -262,6 +262,11 @@ export type AllPlayersRow = {
   price_difference: number | null;
   hit_rate_1x: number | null;
   hit_rate_1_5x: number | null;
+  min_pir: number;
+  max_pir: number;
+  /** Null with fewer than 5 games played, as is above_average_pct. */
+  pir_spread: number | null;
+  above_average_pct: number | null;
 };
 export type AllPlayersData = { players: AllPlayersRow[] };
 /** A club's value and rank against one position in defence-vs-position.json; null when it has played no game. */

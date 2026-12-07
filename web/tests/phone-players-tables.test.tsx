@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { snapTail } from "@/components/ColumnSnap";
+import { phoneColumns } from "@/lib/all-players";
 import { props, renderTable } from "./all-players-helpers";
 
 const css = readFileSync(path.resolve("app", "site.css"), "utf8");
@@ -43,5 +46,111 @@ describe("players tables on a phone (dashboard, club roster)", () => {
   it("fade the right edge while columns are still hidden there", () => {
     expect(css).toContain(".tw.scroll.more-r{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)");
     expect(css).toContain(".tw.more-r,.chartbox.more-r{-webkit-mask-image:linear-gradient(to right,var(--ink) calc(100% - 30px),transparent)");
+  });
+});
+
+const CONSISTENCY = ["Min PIR", "Max PIR", "Spread", "Above avg"];
+
+describe("the consistency columns on a phone", () => {
+  it("are the last four columns in phone order", () => {
+    expect(phoneColumns().slice(-4).map((c) => c.label)).toEqual(CONSISTENCY);
+  });
+
+  it("have no width rule of their own: no phone rule sizes a column by its place", () => {
+    expect(phone).not.toMatch(/#players-table[^{]*nth-(last-)?child[^{]*\{[^}]*width/);
+  });
+});
+
+describe("the players table's sideways swipe on a phone", () => {
+  it("snaps to whole columns, each lining up with the pinned Player column's right edge", () => {
+    expect(phoneRule("#all-players .players-scroll")).toBe("scroll-snap-type:x mandatory;scroll-padding-inline-start:var(--pin,0px)");
+    expect(phoneRule("#players-table th:not(:first-child)")).toBe("scroll-snap-align:start");
+  });
+
+  it("ends with room for the last column, so the swipe can stop on every column start", () => {
+    expect(phoneRule("#players-table")).toBe("padding-inline-end:var(--tail,0px)");
+  });
+
+  it("keeps a solid pinned Player column with a clear right edge that columns slide under", () => {
+    expect(css).toContain(".dt.sticky td:first-child{background:var(--card);");
+    expect(css).toMatch(/\.dt th\{background:var\(--tile\);/);
+    expect(phoneRule("#players-table td:first-child")).toBe(
+      "box-shadow:inset -1px 0 0 var(--line2),7px 0 9px -7px var(--line2)",
+    );
+    expect(phoneRule("#players-table thead th:first-child")).toBe(
+      "box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 24%,transparent),inset -1px 0 0 var(--line2),7px 0 9px -7px var(--line2)",
+    );
+  });
+});
+
+describe("the room after the last column", () => {
+  // A 100px pinned column, then columns starting 100px apart, in a box 250px wide: the swipe can
+  // stop at 0, 100, 200, ... (each column start minus the pinned width).
+  it("is what moves the scroll's end onto the next column start", () => {
+    expect(snapTail(100, [100, 200, 300, 400, 500], 330)).toBe(70);
+    expect(snapTail(100, [100, 200, 300, 400, 500], 300)).toBe(0);
+  });
+
+  it("is none when the table fits, or when no column start lies past the end", () => {
+    expect(snapTail(100, [100, 200], 0)).toBe(0);
+    expect(snapTail(100, [100, 200], -40)).toBe(0);
+    expect(snapTail(100, [100, 200], 150)).toBe(0);
+  });
+});
+
+describe("the measured pinned width and end room", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  /** A header cell's laid-out width: 172px for the pinned column, 60 to 90px for the others. */
+  const width = (cell: HTMLTableCellElement) => (cell.cellIndex === 0 ? 172 : 60 + (cell.cellIndex % 3) * 15);
+  const shownCells = (table: HTMLTableElement) => [...table.tHead!.rows[0].cells].filter((c) => !c.hidden);
+
+  /** Lays the table out from `width` in a 358px box, the end room added after the last column. */
+  function layOut() {
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      if (this instanceof HTMLTableCellElement) {
+        const cells = shownCells(this.closest("table")!);
+        const left = cells.slice(0, cells.indexOf(this)).reduce((sum, c) => sum + width(c), 0);
+        return DOMRect.fromRect({ x: left, width: width(this), height: 40 });
+      }
+      if (this instanceof HTMLTableElement) {
+        const tail = parseFloat(this.closest<HTMLElement>(".players-scroll")!.style.getPropertyValue("--tail")) || 0;
+        return DOMRect.fromRect({ width: shownCells(this).reduce((sum, c) => sum + width(c), 0) + tail, height: 400 });
+      }
+      return DOMRect.fromRect();
+    });
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains("players-scroll") ? 358 : 0;
+    });
+  }
+
+  /** The end room for the table as it is laid out now. */
+  function expectedTail(table: HTMLTableElement) {
+    const widths = shownCells(table).map(width);
+    const starts = widths.slice(1).map((_, i) => widths.slice(0, i + 1).reduce((a, b) => a + b, 0));
+    return snapTail(172, starts, widths.reduce((a, b) => a + b, 0) - 358);
+  }
+
+  it("sets the pinned width and the end room on the phone's scroll box, and updates them when the view changes", async () => {
+    layOut();
+    const v = renderTable(props(), 390);
+    const box = v.table().closest<HTMLElement>(".players-scroll")!;
+    expect(box.style.getPropertyValue("--pin")).toBe("172px");
+    const before = expectedTail(v.table());
+    expect(box.style.getPropertyValue("--tail")).toBe(`${before}px`);
+
+    await userEvent.setup().click(v.button(/^Fantasy analysis$/)!);
+
+    const after = expectedTail(v.table());
+    expect(after).not.toBe(before);
+    expect(box.style.getPropertyValue("--tail")).toBe(`${after}px`);
+  });
+
+  it("sets nothing on a desktop, where the table does not snap", () => {
+    layOut();
+    const v = renderTable(props(), 1280);
+    const box = v.table().closest<HTMLElement>(".players-scroll")!;
+    expect(box.style.getPropertyValue("--pin")).toBe("");
+    expect(box.style.getPropertyValue("--tail")).toBe("");
   });
 });

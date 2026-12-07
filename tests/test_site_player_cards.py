@@ -117,6 +117,36 @@ def test_above_average_counts_only_games_strictly_above_his_average(season, monk
     assert (cons["spread"], cons["above_average_pct"]) == (0.0, 0.0)
 
 
+def test_one_function_gives_min_max_spread_and_above_average_from_his_games_and_season_average():
+    pirs = [10.0, -2.0, 36.0, 14.0, 20.0, 8.0]
+    lines = [abass(r + 1, pir=p) for r, p in enumerate(pirs)]
+
+    got = player_cards.pir_consistency(lines, sum(pirs) / 6)
+
+    assert list(got) == ["min_pir", "max_pir", "spread", "above_average_pct"]
+    assert (got["min_pir"], got["max_pir"]) == (-2.0, 36.0)
+    assert got["spread"] == player_cards.spread(lines)
+    assert got["above_average_pct"] == pytest.approx(100 * 2 / 6)
+
+
+def test_with_fewer_than_5_games_the_function_gives_only_min_and_max_pir():
+    lines = [abass(r + 1, pir=p) for r, p in enumerate([7.0, 3.0, 12.0, 5.0])]
+
+    assert player_cards.pir_consistency(lines, 6.75) == {
+        "min_pir": 3.0, "max_pir": 12.0, "spread": None, "above_average_pct": None,
+    }
+
+
+@pytest.mark.parametrize("pirs", [[10.0, -2.0, 36.0, 14.0, 20.0, 8.0], [7.0, 3.0, 12.0, 5.0]])
+def test_the_player_page_and_his_all_players_row_show_the_same_four_numbers(season, monkeypatch, tmp_path, pirs):
+    out = run(season, monkeypatch, tmp_path, [abass(r + 1, pir=p) for r, p in enumerate(pirs)])
+
+    cons, listed = block(out, "consistency"), row(out)
+    assert [listed[k] for k in ("min_pir", "max_pir", "pir_spread", "above_average_pct")] == [
+        cons[k] for k in ("min_pir", "max_pir", "spread", "above_average_pct")
+    ]
+
+
 # ---- shooting ----
 
 
@@ -312,4 +342,7 @@ def test_the_committed_sample_has_the_four_blocks_and_agrees_with_its_all_player
         assert [doc["shooting"][k] for k in SHOOTING] == [listed_row[k] for k in SHOOTING]
         assert doc["splits"]["home"]["games"] + doc["splits"]["away"]["games"] == listed_row["games"]
         with_five += doc["consistency"]["captain_score"] is not None
+        assert [listed_row[k] for k in ("min_pir", "max_pir", "pir_spread", "above_average_pct")] == [
+            doc["consistency"][k] for k in ("min_pir", "max_pir", "spread", "above_average_pct")
+        ]
     assert with_five > 100

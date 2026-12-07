@@ -65,7 +65,11 @@
           "ceiling",
           "price_difference",
           "hit_rate_1x",
-          "hit_rate_1_5x"
+          "hit_rate_1_5x",
+          "min_pir",
+          "max_pir",
+          "pir_spread",
+          "above_average_pct"
         ],
         "properties": {
           "code": {
@@ -410,6 +414,31 @@
             "minimum": 0,
             "maximum": 100,
             "description": "Our Hit 1.5x: per cent of his games with fantasy points at or above 1.5 x his current credits. Null without credits."
+          },
+          "min_pir": {
+            "type": "number",
+            "description": "His lowest PIR in a game played. The same value as min_pir in the consistency block of his players/<slug>.json."
+          },
+          "max_pir": {
+            "type": "number",
+            "description": "His highest PIR in a game played. The same value as max_pir in the consistency block of his players/<slug>.json."
+          },
+          "pir_spread": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Standard deviation of his PIR over games played, dividing by the number of games; null with fewer than 5 games played. The same value as spread in the consistency block of his players/<slug>.json."
+          },
+          "above_average_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentage (0 to 100) of his games played with a PIR strictly above his season average PIR; null with fewer than 5 games played. The same value as above_average_pct in the consistency block of his players/<slug>.json."
           }
         }
       }

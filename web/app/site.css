@@ -585,15 +585,16 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 #players-table tbody tr.out .up-t{color:color-mix(in srgb,var(--green) 85%,var(--ink))}
 #players-table tbody tr.out .dn-t{color:color-mix(in srgb,var(--red-ink) 85%,var(--ink))}
 #players-table td.nextg{white-space:nowrap}
-/* The analysis view's 17 number columns (about 1170px at 7px padding) and a Player column capped at
-   220px, its tags wrapping under the name, fit the 1408px card at 1440px. */
+/* The analysis view's number columns at 7px padding and a Player column capped at 220px, its tags
+   wrapping under the name, keep its rows as short as the normal view's; at 1440px the table is wider
+   than its card and scrolls sideways to its last column. */
 @media (min-width:721px){
   #players-table[data-view="analysis"] th:not(:first-child),#players-table[data-view="analysis"] td:not(:first-child){padding-inline:7px}
   #players-table[data-view="analysis"] td:first-child .who{flex-wrap:wrap;row-gap:3px;max-width:220px;white-space:normal}
   /* As on a tablet: the name keeps the first line beside the star and photo, the tags wrap under it. */
   #players-table[data-view="analysis"] td:first-child .who>a{flex:1 1 calc(100% - 76px);min-width:0}
   /* A sort from the other view adds its column (about 60px): 5px padding and a 190px Player column
-     take back about 100px, so the table still fits. */
+     take back about 100px, so the table grows little. */
   #players-table[data-view="analysis"][data-extra] th:not(:first-child),#players-table[data-view="analysis"][data-extra] td:not(:first-child){padding-inline:5px}
   #players-table[data-view="analysis"][data-extra] td:first-child .who{max-width:190px}
 }
@@ -1324,6 +1325,17 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
   #players-table th:not(:first-child),#players-table td:not(:first-child),#roster-table th:not(:first-child),#roster-table td:not(:first-child){padding-inline:10px;white-space:nowrap}
   #players-table td,#roster-table td{border-bottom:1px solid var(--line2)}
   #players-table thead th,#roster-table thead th{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 24%,transparent)}
+  /* The dashboard table's swipe stops on whole columns: each column start meets the pinned Player
+     column's right edge (--pin), and room after the last column (--tail) makes the end such a stop
+     too, so the first column beside the pinned one is never half hidden. components/ColumnSnap
+     measures both. */
+  #all-players .players-scroll{scroll-snap-type:x mandatory;scroll-padding-inline-start:var(--pin,0px)}
+  #players-table th:not(:first-child){scroll-snap-align:start}
+  #players-table{padding-inline-end:var(--tail,0px)}
+  /* The pinned column (solid: .dt.sticky td:first-child, .dt th) gets a clear right edge, so the
+     columns visibly slide under it. */
+  #players-table td:first-child{box-shadow:inset -1px 0 0 var(--line2),7px 0 9px -7px var(--line2)}
+  #players-table thead th:first-child{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 24%,transparent),inset -1px 0 0 var(--line2),7px 0 9px -7px var(--line2)}
 }
 
 /* ---- match page (match.html): header card, full-width tab bar, two-sided cards ---- */

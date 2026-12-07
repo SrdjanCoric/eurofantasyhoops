@@ -29,8 +29,8 @@ type NumberColumn = {
   decimals: number;
   /** "bold": Fantasy pts and PIR in bold, as in the mock-up, unless sorted (the sorted column's cells are tinted instead). */
   look?: "bold";
-  /** "signed": always with a sign, green or red away from zero; "percent": a whole percent. */
-  format?: "signed" | "percent";
+  /** "signed": always with a sign, green or red away from zero; "percent": a whole percent; "spread": "±" before the number. */
+  format?: "signed" | "percent" | "spread";
 };
 /** The Next 5 column: a row of difficulty chips. */
 type ChipsColumn = { key: "sched"; label: string; title: string; view: "analysis" };
@@ -121,6 +121,10 @@ const ALL_COLUMNS: Column[] = [
     ...analysis("x15", "hit_rate_1_5x"),
     format: "percent",
   },
+  { ...analysis("minp", "min_pir"), decimals: 0 },
+  { ...analysis("maxp", "max_pir"), decimals: 0 },
+  { ...analysis("spr", "pir_spread"), format: "spread" },
+  { ...analysis("abv", "above_average_pct"), format: "percent" },
 ];
 
 /** The columns the table shows: Next 5 (difficulty chips) only while predictions are shown. */
@@ -174,8 +178,8 @@ export function phoneColumns(): Column[] {
   return [...lead, ...COLUMNS.filter((c) => !PHONE_LEAD.includes(c.key))];
 }
 
-/** The columns sorted A to Z (Next 5: easiest first; Next game: soonest first) on the first click; every other column goes high to low first. */
-const LOW_FIRST: ColumnKey[] = ["name", "pos", "club", "sched", "next"];
+/** The columns sorted A to Z (Next 5: easiest first; Next game: soonest first; Spread: steadiest first) on the first click; every other column goes high to low first. */
+const LOW_FIRST: ColumnKey[] = ["name", "pos", "club", "sched", "next", "spr"];
 
 export type Direction = "descending" | "ascending";
 export type Sort = { key: ColumnKey; direction: Direction };
@@ -314,11 +318,13 @@ export function nextGameText(game: NextGame | null, weekday: (iso: string) => st
 
 /**
  * A number cell as shown: rounded to the column's decimals, always signed for a "signed" column,
- * a whole percent for a "percent" column, or a dash when there is no value.
+ * a whole percent for a "percent" column, "±" before a "spread" column's number, or a dash when
+ * there is no value.
  */
 export function cellText(column: NumberColumn, row: TableRow): string {
   const value = column.value(row);
   if (column.format === "percent") return percentText(value, 0);
+  if (column.format === "spread") return value === null ? MISSING : t("compare.spread", { value: decimalText(value, column.decimals) });
   // A signed cell shows "+0.0" when it rounds to zero, unlike signedText.
   const shown = decimalText(value, column.decimals);
   return column.format === "signed" && value !== null && !shown.startsWith(MINUS) ? `+${shown}` : shown;

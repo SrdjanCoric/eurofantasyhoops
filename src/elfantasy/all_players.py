@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Iterable
 
-from . import fantasy_analysis, tags_and_roles
+from . import fantasy_analysis, player_cards, tags_and_roles
 from .fantasy_join import FantasyValues
 from .gamelog import Line, TeamTotal
 from .site_status import _name_key
@@ -58,6 +58,8 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
     season_minutes = total(lambda l: l.minutes)
     last5 = _mean(fantasy[-5:])
     per30 = lambda number: per_game(number) / minutes * 30
+    pir = per_game(lambda l: l.pir)
+    consistency = player_cards.pir_consistency(played, pir)
     role = tags_and_roles.role(
         games=count, minutes=minutes, pts30=per30(lambda l: l.points), ast30=per30(lambda l: l.assists),
         reb30=per30(lambda l: l.rebounds), three_share=three_tried / shots if shots else 0.0,
@@ -80,7 +82,7 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
             None if tags_and_roles.small_sample(count) or not season_minutes else sum(fantasy) / season_minutes * 30
         ),
         "minutes": minutes,
-        "pir": per_game(lambda l: l.pir),
+        "pir": pir,
         "points": per_game(lambda l: l.points),
         "rebounds": per_game(lambda l: l.rebounds),
         "off_rebounds": per_game(lambda l: l.offensive_rebounds),
@@ -112,6 +114,10 @@ def _row(player: dict, played: list[Line], values: FantasyValues, next_tipoff: s
         **fantasy_analysis.recent(played, club_last3),
         "ceiling": fantasy_analysis.ceiling(fantasy),
         **fantasy_analysis.value(fantasy, price),
+        "min_pir": consistency["min_pir"],
+        "max_pir": consistency["max_pir"],
+        "pir_spread": consistency["spread"],
+        "above_average_pct": consistency["above_average_pct"],
     }
 
 

@@ -1,8 +1,10 @@
+import { within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import AllPlayers from "@/components/AllPlayers";
-import type { AllPlayersProps } from "@/lib/all-players";
+import { PICKABLE_COLUMNS, type AllPlayersProps } from "@/lib/all-players";
+import { t } from "@/lib/text";
 import type { SiteData } from "@/lib/site-data";
 import { props, renderTable, small } from "./all-players-helpers";
 import { hintText } from "./hint-helpers";
@@ -16,8 +18,10 @@ const BOTH = ["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last
 const STATS_HEADERS = BOTH;
 const ANALYSIS_HEADERS = [
   ...BOTH, "Next 5", "Opp D", "GP", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×",
+  "Min PIR", "Max PIR", "Spread", "Above avg",
 ];
-const NEW_HEADERS = ["Next 5", "Opp D", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×"];
+const CONSISTENCY_HEADERS = ["Min PIR", "Max PIR", "Spread", "Above avg"];
+const NEW_HEADERS = ["Next 5", "Opp D", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×", ...CONSISTENCY_HEADERS];
 const TITLES: Record<string, string> = {
   "Next 5": "Next five opponents. Green is easier, red is harder",
   "Opp D": "Fantasy points a regular (10+ minutes) at his position scores against the next opponent. Lower is harder",
@@ -28,9 +32,13 @@ const TITLES: Record<string, string> = {
   Diff: "Fantasy points minus price",
   "Hit 1×": "Share of games where his fantasy points reached his price",
   "Hit 1.5×": "Share of games where his fantasy points reached 1.5 times his price",
+  "Min PIR": "His lowest PIR in a game this season",
+  "Max PIR": "His highest PIR in a game this season",
+  Spread: "How far his PIR swings from game to game (±); needs 5 games",
+  "Above avg": "Share of his games with a PIR above his season average; needs 5 games",
 };
 const STATS_LINE = "per-game averages · fantasy points as the fantasy game scores them";
-const ANALYSIS_LINE = "schedule, form and value measures built from fantasy points";
+const ANALYSIS_LINE = "schedule, form and value measures built from fantasy points, and PIR consistency";
 
 /** True when neither the element nor anything around it carries `hidden`. */
 const shown = (el: Element | null) => el !== null && el.closest("[hidden]") === null;
@@ -175,6 +183,10 @@ describe("the Fantasy analysis button", () => {
     expect(v.rows()[0].querySelector(".star")).not.toBeNull();
   });
 
+  it("words the count line without predictions as form and value measures and PIR consistency", () => {
+    expect(t("players.analysisLine")).toBe("form and value measures built from fantasy points, and PIR consistency");
+  });
+
   it("is in the built page with both column sets; the analysis set, the note and the pressed state are off", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
@@ -289,6 +301,29 @@ describe("the analysis numbers", () => {
     expect([0, 1, 2].map((i) => tone(i, "Diff"))).toEqual(["up-t", "dn-t", ""]);
   });
 
+  it("shows Min PIR and Max PIR as whole numbers, Spread with ± and one decimal, Above avg as a whole percent", async () => {
+    const p = small(3, (r, i) => {
+      Object.assign(r, [
+        { min_pir: 7, max_pir: 41, pir_spread: 8.649, above_average_pct: 40 },
+        { min_pir: -6, max_pir: 40, pir_spread: 11.75, above_average_pct: 46.67 },
+        { min_pir: 0, max_pir: 0, pir_spread: 0, above_average_pct: 0 },
+      ][i]);
+    });
+    const v = renderAnalysis(p);
+    await userEvent.setup().click(v.toggle());
+    expect(v.column("Min PIR")).toEqual(["7", "−6", "0"]);
+    expect(v.column("Max PIR")).toEqual(["41", "40", "0"]);
+    expect(v.column("Spread")).toEqual(["±8.6", "±11.8", "±0.0"]);
+    expect(v.column("Above avg")).toEqual(["40%", "47%", "0%"]);
+  });
+
+  it("shows a dash for Spread and Above avg under 5 games, while Min PIR and Max PIR keep their values", async () => {
+    const p = small(1, (r) => Object.assign(r, { min_pir: 3, max_pir: 12, pir_spread: null, above_average_pct: null }));
+    const v = renderAnalysis(p);
+    await userEvent.setup().click(v.toggle());
+    expect(CONSISTENCY_HEADERS.map((label) => v.column(label)[0])).toEqual(["3", "12", "–", "–"]);
+  });
+
   it("shows a dash for every missing analysis number", async () => {
     const p = small(1, (r) =>
       Object.assign(r, { minutes_last3: null, last3_change: null, ceiling: null, usage_pct: null, price_difference: null, hit_rate_1x: null, hit_rate_1_5x: null }),
@@ -312,6 +347,46 @@ describe("sorting in the analysis view", () => {
       expect(v.names()).toEqual(["P3", "P4", "P1", "P2"]);
       expect(v.headers()[v.index(label)]).toHaveAttribute("aria-sort", "descending");
     }
+  });
+
+  it("sorts Min PIR, Max PIR and Above avg high to low first, and back on a second click", async () => {
+    // Min PIR and Max PIR are never missing in the data, so P2 has the lowest of each instead.
+    const p = small(4, (r, i) => Object.assign(r, { min_pir: [5, -9, 20, 10][i], max_pir: [5, -9, 20, 10][i], above_average_pct: [5, null, 20, 10][i] }));
+    const v = renderAnalysis(p);
+    const user = userEvent.setup();
+    await user.click(v.toggle());
+    for (const label of ["Min PIR", "Max PIR", "Above avg"]) {
+      await user.click(v.headers()[v.index(label)]);
+      expect(v.names()).toEqual(["P3", "P4", "P1", "P2"]);
+      expect(v.headers()[v.index(label)]).toHaveAttribute("aria-sort", "descending");
+      await user.click(v.headers()[v.index(label)]);
+      expect(v.names()).toEqual(label === "Above avg" ? ["P1", "P4", "P3", "P2"] : ["P2", "P1", "P4", "P3"]);
+      expect(v.headers()[v.index(label)]).toHaveAttribute("aria-sort", "ascending");
+    }
+  });
+
+  it("sorts Spread low to high first (steadiest first), and back on a second click, dashes last", async () => {
+    const p = small(4, (r, i) => (r.pir_spread = [5, null, 20, 10][i]));
+    const v = renderAnalysis(p);
+    const user = userEvent.setup();
+    await user.click(v.toggle());
+    await user.click(v.headers()[v.index("Spread")]);
+    expect(v.names()).toEqual(["P1", "P4", "P3", "P2"]);
+    expect(v.headers()[v.index("Spread")]).toHaveAttribute("aria-sort", "ascending");
+    await user.click(v.headers()[v.index("Spread")]);
+    expect(v.names()).toEqual(["P3", "P4", "P1", "P2"]);
+    expect(v.headers()[v.index("Spread")]).toHaveAttribute("aria-sort", "descending");
+  });
+
+  it("offers the four consistency columns neither in the Sort by menu nor in the normal view's Columns picker", async () => {
+    const v = renderAnalysis();
+    await userEvent.setup().click(within(v.section()).getByRole("button", { name: "Columns" }));
+    expect(within(v.section()).getAllByRole("checkbox").length).toBeGreaterThan(0);
+    for (const label of CONSISTENCY_HEADERS) expect(within(v.section()).queryByRole("checkbox", { name: label })).toBeNull();
+    const sortOptions = [...v.picker("Sort by")!.options].map((o) => o.textContent ?? "");
+    for (const label of CONSISTENCY_HEADERS) expect(sortOptions.filter((o) => o.includes(label))).toEqual([]);
+    expect(sortOptions.filter((o) => /PIR consistency|spread|above avg|min pir|max pir/i.test(o))).toEqual([]);
+    for (const label of CONSISTENCY_HEADERS) expect(PICKABLE_COLUMNS.map((c) => c.label)).not.toContain(label);
   });
 
   it("sorts Opp D high to low first, dashes last", async () => {

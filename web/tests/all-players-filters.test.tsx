@@ -257,6 +257,39 @@ describe("the Sort by picker", () => {
     }
   });
 
+  it("on a phone, scrolls the picked sort's column to start at the pinned column's edge, a snap stop, not to its right edge", async () => {
+    const MARGIN = 16;
+    const visibleIndex = (el: HTMLElement) => [...el.parentElement!.children].slice(0, (el as HTMLTableCellElement).cellIndex).filter((c) => !(c as HTMLElement).hidden).length;
+    const scroller = (el: HTMLElement) => el.closest(".players-scroll") as HTMLElement;
+    const rect = (left: number, width: number) => ({ left, right: left + width, width, top: 0, bottom: 0, height: 0, x: left, y: 0, toJSON: () => ({}) });
+    const geometry = {
+      clientWidth: { get(this: HTMLElement) { return this.classList.contains("players-scroll") ? 400 : 0; } },
+      getBoundingClientRect: {
+        value(this: HTMLElement) {
+          if (this.classList.contains("players-scroll")) return rect(MARGIN, 400);
+          if (this.tagName !== "TH") return rect(0, 0);
+          const i = visibleIndex(this);
+          return rect(i === 0 ? MARGIN : MARGIN + i * 100 - scroller(this).scrollLeft, 100);
+        },
+      },
+    };
+    const saved = Object.fromEntries(Object.keys(geometry).map((k) => [k, Object.getOwnPropertyDescriptor(HTMLElement.prototype, k) ?? Object.getOwnPropertyDescriptor(Element.prototype, k)]));
+    Object.defineProperties(HTMLElement.prototype, Object.fromEntries(Object.entries(geometry).map(([k, v]) => [k, { ...v, configurable: true }])));
+    try {
+      const { picker, header, section } = renderTable(small(3), 390);
+      const box = section().querySelector(".players-scroll") as HTMLElement;
+      const user = userEvent.setup();
+      await user.selectOptions(picker("Sort by")!, "Sort: TS%");
+      expect(header("TS%").getBoundingClientRect().left).toBe(MARGIN + 100);
+      expect(box.scrollLeft).toBeGreaterThan(0);
+    } finally {
+      for (const [k, d] of Object.entries(saved)) {
+        if (d) Object.defineProperty(HTMLElement.prototype, k, d);
+        else delete (HTMLElement.prototype as unknown as Record<string, unknown>)[k];
+      }
+    }
+  });
+
   it("marks the table when a sort adds a column from the other view, so the stylesheet can make room", async () => {
     const { picker, table, button } = renderTable(small(3));
     const user = userEvent.setup();

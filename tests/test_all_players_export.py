@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import dataclasses
 import json
+import statistics
 
 import jsonschema
 import pytest
@@ -37,7 +38,11 @@ FIELDS = [
     "three_pct", "ft_made", "ft_attempted", "ft_pct", "true_shooting_pct", "effective_fg_pct",
     "next_tipoff", "status", "consistency", "small_sample", "role", "usage_pct", "minutes_last3",
     "starts_last3", "last3_change", "ceiling", "price_difference", "hit_rate_1x", "hit_rate_1_5x",
+    "min_pir", "max_pir", "pir_spread", "above_average_pct",
 ]
+
+#: The PIR consistency fields, the player page's Consistency card numbers.
+CONSISTENCY = ["min_pir", "max_pir", "pir_spread", "above_average_pct"]
 
 
 # --- The builder ----------------------------------------------------------------------------
@@ -352,6 +357,24 @@ def test_the_status_is_out_or_doubtful_from_the_injury_list_and_null_otherwise(s
     assert row(doc, "B")["status"] is None
 
 
+def test_min_max_spread_and_above_average_come_from_his_pir_in_games_played():
+    pirs = [10.0, -2.0, 36.0, 14.0, 20.0, 8.0]
+    lines = [line("A", g + 1, pir=p) for g, p in enumerate(pirs)] + [line("A", 7, minutes=0.0, pir=-30.0)]
+
+    r = row(build(lines, [player("A")]), "A")
+
+    assert (r["min_pir"], r["max_pir"]) == (-2.0, 36.0)
+    assert r["pir_spread"] == pytest.approx(statistics.pstdev(pirs))
+    # The season average PIR is 14.33: 36 and 20 are strictly above it.
+    assert r["above_average_pct"] == pytest.approx(100 * 2 / 6)
+
+
+def test_with_fewer_than_5_games_spread_and_above_average_are_null_but_min_and_max_are_given():
+    r = row(build([line("A", g + 1, pir=p) for g, p in enumerate([7.0, 3.0, 12.0, 5.0])], [player("A")]), "A")
+
+    assert [r[k] for k in CONSISTENCY] == [3.0, 12.0, None, None]
+
+
 def test_the_built_file_passes_its_schema_with_nulls_where_data_is_missing():
     lines = [line("A", 1), line("B", 1)]
     players = [player("A", position=None, fantasy_id=None), player("B")]
@@ -418,6 +441,13 @@ def _full_doc() -> dict:
         (lambda d: d["players"][0].update(hit_rate_1x=-1), "$.players[0].hit_rate_1x"),
         (lambda d: d["players"][0].update(hit_rate_1_5x=101), "$.players[0].hit_rate_1_5x"),
         (lambda d: d["players"][0].update(hit_rate_1_5x=-1), "$.players[0].hit_rate_1_5x"),
+        *[(lambda d, f=f: d["players"][0].pop(f), "$.players[0]") for f in CONSISTENCY],
+        *[(lambda d, f=f: d["players"][0].update({f: "1.5"}), f"$.players[0].{f}") for f in CONSISTENCY],
+        (lambda d: d["players"][0].update(min_pir=None), "$.players[0].min_pir"),
+        (lambda d: d["players"][0].update(max_pir=None), "$.players[0].max_pir"),
+        (lambda d: d["players"][0].update(pir_spread=-1), "$.players[0].pir_spread"),
+        (lambda d: d["players"][0].update(above_average_pct=101), "$.players[0].above_average_pct"),
+        (lambda d: d["players"][0].update(above_average_pct=-1), "$.players[0].above_average_pct"),
     ],
 )
 def test_the_all_players_schema_is_strict(edit, where):
@@ -435,7 +465,7 @@ def test_the_schema_allows_null_where_data_can_be_missing():
     doc["players"][0].update(position=None, fantasy_id=None, credits=None, ownership_pct=None,
                              points_per_credit=None, last5_per_credit=None, fantasy_points_per_30=None,
                              next_tipoff=None, status=None, role=None,
-                             usage_pct=None, **{f: None for f in ANALYSIS})
+                             usage_pct=None, pir_spread=None, above_average_pct=None, **{f: None for f in ANALYSIS})
 
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
 

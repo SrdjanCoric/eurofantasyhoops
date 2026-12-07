@@ -258,8 +258,8 @@ export const EN = {
   "players.countOf": "{shown} of {count} players",
   "players.headLine": "{count} · {line} · click a column to sort",
   "players.statsLine": "per-game averages · fantasy points as the fantasy game scores them",
-  "players.analysisLinePredictions": "schedule, form and value measures built from fantasy points",
-  "players.analysisLine": "form and value measures built from fantasy points",
+  "players.analysisLinePredictions": "schedule, form and value measures built from fantasy points, and PIR consistency",
+  "players.analysisLine": "form and value measures built from fantasy points, and PIR consistency",
   "players.follow": "Follow {name}",
   "players.smallSample": "Small sample",
   "players.left": "left",
@@ -372,6 +372,14 @@ export const EN = {
   "col.x1.title": "Share of games where his fantasy points reached his price",
   "col.x15": "Hit 1.5×",
   "col.x15.title": "Share of games where his fantasy points reached 1.5 times his price",
+  "col.minp": "Min PIR",
+  "col.minp.title": "His lowest PIR in a game this season",
+  "col.maxp": "Max PIR",
+  "col.maxp.title": "His highest PIR in a game this season",
+  "col.spr": "Spread",
+  "col.spr.title": "How far his PIR swings from game to game (±); needs 5 games",
+  "col.abv": "Above avg",
+  "col.abv.title": "Share of his games with a PIR above his season average; needs 5 games",
 
   // All players filter bar
   "filters.searchShort": "Search",
@@ -537,6 +545,14 @@ export const EN = {
   "gloss.x1.text": "Share of his games where his fantasy points reached his price.",
   "gloss.x15": "Hit 1.5×",
   "gloss.x15.text": "Share of his games where his fantasy points reached one and a half times his price.",
+  "gloss.minp": "Min PIR",
+  "gloss.minp.text": "His lowest PIR in a single game this season.",
+  "gloss.maxp": "Max PIR",
+  "gloss.maxp.text": "His highest PIR in a single game this season.",
+  "gloss.spr": "Spread",
+  "gloss.spr.text": "How far his PIR swings from game to game: the standard deviation of his PIR over his games. Needs 5 games.",
+  "gloss.abv": "Above avg",
+  "gloss.abv.text": "Share of his games with a PIR above his season average. Needs 5 games.",
 
   // Injury notes, written from the parts the site data gives (lib/injury-note). A body part alone is
   // the source's injury field; "{part} injury." is a body part read from the source's words.

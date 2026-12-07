@@ -30,7 +30,7 @@ const GROUPS: [heading: Heading, ids: EntryId[]][] = [
   ["glossary.fantasy", ["pos", "cr", "fpt", "f3", "f5", "val", "v5", "f30", "own", "next", "status"]],
   ["glossary.box", ["gp", "min", "pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "to", "pf", "fd", "sl3"]],
   ["glossary.shooting", ["pps", "m2", "a2", "p2", "m3", "a3", "p3", "ftm", "fta", "ftp", "ts", "efg"]],
-  ["glossary.analysis", ["sched", "odb", "minl3", "dl3", "fpi", "usg", "diff", "x1", "x15"]],
+  ["glossary.analysis", ["sched", "odb", "minl3", "dl3", "fpi", "usg", "diff", "x1", "x15", "minp", "maxp", "spr", "abv"]],
 ];
 
 /** The glossary as shown: without Next 5 while predictions are hidden. */

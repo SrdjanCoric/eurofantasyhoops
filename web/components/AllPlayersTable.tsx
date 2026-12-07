@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import AllPlayersFilters from "@/components/AllPlayersFilters";
 import ClubCrest from "@/components/ClubCrest";
+import { useColumnSnap } from "@/components/ColumnSnap";
 import DefenceVsPosition from "@/components/DefenceVsPosition";
 import FollowSaveError from "@/components/FollowSaveError";
 import Glossary from "@/components/Glossary";
@@ -238,6 +239,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   // The table scrolls inside its card, its header pinned and its bottom edge faded while rows hide below.
   const box = useRef<HTMLDivElement>(null);
   useScrollEdges(box);
+  useColumnSnap(box, phone);
 
   useEffect(() => setPicked(new Set(readPickedColumns())), []);
 
@@ -291,7 +293,9 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
     const cell = th.getBoundingClientRect();
     const pinnedEnd = first ? first.getBoundingClientRect().right : frame.left;
     const boxEnd = frame.left + scroller.clientLeft + scroller.clientWidth;
-    if (cell.left < pinnedEnd) scroller.scrollLeft = Math.max(0, scroller.scrollLeft + cell.left - pinnedEnd);
+    // On a phone only column starts are snap stops: a right-edge fit would be snapped back and cut the column off.
+    const hiddenLeft = cell.left < pinnedEnd;
+    if (hiddenLeft || (phone && cell.right > boxEnd)) scroller.scrollLeft = Math.max(0, scroller.scrollLeft + cell.left - pinnedEnd);
     else if (cell.right > boxEnd) scroller.scrollLeft = scroller.scrollLeft + cell.right - boxEnd;
   }, [sort]);
   const press = (key: string) =>

@@ -59,19 +59,29 @@ def spread(played: list[Line]) -> float | None:
     return statistics.pstdev(pirs) if len(pirs) >= MIN_GAMES else None
 
 
+def pir_consistency(played: list[Line], season_pir: float) -> dict:
+    """``min_pir``, ``max_pir``, ``spread`` and ``above_average_pct`` from his games played (at least one)
+    and his season average PIR; the last two are None with fewer than :data:`MIN_GAMES`.
+
+    The player page's Consistency card and his ``all-players.json`` row both call this, so the two
+    pages show one computation.
+    """
+    pirs = [line.pir for line in played]
+    enough = len(pirs) >= MIN_GAMES
+    return {
+        "min_pir": min(pirs),
+        "max_pir": max(pirs),
+        "spread": spread(played),
+        "above_average_pct": 100 * sum(p > season_pir for p in pirs) / len(pirs) if enough else None,
+    }
+
+
 def _consistency(played: list[Line], row: dict | None) -> dict:
     if row is None:
         return dict.fromkeys(("captain_score", "min_pir", "max_pir", "spread", "above_average_pct"))
-    pirs = [line.pir for line in played]
-    enough = len(pirs) >= MIN_GAMES
-    sd = spread(played)
-    return {
-        "captain_score": row["fantasy_points"] - sd / 2 if enough else None,
-        "min_pir": min(pirs),
-        "max_pir": max(pirs),
-        "spread": sd,
-        "above_average_pct": 100 * sum(p > row["pir"] for p in pirs) / len(pirs) if enough else None,
-    }
+    four = pir_consistency(played, row["pir"])
+    sd = four["spread"]
+    return {"captain_score": row["fantasy_points"] - sd / 2 if sd is not None else None, **four}
 
 
 def _split(games: list[Line]) -> dict:
