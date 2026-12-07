@@ -25,9 +25,10 @@ afterEach(() => {
 describe("the language menu", () => {
   it("lists English and every finished language, each opening this same page in that language", () => {
     const { container } = render(<LanguageMenu />);
-    expect(SITE_LANGS).toEqual(["en", "sr"]);
+    expect(SITE_LANGS).toEqual(["en", "es", "sr"]);
     expect(linksOf(container)).toEqual([
       ["English", "/player/moses-wright/", "en"],
+      ["Español", "/es/player/moses-wright/", "es"],
       ["Srpski", "/sr/player/moses-wright/", "sr"],
     ]);
     expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "true");
@@ -38,13 +39,13 @@ describe("the language menu", () => {
   it("adds the closing slash the site's paths carry", () => {
     nav.pathname = "/injuries";
     const { container } = render(<LanguageMenu />);
-    expect(linksOf(container).map(([, href]) => href)).toEqual(["/injuries/", "/sr/injuries/"]);
+    expect(linksOf(container).map(([, href]) => href)).toEqual(["/injuries/", "/es/injuries/", "/sr/injuries/"]);
   });
 
   it("on the not-found page links each language's dashboard, never an address that does not exist", () => {
     nav.pathname = "/no-such-page/";
     const { container } = render(<LanguageMenu home />);
-    expect(linksOf(container).map(([, href]) => href)).toEqual(["/", "/sr/"]);
+    expect(linksOf(container).map(([, href]) => href)).toEqual(["/", "/es/", "/sr/"]);
   });
 
   it("in the Serbian build reads the path without its /sr prefix and marks Serbian as the current language", async () => {
@@ -55,10 +56,28 @@ describe("the language menu", () => {
     const { container } = render(<Menu />);
     expect(linksOf(container)).toEqual([
       ["English", "/club/bas/", "en"],
+      ["Español", "/es/club/bas/", "es"],
       ["Srpski", "/sr/club/bas/", "sr"],
     ]);
     expect(within(container).getByRole("link", { name: "Srpski" })).toHaveAttribute("aria-current", "true");
     expect(container.querySelector("summary")).toHaveAttribute("aria-label", "Jezik");
+  });
+
+  it("in the Spanish build reads the path without its /es prefix, shows ES and marks Spanish as the current language", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "es");
+    vi.resetModules();
+    const Menu = (await import("@/components/LanguageMenu")).default as ComponentType;
+    nav.pathname = "/injuries/";
+    const { container } = render(<Menu />);
+    expect(linksOf(container)).toEqual([
+      ["English", "/injuries/", "en"],
+      ["Español", "/es/injuries/", "es"],
+      ["Srpski", "/sr/injuries/", "sr"],
+    ]);
+    expect(within(container).getByRole("link", { name: "Español" })).toHaveAttribute("aria-current", "true");
+    expect(within(container).getByRole("link", { name: "English" })).not.toHaveAttribute("aria-current");
+    expect(container.querySelector("summary")).toHaveAttribute("aria-label", "Idioma");
+    expect(container.querySelector("summary")?.textContent).toBe("ES");
   });
 
   it("is plain links: no redirect, and nothing is saved in the browser when it is opened or used", () => {
@@ -85,20 +104,24 @@ describe("the language menu", () => {
 });
 
 describe("telling search engines about every language", () => {
-  it("says the page's language in <html lang>: en in the English build, sr in the Serbian build", async () => {
+  it("says the page's language in <html lang>: en in the English build, es and sr in the Spanish and Serbian builds", async () => {
     const english = (await import("@/app/(site)/layout")).default as (props: { children: ReactNode }) => ReactNode;
     expect(renderToStaticMarkup(<>{english({ children: null })}</>)).toMatch(/^<html lang="en"/);
     vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "sr");
     vi.resetModules();
     const serbian = (await import("@/app/(site)/layout")).default as (props: { children: ReactNode }) => ReactNode;
     expect(renderToStaticMarkup(<>{serbian({ children: null })}</>)).toMatch(/^<html lang="sr"/);
+    vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "es");
+    vi.resetModules();
+    const spanish = (await import("@/app/(site)/layout")).default as (props: { children: ReactNode }) => ReactNode;
+    expect(renderToStaticMarkup(<>{spanish({ children: null })}</>)).toMatch(/^<html lang="es"/);
   });
 
   it("links each page to the same page in every finished language, with English as x-default", async () => {
     const meta = pageMetadata({ title: "T", description: "D", path: "/club/bas/" });
     expect(meta.alternates).toEqual({
       canonical: `${SITE}/club/bas/`,
-      languages: { en: `${SITE}/club/bas/`, sr: `${SITE}/sr/club/bas/`, "x-default": `${SITE}/club/bas/` },
+      languages: { en: `${SITE}/club/bas/`, es: `${SITE}/es/club/bas/`, sr: `${SITE}/sr/club/bas/`, "x-default": `${SITE}/club/bas/` },
     });
     vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "sr");
     vi.resetModules();
@@ -107,6 +130,11 @@ describe("telling search engines about every language", () => {
     expect(sr.alternates?.canonical).toBe(`${SITE}/sr/club/bas/`);
     expect(sr.alternates?.languages).toEqual(meta.alternates?.languages);
     expect((sr.openGraph as { url?: string }).url).toBe(`${SITE}/sr/club/bas/`);
+    vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "es");
+    vi.resetModules();
+    const spanish = (await import("@/lib/page-meta")).pageMetadata({ title: "T", description: "D", path: "/club/bas/" });
+    expect(spanish.alternates?.canonical).toBe(`${SITE}/es/club/bas/`);
+    expect(spanish.alternates?.languages).toEqual(meta.alternates?.languages);
   });
 
   it("lists every language version in the sitemap, each with its other languages", () => {
@@ -115,10 +143,14 @@ describe("telling search engines about every language", () => {
     expect(urls).toContain(`${SITE}/injuries/`);
     expect(urls).toContain(`${SITE}/sr/injuries/`);
     expect(urls).toContain(`${SITE}/sr/`);
-    expect(urls.filter((u) => u.startsWith(`${SITE}/sr/`))).toHaveLength(urls.length / 2);
+    expect(urls).toContain(`${SITE}/es/injuries/`);
+    expect(urls).toContain(`${SITE}/es/`);
+    expect(urls.filter((u) => u.startsWith(`${SITE}/sr/`))).toHaveLength(urls.length / 3);
+    expect(urls.filter((u) => u.startsWith(`${SITE}/es/`))).toHaveLength(urls.length / 3);
     const serbian = entries.find((e) => e.url === `${SITE}/sr/player/moses-wright/`);
     expect(serbian?.alternates?.languages).toEqual({
       en: pageUrl("/player/moses-wright/", "en"),
+      es: pageUrl("/player/moses-wright/", "es"),
       sr: pageUrl("/player/moses-wright/", "sr"),
       "x-default": pageUrl("/player/moses-wright/", "en"),
     });

@@ -40,8 +40,9 @@ export function signedText(value: Maybe, digits = 1, lang: Lang = SITE_LANG): st
   return shown.startsWith(MINUS) || shown === decimalText(0, digits, lang) ? shown : `+${shown}`;
 }
 
-/** "1st", "22nd" in English; "1." elsewhere until the language tasks give each its own form. */
+/** "1st", "22nd" in English; "1.º" in Spanish (a place, "puesto", is masculine); "1." elsewhere. */
 export function ordinalText(n: number, lang: Lang = SITE_LANG): string {
+  if (lang === "es") return `${n}.º`;
   if (lang !== "en") return `${n}.`;
   const tens = n % 100;
   if (tens >= 11 && tens <= 13) return `${n}th`;
@@ -157,11 +158,16 @@ export function calendarDayText(day: string, withYear: boolean, lang: Lang = SIT
   return `${Number(day.slice(8, 10))} ${month}${withYear ? ` ${day.slice(0, 4)}` : ""}`;
 }
 
+/** "5 de diciembre", "5 de diciembre de 2027": a day as a Spanish sentence names it, with "de" before the full month and the year. */
+const spanishDay = (day: number, month: number, year: string | null) => `${day} de ${monthName(month, "es")}${year === null ? "" : ` de ${year}`}`;
+
 /**
  * A calendar day ("2026-12-05") as a running sentence names it: Serbian writes the full month in the
- * genitive ("5. decembra", "5. decembra 2027"); every other language as `calendarDayText`.
+ * genitive ("5. decembra", "5. decembra 2027"), Spanish the full month after "de" ("5 de diciembre",
+ * "5 de diciembre de 2027"); every other language as `calendarDayText`.
  */
 export function sentenceDayText(day: string, withYear: boolean, lang: Lang = SITE_LANG): string {
+  if (lang === "es") return spanishDay(Number(day.slice(8, 10)), Number(day.slice(5, 7)) - 1, withYear ? day.slice(0, 4) : null);
   if (lang !== "sr") return calendarDayText(day, withYear, lang);
   const month = monthInSentence(Number(day.slice(5, 7)) - 1, lang);
   return `${Number(day.slice(8, 10))}. ${month}${withYear ? ` ${day.slice(0, 4)}.` : ""}`;
@@ -179,10 +185,15 @@ export function longDateText(iso: string, lang: Lang = SITE_LANG, timeZone?: str
 
 /**
  * A day and time in `timeZone` as a sentence names them: Serbian "7. decembra u 12:23", with the year
- * "7. decembra 2026. u 12:23"; other languages as their compact form ("Mon 7 Dec 12:23", with the
- * year "7 Dec 2026, 12:23").
+ * "7. decembra 2026. u 12:23"; Spanish "7 de diciembre, 12:23", with the year "7 de diciembre de
+ * 2026, 12:23"; other languages as their compact form ("Mon 7 Dec 12:23", with the year "7 Dec 2026,
+ * 12:23").
  */
 export function sentenceMomentText(iso: string, withYear: boolean, lang: Lang = SITE_LANG, timeZone?: string): string {
+  if (lang === "es") {
+    const part = parts(iso, lang, timeZone, { day: "numeric", month: "numeric", year: "numeric" });
+    return `${spanishDay(Number(part("day")), Number(part("month")) - 1, withYear ? part("year") : null)}, ${clockText(iso, lang, timeZone)}`;
+  }
   if (lang !== "sr") return withYear ? dateYearClockText(iso, lang, timeZone) : `${dayText(iso, lang, timeZone)} ${clockText(iso, lang, timeZone)}`;
   const part = parts(iso, lang, timeZone, { day: "numeric", month: "numeric", year: "numeric" });
   const day = `${Number(part("day"))}. ${monthInSentence(Number(part("month")) - 1, lang)}`;

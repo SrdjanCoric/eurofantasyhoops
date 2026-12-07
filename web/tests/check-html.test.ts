@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import RoundRoute from "@/app/(site)/round/[n]/page";
 import { checkHtml, FOOTER_LINE } from "@/lib/check-html";
 import { pastRoundMeta } from "@/lib/page-meta";
+import { ES } from "@/lib/text-es";
 import { SR } from "@/lib/text-sr";
 import { sampleData } from "./standings-helpers";
 
@@ -34,8 +35,8 @@ type Page = {
 
 /** The page at `canonical` in English and Serbian, English as x-default, as Next writes them from the page metadata. */
 function languageLinks(canonical: string): string[] {
-  const route = canonical.slice(SITE.length).replace(/^\/sr\//, "/");
-  const at = { en: `${SITE}${route}`, sr: `${SITE}/sr${route}`, "x-default": `${SITE}${route}` };
+  const route = canonical.slice(SITE.length).replace(/^\/(es|sr)\//, "/");
+  const at = { en: `${SITE}${route}`, es: `${SITE}/es${route}`, sr: `${SITE}/sr${route}`, "x-default": `${SITE}${route}` };
   return Object.entries(at).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}"/>`);
 }
 
@@ -374,31 +375,52 @@ describe("check:html fails, naming the file and the rule", () => {
   });
 });
 
-/** The Serbian build of `goodPages`, as Next writes it under sr/: Serbian lang, footer, titles and links. */
-function serbianPages(): Record<string, Page> {
-  const toSr = (url: string) => url.replace(SITE, `${SITE}/sr`);
-  const titles: Record<string, string> = {
-    "player/moses-wright/index.html": "Moses Wright: fantasy statistika, cena i forma",
-    "player/nemo-nobody/index.html": "Nemo Nobody: fantasy statistika, cena i forma",
-    "match/E2026-2/index.html": "Dubai – Real Madrid: 1. kolo",
-  };
+/** Another language's build of `goodPages`, as Next writes it under <lang>/: its lang, footer, titles and links. */
+function translatedPages(lang: "es" | "sr", list: typeof SR | typeof ES, titles: Record<string, string>, compare: string): Record<string, Page> {
+  const toLang = (url: string) => url.replace(SITE, `${SITE}/${lang}`);
   return Object.fromEntries(
     Object.entries(goodPages()).map(([file, p]) => [
-      `sr/${file}`,
+      `${lang}/${file}`,
       {
         ...p,
-        lang: "sr",
-        footer: p.footer === null ? null : SR["footer.legal"],
-        canonical: p.canonical === null ? null : toSr(p.canonical),
-        title: p.title === null ? null : `${titles[file] ?? `${p.title.replace(SUFFIX, "")} (sr)`}${SUFFIX}`,
+        lang,
+        footer: p.footer === null ? null : list["footer.legal"],
+        canonical: p.canonical === null ? null : toLang(p.canonical),
+        title: p.title === null ? null : `${titles[file] ?? `${p.title.replace(SUFFIX, "")} (${lang})`}${SUFFIX}`,
         main:
           file === "compare/index.html"
-            ? "<p>Izaberite do četiri igrača.</p>"
-            : p.main.replaceAll('href="/player/', 'href="/sr/player/').replace("No games played this season.", SR["player.noGames"]),
+            ? compare
+            : p.main.replaceAll('href="/player/', `href="/${lang}/player/`).replace("No games played this season.", list["player.noGames"]),
       },
     ]),
   );
 }
+
+/** The Serbian build of `goodPages`, as Next writes it under sr/: Serbian lang, footer, titles and links. */
+const serbianPages = () =>
+  translatedPages(
+    "sr",
+    SR,
+    {
+      "player/moses-wright/index.html": "Moses Wright: fantasy statistika, cena i forma",
+      "player/nemo-nobody/index.html": "Nemo Nobody: fantasy statistika, cena i forma",
+      "match/E2026-2/index.html": "Dubai – Real Madrid: 1. kolo",
+    },
+    "<p>Izaberite do četiri igrača.</p>",
+  );
+
+/** The Spanish build of `goodPages`, as Next writes it under es/: Spanish lang, footer, titles and links. */
+const spanishPages = () =>
+  translatedPages(
+    "es",
+    ES,
+    {
+      "player/moses-wright/index.html": "Moses Wright: estadísticas fantasy, precio y forma",
+      "player/nemo-nobody/index.html": "Nemo Nobody: estadísticas fantasy, precio y forma",
+      "match/E2026-2/index.html": "Dubai – Real Madrid: jornada 1",
+    },
+    "<p>Elige hasta cuatro jugadores.</p>",
+  );
 
 const SR_ROUTES = SITEMAP_ROUTES.map((r) => `/sr${r}`);
 const bothLanguages = (edit: (sr: Record<string, Page>) => void = () => {}) => {
@@ -470,8 +492,28 @@ describe("check:html on the pages of every language", () => {
       ["compare/index.html", `links hreflang="sr" to ${SITE}/sr/compare/, which was not built`],
       ["prices/index.html", `links hreflang="sr" to ${SITE}/sr/, not ${SITE}/sr/prices/`],
       ["sr/injuries/index.html", 'has no hreflang="en" link'],
+      ["sr/injuries/index.html", 'has no hreflang="es" link'],
       ["sr/injuries/index.html", 'has no hreflang="sr" link'],
       ["sr/injuries/index.html", 'has no hreflang="x-default" link'],
+    ]);
+  });
+
+  it("passes English, Spanish and Serbian pages together, each held to its own language's words", async () => {
+    const es = spanishPages();
+    const routes = [...SITEMAP_ROUTES, ...SITEMAP_ROUTES.map((r) => `/es${r}`), ...SR_ROUTES];
+    expect(await checkHtml(build({ ...bothLanguages(), ...es }, routes))).toEqual([]);
+  });
+
+  it("fails a Spanish page that does not say lang=es, shows the English footer line or keeps the English title", async () => {
+    const es = spanishPages();
+    es["es/injuries/index.html"].lang = "en";
+    es["es/prices/index.html"].footer = LEGAL;
+    es["es/player/moses-wright/index.html"].title = `Moses Wright fantasy stats, price and form${SUFFIX}`;
+    const routes = [...SITEMAP_ROUTES, ...SITEMAP_ROUTES.map((r) => `/es${r}`), ...SR_ROUTES];
+    expect(await failures(build({ ...bothLanguages(), ...es }, routes))).toEqual([
+      ["es/injuries/index.html", "lang"],
+      ["es/player/moses-wright/index.html", "main content"],
+      ["es/prices/index.html", "footer line"],
     ]);
   });
 

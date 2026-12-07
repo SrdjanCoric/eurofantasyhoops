@@ -5,6 +5,7 @@
 // build scripts that write page titles and descriptions run this under Node too.
 import { LOCALE, SITE_LANG, type Lang, type SiteLang } from "./language.ts";
 import { EN } from "./text-en.ts";
+import { ES } from "./text-es.ts";
 import { SR } from "./text-sr.ts";
 
 /** Plural forms by the language's plural category; `other` always, the rest as the language needs. */
@@ -89,7 +90,7 @@ export function makeText(lang: Lang, list: TextList) {
 }
 
 /** Every finished language's text list. */
-export const TEXT_LISTS: Record<SiteLang, TextList> = { en: EN, sr: SR };
+export const TEXT_LISTS: Record<SiteLang, TextList> = { en: EN, es: ES, sr: SR };
 
 const built = makeText(SITE_LANG, TEXT_LISTS[SITE_LANG]);
 

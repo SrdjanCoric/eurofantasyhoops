@@ -1,8 +1,10 @@
 // The sources' own injury wording ("Knee discomfort", "Left ankle sprain") in Serbian, reviewed by
-// hand. Every phrase a Serbian page showed as the source wrote it is here; a phrase not listed still
-// shows as written. Keys are the English phrase as `phraseKey` writes it (lower case, single spaces,
+// hand, and the lookup every language uses (Spanish keeps its list in lib/injury-phrases-es). Every
+// phrase a Serbian page showed as the source wrote it is here; a phrase not listed still shows as
+// written. Keys are the English phrase as `phraseKey` writes it (lower case, single spaces,
 // no full stop); values are lower case, and the caller capitalises one that starts a sentence.
 // Latin script, ekavian; left/right are levo/desno.
+import { INJURY_PHRASES_ES } from "./injury-phrases-es.ts";
 import type { Lang } from "./language.ts";
 
 export const INJURY_PHRASES_SR: Readonly<Record<string, string>> = {
@@ -34,10 +36,12 @@ export const phraseKey = (text: string) =>
     .trim()
     .replace(/\.$/, "");
 
+/** Each translated language's reviewed phrase list. */
+const PHRASES: Partial<Record<Lang, Readonly<Record<string, string>>>> = { es: INJURY_PHRASES_ES, sr: INJURY_PHRASES_SR };
+
 /** The phrase in the page's language, lower case; null when English or when the list lacks it. */
 export function translatedPhrase(text: string, lang: Lang): string | null {
-  if (lang !== "sr") return null;
-  return INJURY_PHRASES_SR[phraseKey(text)] ?? null;
+  return PHRASES[lang]?.[phraseKey(text)] ?? null;
 }
 
 /** "povreda kolena" → "Povreda kolena": a phrase that starts a sentence. */

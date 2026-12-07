@@ -64,7 +64,68 @@ const SR_PLACES: Record<string, string> = {
   Valencia: "Valensija",
 };
 
-const PLACES: Partial<Record<Lang, Record<string, string>>> = { sr: SR_PLACES };
+/** Spanish (Spain) names for every country and city the data holds today. */
+const ES_PLACES: Record<string, string> = {
+  // Countries
+  Angola: "Angola",
+  Australia: "Australia",
+  Bahamas: "Bahamas",
+  "Bosnia and Herzegovina": "Bosnia y Herzegovina",
+  Brazil: "Brasil",
+  Bulgaria: "Bulgaria",
+  "Cabo Verde": "Cabo Verde",
+  Cameroon: "Camerún",
+  Canada: "Canadá",
+  Chile: "Chile",
+  Croatia: "Croacia",
+  "Czech Republic": "Chequia",
+  Denmark: "Dinamarca",
+  "Dominican Republic": "República Dominicana",
+  Finland: "Finlandia",
+  France: "Francia",
+  Gabon: "Gabón",
+  Georgia: "Georgia",
+  Germany: "Alemania",
+  Greece: "Grecia",
+  Guinea: "Guinea",
+  Hungary: "Hungría",
+  Ireland: "Irlanda",
+  Israel: "Israel",
+  Italy: "Italia",
+  Latvia: "Letonia",
+  Lithuania: "Lituania",
+  Mali: "Malí",
+  Montenegro: "Montenegro",
+  Nigeria: "Nigeria",
+  "North Macedonia": "Macedonia del Norte",
+  Poland: "Polonia",
+  Senegal: "Senegal",
+  Serbia: "Serbia",
+  Slovakia: "Eslovaquia",
+  Slovenia: "Eslovenia",
+  "South Sudan": "Sudán del Sur",
+  Spain: "España",
+  Sweden: "Suecia",
+  Turkiye: "Turquía",
+  Ukraine: "Ucrania",
+  "United Arab Emirates": "Emiratos Árabes Unidos",
+  "United Kingdom": "Reino Unido",
+  "United States of America": "Estados Unidos",
+  // Cities
+  Barcelona: "Barcelona",
+  Belgrade: "Belgrado",
+  Bologna: "Bolonia",
+  Dubai: "Dubái",
+  Istanbul: "Estambul",
+  Kaunas: "Kaunas",
+  Madrid: "Madrid",
+  Munich: "Múnich",
+  Paris: "París",
+  Piraeus: "El Pireo",
+  Valencia: "Valencia",
+};
+
+const PLACES: Partial<Record<Lang, Record<string, string>>> = { es: ES_PLACES, sr: SR_PLACES };
 
 /** A country or city from the data in `lang`: "Francuska" for "France" in Serbian; the data's own name otherwise. */
 export const placeName = (name: string, lang: Lang = SITE_LANG): string => PLACES[lang]?.[name] ?? name;
