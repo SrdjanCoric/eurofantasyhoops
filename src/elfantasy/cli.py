@@ -656,14 +656,34 @@ def cmd_identity_check(args: argparse.Namespace) -> int:
     return 1
 
 
+#: The parts ``site-data --refresh`` can download fresh.
+REFRESH_PARTS = ("injuries",)
+
+
+def _refresh_parts(text: str) -> frozenset[str]:
+    """A ``--refresh`` value: a comma-separated list of :data:`REFRESH_PARTS`."""
+    parts = text.split(",")
+    for part in parts:
+        if part not in REFRESH_PARTS:
+            raise argparse.ArgumentTypeError(
+                f"unknown part {part!r}; the parts are: {', '.join(REFRESH_PARTS)}, separated by commas")
+    return frozenset(parts)
+
+
 def cmd_site_data(args: argparse.Namespace) -> int:
     """Write the data files the public site is built from; changes no tracked file. Ends, also
-    after a failure, with the ``network:`` line on the error output (:data:`http.counts`)."""
+    after a failure, with the ``network:`` line on the error output (:data:`http.counts`).
+
+    With ``--refresh``, the parts it names are downloaded fresh and every other read is answered
+    from a kept copy however old."""
+    from contextlib import nullcontext
+
     from . import http
 
     http.reset_counts()
     try:
-        return _site_data(args)
+        with http.kept_however_old() if args.refresh else nullcontext():
+            return _site_data(args)
     finally:
         print(http.counts.line(), file=sys.stderr)
 
@@ -696,9 +716,10 @@ def _site_data(args: argparse.Namespace) -> int:
     except earlier_seasons.ScheduleUnreadable as error:
         console.print(f"[red]{error}[/red]", soft_wrap=True)
         return 1
+    refresh = args.refresh or frozenset()
     injuries = injury_list.load_inputs(
         overrides.INJURIES, overrides.GAME_INJURIES,
-        ttl=0 if args.no_cache else None, today=date.today(),
+        ttl=0 if args.no_cache else None, today=date.today(), fresh="injuries" in refresh,
     )
     state, identity_doc = site_data.with_injured_fantasy_only(state, identity_doc, club_table, injuries)
     season_shots = shots.fetch(state.season, state.games, ttl=0 if args.no_cache else None)
@@ -745,6 +766,11 @@ def _site_data(args: argparse.Namespace) -> int:
         console.print(f"Accuracy warning · {warning['check']} · {warning['item']}: shown {warning['shown']!r}, "
                       f"expected {warning['expected']!r}", soft_wrap=True, markup=False)
     console.print(f"News feed: {len(news_feed.new_items(files[news_feed.FILE]))} new items", soft_wrap=True)
+    for row in injury_list.report_lines(files["injuries.json"]):
+        console.print(row, soft_wrap=True, markup=False)
+    if "injuries" in refresh and not injury_list.press_read(files["injuries.json"]):
+        console.print("[red]Nothing written: no injury press source could be read[/red]", soft_wrap=True)
+        return 1
     out = Path(args.out)
     if images:
         saved, failed = site_images.save(files, state, out, lambda line: print(line, file=sys.stderr))
@@ -911,6 +937,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", required=True, help="folder to write into; created when missing")
     p.add_argument("--previous-news", help="the news.json the site published last time: a local path or an https "
                    "address; without it the news feed starts a new baseline")
+    p.add_argument("--refresh", type=_refresh_parts, metavar="PARTS",
+                   help="download these parts fresh and answer every other read from kept copies however "
+                   f"old; comma-separated, of: {', '.join(REFRESH_PARTS)}. With injuries, exits 1 and "
+                   "writes nothing when no injury press page could be read")
     p.set_defaults(func=cmd_site_data)
 
     p = sub.add_parser("due", help="decide which refreshes are due: the hourly check (needs no token)")

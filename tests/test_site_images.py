@@ -78,7 +78,7 @@ def server(monkeypatch, league, tmp_path_factory) -> Server:
     # An empty download folder, so no image kept by a real run or another test is used.
     monkeypatch.setattr(config, "CACHE_DIR", tmp_path_factory.mktemp("download-folder"))
 
-    def no_report(ttl=None):
+    def no_report(ttl=None, fresh=False):
         raise OSError("the injury report is not served in these tests")
 
     # Only image downloads go through this server; the injury report is tested elsewhere.

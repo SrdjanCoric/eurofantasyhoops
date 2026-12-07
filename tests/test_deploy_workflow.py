@@ -8,10 +8,15 @@ No YAML library is installed, so the file is read as text: top-level sections by
 keys, and the deploy job's steps split at their `- name:` lines.
 """
 
+import json
+import os
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
+
+from elfantasy import injury_list
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "deploy.yml"
 TEXT = WORKFLOW.read_text()
@@ -148,7 +153,10 @@ def test_the_first_step_refuses_a_run_off_main_and_a_commit_not_on_mains_history
     # A push or a hand start builds the commit it started on; a call may name another.
     assert "RUN_SHA: ${{ github.sha }}" in script and 'wanted="$RUN_SHA"' in script
     assert 'gh api "repos/$REPO/compare/main...$sha" --jq .status' in script
-    assert 'if [ -n "$REFRESH" ]; then' in script
+    # The refresh input is read now: it is shown, never refused.
+    assert "REFRESH: ${{ inputs.refresh }}" in script
+    assert 'echo "Refresh: ${REFRESH:-none}" >> "$GITHUB_STEP_SUMMARY"' in script
+    assert "not read by this workflow yet" not in TEXT
     # Inputs reach the script only through the environment, never pasted into its text.
     run = script[script.index("run: |") :]
     assert "${{" not in run
@@ -165,6 +173,7 @@ def test_the_steps_run_in_order_and_check_out_the_decided_commit():
         "4. Last look before the upload",
         "5. Upload to Cloudflare Pages",
         "6. Tell search engines which pages changed",
+        "7. Check the injury sources",
     ]
     assert names.index("Decide the commit to build") < names.index("1. Check out the commit")
     checkout = _step("deploy", "1. ")
@@ -252,16 +261,46 @@ def test_the_html_check_runs_once_as_the_end_of_the_build():
     assert "check:html" not in "\n".join(_code(_job("deploy")))
 
 
-def test_the_issue_says_the_deploy_went_ahead_only_when_it_did():
+def test_the_issue_says_the_deploy_went_ahead_only_when_the_upload_passed():
     lines = _step("accuracy-warnings", "Open or update the issue")
     script = "\n".join(lines)
     run = script[script.index("run: |") :]
 
-    assert "          DEPLOY_RESULT: ${{ needs.deploy.result }}" in lines
-    # The result reaches the script through the environment, never pasted into its text.
+    # Whether the upload passed, not the job's result: a refresh that fails at step 7 has uploaded.
+    assert "      uploaded: ${{ steps.upload.outcome == 'success' }}" in _job("deploy")
+    assert "        id: upload" in _step("deploy", "5. ")
+    assert "          UPLOADED: ${{ needs.deploy.outputs.uploaded }}" in lines
+    assert "needs.deploy.result" not in script
+    # The answer reaches the script through the environment, never pasted into its text.
     assert "${{" not in run
-    assert 'if [ "$DEPLOY_RESULT" = "success" ]; then' in run
-    assert "The deploy went ahead" in run and "The deploy did not finish" in run
+
+
+def _issue_body(tmp_path, uploaded: str) -> str:
+    """Run the issue step's script with a stand-in `gh` that finds no open issue: the body."""
+    lines = _step("accuracy-warnings", "Open or update the issue")
+    script = "\n".join(line[10:] for line in lines[lines.index("        run: |") + 1 :])
+    (tmp_path / "warnings").mkdir()
+    (tmp_path / "warnings" / "accuracy-warnings.json").write_text(json.dumps({"warnings": [
+        {"check": "prices", "item": "Player A", "shown": 10, "expected": 11}]}), encoding="utf-8")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "gh").write_text("#!/bin/sh\nexit 0\n")
+    (bin_dir / "gh").chmod(0o755)
+    env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "RUNNER_TEMP": str(tmp_path),
+           "RUN_URL": "https://example.test/run", "UPLOADED": uploaded}
+    done = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                          env=env, capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
+    return (tmp_path / "warnings" / "body.md").read_text()
+
+
+@pytest.mark.parametrize(("uploaded", "says"), [("true", "The deploy went ahead"), ("false", "The deploy did not finish"),
+                                                ("", "The deploy did not finish")])
+def test_the_issue_body_follows_the_upload(tmp_path, uploaded, says):
+    body = _issue_body(tmp_path, uploaded)
+
+    assert body.startswith(f"The latest deploy's data build found these. {says}: https://example.test/run")
+    assert "- prices · Player A: shown 10, expected 11" in body
 
 
 def test_the_league_cache_is_restored_before_the_data_build_and_saved_after_it():
@@ -346,7 +385,7 @@ def test_indexnow_hears_of_the_changed_pages_only_after_a_successful_upload_and_
     script = "\n".join(lines)
     run = script[script.index("run: |") :]
 
-    assert names[-1] == INDEXNOW and names.index("5. Upload to Cloudflare Pages") + 1 == names.index(INDEXNOW)
+    assert names.index("5. Upload to Cloudflare Pages") + 1 == names.index(INDEXNOW)
     # No `if:`: like every step, it runs only when all earlier ones passed, the upload included.
     assert not any(line.strip().startswith("if:") for line in lines)
     assert "        continue-on-error: true" in lines
@@ -365,3 +404,148 @@ def test_the_page_fingerprints_are_written_by_the_build_before_its_html_check():
     assert "node scripts/page-fingerprints.ts && node scripts/check-html.ts" in build
     assert build.index("drop-unscheduled-round.ts") < build.index("page-fingerprints.ts")
     assert '"indexnow": "node scripts/indexnow.ts"' in package
+
+
+# --- The refresh input --------------------------------------------------------------------------
+
+SOURCE_CHECK = "7. Check the injury sources"
+
+
+def test_the_data_build_passes_the_refresh_on_only_when_it_is_set_and_shows_the_per_source_report():
+    build = _step("deploy", "2. ")
+    script = "\n".join(build)
+
+    assert "          REFRESH: ${{ inputs.refresh }}" in build
+    assert '${REFRESH:+--refresh "$REFRESH"} 2>&1 | tee' in script
+    assert "grep -E '^Injury source · ' \"$RUNNER_TEMP/site-data.log\"" in script
+    assert script.index("Injury source · ") < script.index('exit "$status"')
+    run = script[script.index("run: |") :]
+    assert "${{" not in run
+
+
+def test_the_source_check_is_the_last_step_after_the_upload_and_reads_the_input_from_the_environment():
+    names = [name for name, _ in _steps("deploy")]
+    lines = _step("deploy", SOURCE_CHECK)
+    script = "\n".join(lines)
+
+    assert names[-1] == SOURCE_CHECK and names.index("5. Upload to Cloudflare Pages") < names.index(SOURCE_CHECK)
+    # No `if:` and no continue-on-error: it runs only when the upload passed, and its failure is the run's.
+    assert not any(line.strip().startswith("if:") for line in lines)
+    assert "continue-on-error" not in script
+    assert "          REFRESH: ${{ inputs.refresh }}" in lines
+    assert "${{" not in script[script.index("run: |") :]
+    assert "secrets." not in script
+    # It names every press source the export reports.
+    for name in injury_list.PRESS_NAMES:
+        assert f'.name == "{name}"' in script
+
+
+def _data_build(tmp_path, refresh: str, log: str, status: int) -> tuple[int, str, str]:
+    """Run step 2's script with stand-ins for `python` and `elfantasy`: exit code, summary, the
+    arguments `elfantasy` got. The stand-in prints `log` and exits with `status`."""
+    lines = _step("deploy", "2. ")
+    script = "\n".join(line[10:] for line in lines[lines.index("        run: |") + 1 :])
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (tmp_path / "log.txt").write_text(log, encoding="utf-8")
+    (bin_dir / "python").write_text("#!/bin/sh\nexit 0\n")
+    (bin_dir / "elfantasy").write_text(
+        f'#!/bin/sh\nprintf \'%s\\n\' "$@" > "{tmp_path}/args.txt"\ncat "{tmp_path}/log.txt"\nexit {status}\n')
+    for stub in ("python", "elfantasy"):
+        (bin_dir / stub).chmod(0o755)
+    summary, github_env = tmp_path / "summary.md", tmp_path / "env"
+    summary.touch()
+    github_env.touch()
+    env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "RUNNER_TEMP": str(tmp_path),
+           "GITHUB_STEP_SUMMARY": str(summary), "GITHUB_ENV": str(github_env), "STAGE_START": "0",
+           "REFRESH": refresh}
+    done = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                          env=env, capture_output=True, text=True)
+    return done.returncode, summary.read_text(), (tmp_path / "args.txt").read_text()
+
+
+FAILED_LOG = """Injury source · Manual · read · 17 rows read, 0 rows skipped
+Injury source · BasketNews · failed: the page could not be fetched: 403
+Injury source · Basketballsphere · failed: timed out
+some other line
+network: 2 requests, 3236 answered from kept copies
+"""
+
+
+def test_the_data_build_lists_the_per_source_report_and_keeps_the_commands_exit_status(tmp_path):
+    code, summary, args = _data_build(tmp_path, "injuries", FAILED_LOG, 1)
+
+    assert code == 1
+    assert "network: 2 requests, 3236 answered from kept copies" in summary
+    assert "#### Injury sources" in summary
+    assert "- Injury source · BasketNews · failed: the page could not be fetched: 403" in summary
+    assert "- Injury source · Basketballsphere · failed: timed out" in summary
+    assert "- Injury source · Manual · read · 17 rows read, 0 rows skipped" in summary
+    assert "some other line" not in summary and "No per-source report." not in summary
+    assert args.split("\n")[-3:-1] == ["--refresh", "injuries"]
+
+
+def test_the_data_build_without_a_refresh_or_a_report_says_so_and_passes(tmp_path):
+    code, summary, args = _data_build(tmp_path, "", "network: 0 requests, 5 answered from kept copies\n", 0)
+
+    assert code == 0
+    assert "No per-source report." in summary
+    assert "--refresh" not in args
+
+
+def _source_check(tmp_path, refresh: str, sources: list[dict]) -> tuple[int, str, str]:
+    """Run the source check's script as the runner would: exit code, summary, output."""
+    lines = _step("deploy", SOURCE_CHECK)
+    start = lines.index("        run: |") + 1
+    script = "\n".join(line[10:] for line in lines[start:])
+    (tmp_path / "site-data").mkdir()
+    (tmp_path / "site-data" / "injuries.json").write_text(json.dumps({"sources": sources}), encoding="utf-8")
+    summary = tmp_path / "summary.md"
+    summary.touch()
+    env = {**os.environ, "RUNNER_TEMP": str(tmp_path), "GITHUB_STEP_SUMMARY": str(summary), "REFRESH": refresh}
+    done = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                          env=env, capture_output=True, text=True)
+    return done.returncode, summary.read_text(), done.stdout
+
+
+def _source(name: str, read: bool, reason: str | None = None) -> dict:
+    return {"name": name, "rank": 2, "read": read, "reason": reason, "rows_read": 3 if read else 0,
+            "rows_skipped": 0, "updated": None}
+
+
+ALL_READ = [_source("Manual", True), _source("BasketNews", True), _source("Basketballsphere", True),
+            _source("Fantasy game", False, "game-injuries.json could not be read"), _source("Squad rule", True)]
+
+
+def test_a_refresh_with_every_press_source_read_passes(tmp_path):
+    code, summary, _ = _source_check(tmp_path, "injuries", ALL_READ)
+
+    assert code == 0
+    assert "Every injury source was read" in summary
+
+
+def test_a_refresh_with_a_failed_press_source_fails_naming_it_and_the_reason(tmp_path):
+    sources = [*ALL_READ]
+    sources[2] = _source("Basketballsphere", False, "the page could not be fetched: 403")
+
+    code, summary, out = _source_check(tmp_path, "injuries", sources)
+
+    assert code == 1
+    assert "- Basketballsphere: the page could not be fetched: 403" in summary
+    assert "BasketNews" not in summary and "Fantasy game" not in summary
+    assert "::error::" in out
+
+
+@pytest.mark.parametrize("refresh", ["", "stats", "credits,stats"])
+def test_a_run_without_injuries_never_fails_on_an_injury_source(tmp_path, refresh):
+    sources = [_source("BasketNews", False, "blocked"), _source("Basketballsphere", False, "blocked")]
+
+    code, summary, _ = _source_check(tmp_path, refresh, sources)
+
+    assert code == 0 and summary == ""
+
+
+def test_injuries_among_other_parts_still_checks(tmp_path):
+    sources = [_source("BasketNews", False, "blocked"), _source("Basketballsphere", True)]
+
+    assert _source_check(tmp_path, "stats,injuries", sources)[0] == 1

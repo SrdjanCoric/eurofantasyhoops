@@ -16,11 +16,12 @@ import logging
 import os
 import tempfile
 import time
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Iterator, Mapping
 from urllib.parse import urlsplit
 
 import requests
@@ -37,16 +38,33 @@ class SettingError(ValueError):
     """``ELFANTASY_CACHE_ANY_AGE`` holds a value other than ``0`` or ``1``."""
 
 
+#: Set by :func:`kept_however_old` for the length of one refresh run.
+_any_age_for_run = False
+
+
 def any_age(environ: Mapping[str, str] = os.environ) -> bool:
-    """Whether kept downloads are used however old: ``ELFANTASY_CACHE_ANY_AGE`` is ``1``."""
+    """Whether kept downloads are used however old: ``ELFANTASY_CACHE_ANY_AGE`` is ``1``, or a
+    refresh run (:func:`kept_however_old`) is under way. A bad setting is refused either way."""
     value = environ.get(ANY_AGE_SETTING)
     if value is None or value == "0":
-        return False
+        return _any_age_for_run
     if value == "1":
         return True
     raise SettingError(
         f"{ANY_AGE_SETTING} must be '0' or '1' (or not set, which means 0), not {value!r}"
     )
+
+
+@contextmanager
+def kept_however_old() -> Iterator[None]:
+    """Inside, every read not made ``fresh`` is answered from a kept copy however old, as under
+    ``ELFANTASY_CACHE_ANY_AGE=1``: what a refresh run (``site-data --refresh``) does not name."""
+    global _any_age_for_run
+    _any_age_for_run = True
+    try:
+        yield
+    finally:
+        _any_age_for_run = False
 
 
 @dataclass

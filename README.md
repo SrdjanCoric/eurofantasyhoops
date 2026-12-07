@@ -232,6 +232,7 @@ cannot outweigh a season of real games.
 | `elfantasy site-data --out <dir>` | Writes the public site's data files (`meta`, `clubs`, `players`, `games`) into `<dir>`, each checked against its schema in `schemas/site-data/`, and downloads player photos and club crests into `<dir>/images/`; runs the accuracy checks (see **Accuracy checks** under Site) and writes their warnings to `accuracy-warnings.json`; writes nothing when a check fails; changes no tracked file; ends, also after a failure, with `network: <n> requests, <m> answered from kept copies` on its error output (requests really sent, images and retries included, and reads answered from the cache) |
 | `elfantasy site-data --out <dir> --previous-news <path or https URL>` | The same, and the news feed `news.json` lists the injury status changes since the `news.json` given (the one the site published last time, `https://eurofantasyhoops.com/data/news.json`); without it, or when it cannot be read, the feed starts a new baseline with no items (see **The news feed** under The site's injury list) |
 | `elfantasy due [--status <https URL or path>] [--now <UTC time>]` | The hourly check: reads the league's fixture list fresh (never from the cache) and the live site's status file (default `https://eurofantasyhoops.com/status.json`), and prints one JSON object saying whether each refresh (`injuries`, `stats`, `credits`) is due, with one plain sentence why; `--now` decides for another moment, for dry runs. At most 3 requests; needs no token; exits 0 whether or not anything is due, and 1 with no decision when the fixture list cannot be read (see **Updates**) |
+| `elfantasy site-data --out <dir> --refresh injuries` | The same for a scheduled refresh: the two injury press pages (BasketNews and Basketballsphere) are downloaded even when a fresh copy is kept, a page that cannot be downloaded is a source not read (never answered from a kept copy), and every other read is answered from a kept copy however old, as with `ELFANTASY_CACHE_ANY_AGE=1`. Like every `site-data` run, it prints the injury per-source report, one `Injury source · ...` line per source. Exits 1 and writes nothing when neither press page could be read; the manual file and the fantasy game's flags do not count. An unknown part is refused before anything is read |
 | `elfantasy earlier-seasons` | Loads the box scores of the earlier seasons into the cache and prints, per season, games, games played, box scores read and missing, and player lines; changes no tracked file. Run it once before the first `elfantasy site-data`, which needs the earlier seasons |
 
 Global flags: `--season E2026`, `--no-cache`, `-v`.
@@ -903,10 +904,11 @@ code.
   `design/share-image.html`) deploys nothing.
 - **When another workflow of this repository calls it** (the scheduled jobs). The caller may name
   a commit in the input `ref`; empty means the commit the caller started on. The input `refresh`
-  is declared for the scheduled jobs and not read yet: a run with a non-empty `refresh` fails. The
-  caller passes the four secrets below by name, never `secrets: inherit`, and its job ends green
-  only when the deploy did. The calling job must set `permissions: contents: read` and
-  `issues: write`; without the second, GitHub refuses to start the calling workflow.
+  is passed to `elfantasy site-data --refresh` (see **The injury job** under Updates); empty
+  refreshes nothing. The caller passes the four secrets below by name, never `secrets: inherit`,
+  and its job ends green only when the deploy did. The calling job must set `permissions:
+  contents: read`, `issues: write` and `actions: write`; without the last two, GitHub refuses to
+  start the calling workflow.
 - **By hand**: the repository's "Actions" tab → "deploy" → "Run workflow" on `main`. It builds the
   current `main`.
 
@@ -1006,7 +1008,7 @@ Once an hour, at minute 17 from 06:17 to 22:17 UTC (07:17 to 23:17 Belgrade time
 (`.github/workflows/scheduled.yml`) runs one small job, "check". It runs `elfantasy due`, writes the
 decision to the run's summary page, and gives three answers, `injuries`, `stats` and `credits`
 (`true` or `false`), that the refresh jobs read. It can also be started by hand from the "Actions" tab. It reads only the repository and
-uses no secret.
+uses no secret; only the refresh job below passes the deploy's secrets on.
 
 The check keeps no record of its own. It compares the league's fixture list with what the live site
 already has, the four fields at the end of `/status.json`: `built_at` (when the data was built),
@@ -1031,7 +1033,8 @@ the hourly rhythm and late starts. A stats or credits refresh that has been due 
 hours is tried only at 00, 06, 12 and 18 UTC; the schedule has no 00 UTC run, so one that keeps
 failing costs three scheduled runs a day. A game with no tip-off time is left out until the league sets one.
 
-Until the refresh jobs exist, a due part is only reported.
+A due `injuries` refresh starts the injury job below. A due `stats` or `credits` refresh is only
+reported until its job exists.
 
 The repository is private and has 2,000 free Actions minutes a month; GitHub bills each job
 rounded up to a whole minute. The check has a time limit of 3 minutes and normally ends within one.
@@ -1044,6 +1047,41 @@ rounded up to a whole minute. The check has a time limit of 3 minutes and normal
 | Credits tries (hourly after each round until prices appear) | about 50 | 2 | about 100 |
 | Deploys from pushes | about 30 | 4 | about 120 |
 | **Total** | | | **about 950** |
+
+### The injury job
+
+When the check reports `injuries` due, the "scheduled" run's second job, "refresh", calls the
+deploy workflow once with its input `refresh` set to `injuries` and its input `ref` set to `main`,
+so it builds main's newest commit at the moment the deploy runs, never an older one (a push deploy
+may go up while the refresh waits for its turn). That is once a day and about 6 and 2 hours before
+each round's first game. The deploy passes the input to `elfantasy site-data
+--refresh injuries`, rebuilds the whole site and uploads it, as every deploy does. The job passes
+the four deploy secrets by name and has no fantasy-game token. It commits nothing.
+
+What it refreshes: the two injury press pages, BasketNews and Basketballsphere ("the press
+sources"). They are downloaded even when a fresh copy is kept, and a page that cannot be downloaded
+is a source not read: it is never answered from a kept copy.
+
+What it leaves alone: the fantasy game's injury flags (`data/game-injuries.json`, which only the
+credits job updates, since it needs the token), the manual file `data/injury-overrides.json`, and
+league games, rosters, box scores and prices. Those come from kept copies however old, and are
+downloaded only when no copy is kept.
+
+The run's summary shows the `refresh` value and the per-source report: each source, read or
+failed, the reason, rows read and rows skipped.
+
+| Press sources this run | Site | The run |
+| --- | --- | --- |
+| Every source was read | rebuilt and uploaded with the fresh list | ends green |
+| At least one read, at least one failed (blocked, timed out, layout changed) | rebuilt and uploaded from the sources that were read | ends **failed** after the upload: its last step, "7. Check the injury sources", names each failed source and the reason |
+| None was read | **nothing is uploaded**; the live site keeps its last good list, and its "Updated" time keeps counting from the last good download | ends **failed** at "2. Build the site data" |
+| Sources were read but the build or upload failed for another reason | nothing is uploaded | ends failed |
+
+A failed run is how the owner finds out: GitHub emails him. `/status.json` moves only when a press
+page was really downloaded and the upload worked, so after a failure the next hourly check reports
+`injuries` due again within the same slot. The manual file and the fantasy game's flags never count
+as read or failed here. A run whose `refresh` does not contain `injuries` (a push, a hand start)
+never fails on an injury source.
 
 ## Keeping it current
 

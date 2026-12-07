@@ -23,7 +23,9 @@ on:
   workflow_call:
     inputs:
       refresh:
-        description: What the scheduled job refreshes; not read yet, so a non-empty value fails the run.
+        description: >-
+          What the scheduled job refreshes, passed to `elfantasy site-data --refresh` (only `injuries`
+          so far); empty refreshes nothing.
         type: string
         default: ""
       ref:
@@ -66,6 +68,7 @@ jobs:
     outputs:
       warnings: ${{ steps.warnings.outputs.count }}
       cache-saved: ${{ steps.save.outcome == 'success' }}
+      uploaded: ${{ steps.upload.outcome == 'success' }}
     steps:
       # Before anything is checked out: the run must be on main and the commit on main's history.
       - name: Decide the commit to build
@@ -78,10 +81,6 @@ jobs:
           REFRESH: ${{ inputs.refresh }}
           RUN_SHA: ${{ github.sha }}
         run: |
-          if [ -n "$REFRESH" ]; then
-            echo "::error::The refresh input is not read by this workflow yet; nothing was built."
-            exit 1
-          fi
           if [ "$RUN_REF" != "refs/heads/main" ]; then
             echo "::error::Deploys run only on main, not on $RUN_REF; nothing was built."
             exit 1
@@ -104,6 +103,7 @@ jobs:
           fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "### Deploy of commit \`$sha\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Refresh: ${REFRESH:-none}" >> "$GITHUB_STEP_SUMMARY"
           echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
 
       - name: 1. Check out the commit
@@ -142,21 +142,31 @@ jobs:
       # leaves room for the cache to be saved when it runs out.
       # Installed in place because the package reads data/ and schemas/ from the checkout. The tests
       # are not run here: they run on the owner's machine before every push.
-      # Kept answers follow the code's normal freshness rules, so every deploy reads the injury
-      # reports, the schedule and new games again once their kept copies are old. The command's
-      # closing "network:" line goes to the summary, also when it failed.
+      # Without a refresh, kept answers follow the code's normal freshness rules, so every deploy
+      # reads the injury reports, the schedule and new games again once their kept copies are old.
+      # A refresh (`--refresh`) downloads the parts it names and answers everything else from kept
+      # copies however old; with `injuries` it fails, so nothing is uploaded, when no injury press
+      # page could be read. The command's closing "network:" line and its per-source injury report
+      # go to the summary, also when it failed.
       - name: 2. Build the site data
         id: data
         timeout-minutes: 45
         env:
           ELFANTASY_CACHE: ${{ runner.temp }}/league-cache
           ELFANTASY_REQUEST_SPACING: "2"
+          REFRESH: ${{ inputs.refresh }}
         run: |
           python -m pip install -e .
           status=0
-          elfantasy site-data --out "$RUNNER_TEMP/site-data" --previous-news https://eurofantasyhoops.com/data/news.json 2>&1 | tee "$RUNNER_TEMP/site-data.log" || status=$?
+          elfantasy site-data --out "$RUNNER_TEMP/site-data" --previous-news https://eurofantasyhoops.com/data/news.json ${REFRESH:+--refresh "$REFRESH"} 2>&1 | tee "$RUNNER_TEMP/site-data.log" || status=$?
           network="$(grep -E '^network: ' "$RUNNER_TEMP/site-data.log" | tail -n 1 || true)"
-          echo "- 2. Build the site data: $(( $(date +%s) - STAGE_START )) s, ${network:-no network line}" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "- 2. Build the site data: $(( $(date +%s) - STAGE_START )) s, ${network:-no network line}"
+            echo
+            echo "#### Injury sources"
+            grep -E '^Injury source · ' "$RUNNER_TEMP/site-data.log" | sed 's/^/- /' || echo "No per-source report."
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
           echo "STAGE_START=$(date +%s)" >> "$GITHUB_ENV"
           exit "$status"
 
@@ -251,6 +261,7 @@ jobs:
       # Uploads out/ and the function in functions/ with its packed member files (.locked-data/).
       # Cloudflare switches the live site to the new version only once the upload is complete.
       - name: 5. Upload to Cloudflare Pages
+        id: upload
         working-directory: web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -275,6 +286,28 @@ jobs:
           pnpm --silent indexnow "$RUNNER_TEMP/live-page-fingerprints.json" 2>&1 | tee "$RUNNER_TEMP/indexnow.log" || status=$?
           echo "- 6. $(tail -n 1 "$RUNNER_TEMP/indexnow.log")" >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+
+      # Only a run that refreshes injuries: after the site went up with the press pages that were
+      # read, the run still ends failed when one of them was not, so the owner hears of it
+      # (GitHub's failed-run email). Other runs never fail on an injury source.
+      - name: 7. Check the injury sources
+        env:
+          REFRESH: ${{ inputs.refresh }}
+        run: |
+          case ",$REFRESH," in
+            *,injuries,*) ;;
+            *) exit 0 ;;
+          esac
+          failed="$(jq -r '.sources[] | select(.read == false and (.name == "BasketNews" or .name == "Basketballsphere")) | "- \(.name): \(.reason)"' "$RUNNER_TEMP/site-data/injuries.json")"
+          if [ -n "$failed" ]; then
+            {
+              echo "#### Injury sources not read"
+              echo "$failed"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::An injury source could not be read; the site went up with the others."
+            exit 1
+          fi
+          echo "- 7. Every injury source was read" >> "$GITHUB_STEP_SUMMARY"
 
   # Opens or updates the one "Accuracy warnings" issue. It cannot fail the run: the run, and a
   # calling job, end with the deploy's result.
@@ -301,11 +334,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          # success, failure or cancelled: the deploy job's own result.
-          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          # Whether the upload passed: a run that fails only at step 7 has still put the site up.
+          UPLOADED: ${{ needs.deploy.outputs.uploaded }}
         run: |
           body="$RUNNER_TEMP/warnings/body.md"
-          if [ "$DEPLOY_RESULT" = "success" ]; then
+          if [ "$UPLOADED" = "true" ]; then
             outcome="The deploy went ahead"
           else
             outcome="The deploy did not finish"

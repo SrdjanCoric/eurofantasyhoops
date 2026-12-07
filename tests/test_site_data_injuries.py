@@ -39,7 +39,7 @@ def sources(monkeypatch, tmp_path):
     served = {"report": (REPORT, DOWNLOADED), "sphere": (EMPTY_SPHERE, DOWNLOADED)}
 
     def fetcher(name):
-        def fetch(ttl=None):
+        def fetch(ttl=None, fresh=False):
             page = served[name]
             if isinstance(page, Exception):
                 raise page

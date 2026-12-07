@@ -1,7 +1,7 @@
 """The `scheduled` workflow keeps to its trust model and reports the check's decision.
 
-It runs hourly from 06:17 to 22:17 UTC with the run's token only, so these tests pin its triggers, its permission, its
-time limit, its actions and that it names no secret. The step that turns the decision into the run's
+It runs hourly from 06:17 to 22:17 UTC, so these tests pin its triggers, its permissions, its time limit and its
+actions. The check names no secret; the refresh job calls the deploy workflow with the four deploy secrets by name. The step that turns the decision into the run's
 summary and the job's three outputs is run here on decisions the command printed. GitHub Actions
 cannot run on this machine; the real runs are watched after the first push to main.
 
@@ -45,17 +45,65 @@ def test_the_triggers_are_the_daytime_schedule_at_minute_17_and_a_hand_start():
     assert _section("on") == ["  schedule:", '    - cron: "17 6-22 * * *"', "  workflow_dispatch:"]
 
 
-def test_the_token_only_reads_the_repository_and_no_secret_is_named():
-    assert _section("permissions") == ["  contents: read"]
-    assert "secrets." not in TEXT
-    assert "permissions:" not in "\n".join(_section("jobs"))
+DEPLOY_SECRETS = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "NEXT_PUBLIC_SUPABASE_URL",
+                  "NEXT_PUBLIC_SUPABASE_ANON_KEY"]
 
 
-def test_one_job_check_runs_on_main_only_with_a_3_minute_limit():
+def _job(name):
     jobs = _section("jobs")
-    assert [line.strip() for line in jobs if re.match(r"^  [\w-]+:", line)] == ["check:"]
-    assert "    if: github.ref == 'refs/heads/main'" in jobs
-    assert "    timeout-minutes: 3" in jobs
+    start = jobs.index(f"  {name}:")
+    body = []
+    for line in jobs[start + 1 :]:
+        if re.match(r"^ {2}\S", line):
+            break
+        body.append(line)
+    return body
+
+
+def test_the_token_only_reads_the_repository_and_the_check_names_no_secret():
+    assert _section("permissions") == ["  contents: read"]
+    assert "secrets." not in "\n".join(_job("check"))
+    assert "permissions:" not in "\n".join(_job("check"))
+
+
+def test_two_jobs_the_check_on_main_only_with_a_3_minute_limit_and_the_refresh():
+    jobs = _section("jobs")
+    assert [line.strip() for line in jobs if re.match(r"^  [\w-]+:", line)] == ["check:", "refresh:"]
+    assert "    if: github.ref == 'refs/heads/main'" in _job("check")
+    assert "    timeout-minutes: 3" in _job("check")
+
+
+def test_the_refresh_calls_the_deploy_once_with_injuries_when_the_check_says_so():
+    refresh = _job("refresh")
+    assert refresh[:2] == ["    needs: check", "    if: needs.check.outputs.injuries == 'true'"]
+    assert "    uses: ./.github/workflows/deploy.yml" in refresh
+    with_ = refresh[refresh.index("    with:") + 1 : refresh.index("    secrets:")]
+    # `main`, not empty: the deploy resolves main's tip once it holds the deploy slot, so a refresh
+    # that waited behind a push deploy never uploads the older commit the hourly run started on.
+    assert with_ == ["      refresh: injuries", "      ref: main"]
+
+
+def test_the_refresh_passes_exactly_the_four_deploy_secrets_by_name_and_nothing_else():
+    refresh = _job("refresh")
+    secrets = refresh[refresh.index("    secrets:") + 1 :]
+    assert secrets == [f"      {name}: ${{{{ secrets.{name} }}}}" for name in DEPLOY_SECRETS]
+    assert re.findall(r"secrets\.(\w+)", TEXT) == DEPLOY_SECRETS
+    assert "secrets: inherit" not in TEXT
+    assert "ELFANTASY_DUNKEST_TOKEN" not in TEXT
+
+
+def test_the_refresh_grants_the_deploy_only_what_its_jobs_ask_for():
+    # The deploy's own jobs: contents: read to build, issues: write for the accuracy-warnings issue,
+    # actions: write to prune old league caches. A caller granting less cannot start it.
+    refresh = _job("refresh")
+    start = refresh.index("    permissions:") + 1
+    assert refresh[start : start + 4] == [
+        "      contents: read", "      issues: write", "      actions: write", "    uses: ./.github/workflows/deploy.yml"]
+
+
+def test_nothing_commits_pushes_or_adds_a_trigger():
+    assert "git push" not in TEXT and "git commit" not in TEXT
+    assert "contents: write" not in TEXT
 
 
 def test_the_job_exposes_the_three_answers_as_outputs():
@@ -64,10 +112,11 @@ def test_the_job_exposes_the_three_answers_as_outputs():
         assert f"      {part}: ${{{{ steps.due.outputs.{part} }}}}" in jobs
 
 
-def test_every_action_is_githubs_own_pinned_to_a_full_commit():
+def test_every_action_is_githubs_own_pinned_to_a_full_commit_and_the_only_workflow_called_is_the_deploy():
     uses = [line.split("uses:", 1)[1].split("#")[0].strip() for line in LINES if "uses:" in line]
-    assert uses
-    assert all(re.fullmatch(r"actions/[\w-]+@[0-9a-f]{40}", action) for action in uses)
+    actions = [u for u in uses if u != "./.github/workflows/deploy.yml"]
+    assert actions and len(uses) == len(actions) + 1
+    assert all(re.fullmatch(r"actions/[\w-]+@[0-9a-f]{40}", action) for action in actions)
 
 
 def test_the_checkout_keeps_no_credentials():
@@ -82,12 +131,13 @@ def _decide_step() -> str:
 
 
 def test_the_decision_is_read_by_python_and_never_pasted_into_a_shell_command():
-    step = TEXT[TEXT.index("- name: Decide what is due"):]
+    end = TEXT.index("\n          PY\n") + len("\n          PY\n")
+    step = TEXT[TEXT.index("- name: Decide what is due") : end]
     script = step[step.index("run: |") :]
-    # No GitHub expression is expanded into the step: the only `${{ }}` in the file are the job's
+    # No GitHub expression is expanded into the step: the only `${{ }}` in the check job are its
     # three outputs, which GitHub reads from the step's output file, not from a shell.
     assert "${{" not in step
-    expressions = [line.strip() for line in LINES if "${{" in line]
+    expressions = [line.strip() for line in _job("check") if "${{" in line]
     assert expressions == [f"{part}: ${{{{ steps.due.outputs.{part} }}}}" for part in ("injuries", "stats", "credits")]
     # The shell runs two commands; the decision itself is opened as a file by Python.
     shell = [line.strip() for line in script.splitlines()[1:] if line.strip()]
@@ -119,5 +169,6 @@ def test_the_summary_and_the_outputs_follow_the_decision(tmp_path, now):
     assert f"Checked at {now}." in text
     for part in ("injuries", "stats", "credits"):
         row = next(line for line in text.splitlines() if line.startswith(f"| {part} |"))
-        assert ("due, no job attached" in row) is decision[part]["due"]
+        started = "due, refresh started" if part == "injuries" else "due, no job attached"
+        assert (started in row) is decision[part]["due"]
         assert len(re.findall(r"(?<!\\)\|", row)) == 5

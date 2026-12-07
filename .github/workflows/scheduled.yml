@@ -1,8 +1,9 @@
 # Once an hour, decides which refresh is due: injuries, stats or credits (see "Updates" in
-# README.md). It reads the league's public fixture list and the live site's public /status.json,
-# writes the decision to the run's summary page, and gives the three answers as job outputs for the
-# refresh jobs to read. It starts nothing itself. It uses no secret, and the run's token may only
-# read the repository.
+# README.md). The check reads the league's public fixture list and the live site's public
+# /status.json, writes the decision to the run's summary page, and gives the three answers as job
+# outputs. It uses no secret, and the run's token may only read the repository. When injuries are
+# due, the refresh job calls the deploy workflow once with refresh "injuries"; it alone passes the
+# four deploy secrets, by name.
 name: scheduled
 
 # Hourly through the Belgrade day: GitHub's timer runs on UTC, so 06:17-22:17 UTC covers
@@ -68,8 +69,32 @@ jobs:
               for part in ("injuries", "stats", "credits"):
                   due = decision[part]["due"] is True
                   outputs.write(f"{part}={'true' if due else 'false'}\n")
-                  cells = [part, "due, no job attached" if due else "no", details[part], decision[part]["reason"]]
+                  started = "due, refresh started" if part == "injuries" else "due, no job attached"
+                  cells = [part, started if due else "no", details[part], decision[part]["reason"]]
                   rows.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
               summary.write("## What is due\n\n" + "\n".join(rows) + "\n")
           PY
+
+  # One deploy run that downloads the injury press pages fresh and uploads the rebuilt site; the
+  # run ends with the deploy's result. It never runs off main: the check it needs runs on main only.
+  # `ref: main` makes the deploy build main's tip at the moment it runs, never the older commit this
+  # run started on (a push deploy may have gone up while the refresh waited for its turn).
+  # The deploy's issue and cache-prune jobs need issues: write and actions: write from the caller;
+  # GitHub refuses to start a called workflow whose jobs ask for more than the caller grants.
+  refresh:
+    needs: check
+    if: needs.check.outputs.injuries == 'true'
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      refresh: injuries
+      ref: main
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}

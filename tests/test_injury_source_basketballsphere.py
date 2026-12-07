@@ -415,7 +415,9 @@ def test_an_empty_table_is_read_and_is_no_failure(league, sources, tmp_path, cap
         "name": "Basketballsphere", "rank": 2, "read": True, "reason": None, "rows_read": 0,
         "rows_skipped": 0, "updated": "2026-12-04T08:47:19Z",
     }
-    assert "Basketballsphere" not in printed
+    # Only the per-source report names it, as read.
+    lines = [line for line in printed.splitlines() if "Basketballsphere" in line]
+    assert lines == ["Injury source · Basketballsphere · read · 0 rows read, 0 rows skipped"]
 
 
 def test_the_page_is_read_once_through_the_cache_and_never_from_an_old_copy(monkeypatch, tmp_path):
@@ -429,7 +431,7 @@ def test_the_page_is_read_once_through_the_cache_and_never_from_an_old_copy(monk
     monkeypatch.setattr(http, "saved_at", lambda url, params=None, **kw: DOWNLOADED)
 
     assert il.fetch_sphere(ttl=0) == ("<html>page</html>", DOWNLOADED)
-    assert asked == [(il.BASKETBALLSPHERE.url, None, {"ttl": 0, "suffix": ".html", "allow_stale": False, "attempts": 1})]
+    assert asked == [(il.BASKETBALLSPHERE.url, None, {"ttl": 0, "suffix": ".html", "allow_stale": False, "attempts": 1, "fresh": False})]
 
 
 # --- Review fixes: untrusted numbers, one attempt, labels --------------------------------

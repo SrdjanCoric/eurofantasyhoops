@@ -80,7 +80,7 @@ def network(monkeypatch, league, tmp_path_factory) -> Network:
 
     monkeypatch.setattr(api, "get_json", through_the_cache)
 
-    def no_report(ttl=None):
+    def no_report(ttl=None, fresh=False):
         raise OSError("the injury report is not served in these tests")
 
     monkeypatch.setattr(injury_list, "fetch_report", no_report)

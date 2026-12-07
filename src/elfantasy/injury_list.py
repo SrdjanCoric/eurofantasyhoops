@@ -62,6 +62,8 @@ BASKETNEWS = Source("BasketNews", 2, "report", config.BASKETNEWS_INJURY_URL, {
 BASKETBALLSPHERE = Source("Basketballsphere", 2, "report", config.BASKETBALLSPHERE_INJURY_URL, {
     "out": "out", "doubtful": "doubtful", "day to day": "gtd", "cleared": FIT,
 })
+#: The press pages a build downloads, by name.
+PRESS_NAMES = frozenset({BASKETNEWS.name, BASKETBALLSPHERE.name})
 FANTASY = Source("Fantasy game", 3, "fantasy_game", config.FANTASY_GAME_URL)
 SQUAD = Source("Squad rule", 4, "squad_rule", None)
 
@@ -1165,24 +1167,26 @@ class Inputs:
     today: date
 
 
-def fetch_report(ttl: int | None = None) -> tuple[str, datetime | None]:
-    """The BasketNews page and when the copy in use was downloaded.
+def fetch_report(ttl: int | None = None, fresh: bool = False) -> tuple[str, datetime | None]:
+    """The BasketNews page and when the copy in use was downloaded; ``fresh`` downloads it even when
+    a fresh copy is kept (:func:`.http.get_text`).
 
     A failed download raises even when an old copy is cached: the site list never reuses old claims.
     """
     url = config.BASKETNEWS_INJURY_URL
-    page = http.get_text(url, ttl=ttl, suffix=".html", allow_stale=False)
+    page = http.get_text(url, ttl=ttl, suffix=".html", allow_stale=False, fresh=fresh)
     return page, http.saved_at(url, suffix=".html")
 
 
-def fetch_sphere(ttl: int | None = None) -> tuple[str, datetime | None]:
+def fetch_sphere(ttl: int | None = None, fresh: bool = False) -> tuple[str, datetime | None]:
     """The Basketballsphere page and when the copy in use was downloaded: one plain page request.
 
-    As for BasketNews, a failed download raises even when an old copy is cached. A failed request
-    is not tried again: the site may be refusing us.
+    As for BasketNews, a failed download raises even when an old copy is cached, and ``fresh``
+    downloads it even when a fresh copy is kept. A failed request is not tried again: the site may
+    be refusing us.
     """
     url = config.BASKETBALLSPHERE_INJURY_URL
-    page = http.get_text(url, ttl=ttl, suffix=".html", allow_stale=False, attempts=1)
+    page = http.get_text(url, ttl=ttl, suffix=".html", allow_stale=False, attempts=1, fresh=fresh)
     return page, http.saved_at(url, suffix=".html")
 
 
@@ -1199,9 +1203,9 @@ def press_downloaded_at(inputs: Inputs, found: list[Reading]) -> datetime | None
     return max(times, default=None)
 
 
-def _fetched(fetch, ttl: int | None) -> tuple[str, datetime | None] | str:
+def _fetched(fetch, ttl: int | None, fresh: bool) -> tuple[str, datetime | None] | str:
     try:
-        return fetch(ttl)
+        return fetch(ttl, fresh=fresh)
     except Exception as error:  # noqa: BLE001 - any failure to fetch means "not read"
         return f"the page could not be fetched: {error}"
 
@@ -1214,9 +1218,10 @@ def _json(path: Path) -> dict | str:
     return doc if isinstance(doc, dict) else f"{path.name} is not a JSON object"
 
 
-def load_inputs(manual: Path, flags: Path, *, ttl: int | None, today: date) -> Inputs:
-    """Read the manual file and the flags file, and download the two report pages; never raises."""
-    report, sphere = _fetched(fetch_report, ttl), _fetched(fetch_sphere, ttl)
+def load_inputs(manual: Path, flags: Path, *, ttl: int | None, today: date, fresh: bool = False) -> Inputs:
+    """Read the manual file and the flags file, and download the two report pages, both from the
+    network with ``fresh``; never raises."""
+    report, sphere = _fetched(fetch_report, ttl, fresh), _fetched(fetch_sphere, ttl, fresh)
     doc = _json(manual)
     if isinstance(doc, dict) and (problems := manual_problems(doc, today)):
         doc = f"{manual.name} fails its check: " + "; ".join(problems)
@@ -1259,6 +1264,22 @@ def _sphere(sphere: tuple[str, datetime | None] | str, teams: list[Team], games:
         return sphere_reading(page, sphere[1], teams, games, people)
     except Exception as error:  # noqa: BLE001 - nothing on the page may fail the build
         return unread(BASKETBALLSPHERE, f"the page could not be read: {error!r}")
+
+
+def press_read(doc: dict) -> bool:
+    """Whether ``injuries.json``'s per-source report shows at least one press page read. The manual
+    file and the fantasy game's flags are not press pages and never count."""
+    return any(s["read"] for s in doc["sources"] if s["name"] in PRESS_NAMES)
+
+
+def report_lines(doc: dict) -> list[str]:
+    """``injuries.json``'s per-source report, one line per source: read with its row counts, or
+    failed with the reason."""
+    return [
+        f"Injury source · {s['name']} · read · {s['rows_read']} rows read, {s['rows_skipped']} rows skipped"
+        if s["read"] else f"Injury source · {s['name']} · failed: {s['reason']}"
+        for s in doc["sources"]
+    ]
 
 
 def messages(found: list[Reading]) -> list[str]:
