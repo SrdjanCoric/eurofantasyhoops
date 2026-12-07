@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
@@ -71,7 +72,7 @@ export default function RoundPreviewCard(props: RoundPreviewCardProps) {
       )}
       <p className="end">
         <a className="backlink" href={localPath("/round-preview/")}>
-          {t("preview.open")}
+          <ArrowText text={t("preview.open")} />
         </a>
       </p>
     </CollapsibleSection>

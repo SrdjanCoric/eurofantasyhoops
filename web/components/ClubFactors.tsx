@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
@@ -73,7 +74,7 @@ export default function ClubFactors({ rows, summary }: ClubPageProps["factors"])
         </table>
       </div>
       <p className="foot">
-        <a href={localPath("/about/#team-factors")}>{t("club.whatTheseMean")}</a>
+        <a href={localPath("/about/#team-factors")}><ArrowText text={t("club.whatTheseMean")} /></a>
       </p>
     </CollapsibleSection>
   );

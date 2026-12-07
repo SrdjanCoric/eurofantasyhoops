@@ -43,7 +43,7 @@ function setStatus(d: SiteData, code: string, status: InjuryStatus) {
 }
 
 /** The text of every element after the linked name in a name cell's `.who`. */
-const tagsIn = (cell: Element) => [...cell.querySelectorAll(".who > a ~ *")].map((el) => el.textContent);
+const tagsIn = (cell: Element) => [...cell.querySelectorAll(".who > a ~ :not(.sub)")].map((el) => el.textContent);
 
 describe("the all-players table's name cell", () => {
   const sample = sampleData();

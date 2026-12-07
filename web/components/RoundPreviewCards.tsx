@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import { useEffect, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
@@ -96,7 +97,7 @@ export function AbsencesCard({ clubs, summary, updatedAt }: { clubs: AbsenceClub
       headClassName="ch"
       headExtra={
         <a className="backlink" href={localPath("/injuries/")}>
-          {t("roundPreview.fullReport")}
+          <ArrowText text={t("roundPreview.fullReport")} />
         </a>
       }
       className="card pv-absences"

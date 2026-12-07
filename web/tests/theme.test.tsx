@@ -36,10 +36,13 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("design tokens", () => {
-  it("carries over every dark token from the mock-up with the same name and value", () => {
+  it("carries over every dark token from the mock-up with the same name and value, but for the design review's changes", () => {
     const dark = tokens(MOCKUP_CSS, ":root");
     expect(Object.keys(dark).length).toBeGreaterThan(50);
-    expect(tokens(TOKENS_CSS, ":root")).toEqual(dark);
+    // The design review lifted the light grey to 5.5:1 on a card, put the header tiles on dark glass
+    // (the club crest keeps the light glass) and shaded the top of the player card.
+    const review = { "--faint": "#949aa5", "--hero-tile": "#00000038", "--hero-crest": "#ffffff24", "--pcard-shade": "#00000073" };
+    expect(tokens(TOKENS_CSS, ":root")).toEqual({ ...dark, ...review });
   });
 
   it("carries over every light token from the mock-up with the same name and value", () => {

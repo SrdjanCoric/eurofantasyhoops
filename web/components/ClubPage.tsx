@@ -1,3 +1,4 @@
+import ArrowText from "@/components/ArrowText";
 import type { ClubPageProps } from "@/lib/club-page";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import ClubFactors from "./ClubFactors";
@@ -22,7 +23,7 @@ export default function ClubPage({ header, upcoming, form, leaders, ratings, tea
       className="stack"
       backlink={
         <a className="backlink" href={localPath("/")}>
-          {t("nav.back")}
+          <ArrowText text={t("nav.back")} />
         </a>
       }
     >

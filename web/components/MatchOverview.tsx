@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import { useSyncExternalStore } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { AbsenceHalf, MatchClub, MatchOverviewProps, OutlookHalf } from "@/lib/match-page";
@@ -138,7 +139,7 @@ export default function MatchOverview(props: MatchOverviewProps) {
         headClassName="ch"
         headExtra={
           <a className="backlink" href={localPath("/injuries/")}>
-            {t("roundPreview.fullReport")}
+            <ArrowText text={t("roundPreview.fullReport")} />
           </a>
         }
         className="card"

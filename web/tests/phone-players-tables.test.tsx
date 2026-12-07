@@ -4,7 +4,7 @@ import { fireEvent, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { snapTail } from "@/components/ColumnSnap";
-import { HIDDEN_KEY, defaultOrder, orderKey, phoneColumns } from "@/lib/all-players";
+import { HIDDEN_KEY, PHONE_HIDDEN, PHONE_HIDDEN_KEY, defaultOrder, orderKey, phoneColumns } from "@/lib/all-players";
 import { props, renderTable } from "./all-players-helpers";
 import { text } from "./standings-helpers";
 
@@ -192,7 +192,8 @@ describe("column order on a touch screen", () => {
     const order = defaultOrder(false).filter((k) => k !== "pir");
     localStorage.setItem(orderKey(false), JSON.stringify(["name", "pir", ...order.slice(1)]));
   };
-  const phoneHeaders = () => phoneColumns().filter((c) => c.view !== "analysis").map((c) => (c.key === "cr" ? "Cr" : c.label));
+  // Pos and Club start hidden on a phone (shown under each name instead).
+  const phoneHeaders = () => phoneColumns().filter((c) => c.view !== "analysis" && !PHONE_HIDDEN.includes(c.key)).map((c) => (c.key === "cr" ? "Cr" : c.label));
 
   it("keeps the phone column order and ignores an order saved on a desktop, offering no reset", () => {
     saveDesktopOrder();
@@ -225,9 +226,9 @@ describe("the Columns picker on a phone", () => {
   afterEach(() => localStorage.clear());
 
   /** The phone's headers for every normal-view column, in phone order. */
-  const defaultPhone = () => phoneColumns().filter((c) => c.view !== "analysis").map((c) => (c.key === "cr" ? "Cr" : c.label));
+  const defaultPhone = () => phoneColumns().filter((c) => c.view !== "analysis" && !PHONE_HIDDEN.includes(c.key)).map((c) => (c.key === "cr" ? "Cr" : c.label));
 
-  it("opens on every column in phone order, lists every column but Player in that order, and hides an unticked one", async () => {
+  it("opens on every column but Pos and Club in phone order, lists every column but Player in that order, and hides an unticked one", async () => {
     const v = renderTable(props(), 390);
     const user = userEvent.setup();
     const shown = () => v.headers().filter((h) => !h.hidden).map(text);
@@ -243,6 +244,7 @@ describe("the Columns picker on a phone", () => {
     for (const r of v.rows()) expect([...r.cells].filter((c) => !c.hidden)).toHaveLength(defaultPhone().length - 1);
     await user.click(within(menu).getByRole("checkbox", { name: "PIR" }));
     expect(shown()).not.toContain("PIR");
-    expect(JSON.parse(localStorage.getItem(HIDDEN_KEY)!)).toEqual(["f5", "pir"]);
+    expect(JSON.parse(localStorage.getItem(PHONE_HIDDEN_KEY)!)).toEqual(["pos", "club", "f5", "pir"]);
+    expect(localStorage.getItem(HIDDEN_KEY)).toBeNull();
   });
 });

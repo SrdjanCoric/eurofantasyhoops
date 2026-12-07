@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import InjuryNote from "@/components/InjuryNote";
@@ -83,7 +84,7 @@ function Item({ item, now }: { item: StripItem; now: number | null }) {
 
 const allChanges = (
   <a className="backlink" href={CHANGES_HREF}>
-    {t("news.allChanges")}
+    <ArrowText text={t("news.allChanges")} />
   </a>
 );
 
@@ -162,7 +163,7 @@ export default function NewsStrip({ feed, builtAt, lookups }: { feed: NewsFeed; 
         {rest > 0 && (
           <li className="ni-more">
             <a href={CHANGES_HREF}>
-              <b>+{rest}</b> <span>{t("news.more")}</span> <em>{t("news.allChanges")}</em>
+              <b>+{rest}</b> <span>{t("news.more")}</span> <em><ArrowText text={t("news.allChanges")} /></em>
             </a>
           </li>
         )}

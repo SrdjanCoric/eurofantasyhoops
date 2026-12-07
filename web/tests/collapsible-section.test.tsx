@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -74,7 +74,7 @@ afterEach(() => {
 });
 
 describe("a collapsible section on a phone", () => {
-  beforeEach(() => fakeMedia({ width: PHONE }));
+  beforeEach(() => fakeMedia({ width: PHONE, reduce: true }));
 
   it("turns the title into a button with a chevron that announces its state and the body it controls", () => {
     render(<Leaders />);
@@ -155,7 +155,7 @@ describe("above 720px", () => {
   });
 
   it("switches modes at once when the width crosses 720px, keeping the content and its state", () => {
-    const media = fakeMedia({ width: DESKTOP });
+    const media = fakeMedia({ width: DESKTOP, reduce: true });
     render(<Leaders starts="open" />);
     fireEvent.click(screen.getByRole("button", { name: "Pressed 0" }));
     fireEvent.change(screen.getByRole("combobox", { name: "Statistic" }), { target: { value: "pir" } });
@@ -250,27 +250,47 @@ describe("motion, redraw and links into a closed section", () => {
   let anim: ReturnType<typeof fakeAnimate>;
   afterEach(() => anim.restore());
 
-  it("animates height and opacity together: about 220 ms to open and 170 ms to close", () => {
-    fakeMedia({ width: PHONE });
-    anim = fakeAnimate();
-    render(<Leaders starts="closed" />);
-    fireEvent.click(toggle());
-    expect(anim.calls).toHaveLength(1);
-    expect(anim.calls[0].el).toBe(body());
-    expect(anim.calls[0].options.duration).toBe(220);
-    expect(anim.calls[0].frames[0]).toEqual({ height: "0px", opacity: 0 });
-    expect(anim.calls[0].frames[1]).toMatchObject({ opacity: 1 });
-    expect(body()).toBeVisible();
-    anim.calls[0].finish();
+  it("slides the body open and shut by its grid row in 0.22 s, the closing content out of reach of keyboard and screen readers", () => {
+    vi.useFakeTimers();
+    try {
+      fakeMedia({ width: PHONE });
+      anim = fakeAnimate();
+      render(<Leaders starts="closed" />);
+      const slide = () => body()!.parentElement!;
+      expect(slide()).toHaveClass("fold-slide");
+      expect(slide().parentElement).toBe(section());
 
-    fireEvent.click(toggle());
-    expect(anim.calls).toHaveLength(2);
-    expect(anim.calls[1].options.duration).toBe(170);
-    expect(anim.calls[1].frames[1]).toEqual({ height: "0px", opacity: 0 });
-    expect(body()).toBeVisible();
-    anim.calls[1].finish();
-    expect(body()).not.toBeVisible();
-    expect(body()).not.toHaveClass("fold-anim");
+      fireEvent.click(toggle());
+      expect(section()).not.toHaveClass("is-shut");
+      expect(body()).toBeVisible();
+      // clipped while the row grows, then free again (a sticky heading or a menu inside may overflow it)
+      expect(body()).toHaveClass("fold-anim");
+      act(() => vi.advanceTimersByTime(300));
+      expect(body()).not.toHaveClass("fold-anim");
+      expect(body()).not.toHaveAttribute("inert");
+
+      fireEvent.click(toggle());
+      expect(section()).toHaveClass("is-shut");
+      // still on screen while the row shrinks, but nothing in it can be reached
+      expect(body()).not.toHaveAttribute("hidden");
+      expect(body()).toHaveAttribute("inert");
+      expect(body()).toHaveClass("fold-anim");
+      act(() => vi.advanceTimersByTime(300));
+      expect(body()).not.toBeVisible();
+      expect(body()).not.toHaveClass("fold-anim");
+      expect(anim.calls).toHaveLength(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("styles the slide: grid row 0fr to 1fr over 0.22 s, off under reduced motion", () => {
+    const site = readFileSync(path.resolve("app", "site.css"), "utf8");
+    expect(site).toMatch(/^\.fold-slide\{display:contents\}/m);
+    expect(site).toContain("  .foldsec>.fold-slide{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s cubic-bezier(.3,0,.2,1)}");
+    expect(site).toContain("  .foldsec.is-shut>.fold-slide{grid-template-rows:0fr}");
+    expect(site).toContain("  .foldsec>.fold-slide>.fold-body{display:block;min-width:0;min-height:0}");
+    expect(site).toContain("@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}.foldsec>.fold-slide{transition:none}}");
   });
 
   it("opens and closes at once when the system asks for reduced motion", () => {
@@ -279,8 +299,10 @@ describe("motion, redraw and links into a closed section", () => {
     render(<Leaders starts="closed" />);
     fireEvent.click(toggle());
     expect(body()).toBeVisible();
+    expect(body()).not.toHaveClass("fold-anim");
     fireEvent.click(toggle());
     expect(body()).not.toBeVisible();
+    expect(body()).not.toHaveClass("fold-anim");
     expect(anim.calls).toHaveLength(0);
   });
 
@@ -409,9 +431,11 @@ describe("the built HTML", () => {
     const block = mock.slice(start, mock.indexOf("\n}", start)).split("\n").slice(1);
     const rules = block.map((l) => l.trim()).filter((l) => l && !l.startsWith("/*"));
     expect(rules.length).toBeGreaterThan(30);
-    for (const rule of rules) expect(site, rule).toContain(rule);
-    expect(site).toContain("@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}}");
+    // The mock-up's small sizes are written as the site's type tokens.
+    const tokenised = (rule: string) => rule.replace(/13px/g, "var(--fs-row)").replace(/12\.5px/g, "var(--fs-detail)");
+    for (const rule of rules) expect(site, rule).toContain(tokenised(rule));
+    expect(site).toContain("@media (max-width:720px) and (prefers-reduced-motion:reduce){.fold-chev{transition:none}.foldsec>.fold-slide{transition:none}}");
     expect(site).toMatch(/^\.fold-body\{display:contents\}/m);
-    expect(site).toContain(".foldsec>.fold-body{display:block}");
+    expect(site).toContain(".foldsec>.fold-slide>.fold-body{display:block;min-width:0;min-height:0}");
   });
 });

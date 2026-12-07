@@ -12,6 +12,7 @@ import {
   LEADING_COLUMNS,
   OLD_COLUMNS_KEY,
   HIDDEN_KEY,
+  PHONE_HIDDEN_KEY,
   PICKABLE_KEYS,
   allPlayersProps,
   columnHelp,
@@ -522,8 +523,46 @@ describe("the table on a phone", () => {
   it("puts the leading columns in phone order, labels Credits Cr, and keeps the rest in table order", () => {
     const { headers } = renderTable(props(), 390);
     const labels = headers().map(text);
-    expect(labels.slice(0, 8)).toEqual(PHONE_LEAD);
-    expect(labels.slice(8)).toEqual(["Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", ...HEADERS.slice(12)]);
+    // Pos and Club start hidden on a phone: they show under each name instead.
+    expect(labels.slice(0, 6)).toEqual(PHONE_LEAD.filter((h) => h !== "Pos" && h !== "Club"));
+    expect(labels.slice(6)).toEqual(["Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", ...HEADERS.slice(12)]);
+  });
+
+  it("shows position and club as a small line under each name instead of their own columns, so the sorted number is in view", () => {
+    const p = props();
+    const { rows, headers } = renderTable(p, 390);
+    expect(headers().map((h) => h.dataset.col)).not.toContain("pos");
+    expect(headers().map((h) => h.dataset.col)).not.toContain("club");
+    const first = p.rows[0];
+    const sub = rows()[0].cells[0].querySelector(".who .sub");
+    expect(sub).toHaveTextContent(first.position ? `${first.position} · ${first.abbr}` : first.abbr);
+    // in view: the sorted Fantasy pts column comes right after Credits
+    expect(headers()[2]).toHaveAttribute("aria-sort", "descending");
+  });
+
+  it("can still show Pos and Club from the Columns picker, which then drops the line under the name", async () => {
+    const { section, headers, rows } = renderTable(props(), 390);
+    const picker = columnPicker(section);
+    const user = userEvent.setup();
+    await user.click(picker.button());
+    expect(picker.box("Pos").checked).toBe(false);
+    expect(picker.box("Club").checked).toBe(false);
+    await user.click(picker.box("Pos"));
+    await user.click(picker.box("Club"));
+    expect(headers().map(text).slice(0, 8)).toEqual(PHONE_LEAD);
+    expect(rows()[0].querySelector(".who .sub")).toBeNull();
+    expect(JSON.parse(localStorage.getItem(PHONE_HIDDEN_KEY)!)).toEqual([]);
+    // the desktop choice is its own
+    expect(localStorage.getItem(HIDDEN_KEY)).toBeNull();
+    await user.click(picker.reset());
+    expect(headers().map((h) => h.dataset.col)).not.toContain("pos");
+    expect(localStorage.getItem(PHONE_HIDDEN_KEY)).toBeNull();
+  });
+
+  it("keeps Pos and Club as columns, with no line under the name, above 720px", () => {
+    const { rows, headers } = renderTable(props(), 1280);
+    expect(headers().map(text).slice(0, 3)).toEqual(["Player", "Pos", "Club"]);
+    expect(rows()[0].querySelector(".who .sub")).toBeNull();
   });
 
   it("sorts on a tap of a header's label, and opens its hint from the header's info button without sorting", () => {

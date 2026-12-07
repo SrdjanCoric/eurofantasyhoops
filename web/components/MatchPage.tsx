@@ -1,3 +1,4 @@
+import ArrowText from "@/components/ArrowText";
 import type { LockProps } from "@/components/LockedBlock";
 import type { MatchPageProps } from "@/lib/match-page";
 import FoldPage from "./FoldPage";
@@ -25,7 +26,7 @@ export default function MatchPage({
       className="stack match"
       backlink={
         <a className="backlink" href={localPath("/")}>
-          {t("nav.back")}
+          <ArrowText text={t("nav.back")} />
         </a>
       }
     >

@@ -26,6 +26,7 @@ import {
   moveColumn,
   nextGameText,
   phoneColumns,
+  defaultHidden,
   readHidden,
   readOrder,
   sameOrder,
@@ -58,8 +59,12 @@ const PHONE_ROWS = 30;
 
 type Star = { on: boolean; toggle: () => void };
 
-/** The name cell: star, photo, linked name, the small-sample tag and at most one injury-status tag. */
-function PlayerCell({ row, star }: { row: TableRow; star: Star }) {
+/**
+ * The name cell: star, photo, linked name, the small-sample tag and at most one injury-status tag.
+ * With `sub` (a phone with Pos or Club hidden) his position and club sit in a small line under the
+ * name, as in the price table.
+ */
+function PlayerCell({ row, star, sub }: { row: TableRow; star: Star; sub: boolean }) {
   const pill = row.status ? statusPill(row.status) : null;
   return (
     <td>
@@ -69,6 +74,7 @@ function PlayerCell({ row, star }: { row: TableRow; star: Star }) {
         </button>
         <PlayerPhoto name={row.name} src={row.photo} />
         <a href={row.href}>{row.name}</a>
+        {sub && <span className="sub">{row.position ? t("prices.sub", { first: row.position, second: row.abbr }) : row.abbr}</span>}
         {row.data.small_sample && <span className="tag-small">{t("players.smallSample")}</span>}
         {pill && <span className={`pill ${pill.style}`} title={row.statusHint ?? undefined}>{pill.label}</span>}
       </span>
@@ -89,11 +95,11 @@ function Chips({ chips }: { chips: Chip[] }) {
   );
 }
 
-type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; hidden: boolean; sorted: boolean };
+type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; hidden: boolean; sorted: boolean; sub: boolean };
 
 /** A cell; the sorted column's number cells carry the tint (`hi`) that goes with its heading's arrow. */
-function Cell({ column, row, zone, star, hidden, sorted }: CellProps) {
-  if (column.key === "name") return <PlayerCell row={row} star={star} />;
+function Cell({ column, row, zone, star, hidden, sorted, sub }: CellProps) {
+  if (column.key === "name") return <PlayerCell row={row} star={star} sub={sub} />;
   if (column.key === "next")
     return (
       <td hidden={hidden} className="nextg">
@@ -248,7 +254,8 @@ const DVP_HASH = "#p-dvp";
  * moves its column, the Player column staying first; each view's order, and the normal view's
  * ticked columns, are kept in the visitor's browser. The analysis view's "Reset column order"
  * shows while its order has changed. A phone always uses its own column order. A player who is Out
- * keeps his row, dimmed.
+ * keeps his row, dimmed. A phone keeps its own ticked columns and starts with Pos and Club unticked,
+ * showing them as a small line under each name instead.
  */
 export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlayersProps & { followSyncer?: FollowSyncer }) {
   const zone = useTipoffZone();
@@ -261,8 +268,15 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   // Each view's desktop column order: the default in the built page, the visitor's own after load.
   const [orders, setOrders] = useState(() => ({ stats: defaultOrder(false), analysis: defaultOrder(true) }));
-  // The normal view's unticked columns: none in the built page, the visitor's own after load.
-  const [hidden, setHidden] = useState<ReadonlySet<ColumnKey>>(() => new Set());
+  // The normal view's unticked columns, a desktop's and a phone's: each screen's default in the
+  // built page (none; Pos and Club on a phone), the visitor's own after load.
+  const [hiddenSets, setHiddenSets] = useState<{ desk: ReadonlySet<ColumnKey>; phone: ReadonlySet<ColumnKey> }>(() => ({
+    desk: new Set(defaultHidden(false)),
+    phone: new Set(defaultHidden(true)),
+  }));
+  const hidden = phone ? hiddenSets.phone : hiddenSets.desk;
+  const setHidden = (update: (current: ReadonlySet<ColumnKey>) => ReadonlySet<ColumnKey>) =>
+    setHiddenSets((sets) => (phone ? { ...sets, phone: update(sets.phone) } : { ...sets, desk: update(sets.desk) }));
   const clubs = useMemo(() => clubChoices(rows), [rows]);
   const { codes: followedCodes, toggle: toggleFollow, saveFailed } = useFollowed(followSyncer);
   const followed = useMemo(() => new Set(followedCodes), [followedCodes]);
@@ -277,7 +291,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   useEffect(() => {
     forgetPickedColumns();
     setOrders({ stats: readOrder(false), analysis: readOrder(true) });
-    setHidden(new Set(readHidden()));
+    setHiddenSets({ desk: new Set(readHidden(false)), phone: new Set(readHidden(true)) });
   }, []);
 
   // The dashboard card's "Full table" link points at #p-dvp, which is hidden until this view shows.
@@ -336,7 +350,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
       if (!current.has(key)) return current;
       const next = new Set(current);
       next.delete(key);
-      saveHidden([...next]);
+      saveHidden([...next], phone);
       return next;
     });
   const sortBy = (next: Sort) => {
@@ -377,8 +391,8 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
       setSort(FIRST_SORT);
       setOrder((current) => sortRows(current, FIRST_SORT));
     }
-    setHidden(next);
-    saveHidden([...next]);
+    setHidden(() => next);
+    saveHidden([...next], phone);
   };
   const toggleColumn = (key: ColumnKey) => {
     const next = new Set(hidden);
@@ -386,7 +400,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
     pickColumns(next);
   };
   const resetColumns = () => {
-    pickColumns(new Set());
+    pickColumns(new Set(defaultHidden(phone)));
     reorder(defaultOrder(false));
   };
 
@@ -397,6 +411,8 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
 
   const columns = phone ? phoneColumns() : tableColumns(viewOrder);
   const pickable = columns.filter((c) => PICKABLE_KEYS.includes(c.key));
+  // On a phone, position and club go under the name while either column is hidden.
+  const sub = phone && !analysis && (hidden.has("pos") || hidden.has("club"));
   // A sorted column from the other view is shown as an extra one (see isShown).
   const sortedColumn = columns.find((c) => c.key === sort.key);
   const passing = order.filter((r) => passes(r, filters, followed));
@@ -493,6 +509,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                         zone={zone}
                         hidden={!shown(c)}
                         sorted={sort.key === c.key}
+                        sub={sub}
                         star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }}
                       />
                     ))}

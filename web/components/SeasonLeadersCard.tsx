@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
@@ -64,7 +65,7 @@ export default function SeasonLeadersCard({ stats, minimum }: LeadersProps) {
       <p className="leaders-more">
         <span className="cs leaders-min">{minimum}</span>
         <a className="backlink" href={fullListHref(key)}>
-          {t("leaders.fullList")}
+          <ArrowText text={t("leaders.fullList")} />
         </a>
       </p>
     </CollapsibleSection>

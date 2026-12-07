@@ -1,3 +1,4 @@
+import ArrowText from "@/components/ArrowText";
 import type { Metadata } from "next";
 import FoldPage from "@/components/FoldPage";
 import RoundPreviewPage from "@/components/RoundPreviewPage";
@@ -27,7 +28,7 @@ export default function RoundPreviewRoute() {
       foldAll={props.round !== null}
       backlink={
         <a className="backlink" href={localPath("/")}>
-          {t("nav.back")}
+          <ArrowText text={t("nav.back")} />
         </a>
       }
     >

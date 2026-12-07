@@ -142,3 +142,35 @@ describe("the status bar built from the sample data", () => {
     expect(doc.querySelector(".fxstrip")).toBeNull();
   });
 });
+
+describe("the status bar on a phone", () => {
+  const css = readFileSync(path.resolve("app", "site.css"), "utf8");
+  const phone = [...css.matchAll(/@media \(max-width:720px\)\{\n([\s\S]*?)\n\}/g)].map((m) => m[1]).join("\n");
+  /** The declarations of the phone rule whose selector list is exactly `selector`. */
+  const phoneRule = (selector: string) => {
+    const at = phone.indexOf(`\n  ${selector}{`);
+    return at < 0 ? "" : phone.slice(at + selector.length + 4, phone.indexOf("}", at));
+  };
+
+  it("puts Round and the countdown side by side on the first row, at a readable 24px", () => {
+    expect(phoneRule(".statusbar .cell")).toContain("flex:1 1 0");
+    expect(phoneRule(".statusbar .cell .v")).toBe("font-size:24px");
+  });
+
+  it("gives the averages tile the whole second row, its two pairs side by side, label over value, the minimum under the second", () => {
+    const tile = phoneRule(".statusbar .cell.two");
+    expect(tile).toContain("flex:1 1 100%");
+    expect(tile).toContain("grid-template-columns:minmax(0,1fr) minmax(0,1fr)");
+    expect(phoneRule(".statusbar .cell.two .k")).toContain("grid-row:1");
+    expect(phoneRule(".statusbar .cell.two .v")).toContain("grid-row:2");
+    expect(phoneRule(".statusbar .cell.two .pair:first-child>*")).toBe("grid-column:1");
+    expect(phoneRule(".statusbar .cell.two .pair+.pair>*")).toBe("grid-column:2;text-align:right");
+    expect(phoneRule(".statusbar .cell.two .min")).toBe("grid-column:2;grid-row:3;text-align:right");
+  });
+
+  it("keeps the markup the layout relies on: two pairs, then the minimum", () => {
+    const { cells } = bar();
+    const two = cells.find((c) => c.classList.contains("two"))!;
+    expect([...two.children].map((c) => c.className)).toEqual(["pair", "pair", "min"]);
+  });
+});

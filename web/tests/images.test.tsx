@@ -112,10 +112,12 @@ describe("photo and crest styles", () => {
     ".av.sq",
     ".av.sm",
     ".av.ph",
-  ])("ports the mock-up rule %s unchanged", (selector) => {
+  ])("ports the mock-up rule %s unchanged, but for the type scale", (selector) => {
     const mockup = rules(MOCKUP_CSS, selector);
     expect(mockup.length, `${selector} in the mock-up`).toBeGreaterThan(0);
-    expect(rules(SITE_CSS, selector)[0]).toBe(mockup[0]);
+    // Small text is never under 11px (the label size), and 800 is kept for display numbers.
+    const scaled = mockup[0].replace(/font-size:(8\.5|10|10\.5|11)px/, "font-size:var(--fs-label)").replace("font-weight:800", "font-weight:700");
+    expect(rules(SITE_CSS, selector)[0]).toBe(scaled);
   });
 
   it("puts every crest on the light tile, and the placeholder on the neutral one", () => {
@@ -129,8 +131,9 @@ describe("photo and crest styles", () => {
     expect(new Set(tile)).toEqual(new Set(["#ffffff"]));
   });
 
-  it("enlarges the photo placeholder initials on a phone as the mock-up does", () => {
+  it("sets the photo placeholder initials at the 11px label size, phones included (the mock-up's 10.5px phone size is under the floor)", () => {
     const phone = SITE_CSS.slice(SITE_CSS.indexOf("@media (max-width:720px){"));
-    expect(phone).toMatch(/\.av\.ph\{font-size:10\.5px\}/);
+    expect(rules(SITE_CSS, ".av.ph")[0]).toContain("font-size:var(--fs-label)");
+    expect(phone).not.toMatch(/\n  \.av\.ph\{/);
   });
 });

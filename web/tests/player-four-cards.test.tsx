@@ -217,7 +217,7 @@ describe("the Splits card", () => {
   it("lets a label wrap and puts the small sample note under it, so the five columns fit the card", () => {
     const css = readFileSync(path.resolve("app", "site.css"), "utf8").replace(/\s+/g, "");
     expect(css).toContain("#splits-tabletd:first-child{white-space:normal}");
-    expect(css).toContain("#splits-tabletd:first-child.tag-small{display:block;width:fit-content;margin-top:3px;white-space:normal;font-size:10px;line-height:1.45;padding:03px;letter-spacing:0;border-radius:5px}");
+    expect(css).toContain("#splits-tabletd:first-child.tag-small{display:block;width:fit-content;margin-top:3px;white-space:normal;font-size:var(--fs-label);line-height:1.45;padding:03px;letter-spacing:0;border-radius:5px}");
   });
 
   it("shows 0 and dashes for a split with no games, and does not sort", () => {

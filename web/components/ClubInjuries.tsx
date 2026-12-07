@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import InjuryNote from "@/components/InjuryNote";
 import type { ClubPageProps } from "@/lib/club-page";
@@ -18,7 +19,7 @@ export default function ClubInjuries({ rows, summary }: ClubPageProps["injuries"
       headClassName="ch"
       headExtra={
         <a className="backlink" href={localPath("/injuries/")}>
-          {t("club.fullReport")}
+          <ArrowText text={t("club.fullReport")} />
         </a>
       }
       className="card"

@@ -1,3 +1,4 @@
+import ArrowText from "@/components/ArrowText";
 import FoldPage from "@/components/FoldPage";
 import PastRoundPage from "@/components/PastRoundPage";
 import { imageSrc } from "@/lib/images";
@@ -16,7 +17,7 @@ export default function PastRoundRoute({ round }: { round: number }) {
       foldAll
       backlink={
         <a className="backlink" href={localPath("/")}>
-          {t("nav.back")}
+          <ArrowText text={t("nav.back")} />
         </a>
       }
     >

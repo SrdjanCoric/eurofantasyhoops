@@ -1,3 +1,4 @@
+import ArrowText from "@/components/ArrowText";
 import type { PlayerPageProps } from "@/lib/player-page";
 import FoldPage from "./FoldPage";
 import PlayerHeader from "./PlayerHeader";
@@ -14,7 +15,7 @@ export default function PlayerPage({ header, cards }: PlayerPageProps & { cards:
       className="stack"
       backlink={
         <a className="backlink" href={localPath("/#all-players")}>
-          {t("player.back")}
+          <ArrowText text={t("player.back")} />
         </a>
       }
     >

@@ -223,6 +223,6 @@ describe("the stylesheet", () => {
   const css = readFileSync(path.resolve("app", "site.css"), "utf8").replace(/\s+/g, "");
 
   it("lets each zone's heading line wrap at 720px and narrower, as the mock-up does", () => {
-    expect(css).toMatch(/@media\(max-width:720px\)\{[^@]*\.zone\.zh\{font-size:12px;flex-wrap:wrap\}/);
+    expect(css).toMatch(/@media\(max-width:720px\)\{[^@]*\.zone\.zh\{font-size:var\(--fs-note\);flex-wrap:wrap\}/);
   });
 });

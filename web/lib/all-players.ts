@@ -283,21 +283,33 @@ export function mergeHidden(saved: unknown): ColumnKey[] {
   return PICKABLE_KEYS.filter((key) => saved.includes(key));
 }
 
-/** The normal view's hidden columns kept in this browser; none when none are kept or storage is refused. */
-export function readHidden(): ColumnKey[] {
+/**
+ * A phone's own choice of unticked columns, kept apart from the desktop's. A phone starts with Pos
+ * and Club unticked: they show as a small line under each name instead, so the sorted number is in view.
+ */
+export const PHONE_HIDDEN_KEY = "efh-column-hidden:phone";
+export const PHONE_HIDDEN: ColumnKey[] = ["pos", "club"];
+
+/** The hidden columns a screen starts with: none on a desktop, Pos and Club on a phone. */
+export const defaultHidden = (phone: boolean): ColumnKey[] => (phone ? mergeHidden(PHONE_HIDDEN) : []);
+
+/** The normal view's hidden columns kept in this browser for a desktop or a phone; the default when none are kept or storage is refused. */
+export function readHidden(phone = false): ColumnKey[] {
   try {
-    return mergeHidden(JSON.parse(window.localStorage.getItem(HIDDEN_KEY) ?? "null"));
+    const kept = window.localStorage.getItem(phone ? PHONE_HIDDEN_KEY : HIDDEN_KEY);
+    return kept === null ? defaultHidden(phone) : mergeHidden(JSON.parse(kept));
   } catch {
-    return [];
+    return defaultHidden(phone);
   }
 }
 
-/** Keeps the normal view's unticked columns in this browser; with every column ticked nothing is kept. */
-export function saveHidden(hidden: ColumnKey[]) {
+/** Keeps the normal view's unticked columns in this browser; the screen's default is kept as nothing. */
+export function saveHidden(hidden: ColumnKey[], phone = false) {
+  const key = phone ? PHONE_HIDDEN_KEY : HIDDEN_KEY;
   try {
     const keys = mergeHidden(hidden);
-    if (keys.length === 0) window.localStorage.removeItem(HIDDEN_KEY);
-    else window.localStorage.setItem(HIDDEN_KEY, JSON.stringify(keys));
+    if (sameOrder(keys, defaultHidden(phone))) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, JSON.stringify(keys));
   } catch {
     // No storage: the choice holds until the page is closed.
   }

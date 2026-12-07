@@ -1,3 +1,4 @@
+import ArrowText from "@/components/ArrowText";
 import type { RoundNav as Links } from "@/lib/round-pages";
 import { t } from "@/lib/text";
 
@@ -8,12 +9,12 @@ export default function RoundNav({ prev, next }: Links) {
     <nav className="roundnav" aria-label={t("roundNav.label")}>
       {prev && (
         <a className="backlink" href={prev.href}>
-          {t("roundNav.prev", { round: prev.round })}
+          <ArrowText text={t("roundNav.prev", { round: prev.round })} />
         </a>
       )}
       {next && (
         <a className="backlink fwd" href={next.href}>
-          {t("roundNav.next", { round: next.round })}
+          <ArrowText text={t("roundNav.next", { round: next.round })} />
         </a>
       )}
     </nav>

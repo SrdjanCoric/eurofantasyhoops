@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
@@ -59,7 +60,7 @@ export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoar
       <p className="leaders-more">
         <span className="cs leaders-min">{rule}</span>
         <a className="backlink" href={localPath("/prices/#coaches")}>
-          {t("value.coaches")}
+          <ArrowText text={t("value.coaches")} />
         </a>
       </p>
     </CollapsibleSection>

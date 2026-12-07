@@ -6,7 +6,6 @@ import {
   isValidElement,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
   type ReactElement,
@@ -16,8 +15,8 @@ import type { LockLevel } from "@/lib/access";
 import { readFold, reducedMotion, usePhone, writeFold } from "@/lib/fold";
 import { useFoldPage } from "./FoldPage";
 
-const OPEN_TIMING = { duration: 220, easing: "cubic-bezier(.2,0,0,1)" };
-const CLOSE_TIMING = { duration: 170, easing: "cubic-bezier(.4,0,1,1)" };
+/** The stylesheet's slide (.fold-slide: grid row 0fr to 1fr in 0.22 s), with a little room to finish. */
+const SLIDE_MS = 260;
 
 /** A link cannot sit inside a button: on a phone a title link keeps its text but stops being a link. */
 function unlink(node: ReactNode): ReactNode {
@@ -81,59 +80,39 @@ export default function CollapsibleSection({
   const { kind, registry } = useFoldPage();
   const phone = usePhone();
   const [open, setOpen] = useState(() => readFold(kind, id) ?? starts === "open");
-  const [closing, setClosing] = useState(false);
+  // True while the body slides: it is clipped then, and while it shuts it stays on screen (inert)
+  // until its row has shrunk, after which it is hidden.
+  const [sliding, setSliding] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const anim = useRef<Animation | null>(null);
-  const pending = useRef<"open" | "close" | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openRef = useRef(open);
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
 
-  const stopAnim = useCallback(() => {
-    const a = anim.current;
-    if (!a) return;
-    anim.current = null;
-    a.cancel();
-    bodyRef.current?.classList.remove("fold-anim");
-    setClosing(false);
+  const stopSlide = useCallback(() => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = null;
+    setSliding(false);
   }, []);
 
   const change = useCallback(
     (next: boolean, animate: boolean) => {
-      stopAnim();
-      const smooth = animate && typeof bodyRef.current?.animate === "function" && !reducedMotion();
-      pending.current = smooth ? (next ? "open" : "close") : null;
+      stopSlide();
       setOpen(next);
-      setClosing(smooth && !next);
+      if (!animate || reducedMotion()) return;
+      setSliding(true);
+      timer.current = setTimeout(() => {
+        timer.current = null;
+        setSliding(false);
+      }, SLIDE_MS);
     },
-    [stopAnim],
+    [stopSlide],
   );
 
-  // The animation needs the DOM after React has shown or shut the body, so it starts here.
-  useLayoutEffect(() => {
-    openRef.current = open;
-    const dir = pending.current;
-    pending.current = null;
-    const body = bodyRef.current;
-    if (!dir || !body) return;
-    body.classList.add("fold-anim");
-    const h = dir === "open" ? body.scrollHeight : body.offsetHeight;
-    const frames = [
-      { height: "0px", opacity: 0 },
-      { height: `${h}px`, opacity: 1 },
-    ];
-    const a = body.animate(dir === "open" ? frames : frames.reverse(), dir === "open" ? OPEN_TIMING : CLOSE_TIMING);
-    anim.current = a;
-    a.onfinish = () => {
-      if (anim.current !== a) return;
-      anim.current = null;
-      body.classList.remove("fold-anim");
-      setClosing(false);
-    };
-  }, [open]);
-
   useEffect(() => {
-    if (phone) return stopAnim;
-  }, [phone, stopAnim]);
+    if (phone) return stopSlide;
+  }, [phone, stopSlide]);
 
   // Charts and self-measuring tables listen for resize; an opened body now has its real width.
   useEffect(() => {
@@ -212,8 +191,16 @@ export default function CollapsibleSection({
     >
       {head}
       {!phone && summary && <span className="fold-sum fold-sum-pre">{summary}</span>}
-      <div ref={bodyRef} className="fold-body" id={phone ? bodyId : undefined} hidden={phone && !open && !closing}>
-        {children}
+      {/* .fold-slide is the grid whose one row slides between 0fr and 1fr on a phone; above 720px both wrappers drop out of the layout. */}
+      <div className="fold-slide">
+        <div
+          className={cx("fold-body", sliding && "fold-anim")}
+          id={phone ? bodyId : undefined}
+          hidden={phone && !open && !sliding}
+          inert={phone && !open ? true : undefined}
+        >
+          {children}
+        </div>
       </div>
     </Tag>
   );

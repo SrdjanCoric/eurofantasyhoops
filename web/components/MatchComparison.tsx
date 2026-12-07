@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import Hint from "@/components/Hint";
 import { LockTag, MemberLock, memberSummary, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
@@ -83,7 +84,7 @@ export default function MatchComparison({
           <Row key={r.label} row={r} />
         ))}
         <p className="foot">
-          <a href={localPath("/about/#match-advanced")}>{t("club.whatTheseMean")}</a>
+          <a href={localPath("/about/#match-advanced")}><ArrowText text={t("club.whatTheseMean")} /></a>
         </p>
       </CollapsibleSection>
       <CollapsibleSection

@@ -76,10 +76,10 @@ describe("the other spacing changes", () => {
     expect(phoneRule(".players-filters")).toBe("margin-bottom:12px");
   });
 
-  it("sets player names in tables at 14px, 13px on a phone, the compact standings club names staying at 12.5px", () => {
-    expect(rule(".dt .who")).toContain("font-size:14px");
-    expect(rule(".dt.compact .who")).toBe("font-size:12.5px");
-    expect(phoneRule(".dt .who")).toBe("font-size:13px;gap:7px");
+  it("sets player names in tables at the 13.5px row size, phones included, the compact standings club names staying at 12.5px", () => {
+    expect(rule(".dt .who")).toContain("font-size:var(--fs-row)");
+    expect(rule(".dt.compact .who")).toBe("font-size:var(--fs-detail)");
+    expect(phoneRule(".dt .who")).toBe("font-size:var(--fs-row);gap:7px");
   });
 
   it("gives every card header a 28px minimum height and the dashboard's top-row headers one height", () => {
@@ -89,16 +89,16 @@ describe("the other spacing changes", () => {
   });
 
   it("makes the filter controls 36px tall with 12.5px text and 10px between them", () => {
-    expect(rule(".sel")).toMatch(/^height:36px;.*font:700 12\.5px var\(--font\)/);
+    expect(rule(".sel")).toMatch(/^height:36px;.*font:700 var\(--fs-detail\) var\(--font\)/);
     expect(rule(".rowbar")).toContain("gap:10px");
     expect(rule(".pfind input")).toContain("height:36px");
     expect(rule(".tgl")).toContain("height:36px");
   });
 
   it("makes tab and chip buttons 6px 12px with 12.5px text", () => {
-    expect(rule(".seg button")).toContain("padding:6px 12px;font-size:12.5px");
-    expect(rule(".chips button")).toContain("padding:6px 12px;font-size:12.5px");
-    expect(rule(".ptabs button,.ptabs a")).toContain("padding:6px 12px;font-size:12.5px");
+    expect(rule(".seg button")).toContain("padding:6px 12px;font-size:var(--fs-detail)");
+    expect(rule(".chips button")).toContain("padding:6px 12px;font-size:var(--fs-detail)");
+    expect(rule(".ptabs button,.ptabs a")).toContain("padding:6px 12px;font-size:var(--fs-detail)");
   });
 
   it("evens plain table headers and the injury table's club rows", () => {

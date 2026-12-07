@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowText from "@/components/ArrowText";
 import { useRef, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
@@ -91,7 +92,7 @@ export default function InjuryCard({ rows, statusOptions, clubOptions, summary }
       </div>
       <p className="inj-more">
         <a className="backlink" href={localPath("/injuries/")}>
-          {t("injury.full")}
+          <ArrowText text={t("injury.full")} />
         </a>
       </p>
     </CollapsibleSection>

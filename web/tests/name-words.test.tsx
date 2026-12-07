@@ -87,7 +87,7 @@ describe("a name written word by word", () => {
     expect(render(<NameWords name="Rogkavopoulos" />).container.textContent).toBe("Rogkavopoulos");
   });
 
-  it("on a phone shows a table heading surname whole at 10.5px, a long word breaking at its soft hyphen", () => {
+  it("on a phone shows a table heading surname whole at the 11px label size, a long word breaking at its soft hyphen", () => {
     const view = renderCompare({ players: FOUR });
     const heads = [...view.container.querySelectorAll("#compare-table thead th .who")];
     for (const who of heads) {
@@ -98,7 +98,7 @@ describe("a name written word by word", () => {
     const css = readFileSync(resolve(__dirname, "../app/site.css"), "utf8");
     const phone = css.slice(css.indexOf("/* player slots: small photo beside the name"));
     expect(phone).not.toContain("font-size:9px");
-    expect(phone).toMatch(/\.compare \.cmp th \.who\{[^}]*font-size:10\.5px;/);
+    expect(phone).toMatch(/\.compare \.cmp th \.who\{[^}]*font-size:var\(--fs-label\);/);
     expect(phone).toContain(".compare .cmp th .nw{max-width:100%;white-space:normal;overflow-wrap:anywhere}");
   });
 
