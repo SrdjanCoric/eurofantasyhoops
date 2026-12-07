@@ -356,6 +356,8 @@ describe("the Serbian pages", () => {
   it("write a season with a slash, and a credit amount with its decimal in the genitive", async () => {
     const format = await import("@/lib/format-language");
     expect([format.seasonLabelText("2026-27"), format.seasonLabelText("2026-27", "en"), format.seasonLabelText("2026")]).toEqual(["2026/27", "2026-27", "2026"]);
+    const { seasonChip } = await import("@/lib/season");
+    expect([seasonChip("E2026"), seasonChip("E2026", "en")]).toEqual(["2026/27", "26/27"]);
     const { t } = await import("@/lib/text");
     expect(t("about.priceChanges.text")).toContain("zaokruženo na 0,1 kredita.");
     expect(t("about.breakEven.text")).toContain("zaokruženo na 0,1 kredita.");

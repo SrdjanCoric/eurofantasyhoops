@@ -258,7 +258,7 @@ describe("the Spanish pages", () => {
 
   it("write the season in the header with the start year in full", async () => {
     const { seasonChip } = await import("@/lib/season");
-    expect([seasonChip("E2026"), seasonChip("E2026", "en"), seasonChip("E2026", "sr")]).toEqual(["2026/27", "26/27", "26/27"]);
+    expect([seasonChip("E2026"), seasonChip("E2026", "en"), seasonChip("E2026", "sr")]).toEqual(["2026/27", "26/27", "2026/27"]);
     expect(player.querySelector("header .season")?.textContent).toContain("Temporada 2026/27");
   });
 
