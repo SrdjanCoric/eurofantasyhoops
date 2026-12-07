@@ -8,17 +8,20 @@ import AllPlayers from "@/components/AllPlayers";
 import AllPlayersTable from "@/components/AllPlayersTable";
 import FoldPage from "@/components/FoldPage";
 import {
+  COLUMNS,
   LEADING_COLUMNS,
   OLD_COLUMNS_KEY,
   HIDDEN_KEY,
   PICKABLE_KEYS,
   allPlayersProps,
+  columnHelp,
   defaultOrder,
   mergeHidden,
   mergeOrder,
   orderKey,
   type AllPlayersProps,
 } from "@/lib/all-players";
+import { HINT_DELAY_MS } from "@/lib/hint";
 import type { AllPlayersRow, SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData, text } from "./standings-helpers";
@@ -110,7 +113,7 @@ describe("the All players section", () => {
     noLine();
   });
 
-  it("has the 39 column headers in order, each but Player and Club with its hover text", () => {
+  it("has the 39 column headers in order, each but Player and Club with its full name and glossary line as hover text", () => {
     const { headers, header } = renderTable();
     expect(headers().map(text)).toEqual(HEADERS);
     for (const h of headers()) {
@@ -119,9 +122,10 @@ describe("the All players section", () => {
       else expect(hintText(h)).toBeTruthy();
     }
     expect(hintText(header("Fantasy pts"))).toBe("Fantasy points per game");
-    expect(hintText(header("Credits"))).toBe("Price in the fantasy game");
-    expect(hintText(header("PF"))).toBe("Fouls committed per game");
-    expect(hintText(header("eFG%"))).toBe("Effective field-goal percentage");
+    expect(hintText(header("Credits"))).toBe("Price in the fantasy game. What the player costs in the fantasy game right now.");
+    expect(hintText(header("PF"))).toBe("Fouls committed per game. Fewer is better.");
+    expect(hintText(header("eFG%"))).toBe("Effective field-goal percentage. Field-goal percentage where a three counts as one and a half twos.");
+    expect(hintText(header("TS%"))).toBe("True shooting percentage. True shooting: one number for twos, threes and free throws together.");
   });
 
   it("has one row per player of all-players.json, in the file's order, with Fantasy pts marked as sorted", () => {
@@ -187,6 +191,39 @@ describe("the All players section", () => {
     expect([column("Pos")[0], column("Credits")[0], column("Own %")[0], column("Fantasy pts/cr")[0]]).toEqual(["–", "–", "–", "–"]);
     expect([column("Credits")[1], column("Fantasy pts/cr")[1], column("3P%")[1], column("PPS")[1]]).toEqual(["0.0", "–", "–", "–"]);
     expect(rows()).toHaveLength(sampleRows.length);
+  });
+});
+
+describe("a column's help text", () => {
+  const help = (key: string) => columnHelp(COLUMNS.find((c) => c.key === key)!);
+
+  it("is the full name, then the glossary line when it adds something", () => {
+    expect(help("ts")).toBe("True shooting percentage. True shooting: one number for twos, threes and free throws together.");
+    expect(help("cr")).toBe("Price in the fantasy game. What the player costs in the fantasy game right now.");
+  });
+
+  it("is the full name alone when the glossary line only says it again", () => {
+    // Nearly word for word.
+    expect(help("x1")).toBe("Share of games where his fantasy points reached his price");
+    // The same first five words.
+    expect(help("fpt")).toBe("Fantasy points per game");
+    // Mostly the same words, numbers written out or not.
+    expect(help("f3")).toBe("Fantasy points, last 3 games played");
+    expect(help("own")).toBe("Share of fantasy squads holding him");
+    expect(help("minp")).toBe("His lowest PIR in a game this season");
+  });
+
+  it("leaves out only the glossary sentences that say the full name again", () => {
+    expect(help("pir")).toBe(
+      "Performance index rating per game. Good things (points, rebounds, assists, steals, blocks, fouls drawn) minus bad things (missed shots, turnovers, shots blocked, fouls).",
+    );
+    expect(help("diff")).toBe("Fantasy points minus price. Above zero means he returns more than he costs.");
+    expect(help("pos")).toBe("G guard, F forward, C center. It is the fantasy game's position where it has one.");
+  });
+
+  it("is none for a column with no full name", () => {
+    expect(help("club")).toBeUndefined();
+    expect(help("name")).toBeUndefined();
   });
 });
 
@@ -353,7 +390,7 @@ describe("value on recent form: Last 5 pts/cr and Fantasy pts/30", () => {
   it("carry hover texts that say what they measure", () => {
     const { header } = renderTable();
     expect(hintText(header("Last 5 pts/cr"))).toBe("Fantasy points per game over the last 5 games played, per credit");
-    expect(hintText(header("Fantasy pts/30"))).toBe("Fantasy points per 30 minutes on court this season");
+    expect(hintText(header("Fantasy pts/30"))).toBe("Fantasy points per 30 minutes on court this season. Shown from 8 games played.");
   });
 
   it("show two decimals and one decimal, and a dash where the export has no value", () => {
@@ -865,6 +902,93 @@ describe("the Columns picker", () => {
     await user.keyboard("{Escape}");
     expect(p.menu()).toHaveAttribute("hidden");
     expect(document.activeElement).toBe(p.button());
+  });
+
+  it("explains each column in the site's own bubble, with the same full name and glossary line as its header", async () => {
+    const { section, header } = renderTable();
+    const p = columnPicker(section);
+    await userEvent.setup().click(p.button());
+    expect(p.menu().querySelector("[title]")).toBeNull();
+    const ts = p.box("TS%");
+    expect(hintText(ts.closest("label")!)).toBe("True shooting percentage. True shooting: one number for twos, threes and free throws together.");
+    expect(ts).toHaveAccessibleName("TS%");
+    expect(ts).toHaveAccessibleDescription("True shooting percentage. True shooting: one number for twos, threes and free throws together.");
+    expect(hintText(p.box("PIR").closest("label")!)).toBe(
+      "Performance index rating per game. Good things (points, rebounds, assists, steals, blocks, fouls drawn) minus bad things (missed shots, turnovers, shots blocked, fouls).",
+    );
+    for (const b of p.boxes()) {
+      const name = p.label(b);
+      if (name === "Club") expect(hintText(b.closest("label")!)).toBeNull();
+      else expect(hintText(b.closest("label")!)).toBe(hintText(header(name)));
+    }
+  });
+
+  it("ticks and unticks a column from a click on its name, and opens its bubble after a rest of the mouse", async () => {
+    const { section, headers } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    await user.click(p.button());
+    const row = p.box("TS%").closest("label")!;
+    await user.click(row.querySelector(".hint")!);
+    expect(p.box("TS%").checked).toBe(false);
+    expect(headers().map(text)).not.toContain("TS%");
+    await user.click(row.querySelector(".hint")!);
+    expect(p.box("TS%").checked).toBe(true);
+    const tip = () => document.getElementById(p.box("TS%").getAttribute("aria-describedby")!)!;
+    vi.useFakeTimers();
+    try {
+      fireEvent.pointerEnter(row, { pointerType: "mouse" });
+      act(() => vi.advanceTimersByTime(HINT_DELAY_MS));
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(tip().hidden).toBe(false);
+    expect(tip()).toHaveTextContent("True shooting percentage. True shooting: one number for twos, threes and free throws together.");
+    // The bubble lives outside the menu, in the page's own layer, so the menu's edges never clip it.
+    expect(tip()).toHaveClass("hint-tip");
+    expect(p.menu().contains(tip())).toBe(false);
+    fireEvent.pointerLeave(row, { pointerType: "mouse" });
+    expect(tip().hidden).toBe(true);
+  });
+
+  it("opens a column's bubble when the keyboard reaches its checkbox, one stop per column", async () => {
+    const { section } = renderTable();
+    const p = columnPicker(section);
+    const user = userEvent.setup();
+    await user.click(p.button());
+    const [pos, club, credits] = p.boxes();
+    expect([pos, club, credits].map(p.label)).toEqual(["Pos", "Club", "Credits"]);
+    const tipOf = (b: HTMLInputElement) => document.getElementById(b.getAttribute("aria-describedby")!)!;
+    await user.tab();
+    expect(document.activeElement).toBe(pos);
+    expect(tipOf(pos).hidden).toBe(false);
+    // Club has no full name, so no bubble.
+    await user.tab();
+    expect(document.activeElement).toBe(club);
+    expect(club).not.toHaveAttribute("aria-describedby");
+    expect(tipOf(pos).hidden).toBe(true);
+    await user.tab();
+    expect(document.activeElement).toBe(credits);
+    expect(tipOf(credits).hidden).toBe(false);
+    // A press of the mouse focuses a checkbox without opening its bubble. (Pressed by hand: a
+    // simulated click also rests the mouse there, which opens the bubble once the delay is up.)
+    fireEvent.pointerDown(pos, { pointerType: "mouse" });
+    act(() => pos.focus());
+    expect(document.activeElement).toBe(pos);
+    expect(tipOf(credits).hidden).toBe(true);
+    expect(tipOf(pos).hidden).toBe(true);
+  });
+
+  it("opens a column's bubble from its info button on a touch screen without unticking it", async () => {
+    const { section, headers } = renderTable();
+    const p = columnPicker(section);
+    await userEvent.setup().click(p.button());
+    const info = p.box("TS%").closest("label")!.querySelector<HTMLButtonElement>("button.hint-i")!;
+    fireEvent.pointerDown(info, { pointerType: "touch" });
+    fireEvent.click(info);
+    expect(document.getElementById(p.box("TS%").getAttribute("aria-describedby")!)!.hidden).toBe(false);
+    expect(p.box("TS%").checked).toBe(true);
+    expect(headers().map(text)).toContain("TS%");
   });
 
   it("slides its menu again when the window is resized while it is open", async () => {

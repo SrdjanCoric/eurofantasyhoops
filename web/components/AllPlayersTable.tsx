@@ -16,6 +16,7 @@ import {
   FIRST_SORT,
   PICKABLE_KEYS,
   cellText,
+  columnHelp,
   defaultOrder,
   firstDirection,
   forgetPickedColumns,
@@ -197,9 +198,11 @@ function ColumnPicker({ columns, hidden, onToggle, onReset }: PickerProps) {
       <div className="card colpick-list" id="col-list" ref={list} hidden={!open}>
         <div className="colpick-grid">
           {columns.map((c) => (
-            <label key={c.key} title={c.title}>
+            <label key={c.key}>
               <input type="checkbox" checked={!hidden.has(c.key)} onChange={() => onToggle(c.key)} />
-              {c.label}
+              <Hint text={columnHelp(c)} control>
+                {c.label}
+              </Hint>
             </label>
           ))}
         </div>
@@ -472,7 +475,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                         onKeyDown: stepKey(c.key),
                       })}
                     >
-                      <Hint text={c.title} sortable>
+                      <Hint text={columnHelp(c)} sortable>
                         {phone && c.key === "cr" ? t("players.crShort") : c.label}
                       </Hint>
                     </th>

@@ -33,6 +33,11 @@ const GROUPS: [heading: Heading, ids: EntryId[]][] = [
   ["glossary.analysis", ["sched", "odb", "minl3", "dl3", "fpi", "usg", "diff", "x1", "x15", "minp", "maxp", "spr", "abv"]],
 ];
 
+const IDS = new Set<string>(GROUPS.flatMap(([, ids]) => ids));
+
+/** The glossary's explanation of the short name with id `id` (a table column's key), if it has one. */
+export const glossaryLine = (id: string): string | undefined => (IDS.has(id) ? t(`gloss.${id as EntryId}.text`) : undefined);
+
 /** The glossary as shown: without Next 5 while predictions are hidden. */
 export const GLOSSARY: GlossaryGroup[] = GROUPS.map(([heading, ids]) => ({
   heading: t(heading),

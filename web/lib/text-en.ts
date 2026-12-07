@@ -375,6 +375,8 @@ export const EN = {
   "col.spr.title": "How far his PIR swings from game to game (±); needs 5 games",
   "col.abv": "Above avg",
   "col.abv.title": "Share of his games with a PIR above his season average; needs 5 games",
+  // A column's help in its header's and the Columns menu's hint: its full name, then its glossary line.
+  "col.help": "{name}. {text}",
 
   // All players filter bar
   "filters.searchShort": "Search",

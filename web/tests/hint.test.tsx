@@ -155,6 +155,95 @@ describe("the shared hint", () => {
   });
 });
 
+describe("the shared hint on a checkbox's label", () => {
+  function setupControl() {
+    const onChange = vi.fn();
+    const view = render(
+      <div>
+        <label>
+          <input type="checkbox" defaultChecked onChange={onChange} />
+          <Hint text={TEXT} control>
+            Credits
+          </Hint>
+        </label>
+        <p>Elsewhere</p>
+      </div>,
+    );
+    const box = view.container.querySelector<HTMLInputElement>("input")!;
+    const label = view.container.querySelector<HTMLElement>(".hint")!;
+    const row = view.container.querySelector("label")!;
+    const tip = () => document.getElementById(box.getAttribute("aria-describedby")!);
+    const shown = () => tip() !== null && !tip()!.hidden;
+    const info = () => view.container.querySelector<HTMLButtonElement>("button.hint-i");
+    return { ...view, box, label, row, tip, shown, info, onChange, other: view.container.querySelector("p")! };
+  }
+
+  it("leaves the keyboard stop and the screen-reader description to the checkbox, which keeps its short name", () => {
+    const { box, label, tip } = setupControl();
+    expect(label).not.toHaveAttribute("tabindex");
+    expect(label).not.toHaveAttribute("aria-describedby");
+    expect(label).toHaveAttribute("data-hint", TEXT);
+    expect(tip()).toHaveTextContent(TEXT);
+    expect(box).toHaveAccessibleName("Credits");
+    expect(box).toHaveAccessibleDescription(TEXT);
+  });
+
+  it("opens on keyboard focus of the checkbox and closes when focus moves on", () => {
+    const { box, shown } = setupControl();
+    act(() => box.focus());
+    expect(shown()).toBe(true);
+    act(() => box.blur());
+    expect(shown()).toBe(false);
+  });
+
+  it("does not open when a press of the mouse or a tap focuses the checkbox", () => {
+    const { box, row, shown } = setupControl();
+    fireEvent.pointerDown(box, { pointerType: "mouse" });
+    act(() => box.focus());
+    expect(shown()).toBe(false);
+    act(() => box.blur());
+    fireEvent.pointerDown(row, { pointerType: "touch" });
+    act(() => box.focus());
+    expect(shown()).toBe(false);
+  });
+
+  it("opens after the usual delay while the mouse is anywhere over the label row, and closes when it leaves", () => {
+    const { row, shown } = setupControl();
+    fireEvent.pointerEnter(row, { pointerType: "mouse" });
+    act(() => vi.advanceTimersByTime(HINT_DELAY_MS - 50));
+    expect(shown()).toBe(false);
+    act(() => vi.advanceTimersByTime(50));
+    expect(shown()).toBe(true);
+    fireEvent.pointerLeave(row, { pointerType: "mouse" });
+    expect(shown()).toBe(false);
+  });
+
+  it("keeps a hint the hover opened while the checkbox is clicked", () => {
+    const { row, box, shown } = setupControl();
+    fireEvent.pointerEnter(row, { pointerType: "mouse" });
+    act(() => vi.advanceTimersByTime(HINT_DELAY_MS));
+    fireEvent.pointerDown(box, { pointerType: "mouse" });
+    fireEvent.click(box);
+    expect(shown()).toBe(true);
+    expect(box.checked).toBe(false);
+  });
+
+  it("lets a tap on the label text tick the checkbox, and opens from the info button without ticking it", () => {
+    const { label, box, info, shown, other } = setupControl();
+    tap(label);
+    expect(box.checked).toBe(false);
+    expect(shown()).toBe(false);
+    expect(info()).not.toBeNull();
+    expect(info()).toHaveAttribute("aria-hidden", "true");
+    expect(info()).toHaveAttribute("tabindex", "-1");
+    tap(info()!);
+    expect(shown()).toBe(true);
+    expect(box.checked).toBe(false);
+    fireEvent.pointerDown(other, { pointerType: "touch" });
+    expect(shown()).toBe(false);
+  });
+});
+
 it("shows a label with no explanation as plain text", () => {
   const { container } = render(
     <p>

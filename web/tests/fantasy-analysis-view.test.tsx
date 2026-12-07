@@ -114,12 +114,17 @@ describe("the Fantasy analysis button", () => {
     expect(shown(v.note())).toBe(false);
   });
 
-  it("gives each new header the mock-up's hover text", () => {
+  it("gives each new header the mock-up's hover text, followed by its glossary line where that adds something", () => {
     const v = renderAnalysis();
     for (const label of NEW_HEADERS) {
-      expect(hintText(v.headers()[v.index(label)])).toBe(TITLES[label]);
+      const hint = hintText(v.headers()[v.index(label)])!;
+      expect(hint === TITLES[label] || hint.startsWith(`${TITLES[label]}. `)).toBe(true);
       expect(v.headers()[v.index(label)]).not.toHaveAttribute("title");
     }
+    expect(hintText(v.headers()[v.index("Hit 1×")])).toBe("Share of games where his fantasy points reached his price");
+    expect(hintText(v.headers()[v.index("FPI")])).toBe(
+      "Top-fifth score: he has beaten this in about one game out of five. Not his highest score.",
+    );
   });
 
   it("explains Next 5 in a note above the table, ending with five sample chips 1 to 5", async () => {

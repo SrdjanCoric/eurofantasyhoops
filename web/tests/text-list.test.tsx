@@ -200,7 +200,7 @@ describe("every header, footer and dashboard text comes from the text list", () 
       const head = () => container.querySelector("#all-players .players-head")!;
       await user.click(head().querySelector<HTMLButtonElement>(".colpick > button")!);
       expect(head().querySelector(".colpick > button")?.textContent).toBe("⟦Columns⟧");
-      expect(head().querySelector(".colpick-list button")?.textContent).toBe("⟦Reset columns⟧");
+      expect(head().querySelector(".colpick-list > button")?.textContent).toBe("⟦Reset columns⟧");
       container.querySelectorAll("time, .statusbar .cd .v").forEach((el) => el.remove());
       expect(leftovers(container)).toEqual([]);
       await user.click(screenButton(container, "⟦Fantasy analysis⟧"));

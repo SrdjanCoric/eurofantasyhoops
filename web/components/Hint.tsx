@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { HINT_DELAY_MS, placeHint } from "@/lib/hint";
 import { t } from "@/lib/text";
@@ -17,6 +17,13 @@ type HintProps = {
    * a phone the hint opens from a small "i" button beside the label instead.
    */
   sortable?: boolean;
+  /**
+   * The label names the checkbox (or other control) of the <label> around it, as in the players
+   * table's Columns menu: the control keeps the only keyboard stop, is described by the hint and
+   * opens it on keyboard focus; the mouse opens it anywhere over the <label>; a tap on the label
+   * still works the control, and on a phone the hint opens from the "i" button instead.
+   */
+  control?: boolean;
 };
 
 /**
@@ -26,13 +33,15 @@ type HintProps = {
  * it and the label's own text stays as it was.
  * That layer exists only in the browser, so the built page carries the text on the label as data-hint.
  */
-export default function Hint({ text, children, sortable = false }: HintProps) {
+export default function Hint({ text, children, sortable = false, control = false }: HintProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [host, setHost] = useState<Element | null>(null);
   const label = useRef<HTMLSpanElement>(null);
   const info = useRef<HTMLButtonElement>(null);
   const tip = useRef<HTMLSpanElement>(null);
+  // The <label> around a control's label (the `control` prop).
+  const owner = useRef<HTMLLabelElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The kind of pointer that last pressed the label: a press focuses it, and only keyboard focus opens the hint.
   const pressedWith = useRef<string | null>(null);
@@ -55,7 +64,7 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
   useEffect(() => {
     if (!open) return;
     const inside = (target: EventTarget | null) =>
-      target instanceof Node && [label.current, info.current, tip.current].some((el) => el?.contains(target));
+      target instanceof Node && [label.current, info.current, tip.current, owner.current].some((el) => el?.contains(target));
     const onPointerDown = (e: globalThis.PointerEvent) => {
       if (!inside(e.target)) close();
     };
@@ -89,7 +98,7 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
 
   // A column being moved by dragging its header (components/HeaderDrag) opens no hint on the way.
   const dragging = () => label.current?.closest(".col-dragging") != null;
-  const onPointerEnter = (e: PointerEvent) => {
+  const onPointerEnter = (e: { pointerType: string }) => {
     if (e.pointerType !== "mouse") return;
     stopTimer();
     if (dragging()) return;
@@ -97,7 +106,7 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
       if (!dragging()) setOpen(true);
     }, HINT_DELAY_MS);
   };
-  const onPointerLeave = (e: PointerEvent) => {
+  const onPointerLeave = (e: { pointerType: string }) => {
     if (e.pointerType === "mouse") close();
   };
   const onFocus = () => {
@@ -115,12 +124,66 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
     pressedWith.current = null;
     if (!sortable && by !== null && by !== "mouse") setOpen((was) => !was);
   };
+  const onPointerDown = (e: { pointerType: string }) => {
+    pressedWith.current = e.pointerType || "mouse";
+  };
   const onInfoClick = (e: MouseEvent) => {
     e.stopPropagation();
+    // Inside a <label>, the click must not also work the control.
+    e.preventDefault();
     setOpen((was) => !was);
   };
 
-  if (text === undefined) return children;
+  const plain = text === undefined;
+  // With `control`, the <label> and its control take the hover, the presses and the focus.
+  useEffect(() => {
+    const row = control ? label.current?.closest("label") : null;
+    const input = row?.control;
+    if (!row || !input) return;
+    owner.current = row;
+    input.setAttribute("aria-describedby", id);
+    // A click can leave no focus behind (Safari does not focus a clicked checkbox), so the press is
+    // forgotten once the click and the focus it brings are over.
+    const onClick = () => void setTimeout(() => (pressedWith.current = null), 0);
+    row.addEventListener("pointerenter", onPointerEnter);
+    row.addEventListener("pointerleave", onPointerLeave);
+    row.addEventListener("pointerdown", onPointerDown);
+    row.addEventListener("click", onClick);
+    input.addEventListener("focus", onFocus);
+    input.addEventListener("blur", onBlur);
+    return () => {
+      owner.current = null;
+      input.removeAttribute("aria-describedby");
+      row.removeEventListener("pointerenter", onPointerEnter);
+      row.removeEventListener("pointerleave", onPointerLeave);
+      row.removeEventListener("pointerdown", onPointerDown);
+      row.removeEventListener("click", onClick);
+      input.removeEventListener("focus", onFocus);
+      input.removeEventListener("blur", onBlur);
+    };
+    // The handlers read only refs and state setters, so the first ones serve for good.
+  }, [control, id, plain]);
+
+  if (plain) return children;
+  const layer =
+    host !== null &&
+    createPortal(
+      <span ref={tip} id={id} role="tooltip" className="hint-tip" hidden={!open}>
+        {text}
+      </span>,
+      host,
+    );
+  if (control)
+    return (
+      <>
+        <span ref={label} className="hint" data-hint={text}>
+          {children}
+        </span>
+        {/* The control's own description already reads the hint to screen readers. */}
+        <button ref={info} type="button" className="hint-i" tabIndex={-1} aria-hidden="true" aria-expanded={open} onClick={onInfoClick} />
+        {layer}
+      </>
+    );
   return (
     <>
       <span
@@ -132,7 +195,7 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
         onPointerDown={(e) => {
-          pressedWith.current = e.pointerType || "mouse";
+          onPointerDown(e);
           // Focus that came from a click or a tap draws no ring (some browsers, Safari among them,
           // treat it as keyboard focus); the ring stays for the keyboard.
           e.currentTarget.dataset.pointer = "";
@@ -154,13 +217,7 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
           onClick={onInfoClick}
         />
       )}
-      {host !== null &&
-        createPortal(
-          <span ref={tip} id={id} role="tooltip" className="hint-tip" hidden={!open}>
-            {text}
-          </span>,
-          host,
-        )}
+      {layer}
     </>
   );
 }

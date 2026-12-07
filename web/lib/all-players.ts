@@ -9,6 +9,7 @@ import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { AllPlayersRow, PlayerFixture, SiteData } from "@/lib/site-data";
 import { MISSING, decimalText, percentText } from "@/lib/format-language";
+import { glossaryLine } from "@/lib/glossary";
 import { MINUS } from "@/lib/minus";
 import { t, type TextKey } from "@/lib/text";
 
@@ -44,6 +45,47 @@ export const isNumberColumn = (c: Column): c is NumberColumn => "value" in c;
 /** Whether `column` is on screen in the analysis view (`analysis` true) or the normal view. */
 export const inView = (column: Column, analysis: boolean) =>
   column.view === "both" || (column.view === "analysis") === analysis;
+
+// Words that say little about a column, left out when a glossary sentence is compared with a full name.
+const SMALL_WORDS = new Set(["a", "an", "the", "his", "he", "him", "of", "in", "on", "per", "for", "over", "this", "that", "it", "is", "and", "or", "to"]);
+const NUMBER_WORDS: Record<string, string> = { one: "1", two: "2", three: "3", four: "4", five: "5" };
+
+/** The words of `text` that carry its meaning: lower case, no punctuation, numbers as digits, no plural "s". */
+function meaningWords(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .split(/\s+/)
+    .filter((w) => w !== "" && !SMALL_WORDS.has(w))
+    .map((w) => NUMBER_WORDS[w] ?? w.replace(/s$/, ""))
+    .filter((w) => w !== "");
+}
+
+/**
+ * Whether a glossary sentence only says the full name again: one holds the other, they start with
+ * the same five words, or at least half the sentence's words are already in the name. (English
+ * rules: the site is English only.)
+ */
+function sayTheSame(sentence: string, name: string): boolean {
+  const said = meaningWords(name);
+  const words = meaningWords(sentence);
+  const [a, b] = [said.join(" "), words.join(" ")];
+  if (a.includes(b) || b.includes(a)) return true;
+  if (said.length >= 5 && words.length >= 5 && said.slice(0, 5).join(" ") === words.slice(0, 5).join(" ")) return true;
+  return 2 * words.filter((w) => said.includes(w)).length >= words.length;
+}
+
+/**
+ * What a column's hint says, in its header and in the Columns menu alike: its full name, then the
+ * sentences of the glossary's line about it that add something to the name. None for a column with
+ * no full name.
+ */
+export function columnHelp(column: Column): string | undefined {
+  const name = column.title;
+  if (name === undefined) return undefined;
+  const more = (glossaryLine(column.key) ?? "").split(/(?<=\.)\s+/).filter((s) => s !== "" && !sayTheSame(s, name));
+  return more.length === 0 ? name : t("col.help", { name, text: more.join(" ") });
+}
 
 /** The columns whose heading has a hover text in the text list (`col.<key>` and `col.<key>.title`). */
 type TitledKey = { [K in TextKey]: K extends `col.${infer C}.title` ? C : never }[TextKey];
