@@ -77,7 +77,8 @@ describe("every page note is one short sentence", () => {
       expect(`${o.name} ${pickedLine(o)}`.length).toBeLessThanOrEqual(MAX_NOTE_LENGTH);
     }
   });
-});
+  // Renders every page of the site once; GitHub's runners are slower than a laptop.
+}, 300_000);
 
 describe("the owner's decided notes", () => {
   it("1: the dashboard's defence vs position table says only PIR allowed per game", () => {
