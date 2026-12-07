@@ -3,7 +3,14 @@ test waits between requests to a fake site."""
 
 import pytest
 
-from elfantasy import config, prices
+from elfantasy import config, news_feed, prices
+
+
+@pytest.fixture(autouse=True)
+def no_news_backfill(monkeypatch, tmp_path_factory):
+    """Leave out the committed ``data/news-backfill.json``, so a news feed holds only what the test
+    gives it; ``test_news_feed`` reads the committed file itself."""
+    monkeypatch.setattr(news_feed, "BACKFILL", tmp_path_factory.mktemp("no-backfill") / "news-backfill.json")
 
 
 @pytest.fixture(autouse=True)

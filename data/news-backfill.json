@@ -1,0 +1,28 @@
+{
+  "_comment": [
+    "Injury status changes that no run of the news feed saw as a change, added by hand with",
+    "the time the site first showed the new status. A run with a previous news.json adds each",
+    "one it does not already carry; each drops out 30 days after its seen_at."
+  ],
+  "items": [
+    {
+      "id": "20261207T072653Z-011052",
+      "seen_at": "2026-12-07T07:26:53Z",
+      "player_code": "011052",
+      "player_name": "Yam Madar",
+      "club": "TEL",
+      "from": "fit",
+      "to": "gtd",
+      "kind": "new",
+      "big": true,
+      "round": 16,
+      "reason": "injury",
+      "injury_type": "Ankle injury",
+      "note": "Ankle injury. Game-time decision for round 16.",
+      "source": {
+        "name": "Basketballsphere",
+        "url": "https://basketballsphere.com/en/injuries/euroleague/"
+      }
+    }
+  ]
+}

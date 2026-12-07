@@ -232,6 +232,78 @@ def test_items_seen_more_than_30_days_before_the_run_are_dropped():
     assert doc["items"] == [kept]
 
 
+# --- Items added by hand: data/news-backfill.json -----------------------------------------------
+
+
+def backfilled(moment: datetime) -> dict:
+    """A stored item of ``moment`` for Hunter, without the fields made on every run."""
+    item = feed(previous({"005985": row("fit")}), [entry("005985", "out")])["items"][0]
+    stamp = moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+    item = {**item, "id": moment.strftime("%Y%m%dT%H%M%SZ") + "-005985", "seen_at": stamp}
+    return {k: v for k, v in item.items() if k not in news_feed.MADE_EACH_RUN}
+
+
+def test_a_backfill_item_is_added_once_and_a_later_run_does_not_add_it_again():
+    added = backfilled(NOW - timedelta(hours=1))
+    first = news_feed.build(previous({"005985": row("out")}), players_doc(HUNTER),
+                            injuries_doc(entry("005985", "out")), NOW, CLUBS_DOC, backfill=[added])
+    jsonschema.Draft202012Validator(SCHEMA).validate(first)
+
+    (item,) = first["items"]
+    assert item == {**added, "image": None, "post_text": item["post_text"], "page_url": item["page_url"]}
+
+    second = news_feed.build(first, players_doc(HUNTER), injuries_doc(entry("005985", "out")),
+                             NOW + timedelta(hours=1), CLUBS_DOC, backfill=[added])
+
+    assert [i["id"] for i in second["items"]] == [item["id"]]
+
+
+def test_a_backfill_item_goes_by_its_time_among_the_previous_items():
+    made = {"image": None, "post_text": "Shane Hunter is Out.", "page_url": None}
+    newer, older = ({**backfilled(NOW - timedelta(hours=hours)), **made} for hours in (1, 3))
+    added = {**backfilled(NOW - timedelta(hours=2)), "player_code": "003733", "id": "X-003733"}
+    doc = news_feed.build(previous({"005985": row("out")}, [newer, older]), players_doc(HUNTER),
+                          injuries_doc(entry("005985", "out")), NOW, CLUBS_DOC, backfill=[added])
+
+    assert [i["id"] for i in doc["items"]] == [newer["id"], "X-003733", older["id"]]
+
+
+def test_a_backfill_item_older_than_the_keep_window_is_dropped():
+    kept, dropped = backfilled(NOW - timedelta(days=30)), backfilled(NOW - timedelta(days=30, seconds=1))
+    doc = news_feed.build(previous({"005985": row("out")}), players_doc(HUNTER),
+                          injuries_doc(entry("005985", "out")), NOW, CLUBS_DOC, backfill=[kept, dropped])
+
+    assert [i["id"] for i in doc["items"]] == [kept["id"]]
+
+
+def test_a_baseline_run_adds_no_backfill_item():
+    doc = news_feed.build(None, players_doc(HUNTER), injuries_doc(), NOW, CLUBS_DOC,
+                          backfill=[backfilled(NOW - timedelta(hours=1))])
+
+    assert doc["items"] == []
+
+
+def test_the_build_reads_the_backfill_file_and_the_committed_one_is_valid(monkeypatch, tmp_path):
+    added = backfilled(NOW - timedelta(hours=1))
+    path = tmp_path / "news-backfill.json"
+    path.write_text(json.dumps({"items": [added]}), encoding="utf-8")
+    monkeypatch.setattr(news_feed, "BACKFILL", path)
+
+    doc = feed(previous({"005985": row("out")}), [entry("005985", "out")])
+
+    assert [i["id"] for i in doc["items"]] == [added["id"]]
+    for item in news_feed.read_backfill(test_site_data.REPO / "data" / "news-backfill.json"):
+        assert set(item) | set(news_feed.MADE_EACH_RUN) == set(SCHEMA["properties"]["items"]["items"]["required"])
+
+
+def test_a_backfill_file_off_the_item_schema_is_refused(tmp_path):
+    path = tmp_path / "news-backfill.json"
+    path.write_text(json.dumps({"items": [{"id": "x"}]}), encoding="utf-8")
+
+    with pytest.raises(jsonschema.ValidationError):
+        news_feed.read_backfill(path)
+
+
 # --- The post line and the page link ------------------------------------------------------------
 
 #: (previous status, new entry fields or None for no entry, the post line).

@@ -9,6 +9,9 @@ Every item, this run's and the carried ones, also gets ``post_text`` (one factua
 X), ``page_url`` (his player page) and ``image`` (null here; :mod:`.news_images` fills it in when
 it draws the item's picture). They are made again on every run from the item's own fields, so an
 item of a file written before they existed gains them, and a player who has left loses his link.
+
+``data/news-backfill.json`` holds items added by hand for changes no run saw as a change; a run with
+a previous file adds each one it does not already carry, and the 30-day window ages them out.
 """
 
 from __future__ import annotations
@@ -28,6 +31,8 @@ from .site_status import _name_key
 FILE = "news.json"
 #: Items seen more than this long before a run are dropped from it.
 KEEP = timedelta(days=30)
+#: Items added by hand, in a run's items until they are older than :data:`KEEP`.
+BACKFILL = Path(__file__).resolve().parents[2] / "data" / "news-backfill.json"
 #: Seconds the previous file's address may take to answer.
 TIMEOUT = 20
 
@@ -74,6 +79,18 @@ def read_previous(where: str | None) -> tuple[dict | None, str | None]:
     if problem is not None:
         return None, f"{where} does not match the news.json schema: {problem.json_path}: {problem.message}"
     return doc, None
+
+
+def read_backfill(path: Path | None = None) -> list[dict]:
+    """The items of ``data/news-backfill.json`` (none when it is missing), each checked against the
+    schema's item without :data:`MADE_EACH_RUN`; one that does not match raises."""
+    path = BACKFILL if path is None else path
+    if not path.exists():
+        return []
+    items = json.loads(path.read_text(encoding="utf-8"))["items"]
+    schema = _previous_schema()
+    Draft202012Validator({**schema["properties"]["items"], "$defs": schema["$defs"]}).validate(items)
+    return items
 
 
 def _source(entry: dict) -> dict:
@@ -176,9 +193,11 @@ def _seen(item: dict) -> datetime:
     return datetime.strptime(item["seen_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
-def build(previous: dict | None, players: dict, injuries: dict, now: datetime, clubs: dict) -> dict:
+def build(previous: dict | None, players: dict, injuries: dict, now: datetime, clubs: dict,
+          backfill: list[dict] | None = None) -> dict:
     """``news.json`` for this run: ``previous`` is the last published file, ``None`` for a new
-    baseline (no items, this run's statuses only); ``clubs`` is this run's ``clubs.json``."""
+    baseline (no items, this run's statuses only); ``clubs`` is this run's ``clubs.json``;
+    ``backfill`` the items added by hand, :func:`read_backfill` when not given."""
     now = now.replace(microsecond=0)
     generated_at = _utc(now)
     after = statuses(players, injuries)
@@ -195,7 +214,11 @@ def build(previous: dict | None, players: dict, injuries: dict, now: datetime, c
         if found is not None:
             new.append(_item(generated_at, player, before, after[code], listed.get(code), *found))
     new.sort(key=lambda item: (_name_key(item["player_name"]), item["player_code"]))
-    kept = [item for item in previous["items"] if now - _seen(item) <= KEEP]
+    carried = {(item["player_code"], item["seen_at"]) for item in previous["items"]}
+    added = [item for item in (read_backfill() if backfill is None else backfill)
+             if (item["player_code"], item["seen_at"]) not in carried]
+    older = sorted([*previous["items"], *added], key=lambda item: item["seen_at"], reverse=True)
+    kept = [item for item in older if now - _seen(item) <= KEEP]
     slugs = {player["code"]: player["slug"] for player in players["players"]}
     club_names = {club["code"]: club["short_name"] for club in clubs["clubs"]}
     items = [_made_each_run(item, slugs, club_names) for item in [*new, *kept]]
