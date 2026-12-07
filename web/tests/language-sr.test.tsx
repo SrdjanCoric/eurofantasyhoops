@@ -314,6 +314,17 @@ describe("the Serbian pages", () => {
     expect(appliesText({ kind: "expected", round: 16 })).toBe("Očekuje se da igra u 16. kolu");
   });
 
+  it("keep the stat short forms and short stat labels as English writes them", async () => {
+    const { t } = await import("@/lib/text");
+    const keys = ["col.pos", "col.gp", "col.pf", "col.fd", "col.pps", "col.minl3", "col.sl3", "col.dl3", "gloss.pf", "box.col.fd", "club.col.gp", "standings.pf", "standings.w", "player.col.wl"] as const;
+    expect(keys.map((key) => t(key))).toEqual(keys.map((key) => EN[key]));
+    expect(t("sort.dl3.phone")).toBe("Sort.: Δ L3");
+    expect(t("about.note.clubRoster.1")).toBe("GP = odigrane utakmice.");
+    expect([t("match.quarter", { n: 1 }), t("match.overtime", { n: 1 })]).toEqual(["Q1", "OT1"]);
+    // The long names in the hover bubbles stay Serbian.
+    expect(t("col.pf.title")).not.toBe(EN["col.pf.title"]);
+  });
+
   it("give every column's hover bubble its full Serbian name and every glossary sentence that adds to it", async () => {
     const { COLUMNS, columnHelp } = await import("@/lib/all-players");
     const { glossaryLine } = await import("@/lib/glossary");

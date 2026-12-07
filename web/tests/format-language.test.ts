@@ -158,6 +158,15 @@ describe("terms that are never translated", () => {
       "Dunkest",
       "Euro Fantasy Hoops",
       "fantasy",
+      "GP",
+      "PF",
+      "FD",
+      "PPS",
+      "Pos",
+      "OReb",
+      "DReb",
+      "L3",
+      "Starts L3",
     ]);
   });
 
