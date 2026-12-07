@@ -1,4 +1,4 @@
-import { render, within } from "@testing-library/react";
+import { fireEvent, render, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -11,6 +11,7 @@ import { COLUMNS_KEY, DEFAULT_COLUMNS, PICKABLE_COLUMNS, allPlayersProps, type A
 import type { AllPlayersRow, SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData, text } from "./standings-helpers";
+import { hintText } from "./hint-helpers";
 
 // The visitor's own time zone for this file: far from Central Europe, so the two cannot agree.
 const before = process.env.TZ;
@@ -95,13 +96,14 @@ describe("the All players section", () => {
     const { headers, header } = renderTable();
     expect(headers().map(text)).toEqual(HEADERS);
     for (const h of headers()) {
-      if (["Player", "Club"].includes(text(h))) expect(h).not.toHaveAttribute("title");
-      else expect(h.getAttribute("title")).toBeTruthy();
+      expect(h).not.toHaveAttribute("title");
+      if (["Player", "Club"].includes(text(h))) expect(hintText(h)).toBeNull();
+      else expect(hintText(h)).toBeTruthy();
     }
-    expect(header("Fantasy pts")).toHaveAttribute("title", "Fantasy points per game");
-    expect(header("Credits")).toHaveAttribute("title", "Price in the fantasy game");
-    expect(header("PF")).toHaveAttribute("title", "Fouls committed per game");
-    expect(header("eFG%")).toHaveAttribute("title", "Effective field-goal percentage");
+    expect(hintText(header("Fantasy pts"))).toBe("Fantasy points per game");
+    expect(hintText(header("Credits"))).toBe("Price in the fantasy game");
+    expect(hintText(header("PF"))).toBe("Fouls committed per game");
+    expect(hintText(header("eFG%"))).toBe("Effective field-goal percentage");
   });
 
   it("has one row per player of all-players.json, in the file's order, with Fantasy pts marked as sorted", () => {
@@ -349,8 +351,8 @@ describe("value on recent form: Last 5 pts/cr and Fantasy pts/30", () => {
 
   it("carry hover texts that say what they measure", () => {
     const { header } = renderTable();
-    expect(header("Last 5 pts/cr")).toHaveAttribute("title", "Fantasy points per game over the last 5 games played, per credit");
-    expect(header("Fantasy pts/30")).toHaveAttribute("title", "Fantasy points per 30 minutes on court this season");
+    expect(hintText(header("Last 5 pts/cr"))).toBe("Fantasy points per game over the last 5 games played, per credit");
+    expect(hintText(header("Fantasy pts/30"))).toBe("Fantasy points per 30 minutes on court this season");
   });
 
   it("show two decimals and one decimal, and a dash where the export has no value", () => {
@@ -420,8 +422,8 @@ describe("rising minutes: Min L3 and Starts L3", () => {
 
   it("carry hover texts that say what they measure", () => {
     const { header } = renderTable();
-    expect(header("Min L3")).toHaveAttribute("title", "Minutes per game, last 3 games");
-    expect(header("Starts L3")).toHaveAttribute("title", "Games started of the last 3 games");
+    expect(hintText(header("Min L3"))).toBe("Minutes per game, last 3 games");
+    expect(hintText(header("Starts L3"))).toBe("Games started of the last 3 games");
   });
 
   it("show minutes with one decimal, starts as a whole number, and a dash where the export has none", () => {
@@ -500,6 +502,27 @@ describe("the table on a phone", () => {
     const labels = headers().map(text);
     expect(labels.slice(0, 8)).toEqual(PHONE_LEAD);
     expect(labels.slice(8)).toEqual(HEADERS.filter((h) => !["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr"].includes(h)));
+  });
+
+  it("sorts on a tap of a header's label, and opens its hint from the header's info button without sorting", () => {
+    const { header } = renderTable(props(), 390);
+    const credits = header("Cr");
+    const label = credits.querySelector<HTMLElement>(".hint")!;
+    const info = credits.querySelector<HTMLButtonElement>("button.hint-i")!;
+    const tip = () => document.getElementById(label.getAttribute("aria-describedby")!)!;
+    const tap = (el: Element) => {
+      fireEvent.pointerDown(el, { pointerType: "touch" });
+      fireEvent.click(el);
+    };
+    expect(info).toHaveAccessibleName("What Cr means");
+    tap(label);
+    expect(credits).toHaveAttribute("aria-sort", "descending");
+    expect(tip()).not.toBeVisible();
+    tap(info);
+    expect(tip()).toHaveTextContent("Price in the fantasy game");
+    expect(tip().hidden).toBe(false);
+    expect(credits).toHaveAttribute("aria-sort", "descending");
+    expect(header("Player").querySelector("button.hint-i")).toBeNull();
   });
 
   it("puts each row's cells in the same order as the headers", () => {

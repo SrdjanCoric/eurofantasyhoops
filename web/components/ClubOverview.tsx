@@ -2,6 +2,7 @@
 
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import { useTipoffZone } from "@/components/TipoffTime";
 import type { ClubPageProps, UpcomingRow } from "@/lib/club-page";
 import { CET_ZONE, centralEuropeanName, formatClock, formatDate } from "@/lib/fixtures";
@@ -196,9 +197,11 @@ function Ratings({ tiles, summary }: ClubPageProps["ratings"]) {
     >
       <div className="tiles c4">
         {tiles.map((t) => (
-          <div className="tile" key={t.label} title={t.title}>
+          <div className="tile" key={t.label}>
             <b className="acc">{t.value}</b>
-            <span>{t.label}</span>
+            <span>
+              <Hint text={t.title}>{t.label}</Hint>
+            </span>
           </div>
         ))}
       </div>

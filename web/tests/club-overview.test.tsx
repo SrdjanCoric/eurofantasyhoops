@@ -3,6 +3,7 @@ import path from "node:path";
 import { fireEvent } from "@testing-library/react";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { builtClub, clubProps, renderClub, text } from "./club-helpers";
+import { hintText } from "./hint-helpers";
 
 // The visitor's own time zone for this file: far from Central Europe, so the two cannot agree.
 const before = process.env.TZ;
@@ -187,8 +188,9 @@ describe("Team ratings", () => {
 
   it("explains the possessions formula on the Pace tile's hover (long-press)", () => {
     const card = renderClub().section("cl-ratings");
-    const titled = [...card.querySelectorAll(".tiles.c4 .tile[title]")];
-    expect(titled.map((t) => [t.querySelector("span")!.textContent, t.getAttribute("title")])).toEqual([
+    expect([...card.querySelectorAll(".tiles.c4 .tile[title]")]).toEqual([]);
+    const titled = [...card.querySelectorAll(".tiles.c4 .tile")].filter((t) => hintText(t) !== null);
+    expect(titled.map((t) => [t.querySelector("span")!.textContent, hintText(t)])).toEqual([
       ["Pace · 12th", "Pace: possessions per game; possessions are calculated from the official box-score totals: two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers."],
     ]);
   });

@@ -6,6 +6,7 @@ import ClubCrest from "@/components/ClubCrest";
 import DefenceVsPosition from "@/components/DefenceVsPosition";
 import FollowSaveError from "@/components/FollowSaveError";
 import Glossary from "@/components/Glossary";
+import Hint from "@/components/Hint";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { useScrollEdges } from "@/components/ScrollFade";
 import { useTipoffZone } from "@/components/TipoffTime";
@@ -360,11 +361,12 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                     <th
                       key={c.key}
                       hidden={!isShown(c, analysis, picked, sort.key)}
-                      title={c.title}
                       aria-sort={sort.key === c.key ? sort.direction : undefined}
                       onClick={() => press(c.key)}
                     >
-                      {phone && c.key === "cr" ? "Cr" : c.label}
+                      <Hint text={c.title} sortable>
+                        {phone && c.key === "cr" ? "Cr" : c.label}
+                      </Hint>
                     </th>
                   ))}
                 </tr>

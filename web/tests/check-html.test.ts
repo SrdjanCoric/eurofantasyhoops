@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -161,6 +161,16 @@ describe("check:html on a correct build", () => {
     expect(checkHtml(build(goodPages()))).toEqual([]);
   });
 
+  it("lets hover text stay off headings, column headers and tiles: on links, body cells and a heading repeating its own text", () => {
+    const pages = withPage("prices/index.html", {
+      main: `<table id="price-table"><thead><tr><th>Player</th></tr></thead><tbody><tr><td><a href="/player/x/" title="Moses Wright">Moses Wright</a> <span class="pill" title="Ankle injury">Out</span></td></tr></tbody></table>`,
+    });
+    const dir = build(pages);
+    const player = path.join(dir, "player/moses-wright/index.html");
+    writeFileSync(player, readFileSync(player, "utf8").replace("<h1>Moses Wright</h1>", `<h1 title="Moses Wright"><span class="nw">Moses</span> <span class="nw">Wright</span></h1>`));
+    expect(checkHtml(dir)).toEqual([]);
+  });
+
   it("checks the footer's legal line word for word", () => {
     expect(FOOTER_LINE).toBe(LEGAL);
   });
@@ -265,6 +275,20 @@ describe("check:html fails, naming the file and the rule", () => {
     ],
     ["a list page with no data row or card", withPage("injuries/index.html", { main: "<p>Nothing here.</p>" }), "injuries/index.html", "main content"],
     ["a round page with no data row or card", withPage("round/16/index.html", { main: "" }), "round/16/index.html", "main content"],
+    ...(
+      [
+        ["a column header", `<table id="price-table"><thead><tr><th title="Price in the fantasy game">Credits</th></tr></thead>${rows(["Moses Wright"])}</table>`],
+        ["a heading", `<h2 title="Possessions per game">Pace</h2><table id="price-table">${rows(["Moses Wright"])}</table>`],
+        ["a tile", `<div class="tile" title="Pace: possessions per game"><b>72.1</b><span>Pace</span></div><table id="price-table">${rows(["Moses Wright"])}</table>`],
+        ["a status bar tile", `<div class="pair" title="Average PIR of every player game this season."><span class="k">Season avg PIR</span></div><table id="price-table">${rows(["Moses Wright"])}</table>`],
+        ["a comparison label", `<div class="cmp"><span class="c" title="Possessions per game">Pace</span></div><table id="price-table">${rows(["Moses Wright"])}</table>`],
+      ] as const
+    ).map(([where, main]): [string, Record<string, Page>, string, string] => [
+      `a browser hover text on ${where}`,
+      withPage("prices/index.html", { main }),
+      "prices/index.html",
+      "title hint",
+    ]),
     ["a page type the check does not know", { ...goodPages(), "terms/index.html": publicPage("/terms/", "Terms", ["Terms"], "<p>Text.</p>") }, "terms/index.html", "page type"],
   ])("%s", (_, pages, file, rule) => {
     expect(failures(build(pages))).toContainEqual([file, rule]);

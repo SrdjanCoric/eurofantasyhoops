@@ -1,6 +1,7 @@
 "use client";
 
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import { LockTag, MemberLock, memberSummary, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { DASH, type CmpRow, type CmpValue, type ComparisonProps } from "@/lib/match-page";
@@ -23,8 +24,8 @@ function Row({ row }: { row: CmpRow }) {
   return (
     <div className="cmp">
       <Value value={row.home} form={row.form} outer="l" />
-      <span className="c" title={row.title}>
-        {row.label}
+      <span className="c">
+        <Hint text={row.title}>{row.label}</Hint>
       </span>
       <Value value={row.away} form={row.form} outer="r" />
     </div>

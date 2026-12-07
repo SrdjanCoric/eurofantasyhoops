@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import FormSquares from "@/components/FormSquares";
+import Hint from "@/components/Hint";
 import { oneDecimal } from "@/lib/fixtures";
 import type { OverallRow } from "@/lib/site-data";
 import {
@@ -116,11 +117,12 @@ export default function StandingsFullTable({
               {COLUMNS.map(({ key, label, title }) => (
                 <th
                   key={key}
-                  title={title}
                   aria-sort={sort?.column === key ? sort.direction : undefined}
                   onClick={() => press(key)}
                 >
-                  {label}
+                  <Hint text={title} sortable>
+                    {label}
+                  </Hint>
                 </th>
               ))}
             </tr>

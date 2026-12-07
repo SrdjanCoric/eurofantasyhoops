@@ -3,6 +3,7 @@ import { cleanup } from "@testing-library/react";
 import type { SiteData } from "@/lib/site-data";
 import { DIARRA, JONES, WRIGHT, file, player, pricesProps, rename, renderPrices, text } from "./prices-helpers";
 import type { SampleData } from "./standings-helpers";
+import { hintText } from "./hint-helpers";
 
 // These tests cover predictions, which the site hides; they keep the code tested for when they come back.
 vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
@@ -169,10 +170,11 @@ describe("the price table", () => {
     const page = renderPrices();
     const headings = [...page.$("#price-table")!.querySelectorAll("thead th")];
     const breakEven = headings.find((th) => text(th) === "Break-even")!;
-    expect(breakEven.getAttribute("title")).toBe(
+    expect(hintText(breakEven)).toBe(
       "Estimated from past price changes: the fantasy game publishes no break-even or price rule. About explains how.",
     );
-    expect(headings.filter((th) => th.hasAttribute("title"))).toEqual([breakEven]);
+    expect(headings.filter((th) => hintText(th) !== null)).toEqual([breakEven]);
+    expect(headings.filter((th) => th.hasAttribute("title"))).toEqual([]);
   });
 
   it("explains the table above it, naming round N and what a dash in Break-even means", () => {

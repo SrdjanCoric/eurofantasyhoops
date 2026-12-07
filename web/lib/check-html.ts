@@ -151,6 +151,17 @@ function mainContentProblem(page: Page): string | null {
   }
 }
 
+/**
+ * Headings, column headers, tiles and the comparison's row labels explain themselves through the
+ * shared hint (components/Hint.tsx), never the browser's own hover text, which a phone never shows.
+ */
+const HINTED = "h1, h2, h3, h4, h5, h6, th, .tile, .pair, .cmp .c";
+
+/** The hinted elements carrying browser hover text; a heading whose hover text repeats its own text explains nothing and passes. */
+function titleHints(doc: Document): Element[] {
+  return [...doc.querySelectorAll(`:is(${HINTED})[title]`)].filter((el) => squash(el.getAttribute("title") ?? "") !== textOf(el));
+}
+
 /** Every rule that one page breaks on its own. */
 function pageFailures(page: Page): HtmlFailure[] {
   const { file, doc, type } = page;
@@ -170,6 +181,7 @@ function pageFailures(page: Page): HtmlFailure[] {
     if (noindexMissing()) fail("do not index", 'has no "noindex" robots tag');
     return failures;
   }
+  for (const el of titleHints(doc)) fail("title hint", `has browser hover text on <${el.tagName.toLowerCase()}> "${textOf(el)}"; use the shared hint`);
   if (!textOf(doc.body).includes(FOOTER_LINE)) fail("footer line", "does not show the footer line word for word");
   if (type === "not-found") return failures;
 

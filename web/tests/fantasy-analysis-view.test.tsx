@@ -5,6 +5,7 @@ import AllPlayers from "@/components/AllPlayers";
 import type { AllPlayersProps } from "@/lib/all-players";
 import type { SiteData } from "@/lib/site-data";
 import { props, renderTable, small } from "./all-players-helpers";
+import { hintText } from "./hint-helpers";
 import { text } from "./standings-helpers";
 
 // These tests cover predictions, which the site hides; they keep the code tested for when they come back.
@@ -112,7 +113,10 @@ describe("the Fantasy analysis button", () => {
 
   it("gives each new header the mock-up's hover text", () => {
     const v = renderAnalysis();
-    for (const label of NEW_HEADERS) expect(v.headers()[v.index(label)]).toHaveAttribute("title", TITLES[label]);
+    for (const label of NEW_HEADERS) {
+      expect(hintText(v.headers()[v.index(label)])).toBe(TITLES[label]);
+      expect(v.headers()[v.index(label)]).not.toHaveAttribute("title");
+    }
   });
 
   it("explains Next 5 in a note above the table, ending with five sample chips 1 to 5", async () => {

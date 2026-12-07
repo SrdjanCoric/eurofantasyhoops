@@ -1,6 +1,7 @@
 "use client";
 
 import Countdown from "@/components/Countdown";
+import Hint from "@/components/Hint";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import ScrollingRow, { dupProps } from "@/components/ScrollingRow";
 import { oneDecimal, roundLabel } from "@/lib/fixtures";
@@ -37,12 +38,16 @@ export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir,
         {counting ? <Countdown target={firstTipoff} /> : <span className="v">–</span>}
       </div>
       <div className="cell two">
-        <div className="pair" title={avgHint}>
-          <span className="k">Season avg PIR</span>
+        <div className="pair">
+          <span className="k">
+            <Hint text={avgHint}>Season avg PIR</Hint>
+          </span>
           <span className="v">{oneDecimal(avgPir)}</span>
         </div>
-        <div className="pair" title={bestHint}>
-          <span className="k">Best season avg</span>
+        <div className="pair">
+          <span className="k">
+            <Hint text={bestHint}>Best season avg</Hint>
+          </span>
           <span className="v">{best ? `${oneDecimal(best.avgPir)} · ${best.surname}` : oneDecimal(null)}</span>
         </div>
         <span className="min">Best season avg: {minimum}</span>

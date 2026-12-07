@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import {
   FACTORS_FIRST_SORT,
   FACTOR_COLUMNS,
@@ -41,11 +42,12 @@ export default function ClubFactors({ rows, summary }: ClubPageProps["factors"])
               {FACTOR_COLUMNS.map((c) => (
                 <th
                   key={c.key}
-                  title={c.title}
                   aria-sort={sort.key === c.key ? sort.direction : undefined}
                   onClick={() => setSort(nextColumnSort(sort, c.key, ["name"]))}
                 >
-                  {c.label}
+                  <Hint text={c.title} sortable>
+                    {c.label}
+                  </Hint>
                 </th>
               ))}
             </tr>

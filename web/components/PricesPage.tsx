@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import { LockTag, MemberLock, NO_DATA, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import LineChart from "@/components/LineChart";
@@ -353,11 +354,12 @@ function PricesBody({ estimate, notice, rows, opensBy, note }: PricesPageProps) 
                   {cols.map((c) => (
                     <th
                       key={c.key}
-                      title={c.title}
                       aria-sort={sort.key === c.key ? sort.direction : undefined}
                       onClick={() => setSort(nextSort(sort, c.key))}
                     >
-                      {c.label}
+                      <Hint text={c.title} sortable>
+                        {c.label}
+                      </Hint>
                     </th>
                   ))}
                 </tr>

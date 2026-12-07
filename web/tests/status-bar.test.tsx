@@ -7,6 +7,7 @@ import SeasonStatus from "@/components/SeasonStatus";
 import StatusBar from "@/components/StatusBar";
 import { fakeMedia } from "./fold-helpers";
 import { leaderChips } from "./status-fixtures";
+import { hintText } from "./hint-helpers";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -44,10 +45,11 @@ describe("the status bar", () => {
       "Season avg PIR | 8.6",
       "Best season avg | 24.0 · Last1",
     ]);
-    expect(pairs[0]).toHaveAttribute("title", "Average PIR of every player game this season.");
-    expect(pairs[1]).toHaveAttribute("title", "Highest per-game PIR average this season, min 5 games.");
+    expect(pairs.map(hintText)).toEqual(["Average PIR of every player game this season.", "Highest per-game PIR average this season, min 5 games."]);
+    expect(pairs.map((p) => hintText(p.querySelector(".k")!))).toEqual(pairs.map(hintText));
+    expect(pairs.filter((p) => p.hasAttribute("title"))).toEqual([]);
     const one = bar({ minGames: 1 });
-    expect(one.cells[2].querySelectorAll(".pair")[1]).toHaveAttribute("title", "Highest per-game PIR average this season, min 1 game.");
+    expect(hintText(one.cells[2].querySelectorAll(".pair")[1])).toBe("Highest per-game PIR average this season, min 1 game.");
   });
 
   it("states the games a player needs on the best season average tile and on the leaders row", () => {

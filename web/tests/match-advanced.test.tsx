@@ -2,6 +2,7 @@ import { fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { SiteData } from "@/lib/site-data";
 import { builtMatch, FINAL, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
+import { hintText } from "./hint-helpers";
 
 beforeEach(() => localStorage.clear());
 
@@ -43,7 +44,8 @@ describe("the Comparison tab's Advanced stats card", () => {
 
   it("explains the possessions formula on hover (long-press) of each label built on possessions, and only those", () => {
     const labels = [...builtMatch().querySelectorAll('[data-fold-id="mt-advanced"] .cmp .c')];
-    const titled = labels.filter((l) => l.hasAttribute("title")).map((l) => [text(l), l.getAttribute("title")]);
+    expect(labels.filter((l) => l.hasAttribute("title"))).toEqual([]);
+    const titled = labels.filter((l) => hintText(l) !== null).map((l) => [text(l), hintText(l)]);
     const F = "possessions are calculated from the official box-score totals: two- and three-point attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers.";
     expect(titled).toEqual([
       ["Pace (possessions)", `Pace: possessions per game; ${F}`],

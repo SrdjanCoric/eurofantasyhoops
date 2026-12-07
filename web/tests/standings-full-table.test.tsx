@@ -1,6 +1,7 @@
 import { fireEvent, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { hintText } from "./hint-helpers";
 import { renderCard, sampleData, sampleProps, text } from "./standings-helpers";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -35,6 +36,15 @@ describe("the Full table", () => {
   it("is headed Full table alone before the season's first game", async () => {
     const { dialog } = await opened(sampleProps((d) => (d.standings.after_round = null)));
     expect(text(within(dialog()).getByRole("heading"))).toBe("Full table");
+  });
+
+  it("explains PF, PA and +/− in the shared hint, and no heading carries browser hover text", async () => {
+    const { table, head } = await opened();
+    expect([...table().querySelectorAll("thead th")].filter((th) => hintText(th) !== null).map((th) => th.textContent)).toEqual(["PF", "PA", "+/−"]);
+    expect(hintText(head("PF"))).toBe("Points scored per game");
+    expect(hintText(head("PA"))).toBe("Points allowed per game");
+    expect(hintText(head("+/−"))).toBe("Point difference per game");
+    expect(table().querySelectorAll("thead th[title]")).toHaveLength(0);
   });
 
   it("shows every column for every club, with markers and coloured differences", async () => {

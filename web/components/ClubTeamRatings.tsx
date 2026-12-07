@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import Hint from "@/components/Hint";
 import { usePhone } from "@/lib/fold";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import {
@@ -56,11 +57,12 @@ export default function ClubTeamRatings({ rows, summary }: ClubPageProps["teamRa
               {RATING_COLUMNS.map((c) => (
                 <th
                   key={c.key}
-                  title={c.title}
                   aria-sort={sort.key === c.key ? sort.direction : undefined}
                   onClick={() => setSort(nextColumnSort(sort, c.key, ["name"]))}
                 >
-                  {c.label}
+                  <Hint text={c.title} sortable>
+                    {c.label}
+                  </Hint>
                 </th>
               ))}
             </tr>
