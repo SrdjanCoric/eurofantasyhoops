@@ -144,7 +144,7 @@ describe("Buy me a coffee button", () => {
   it("links to the Ko-fi page in a new tab, with a cup and the label, right of the season chip and left of the X link", () => {
     const { container } = render(<SiteHeader season="E2026" />);
     const tip = screen.getByRole("link", { name: "Buy me a coffee" });
-    expect(tip).toHaveAttribute("href", "https://ko-fi.com/efhoops");
+    expect(tip).toHaveAttribute("href", "https://eurofantasyhoops.com/kofi");
     expect(tip).toHaveAttribute("target", "_blank");
     expect(tip).toHaveAttribute("rel", "noopener");
     expect(tip).toHaveClass("tipbtn", "tip-hdr");

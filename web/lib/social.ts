@@ -3,5 +3,7 @@
 export const X_HANDLE = "@EFHoops";
 export const X_URL = "https://x.com/EFHoops";
 
-/** The owner's Ko-fi page, behind every "Buy me a coffee" link. A plain link: no Ko-fi widget or script. */
-export const SUPPORT_URL = "https://ko-fi.com/efhoops";
+/** The owner's Ko-fi page, behind every "Buy me a coffee" link. A plain link: no Ko-fi widget or script.
+ * It goes through a Cloudflare redirect rule on our own domain (/kofi to ko-fi.com/efhoops), so each
+ * click shows up in the zone's request analytics. */
+export const SUPPORT_URL = "https://eurofantasyhoops.com/kofi";

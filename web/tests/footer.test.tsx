@@ -86,7 +86,7 @@ describe("footer support card", () => {
       /^Free, no ads, made by one fan\. If the site helps your fantasy team, you can say thanks with a coffee\.$/,
     );
     const link = within(card as HTMLElement).getByRole("link", { name: "Buy me a coffee" });
-    expect(link).toHaveAttribute("href", "https://ko-fi.com/efhoops");
+    expect(link).toHaveAttribute("href", "https://eurofantasyhoops.com/kofi");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener");
     expect(link.querySelector("svg.cup")).not.toBeNull();
