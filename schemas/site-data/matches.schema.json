@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "matches.schema.json",
   "title": "matches.json",
-  "description": "What each match page shows beyond games.json: the game's state and label, arena, referees, a final game's points per period and overtime flag, and per side the form, the match difficulty model's numbers and the absences. Clubs, tip-off and scores stay in games.json.",
+  "description": "What each match page shows beyond games.json: the game's state, arena, referees, a final game's points per period and overtime flag, and per side the form, the match difficulty model's numbers and the absences. Clubs, tip-off and scores stay in games.json.",
   "type": "object",
   "additionalProperties": false,
   "required": ["updated_at", "matches"],
@@ -23,10 +23,9 @@
     "match": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["state", "label", "hour_confirmed", "arena", "referees", "periods", "overtime", "home", "away"],
+      "required": ["state", "hour_confirmed", "arena", "referees", "periods", "overtime", "home", "away"],
       "properties": {
         "state": {"enum": ["final", "scheduled"], "description": "final when the game is played and both scores are present, else scheduled."},
-        "label": {"type": "string", "minLength": 1, "description": "\"Round <n>\" in the regular season (RS), else the phase name: Play-in (PI), Playoffs (PO), Final Four (FF), or the phase code as the feed writes it."},
         "hour_confirmed": {"type": "boolean", "description": "False when the league has not confirmed the tip-off hour."},
         "arena": {"type": ["string", "null"], "minLength": 1, "description": "The venue of this game, or null when the feed gives none."},
         "referees": {
@@ -82,7 +81,7 @@
             "required": ["player_code", "applies"],
             "properties": {
               "player_code": {"type": "string", "minLength": 1},
-              "applies": {"type": "string", "minLength": 1, "description": "\"Rest of the season\", \"Expected in round <n>\" or \"Applies to R<n>\", n being this game's round."}
+              "applies": {"type": "object", "additionalProperties": false, "required": ["kind", "round"], "properties": {"kind": {"enum": ["season_over", "expected", "round"]}, "round": {"type": "integer", "minimum": 1}}, "description": "Which round the entry applies to, round being this game's round, as parts: season_over (\"Rest of the season\") when the expected return says the season is over, expected (\"Expected in round <n>\") when the status is expected, round (\"Applies to R<n>\") otherwise."}
             }
           }
         }

@@ -1,7 +1,9 @@
 "use client";
 
 import CollapsibleSection from "@/components/CollapsibleSection";
+import InjuryNote from "@/components/InjuryNote";
 import type { ClubPageProps } from "@/lib/club-page";
+import { t } from "@/lib/text";
 
 /** The Overview's "Injury report" card: the club's players on the injury list, each with our note and its source. */
 export default function ClubInjuries({ rows, summary }: ClubPageProps["injuries"]) {
@@ -10,18 +12,18 @@ export default function ClubInjuries({ rows, summary }: ClubPageProps["injuries"
       id="cl-injuries"
       starts="closed"
       summary={summary}
-      title="Injury report"
+      title={t("injury.title")}
       titleClassName="ct"
       headClassName="ch"
       headExtra={
         <a className="backlink" href="/injuries/">
-          Full report →
+          {t("club.fullReport")}
         </a>
       }
       className="card"
     >
       {rows.length === 0 ? (
-        <p className="empty-line">No players listed.</p>
+        <p className="empty-line">{t("club.noInjuriesSentence")}</p>
       ) : (
         <div className="irgrid">
           {rows.map((r) => (
@@ -33,14 +35,14 @@ export default function ClubInjuries({ rows, summary }: ClubPageProps["injuries"
                   <span className={`pill soft ${r.pill.style}`}>{r.pill.label}</span>
                 </div>
                 {r.applies !== null && <div className="mt">{r.applies}</div>}
-                {r.note !== null && (
+                {r.note.length > 0 && (
                   <p>
-                    {r.note}
+                    <InjuryNote sentences={r.note} />
                     {r.source && (
                       <>
                         {" "}
-                        <a className="mt" href={r.source.href} target="_blank" rel="noopener" title={`Source: ${r.source.host} (opens in a new tab)`}>
-                          source
+                        <a className="mt" href={r.source.href} target="_blank" rel="noopener" title={t("source.title", { host: r.source.host })}>
+                          {t("source.link")}
                         </a>
                       </>
                     )}

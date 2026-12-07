@@ -3,7 +3,7 @@
 // this module imports only Node-safe modules.
 import type { Metadata } from "next";
 import { CET_ZONE } from "./fixtures.ts";
-import { ordinal } from "./ordinal.ts";
+import { decimalText, longDateText, ordinalText } from "./format-language.ts";
 import { SHOW_PREDICTIONS } from "./predictions.ts";
 import type { InjuryStatus, SiteData } from "./site-data.ts";
 import { t } from "./text.ts";
@@ -33,7 +33,7 @@ export function pageMetadata({ title, description, path }: PageMeta): Metadata {
 }
 
 /** The not-found page: a title and a "do not index" tag, nothing for sharing. */
-export const NOT_FOUND_METADATA: Metadata = { title: titled("Page not found"), robots: { index: false } };
+export const NOT_FOUND_METADATA: Metadata = { title: titled(t("notFound.title")), robots: { index: false } };
 
 /** The owner's Team Card Maker under /admin/: a title and a "do not index" tag, nothing for sharing. */
 export const TEAM_CARD_METADATA: Metadata = { title: titled("Team Card Maker"), robots: { index: false } };
@@ -44,47 +44,45 @@ export const DASHBOARD: PageMeta = {
   path: "/",
 };
 export const INJURIES: PageMeta = {
-  title: "EuroLeague injury report",
-  description: "Who is out, doubtful or back for every EuroLeague club, with sources.",
+  title: t("meta.injuries.title"),
+  description: t("meta.injuries.description"),
   path: "/injuries/",
 };
 export const COMPARE: PageMeta = {
-  title: "Player Comparison",
-  description: "Compare EuroLeague players side by side on fantasy points, price and form.",
+  title: t("meta.compare.title"),
+  description: t("meta.compare.description"),
   path: "/compare/",
 };
 export const PROJECTIONS: PageMeta = {
-  title: "Expected Points",
-  description: "Expected fantasy points for the next three EuroLeague rounds.",
+  title: t("meta.projections.title"),
+  description: t("meta.projections.description"),
   path: "/projections/",
 };
 export const PRICES: PageMeta = {
-  title: "Price Radar",
-  description: SHOW_PREDICTIONS
-    ? "Which EuroLeague fantasy prices are likely to rise or fall after the round."
-    : "EuroLeague fantasy prices now, their real changes this season, and the score each player needs to hold his price.",
+  title: t("meta.prices.title"),
+  description: SHOW_PREDICTIONS ? t("meta.prices.descriptionPredicted") : t("meta.prices.description"),
   path: "/prices/",
 };
 export const ABOUT: PageMeta = {
-  title: "About the numbers",
-  description: "Where the numbers on Euro Fantasy Hoops come from and how our own ratings are worked out, in plain English.",
+  title: t("meta.about.title"),
+  description: t("meta.about.description"),
   path: "/about/",
 };
 export const PRIVACY: PageMeta = {
-  title: "Privacy",
-  description: "What Euro Fantasy Hoops stores about you, where it is kept and how to delete it.",
+  title: t("meta.privacy.title"),
+  description: t("meta.privacy.description"),
   path: "/privacy/",
 };
 
 export const LOGIN: PageMeta = {
-  title: "Sign In",
-  description: "Sign in to Euro Fantasy Hoops with Google or a link sent to your email. Free account, no password.",
+  title: t("meta.login.title"),
+  description: t("meta.login.description"),
   path: "/login/",
 };
 
 export const ACCOUNT: PageMeta = {
-  title: "Your Account",
-  description: "Your Euro Fantasy Hoops account: sign-in details, followed players, theme, signing out and deleting the account.",
+  title: t("meta.account.title"),
+  description: t("meta.account.description"),
   path: "/account/",
 };
 
@@ -96,25 +94,28 @@ const STATUS_WORDS: Partial<Record<InjuryStatus, string>> = {
   unknown: t("injury.unknown"),
 };
 
+/** A position as players.json gives it, in words: "Guard", "Forward", "Center". */
+export const positionName = (position: "Guard" | "Forward" | "Center") => t(`position.${position}`);
+
 /** /player/<slug>/, or null when no player has the slug. The description states his current facts in one line. */
 export function playerMeta(data: SiteData, slug: string): PageMeta | null {
   const player = data.players.find((p) => p.slug === slug);
   const club = player && data.clubs.find((c) => c.code === player.club);
   if (!player || !club) return null;
-  const where = player.left_club_on !== null ? `left ${club.name}` : club.name;
-  const about = player.position === null ? where : `${where}, ${player.position}`;
+  const where = player.left_club_on !== null ? t("meta.player.left", { club: club.name }) : club.name;
+  const about = player.position === null ? where : t("meta.player.wherePosition", { where, position: positionName(player.position) });
   const entry = data.injuries.entries.find((e) => e.player_code === player.code);
   const word = entry && STATUS_WORDS[entry.status];
-  const status = word ? ` — ${word}${entry.injury_type === null ? "" : ` (${entry.injury_type.toLowerCase()})`}` : "";
+  const who = t("meta.player.who", { name: player.name, about });
+  const status = !word ? null : entry.injury_type === null ? word : t("meta.player.statusType", { status: word, type: entry.injury_type.toLowerCase() });
+  const said = status === null ? who : t("meta.player.withStatus", { who, status });
   const average = data.allPlayers.players.find((r) => r.code === player.code)?.fantasy_points ?? null;
-  const numbers = [
-    player.credits === null ? null : `${player.credits.toFixed(1)} credits`,
-    average === null ? null : `${average.toFixed(1)} fantasy pts per game`,
-  ].filter((part) => part !== null);
-  const facts = numbers.length > 0 ? ` ${numbers.join(", ")}.` : "";
+  const credits = player.credits === null ? null : t("meta.player.credits", { credits: decimalText(player.credits) });
+  const points = average === null ? null : t("meta.player.average", { average: decimalText(average) });
+  const facts = credits !== null && points !== null ? t("meta.player.facts", { credits, points }) : (credits ?? points);
   return {
-    title: `${player.name} fantasy stats, price and form`,
-    description: `${player.name} (${about})${status}.${facts} EuroLeague fantasy stats.`,
+    title: t("meta.player.title", { name: player.name }),
+    description: facts === null ? t("meta.player.description", { said }) : t("meta.player.descriptionFacts", { said, facts }),
     path: `/player/${player.slug}/`,
   };
 }
@@ -124,30 +125,26 @@ export function clubMeta(data: SiteData, code: string): PageMeta | null {
   const club = data.clubs.find((c) => c.code === code);
   if (!club) return null;
   const page = data.clubPages.clubs[club.code];
-  const title = `${club.short_name}: EuroLeague club profile`;
+  const title = t("meta.club.title", { club: club.short_name });
   const path = `/club/${club.code.toLowerCase()}/`;
   if (page && page.place !== null) {
     const { wins, losses } = page.record;
-    const record = `${wins} ${wins === 1 ? "win" : "wins"} and ${losses} ${losses === 1 ? "loss" : "losses"}`;
+    const record = t("meta.club.record", { wins: t("meta.club.wins", { count: wins }), losses: t("meta.club.losses", { count: losses }) });
     return {
       title,
-      description: `${club.name}: ${ordinal(page.place)} in the EuroLeague standings, ${record}. Roster, fantasy numbers, schedule and injuries.`,
+      description: t("meta.club.descriptionPlace", { club: club.name, place: ordinalText(page.place), record }),
       path,
     };
   }
   return {
     title,
-    description: SHOW_PREDICTIONS
-      ? `${club.name}: roster, fantasy numbers, schedule difficulty, standings and injuries.`
-      : `${club.name}: roster, fantasy numbers, schedule, standings and injuries.`,
+    description: SHOW_PREDICTIONS ? t("meta.club.descriptionPredicted", { club: club.name }) : t("meta.club.description", { club: club.name }),
     path,
   };
 }
 
 /** "24 September 2026": the day of a UTC time (or of a plain YYYY-MM-DD day) in Central European time. */
-function matchDay(iso: string): string {
-  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: CET_ZONE }).format(new Date(iso));
-}
+const matchDay = (iso: string) => longDateText(iso, "en", CET_ZONE);
 
 /** "10 December 2026", "10–11 December 2026" or "30 December 2026 – 2 January 2027": the days from the first to the last time. */
 function dayRange(times: string[]): string {
@@ -163,10 +160,10 @@ function dayRange(times: string[]): string {
 export function injuriesMeta(data: SiteData): PageMeta {
   const round = data.status.next_round;
   const updated = data.injuries.updated_at;
-  const before = round === null ? "" : ` before round ${round}`;
+  const description = round === null ? INJURIES.description : t("meta.injuries.descriptionRound", { round });
   return {
-    title: round === null ? INJURIES.title : `${INJURIES.title} for round ${round}`,
-    description: `Who is out, doubtful or back for every EuroLeague club${before}, with sources.${updated === null ? "" : ` Updated ${matchDay(updated)}.`}`,
+    title: round === null ? INJURIES.title : t("meta.injuries.titleRound", { round }),
+    description: updated === null ? description : t("meta.injuries.updated", { description, day: matchDay(updated) }),
     path: INJURIES.path,
   };
 }
@@ -177,11 +174,12 @@ export function matchMeta(data: SiteData, id: string): PageMeta | null {
   const home = game && data.clubs.find((c) => c.code === game.home);
   const away = game && data.clubs.find((c) => c.code === game.away);
   if (!game || !home || !away) return null;
-  const clubs = `${home.short_name} v ${away.short_name}`;
-  const when = game.date === null ? "" : `, ${matchDay(game.date)}`;
+  const clubs = t("meta.match.clubs", { home: home.short_name, away: away.short_name });
+  const day = game.date === null ? null : matchDay(game.date);
   return {
-    title: `${clubs}: Round ${game.round}`,
-    description: `${clubs}, EuroLeague round ${game.round}${when}: line-ups, injuries, head to head and fantasy picks.`,
+    title: t("meta.match.title", { clubs, round: game.round }),
+    description:
+      day === null ? t("meta.match.description", { clubs, round: game.round }) : t("meta.match.descriptionDay", { clubs, round: game.round, day }),
     path: `/match/${game.id}/`,
   };
 }
@@ -191,20 +189,18 @@ export function roundMeta(data: SiteData): PageMeta {
   const { round } = data.roundPreview;
   if (round === null) {
     return {
-      title: "Round preview",
-      description: SHOW_PREDICTIONS
-        ? "The next EuroLeague round's games, difficulty and fantasy picks, once a round is scheduled."
-        : "The next EuroLeague round's games, tip-off times and absences, once a round is scheduled.",
+      title: t("meta.preview.title"),
+      description: SHOW_PREDICTIONS ? t("meta.preview.descriptionPredicted") : t("meta.preview.description"),
       path: "/round-preview/",
     };
   }
   const times = data.roundPreview.games.map((g) => g.date).filter((d) => d !== null);
-  const when = times.length === 0 ? "" : `, ${dayRange(times)}`;
+  const when = times.length === 0 ? null : dayRange(times);
   return {
-    title: `Round ${round} preview: EuroLeague fantasy`,
-    description: SHOW_PREDICTIONS
-      ? `EuroLeague round ${round}${when}: games, difficulty for every club, fantasy picks and absences.`
-      : `EuroLeague round ${round}${when}: games, tip-off times and absences.`,
+    title: t("meta.preview.roundTitle", { round }),
+    description: when === null
+      ? SHOW_PREDICTIONS ? t("meta.preview.roundDescriptionPredicted", { round }) : t("meta.preview.roundDescription", { round })
+      : SHOW_PREDICTIONS ? t("meta.preview.roundDaysDescriptionPredicted", { round, days: when }) : t("meta.preview.roundDaysDescription", { round, days: when }),
     path: `/round/${round}/`,
   };
 }
@@ -213,8 +209,8 @@ export function roundMeta(data: SiteData): PageMeta {
 export function pastRoundMeta(data: SiteData, round: number): PageMeta | null {
   if (round === data.roundPreview.round || !data.roundPages.rounds.some((r) => r.round === round)) return null;
   return {
-    title: `Round ${round} results: EuroLeague fantasy`,
-    description: `EuroLeague round ${round} results: every final score, the top fantasy scorers, the round awards and fantasy points per credit.`,
+    title: t("meta.past.title", { round }),
+    description: t("meta.past.description", { round }),
     path: `/round/${round}/`,
   };
 }

@@ -14,11 +14,12 @@ import {
   type ShotFilter,
   type ShotMapProps,
 } from "@/lib/shot-map";
+import { t } from "@/lib/text";
 
 /** The mock-up's half court: 100 units for the 15 m width, baseline at the top, basket at (50, 10.5). */
 function Court({ children }: { children: ReactNode }) {
   return (
-    <svg className="court" viewBox="-2 -2.5 104 81" role="img" aria-label="Half court with every shot: filled dots are makes, rings are misses">
+    <svg className="court" viewBox="-2 -2.5 104 81" role="img" aria-label={t("shots.courtLabel")}>
       <rect className="floor" x="-2" y="-2.5" width="104" height="81" />
       {[9.1, 31.3, 53.5, 75.7].map((x) => (
         <rect key={x} className="plank" x={x} y="-2.5" width="11.1" height="81" />
@@ -37,7 +38,7 @@ function Court({ children }: { children: ReactNode }) {
   );
 }
 
-const BACKDROP: Backdrop = { headings: ["Situation", "Baskets", "Points"] };
+const BACKDROP: Backdrop = { headings: [t("shots.col.situation"), t("shots.col.baskets"), t("stat.points")] };
 
 /** The card's numbers: the filters, the court with every shot, and points by situation. */
 function ShotMapBody({ empty, marks, unplaced, situations, unplacedLine }: ShotMapProps) {
@@ -48,7 +49,7 @@ function ShotMapBody({ empty, marks, unplaced, situations, unplacedLine }: ShotM
     <p className="empty-line">{NO_SHOTS_SEASON}</p>
   ) : (
     <>
-      <div className="seg" role="group" aria-label="Filter shots">
+      <div className="seg" role="group" aria-label={t("shots.filter")}>
         {SHOT_FILTERS.map((f) => (
           <button key={f.id} type="button" aria-pressed={f.id === filter} onClick={() => setFilter(f.id)}>
             {f.label}
@@ -64,15 +65,15 @@ function ShotMapBody({ empty, marks, unplaced, situations, unplacedLine }: ShotM
       <div className="legend">
         <span>
           <i className="dot" />
-          made
+          {t("shots.made")}
         </span>
         <span>
           <i className="ring" />
-          missed
+          {t("shots.missed")}
         </span>
         <span>
           <i className="ring big" />
-          bigger circle = three
+          {t("shots.bigger")}
         </span>
         <span className="legend-end">{SHOT_LEGEND_NOTE}</span>
       </div>
@@ -80,9 +81,9 @@ function ShotMapBody({ empty, marks, unplaced, situations, unplacedLine }: ShotM
         <table className="dt plain" data-nosort="">
           <thead>
             <tr>
-              <th>Situation</th>
-              <th>Baskets</th>
-              <th>Points</th>
+              <th>{t("shots.col.situation")}</th>
+              <th>{t("shots.col.baskets")}</th>
+              <th>{t("stat.points")}</th>
             </tr>
           </thead>
           <tbody>
@@ -128,7 +129,7 @@ export default function PlayerShotMap({
       summary={data ? data.foldSummary : lock ? memberSummary(lock.access, view) : NO_SHOTS_SEASON}
       title={
         <>
-          Shot map <span className="r">points by situation</span>
+          {t("shots.title")} <span className="r">{t("shots.sub")}</span>
           <LockTag lock={lock} />
         </>
       }

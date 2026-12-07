@@ -2,18 +2,19 @@
 // filter kinds and their counts. The items themselves are labelled by lib/news-strip.
 import { formatDay } from "@/lib/fixtures";
 import type { NewsItem } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
-export const CHANGES_KEY = "Times are when this site first saw each change.";
-export const NO_CHANGES = "No status changes in the last 30 days.";
+export const CHANGES_KEY = t("changes.key");
+export const NO_CHANGES = t("changes.none", { days: 30 });
 
 export type ChangeKind = "newout" | "back" | "other";
 export type ChangeFilter = "all" | ChangeKind;
 
 export const FILTERS: { value: ChangeFilter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "newout", label: "New Out" },
-  { value: "back", label: "Back" },
-  { value: "other", label: "Other" },
+  { value: "all", label: t("changes.filter.all") },
+  { value: "newout", label: t("changes.filter.newOut") },
+  { value: "back", label: t("news.back") },
+  { value: "other", label: t("changes.filter.other") },
 ];
 
 /** Back: every Back item; New Out: every other item whose new status is Out; Other: the rest. */
@@ -75,8 +76,8 @@ export function dayGroups(items: NewsItem[], timeZone?: string, now?: number): D
 /** "20 min ago", "3 h ago": short enough for the time column of a change from today. */
 export function shortAgo(iso: string, now: number): string {
   const minutes = Math.max(1, Math.floor((now - Date.parse(iso)) / 60_000));
-  return minutes < 60 ? `${minutes} min ago` : `${Math.floor(minutes / 60)} h ago`;
+  return minutes < 60 ? t("changes.minutesAgo", { count: minutes }) : t("changes.hoursAgo", { count: Math.floor(minutes / 60) });
 }
 
 /** "1 change", "3 changes". */
-export const changesText = (n: number) => `${n} ${n === 1 ? "change" : "changes"}`;
+export const changesText = (n: number) => t("changes.count", { count: n });

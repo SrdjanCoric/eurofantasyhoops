@@ -130,14 +130,59 @@ export type RisingMinutesData = {
   new_starters: { player_code: string; starts_last3: number; starts_before: number; games_before: number }[];
 };
 export type InjuryStatus = "out" | "doubtful" | "gtd" | "expected" | "not_in_squad" | "unknown";
+/** Which round a club's injury entry applies to: the rest of the season, expected in the round, or the round. */
+export type Applies = { kind: "season_over" | "expected" | "round"; round: number };
+/** A month, or part of one, an injury note names. */
+export type NoteMonth = { part: "early" | "mid" | "late" | "end" | null; month: number; year: number };
+/** A length of absence an injury note names: low to high of unit. */
+export type NoteLength = { low: number | null; high: number | null; unit: "day" | "week" | "month"; kind: "" | "about" | "up_to" | "several" };
+/** The expected return as an injury note says it (see injuries.schema.json). */
+export type NoteReturn = {
+  season_over: boolean;
+  after_last_game: boolean;
+  round: number | null;
+  round_to: number | null;
+  at_least: boolean;
+  date: string | null;
+  date_to: string | null;
+  since: string | null;
+  period: { from: NoteMonth; to: NoteMonth | null } | null;
+  length: NoteLength | null;
+  season_year: number | null;
+};
+export type BodyPart =
+  | "ankle" | "knee" | "foot" | "toe" | "heel" | "achilles" | "calf" | "shin" | "hamstring" | "thigh" | "quadriceps" | "groin" | "hip" | "back"
+  | "rib" | "abdominal" | "oblique" | "shoulder" | "elbow" | "wrist" | "hand" | "finger" | "thumb" | "neck" | "head" | "nose" | "eye" | "jaw";
+/** Why a player is listed, as the export reads it from the source; "none" when no reason is given. */
+export type InjuryReason = "injury" | "illness" | "coach" | "personal" | "family" | "rest" | "suspension" | "none";
+/** Everything an injury note's sentences depend on, so the site writes the note in any language (lib/injury-note). */
+export type NoteParts = {
+  written: string | null;
+  reason:
+    | { kind: "part"; part: BodyPart }
+    | { kind: "injury"; part: BodyPart | null }
+    | { kind: "named"; injury: "torn_acl" | "meniscus" | "bone_bruise" | "rehab_after_surgery" | "tendinitis" }
+    | { kind: "written"; text: string }
+    | { kind: "illness" | "coach" | "personal" | "family" | "rest" | "suspension" }
+    | null;
+  status: InjuryStatus;
+  rounds: number[];
+  open_ended: boolean;
+  squad_round: number | null;
+  commented: boolean;
+  return: NoteReturn | null;
+  fantasy_out: boolean;
+};
 /** The fields of an injuries.json entry the pages use; the file holds more (see its schema). */
 export type InjuryEntry = {
   player_code: string;
   club: string;
   status: InjuryStatus;
+  /** The note in English as the export wrote it; the site writes it from note_parts instead. */
   note: string;
-  /** Why he is listed, as the source says: "injury", "illness", "coach" or "none" (no reason given). */
-  reason: "injury" | "illness" | "coach" | "none";
+  note_parts: NoteParts;
+  /** Why he is listed, as the source says: an injury, one of the reasons with no injury, or "none" (no reason given). */
+  reason: InjuryReason;
   /** A short label such as "Ankle"; null when unknown. */
   injury_type: string | null;
   /** The rounds the status covers that have not passed, lowest first. */
@@ -350,7 +395,7 @@ export type ClubPageData = {
   /** min_games: the games a player needs to lead, which the card states. */
   leaders: Record<"pir" | "points" | "rebounds" | "assists", ClubLeader> & { min_games: number };
   /** The club's injuries.json entries in display order, each with its applies-to text or null. */
-  injuries: { player_code: string; applies: string | null }[];
+  injuries: { player_code: string; applies: Applies | null }[];
   roster: ClubRosterRow[];
 };
 export type ClubPagesData = { clubs: Record<string, ClubPageData> };
@@ -384,12 +429,11 @@ export type MatchSide = {
   level: number | null;
   win_chance: number | null;
   expected_margin: number | null;
-  absences: { player_code: string; applies: string }[] | null;
+  absences: { player_code: string; applies: Applies }[] | null;
 };
 /** One game of matches.json; clubs, tip-off and scores stay in games.json. */
 export type MatchData = {
   state: "final" | "scheduled";
-  label: string;
   hour_confirmed: boolean;
   arena: string | null;
   referees: string[] | null;
@@ -451,7 +495,7 @@ export type HeadToHeadSide = {
   average_margin: number | null;
   players: HeadToHeadPlayer[];
 };
-/** A played meeting of two clubs in a loaded season; `stage` is "R22" or the phase name. */
+/** A played meeting of two clubs in a loaded season. */
 export type HeadToHeadMeeting = {
   id: string;
   season: string;
@@ -460,7 +504,6 @@ export type HeadToHeadMeeting = {
   date: string | null;
   round: number;
   phase: string;
-  stage: string;
   home: string;
   away: string;
   home_score: number;
@@ -709,9 +752,11 @@ export type NewsItem = {
   kind: "new" | "now" | "back";
   big: boolean;
   round: number | null;
-  reason: "injury" | "illness" | "coach" | "none" | null;
+  reason: InjuryReason | null;
   injury_type: string | null;
   note: string | null;
+  /** The parts the site writes the note from; null for Back to fit, and for an item written before items carried them. */
+  note_parts: NoteParts | null;
   source: { name: string; url: string | null } | null;
   /** The item's picture for X (images/news/<id>.png); null when it was not drawn. */
   image: string | null;

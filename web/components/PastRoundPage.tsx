@@ -4,6 +4,8 @@ import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import RoundNav from "@/components/RoundNav";
 import { NO_WINNER, NOT_PLAYED, noPrices, type PastRoundPageProps, type ResultGame } from "@/lib/past-round-page";
+import { t, textParts } from "@/lib/text";
+import TextParts from "@/components/TextParts";
 
 function ResultRow({ game }: { game: ResultGame }) {
   return (
@@ -14,7 +16,7 @@ function ResultRow({ game }: { game: ResultGame }) {
       </span>
       <span className="mid">
         {game.score ? <b className="score">{`${game.score[0]}–${game.score[1]}`}</b> : <span>{NOT_PLAYED}</span>}
-        {game.score && <small>Final</small>}
+        {game.score && <small>{t("pastRound.final")}</small>}
       </span>
       <span className="side r">
         <span className="nm">{game.away.name}</span>
@@ -38,18 +40,18 @@ export default function PastRoundPage({ round, nav, games, topScorers, awards, v
   return (
     <>
       <section className="card pv-title">
-        <div className="eyebrow">EuroLeague · Results</div>
-        <h1 className="h1">{`Round ${round} results`}</h1>
+        <div className="eyebrow">{t("pastRound.eyebrow")}</div>
+        <h1 className="h1">{t("pastRound.title", { round })}</h1>
         <RoundNav {...nav} />
       </section>
-      <CollapsibleSection {...section("rd-results", "Results", summaries.results)} className="card pv-games">
+      <CollapsibleSection {...section("rd-results", t("pastRound.results"), summaries.results)} className="card pv-games">
         <div className="list gap">
           {games.map((g) => (
             <ResultRow key={g.id} game={g} />
           ))}
         </div>
       </CollapsibleSection>
-      <CollapsibleSection {...section("rd-top", "Top fantasy scorers", summaries.top)} className="card rd-top">
+      <CollapsibleSection {...section("rd-top", t("pastRound.top"), summaries.top)} className="card rd-top">
         <div className="list">
           {topScorers.map((p) => (
             <a key={p.href} className="lr" href={p.href}>
@@ -60,13 +62,13 @@ export default function PastRoundPage({ round, nav, games, topScorers, awards, v
                 <span className="mt">{p.club}</span>
               </span>
               <span className="val">
-                <b>{p.fantasyPoints}</b> fantasy pts · {p.pir} PIR
+                <TextParts parts={textParts("pastRound.scorer", { points: <b>{p.fantasyPoints}</b>, pir: p.pir })} />
               </span>
             </a>
           ))}
         </div>
       </CollapsibleSection>
-      <CollapsibleSection {...section("rd-awards", "Round awards", summaries.awards)} className="card rd-awards">
+      <CollapsibleSection {...section("rd-awards", t("awards.title"), summaries.awards)} className="card rd-awards">
         <div className="list">
           {awards.map((a) => (
             <div key={a.name} className="award">
@@ -88,9 +90,9 @@ export default function PastRoundPage({ round, nav, games, topScorers, awards, v
             </div>
           ))}
         </div>
-        <p className="foot">The meanings are our reading of the box scores, not official rules.</p>
+        <p className="foot">{t("pastRound.awardsFoot")}</p>
       </CollapsibleSection>
-      <CollapsibleSection {...section("rd-value", "Fantasy points per credit", summaries.value)} className="card rd-value">
+      <CollapsibleSection {...section("rd-value", t("stat.fantasyPerCredit"), summaries.value)} className="card rd-value">
         {value === null ? (
           <p className="empty-line">{noPrices(round)}</p>
         ) : (
@@ -103,13 +105,13 @@ export default function PastRoundPage({ round, nav, games, topScorers, awards, v
                   <span className="nm">{p.name}</span>
                   <span className="mt">{p.club}</span>
                 </span>
-                <span className="val mt">{p.credits} cr</span>
+                <span className="val mt">{t("roundPreview.credits", { credits: p.credits })}</span>
                 <span className="valnum">{p.ratio}</span>
               </a>
             ))}
           </div>
         )}
-        <p className="foot">Fantasy points per credit; players with 15 or more minutes.</p>
+        <p className="foot">{t("pastRound.valueFoot", { minutes: 15 })}</p>
       </CollapsibleSection>
     </>
   );

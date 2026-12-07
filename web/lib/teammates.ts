@@ -4,6 +4,7 @@
 import { smallPhoto } from "@/lib/player-image";
 import type { OnOffFile, OnOffSide, Player, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 type Image = (file: string | null) => string | null;
 
@@ -29,10 +30,9 @@ export type TeammatesProps = {
   footnote: string;
 };
 
-export const PICK_PROMPT = "Pick a teammate";
+export const PICK_PROMPT = t("mates.pick");
 
 const collator = new Intl.Collator("en", { sensitivity: "base" });
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function sideCells(minutes: number, side: OnOffSide): string[] {
   return [String(minutes), ...[side.points, side.rebounds, side.assists, side.pir].map((v) => numberText(v, 1))];
@@ -66,30 +66,36 @@ export function teammatesProps(file: OnOffFile, data: Pick<SiteData, "players" |
   });
   const rank = new Map(file.rows.map((row, i) => [row.player_code, i]));
   const options = file.teammates
-    .map((t) => {
-      const name = player(t.player_code).name;
-      return { code: t.player_code, name, missed: t.games_missed, label: `${name} (${t.games_missed} missed)`, hasRow: rank.has(t.player_code) };
+    .map((mate) => {
+      const name = player(mate.player_code).name;
+      return {
+        code: mate.player_code,
+        name,
+        missed: mate.games_missed,
+        label: t("mates.option", { name, missed: mate.games_missed }),
+        hasRow: rank.has(mate.player_code),
+      };
     })
     .sort((a, b) => (rank.get(a.code) ?? Infinity) - (rank.get(b.code) ?? Infinity) || collator.compare(a.name, b.name));
 
   return {
     surname,
-    countLine: `${plural(rows.length, "teammate")} · season ${data.meta.season_label}`,
+    countLine: t("mates.countLine", { mates: t("mates.count", { count: rows.length }), season: data.meta.season_label }),
     rows,
     options,
     footnote:
       file.games_excluded > 0
-        ? `${plural(file.games_excluded, "game")} left out: incomplete play-by-play record.`
-        : "Worked out from the play-by-play record.",
+        ? t("mates.excluded", { games: t("club.games", { count: file.games_excluded }) })
+        : t("mates.source"),
   };
 }
 
 /** What follows the picked teammate's bold name in the line under the heading. The count is of the
  * club's games he missed through injury or illness while on its roster, as the export gives it. */
 export function pickedLine(option: TeammateOption): string {
-  if (option.missed === 0) return "has missed no game injured or ill.";
-  const missed = `missed ${plural(option.missed, "game")} injured or ill`;
-  return option.hasRow ? `${missed}; his row is marked below.` : `${missed}; too few shared minutes.`;
+  if (option.missed === 0) return t("mates.missedNone");
+  const games = t("club.games", { count: option.missed });
+  return t(option.hasRow ? "mates.missedRow" : "mates.missedFew", { games });
 }
 
-export const NO_SHARED_MINUTES = "Not enough shared minutes yet.";
+export const NO_SHARED_MINUTES = t("mates.noShared");

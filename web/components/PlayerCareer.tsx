@@ -17,6 +17,7 @@ import {
   type CareerTotalRow,
   type Sort,
 } from "@/lib/player-career";
+import { AS_WRITTEN, t } from "@/lib/text";
 
 const LEFT = { textAlign: "left" } as const;
 
@@ -26,7 +27,7 @@ function cell(key: CareerKey, row: CareerRow) {
       return (
         <td key={key}>
           {row.season}
-          {row.current && <i className="live" title="Season in progress" />}
+          {row.current && <i className="live" title={t("career.inProgress")} />}
         </td>
       );
     case "club":
@@ -34,7 +35,7 @@ function cell(key: CareerKey, row: CareerRow) {
         <td key={key}>
           <span className="who">
             <ClubCrest abbreviation={row.club.abbreviation} src={row.club.crest} size="sm" />
-            {row.club.abbreviation}
+            <span {...{ [AS_WRITTEN]: "" }}>{row.club.abbreviation}</span>
           </span>
         </td>
       );
@@ -52,11 +53,11 @@ function cell(key: CareerKey, row: CareerRow) {
 }
 
 function totalCell(key: CareerKey, total: CareerTotalRow) {
-  if (key === "season") return <td key={key}>Career</td>;
+  if (key === "season") return <td key={key}>{t("career.total")}</td>;
   if (key === "club")
     return (
       <td key={key} style={LEFT}>
-        average
+        {t("career.average")}
       </td>
     );
   return <td key={key}>{total[key]}</td>;
@@ -73,7 +74,7 @@ export default function PlayerCareer({ chip, kpis, rows, total, note, empty, sum
       summary={summary}
       title={
         <>
-          Career <span className="r">season by season</span>
+          {t("career.total")} <span className="r">{t("career.sub")}</span>
         </>
       }
       titleClassName="ct"

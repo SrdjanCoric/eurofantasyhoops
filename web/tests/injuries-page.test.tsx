@@ -8,6 +8,7 @@ import type { InjuryStatus } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { hintText } from "./hint-helpers";
 import { ABALDE, KONE, nums, only, props, renderPage } from "./injuries-helpers";
+import { noteParts } from "./note-parts";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -196,13 +197,13 @@ describe("missing values", () => {
     const { mainTable, playerRows, cells } = renderPage(
       props(
         only(
-          { code: KONE, position: null, credits: null, pir: null, return: null, misses: "unknown", next_game: null, note: "", source: { name: "x", url: null, kind: "report" } },
+          { code: KONE, position: null, credits: null, pir: null, return: null, misses: "unknown", next_game: null, note_parts: noteParts("out", [15]), source: { name: "x", url: null, kind: "report" } },
           { code: ABALDE, status: "doubtful", return: "season_over", misses: null, next_game: { game_code: 154, opponent: "PRS", home: true, level: null } },
         ),
       ),
     );
     const [kone, abalde] = playerRows(mainTable());
-    expect(cells(kone).slice(2)).toEqual(["—", "—", "Out", "Reason not disclosed.", "—", "?", "—", "—"]);
+    expect(cells(kone).slice(2)).toEqual(["—", "—", "Out", "Out of round 15.", "—", "?", "—", "—"]);
     expect(kone.querySelector("td.nt a")).toBeNull();
     expect(cells(abalde)[6]).toBe("Season over");
     expect(cells(abalde)[7]).toBe("—");

@@ -1,9 +1,10 @@
 // The player page's cards "Season records form vs average", "Per-game averages all stats" and
 // "Form trend per round". The records, averages and trend blocks of players/<slug>.json hold every
 // number; this module only rounds, formats and colours them.
-import { NO_GAMES, signedOneDecimal, type ChartProps, type Kpi } from "@/lib/player-season";
+import { signedOneDecimal, type ChartProps, type Kpi } from "@/lib/player-season";
 import type { ChartPoint } from "@/lib/line-chart";
 import { numberText, whole as signedWhole } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 export type FormRow = { season: number | null; last5: number | null; change: number | null };
 export type FormStat = "pir" | "points" | "rebounds" | "assists" | "minutes";
@@ -45,13 +46,12 @@ export type TrendChart = { name: string; chart: ChartProps };
 export type TrendCardProps = { charts: TrendChart[] | null; summary: string };
 
 const MISSING = "—";
-const NONE = NO_GAMES.replace(/\.$/, "");
+const NONE = t("player.noGamesShort");
 
 const decimals = (value: number | null, places: number) => (value === null ? MISSING : numberText(value, places));
 const oneDecimal = (value: number | null) => decimals(value, 1);
 const whole = (value: number) => signedWhole(Math.round(value));
 const wholeOrMissing = (value: number | null) => (value === null ? MISSING : whole(value));
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
 // ---- Season records form vs average ----
 
@@ -76,15 +76,15 @@ export function recordsCardProps(block: RecordsBlock): RecordsCardProps {
   });
   const maxPir = wholeOrMissing(block.max_pir);
   return {
-    chip: plural(block.double_doubles, "double-double", "double-doubles"),
+    chip: t("records.doubleDoubles", { count: block.double_doubles }),
     kpis: [
-      { label: "Max PIR", value: maxPir },
-      { label: "Max points", value: wholeOrMissing(block.max_points) },
-      { label: "Max rebounds", value: wholeOrMissing(block.max_rebounds) },
-      { label: "Max assists", value: wholeOrMissing(block.max_assists) },
+      { label: t("about.consistency.max"), value: maxPir },
+      { label: t("records.maxPoints"), value: wholeOrMissing(block.max_points) },
+      { label: t("records.maxRebounds"), value: wholeOrMissing(block.max_rebounds) },
+      { label: t("records.maxAssists"), value: wholeOrMissing(block.max_assists) },
     ],
     rows,
-    summary: block.max_pir === null ? NONE : `Max PIR ${maxPir} · last 5 PIR ${rows[0].last5} (${rows[0].change})`,
+    summary: block.max_pir === null ? NONE : t("records.summary", { max: maxPir, count: 5, last: rows[0].last5, change: rows[0].change }),
   };
 }
 
@@ -93,29 +93,32 @@ export function recordsCardProps(block: RecordsBlock): RecordsCardProps {
 const AVERAGE_TILES: [Exclude<keyof AveragesBlock, "games">, string, number][] = [
   ["points", "PTS", 1],
   ["rebounds", "REB", 1],
-  ["off_rebounds", "OREB", 1],
-  ["def_rebounds", "DREB", 1],
+  ["off_rebounds", t("avg.oreb"), 1],
+  ["def_rebounds", t("avg.dreb"), 1],
   ["assists", "AST", 1],
   ["steals", "STL", 1],
   ["blocks", "BLK", 1],
-  ["turnovers", "TOV", 1],
-  ["fouls", "Fouls", 1],
+  ["turnovers", t("avg.tov"), 1],
+  ["fouls", t("records.fouls"), 1],
   ["minutes", "MIN", 1],
   ["pir", "PIR", 1],
   ["assists_per_turnover", "AST/TO", 2],
-  ["two_pct", "2P%", 1],
+  ["two_pct", t("col.p2"), 1],
   ["three_pct", "3P%", 1],
   ["ft_pct", "FT%", 1],
-  ["effective_fg_pct", "eFG%", 1],
+  ["effective_fg_pct", t("teamStat.col.efgPct"), 1],
 ];
 
 export function averagesCardProps(block: AveragesBlock): AveragesCardProps {
   const tiles = AVERAGE_TILES.map(([key, label, places]) => ({ label, value: decimals(block[key], places) }));
-  const shown = (label: string) => tiles.find((t) => t.label === label)!.value;
+  const shown = (key: keyof AveragesBlock) => tiles[AVERAGE_TILES.findIndex(([k]) => k === key)].value;
   return {
-    chip: plural(block.games, "game", "games"),
+    chip: t("club.games", { count: block.games }),
     tiles,
-    summary: block.games === 0 ? NONE : `${shown("PTS")} PTS · ${shown("REB")} REB · ${shown("AST")} AST · ${shown("MIN")} MIN`,
+    summary:
+      block.games === 0
+        ? NONE
+        : t("records.averagesSummary", { pts: shown("points"), reb: shown("rebounds"), ast: shown("assists"), min: shown("minutes") }),
   };
 }
 
@@ -128,9 +131,9 @@ const TREND_STATS: [TrendStat, string][] = [
   ["assists", "AST"],
   ["steals", "STL"],
   ["blocks", "BLK"],
-  ["turnovers", "TOV"],
+  ["turnovers", t("avg.tov")],
   ["minutes", "MIN"],
-  ["threes_made", "3PM"],
+  ["threes_made", t("player.col.threeMade")],
 ];
 
 /** Lower than the fantasy points chart, as in the mock-up. */
@@ -139,12 +142,12 @@ const TREND_HEIGHT = 170;
 function trendChart(points: TrendPoint[], key: TrendStat, name: string): ChartProps {
   const chartPoints: ChartPoint[] = points.map((p) => {
     const value = p[key];
-    if (p.missed || value === null) return { label: `R${p.round}`, value: null, text: "", color: "var(--accent)" };
+    if (p.missed || value === null) return { label: t("round.short", { round: p.round }), value: null, text: "", color: "var(--accent)" };
     const rounded = Math.round(value);
-    return { label: `R${p.round}`, value: rounded, text: signedWhole(rounded), color: "var(--accent)" };
+    return { label: t("round.short", { round: p.round }), value: rounded, text: signedWhole(rounded), color: "var(--accent)" };
   });
   return {
-    label: `${name} per round, rounds ${points[0].round} to ${points[points.length - 1].round}`,
+    label: t("records.trendChart", { name, first: points[0].round, last: points[points.length - 1].round }),
     points: chartPoints,
     height: TREND_HEIGHT,
   };
@@ -154,9 +157,8 @@ export function trendCardProps(points: TrendPoint[]): TrendCardProps {
   const played = points.filter((p) => !p.missed);
   if (played.length === 0) return { charts: null, summary: NONE };
   const last = played.slice(-3).map((p) => whole(p.pir!));
-  const games = last.length === 1 ? "in his last game" : `in his last ${last.length} games`;
   return {
     charts: TREND_STATS.map(([key, name]) => ({ name, chart: trendChart(points, key, name) })),
-    summary: `PIR ${last.join(", ")} ${games}`,
+    summary: t("records.trendSummary", { count: last.length, values: last.join(", ") }),
   };
 }

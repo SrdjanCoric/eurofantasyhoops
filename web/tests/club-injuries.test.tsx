@@ -75,14 +75,10 @@ describe("the Overview's Injury report card", () => {
     expect(pill("hurt")).toBe("Uncertain");
   });
 
-  it("leaves out the source link, the note, the applies-to line or the letter when the data has none", () => {
+  it("leaves out the source link, the applies-to line or the letter when the data has none", () => {
     const noSource = injuries(editEntry(KURUCS, (e) => (e.source.url = null))).entry("Rodions Kurucs");
     expect(text(noSource.querySelector("p"))).toBe("Illness. Out of round 16. The fantasy game lists him as out.");
     expect(noSource.querySelector("p a")).toBeNull();
-
-    const noNote = injuries(editEntry(KURUCS, (e) => (e.note = ""))).entry("Rodions Kurucs");
-    expect(noNote.querySelector("p")).toBeNull();
-    expect(noNote.querySelector(".pill")).not.toBeNull();
 
     const noRound = injuries(clubProps("BAS", (d) => (d.clubPages.clubs.BAS.injuries[0].applies = null))).entry("Rodions Kurucs");
     expect(noRound.querySelector("div > .mt")).toBeNull();

@@ -5,6 +5,7 @@ import CollapsibleSection from "@/components/CollapsibleSection";
 import LineChart from "@/components/LineChart";
 import { NO_GAMES } from "@/lib/player-season";
 import type { TrendCardProps } from "@/lib/player-records";
+import { t } from "@/lib/text";
 
 /**
  * The player page's "Form trend per round" card: a switcher of nine statistics over one line chart.
@@ -21,7 +22,7 @@ export default function PlayerTrend({ charts, summary }: TrendCardProps) {
       summary={summary}
       title={
         <>
-          Form trend <span className="r">per round</span>
+          {t("player.trend")} <span className="r">{t("player.perRound")}</span>
         </>
       }
       titleClassName="ct"
@@ -33,7 +34,7 @@ export default function PlayerTrend({ charts, summary }: TrendCardProps) {
         <p className="empty-line">{NO_GAMES}</p>
       ) : (
         <>
-          <div className="seg statseg" role="group" aria-label="Statistic to chart">
+          <div className="seg statseg" role="group" aria-label={t("player.trendPick")}>
             {charts.map((c, i) => (
               <button key={c.name} type="button" aria-pressed={i === chosen} onClick={() => setChosen(i)}>
                 {c.name}

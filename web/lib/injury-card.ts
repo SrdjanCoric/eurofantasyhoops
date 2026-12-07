@@ -1,6 +1,7 @@
 // The dashboard injury card's data and wording. The rows come from injuries.json, with names and
 // positions from players.json, the shown abbreviation from clubs.json and fantasy ownership from
 // all-players.json; this module only looks them up, orders, labels and counts them.
+import { firstSentence, noteSentences, type NoteSentence } from "@/lib/injury-note";
 import { smallPhoto } from "@/lib/player-image";
 import type { InjuryEntry, InjuryStatus, SiteData } from "@/lib/site-data";
 import { t } from "@/lib/text";
@@ -27,7 +28,7 @@ export const tableStatus = (status: InjuryStatus | undefined): TableStatus | nul
   status !== undefined && TABLE_STATUSES.has(status) ? (status as TableStatus) : null;
 
 /** The injury-list fields a tag's hover text is made from. */
-export type HintSource = Pick<InjuryEntry, "status" | "note" | "reason">;
+export type HintSource = Pick<InjuryEntry, "status" | "note_parts" | "reason">;
 
 /**
  * An Uncertain tag's hover (long-press on a phone) text: the source's reason, which the note gives
@@ -36,8 +37,7 @@ export type HintSource = Pick<InjuryEntry, "status" | "note" | "reason">;
  */
 export function statusHint(entry: HintSource | undefined): string | null {
   if (!entry || entry.status !== "unknown" || entry.reason === "none") return null;
-  const first = entry.note.split(/(?<=\.)\s/)[0].replace(/\.$/, "").trim();
-  return first || null;
+  return firstSentence(entry.note_parts) || null;
 }
 
 /** A status's pill label and style. */
@@ -49,7 +49,7 @@ export type InjuryRow = {
   name: string;
   /** G, F or C; null when players.json has no position. */
   position: string | null;
-  note: string;
+  note: NoteSentence[];
   status: InjuryStatus;
   /** The club's shown abbreviation (clubs.json fantasy_code). */
   club: string;
@@ -103,7 +103,7 @@ export function injuryCardProps(data: SiteData, image: (file: string | null) => 
       code: p.code,
       name: p.name,
       position: p.position === null ? null : p.position[0],
-      note: e.note,
+      note: noteSentences(e.note_parts),
       status: e.status,
       club: club.fantasy_code,
       photo: smallPhoto(p, image),

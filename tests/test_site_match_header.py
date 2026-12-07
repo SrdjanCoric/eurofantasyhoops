@@ -49,16 +49,6 @@ def test_a_played_game_with_both_scores_is_final_and_any_other_is_scheduled(leag
     assert matches["E2026-122"]["state"] == "scheduled"
 
 
-@pytest.mark.parametrize(
-    "phase, label",
-    [("RS", "Round 15"), ("PI", "Play-in"), ("PO", "Playoffs"), ("FF", "Final Four"), ("TS", "TS")],
-)
-def test_the_label_is_the_round_in_the_regular_season_and_the_phase_name_otherwise(league, tmp_path, phase, label):  # noqa: F811
-    game(league, 149)["phaseType"]["code"] = phase
-
-    assert written(tmp_path)["matches"]["E2026-149"]["label"] == label
-
-
 def test_arena_referees_and_the_hour_flag_are_taken_from_the_game(league, tmp_path):  # noqa: F811
     game(league, 163)["confirmedHour"] = False
 

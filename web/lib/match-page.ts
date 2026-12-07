@@ -5,6 +5,7 @@
 // which know whether the page has loaded.
 import { signed } from "@/lib/club-page";
 import { STATUSES, statusHint, tableStatus } from "@/lib/injury-card";
+import { appliesText } from "@/lib/injury-note";
 import { CET_ZONE, centralEuropeanName } from "@/lib/fixtures";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { formatGameTime } from "@/lib/round-preview-page";
@@ -27,9 +28,11 @@ import type {
   TeamAdvancedKey,
   TeamRating,
 } from "@/lib/site-data";
-import { clubHref } from "@/lib/standings";
+import { clubHref, resultLetter } from "@/lib/standings";
 import { MINUS, numberText, whole as signedWhole } from "@/lib/minus";
 import { teamStatTitle } from "@/lib/team-stat-titles";
+import { t } from "@/lib/text";
+import { calendarDayText, dateYearClockText, dateYearText, percentText } from "@/lib/format-language";
 
 type Image = (file: string | null) => string | null;
 
@@ -57,10 +60,22 @@ export type MatchHeaderProps = {
   hourConfirmed: boolean;
   arena: string | null;
   /** "Referees: Robert Lottermoser, Thomas Bissuel", or null with none named. */
-  referees: string | null;
+  /** The referees' names as the data writes them, or null. */
+  referees: string[] | null;
 };
 
 export type OutlookHalf = { club: MatchClub; level: number | null; winChance: string; margin: string };
+
+const PHASES = { PI: "phase.PI", PO: "phase.PO", FF: "phase.FF" } as const;
+
+/**
+ * A game's stage: "Round 15" (`short`: "R15") in the regular season, else the phase's name (Play-in,
+ * Playoffs, Final Four), or its code as the league writes it when the site has no name for it.
+ */
+export function stageText(phase: string, round: number, short = false): string {
+  if (phase === "RS") return short ? t("round.short", { round }) : t("phase.round", { round });
+  return phase in PHASES ? t(PHASES[phase as keyof typeof PHASES]) : phase;
+}
 
 export type AbsenceRow = {
   code: string;
@@ -157,7 +172,7 @@ export type VsRow = { code: string; name: string; surname: string; href: string;
  * Under each "Players against this opponent" table: the fantasy game publishes scores for this
  * season only, so earlier seasons' fantasy points are worked out from the official box score.
  */
-export const VS_FANTASY_NOTE = "Earlier seasons' fantasy points are worked out from the box score.";
+export const VS_FANTASY_NOTE = t("match.vsFantasyNote");
 
 /** One "Players against this opponent" card: the players of `club`. */
 export type VsCard = { id: string; club: MatchClub; rows: VsRow[]; summary: string };
@@ -265,7 +280,7 @@ export function marginText(abbr: string, margin: number | null): string {
 /** Meetings "Last meetings" shows at most. */
 export const MEETINGS_SHOWN = 10;
 
-const games = (n: number) => `${n} ${n === 1 ? "game" : "games"}`;
+const games = (n: number) => t("club.games", { count: n });
 
 /** "+3.3", "−3.3", or "0.0" when it rounds to nothing. */
 export function signedMargin(margin: number): string {
@@ -276,17 +291,15 @@ export function signedMargin(margin: number): string {
 
 /** "16 Jan 2026": the day of `iso` in `timeZone`, or the runtime's own zone when not given. */
 export function meetingDate(iso: string, timeZone: string | undefined): string {
-  const list = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone }).formatToParts(new Date(iso));
-  const part = (type: Intl.DateTimeFormatPartTypes) => list.find((p) => p.type === type)?.value ?? "";
-  return `${part("day")} ${part("month")} ${part("year")}`;
+  return dateYearText(iso, "en", timeZone);
 }
 
 /** "Robinson 14.3 fantasy pts · Punter 12.8" (the two best fantasy averages), "Tavares 18.1 fantasy pts in 6 games", or a line for none. */
 function vsSummary(rows: VsRow[]): string {
-  if (rows.length === 0) return "No player has faced this opponent";
-  if (rows.length === 1) return `${rows[0].surname} ${numberText(rows[0].fpt, 1)} fantasy pts in ${games(rows[0].games)}`;
+  if (rows.length === 0) return t("match.vs.none");
+  if (rows.length === 1) return t("match.vs.one", { name: rows[0].surname, points: numberText(rows[0].fpt, 1), games: games(rows[0].games) });
   const [a, b] = [...rows].sort((x, y) => y.fpt - x.fpt);
-  return `${a.surname} ${numberText(a.fpt, 1)} fantasy pts · ${b.surname} ${numberText(b.fpt, 1)}`;
+  return t("match.vs.two", { first: a.surname, firstPoints: numberText(a.fpt, 1), second: b.surname, secondPoints: numberText(b.fpt, 1) });
 }
 
 /** The Head to head tab of the game between `home` and `away`; the pair is the same on both clubs' pages. */
@@ -323,27 +336,27 @@ function headToHeadProps(data: SiteData, codes: { home: string; away: string }, 
       homeScore: m.home_score,
       awayScore: m.away_score,
       date: m.date,
-      context: `${m.season_label} · ${m.stage}`,
-      result: `${winner.name} ${high}–${low}`,
+      context: t("match.meetingContext", { season: m.season_label, stage: stageText(m.phase, m.round, true) }),
+      result: t("match.meetingResult", { club: winner.name, high, low }),
       href: m.season === data.meta.season ? `/match/${m.id}/` : null,
     };
   });
   const [leader, won, lost] = ours.wins >= theirs.wins ? [home.name, ours.wins, theirs.wins] : [away.name, theirs.wins, ours.wins];
   const met = pair.games > 0 && ours.average_points !== null && theirs.average_points !== null && ours.average_margin !== null;
   return {
-    span: `seasons ${h2h.first_season_label} to ${h2h.last_season_label}`,
+    span: t("match.seasonsSpan", { first: h2h.first_season_label, last: h2h.last_season_label }),
     record: met
       ? {
           home,
           away,
           score: `${ours.wins}–${theirs.wins}`,
           games: games(pair.games),
-          marginLabel: `Average margin (${home.abbr})`,
+          marginLabel: t("match.averageMargin", { club: home.abbr }),
           margin: signedMargin(ours.average_margin!),
           points: `${numberText(ours.average_points!, 1)}–${numberText(theirs.average_points!, 1)}`,
         }
       : null,
-    summary: met ? `${leader} ${won}–${lost} in ${games(pair.games)}` : "No meetings in the loaded seasons",
+    summary: met ? t("match.h2hSummary", { club: leader, won, lost, games: games(pair.games) }) : t("match.noMeetings"),
     meetings: met ? meetings : [],
     players: { home: card(home, ours.players), away: card(away, theirs.players) },
   };
@@ -351,6 +364,7 @@ function headToHeadProps(data: SiteData, codes: { home: string; away: string }, 
 
 const POSITIONS = ["G", "F", "C"] as const;
 const POSITION_NAMES = { G: "guards", F: "forwards", C: "centers" } as const;
+const ALLOWED_TO = { G: t("match.allowedGuards"), F: t("match.allowedForwards"), C: t("match.allowedCenters") } as const;
 
 /** Club `code`'s row of defence-vs-position.json: the club totals every page's defence-vs-position numbers use, #1 the weakest defence. */
 const clubDefence = (data: SiteData, code: string) => data.defenceVsPosition.clubs.find((c) => c.club === code) ?? null;
@@ -373,20 +387,20 @@ const percent = (v: number) => `${numberText(v, 1)}%`;
 
 /** The "Advanced stats" rows: label, team-advanced.json key, format, and which end is better (null: no rank, no highlight). */
 const ADVANCED: [label: string, key: TeamAdvancedKey, format: (v: number) => string, higher: boolean | null][] = [
-  ["Pace (possessions)", "pace", oneDecimal, null],
-  ["Offensive rating", "off_rating", oneDecimal, true],
-  ["Defensive rating", "def_rating", oneDecimal, false],
-  ["Net rating", "net_rating", signed, true],
-  ["eFG%", "efg_pct", percent, true],
-  ["TOV%", "tov_pct", percent, false],
-  ["OREB%", "oreb_pct", percent, true],
-  ["DREB%", "dreb_pct", percent, true],
-  ["Opponent offensive rebounds", "opp_oreb", oneDecimal, false],
-  ["Free-throw rate", "ft_rate", percent, true],
-  ["Opponent free-throw rate", "opp_ft_rate", percent, false],
-  ["Fouls per game", "fouls", oneDecimal, false],
-  ["Fouls drawn", "fouls_drawn", oneDecimal, true],
-  ["Forced TOV%", "opp_tov_pct", percent, true],
+  [t("match.adv.pace"), "pace", oneDecimal, null],
+  [t("match.adv.offRating"), "off_rating", oneDecimal, true],
+  [t("match.adv.defRating"), "def_rating", oneDecimal, false],
+  [t("match.adv.netRating"), "net_rating", signed, true],
+  [t("teamStat.col.efgPct"), "efg_pct", percent, true],
+  [t("teamStat.col.tovPct"), "tov_pct", percent, false],
+  [t("teamStat.col.orebPct"), "oreb_pct", percent, true],
+  [t("teamStat.col.drebPct"), "dreb_pct", percent, true],
+  [t("match.adv.oppOreb"), "opp_oreb", oneDecimal, false],
+  [t("match.adv.ftRate"), "ft_rate", percent, true],
+  [t("match.adv.oppFtRate"), "opp_ft_rate", percent, false],
+  [t("match.adv.fouls"), "fouls", oneDecimal, false],
+  [t("teamStat.col.foulsDrawn"), "fouls_drawn", oneDecimal, true],
+  [t("match.adv.forcedTov"), "opp_tov_pct", percent, true],
 ];
 
 /** An "Advanced stats" row: the file's value and rank on each side, the better value highlighted; a missing value shows a dash and stops the highlight. */
@@ -408,10 +422,10 @@ export function projectionProps(p: GameProjection): { rows: CmpRow[]; summary: s
   const margin = (m: number): CmpValue => ({ text: signedMargin(m), rank: null, best: m > 0 });
   return {
     rows: [
-      higherRow("Expected points", p.home_points, p.away_points),
-      { label: "Expected margin", home: margin(p.margin), away: margin(-p.margin), form: false },
-      { label: "Expected possessions (pace)", home: plainSide(p.possessions), away: plainSide(p.possessions), form: false },
-      higherRow("Expected fantasy points", p.home_fantasy, p.away_fantasy),
+      higherRow(t("match.proj.points"), p.home_points, p.away_points),
+      { label: t("roundPreview.col.margin"), home: margin(p.margin), away: margin(-p.margin), form: false },
+      { label: t("match.proj.possessions"), home: plainSide(p.possessions), away: plainSide(p.possessions), form: false },
+      higherRow(t("match.proj.fantasy"), p.home_fantasy, p.away_fantasy),
     ],
     summary: p.home_points === null || p.away_points === null ? DASH : `${numberText(p.home_points, 1)} – ${numberText(p.away_points, 1)}`,
   };
@@ -442,21 +456,29 @@ function comparisonProps(
   const plain = (text: string | null, rank: number | null = null): CmpValue => (text === null ? NONE : { text, rank, best: false });
   const side = (r: MatchClubRecord | null) => plain(r && recordText(r), r && r.rank);
   const rows: CmpRow[] = [
-    { label: "Wins–losses", home: plain(hRec && recordText(hRec)), away: plain(aRec && recordText(aRec)), form: false },
-    numberRow("Points per game", hRate && hRate.offence, aRate && aRate.offence, true),
-    numberRow("Points allowed", hRate && hRate.defence, aRate && aRate.defence, false),
-    { label: "Home record / away record", home: side(h.home), away: side(a.away), form: false },
+    { label: t("match.cmp.record"), home: plain(hRec && recordText(hRec)), away: plain(aRec && recordText(aRec)), form: false },
+    numberRow(t("match.cmp.points"), hRate && hRate.offence, aRate && aRate.offence, true),
+    numberRow(t("match.cmp.allowed"), hRate && hRate.defence, aRate && aRate.defence, false),
+    { label: t("match.cmp.homeAway"), home: side(h.home), away: side(a.away), form: false },
     // match-clubs.json's form is the last five played today; once this game is played that can differ from the
     // header's five before it, so the row says "now".
-    { label: final ? "Form now (last 5)" : "Form (last 5)", home: plain(h.form && h.form.join("")), away: plain(a.form && a.form.join("")), form: true },
+    {
+      label: t(final ? "match.cmp.formNow" : "match.cmp.form", { count: 5 }),
+      home: plain(h.form && h.form.map(resultLetter).join("")),
+      away: plain(a.form && a.form.map(resultLetter).join("")),
+      form: true,
+    },
   ];
-  let summary = "No games played yet";
+  let summary = t("club.noGames");
   if (hRec && aRec) {
     const [hText, aText] = [recordText(hRec), recordText(aRec)];
-    summary = hText === aText ? `Both ${hText}` : `${home.name} ${hText} · ${away.name} ${aText}`;
+    summary = hText === aText ? t("match.cmp.both", { text: hText }) : t("match.cmp.each", { home: home.name, homeText: hText, away: away.name, awayText: aText });
     const [hp, ap] = [hRate?.offence.value ?? null, aRate?.offence.value ?? null];
     if (hp !== null && ap !== null) {
-      summary += hp === ap ? ` · Both score ${numberText(hp, 1)}` : hp > ap ? ` · ${home.name} score ${numberText(hp, 1)}` : ` · ${away.name} score ${numberText(ap, 1)}`;
+      summary +=
+        hp === ap
+          ? t("match.cmp.bothScore", { points: numberText(hp, 1) })
+          : t("match.cmp.scores", { club: hp > ap ? home.name : away.name, points: numberText(hp > ap ? hp : ap, 1) });
     }
   }
   const advanced = (code: string) => data.teamAdvanced.clubs.find((c) => c.club === code) ?? null;
@@ -472,11 +494,11 @@ function comparisonProps(
         const title = teamStatTitle(key);
         return title === undefined ? row : { ...row, title };
       }),
-      summary: `Net rating ${net(hAdv)} vs ${net(aAdv)}`,
+      summary: t("match.netSummary", { home: net(hAdv), away: net(aAdv) }),
     },
     defence: POSITIONS.map((p) => {
       const allowed = (code: string) => clubDefence(data, code)?.[POSITION_NAMES[p]] ?? null;
-      return numberRow(`Fantasy points allowed to ${POSITION_NAMES[p]}`, allowed(codes.home), allowed(codes.away), false);
+      return numberRow(ALLOWED_TO[p], allowed(codes.home), allowed(codes.away), false);
     }),
     projection,
   };
@@ -484,13 +506,13 @@ function comparisonProps(
 
 /** "Feliz 18.0 fantasy pts over the last 5 · Maledon out", or the line for an empty, all-out or unplayed table. */
 function fantasySummary(rows: FantasyRow[], surname: (code: string) => string): string {
-  if (rows.length === 0) return "No players listed";
-  const out = (r: FantasyRow) => r.pill?.label === "Out";
+  if (rows.length === 0) return t("club.noInjuries");
+  const out = (r: FantasyRow) => r.pill?.label === PILLS.get("out")!.label;
   const lead = rows.find((r) => !out(r));
-  if (lead === undefined) return `All ${rows.length} players out`;
-  if (lead.last5 === null) return "No games played yet";
-  const line = `${surname(lead.code)} ${numberText(lead.last5, 1)} fantasy pts over the last 5`;
-  return out(rows[0]) ? `${line} · ${surname(rows[0].code)} out` : line;
+  if (lead === undefined) return t("match.fantasy.allOut", { count: rows.length });
+  if (lead.last5 === null) return t("club.noGames");
+  const line = t("match.fantasy.lead", { name: surname(lead.code), points: numberText(lead.last5, 1), count: 5 });
+  return out(rows[0]) ? t("match.fantasy.leadOut", { line, name: surname(rows[0].code) }) : line;
 }
 
 /** "4.7", "−4.7", or "0.0" when it rounds to nothing. */
@@ -507,7 +529,7 @@ function coachLine(data: SiteData, code: string, gameCode: number): CoachLine {
     name: coach.name,
     credits: coach.credits === null ? null : numberText(coach.credits, 1),
     points: coach.points === null ? null : minusDecimal(coach.points),
-    winChance: team ? `${Math.round(team.win_chance * 100)}%` : null,
+    winChance: team ? percentText(Math.round(team.win_chance * 100)) : null,
     margin: team ? signedMargin(team.expected_margin) : null,
   };
 }
@@ -573,11 +595,10 @@ export function matchTime(iso: string | null, hourConfirmed: boolean, timeZone: 
   if (iso === null) return formatGameTime(null);
   const shown = formatGameTime(iso, timeZone);
   if (!hourConfirmed) return shown.slice(0, shown.indexOf(","));
-  return timeZone === CET_ZONE ? `${shown} ${centralEuropeanName(iso)}` : shown;
+  return timeZone === CET_ZONE ? t("match.timeZone", { time: shown, zone: centralEuropeanName(iso) }) : shown;
 }
 
 const PLAIN_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /**
  * The injury list's time: "3 Dec 2026, 18:40" with "CET" or "CEST" in the built page, no label in the
@@ -586,19 +607,9 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export function updatedText(at: string | null, timeZone: string | undefined): string | null {
   if (at === null) return null;
   const plain = at.match(PLAIN_DATE);
-  if (plain) return `${Number(plain[3])} ${MONTHS[Number(plain[2]) - 1]} ${plain[1]}`;
-  const list = new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-    timeZone,
-  }).formatToParts(new Date(at));
-  const part = (type: Intl.DateTimeFormatPartTypes) => list.find((p) => p.type === type)?.value ?? "";
-  const shown = `${part("day")} ${part("month")} ${part("year")}, ${part("hour")}:${part("minute")}`;
-  return timeZone === CET_ZONE ? `${shown} ${centralEuropeanName(at)}` : shown;
+  if (plain) return calendarDayText(at, true);
+  const shown = dateYearClockText(at, "en", timeZone);
+  return timeZone === CET_ZONE ? t("match.timeZone", { time: shown, zone: centralEuropeanName(at) }) : shown;
 }
 
 const pair = (made: number, attempted: number): MadeAttempted => ({ made, attempted });
@@ -626,7 +637,7 @@ function boxCounts(c: Omit<BoxScoreCounts, "pir"> & { pir: number | null }): Box
 function boxScoreCard(data: SiteData, side: BoxScoreSide, club: MatchClub, starts: "open" | "closed"): BoxScoreCard {
   const id = `mt-box-${club.abbr.toLowerCase()}`;
   if (side.players === null || side.team === null) {
-    return { id, club, starts, summary: "Box score not arrived yet", rows: null, team: null };
+    return { id, club, starts, summary: t("match.box.notYet"), rows: null, team: null };
   }
   const players = new Map(data.players.map((p) => [p.code, p]));
   const rows = side.players.flatMap((r): BoxRow[] => {
@@ -636,21 +647,20 @@ function boxScoreCard(data: SiteData, side: BoxScoreSide, club: MatchClub, start
   });
   const top = rows[0];
   const summary = top
-    ? `${players.get(top.code)!.surname} ${top.fpt === null ? DASH : numberText(top.fpt, 1)} fantasy pts · ${top.pir === null ? DASH : signedWhole(top.pir)} PIR`
-    : "No players listed";
+    ? t("match.box.summary", { name: players.get(top.code)!.surname, points: top.fpt === null ? DASH : numberText(top.fpt, 1), pir: top.pir === null ? DASH : signedWhole(top.pir) })
+    : t("club.noInjuries");
   return { id, club, starts, summary, rows, team: boxCounts(side.team) };
 }
 
 /** The "Final score" card: period columns when matches.json has them, else totals only. */
 function finalScoreProps(match: MatchData, home: MatchClub, away: MatchClub, score: { home: number; away: number }): FinalScoreProps {
   const periods = match.periods;
-  const columns = periods && periods.home.map((_, i) => (i < 4 ? `Q${i + 1}` : `OT${i - 3}`));
-  const overtime = match.overtime ? " · after overtime" : "";
+  const columns = periods && periods.home.map((_, i) => (i < 4 ? t("match.quarter", { n: i + 1 }) : t("match.overtime", { n: i - 3 })));
   return {
     columns,
     home: { club: home, periods: periods && periods.home, total: score.home },
     away: { club: away, periods: periods && periods.away, total: score.away },
-    summary: `${home.abbr} ${score.home} – ${score.away} ${away.abbr}${overtime}`,
+    summary: t(match.overtime ? "match.finalSummaryOt" : "match.finalSummary", { home: home.abbr, homeScore: score.home, awayScore: score.away, away: away.abbr }),
   };
 }
 
@@ -685,16 +695,16 @@ export function matchPageProps(
   const comparison = comparisonProps(data, game, home, away, projection, final);
 
   const header: MatchHeaderProps = {
-    title: `${match.label} · ${data.meta.season_label}`,
-    heading: `${home.name} v ${away.name}`,
+    title: t("match.title", { stage: stageText(game.phase, game.round), season: data.meta.season_label }),
+    heading: t("meta.match.clubs", { home: home.name, away: away.name }),
     home: { ...home, form: match.home.form },
     away: { ...away, form: match.away.form },
     score: final ? { home: game.home_score!, away: game.away_score! } : null,
-    result: final ? (match.overtime ? "Final · after overtime" : "Final") : null,
+    result: final ? (match.overtime ? t("match.finalOt") : t("pastRound.final")) : null,
     date: game.date,
     hourConfirmed: match.hour_confirmed,
     arena: match.arena,
-    referees: match.referees === null ? null : `Referees: ${match.referees.join(", ")}`,
+    referees: match.referees,
   };
   if (final) {
     const box = boxScore(id);
@@ -715,7 +725,7 @@ export function matchPageProps(
   const outlook = (c: MatchClub, side: MatchSide): OutlookHalf => ({
     club: c,
     level: side.level,
-    winChance: side.win_chance === null ? DASH : `${side.win_chance}%`,
+    winChance: side.win_chance === null ? DASH : percentText(side.win_chance),
     margin: marginText(c.abbr, side.expected_margin),
   });
   const players = new Map(data.players.map((p) => [p.code, p]));
@@ -736,13 +746,13 @@ export function matchPageProps(
                 href: `/player/${p.slug}/`,
                 position: p.position === null ? "" : p.position[0],
                 pill: PILLS.get(entry.status) ?? UNKNOWN,
-                applies,
+                applies: appliesText(applies),
               },
             ];
           }),
   });
   const halves = { home: absences(home, match.home), away: absences(away, match.away) };
-  const listed = (h: AbsenceHalf) => (h.rows === null ? `${h.club.name} not yet` : `${h.club.name} ${h.rows.length} listed`);
+  const listed = (h: AbsenceHalf) => (h.rows === null ? t("match.absences.notYet", { club: h.club.name }) : t("match.absences.listed", { club: h.club.name, count: h.rows.length }));
   const chances = match.home.win_chance === null || match.away.win_chance === null;
   return {
     header,
@@ -756,10 +766,12 @@ export function matchPageProps(
         ? {
             home: outlook(home, match.home),
             away: outlook(away, match.away),
-            summary: chances ? "Not available yet" : `${home.name} ${match.home.win_chance}% · ${away.name} ${match.away.win_chance}%`,
+            summary: chances
+              ? t("match.notAvailable")
+              : t("match.chances", { home: home.name, homeChance: percentText(match.home.win_chance), away: away.name, awayChance: percentText(match.away.win_chance) }),
           }
         : null,
-      absences: { ...halves, summary: `${listed(halves.home)} · ${listed(halves.away)}` },
+      absences: { ...halves, summary: t("match.absences.summary", { home: listed(halves.home), away: listed(halves.away) }) },
       updatedAt: data.matches.updated_at,
     },
   };

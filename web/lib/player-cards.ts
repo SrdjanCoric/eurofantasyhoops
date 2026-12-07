@@ -1,9 +1,10 @@
 // The player page's four small cards: "Minutes", "Consistency", "Shooting
 // percentages" and "Splits". The minutes_trend, consistency, shooting and splits blocks of
 // players/<slug>.json hold every number; this module only rounds, formats and colours them.
-import { NO_GAMES, signedOneDecimal } from "@/lib/player-season";
+import { signedOneDecimal } from "@/lib/player-season";
 import { numberText, whole as signedWhole } from "@/lib/minus";
 import type { Standings } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 export type MinutesTrendBlock = {
   last5: number | null;
@@ -49,7 +50,7 @@ export type SplitRow = { label: string; games: string; pir: string | null; point
 export type SplitsCardProps = { rows: SplitRow[]; summary: string; standings: string | null };
 
 const MISSING = "—";
-const NONE = NO_GAMES.replace(/\.$/, "");
+const NONE = t("player.noGamesShort");
 
 const decimals = (value: number | null, places: number) => (value === null ? MISSING : numberText(value, places));
 const oneDecimal = (value: number | null) => decimals(value, 1);
@@ -63,12 +64,12 @@ const roundedSign = (value: number) => Math.sign(Number(value.toFixed(1)));
 export function minutesCardProps(block: MinutesTrendBlock): MinutesCardProps {
   const pm = block.plus_minus;
   const pmSign = pm === null ? 0 : roundedSign(pm);
-  const plusMinus: Tile = { label: "+/- per game", value: signedOneDecimal(pm) };
+  const plusMinus: Tile = { label: t("player.min.plusMinus"), value: signedOneDecimal(pm) };
   if (pmSign !== 0) plusMinus.tone = pmSign > 0 ? "pos" : "neg";
   const tiles: Tile[] = [
-    { label: "Min · last 5", value: oneDecimal(block.last5) },
-    { label: "Min · season", value: oneDecimal(block.season) },
-    { label: "Games started", value: percent(block.started_pct) },
+    { label: t("player.min.last", { count: 5 }), value: oneDecimal(block.last5) },
+    { label: t("player.min.season"), value: oneDecimal(block.season) },
+    { label: t("player.min.started"), value: percent(block.started_pct) },
     plusMinus,
   ];
   if (block.trend === null) return { tiles, chip: null, summary: NONE };
@@ -76,8 +77,12 @@ export function minutesCardProps(block: MinutesTrendBlock): MinutesCardProps {
   const size = Math.abs(block.trend).toFixed(1);
   return {
     tiles,
-    chip: { text: `● ${signedOneDecimal(block.trend)} min vs season`, tone: sign > 0 ? "up" : sign < 0 ? "down" : null },
-    summary: `${tiles[0].value} min over the last 5 · ${sign > 0 ? `up ${size}` : sign < 0 ? `down ${size}` : "no change"}`,
+    chip: { text: t("player.min.chip", { change: signedOneDecimal(block.trend) }), tone: sign > 0 ? "up" : sign < 0 ? "down" : null },
+    summary: t("player.min.summary", {
+      minutes: tiles[0].value,
+      count: 5,
+      change: sign > 0 ? t("player.min.up", { size }) : sign < 0 ? t("player.min.down", { size }) : t("player.priceSame"),
+    }),
   };
 }
 
@@ -86,17 +91,17 @@ export function minutesCardProps(block: MinutesTrendBlock): MinutesCardProps {
 /** Only measured numbers; the spread and the above-average share need 5 games, so a shorter season sums up by its range. */
 export function consistencyCardProps(block: ConsistencyBlock): ConsistencyCardProps {
   const tiles: Tile[] = [
-    { label: "Min PIR", value: whole(block.min_pir) },
-    { label: "Max PIR", value: whole(block.max_pir) },
-    { label: "Spread", value: block.spread === null ? MISSING : `±${numberText(block.spread, 1)}` },
-    { label: "Above average", value: percent(block.above_average_pct) },
+    { label: t("about.consistency.min"), value: whole(block.min_pir) },
+    { label: t("about.consistency.max"), value: whole(block.max_pir) },
+    { label: t("about.consistency.spread"), value: block.spread === null ? MISSING : t("compare.spread", { value: numberText(block.spread, 1) }) },
+    { label: t("about.consistency.above"), value: percent(block.above_average_pct) },
   ];
-  const [min, max, spread, above] = tiles.map((t) => t.value);
+  const [min, max, spread, above] = tiles.map((tile) => tile.value);
   const summary =
     block.spread !== null
-      ? `Spread ${spread} · ${above} above average`
+      ? t("player.consistency.summary", { spread, above })
       : block.min_pir !== null && block.max_pir !== null
-        ? `Min PIR ${min} · max PIR ${max}`
+        ? t("player.consistency.range", { min, max })
         : NONE;
   return { tiles, summary };
 }
@@ -106,12 +111,12 @@ export function consistencyCardProps(block: ConsistencyBlock): ConsistencyCardPr
 /** `games` is his games played: a player who played but never shot has no percentages, which is not the same as no game. */
 export function shootingCardProps(block: ShootingBlock, games: number): ShootingCardProps {
   const tiles = [
-    { label: "Points per shot", value: decimals(block.points_per_shot, 2) },
-    { label: "2P%", value: oneDecimal(block.two_pct) },
+    { label: t("player.shooting.perShot"), value: decimals(block.points_per_shot, 2) },
+    { label: t("col.p2"), value: oneDecimal(block.two_pct) },
     { label: "3P%", value: oneDecimal(block.three_pct) },
     { label: "FT%", value: oneDecimal(block.ft_pct) },
-    { label: "TS%", value: oneDecimal(block.true_shooting_pct) },
-    { label: "eFG%", value: oneDecimal(block.effective_fg_pct) },
+    { label: t("club.col.ts"), value: oneDecimal(block.true_shooting_pct) },
+    { label: t("teamStat.col.efgPct"), value: oneDecimal(block.effective_fg_pct) },
   ];
   return {
     tiles,
@@ -119,22 +124,22 @@ export function shootingCardProps(block: ShootingBlock, games: number): Shooting
       games === 0
         ? NONE
         : block.true_shooting_pct === null
-          ? "No shot tried this season"
-          : `TS% ${tiles[4].value} · ${tiles[0].value} points per shot`,
+          ? t("player.shooting.none")
+          : t("player.shooting.summary", { ts: tiles[4].value, perShot: tiles[0].value }),
   };
 }
 
 // ---- Splits ----
 
-const SPLIT_ROWS: { key: keyof SplitsBlock; label: string }[] = [
-  { key: "home", label: "Home" },
-  { key: "away", label: "Away" },
-  { key: "wins", label: "In wins" },
-  { key: "losses", label: "In losses" },
-  { key: "starter", label: "As starter" },
-  { key: "bench", label: "Off the bench" },
-  { key: "top_half", label: "Vs top half" },
-  { key: "bottom_half", label: "Vs bottom half" },
+const SPLIT_ROWS: { key: keyof SplitsBlock; label: string; inLine?: string }[] = [
+  { key: "home", label: t("roundPreview.home"), inLine: t("roundPreview.legendHome") },
+  { key: "away", label: t("roundPreview.away"), inLine: t("roundPreview.legendAway") },
+  { key: "wins", label: t("player.split.wins") },
+  { key: "losses", label: t("player.split.losses") },
+  { key: "starter", label: t("player.split.starter") },
+  { key: "bench", label: t("player.split.bench") },
+  { key: "top_half", label: t("player.split.topHalf") },
+  { key: "bottom_half", label: t("player.split.bottomHalf") },
 ];
 const HALVES: (keyof SplitsBlock)[] = ["top_half", "bottom_half"];
 /** A split of 1 or 2 games carries a "small sample" note. */
@@ -166,7 +171,13 @@ export function splitsCardProps(block: SplitsBlock, standings: Standings): Split
   const summary =
     sides.length === 0
       ? NONE
-      : sides.map(({ row }, i) => (i === 0 ? `${row.label} ${row.pir} PIR` : `${row.label.toLowerCase()} ${row.pir}`)).join(" · ");
+      : sides
+          .map(({ row }, i) =>
+            i === 0
+              ? t("player.split.first", { label: row.label, pir: row.pir! })
+              : t("player.split.second", { label: SPLIT_ROWS.find((s) => s.label === row.label)!.inLine!, pir: row.pir! }),
+          )
+          .join(" · ");
   const half = Math.floor(standings.tables.all.length / 2);
-  return { rows, summary, standings: played ? `Top half: places 1–${half} after round ${standings.after_round}.` : null };
+  return { rows, summary, standings: played ? t("player.split.topHalfNote", { half, round: standings.after_round! }) : null };
 }

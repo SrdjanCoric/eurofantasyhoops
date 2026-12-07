@@ -40,7 +40,6 @@ function meeting(id: string, home: string, away: string, home_score: number, awa
     date,
     round: stage.startsWith("R") ? Number(stage.slice(1)) : 35,
     phase,
-    stage,
     home,
     away,
     home_score,

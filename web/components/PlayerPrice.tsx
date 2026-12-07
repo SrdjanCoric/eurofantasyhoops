@@ -1,6 +1,7 @@
 import ChartCardBody from "@/components/ChartCardBody";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { ChartCardProps } from "@/lib/player-season";
+import { t } from "@/lib/text";
 
 /** The player page's "Price through the season" card. A collapsible section on a phone, closed at first. */
 export default function PlayerPrice({ summary, ...body }: ChartCardProps) {
@@ -11,12 +12,12 @@ export default function PlayerPrice({ summary, ...body }: ChartCardProps) {
       summary={summary}
       title={
         <>
-          Price through the season <span className="r">credits per round</span>
+          {t("player.price")} <span className="r">{t("player.priceSub")}</span>
         </>
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">regular season</span>}
+      headExtra={<span className="cs">{t("player.regularSeason")}</span>}
       className="card"
     >
       <ChartCardBody {...body} />

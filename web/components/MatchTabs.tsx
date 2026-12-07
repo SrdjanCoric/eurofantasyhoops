@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { t } from "@/lib/text";
 
 const TABS = [
-  { id: "overview", label: "Overview" },
-  { id: "h2h", label: "Head to head" },
-  { id: "compare", label: "Comparison" },
-  { id: "fantasy", label: "Fantasy" },
+  { id: "overview", label: t("club.tab.overview") },
+  { id: "h2h", label: t("match.tab.h2h") },
+  { id: "compare", label: t("match.tab.compare") },
+  { id: "fantasy", label: t("compare.group.fantasy") },
 ] as const;
 
 type Tab = (typeof TABS)[number]["id"];
@@ -21,7 +22,7 @@ export default function MatchTabs(panels: Record<Exclude<Tab, "fantasy">, ReactN
   const shown = TABS.filter((t) => panels[t.id] !== undefined);
   return (
     <>
-      <div className="seg wide" role="group" aria-label="Match sections">
+      <div className="seg wide" role="group" aria-label={t("match.sections")}>
         {shown.map((t) => (
           <button key={t.id} type="button" aria-pressed={tab === t.id} aria-controls={`tab-${t.id}`} onClick={() => setTab(t.id)}>
             {t.label}

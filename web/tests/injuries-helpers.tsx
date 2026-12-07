@@ -5,6 +5,7 @@ import { injuryPageProps, type InjuryPageProps } from "@/lib/injury-page";
 import type { InjuryEntry, InjuryPageRow, SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData } from "./standings-helpers";
+import { writtenParts } from "./note-parts";
 
 /** The page's props from the sample data; a photo_file or crest_file is served at "/<file>". */
 export function props(edit?: (data: SiteData) => void): InjuryPageProps {
@@ -22,6 +23,7 @@ export function only(...specs: Spec[]) {
       club: s.club ?? players.get(s.code)!.club,
       status: s.status ?? "out",
       note: s.note ?? "A note.",
+      note_parts: s.note_parts ?? writtenParts(s.note ?? "A note.", s.status ?? "out", s.rounds ?? [15]),
       reason: s.reason ?? "none",
       injury_type: s.injury_type ?? null,
       rounds: s.rounds ?? [15],

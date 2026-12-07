@@ -9,15 +9,16 @@ import { nextSort, type Sort } from "@/lib/player-career";
 import ClubCrest from "./ClubCrest";
 import { useTipoffZone } from "./TipoffTime";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 type VsKey = "name" | "games" | "pir" | "fpt";
 
 /** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
 const COLUMNS: { key: VsKey; label: string; title?: string }[] = [
-  { key: "name", label: "Player" },
-  { key: "games", label: "GP", title: "Games played against this opponent" },
+  { key: "name", label: t("col.name") },
+  { key: "games", label: t("club.col.gp"), title: t("match.h2h.gpTitle") },
   { key: "pir", label: "PIR" },
-  { key: "fpt", label: "Fantasy pts", title: "Fantasy points per game" },
+  { key: "fpt", label: t("coaches.col.points"), title: t("stat.fantasyPerGame") },
 ];
 
 const collator = new Intl.Collator("en", { sensitivity: "base" });
@@ -50,7 +51,7 @@ function Meeting({ m, zone }: { m: MeetingRow; zone: string | undefined }) {
       </span>
       <span className="mid">
         <span className={homeWon ? "win" : undefined}>{m.homeScore}</span> : <span className={homeWon ? undefined : "win"}>{m.awayScore}</span>
-        <small>{m.date === null ? m.context : `${meetingDate(m.date, zone)} · ${m.context}`}</small>
+        <small>{m.date === null ? m.context : t("match.meetingContext", { season: meetingDate(m.date, zone), stage: m.context })}</small>
       </span>
       <span className="side r">
         {m.away.abbr}
@@ -76,7 +77,7 @@ function PlayersCard({ card }: { card: VsCard }) {
       summary={card.summary}
       title={
         <>
-          Players against this opponent <span className="r">{card.club.name}</span>
+          {t("match.h2h.players")} <span className="r">{card.club.name}</span>
         </>
       }
       titleClassName="ct"
@@ -84,7 +85,7 @@ function PlayersCard({ card }: { card: VsCard }) {
       className="card"
     >
       {card.rows.length === 0 ? (
-        <p className="empty-line">No player on this roster has faced this opponent in the loaded seasons.</p>
+        <p className="empty-line">{t("match.h2h.noPlayers")}</p>
       ) : (
         <>
           <div className="tw">
@@ -135,14 +136,14 @@ export default function MatchHeadToHead({ span, record, summary, meetings, playe
         id="mt-h2h"
         starts="open"
         summary={summary}
-        title="Head-to-head record"
+        title={t("match.h2h.record")}
         titleClassName="ct"
         headClassName="ch"
         headExtra={record !== null && <span className="cs">{span}</span>}
         className="card"
       >
         {record === null ? (
-          <p className="empty-line">These clubs have not met in the loaded seasons.</p>
+          <p className="empty-line">{t("match.h2h.notMet")}</p>
         ) : (
           <>
             <div className="h2h">
@@ -160,7 +161,7 @@ export default function MatchHeadToHead({ span, record, summary, meetings, playe
               </div>
               <div className="tile">
                 <b>{record.points}</b>
-                <span>Average points</span>
+                <span>{t("match.h2h.averagePoints")}</span>
               </div>
             </div>
           </>
@@ -170,11 +171,11 @@ export default function MatchHeadToHead({ span, record, summary, meetings, playe
         <CollapsibleSection
           id="mt-meetings"
           starts="closed"
-          summary={`Last: ${last.result}${last.date === null ? "" : `, ${meetingDate(last.date, zone)}`}`}
-          title="Last meetings"
+          summary={last.date === null ? t("match.h2h.last", { result: last.result }) : t("match.h2h.lastOn", { result: last.result, day: meetingDate(last.date, zone) })}
+          title={t("match.h2h.meetings")}
           titleClassName="ct"
           headClassName="ch"
-          headExtra={<span className="cs">home team on the left · winner&apos;s score highlighted</span>}
+          headExtra={<span className="cs">{t("match.h2h.meetingsHead")}</span>}
           className="card"
         >
           <div className="list gap">

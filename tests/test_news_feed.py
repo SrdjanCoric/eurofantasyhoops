@@ -183,7 +183,7 @@ def test_an_item_carries_the_new_entrys_facts_and_his_players_json_name_and_club
         "player_code": "005985", "player_name": "Shane Hunter", "club": "PAR",
         "from": "gtd", "to": "out", "kind": "now", "big": True, "round": 16,
         "reason": "injury", "injury_type": "Ankle", "note": "Ankle injury. Out of rounds 16 to 17.",
-        "source": SPHERE, "image": None,
+        "note_parts": new["note_parts"], "source": SPHERE, "image": None,
         "post_text": "\U0001f6a8 Shane Hunter (Partizan) is Out for round 16 \u2014 ankle. Source: Basketballsphere",
         "page_url": "https://eurofantasyhoops.com/player/shane-hunter/",
     }]
@@ -384,6 +384,28 @@ def test_items_of_a_file_written_before_the_post_fields_are_read_and_gain_them(t
 
     (item,) = doc["items"]
     assert item == {**older, "image": None, "post_text": stored["post_text"], "page_url": stored["page_url"]}
+
+
+def test_items_of_a_file_written_before_the_note_parts_are_read_and_carried_with_none(tmp_path):
+    stored = feed(previous({"005985": row("fit")}), [entry("005985", "out", rounds=(17,))])["items"][0]
+    older = {k: v for k, v in stored.items() if k != "note_parts"}
+    older = {**older, "id": "20261205T070000Z-005985", "seen_at": EARLIER}
+    path = tmp_path / "news.json"
+    path.write_text(json.dumps({"generated_at": EARLIER, "statuses": {"005985": row("out")}, "items": [older]}),
+                    encoding="utf-8")
+
+    before, why = news_feed.read_previous(str(path))
+    assert why is None
+    doc = feed(before, [entry("005985", "out", rounds=(17,))])
+
+    (item,) = doc["items"]
+    assert item["note"] == stored["note"] and item["note_parts"] is None
+
+
+def test_an_item_carries_the_parts_of_its_entrys_note():
+    new = entry("005985", "out", rounds=(17,))
+    (item,) = feed(previous({"005985": row("fit")}), [new])["items"]
+    assert item["note_parts"] == new["note_parts"]
 
 
 # --- Reading the previous state -----------------------------------------------------------------

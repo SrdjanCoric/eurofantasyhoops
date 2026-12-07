@@ -182,20 +182,22 @@ def place(club: str, standings_doc: dict) -> int | None:
     return next((r["position"] for r in table if r["club"] == club), None)
 
 
-def _applies(entry: dict, next_round: int | None) -> str | None:
+def _applies(entry: dict, next_round: int | None) -> dict | None:
+    """Which round the entry applies to, as parts the site writes ("Rest of the season", "Expected in
+    round 16", "Applies to R16")."""
     if next_round is None:
         return None
     back = entry["expected_return"]
     if back is not None and back["season_over"]:
-        return "Rest of the season"
+        return {"kind": "season_over", "round": next_round}
     if entry["status"] == "expected":
-        return f"Expected in round {next_round}"
-    return f"Applies to R{next_round}"
+        return {"kind": "expected", "round": next_round}
+    return {"kind": "round", "round": next_round}
 
 
 def injuries(club: str, injuries_doc: dict, next_round: int | None, names: Mapping[str, str]) -> list[dict]:
-    """The club's entries of the injury list, most serious status first, then name A to Z, each with the
-    text saying which round it applies to; ``next_round`` is the club's next round, ``None`` with no game
+    """The club's entries of the injury list, most serious status first, then name A to Z, each with
+    which round it applies to; ``next_round`` is the club's next round, ``None`` with no game
     left. A player not in ``names`` (``players.json``) is left out."""
     own = [e for e in injuries_doc["entries"] if e["club"] == club and e["player_code"] in names]
     own.sort(key=lambda e: (STATUS_ORDER.index(e["status"]), _name_key(names[e["player_code"]]), e["player_code"]))

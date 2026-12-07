@@ -4,6 +4,7 @@ import CollapsibleSection from "@/components/CollapsibleSection";
 import { TipoffDate } from "@/components/TipoffTime";
 import type { NextGamesCardProps } from "@/lib/player-next-games";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
+import { t } from "@/lib/text";
 
 const DASH = "—";
 
@@ -21,10 +22,10 @@ export default function PlayerNextGames({ explanation, rows, empty, summary }: N
       id="pl-next"
       starts="closed"
       summary={summary}
-      title="Next five games"
+      title={t("nextGames.title")}
       titleClassName="ct"
       headClassName="ch"
-      headExtra={SHOW_PREDICTIONS ? <span className="cs">matchup · difficulty · defence vs position · personal</span> : undefined}
+      headExtra={SHOW_PREDICTIONS ? <span className="cs">{t("nextGames.head")}</span> : undefined}
       className={SHOW_PREDICTIONS ? "card pl-next" : "card pl-next dates"}
     >
       {explanation !== null && <ClampText className="foot">{explanation}</ClampText>}
@@ -42,7 +43,7 @@ export default function PlayerNextGames({ explanation, rows, empty, summary }: N
                 <div className="marks">
                   <div className="fdrcol">
                     {r.matchup === null ? <span className="delta nd">{DASH}</span> : <span className={`delta ${r.matchup.tone}`}>{r.matchup.text}</span>}
-                    Matchup
+                    {t("nextGames.matchup")}
                   </div>
                   <div className="fdrcol">
                     <Badge level={r.team.level} />
@@ -50,11 +51,11 @@ export default function PlayerNextGames({ explanation, rows, empty, summary }: N
                   </div>
                   <div className="fdrcol">
                     <Badge level={r.defence} />
-                    Defence
+                    {t("nextGames.defence")}
                   </div>
                   <div className="fdrcol">
                     <Badge level={r.personal} />
-                    Personal
+                    {t("nextGames.personal")}
                   </div>
                 </div>
               ) : (

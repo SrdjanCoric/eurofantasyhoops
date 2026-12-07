@@ -2,6 +2,7 @@ import CollapsibleSection from "@/components/CollapsibleSection";
 import { LockTag, MemberLock, memberSummary, type Backdrop, type LockProps } from "@/components/LockedBlock";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { NO_SHOTS_SEASON, ZONES_NOTE, type ShotZonesProps, type ZoneBlock } from "@/lib/shot-zones";
+import { t } from "@/lib/text";
 
 const TONE_CLASS = { up: "pps up-t", down: "pps dn-t" } as const;
 
@@ -32,8 +33,8 @@ function Zone({ zone }: { zone: ZoneBlock }) {
       </div>
       {zone.ranks ? (
         <div className="two">
-          <Bar className="mini freq" label="How often" value={zone.ranks.often} />
-          <Bar className="mini" label="Payoff" value={zone.ranks.payoff} />
+          <Bar className="mini freq" label={t("zones.often")} value={zone.ranks.often} />
+          <Bar className="mini" label={t("zones.payoff")} value={zone.ranks.payoff} />
         </div>
       ) : (
         <div className="none">{zone.noRank}</div>
@@ -42,7 +43,7 @@ function Zone({ zone }: { zone: ZoneBlock }) {
   );
 }
 
-const BACKDROP: Backdrop = { headings: ["Zone", "Points per shot", "How often", "Payoff"] };
+const BACKDROP: Backdrop = { headings: [t("zones.col.zone"), t("player.shooting.perShot"), t("zones.often"), t("zones.payoff")] };
 
 /** The card's numbers: the intro line and one block per zone. */
 function ShotZonesBody({ empty, intro, zones }: ShotZonesProps) {
@@ -75,7 +76,7 @@ export default function PlayerShotZones({ lock, data, view = SIGNED_OUT_VIEW }: 
       summary={data ? data.foldSummary : lock ? memberSummary(lock.access, view) : NO_SHOTS_SEASON}
       title={
         <>
-          Shot choice <span className="r">by zone</span>
+          {t("zones.title")} <span className="r">{t("zones.sub")}</span>
           <LockTag lock={lock} />
         </>
       }

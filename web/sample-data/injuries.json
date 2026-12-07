@@ -44,6 +44,21 @@
    "club": "BAR",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -68,6 +83,19 @@
    "club": "VIR",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -92,6 +120,22 @@
    "club": "MAD",
    "status": "out",
    "note": "Toe injury. Out of round 16. The fantasy game lists him as out.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "toe"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": true
+   },
    "rounds": [
     16
    ],
@@ -116,6 +160,22 @@
    "club": "MIL",
    "status": "out",
    "note": "Hip injury. Out of round 16. The fantasy game lists him as out.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "hip"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": true
+   },
    "rounds": [
     16
    ],
@@ -140,6 +200,19 @@
    "club": "RED",
    "status": "out",
    "note": "Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -164,6 +237,21 @@
    "club": "TEL",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -188,6 +276,19 @@
    "club": "RED",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -212,6 +313,19 @@
    "club": "MUN",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -236,6 +350,21 @@
    "club": "OLY",
    "status": "out",
    "note": "Coach's decision. Out of round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "out",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -260,6 +389,19 @@
    "club": "PAR",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -284,6 +426,21 @@
    "club": "HTA",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -308,6 +465,21 @@
    "club": "BES",
    "status": "out",
    "note": "Coach's decision. Out of round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "out",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -332,6 +504,22 @@
    "club": "VIR",
    "status": "unknown",
    "note": "Ankle injury. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "ankle"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -356,6 +544,22 @@
    "club": "ULK",
    "status": "out",
    "note": "Finger injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "finger"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -380,6 +584,22 @@
    "club": "HTA",
    "status": "unknown",
    "note": "Calf injury. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "calf"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -404,6 +624,19 @@
    "club": "MUN",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -428,6 +661,19 @@
    "club": "RED",
    "status": "unknown",
    "note": "On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -452,6 +698,21 @@
    "club": "OLY",
    "status": "expected",
    "note": "Illness. Expected to play in round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "illness"
+    },
+    "status": "expected",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -476,6 +737,19 @@
    "club": "TEL",
    "status": "unknown",
    "note": "On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -500,6 +774,21 @@
    "club": "IST",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -524,6 +813,19 @@
    "club": "IST",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -548,6 +850,21 @@
    "club": "PRS",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -572,6 +889,19 @@
    "club": "ASV",
    "status": "not_in_squad",
    "note": "Not in the round 14 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": 14,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -596,6 +926,19 @@
    "club": "IST",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -620,6 +963,19 @@
    "club": "VIR",
    "status": "out",
    "note": "Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -644,6 +1000,21 @@
    "club": "DUB",
    "status": "gtd",
    "note": "Coach's decision. Game-time decision for round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "gtd",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -668,6 +1039,22 @@
    "club": "DUB",
    "status": "out",
    "note": "Hamstring injury. Out of round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "hamstring"
+    },
+    "status": "out",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -692,6 +1079,21 @@
    "club": "ZAL",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -716,6 +1118,22 @@
    "club": "PAR",
    "status": "out",
    "note": "Ankle injury. Out of round 16. The fantasy game lists him as out.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "ankle"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": true
+   },
    "rounds": [
     16
    ],
@@ -740,6 +1158,19 @@
    "club": "MIL",
    "status": "out",
    "note": "Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -764,6 +1195,21 @@
    "club": "MIL",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -788,6 +1234,21 @@
    "club": "PAN",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -812,6 +1273,22 @@
    "club": "ZAL",
    "status": "out",
    "note": "Knee injury. Out of round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "knee"
+    },
+    "status": "out",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -836,6 +1313,21 @@
    "club": "PAN",
    "status": "out",
    "note": "Coach's decision. Out of round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "out",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -860,6 +1352,19 @@
    "club": "MAD",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -884,6 +1389,19 @@
    "club": "IST",
    "status": "unknown",
    "note": "On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -908,6 +1426,19 @@
    "club": "BES",
    "status": "unknown",
    "note": "On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -932,6 +1463,19 @@
    "club": "MAD",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -956,6 +1500,21 @@
    "club": "VIR",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -980,6 +1539,22 @@
    "club": "MAD",
    "status": "out",
    "note": "Shoulder injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "shoulder"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1004,6 +1579,21 @@
    "club": "OLY",
    "status": "doubtful",
    "note": "Coach's decision. Doubtful for round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "doubtful",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1028,6 +1618,21 @@
    "club": "PAN",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1052,6 +1657,22 @@
    "club": "TEL",
    "status": "out",
    "note": "Quadriceps injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "quadriceps"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1076,6 +1697,19 @@
    "club": "IST",
    "status": "out",
    "note": "Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1100,6 +1734,19 @@
    "club": "BAR",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1124,6 +1771,22 @@
    "club": "BES",
    "status": "expected",
    "note": "Nose injury. Expected to play in round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "nose"
+    },
+    "status": "expected",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1148,6 +1811,22 @@
    "club": "OLY",
    "status": "out",
    "note": "Knee injury. Out of round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "knee"
+    },
+    "status": "out",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1172,6 +1851,19 @@
    "club": "PAR",
    "status": "out",
    "note": "Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1196,6 +1888,19 @@
    "club": "MUN",
    "status": "expected",
    "note": "Expected to play in round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "expected",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1220,6 +1925,19 @@
    "club": "OLY",
    "status": "not_in_squad",
    "note": "Not in the round 14 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": 14,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1244,6 +1962,19 @@
    "club": "RED",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1268,6 +1999,22 @@
    "club": "BAR",
    "status": "out",
    "note": "Knee injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "knee"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1292,6 +2039,19 @@
    "club": "ASV",
    "status": "unknown",
    "note": "On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1316,6 +2076,19 @@
    "club": "DUB",
    "status": "not_in_squad",
    "note": "Not in the round 14 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": 14,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1340,6 +2113,22 @@
    "club": "MUN",
    "status": "expected",
    "note": "Knee injury. Expected to play in round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "knee"
+    },
+    "status": "expected",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1364,6 +2153,22 @@
    "club": "BAS",
    "status": "expected",
    "note": "Thigh injury. Expected to play in round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "thigh"
+    },
+    "status": "expected",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1388,6 +2193,22 @@
    "club": "BAR",
    "status": "out",
    "note": "Ankle injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "ankle"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1412,6 +2233,21 @@
    "club": "HTA",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1436,6 +2272,21 @@
    "club": "MUN",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1460,6 +2311,21 @@
    "club": "DUB",
    "status": "gtd",
    "note": "Coach's decision. Game-time decision for round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "gtd",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1484,6 +2350,22 @@
    "club": "PAN",
    "status": "out",
    "note": "Hamstring injury. Out of round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "hamstring"
+    },
+    "status": "out",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1508,6 +2390,22 @@
    "club": "PAN",
    "status": "expected",
    "note": "Knee injury. Expected to play in round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "knee"
+    },
+    "status": "expected",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1532,6 +2430,22 @@
    "club": "PAR",
    "status": "out",
    "note": "Calf injury. Out of round 16. The fantasy game lists him as out.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "calf"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": true
+   },
    "rounds": [
     16
    ],
@@ -1556,6 +2470,21 @@
    "club": "ASV",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1580,6 +2509,21 @@
    "club": "PAM",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1604,6 +2548,19 @@
    "club": "BES",
    "status": "unknown",
    "note": "On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1628,6 +2585,19 @@
    "club": "PRS",
    "status": "unknown",
    "note": "On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1652,6 +2622,22 @@
    "club": "VIR",
    "status": "unknown",
    "note": "Hand injury. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "hand"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1676,6 +2662,21 @@
    "club": "ZAL",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1700,6 +2701,19 @@
    "club": "PAR",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1724,6 +2738,22 @@
    "club": "MUN",
    "status": "out",
    "note": "Thumb injury. Out with no return date.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "thumb"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": true,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1748,6 +2778,19 @@
    "club": "BAS",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1772,6 +2815,21 @@
    "club": "VIR",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1796,6 +2854,21 @@
    "club": "ULK",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1820,6 +2893,22 @@
    "club": "MAD",
    "status": "out",
    "note": "Foot injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "foot"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1844,6 +2933,22 @@
    "club": "IST",
    "status": "out",
    "note": "Achilles injury. Out with no return date.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "achilles"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": true,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1868,6 +2973,19 @@
    "club": "ASV",
    "status": "not_in_squad",
    "note": "Not in the round 14 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": 14,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1892,6 +3010,22 @@
    "club": "PAM",
    "status": "out",
    "note": "Foot injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "foot"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1916,6 +3050,21 @@
    "club": "MIL",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1940,6 +3089,19 @@
    "club": "ULK",
    "status": "out",
    "note": "Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -1964,6 +3126,22 @@
    "club": "ZAL",
    "status": "unknown",
    "note": "Hamstring injury. On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "hamstring"
+    },
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -1988,6 +3166,19 @@
    "club": "MUN",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2012,6 +3203,22 @@
    "club": "RED",
    "status": "out",
    "note": "Quadriceps injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "quadriceps"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2036,6 +3243,19 @@
    "club": "BAR",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2060,6 +3280,19 @@
    "club": "RED",
    "status": "out",
    "note": "Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2084,6 +3317,21 @@
    "club": "MAD",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2108,6 +3356,21 @@
    "club": "PAM",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2132,6 +3395,19 @@
    "club": "MAD",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2156,6 +3432,21 @@
    "club": "ULK",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2180,6 +3471,19 @@
    "club": "MAD",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2204,6 +3508,21 @@
    "club": "PAN",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -2228,6 +3547,19 @@
    "club": "ASV",
    "status": "doubtful",
    "note": "Doubtful for round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "doubtful",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2252,6 +3584,19 @@
    "club": "BAS",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2276,6 +3621,19 @@
    "club": "MAD",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2300,6 +3658,21 @@
    "club": "BAS",
    "status": "out",
    "note": "Illness. Out of round 16. The fantasy game lists him as out.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "illness"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": true
+   },
    "rounds": [
     16
    ],
@@ -2324,6 +3697,21 @@
    "club": "IST",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2348,6 +3736,19 @@
    "club": "MAD",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2372,6 +3773,19 @@
    "club": "MAD",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2396,6 +3810,19 @@
    "club": "TEL",
    "status": "out",
    "note": "Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2420,6 +3847,22 @@
    "club": "RED",
    "status": "out",
    "note": "Ankle injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "ankle"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2444,6 +3887,22 @@
    "club": "BAS",
    "status": "expected",
    "note": "Thigh injury. Expected to play in round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "thigh"
+    },
+    "status": "expected",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2468,6 +3927,21 @@
    "club": "HTA",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2492,6 +3966,19 @@
    "club": "MAD",
    "status": "out",
    "note": "Out of round 16. The fantasy game lists him as out.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": true
+   },
    "rounds": [
     16
    ],
@@ -2516,6 +4003,19 @@
    "club": "BAS",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2540,6 +4040,19 @@
    "club": "DUB",
    "status": "gtd",
    "note": "Game-time decision for round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "gtd",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -2564,6 +4077,22 @@
    "club": "BAR",
    "status": "out",
    "note": "Oblique injury. Out of round 16. The fantasy game lists him as out.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "oblique"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": true
+   },
    "rounds": [
     16
    ],
@@ -2588,6 +4117,19 @@
    "club": "ULK",
    "status": "unknown",
    "note": "On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2612,6 +4154,21 @@
    "club": "OLY",
    "status": "out",
    "note": "Coach's decision. Out of round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "out",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -2636,6 +4193,19 @@
    "club": "PRS",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2660,6 +4230,22 @@
    "club": "BAR",
    "status": "out",
    "note": "Abdominal injury. Out of round 16. The fantasy game lists him as out.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "abdominal"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": true
+   },
    "rounds": [
     16
    ],
@@ -2684,6 +4270,21 @@
    "club": "PAR",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2708,6 +4309,19 @@
    "club": "MAD",
    "status": "out",
    "note": "Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2732,6 +4346,19 @@
    "club": "PAR",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2756,6 +4383,19 @@
    "club": "BES",
    "status": "out",
    "note": "Out of round 15.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "out",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -2780,6 +4420,21 @@
    "club": "TEL",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2804,6 +4459,21 @@
    "club": "BES",
    "status": "unknown",
    "note": "Coach's decision. On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "coach"
+    },
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -2828,6 +4498,19 @@
    "club": "PAM",
    "status": "not_in_squad",
    "note": "Not in the round 15 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": 15,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2852,6 +4535,22 @@
    "club": "BAR",
    "status": "out",
    "note": "Knee injury. Out of round 16.",
+   "note_parts": {
+    "written": null,
+    "reason": {
+     "kind": "injury",
+     "part": "knee"
+    },
+    "status": "out",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],
@@ -2876,6 +4575,19 @@
    "club": "ASV",
    "status": "not_in_squad",
    "note": "Not in the round 14 squad. No reason given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "not_in_squad",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": 14,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -2900,6 +4612,19 @@
    "club": "ASV",
    "status": "unknown",
    "note": "On the injury report for round 15. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     15
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     15
    ],
@@ -2924,6 +4649,19 @@
    "club": "MIL",
    "status": "unknown",
    "note": "On the injury report for round 16. No details given.",
+   "note_parts": {
+    "written": null,
+    "reason": null,
+    "status": "unknown",
+    "rounds": [
+     16
+    ],
+    "open_ended": false,
+    "squad_round": null,
+    "commented": false,
+    "return": null,
+    "fantasy_out": false
+   },
    "rounds": [
     16
    ],

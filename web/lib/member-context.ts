@@ -40,7 +40,7 @@ export type TeammatesSource = { file: string; data: Pick<SiteData, "players" | "
 export type PlayerSources = { shots: ShotsSource; teammates: TeammatesSource };
 
 export function compareSource(data: SiteData, image: Image): CompareSource {
-  const injuries = { entries: data.injuries.entries.map(({ player_code, status, note, reason }) => ({ player_code, status, note, reason })) };
+  const injuries = { entries: data.injuries.entries.map(({ player_code, status, note_parts, reason }) => ({ player_code, status, note_parts, reason })) };
   return { data: { players: data.players, clubs: data.clubs, meta: data.meta, injuries }, images: imageMap(data.players, data.clubs, image) };
 }
 

@@ -1,6 +1,7 @@
 import { fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { compareProps, DIARRA, editEntry, FOUR, HIFI, LLULL, renderCompare, text, VEZENKOV, WRIGHT } from "./compare-helpers";
+import { noteParts } from "./note-parts";
 
 beforeEach(() => localStorage.clear());
 
@@ -82,6 +83,7 @@ describe("/compare/: the four slots and the page address", () => {
         club: d.players.find((p) => p.slug === slug)!.club,
         status,
         note: status === "unknown" ? "Coach's decision. On the injury report for round 15." : "",
+        note_parts: status === "unknown" ? noteParts(status, [15], { reason: { kind: "coach" }, commented: true }) : noteParts(status),
         reason: status === "unknown" ? ("coach" as const) : ("none" as const),
         injury_type: null,
         rounds: [15],

@@ -9,15 +9,15 @@ import { priceCardProps, signedOneDecimal, type ChartProps, type LegendItem } fr
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { Club, PriceEntry, PricesData, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
+import { calendarDayText } from "@/lib/format-language";
 
 type Image = (file: string | null) => string | null;
 
 export const DASH = "—";
 /** The Break-even heading's hover text: the game publishes no break-even, so it is our estimate. */
-export const BREAK_EVEN_TITLE =
-  "Estimated from past price changes: the fantasy game publishes no break-even or price rule. About explains how.";
+export const BREAK_EVEN_TITLE = t("prices.breakEvenTitle");
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const LETTER: Record<string, string> = { Guard: "G", Forward: "F", Center: "C" };
 
 /** "4.7", "−4.7" with the same minus sign as the signed changes, or "0.0" when it rounds to nothing. */
@@ -100,24 +100,13 @@ export type PricesPageProps = {
   opensBy: "expected" | "credits";
 };
 
-export const NO_ROUNDS = "No rounds are left to play this season.";
+export const NO_ROUNDS = t("prices.noRounds");
 const NOTICES = SHOW_PREDICTIONS
-  ? {
-      too_few_moves: "Not enough price changes yet to estimate the next move.",
-      poor_fit: "This season's price changes no longer follow one rule, so we show no estimate.",
-    }
-  : {
-      too_few_moves: "Not enough price changes yet to work out break-even scores.",
-      poor_fit: "This season's price changes no longer follow one rule, so we show no break-even scores.",
-    };
-/** How a notice ends: what the radar leaves out. */
-const LEFT_OUT = SHOW_PREDICTIONS ? "so we show no estimate" : "so we show no break-even scores";
+  ? { too_few_moves: t("prices.notice.fewPredicted"), poor_fit: t("prices.notice.poorFitPredicted") }
+  : { too_few_moves: t("prices.notice.few"), poor_fit: t("prices.notice.poorFit") };
 
 /** "2026-11-26" -> "26 Nov 2026". */
-export function shortDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${MONTHS[m - 1]} ${y}`;
-}
+export const shortDate = (iso: string) => calendarDayText(iso, true);
 
 export function change(value: number): Change {
   const text = signedOneDecimal(value);
@@ -132,16 +121,16 @@ const tone = (value: number | null): Tile["tone"] => {
 
 function why(p: PriceEntry, word: "only" | "about"): string {
   const parts: string[] = [];
-  if (p.last4_average !== null) parts.push(`Last 4 games: ${numberText(p.last4_average, 1)} fantasy points on average.`);
-  if (p.break_even_any) parts.push("He holds his price whatever he scores.");
-  else if (p.break_even !== null) parts.push(`He needs ${word} ${numberText(p.break_even, 1)} next game to hold his price.`);
+  if (p.last4_average !== null) parts.push(t("prices.why.last4", { points: numberText(p.last4_average, 1) }));
+  if (p.break_even_any) parts.push(t("prices.why.holds"));
+  else if (p.break_even !== null) parts.push(t(word === "only" ? "prices.why.needsOnly" : "prices.why.needsAbout", { points: numberText(p.break_even, 1) }));
   return parts.join(" ");
 }
 
 function noticeText(prices: PricesData): string | null {
   if (!prices.model.available) return NOTICES[prices.model.reason];
-  if (prices.after_round === null) return `${NO_ROUNDS.replace(/\.$/, "")}, ${LEFT_OUT}.`;
-  if (!prices.prices_current) return `The prices for round ${prices.after_round} are not out yet, ${LEFT_OUT}.`;
+  if (prices.after_round === null) return t(SHOW_PREDICTIONS ? "prices.notice.noRoundsPredicted" : "prices.notice.noRounds");
+  if (!prices.prices_current) return t(SHOW_PREDICTIONS ? "prices.notice.notOutPredicted" : "prices.notice.notOut", { round: prices.after_round });
   return null;
 }
 
@@ -152,8 +141,8 @@ function noticeText(prices: PricesData): string | null {
 export function pricesLead(n: number | null): string {
   if (n === null) return NO_ROUNDS;
   return SHOW_PREDICTIONS
-    ? `Who is likely to cost more or less after round ${n}. Buy the risers before they go up. Sell the fallers before they drop.`
-    : "Credits now, the real price changes this season, and the break-even.";
+    ? t("prices.leadPredicted", { round: n })
+    : t("prices.lead");
 }
 
 /** The public data the price radar needs: people, clubs and the schedule. */
@@ -173,7 +162,7 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
   const subOf = (code: string) => {
     const player = players.get(code)!;
     const abbr = clubs.get(player.club)?.fantasy_code ?? player.club;
-    return [player.position && LETTER[player.position], abbr].filter(Boolean).join(" · ");
+    return player.position ? t("prices.sub", { first: LETTER[player.position], second: abbr }) : abbr;
   };
   const who = (code: string) => {
     const player = players.get(code)!;
@@ -186,11 +175,11 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
       return { ...who(code), credits: numberText(p.credits, 1), change: change(p.expected_change!), why: why(p, kind === "risers" ? "only" : "about") };
     });
     return {
-      title: kind === "risers" ? "Likely risers" : "Likely fallers",
-      after: `after R${n}`,
+      title: t(kind === "risers" ? "prices.risers" : "prices.fallers"),
+      after: t("prices.afterRound", { round: n! }),
       rows,
-      empty: `No likely ${kind} this round.`,
-      summary: codes.length ? codes.map((c) => players.get(c)!.surname).join(", ") : "None this round",
+      empty: t(kind === "risers" ? "prices.noRisers" : "prices.noFallers"),
+      summary: codes.length ? codes.map((c) => players.get(c)!.surname).join(", ") : t("prices.noneThisRound"),
     };
   };
 
@@ -218,7 +207,7 @@ export function pricesPageProps(data: PricesPublic, prices: PricesData, image: I
 
   return {
     lead: pricesLead(n),
-    asOf: prices.prices_as_of === null ? null : `Prices as of ${shortDate(prices.prices_as_of)}`,
+    asOf: prices.prices_as_of === null ? null : t("prices.asOf", { day: shortDate(prices.prices_as_of) }),
     estimate: forecast
       ? {
           risers: list(prices.risers, "risers"),
@@ -256,7 +245,11 @@ function featuredProps(
   const club = clubs.get(player.club);
   const season = p.season_change;
   const seasonWords =
-    season === null ? "" : change(season).tone === "flat" ? " · no change this season" : ` · ${season > 0 ? "up" : "down"} ${Math.abs(season).toFixed(1)} this season`;
+    season === null
+      ? ""
+      : change(season).tone === "flat"
+        ? t("prices.featured.noChange")
+        : t(season > 0 ? "prices.featured.up" : "prices.featured.down", { amount: numberText(Math.abs(season), 1) });
 
   const priced = series.filter((s) => s.credits !== null);
   const lowest = priced.reduce<(typeof priced)[number] | null>((low, s) => (low === null || s.credits! <= low.credits! ? s : low), null);
@@ -267,29 +260,29 @@ function featuredProps(
   const home = game?.home === player.club;
   const opponent = game && clubs.get(home ? game.away : game.home);
   const needs = p.break_even_any
-    ? `He holds ${credits} whatever he scores.`
+    ? t("prices.featured.holds", { credits })
     : p.break_even === null || !opponent
       ? ""
-      : `He needs ${numberText(p.break_even, 1)} fantasy points ${home ? "against" : "at"} ${opponent.short_name} to hold ${credits}`;
+      : t(home ? "prices.featured.needsHome" : "prices.featured.needsAway", { points: numberText(p.break_even, 1), club: opponent.short_name, credits });
   const expected = signedOneDecimal(p.expected_change);
   const lastRound = prices.prices_round === null ? null : prices.prices_round - 1;
 
   return {
     ...who,
-    sub: [club?.short_name ?? player.club, player.position && LETTER[player.position]].filter(Boolean).join(" · "),
+    sub: player.position ? t("prices.sub", { first: club?.short_name ?? player.club, second: LETTER[player.position] }) : (club?.short_name ?? player.club),
     credits,
-    span: series.length ? `R${series[0].round}–R${series[series.length - 1].round}` : "",
+    span: series.length ? t("injuries.back.range", { first: series[0].round, last: series[series.length - 1].round }) : "",
     chart: card.chart,
     legend: card.legend,
-    summary: `${player.surname} ${credits} cr${seasonWords}`,
-    numbersTitle: `${player.name} in numbers`,
-    numbersSummary: `${expected} expected after R${prices.after_round}`,
+    summary: t("prices.featured.summary", { name: player.surname, credits, season: seasonWords }),
+    numbersTitle: t("prices.featured.numbers", { name: player.name }),
+    numbersSummary: t("prices.featured.expectedAfter", { change: expected, round: prices.after_round! }),
     tiles: [
-      { value: signedOneDecimal(season), label: "Since the season began", tone: tone(season) },
-      { value: signedOneDecimal(p.last_change), label: lastRound === null ? "Last change" : `Last change (after R${lastRound})`, tone: tone(p.last_change) },
-      { value: lowest ? numberText(lowest.credits!, 1) : DASH, label: lowest ? `Lowest price (R${lowest.round})` : "Lowest price", tone: null },
-      { value: p.last4_average === null ? DASH : numberText(p.last4_average, 1), label: "Average of last 4 games", tone: null },
-      { value: `${expected} expected`, label: needs, tone: tone(p.expected_change), wide: true },
+      { value: signedOneDecimal(season), label: t("prices.tile.season"), tone: tone(season) },
+      { value: signedOneDecimal(p.last_change), label: lastRound === null ? t("prices.col.last") : t("prices.tile.lastAfter", { round: lastRound }), tone: tone(p.last_change) },
+      { value: lowest ? numberText(lowest.credits!, 1) : DASH, label: lowest ? t("prices.tile.lowestIn", { round: lowest.round }) : t("prices.tile.lowest"), tone: null },
+      { value: p.last4_average === null ? DASH : numberText(p.last4_average, 1), label: t("prices.tile.last4"), tone: null },
+      { value: t("prices.featured.expected", { change: expected }), label: needs, tone: tone(p.expected_change), wide: true },
     ],
   };
 }

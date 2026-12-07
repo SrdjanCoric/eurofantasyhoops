@@ -3,7 +3,8 @@
 // clubs.json (short name, abbreviation, crest); this module only looks them up, formats,
 // groups and counts them.
 import { nameKey } from "@/lib/all-players";
-import { timeAgoText } from "@/lib/format-language";
+import { noteSentences, type NoteSentence } from "@/lib/injury-note";
+import { timeAgoText, wholeText } from "@/lib/format-language";
 import { newsLookups, type NewsFeed, type NewsLookups } from "@/lib/news-strip";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
@@ -11,6 +12,7 @@ import { playerHref } from "@/lib/round-cards";
 import type { InjuryPageRow as DataRow, InjuryStatus, SiteData } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 /** The site's own address, for naming the host of a source that is one of the site's pages. */
 const SITE = "https://eurofantasyhoops.com/";
@@ -18,41 +20,50 @@ const DASH = "—";
 /** On a phone the main list shows this many players until "Show all" is pressed. */
 export const PHONE_CAP = 20;
 
-export const INTRO = "Players who may miss their next game. Each line links to its source.";
+export const INTRO = t("injuries.intro");
 /** Opens the "What each status means" card. */
-export const LIST_RULE = "A player drops off the list when his return date passes.";
-export const NOBODY_LISTED = "No players are listed right now.";
-export const NO_REASON = "Reason not disclosed.";
-export const COLLAPSED_TITLE = "Not in the last squad, no injury reported";
-export const COLUMNS = ["Player", "Club", "Pos", "Price", "Status", "Injury", "Return", "Misses", "Next game", "PIR"];
+export const LIST_RULE = t("injuries.listRule");
+export const NOBODY_LISTED = t("injuries.nobody");
+export const COLLAPSED_TITLE = t("injuries.collapsed");
+export const COLUMNS = ["Player", "Club", "Pos", "Price", "Status", "Injury", "Return", "Misses", "Next game", "PIR"] as const;
+/** The headings as the page shows them, by column. */
+export const COLUMN_LABELS: Record<(typeof COLUMNS)[number], string> = {
+  Player: t("injuries.col.player"),
+  Club: t("injuries.col.club"),
+  Pos: t("injuries.col.pos"),
+  Price: t("injuries.col.price"),
+  Status: t("injuries.col.status"),
+  Injury: t("injuries.col.injury"),
+  Return: t("injuries.col.return"),
+  Misses: t("injuries.col.misses"),
+  "Next game": t("injuries.col.next"),
+  PIR: "PIR",
+};
 /** The headings' hover (long-press on a phone) texts, by column. */
 export const COLUMN_TITLES: Partial<Record<(typeof COLUMNS)[number], string>> = {
-  Price: "In credits",
-  Return: "Only from what the linked source says",
-  Misses:
-    'Rounds he is expected to sit out, from the linked source: 3–5 is a range the source gives, "5+" means at least 5, "?" means no return date or round given',
-  "Next game": SHOW_PREDICTIONS
-    ? "The opponent, home (H) or away (A), and difficulty from 1 (easiest) to 5 (hardest)"
-    : "The opponent, home (H) or away (A)",
+  Price: t("injuries.hint.price"),
+  Return: t("injuries.hint.return"),
+  Misses: t("injuries.hint.misses"),
+  "Next game": SHOW_PREDICTIONS ? t("injuries.hint.nextPredicted") : t("injuries.hint.next"),
 };
 
 /** The six statuses in the "What each status means" card's order, with the mock-up's meanings. */
 export const MEANINGS: { key: InjuryStatus; meaning: string }[] = [
-  { key: "expected", meaning: "Expected to play, but not confirmed." },
-  { key: "gtd", meaning: "The call is made just before the game." },
-  { key: "not_in_squad", meaning: "Was not in the squad for the last round played. The reason is unknown. This is not injury information." },
-  { key: "doubtful", meaning: "Unlikely to play, but there is a chance." },
-  { key: "out", meaning: "Will not play." },
-  { key: "unknown", meaning: "The status is unclear or not known yet." },
+  { key: "expected", meaning: t("injuries.meaning.expected") },
+  { key: "gtd", meaning: t("injuries.meaning.gtd") },
+  { key: "not_in_squad", meaning: t("injuries.meaning.notInSquad") },
+  { key: "doubtful", meaning: t("injuries.meaning.doubtful") },
+  { key: "out", meaning: t("injuries.meaning.out") },
+  { key: "unknown", meaning: t("injuries.meaning.unknown") },
 ];
-export const STATUSES_SUMMARY = "Expected · game-time decision · not in squad · doubtful · out · uncertain";
-export const ABOUT = "Each row links to its source: a club announcement or a press report.";
-export const ABOUT_SUMMARY = "Where each row comes from";
+export const STATUSES_SUMMARY = t("injuries.statusesSummary");
+export const ABOUT = t("injuries.aboutText");
+export const ABOUT_SUMMARY = t("injuries.aboutSummary");
 
 export const OUT_NEXT_ROUND = new Set<InjuryStatus>(["out", "doubtful", "not_in_squad"]);
 export const QUESTIONABLE = new Set<InjuryStatus>(["expected", "gtd"]);
 /** What the header's two counts and the matching quick views take in, by status. */
-export const GROUPS_LINE = "Out next round counts Out, Doubtful and Not in squad.";
+export const GROUPS_LINE = t("injuries.groups");
 
 export type InjuryPageRow = {
   code: string;
@@ -70,7 +81,7 @@ export type InjuryPageRow = {
   position: string;
   price: string;
   status: InjuryStatus;
-  note: string;
+  note: NoteSentence[];
   source: { href: string; host: string } | null;
   back: string;
   misses: string;
@@ -106,24 +117,24 @@ export function host(url: string): string {
 
 const oneDecimal = (value: number | null) => (value === null ? DASH : numberText(value, 1));
 
-const AFTER_LAST = "After last game";
+
 
 /** "R18", "R19–R21", "R21+", "By R28", "After last game", "Season over" or a dash. */
 export function backText(first: DataRow["return"], last: DataRow["return_to"]): string {
-  if (first === "season_over") return "Season over";
-  if (first === "after_last_game") return AFTER_LAST;
-  if (first === null) return typeof last === "number" ? `By R${last}` : DASH;
-  if (last === "open") return `R${first}+`;
-  if (last === "after_last_game") return `R${first}–${AFTER_LAST.toLowerCase()}`;
-  return last === null ? `R${first}` : `R${first}–R${last}`;
+  if (first === "season_over") return t("injuries.back.seasonOver");
+  if (first === "after_last_game") return t("injuries.back.afterLast");
+  if (first === null) return typeof last === "number" ? t("injuries.back.by", { round: last }) : DASH;
+  if (last === "open") return t("injuries.back.from", { round: first });
+  if (last === "after_last_game") return t("injuries.back.toAfterLast", { round: first });
+  return last === null ? t("round.short", { round: first }) : t("injuries.back.range", { first, last });
 }
 
 /** "2", "3–5", "5+", "Up to 12", "?" or a dash. */
 export function missesText(fewest: DataRow["misses"], most: DataRow["misses_to"]): string {
   if (fewest === null) return DASH;
-  if (fewest === "unknown") return typeof most === "number" ? `Up to ${most}` : "?";
-  if (most === "open") return `${fewest}+`;
-  return most === null ? String(fewest) : `${fewest}–${most}`;
+  if (fewest === "unknown") return typeof most === "number" ? t("injuries.misses.upTo", { most }) : "?";
+  if (most === "open") return t("injuries.misses.atLeast", { fewest });
+  return most === null ? wholeText(fewest) : t("injuries.misses.range", { fewest, most });
 }
 
 function missesValue(fewest: DataRow["misses"], most: DataRow["misses_to"]): number | null {
@@ -186,7 +197,7 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
       position: r.position ?? DASH,
       price: oneDecimal(r.credits),
       status: e.status,
-      note: e.note || NO_REASON,
+      note: noteSentences(e.note_parts),
       source: e.source.url === null ? null : { href: e.source.url, host: host(e.source.url) },
       back: backText(r.return, r.return_to),
       misses: missesText(r.misses, r.misses_to),
@@ -195,7 +206,7 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
         next === null
           ? null
           : {
-              label: `${opponent} (${next.home ? "H" : "A"})`,
+              label: next.home ? t("game.home", { club: opponent! }) : t("game.away", { club: opponent! }),
               href: `/match/${data.meta.season}-${next.game_code}/`,
               level: SHOW_PREDICTIONS ? next.level : null,
               date: tipoffs.get(`${data.meta.season}-${next.game_code}`) ?? null,

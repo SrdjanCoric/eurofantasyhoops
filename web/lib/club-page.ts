@@ -4,15 +4,17 @@
 // package; this module only joins, formats and words it. Tip-off times are formatted by the
 // components, which know whether the page has loaded.
 import { STATUSES, statusHint, tableStatus, type TableStatus } from "@/lib/injury-card";
+import { appliesText, noteSentences, type NoteSentence } from "@/lib/injury-note";
 import { host } from "@/lib/injury-page";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { AllPlayersRow, ClubLeader, ClubRosterRow, InjuryStatus, SiteData, TeamAdvancedKey, TeamRating } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
 import { MINUS, numberText } from "@/lib/minus";
-import { ordinal } from "@/lib/ordinal";
 import { POSSESSION_TITLES, possessionTitle } from "@/lib/possessions";
 import { TEAM_STAT_TITLES } from "@/lib/team-stat-titles";
+import { t } from "@/lib/text";
+import { groupedText, ordinalText } from "@/lib/format-language";
 
 type Image = (file: string | null) => string | null;
 
@@ -25,8 +27,10 @@ export type ClubHeaderProps = {
   crest: string | null;
   /** "Season 2026-27", with " · 20th in the standings" when the club has a place. */
   season: string;
-  /** Line 2 without the link: "Vitoria-Gasteiz, Spain", "Buesa Arena", "15,431 seats". */
-  facts: string[];
+  /** Line 2 without the link: "Vitoria-Gasteiz, Spain" and "Buesa Arena" as the data writes them, "15,431 seats". */
+  place: string | null;
+  arena: string | null;
+  seats: string | null;
   website: string | null;
   coaches: string[];
   record: { wins: number; losses: number; share: string; games: number; pointDifference: string | null };
@@ -148,7 +152,7 @@ export type ClubInjuryRow = {
   pill: { label: string; style: string };
   out: boolean;
   applies: string | null;
-  note: string | null;
+  note: NoteSentence[];
   source: { href: string; host: string } | null;
 };
 
@@ -172,6 +176,9 @@ export type ClubPageProps = {
 
 const DASH = "–";
 
+/** "1st", "2nd", "3rd", "4th", "11th", "22nd". */
+export const ordinal = (n: number) => ordinalText(n);
+
 /** wins ÷ games to three decimals with no leading zero (".143", "1.000"); a dash with no games. */
 export function winShare(share: number | null): string {
   return share === null ? DASH : numberText(share, 3).replace(/^0\./, ".");
@@ -185,7 +192,6 @@ export function signed(value: number): string {
   return Number(value.toFixed(1)) > 0 ? `+${text}` : text;
 }
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** A whole number with a sign in front of anything but zero: "+116", "−149", "0". */
 export function signedWhole(value: number): string {
@@ -197,31 +203,31 @@ const UNKNOWN = PILLS.get("unknown")!;
 
 const LEADERS = [
   ["pir", "PIR"],
-  ["points", "Points"],
-  ["rebounds", "Rebounds"],
-  ["assists", "Assists"],
+  ["points", t("stat.points")],
+  ["rebounds", t("stat.rebounds")],
+  ["assists", t("stat.assists")],
 ] as const;
 
 const RATINGS = [
-  ["offence", "Offence"],
-  ["defence", "Defence"],
-  ["net", "Net"],
-  ["pace", "Pace"],
+  ["offence", t("club.rating.offence")],
+  ["defence", t("club.rating.defence")],
+  ["net", t("club.rating.net")],
+  ["pace", t("club.rating.pace")],
 ] as const;
 
 function tile(label: string, rating: TeamRating, net: boolean, title?: string): RatingTile {
   const extra = title === undefined ? {} : { title };
   if (rating.value === null) return { label, value: DASH, ...extra };
   const value = net ? signed(rating.value) : decimal(rating.value);
-  return { label: rating.rank === null ? label : `${label} · ${ordinal(rating.rank)}`, value, ...extra };
+  return { label: rating.rank === null ? label : t("club.ranked", { label, rank: ordinal(rating.rank) }), value, ...extra };
 }
 
 const PIR_TILES = [
-  ["scored", "PIR scored"],
-  ["allowed", "PIR allowed"],
-  ["guards", "vs Guards"],
-  ["forwards", "vs Forwards"],
-  ["centers", "vs Centers"],
+  ["scored", t("club.pir.scored")],
+  ["allowed", t("club.pir.allowed")],
+  ["guards", t("club.vsGuards")],
+  ["forwards", t("club.vsForwards")],
+  ["centers", t("club.vsCenters")],
 ] as const;
 
 /** The Team PIR card from defence-vs-position.json: one tile per number, "PIR allowed · 5th of 20". */
@@ -232,12 +238,12 @@ function teamPirProps(data: SiteData, code: string): ClubPageProps["teamPir"] {
   const tiles = PIR_TILES.map(([key, label]): RatingTile => {
     const { value, rank } = pir?.[key] ?? { value: null, rank: null };
     if (value === null) return { label, value: DASH };
-    return { label: rank === null ? label : `${label} · ${ordinal(rank)} of ${ranked}`, value: decimal(value) };
+    return { label: rank === null ? label : t("club.rankedOf", { label, rank: ordinal(rank), count: ranked }), value: decimal(value) };
   });
   const [scored, allowed] = [pir?.scored.value ?? null, pir?.allowed.value ?? null];
   return {
     tiles,
-    summary: scored === null || allowed === null ? "No games played yet" : `Scores ${decimal(scored)} · allows ${decimal(allowed)}`,
+    summary: scored === null || allowed === null ? t("club.noGames") : t("club.pir.summary", { scored: decimal(scored), allowed: decimal(allowed) }),
   };
 }
 
@@ -258,7 +264,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
   // The place reads as the arena's: club-pages.json gives the city only when the arena's own
   // address names it, and the country goes with the city, never alone.
   const place = page.city === null ? null : [page.city, club.country].filter((p): p is string => p !== null).join(", ");
-  const facts = [place, page.arena, page.arena !== null && page.capacity !== null ? `${page.capacity.toLocaleString("en-GB")} seats` : null];
+  const seats = page.arena !== null && page.capacity !== null ? t("club.seats", { count: groupedText(page.capacity) }) : null;
 
   const upcoming = page.upcoming.map((u): UpcomingRow => {
     const g = games.get(u.game)!;
@@ -281,7 +287,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
     const opponent = side(away ? g.home : g.away);
     const own = (away ? g.away_score : g.home_score) ?? 0;
     const theirs = (away ? g.home_score : g.away_score) ?? 0;
-    return { id, opponent, away, round: g.round, own, theirs, win: own > theirs, title: `${away ? "at" : "vs"} ${opponent.name} ${own}–${theirs}` };
+    return { id, opponent, away, round: g.round, own, theirs, win: own > theirs, title: t(away ? "club.formAt" : "club.formVs", { club: opponent.name, own, theirs }) };
   });
   const wins = bars.filter((b) => b.win).length;
 
@@ -298,18 +304,20 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
   };
   const leaderSummary = [
     ["PIR", surnameOf("pir")],
-    ["points", surnameOf("points")],
+    [t("club.leaders.points"), surnameOf("points")],
   ]
     .filter(([, text]) => text !== null)
-    .map(([label, text]) => `${label} · ${text}`)
+    .map(([label, text]) => t("club.leaderPair", { label: label!, text: text! }))
     .join(" · ");
 
   const rating = data.teamRatings.clubs.find((r) => r.club === code)!;
   const tiles = RATINGS.map(([key, label]) => tile(label, rating[key], key === "net", possessionTitle(key)));
   const ratingSummary =
     rating.net.value === null
-      ? "No games played yet"
-      : `Net ${signed(rating.net.value)}${rating.net.rank === null ? "" : ` · ${ordinal(rating.net.rank)} of ${data.teamRatings.clubs.length}`}`;
+      ? t("club.noGames")
+      : rating.net.rank === null
+        ? t("club.netSummary", { net: signed(rating.net.value) })
+        : t("club.netSummaryRank", { net: signed(rating.net.value), rank: ordinal(rating.net.rank), count: data.teamRatings.clubs.length });
 
   const entries = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
   const fantasy = new Map(data.allPlayers.players.map((r) => [r.code, r]));
@@ -358,9 +366,9 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       )
     : [];
   const standingsSummary = !anyPlayed
-    ? "No games played yet"
+    ? t("club.noGames")
     : own
-      ? `${club.short_name} ${ordinal(own.position)} · ${own.wins}–${own.losses}`
+      ? t("club.standingsSummary", { club: club.short_name, place: ordinal(own.position), wins: own.wins ?? 0, losses: own.losses ?? 0 })
       : club.short_name;
 
   const ratingRows = data.teamRatings.clubs
@@ -407,24 +415,34 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
         position: p.position === null ? "" : p.position[0],
         pill: PILLS.get(entry.status) ?? UNKNOWN,
         out: entry.status === "out",
-        applies,
-        note: entry.note === "" ? null : entry.note,
+        applies: applies === null ? null : appliesText(applies),
+        note: noteSentences(entry.note_parts),
         source: entry.source.url === null ? null : { href: entry.source.url, host: host(entry.source.url) },
       },
     ];
   });
   const outCount = injuryRows.filter((r) => r.out).length;
   const injurySummary =
-    injuryRows.length === 0 ? "No players listed" : `${injuryRows.length} listed${outCount > 0 ? ` · ${outCount} out` : ""}`;
-  const rosterCount = plural(rows.length, "player", "players");
+    injuryRows.length === 0
+      ? t("club.noInjuries")
+      : outCount > 0
+        ? t("roundPreview.withOut", { text: t("roundPreview.listed", { count: injuryRows.length }), out: outCount })
+        : t("roundPreview.listed", { count: injuryRows.length });
+  const rosterCount = t("club.players", { count: rows.length });
+  const minGames = t("club.games", { count: page.leaders.min_games });
 
   return {
     header: {
       name: club.short_name,
       abbreviation: club.fantasy_code,
       crest: image(club.crest_file),
-      season: `Season ${data.meta.season_label}${page.place === null ? "" : ` · ${ordinal(page.place)} in the standings`}`,
-      facts: facts.filter((f): f is string => f !== null && f !== ""),
+      season:
+        page.place === null
+          ? t("club.season", { season: data.meta.season_label })
+          : t("club.seasonPlace", { season: data.meta.season_label, place: ordinal(page.place) }),
+      place: place === "" ? null : place,
+      arena: page.arena === "" ? null : page.arena,
+      seats,
       website: page.website,
       coaches: page.coaches,
       record: {
@@ -438,9 +456,12 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
     upcoming,
     form: {
       bars,
-      summary: bars.length === 0 ? "No games played yet" : `${plural(wins, "win", "wins")}, ${plural(bars.length - wins, "loss", "losses")} in the last ${bars.length}`,
+      summary:
+        bars.length === 0
+          ? t("club.noGames")
+          : t("club.formSummary", { wins: t("club.wins", { count: wins }), losses: t("club.losses", { count: bars.length - wins }), count: bars.length }),
     },
-    leaders: { rows: leaderRows, summary: leaderSummary, minimum: `min ${plural(page.leaders.min_games, "game", "games")}` },
+    leaders: { rows: leaderRows, summary: leaderSummary, minimum: t("club.minGames", { games: minGames }) },
     ratings: { tiles, summary: ratingSummary },
     teamPir: teamPirProps(data, code),
     roster: {
@@ -449,12 +470,18 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       summary:
         pirLeader === null
           ? rosterCount
-          : `${rosterCount} · ${surnamesOf(pirLeader)} ${pirLeader.player_codes.length > 1 ? "lead" : "leads"} with ${decimal(pirLeader.value)} PIR (min ${plural(page.leaders.min_games, "game", "games")})`,
+          : t("club.rosterSummary", {
+              players: rosterCount,
+              names: surnamesOf(pirLeader)!,
+              count: pirLeader.player_codes.length,
+              pir: decimal(pirLeader.value),
+              games: minGames,
+            }),
     },
     standings: { club: club.short_name, rows: standingsRows, summary: standingsSummary },
-    teamRatings: { rows: ratingRows, summary: `All ${ratingRows.length} teams · offence, defence, pace` },
-    factors: { rows: factorRows, summary: `All ${factorRows.length} teams · eFG%, turnovers, rebounds, fouls` },
-    schedule: { rows: scheduleRows, summary: "Points allowed to guards, forwards, centers" },
+    teamRatings: { rows: ratingRows, summary: t("club.ratingsSummary", { count: ratingRows.length }) },
+    factors: { rows: factorRows, summary: t("club.factorsSummary", { count: factorRows.length }) },
+    schedule: { rows: scheduleRows, summary: t("club.scheduleSummary") },
     injuries: { rows: injuryRows, summary: injurySummary },
   };
 }
@@ -464,22 +491,22 @@ export type RosterSort = { key: RosterKey; direction: "descending" | "ascending"
 
 /** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
 export const ROSTER_COLUMNS: { key: RosterKey; label: string; title?: string }[] = [
-  { key: "name", label: "Player" },
-  { key: "position", label: "Pos" },
-  { key: "games", label: "GP", title: "Games played" },
-  { key: "minutes", label: "Min" },
+  { key: "name", label: t("col.name") },
+  { key: "position", label: t("injuries.col.pos") },
+  { key: "games", label: t("club.col.gp"), title: t("club.col.gpTitle") },
+  { key: "minutes", label: t("club.col.min") },
   { key: "pir", label: "PIR" },
-  { key: "points", label: "Pts" },
-  { key: "rebounds", label: "Reb" },
-  { key: "assists", label: "Ast" },
-  { key: "steals", label: "Stl" },
-  { key: "blocks", label: "Blk" },
-  { key: "true_shooting_pct", label: "TS%", title: "True shooting, which counts twos, threes and free throws together" },
-  { key: "credits", label: "Credits" },
-  { key: "fantasy_points", label: "Fantasy pts" },
-  { key: "last5", label: "Last 5" },
-  { key: "points_per_credit", label: "Fantasy pts/cr" },
-  { key: "ownership_pct", label: "Own %" },
+  { key: "points", label: t("club.col.pts") },
+  { key: "rebounds", label: t("club.col.reb") },
+  { key: "assists", label: t("club.col.ast") },
+  { key: "steals", label: t("club.col.stl") },
+  { key: "blocks", label: t("club.col.blk") },
+  { key: "true_shooting_pct", label: t("club.col.ts"), title: t("club.col.tsTitle") },
+  { key: "credits", label: t("stat.credits") },
+  { key: "fantasy_points", label: t("coaches.col.points") },
+  { key: "last5", label: t("club.col.last5") },
+  { key: "points_per_credit", label: t("club.col.perCredit") },
+  { key: "ownership_pct", label: t("club.col.own") },
 ];
 /** On a phone the columns after Player come in this order, then the rest. */
 export const ROSTER_PHONE_ORDER: RosterKey[] = [
@@ -552,10 +579,10 @@ export function sortColumn<R>(rows: R[], direction: ColumnSort<string>["directio
 export type StandingsKey = "place" | "name" | "games" | "wins" | "losses" | "share" | "diff";
 export const STANDINGS_COLUMNS: { key: StandingsKey; label: string }[] = [
   { key: "place", label: "#" },
-  { key: "name", label: "Team" },
-  { key: "games", label: "GP" },
-  { key: "wins", label: "W" },
-  { key: "losses", label: "L" },
+  { key: "name", label: t("roundPreview.col.team") },
+  { key: "games", label: t("club.col.gp") },
+  { key: "wins", label: t("club.col.w") },
+  { key: "losses", label: t("club.col.l") },
   { key: "share", label: "%" },
   { key: "diff", label: "+/−" },
 ];
@@ -563,11 +590,11 @@ export const standingsValue = (row: StandingsRow, key: StandingsKey) => (key ===
 
 export type RatingKey = "name" | "offence" | "defence" | "net" | "pace";
 export const RATING_COLUMNS: { key: RatingKey; label: string; title?: string }[] = [
-  { key: "name", label: "Team" },
-  { key: "offence", label: "Off" },
-  { key: "defence", label: "Def" },
-  { key: "net", label: "Net" },
-  { key: "pace", label: "Pace", title: POSSESSION_TITLES.pace },
+  { key: "name", label: t("roundPreview.col.team") },
+  { key: "offence", label: t("club.col.off") },
+  { key: "defence", label: t("club.col.def") },
+  { key: "net", label: t("club.rating.net") },
+  { key: "pace", label: t("club.rating.pace"), title: POSSESSION_TITLES.pace },
 ];
 /** The ratings table opens by Net, highest first; rows arrive A to Z, so ties stay A to Z. */
 export const RATINGS_FIRST_SORT: ColumnSort<RatingKey> = { key: "net", direction: "descending" };
@@ -575,18 +602,18 @@ export const ratingValue = (row: TeamRatingRow, key: RatingKey) => (key === "nam
 
 export type FactorKey = "name" | FactorStat;
 export const FACTOR_COLUMNS: { key: FactorKey; label: string; title?: string }[] = [
-  { key: "name", label: "Team" },
-  { key: "efg_pct", label: "eFG%", title: TEAM_STAT_TITLES.efg_pct },
-  { key: "tov_pct", label: "TOV%", title: TEAM_STAT_TITLES.tov_pct },
-  { key: "oreb_pct", label: "OREB%", title: TEAM_STAT_TITLES.oreb_pct },
-  { key: "dreb_pct", label: "DREB%", title: TEAM_STAT_TITLES.dreb_pct },
-  { key: "opp_oreb", label: "Opp. OREB", title: TEAM_STAT_TITLES.opp_oreb },
-  { key: "opp_oreb_pct", label: "Opp. OREB%", title: TEAM_STAT_TITLES.opp_oreb_pct },
-  { key: "fouls", label: "Fouls", title: TEAM_STAT_TITLES.fouls },
-  { key: "fouls_drawn", label: "Fouls drawn", title: TEAM_STAT_TITLES.fouls_drawn },
-  { key: "ft_rate", label: "FT rate", title: TEAM_STAT_TITLES.ft_rate },
-  { key: "opp_ft_rate", label: "Opp. FT rate", title: TEAM_STAT_TITLES.opp_ft_rate },
-  { key: "opp_tov_pct", label: "Opp. TOV%", title: TEAM_STAT_TITLES.opp_tov_pct },
+  { key: "name", label: t("roundPreview.col.team") },
+  { key: "efg_pct", label: t("teamStat.col.efgPct"), title: TEAM_STAT_TITLES.efg_pct },
+  { key: "tov_pct", label: t("teamStat.col.tovPct"), title: TEAM_STAT_TITLES.tov_pct },
+  { key: "oreb_pct", label: t("teamStat.col.orebPct"), title: TEAM_STAT_TITLES.oreb_pct },
+  { key: "dreb_pct", label: t("teamStat.col.drebPct"), title: TEAM_STAT_TITLES.dreb_pct },
+  { key: "opp_oreb", label: t("teamStat.col.oppOreb"), title: TEAM_STAT_TITLES.opp_oreb },
+  { key: "opp_oreb_pct", label: t("teamStat.col.oppOrebPct"), title: TEAM_STAT_TITLES.opp_oreb_pct },
+  { key: "fouls", label: t("teamStat.col.fouls"), title: TEAM_STAT_TITLES.fouls },
+  { key: "fouls_drawn", label: t("teamStat.col.foulsDrawn"), title: TEAM_STAT_TITLES.fouls_drawn },
+  { key: "ft_rate", label: t("teamStat.col.ftRate"), title: TEAM_STAT_TITLES.ft_rate },
+  { key: "opp_ft_rate", label: t("teamStat.col.oppFtRate"), title: TEAM_STAT_TITLES.opp_ft_rate },
+  { key: "opp_tov_pct", label: t("teamStat.col.oppTovPct"), title: TEAM_STAT_TITLES.opp_tov_pct },
 ];
 /** The table opens by eFG%, highest first; rows arrive A to Z, so ties stay A to Z. */
 export const FACTORS_FIRST_SORT: ColumnSort<FactorKey> = { key: "efg_pct", direction: "descending" };
@@ -594,10 +621,10 @@ export const factorValue = (row: FactorRow, key: FactorKey) => (key === "name" ?
 
 export type ScheduleKey = "name" | "guards" | "forwards" | "centers";
 export const SCHEDULE_COLUMNS: { key: ScheduleKey; label: string }[] = [
-  { key: "name", label: "Team (defence)" },
-  { key: "guards", label: "vs Guards" },
-  { key: "forwards", label: "vs Forwards" },
-  { key: "centers", label: "vs Centers" },
+  { key: "name", label: t("club.col.teamDefence") },
+  { key: "guards", label: t("club.vsGuards") },
+  { key: "forwards", label: t("club.vsForwards") },
+  { key: "centers", label: t("club.vsCenters") },
 ];
 /** The table opens by Team, A to Z. */
 export const SCHEDULE_FIRST_SORT: ColumnSort<ScheduleKey> = { key: "name", direction: "ascending" };

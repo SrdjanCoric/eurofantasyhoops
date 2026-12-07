@@ -12,6 +12,7 @@ import type { AllPlayersRow, SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData, text } from "./standings-helpers";
 import { hintText } from "./hint-helpers";
+import { noteParts } from "./note-parts";
 
 // The visitor's own time zone for this file: far from Central Europe, so the two cannot agree.
 const before = process.env.TZ;
@@ -179,7 +180,7 @@ describe("the status pill and the Next game column", () => {
   const tagged = (d: SiteData) => {
     d.injuries.entries = d.injuries.entries.filter((e) => ![out, doubtful, none].includes(e.player_code));
     const entry = (player_code: string, status: "out" | "doubtful") =>
-      d.injuries.entries.push({ player_code, club: rowOf(d, player_code).club, status, note: "", reason: "none", injury_type: null, rounds: [15], source: { name: "Test", url: null, kind: "report" } });
+      d.injuries.entries.push({ player_code, club: rowOf(d, player_code).club, status, note: "", note_parts: noteParts(status), reason: "none", injury_type: null, rounds: [15], source: { name: "Test", url: null, kind: "report" } });
     entry(out, "out");
     entry(doubtful, "doubtful");
     const club = rowOf(d, out).club;

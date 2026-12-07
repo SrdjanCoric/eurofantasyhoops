@@ -5,9 +5,13 @@ import { matchTime } from "@/lib/match-page";
 import ClubCrest from "./ClubCrest";
 import FormSquares from "./FormSquares";
 import { useTipoffZone } from "./TipoffTime";
+import TextParts from "./TextParts";
+import { AS_WRITTEN, t, textParts } from "@/lib/text";
+
+const asWritten = { [AS_WRITTEN]: "" };
 
 /** What the header's squares cover: the five games before this one (the Comparison tab's row is the form now). */
-export const FORM_BEFORE = "Last 5 before this game";
+export const FORM_BEFORE = t("match.formBefore", { count: 5 });
 
 function Side({ club, right, final }: { club: MatchHeaderProps["home"]; right?: boolean; final: boolean }) {
   return (
@@ -26,7 +30,20 @@ function Side({ club, right, final }: { club: MatchHeaderProps["home"]; right?: 
 /** The match page's header card: round and season, both clubs with their form, VS or the final score with "Final" under it, and the info line. */
 export default function MatchHeader({ title, heading, home, away, score, result, date, hourConfirmed, arena, referees }: MatchHeaderProps) {
   const zone = useTipoffZone();
-  const info = [matchTime(date, hourConfirmed, zone), arena, referees].filter((part): part is string => part !== null);
+  // The arena and the referees' names are written as the data gives them.
+  const info = [
+    <span key="time">{matchTime(date, hourConfirmed, zone)}</span>,
+    arena !== null && (
+      <span key="arena" {...asWritten}>
+        {arena}
+      </span>
+    ),
+    referees !== null && (
+      <span key="referees">
+        <TextParts parts={textParts("match.referees", { names: <span {...asWritten}>{referees.join(", ")}</span> })} />
+      </span>
+    ),
+  ];
   return (
     <section className="card mhead">
       <h1 className="top">
@@ -36,7 +53,7 @@ export default function MatchHeader({ title, heading, home, away, score, result,
       <div className="teams">
         <Side club={home} final={score !== null} />
         {score === null ? (
-          <span className="vs">VS</span>
+          <span className="vs">{t("match.vs")}</span>
         ) : (
           <span className="res">
             <span className="score">
@@ -50,9 +67,7 @@ export default function MatchHeader({ title, heading, home, away, score, result,
         <Side club={away} right final={score !== null} />
       </div>
       <div className="info">
-        {info.map((part) => (
-          <span key={part}>{part}</span>
-        ))}
+        {info}
       </div>
     </section>
   );

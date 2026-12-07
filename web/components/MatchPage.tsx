@@ -7,6 +7,7 @@ import MatchHeadToHead from "./MatchHeadToHead";
 import MatchHeader from "./MatchHeader";
 import MatchOverview from "./MatchOverview";
 import MatchTabs from "./MatchTabs";
+import { t } from "@/lib/text";
 
 /** One game's page: the back link, the header card, then the tab bar over the Overview, Head to head, Comparison and (before the game) Fantasy tabs. The "Game projection" card is open to everyone unless `projectionLock` makes it a locked block (accounts on). */
 export default function MatchPage({
@@ -23,7 +24,7 @@ export default function MatchPage({
       className="stack match"
       backlink={
         <a className="backlink" href="/">
-          ← Back to dashboard
+          {t("nav.back")}
         </a>
       }
     >

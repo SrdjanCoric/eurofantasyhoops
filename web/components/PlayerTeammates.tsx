@@ -7,11 +7,12 @@ import PlayerPhoto from "@/components/PlayerPhoto";
 import type { LockLevel } from "@/lib/access";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { NO_SHARED_MINUTES, PICK_PROMPT, pickedLine, type TeammatesProps } from "@/lib/teammates";
+import { t } from "@/lib/text";
 
 const TONE = { up: "up-t", down: "dn-t" } as const;
-const HEADS = ["Min", "PTS", "REB", "AST", "PIR"];
+const HEADS = [t("club.col.min"), "PTS", "REB", "AST", "PIR"];
 
-const BACKDROP: Backdrop = { headings: ["Teammate", ...HEADS, ...HEADS, "PIR change"] };
+const BACKDROP: Backdrop = { headings: [t("mates.col.mate"), ...HEADS, ...HEADS, t("mates.col.change")] };
 
 /**
  * The player page's "With and without teammates" card: his numbers per 40 minutes with and without
@@ -35,7 +36,7 @@ export default function PlayerTeammates({
   const level = lock?.access.level;
   const title = (
     <h2 className="ct">
-      With and without teammates <span className="r">per 40 minutes</span>
+      {t("mates.title")} <span className="r">{t("mates.sub")}</span>
       <LockTag lock={lock} />
     </h2>
   );
@@ -66,7 +67,7 @@ function TeammatesBody({
       <div className="ch">
         {title}
         <label className="lab wo-pick">
-          When injured:
+          {t("mates.whenInjured")}
           <select className="sel" value={picked} onChange={(e) => setPicked(e.target.value)}>
             <option value="">{PICK_PROMPT}</option>
             {options.map((o) => (
@@ -94,15 +95,15 @@ function TeammatesBody({
               <tr>
                 <td className="grp" />
                 <td className="grp" colSpan={5}>
-                  On court together
+                  {t("mates.together")}
                 </td>
                 <td className="grp split" colSpan={5}>
-                  Without him
+                  {t("mates.without")}
                 </td>
                 <td className="grp" />
               </tr>
               <tr>
-                <th>Teammate</th>
+                <th>{t("mates.col.mate")}</th>
                 {HEADS.map((h) => (
                   <th key={`t-${h}`}>{h}</th>
                 ))}
@@ -111,7 +112,7 @@ function TeammatesBody({
                     {h}
                   </th>
                 ))}
-                <th>PIR change</th>
+                <th>{t("mates.col.change")}</th>
               </tr>
             </thead>
             <tbody>

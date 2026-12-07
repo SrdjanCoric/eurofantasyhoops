@@ -255,6 +255,16 @@ _INJURY_WORD = re.compile(
     r"|ruptur|bruis|contusion|tendin|tendon", re.I,
 )
 _BRACKETS = re.compile(r"\(([^()]*)\)")
+#: The common non-medical reasons read from the source's words, first match wins: family before
+#: personal ("personal family matters"); "rest" never in "rest of the season".
+_COMMON_REASONS = (
+    ("suspension", re.compile(r"\bsuspen(?:ded|sions?)\b", re.I)),
+    ("family", re.compile(r"\bfamily\b", re.I)),
+    ("personal", re.compile(r"\bpersonal\b", re.I)),
+    ("rest", re.compile(r"\brest(?:ed|ing)?\b(?!\s+of\b)", re.I)),
+)
+#: The reasons with no injury, each its own sentence on the site ("Personal reasons.").
+KNOWN_REASONS = ("illness", "coach", *(reason for reason, _ in _COMMON_REASONS))
 
 
 def _parts(text: str) -> set[str]:
@@ -271,7 +281,8 @@ def text_facts(text: str) -> tuple[str, str | None]:
     One body part found: an injury of that part. Two or more different ones: the one the first
     bracket names, as BasketNews puts the reason a player missed a game in brackets ("DNP in Round
     15 (right hamstring tendinosis), also dealing with recurring knee problems"); otherwise no
-    reason at all. No body part: illness, a coach's decision, or an injury of no named part.
+    reason at all. No body part: illness, a coach's decision, a suspension, family or personal
+    reasons, rest, or an injury of no named part.
     """
     parts = _parts(text)
     if len(parts) == 1:
@@ -285,6 +296,9 @@ def text_facts(text: str) -> tuple[str, str | None]:
         return "illness", None
     if "coach" in words:
         return "coach", None
+    for reason, found in _COMMON_REASONS:
+        if found.search(text):
+            return reason, None
     if _INJURY_WORD.search(text):
         return "injury", None
     return "none", None
@@ -636,7 +650,7 @@ def sphere_reading(
         reason = "none" if injury_type is None else "injury"
         if reason == "none" or _ILLNESS & set(re.findall(r"[a-z]+", injury_type.lower())):
             facts = text_facts(row.injury)[0]
-            reason = facts if facts in ("illness", "coach") else reason
+            reason = facts if facts in KNOWN_REASONS else reason
         reading.claims.append(Claim(
             player_code=code, club=team.code, outcome=outcome, rank=source.rank, kind=source.kind,
             name=source.name, url=source.url, updated=as_of, rounds=covered[0], open_ended=covered[1],
@@ -779,6 +793,13 @@ def return_sentence(back: Return, season_year: int | None = None) -> str | None:
     return None
 
 
+#: The first sentence of a note for each reason with no injury.
+_REASON_SENTENCES = {
+    "illness": "Illness.", "coach": "Coach's decision.", "personal": "Personal reasons.",
+    "family": "Family reasons.", "rest": "Rest.", "suspension": "Suspension.",
+}
+
+
 def note(
     status: str, rounds: list[int], open_ended: bool, *, reason: str = "none",
     injury_type: str | None = None, type_from_field: bool = False,
@@ -806,10 +827,8 @@ def note(
             parts.append(f"{injury_type} injury.")
         elif reason == "injury":
             parts.append("Injury.")
-        elif reason == "illness":
-            parts.append("Illness.")
-        elif reason == "coach":
-            parts.append("Coach's decision.")
+        elif reason in _REASON_SENTENCES:
+            parts.append(_REASON_SENTENCES[reason])
         r = _rounds_text(rounds)
         season_said = status == "out" and bool(back and back.season_over)
         parts.append({
@@ -830,6 +849,70 @@ def note(
     if fantasy_out:
         parts.append("The fantasy game lists him as out.")
     return " ".join(parts)
+
+
+#: Our labels for injuries named without a body part (:data:`_NAMED_INJURIES`), as the site's keys.
+_NAMED_KEYS = {
+    "Torn ACL": "torn_acl", "Meniscus injury": "meniscus", "Bone bruise": "bone_bruise",
+    "Rehab after surgery": "rehab_after_surgery", "Tendinitis": "tendinitis",
+}
+
+
+def _reason_parts(reason: str, injury_type: str | None, type_from_field: bool) -> dict | None:
+    """The note's first sentence as parts: a body part from the fixed list or one of our injury
+    labels as a key the site translates, the source's own wording as written; ``None`` for none."""
+    if type_from_field and injury_type:
+        label = f"{injury_type[:1].upper()}{injury_type[1:]}"
+        if label in _BODY_PARTS.values():
+            return {"kind": "part", "part": label.lower()}
+        if label in _NAMED_KEYS:
+            return {"kind": "named", "injury": _NAMED_KEYS[label]}
+        return {"kind": "written", "text": label}
+    if reason == "injury":
+        return {"kind": "injury", "part": injury_type.lower() if injury_type else None}
+    if reason in KNOWN_REASONS:
+        return {"kind": reason}
+    return None
+
+
+def _return_parts(back: Return, season_year: int | None) -> dict:
+    day = lambda moment: moment.isoformat() if moment else None  # noqa: E731
+    return {
+        "season_over": back.season_over,
+        "after_last_game": back.after_last_game,
+        "round": back.round,
+        "round_to": back.round_to,
+        "at_least": back.at_least,
+        "date": day(back.date),
+        "date_to": day(back.date_to),
+        "since": day(back.since),
+        "period": returns.period_parts(back.period) if back.period else None,
+        "length": returns.length_parts(back.length) if back.length else None,
+        "season_year": season_year,
+    }
+
+
+def note_parts(
+    status: str, rounds: list[int], open_ended: bool, *, reason: str = "none",
+    injury_type: str | None = None, type_from_field: bool = False,
+    expected_return: Return | None = None, own_note: str | None = None,
+    squad_round: int | None = None, fantasy_out: bool = False, season_year: int | None = None,
+    commented: bool = False,
+) -> dict:
+    """:func:`note` as parts, so the site can write the same sentences in any language: the
+    owner's own note (``written``, shown as written), the reason, the status and the rounds it
+    covers, the expected return and the fantasy game's Out. Takes what :func:`note` takes."""
+    return {
+        "written": own_note or None,
+        "reason": _reason_parts(reason, injury_type, type_from_field),
+        "status": status,
+        "rounds": list(rounds),
+        "open_ended": open_ended,
+        "squad_round": squad_round,
+        "commented": commented,
+        "return": _return_parts(expected_return, season_year) if expected_return else None,
+        "fantasy_out": fantasy_out,
+    }
 
 
 # --- Merging ------------------------------------------------------------------------
@@ -959,16 +1042,18 @@ def _entry(claims: list[Claim], season_year: int | None = None, last_day: date |
     reason = facts.reason if facts else "none"
     injury_type = facts.injury_type if facts else None
     rounds = list(deciding.rounds)
+    facts_of_note = dict(
+        status=status, rounds=rounds, open_ended=deciding.open_ended, reason=reason, injury_type=injury_type,
+        type_from_field=bool(facts and facts.type_from_field), expected_return=back,
+        own_note=deciding.note, squad_round=deciding.squad_round, fantasy_out=upgraded,
+        season_year=season_year, commented=deciding.commented,
+    )
     return {
         "player_code": deciding.player_code,
         "club": deciding.club,
         "status": status,
-        "note": note(
-            status, rounds, deciding.open_ended, reason=reason, injury_type=injury_type,
-            type_from_field=bool(facts and facts.type_from_field), expected_return=back,
-            own_note=deciding.note, squad_round=deciding.squad_round, fantasy_out=upgraded,
-            season_year=season_year, commented=deciding.commented,
-        ),
+        "note": note(**facts_of_note),
+        "note_parts": note_parts(**facts_of_note),
         "rounds": rounds,
         "open_ended": deciding.open_ended,
         "reason": reason,

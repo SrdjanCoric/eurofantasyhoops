@@ -1,5 +1,6 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { AveragesCardProps } from "@/lib/player-records";
+import { t } from "@/lib/text";
 
 /** The player page's "Per-game averages all stats" card: sixteen value-over-label tiles. Closed at first on a phone. */
 export default function PlayerAverages({ chip, tiles, summary }: AveragesCardProps) {
@@ -10,7 +11,7 @@ export default function PlayerAverages({ chip, tiles, summary }: AveragesCardPro
       summary={summary}
       title={
         <>
-          Per-game averages <span className="r">all stats</span>
+          {t("player.averages")} <span className="r">{t("player.averagesSub")}</span>
         </>
       }
       titleClassName="ct"

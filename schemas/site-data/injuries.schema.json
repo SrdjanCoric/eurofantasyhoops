@@ -32,15 +32,16 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["player_code", "club", "status", "note", "rounds", "open_ended", "reason", "injury_type", "expected_return", "evidence", "source", "updated"],
+        "required": ["player_code", "club", "status", "note", "note_parts", "rounds", "open_ended", "reason", "injury_type", "expected_return", "evidence", "source", "updated"],
         "properties": {
           "player_code": {"type": "string", "minLength": 1, "description": "League player code; name, position, photo and page come from players.json."},
           "club": {"type": "string", "minLength": 1, "description": "League club code."},
           "status": {"enum": ["out", "doubtful", "gtd", "expected", "not_in_squad", "unknown"], "description": "Out, Doubtful, Game-time decision, Expected, Not in squad or Unknown."},
-          "note": {"type": "string", "minLength": 1, "description": "A short note in our own words, built from the entry's facts."},
+          "note": {"type": "string", "minLength": 1, "description": "A short note in our own words, built from the entry's facts, in English. The site does not show it: it writes the same note from note_parts."},
+          "note_parts": {"$ref": "#/$defs/note_parts"},
           "rounds": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}, "description": "The rounds the entry covers that have not passed, lowest first; the club's next round alone when open-ended."},
           "open_ended": {"type": "boolean", "description": "True when the source gave no end."},
-          "reason": {"enum": ["injury", "illness", "coach", "none"], "description": "Why he is listed, when a source says."},
+          "reason": {"enum": ["injury", "illness", "coach", "personal", "family", "rest", "suspension", "none"], "description": "Why he is listed, when a source says."},
           "injury_type": {"type": ["string", "null"], "description": "A short label such as Ankle; null when unknown."},
           "expected_return": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/expected_return"}], "description": "When he is expected back; null when nothing is known."},
           "evidence": {
@@ -71,6 +72,72 @@
     }
   },
   "$defs": {
+    "note_parts": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Everything the note's sentences depend on, so the site can write them in any language. The English the site writes from them is word for word the note.",
+      "required": ["written", "reason", "status", "rounds", "open_ended", "squad_round", "commented", "return", "fantasy_out"],
+      "properties": {
+        "written": {"type": ["string", "null"], "minLength": 1, "description": "The owner's own note (the manual file's note) or, when the accuracy check drops a fact, the source's own words: shown as written in place of the reason and status sentences. Null when there is none."},
+        "reason": {
+          "description": "The first sentence. part: the source's injury field is a body part of the fixed list (\"Ankle.\"); injury: a body part read from the source's words, or none (\"Ankle injury.\", \"Injury.\"); named: one of our labels for an injury named without a body part; written: the source's injury field as written, first letter capital; illness, coach, personal, family, rest, suspension: \"Illness.\", \"Coach's decision.\", \"Personal reasons.\", \"Family reasons.\", \"Rest.\", \"Suspension.\". Null when no reason is known.",
+          "oneOf": [
+            {"type": "null"},
+            {"type": "object", "additionalProperties": false, "required": ["kind", "part"], "properties": {"kind": {"const": "part"}, "part": {"$ref": "#/$defs/body_part"}}},
+            {"type": "object", "additionalProperties": false, "required": ["kind", "part"], "properties": {"kind": {"const": "injury"}, "part": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/body_part"}]}}},
+            {"type": "object", "additionalProperties": false, "required": ["kind", "injury"], "properties": {"kind": {"const": "named"}, "injury": {"enum": ["torn_acl", "meniscus", "bone_bruise", "rehab_after_surgery", "tendinitis"]}}},
+            {"type": "object", "additionalProperties": false, "required": ["kind", "text"], "properties": {"kind": {"const": "written"}, "text": {"type": "string", "minLength": 1}}},
+            {"type": "object", "additionalProperties": false, "required": ["kind"], "properties": {"kind": {"enum": ["illness", "coach", "personal", "family", "rest", "suspension"]}}}
+          ]
+        },
+        "status": {"enum": ["out", "doubtful", "gtd", "expected", "not_in_squad", "unknown"], "description": "The entry's status."},
+        "rounds": {"type": "array", "items": {"type": "integer", "minimum": 1}, "description": "The rounds the status sentence names, in the order the club plays them."},
+        "open_ended": {"type": "boolean", "description": "True when the source gave no end: Out then reads \"Out with no return date.\" when no return is known."},
+        "squad_round": {"type": ["integer", "null"], "minimum": 1, "description": "For not in squad, the round of the box score he is missing from; null otherwise."},
+        "commented": {"type": "boolean", "description": "The deciding source wrote something about him: Unknown then drops \"No details given.\"."},
+        "return": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/return_parts"}], "description": "The expected return as the note says it; null when none is known."},
+        "fantasy_out": {"type": "boolean", "description": "The fantasy game's newer Out overrode the report: \"The fantasy game lists him as out.\"."}
+      }
+    },
+    "body_part": {"enum": ["ankle", "knee", "foot", "toe", "heel", "achilles", "calf", "shin", "hamstring", "thigh", "quadriceps", "groin", "hip", "back", "rib", "abdominal", "oblique", "shoulder", "elbow", "wrist", "hand", "finger", "thumb", "neck", "head", "nose", "eye", "jaw"], "description": "A body part of the export's fixed list."},
+    "month_parts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["part", "month", "year"],
+      "properties": {
+        "part": {"enum": ["early", "mid", "late", "end", null], "description": "Days 1-10, 11-20, 21 to the end (late, end of); null for the whole month."},
+        "month": {"type": "integer", "minimum": 1, "maximum": 12},
+        "year": {"type": "integer"}
+      }
+    },
+    "return_parts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["season_over", "after_last_game", "round", "round_to", "at_least", "date", "date_to", "since", "period", "length", "season_year"],
+      "properties": {
+        "season_over": {"type": "boolean", "description": "Out for the rest of the season."},
+        "after_last_game": {"type": "boolean", "description": "The earliest return day falls after the club's last game."},
+        "round": {"type": ["integer", "null"], "minimum": 1, "description": "The earliest round he is expected back in."},
+        "round_to": {"type": ["integer", "null"], "minimum": 1, "description": "The latest round of a range."},
+        "at_least": {"type": "boolean", "description": "An earliest return with no latest."},
+        "date": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The earliest return day."},
+        "date_to": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The latest return day."},
+        "since": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The day the source counts a length of absence from."},
+        "period": {
+          "oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": {"from": {"$ref": "#/$defs/month_parts"}, "to": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/month_parts"}]}}}],
+          "description": "A month, or part of one, the source names; to is the last of two. The note writes the year once when both are in the same year."
+        },
+        "length": {
+          "oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["low", "high", "unit", "kind"], "properties": {
+            "low": {"type": ["integer", "null"], "minimum": 1}, "high": {"type": ["integer", "null"], "minimum": 1},
+            "unit": {"enum": ["day", "week", "month"]},
+            "kind": {"enum": ["", "about", "up_to", "several"], "description": "about: \"about 5 months\"; up_to: \"up to 3 months\"; several: \"several months\" (no number)."}
+          }}],
+          "description": "A length of absence: low to high of unit."
+        },
+        "season_year": {"type": ["integer", "null"], "description": "The calendar year the season starts in; a return day in another year is written with its year."}
+      }
+    },
     "expected_return": {
       "type": "object",
       "additionalProperties": false,

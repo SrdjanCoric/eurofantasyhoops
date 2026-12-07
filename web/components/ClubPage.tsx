@@ -10,6 +10,7 @@ import ClubStandings from "./ClubStandings";
 import ClubTabs from "./ClubTabs";
 import ClubTeamRatings from "./ClubTeamRatings";
 import FoldPage from "./FoldPage";
+import { t } from "@/lib/text";
 
 /** One club's page: the back link, the header band, the tab bar over the Overview, Standings and Ratings tabs. "Schedule strength" shows only while predictions are shown. */
 export default function ClubPage({ header, upcoming, form, leaders, ratings, teamPir, roster, standings, teamRatings, factors, schedule, injuries }: ClubPageProps) {
@@ -20,7 +21,7 @@ export default function ClubPage({ header, upcoming, form, leaders, ratings, tea
       className="stack"
       backlink={
         <a className="backlink" href="/">
-          ← Back to dashboard
+          {t("nav.back")}
         </a>
       }
     >

@@ -182,3 +182,38 @@ def window(text: str, today: date, *, at_start: bool = False) -> Window | None:
             return Window(start, end, f"{words} to {second_words} {second_year}")
         return Window(start, end, f"{words} {first_year} to {second_words} {second_year}")
     return None
+
+
+# --- Our wording as parts, for the site to write in any language ----------------------------------
+
+_MONTH_NUMBERS = {name: number for number, name in _MONTH_NAMES.items()}
+_WORDS_PART = {"early ": "early", "mid-": "mid", "late ": "late", "end of ": "end"}
+_ONE_WORDS = re.compile(r"(early |mid-|late |end of )?([A-Z][a-z]+)(?: (\d{4}))?")
+_LENGTH_WORDS = re.compile(r"(?:(about|up to) )?(\d+)(?:–(\d+))? (day|week|month)s?")
+
+
+def _month_parts(words: str) -> dict:
+    found = _ONE_WORDS.fullmatch(words)
+    part, month, year = found.groups()
+    return {"part": _WORDS_PART.get(part or ""), "month": _MONTH_NUMBERS[month], "year": int(year) if year else None}
+
+
+def period_parts(text: str) -> dict:
+    """:attr:`Window.text` as parts: ``from`` and ``to`` (``None`` for one month), each with its part of
+    the month (early, mid, late, end or ``None``), its month (1 to 12) and its year. Both carry the
+    year, also where the wording writes it once ("mid-February to mid-March 2027")."""
+    first, _, last = text.partition(" to ")
+    start, end = _month_parts(first), _month_parts(last) if last else None
+    if end is not None and start["year"] is None:
+        start["year"] = end["year"]
+    return {"from": start, "to": end}
+
+
+def length_parts(text: str) -> dict:
+    """:meth:`Length.text` as parts: ``low`` and ``high`` (``None`` when not given), ``unit`` and
+    ``kind`` as :class:`Length` has them."""
+    if text.startswith("several "):
+        return {"low": None, "high": None, "unit": text.removeprefix("several ").removesuffix("s"), "kind": "several"}
+    lead, low, high, unit = _LENGTH_WORDS.fullmatch(text).groups()
+    kind = {"about": "about", "up to": "up_to"}.get(lead or "", "")
+    return {"low": int(low), "high": int(high) if high else None, "unit": unit, "kind": kind}

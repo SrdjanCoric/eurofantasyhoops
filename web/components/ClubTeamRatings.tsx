@@ -16,6 +16,7 @@ import {
   type ClubPageProps,
 } from "@/lib/club-page";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 const DASH = "–";
 const decimal = (value: number | null) => (value === null ? DASH : numberText(value, 1));
@@ -42,12 +43,12 @@ export default function ClubTeamRatings({ rows, summary }: ClubPageProps["teamRa
       summary={summary}
       title={
         <>
-          Team ratings <span className="r">offence, defence, pace</span>
+          {t("club.teamRatings")} <span className="r">{t("club.teamRatingsSub")}</span>
         </>
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">points per game, overtime included</span>}
+      headExtra={<span className="cs">{t("club.teamRatingsHead")}</span>}
       className={SHOW_PREDICTIONS ? "card s6" : "card s12"}
     >
       <div className="tw">

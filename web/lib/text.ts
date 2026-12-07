@@ -27,6 +27,12 @@ export type TextArgs<K extends TextKey, V = TextValue> = [EntryHoles<K>] extends
     : [Params<K, V>]
   : [Params<K, V>];
 
+/**
+ * The attribute on an element whose text is shown as the data writes it in every language (the
+ * source's own wording, the owner's note), so the guard against new English can tell it apart.
+ */
+export const AS_WRITTEN = "data-as-written";
+
 const HOLE = /\{(\w+)\}/g;
 
 export function makeText(lang: Lang, list: TextList) {

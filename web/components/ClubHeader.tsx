@@ -1,45 +1,57 @@
 import { Fragment, type ReactNode } from "react";
 import type { ClubHeaderProps } from "@/lib/club-page";
+import { AS_WRITTEN, t, textParts } from "@/lib/text";
 import ClubCrest from "./ClubCrest";
+import TextParts from "./TextParts";
+
+const asWritten = { [AS_WRITTEN]: "" };
 
 /** The orange band at the top of the club page: crest tile, name, the club's facts and its season record. */
-export default function ClubHeader({ name, abbreviation, crest, season, facts, website, coaches, record }: ClubHeaderProps) {
+export default function ClubHeader({ name, abbreviation, crest, season, place, arena, seats, website, coaches, record }: ClubHeaderProps) {
   const lines: ReactNode[] = [season];
-  if (facts.length > 0 || website !== null) {
+  // Place and arena are written as the data gives them; the seats and the link come from the text list.
+  const facts: ReactNode[] = [
+    place !== null && <span {...asWritten}>{place}</span>,
+    arena !== null && <span {...asWritten}>{arena}</span>,
+    seats,
+    website !== null && (
+      <a href={website} target="_blank" rel="noopener">
+        {t("club.officialSite")}
+      </a>
+    ),
+  ].filter((f) => f !== null && f !== false);
+  if (facts.length > 0) {
     lines.push(
       <>
-        {facts.join(" · ")}
-        {website !== null && (
-          <>
-            {facts.length > 0 && " · "}
-            <a href={website} target="_blank" rel="noopener">
-              official site
-            </a>
-          </>
-        )}
+        {facts.map((fact, i) => (
+          <Fragment key={i}>
+            {i > 0 && " · "}
+            {fact}
+          </Fragment>
+        ))}
       </>,
     );
   }
   if (coaches.length > 0) {
     lines.push(
       <>
-        {`Coach: ${coaches.join(", ")}`}
+        <TextParts parts={textParts("club.coach", { names: <span {...asWritten}>{coaches.join(", ")}</span> })} />
         {coaches.length > 1 && (
           <>
             {" "}
-            <span className="note">(more than one coach this season)</span>
+            <span className="note">{t("club.moreCoaches")}</span>
           </>
         )}
       </>,
     );
   }
   return (
-    <section className="phero cband" aria-label="Club summary">
+    <section className="phero cband" aria-label={t("club.summaryLabel")}>
       <div className="crestbox">
         <ClubCrest abbreviation={abbreviation} src={crest} />
       </div>
       <div>
-        <div className="eyebrow">EuroLeague · Club</div>
+        <div className="eyebrow">{t("club.eyebrow")}</div>
         <h1>{name}</h1>
         <div className="meta">
           {lines.map((line, i) => (
@@ -51,21 +63,21 @@ export default function ClubHeader({ name, abbreviation, crest, season, facts, w
         </div>
       </div>
       <div className="rec">
-        <span className="lab">Season record</span>
+        <span className="lab">{t("club.record")}</span>
         <div className="recchips">
-          <span className="rc w" title="Wins">
-            {record.wins} <small>W</small>
+          <span className="rc w" title={t("club.winsTitle")}>
+            {record.wins} <small>{t("club.col.w")}</small>
           </span>
-          <span className="rc l" title="Losses">
-            {record.losses} <small>L</small>
+          <span className="rc l" title={t("club.lossesTitle")}>
+            {record.losses} <small>{t("club.col.l")}</small>
           </span>
-          <span className="rc" title="Share of games won">
+          <span className="rc" title={t("club.shareTitle")}>
             {record.share}
           </span>
         </div>
         <span className="lab">
-          {record.games === 1 ? "1 game" : `${record.games} games`}
-          {record.pointDifference !== null && ` · ${record.pointDifference} point difference (without overtime)`}
+          {t("club.games", { count: record.games })}
+          {record.pointDifference !== null && t("club.pointDifference", { diff: record.pointDifference })}
         </span>
       </div>
     </section>

@@ -32,7 +32,7 @@ SCHEMA = json.loads((test_site_data.SCHEMAS / "head-to-head.schema.json").read_t
 TOP = ["first_season", "first_season_label", "last_season", "last_season_label", "pairs"]
 PAIR = ["games", "clubs", "meetings"]
 SIDE = ["club", "wins", "average_points", "average_margin", "players"]
-MEETING = ["id", "season", "season_label", "game_code", "date", "round", "phase", "stage", "home", "away",
+MEETING = ["id", "season", "season_label", "game_code", "date", "round", "phase", "home", "away",
            "home_score", "away_score"]
 ROW = ["player", "games", "pir", "fantasy_points"]
 
@@ -120,38 +120,36 @@ def test_the_record_counts_every_played_meeting_of_the_loaded_seasons_wherever_i
     assert virtus["average_margin"] == pytest.approx(-partizan["average_margin"])
 
 
-def test_the_meetings_are_listed_newest_first_with_their_season_date_stage_and_score(season, monkeypatch, tmp_path):
+def test_the_meetings_are_listed_newest_first_with_their_season_date_round_phase_and_score(season, monkeypatch, tmp_path):
     meetings = written(season, monkeypatch, tmp_path, *EARLIER)["pairs"]["PAR-VIR"]["meetings"]
 
     for m in meetings:
         assert list(m) == MEETING
-    assert [(m["id"], m["season_label"], m["stage"]) for m in meetings] == [
-        ("E2026-149", "2026-27", "R15"),
-        ("E2024-300", "2024-25", "Playoffs"),
-        ("E2024-200", "2024-25", "R20"),
-        ("E2023-10", "2023-24", "R5"),
+    assert [(m["id"], m["season_label"], m["round"], m["phase"]) for m in meetings] == [
+        ("E2026-149", "2026-27", 15, "RS"),
+        ("E2024-300", "2024-25", meetings[1]["round"], "PO"),
+        ("E2024-200", "2024-25", 20, "RS"),
+        ("E2023-10", "2023-24", 5, "RS"),
     ]
     assert meetings[0] == {
         "id": "E2026-149", "season": "E2026", "season_label": "2026-27", "game_code": 149,
-        "date": "2026-12-03T20:00:00Z", "round": 15, "phase": "RS", "stage": "R15",
+        "date": "2026-12-03T20:00:00Z", "round": 15, "phase": "RS",
         "home": "VIR", "away": "PAR", "home_score": 83, "away_score": 89,
     }
     assert meetings[2] == {
         "id": "E2024-200", "season": "E2024", "season_label": "2024-25", "game_code": 200,
-        "date": "2025-01-20T19:30:00Z", "round": 20, "phase": "RS", "stage": "R20",
+        "date": "2025-01-20T19:30:00Z", "round": 20, "phase": "RS",
         "home": "PAR", "away": "VIR", "home_score": 90, "away_score": 85,
     }
 
 
-@pytest.mark.parametrize(
-    "phase, stage", [("RS", "R7"), ("PI", "Play-in"), ("PO", "Playoffs"), ("FF", "Final Four"), ("TS", "TS")],
-)
-def test_a_meeting_outside_the_regular_season_is_named_by_its_phase(season, monkeypatch, tmp_path, phase, stage):
+@pytest.mark.parametrize("phase", ["RS", "PI", "PO", "FF", "TS"])
+def test_a_meeting_carries_its_phase_and_round(season, monkeypatch, tmp_path, phase):
     earlier = loaded("E2025", [meeting("E2025", 5, 7, "ASV", "DUB", 70, 71, phase=phase, date="2026-01-02T18:00:00")])
 
     meetings = written(season, monkeypatch, tmp_path, earlier)["pairs"]["ASV-DUB"]["meetings"]
 
-    assert [(m["phase"], m["stage"]) for m in meetings] == [(phase, stage)]
+    assert [(m["phase"], m["round"]) for m in meetings] == [(phase, 7)]
 
 
 def test_a_pair_that_never_met_has_no_meetings_no_averages_and_no_player_rows(season, monkeypatch, tmp_path):

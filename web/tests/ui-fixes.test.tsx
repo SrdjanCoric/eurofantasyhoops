@@ -15,6 +15,7 @@ import { valueBoardProps } from "@/lib/value-board";
 import { clubProps, renderClub, text } from "./club-helpers";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData } from "./standings-helpers";
+import { writtenParts } from "./note-parts";
 
 // Weekdays are read in the visitor's zone; fix it so "Fri" in a test means Friday in Central Europe.
 const before = process.env.TZ;
@@ -41,7 +42,7 @@ function setStatus(d: SiteData, code: string, status: InjuryStatus) {
     return;
   }
   const club = d.players.find((p) => p.code === code)!.club;
-  d.injuries.entries.push({ player_code: code, club, status, note: "Test note.", reason: "none", injury_type: null, rounds: [15], source: { name: "Test", url: null, kind: "report" } });
+  d.injuries.entries.push({ player_code: code, club, status, note: "Test note.", note_parts: writtenParts("Test note.", status), reason: "none", injury_type: null, rounds: [15], source: { name: "Test", url: null, kind: "report" } });
 }
 
 /** Clears every injury so a test sets only the ones it means. */

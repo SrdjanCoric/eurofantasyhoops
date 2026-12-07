@@ -56,6 +56,7 @@ function withNewsPicture(dir: string, player: { code: string; name: string; club
         reason: "injury",
         injury_type: "Knee",
         note: "Knee injury. Out of round 17.",
+        note_parts: null,
         source: { name: "BasketNews", url: "https://basketnews.com/news-1.html" },
         image: picture,
         post_text: `🚨 ${player.name} is Out for round 17 — knee. Source: BasketNews`,

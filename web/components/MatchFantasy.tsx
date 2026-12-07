@@ -10,6 +10,8 @@ import { nextSort, ordered, type Sort } from "@/lib/player-career";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import ClubCrest from "./ClubCrest";
 import { MINUS } from "@/lib/minus";
+import { t, textParts } from "@/lib/text";
+import TextParts from "@/components/TextParts";
 
 type Key = "name" | "position" | "price" | "last5" | "season" | "difficulty" | "dvp";
 
@@ -17,18 +19,13 @@ type Key = "name" | "position" | "price" | "last5" | "season" | "difficulty" | "
 const shown = (key: Key) => SHOW_PREDICTIONS || key !== "difficulty";
 /** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
 const COLUMNS: { key: Key; label: string; title?: string }[] = [
-  { key: "name" as const, label: "Player" },
-  { key: "position" as const, label: "Pos" },
-  { key: "price" as const, label: "Price" },
-  { key: "last5" as const, label: "Fantasy pts last 5", title: "Fantasy points per game over his last 5 games" },
-  { key: "season" as const, label: "Fantasy pts season", title: "Fantasy points per game this season" },
-  {
-    key: "difficulty" as const,
-    label: "Player difficulty",
-    title:
-      "How hard this game is for him, from how many fantasy points the opponent gives up compared with an average opponent (1 is easiest); the % is the expected gap to his average",
-  },
-  { key: "dvp" as const, label: "Defence vs position", title: "Fantasy points the opponent allows to that position (#1 is the weakest defence)" },
+  { key: "name" as const, label: t("col.name") },
+  { key: "position" as const, label: t("injuries.col.pos") },
+  { key: "price" as const, label: t("injuries.col.price") },
+  { key: "last5" as const, label: t("match.fan.last5", { count: 5 }), title: t("match.fan.last5Title", { count: 5 }) },
+  { key: "season" as const, label: t("match.fan.season"), title: t("match.fan.seasonTitle") },
+  { key: "difficulty" as const, label: t("match.fan.difficulty"), title: t("match.fan.difficultyTitle") },
+  { key: "dvp" as const, label: t("match.dvp"), title: t("match.fan.dvpTitle") },
 ].filter((c) => shown(c.key));
 const PHONE_ORDER: Key[] = (["name", "price", "last5", "season", "difficulty", "dvp", "position"] as Key[]).filter(shown);
 
@@ -125,9 +122,7 @@ function Cell({ row, column }: { row: FantasyRow; column: Key }) {
           ) : (
             <>
               <b>{decimal(row.dvp.value)}</b>{" "}
-              <small>
-                #{row.dvp.rank} of {row.dvp.of}
-              </small>
+              <small>{t("roundPreview.rankOf", { rank: row.dvp.rank, ranked: row.dvp.of })}</small>
             </>
           )}
         </td>
@@ -140,19 +135,25 @@ function Coach({ coach }: { coach: CoachLine }) {
   if (coach === null) {
     return (
       <div className="coach">
-        <span>Coach</span> <span>{DASH}</span>
+        <span>{t("coaches.col.coach")}</span> <span>{DASH}</span>
       </div>
     );
   }
   const value = (shown: string | null) => (shown === null ? DASH : <b>{shown}</b>);
   return (
     <div className="coach">
-      <span>Coach</span> <b>{coach.name}</b> <span>{value(coach.credits)} cr</span> <span>{value(coach.points)} fantasy points per game</span>
+      <span>{t("coaches.col.coach")}</span> <b>{coach.name}</b>{" "}
+      <span>
+        <TextParts parts={textParts("roundPreview.credits", { credits: value(coach.credits) })} />
+      </span>{" "}
+      <span>
+        <TextParts parts={textParts("match.fan.coachPoints", { points: value(coach.points) })} />
+      </span>
       {coach.winChance !== null && (
         <>
           {" "}
           <span>
-            <b>{coach.winChance}</b> win chance
+            <TextParts parts={textParts("match.fan.winChance", { value: <b>{coach.winChance}</b> })} />
           </span>
         </>
       )}
@@ -160,7 +161,7 @@ function Coach({ coach }: { coach: CoachLine }) {
         <>
           {" "}
           <span>
-            <b>{coach.margin}</b> expected margin
+            <TextParts parts={textParts("match.fan.margin", { value: <b>{coach.margin}</b> })} />
           </span>
         </>
       )}

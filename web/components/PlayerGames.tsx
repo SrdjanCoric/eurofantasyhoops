@@ -4,6 +4,8 @@ import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { GAME_COLUMNS, NO_GAMES, nextGameSort, opponentText, sortGames, type GameSort, type GamesCardProps } from "@/lib/player-season";
 import { numberText, whole as signedWhole } from "@/lib/minus";
+import { t } from "@/lib/text";
+import { resultLetter } from "@/lib/standings";
 
 const whole = (value: number) => signedWhole(Math.round(value));
 /** What a cell shows when the export has no value for it. */
@@ -22,12 +24,12 @@ export default function PlayerGames({ rows, summary }: GamesCardProps) {
       summary={summary}
       title={
         <>
-          Game by game <span className="r">latest rounds</span>
+          {t("games.title")} <span className="r">{t("games.sub")}</span>
         </>
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">scroll for more</span>}
+      headExtra={<span className="cs">{t("games.scroll")}</span>}
       className="card"
     >
       {rows.length === 0 ? (
@@ -52,7 +54,7 @@ export default function PlayerGames({ rows, summary }: GamesCardProps) {
             <tbody>
               {sortGames(rows, sort).map((r) => (
                 <tr key={`${r.round}-${r.opponent}`}>
-                  <td>R{r.round}</td>
+                  <td>{t("round.short", { round: r.round })}</td>
                   <td style={{ textAlign: "left" }}>
                     <b>{opponentText(r)}</b>
                   </td>
@@ -66,8 +68,8 @@ export default function PlayerGames({ rows, summary }: GamesCardProps) {
                   <td>{whole(r.steals)}</td>
                   <td>{whole(r.blocks)}</td>
                   <td>{r.fantasy_points == null ? NONE : numberText(r.fantasy_points, 1)}</td>
-                  <td>{yesNo(r.won, "W", "L")}</td>
-                  <td>{yesNo(r.started, "Yes", "No")}</td>
+                  <td>{yesNo(r.won, resultLetter("W"), resultLetter("L"))}</td>
+                  <td>{yesNo(r.started, t("common.yes"), t("common.no"))}</td>
                   <td>{count(r.turnovers)}</td>
                   <td>{count(r.fouls)}</td>
                   <td>{count(r.fouls_drawn)}</td>

@@ -7,6 +7,7 @@ import { AccessTag, MemberLock, type Backdrop, type LockProps } from "@/componen
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { timeAgo } from "@/lib/injury-page";
 import { NO_ABSENCES, NO_PICKS, type AbsenceClub, type Pick, type PickList } from "@/lib/round-preview-cards";
+import { t } from "@/lib/text";
 
 function PickRow({ pick }: { pick: Pick }) {
   const value = (
@@ -32,7 +33,7 @@ function PickRow({ pick }: { pick: Pick }) {
   );
 }
 
-const PICKS_BACKDROP: Backdrop = { headings: ["Best player difficulty", "Softest defence vs position", "Value for credits"] };
+const PICKS_BACKDROP: Backdrop = { headings: [t("roundPreview.picks.difficulty"), t("roundPreview.picks.defence"), t("roundPreview.picks.value")] };
 
 /**
  * The card "For players": three pick lists side by side, each a collapsible section on a phone.
@@ -45,7 +46,7 @@ export function PicksCard({ lock, lists, view = SIGNED_OUT_VIEW }: { lock?: Lock
   return (
     <section className="card" data-access={lock?.access.level}>
       <div className="ch">
-        <h2 className="ct">For players</h2>
+        <h2 className="ct">{t("roundPreview.forPlayers")}</h2>
         {lock && <AccessTag level={lock.access.level} />}
       </div>
       {lists ? <PickLists lists={lists} /> : lock ? <MemberLock {...lock} backdrop={PICKS_BACKDROP} view={view} empty={none} /> : none}
@@ -89,12 +90,12 @@ export function AbsencesCard({ clubs, summary, updatedAt }: { clubs: AbsenceClub
       id="pv-absences"
       starts="closed"
       summary={summary}
-      title="Absences"
+      title={t("roundPreview.absences")}
       titleClassName="ct"
       headClassName="ch"
       headExtra={
         <a className="backlink" href="/injuries/">
-          Full injury report →
+          {t("roundPreview.fullReport")}
         </a>
       }
       className="card pv-absences"
@@ -130,7 +131,7 @@ export function AbsencesCard({ clubs, summary, updatedAt }: { clubs: AbsenceClub
           </CollapsibleSection>
         ))}
       </div>
-      {updated && <p className="foot">Updated {updated}.</p>}
+      {updated && <p className="foot">{t("injuries.updated", { ago: updated })}</p>}
     </CollapsibleSection>
   );
 }

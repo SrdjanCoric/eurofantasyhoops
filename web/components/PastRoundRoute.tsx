@@ -3,6 +3,7 @@ import PastRoundPage from "@/components/PastRoundPage";
 import { imageSrc } from "@/lib/images";
 import { pastRoundPageProps } from "@/lib/past-round-page";
 import { readSiteData } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 /** /round/<n>/ for a finished round, built from the site data. */
 export default function PastRoundRoute({ round }: { round: number }) {
@@ -14,7 +15,7 @@ export default function PastRoundRoute({ round }: { round: number }) {
       foldAll
       backlink={
         <a className="backlink" href="/">
-          ← Back to dashboard
+          {t("nav.back")}
         </a>
       }
     >

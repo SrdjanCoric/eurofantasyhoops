@@ -2,9 +2,10 @@
 // players/<slug>.json holds every percentile and grade; this module only labels, formats and
 // colours them.
 import type { CardStat } from "@/lib/player-page";
-import { NO_GAMES, signedOneDecimal } from "@/lib/player-season";
+import { signedOneDecimal } from "@/lib/player-season";
 import type { Player } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 export type Grade = "league_best" | "very_good" | "average" | "weak";
 export type StatEntry = { value: number | null; percentile: number | null; grade: Grade | null };
@@ -13,46 +14,46 @@ type Format = "one" | "two" | "signed";
 const GROUPS = [
   {
     id: "attack",
-    label: "Attack",
+    label: t("pct.attack"),
     rows: [
-      { key: "points", label: "Points" },
-      { key: "threes_made", label: "Threes made" },
-      { key: "free_throws_made", label: "Free throws made" },
-      { key: "three_pct", label: "Three-point %" },
+      { key: "points", label: t("stat.points") },
+      { key: "threes_made", label: t("pct.threesMade") },
+      { key: "free_throws_made", label: t("pct.ftMade") },
+      { key: "three_pct", label: t("pct.threePct") },
     ],
   },
   {
     id: "rebounding",
-    label: "Rebounding",
+    label: t("pct.rebounding"),
     rows: [
-      { key: "rebounds", label: "Rebounds" },
-      { key: "off_rebounds", label: "Offensive" },
-      { key: "def_rebounds", label: "Defensive" },
+      { key: "rebounds", label: t("stat.rebounds") },
+      { key: "off_rebounds", label: t("pct.offensive") },
+      { key: "def_rebounds", label: t("pct.defensive") },
     ],
   },
   {
     id: "playmaking",
-    label: "Playmaking",
+    label: t("pct.playmaking"),
     rows: [
-      { key: "assists", label: "Assists" },
-      { key: "assists_per_turnover", label: "Assists per turnover", format: "two" },
+      { key: "assists", label: t("stat.assists") },
+      { key: "assists_per_turnover", label: t("pct.astPerTov"), format: "two" },
     ],
   },
   {
     id: "defence",
-    label: "Defence",
+    label: t("pct.defence"),
     rows: [
-      { key: "steals", label: "Steals" },
-      { key: "blocks", label: "Blocks" },
+      { key: "steals", label: t("pct.steals") },
+      { key: "blocks", label: t("pct.blocks") },
     ],
   },
   {
     id: "efficiency",
-    label: "Efficiency",
+    label: t("pct.efficiency"),
     rows: [
       { key: "pir", label: "PIR" },
-      { key: "true_shooting_pct", label: "TS%" },
-      { key: "effective_fg_pct", label: "eFG%" },
+      { key: "true_shooting_pct", label: t("club.col.ts") },
+      { key: "effective_fg_pct", label: t("teamStat.col.efgPct") },
       { key: "plus_minus", label: "+/-", format: "signed" },
     ],
   },
@@ -64,22 +65,22 @@ export type StatPercentilesBlock = Record<StatKey, StatEntry>;
 // ---- Player statistics ----
 
 const GRADES: Record<Grade, { text: string; tag: string; bar: string }> = {
-  league_best: { text: "league best", tag: "tag-best", bar: "g-best" },
-  very_good: { text: "very good", tag: "tag-safe", bar: "g-good" },
-  average: { text: "average", tag: "tag-bal", bar: "g-mid" },
-  weak: { text: "weak", tag: "tag-boom", bar: "g-weak" },
+  league_best: { text: t("pct.grade.best"), tag: "tag-best", bar: "g-best" },
+  very_good: { text: t("pct.grade.veryGood"), tag: "tag-safe", bar: "g-good" },
+  average: { text: t("pct.grade.average"), tag: "tag-bal", bar: "g-mid" },
+  weak: { text: t("pct.grade.weak"), tag: "tag-boom", bar: "g-weak" },
 };
-export const NOT_RANKED_TAG = "not ranked";
+export const NOT_RANKED_TAG = t("pct.notRanked");
 
 /** The legend, weakest first, with each grade's colour token. */
 export const GRADE_LEGEND = [
-  { text: "Weak", color: "var(--red)" },
-  { text: "Average", color: "var(--amber)" },
-  { text: "Very good", color: "var(--green2)" },
-  { text: "League best", color: "var(--accent)" },
+  { text: t("pct.legend.weak"), color: "var(--red)" },
+  { text: t("pct.legend.average"), color: "var(--amber)" },
+  { text: t("pct.legend.veryGood"), color: "var(--green2)" },
+  { text: t("pct.legend.best"), color: "var(--accent)" },
 ];
 
-const PLURAL: Record<NonNullable<Player["position"]>, string> = { Guard: "guards", Forward: "forwards", Center: "centers" };
+const VS: Record<NonNullable<Player["position"]>, string> = { Guard: t("pct.vsGuards"), Forward: t("pct.vsForwards"), Center: t("pct.vsCenters") };
 
 export type StatRow = {
   label: string;
@@ -99,7 +100,8 @@ function formatted(value: number | null, format: Format) {
 
 /** `perGame` is the header band's PIR, PTS, REB, AST, MIN, GP; `position` is his players.json position. */
 export function statsCardProps(block: StatPercentilesBlock, perGame: CardStat[], position: Player["position"], games: number): StatsCardProps {
-  const tile = (label: string) => perGame.find((t) => t.label === label)!.value;
+  // The band starts PIR, PTS, REB.
+  const [pir, pts, reb] = perGame.map((stat) => stat.value);
   return {
     perGame,
     groups: GROUPS.map((g) => ({
@@ -115,7 +117,7 @@ export function statsCardProps(block: StatPercentilesBlock, perGame: CardStat[],
         };
       }),
     })),
-    vs: `Percentile vs ${position === null ? "all players" : PLURAL[position]}`,
-    summary: games === 0 ? NO_GAMES.replace(/\.$/, "") : `${tile("PIR")} PIR · ${tile("PTS")} PTS · ${tile("REB")} REB`,
+    vs: position === null ? t("pct.vsAll") : VS[position],
+    summary: games === 0 ? t("player.noGamesShort") : t("pct.summary", { pir, pts, reb }),
   };
 }

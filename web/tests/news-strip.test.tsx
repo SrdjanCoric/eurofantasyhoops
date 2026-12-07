@@ -54,6 +54,8 @@ function item(over: Partial<NewsItem> & Pick<NewsItem, "seen_at" | "player_code"
     reason: "injury",
     injury_type: "Knee",
     note: "Knee injury. Out of round 16.",
+    // The note as written: the parts path has its own tests.
+    note_parts: null,
     source: SOURCE,
     image: null,
     post_text: "A post line.",

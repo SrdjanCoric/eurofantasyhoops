@@ -44,6 +44,17 @@ export function signedText(value: Maybe, digits = 1, lang: Lang = "en"): string 
   return shown.startsWith(MINUS) || shown === decimalText(0, digits, lang) ? shown : `+${shown}`;
 }
 
+/** "1st", "22nd" in English; "1." elsewhere until the language tasks give each its own form. */
+export function ordinalText(n: number, lang: Lang = "en"): string {
+  if (lang !== "en") return `${n}.`;
+  const tens = n % 100;
+  if (tens >= 11 && tens <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+}
+
+/** A whole number with the language's thousands separator: "12,500", "12.500". */
+export const groupedText = (value: number, lang: Lang = "en") => value.toLocaleString(LOCALE[lang]);
+
 /** A percentage given as 0 to 100: "45%" in English, "45 %" in Spanish; MISSING when there is none. */
 export function percentText(value: Maybe, digits = 0, lang: Lang = "en"): string {
   if (value == null) return MISSING;
@@ -85,12 +96,48 @@ export function tipoffText(iso: string, lang: Lang = "en", timeZone?: string): s
   return `${part("weekday")} ${part("hour")}:${part("minute")}`;
 }
 
+/** "Thu 3 Dec 2026, 18:30": short weekday, day, short month, year and 24-hour time in `timeZone`. */
+export function fullTipoffText(iso: string, lang: Lang = "en", timeZone?: string): string {
+  const options: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short", year: "numeric", ...CLOCK };
+  if (lang !== "en") return local(iso, lang, timeZone, options);
+  const part = parts(iso, lang, timeZone, options);
+  return `${part("weekday")} ${part("day")} ${part("month")} ${part("year")}, ${part("hour")}:${part("minute")}`;
+}
+
+/** "16 Jan 2026": day, short month and year in `timeZone`. */
+export function dateYearText(iso: string, lang: Lang = "en", timeZone?: string): string {
+  const options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" };
+  if (lang !== "en") return local(iso, lang, timeZone, options);
+  const part = parts(iso, lang, timeZone, options);
+  return `${part("day")} ${part("month")} ${part("year")}`;
+}
+
+/** "3 Dec 2026, 18:40": day, short month, year and 24-hour time in `timeZone`. */
+export function dateYearClockText(iso: string, lang: Lang = "en", timeZone?: string): string {
+  const options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric", ...CLOCK };
+  if (lang !== "en") return local(iso, lang, timeZone, options);
+  const part = parts(iso, lang, timeZone, options);
+  return `${part("day")} ${part("month")} ${part("year")}, ${part("hour")}:${part("minute")}`;
+}
+
 /** "4 Dec": day and short month in `timeZone`. */
 export function dateText(iso: string, lang: Lang = "en", timeZone?: string): string {
   const options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
   if (lang !== "en") return local(iso, lang, timeZone, options);
   const part = parts(iso, lang, timeZone, options);
   return `${part("day")} ${part("month")}`;
+}
+
+/**
+ * A calendar day ("2026-12-05"): "5 Dec", or "5 Dec 2027" `withYear`. English months are their first
+ * three letters ("5 Sep"), as the injury notes always wrote them.
+ */
+export function calendarDayText(day: string, withYear: boolean, lang: Lang = "en"): string {
+  const options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}) };
+  const iso = `${day}T12:00:00Z`;
+  if (lang !== "en") return local(iso, lang, "UTC", options);
+  const month = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" }).format(new Date(iso));
+  return `${Number(day.slice(8, 10))} ${month}${withYear ? ` ${day.slice(0, 4)}` : ""}`;
 }
 
 /** "24 September 2026", "24 de septiembre de 2026": day, full month and year in `timeZone`. */

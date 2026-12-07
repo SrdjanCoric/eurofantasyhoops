@@ -4,6 +4,7 @@ import type { MatchClubRow, PlayerFixture, SiteData } from "@/lib/site-data";
 import { hintText } from "./hint-helpers";
 import { builtMatch, matchProps, renderMatch, SCHEDULED, text } from "./match-helpers";
 import { sampleData } from "./standings-helpers";
+import { noteParts, writtenParts } from "./note-parts";
 
 // These tests cover predictions, which the site hides; they keep the code tested for when they come back.
 vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
@@ -48,7 +49,7 @@ function listed(data: SiteData, statuses: [string, MatchClubRow["status"]][], ro
   for (const [code, status] of statuses) {
     if (status === null) continue;
     data.injuries.entries = data.injuries.entries.filter((e) => e.player_code !== code);
-    data.injuries.entries.push({ player_code: code, club: "OLY", status, note: "A note.", reason: "none", injury_type: null, rounds, source: { name: "Test", url: null, kind: "report" } });
+    data.injuries.entries.push({ player_code: code, club: "OLY", status, note: "A note.", note_parts: writtenParts("A note.", status, rounds), reason: "none", injury_type: null, rounds, source: { name: "Test", url: null, kind: "report" } });
   }
 }
 
@@ -127,6 +128,7 @@ describe("the Fantasy tab", () => {
         Object.assign(d.injuries.entries.find((e) => e.player_code === MONTERO)!, {
           reason: "injury",
           note: "Hamstring injury. On the injury report for round 15.",
+          note_parts: noteParts("unknown", [15], { reason: { kind: "injury", part: "hamstring" }, commented: true }),
         });
         d.matchClubs.clubs.OLY.players = [
           row(MONTERO, 13.9, 22.5, 22.23, "unknown"),

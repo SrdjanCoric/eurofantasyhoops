@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import InjuryNote from "@/components/InjuryNote";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { useScrollEdges } from "@/components/ScrollFade";
 import { usePhone } from "@/lib/fold";
@@ -76,7 +77,9 @@ export default function InjuryCard({ rows, statusOptions, clubOptions, summary }
                     </>
                   )}
                 </div>
-                <div className="inj-note small muted">{r.note}</div>
+                <div className="inj-note small muted">
+                  <InjuryNote sentences={r.note} />
+                </div>
                 <span className={`pill ${pill.style}`}>{pill.label}</span>
               </div>
               <ClubCrest abbreviation={r.club} src={r.crest} />

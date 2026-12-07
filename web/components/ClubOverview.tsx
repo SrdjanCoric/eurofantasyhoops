@@ -7,27 +7,28 @@ import { useTipoffZone } from "@/components/TipoffTime";
 import type { ClubPageProps, UpcomingRow } from "@/lib/club-page";
 import { CET_ZONE, centralEuropeanName, formatClock, formatDate } from "@/lib/fixtures";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
+import { AS_WRITTEN, t, textParts } from "@/lib/text";
+import TextParts from "@/components/TextParts";
 
 const matchHref = (id: string) => `/match/${id}/`;
 
 /** "10 Dec 19:00"; the date only when the hour is not confirmed; "TBC" with no date. */
 function tipoff(row: UpcomingRow, zone: string | undefined): string {
-  if (row.date === null) return "TBC";
+  if (row.date === null) return t("club.tbc");
   const day = formatDate(row.date, zone);
-  return row.hourConfirmed ? `${day} ${formatClock(row.date, zone)}` : day;
+  return row.hourConfirmed ? t("changes.when", { day, time: formatClock(row.date, zone) }) : day;
 }
 
 function zoneLabel(rows: UpcomingRow[], zone: string | undefined): string {
-  if (zone !== CET_ZONE) return "times in your time zone";
+  if (zone !== CET_ZONE) return t("club.timesLocal");
   const first = rows.find((r) => r.date !== null)?.date;
-  return `times are ${first ? centralEuropeanName(first) : "CET"}`;
+  return t("club.timesAre", { zone: first ? centralEuropeanName(first) : "CET" });
 }
 
 function upcomingSummary(rows: UpcomingRow[], zone: string | undefined): string {
   const next = rows[0];
-  if (!next) return "No games left this season";
-  const where = next.away ? `at ${next.opponent.name}` : `${next.opponent.name} at home`;
-  return `Next: ${where}, ${tipoff(next, zone)}`;
+  if (!next) return t("club.noGamesLeft");
+  return t(next.away ? "club.nextAway" : "club.nextHome", { club: next.opponent.name, time: tipoff(next, zone) });
 }
 
 function Upcoming({ rows }: { rows: UpcomingRow[] }) {
@@ -37,22 +38,28 @@ function Upcoming({ rows }: { rows: UpcomingRow[] }) {
       id="cl-upcoming"
       starts="open"
       summary={upcomingSummary(rows, zone)}
-      title="Upcoming games"
+      title={t("club.upcoming")}
       titleClassName="ct"
       headClassName="ch"
       headExtra={<span className="cs">{zoneLabel(rows, zone)}</span>}
       className="card tall up"
     >
       {rows.length === 0 ? (
-        <p className="empty-line">No games left this season.</p>
+        <p className="empty-line">{t("club.noGamesLeftSentence")}</p>
       ) : (
         <div className="list">
           {rows.map((r) => (
             <a className="lr" href={matchHref(r.id)} key={r.id}>
               <ClubCrest abbreviation={r.opponent.abbreviation} src={r.opponent.crest} size="md" />
               <span className="who2">
-                <span className="nm">{r.away ? `@ ${r.opponent.name}` : r.opponent.name}</span>
-                <span className="mt">{r.arena === null ? `R${r.round}` : `R${r.round} · ${r.arena}`}</span>
+                <span className="nm">{r.away ? t("roundPreview.atSign", { club: r.opponent.name }) : r.opponent.name}</span>
+                <span className="mt">
+                  {r.arena === null ? (
+                    t("round.short", { round: r.round })
+                  ) : (
+                    <TextParts parts={textParts("club.roundAt", { round: r.round, arena: <span {...{ [AS_WRITTEN]: "" }}>{r.arena}</span> })} />
+                  )}
+                </span>
               </span>
               <span className="val">{tipoff(r, zone)}</span>
               {SHOW_PREDICTIONS && r.level !== null && <span className={`fdr f${r.level}`}>{r.level}</span>}
@@ -62,13 +69,13 @@ function Upcoming({ rows }: { rows: UpcomingRow[] }) {
       )}
       {SHOW_PREDICTIONS && (
         <div className="legend cl-legend">
-          Difficulty
+          {t("roundPreview.col.level")}
           {[1, 2, 3, 4, 5].map((n) => (
             <span key={n} className={`fdr round f${n}`}>
               {n}
             </span>
           ))}
-          <span>1 easiest · 5 hardest</span>
+          <span>{t("roundPreview.legendScale")}</span>
         </div>
       )}
     </CollapsibleSection>
@@ -83,7 +90,7 @@ function Form({ bars, summary }: ClubPageProps["form"]) {
       summary={summary}
       title={
         <>
-          Form <span className="r">last 10</span>
+          {t("club.form")} <span className="r">{t("club.lastN", { count: 10 })}</span>
         </>
       }
       titleClassName="ct"
@@ -91,7 +98,7 @@ function Form({ bars, summary }: ClubPageProps["form"]) {
       className="card"
     >
       {bars.length === 0 ? (
-        <p className="empty-line">No games played yet.</p>
+        <p className="empty-line">{t("club.noGamesSentence")}</p>
       ) : (
         <div className="fbars">
           {bars.map((b) => (
@@ -102,7 +109,7 @@ function Form({ bars, summary }: ClubPageProps["form"]) {
                 {b.theirs}
               </span>
               <i />
-              <span className="rd">{`${b.away ? "@" : ""}R${b.round}`}</span>
+              <span className="rd">{t(b.away ? "club.formRoundAway" : "round.short", { round: b.round })}</span>
               <ClubCrest abbreviation={b.opponent.abbreviation} src={b.opponent.crest} size="sm" />
             </a>
           ))}
@@ -111,13 +118,13 @@ function Form({ bars, summary }: ClubPageProps["form"]) {
       <div className="legend cl-legend">
         <span>
           <i className="win" />
-          Win
+          {t("club.win")}
         </span>
         <span>
           <i className="loss" />
-          Loss
+          {t("club.loss")}
         </span>
-        <span>@ = away</span>
+        <span>{t("club.awayKey")}</span>
       </div>
     </CollapsibleSection>
   );
@@ -129,7 +136,7 @@ function Leaders({ rows, summary, minimum }: ClubPageProps["leaders"]) {
       id="cl-leaders"
       starts="closed"
       summary={summary}
-      title="Club leaders"
+      title={t("club.leaders")}
       titleClassName="ct"
       headClassName="ch"
       headExtra={<span className="cs">{minimum}</span>}
@@ -189,23 +196,23 @@ function Ratings({ tiles, summary }: ClubPageProps["ratings"]) {
       id="cl-ratings"
       starts="closed"
       summary={summary}
-      title="Team ratings"
+      title={t("club.teamRatings")}
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">rank in the league</span>}
+      headExtra={<span className="cs">{t("club.rankInLeague")}</span>}
       className="card wide"
     >
       <div className="tiles c4">
-        {tiles.map((t) => (
-          <div className="tile" key={t.label}>
-            <b className="acc">{t.value}</b>
+        {tiles.map((tile) => (
+          <div className="tile" key={tile.label}>
+            <b className="acc">{tile.value}</b>
             <span>
-              <Hint text={t.title}>{t.label}</Hint>
+              <Hint text={tile.title}>{tile.label}</Hint>
             </span>
           </div>
         ))}
       </div>
-      <p className="foot">Points per game, overtime included.</p>
+      <p className="foot">{t("club.ratingsFoot")}</p>
     </CollapsibleSection>
   );
 }
@@ -218,23 +225,23 @@ function TeamPir({ tiles, summary }: ClubPageProps["teamPir"]) {
       summary={summary}
       title={
         <>
-          Team PIR <span className="r">per game</span>
+          {t("club.teamPir")} <span className="r">{t("club.perGame")}</span>
         </>
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">rank among the clubs</span>}
+      headExtra={<span className="cs">{t("club.rankAmongClubs")}</span>}
       className="card full"
     >
       <div className="tiles c5">
-        {tiles.map((t) => (
-          <div className="tile" key={t.label}>
-            <b className="acc">{t.value}</b>
-            <span>{t.label}</span>
+        {tiles.map((tile) => (
+          <div className="tile" key={tile.label}>
+            <b className="acc">{tile.value}</b>
+            <span>{tile.label}</span>
           </div>
         ))}
       </div>
-      <p className="foot">Per game. Rank 1 = highest.</p>
+      <p className="foot">{t("club.pirFoot")}</p>
     </CollapsibleSection>
   );
 }

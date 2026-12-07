@@ -19,13 +19,8 @@ from typing import Callable, Iterable, Mapping
 from .club_pages import _when, game_id
 from .earlier_seasons import EarlierSeason
 from .gamelog import Line
-from .match_pages import PHASES
 from .models import Game, Player
 from .round_preview import _name_key
-
-
-def _stage(game: Game) -> str:
-    return f"R{game.round_number}" if game.phase == "RS" else PHASES.get(game.phase, game.phase)
 
 
 def _meeting(game: Game, label: Callable[[str], str], utc: Callable[[datetime], str]) -> dict:
@@ -37,7 +32,6 @@ def _meeting(game: Game, label: Callable[[str], str], utc: Callable[[datetime], 
         "date": utc(game.date) if game.date else None,
         "round": game.round_number,
         "phase": game.phase,
-        "stage": _stage(game),
         "home": game.home_code,
         "away": game.away_code,
         "home_score": game.home_score,

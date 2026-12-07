@@ -41,16 +41,22 @@ _BACK = (FIT, "expected")
 _SCHEMA = SCHEMAS / "news.schema.json"
 #: The item fields each run makes again; a previous file without them is still read.
 MADE_EACH_RUN = ("image", "post_text", "page_url")
+#: Item fields a previous file may lack because it was written before items carried them.
+ADDED_LATER = ("note_parts",)
 SITE = "https://eurofantasyhoops.com"
 _IS = {"out": "is Out", "doubtful": "is Doubtful", "gtd": "is a game-time decision"}
-_WHY = {"illness": "illness", "coach": "coach's decision"}
+_WHY = {
+    "illness": "illness", "coach": "coach's decision", "personal": "personal reasons",
+    "family": "family reasons", "rest": "rest", "suspension": "suspension",
+}
 
 
 def _previous_schema() -> dict:
-    """The published schema without :data:`MADE_EACH_RUN` among an item's required fields."""
+    """The published schema without :data:`MADE_EACH_RUN` and :data:`ADDED_LATER` among an item's
+    required fields."""
     schema = json.loads(_SCHEMA.read_text(encoding="utf-8"))
     item = schema["properties"]["items"]["items"]
-    item["required"] = [name for name in item["required"] if name not in MADE_EACH_RUN]
+    item["required"] = [name for name in item["required"] if name not in MADE_EACH_RUN + ADDED_LATER]
     return schema
 
 
@@ -146,6 +152,7 @@ def _item(now: str, player: dict, before: dict, after: dict, entry: dict | None,
         "reason": entry["reason"] if entry else None,
         "injury_type": entry["injury_type"] if entry else None,
         "note": entry["note"] if entry else None,
+        "note_parts": entry["note_parts"] if entry else None,
         "source": _source(entry) if entry else before["source"],
     }
 
@@ -178,6 +185,7 @@ def _made_each_run(item: dict, slugs: dict[str, str], club_names: dict[str, str]
     slug = slugs.get(item["player_code"])
     return {
         **{key: value for key, value in item.items() if key not in MADE_EACH_RUN},
+        "note_parts": item.get("note_parts"),
         "image": None,
         "post_text": post_text(item, club_names.get(item["club"], item["club"])),
         "page_url": None if slug is None else f"{SITE}/player/{slug}/",

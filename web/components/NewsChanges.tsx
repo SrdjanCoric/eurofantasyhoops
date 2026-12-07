@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
+import InjuryNote from "@/components/InjuryNote";
 import { ChangeTags, FollowX } from "@/components/NewsParts";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { CET_ZONE, formatClock, formatDay } from "@/lib/fixtures";
@@ -20,6 +21,8 @@ import {
 } from "@/lib/news-changes";
 import { stripItem, type NewsFeed, type NewsLookups } from "@/lib/news-strip";
 import type { NewsItem } from "@/lib/site-data";
+import { t, textParts } from "@/lib/text";
+import TextParts from "@/components/TextParts";
 
 function Row({ item, lookups, now, today, hidden }: { item: NewsItem; lookups: NewsLookups; now: number | null; today: boolean; hidden: boolean }) {
   const shown = stripItem(item, lookups);
@@ -27,7 +30,7 @@ function Row({ item, lookups, now, today, hidden }: { item: NewsItem; lookups: N
   return (
     <li className={`cr k-${changeKind(item)}${item.big ? " big" : ""}`} data-id={item.id} hidden={hidden}>
       <div className="cr-time">
-        <time dateTime={shown.seenAt} title={`${formatDay(shown.seenAt, zone)} ${formatClock(shown.seenAt, zone)}`}>
+        <time dateTime={shown.seenAt} title={t("changes.when", { day: formatDay(shown.seenAt, zone), time: formatClock(shown.seenAt, zone) })}>
           {formatClock(shown.seenAt, zone)}
         </time>
         {now !== null && today && <span className="cr-rel">{shortAgo(shown.seenAt, now)}</span>}
@@ -44,7 +47,7 @@ function Row({ item, lookups, now, today, hidden }: { item: NewsItem; lookups: N
           )}
           <span className="ni-club">
             <ClubCrest abbreviation={shown.club.code} src={shown.club.crest} size="sm" />
-            {shown.club.name ? `${shown.club.code} · ${shown.club.name}` : shown.club.code}
+            {shown.club.name ? t("changes.club", { code: shown.club.code, name: shown.club.name }) : shown.club.code}
           </span>
         </div>
       </div>
@@ -52,13 +55,13 @@ function Row({ item, lookups, now, today, hidden }: { item: NewsItem; lookups: N
         <ChangeTags item={shown} />
       </div>
       <p className="cr-why">
-        {shown.note}
+        {shown.note && <InjuryNote sentences={shown.note} />}
         {shown.source && (
           <>
             {shown.note && " "}
             {shown.source.url ? (
-              <a className="mt ni-src" href={shown.source.url} target="_blank" rel="noopener" title={`Source: ${shown.source.name} (opens in a new tab)`}>
-                Source
+              <a className="mt ni-src" href={shown.source.url} target="_blank" rel="noopener" title={t("news.sourceTitle", { name: shown.source.name })}>
+                {t("news.source")}
               </a>
             ) : (
               <span className="mt ni-src">{shown.source.name}</span>
@@ -71,14 +74,16 @@ function Row({ item, lookups, now, today, hidden }: { item: NewsItem; lookups: N
   );
 }
 
+const DAY_NAMES = { Today: t("changes.today"), Yesterday: t("changes.yesterday") };
+
 function Day({ group, filter, lookups, now }: { group: DayGroup; filter: ChangeFilter; lookups: NewsLookups; now: number | null }) {
   const passing = group.items.filter((item) => passesFilter(item, filter)).length;
   const count = changesText(passing);
   return (
     <div className="chg-day" hidden={passing === 0}>
       <h3 className="chg-dh">
-        <b>{group.name ?? group.date}</b>
-        <span>{group.name ? `${group.date} · ${count}` : count}</span>
+        <b>{group.name ? DAY_NAMES[group.name] : group.date}</b>
+        <span>{group.name ? t("changes.dayCount", { day: group.date, count }) : count}</span>
       </h3>
       <ol className="chg-list">
         {group.items.map((item) => (
@@ -101,10 +106,10 @@ export default function NewsChanges({ feed, lookups, now, hidden }: { feed: News
   const groups = now === null ? dayGroups(feed.items, CET_ZONE) : dayGroups(feed.items, undefined, now);
 
   return (
-    <section className="card flush chg" aria-label="Status changes" hidden={hidden}>
+    <section className="card flush chg" aria-label={t("changes.title")} hidden={hidden}>
       <div className="ch chg-hd">
         <h2 className="ct">
-          Status changes <span className="r">newest first</span>
+          <TextParts parts={textParts("changes.heading", { newest: <span className="r">{t("changes.newestFirst")}</span> })} />
         </h2>
       </div>
       {feed.items.length === 0 ? (
@@ -112,7 +117,7 @@ export default function NewsChanges({ feed, lookups, now, hidden }: { feed: News
       ) : (
         <>
           <div className="chg-filters">
-            <div className="chips" role="group" aria-label="Show">
+            <div className="chips" role="group" aria-label={t("changes.show")}>
               {FILTERS.map((f) => (
                 <button key={f.value} type="button" aria-pressed={filter === f.value} disabled={counts[f.value] === 0} onClick={() => setPicked(f.value)}>
                   {f.label} <span className="fc">{counts[f.value]}</span>

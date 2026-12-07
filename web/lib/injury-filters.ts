@@ -1,27 +1,29 @@
 // The injury page's quick views, filters and column sorting. Everything here works on the rows
 // already on the page; the state lives only while the page is open.
 import { nameKey } from "@/lib/all-players";
-import { COLUMNS, OUT_NEXT_ROUND, QUESTIONABLE, type InjuryPageRow } from "@/lib/injury-page";
+import { sentencesText } from "@/lib/injury-note";
+import { COLUMN_LABELS, COLUMNS, OUT_NEXT_ROUND, QUESTIONABLE, type InjuryPageRow } from "@/lib/injury-page";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { InjuryStatus } from "@/lib/site-data";
 import { shownValue } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 export type QuickView = "" | "next" | "q" | "long";
 export type PriceBand = "" | "lo" | "mid" | "hi";
 
 export const QUICK_VIEWS: { value: QuickView; label: string }[] = [
-  { value: "", label: "All" },
-  { value: "next", label: "Next round" },
-  { value: "q", label: "Questionable" },
-  { value: "long", label: "Long-term" },
+  { value: "", label: t("injuries.view.all") },
+  { value: "next", label: t("injuries.view.next") },
+  { value: "q", label: t("injuries.questionable") },
+  { value: "long", label: t("injuries.view.long") },
 ];
 export const POSITIONS = ["G", "F", "C"];
 export const PRICE_BANDS: { value: Exclude<PriceBand, "">; label: string }[] = [
-  { value: "lo", label: "≤ 7 cr" },
-  { value: "mid", label: "7–10 cr" },
-  { value: "hi", label: "10+ cr" },
+  { value: "lo", label: t("injuries.price.low", { most: 7 }) },
+  { value: "mid", label: t("injuries.price.mid", { least: 7, most: 10 }) },
+  { value: "hi", label: t("injuries.price.high", { least: 10 }) },
 ];
-export const NO_MATCH = "No player with an injury note matches these filters.";
+export const NO_MATCH = t("injuries.noMatch");
 
 export type InjuryFilters = {
   view: QuickView;
@@ -113,7 +115,7 @@ export function sortValue(row: InjuryPageRow, col: number): string | number | nu
     case "Status":
       return SERIOUSNESS.indexOf(row.status);
     case "Injury":
-      return text(row.note);
+      return text(sentencesText(row.note));
     case "Return":
       return text(row.back);
     case "Misses":
@@ -141,20 +143,22 @@ export function sortRows(rows: InjuryPageRow[], sort: Exclude<InjurySort, null>)
 
 /** "Sorted by price (high to low)", "player (A to Z)": the column's heading in lower case as in the mock-up. */
 export function sortLabel(sort: Exclude<InjurySort, null>): string {
-  const way = isText(sort.col) ? (sort.dir === "ascending" ? "A to Z" : "Z to A") : sort.dir === "ascending" ? "low to high" : "high to low";
-  return `${COLUMNS[sort.col].toLowerCase()} (${way})`;
+  const way = isText(sort.col)
+    ? t(sort.dir === "ascending" ? "sort.aToZ" : "sort.zToA")
+    : t(sort.dir === "ascending" ? "sort.lowToHigh" : "sort.highToLow");
+  return t("injuries.sortLabel", { column: COLUMN_LABELS[COLUMNS[sort.col]].toLowerCase(), way });
 }
 
-const col = (name: string) => COLUMNS.indexOf(name);
+const col = (name: (typeof COLUMNS)[number]) => COLUMNS.indexOf(name);
 
 /** The phone's Sort menu: "" keeps the club groups. */
 export const PHONE_SORTS: { value: string; label: string; sort: InjurySort }[] = [
-  { value: "", label: "Sort: by club", sort: null },
-  { value: "status", label: "Sort: status, most serious first", sort: { col: col("Status"), dir: "ascending" } },
-  { value: "price-down", label: "Sort: price, high to low", sort: { col: col("Price"), dir: "descending" } },
-  { value: "price-up", label: "Sort: price, low to high", sort: { col: col("Price"), dir: "ascending" } },
-  { value: "pir-down", label: "Sort: PIR, high to low", sort: { col: col("PIR"), dir: "descending" } },
-  { value: "next-up", label: SHOW_PREDICTIONS ? "Sort: easiest next game" : "Sort: next game, soonest first", sort: { col: col("Next game"), dir: "ascending" } },
+  { value: "", label: t("injuries.sort.club"), sort: null },
+  { value: "status", label: t("injuries.sort.status"), sort: { col: col("Status"), dir: "ascending" } },
+  { value: "price-down", label: t("injuries.sort.priceDown"), sort: { col: col("Price"), dir: "descending" } },
+  { value: "price-up", label: t("injuries.sort.priceUp"), sort: { col: col("Price"), dir: "ascending" } },
+  { value: "pir-down", label: t("injuries.sort.pirDown"), sort: { col: col("PIR"), dir: "descending" } },
+  { value: "next-up", label: SHOW_PREDICTIONS ? t("injuries.sort.easiest") : t("injuries.sort.next"), sort: { col: col("Next game"), dir: "ascending" } },
 ];
 
 /** The Sort menu's choice for a sort, or "" when the menu has no such choice. */

@@ -3,6 +3,7 @@ import type { PlayerHeaderProps } from "@/lib/player-page";
 import ClubCrest from "./ClubCrest";
 import NameWords, { longestWord } from "./NameWords";
 import PlayerCard from "./PlayerCard";
+import { AS_WRITTEN, t } from "@/lib/text";
 
 /** A word this long ("Papanikolaou") would not fit the phone name box at the full size. */
 const LONG_WORD = 11;
@@ -17,7 +18,7 @@ export default function PlayerHeader({
 }: PlayerHeaderProps) {
   const long = longestWord(name) >= LONG_WORD;
   return (
-    <section className="phero pband" aria-label="Player summary">
+    <section className="phero pband" aria-label={t("player.summaryLabel")}>
       <PlayerCard {...card} />
       <div className="info">
         <div className="name">
@@ -32,14 +33,14 @@ export default function PlayerHeader({
           <span className="club">
             <ClubCrest abbreviation={clubAbbreviation} src={crest} />
             {clubName}
-            {left && <small className="left-club">left</small>}
+            {left && <small className="left-club">{t("player.left")}</small>}
           </span>
           <span className="pos">{position}</span>
         </div>
         <div className="facts">
-          {facts.map(({ label, value, wide }) => (
+          {facts.map(({ label, value, wide, asWritten }) => (
             <div key={label} className={wide ? "fact wide" : "fact"}>
-              <b>{value}</b>
+              <b {...(asWritten ? { [AS_WRITTEN]: "" } : {})}>{value}</b>
               <span>{label}</span>
             </div>
           ))}

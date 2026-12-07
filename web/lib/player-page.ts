@@ -64,6 +64,7 @@ import { shotZonesProps, type ShotZonesProps } from "@/lib/shot-zones";
 import { siteDataDir, type OnOffFile, type ShotsFile, type SiteData } from "@/lib/site-data";
 import { teammatesProps, type TeammatesProps } from "@/lib/teammates";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 /** The profile block of players/<slug>.json (see player.schema.json). */
 export type PlayerProfile = {
@@ -136,7 +137,7 @@ export type PlayerCardProps = {
   back: CardStat[];
 };
 
-export type Fact = { label: string; value: string; wide?: boolean };
+export type Fact = { label: string; value: string; wide?: boolean; /** The value is a name from the data, shown as written. */ asWritten?: boolean };
 
 export type PlayerHeaderProps = {
   name: string;
@@ -178,15 +179,15 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
     status: tableStatus(listed?.status),
     statusHint: statusHint(listed),
     facts: [
-      { label: "Position", value: position },
-      { label: "Age", value: whole(p.age) },
-      { label: "Height (cm)", value: whole(p.height_cm) },
-      { label: "Weight (kg)", value: whole(p.weight_kg) },
-      { label: "Jersey", value: player.shirt_number === null ? MISSING : `#${player.shirt_number}` },
-      { label: "Country", value: p.country ?? MISSING, wide: true },
-      { label: "Games", value: whole(p.games) },
-      { label: "Price (credits)", value: oneDecimal(p.credits) },
-      { label: "Season", value: season },
+      { label: t("player.fact.position"), value: position },
+      { label: t("player.fact.age"), value: whole(p.age) },
+      { label: t("player.fact.height"), value: whole(p.height_cm) },
+      { label: t("player.fact.weight"), value: whole(p.weight_kg) },
+      { label: t("player.fact.jersey"), value: player.shirt_number === null ? MISSING : `#${player.shirt_number}` },
+      { label: t("player.fact.country"), value: p.country ?? MISSING, wide: true, asWritten: p.country !== null },
+      { label: t("career.games"), value: whole(p.games) },
+      { label: t("player.kpi.price"), value: oneDecimal(p.credits) },
+      { label: t("career.col.season"), value: season },
       { label: "PIR", value: pir },
       { label: "PTS", value: pts },
     ],
@@ -214,7 +215,7 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
         { label: "REB", value: reb },
         { label: "AST", value: oneDecimal(p.assists) },
         { label: "MIN", value: oneDecimal(p.minutes) },
-        { label: "GP", value: whole(p.games) },
+        { label: t("club.col.gp"), value: whole(p.games) },
       ],
     },
   };

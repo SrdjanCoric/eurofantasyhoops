@@ -2,8 +2,9 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
-import { chartRounds, chartSummary, roundRange, SLOT_COLOURS, type Shown } from "@/lib/compare";
+import { chartRounds, chartSummary, roundRange, roundSpan, SLOT_COLOURS, type Shown } from "@/lib/compare";
 import { numberText, whole } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 /** Room around the plot, in pixels: left for the value axis, bottom for the round labels. */
 const L = 30;
@@ -55,21 +56,21 @@ function Lines({ shown }: { shown: Shown[] }) {
       className="chart"
       id="cmp-chart"
       role="img"
-      aria-label={`Fantasy points per round for the players shown, ${roundRange(rounds).replace("–", " to ")}`}
+      aria-label={t("compare.chartLabel", { rounds: roundSpan(rounds) })}
       viewBox={`0 0 ${w} ${h}`}
     >
-      {ticks.map((t) => (
-        <g key={t}>
-          <line className={t === 0 ? "gl zero" : "gl"} x1={L} x2={w - R} y1={y(t)} y2={y(t)} />
-          <text className="ax" x={L - 8} y={y(t) + 4} textAnchor="end">
-            {whole(t)}
+      {ticks.map((tick) => (
+        <g key={tick}>
+          <line className={tick === 0 ? "gl zero" : "gl"} x1={L} x2={w - R} y1={y(tick)} y2={y(tick)} />
+          <text className="ax" x={L - 8} y={y(tick) + 4} textAnchor="end">
+            {whole(tick)}
           </text>
         </g>
       ))}
       {rounds.map((r, i) =>
         (n - 1 - i) % step ? null : (
           <text key={r} className="ax rl" x={x(i)} y={h - 6} textAnchor="middle">
-            R{r}
+            {t("round.short", { round: r })}
           </text>
         ),
       )}
@@ -91,7 +92,7 @@ function Lines({ shown }: { shown: Shown[] }) {
             {s.player.stats.by_round.map((r, i) =>
               r.points === null ? null : (
                 <circle key={r.round} className="dot" cx={x(i).toFixed(1)} cy={y(r.points).toFixed(1)} r="3.4" style={{ stroke: colour }}>
-                  <title>{`${s.player.surname}, R${r.round}: ${numberText(r.points, 1)}`}</title>
+                  <title>{t("compare.dot", { name: s.player.surname, round: r.round, points: numberText(r.points, 1) })}</title>
                 </circle>
               ),
             )}
@@ -111,19 +112,19 @@ export default function CompareChart({ shown }: { shown: Shown[] }) {
       summary={chartSummary(shown)}
       title={
         <>
-          Fantasy points by round <span className="r">{roundRange(chartRounds(shown))}</span>
+          {t("compare.chartTitle")} <span className="r">{roundRange(chartRounds(shown))}</span>
         </>
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">one line per player</span>}
+      headExtra={<span className="cs">{t("compare.chartHead")}</span>}
       className="card"
     >
       <div className="legend" id="cmp-legend">
         {shown.map((s) => (
           <span key={s.slot} data-for={s.slot}>
             <i style={{ background: SLOT_COLOURS[s.slot - 1] }} />
-            {s.player.surname} <span className="num">last 3: {numberText(s.player.stats.last3, 1)}</span>
+            {s.player.surname} <span className="num">{t("compare.last3", { points: numberText(s.player.stats.last3, 1) })}</span>
           </span>
         ))}
       </div>

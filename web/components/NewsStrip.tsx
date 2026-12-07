@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ClubCrest from "@/components/ClubCrest";
+import InjuryNote from "@/components/InjuryNote";
 import { ChangeTags, FollowX } from "@/components/NewsParts";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { CET_ZONE, formatClock, formatDay } from "@/lib/fixtures";
@@ -60,7 +61,9 @@ function Item({ item, now }: { item: StripItem; now: number | null }) {
       <p className="ni-why">
         {item.note && (
           <>
-            <span className="ni-note">{item.note}</span>{" "}
+            <span className="ni-note">
+              <InjuryNote sentences={item.note} />
+            </span>{" "}
           </>
         )}
         {item.source &&

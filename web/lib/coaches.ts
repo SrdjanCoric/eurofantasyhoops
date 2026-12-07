@@ -5,6 +5,7 @@ import { nameKey } from "@/lib/all-players";
 import { numberText } from "@/lib/minus";
 import type { SiteData } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
+import { t } from "@/lib/text";
 
 type Image = (file: string | null) => string | null;
 
@@ -30,11 +31,11 @@ export type CoachKey = "coach" | "club" | "credits" | "points" | "perCredit";
 export type CoachSort = { key: CoachKey; direction: "ascending" | "descending" };
 
 export const COACH_LABELS: Record<CoachKey, string> = {
-  coach: "Coach",
-  club: "Club",
-  credits: "Credits",
-  points: "Fantasy pts",
-  perCredit: "Pts/cr",
+  coach: t("coaches.col.coach"),
+  club: t("injuries.col.club"),
+  credits: t("coaches.col.credits"),
+  points: t("coaches.col.points"),
+  perCredit: t("coaches.col.perCredit"),
 };
 export const COACH_DESKTOP: CoachKey[] = ["coach", "club", "credits", "points", "perCredit"];
 /** The numbers come before the club on a phone, so Pts/cr shows before the table scrolls sideways. */

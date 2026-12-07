@@ -28,14 +28,15 @@ import {
   type RoundPreviewPageProps,
 } from "@/lib/round-preview-page";
 import type { RoundNav as RoundLinks } from "@/lib/round-pages";
+import { AS_WRITTEN, t } from "@/lib/text";
 
 const clubHref = (club: PreviewClub) => `/club/${club.code.toLowerCase()}/`;
 
 function TitleCard({ round, nav }: { round: number | null; nav?: RoundLinks }) {
   return (
     <section className="card pv-title">
-      <div className="eyebrow">EuroLeague · Preview</div>
-      <h1 className="h1">{round === null ? "Round preview" : `Round preview: Round ${round}`}</h1>
+      <div className="eyebrow">{t("roundPreview.eyebrow")}</div>
+      <h1 className="h1">{round === null ? t("preview.title") : t("roundPreview.titleRound", { round })}</h1>
       {round === null && <p className="pv-none">{NO_ROUND}</p>}
       {nav && <RoundNav {...nav} />}
     </section>
@@ -43,7 +44,7 @@ function TitleCard({ round, nav }: { round: number | null; nav?: RoundLinks }) {
 }
 
 /** A game as a row: the tip-off and, under it, `note` (the venue unless given). */
-function GameRow({ game, zone, note = game.venue }: { game: PreviewGame; zone: string | undefined; note?: string | null }) {
+function GameRow({ game, zone, note }: { game: PreviewGame; zone: string | undefined; note?: string }) {
   return (
     <a className="gm" href={`/match/${game.id}/`}>
       <span className="side">
@@ -52,7 +53,7 @@ function GameRow({ game, zone, note = game.venue }: { game: PreviewGame; zone: s
       </span>
       <span className="mid">
         <span>{formatGameTime(game.date, zone)}</span>
-        {note !== null && <small>{note}</small>}
+        {note !== undefined ? <small>{note}</small> : game.venue !== null && <small {...{ [AS_WRITTEN]: "" }}>{game.venue}</small>}
       </span>
       <span className="side r">
         <span className="nm">{game.away.name}</span>
@@ -64,8 +65,8 @@ function GameRow({ game, zone, note = game.venue }: { game: PreviewGame; zone: s
 
 function Badge({ home, legend = false }: { home: boolean; legend?: boolean }) {
   return (
-    <span className="ha" title={legend ? undefined : home ? "Home" : "Away"}>
-      {home ? "H" : "A"}
+    <span className="ha" title={legend ? undefined : home ? t("roundPreview.home") : t("roundPreview.away")}>
+      {home ? t("roundPreview.homeShort") : t("roundPreview.awayShort")}
     </span>
   );
 }
@@ -117,18 +118,18 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
         </table>
       </div>
       <div className="legend pv-legend">
-        Difficulty
+        {t("roundPreview.col.level")}
         {[1, 2, 3, 4, 5].map((n) => (
           <Circle key={n} level={n} />
         ))}
-        <span>1 easiest · 5 hardest</span>
+        <span>{t("roundPreview.legendScale")}</span>
         <span>
           <Badge home legend />
-          home
+          {t("roundPreview.legendHome")}
         </span>
         <span>
           <Badge home={false} legend />
-          away
+          {t("roundPreview.legendAway")}
         </span>
       </div>
     </>
@@ -163,7 +164,7 @@ export default function RoundPreviewPage({
         id="pv-games"
         starts="open"
         summary={gamesSummary(games, zone)}
-        title="Games of the round"
+        title={t("roundPreview.games")}
         titleClassName="ct"
         headClassName="ch"
         headExtra={<span className="cs">{gamesSubheading(games.length, zone)}</span>}
@@ -180,15 +181,14 @@ export default function RoundPreviewPage({
           id="pv-difficulty"
           starts="closed"
           summary={difficultySummary(difficulty)}
-          title="Opponent difficulty by team"
+          title={t("roundPreview.difficulty")}
           titleClassName="ct"
           headClassName="ch"
-          headExtra={<span className="cs">click a column to sort</span>}
+          headExtra={<span className="cs">{t("roundPreview.clickToSort")}</span>}
           className="card pv-difficulty"
         >
           <p className="small muted pv-intro">
-            Difficulty runs from 1 to 5 (1 is the easiest opponent). Win chance and expected margin in points are from each
-            team&apos;s side. Sorted from the easiest opponent.
+            {t("roundPreview.difficultyIntro")}
           </p>
           <DifficultyTable rows={difficulty} />
         </CollapsibleSection>
@@ -200,13 +200,13 @@ export default function RoundPreviewPage({
           id="pv-key"
           starts="closed"
           summary={keyGamesSummary(keyGames)}
-          title="Key games"
+          title={t("roundPreview.keyGames")}
           titleClassName="ct"
           headClassName="ch"
           className="card pv-key"
         >
           <p className="small muted pv-intro">
-            First the games where both teams are in the top eight, then the closest games by expected margin. Three at most.
+            {t("roundPreview.keyGamesIntro")}
           </p>
           <div className="list gap">
             {keyGames.map((k) => (

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { GRADE_LEGEND, NOT_RANKED_TAG, type StatsCardProps } from "@/lib/player-percentiles";
+import { t } from "@/lib/text";
 
 /**
  * The player page's "Player statistics" card: the per-game band, then one button group's rows of
@@ -15,24 +16,24 @@ export default function PlayerStatistics({ perGame, groups, vs, summary }: Stats
       id="pl-stats"
       starts="closed"
       summary={summary}
-      title="Player statistics"
+      title={t("stats.title")}
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">season averages</span>}
+      headExtra={<span className="cs">{t("stats.head")}</span>}
       className="card pl-stats"
     >
       <div className="hero perf">
-        <h3 className="ct">Per game</h3>
+        <h3 className="ct">{t("stats.perGame")}</h3>
         <div className="facts">
-          {perGame.map((t) => (
-            <div key={t.label} className="fact">
-              <b>{t.value}</b>
-              <span>{t.label}</span>
+          {perGame.map((stat) => (
+            <div key={stat.label} className="fact">
+              <b>{stat.value}</b>
+              <span>{stat.label}</span>
             </div>
           ))}
         </div>
       </div>
-      <div className="seg" role="group" aria-label="Statistic group">
+      <div className="seg" role="group" aria-label={t("stats.group")}>
         {groups.map((g) => (
           <button key={g.id} type="button" aria-pressed={g.id === shown} onClick={() => setShown(g.id)}>
             {g.label}

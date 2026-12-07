@@ -8,6 +8,7 @@ import { usePhone } from "@/lib/fold";
 import type { BoxCounts, BoxRow, BoxScoreCard, MadeAttempted } from "@/lib/match-page";
 import { nextSort, ordered, type Sort } from "@/lib/player-career";
 import ClubCrest from "./ClubCrest";
+import { t } from "@/lib/text";
 
 type Key =
   | "name"
@@ -31,24 +32,24 @@ type Key =
 
 /** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
 const COLUMNS: { key: Key; label: string; title?: string }[] = [
-  { key: "name", label: "Player" },
-  { key: "seconds", label: "Min" },
-  { key: "points", label: "Pts" },
-  { key: "two", label: "2P" },
+  { key: "name", label: t("col.name") },
+  { key: "seconds", label: t("club.col.min") },
+  { key: "points", label: t("club.col.pts") },
+  { key: "two", label: t("box.col.two") },
   { key: "three", label: "3P" },
   { key: "ft", label: "FT" },
-  { key: "rebounds", label: "Reb" },
-  { key: "off_rebounds", label: "OReb" },
-  { key: "def_rebounds", label: "DReb" },
-  { key: "assists", label: "Ast" },
-  { key: "steals", label: "Stl" },
+  { key: "rebounds", label: t("club.col.reb") },
+  { key: "off_rebounds", label: t("box.col.oreb") },
+  { key: "def_rebounds", label: t("box.col.dreb") },
+  { key: "assists", label: t("club.col.ast") },
+  { key: "steals", label: t("club.col.stl") },
   { key: "turnovers", label: "TO" },
-  { key: "blocks", label: "Blk" },
-  { key: "fouls", label: "PF" },
-  { key: "fouls_drawn", label: "FD" },
+  { key: "blocks", label: t("club.col.blk") },
+  { key: "fouls", label: t("box.col.pf") },
+  { key: "fouls_drawn", label: t("box.col.fd") },
   { key: "plusMinus", label: "+/−" },
   { key: "pir", label: "PIR" },
-  { key: "fpt", label: "Fantasy pts", title: "The fantasy game's own scores" },
+  { key: "fpt", label: t("coaches.col.points"), title: t("box.col.fptTitle") },
 ];
 const PHONE_ORDER: Key[] = [
   ...["name", "fpt", "pir", "points", "seconds", "two", "three", "ft", "rebounds", "off_rebounds", "def_rebounds"],
@@ -132,8 +133,8 @@ function PlayerCell({ row, column }: { row: BoxRow; column: Key }) {
             {row.starter && (
               <>
                 {" "}
-                <small className="starter" title="Starter">
-                  S
+                <small className="starter" title={t("box.starter")}>
+                  {t("box.starterShort")}
                 </small>
               </>
             )}
@@ -158,7 +159,7 @@ function PlayerCell({ row, column }: { row: BoxRow; column: Key }) {
 function TeamCell({ team, column }: { team: BoxCounts; column: Key }) {
   switch (column) {
     case "name":
-      return <td>Team</td>;
+      return <td>{t("box.team")}</td>;
     case "seconds":
     case "fpt":
       return <td />;
@@ -182,7 +183,7 @@ export default function MatchBoxScore({ card }: { card: BoxScoreCard }) {
       title={
         <>
           <ClubCrest abbreviation={card.club.abbr} src={card.club.crest} />
-          {`${card.club.name} box score`}
+          {t("box.title", { club: card.club.name })}
         </>
       }
       titleClassName="ct"
@@ -190,7 +191,7 @@ export default function MatchBoxScore({ card }: { card: BoxScoreCard }) {
       className={card.rows === null ? "card box" : "card flush box"}
     >
       {card.rows === null || card.team === null ? (
-        <p className="small muted mt-note">The box score has not arrived yet.</p>
+        <p className="small muted mt-note">{t("box.notYet")}</p>
       ) : (
         <div className="tw">
           <table className="dt plain box">
@@ -222,7 +223,7 @@ export default function MatchBoxScore({ card }: { card: BoxScoreCard }) {
               </tr>
             </tfoot>
           </table>
-          <p className="small muted mt-note">Team row: the league&apos;s team total.</p>
+          <p className="small muted mt-note">{t("box.teamRow")}</p>
         </div>
       )}
     </CollapsibleSection>

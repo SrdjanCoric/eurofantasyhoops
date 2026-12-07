@@ -15,6 +15,7 @@ import {
 } from "@/lib/club-page";
 import { usePhone } from "@/lib/fold";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 const DASH = "–";
 
@@ -29,10 +30,10 @@ export default function ClubFactors({ rows, summary }: ClubPageProps["factors"])
       id="cl-factors"
       starts="closed"
       summary={summary}
-      title="Rebounds, fouls and free throws"
+      title={t("club.factors")}
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">per-game averages · all teams</span>}
+      headExtra={<span className="cs">{t("club.factorsHead")}</span>}
       className="card flush cl-factors"
     >
       <div className="tw">
@@ -71,7 +72,7 @@ export default function ClubFactors({ rows, summary }: ClubPageProps["factors"])
         </table>
       </div>
       <p className="foot">
-        <a href="/about/#team-factors">What these mean →</a>
+        <a href="/about/#team-factors">{t("club.whatTheseMean")}</a>
       </p>
     </CollapsibleSection>
   );

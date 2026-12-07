@@ -496,6 +496,8 @@ def test_a_roster_row_that_counts_another_clubs_games_is_recounted_and_its_numbe
 def injury_entry(**fields) -> dict:
     entry = {
         "player_code": "P1", "club": "IST", "status": "out", "note": "Knee injury. Back in round 18.",
+        "note_parts": injury_list.note_parts("out", [16], False, reason="injury", injury_type="Knee",
+                                             expected_return=injury_list.Return(round=18)),
         "rounds": [16], "open_ended": False, "reason": "injury", "injury_type": "Knee",
         "expected_return": {"round": 18, "round_to": None, "date": None, "date_to": None, "at_least": False,
                             "season_over": False},
@@ -561,6 +563,8 @@ def test_an_injury_value_with_no_source_words_is_dropped_and_the_note_gives_the_
     entry = files["injuries.json"]["entries"][0]
     assert (entry["reason"], entry["injury_type"], entry["expected_return"]) == ("none", None, None)
     assert entry["note"] == "Knee sprain, return in Round 18"
+    # The site writes the note from its parts: the source's own words, nothing else.
+    assert entry["note_parts"] == injury_list.note_parts("out", [16], False, own_note="Knee sprain, return in Round 18")
     page = files["injury-page.json"]["rows"][0]
     assert (page["return"], page["return_to"], page["misses"], page["misses_to"]) == (None, None, "unknown", None)
 

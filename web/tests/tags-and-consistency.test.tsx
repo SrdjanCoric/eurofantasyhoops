@@ -16,6 +16,7 @@ import { FOUR, compareProps, editEntry, renderCompare, WRIGHT } from "./compare-
 import { fakeMedia } from "./fold-helpers";
 import { sampleData } from "./standings-helpers";
 import { layoutHtml, parse, squash } from "./text-page-helpers";
+import { noteParts, writtenParts } from "./note-parts";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/about/" }));
 
@@ -38,7 +39,7 @@ function setStatus(d: SiteData, code: string, status: InjuryStatus) {
     return;
   }
   const club = d.players.find((p) => p.code === code)!.club;
-  d.injuries.entries.push({ player_code: code, club, status, note: "Test note.", reason: "none", injury_type: null, rounds: [15], source: { name: "Test", url: null, kind: "report" } });
+  d.injuries.entries.push({ player_code: code, club, status, note: "Test note.", note_parts: writtenParts("Test note.", status), reason: "none", injury_type: null, rounds: [15], source: { name: "Test", url: null, kind: "report" } });
 }
 
 /** The text of every element after the linked name in a name cell's `.who`. */
@@ -59,6 +60,7 @@ describe("the all-players table's name cell", () => {
         Object.assign(data.injuries.entries.find((x) => x.player_code === e)!, {
           reason: "coach",
           note: "Coach's decision. On the injury report for round 15.",
+          note_parts: noteParts("unknown", [15], { reason: { kind: "coach" }, commented: true }),
         });
         data.allPlayers.players.forEach((r) => (r.small_sample = r.code === a || r.code === c));
         for (const r of data.allPlayers.players.slice(0, 4)) r.consistency = "safe";

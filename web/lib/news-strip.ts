@@ -2,6 +2,7 @@
 // written by `elfantasy site-data`; this module only picks the recent ones, looks up the player's
 // page, photo and the club's crest, and labels the tags.
 import { statusPill } from "@/lib/injury-card";
+import { itemNote, type NoteSentence } from "@/lib/injury-note";
 import { smallPhoto } from "@/lib/player-image";
 import { playerHref } from "@/lib/round-cards";
 import type { Club, NewsData, NewsItem, NewsStatus, Player } from "@/lib/site-data";
@@ -64,7 +65,7 @@ export type StripItem = {
   club: NewsClub;
   from: Tag;
   to: Tag;
-  note: string | null;
+  note: NoteSentence[] | null;
   source: { name: string; url: string | null } | null;
   /** "alert": a big item going to Out, Doubtful or Game-time decision; "back": a big Back item; null: plain. */
   tone: "alert" | "back" | null;
@@ -83,7 +84,7 @@ export function stripItem(item: NewsItem, lookups: NewsLookups): StripItem {
     club: lookups.clubs[item.club] ?? { code: item.club, crest: null, name: null },
     from: oldTag(item.from),
     to: back ? BACK_TAG : statusPill(item.to as Exclude<NewsStatus, "fit">),
-    note: item.note ?? (back ? BACK_NOTE : null),
+    note: itemNote(item) ?? (back ? [[BACK_NOTE]] : null),
     source: item.source,
     tone: item.big ? (back ? "back" : "alert") : null,
   };

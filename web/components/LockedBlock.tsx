@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { lockMessage, loginHref, SIGNED_OUT, tagText, type BlockAccess, type LockLevel, type LockMessage, type Visitor } from "@/lib/access";
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
+import { t } from "@/lib/text";
 
 /**
  * What the blurred backdrop shows: the block's column headings, null where a heading would carry a
@@ -107,8 +108,8 @@ function Frame({
   );
 }
 
-export const LOADING = "Loading…";
-export const NO_DATA = "No data for this yet.";
+export const LOADING = t("common.loading");
+export const NO_DATA = t("common.noData");
 export const loadFailed = (label: string) => `Couldn't load ${label}.`;
 
 /** The lock box of a visitor whose session ran out and could not be refreshed. */

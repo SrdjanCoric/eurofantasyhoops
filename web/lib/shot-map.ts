@@ -2,6 +2,8 @@
 // half court, the filters, the summary lines and the situation table. Every count comes from the
 // Python export; this module only places, filters and formats.
 import type { ShotsFile, ShotSituation } from "@/lib/site-data";
+import { t } from "@/lib/text";
+import { percentText } from "@/lib/format-language";
 
 /** The court's drawing space: 100 units for the 15 m width, the baseline at the top. */
 export const COURT = { width: 100, depth: 78.5, basketAcross: 50, basketDown: 10.5, cmPerUnit: 15 } as const;
@@ -11,23 +13,23 @@ export type ShotMark = { cx: number; cy: number; r: number; made: boolean; three
 
 export type ShotFilter = "all" | "made" | "miss" | "two" | "three";
 export const SHOT_FILTERS: { id: ShotFilter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "made", label: "Makes" },
-  { id: "miss", label: "Misses" },
-  { id: "two", label: "Twos" },
-  { id: "three", label: "Threes" },
+  { id: "all", label: t("shots.all") },
+  { id: "made", label: t("shots.makes") },
+  { id: "miss", label: t("shots.misses") },
+  { id: "two", label: t("shots.twos") },
+  { id: "three", label: t("shots.threes") },
 ];
 
 const SITUATION_LABELS: Record<ShotSituation["situation"], string> = {
-  half_court: "Half court",
-  fast_break: "Fast break",
-  second_chance: "Second chance",
-  off_turnover: "Off turnovers",
+  half_court: t("shots.halfCourt"),
+  fast_break: t("shots.fastBreak"),
+  second_chance: t("shots.secondChance"),
+  off_turnover: t("shots.offTurnover"),
 };
 
-export const SHOT_LEGEND_NOTE = "free throws not shown · court shown to just past the three-point line";
-export const SITUATION_NOTE = "One basket can count in two rows.";
-export const NO_SHOTS_SEASON = "No shots recorded this season.";
+export const SHOT_LEGEND_NOTE = t("shots.legendNote");
+export const SITUATION_NOTE = t("shots.situationNote");
+export const NO_SHOTS_SEASON = t("shots.noneSeason");
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const hundredths = (value: number) => Math.round(value * 100) / 100;
@@ -60,10 +62,15 @@ const percent = (made: number, shots: number) => Math.round((made / shots) * 100
 
 /** "117 shots · 69 made · 59% · 139 points" for the shots shown, or "No shots". */
 export function shotSummary(marks: Pick<ShotMark, "made" | "three">[]): string {
-  if (marks.length === 0) return "No shots";
+  if (marks.length === 0) return t("shots.none");
   const made = marks.filter((m) => m.made);
   const points = made.reduce((sum, m) => sum + (m.three ? 3 : 2), 0);
-  return `${marks.length} shots · ${made.length} made · ${percent(made.length, marks.length)}% · ${points} points`;
+  return t("shots.summary", {
+    shots: t("shots.mapCount", { count: marks.length }),
+    made: made.length,
+    percent: percentText(percent(made.length, marks.length)),
+    points,
+  });
 }
 
 export type ShotMapProps = {
@@ -97,7 +104,10 @@ export function shotMapProps(file: ShotsFile, season: string): ShotMapProps {
     marks,
     unplaced,
     situations: file.situations.map((r) => ({ label: SITUATION_LABELS[r.situation], baskets: r.baskets, points: r.points })),
-    unplacedLine: unplaced.length > 0 ? `${unplaced.length} without a position: counted above, not on the map.` : null,
-    foldSummary: all.length === 0 ? "No shots recorded" : `${all.length} shots · ${percent(made, all.length)}% made`,
+    unplacedLine: unplaced.length > 0 ? t("shots.unplaced", { count: unplaced.length }) : null,
+    foldSummary:
+      all.length === 0
+        ? t("shots.noneRecorded")
+        : t("shots.fold", { shots: t("shots.mapCount", { count: all.length }), percent: percentText(percent(made, all.length)) }),
   };
 }

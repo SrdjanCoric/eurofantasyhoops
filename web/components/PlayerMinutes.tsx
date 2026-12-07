@@ -1,6 +1,7 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import Tiles from "@/components/Tiles";
 import type { MinutesCardProps } from "@/lib/player-cards";
+import { t } from "@/lib/text";
 
 const CHIP = { up: "cs up-t", down: "cs dn-t" } as const;
 
@@ -11,7 +12,7 @@ export default function PlayerMinutes({ tiles, chip, summary }: MinutesCardProps
       id="pl-minutes"
       starts="closed"
       summary={summary}
-      title="Minutes"
+      title={t("player.minutes")}
       titleClassName="ct"
       headClassName="ch"
       headExtra={chip === null ? undefined : <span className={chip.tone ? CHIP[chip.tone] : "cs"}>{chip.text}</span>}

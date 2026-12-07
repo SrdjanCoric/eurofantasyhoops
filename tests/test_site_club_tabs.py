@@ -117,23 +117,23 @@ def test_the_entries_are_the_clubs_own_by_status_then_name_a_to_z():
 
 
 @pytest.mark.parametrize(
-    "status, expected_return, text",
+    "status, expected_return, applies",
     [
-        ("out", back(season_over=True), "Rest of the season"),
-        ("expected", back(season_over=True), "Rest of the season"),
-        ("expected", back(round=16), "Expected in round 15"),
-        ("expected", None, "Expected in round 15"),
-        ("out", back(round=18), "Applies to R15"),
-        ("out", None, "Applies to R15"),
-        ("doubtful", back(date="2026-12-20"), "Applies to R15"),
-        ("not_in_squad", None, "Applies to R15"),
-        ("unknown", None, "Applies to R15"),
+        ("out", back(season_over=True), {"kind": "season_over", "round": 15}),
+        ("expected", back(season_over=True), {"kind": "season_over", "round": 15}),
+        ("expected", back(round=16), {"kind": "expected", "round": 15}),
+        ("expected", None, {"kind": "expected", "round": 15}),
+        ("out", back(round=18), {"kind": "round", "round": 15}),
+        ("out", None, {"kind": "round", "round": 15}),
+        ("doubtful", back(date="2026-12-20"), {"kind": "round", "round": 15}),
+        ("not_in_squad", None, {"kind": "round", "round": 15}),
+        ("unknown", None, {"kind": "round", "round": 15}),
     ],
 )
-def test_the_applies_to_text_follows_the_first_matching_row(status, expected_return, text):
+def test_which_round_it_applies_to_follows_the_first_matching_row(status, expected_return, applies):
     rows = listed([injury("P1", "MAD", status, expected_return)], {"P1": "One"})
 
-    assert rows == [{"player_code": "P1", "applies": text}]
+    assert rows == [{"player_code": "P1", "applies": applies}]
 
 
 @pytest.mark.parametrize("expected_return", [back(season_over=True), None])
@@ -158,7 +158,7 @@ def test_the_command_lists_each_clubs_entries_with_its_next_round(season, tmp_pa
         own = sorted(e["player_code"] for e in entries if e["club"] == code and e["player_code"] in known)
         assert sorted(r["player_code"] for r in club["injuries"]) == own
         n = rounds[code]
-        assert all(r["applies"] in ("Rest of the season", f"Expected in round {n}", f"Applies to R{n}")
+        assert all(r["applies"]["kind"] in ("season_over", "expected", "round") and r["applies"]["round"] == n
                    for r in club["injuries"])
 
 
@@ -198,5 +198,5 @@ def test_the_committed_sample_agrees_with_its_standings_and_injury_list():
     for code, club in pages.items():
         own = {e["player_code"] for e in entries if e["club"] == code and e["player_code"] in players}
         assert {r["player_code"] for r in club["injuries"]} == own
-        assert all(r["applies"] in ("Rest of the season", f"Expected in round {rounds[code]}", f"Applies to R{rounds[code]}")
+        assert all(r["applies"]["kind"] in ("season_over", "expected", "round") and r["applies"]["round"] == rounds[code]
                    for r in club["injuries"])

@@ -5,6 +5,7 @@ import PlayerPhoto from "@/components/PlayerPhoto";
 import { searchPlayers, type ComparePlayer, type Slots } from "@/lib/compare";
 import { usePhone } from "@/lib/fold";
 import { SearchIcon } from "./icons";
+import { t } from "@/lib/text";
 
 /**
  * A search box that lists up to eight players whose name matches, best first, leaving out the ones
@@ -64,7 +65,7 @@ export default function CompareSearch({
       <input
         id={id}
         type="search"
-        placeholder={short && phone ? "Search" : "Search by name…"}
+        placeholder={short && phone ? t("filters.searchShort") : t("injuries.search.placeholder")}
         aria-label={label}
         autoComplete="off"
         role="combobox"
@@ -84,7 +85,7 @@ export default function CompareSearch({
         onKeyDown={onKeyDown}
       />
       {results.length > 0 && (
-        <ul className="sugg" role="listbox" id={listId} aria-label="Players">
+        <ul className="sugg" role="listbox" id={listId} aria-label={t("search.players")}>
           {results.map((p, i) => (
             <li
               key={p.code}
@@ -102,7 +103,7 @@ export default function CompareSearch({
                 <small>
                   {p.club.shortName}
                   {p.position ? ` · ${p.position}` : ""}
-                  {p.club.left ? " · left" : ""}
+                  {p.club.left ? ` · ${t("players.left")}` : ""}
                 </small>
               </span>
             </li>

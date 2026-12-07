@@ -2,19 +2,20 @@ import type { CSSProperties } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { DASH, NOT_RANKED, quickRead, rankBars, rankHeading, rankSummary, SLOT_COLOURS, type Shown } from "@/lib/compare";
+import { t } from "@/lib/text";
 
 /** The "Quick read" card: four tiles, each naming one shown player. Shown with two players or more. */
 export function QuickRead({ shown }: { shown: Shown[] }) {
   return (
     <section className="card" id="cmp-quick">
       <div className="ch">
-        <h2 className="ct">Quick read</h2>
+        <h2 className="ct">{t("compare.quickRead")}</h2>
       </div>
       <div className="tiles">
-        {quickRead(shown).map((t) => (
-          <div className="tile" key={t.label}>
-            <b>{t.surname}</b>
-            <span>{t.label}</span>
+        {quickRead(shown).map((tile) => (
+          <div className="tile" key={tile.label}>
+            <b>{tile.surname}</b>
+            <span>{tile.label}</span>
           </div>
         ))}
       </div>
@@ -27,7 +28,7 @@ export default function CompareRanks({ shown, rankedPlayers }: { shown: Shown[];
   return (
     <div id="cmp-ranks">
       <div className="rowbar">
-        <h2 className="h2">How each player ranks in the league</h2>
+        <h2 className="h2">{t("compare.ranks")}</h2>
         <span className="cs push">{rankHeading(rankedPlayers)}</span>
       </div>
       <div className="slots pc">
@@ -48,7 +49,7 @@ export default function CompareRanks({ shown, rankedPlayers }: { shown: Shown[];
               }
               titleLevel={3}
               headClassName="pc-head"
-              headExtra={<span className="cs">{[p.position, p.club.abbreviation, p.club.left && "left"].filter(Boolean).join(" · ")}</span>}
+              headExtra={<span className="cs">{[p.position, p.club.abbreviation, p.club.left && t("players.left")].filter(Boolean).join(" · ")}</span>}
               className="card"
             >
               {bars ? (

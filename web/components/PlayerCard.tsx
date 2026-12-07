@@ -5,6 +5,7 @@ import { reducedMotion } from "@/lib/fold";
 import type { PlayerCardProps } from "@/lib/player-page";
 import ClubCrest from "./ClubCrest";
 import PlayerPhoto from "./PlayerPhoto";
+import { AS_WRITTEN, t } from "@/lib/text";
 
 const TILT = ["--tx", "--ty", "--sc"];
 
@@ -36,7 +37,7 @@ export default function PlayerCard(card: PlayerCardProps) {
       className="pcard flip"
       type="button"
       aria-pressed={back}
-      aria-label={`Player card for ${card.name}. Turn to the ${back ? "front" : "back"}.`}
+      aria-label={t(back ? "player.card.toFront" : "player.card.toBack", { name: card.name })}
       onClick={() => setBack((b) => !b)}
       onPointerMove={lean}
       onPointerLeave={settle}
@@ -53,8 +54,15 @@ export default function PlayerCard(card: PlayerCardProps) {
               <PlayerPhoto name={card.name} src={card.photo} />
             </span>
             <span className="pc-bot">
-              {card.firstNames !== null && <span className="fn">{card.firstNames}</span>}
-              <span className="ln2">{card.surname}</span>
+              {/* The name parts come from his own file, as written. */}
+              {card.firstNames !== null && (
+                <span className="fn" {...{ [AS_WRITTEN]: "" }}>
+                  {card.firstNames}
+                </span>
+              )}
+              <span className="ln2" {...{ [AS_WRITTEN]: "" }}>
+                {card.surname}
+              </span>
               <span className="st">
                 {card.front.map(({ label, value }) => (
                   <b key={label}>
@@ -66,17 +74,18 @@ export default function PlayerCard(card: PlayerCardProps) {
             </span>
           </span>
           <span className="pc-face pc-back">
-            <span className="pb-s">Season {card.season}</span>
+            <span className="pb-s">{t("player.card.season", { season: card.season })}</span>
             <span className="pb-n">{card.name}</span>
             <span className="pb-c">
               {card.club}
               {card.left && (
                 <>
                   {" "}
-                  <small className="left-club">left</small>
+                  <small className="left-club">{t("player.left")}</small>
                 </>
               )}
-              {` · ${card.country}`}
+              {" · "}
+              <span {...{ [AS_WRITTEN]: "" }}>{card.country}</span>
             </span>
             <span className="pb-g">
               {card.back.map(({ label, value }) => (

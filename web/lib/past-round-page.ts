@@ -6,10 +6,11 @@ import { smallPhoto } from "@/lib/player-image";
 import { AWARDS } from "@/lib/round-awards";
 import { roundNav, type RoundNav } from "@/lib/round-pages";
 import type { SiteData } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
-export const NOT_PLAYED = "Not played";
-export const NO_WINNER = "No winner";
-export const noPrices = (round: number) => `No prices recorded for round ${round}.`;
+export const NOT_PLAYED = t("pastRound.notPlayed");
+export const NO_WINNER = t("pastRound.noWinner");
+export const noPrices = (round: number) => t("pastRound.noPrices", { round });
 
 export type ResultClub = { code: string; name: string; abbr: string; crest: string | null };
 export type ResultGame = { id: string; home: ResultClub; away: ResultClub; score: [number, number] | null };
@@ -94,10 +95,10 @@ export function pastRoundPageProps(data: SiteData, round: number, image: (file: 
     awards,
     value,
     summaries: {
-      results: `${games.filter((g) => g.score !== null).length} of ${games.length} games played`,
-      top: first ? `${first.name} ${first.fantasyPoints}` : "No player",
-      awards: mvp.winners.length > 0 ? `MVP: ${mvp.winners.map((w) => w.name).join(", ")}` : `MVP: ${NO_WINNER}`,
-      value: value ? `${value[0].name} ${value[0].ratio}` : noPrices(round),
+      results: t("pastRound.played", { played: games.filter((g) => g.score !== null).length, count: games.length }),
+      top: first ? t("roundPreview.pickSummary", { name: first.name, value: first.fantasyPoints }) : t("pastRound.noPlayer"),
+      awards: t("pastRound.mvp", { winners: mvp.winners.length > 0 ? mvp.winners.map((w) => w.name).join(", ") : NO_WINNER }),
+      value: value ? t("roundPreview.pickSummary", { name: value[0].name, value: value[0].ratio }) : noPrices(round),
     },
   };
 }

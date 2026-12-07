@@ -3,6 +3,7 @@ import Hint from "@/components/Hint";
 import NameWords from "@/components/NameWords";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { tableGroups, type Shown, type TableCell } from "@/lib/compare";
+import { t } from "@/lib/text";
 
 function Cell({ cell }: { cell: TableCell }) {
   if (cell.kind === "next") {
@@ -17,7 +18,7 @@ function Cell({ cell }: { cell: TableCell }) {
 
 /** The row headings' hover (long-press on a phone) texts, by label. */
 const ROW_TITLES: Record<string, string> = {
-  Consistency: "How far his PIR swings from game to game (±, its standard deviation); it needs 5 games",
+  [t("compare.consistency")]: t("compare.consistencyTitle"),
 };
 
 /** A surname word this long may break near its middle with a hyphen on a phone, where four columns share the screen. */
@@ -33,7 +34,7 @@ export default function CompareTable({ shown, season }: { shown: Shown[]; season
           <table className="dt sticky cmp" id="compare-table" data-nosort="">
             <thead>
               <tr>
-                <th scope="col">Per game, season {season}</th>
+                <th scope="col">{t("compare.perGameSeason", { season })}</th>
                 {shown.map((s) => (
                   <th scope="col" key={s.slot}>
                     <span className="who" title={s.player.name}>

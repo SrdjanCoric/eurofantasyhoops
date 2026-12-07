@@ -7,6 +7,7 @@ import { SHOW_PREDICTIONS } from "./predictions";
 import { seasonChip } from "./season";
 import type { CompareData, CompareEntry, CompareNext, ComparePercentileKey, InjuryEntry, SiteData } from "./site-data";
 import { numberText, shownValue as readShown } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 export const SLOTS = 4;
 export const SEARCH_LIMIT = 8;
@@ -128,7 +129,10 @@ const one = fixed(1);
 
 /** "206 cm · 102 kg"; an unknown part is left out. */
 export function bioLine(p: ComparePlayer): string {
-  const parts = [p.stats.height_cm === null ? null : `${p.stats.height_cm} cm`, p.stats.weight_kg === null ? null : `${p.stats.weight_kg} kg`];
+  const parts = [
+    p.stats.height_cm === null ? null : t("unit.cm", { value: p.stats.height_cm }),
+    p.stats.weight_kg === null ? null : t("unit.kg", { value: p.stats.weight_kg }),
+  ];
   return parts.filter(Boolean).join(" · ");
 }
 
@@ -164,22 +168,22 @@ type Stat = { label: string; best: Best; value: (p: ComparePlayer) => number | n
 
 const pct = (v: number | null) => (v === null ? DASH : `${numberText(v, 1)}%`);
 const FANTASY: Stat[] = [
-  { label: "Credits", best: "min", value: (p) => p.stats.credits, text: one },
-  { label: "Fantasy points per game", best: "max", value: (p) => p.stats.fantasy_points, text: one },
-  { label: "Last 3 games", best: "max", value: (p) => p.stats.last3, text: one },
-  { label: "Last 5 games", best: "max", value: (p) => p.stats.last5, text: one },
-  { label: "Fantasy points per credit", best: "max", value: (p) => p.stats.points_per_credit, text: fixed(2) },
-  { label: "Picked by", best: "max", value: (p) => p.stats.ownership_pct, text: pct },
+  { label: t("stat.credits"), best: "min", value: (p) => p.stats.credits, text: one },
+  { label: t("stat.fantasyPerGame"), best: "max", value: (p) => p.stats.fantasy_points, text: one },
+  { label: t("stat.lastGames", { count: 3 }), best: "max", value: (p) => p.stats.last3, text: one },
+  { label: t("stat.lastGames", { count: 5 }), best: "max", value: (p) => p.stats.last5, text: one },
+  { label: t("stat.fantasyPerCredit"), best: "max", value: (p) => p.stats.points_per_credit, text: fixed(2) },
+  { label: t("stat.pickedBy"), best: "max", value: (p) => p.stats.ownership_pct, text: pct },
 ];
 const PER_GAME: Stat[] = [
-  { label: "Minutes", best: "max", value: (p) => p.stats.minutes, text: one },
+  { label: t("stat.minutes"), best: "max", value: (p) => p.stats.minutes, text: one },
   { label: "PIR", best: "max", value: (p) => p.stats.pir, text: one },
-  { label: "Points", best: "max", value: (p) => p.stats.points, text: one },
-  { label: "Rebounds", best: "max", value: (p) => p.stats.rebounds, text: one },
-  { label: "Assists", best: "max", value: (p) => p.stats.assists, text: one },
-  { label: "Steals", best: "max", value: (p) => p.stats.steals, text: one },
-  { label: "Blocks", best: "max", value: (p) => p.stats.blocks, text: one },
-  { label: "Turnovers", best: "min", value: (p) => p.stats.turnovers, text: one },
+  { label: t("stat.points"), best: "max", value: (p) => p.stats.points, text: one },
+  { label: t("stat.rebounds"), best: "max", value: (p) => p.stats.rebounds, text: one },
+  { label: t("stat.assists"), best: "max", value: (p) => p.stats.assists, text: one },
+  { label: t("stat.steals"), best: "max", value: (p) => p.stats.steals, text: one },
+  { label: t("stat.blocks"), best: "max", value: (p) => p.stats.blocks, text: one },
+  { label: t("stat.turnovers"), best: "min", value: (p) => p.stats.turnovers, text: one },
 ];
 
 /**
@@ -202,14 +206,14 @@ function statRow(stat: Stat, shown: Shown[]): TableRow {
   };
 }
 
-export const nextText = (next: CompareNext, opponent: string) => `${next.home ? "vs" : "at"} ${opponent}`;
+export const nextText = (next: CompareNext, opponent: string) => t(next.home ? "game.vs" : "game.at", { club: opponent });
 
 /** The comparison table's groups and rows for the shown players, in slot order. */
 export function tableGroups(shown: Shown[]): TableGroup[] {
   const round = compareRound(shown);
   const next = shown.map((s) => nextIn(s.player, round));
   const nextRow: TableRow = {
-    label: "Next opponent",
+    label: t("compare.nextOpponent"),
     cells: shown.map((s, i) => {
       const n = next[i];
       return n ? { kind: "next", text: nextText(n, s.player.nextOpponent!), level: SHOW_PREDICTIONS ? n.difficulty : null } : { kind: "text", text: DASH };
@@ -218,14 +222,14 @@ export function tableGroups(shown: Shown[]): TableGroup[] {
     best: bestCells(next.map((n) => n?.difficulty ?? null), SHOW_PREDICTIONS ? "min" : null),
   };
   const consistency: TableRow = {
-    label: "Consistency",
-    cells: shown.map((s) => ({ kind: "text", text: s.player.stats.spread === null ? DASH : `±${one(s.player.stats.spread)}` })),
+    label: t("compare.consistency"),
+    cells: shown.map((s) => ({ kind: "text", text: s.player.stats.spread === null ? DASH : t("compare.spread", { value: one(s.player.stats.spread) }) })),
     best: shown.map(() => false),
   };
   return [
-    { title: "Fantasy", rows: FANTASY.map((stat) => statRow(stat, shown)) },
-    { title: "Per game", rows: PER_GAME.map((stat) => statRow(stat, shown)) },
-    { title: round === null ? "Next round" : `Round ${round}`, rows: [nextRow, consistency] },
+    { title: t("compare.group.fantasy"), rows: FANTASY.map((stat) => statRow(stat, shown)) },
+    { title: t("compare.group.perGame"), rows: PER_GAME.map((stat) => statRow(stat, shown)) },
+    { title: round === null ? t("compare.group.nextRound") : t("round.long", { round }), rows: [nextRow, consistency] },
   ];
 }
 
@@ -238,7 +242,15 @@ export function roundRange(rounds: number[]): string {
   if (rounds.length === 0) return "";
   const first = rounds[0];
   const last = rounds[rounds.length - 1];
-  return first === last ? `R${first}` : `R${first}–R${last}`;
+  return first === last ? t("round.short", { round: first }) : t("injuries.back.range", { first, last });
+}
+
+/** "R3 to R14" for the chart's spoken label; "R3" for one round. */
+export function roundSpan(rounds: number[]): string {
+  if (rounds.length === 0) return "";
+  const first = rounds[0];
+  const last = rounds[rounds.length - 1];
+  return first === last ? t("round.short", { round: first }) : t("compare.roundSpan", { first, last });
 }
 
 /** "<Surname> best at <score>": the highest single-round score among the shown players, the lower slot on a tie. */
@@ -249,12 +261,12 @@ export function chartSummary(shown: Shown[]): string {
       if (r.points !== null && (best === null || r.points > best.points)) best = { surname: s.player.surname, points: r.points };
     }
   }
-  return best ? `${best.surname} best at ${numberText(best.points, 1)}` : "";
+  return best ? t("compare.chartSummary", { name: best.surname, points: numberText(best.points, 1) }) : "";
 }
 
 export type Tile = { label: string; surname: string };
 
-type QuickTile = { label: string; best: "max" | "min"; value: (p: ComparePlayer) => number | null };
+type QuickTile = { label: string; best: "max" | "min"; value: (p: ComparePlayer) => number | null; predicted?: boolean };
 
 /** The quick-read tiles: the shown player with the best value for each, the lower slot on a tie; a
  * tile with no value for any shown player is left out. Values compare as the table prints them.
@@ -262,37 +274,37 @@ type QuickTile = { label: string; best: "max" | "min"; value: (p: ComparePlayer)
 export function quickRead(shown: Shown[]): Tile[] {
   const round = compareRound(shown);
   const all: QuickTile[] = [
-    { label: "Most fantasy points per game", best: "max", value: (p) => roundedValue(FANTASY[1], p) },
-    { label: "Most points per credit", best: "max", value: (p) => roundedValue(FANTASY[4], p) },
-    { label: "Hottest last 3 games", best: "max", value: (p) => roundedValue(FANTASY[2], p) },
-    { label: "Easiest next opponent", best: "min", value: (p) => nextIn(p, round)?.difficulty ?? null },
+    { label: t("compare.quick.points"), best: "max", value: (p) => roundedValue(FANTASY[1], p) },
+    { label: t("compare.quick.perCredit"), best: "max", value: (p) => roundedValue(FANTASY[4], p) },
+    { label: t("compare.quick.hottest"), best: "max", value: (p) => roundedValue(FANTASY[2], p) },
+    { label: t("compare.quick.easiest"), best: "min", value: (p) => nextIn(p, round)?.difficulty ?? null, predicted: true },
   ];
-  const tiles = all.filter((t) => SHOW_PREDICTIONS || t.label !== "Easiest next opponent");
-  return tiles.flatMap((t) => {
+  const tiles = all.filter((tile) => SHOW_PREDICTIONS || !tile.predicted);
+  return tiles.flatMap((tile) => {
     const winner = bestCells(
-      shown.map((s) => t.value(s.player)),
-      t.best,
+      shown.map((s) => tile.value(s.player)),
+      tile.best,
     ).indexOf(true);
-    return winner === -1 ? [] : [{ label: t.label, surname: shown[winner].player.surname }];
+    return winner === -1 ? [] : [{ label: tile.label, surname: shown[winner].player.surname }];
   });
 }
 
 export type RankBar = { label: string; value: number | null; low: boolean; defence: boolean };
 
 const RANK_BARS: { key: ComparePercentileKey; label: string }[] = [
-  { key: "fantasy_points", label: "Fantasy points" },
-  { key: "points_per_credit", label: "Points per credit" },
-  { key: "points", label: "Scoring" },
-  { key: "rebounds", label: "Rebounds" },
-  { key: "assists", label: "Assists" },
-  { key: "steals_blocks", label: "Steals + blocks" },
-  { key: "minutes", label: "Minutes" },
+  { key: "fantasy_points", label: t("stat.fantasyPoints") },
+  { key: "points_per_credit", label: t("compare.rank.perCredit") },
+  { key: "points", label: t("compare.rank.scoring") },
+  { key: "rebounds", label: t("stat.rebounds") },
+  { key: "assists", label: t("stat.assists") },
+  { key: "steals_blocks", label: t("compare.rank.stealsBlocks") },
+  { key: "minutes", label: t("stat.minutes") },
 ];
 
 /** A bar under this uses the mock-up's "low" style. */
 export const LOW_BAR = 30;
 
-export const NOT_RANKED = "Not enough games for a league rank yet.";
+export const NOT_RANKED = t("compare.notRanked");
 
 /** His seven bars, or null when he has no league rank (not ranked, or no other ranked player). */
 export function rankBars(p: ComparePlayer): RankBar[] | null {
@@ -309,11 +321,11 @@ export function rankBars(p: ComparePlayer): RankBar[] | null {
 const pctText = (v: number | null) => (v === null ? DASH : String(v));
 
 export const rankSummary = (p: ComparePlayer) =>
-  `Fantasy points ${pctText(p.stats.percentiles.fantasy_points)} · per credit ${pctText(p.stats.percentiles.points_per_credit)}`;
+  t("compare.rankSummary", { points: pctText(p.stats.percentiles.fantasy_points), perCredit: pctText(p.stats.percentiles.points_per_credit) });
 
 export const rankHeading = (ranked: number) =>
-  `0 = lowest, 100 = highest · against the ${ranked} players with at least five games and ten minutes a game`;
+  t("compare.rankHeading", { count: ranked });
 
 /** "Remove a player (×) to free a slot." when full, else "Search to fill an empty slot." */
 export const slotCount = (used: number) =>
-  used === SLOTS ? "Remove a player (×) to free a slot." : "Search to fill an empty slot.";
+  used === SLOTS ? t("compare.slotsFull") : t("compare.slotsOpen");

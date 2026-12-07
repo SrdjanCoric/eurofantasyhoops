@@ -25,13 +25,15 @@ import {
   type ComparePlayer,
   type Slots,
 } from "@/lib/compare";
+import { t, textParts } from "@/lib/text";
+import TextParts from "@/components/TextParts";
 
 const colour = (slot: number) => ({ "--c": SLOT_COLOURS[slot - 1] }) as CSSProperties;
 
 function FilledSlot({ slot, player: p, onRemove }: { slot: number; player: ComparePlayer; onRemove: () => void }) {
   return (
     <article className="card slot" data-slot={slot} style={colour(slot)}>
-      <button className="x" type="button" aria-label={`Remove ${p.name}`} title="Remove" onClick={onRemove}>
+      <button className="x" type="button" aria-label={t("compare.removeName", { name: p.name })} title={t("compare.remove")} onClick={onRemove}>
         ×
       </button>
       <a href={p.href} tabIndex={-1} aria-hidden="true">
@@ -59,7 +61,7 @@ function FilledSlot({ slot, player: p, onRemove }: { slot: number; player: Compa
       <div className="meta">
         <ClubCrest abbreviation={p.club.abbreviation} src={p.club.crest} />
         {p.club.shortName}
-        {p.club.left && <small className="left-club">left</small>}
+        {p.club.left && <small className="left-club">{t("players.left")}</small>}
       </div>
       <div className="bot">
         <span className="meta">
@@ -68,7 +70,7 @@ function FilledSlot({ slot, player: p, onRemove }: { slot: number; player: Compa
         </span>
         <div className="bignum">
           {creditsText(p)}
-          <small>credits</small>
+          <small>{t("compare.credits")}</small>
         </div>
       </div>
     </article>
@@ -76,7 +78,7 @@ function FilledSlot({ slot, player: p, onRemove }: { slot: number; player: Compa
 }
 
 /** The table's first heading carries the season and the other four are players: all grey bars but one. */
-const BACKDROP: Backdrop = { headings: ["Per game", null, null, null, null] };
+const BACKDROP: Backdrop = { headings: [t("compare.group.perGame"), null, null, null, null] };
 
 /**
  * The player comparison page: its heading, then the comparison. Without `lock` (accounts off) it is
@@ -87,12 +89,12 @@ export default function ComparePage({ lock, data, view = SIGNED_OUT_VIEW }: { lo
   return (
     <>
       <div className="pagehead">
-        <div className="eyebrow">Tools</div>
+        <div className="eyebrow">{t("page.tools")}</div>
         <h1 className="h1">
-          Player comparison
+          {t("page.compare")}
           <LockTag lock={lock} />
         </h1>
-        <p className="small muted">Pick up to four players to see them side by side.</p>
+        <p className="small muted">{t("compare.lead")}</p>
       </div>
       {data ? (
         <div className="access-open" data-access={lock?.access.level}>
@@ -133,34 +135,31 @@ function CompareBody({ season, rankedPlayers, players }: ComparePageProps) {
           if (code && player) return <FilledSlot key={i} slot={i + 1} player={player} onRemove={() => put(i, null)} />;
           return (
             <article key={i} className="card slot empty" data-slot={i + 1}>
-              <span className="ct">Empty slot</span>
-              <CompareSearch label={`Add a player to slot ${i + 1}`} players={players} picked={slots} short onPick={(c) => put(i, c)} />
-              <span className="small muted">Type a name, then pick from the list.</span>
+              <span className="ct">{t("compare.emptySlot")}</span>
+              <CompareSearch label={t("compare.addToSlot", { slot: i + 1 })} players={players} picked={slots} short onPick={(c) => put(i, c)} />
+              <span className="small muted">{t("compare.typeName")}</span>
             </article>
           );
         })}
       </div>
 
-      <section className="card addbar" aria-label="Add player">
-        <h2 className="ct">Add player</h2>
+      <section className="card addbar" aria-label={t("compare.add")}>
+        <h2 className="ct">{t("compare.add")}</h2>
         <CompareSearch
           id="compare-add"
-          label="Add a player by name"
+          label={t("compare.addByName")}
           players={players}
           picked={slots}
           disabled={firstEmpty === -1}
           onPick={(c) => put(firstEmpty, c)}
         />
         <span className="small muted" id="slot-count">
-          <b>
-            {used} of {SLOTS}
-          </b>{" "}
-          slots used. {slotCount(used)}
+          <TextParts parts={textParts("compare.slotsUsed", { used: <b>{t("compare.usedOf", { used, slots: SLOTS })}</b>, next: slotCount(used) })} />
         </span>
         <button className="btn sm ghost" id="compare-clear" type="button" onClick={() => change(emptySlots())}>
-          Clear all
+          {t("compare.clear")}
         </button>
-        <p className="foot">Type a name in an empty slot to add a player.</p>
+        <p className="foot">{t("compare.foot")}</p>
       </section>
 
       {used > 0 && (

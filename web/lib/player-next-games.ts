@@ -9,19 +9,26 @@ import type { Club, Player, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 import { shortDate } from "@/lib/prices";
 import { topWithTies } from "@/lib/ranking";
+import { t } from "@/lib/text";
+import { percentText } from "@/lib/format-language";
 
 type Image = (file: string | null) => string | null;
 
-export const NO_GAMES_LEFT = "No games left this season.";
-export const POSITION_NOT_KNOWN = "Position not known.";
-export const DEFENCE_NOTE = "Fantasy points each club allows per game to players at this position.";
+export const NO_GAMES_LEFT = t("club.noGamesLeftSentence");
+export const POSITION_NOT_KNOWN = t("nextGames.positionUnknown");
+export const DEFENCE_NOTE = t("nextGames.defenceNote");
+/** His position in the plural, lower case, and as the card's summary starts it. */
+const POSITION_WORDS: Record<Position, { caption: string; summary: string }> = {
+  guards: { caption: t("nextGames.guards"), summary: t("nextGames.Guards") },
+  forwards: { caption: t("nextGames.forwards"), summary: t("nextGames.Forwards") },
+  centers: { caption: t("nextGames.centers"), summary: t("nextGames.Centers") },
+};
 
 const PLURAL: Record<NonNullable<Player["position"]>, Position> = { Guard: "guards", Forward: "forwards", Center: "centers" };
 const NEXT_GAMES = 5;
 const LIST_LENGTH = 3;
 
 const noStop = (line: string) => line.replace(/\.$/, "");
-const capitalised = (word: string) => word[0].toUpperCase() + word.slice(1);
 
 /** Matchup points as a pill; "zero" is the level-3 colour for "0.0". */
 export type Matchup = { text: string; tone: "up" | "dn" | "zero" };
@@ -32,7 +39,8 @@ export type NextGameRow = {
   opponent: string;
   abbr: string;
   crest: string | null;
-  venue: "(home)" | "(away)";
+  /** "(home)" or "(away)". */
+  venue: string;
   /** The tip-off from difficulty.json; null when not set. */
   date: string | null;
   /** null shows a dash. */
@@ -83,7 +91,7 @@ function matchup(points: number | null): Matchup | null {
 }
 
 /** "He left Milan on 3 Dec 2026, so he has no games to come.": the card of a player whose registration ended. */
-export const leftClubLine = (club: string, day: string) => `He left ${club} on ${shortDate(day)}, so he has no games to come.`;
+export const leftClubLine = (club: string, day: string) => t("nextGames.leftLine", { club, day: shortDate(day) });
 
 /**
  * His current club's first five unplayed fixtures with the four marks of the card. A player who has
@@ -93,13 +101,10 @@ export function nextGamesCardProps(data: SiteData, code: string, image: Image): 
   const { player, clubOf, position } = lookups(data, code);
   const own = clubOf(player.club);
   if (player.left_club_on !== null) {
-    return { explanation: null, rows: [], empty: leftClubLine(own.short_name, player.left_club_on), summary: `Left ${own.short_name} on ${shortDate(player.left_club_on)}` };
+    return { explanation: null, rows: [], empty: leftClubLine(own.short_name, player.left_club_on), summary: t("nextGames.leftSummary", { club: own.short_name, day: shortDate(player.left_club_on) }) };
   }
   const explanation = SHOW_PREDICTIONS
-    ? "Matchup = fantasy points he gains or loses against this opponent. Difficulty = how strong the " +
-      `opponent is, 1 (easy) to 5 (hard), with ${own.short_name}'s win chance. Defence = how well the opponent ` +
-      "defends his position, 1 to 5. Personal = how hard the game is for him: how many fantasy points this " +
-      "opponent gives up compared with an average opponent, 1 to 5."
+    ? t("nextGames.explanation", { club: own.short_name })
     : null;
   const fixtures = (data.difficulty.clubs[player.club] ?? []).slice(0, NEXT_GAMES);
   if (fixtures.length === 0) return { explanation, rows: [], empty: NO_GAMES_LEFT, summary: noStop(NO_GAMES_LEFT) };
@@ -115,21 +120,26 @@ export function nextGamesCardProps(data: SiteData, code: string, image: Image): 
     const rank = position === null ? null : (defence.get(f.opponent)?.[position].rank ?? null);
     return {
       gameCode: f.game_code,
-      round: `R${f.round}`,
+      round: t("round.short", { round: f.round }),
       opponent: opponent.short_name,
       abbr: opponent.fantasy_code,
       crest: image(opponent.crest_file),
-      venue: f.home ? "(home)" : "(away)",
+      venue: t(f.home ? "nextGames.home" : "nextGames.away"),
       date: f.date,
       matchup: known ? matchup(mine.points) : null,
-      team: { level: f.team.level, label: `${Math.round(f.team.win_chance * 100)}% win` },
+      team: { level: f.team.level, label: t("nextGames.win", { chance: percentText(Math.round(f.team.win_chance * 100)) }) },
       defence: rank === null ? null : rankBand(rank, ranked),
       personal: known ? mine.level : null,
     };
   });
   const mean = fixtures.reduce((sum, f) => sum + f.team.level, 0) / fixtures.length;
-  const next = `${fixtures[0].home ? "vs" : "at"} ${rows[0].opponent}`;
-  return { explanation, rows, empty: null, summary: SHOW_PREDICTIONS ? `Next: ${next} · avg difficulty ${numberText(mean, 1)}` : `Next: ${next}` };
+  const next = t(fixtures[0].home ? "game.vs" : "game.at", { club: rows[0].opponent });
+  return {
+    explanation,
+    rows,
+    empty: null,
+    summary: SHOW_PREDICTIONS ? t("nextGames.summaryPredicted", { next, level: numberText(mean, 1) }) : t("nextGames.summary", { next }),
+  };
 }
 
 /** The three clubs that give up the most and the three that give up the fewest to his position, his own club left out. */
@@ -144,7 +154,7 @@ export function defenceCardProps(data: SiteData, code: string, image: Image): De
   const byRank = (a: { rank: number }, b: { rank: number }) => a.rank - b.rank;
   const line = ({ club, value }: { club: string; value: number }): DefenceLine => {
     const c = clubOf(club);
-    return { club, abbr: c.fantasy_code, crest: image(c.crest_file), value: numberText(value, 1), chip: `${numberText(value, 1)} fantasy pts` };
+    return { club, abbr: c.fantasy_code, crest: image(c.crest_file), value: numberText(value, 1), chip: t("nextGames.chip", { points: numberText(value, 1) }) };
   };
   // The site's ranking rule: a club level with the last one listed is listed too.
   const easiest = topWithTies([...valued].sort((a, b) => b.value - a.value || byRank(a, b)), LIST_LENGTH, (c) => c.value);
@@ -157,14 +167,15 @@ export function defenceCardProps(data: SiteData, code: string, image: Image): De
   const easy = easiest.map(line);
   const hard = toughest.map(line);
   const parts = [
-    ...(easy.length > 0 ? [`softest ${easy[0].abbr} ${easy[0].value}`] : []),
-    ...(hard.length > 0 ? [`toughest ${hard[0].abbr} ${hard[0].value}`] : []),
+    ...(easy.length > 0 ? [t("nextGames.softest", { club: easy[0].abbr, value: easy[0].value })] : []),
+    ...(hard.length > 0 ? [t("nextGames.toughest", { club: hard[0].abbr, value: hard[0].value })] : []),
   ];
+  const words = POSITION_WORDS[position];
   return {
-    caption: position,
+    caption: words.caption,
     easiest: easy,
     toughest: hard,
     empty: null,
-    summary: parts.length === 0 ? capitalised(position) : `${capitalised(position)} · ${parts.join(", ")}`,
+    summary: parts.length === 0 ? words.summary : t("nextGames.defenceSummary", { position: words.summary, parts: parts.join(", ") }),
   };
 }

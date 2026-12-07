@@ -7,6 +7,8 @@ import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { previewCards, type AbsenceClub, type PickList } from "@/lib/round-preview-cards";
 import type { RoundPicksData, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
+import { fullTipoffText, percentText } from "@/lib/format-language";
 
 export type PreviewClub = {
   /** League club code, lower case in /club/<code>/. */
@@ -57,7 +59,7 @@ export type RoundPreviewPageProps = {
 
 /** What the page shows for a value the model does not give. */
 export const DASH = "—";
-export const NO_ROUND = "No round is scheduled.";
+export const NO_ROUND = t("roundPreview.noRound");
 
 /** Everything the page shows, from the checked data and `picks` (member/round-picks.json, null at build time). `image` turns a `crest_file` into an address or null. While predictions are hidden there are no picks, key games or difficulty rows. */
 export function roundPreviewPageProps(
@@ -106,38 +108,27 @@ export function roundPreviewPageProps(
 
 /** "Thu 3 Dec 2026, 18:30" in `timeZone` (the runtime's own when not given), or "Date to be confirmed". */
 export function formatGameTime(iso: string | null, timeZone?: string): string {
-  if (iso === null) return "Date to be confirmed";
-  const list = new Intl.DateTimeFormat("en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-    timeZone,
-  }).formatToParts(new Date(iso));
-  const part = (type: Intl.DateTimeFormatPartTypes) => list.find((p) => p.type === type)?.value ?? "";
-  return `${part("weekday")} ${part("day")} ${part("month")} ${part("year")}, ${part("hour")}:${part("minute")}`;
+  if (iso === null) return t("roundPreview.dateTbc");
+  return fullTipoffText(iso, "en", timeZone);
 }
 
 /** The sub-heading: Central European time in the built page, the visitor's zone once loaded. */
 export function gamesSubheading(count: number, timeZone: string | undefined): string {
-  return `${count} games · times in ${timeZone === CET_ZONE ? "Central European time" : "your time zone"}`;
+  return t(timeZone === CET_ZONE ? "roundPreview.gamesCet" : "roundPreview.gamesLocal", { count });
 }
 
 /** The phone summary of "Games of the round": the count, then the first to the last tip-off. */
 export function gamesSummary(games: PreviewGame[], timeZone?: string): string {
   const known = games.flatMap((g) => (g.date === null ? [] : [g.date])).sort((a, b) => Date.parse(a) - Date.parse(b));
-  if (known.length === 0) return `${games.length} games`;
+  if (known.length === 0) return t("preview.games", { count: games.length });
   const first = formatTipoff(known[0], timeZone);
   const last = formatTipoff(known[known.length - 1], timeZone);
-  return `${games.length} games · ${first === last ? first : `${first} to ${last}`}`;
+  return t("roundPreview.gamesSpan", { count: games.length, span: first === last ? first : t("roundPreview.span", { first, last }) });
 }
 
 /** The phone summary of "Key games": "<home>–<away>" short names joined by " · ". */
 export const keyGamesSummary = (keyGames: { game: PreviewGame }[]) =>
-  keyGames.map(({ game }) => `${game.home.name}–${game.away.name}`).join(" · ");
+  keyGames.map(({ game }) => t("roundPreview.pairing", { home: game.home.name, away: game.away.name })).join(" · ");
 
 /** Clubs a summary names at most. */
 const EASIEST = 4;
@@ -145,11 +136,11 @@ const EASIEST = 4;
 /** The phone summary of the difficulty card: the clubs at difficulty 1, or the first of the starting order. */
 export function difficultySummary(rows: DifficultyRow[]): string {
   const easiest = rows.filter((r) => r.level === 1);
-  return `Easiest: ${(easiest.length > 0 ? easiest : rows).slice(0, EASIEST).map((r) => r.team.name).join(", ")}`;
+  return t("roundPreview.easiest", { clubs: (easiest.length > 0 ? easiest : rows).slice(0, EASIEST).map((r) => r.team.name).join(", ") });
 }
 
 /** "91%", or a dash. */
-export const winChanceText = (chance: number | null) => (chance === null ? DASH : `${chance}%`);
+export const winChanceText = (chance: number | null) => (chance === null ? DASH : percentText(chance));
 
 /** One decimal, always signed except zero: "+13.6", "-0.6", "0.0"; or a dash. */
 export function marginText(margin: number | null): string {
@@ -159,11 +150,11 @@ export function marginText(margin: number | null): string {
 
 export type DifficultyKey = "team" | "opponent" | "level" | "winChance" | "margin";
 export const DIFFICULTY_COLUMNS: { key: DifficultyKey; label: string }[] = [
-  { key: "team", label: "Team" },
-  { key: "opponent", label: "Opponent" },
-  { key: "level", label: "Difficulty" },
-  { key: "winChance", label: "Win chance" },
-  { key: "margin", label: "Expected margin" },
+  { key: "team", label: t("roundPreview.col.team") },
+  { key: "opponent", label: t("roundPreview.col.opponent") },
+  { key: "level", label: t("roundPreview.col.level") },
+  { key: "winChance", label: t("roundPreview.col.winChance") },
+  { key: "margin", label: t("roundPreview.col.margin") },
 ];
 
 /** A clicked column and its direction; null keeps the starting order. */

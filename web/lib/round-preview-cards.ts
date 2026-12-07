@@ -3,8 +3,10 @@
 // come from member/round-picks.json and round-preview.json as `elfantasy site-data` computed them; this
 // module only looks players and clubs up and writes values out.
 import { STATUSES } from "@/lib/injury-card";
+import { appliesText } from "@/lib/injury-note";
 import type { InjuryStatus, RoundPick, RoundPicksData, RoundPreviewAbsence, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 /** A club as the cards show it; the same shape as the page's other clubs. */
 export type CardClub = { code: string; name: string; abbr: string; crest: string | null };
@@ -41,21 +43,17 @@ export type PreviewCards = {
   keyGames: KeyGame[];
 };
 
-export const NO_PICKS = "No picks for this round yet.";
-export const NO_ABSENCES = "No absences reported.";
+export const NO_PICKS = t("roundPreview.noPicks");
+export const NO_ABSENCES = t("roundPreview.noAbsences");
 
 const STATUS = new Map(STATUSES.map((s) => [s.key, s]));
 
 /** "+12%", "-4%" or "0%". */
 export const pctText = (pct: number) => `${pct > 0 ? "+" : ""}${pct}%`;
 
-function appliesText(applies: RoundPreviewAbsence["applies"], round: number): string {
-  if (applies === "season_over") return "Rest of the season";
-  return applies === "expected" ? `Expected in round ${round}` : `Applies to R${round}`;
-}
 
 const outCount = (statuses: InjuryStatus[]) => statuses.filter((s) => s === "out").length;
-const withOut = (text: string, out: number) => (out > 0 ? `${text} · ${out} out` : text);
+const withOut = (text: string, out: number) => (out > 0 ? t("roundPreview.withOut", { text, out }) : text);
 
 /** The people the pick lists name. */
 export type PickPerson = { code: string; slug: string; name: string; surname: string };
@@ -81,7 +79,7 @@ export function pickLists(people: PickPerson[], picks: RoundPicksData, club: (co
       href: `/player/${p.slug}/`,
       name: p.name,
       club: club(row.club),
-      meta: `${row.position} · ${row.home ? "vs" : "@"} ${opponent}`,
+      meta: t("roundPreview.pickMeta", { position: row.position, game: t(row.home ? "game.vs" : "roundPreview.atSign", { club: opponent }) }),
       level: null,
       value,
       caption,
@@ -90,30 +88,30 @@ export function pickLists(people: PickPerson[], picks: RoundPicksData, club: (co
     };
   };
   const summary = (rows: RoundPick[], shown: (i: number) => string) =>
-    rows.length === 0 ? "No picks yet" : `${player(rows[0].player_code).surname} ${shown(0)}`;
+    rows.length === 0 ? t("roundPreview.noPicksShort") : t("roundPreview.pickSummary", { name: player(rows[0].player_code).surname, value: shown(0) });
 
   return [
     {
       id: "pv-pick-difficulty",
-      title: "Best player difficulty",
-      about: "How hard the game is for this player: the opponent by stat category, plus home or away (1 is easiest).",
+      title: t("roundPreview.picks.difficulty"),
+      about: t("roundPreview.picks.difficultyAbout"),
       picks: picks.difficulty.map((r) =>
-        pick(r, pctText(r.pct), "vs average", { level: r.level, tone: r.pct < 0 ? "down" : "up" }),
+        pick(r, pctText(r.pct), t("roundPreview.vsAverage"), { level: r.level, tone: r.pct < 0 ? "down" : "up" }),
       ),
       summary: summary(picks.difficulty, (i) => String(picks.difficulty[i].level)),
     },
     {
       id: "pv-pick-defence",
-      title: "Softest defence vs position",
-      about: "Fantasy points the opponent allows to the position. Rank 1 is the weakest defence.",
-      picks: picks.defence.map((r) => pick(r, numberText(r.value, 1), `#${r.rank} of ${ranked}`)),
+      title: t("roundPreview.picks.defence"),
+      about: t("roundPreview.picks.defenceAbout"),
+      picks: picks.defence.map((r) => pick(r, numberText(r.value, 1), t("roundPreview.rankOf", { rank: r.rank, ranked }))),
       summary: summary(picks.defence, (i) => numberText(picks.defence[i].value, 1)),
     },
     {
       id: "pv-pick-value",
-      title: "Value for credits",
-      about: "Fantasy points over the last 5 games per credit, only in games no harder than average.",
-      picks: picks.value.map((r) => pick(r, numberText(r.value, 2), `${numberText(r.price, 1)} cr`)),
+      title: t("roundPreview.picks.value"),
+      about: t("roundPreview.picks.valueAbout"),
+      picks: picks.value.map((r) => pick(r, numberText(r.value, 2), t("roundPreview.credits", { credits: numberText(r.price, 1) }))),
       summary: summary(picks.value, (i) => numberText(picks.value[i].value, 2)),
     },
   ];
@@ -129,10 +127,10 @@ export function previewCards(data: SiteData, picks: RoundPicksData | null, club:
     const listed = c.players.map((a): AbsenceLine => {
       const p = player(a.player_code);
       const status = STATUS.get(a.status)!;
-      return { code: p.code, href: `/player/${p.slug}/`, name: p.name, status: status.label, style: status.style, applies: appliesText(a.applies, round ?? 0) };
+      return { code: p.code, href: `/player/${p.slug}/`, name: p.name, status: status.label, style: status.style, applies: appliesText({ kind: a.applies, round: round ?? 0 }) };
     });
     const out = outCount(c.players.map((a) => a.status));
-    return { club: club(c.club), players: listed, summary: listed.length === 0 ? "No absences reported" : withOut(`${listed.length} listed`, out) };
+    return { club: club(c.club), players: listed, summary: listed.length === 0 ? t("roundPreview.noAbsencesShort") : withOut(t("roundPreview.listed", { count: listed.length }), out) };
   });
   const everyone = absences.flatMap((c) => c.players);
   const withSomeone = absences.filter((c) => c.players.length > 0).length;
@@ -140,13 +138,13 @@ export function previewCards(data: SiteData, picks: RoundPicksData | null, club:
   return {
     picks: lists,
     absences: cards,
-    absencesSummary: withOut(`${everyone.length} listed at ${withSomeone} clubs`, outCount(everyone.map((a) => a.status))),
+    absencesSummary: withOut(t("roundPreview.listedAt", { count: everyone.length, clubs: withSomeone }), outCount(everyone.map((a) => a.status))),
     injuriesUpdatedAt: data.injuries.updated_at,
     keyGames: key_games.map((k) => ({
       id: k.id,
       note: k.top_eight
-        ? `Both teams in the top eight · expected margin ${numberText(k.expected_margin, 1)} points`
-        : `Expected margin ${numberText(k.expected_margin, 1)} points`,
+        ? t("roundPreview.keyTopEight", { margin: numberText(k.expected_margin, 1) })
+        : t("roundPreview.keyMargin", { margin: numberText(k.expected_margin, 1) }),
     })),
   };
 }

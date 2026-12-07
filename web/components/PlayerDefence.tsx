@@ -1,6 +1,7 @@
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { DEFENCE_NOTE, type DefenceCardProps, type DefenceLine } from "@/lib/player-next-games";
+import { t } from "@/lib/text";
 
 function Lines({ lines }: { lines: DefenceLine[] }) {
   return (
@@ -25,7 +26,7 @@ export default function PlayerDefence({ caption, easiest, toughest, empty, summa
       summary={summary}
       title={
         <>
-          Defence vs position <span className="r">fantasy points allowed</span>
+          {t("match.dvp")} <span className="r">{t("match.dvpSub")}</span>
         </>
       }
       titleClassName="ct"
@@ -37,9 +38,9 @@ export default function PlayerDefence({ caption, easiest, toughest, empty, summa
         <p className="empty-line">{empty}</p>
       ) : (
         <>
-          <div className="sub easy">Easiest (allow the most)</div>
+          <div className="sub easy">{t("player.defence.easiest")}</div>
           <Lines lines={easiest} />
-          <div className="sub hard">Toughest (allow the fewest)</div>
+          <div className="sub hard">{t("player.defence.toughest")}</div>
           <Lines lines={toughest} />
           <p className="note">{DEFENCE_NOTE}</p>
         </>

@@ -1179,9 +1179,12 @@ def _drop_injury_facts(code: str, drop_reason: bool, drop_return: bool) -> Calla
                 if row["player_code"] == code:
                     row.update({"return": None, "return_to": None, "misses_to": None,
                                 "misses": injury_page.UNKNOWN if entry["status"] == "out" else None})
-        entry["note"] = entry["evidence"]["said"] or injury_list.note(
-            entry["status"], entry["rounds"], entry["open_ended"], reason=entry["reason"],
-            injury_type=entry["injury_type"])
+        facts = dict(status=entry["status"], rounds=entry["rounds"], open_ended=entry["open_ended"])
+        if entry["evidence"]["said"]:
+            facts["own_note"] = entry["evidence"]["said"]
+        else:
+            facts.update(reason=entry["reason"], injury_type=entry["injury_type"])
+        entry["note"], entry["note_parts"] = injury_list.note(**facts), injury_list.note_parts(**facts)
     return repair
 
 

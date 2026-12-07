@@ -1,0 +1,1169 @@
+[
+ {
+  "name": "body part from the source's words",
+  "note": "Ankle injury. Out of round 16.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "injury",
+    "part": "ankle"
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "injury with no body part",
+  "note": "Injury. Out of round 16.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "injury",
+    "part": null
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "body part as the source's injury field",
+  "note": "Knee. Doubtful for round 16.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "part",
+    "part": "knee"
+   },
+   "status": "doubtful",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "our label for a named injury",
+  "note": "Torn ACL. Out of round 16.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "named",
+    "injury": "torn_acl"
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "the source's own wording",
+  "note": "Plantar fasciitis. Out of round 16.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "written",
+    "text": "Plantar fasciitis"
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "illness",
+  "note": "Illness. Game-time decision for round 15.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "illness"
+   },
+   "status": "gtd",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "coach's decision",
+  "note": "Coach's decision. Expected to play in round 15.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "coach"
+   },
+   "status": "expected",
+   "rounds": [
+    15
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "personal reasons",
+  "note": "Personal reasons. Out of round 16.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "personal"
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "family reasons",
+  "note": "Family reasons. Doubtful for round 16.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "family"
+   },
+   "status": "doubtful",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "rest",
+  "note": "Rest. Out of round 16.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "rest"
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "suspension",
+  "note": "Suspension. Out of rounds 16–17.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "suspension"
+   },
+   "status": "out",
+   "rounds": [
+    16,
+    17
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "no reason, out",
+  "note": "Out of round 16.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "no reason, on the report",
+  "note": "On the injury report for round 16. No details given.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "unknown",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "no reason, on the report with a comment",
+  "note": "On the injury report for round 16.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "unknown",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": true,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "not in the squad",
+  "note": "Not in the round 15 squad. No reason given.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "not_in_squad",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": 15,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "a run of rounds",
+  "note": "Out of rounds 16–18.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16,
+    17,
+    18
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "rounds broken by a moved game",
+  "note": "Out of rounds 16–22, 24 and 23.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    23
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "two rounds",
+  "note": "Doubtful for rounds 16 and 18.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "doubtful",
+   "rounds": [
+    16,
+    18
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "open-ended with no return",
+  "note": "Achilles injury. Out with no return date.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "injury",
+    "part": "achilles"
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": true,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "open-ended with a return",
+  "note": "Out of round 16. Expected back in round 18.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": true,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": 18,
+    "round_to": null,
+    "at_least": false,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "fantasy game's Out",
+  "note": "Calf injury. Out of round 16. The fantasy game lists him as out.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "injury",
+    "part": "calf"
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": null,
+   "fantasy_out": true
+  }
+ },
+ {
+  "name": "season over",
+  "note": "Knee injury. Out for the rest of the season.",
+  "parts": {
+   "written": null,
+   "reason": {
+    "kind": "injury",
+    "part": "knee"
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": true,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": true,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "season over while doubtful",
+  "note": "Doubtful for round 16. Out for the rest of the season.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "doubtful",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": true,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "owner's note",
+  "note": "Rested after a long trip. Expected back on 7 Dec. The fantasy game lists him as out.",
+  "parts": {
+   "written": "Rested after a long trip.",
+   "reason": {
+    "kind": "part",
+    "part": "knee"
+   },
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2026-12-07",
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": 2026
+   },
+   "fantasy_out": true
+  }
+ },
+ {
+  "name": "owner's note, season over",
+  "note": "Surgery on Monday. Out for the rest of the season.",
+  "parts": {
+   "written": "Surgery on Monday.",
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": true,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": true,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "return day",
+  "note": "Out of round 16. Expected back on 7 Dec.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2026-12-07",
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": 2026
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "return day next year",
+  "note": "Out of round 16. Expected back on 2 Jan 2027.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": 18,
+    "round_to": null,
+    "at_least": false,
+    "date": "2027-01-02",
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": 2026
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "return day in September",
+  "note": "Out of round 16. Expected back on 5 Sep 2027.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2027-09-05",
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": 2026
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "return round",
+  "note": "Out of round 16. Expected back in round 18.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": 18,
+    "round_to": null,
+    "at_least": false,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "return rounds",
+  "note": "Out of round 16. Expected back in rounds 19–21.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": 19,
+    "round_to": 21,
+    "at_least": false,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "return round at the earliest",
+  "note": "Out of round 16. Expected back in round 21 at the earliest.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": 21,
+    "round_to": null,
+    "at_least": true,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "late in a month",
+  "note": "Out of round 16. Expected back in late January 2027.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2027-01-21",
+    "date_to": "2027-01-31",
+    "since": null,
+    "period": {
+     "from": {
+      "part": "late",
+      "month": 1,
+      "year": 2027
+     },
+     "to": null
+    },
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "end of a month",
+  "note": "Out of round 16. Expected back at the end of April 2027.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2027-04-21",
+    "date_to": "2027-04-30",
+    "since": null,
+    "period": {
+     "from": {
+      "part": "end",
+      "month": 4,
+      "year": 2027
+     },
+     "to": null
+    },
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "between two parts of months",
+  "note": "Out of round 16. Expected back between mid-February and mid-March 2027.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2027-02-11",
+    "date_to": "2027-03-20",
+    "since": null,
+    "period": {
+     "from": {
+      "part": "mid",
+      "month": 2,
+      "year": 2027
+     },
+     "to": {
+      "part": "mid",
+      "month": 3,
+      "year": 2027
+     }
+    },
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "between months of two years",
+  "note": "Out of round 16. Expected back between December 2026 and early January 2027.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2026-12-01",
+    "date_to": "2027-01-10",
+    "since": null,
+    "period": {
+     "from": {
+      "part": null,
+      "month": 12,
+      "year": 2026
+     },
+     "to": {
+      "part": "early",
+      "month": 1,
+      "year": 2027
+     }
+    },
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "not before a month",
+  "note": "Out of round 16. Not expected back before February 2027.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": true,
+    "date": "2027-02-01",
+    "date_to": null,
+    "since": null,
+    "period": {
+     "from": {
+      "part": null,
+      "month": 2,
+      "year": 2027
+     },
+     "to": null
+    },
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "a month after the last game",
+  "note": "Out of round 16. Expected back in June 2027, after the club's last game.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": true,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2027-06-01",
+    "date_to": "2027-06-30",
+    "since": null,
+    "period": {
+     "from": {
+      "part": null,
+      "month": 6,
+      "year": 2027
+     },
+     "to": null
+    },
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "a length with a range of days",
+  "note": "Out of round 16. Out for 2–3 weeks from 26 Nov: back between 10 Dec and 17 Dec.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2026-12-10",
+    "date_to": "2026-12-17",
+    "since": "2026-11-26",
+    "period": null,
+    "length": {
+     "low": 2,
+     "high": 3,
+     "unit": "week",
+     "kind": ""
+    },
+    "season_year": 2026
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "about a length",
+  "note": "Out of round 16. Out for about 1 month from 2 Dec: back around 2 Jan 2027.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2027-01-02",
+    "date_to": null,
+    "since": "2026-12-02",
+    "period": null,
+    "length": {
+     "low": 1,
+     "high": null,
+     "unit": "month",
+     "kind": "about"
+    },
+    "season_year": 2026
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "up to a length",
+  "note": "Out of round 16. Out for up to 3 months from 6 Nov: back by 6 Feb 2027.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": null,
+    "date_to": "2027-02-06",
+    "since": "2026-11-06",
+    "period": null,
+    "length": {
+     "low": 3,
+     "high": null,
+     "unit": "month",
+     "kind": "up_to"
+    },
+    "season_year": 2026
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "a length after the last game",
+  "note": "Out of round 16. Out for 6 months from 8 Dec: back around 8 Jun 2027, after the club's last game.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": true,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2027-06-08",
+    "date_to": null,
+    "since": "2026-12-08",
+    "period": null,
+    "length": {
+     "low": 6,
+     "high": null,
+     "unit": "month",
+     "kind": ""
+    },
+    "season_year": 2026
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "a length with no day to count from",
+  "note": "Out of round 16. Out for several months.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": {
+     "low": null,
+     "high": null,
+     "unit": "month",
+     "kind": "several"
+    },
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "a single day of length",
+  "note": "Game-time decision for round 16. Out for 1 day.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "gtd",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": {
+     "low": 1,
+     "high": null,
+     "unit": "day",
+     "kind": ""
+    },
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
+  "name": "return day after the last game",
+  "note": "Out of round 16. Expected back on 5 Jul 2027, after the club's last game.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "out",
+   "rounds": [
+    16
+   ],
+   "open_ended": true,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": true,
+    "round": null,
+    "round_to": null,
+    "at_least": false,
+    "date": "2027-07-05",
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": 2026
+   },
+   "fantasy_out": false
+  }
+ }
+]

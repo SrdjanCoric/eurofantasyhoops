@@ -7,6 +7,7 @@ import { pageMetadata, roundMeta } from "@/lib/page-meta";
 import { roundNav } from "@/lib/round-pages";
 import { roundPreviewPageProps } from "@/lib/round-preview-page";
 import { readSiteData, type RoundPicksData } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 /** The preview round's own address, or /round-preview/ when no round is scheduled. */
 export function previewMetadata(): Metadata {
@@ -25,7 +26,7 @@ export default function RoundPreviewRoute() {
       foldAll={props.round !== null}
       backlink={
         <a className="backlink" href="/">
-          ← Back to dashboard
+          {t("nav.back")}
         </a>
       }
     >

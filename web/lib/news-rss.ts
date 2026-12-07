@@ -1,5 +1,6 @@
 // /news.xml: the news.json feed of injury status changes as RSS 2.0, built with the site. Between
 // full builds it is as old as the last build; the hourly light refresh uploads only news.json.
+import { sentencesText } from "@/lib/injury-note";
 import { SITE_URL } from "@/lib/page-meta";
 import { CHANGES_HREF, newsLookups, stripItem } from "@/lib/news-strip";
 import type { SiteData } from "@/lib/site-data";
@@ -23,7 +24,7 @@ export function newsRss(data: Pick<SiteData, "news" | "players" | "clubs">): str
       const shown = stripItem(item, lookups);
       // The stored name, so a player who has left players.json keeps his.
       const title = `${item.player_name} (${shown.club.code}): ${shown.to.label}${item.round === null ? "" : ` — round ${item.round}`}`;
-      const description = [shown.note, shown.source && `Source: ${shown.source.name}`].filter(Boolean).join(" ");
+      const description = [shown.note && sentencesText(shown.note), shown.source && `Source: ${shown.source.name}`].filter(Boolean).join(" ");
       return [
         "<item>",
         element("title", title),

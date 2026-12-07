@@ -1,5 +1,6 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { NO_AWARDS, type AwardsCardProps } from "@/lib/round-awards";
+import { t } from "@/lib/text";
 
 /** The player page's "Round awards" card: the awards he has won and the key to all six. Closed at first on a phone. */
 export default function PlayerAwards({ season, surname, won, tiles, note, summary }: AwardsCardProps) {
@@ -8,7 +9,7 @@ export default function PlayerAwards({ season, surname, won, tiles, note, summar
       id="pl-awards"
       starts="closed"
       summary={summary}
-      title="Round awards"
+      title={t("awards.title")}
       titleClassName="ct"
       headClassName="ch"
       headExtra={<span className="cs">{season}</span>}
@@ -16,9 +17,9 @@ export default function PlayerAwards({ season, surname, won, tiles, note, summar
     >
       <div className="awards">
         <div>
-          <div className="sub">Won by {surname}</div>
+          <div className="sub">{t("awards.wonBy", { name: surname })}</div>
           {won.length === 0 ? (
-            <p className="empty-line">{NO_AWARDS}.</p>
+            <p className="empty-line">{t("awards.noneSentence", { text: NO_AWARDS })}</p>
           ) : (
             won.map((w) => (
               <div key={w.name} className="award">
@@ -32,12 +33,12 @@ export default function PlayerAwards({ season, surname, won, tiles, note, summar
           )}
         </div>
         <div>
-          <div className="sub">All six awards</div>
+          <div className="sub">{t("awards.all")}</div>
           <div className="awkey">
-            {tiles.map((t) => (
-              <div key={t.name} className={t.won ? "won" : undefined}>
-                {t.name}
-                <small>{t.meaning}</small>
+            {tiles.map((tile) => (
+              <div key={tile.name} className={tile.won ? "won" : undefined}>
+                {tile.name}
+                <small>{tile.meaning}</small>
               </div>
             ))}
           </div>

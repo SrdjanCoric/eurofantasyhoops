@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { t } from "@/lib/text";
 
 const TABS = [
-  { id: "overview", label: "Overview" },
-  { id: "standings", label: "Standings" },
-  { id: "ratings", label: "Ratings" },
+  { id: "overview", label: t("club.tab.overview") },
+  { id: "standings", label: t("club.tab.standings") },
+  { id: "ratings", label: t("club.tab.ratings") },
 ] as const;
 
 type Tab = (typeof TABS)[number]["id"];
@@ -20,7 +21,7 @@ export default function ClubTabs({ overview, standings, ratings }: Record<Tab, R
   return (
     <>
       <div className="rowbar">
-        <div className="seg" role="group" aria-label="Club sections">
+        <div className="seg" role="group" aria-label={t("club.sections")}>
           {TABS.map((t) => (
             <button key={t.id} type="button" aria-pressed={tab === t.id} aria-controls={`tab-${t.id}`} onClick={() => setTab(t.id)}>
               {t.label}

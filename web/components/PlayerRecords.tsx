@@ -1,5 +1,6 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { RecordsCardProps } from "@/lib/player-records";
+import { t } from "@/lib/text";
 
 const TONE = { up: "up-t", down: "dn-t" } as const;
 
@@ -12,7 +13,7 @@ export default function PlayerRecords({ chip, kpis, rows, summary }: RecordsCard
       summary={summary}
       title={
         <>
-          Season records <span className="r">form vs average</span>
+          {t("records.title")} <span className="r">{t("records.sub")}</span>
         </>
       }
       titleClassName="ct"
@@ -32,10 +33,10 @@ export default function PlayerRecords({ chip, kpis, rows, summary }: RecordsCard
         <table className="dt plain" id="form-table">
           <thead>
             <tr>
-              <th>Stat</th>
-              <th>Season</th>
-              <th>Last 5</th>
-              <th>Change</th>
+              <th>{t("records.col.stat")}</th>
+              <th>{t("career.col.season")}</th>
+              <th>{t("player.kpi.last", { count: 5 })}</th>
+              <th>{t("records.col.change")}</th>
             </tr>
           </thead>
           <tbody>

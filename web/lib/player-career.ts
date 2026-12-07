@@ -4,6 +4,7 @@
 import type { Kpi } from "@/lib/player-season";
 import type { Club } from "@/lib/site-data";
 import { numberText, whole as signedWhole } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 type Image = (file: string | null) => string | null;
 
@@ -88,11 +89,10 @@ export type OpponentRow = {
 export type OpponentsCardProps = { line: string | null; rows: OpponentRow[]; empty: string | null; summary: string };
 
 const noStop = (line: string) => line.replace(/\.$/, "");
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 export const oneDecimal = (value: number | null) => (value === null ? "—" : numberText(value, 1));
 export const whole = (value: number) => signedWhole(Math.round(value));
 
-export const noGamesSince = (firstSeason: string) => `No EuroLeague games since ${firstSeason}.`;
+export const noGamesSince = (firstSeason: string) => t("career.noGamesSince", { season: firstSeason });
 
 function shownClub(code: string, formerName: string | null, clubs: Club[], image: Image): ShownClub {
   const club = clubs.find((c) => c.code === code);
@@ -101,20 +101,20 @@ function shownClub(code: string, formerName: string | null, clubs: Club[], image
 }
 
 export function careerCardProps(block: CareerBlock, clubs: Club[], image: Image): CareerCardProps {
-  const note = "Per-game averages. ● = current season.";
+  const note = t("career.note");
   if (block.rows.length === 0) {
     const empty = noGamesSince(block.first_season_label);
     return { chip: null, kpis: [], rows: [], total: null, note, empty, summary: noStop(empty) };
   }
   const careerPir = oneDecimal(block.average.pir);
   return {
-    chip: `${plural(block.seasons, "season", "seasons")} · ${plural(block.clubs, "club", "clubs")}`,
+    chip: t("career.chip", { seasons: t("career.seasons", { count: block.seasons }), clubs: t("career.clubs", { count: block.clubs }) }),
     kpis: [
-      { label: "Games", value: whole(block.totals.games) },
-      { label: "Points", value: whole(block.totals.points) },
-      { label: "Rebounds", value: whole(block.totals.rebounds) },
-      { label: "Assists", value: whole(block.totals.assists) },
-      { label: "Career PIR", value: careerPir },
+      { label: t("career.games"), value: whole(block.totals.games) },
+      { label: t("stat.points"), value: whole(block.totals.points) },
+      { label: t("stat.rebounds"), value: whole(block.totals.rebounds) },
+      { label: t("stat.assists"), value: whole(block.totals.assists) },
+      { label: t("career.pir"), value: careerPir },
     ],
     rows: block.rows.map((r) => ({
       key: `${r.season}-${r.club}`,
@@ -139,7 +139,7 @@ export function careerCardProps(block: CareerBlock, clubs: Club[], image: Image)
     },
     note,
     empty: null,
-    summary: `${plural(block.seasons, "season", "seasons")} · ${plural(block.totals.games, "game", "games")} · ${careerPir} career PIR`,
+    summary: t("career.summary", { seasons: t("career.seasons", { count: block.seasons }), games: t("club.games", { count: block.totals.games }), pir: careerPir }),
   };
 }
 
@@ -159,14 +159,13 @@ export function opponentsCardProps(block: OpponentsBlock, firstSeason: string, c
     maxPir: r.max_pir,
     pir: r.pir,
   }));
-  const count = plural(rows.length, "opponent", "opponents");
-  const seasons = block.season_labels.length === 1 ? "season" : "seasons";
+  const count = t("career.opponents", { count: rows.length });
   const next = rows.find((r) => r.next);
   return {
-    line: `${count} · ${seasons} ${block.season_labels.join(", ")}`,
+    line: t("career.opponentsLine", { opponents: count, count: block.season_labels.length, seasons: block.season_labels.join(", ") }),
     rows,
     empty: null,
-    summary: next ? `${count} · next: ${next.club.name}, ${oneDecimal(next.points)} PTS a game` : count,
+    summary: next ? t("career.opponentsNext", { opponents: count, club: next.club.name, points: oneDecimal(next.points) }) : count,
   };
 }
 
@@ -200,10 +199,10 @@ export type CareerKey = "season" | "club" | "games" | "minutes" | "pir" | "point
 export type OpponentKey = "opponent" | "games" | "minutes" | "points" | "rebounds" | "assists" | "maxPir" | "pir";
 
 export const CAREER_COLUMNS: { key: CareerKey; label: string }[] = [
-  { key: "season", label: "Season" },
-  { key: "club", label: "Club" },
-  { key: "games", label: "GP" },
-  { key: "minutes", label: "Min" },
+  { key: "season", label: t("career.col.season") },
+  { key: "club", label: t("injuries.col.club") },
+  { key: "games", label: t("club.col.gp") },
+  { key: "minutes", label: t("club.col.min") },
   { key: "pir", label: "PIR" },
   { key: "points", label: "PTS" },
   { key: "rebounds", label: "REB" },
@@ -212,13 +211,13 @@ export const CAREER_COLUMNS: { key: CareerKey; label: string }[] = [
 export const CAREER_PHONE_ORDER: CareerKey[] = ["season", "club", "games", "pir", "points", "minutes", "rebounds", "assists"];
 
 export const OPPONENT_COLUMNS: { key: OpponentKey; label: string }[] = [
-  { key: "opponent", label: "Opponent" },
-  { key: "games", label: "GP" },
-  { key: "minutes", label: "Min" },
+  { key: "opponent", label: t("roundPreview.col.opponent") },
+  { key: "games", label: t("club.col.gp") },
+  { key: "minutes", label: t("club.col.min") },
   { key: "points", label: "PTS" },
   { key: "rebounds", label: "REB" },
   { key: "assists", label: "AST" },
-  { key: "maxPir", label: "Max" },
+  { key: "maxPir", label: t("career.col.max") },
   { key: "pir", label: "PIR" },
 ];
 export const OPPONENT_PHONE_ORDER: OpponentKey[] = ["opponent", "games", "pir", "points", "minutes", "rebounds", "assists", "maxPir"];

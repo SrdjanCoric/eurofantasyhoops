@@ -8,6 +8,7 @@ import ClubCrest from "./ClubCrest";
 import MatchBoxScore from "./MatchBoxScore";
 import MatchFinalScore from "./MatchFinalScore";
 import { useTipoffZone } from "./TipoffTime";
+import { t } from "@/lib/text";
 
 function ClubTitle({ club }: { club: MatchClub }) {
   return (
@@ -26,11 +27,11 @@ function Outlook({ half }: { half: OutlookHalf }) {
         {half.level !== null && <span className={`fdr f${half.level}`}>{half.level}</span>}
         <span>
           <b>{half.winChance}</b>
-          <span>win chance</span>
+          <span>{t("match.winChance")}</span>
         </span>
         <span>
           <b className="acc">{half.margin}</b>
-          <span>expected margin</span>
+          <span>{t("match.expectedMargin")}</span>
         </span>
       </div>
     </div>
@@ -42,9 +43,9 @@ function Absences({ half }: { half: AbsenceHalf }) {
     <div>
       <ClubTitle club={half.club} />
       {half.rows === null ? (
-        <p className="ab-none">Absences are listed when this is the club&apos;s next game.</p>
+        <p className="ab-none">{t("match.absences.later")}</p>
       ) : half.rows.length === 0 ? (
-        <p className="ab-none">No absences listed.</p>
+        <p className="ab-none">{t("match.absences.none")}</p>
       ) : (
         half.rows.map((r) => (
           <div className="ab" key={r.code}>
@@ -74,15 +75,15 @@ function useStarted(tipoff: string | null): boolean {
 function FirstCard({ started }: { started: boolean }) {
   // Both take the same id, so the visitor's open or closed choice carries over.
   return started ? (
-    <CollapsibleSection id="mt-before" starts="open" summary="Game in progress" title="Game in progress" titleClassName="ct" headClassName="ch" className="card">
+    <CollapsibleSection id="mt-before" starts="open" summary={t("match.inProgress")} title={t("match.inProgress")} titleClassName="ct" headClassName="ch" className="card">
       <p className="small muted mt-note">
-        No live scores here: the final score appears after the next data update.
+        {t("match.inProgressNote")}
       </p>
     </CollapsibleSection>
   ) : (
-    <CollapsibleSection id="mt-before" starts="open" summary="Not played yet" title="Before the game" titleClassName="ct" headClassName="ch" className="card">
+    <CollapsibleSection id="mt-before" starts="open" summary={t("match.notPlayed")} title={t("match.before")} titleClassName="ct" headClassName="ch" className="card">
       <p className="small muted mt-note">
-        Not played yet: the score and box scores appear here after the game.
+        {t("match.beforeNote")}
       </p>
     </CollapsibleSection>
   );
@@ -95,7 +96,7 @@ function AfterView({ finalScore, boxScores }: Extract<MatchOverviewProps, { stat
       <MatchFinalScore {...finalScore} />
       <MatchBoxScore card={boxScores.home} />
       <MatchBoxScore card={boxScores.away} />
-      <p className="foot">S = starter; players who did not play are not listed.</p>
+      <p className="foot">{t("match.boxFoot")}</p>
     </>
   );
 }
@@ -115,10 +116,10 @@ export default function MatchOverview(props: MatchOverviewProps) {
           id="mt-difficulty"
           starts="open"
           summary={outlook.summary}
-          title="Difficulty and win chance"
+          title={t("match.outlook")}
           titleClassName="ct"
           headClassName="ch"
-          headExtra={<span className="cs">difficulty: 1 easiest · 5 hardest</span>}
+          headExtra={<span className="cs">{t("match.outlookHead")}</span>}
           className="card"
         >
           <div className="two">
@@ -131,12 +132,12 @@ export default function MatchOverview(props: MatchOverviewProps) {
         id="mt-absences"
         starts="closed"
         summary={absences.summary}
-        title="Absences"
+        title={t("roundPreview.absences")}
         titleClassName="ct"
         headClassName="ch"
         headExtra={
           <a className="backlink" href="/injuries/">
-            Full injury report →
+            {t("roundPreview.fullReport")}
           </a>
         }
         className="card"
@@ -145,7 +146,7 @@ export default function MatchOverview(props: MatchOverviewProps) {
           <Absences half={absences.home} />
           <Absences half={absences.away} />
         </div>
-        {updated !== null && <p className="foot">Updated {updated}.</p>}
+        {updated !== null && <p className="foot">{t("injuries.updated", { ago: updated })}</p>}
       </CollapsibleSection>
     </>
   );

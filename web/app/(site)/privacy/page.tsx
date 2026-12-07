@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import TextParts from "@/components/TextParts";
+import { longDateText } from "@/lib/format-language";
 import { pageMetadata, PRIVACY } from "@/lib/page-meta";
+import { t, textParts } from "@/lib/text";
 
 export const metadata: Metadata = pageMetadata(PRIVACY);
 
 const CONTACT = "privacy@eurofantasyhoops.com";
+const CHANGED = "2026-12-05";
 
 /**
  * /privacy/: what the site keeps and who else is involved, for the site as it runs with accounts
@@ -15,53 +19,49 @@ export default function PrivacyRoute() {
   return (
     <main id="main" className="stack textpage">
       <div className="pagehead">
-        <div className="eyebrow">Site</div>
-        <h1 className="h1">Privacy</h1>
+        <div className="eyebrow">{t("page.site")}</div>
+        <h1 className="h1">{t("meta.privacy.title")}</h1>
         <p className="small muted">
-          Last changed <time dateTime="2026-12-05">5 December 2026</time>
+          <TextParts parts={textParts("privacy.changed", { day: <time dateTime={CHANGED}>{longDateText(`${CHANGED}T12:00:00Z`, "en", "UTC")}</time> })} />
         </p>
       </div>
 
       <section className="card">
-        <h2 className="h2">Short version</h2>
-        <p>No ads, no newsletters, no tracking and no analytics.</p>
-        <p>There are no accounts and no sign-in. We do not collect your email address or anything else about you.</p>
-        <p>Every page and every number is open to everyone.</p>
+        <h2 className="h2">{t("privacy.short")}</h2>
+        <p>{t("privacy.short.ads")}</p>
+        <p>{t("privacy.short.accounts")}</p>
+        <p>{t("privacy.short.open")}</p>
       </section>
 
       <section className="card">
-        <h2 className="h2">What stays in your browser</h2>
-        <p>
-          Three things are kept in your browser&apos;s local storage, on your device, and are never sent to us: your light or
-          dark choice, the players you follow, and which sections you opened or closed on a phone.
-        </p>
-        <p>The site sets no cookies of its own.</p>
+        <h2 className="h2">{t("privacy.browser")}</h2>
+        <p>{t("privacy.browser.kept")}</p>
+        <p>{t("privacy.browser.cookies")}</p>
       </section>
 
       <section className="card">
-        <h2 className="h2">Who else is involved</h2>
+        <h2 className="h2">{t("privacy.others")}</h2>
         <p>
-          <b>Cloudflare</b> hosts the site. Like any web host, it sees your IP address and the pages you ask for, and handles
-          them only to serve the site.
+          <TextParts parts={textParts("privacy.others.host", { host: <b>Cloudflare</b> })} />
         </p>
       </section>
 
       <section className="card">
-        <h2 className="h2">How long we keep it</h2>
-        <p>We keep nothing about you. Cloudflare keeps its hosting logs under its own policy.</p>
-        <p>What is kept in your browser stays there until you clear it.</p>
+        <h2 className="h2">{t("privacy.keep")}</h2>
+        <p>{t("privacy.keep.nothing")}</p>
+        <p>{t("privacy.keep.browser")}</p>
       </section>
 
       <section className="card">
-        <h2 className="h2">Removing what is kept</h2>
-        <p>Press a filled star again to stop following that player.</p>
-        <p>To remove everything kept on your device, clear your browser&apos;s site data for this site.</p>
+        <h2 className="h2">{t("privacy.remove")}</h2>
+        <p>{t("privacy.remove.star")}</p>
+        <p>{t("privacy.remove.all")}</p>
       </section>
 
       <section className="card">
-        <h2 className="h2">Contact</h2>
+        <h2 className="h2">{t("privacy.contact")}</h2>
         <p>
-          Questions about privacy: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+          <TextParts parts={textParts("privacy.contact.text", { email: <a href={`mailto:${CONTACT}`}>{CONTACT}</a> })} />
         </p>
       </section>
     </main>

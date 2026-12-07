@@ -5,6 +5,7 @@ import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { SCHEDULE_COLUMNS, SCHEDULE_FIRST_SORT, nextColumnSort, scheduleValue, sortColumn, type ClubPageProps } from "@/lib/club-page";
 import { valueText } from "@/lib/defence-vs-position";
+import { t } from "@/lib/text";
 
 /** The Ratings tab's "Schedule strength" card: the fantasy points every club allows per game to guards, forwards and centers, sortable. */
 export default function ClubSchedule({ rows, summary }: ClubPageProps["schedule"]) {
@@ -17,16 +18,16 @@ export default function ClubSchedule({ rows, summary }: ClubPageProps["schedule"
       summary={summary}
       title={
         <>
-          Schedule strength <span className="r">points allowed by position</span>
+          {t("club.schedule")} <span className="r">{t("club.scheduleSub")}</span>
         </>
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">vs guards, forwards, centers</span>}
+      headExtra={<span className="cs">{t("club.scheduleHead")}</span>}
       className="card s6 cl-schedule"
     >
       <p className="small muted cl-lead">
-        A higher number means the team gives up points to that position more easily, which is a good matchup for opposing players there.
+        {t("club.scheduleIntro")}
       </p>
       <div className="tw">
         <table className="dt plain tight" id="dvp-table">

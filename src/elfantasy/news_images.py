@@ -21,6 +21,7 @@ from typing import Callable
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import news_feed
+from .injury_list import KNOWN_REASONS
 
 FOLDER = "images/news"
 WIDTH, HEIGHT = 1200, 675
@@ -142,7 +143,7 @@ def card_text(item: dict, player: dict | None, club: dict | None) -> dict:
     reason = None
     # The note's first sentence is the reason as the site words it ("Ankle injury" for a body part,
     # a source's own label such as "Torn ACL" as written); a note with no reason starts elsewhere.
-    if item["note"] and (item["injury_type"] or item["reason"] in ("injury", "illness", "coach")):
+    if item["note"] and (item["injury_type"] or item["reason"] in ("injury", *KNOWN_REASONS)):
         reason = item["note"].split(". ")[0].removesuffix(".").strip() or None
     club_line = f"{club['short_name']} · {club['fantasy_code']}" if club else item["club"]
     return {

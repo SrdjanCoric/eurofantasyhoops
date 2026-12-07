@@ -39,10 +39,10 @@ def build(entries: list[dict], *, updated_at: str | None = "2026-12-03T17:40:00Z
 def test_a_club_has_its_entries_only_on_its_next_game():
     doc = build([injury("M1", "MAD", "out"), injury("B1", "BAR", "out")])["matches"]
 
-    assert doc["E2026-2"]["home"]["absences"] == [{"player_code": "M1", "applies": "Applies to R16"}]
+    assert doc["E2026-2"]["home"]["absences"] == [{"player_code": "M1", "applies": {"kind": "round", "round": 16}}]
     # Game 2 is not Barcelona's next game: game 3 is.
     assert doc["E2026-2"]["away"]["absences"] is None
-    assert doc["E2026-3"]["away"]["absences"] == [{"player_code": "B1", "applies": "Applies to R16"}]
+    assert doc["E2026-3"]["away"]["absences"] == [{"player_code": "B1", "applies": {"kind": "round", "round": 16}}]
     assert doc["E2026-4"]["home"]["absences"] is None and doc["E2026-4"]["away"]["absences"] is None
     # A final game is never a next game.
     assert doc["E2026-1"]["home"]["absences"] is None
@@ -65,20 +65,20 @@ def test_entries_are_by_status_then_name_a_to_z_without_case_or_accents():
 
 
 @pytest.mark.parametrize(
-    "status, expected_return, text",
+    "status, expected_return, applies",
     [
-        ("out", back(season_over=True), "Rest of the season"),
-        ("expected", back(season_over=True), "Rest of the season"),
-        ("expected", back(round=16), "Expected in round 16"),
-        ("expected", None, "Expected in round 16"),
-        ("doubtful", back(round=18), "Applies to R16"),
-        ("unknown", None, "Applies to R16"),
+        ("out", back(season_over=True), {"kind": "season_over", "round": 16}),
+        ("expected", back(season_over=True), {"kind": "season_over", "round": 16}),
+        ("expected", back(round=16), {"kind": "expected", "round": 16}),
+        ("expected", None, {"kind": "expected", "round": 16}),
+        ("doubtful", back(round=18), {"kind": "round", "round": 16}),
+        ("unknown", None, {"kind": "round", "round": 16}),
     ],
 )
-def test_the_applies_to_text_uses_this_games_round(status, expected_return, text):
+def test_which_round_it_applies_to_uses_this_games_round(status, expected_return, applies):
     listed = build([injury("M1", "MAD", status, expected_return)])["matches"]["E2026-2"]["home"]["absences"]
 
-    assert listed == [{"player_code": "M1", "applies": text}]
+    assert listed == [{"player_code": "M1", "applies": applies}]
 
 
 def test_a_player_not_in_players_json_is_left_out():

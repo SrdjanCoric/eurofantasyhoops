@@ -12,6 +12,7 @@ import { usePhone } from "@/lib/fold";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { BREAK_EVEN_TITLE, DASH, change, oneDecimal, type Featured, type PriceList, type PricesPageProps, type TableRow } from "@/lib/prices";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 type Key = "player" | "credits" | "season" | "last" | "expected" | "last4" | "breakEven";
 /** `title`: the heading's hover (long-press on a phone) text, where it needs one. */
@@ -19,13 +20,13 @@ type Column = { key: Key; label: string; title?: string };
 type Sort = { key: Key; direction: "ascending" | "descending" };
 
 const COLUMNS: Record<Key, Column> = {
-  player: { key: "player", label: "Player" },
-  credits: { key: "credits", label: "Credits now" },
-  season: { key: "season", label: "This season" },
-  last: { key: "last", label: "Last change" },
-  expected: { key: "expected", label: "Expected next" },
-  last4: { key: "last4", label: "Last-4 average", title: "His average fantasy points over his last four games" },
-  breakEven: { key: "breakEven", label: "Break-even", title: BREAK_EVEN_TITLE },
+  player: { key: "player", label: t("col.name") },
+  credits: { key: "credits", label: t("prices.col.credits") },
+  season: { key: "season", label: t("prices.col.season") },
+  last: { key: "last", label: t("prices.col.last") },
+  expected: { key: "expected", label: t("prices.col.expected") },
+  last4: { key: "last4", label: t("prices.col.last4"), title: t("prices.col.last4Title") },
+  breakEven: { key: "breakEven", label: t("prices.col.breakEven"), title: BREAK_EVEN_TITLE },
 };
 /** Expected next only while predictions are shown. */
 const shownColumn = (key: Key) => SHOW_PREDICTIONS || key !== "expected";
@@ -90,7 +91,7 @@ function Cell({ row, column }: { row: TableRow; column: Key }) {
           <span className="who">
             <PlayerPhoto name={row.name} src={row.photo} />
             <a href={row.href}>{row.name}</a> <span className="mt">{row.sub}</span>
-            {row.left && <small className="left-club">left</small>}
+            {row.left && <small className="left-club">{t("players.left")}</small>}
           </span>
         </td>
       );
@@ -121,7 +122,7 @@ function Cell({ row, column }: { row: TableRow; column: Key }) {
             <>
               {row.out && (
                 <>
-                  <span className="pill st-out">Out</span>{" "}
+                  <span className="pill st-out">{t("injury.out")}</span>{" "}
                 </>
               )}
               <Expected value={row.expected} />
@@ -137,7 +138,7 @@ function Cell({ row, column }: { row: TableRow; column: Key }) {
           {row.breakEven.kind === "number" ? (
             numberText(row.breakEven.value, 1)
           ) : (
-            <span className="flat">{row.breakEven.kind === "any" ? "Any" : DASH}</span>
+            <span className="flat">{row.breakEven.kind === "any" ? t("prices.any") : DASH}</span>
           )}
         </td>
       );
@@ -157,7 +158,7 @@ function ListCard({ id, list }: { id: string; list: PriceList }) {
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">credits now · expected change</span>}
+      headExtra={<span className="cs">{t("prices.listHead")}</span>}
       className="card s6"
     >
       {list.rows.length === 0 ? (
@@ -170,7 +171,7 @@ function ListCard({ id, list }: { id: string; list: PriceList }) {
               <div className="txt">
                 <div>
                   {r.name} <span className="mt">{r.sub}</span>
-                  {r.left && <small className="left-club">left</small>}
+                  {r.left && <small className="left-club">{t("players.left")}</small>}
                 </div>
                 <div className="why">{r.why}</div>
               </div>
@@ -195,15 +196,13 @@ function FeaturedCards({ featured }: { featured: Featured }) {
         summary={featured.summary}
         title={
           <>
-            Price history{" "}
-            <span className="r">
-              {featured.name} · {featured.span}
-            </span>
+            {t("prices.history")}{" "}
+            <span className="r">{t("prices.historyOf", { name: featured.name, span: featured.span })}</span>
           </>
         }
         titleClassName="ct"
         headClassName="ch"
-        headExtra={<span className="cs">credits going into each round</span>}
+        headExtra={<span className="cs">{t("prices.historyHead")}</span>}
         className="card s8"
       >
         <div className="fh">
@@ -216,7 +215,7 @@ function FeaturedCards({ featured }: { featured: Featured }) {
           </div>
           <div className="bignum">
             {featured.credits}
-            <small>credits now</small>
+            <small>{t("prices.creditsNow")}</small>
           </div>
         </div>
         {featured.chart && (
@@ -245,10 +244,10 @@ function FeaturedCards({ featured }: { featured: Featured }) {
         className="card s4"
       >
         <div className="tiles">
-          {featured.tiles.map((t) => (
-            <div key={t.label || "wide"} className={t.wide ? "tile wide" : "tile"}>
-              <b className={t.tone ?? undefined}>{t.value}</b>
-              <span>{t.label}</span>
+          {featured.tiles.map((tile) => (
+            <div key={tile.label || "wide"} className={tile.wide ? "tile wide" : "tile"}>
+              <b className={tile.tone ?? undefined}>{tile.value}</b>
+              <span>{tile.label}</span>
             </div>
           ))}
         </div>
@@ -280,9 +279,9 @@ export default function PricesPage({
   return (
     <>
       <div className="pagehead">
-        <div className="eyebrow">Tools</div>
+        <div className="eyebrow">{t("page.tools")}</div>
         <h1 className="h1">
-          Price radar
+          {t("page.prices")}
           <LockTag lock={lock} />
         </h1>
         <p className="small muted lead">{lead}</p>
@@ -338,10 +337,10 @@ function PricesBody({ estimate, notice, rows, opensBy }: PricesPageProps) {
       <section>
         <div className="rowbar" id="pr-table-head">
           <div>
-            <div className="eyebrow">All price moves</div>
-            <h2 className="h1">Price table</h2>
+            <div className="eyebrow">{t("prices.allMoves")}</div>
+            <h2 className="h1">{t("prices.table")}</h2>
           </div>
-          <span className="cs push">credits · click a column to sort</span>
+          <span className="cs push">{t("prices.tableHead")}</span>
         </div>
         <div className="card flush">
           <div className="tw scroll prices-scroll" ref={box}>

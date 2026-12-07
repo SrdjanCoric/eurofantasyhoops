@@ -746,7 +746,7 @@ def test_the_file_holds_the_per_source_report_in_rank_order_and_entries_by_name(
     # David Karutasu, Mateo Švob (as "svob"), Mike James.
     assert [e["player_code"] for e in doc["entries"]] == ["P3", "P7", "P1"]
     assert list(doc["entries"][0]) == [
-        "player_code", "club", "status", "note", "rounds", "open_ended", "reason", "injury_type",
+        "player_code", "club", "status", "note", "note_parts", "rounds", "open_ended", "reason", "injury_type",
         "expected_return", "evidence", "source", "updated",
     ]
     assert doc["entries"][2]["updated"] == "2026-12-04T09:00:00Z"

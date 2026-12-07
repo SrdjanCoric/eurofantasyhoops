@@ -1,5 +1,6 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { SplitsCardProps } from "@/lib/player-cards";
+import { t } from "@/lib/text";
 
 /** The player page's "Splits home/away · wins/losses" card: fixed rows, no sorting. Closed at first on a phone. */
 export default function PlayerSplits({ rows, summary, standings }: SplitsCardProps) {
@@ -10,7 +11,7 @@ export default function PlayerSplits({ rows, summary, standings }: SplitsCardPro
       summary={summary}
       title={
         <>
-          Splits <span className="r">home/away · wins/losses</span>
+          {t("splits.title")} <span className="r">{t("splits.sub")}</span>
         </>
       }
       titleClassName="ct"
@@ -22,11 +23,11 @@ export default function PlayerSplits({ rows, summary, standings }: SplitsCardPro
         <table className="dt plain" id="splits-table">
           <thead>
             <tr>
-              <th>Split</th>
-              <th>Games</th>
+              <th>{t("splits.col.split")}</th>
+              <th>{t("career.games")}</th>
               <th>PIR</th>
               <th>PTS</th>
-              <th>FPT</th>
+              <th>{t("player.col.fpt")}</th>
             </tr>
           </thead>
           <tbody>
@@ -37,7 +38,7 @@ export default function PlayerSplits({ rows, summary, standings }: SplitsCardPro
                   {r.smallSample && (
                     <>
                       {" "}
-                      <span className="tag-small">small sample</span>
+                      <span className="tag-small">{t("splits.small")}</span>
                     </>
                   )}
                 </td>

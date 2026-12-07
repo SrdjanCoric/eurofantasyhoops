@@ -1,7 +1,7 @@
 """``matches.json``: what each match page shows beyond ``games.json``.
 
-One entry per game of the season, keyed by game id in the order of ``games.json``. State, label,
-arena, referees and form come from the league's game list. Team difficulty, win chance and margin
+One entry per game of the season, keyed by game id in the order of ``games.json``. State, arena,
+referees and form come from the league's game list. Team difficulty, win chance and margin
 are the match difficulty model's own numbers (``difficulty.json``), only rounded here, so this page,
 the round preview and the club page agree. Facts ``games.json`` already carries (clubs, tip-off,
 scores) are not copied. A club's absences are its entries on the merged injury list, shown only on
@@ -17,17 +17,8 @@ from .models import Game
 from .round_preview import _whole_percent, one_decimal, recase
 
 #: Phase labels by the league's phase code; the regular season shows its round instead.
-PHASES = {"PI": "Play-in", "PO": "Playoffs", "FF": "Final Four"}
-
-
 def state(game: Game) -> str:
     return "final" if game.played and game.scores_known else "scheduled"
-
-
-def label(game: Game) -> str:
-    if game.phase == "RS":
-        return f"Round {game.round_number}"
-    return PHASES.get(game.phase, game.phase)
 
 
 #: Results the form shows at most.
@@ -106,7 +97,6 @@ def _match(game: Game, games: list[Game], difficulty_doc: dict, injuries_doc: di
                                    _absences(game, club, difficulty_doc, injuries_doc, names))
     return {
         "state": state(game),
-        "label": label(game),
         "hour_confirmed": game.hour_confirmed,
         "arena": recase(game.venue_name) if game.venue_name else None,
         "referees": [display_name(r) for r in game.referees] or None,

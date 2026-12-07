@@ -5,6 +5,7 @@ import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import Hint from "@/components/Hint";
 import InjuryFilterRow from "@/components/InjuryFilterRow";
+import InjuryNote from "@/components/InjuryNote";
 import NewsChanges from "@/components/NewsChanges";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { nameKey } from "@/lib/all-players";
@@ -24,6 +25,7 @@ import {
   ABOUT,
   COLLAPSED_TITLE,
   COLUMNS,
+  COLUMN_LABELS,
   COLUMN_TITLES,
   GROUPS_LINE,
   INTRO,
@@ -39,6 +41,8 @@ import {
 import { usePhone } from "@/lib/fold";
 import { useLiveNews } from "@/lib/use-live-news";
 import type { InjuryStatus } from "@/lib/site-data";
+import { t, textParts } from "@/lib/text";
+import TextParts from "@/components/TextParts";
 
 const PILL = new Map(STATUSES.map((s) => [s.key, s]));
 
@@ -51,7 +55,7 @@ function Pill({ status }: { status: InjuryStatus }) {
 function CardLabel({ column }: { column: "Return" | "Misses" | "Next game" }) {
   return (
     <span className="card-label only-narrow">
-      <Hint text={COLUMN_TITLES[column]}>{column}</Hint>{" "}
+      <Hint text={COLUMN_TITLES[column]}>{COLUMN_LABELS[column]}</Hint>{" "}
     </span>
   );
 }
@@ -80,12 +84,12 @@ function Row({ row }: { row: InjuryPageRow }) {
         <Pill status={row.status} />
       </td>
       <td className="nt">
-        {row.note}
+        <InjuryNote sentences={row.note} />
         {row.source && (
           <>
             {" "}
-            <a className="mt" href={row.source.href} target="_blank" rel="noopener" title={`Source: ${row.source.host} (opens in a new tab)`}>
-              source
+            <a className="mt" href={row.source.href} target="_blank" rel="noopener" title={t("source.title", { host: row.source.host })}>
+              {t("source.link")}
             </a>
           </>
         )}
@@ -136,7 +140,7 @@ function InjuryTable({ id, list, cap, sort, onSort }: TableProps) {
             {COLUMNS.map((c, i) => (
               <th key={c} aria-sort={sort?.col === i ? sort.dir : undefined} onClick={() => onSort(i)}>
                 <Hint text={COLUMN_TITLES[c]} sortable>
-                  {c}
+                  {COLUMN_LABELS[c]}
                 </Hint>
               </th>
             ))}
@@ -238,8 +242,8 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
     <>
       <section className="card band">
         <div className="txt">
-          <div className="eyebrow">EuroLeague · Availability</div>
-          <h1 className="h1">Injury report</h1>
+          <div className="eyebrow">{t("injuries.eyebrow")}</div>
+          <h1 className="h1">{t("injury.title")}</h1>
           <CollapsibleSection
             as="div"
             id="inj-intro"
@@ -247,45 +251,43 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
             className="intro"
             titleClassName="only-phone injsum"
             title={
-              <>
-                <b>{counts.listed}</b> listed · <b>{counts.out}</b> out · <b>{counts.questionable}</b> questionable
-              </>
+              <TextParts parts={textParts("injuries.summary", { listed: <b>{counts.listed}</b>, out: <b>{counts.out}</b>, questionable: <b>{counts.questionable}</b> })} />
             }
           >
             <p>{INTRO}</p>
-            {updated && <p className="mt src">Updated {updated}.</p>}
+            {updated && <p className="mt src">{t("injuries.updated", { ago: updated })}</p>}
           </CollapsibleSection>
         </div>
         <div className="nums">
           <div>
             <b>{counts.listed}</b>
-            <span>Listed</span>
+            <span>{t("injuries.listed")}</span>
           </div>
           <div>
             <b>{counts.out}</b>
-            <span>Out next round</span>
+            <span>{t("injuries.outNext")}</span>
           </div>
           <div>
             <b>{counts.questionable}</b>
-            <span>Questionable</span>
+            <span>{t("injuries.questionable")}</span>
           </div>
         </div>
         <p className="small muted inj-groups">{GROUPS_LINE}</p>
       </section>
 
       <div className="rowbar inj-tabs" id="changes">
-        <div className="seg pillseg" role="tablist" aria-label="Injury report view">
+        <div className="seg pillseg" role="tablist" aria-label={t("injuries.viewLabel")}>
           <button type="button" role="tab" aria-selected={!changesTab} aria-pressed={!changesTab} onClick={() => setChangesTab(false)}>
-            Current list <span className="tn">{counts.listed}</span>
+            {t("injuries.current")} <span className="tn">{counts.listed}</span>
           </button>
           <button type="button" role="tab" aria-selected={changesTab} aria-pressed={changesTab} onClick={() => setChangesTab(true)}>
-            Changes <span className="tn">{feed.items.length}</span>
+            {t("injuries.changes")} <span className="tn">{feed.items.length}</span>
           </button>
         </div>
       </div>
 
       <div className="rowbar" hidden={changesTab}>
-        <div className="seg pillseg" role="group" aria-label="Quick view" id="inj-view">
+        <div className="seg pillseg" role="group" aria-label={t("injuries.quickView")} id="inj-view">
           {QUICK_VIEWS.map((v) => (
             <button key={v.value} type="button" aria-pressed={filters.view === v.value} onClick={() => setFilters({ ...filters, view: v.value })}>
               {v.label}
@@ -293,7 +295,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
           ))}
         </div>
         <span className="cs push">
-          <b id="inj-count">{shownMain.total + shownExtra.total}</b> players shown
+          <TextParts parts={textParts("injuries.shown", { count: shownMain.total + shownExtra.total, shown: <b id="inj-count">{shownMain.total + shownExtra.total}</b> })} />
         </span>
       </div>
 
@@ -302,10 +304,10 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
         {sort && (
           <p className="sortnote" id="inj-sortnote">
             <span>
-              Sorted by <b id="inj-sortcol">{sortLabel(sort)}</b>, so clubs are not grouped.
+              <TextParts parts={textParts("injuries.sortedBy", { column: <b id="inj-sortcol">{sortLabel(sort)}</b> })} />
             </span>
             <button type="button" className="linkbtn" id="inj-group" onClick={() => setSort(null)}>
-              Group by club again
+              {t("injuries.groupAgain")}
             </button>
           </p>
         )}
@@ -316,7 +318,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
         )}
         {capped && (
           <button className="morebtn" type="button" id="inj-more" onClick={() => setAll(true)}>
-            Show all {shownMain.total} players
+            {t("injuries.showAll", { count: shownMain.total })}
           </button>
         )}
       </section>
@@ -334,7 +336,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
 
       <NewsChanges feed={feed} lookups={news.lookups} now={now} hidden={!changesTab} />
 
-      <CollapsibleSection id="inj-statuses" starts="closed" summary={statusesSummary} title="What each status means" titleClassName="ct" headClassName="ch" className="card">
+      <CollapsibleSection id="inj-statuses" starts="closed" summary={statusesSummary} title={t("injuries.meanings")} titleClassName="ct" headClassName="ch" className="card">
         <p className="small muted inj-rule">{LIST_RULE}</p>
         <div className="defs">
           {MEANINGS.map((m) => (
@@ -345,7 +347,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
           ))}
         </div>
       </CollapsibleSection>
-      <CollapsibleSection id="inj-about" starts="closed" summary={aboutSummary} title="About this report" titleClassName="ct" headClassName="ch" className="card">
+      <CollapsibleSection id="inj-about" starts="closed" summary={aboutSummary} title={t("injuries.about")} titleClassName="ct" headClassName="ch" className="card">
         <p className="small muted inj-about">{ABOUT}</p>
       </CollapsibleSection>
     </>

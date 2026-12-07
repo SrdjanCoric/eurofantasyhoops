@@ -17,6 +17,7 @@ import {
   type OpponentsCardProps,
   type Sort,
 } from "@/lib/player-career";
+import { AS_WRITTEN, t } from "@/lib/text";
 
 function cell(key: OpponentKey, row: OpponentRow) {
   switch (key) {
@@ -27,11 +28,11 @@ function cell(key: OpponentKey, row: OpponentRow) {
             <ClubCrest abbreviation={row.club.abbreviation} src={row.club.crest} />
             {row.next ? (
               <span>
-                {row.club.name}
-                <span className="nexttag">Next opponent</span>
+                <span {...{ [AS_WRITTEN]: "" }}>{row.club.name}</span>
+                <span className="nexttag">{t("career.nextOpponent")}</span>
               </span>
             ) : (
-              row.club.name
+              <span {...{ [AS_WRITTEN]: "" }}>{row.club.name}</span>
             )}
           </span>
         </td>
@@ -66,7 +67,7 @@ export default function PlayerOpponents({ line, rows, empty, summary }: Opponent
       id="pl-opponents"
       starts="closed"
       summary={summary}
-      title="Against each opponent"
+      title={t("career.opponentsTitle")}
       titleClassName="ct"
       headClassName="ch"
       className="card pl-opponents"

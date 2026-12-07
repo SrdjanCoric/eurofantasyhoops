@@ -6,6 +6,7 @@ import PlayerHeader from "@/components/PlayerHeader";
 import { playerHeaderProps, readPlayerFile, type PlayerFile } from "@/lib/player-page";
 import type { InjuryEntry, InjuryStatus, SiteData } from "@/lib/site-data";
 import { SAMPLE, sampleData } from "./standings-helpers";
+import { noteParts } from "./note-parts";
 
 const image = (file: string | null) => (file === null ? null : `/${file}`);
 
@@ -107,6 +108,7 @@ describe("the header band", () => {
         d.injuries.entries = [
           ...d.injuries.entries.filter((e) => e.player_code !== code),
           { player_code: code, club: "MIL", status, note: "Knee injury. Out of round 16.", reason: "injury", injury_type: null, rounds: [16],
+            note_parts: noteParts(status, [16], { reason: { kind: "injury", part: "knee" } }),
             source: { name: "BasketNews", url: null, kind: "report" }, ...fields },
         ];
       },
@@ -129,7 +131,7 @@ describe("the header band", () => {
   });
 
   it("gives an Uncertain tag the source's reason as its hover text, and no other tag one", () => {
-    expect(listedAs("unknown", { note: "Coach's decision. On the injury report for round 16.", reason: "coach" })
+    expect(listedAs("unknown", { note: "Coach's decision. On the injury report for round 16.", note_parts: noteParts("unknown", [16], { reason: { kind: "coach" }, commented: true }), reason: "coach" })
       .querySelector(".pill")).toHaveAttribute("title", "Coach's decision");
     expect(listedAs("out").querySelector(".pill")).not.toHaveAttribute("title");
   });

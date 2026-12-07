@@ -69,7 +69,7 @@
     "meeting": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "season", "season_label", "game_code", "date", "round", "phase", "stage", "home", "away", "home_score", "away_score"],
+      "required": ["id", "season", "season_label", "game_code", "date", "round", "phase", "home", "away", "home_score", "away_score"],
       "properties": {
         "id": {"type": "string", "pattern": "^E[0-9]{4}-[0-9]+$", "description": "<season>-<game code>; for a game of this season, its id in games.json."},
         "season": {"type": "string", "pattern": "^E[0-9]{4}$"},
@@ -82,7 +82,6 @@
         },
         "round": {"type": "integer"},
         "phase": {"type": "string", "minLength": 1, "description": "The league's phase code: RS regular season, PI, PO, FF."},
-        "stage": {"type": "string", "minLength": 1, "description": "R<round> in the regular season, else the phase name: Play-in (PI), Playoffs (PO), Final Four (FF), or the phase code as the feed writes it."},
         "home": {"type": "string", "minLength": 1, "description": "The home club of this meeting, by league code."},
         "away": {"type": "string", "minLength": 1},
         "home_score": {"type": "integer", "description": "Final score with overtime."},

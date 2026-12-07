@@ -19,6 +19,7 @@ import { usePhone } from "@/lib/fold";
 import { statusPill } from "@/lib/injury-card";
 import { oneDecimal } from "@/lib/fixtures";
 import { numberText } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 function cell(key: RosterKey, row: RosterRow) {
   switch (key) {
@@ -33,7 +34,7 @@ function cell(key: RosterKey, row: RosterRow) {
             {row.small_sample && (
               <>
                 {" "}
-                <span className="tag-small">Small sample</span>
+                <span className="tag-small">{t("club.smallSample")}</span>
               </>
             )}
             {row.status && (
@@ -74,12 +75,12 @@ export default function ClubRoster({ club, rows, summary }: ClubPageProps["roste
       summary={summary}
       title={
         <>
-          Roster <span className="r">{club}</span>
+          {t("club.roster")} <span className="r">{club}</span>
         </>
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">per-game averages · click a column to sort</span>}
+      headExtra={<span className="cs">{t("club.rosterHead")}</span>}
       className="card flush cl-roster"
     >
       <div className="tw">

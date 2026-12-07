@@ -70,7 +70,7 @@ describe("the header card", () => {
   });
 
   it("names the phase instead of the round outside the regular season", () => {
-    const doc = builtMatch(matchProps(SCHEDULED, (d) => (d.matches.matches[SCHEDULED].label = "Final Four")));
+    const doc = builtMatch(matchProps(SCHEDULED, (d) => (d.games.find((g) => g.id === SCHEDULED)!.phase = "FF")));
     expect(doc.querySelector(".mhead h1.top")!.firstChild!.textContent).toBe("Final Four · 2026-27 ");
   });
 

@@ -102,7 +102,7 @@
             "required": ["player_code", "applies"],
             "properties": {
               "player_code": {"type": "string", "minLength": 1, "description": "League player code of an injuries.json entry."},
-              "applies": {"type": ["string", "null"], "minLength": 1, "description": "Which round the entry applies to, n being the club's next round (its earliest unplayed game by tip-off), the first that matches: \"Rest of the season\" when the expected return says the season is over, \"Expected in round <n>\" when the status is expected, \"Applies to R<n>\" otherwise. Null when the club has no unplayed game."}
+              "applies": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["kind", "round"], "properties": {"kind": {"enum": ["season_over", "expected", "round"]}, "round": {"type": "integer", "minimum": 1}}}], "description": "Which round the entry applies to, round being the club's next round (its earliest unplayed game by tip-off), as parts: season_over (\"Rest of the season\") when the expected return says the season is over, expected (\"Expected in round <n>\") when the status is expected, round (\"Applies to R<n>\") otherwise. Null when the club has no unplayed game."}
             }
           }
         },

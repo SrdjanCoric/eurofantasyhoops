@@ -13,6 +13,7 @@ import {
   type InjuryFilters,
   type InjurySort,
 } from "@/lib/injury-filters";
+import { t } from "@/lib/text";
 
 type Props = {
   filters: InjuryFilters;
@@ -44,7 +45,7 @@ export default function InjuryFilterRow({ filters, onChange, clubs, sort, onSort
       <select
         className="sel only-narrow"
         id="inj-sortsel"
-        aria-label="Sort by"
+        aria-label={t("injuries.sortBy")}
         value={phoneSortValue(sort)}
         onChange={(e) => onSort(PHONE_SORTS.find((s) => s.value === e.target.value)!.sort)}
       >
@@ -54,38 +55,38 @@ export default function InjuryFilterRow({ filters, onChange, clubs, sort, onSort
           </option>
         ))}
       </select>
-      <select className="sel" id="inj-club" aria-label="Club" value={filters.club} onChange={(e) => set({ club: e.target.value })}>
-        <option value="">{`All clubs (${clubs.length})`}</option>
+      <select className="sel" id="inj-club" aria-label={t("injuries.col.club")} value={filters.club} onChange={(e) => set({ club: e.target.value })}>
+        <option value="">{t("injury.allClubs", { count: clubs.length })}</option>
         {clubs.map((c) => (
           <option key={c.code} value={c.code}>
-            {`${c.name} (${c.rows})`}
+            {t("injuries.clubRows", { club: c.name, count: c.rows })}
           </option>
         ))}
       </select>
-      <div className="chips span2" role="group" aria-label="Position (pick one)">
+      <div className="chips span2" role="group" aria-label={t("injuries.filter.position")}>
         {POSITIONS.map((p) => (
           <Chip key={p} on={filters.position === p} onClick={() => set({ position: filters.position === p ? "" : p })}>
             {p}
           </Chip>
         ))}
       </div>
-      <div className="chips span2" role="group" aria-label="Status (pick any)">
+      <div className="chips span2" role="group" aria-label={t("injuries.filter.status")}>
         {STATUSES.map((s) => (
           <Chip key={s.key} on={filters.statuses.includes(s.key)} onClick={() => toggleStatus(s.key)}>
             {s.label}
           </Chip>
         ))}
       </div>
-      <div className="chips span2" role="group" aria-label="Price in credits (pick one)">
+      <div className="chips span2" role="group" aria-label={t("injuries.filter.price")}>
         {PRICE_BANDS.map((b) => (
           <Chip key={b.value} on={filters.price === b.value} onClick={() => set({ price: filters.price === b.value ? "" : b.value })}>
             {b.label}
           </Chip>
         ))}
       </div>
-      <div className="chips span2" role="group" aria-label="Out next round">
+      <div className="chips span2" role="group" aria-label={t("injuries.outNext")}>
         <Chip on={filters.outNext} onClick={() => set({ outNext: !filters.outNext })}>
-          Out next round
+          {t("injuries.outNext")}
         </Chip>
       </div>
       <label className="search keep">
@@ -96,21 +97,21 @@ export default function InjuryFilterRow({ filters, onChange, clubs, sort, onSort
         <input
           id="inj-search"
           type="search"
-          placeholder="Search by name…"
-          aria-label="Search by name"
+          placeholder={t("injuries.search.placeholder")}
+          aria-label={t("injuries.search")}
           autoComplete="off"
           value={filters.query}
           onChange={(e) => set({ query: e.target.value })}
         />
       </label>
       <button type="button" className="fold-btn only-phone" aria-expanded={open} aria-controls="inj-filters" onClick={() => setOpen(!open)}>
-        Filters{" "}
+        {t("injuries.filters")}{" "}
         <span className="fcount" hidden={folded === 0}>
           {folded}
         </span>
       </button>
       <button type="button" className="linkbtn span2" id="inj-reset" hidden={!inUse(filters)} onClick={() => onChange(NO_FILTERS)}>
-        Reset filters
+        {t("injuries.reset")}
       </button>
     </div>
   );

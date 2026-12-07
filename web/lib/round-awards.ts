@@ -2,21 +2,22 @@
 // The Python package decides every round's winners; this module only finds his and words them.
 
 import type { AwardKey, RoundAwardsData } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 export type { AwardKey, RoundAwardsData };
 
 /** The six awards in their fixed order: the tile meaning, and the longer one of the "Won by" list. */
 export const AWARDS: { key: AwardKey; name: string; meaning: string; wonMeaning: string }[] = [
-  { key: "mvp", name: "MVP of the round", meaning: "Highest PIR", wonMeaning: "Highest PIR of the round" },
-  { key: "on_fire", name: "On fire", meaning: "Most points", wonMeaning: "Most points" },
-  { key: "guardian", name: "Guardian", meaning: "Most steals plus blocks", wonMeaning: "Most steals plus blocks" },
-  { key: "conductor", name: "Conductor", meaning: "Most assists", wonMeaning: "Most assists" },
-  { key: "rebounder", name: "Rebounder", meaning: "Most rebounds", wonMeaning: "Most rebounds" },
-  { key: "best_value", name: "Best value", meaning: "Most PIR per credit", wonMeaning: "Most PIR per credit (15+ minutes)" },
+  { key: "mvp", name: t("award.mvpOfRound"), meaning: t("award.mvp.meaning"), wonMeaning: t("award.mvp.won") },
+  { key: "on_fire", name: t("award.onFire"), meaning: t("award.onFire.meaning"), wonMeaning: t("award.onFire.meaning") },
+  { key: "guardian", name: t("award.guardian"), meaning: t("award.guardian.meaning"), wonMeaning: t("award.guardian.meaning") },
+  { key: "conductor", name: t("award.conductor"), meaning: t("award.conductor.meaning"), wonMeaning: t("award.conductor.meaning") },
+  { key: "rebounder", name: t("award.rebounder"), meaning: t("award.rebounder.meaning"), wonMeaning: t("award.rebounder.meaning") },
+  { key: "best_value", name: t("award.bestValue"), meaning: t("award.bestValue.meaning"), wonMeaning: t("award.bestValue.won") },
 ];
 
-export const NO_AWARDS = "No round awards yet this season";
-const NOTE = "Each award goes to the round's leader in one category.";
+export const NO_AWARDS = t("awards.none");
+const NOTE = t("awards.note");
 
 export type WonAward = { name: string; meaning: string; chip: string };
 export type AwardTile = { name: string; meaning: string; won: boolean };
@@ -46,10 +47,10 @@ export function awardsCardProps(data: RoundAwardsData, code: string, surname: st
     won: won.map(({ award, rounds: list }) => ({
       name: award.name,
       meaning: award.wonMeaning,
-      chip: `${list.length}× · ${list.length === 1 ? "round" : "rounds"} ${list.join(", ")}`,
+      chip: t("awards.chip", { count: list.length, rounds: list.join(", ") }),
     })),
     tiles: AWARDS.map((a) => ({ name: a.name, meaning: a.meaning, won: rounds.get(a.key)!.length > 0 })),
-    note: won.length > 0 ? `Each award goes to a round's leader. Outlined = won by ${surname}.` : NOTE,
-    summary: won.length > 0 ? won.map((w) => `${w.award.name} ${w.rounds.length}×`).join(" · ") : NO_AWARDS,
+    note: won.length > 0 ? t("awards.noteWon", { name: surname }) : NOTE,
+    summary: won.length > 0 ? won.map((w) => t("awards.times", { award: w.award.name, count: w.rounds.length })).join(" · ") : NO_AWARDS,
   };
 }

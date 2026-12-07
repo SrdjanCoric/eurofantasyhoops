@@ -6,6 +6,7 @@ import { LockTag, MemberLock, memberSummary, NO_DATA, type Backdrop, type LockPr
 import { SIGNED_OUT_VIEW, type MemberView } from "@/lib/member-state";
 import { DASH, type CmpRow, type CmpValue, type ComparisonProps } from "@/lib/match-page";
 import ClubCrest from "./ClubCrest";
+import { t } from "@/lib/text";
 
 /** A value with its rank on the outer side, so both clubs' values sit next to the centre label. */
 function Value({ value, form, outer }: { value: CmpValue; form: boolean; outer: "l" | "r" }) {
@@ -66,38 +67,38 @@ export default function MatchComparison({
         id="mt-basics"
         starts="open"
         summary={basics.summary}
-        title="Basics"
+        title={t("match.basics")}
         titleClassName="ct"
         headClassName="ch"
-        headExtra={<span className="cs"># = rank in the league · better value highlighted</span>}
+        headExtra={<span className="cs">{t("match.basicsHead")}</span>}
         className="card"
       >
         {basics.rows.map((r) => (
           <Row key={r.label} row={r} />
         ))}
       </CollapsibleSection>
-      <CollapsibleSection id="mt-advanced" starts="closed" summary={advanced.summary} title="Advanced stats" titleClassName="ct" headClassName="ch" className="card">
+      <CollapsibleSection id="mt-advanced" starts="closed" summary={advanced.summary} title={t("match.advanced")} titleClassName="ct" headClassName="ch" className="card">
         {advanced.rows.map((r) => (
           <Row key={r.label} row={r} />
         ))}
         <p className="foot">
-          <a href="/about/#match-advanced">What these mean →</a>
+          <a href="/about/#match-advanced">{t("club.whatTheseMean")}</a>
         </p>
       </CollapsibleSection>
       <CollapsibleSection
         id="mt-dvp"
         starts="closed"
-        summary="Fantasy points allowed by position"
+        summary={t("match.dvpSummary")}
         title={
           <>
-            Defence vs position <span className="r">fantasy points allowed</span>
+            {t("match.dvp")} <span className="r">{t("match.dvpSub")}</span>
           </>
         }
         titleClassName="ct"
         headClassName="ch"
         className="card"
       >
-        <p className="small muted cmp-note">Fantasy points allowed per game. Rank 1 = weakest defence.</p>
+        <p className="small muted cmp-note">{t("match.dvpNote")}</p>
         {defence.map((r) => (
           <Row key={r.label} row={r} />
         ))}
@@ -109,7 +110,7 @@ export default function MatchComparison({
           summary={projection.numbers ? projection.numbers.summary : projectionLock ? memberSummary(projectionLock.access, projectionView) : NO_DATA}
           title={
             <>
-              Game projection
+              {t("match.projection")}
               <LockTag lock={projectionLock} />
             </>
           }
@@ -120,7 +121,7 @@ export default function MatchComparison({
         >
           {projection.numbers ? (
             <>
-              <p className="small muted cmp-note">A model estimate from the rounds played so far. It does not guarantee the result.</p>
+              <p className="small muted cmp-note">{t("match.projectionNote")}</p>
               {projection.numbers.rows.map((r) => (
                 <Row key={r.label} row={r} />
               ))}

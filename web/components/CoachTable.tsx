@@ -16,6 +16,7 @@ import {
   type CoachRow,
   type CoachSort,
 } from "@/lib/coaches";
+import { t } from "@/lib/text";
 
 function Cell({ row, column }: { row: CoachRow; column: CoachKey }) {
   switch (column) {
@@ -52,10 +53,10 @@ export default function CoachTable({ rows }: { rows: CoachRow[] }) {
     <section className="coaches" id="coaches">
       <div className="rowbar">
         <div>
-          <div className="eyebrow">Head coaches</div>
-          <h2 className="h1">Coaches</h2>
+          <div className="eyebrow">{t("coaches.eyebrow")}</div>
+          <h2 className="h1">{t("coaches.title")}</h2>
         </div>
-        <span className="cs push">fantasy points per game · click a column to sort</span>
+        <span className="cs push">{t("coaches.head")}</span>
       </div>
       <div className="card flush">
         <div className="tw">
