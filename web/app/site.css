@@ -1920,6 +1920,7 @@ html[data-mode=light] .tipbtn:focus-visible{background:linear-gradient(135deg,va
 .news-hd .news-cs{margin-right:auto;white-space:nowrap}
 .news-hd .backlink{margin-block:-6px;white-space:nowrap}
 .news-hd .ct+.backlink{margin-left:auto}
+@media(max-width:400px){.news-hd{flex-wrap:wrap;row-gap:4px}.news-hd .ct{flex-wrap:wrap;white-space:normal}}
 
 .live{position:relative;width:8px;height:8px;border-radius:50%;background:var(--red-ink);flex:none}
 .live:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--red-ink);opacity:0;animation:news-ping 2.4s ease-out infinite}
