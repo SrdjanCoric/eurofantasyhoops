@@ -8,6 +8,7 @@ import { seasonChip } from "./season";
 import type { CompareData, CompareEntry, CompareNext, ComparePercentileKey, InjuryEntry, SiteData } from "./site-data";
 import { numberText, shownValue as readShown } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { percentText } from "@/lib/format-language";
 import { localPath } from "@/lib/language";
 
 export const SLOTS = 4;
@@ -167,7 +168,7 @@ export type TableGroup = { title: string; rows: TableRow[] };
 
 type Stat = { label: string; best: Best; value: (p: ComparePlayer) => number | null; text: (v: number | null) => string };
 
-const pct = (v: number | null) => (v === null ? DASH : `${numberText(v, 1)}%`);
+const pct = (v: number | null) => (v === null ? DASH : percentText(v, 1));
 const FANTASY: Stat[] = [
   { label: t("stat.credits"), best: "min", value: (p) => p.stats.credits, text: one },
   { label: t("compare.row.fantasyPerGame"), best: "max", value: (p) => p.stats.fantasy_points, text: one },
@@ -193,7 +194,7 @@ const PER_GAME: Stat[] = [
  */
 const roundedValue = (stat: Stat, p: ComparePlayer): number | null => {
   const v = stat.value(p);
-  return v === null ? null : readShown(stat.text(v).replace("%", ""));
+  return v === null ? null : readShown(stat.text(v).replace(/\s*%/, ""));
 };
 
 function statRow(stat: Stat, shown: Shown[]): TableRow {

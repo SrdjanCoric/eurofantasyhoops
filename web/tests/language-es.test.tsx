@@ -246,6 +246,22 @@ describe("the Spanish pages", () => {
     expect([0, 2, 8, 11].map((m) => format.monthInSentence(m))).toEqual(["enero", "marzo", "septiembre", "diciembre"]);
   });
 
+  it("put a space before every percent sign, and leave English and Serbian as they were", async () => {
+    expect(player.querySelector("main")?.textContent ?? "").not.toMatch(/\d%/);
+    const format = await import("@/lib/format-language");
+    expect([format.percentSign(), format.percentSign("en"), format.percentSign("sr")]).toEqual(["\u00a0%", "%", "%"]);
+    expect([format.percentText(45.25, 1, "en"), format.percentText(45.25, 1, "sr")]).toEqual(["45.3%", "45,3%"]);
+    for (const key of ["zones.line", "about.fantasy.text", "about.playerDifficulty.text", "about.priceChanges.text", "about.breakEven.text"] as const) {
+      expect(forms(es(key)).join(" "), key).not.toMatch(/[\d}]%/);
+    }
+  });
+
+  it("write the season in the header with the start year in full", async () => {
+    const { seasonChip } = await import("@/lib/season");
+    expect([seasonChip("E2026"), seasonChip("E2026", "en"), seasonChip("E2026", "sr")]).toEqual(["2026/27", "26/27", "26/27"]);
+    expect(player.querySelector("header .season")?.textContent).toContain("Temporada 2026/27");
+  });
+
   it("write a place in the standings as a Spanish ordinal", async () => {
     const format = await import("@/lib/format-language");
     expect([1, 3, 16].map((n) => format.ordinalText(n))).toEqual(["1.º", "3.º", "16.º"]);
@@ -325,6 +341,15 @@ describe("the Spanish pages", () => {
     expect(Object.fromEntries(NOTE_CASES.map((c) => [c.name, noteText(c.parts as NoteParts)]))).toEqual(ES_NOTES);
   });
 
+  it("say a span of months a player is not back before with \"o\", never \"antes de enero a febrero\"", async () => {
+    const { noteText } = await import("@/lib/injury-note");
+    const base = NOTE_CASES.find((c) => c.name === "not before a month")!.parts as NoteParts;
+    const period = (from: number, to: number, year: number) => ({ from: { part: null, month: from, year }, to: { part: null, month: to, year } });
+    expect(noteText({ ...base, return: { ...base.return!, period: period(1, 2, 2027) } })).toBe(
+      "Baja para la jornada 16. No se espera su regreso antes de enero o febrero de 2027.",
+    );
+  });
+
   it("name each part of a mixed round list, and the rounds an award was won in", async () => {
     const { noteText, appliesText } = await import("@/lib/injury-note");
     const base = NOTE_CASES.find((c) => c.name === "a run of rounds")!.parts as NoteParts;
@@ -395,8 +420,8 @@ const ES_NOTES: Record<string, string> = {
   "up to a length": "Baja para la jornada 16. Baja de hasta 3 meses desde el 6 de noviembre: regreso como muy tarde el 6 de febrero de 2027.",
   "a length after the last game":
     "Baja para la jornada 16. Baja de 6 meses desde el 8 de diciembre: regreso hacia el 8 de junio de 2027, después del último partido del club.",
-  "a length with no day to count from": "Baja para la jornada 16. Baja de varios meses.",
-  "a single day of length": "Decisión de última hora para la jornada 16. Baja de 1 día.",
+  "a length with no day to count from": "Baja para la jornada 16. Tiempo de baja: varios meses.",
+  "a single day of length": "Decisión de última hora para la jornada 16. Tiempo de baja: 1 día.",
   "return day after the last game": "Baja para la jornada 16. Se espera su regreso el 5 de julio de 2027, después del último partido del club.",
 };
 

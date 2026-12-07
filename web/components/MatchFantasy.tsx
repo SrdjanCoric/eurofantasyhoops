@@ -10,6 +10,7 @@ import { nextSort, ordered, type Sort } from "@/lib/player-career";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import ClubCrest from "./ClubCrest";
 import { MINUS } from "@/lib/minus";
+import { percentSign } from "@/lib/format-language";
 import { t, textParts } from "@/lib/text";
 import TextParts from "@/components/TextParts";
 
@@ -70,9 +71,10 @@ function sorted(rows: FantasyRow[], sort: Sort<Key>): FantasyRow[] {
 
 const decimal = (n: number | null) => (n === null ? DASH : oneDecimal(n));
 
-/** "+14%", "0%", "−4%" with the up, muted or down colour. */
+/** "+14%", "0%", "−4%" ("+14 %" in Spanish) with the up, muted or down colour. */
 function Pct({ pct }: { pct: number }) {
-  const [shown, style] = pct > 0 ? [`+${pct}%`, "up-t"] : pct < 0 ? [`${MINUS}${-pct}%`, "dn-t"] : ["0%", "muted"];
+  const sign = percentSign();
+  const [shown, style] = pct > 0 ? [`+${pct}${sign}`, "up-t"] : pct < 0 ? [`${MINUS}${-pct}${sign}`, "dn-t"] : [`0${sign}`, "muted"];
   return <span className={`pct ${style}`}>{shown}</span>;
 }
 

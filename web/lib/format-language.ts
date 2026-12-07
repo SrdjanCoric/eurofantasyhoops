@@ -69,6 +69,9 @@ export function percentText(value: Maybe, digits = 0, lang: Lang = SITE_LANG): s
   return lang === "en" ? `${numberText(value, digits, "en")}%` : localNumber(value, digits, lang, "percent");
 }
 
+/** The sign after a number that is already written as a percentage: "%" in English, "\u00a0%" (a no-break space first) in Spanish. */
+export const percentSign = (lang: Lang = SITE_LANG) => (lang === "en" ? "%" : percentText(0, 0, lang).replace(/^0/, ""));
+
 function parts(iso: string, lang: Lang, timeZone: string | undefined, options: Intl.DateTimeFormatOptions) {
   const list = new Intl.DateTimeFormat(LOCALE[lang], { ...options, timeZone }).formatToParts(new Date(iso));
   return (type: Intl.DateTimeFormatPartTypes) => list.find((p) => p.type === type)?.value ?? "";

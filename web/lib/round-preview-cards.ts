@@ -7,6 +7,7 @@ import { appliesText } from "@/lib/injury-note";
 import type { InjuryStatus, RoundPick, RoundPicksData, RoundPreviewAbsence, SiteData } from "@/lib/site-data";
 import { numberText } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { percentSign } from "@/lib/format-language";
 import { localPath } from "@/lib/language";
 
 /** A club as the cards show it; the same shape as the page's other clubs. */
@@ -49,8 +50,8 @@ export const NO_ABSENCES = t("roundPreview.noAbsences");
 
 const STATUS = new Map(STATUSES.map((s) => [s.key, s]));
 
-/** "+12%", "-4%" or "0%". */
-export const pctText = (pct: number) => `${pct > 0 ? "+" : ""}${pct}%`;
+/** "+12%", "-4%" or "0%"; "+12 %" in Spanish. */
+export const pctText = (pct: number) => `${pct > 0 ? "+" : ""}${pct}${percentSign()}`;
 
 
 const outCount = (statuses: InjuryStatus[]) => statuses.filter((s) => s === "out").length;

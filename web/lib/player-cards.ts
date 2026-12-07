@@ -5,6 +5,7 @@ import { signedOneDecimal } from "@/lib/player-season";
 import { numberText, whole as signedWhole } from "@/lib/minus";
 import type { Standings } from "@/lib/site-data";
 import { t } from "@/lib/text";
+import { percentText } from "@/lib/format-language";
 
 export type MinutesTrendBlock = {
   last5: number | null;
@@ -55,7 +56,7 @@ const NONE = t("player.noGamesShort");
 const decimals = (value: number | null, places: number) => (value === null ? MISSING : numberText(value, places));
 const oneDecimal = (value: number | null) => decimals(value, 1);
 const whole = (value: number | null) => (value === null ? MISSING : signedWhole(Math.round(value)));
-const percent = (value: number | null) => (value === null ? MISSING : `${Math.round(value)}%`);
+const percent = (value: number | null) => (value === null ? MISSING : percentText(value, 0));
 /** The sign of a value once rounded to one decimal: 0 for "0.0". */
 const roundedSign = (value: number) => Math.sign(Number(value.toFixed(1)));
 

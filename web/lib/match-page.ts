@@ -385,7 +385,7 @@ function numberRow(label: string, home: TeamRating | null, away: TeamRating | nu
 const recordText = (r: { wins: number; losses: number }) => `${r.wins}–${r.losses}`;
 
 const oneDecimal = (v: number) => numberText(v, 1);
-const percent = (v: number) => `${numberText(v, 1)}%`;
+const percent = (v: number) => percentText(v, 1);
 
 /** The "Advanced stats" rows: label, team-advanced.json key, format, and which end is better (null: no rank, no highlight). */
 const ADVANCED: [label: string, key: TeamAdvancedKey, format: (v: number) => string, higher: boolean | null][] = [
