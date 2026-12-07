@@ -18,7 +18,7 @@ function Cell({ cell }: { cell: TableCell }) {
 
 /** The row headings' hover (long-press on a phone) texts, by label. */
 const ROW_TITLES: Record<string, string> = {
-  [t("compare.consistency")]: t("compare.consistencyTitle"),
+  [t("compare.row.consistency")]: t("compare.consistencyTitle"),
 };
 
 /** A surname word this long may break near its middle with a hyphen on a phone, where four columns share the screen. */

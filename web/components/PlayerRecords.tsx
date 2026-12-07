@@ -35,7 +35,7 @@ export default function PlayerRecords({ chip, kpis, rows, summary }: RecordsCard
             <tr>
               <th>{t("records.col.stat")}</th>
               <th>{t("career.col.season")}</th>
-              <th>{t("player.kpi.last", { count: 5 })}</th>
+              <th>{t("records.col.last5")}</th>
               <th>{t("records.col.change")}</th>
             </tr>
           </thead>

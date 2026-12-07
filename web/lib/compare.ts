@@ -170,18 +170,18 @@ type Stat = { label: string; best: Best; value: (p: ComparePlayer) => number | n
 const pct = (v: number | null) => (v === null ? DASH : `${numberText(v, 1)}%`);
 const FANTASY: Stat[] = [
   { label: t("stat.credits"), best: "min", value: (p) => p.stats.credits, text: one },
-  { label: t("stat.fantasyPerGame"), best: "max", value: (p) => p.stats.fantasy_points, text: one },
+  { label: t("compare.row.fantasyPerGame"), best: "max", value: (p) => p.stats.fantasy_points, text: one },
   { label: t("stat.lastGames", { count: 3 }), best: "max", value: (p) => p.stats.last3, text: one },
   { label: t("stat.lastGames", { count: 5 }), best: "max", value: (p) => p.stats.last5, text: one },
-  { label: t("stat.fantasyPerCredit"), best: "max", value: (p) => p.stats.points_per_credit, text: fixed(2) },
+  { label: t("compare.row.fantasyPerCredit"), best: "max", value: (p) => p.stats.points_per_credit, text: fixed(2) },
   { label: t("stat.pickedBy"), best: "max", value: (p) => p.stats.ownership_pct, text: pct },
 ];
 const PER_GAME: Stat[] = [
-  { label: t("stat.minutes"), best: "max", value: (p) => p.stats.minutes, text: one },
+  { label: t("compare.row.minutes"), best: "max", value: (p) => p.stats.minutes, text: one },
   { label: "PIR", best: "max", value: (p) => p.stats.pir, text: one },
-  { label: t("stat.points"), best: "max", value: (p) => p.stats.points, text: one },
-  { label: t("stat.rebounds"), best: "max", value: (p) => p.stats.rebounds, text: one },
-  { label: t("stat.assists"), best: "max", value: (p) => p.stats.assists, text: one },
+  { label: t("compare.row.points"), best: "max", value: (p) => p.stats.points, text: one },
+  { label: t("compare.row.rebounds"), best: "max", value: (p) => p.stats.rebounds, text: one },
+  { label: t("compare.row.assists"), best: "max", value: (p) => p.stats.assists, text: one },
   { label: t("stat.steals"), best: "max", value: (p) => p.stats.steals, text: one },
   { label: t("stat.blocks"), best: "max", value: (p) => p.stats.blocks, text: one },
   { label: t("stat.turnovers"), best: "min", value: (p) => p.stats.turnovers, text: one },
@@ -223,14 +223,14 @@ export function tableGroups(shown: Shown[]): TableGroup[] {
     best: bestCells(next.map((n) => n?.difficulty ?? null), SHOW_PREDICTIONS ? "min" : null),
   };
   const consistency: TableRow = {
-    label: t("compare.consistency"),
+    label: t("compare.row.consistency"),
     cells: shown.map((s) => ({ kind: "text", text: s.player.stats.spread === null ? DASH : t("compare.spread", { value: one(s.player.stats.spread) }) })),
     best: shown.map(() => false),
   };
   return [
     { title: t("compare.group.fantasy"), rows: FANTASY.map((stat) => statRow(stat, shown)) },
     { title: t("compare.group.perGame"), rows: PER_GAME.map((stat) => statRow(stat, shown)) },
-    { title: round === null ? t("compare.group.nextRound") : t("round.long", { round }), rows: [nextRow, consistency] },
+    { title: round === null ? t("compare.group.nextRound") : t("compare.row.round", { round }), rows: [nextRow, consistency] },
   ];
 }
 

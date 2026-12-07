@@ -593,8 +593,8 @@ export const RATING_COLUMNS: { key: RatingKey; label: string; title?: string }[]
   { key: "name", label: t("roundPreview.col.team") },
   { key: "offence", label: t("club.col.off") },
   { key: "defence", label: t("club.col.def") },
-  { key: "net", label: t("club.rating.net") },
-  { key: "pace", label: t("club.rating.pace"), title: POSSESSION_TITLES.pace },
+  { key: "net", label: t("club.col.net") },
+  { key: "pace", label: t("club.col.pace"), title: POSSESSION_TITLES.pace },
 ];
 /** The ratings table opens by Net, highest first; rows arrive A to Z, so ties stay A to Z. */
 export const RATINGS_FIRST_SORT: ColumnSort<RatingKey> = { key: "net", direction: "descending" };
@@ -622,9 +622,9 @@ export const factorValue = (row: FactorRow, key: FactorKey) => (key === "name" ?
 export type ScheduleKey = "name" | "guards" | "forwards" | "centers";
 export const SCHEDULE_COLUMNS: { key: ScheduleKey; label: string }[] = [
   { key: "name", label: t("club.col.teamDefence") },
-  { key: "guards", label: t("club.vsGuards") },
-  { key: "forwards", label: t("club.vsForwards") },
-  { key: "centers", label: t("club.vsCenters") },
+  { key: "guards", label: t("club.col.vsGuards") },
+  { key: "forwards", label: t("club.col.vsForwards") },
+  { key: "centers", label: t("club.col.vsCenters") },
 ];
 /** The table opens by Team, A to Z. */
 export const SCHEDULE_FIRST_SORT: ColumnSort<ScheduleKey> = { key: "name", direction: "ascending" };

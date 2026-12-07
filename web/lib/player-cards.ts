@@ -133,8 +133,8 @@ export function shootingCardProps(block: ShootingBlock, games: number): Shooting
 
 const SPLIT_ROWS: { key: keyof SplitsBlock; label: string; inLine?: string }[] = [
   // A player plays at home or away; the round preview's "Home"/"Away" name a club as host or guest.
-  { key: "home", label: t("standings.homeCol"), inLine: t("standings.home") },
-  { key: "away", label: t("standings.awayCol"), inLine: t("standings.away") },
+  { key: "home", label: t("player.split.home"), inLine: t("standings.home") },
+  { key: "away", label: t("player.split.away"), inLine: t("standings.away") },
   { key: "wins", label: t("player.split.wins") },
   { key: "losses", label: t("player.split.losses") },
   { key: "starter", label: t("player.split.starter") },

@@ -22,7 +22,7 @@ describe("the header band", () => {
     const band = q(".card.band")!;
     expect(band.querySelector(".eyebrow")).toHaveTextContent(/^EuroLeague · Availability$/);
     expect(within(band).getByRole("heading", { level: 1 })).toHaveTextContent(/^Injury report$/);
-    expect(band.querySelector(".fold-body > p")).toHaveTextContent(/^Players who may miss their next game\. Each line links to its source\.$/);
+    expect(band.querySelector(".fold-body > p")).toHaveTextContent(/^Players who may miss their next game\.$/);
     expect(band).not.toHaveTextContent("drops off the list");
     expect(band).not.toHaveTextContent("From club announcements and press reports");
     // Sample: 121 listed; out 38 + doubtful 2 + not in squad 30; expected 7 + game-time decision 3.
@@ -324,13 +324,10 @@ describe("the two cards below", () => {
     ]);
   });
 
-  it("say where the rows come from", () => {
-    const { q } = renderPage();
-    const card = q('[data-fold-id="inj-about"]')!;
-    expect(within(card).getByRole("heading", { level: 2 })).toHaveTextContent(/^About this report$/);
-    expect(card.querySelector("p")).toHaveTextContent(
-      /^Each row links to its source: a club announcement or a press report\.$/,
-    );
+  it("has no card saying where the rows come from: each row's link says it", () => {
+    const { q, container } = renderPage();
+    expect(q('[data-fold-id="inj-about"]')).toBeNull();
+    expect(container).not.toHaveTextContent(/links to its source/);
   });
 });
 
@@ -363,12 +360,12 @@ describe("on a phone", () => {
     expect(toggle.querySelector(".fold-sum")).toHaveTextContent(/^$/);
     expect(intro.querySelector(".fold-body")).not.toBeVisible();
 
-    const summaries = ["inj-statuses", "inj-about"].map((id) => {
+    const summaries = ["inj-statuses"].map((id) => {
       const card = q(`[data-fold-id="${id}"]`)!;
       expect(within(card).getByRole("button")).toHaveAttribute("aria-expanded", "false");
       return card.querySelector(".fold-sum")!.textContent;
     });
-    expect(summaries).toEqual(["Expected · game-time decision · not in squad · doubtful · out · uncertain", "Where each row comes from"]);
+    expect(summaries).toEqual(["Expected · game-time decision · not in squad · doubtful · out · uncertain"]);
   });
 
   it("keeps the visitor's choice for each section", async () => {
@@ -378,7 +375,6 @@ describe("on a phone", () => {
     first.unmount();
     const again = renderPage(props(), 390);
     expect(within(again.q('[data-fold-id="inj-statuses"]')!).getByRole("button")).toHaveAttribute("aria-expanded", "true");
-    expect(within(again.q('[data-fold-id="inj-about"]')!).getByRole("button")).toHaveAttribute("aria-expanded", "false");
   });
 
   it("folds nothing above 720px", () => {
@@ -389,22 +385,18 @@ describe("on a phone", () => {
 });
 
 describe("the /injuries/ page", () => {
-  it("starts with the back link and marks the three sections as closed in the built HTML, with no fold-all button", () => {
+  it("starts with the back link and marks the two sections as closed in the built HTML, with no fold-all button", () => {
     fakeMedia({ width: 1280 });
     const html = renderToStaticMarkup(<InjuriesRoute />);
     const doc = new DOMParser().parseFromString(html, "text/html");
     const main = doc.querySelector("main")!;
     expect([main.firstElementChild!.textContent, main.firstElementChild!.getAttribute("href")]).toEqual(["← Back to dashboard", "/"]);
     expect(main.hasAttribute("data-fold-all")).toBe(false);
-    expect(["inj-intro", "inj-statuses", "inj-about"].map((id) => doc.querySelector(`[data-fold-id="${id}"]`)?.getAttribute("data-fold"))).toEqual([
-      "closed",
-      "closed",
-      "closed",
-    ]);
-    expect(["inj-statuses", "inj-about"].map((id) => doc.querySelector(`[data-fold-id="${id}"] > .fold-sum`)?.textContent)).toEqual([
+    expect(["inj-intro", "inj-statuses"].map((id) => doc.querySelector(`[data-fold-id="${id}"]`)?.getAttribute("data-fold"))).toEqual(["closed", "closed"]);
+    expect(doc.querySelector('[data-fold-id="inj-about"]')).toBeNull();
+    expect(doc.querySelector('[data-fold-id="inj-statuses"] > .fold-sum')?.textContent).toBe(
       "Expected · game-time decision · not in squad · doubtful · out · uncertain",
-      "Where each row comes from",
-    ]);
+    );
     expect(doc.querySelectorAll("tr[data-row]")).toHaveLength(121);
     expect(doc.querySelector("h1")!.textContent).toBe("Injury report");
   });

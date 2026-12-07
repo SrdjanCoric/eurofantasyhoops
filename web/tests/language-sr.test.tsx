@@ -8,7 +8,7 @@ import { moveLanguageBuild } from "@/lib/language-build";
 import { dataTerms, keepsTerm, NEVER_TRANSLATED } from "@/lib/never-translate";
 import { readSiteData, type NoteParts } from "@/lib/site-data";
 import { EN } from "@/lib/text-en";
-import { SAME_AS_ENGLISH, SR } from "@/lib/text-sr";
+import { ENGLISH_LABELS, SAME_AS_ENGLISH, SR } from "@/lib/text-sr";
 import NOTE_CASES from "./fixtures/injury-notes.json";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/injuries/", notFound: () => { throw new Error("not found"); } }));
@@ -73,9 +73,17 @@ describe("the Serbian text list", () => {
     const same = keys.filter((key) => JSON.stringify(en(key)) === JSON.stringify(sr(key)));
     expect(same.sort()).toEqual([...SAME_AS_ENGLISH].sort());
     // What stays the same holds no English word: only placeholders, numbers, signs and short forms.
-    for (const key of SAME_AS_ENGLISH) {
+    for (const key of SAME_AS_ENGLISH.filter((k) => !ENGLISH_LABELS.includes(k))) {
       const words = forms(sr(key)).join(" ").replace(/\{\w+\}/g, " ").match(/\p{L}+/gu) ?? [];
       expect(words.filter((w) => w.length > 4 && !SERBIAN_TOO.has(w) && !NEVER_TRANSLATED.some((term) => term.includes(w))), key).toEqual([]);
+    }
+  });
+
+  it("keeps in English only short labels: table and column headers and the Buy me a coffee button, never a sentence", () => {
+    expect(ENGLISH_LABELS.length).toBeGreaterThan(100);
+    for (const key of ENGLISH_LABELS) {
+      const text = forms(sr(key)).join(" ").replace(/\{\w+\}/g, "");
+      expect(text.length <= 30 && !/[!?:;]\s*$|\p{Ll}[.!?]\s+\p{Lu}\p{Ll}/u.test(text), `${key}: ${text}`).toBe(true);
     }
   });
 });
@@ -473,10 +481,17 @@ describe("the Serbian pages", () => {
     ]);
     expect(t("match.fantasy.lead", { name: "Doe", points: "12,0", count: 3 })).toBe("Doe 12,0 fantasy p. u poslednje 3");
     expect(t("about.dvp.pir")).toContain("kartica „PIR tima” na stranici kluba");
-    expect(t("about.note.injuryReport.4")).toMatch(/^„Sledeća utakmica” prikazuje/);
+    expect(t("about.note.injuryReport.4")).toMatch(/^„Next game” prikazuje/);
     expect(t("about.data.sources")).toContain("iz javnog EuroLeague izvora podataka.");
-    expect(t("about.note.dvpTable.2")).toMatch(/^„Postignut PIR” je .*; „Primljen PIR” je /);
-    expect(t("about.note.teamRatings.1")).toMatch(/^„Napad” i „Odbrana” su/);
+    // Table headers are English on the Serbian site too, so the notes quote them in English.
+    expect(t("about.note.injuryReport.4")).toContain(`„${t("injuries.col.next")}”`);
+    expect(t("about.note.dvpTable.2")).toMatch(new RegExp(`^„${t("defence.scored")}” je .*; „${t("defence.allowed")}” je `));
+    expect(t("about.note.teamRatings.1")).toMatch(new RegExp(`^„${t("club.col.off")}” i „${t("club.col.def")}” su`));
+    expect(t("about.note.teamRatings.2")).toMatch(new RegExp(`^„${t("club.col.pace")}” je`));
+    expect(t("about.note.priceTable.6")).toContain(`„${t("prices.col.breakEven")}”`);
+    expect(t("about.note.injuryReport.5")).toContain(`„${t("injuries.col.return")}” i „${t("injuries.col.misses")}”`);
+    expect(t("box.teamRow")).toContain(`„${t("box.team")}”`);
+    expect(SR["about.consistency.text"]).toContain(`„${t("col.spr")}” i „${t("col.abv")}”`);
   });
 
   it("agree counted words with the number, and write a win share with its leading zero", async () => {

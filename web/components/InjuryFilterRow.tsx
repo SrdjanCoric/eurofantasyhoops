@@ -55,7 +55,7 @@ export default function InjuryFilterRow({ filters, onChange, clubs, sort, onSort
           </option>
         ))}
       </select>
-      <select className="sel" id="inj-club" aria-label={t("injuries.col.club")} value={filters.club} onChange={(e) => set({ club: e.target.value })}>
+      <select className="sel" id="inj-club" aria-label={t("filters.club")} value={filters.club} onChange={(e) => set({ club: e.target.value })}>
         <option value="">{t("injury.allClubs", { count: clubs.length })}</option>
         {clubs.map((c) => (
           <option key={c.code} value={c.code}>

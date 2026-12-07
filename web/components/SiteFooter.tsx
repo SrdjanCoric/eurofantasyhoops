@@ -63,13 +63,15 @@ export default function SiteFooter() {
             <span className="fl-ic">
               <XIcon />
             </span>
-            <TextParts parts={textParts("footer.followX", { handle: <b>{X_HANDLE}</b> })} />
+            <span>
+              <TextParts parts={textParts("footer.followX", { handle: <b>{X_HANDLE}</b> })} />
+            </span>
           </a>
           <a href={RSS_PATH}>
             <span className="fl-ic">
               <RssIcon />
             </span>
-            {t("footer.rss")}
+            <span>{t("footer.rss")}</span>
           </a>
         </p>
       </div>

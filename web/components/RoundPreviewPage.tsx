@@ -119,7 +119,7 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
         </table>
       </div>
       <div className="legend pv-legend">
-        {t("roundPreview.col.level")}
+        {t("roundPreview.legendLevel")}
         {[1, 2, 3, 4, 5].map((n) => (
           <Circle key={n} level={n} />
         ))}

@@ -280,7 +280,7 @@ function featuredProps(
     numbersSummary: t("prices.featured.expectedAfter", { change: expected, round: prices.after_round! }),
     tiles: [
       { value: signedOneDecimal(season), label: t("prices.tile.season"), tone: tone(season) },
-      { value: signedOneDecimal(p.last_change), label: lastRound === null ? t("prices.col.last") : t("prices.tile.lastAfter", { round: lastRound }), tone: tone(p.last_change) },
+      { value: signedOneDecimal(p.last_change), label: lastRound === null ? t("prices.tile.last") : t("prices.tile.lastAfter", { round: lastRound }), tone: tone(p.last_change) },
       { value: lowest ? numberText(lowest.credits!, 1) : DASH, label: lowest ? t("prices.tile.lowestIn", { round: lowest.round }) : t("prices.tile.lowest"), tone: null },
       { value: p.last4_average === null ? DASH : numberText(p.last4_average, 1), label: t("prices.tile.last4"), tone: null },
       { value: t("prices.featured.expected", { change: expected }), label: needs, tone: tone(p.expected_change), wide: true },

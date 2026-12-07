@@ -59,8 +59,6 @@ export const MEANINGS: { key: InjuryStatus; meaning: string }[] = [
   { key: "unknown", meaning: t("injuries.meaning.unknown") },
 ];
 export const STATUSES_SUMMARY = t("injuries.statusesSummary");
-export const ABOUT = t("injuries.aboutText");
-export const ABOUT_SUMMARY = t("injuries.aboutSummary");
 
 export const OUT_NEXT_ROUND = new Set<InjuryStatus>(["out", "doubtful", "not_in_squad"]);
 export const QUESTIONABLE = new Set<InjuryStatus>(["expected", "gtd"]);
@@ -104,7 +102,6 @@ export type InjuryPageProps = {
   updatedAt: string | null;
   /** Phone summary lines of the two cards, passed in so the built HTML carries them. */
   statusesSummary: string;
-  aboutSummary: string;
   /** news.json for the Changes tab: every item, with the players and clubs they name. */
   news: { feed: NewsFeed; lookups: NewsLookups };
 };
@@ -228,7 +225,6 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
     },
     updatedAt: data.injuries.updated_at,
     statusesSummary: STATUSES_SUMMARY,
-    aboutSummary: ABOUT_SUMMARY,
     news: { feed: { generated_at: data.news.generated_at, items: data.news.items }, lookups: newsLookups(data, image) },
   };
 }

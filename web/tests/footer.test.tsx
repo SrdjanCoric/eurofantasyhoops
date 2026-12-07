@@ -110,6 +110,23 @@ describe("footer support card", () => {
     expect(button).toContain("justify-content:center");
   });
 
+  it("keeps the logo and the name on one row, as in the header, beating the footer's block links", () => {
+    render(<SiteFooter />);
+    const brand = within(screen.getByRole("contentinfo")).getByRole("link", { name: /Euro Fantasy Hoops/ });
+    expect(brand).toHaveClass("brand");
+    expect([...brand.children].map((c) => c.className)).toEqual(["mark", ""]);
+    expect(rule(".footer a.brand")).toContain("display:flex");
+    expect(rule(".brand")).toContain("align-items:center");
+    expect(rule(".brand")).toContain("gap:10px");
+  });
+
+  it("gives each follow link one label beside its icon, so the flex gap never splits the words", () => {
+    render(<SiteFooter />);
+    for (const a of screen.getByRole("contentinfo").querySelectorAll(".ft-follow a")) {
+      expect([...a.childNodes].map((n) => (n as Element).tagName ?? "text")).toEqual(["SPAN", "SPAN"]);
+    }
+  });
+
   it("puts the words above a full-width 44px button on a phone", () => {
     const phone = css.match(/\/\* phones: the footer card[^]*?@media \(max-width:720px\)\{([^@]*)\}/)![1];
     expect(phone).toContain(".footer .tip-card{flex-wrap:wrap");

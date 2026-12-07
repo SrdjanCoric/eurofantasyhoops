@@ -22,7 +22,6 @@ import {
   type InjurySort,
 } from "@/lib/injury-filters";
 import {
-  ABOUT,
   COLLAPSED_TITLE,
   COLUMNS,
   COLUMN_LABELS,
@@ -232,7 +231,7 @@ function useChangesTab(): [boolean, (on: boolean) => void] {
  * is pressed. The "Current list · Changes" switch swaps the lists, quick views and filters for the
  * news.json changes; both tabs are in the built HTML, and the switch row is the #changes target.
  */
-export default function InjuryPage({ main, collapsed, counts, updatedAt, statusesSummary, aboutSummary, news }: InjuryPageProps) {
+export default function InjuryPage({ main, collapsed, counts, updatedAt, statusesSummary, news }: InjuryPageProps) {
   const phone = usePhone();
   const [all, setAll] = useState(false);
   const [filters, setFilters] = useState<InjuryFilters>(NO_FILTERS);
@@ -359,9 +358,6 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
             </div>
           ))}
         </div>
-      </CollapsibleSection>
-      <CollapsibleSection id="inj-about" starts="closed" summary={aboutSummary} title={t("injuries.about")} titleClassName="ct" headClassName="ch" className="card">
-        <p className="small muted inj-about">{ABOUT}</p>
       </CollapsibleSection>
     </>
   );

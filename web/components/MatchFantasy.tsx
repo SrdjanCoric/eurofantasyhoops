@@ -25,7 +25,7 @@ const COLUMNS: { key: Key; label: string; title?: string }[] = [
   { key: "last5" as const, label: t("match.fan.last5", { count: 5 }), title: t("match.fan.last5Title", { count: 5 }) },
   { key: "season" as const, label: t("match.fan.season"), title: t("match.fan.seasonTitle") },
   { key: "difficulty" as const, label: t("match.fan.difficulty"), title: t("match.fan.difficultyTitle") },
-  { key: "dvp" as const, label: t("match.dvp"), title: t("match.fan.dvpTitle") },
+  { key: "dvp" as const, label: t("match.fan.dvp"), title: t("match.fan.dvpTitle") },
 ].filter((c) => shown(c.key));
 const PHONE_ORDER: Key[] = (["name", "price", "last5", "season", "difficulty", "dvp", "position"] as Key[]).filter(shown);
 
@@ -135,14 +135,14 @@ function Coach({ coach }: { coach: CoachLine }) {
   if (coach === null) {
     return (
       <div className="coach">
-        <span>{t("coaches.col.coach")}</span> <span>{DASH}</span>
+        <span>{t("match.fan.coach")}</span> <span>{DASH}</span>
       </div>
     );
   }
   const value = (shown: string | null) => (shown === null ? DASH : <b>{shown}</b>);
   return (
     <div className="coach">
-      <span>{t("coaches.col.coach")}</span> <b>{coach.name}</b>{" "}
+      <span>{t("match.fan.coach")}</span> <b>{coach.name}</b>{" "}
       <span>
         <TextParts parts={textParts("roundPreview.credits", { credits: value(coach.credits) })} />
       </span>{" "}

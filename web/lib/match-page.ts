@@ -401,7 +401,7 @@ const ADVANCED: [label: string, key: TeamAdvancedKey, format: (v: number) => str
   [t("match.adv.ftRate"), "ft_rate", percent, true],
   [t("match.adv.oppFtRate"), "opp_ft_rate", percent, false],
   [t("match.adv.fouls"), "fouls", oneDecimal, false],
-  [t("teamStat.col.foulsDrawn"), "fouls_drawn", oneDecimal, true],
+  [t("match.adv.foulsDrawn"), "fouls_drawn", oneDecimal, true],
   [t("match.adv.forcedTov"), "opp_tov_pct", percent, true],
 ];
 
@@ -425,7 +425,7 @@ export function projectionProps(p: GameProjection): { rows: CmpRow[]; summary: s
   return {
     rows: [
       higherRow(t("match.proj.points"), p.home_points, p.away_points),
-      { label: t("roundPreview.col.margin"), home: margin(p.margin), away: margin(-p.margin), form: false },
+      { label: t("match.proj.margin"), home: margin(p.margin), away: margin(-p.margin), form: false },
       { label: t("match.proj.possessions"), home: plainSide(p.possessions), away: plainSide(p.possessions), form: false },
       higherRow(t("match.proj.fantasy"), p.home_fantasy, p.away_fantasy),
     ],

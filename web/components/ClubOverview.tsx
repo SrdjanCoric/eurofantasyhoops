@@ -70,7 +70,7 @@ function Upcoming({ rows }: { rows: UpcomingRow[] }) {
       )}
       {SHOW_PREDICTIONS && (
         <div className="legend cl-legend">
-          {t("roundPreview.col.level")}
+          {t("roundPreview.legendLevel")}
           {[1, 2, 3, 4, 5].map((n) => (
             <span key={n} className={`fdr round f${n}`}>
               {n}

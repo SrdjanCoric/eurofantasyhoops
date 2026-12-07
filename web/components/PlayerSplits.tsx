@@ -24,7 +24,7 @@ export default function PlayerSplits({ rows, summary, standings }: SplitsCardPro
           <thead>
             <tr>
               <th>{t("splits.col.split")}</th>
-              <th>{t("career.games")}</th>
+              <th>{t("splits.col.games")}</th>
               <th>PIR</th>
               <th>PTS</th>
               <th>{t("player.col.fpt")}</th>

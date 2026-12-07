@@ -190,7 +190,7 @@ export function playerHeaderProps(data: SiteData, file: PlayerFile, image: Image
       { label: t("player.fact.country"), value: p.country === null ? MISSING : placeName(p.country), wide: true, asWritten: p.country !== null },
       { label: t("career.games"), value: whole(p.games) },
       { label: t("player.kpi.price"), value: oneDecimal(p.credits) },
-      { label: t("career.col.season"), value: season },
+      { label: t("player.fact.season"), value: season },
       { label: "PIR", value: pir },
       { label: "PTS", value: pts },
     ],

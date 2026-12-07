@@ -38,7 +38,7 @@ function Court({ children }: { children: ReactNode }) {
   );
 }
 
-const BACKDROP: Backdrop = { headings: [t("shots.col.situation"), t("shots.col.baskets"), t("stat.points")] };
+const BACKDROP: Backdrop = { headings: [t("shots.col.situation"), t("shots.col.baskets"), t("shots.col.points")] };
 
 /** The card's numbers: the filters, the court with every shot, and points by situation. */
 function ShotMapBody({ empty, marks, unplaced, situations, unplacedLine }: ShotMapProps) {
@@ -83,7 +83,7 @@ function ShotMapBody({ empty, marks, unplaced, situations, unplacedLine }: ShotM
             <tr>
               <th>{t("shots.col.situation")}</th>
               <th>{t("shots.col.baskets")}</th>
-              <th>{t("stat.points")}</th>
+              <th>{t("shots.col.points")}</th>
             </tr>
           </thead>
           <tbody>
