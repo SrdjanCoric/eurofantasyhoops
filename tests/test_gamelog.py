@@ -443,6 +443,27 @@ def test_without_a_finished_official_box_score_the_stats_service_is_kept_with_it
     assert (totals[0].rebounds, totals[0].fouls_committed, totals[0].pir) == (39, 26, 71)
 
 
+def test_a_strict_read_fails_when_the_official_box_score_cannot_be_read(monkeypatch):
+    # The stats service answered but the official box score did not (rate limited): a normal read
+    # keeps the stats service's numbers; a strict one refuses rather than pass on thinner data.
+    def fake(url, params=None, *, ttl=None, **_):
+        if "Boxscore" in url:
+            raise RuntimeError(f"GET {url} failed after 3 attempts")
+        return _main_sample()
+
+    monkeypatch.setattr(gamelog, "get_json", fake)
+    lines, _ = gamelog.fetch_season("E2026", [SAMPLE_GAME])
+    assert _by_code(lines)["013363"].pir == 8
+    with pytest.raises(RuntimeError, match="Boxscore"):
+        gamelog.fetch_season("E2026", [SAMPLE_GAME], strict=True)
+
+
+def test_a_strict_read_still_accepts_an_official_box_score_that_is_not_final_yet(monkeypatch):
+    _serve(monkeypatch, _main_sample(), _live_sample() | {"Live": True})
+    lines, _ = gamelog.fetch_season("E2026", [SAMPLE_GAME], strict=True)
+    assert _by_code(lines)["013363"].pir == 8
+
+
 def test_an_official_box_score_whose_totals_are_not_the_final_score_is_not_used(monkeypatch):
     early = json.loads(json.dumps(_live_sample()))
     early["Stats"][0]["totr"]["Points"] = 45

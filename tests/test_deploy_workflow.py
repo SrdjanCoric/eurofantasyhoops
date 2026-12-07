@@ -125,15 +125,14 @@ def test_the_steps_run_in_order_and_check_out_the_decided_commit():
         "1. Check out the commit",
         "2. Build the site data",
         "3. Build the site",
-        "4. Check the pages for search engines",
-        "5. Last look before the upload",
-        "6. Upload to Cloudflare Pages",
+        "4. Last look before the upload",
+        "5. Upload to Cloudflare Pages",
     ]
     assert names.index("Decide the commit to build") < names.index("1. Check out the commit")
     checkout = _step("deploy", "1. ")
     assert "          ref: ${{ steps.commit.outputs.sha }}" in checkout
     assert "          persist-credentials: false" in checkout
-    assert "pnpm --dir web check:deploy" in "\n".join(_step("deploy", "5. "))
+    assert "pnpm --dir web check:deploy" in "\n".join(_step("deploy", "4. "))
     assert "--previous-news https://eurofantasyhoops.com/data/news.json" in "\n".join(_step("deploy", "2. "))
 
 
@@ -152,7 +151,7 @@ def test_each_secret_reaches_only_its_step():
 
     assert {name: found for name, found in where.items() if found} == {
         "3. Build the site": {"NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"},
-        "6. Upload to Cloudflare Pages": {"CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"},
+        "5. Upload to Cloudflare Pages": {"CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"},
     }
     assert "ELFANTASY_DUNKEST_TOKEN" not in TEXT
     assert "secrets: inherit" not in TEXT
@@ -190,3 +189,22 @@ def test_every_action_is_githubs_own_or_pnpm_setup_pinned_to_a_full_commit():
     assert uses
     for action in uses:
         assert re.match(r"^(actions/[\w-]+|pnpm/action-setup)@[0-9a-f]{40}( #.*)?$", action), action
+
+
+def test_the_html_check_runs_once_as_the_end_of_the_build():
+    # `pnpm --dir web build` already ends with the HTML check; a second run reads the same files.
+    package = (WORKFLOW.parents[2] / "web" / "package.json").read_text()
+    assert "scripts/check-html.ts" in package.split('"build":', 1)[1].split("\n", 1)[0]
+    assert "check:html" not in "\n".join(_code(_job("deploy")))
+
+
+def test_the_issue_says_the_deploy_went_ahead_only_when_it_did():
+    lines = _step("accuracy-warnings", "Open or update the issue")
+    script = "\n".join(lines)
+    run = script[script.index("run: |") :]
+
+    assert "          DEPLOY_RESULT: ${{ needs.deploy.result }}" in lines
+    # The result reaches the script through the environment, never pasted into its text.
+    assert "${{" not in run
+    assert 'if [ "$DEPLOY_RESULT" = "success" ]; then' in run
+    assert "The deploy went ahead" in run and "The deploy did not finish" in run

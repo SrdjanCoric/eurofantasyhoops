@@ -301,8 +301,9 @@ def fetch_season(
     box score (:data:`OFFICIAL_COUNTS`); team totals from the official box score, or the stats
     service's totals while the official one cannot be read.
 
-    ``strict`` raises when a box score cannot be read instead of skipping the
-    game, for a caller that must not pass on partial data.
+    ``strict`` raises when either box score of a played game cannot be read, instead of skipping
+    the game or keeping it without its official counts, for a caller that must not pass on
+    partial data. An official box score that is read but not final yet is not a failure.
     """
     now = now or datetime.now(timezone.utc)
     lines: list[Line] = []
@@ -325,7 +326,7 @@ def fetch_season(
         try:
             official = _read_official(season, game, SETTLED_TTL if settled and found else (ttl if found else 0))
         except Exception as error:
-            if strict and not found:
+            if strict:
                 raise
             log.warning("no official box score for game %s: %s", game.game_code, error)
             official = None

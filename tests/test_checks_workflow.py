@@ -157,13 +157,51 @@ def test_a_newer_push_cancels_the_older_run_of_the_same_event_and_branch():
     assert concurrency["cancel-in-progress"] == "true"
 
 
-def test_a_pull_request_from_this_repository_reuses_its_push_run():
-    condition = _job_keys("checks")["if"]
+def _jobs():
+    """The job names directly under `jobs:`."""
+    return [m.group(1) for line in _top_level_section("jobs") if (m := re.match(r"^  ([\w-]+):\s*$", line))]
+
+
+def _job_text(job):
+    lines = _top_level_section("jobs")
+    start = lines.index(f"  {job}:")
+    body = []
+    for line in lines[start + 1 :]:
+        if re.match(r"^ {0,2}\S", line) and not line.lstrip().startswith("#"):
+            break
+        body.append(line)
+    return "\n".join(body)
+
+
+@pytest.mark.parametrize("job", ["python", "site"])
+def test_a_pull_request_from_this_repository_reuses_its_push_run(job):
+    condition = _job_keys(job)["if"]
 
     assert condition == (
         "github.event_name != 'pull_request' || "
         "github.event.pull_request.head.repo.full_name != github.repository"
     )
+
+
+def test_the_python_tests_and_the_site_checks_run_side_by_side_each_with_its_own_time_limit():
+    # One job ran out of its 30 minutes on GitHub: the Python tests take about 12 of them before
+    # the site's checks and build even start. A cancelled run never starts a deploy.
+    assert _jobs() == ["python", "site"]
+    for job in _jobs():
+        assert _job_keys(job)["timeout-minutes"] == "40"
+        assert "needs" not in _job_keys(job)
+    python, site = _job_text("python"), _job_text("site")
+    assert "python -m pytest -q" in python and "pnpm" not in python
+    for command in ("pnpm --dir web typecheck", "pnpm --dir web test", "pnpm --dir web build"):
+        assert command in site
+    assert "pytest" not in site
+
+
+def test_the_jobs_only_read_the_repository_and_get_no_secret():
+    assert _read_block(_top_level_section("permissions")) == {"contents": "read"}
+    text = WORKFLOW.read_text()
+    assert "secrets." not in text
+    assert text.count("persist-credentials: false") == 2
 
 
 def test_no_file_a_site_test_reads_from_design_is_skipped():

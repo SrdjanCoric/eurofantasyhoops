@@ -417,12 +417,16 @@ def load(
     with_preseason: bool = True,
     ttl: int | None = None,
     read_only: bool = False,
+    strict: bool = False,
 ) -> LeagueState:
     """Fetch and assemble the full league state.
 
     ``read_only`` leaves every file in the repository as it was: absences the
     injury report newly explains are in the returned state but not recorded in
     ``data/absences.json``. The network cache is still written.
+
+    ``strict`` raises when a played game's box score, this season's or last season's, cannot be
+    read (:func:`.gamelog.fetch_season`), instead of leaving the game out.
     """
     teams = api.get_teams(season)
     players = overrides.supplement(overrides.apply(api.get_players(season)))
@@ -438,7 +442,7 @@ def load(
     log.info("baseline stats from %s (%d players)", stats_season, len(stats))
     # Built from each game's box score, which is out within minutes; the
     # league's season table can trail a whole round behind.
-    box_lines, team_totals = gamelog.fetch_season(season, games, ttl=ttl) if season != stats_season else ([], [])
+    box_lines, team_totals = gamelog.fetch_season(season, games, ttl=ttl, strict=strict) if season != stats_season else ([], [])
     box_lines = gamelog.with_game_scores(box_lines, fantasy_join.line_points(season, ttl=ttl))
     current = gamelog.averages(box_lines, season) or ({
         row.player_code: row
@@ -450,7 +454,7 @@ def load(
     baseline_games = api.get_games(config.BASELINE_SEASON)
     # Last season is over, so its box scores never change: read them once and
     # keep them, even when the rest of the run bypasses the cache.
-    baseline_log = gamelog.fetch(config.BASELINE_SEASON, baseline_games, ttl=FINISHED_SEASON_TTL)
+    baseline_log = gamelog.fetch(config.BASELINE_SEASON, baseline_games, ttl=FINISHED_SEASON_TTL, strict=strict)
     elo = ratings.carry_over(ratings.fit_elo(baseline_games))
     # Clubs promoted or newly licensed have no history, so they start at the
     # rating of the current field rather than at zero.

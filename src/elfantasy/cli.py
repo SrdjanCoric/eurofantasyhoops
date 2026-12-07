@@ -604,6 +604,17 @@ def cmd_prices(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_round_points(args: argparse.Namespace) -> int:
+    """Write the fantasy game's own points per round to the committed data file."""
+    from . import fantasy_join, prices
+
+    ids = fantasy_join.round_point_ids()
+    count = prices.write_round_points(ids, cached_only=args.cached_only)
+    players = len(prices.committed_round_scores())
+    console.print(f"Wrote {players} players, {count} player-rounds to {prices.ROUND_POINTS.name}", soft_wrap=True)
+    return 0
+
+
 def cmd_identity_check(args: argparse.Namespace) -> int:
     """Say loudly when a league or fantasy player is missing from the identity file."""
     from . import identity
@@ -661,7 +672,9 @@ def cmd_site_data(args: argparse.Namespace) -> int:
         return 1
     identity_doc, club_table = identity.load_identity(), site_data.load_club_table()
     try:
-        state = _state(args, with_injuries=False, with_preseason=False, read_only=True)
+        # Strict: a box score still unreadable after the retries (the league feed's rate limit on an
+        # empty cache) stops the export, so a thinner one is never written.
+        state = _state(args, with_injuries=False, with_preseason=False, read_only=True, strict=True)
     except (RuntimeError, OSError, ValueError) as error:
         console.print(f"[red]The league data could not be read: {error}[/red]", soft_wrap=True)
         return 1
@@ -837,6 +850,12 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("prices", help="refresh fantasy prices from the game (needs a token)")
     p.add_argument("--top", type=int, default=15, help="biggest movers to list")
     p.set_defaults(func=cmd_prices)
+
+    p = sub.add_parser("round-points", help="write the game's own points per round to data/ "
+                       "(cached answers, then the game when a token is set)")
+    p.add_argument("--cached-only", action="store_true",
+                   help="use only the cached answers: never read the token or ask the game")
+    p.set_defaults(func=cmd_round_points)
 
     p = sub.add_parser("identity-check", help="check the player identity file (changes no file without --write)")
     p.add_argument("--write", action="store_true",

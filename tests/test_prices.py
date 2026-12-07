@@ -3,10 +3,17 @@
 import json
 from pathlib import Path
 
+import pytest
 import requests
 
 from elfantasy import config, prices
 from elfantasy.prices import Row, apply
+
+
+@pytest.fixture(autouse=True)
+def no_committed_round_points(monkeypatch, tmp_path_factory):
+    """No committed round points unless a test writes its own."""
+    monkeypatch.setattr(prices, "ROUND_POINTS", tmp_path_factory.mktemp("no-points") / "fantasy-round-points.json")
 
 
 def data():
@@ -330,3 +337,102 @@ def test_after_a_failed_request_the_game_is_not_asked_again_in_that_run(tmp_path
 
     assert prices.player_round_scores([11549, 3765], bearer=lambda: "secret-token") == {}
     assert len(calls) == 1
+
+
+# --- The committed copy of the game's round points ---------------------------------------
+# The deploy has no fantasy-game token and an empty cache, so it reads the game's own points per
+# round from data/fantasy-round-points.json, written from this machine's cache.
+
+
+def committed(path, scores, written="2026-12-07"):
+    path.write_text(prices.round_points_text(scores, written=written), encoding="utf-8")
+    return path
+
+
+def test_without_a_token_or_a_cache_the_committed_round_points_are_used(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path / "empty-cache")
+    monkeypatch.setattr(prices, "ROUND_POINTS", committed(tmp_path / "points.json", {3765: {1: 24.0, 2: 11.4}}))
+
+    def no_token():
+        raise prices.MissingToken("no token")
+
+    scores = prices.player_round_scores([3765, 11549], bearer=no_token)
+
+    assert scores == {3765: {1: 24.0, 2: 11.4}}
+
+
+def test_the_games_own_answer_wins_and_the_committed_copy_fills_the_rounds_it_lacks(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(prices, "_get", _Trends({11549: VALANCIUNAS}))
+    monkeypatch.setattr(prices, "ROUND_POINTS", committed(tmp_path / "points.json", {11549: {1: 99.0, 16: 7.5}}))
+
+    scores = prices.player_round_scores([11549], bearer=lambda: "secret-token")
+
+    assert scores[11549][1] == 26.4      # the game's answer, not the committed 99
+    assert scores[11549][16] == 7.5      # a round only the committed copy has
+    assert scores[11549][14] == 3.0
+
+
+def test_the_round_points_file_lists_one_player_per_line_in_id_order_and_reads_back(tmp_path):
+    path = committed(tmp_path / "points.json", {11549: {2: 8.0, 1: 26.4}, 3765: {1: 24.0}}, written="2026-12-07")
+    text = path.read_text(encoding="utf-8")
+
+    assert text.splitlines()[0:3] == ["{", ' "written": "2026-12-07",', ' "players": [']
+    assert '  {"id": 3765, "rounds": {"1": 24.0}},' in text.splitlines()
+    assert '  {"id": 11549, "rounds": {"1": 26.4, "2": 8.0}}' in text.splitlines()
+    assert prices.committed_round_scores(path) == {3765: {1: 24.0}, 11549: {1: 26.4, 2: 8.0}}
+    assert prices.committed_round_scores(tmp_path / "absent.json") == {}
+
+
+def test_writing_from_the_cache_only_never_asks_the_game_or_reads_the_token(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(prices, "_get", _Trends({11549: VALANCIUNAS}))
+    prices.player_round_scores([11549], bearer=lambda: "secret-token")
+
+    def refuse(*a, **k):
+        raise AssertionError("asked the game")
+
+    monkeypatch.setattr(prices, "_get", refuse)
+    monkeypatch.setattr(prices, "token", refuse)
+    out = tmp_path / "points.json"
+
+    count = prices.write_round_points([11549, 3765], cached_only=True, path=out, written="2026-12-07")
+
+    assert prices.committed_round_scores(out) == {11549: prices.round_scores(VALANCIUNAS)}
+    assert count == len(prices.round_scores(VALANCIUNAS))
+
+
+def test_the_round_points_command_writes_every_linked_player_and_coach_from_the_cache(tmp_path, monkeypatch, capsys):
+    from elfantasy import cli, fantasy_join
+
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(prices, "_get", _Trends({11549: VALANCIUNAS, 3765: JAMES}))
+    prices.player_round_scores([11549, 3765], bearer=lambda: "secret-token")
+
+    def refuse(*a, **k):
+        raise AssertionError("asked the game")
+
+    monkeypatch.setattr(prices, "_get", refuse)
+    monkeypatch.setattr(prices, "token", refuse)
+    ids = fantasy_join.round_point_ids()
+
+    assert cli.main(["round-points", "--cached-only"]) == 0
+
+    written = prices.committed_round_scores(prices.ROUND_POINTS)
+    assert set(written) == {11549, 3765} and {11549, 3765} <= set(ids)
+    rounds = len(prices.round_scores(VALANCIUNAS)) + len(prices.round_scores(JAMES))
+    assert f"2 players, {rounds} player-rounds" in " ".join(capsys.readouterr().out.split())
+
+
+def test_round_point_ids_cover_the_identity_file_the_round_list_and_the_coaches():
+    from elfantasy import fantasy_join, identity, overrides
+
+    ids = set(fantasy_join.round_point_ids())
+    doc = identity.load_identity()
+    linked = {e["fantasy_id"] for e in doc["players"] if e["fantasy_id"] is not None}
+    coaches = {int(r["id"]) for key in ("players", "unmatched") for r in overrides.fantasy().get(key, [])
+               if r.get("position") == "Head Coach" and r.get("id") is not None}
+
+    assert linked and coaches
+    assert linked <= ids and coaches <= ids
+    assert {r["id"] for r in identity.load_round_players()["players"]} <= ids

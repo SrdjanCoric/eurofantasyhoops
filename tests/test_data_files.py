@@ -8,6 +8,7 @@ are checked here instead.
 """
 
 import json
+import re
 
 import pytest
 
@@ -100,6 +101,23 @@ def test_the_round_player_snapshot_keeps_only_the_listed_fields_in_id_order():
     for player in snapshot["players"]:
         assert set(player) == {"id", "first_name", "last_name", "club", "jersey", "position"}
         assert player["position"] in {"Guard", "Forward", "Center"}
+
+
+def test_the_committed_round_points_keep_their_shape_in_id_order():
+    doc = json.loads(prices.ROUND_POINTS.read_text())
+    assert set(doc) == {"written", "players"}
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", doc["written"])
+    ids = [p["id"] for p in doc["players"]]
+    assert ids and ids == sorted(set(ids))
+    for player in doc["players"]:
+        assert set(player) == {"id", "rounds"} and isinstance(player["id"], int)
+        assert player["rounds"], f"fantasy id {player['id']} has no rounds"
+        assert [int(r) for r in player["rounds"]] == sorted(int(r) for r in player["rounds"])
+        assert all(r.isdigit() and int(r) >= 1 for r in player["rounds"])
+        assert all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in player["rounds"].values())
+    # Exactly the text the writer makes, so a refresh changes only the lines that moved.
+    assert prices.ROUND_POINTS.read_text() == prices.round_points_text(
+        prices.committed_round_scores(), written=doc["written"])
 
 
 def test_the_identity_file_is_in_its_stated_order():

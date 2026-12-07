@@ -51,6 +51,9 @@ HISTORY = overrides._DATA / "price-history.json"
 #: The newest round list that covers every club, kept so the identity check
 #: can run without a token.
 ROUND_PLAYERS = overrides._DATA / "fantasy-round-players.json"
+#: The game's own points per round for every player it has scored, written from the cache by
+#: ``elfantasy round-points`` so a build with no token and no cache (the deploy) still has them.
+ROUND_POINTS = overrides._DATA / "fantasy-round-points.json"
 
 
 class MissingToken(RuntimeError):
@@ -148,12 +151,14 @@ def player_round_scores(
 
     Each response is kept in the disk cache like the league's, for ``ttl`` seconds. The token is
     sent as a header only, never written or logged. Without a token, or once a request fails, the
-    game is not asked again in this run: a cached copy of any age is used, and a player with none
-    is left out, so his lines keep the box-score rule.
+    game is not asked again in this run: a cached copy of any age is used. Under whatever the game
+    or the cache gives, the committed copy (:data:`ROUND_POINTS`) fills the rounds it lacks; a
+    player found in none of them is left out, so his lines keep the box-score rule.
     """
     ttl = config.CACHE_TTL if ttl is None else ttl
     headers: dict | None = None
     asking = True
+    saved = committed_round_scores()
     out: dict[int, dict[int, float]] = {}
     for player in ids:
         url, params = TREND_URL.format(player=player), {"league": TREND_LEAGUE}
@@ -168,13 +173,56 @@ def player_round_scores(
             except (MissingToken, requests.RequestException, ValueError) as exc:
                 asking = False
                 log.warning("the fantasy game's round scores could not be read (%s); "
-                            "cached copies are used and other lines follow the box score",
-                            type(exc).__name__)
+                            "cached copies and %s are used; other lines follow the box score",
+                            type(exc).__name__, ROUND_POINTS.name)
         if text is None and path.exists():
             text = path.read_text(encoding="utf-8")
+        rounds = dict(saved.get(player, {}))
         if text is not None:
-            out[player] = round_scores(json.loads(text))
+            rounds.update(round_scores(json.loads(text)))
+        if rounds:
+            out[player] = dict(sorted(rounds.items()))
     return out
+
+
+def committed_round_scores(path: Path | None = None) -> dict[int, dict[int, float]]:
+    """Fantasy id -> round -> the game's points, from the committed copy; none when it is absent."""
+    path = path or ROUND_POINTS
+    if not path.exists():
+        return {}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        int(p["id"]): {int(number): float(points) for number, points in p["rounds"].items()}
+        for p in doc["players"]
+    }
+
+
+def round_points_text(scores: dict[int, dict[int, float]], *, written: str) -> str:
+    """The committed copy's text: one player per line in id order, rounds in order, so a refresh
+    changes only the lines that moved. A player with no round is left out."""
+    rows = ",\n".join(
+        "  " + json.dumps({"id": player, "rounds": {str(n): float(scores[player][n]) for n in sorted(scores[player])}})
+        for player in sorted(scores) if scores[player]
+    )
+    return "{\n" f' "written": {json.dumps(written)},\n' f' "players": [\n{rows}\n ]\n' "}\n"
+
+
+def write_round_points(
+    ids: Iterable[int], *, cached_only: bool = False, path: Path | None = None, written: str | None = None
+) -> int:
+    """Write the committed copy of the game's round points for ``ids``; the player-rounds written.
+
+    Read as :func:`player_round_scores` reads them: the cache, then the game when a token is set.
+    ``cached_only`` never reads the token or asks the game: every cached answer, of any age, is used.
+    Players with no answer keep what the committed copy already held.
+    """
+    def no_token() -> str:
+        raise MissingToken("cached answers only")
+
+    scores = player_round_scores(ids, bearer=no_token if cached_only else token)
+    (path or ROUND_POINTS).write_text(
+        round_points_text(scores, written=written or date.today().isoformat()), encoding="utf-8")
+    return sum(len(rounds) for rounds in scores.values())
 
 
 def matchday_prices(competition: int, matchday: int, bearer: str) -> dict[int, float]:

@@ -685,6 +685,45 @@ def test_league_data_that_cannot_be_read_is_said_so(league, monkeypatch, tmp_pat
     assert "The league data could not be read" in refused(out, capsys)
 
 
+def test_a_box_score_that_cannot_be_read_stops_the_export_instead_of_thinning_it(league, monkeypatch, tmp_path, capsys):
+    # Rate limited by the league feed on an empty cache: one game's box score is still missing
+    # after the waits. An export without it would carry fewer lines, so nothing is written.
+    asked = []
+
+    def fetch_season(season, games, *, ttl=None, strict=False, **kwargs):
+        asked.append((season, strict))
+        if strict:
+            raise RuntimeError("GET https://live.euroleague.net/api/Boxscore?gamecode=7 failed after 3 attempts")
+        return [], []
+
+    def fetch(season, games, *, ttl=None, strict=False, **kwargs):
+        asked.append((season, strict))
+        return []
+
+    monkeypatch.setattr(gamelog, "fetch_season", fetch_season)
+    monkeypatch.setattr(gamelog, "fetch", fetch)
+    out = tmp_path / "out"
+    earlier_run(out)
+
+    printed = refused(out, capsys)
+
+    assert "The league data could not be read" in printed and "gamecode=7" in printed
+    assert asked[0] == ("E2026", True)
+
+
+def test_last_seasons_box_scores_are_read_strictly_too(league, monkeypatch, tmp_path):
+    asked = []
+    real = gamelog.fetch
+
+    def fetch(season, games, *, ttl=None, strict=False, **kwargs):
+        asked.append((season, strict))
+        return real(season, games, ttl=ttl, **kwargs)
+
+    monkeypatch.setattr(gamelog, "fetch", fetch)
+    assert run(tmp_path) == 0
+    assert (config.BASELINE_SEASON, True) in asked
+
+
 # --- Read-only -----------------------------------------------------------------------
 
 #: Not project files: tool caches and environments that running Python touches.

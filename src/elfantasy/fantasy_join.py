@@ -201,6 +201,17 @@ def auto_link(
     )
 
 
+def round_point_ids() -> list[int]:
+    """Every fantasy id whose round points the committed copy keeps: the identity file's links,
+    the newest round list's players, and every row of the fantasy file, head coaches included."""
+    doc = identity.load_identity()
+    ids = {int(e["fantasy_id"]) for e in doc["players"] if e.get("fantasy_id") is not None}
+    ids |= {int(r["id"]) for r in identity.load_round_players()["players"]}
+    fantasy = overrides.fantasy()
+    ids |= {_id(r) for key in ("players", "unmatched") for r in fantasy.get(key, []) if _id(r) is not None}
+    return sorted(ids)
+
+
 def coach_points(season: str, ids: Iterable[int], *, ttl: int | None = None) -> dict[int, dict[int, float]]:
     """Fantasy id -> round -> the game's own score of a head coach, read like a player's
     (:func:`.prices.player_round_scores`); none for a season the game does not cover."""

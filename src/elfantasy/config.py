@@ -41,6 +41,14 @@ CACHE_TTL = int(os.environ.get("ELFANTASY_CACHE_TTL", 6 * 3600))
 
 REQUEST_TIMEOUT = 30
 MAX_RETRIES = 3
+#: Seconds to wait before each new try when a site answers "429 Too Many Requests" without saying
+#: how long to wait. The league feed's limit lasts far longer than an ordinary retry's 1 s and 2 s.
+RATE_LIMIT_BACKOFF = (15, 30, 60)
+#: The longest wait a site's own ``Retry-After`` may ask for.
+MAX_RETRY_AFTER = 120
+#: The least time, in seconds, between two requests to the same site. Only real requests wait:
+#: a read served from the cache asks nothing, so a warm-cache run is as fast as ever.
+REQUEST_SPACING = float(os.environ.get("ELFANTASY_REQUEST_SPACING", 0.25))
 
 # --- Win probability -------------------------------------------------------
 ELO_START = 1500.0
