@@ -155,10 +155,9 @@ describe("Buy me a coffee button", () => {
     expect(container.querySelector("script, iframe")).toBeNull();
   });
 
-  it("drops the season chip to its calendar icon where the one-row and small-tablet headers are tight", () => {
-    expect(css).toMatch(
-      /@media \(min-width:1301px\) and \(max-width:1439px\),\(min-width:721px\) and \(max-width:860px\)\{\s*\.topbar \.season\{font-size:0;gap:0;padding:0 2px\}/,
-    );
+  it("never shows the season chip as a bare calendar icon: it keeps its words, or steps aside on a small tablet", () => {
+    expect(css).toMatch(/@media \(min-width:721px\) and \(max-width:860px\)\{\s*\.topbar \.season\{display:none\}/);
+    expect(css).not.toMatch(/\.season\{font-size:0/);
   });
 
   it("shows the cup alone on a phone, keeping the label for screen readers", () => {

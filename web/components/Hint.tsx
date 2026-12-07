@@ -107,6 +107,7 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
   };
   const onBlur = () => {
     pressedWith.current = null;
+    if (label.current) delete label.current.dataset.pointer;
     close();
   };
   const onLabelClick = () => {
@@ -130,7 +131,12 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
         aria-describedby={id}
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
-        onPointerDown={(e) => (pressedWith.current = e.pointerType || "mouse")}
+        onPointerDown={(e) => {
+          pressedWith.current = e.pointerType || "mouse";
+          // Focus that came from a click or a tap draws no ring (some browsers, Safari among them,
+          // treat it as keyboard focus); the ring stays for the keyboard.
+          e.currentTarget.dataset.pointer = "";
+        }}
         onFocus={onFocus}
         onBlur={onBlur}
         onClick={onLabelClick}

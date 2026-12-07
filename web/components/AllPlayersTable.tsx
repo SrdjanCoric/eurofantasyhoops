@@ -445,7 +445,16 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
               data-view={analysis ? "analysis" : "stats"}
               data-extra={sortedColumn && !inView(sortedColumn, analysis) ? "" : undefined}
             >
-              <thead>
+              <thead
+                onPointerDownCapture={(e) => {
+                  // A header cell focused by a click or a tap draws no focus ring; the keyboard keeps it.
+                  const cell = (e.target as Element).closest<HTMLElement>("th[tabindex]");
+                  if (cell) cell.dataset.pointer = "";
+                }}
+                onBlurCapture={(e) => {
+                  if (e.target instanceof HTMLElement && e.target.matches("th")) delete e.target.dataset.pointer;
+                }}
+              >
                 <tr>
                   {columns.map((c) => (
                     <th

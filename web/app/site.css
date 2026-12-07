@@ -19,21 +19,19 @@ button{font:inherit;color:inherit;cursor:pointer}
    The nav row is a sibling of <header>, not a child, so only the slim header sticks on a phone.
    Above 720px the header's box is dropped and the wrapper's grid places all five items (six with the
    sign-in button, which is off while accounts are: add one auto column to each grid below to bring it back).
-   From 1301px everything sits on one row, pills in the middle, the search box at its full 230px
+   From 1440px everything sits on one row, pills in the middle, the search box at its full 230px
    (its track gives up a pixel for each pixel of window below about 1482px, to make room for the
-   "Buy me a coffee" button; below 1440px the season chip also drops to its calendar icon). From 721px to 1300px (tablets and small laptops) the pills take a full-width row of their
-   own under the brand and search, as on a phone. */
+   "Buy me a coffee" button). From 721px to 1439px (tablets and laptops) the pills take a full-width
+   row of their own under the brand and search, as on a phone, with room to breathe above them;
+   the season chip keeps its words there, and steps aside below 861px rather than shrink to a bare icon. */
 .masthead>.topbar{display:contents}
 @media (min-width:721px){
   .masthead{display:grid;grid-template-columns:auto minmax(120px,clamp(120px,100vw - 1252px,230px)) minmax(0,1fr) auto auto;align-items:center;gap:12px}
   .masthead .search{min-width:0}
   .masthead>.navpills{grid-row:1;grid-column:3}
 }
-@media (min-width:1301px) and (max-width:1439px){
-  .masthead{grid-template-columns:auto minmax(120px,clamp(120px,100vw - 1140px,230px)) minmax(0,1fr) auto auto}
-}
-@media (min-width:721px) and (max-width:1300px){
-  .masthead{grid-template-columns:auto minmax(150px,1fr) auto auto;row-gap:10px}
+@media (min-width:721px) and (max-width:1439px){
+  .masthead{grid-template-columns:auto minmax(150px,1fr) auto auto;row-gap:18px}
   .masthead .search{max-width:320px}
   .masthead>.navpills{grid-row:2;grid-column:1/-1}
 }
@@ -191,7 +189,7 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;f
 .dt th:first-child{border-radius:13px 0 0 0;text-align:left;padding-left:24px}
 .dt th:last-child{border-radius:0 13px 0 0}
 .dt th[aria-sort]{background:color-mix(in srgb,var(--accent) 14%,var(--tile));color:color-mix(in srgb,var(--accent-text) 85%,var(--ink));box-shadow:inset 0 -2px 0 var(--accent)}
-table.dt:not([data-nosort]) thead tr:last-child th:not([aria-sort]):not(:empty)::after{content:" \2195";font-weight:600;opacity:.6}
+/* Only the sorted column carries an arrow (down = high to low, up = low to high); the others stay bare. */
 .dt th[aria-sort]::after{content:" \2193";font-weight:800}
 .dt th[aria-sort="ascending"]::after{content:" \2191"}
 table.dt[data-nosort] th{cursor:default}
@@ -638,7 +636,6 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   #players-table th{padding:13px 6px}
   #players-table td{padding:7px 6px}
   .players-scroll{max-height:calc(100svh - 56px - env(safe-area-inset-top,0px) - 16px)}
-  #players-table th:not([aria-sort])::after{content:""}
   #players-table td:first-child,#players-table th:first-child{max-width:none;padding-left:6px;padding-right:6px}
   #players-table td:first-child .who{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;position:relative}
   #players-table .who .av{width:26px;height:26px}
@@ -792,7 +789,6 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 #inj-filters{padding:14px 16px}
 #inj-filters .search{flex:1 1 180px}
 #inj-count,#inj-sortcol{color:var(--ink)}
-.dt.inj th:not([aria-sort])::after{content:" \2195";opacity:.55}
 @media (max-width:720px){
   .rowbar .seg.pillseg{flex:1 1 100%}
   .rowbar .cs.push{margin-left:auto}
@@ -869,7 +865,6 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 .ha{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--ink2);font-size:10px;font-weight:800;margin-right:8px}
 .pv-legend .ha{margin-right:4px}
 .fdr.round{width:26px;min-width:26px;height:26px;border-radius:50%;padding:0;font-size:12.5px}
-#difficulty-table th:not([aria-sort])::after{content:" \2195";opacity:.55}
 .card p.pv-intro{margin:-4px 0 10px;color:var(--ink2)}
 .pv-legend{margin-top:12px}
 @media (max-width:720px){
@@ -1812,8 +1807,8 @@ a:hover>.cup .steam,a:focus-visible>.cup .steam{transform:translateY(-1.5px);opa
   box-shadow:0 5px 15px color-mix(in srgb,var(--btn-b) 32%,transparent)}
 html[data-mode=light] .tipbtn{background:color-mix(in srgb,var(--accent) 8%,var(--card))}
 html[data-mode=light] .tipbtn:hover,html[data-mode=light] .tipbtn:focus-visible{background:linear-gradient(135deg,var(--btn-a),var(--btn-b))}
-@media (min-width:1301px) and (max-width:1439px),(min-width:721px) and (max-width:860px){
-  .topbar .season{font-size:0;gap:0;padding:0 2px}
+@media (min-width:721px) and (max-width:860px){
+  .topbar .season{display:none}
 }
 /* phones: the coffee button drops its words and becomes a cup button, the same size as its neighbours */
 @media (max-width:720px){
@@ -2014,6 +2009,7 @@ a.ni-name:hover{color:var(--accent-text)}
    screen with no mouse they get a small "i" button, since a tap there sorts. */
 .hint{text-decoration:underline dotted;text-decoration-color:var(--faint);text-underline-offset:3px;text-decoration-thickness:1px;cursor:help;border-radius:4px}
 .hint:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint[data-pointer]:focus-visible,th[data-pointer]:focus-visible{outline:none}
 th .hint{cursor:inherit}
 .hint-tip{position:fixed;top:0;left:0;z-index:70;max-width:min(280px,calc(100vw - 16px));padding:8px 11px;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--sh-card);font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;pointer-events:none}
 .hint-i{display:none}

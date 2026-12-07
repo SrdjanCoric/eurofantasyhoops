@@ -247,11 +247,13 @@ describe("the club page's upcoming games", () => {
 });
 
 describe("the header", () => {
-  it("keeps the nav on the header's row on a wide screen and gives it a full row of its own on a tablet", () => {
+  it("keeps the nav on the header's row from 1440px and gives it a full row of its own, with room above, below that", () => {
     const desktop = css.match(/@media \(min-width:721px\)\{([\s\S]*?)\n\}/)![1];
     expect(desktop).toMatch(/\.masthead>\.navpills\{grid-row:1;grid-column:3\}/);
-    const tablet = css.match(/@media \(min-width:721px\) and \(max-width:1300px\)\{\n  \.masthead([\s\S]*?)\n\}/)![1];
+    const tablet = css.match(/@media \(min-width:721px\) and \(max-width:1439px\)\{\n  \.masthead([\s\S]*?)\n\}/)![1];
     expect(tablet).toMatch(/\.masthead>\.navpills\{grid-row:2;grid-column:1\/-1\}/);
+    expect(tablet).toContain("row-gap:18px");
+    expect(css).not.toContain("(min-width:1301px) and (max-width:1439px)");
   });
 });
 

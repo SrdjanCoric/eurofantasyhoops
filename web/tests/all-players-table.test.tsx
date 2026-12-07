@@ -602,11 +602,22 @@ describe("the table's look", () => {
     expect(box).toHaveAccessibleName("All players");
   });
 
-  it("marks unsorted headers with ↕ on a desktop and not on a phone", () => {
+  it("puts an arrow on the sorted header only, never a ↕ on the others", () => {
     const { table } = renderTable();
     expect(table()).not.toHaveAttribute("data-nosort");
-    expect(css).toContain('table.dt:not([data-nosort]) thead tr:last-child th:not([aria-sort]):not(:empty)::after{content:" \\2195"');
-    expect(css).toMatch(/@media \(max-width:720px\)\{[^@]*#players-table th:not\(\[aria-sort\]\)::after\{content:""\}/);
+    expect(css).not.toContain("\\2195");
+    expect(css).toContain('.dt th[aria-sort]::after{content:" \\2193"');
+    expect(css).toContain('.dt th[aria-sort="ascending"]::after{content:" \\2191"}');
+  });
+
+  it("draws no focus ring on a header label or header cell that was clicked, only for the keyboard", () => {
+    const { table } = renderTable();
+    const th = table().querySelector<HTMLElement>("th[tabindex]")!;
+    fireEvent.pointerDown(th, { pointerType: "mouse" });
+    expect(th).toHaveAttribute("data-pointer");
+    fireEvent.blur(th);
+    expect(th).not.toHaveAttribute("data-pointer");
+    expect(css).toContain(".hint[data-pointer]:focus-visible,th[data-pointer]:focus-visible{outline:none}");
   });
 });
 
