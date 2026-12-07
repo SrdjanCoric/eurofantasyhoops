@@ -11,6 +11,7 @@ import SeasonStatus from "@/components/SeasonStatus";
 import Standings from "@/components/Standings";
 import ValueBoard from "@/components/ValueBoard";
 import { DASHBOARD, pageMetadata } from "@/lib/page-meta";
+import { t } from "@/lib/text";
 
 export const metadata: Metadata = pageMetadata(DASHBOARD);
 
@@ -21,7 +22,7 @@ export default function Home() {
       <SeasonStatus />
       <FoldPage kind="dashboard" foldAll className="stack">
         {/* The mock-up draws no page heading; this one is read by screen readers and search engines only. */}
-        <h1 className="sr-only">EuroLeague Fantasy Dashboard</h1>
+        <h1 className="sr-only">{t("dashboard.title")}</h1>
         <div className="grid topgrid">
           <RoundPreview />
           <RoundStack />

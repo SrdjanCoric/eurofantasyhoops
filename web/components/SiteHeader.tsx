@@ -1,9 +1,11 @@
+import { SITE_NAME } from "@/lib/page-meta";
 import { seasonChip } from "@/lib/season";
 import { SUPPORT_URL, X_URL } from "@/lib/social";
 import HeaderSearch from "./HeaderSearch";
 import { BallIcon, CalendarIcon, CupIcon, XIcon } from "./icons";
 import ModeToggle from "./ModeToggle";
 import NavPills from "./NavPills";
+import { t } from "@/lib/text";
 
 /**
  * The nav row sits outside <header> so that on a phone only the slim header sticks while the pills
@@ -21,20 +23,20 @@ export default function SiteHeader({ season, previewRound = null }: { season: st
             <BallIcon />
           </span>
           <span>
-            <b>Euro Fantasy Hoops</b>
-            <span className="sub">EuroLeague dashboard</span>
+            <b>{SITE_NAME}</b>
+            <span className="sub">{t("header.tagline")}</span>
           </span>
         </a>
         <HeaderSearch />
-        <span className="season" title="EuroLeague season">
-          <CalendarIcon /> Season {seasonChip(season)}
+        <span className="season" title={t("header.seasonTitle")}>
+          <CalendarIcon /> {t("header.season", { season: seasonChip(season) })}
         </span>
         <span className="hdr-acts">
           <a className="tipbtn tip-hdr" href={SUPPORT_URL} target="_blank" rel="noopener">
             <CupIcon />
-            <span className="lbl">Buy me a coffee</span>
+            <span className="lbl">{t("site.coffee")}</span>
           </a>
-          <a className="iconbtn xbtn" href={X_URL} target="_blank" rel="noopener" aria-label="Euro Fantasy Hoops on X">
+          <a className="iconbtn xbtn" href={X_URL} target="_blank" rel="noopener" aria-label={t("header.onX", { site: SITE_NAME })}>
             <XIcon />
           </a>
           <ModeToggle />

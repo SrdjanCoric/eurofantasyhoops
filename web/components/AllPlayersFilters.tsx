@@ -12,6 +12,7 @@ import {
   foldedInUse,
   type Filters,
 } from "@/lib/all-players-filters";
+import { t } from "@/lib/text";
 
 type Choice = { value: string; label: string };
 
@@ -63,8 +64,8 @@ export default function AllPlayersFilters({ filters, onChange, clubs, sort, onSo
           </svg>
           <input
             type="search"
-            placeholder={phone ? "Search" : "Search by name…"}
-            aria-label="Search players by name"
+            placeholder={phone ? t("filters.searchShort") : t("filters.search")}
+            aria-label={t("filters.searchLabel")}
             autoComplete="off"
             value={filters.query}
             onChange={(e) => set({ query: e.target.value })}
@@ -77,18 +78,18 @@ export default function AllPlayersFilters({ filters, onChange, clubs, sort, onSo
           aria-controls="p-filters"
           onClick={() => setOpen(!open)}
         >
-          Filters{" "}
+          {t("filters.toggle")}{" "}
           <span className="fcount" hidden={folded === 0}>
             {folded}
           </span>
         </button>
-        {picker("position", "Position", "Position", POSITIONS)}
-        {picker("club", "Club", "Club", clubs.map((c) => ({ value: c, label: c })))}
-        {picker("minGames", "Minimum games", "Min. games", MIN_GAMES)}
-        {picker("maxPrice", "Maximum price", "Max. price", MAX_PRICES)}
-        <select className="sel keep" aria-label="Sort by" value={sort} onChange={(e) => e.target.value && onSort(e.target.value)}>
+        {picker("position", t("filters.position"), t("filters.position"), POSITIONS)}
+        {picker("club", t("filters.club"), t("filters.club"), clubs.map((c) => ({ value: c, label: c })))}
+        {picker("minGames", t("filters.minGamesLabel"), t("filters.minGames"), MIN_GAMES)}
+        {picker("maxPrice", t("filters.maxPriceLabel"), t("filters.maxPrice"), MAX_PRICES)}
+        <select className="sel keep" aria-label={t("filters.sortBy")} value={sort} onChange={(e) => e.target.value && onSort(e.target.value)}>
           <option value="" hidden>
-            Sort by
+            {t("filters.sortBy")}
           </option>
           {SORT_CHOICES.map((c) => (
             <option key={c.key} value={c.key}>
@@ -97,10 +98,10 @@ export default function AllPlayersFilters({ filters, onChange, clubs, sort, onSo
           ))}
         </select>
         <button type="button" className="tgl keep" aria-pressed={analysis} onClick={onAnalysis}>
-          Fantasy analysis
+          {t("filters.analysis")}
         </button>
         <button type="button" className="btn sm ghost span2" hidden={!anyInUse(filters)} onClick={() => onChange(NO_FILTERS)}>
-          Clear filters
+          {t("filters.clear")}
         </button>
         <button
           type="button"
@@ -108,7 +109,7 @@ export default function AllPlayersFilters({ filters, onChange, clubs, sort, onSo
           aria-pressed={filters.followedOnly}
           onClick={() => set({ followedOnly: !filters.followedOnly })}
         >
-          {`${followed ? "★" : "☆"} Followed (${followed})`}
+          {t("filters.followed", { star: followed ? "★" : "☆", count: followed })}
         </button>
       </div>
     </div>

@@ -3,6 +3,7 @@
 // clubs.json (short name, abbreviation, crest); this module only looks them up, formats,
 // groups and counts them.
 import { nameKey } from "@/lib/all-players";
+import { timeAgoText } from "@/lib/format-language";
 import { newsLookups, type NewsFeed, type NewsLookups } from "@/lib/news-strip";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
@@ -96,14 +97,7 @@ export type InjuryPageProps = {
 };
 
 /** "5 minutes ago", "2 hours ago", "3 days ago"; under a minute counts as one minute. */
-export function timeAgo(iso: string, now: number): string {
-  const minutes = Math.max(1, Math.floor((now - Date.parse(iso)) / 60_000));
-  const say = new Intl.RelativeTimeFormat("en", { numeric: "always" });
-  if (minutes < 60) return say.format(-minutes, "minute");
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return say.format(-hours, "hour");
-  return say.format(-Math.floor(hours / 24), "day");
-}
+export const timeAgo = (iso: string, now: number): string => timeAgoText(iso, now, "en");
 
 /** The host a source link names: "basketnews.com"; a site page names the site. */
 export function host(url: string): string {

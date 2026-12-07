@@ -8,11 +8,13 @@ import { useScrollEdges } from "@/components/ScrollFade";
 import StandingsFullTable from "@/components/StandingsFullTable";
 import StandingsSchedule from "@/components/StandingsSchedule";
 import { AwayIcon, HomeIcon } from "@/components/icons";
+import { MISSING } from "@/lib/format-language";
 import { countText, pctText, zoneClass, type CardRow, type StandingsCardProps, type Venue } from "@/lib/standings";
+import { t } from "@/lib/text";
 
 const VENUES: { venue: Exclude<Venue, "all">; label: string; Icon: () => React.JSX.Element }[] = [
-  { venue: "home", label: "Home games only", Icon: HomeIcon },
-  { venue: "away", label: "Away games only", Icon: AwayIcon },
+  { venue: "home", label: t("standings.homeOnly"), Icon: HomeIcon },
+  { venue: "away", label: t("standings.awayOnly"), Icon: AwayIcon },
 ];
 
 /** `zones`: colour the playoff and play-in places; only the full table has them (the league publishes no home or away places). */
@@ -22,11 +24,11 @@ function CompactTable({ rows, zones }: { rows: CardRow[]; zones: boolean }) {
       <table className="dt plain compact" data-nosort="">
         <thead>
           <tr>
-            <th>Team</th>
-            <th>W</th>
-            <th>L</th>
-            <th>%</th>
-            <th>Form</th>
+            <th>{t("standings.team")}</th>
+            <th>{t("standings.w")}</th>
+            <th>{t("standings.l")}</th>
+            <th>{t("standings.pct")}</th>
+            <th>{t("standings.form")}</th>
           </tr>
         </thead>
         <tbody>
@@ -68,11 +70,13 @@ export default function StandingsCard({ afterRound, tables, rounds, firstRound, 
 
   const title = schedule ? (
     <span className="st-title">
-      Schedule <span className="r">{round === null ? "–" : `R${round}`}</span>
+      {`${t("standings.schedule")} `}
+      <span className="r">{round === null ? MISSING : t("round.short", { round })}</span>
     </span>
   ) : (
     <span className="st-title">
-      Standings <span className="r">{venue === "all" ? "season" : venue}</span>
+      {`${t("standings.title")} `}
+      <span className="r">{t(venue === "all" ? "standings.season" : venue === "home" ? "standings.home" : "standings.away")}</span>
     </span>
   );
 
@@ -92,12 +96,12 @@ export default function StandingsCard({ afterRound, tables, rounds, firstRound, 
           <Icon />
         </button>
       ))}
-      <div className="seg" role="group" aria-label="Standings or schedule">
+      <div className="seg" role="group" aria-label={t("standings.viewLabel")}>
         <button type="button" aria-pressed={!schedule} onClick={() => setSchedule(false)}>
-          Table
+          {t("standings.table")}
         </button>
         <button type="button" aria-pressed={schedule} onClick={() => setSchedule(true)}>
-          Schedule
+          {t("standings.schedule")}
         </button>
       </div>
     </div>
@@ -120,23 +124,24 @@ export default function StandingsCard({ afterRound, tables, rounds, firstRound, 
         </div>
         <StandingsSchedule rounds={rounds} round={round} onRound={setRound} shown={schedule} />
         <div className="legend st-legend" style={schedule ? { visibility: "hidden" } : undefined}>
-          Form <FormSquares results={["W", "L"]} />
+          {`${t("standings.form")} `}
+          <FormSquares results={["W", "L"]} />
           {venue === "all" && (
             <>
               <span>
                 <i className="z1" />
-                Playoffs (1–6)
+                {t("standings.playoffs")}
               </span>
               <span>
                 <i className="z2" />
-                Play-in (7–10)
+                {t("standings.playIn")}
               </span>
             </>
           )}
         </div>
         <div className="cardfoot">
           <button className="backlink as-btn" type="button" onClick={() => setFullOpen(true)}>
-            Full table
+            {t("standings.fullTable")}
           </button>
         </div>
       </CollapsibleSection>

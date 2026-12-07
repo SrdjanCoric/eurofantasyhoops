@@ -17,10 +17,12 @@ import {
   type DefenceSort,
   type DefenceWindow,
 } from "@/lib/defence-vs-position";
+import { MISSING } from "@/lib/format-language";
+import { t } from "@/lib/text";
 
 const WINDOWS: { id: DefenceWindow; label: string }[] = [
-  { id: "pir", label: "Season" },
-  { id: "last5", label: "Last 5" },
+  { id: "pir", label: t("defence.season") },
+  { id: "last5", label: t("defence.last5") },
 ];
 
 function Row({ row, ranked, view }: { row: DefenceRow; ranked: number; view: DefenceWindow }) {
@@ -42,7 +44,7 @@ function Row({ row, ranked, view }: { row: DefenceRow; ranked: number; view: Def
           </td>,
           <td key={`${k}-rank`}>
             {/* A colour says how soft a defence is; PIR scored is not a defence number, so its chip stays neutral. */}
-            {rank === null ? "–" : <span className={k === "scored" ? "fdr nd" : `fdr f${rankBand(rank, ranked)}`}>{rank}</span>}
+            {rank === null ? MISSING : <span className={k === "scored" ? "fdr nd" : `fdr f${rankBand(rank, ranked)}`}>{rank}</span>}
           </td>,
         ];
       })}
@@ -68,7 +70,7 @@ export default function DefenceVsPosition({ rows, ranked, hidden }: DefenceProps
 
   return (
     <div id="p-dvp" hidden={hidden}>
-      <div className="seg dvp-window" role="group" aria-label="Games counted">
+      <div className="seg dvp-window" role="group" aria-label={t("defence.window")}>
         {WINDOWS.map((w) => (
           <button key={w.id} type="button" aria-pressed={view === w.id} onClick={() => setView(w.id)}>
             {w.label}
@@ -97,7 +99,7 @@ export default function DefenceVsPosition({ rows, ranked, hidden }: DefenceProps
           </table>
         </div>
       </div>
-      <p className="foot">PIR allowed per game</p>
+      <p className="foot">{t("defence.sub")}</p>
     </div>
   );
 }

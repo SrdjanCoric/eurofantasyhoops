@@ -1,19 +1,22 @@
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { SUPPORT_URL, X_HANDLE, X_URL } from "@/lib/social";
 import { RSS_PATH } from "@/lib/news-rss";
+import { SITE_NAME } from "@/lib/page-meta";
+import { t, textParts } from "@/lib/text";
 import { BallIcon, CupIcon, RssIcon, XIcon } from "./icons";
+import TextParts from "./TextParts";
 
 const PAGES = [
-  ["Dashboard", "/"],
-  ["Round preview", "/round-preview/"],
-  ["Injury report", "/injuries/"],
-  ["Player comparison", "/compare/"],
-  ["Projections", "/projections/"],
-  ["Price radar", "/prices/"],
+  [t("page.dashboard"), "/"],
+  [t("page.roundPreview"), "/round-preview/"],
+  [t("page.injuryReport"), "/injuries/"],
+  [t("page.compare"), "/compare/"],
+  [t("page.projections"), "/projections/"],
+  [t("page.prices"), "/prices/"],
 ].filter(([, href]) => SHOW_PREDICTIONS || href !== "/projections/");
 const SITE = [
-  ["About the numbers", "/about/"],
-  ["Privacy", "/privacy/"],
+  [t("page.about"), "/about/"],
+  [t("page.privacy"), "/privacy/"],
 ];
 
 function Column({ title, links }: { title: string; links: string[][] }) {
@@ -37,11 +40,11 @@ export default function SiteFooter() {
           <CupIcon />
         </span>
         <p className="tip-tx">
-          <b>Free, no ads, made by one fan.</b> If the site helps your fantasy team, you can say thanks with a coffee.
+          <TextParts parts={textParts("footer.tip", { lead: <b>{t("footer.tipLead")}</b> })} />
         </p>
         <a className="tipbtn" href={SUPPORT_URL} target="_blank" rel="noopener">
           <CupIcon />
-          <span>Buy me a coffee</span>
+          <span>{t("site.coffee")}</span>
         </a>
       </div>
       <div>
@@ -50,31 +53,28 @@ export default function SiteFooter() {
             <BallIcon />
           </span>
           <span>
-            <b>Euro Fantasy Hoops</b>
+            <b>{SITE_NAME}</b>
           </span>
         </a>
-        <p>Stats, form, prices and injuries for EuroLeague fantasy managers. Updated after every game.</p>
+        <p>{t("site.tagline")}</p>
         <p className="ft-follow">
           <a href={X_URL} target="_blank" rel="noopener">
             <span className="fl-ic">
               <XIcon />
             </span>
-            Follow <b>{X_HANDLE}</b> on X
+            <TextParts parts={textParts("footer.followX", { handle: <b>{X_HANDLE}</b> })} />
           </a>
           <a href={RSS_PATH}>
             <span className="fl-ic">
               <RssIcon />
             </span>
-            Status changes feed (RSS)
+            {t("footer.rss")}
           </a>
         </p>
       </div>
-      <Column title="Pages" links={PAGES} />
-      <Column title="Site" links={SITE} />
-      <p className="legal">
-        Unofficial fan site. Not affiliated with or endorsed by Euroleague Basketball or the EuroLeague Fantasy
-        Challenge. Club crests and player photos belong to their owners.
-      </p>
+      <Column title={t("footer.pages")} links={PAGES} />
+      <Column title={t("footer.site")} links={SITE} />
+      <p className="legal">{t("footer.legal")}</p>
     </footer>
   );
 }

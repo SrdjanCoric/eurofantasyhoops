@@ -1,38 +1,40 @@
 // The season leaders card's data and wording. Every list comes from leaders.json as `elfantasy
 // site-data` ranked it, with names, clubs and slugs from players.json and clubs.json; this module
 // only looks them up and writes them out.
+import { wholeText } from "@/lib/format-language";
 import { smallPhoto } from "@/lib/player-image";
 import { signedOneDecimal } from "@/lib/player-season";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
 import type { LeaderKey, SiteData } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 /** How a statistic's figure is written. */
 type Format = "decimal" | "whole" | "signed";
 
 /** The picker's statistics, in its order. `qualifies`: with nobody listed it says "No player qualifies yet." rather than naming the games. */
 export const LEADER_STATS: { key: LeaderKey; label: string; format: Format; qualifies?: true }[] = [
-  { key: "pir", label: "PIR", format: "decimal" },
-  { key: "pts", label: "Points", format: "decimal" },
-  { key: "reb", label: "Rebounds", format: "decimal" },
-  { key: "oreb", label: "Offensive rebounds", format: "decimal" },
-  { key: "dreb", label: "Defensive rebounds", format: "decimal" },
-  { key: "ast", label: "Assists", format: "decimal" },
-  { key: "stl", label: "Steals", format: "decimal" },
-  { key: "blk", label: "Blocks", format: "decimal" },
-  { key: "min", label: "Minutes", format: "decimal" },
-  { key: "fpt", label: "Fantasy points", format: "decimal" },
-  { key: "best_game", label: "Best game", format: "decimal", qualifies: true },
-  { key: "tpm", label: "Threes made", format: "decimal", qualifies: true },
-  { key: "fd", label: "Fouls drawn", format: "decimal", qualifies: true },
-  { key: "dd", label: "Double-doubles", format: "whole", qualifies: true },
-  { key: "pm", label: "Plus-minus", format: "signed", qualifies: true },
+  { key: "pir", label: t("leaders.pir"), format: "decimal" },
+  { key: "pts", label: t("leaders.pts"), format: "decimal" },
+  { key: "reb", label: t("leaders.reb"), format: "decimal" },
+  { key: "oreb", label: t("leaders.oreb"), format: "decimal" },
+  { key: "dreb", label: t("leaders.dreb"), format: "decimal" },
+  { key: "ast", label: t("leaders.ast"), format: "decimal" },
+  { key: "stl", label: t("leaders.stl"), format: "decimal" },
+  { key: "blk", label: t("leaders.blk"), format: "decimal" },
+  { key: "min", label: t("leaders.min"), format: "decimal" },
+  { key: "fpt", label: t("leaders.fpt"), format: "decimal" },
+  { key: "best_game", label: t("leaders.best_game"), format: "decimal", qualifies: true },
+  { key: "tpm", label: t("leaders.tpm"), format: "decimal", qualifies: true },
+  { key: "fd", label: t("leaders.fd"), format: "decimal", qualifies: true },
+  { key: "dd", label: t("leaders.dd"), format: "whole", qualifies: true },
+  { key: "pm", label: t("leaders.pm"), format: "signed", qualifies: true },
 ];
 
 /** The statistic chosen when the page loads, as in the mock-up. */
 export const FIRST_STAT: LeaderKey = "reb";
 
 const write = (value: number, format: Format) =>
-  format === "whole" ? String(value) : format === "signed" ? signedOneDecimal(value) : oneDecimal(value);
+  format === "whole" ? wholeText(value) : format === "signed" ? signedOneDecimal(value) : oneDecimal(value);
 
 export type LeaderRow = {
   name: string;
@@ -104,19 +106,19 @@ export function leadersProps(data: SiteData, photo: (file: string | null) => str
       };
       if ("game" in r) {
         const opponent = club(r.opponent, `The best game of player ${p.code}`).fantasy_code;
-        row.game = { text: `R${r.round} ${r.home ? "vs" : "@"} ${opponent}`, href: `/match/${r.game}/` };
+        row.game = { text: t(r.home ? "leaders.gameHome" : "leaders.gameAway", { round: r.round, club: opponent }), href: `/match/${r.game}/` };
       }
       return { row, surname: p.surname };
     });
     const first = listed[0];
-    const nobody = qualifies ? "no player qualifies yet" : `no player has ${minGames} games yet`;
+    const nobody = qualifies ? t("leaders.nobodyQualifies") : t("leaders.nobodyHasGames", { count: minGames });
     return {
       key,
       label,
       rows: listed.map((l) => l.row),
       summary: first ? `${label} · ${first.surname} ${first.row.value}` : `${label} · ${nobody}`,
-      empty: qualifies ? "No player qualifies yet." : `No player has played ${minGames} games yet.`,
+      empty: qualifies ? t("leaders.emptyQualifies") : t("leaders.emptyGames", { count: minGames }),
     };
   });
-  return { stats, minimum: `min ${minGames} ${minGames === 1 ? "game" : "games"}` };
+  return { stats, minimum: t("games.min", { count: minGames }) };
 }

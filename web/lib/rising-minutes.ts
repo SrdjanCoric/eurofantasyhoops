@@ -5,6 +5,7 @@
 import { smallPhoto } from "@/lib/player-image";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
 import type { SiteData } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 export type RisingRow = {
   name: string;
@@ -31,7 +32,7 @@ export type RisingMinutesProps = {
 
 /** How many rows the phone summary names. */
 const SUMMARY_ROWS = 3;
-const EMPTY = "No player this round.";
+const EMPTY = t("rising.empty");
 
 /**
  * Everything the card shows, from the checked data. `photo` turns a player's `photo_file` into the
@@ -51,22 +52,22 @@ export function risingMinutesProps(data: SiteData, photo: (file: string | null) 
         return { row, surname: p.surname, source: r };
       });
 
-  const up = list(data.risingMinutes.rising, (r) => `${oneDecimal(r.minutes_last3)} min last 3 · +${oneDecimal(r.change)} vs season`);
+  const up = list(data.risingMinutes.rising, (r) => t("rising.upLine", { minutes: oneDecimal(r.minutes_last3), change: oneDecimal(r.change) }));
   const starters = list(
     data.risingMinutes.new_starters,
-    (r) => `Started ${r.starts_last3} of last 3 · ${r.starts_before} of ${r.games_before} before`,
+    (r) => t("rising.starterLine", { last3: r.starts_last3, before: r.starts_before, games: r.games_before }),
   );
   const summary =
     up.length > 0
       ? up.slice(0, SUMMARY_ROWS).map((l) => `${l.surname} +${oneDecimal(l.source.change)}`).join(" · ")
       : starters.length > 0
-        ? `Starters: ${starters.slice(0, SUMMARY_ROWS).map((l) => l.surname).join(" · ")}`
+        ? t("rising.summaryStarters", { names: starters.slice(0, SUMMARY_ROWS).map((l) => l.surname).join(" · ") })
         : EMPTY;
   return {
     up: up.map((l) => l.row),
     starters: starters.map((l) => l.row),
     summary,
     empty: EMPTY,
-    rule: `Last 3 games against the season, at least ${data.risingMinutes.min_games} games played`,
+    rule: t("rising.rule", { count: data.risingMinutes.min_games }),
   };
 }

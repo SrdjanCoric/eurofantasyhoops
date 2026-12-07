@@ -5,6 +5,7 @@ import { statusPill } from "@/lib/injury-card";
 import { smallPhoto } from "@/lib/player-image";
 import { playerHref } from "@/lib/round-cards";
 import type { Club, NewsData, NewsItem, NewsStatus, Player } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 /** How far back the strip looks, from the build's time in the built page and the visitor's clock once loaded. */
 export const NEWS_WINDOW_MS = 48 * 3_600_000;
@@ -45,11 +46,11 @@ export type Tag = { label: string; style: string };
 
 /** The old status's tag: the injury report's own, and "Available" for no entry (as in the mock-up). */
 function oldTag(status: NewsStatus): Tag {
-  return status === "fit" ? { label: "Available", style: "st-avail" } : statusPill(status);
+  return status === "fit" ? { label: t("news.available"), style: "st-avail" } : statusPill(status);
 }
 
-const BACK_TAG: Tag = { label: "Back", style: "st-back" };
-const BACK_NOTE = "No longer on the injury report.";
+const BACK_TAG: Tag = { label: t("news.back"), style: "st-back" };
+const BACK_NOTE = t("news.backNote");
 
 export type StripItem = {
   id: string;
@@ -75,7 +76,7 @@ export function stripItem(item: NewsItem, lookups: NewsLookups): StripItem {
   return {
     id: item.id,
     seenAt: item.seen_at,
-    round: item.round === null ? null : `R${item.round}`,
+    round: item.round === null ? null : t("round.short", { round: item.round }),
     name: player?.name ?? item.player_name,
     href: player?.href ?? null,
     photo: player?.photo ?? null,
@@ -89,7 +90,7 @@ export function stripItem(item: NewsItem, lookups: NewsLookups): StripItem {
 }
 
 /** "3 status changes", "1 status change". */
-export const changesCount = (n: number) => `${n} status ${n === 1 ? "change" : "changes"}`;
+export const changesCount = (count: number) => t("news.changes", { count });
 
 /**
  * The fetched news.json when it is newer than the one the page was built with, else null (also for

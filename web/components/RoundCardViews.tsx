@@ -2,12 +2,13 @@ import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { NO_ROUND, NO_SEASON_BEST, oneDecimal, type RoundCardsProps } from "@/lib/round-cards";
 import { whole } from "@/lib/minus";
+import { t } from "@/lib/text";
 
 // A round number is shown only beside a pick: the cards have no round to name without one.
 const roundTag = (round: number | null, style?: React.CSSProperties) =>
   round === null ? null : (
     <span className="r" style={style}>
-      R{round}
+      {t("round.short", { round })}
     </span>
   );
 
@@ -15,7 +16,8 @@ const roundTag = (round: number | null, style?: React.CSSProperties) =>
 export function PlayerOfRoundCard({ round, playerOfRound: p }: RoundCardsProps) {
   const heading = (
     <h2 className="ct">
-      Player of the round {p && roundTag(round, { color: "inherit" })}
+      {`${t("rounds.playerOfRound")} `}
+      {p && roundTag(round, { color: "inherit" })}
     </h2>
   );
   if (!p) {
@@ -48,8 +50,8 @@ export function PlayerOfRoundCard({ round, playerOfRound: p }: RoundCardsProps) 
 export function SeasonBestCard({ seasonBest: p }: RoundCardsProps) {
   const head = (
     <div className="ch">
-      <h2 className="ct">Highest PIR this season</h2>
-      <span className="cs">{p ? `per game · ${p.minimum}` : "per game"}</span>
+      <h2 className="ct">{t("rounds.seasonBest")}</h2>
+      <span className="cs">{p ? t("rounds.perGameMin", { minimum: p.minimum }) : t("rounds.perGame")}</span>
     </div>
   );
   if (!p) {
@@ -86,10 +88,15 @@ export function RoundInNumbersCard({ round, top, surprise, summary }: RoundCards
       id="dash-round"
       starts="closed"
       summary={summary}
-      title={<>Round in numbers {played && roundTag(round)}</>}
+      title={
+        <>
+          {`${t("rounds.inNumbers")} `}
+          {played && roundTag(round)}
+        </>
+      }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">top five by PIR</span>}
+      headExtra={<span className="cs">{t("rounds.topFive")}</span>}
       className="card s6"
     >
       {!played && <p className="empty-line">{NO_ROUND}</p>}
@@ -98,8 +105,8 @@ export function RoundInNumbersCard({ round, top, surprise, summary }: RoundCards
           <PlayerPhoto name={surprise.name} src={surprise.photo} size="sq" />
           <div className="txt">
             <div className="h2 cut">{surprise.name}</div>
-            <div className="small muted">Surprise of the round · {surprise.abbr}</div>
-            <div className="small up-t">+{oneDecimal(surprise.delta)} above his average</div>
+            <div className="small muted">{t("rounds.surprise", { club: surprise.abbr })}</div>
+            <div className="small up-t">{t("rounds.aboveAverage", { delta: oneDecimal(surprise.delta) })}</div>
             <div className="small muted surprise-min">{surprise.minimum}</div>
           </div>
           <div className="bignum">
@@ -116,7 +123,7 @@ export function RoundInNumbersCard({ round, top, surprise, summary }: RoundCards
               <PlayerPhoto name={r.name} src={r.photo} />
               <span className="nm">{r.name}</span>
               <span className="val mt">
-                {r.points} PTS · {r.rebounds} REB · {r.assists} AST
+                {t("rounds.boxLine", { points: r.points, rebounds: r.rebounds, assists: r.assists })}
               </span>
               <span className="val big">{whole(r.pir)}</span>
             </a>

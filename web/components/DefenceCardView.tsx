@@ -1,6 +1,7 @@
 import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { DefenceCardProps } from "@/lib/defence-vs-position";
+import { t } from "@/lib/text";
 
 /**
  * The dashboard's "Defence vs position" card: the five clubs that allow the most PIR per game to
@@ -16,14 +17,15 @@ export default function DefenceCardView({ lists, summary, empty }: DefenceCardPr
       summary={summary}
       title={
         <>
-          Defence vs position <span className="r">PIR allowed per game</span>
+          {`${t("defence.title")} `}
+          <span className="r">{t("defence.sub")}</span>
         </>
       }
       titleClassName="ct"
       headClassName="ch"
       headExtra={
         <a className="cs dvp-full" href="#p-dvp">
-          Full table
+          {t("defence.fullTable")}
         </a>
       }
       className="card s12"
@@ -49,7 +51,7 @@ export default function DefenceCardView({ lists, summary, empty }: DefenceCardPr
           ))}
         </div>
       )}
-      <p className="foot">Club totals per game. Rank 1 = weakest defence.</p>
+      <p className="foot">{t("defence.foot")}</p>
     </CollapsibleSection>
   );
 }

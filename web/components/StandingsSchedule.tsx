@@ -5,7 +5,9 @@ import ClubCrest from "@/components/ClubCrest";
 import { useScrollEdges } from "@/components/ScrollFade";
 import { useTipoffZone } from "@/components/TipoffTime";
 import { formatClock } from "@/lib/fixtures";
+import { MISSING } from "@/lib/format-language";
 import { scheduleDays, type ScheduleRound } from "@/lib/standings";
+import { t } from "@/lib/text";
 
 /**
  * The standings card's fixture list: a round picker and the chosen round's games under day
@@ -45,17 +47,17 @@ export default function StandingsSchedule({
   return (
     <div className="fill scroll st-sched" hidden={!shown} ref={box}>
       <div className="rpick">
-        <button type="button" aria-label="Earlier round" onClick={() => step(-1)}>
+        <button type="button" aria-label={t("standings.earlier")} onClick={() => step(-1)}>
           ‹
         </button>
         <div className="rs" ref={list}>
           {rounds.map((r) => (
             <button key={r.round} type="button" aria-pressed={r.round === round} onClick={() => onRound(r.round)}>
-              R{r.round}
+              {t("round.short", { round: r.round })}
             </button>
           ))}
         </div>
-        <button type="button" aria-label="Later round" onClick={() => step(1)}>
+        <button type="button" aria-label={t("standings.later")} onClick={() => step(1)}>
           ›
         </button>
       </div>
@@ -69,7 +71,7 @@ export default function StandingsSchedule({
               <ClubCrest abbreviation={g.home.abbr} src={g.home.crest} />
               <span className="nm">{g.home.abbr}</span>
               <span className="mid">
-                {g.score ? <b>{`${g.score[0]}–${g.score[1]}`}</b> : g.date === null ? "–" : formatClock(g.date, zone)}
+                {g.score ? <b>{`${g.score[0]}–${g.score[1]}`}</b> : g.date === null ? MISSING : formatClock(g.date, zone)}
               </span>
               <span className="nm r">{g.away.abbr}</span>
               <ClubCrest abbreviation={g.away.abbr} src={g.away.crest} />

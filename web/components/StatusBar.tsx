@@ -5,6 +5,8 @@ import Hint from "@/components/Hint";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import ScrollingRow, { dupProps } from "@/components/ScrollingRow";
 import { oneDecimal, roundLabel } from "@/lib/fixtures";
+import { MISSING } from "@/lib/format-language";
+import { t } from "@/lib/text";
 
 export type LeaderChip = { slug: string; name: string; surname: string; avgPir: number; photo: string | null };
 
@@ -23,38 +25,39 @@ export type StatusBarProps = {
 /** The row under the header: round, countdown to the next round, season average / best season average PIR and the PIR leaders. */
 export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir, leaders, minGames }: StatusBarProps) {
   const counting = nextRound !== null && firstTipoff !== null;
-  const minimum = `min ${minGames} ${minGames === 1 ? "game" : "games"}`;
-  const avgHint = "Average PIR of every player game this season.";
-  const bestHint = `Highest per-game PIR average this season, ${minimum}.`;
+  const minimum = t("games.min", { count: minGames });
+  const avgHint = t("status.avgHint");
+  const bestHint = t("status.bestHint", { minimum });
   const best = leaders[0];
   return (
-    <section className="statusbar" aria-label="Season status">
+    <section className="statusbar" aria-label={t("status.label")}>
       <div className="cell">
-        <span className="k">Round</span>
+        <span className="k">{t("status.round")}</span>
         <span className="v">{roundLabel(latestRound)}</span>
       </div>
       <div className="cell cd">
-        <span className="k">{counting ? `Until round ${nextRound}` : "Until next round"}</span>
-        {counting ? <Countdown target={firstTipoff} /> : <span className="v">–</span>}
+        <span className="k">{counting ? t("status.untilRound", { round: nextRound }) : t("status.untilNext")}</span>
+        {counting ? <Countdown target={firstTipoff} /> : <span className="v">{MISSING}</span>}
       </div>
       <div className="cell two">
         <div className="pair">
           <span className="k">
-            <Hint text={avgHint}>Season avg PIR</Hint>
+            <Hint text={avgHint}>{t("status.avgPir")}</Hint>
           </span>
           <span className="v">{oneDecimal(avgPir)}</span>
         </div>
         <div className="pair">
           <span className="k">
-            <Hint text={bestHint}>Best season avg</Hint>
+            <Hint text={bestHint}>{t("status.bestAvg")}</Hint>
           </span>
           <span className="v">{best ? `${oneDecimal(best.avgPir)} · ${best.surname}` : oneDecimal(null)}</span>
         </div>
-        <span className="min">Best season avg: {minimum}</span>
+        <span className="min">{t("status.bestMin", { minimum })}</span>
       </div>
       <div className="ticker">
         <span className="lab">
-          PIR leaders <small className="min">{minimum}</small>
+          {`${t("status.leaders")} `}
+          <small className="min">{minimum}</small>
         </span>
         <div className="run">
           {leaders.length > 0 && (

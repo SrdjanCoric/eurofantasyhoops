@@ -7,7 +7,9 @@ import PlayerPhoto from "@/components/PlayerPhoto";
 import { CET_ZONE, formatClock, formatDay } from "@/lib/fixtures";
 import { timeAgo } from "@/lib/injury-page";
 import { CHANGES_HREF, STRIP_MAX, changesCount, recentItems, stripItem, type NewsFeed, type NewsLookups, type StripItem } from "@/lib/news-strip";
+import { t, textParts } from "@/lib/text";
 import { useLiveNews } from "@/lib/use-live-news";
+import TextParts from "@/components/TextParts";
 
 const exact = (iso: string, zone?: string) => `${formatDay(iso, zone)} ${formatClock(iso, zone)}`;
 
@@ -63,8 +65,8 @@ function Item({ item, now }: { item: StripItem; now: number | null }) {
         )}
         {item.source &&
           (item.source.url ? (
-            <a className="mt ni-src" href={item.source.url} target="_blank" rel="noopener" title={`Source: ${item.source.name} (opens in a new tab)`}>
-              Source
+            <a className="mt ni-src" href={item.source.url} target="_blank" rel="noopener" title={t("news.sourceTitle", { name: item.source.name })}>
+              {t("news.source")}
             </a>
           ) : (
             <span className="mt ni-src">{item.source.name}</span>
@@ -76,7 +78,7 @@ function Item({ item, now }: { item: StripItem; now: number | null }) {
 
 const allChanges = (
   <a className="backlink" href={CHANGES_HREF}>
-    All changes →
+    {t("news.allChanges")}
   </a>
 );
 
@@ -93,13 +95,14 @@ export default function NewsStrip({ feed, builtAt, lookups }: { feed: NewsFeed; 
   const heading = (
     <h2 className="ct">
       <span className={items.length ? "live" : "live off"} />
-      Latest news <span className="r">last 48 h</span>
+      {`${t("news.label")} `}
+      <span className="r">{t("news.window")}</span>
     </h2>
   );
 
   if (items.length === 0) {
     return (
-      <section className="card news is-empty" aria-label="Latest news">
+      <section className="card news is-empty" aria-label={t("news.label")}>
         <div className="ch news-hd">
           {heading}
           {allChanges}
@@ -110,9 +113,9 @@ export default function NewsStrip({ feed, builtAt, lookups }: { feed: NewsFeed; 
             <path d="M8 12.5l2.6 2.6L16 9.8" />
           </svg>
           <p>
-            <b>No status changes in the last 48 hours.</b>{" "}
+            <b>{t("news.none")}</b>{" "}
             <span>
-              Last checked <NewsTime iso={shown.generated_at} now={now} />.
+              <TextParts parts={textParts("news.lastChecked", { time: <NewsTime iso={shown.generated_at} now={now} /> })} />
             </span>
           </p>
         </div>
@@ -123,13 +126,13 @@ export default function NewsStrip({ feed, builtAt, lookups }: { feed: NewsFeed; 
   const newest = items[0];
   const rest = items.length - STRIP_MAX;
   return (
-    <section className={open ? "card news open" : "card news"} aria-label="Latest news">
+    <section className={open ? "card news open" : "card news"} aria-label={t("news.label")}>
       <button type="button" className="news-bar" aria-expanded={open} aria-controls="news-list" onClick={() => setOpen(!open)}>
         <span className="nb-dot" />
         <span className="nb-txt">
           <b>{changesCount(items.length)}</b>
           <span className="nb-sep"> · </span>
-          <span className="nb-win">last 48 h</span>
+          <span className="nb-win">{t("news.window")}</span>
         </span>
         <span className="nb-last">
           <PlayerPhoto name={newest.name} src={newest.photo} size="sm" />
@@ -144,7 +147,7 @@ export default function NewsStrip({ feed, builtAt, lookups }: { feed: NewsFeed; 
       </button>
       <div className="ch news-hd">
         {heading}
-        <span className="cs news-cs">{changesCount(items.length)} · newest first</span>
+        <span className="cs news-cs">{t("news.newestFirst", { changes: changesCount(items.length) })}</span>
         {allChanges}
       </div>
       <ol className="news-row" id="news-list">
@@ -154,7 +157,7 @@ export default function NewsStrip({ feed, builtAt, lookups }: { feed: NewsFeed; 
         {rest > 0 && (
           <li className="ni-more">
             <a href={CHANGES_HREF}>
-              <b>+{rest}</b> <span>more</span> <em>All changes →</em>
+              <b>+{rest}</b> <span>{t("news.more")}</span> <em>{t("news.allChanges")}</em>
             </a>
           </li>
         )}

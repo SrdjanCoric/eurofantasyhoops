@@ -3,15 +3,16 @@
 // all-players.json; this module only looks them up, orders, labels and counts them.
 import { smallPhoto } from "@/lib/player-image";
 import type { InjuryEntry, InjuryStatus, SiteData } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 /** Pill label and mock-up style per status key, in the order the status picker lists them. */
 export const STATUSES: { key: InjuryStatus; label: string; style: string }[] = [
-  { key: "expected", label: "Expected", style: "st-exp" },
-  { key: "gtd", label: "Game-time decision", style: "st-gtd" },
-  { key: "not_in_squad", label: "Not in squad", style: "st-nis" },
-  { key: "doubtful", label: "Doubtful", style: "st-doubt" },
-  { key: "out", label: "Out", style: "st-out" },
-  { key: "unknown", label: "Uncertain", style: "st-unk" },
+  { key: "expected", label: t("injury.expected"), style: "st-exp" },
+  { key: "gtd", label: t("injury.gtd"), style: "st-gtd" },
+  { key: "not_in_squad", label: t("injury.notInSquad"), style: "st-nis" },
+  { key: "doubtful", label: t("injury.doubtful"), style: "st-doubt" },
+  { key: "out", label: t("injury.out"), style: "st-out" },
+  { key: "unknown", label: t("injury.unknown"), style: "st-unk" },
 ];
 
 /**
@@ -67,7 +68,7 @@ export type InjuryCardProps = {
   summary: string;
 };
 
-export const NOBODY_LISTED = "No players are listed.";
+export const NOBODY_LISTED = t("injury.nobody");
 
 /** The statuses the card lists first: the players a manager most needs to replace. */
 const FIRST: ReadonlySet<InjuryStatus> = new Set(["out", "doubtful"]);
@@ -113,15 +114,16 @@ export function injuryCardProps(data: SiteData, image: (file: string | null) => 
   const byStatus = count(rows, (r) => r.status);
   const byClub = count(rows, (r) => r.club);
   const statusOptions = [
-    { value: "", label: `All statuses (${rows.length})` },
+    { value: "", label: t("injury.allStatuses", { count: rows.length }) },
     ...STATUSES.filter((s) => byStatus.has(s.key)).map((s) => ({ value: s.key, label: `${s.label} (${byStatus.get(s.key)})` })),
   ];
   const clubOptions = [
-    { value: "", label: `All clubs (${byClub.size})` },
+    { value: "", label: t("injury.allClubs", { count: byClub.size }) },
     ...[...byClub.keys()].sort().map((abbr) => ({ value: abbr, label: `${abbr} (${byClub.get(abbr)})` })),
   ];
 
   const out = byStatus.get("out") ?? 0;
-  const summary = rows.length === 0 ? NOBODY_LISTED : out === 0 ? `${rows.length} listed` : `${rows.length} listed · ${out} out`;
+  const summary =
+    rows.length === 0 ? NOBODY_LISTED : out === 0 ? t("injury.listed", { count: rows.length }) : t("injury.listedOut", { count: rows.length, out });
   return { rows, statusOptions, clubOptions, summary };
 }

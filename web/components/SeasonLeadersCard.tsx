@@ -5,6 +5,7 @@ import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import { FIRST_STAT, fullListHref, type LeadersProps } from "@/lib/leaders";
 import type { LeaderKey } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 /** The dashboard's "Season leaders" card: a statistic picker over its top five. A collapsible section on a phone. */
 export default function SeasonLeadersCard({ stats, minimum }: LeadersProps) {
@@ -15,11 +16,11 @@ export default function SeasonLeadersCard({ stats, minimum }: LeadersProps) {
       id="dash-leaders"
       starts="closed"
       summary={chosen.summary}
-      title="Season leaders"
+      title={t("leaders.title")}
       titleClassName="ct"
       headClassName="ch tight"
       headExtra={
-        <select className="sel" aria-label="Statistic" value={key} onChange={(e) => setKey(e.target.value as LeaderKey)}>
+        <select className="sel" aria-label={t("leaders.statistic")} value={key} onChange={(e) => setKey(e.target.value as LeaderKey)}>
           {stats.map((s) => (
             <option key={s.key} value={s.key}>
               {s.label}
@@ -63,7 +64,7 @@ export default function SeasonLeadersCard({ stats, minimum }: LeadersProps) {
       <p className="leaders-more">
         <span className="cs leaders-min">{minimum}</span>
         <a className="backlink" href={fullListHref(key)}>
-          Full list →
+          {t("leaders.fullList")}
         </a>
       </p>
     </CollapsibleSection>

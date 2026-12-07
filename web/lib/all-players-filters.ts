@@ -1,6 +1,7 @@
 // The all-players filter bar's choices and rules. Everything runs in the browser on the table's
 // rows; nothing is exported and nothing is kept across a reload.
 import type { ColumnKey, Sort, TableRow } from "@/lib/all-players";
+import { t } from "@/lib/text";
 
 /** Each picker's value is "" for its first ("all") choice. */
 export type Filters = {
@@ -17,36 +18,22 @@ export const NO_FILTERS: Filters = { query: "", position: "", club: "", minGames
 type Choice = { value: string; label: string };
 
 export const POSITIONS: Choice[] = [
-  { value: "G", label: "Guard" },
-  { value: "F", label: "Forward" },
-  { value: "C", label: "Center" },
+  { value: "G", label: t("filters.guard") },
+  { value: "F", label: t("filters.forward") },
+  { value: "C", label: t("filters.center") },
 ];
 
-export const MIN_GAMES: Choice[] = [5, 10].map((n) => ({ value: String(n), label: `${n}+` }));
+export const MIN_GAMES: Choice[] = [5, 10].map((n) => ({ value: String(n), label: t("filters.minGamesChoice", { count: n }) }));
 
-export const MAX_PRICES: Choice[] = [8, 10, 12, 14, 16, 18, 20, 22].map((n) => ({ value: String(n), label: `≤ ${n}` }));
+export const MAX_PRICES: Choice[] = [8, 10, 12, 14, 16, 18, 20, 22].map((n) => ({ value: String(n), label: t("filters.maxPriceChoice", { price: n }) }));
 
 /**
  * The Sort by picker's columns, in its order; each sorts its column high to low. `phone` is the
  * label in a phone's half-width box: still "Sort: …", so it reads as a sort, but short enough to fit.
  */
-export const SORT_CHOICES: { key: ColumnKey; label: string; phone: string }[] = [
-  { key: "fpt", label: "Sort: fantasy points", phone: "Sort: fantasy pts" },
-  { key: "f3", label: "Sort: last 3", phone: "Sort: last 3" },
-  { key: "f5", label: "Sort: last 5", phone: "Sort: last 5" },
-  { key: "dl3", label: "Sort: heating up (Δ L3)", phone: "Sort: Δ L3" },
-  { key: "fpi", label: "Sort: top-fifth score (FPI)", phone: "Sort: FPI" },
-  { key: "usg", label: "Sort: usage (USG%)", phone: "Sort: USG%" },
-  { key: "odb", label: "Sort: easier next opponent", phone: "Sort: easier opp." },
-  { key: "pir", label: "Sort: PIR", phone: "Sort: PIR" },
-  { key: "pts", label: "Sort: points", phone: "Sort: points" },
-  { key: "reb", label: "Sort: rebounds", phone: "Sort: rebounds" },
-  { key: "ast", label: "Sort: assists", phone: "Sort: assists" },
-  { key: "min", label: "Sort: minutes", phone: "Sort: minutes" },
-  { key: "ts", label: "Sort: TS%", phone: "Sort: TS%" },
-  { key: "val", label: "Sort: points per credit", phone: "Sort: pts/credit" },
-  { key: "cr", label: "Sort: price", phone: "Sort: price" },
-];
+export const SORT_CHOICES: { key: ColumnKey; label: string; phone: string }[] = (
+  ["fpt", "f3", "f5", "dl3", "fpi", "usg", "odb", "pir", "pts", "reb", "ast", "min", "ts", "val", "cr"] as const
+).map((key) => ({ key, label: t(`sort.${key}`), phone: t(`sort.${key}.phone`) }));
 
 /** The Sort by picker's value for `sort`: its column when high to low and listed, otherwise "" ("Sort by"). */
 export function sortChoice(sort: Sort): string {

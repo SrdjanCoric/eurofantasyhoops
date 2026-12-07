@@ -17,19 +17,20 @@ import {
   type CardRow,
   type FullColumn,
 } from "@/lib/standings";
+import { t } from "@/lib/text";
 
 const COLUMNS: { key: FullColumn; label: string; title?: string }[] = [
-  { key: "team", label: "Team" },
-  { key: "w", label: "W" },
-  { key: "l", label: "L" },
-  { key: "pct", label: "%" },
-  { key: "home", label: "Home" },
-  { key: "away", label: "Away" },
-  { key: "pf", label: "PF", title: "Points scored per game" },
-  { key: "pa", label: "PA", title: "Points allowed per game" },
-  { key: "diff", label: "+/−", title: "Point difference per game" },
-  { key: "streak", label: "Streak" },
-  { key: "form", label: "Form" },
+  { key: "team", label: t("standings.team") },
+  { key: "w", label: t("standings.w") },
+  { key: "l", label: t("standings.l") },
+  { key: "pct", label: t("standings.pct") },
+  { key: "home", label: t("standings.homeCol") },
+  { key: "away", label: t("standings.awayCol") },
+  { key: "pf", label: t("standings.pf"), title: t("standings.pfTitle") },
+  { key: "pa", label: t("standings.pa"), title: t("standings.paTitle") },
+  { key: "diff", label: t("standings.diff"), title: t("standings.diffTitle") },
+  { key: "streak", label: t("standings.streak") },
+  { key: "form", label: t("standings.form") },
 ];
 
 type Sort = { column: FullColumn; direction: "descending" | "ascending" } | null;
@@ -98,16 +99,16 @@ export default function StandingsFullTable({
     >
       <div className="ch tight">
         <h2 className="ct" id="ft-title">
-          Full table
+          {t("standings.fullTable")}
           {afterRound !== null && (
             <>
               {" "}
-              <span className="r">after round {afterRound}</span>
+              <span className="r">{t("standings.afterRound", { round: afterRound })}</span>
             </>
           )}
         </h2>
         <button className="btn sm ghost" type="button" onClick={onClose}>
-          Close
+          {t("standings.close")}
         </button>
       </div>
       <div className="tw scroll ftw">

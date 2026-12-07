@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
 import { clubsFirst, matchSearch, type SearchEntry } from "@/lib/search";
+import { t } from "@/lib/text";
 import ClubCrest from "./ClubCrest";
 import { SearchIcon } from "./icons";
 import PlayerPhoto from "./PlayerPhoto";
@@ -99,17 +100,17 @@ export default function HeaderSearch() {
 
   let content = null;
   if (shown && index.status === "failed") {
-    content = <span className="none">Search is not available right now.</span>;
+    content = <span className="none">{t("search.failed")}</span>;
   } else if (shown && index.status === "ready") {
     const { players, clubs } = matchSearch(query, index.entries);
     content =
       players.length + clubs.length === 0 ? (
-        <span className="none">Nothing found for “{query.trim()}”.</span>
+        <span className="none">{t("search.nothing", { query: query.trim() })}</span>
       ) : (
         <>
-          {clubsFirst(query, clubs) && <Group title="Clubs" entries={clubs} />}
-          <Group title="Players" entries={players} />
-          {!clubsFirst(query, clubs) && <Group title="Clubs" entries={clubs} />}
+          {clubsFirst(query, clubs) && <Group title={t("search.clubs")} entries={clubs} />}
+          <Group title={t("search.players")} entries={players} />
+          {!clubsFirst(query, clubs) && <Group title={t("search.clubs")} entries={clubs} />}
         </>
       );
   }
@@ -121,8 +122,8 @@ export default function HeaderSearch() {
         ref={box}
         id="site-search"
         type="search"
-        placeholder="Search players, clubs…"
-        aria-label="Search players and clubs"
+        placeholder={t("search.placeholder")}
+        aria-label={t("search.label")}
         autoComplete="off"
         aria-controls={LIST_ID}
         aria-expanded={shown}

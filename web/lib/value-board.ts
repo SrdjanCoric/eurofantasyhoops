@@ -5,7 +5,8 @@
 import { smallPhoto } from "@/lib/player-image";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
 import type { SiteData, ValueBoardData } from "@/lib/site-data";
-import { numberText } from "@/lib/minus";
+import { decimalText } from "@/lib/format-language";
+import { t } from "@/lib/text";
 
 export type ValueRow = {
   name: string;
@@ -36,7 +37,7 @@ export type ValueBoardProps = {
 /** How many rows the phone summary names. */
 const SUMMARY_ROWS = 3;
 
-const EMPTY = "No player qualifies.";
+const EMPTY = t("value.empty");
 
 /**
  * Everything the card shows, from the checked data. `photo` turns a player's `photo_file` into
@@ -57,7 +58,7 @@ export function valueBoardProps(data: SiteData, photo: (file: string | null) => 
         photo: smallPhoto(p, photo),
         credits: oneDecimal(r.credits),
         abbr: club.fantasy_code,
-        ratio: numberText(r.ratio, 2),
+        ratio: decimalText(r.ratio, 2),
       };
       return { row, surname: p.surname };
     });
@@ -75,6 +76,6 @@ export function valueBoardProps(data: SiteData, photo: (file: string | null) => 
     season: list(data.valueBoard.rows),
     last5: list(data.valueBoard.last5_rows),
     empty: EMPTY,
-    rule: `min ${min} ${min === 1 ? "game" : "games"} · players out left off`,
+    rule: t("value.rule", { minimum: t("games.min", { count: min }) }),
   };
 }

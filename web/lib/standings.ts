@@ -2,8 +2,9 @@
 // status.json as `elfantasy site-data` wrote them; this module only arranges and writes them out.
 import type { StripGame } from "@/lib/fixtures";
 import { formatDay } from "@/lib/fixtures";
-import type { Club, OverallRow, SiteData, VenueRow, WinLoss } from "@/lib/site-data";
-import { numberText } from "@/lib/minus";
+import type { Club, GameResult, OverallRow, SiteData, VenueRow, WinLoss } from "@/lib/site-data";
+import { MISSING, decimalText } from "@/lib/format-language";
+import { t } from "@/lib/text";
 
 export type Team = { code: string; name: string; abbr: string; crest: string | null; href: string };
 export type CardRow<R extends VenueRow = VenueRow> = R & { team: Team };
@@ -74,28 +75,34 @@ export function standingsCardProps(data: SiteData, crest: (file: string | null) 
     rounds,
     firstRound: data.status.next_round ?? rounds.at(-1)?.round ?? null,
     summary:
-      afterRound === null || !leader ? "No games played yet" : `${leader.team.name} lead at ${countText(leader.wins)}–${countText(leader.losses)}`,
+      afterRound === null || !leader
+        ? t("standings.none")
+        : t("standings.lead", { team: leader.team.name, wins: countText(leader.wins), losses: countText(leader.losses) }),
   };
 }
 
 /** ".714", "1.000", and ".000" when there are no games. */
 export function pctText(pct: number | null): string {
   if (pct === null) return ".000";
-  return pct >= 1 ? "1.000" : numberText(pct, 3).replace(/^0/, "");
+  return pct >= 1 ? "1.000" : decimalText(pct, 3).replace(/^0/, "");
 }
 
-/** "+9.1", "-6.2", "0.0", or "–" when there are no games. */
+/** "+9.1", "−6.2", "0.0", or the missing-value dash when there are no games. */
 export function diffText(diff: number | null): string {
-  if (diff === null) return "–";
-  return diff > 0 ? `+${numberText(diff, 1)}` : numberText(diff, 1);
+  if (diff === null) return MISSING;
+  return diff > 0 ? `+${decimalText(diff, 1)}` : decimalText(diff, 1);
 }
 
-/** A win or loss count, or "–" when the build's accuracy checks hid it. */
-export const countText = (n: number | null) => (n === null ? "–" : String(n));
+/** A win or loss count, or the missing-value dash when the build's accuracy checks hid it. */
+export const countText = (n: number | null) => (n === null ? MISSING : String(n));
 
 export const recordText = (r: WinLoss) => `${countText(r.wins)}-${countText(r.losses)}`;
 
-export const streakText = (s: OverallRow["streak"]) => (s === null ? "–" : `${s.result}${s.length}`);
+/** "W3": the result letter as the page writes it, then the length; the missing-value dash with none. */
+export const streakText = (s: OverallRow["streak"]) => (s === null ? MISSING : `${resultLetter(s.result)}${s.length}`);
+
+/** A game result as the page writes it: W or L. */
+export const resultLetter = (result: GameResult) => t(result === "W" ? "form.win" : "form.loss");
 
 /** The playoff marker for places 1 to 6 and the play-in marker for 7 to 10. */
 export function zoneClass(position: number): "z1" | "z2" | undefined {
@@ -149,7 +156,7 @@ export function sortRows<R extends OverallRow>(rows: R[], column: FullColumn, di
 
 export type ScheduleDay = { day: string; games: StripGame[] };
 
-export const UNDATED = "Date to be set";
+export const UNDATED = t("standings.undated");
 
 /** A round's games under day headings in `timeZone`; games with no tip-off last, under their own heading. */
 export function scheduleDays(games: StripGame[], timeZone?: string): ScheduleDay[] {

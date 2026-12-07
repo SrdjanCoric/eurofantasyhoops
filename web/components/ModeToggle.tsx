@@ -1,6 +1,7 @@
 "use client";
 
 import { toggleMode } from "@/lib/theme";
+import { t } from "@/lib/text";
 import { SunIcon } from "./icons";
 
 export default function ModeToggle() {
@@ -9,7 +10,7 @@ export default function ModeToggle() {
       type="button"
       className="iconbtn"
       id="mode-toggle"
-      aria-label="Switch between light and dark"
+      aria-label={t("header.modeToggle")}
       onClick={() => toggleMode()}
     >
       <SunIcon />

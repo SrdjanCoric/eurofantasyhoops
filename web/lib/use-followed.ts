@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { readFollowed, toggleFollowed, writeFollowed } from "./follow";
+import { t } from "./text";
 
 /**
  * How the browser's followed list is kept in step with an account: once per page load, and on every
@@ -22,9 +23,9 @@ export const BROWSER_ONLY: FollowSyncer = {
 /** How long "Could not save. Try again." stays after a star press the account refused. */
 export const SAVE_ERROR_MS = 4000;
 
-export const SAVE_ERROR = "Could not save. Try again.";
+export const SAVE_ERROR = t("follow.saveError");
 
-export const LIMIT_ERROR = "You can follow up to 100 players.";
+export const LIMIT_ERROR = t("follow.limitError");
 
 /**
  * The followed codes for a component with stars. The browser's list shows at once; once the page

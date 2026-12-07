@@ -39,13 +39,16 @@ import { statusPill } from "@/lib/injury-card";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { useFollowed, type FollowSyncer } from "@/lib/use-followed";
 import { formatWeekday } from "@/lib/fixtures";
+import { MISSING } from "@/lib/format-language";
+import { t, textParts } from "@/lib/text";
+import TextParts from "@/components/TextParts";
 
 /** Rows a phone shows before "Show all" is tapped. */
 const PHONE_ROWS = 30;
 
 /** The middle of the line beside the heading, per view. */
-const STATS_LINE = "per-game averages · fantasy points as the fantasy game scores them";
-const ANALYSIS_LINE = SHOW_PREDICTIONS ? "schedule, form and value measures built from fantasy points" : "form and value measures built from fantasy points";
+const STATS_LINE = t("players.statsLine");
+const ANALYSIS_LINE = SHOW_PREDICTIONS ? t("players.analysisLinePredictions") : t("players.analysisLine");
 
 type Star = { on: boolean; toggle: () => void };
 
@@ -55,12 +58,12 @@ function PlayerCell({ row, star }: { row: TableRow; star: Star }) {
   return (
     <td>
       <span className="who">
-        <button type="button" className="star" aria-label={`Follow ${row.name}`} aria-pressed={star.on} onClick={star.toggle}>
+        <button type="button" className="star" aria-label={t("players.follow", { name: row.name })} aria-pressed={star.on} onClick={star.toggle}>
           {star.on ? "★" : "☆"}
         </button>
         <PlayerPhoto name={row.name} src={row.photo} />
         <a href={row.href}>{row.name}</a>
-        {row.data.small_sample && <span className="tag-small">Small sample</span>}
+        {row.data.small_sample && <span className="tag-small">{t("players.smallSample")}</span>}
         {pill && <span className={`pill ${pill.style}`} title={row.statusHint ?? undefined}>{pill.label}</span>}
       </span>
     </td>
@@ -68,7 +71,7 @@ function PlayerCell({ row, star }: { row: TableRow; star: Star }) {
 }
 
 function Chips({ chips }: { chips: Chip[] }) {
-  if (chips.length === 0) return <>–</>;
+  if (chips.length === 0) return <>{MISSING}</>;
   return (
     <span className="n5">
       {chips.map((c, i) => (
@@ -91,14 +94,14 @@ function Cell({ column, row, zone, star, hidden, sorted }: CellProps) {
         {nextGameText(row.nextGame, (iso) => formatWeekday(iso, zone))}
       </td>
     );
-  if (column.key === "pos") return <td>{row.position ?? "–"}</td>;
+  if (column.key === "pos") return <td>{row.position ?? MISSING}</td>;
   if (column.key === "club")
     return (
       <td className="lcol">
         <span className="who">
           <ClubCrest abbreviation={row.abbr} src={row.crest} size="sm" />
           {row.abbr}
-          {row.left && <small className="left-club">left</small>}
+          {row.left && <small className="left-club">{t("players.left")}</small>}
         </span>
       </td>
     );
@@ -168,7 +171,7 @@ function ColumnPicker({ picked, onChange }: { picked: ReadonlySet<ColumnKey>; on
   return (
     <div className="colpick" ref={box}>
       <button type="button" className="pillbtn" aria-expanded={open} aria-controls="col-list" onClick={() => setOpen(!open)}>
-        Columns
+        {t("players.columns")}
       </button>
       <div className="card colpick-list" id="col-list" ref={list} hidden={!open}>
         <div className="colpick-grid">
@@ -180,7 +183,7 @@ function ColumnPicker({ picked, onChange }: { picked: ReadonlySet<ColumnKey>; on
           ))}
         </div>
         <button type="button" className="btn sm ghost" onClick={() => onChange([])}>
-          Reset columns
+          {t("players.resetColumns")}
         </button>
       </div>
     </div>
@@ -191,11 +194,7 @@ function ColumnPicker({ picked, onChange }: { picked: ReadonlySet<ColumnKey>; on
 function AnalysisNote({ hidden }: { hidden: boolean }) {
   return (
     <div className="anote" hidden={hidden}>
-      <b>Next 5</b> shows how hard each of the next five games is for this player. It comes from how many fantasy points
-      the opponent gives up compared with an average opponent, measured on this season&apos;s results: 1 means the
-      opponent should lift him about 8% or more above his average, 3 about his average, 5 about 9% or more below. A grey
-      chip means the opponent has played too few games to tell. CAPITALS are home games and lower case away games. Hover
-      a chip for the round.{" "}
+      <TextParts parts={textParts("players.analysisNote", { next5: <b>{t("col.sched")}</b> })} />{" "}
       <span className="n5">
         {[1, 2, 3, 4, 5].map((level) => (
           <i key={level} className={`f${level}`}>
@@ -329,19 +328,29 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
       />
       <div className="rowbar players-head">
         <div>
-          <div className="eyebrow">{dvp ? "Matchups" : "Player statistics"}</div>
-          <h2 className="h1 players-title">{dvp ? "Defence vs position" : "All players"}</h2>
+          <div className="eyebrow">{dvp ? t("players.matchups") : t("players.eyebrow")}</div>
+          <h2 className="h1 players-title">{dvp ? t("players.dvp") : t("players.title")}</h2>
         </div>
         <button type="button" className="pillbtn dvp-btn" aria-pressed={dvp} onClick={toggleDvp}>
-          <span>{dvp ? "← All players" : "Defence vs position"}</span>
+          <span>{dvp ? t("players.back") : t("players.dvp")}</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
           </svg>
         </button>
         {!dvp && !analysis && <ColumnPicker picked={picked} onChange={pick} />}
         <span className="cs push" hidden={dvp}>
-          <b>{passing.length === rows.length ? `${rows.length} players` : `${passing.length} of ${rows.length} players`}</b> ·{" "}
-          {analysis ? ANALYSIS_LINE : STATS_LINE} · click a column to sort
+          <TextParts
+            parts={textParts("players.headLine", {
+              count: (
+                <b>
+                  {passing.length === rows.length
+                    ? t("players.count", { count: rows.length })
+                    : t("players.countOf", { shown: passing.length, count: rows.length })}
+                </b>
+              ),
+              line: analysis ? ANALYSIS_LINE : STATS_LINE,
+            })}
+          />
         </span>
       </div>
       <div id="p-players" hidden={dvp}>
@@ -365,7 +374,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                       onClick={() => press(c.key)}
                     >
                       <Hint text={c.title} sortable>
-                        {phone && c.key === "cr" ? "Cr" : c.label}
+                        {phone && c.key === "cr" ? t("players.crShort") : c.label}
                       </Hint>
                     </th>
                   ))}
@@ -393,14 +402,14 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
           {passing.length === 0 && (
             <p className="empty">
               {filters.followedOnly && followedInTable === 0
-                ? "You do not follow anyone yet. Click a star next to a player to follow him."
-                : "No players match these filters."}
+                ? t("players.noFollowed")
+                : t("players.noMatch")}
             </p>
           )}
         </div>
         {capped && (
           <button type="button" className="morebtn players-more" onClick={() => setShowAll(true)}>
-            Show all {passing.length} players
+            {t("players.showAll", { count: passing.length })}
           </button>
         )}
         <Glossary />

@@ -3,6 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { HINT_DELAY_MS, placeHint } from "@/lib/hint";
+import { t } from "@/lib/text";
 
 const FOCUS_SCROLL_GRACE_MS = 500;
 
@@ -136,7 +137,7 @@ export default function Hint({ text, children, sortable = false }: HintProps) {
           ref={info}
           type="button"
           className="hint-i"
-          aria-label={`What ${children} means`}
+          aria-label={t("hint.whatMeans", { label: `${children}` })}
           aria-describedby={id}
           aria-expanded={open}
           onClick={onInfoClick}

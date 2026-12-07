@@ -4,6 +4,7 @@ import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import ScrollFade from "@/components/ScrollFade";
+import { t } from "@/lib/text";
 import type { ValueBoardProps } from "@/lib/value-board";
 
 /**
@@ -21,20 +22,21 @@ export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoar
       summary={summary}
       title={
         <>
-          Value board <span className="r">fantasy points per credit</span>
+          {`${t("value.title")} `}
+          <span className="r">{t("value.sub")}</span>
         </>
       }
       titleClassName="ct"
       headClassName="ch"
-      headExtra={<span className="cs">best ratio</span>}
+      headExtra={<span className="cs">{t("value.best")}</span>}
       className="card s6"
     >
-      <div className="seg value-seg" role="group" aria-label="Value board games">
+      <div className="seg value-seg" role="group" aria-label={t("value.games")}>
         <button type="button" aria-pressed={!recent} onClick={() => setRecent(false)}>
-          Season
+          {t("value.season")}
         </button>
         <button type="button" aria-pressed={recent} onClick={() => setRecent(true)}>
-          Last 5
+          {t("value.last5")}
         </button>
       </div>
       {rows.length === 0 ? (
@@ -46,7 +48,7 @@ export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoar
               <PlayerPhoto name={r.name} src={r.photo} />
               <span className="nm">{r.name}</span>
               <span className="val mt">
-                {r.credits} cr · {r.abbr}
+                {t("value.credits", { credits: r.credits, club: r.abbr })}
               </span>
               <span className="valnum">{r.ratio}</span>
             </a>
@@ -56,7 +58,7 @@ export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoar
       <p className="leaders-more">
         <span className="cs leaders-min">{rule}</span>
         <a className="backlink" href="/prices/#coaches">
-          Coaches →
+          {t("value.coaches")}
         </a>
       </p>
     </CollapsibleSection>

@@ -3,7 +3,8 @@
 // up and writes them out.
 import { smallPhoto } from "@/lib/player-image";
 import type { Club, Player, SiteData } from "@/lib/site-data";
-import { numberText } from "@/lib/minus";
+import { decimalText } from "@/lib/format-language";
+import { t } from "@/lib/text";
 
 export type CardPlayer = {
   name: string;
@@ -27,14 +28,14 @@ export type RoundCardsProps = {
   summary: string;
 };
 
-export const NO_ROUND = "No round has been played yet.";
-export const NO_SEASON_BEST = "No player has played 8 games yet.";
+export const NO_ROUND = t("rounds.noRound");
+export const NO_SEASON_BEST = t("rounds.noSeasonBest");
 
 /** The player's page address. */
 export const playerHref = (slug: string) => `/player/${slug}/`;
 
 /** One decimal, as the export rounded it: 24 -> "24.0". */
-export const oneDecimal = (n: number) => numberText(n, 1);
+export const oneDecimal = (n: number) => decimalText(n, 1);
 
 /**
  * Everything the three cards show, from the checked data. `photo` turns a player's `photo_file`
@@ -60,7 +61,7 @@ export function roundCardsProps(data: SiteData, photo: (file: string | null) => 
 
   const { round, player_of_round: best, top, surprise, season_best: season } = data.roundCards;
   const rows = top.map((r) => ({ ...player(r.player_code), rank: r.rank, pir: r.pir, points: r.points, rebounds: r.rebounds, assists: r.assists }));
-  const minimum = (n: number) => `min ${n} ${n === 1 ? "game" : "games"}`;
+  const minimum = (count: number) => t("games.min", { count });
   const surprised = surprise && {
     ...player(surprise.player_code),
     pir: surprise.pir,
@@ -68,13 +69,13 @@ export function roundCardsProps(data: SiteData, photo: (file: string | null) => 
     minimum: minimum(surprise.min_games),
   };
   const first = rows[0];
-  const lead = first ? `${first.surname} ${first.pir} PIR` : NO_ROUND;
+  const lead = first ? t("rounds.lead", { surname: first.surname, pir: first.pir }) : NO_ROUND;
   return {
     round,
     playerOfRound: best && { ...player(best.player_code), pir: best.pir },
     seasonBest: season && { ...player(season.player_code), pirAvg: season.pir_avg, minimum: minimum(season.min_games) },
     surprise: surprised,
     top: rows,
-    summary: first && surprised ? `${lead} · surprise: ${surprised.surname} ${surprised.pir}` : lead,
+    summary: first && surprised ? t("rounds.summary", { lead, surname: surprised.surname, pir: surprised.pir }) : lead,
   };
 }

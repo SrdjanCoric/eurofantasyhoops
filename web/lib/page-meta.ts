@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { CET_ZONE } from "./fixtures.ts";
 import { SHOW_PREDICTIONS } from "./predictions.ts";
 import type { SiteData } from "./site-data.ts";
+import { t } from "./text.ts";
 
 /** The site's address: a fixed constant, not a setting, because there is one site. */
 export const SITE_URL = "https://eurofantasyhoops.com";
@@ -15,7 +16,7 @@ const SHARE_IMAGE = { url: `${SITE_URL}/share.png`, width: 1200, height: 630 };
 /** What a page says about itself: its title without the site name, its description and its route. */
 export type PageMeta = { title: string; description: string; path: string };
 
-const titled = (title: string) => `${title} | ${SITE_NAME}`;
+const titled = (title: string) => t("meta.titled", { title, site: SITE_NAME });
 
 /** Title, description, canonical address and the seven social-share tags of one page. */
 export function pageMetadata({ title, description, path }: PageMeta): Metadata {
@@ -37,8 +38,8 @@ export const NOT_FOUND_METADATA: Metadata = { title: titled("Page not found"), r
 export const TEAM_CARD_METADATA: Metadata = { title: titled("Team Card Maker"), robots: { index: false } };
 
 export const DASHBOARD: PageMeta = {
-  title: "EuroLeague Fantasy Dashboard",
-  description: "Stats, form, prices and injuries for EuroLeague fantasy managers. Updated after every game.",
+  title: t("dashboard.title"),
+  description: t("dashboard.description"),
   path: "/",
 };
 export const INJURIES: PageMeta = {

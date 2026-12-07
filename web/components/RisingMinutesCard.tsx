@@ -1,6 +1,7 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import type { RisingMinutesProps, RisingRow } from "@/lib/rising-minutes";
+import { t } from "@/lib/text";
 
 function List({ heading, rows, empty }: { heading: string; rows: RisingRow[]; empty: string }) {
   return (
@@ -38,14 +39,14 @@ export default function RisingMinutesCard({ up, starters, summary, empty, rule }
       id="dash-rising"
       starts="closed"
       summary={summary}
-      title="Rising minutes"
+      title={t("rising.title")}
       titleClassName="ct"
       headClassName="ch"
       className="card s12"
     >
       <div className="rm-lists">
-        <List heading="Minutes up" rows={up} empty={empty} />
-        <List heading="New starters" rows={starters} empty={empty} />
+        <List heading={t("rising.up")} rows={up} empty={empty} />
+        <List heading={t("rising.starters")} rows={starters} empty={empty} />
       </div>
       <p className="foot">{rule}</p>
     </CollapsibleSection>

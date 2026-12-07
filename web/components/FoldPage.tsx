@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { FoldRegistry, usePhone, type PageKind } from "@/lib/fold";
+import { t } from "@/lib/text";
 
 type FoldContext = { kind: PageKind; registry: FoldRegistry };
 
@@ -31,7 +32,7 @@ function FoldAll({ registry, beside }: { registry: FoldRegistry; beside: boolean
   return (
     <div className={beside ? "foldall beside" : "foldall"}>
       <button type="button" className="foldall-btn" onClick={() => registry.setAll(label === "Expand all")}>
-        {label}
+        {t(label === "Expand all" ? "fold.expandAll" : "fold.collapseAll")}
       </button>
     </div>
   );

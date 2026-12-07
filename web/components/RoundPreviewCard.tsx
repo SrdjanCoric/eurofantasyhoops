@@ -7,6 +7,7 @@ import TipoffTime, { useTipoffZone } from "@/components/TipoffTime";
 import { usePhone } from "@/lib/fold";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { NO_GAMES, roundPreviewSummary, type RoundPreviewCardProps } from "@/lib/round-preview";
+import { t } from "@/lib/text";
 
 /** Rows a phone shows before "Show all N games" is tapped. */
 const PHONE_ROWS = 4;
@@ -31,11 +32,11 @@ export default function RoundPreviewCard(props: RoundPreviewCardProps) {
       summary={roundPreviewSummary(props, zone)}
       title={
         <>
-          Round preview
+          {t("preview.title")}
           {round !== null && (
             <>
               {" "}
-              <span className="r">R{round}</span>
+              <span className="r">{t("round.short", { round })}</span>
             </>
           )}
         </>
@@ -44,7 +45,7 @@ export default function RoundPreviewCard(props: RoundPreviewCardProps) {
       headClassName="ch"
       className="card s3 fillcard pvcard"
     >
-      <p className="h2 pv-sub">{SHOW_PREDICTIONS ? "Win chances, absences and difficulty for every game" : "Tip-off times for every game of the round"}</p>
+      <p className="h2 pv-sub">{SHOW_PREDICTIONS ? t("preview.subPredictions") : t("preview.sub")}</p>
       {round === null ? (
         <p className="empty">{NO_GAMES}</p>
       ) : (
@@ -64,12 +65,12 @@ export default function RoundPreviewCard(props: RoundPreviewCardProps) {
       )}
       {capped && (
         <button type="button" className="morebtn pv-more" onClick={() => setShowAll(true)}>
-          Show all {games.length} games
+          {t("preview.showAll", { count: games.length })}
         </button>
       )}
       <p className="end">
         <a className="backlink" href="/round-preview/">
-          Open round preview →
+          {t("preview.open")}
         </a>
       </p>
     </CollapsibleSection>

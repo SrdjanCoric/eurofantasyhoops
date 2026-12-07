@@ -3,6 +3,7 @@
 import type { StripGame } from "@/lib/fixtures";
 import { formatTipoff } from "@/lib/fixtures";
 import type { SiteData } from "@/lib/site-data";
+import { t } from "@/lib/text";
 
 export type RoundPreviewCardProps = {
   /** The next round, or null when the season's last round has started. */
@@ -11,7 +12,7 @@ export type RoundPreviewCardProps = {
   games: StripGame[];
 };
 
-export const NO_GAMES = "No games scheduled";
+export const NO_GAMES = t("preview.noGames");
 
 /**
  * Everything the card shows, from the checked data. `image` turns a `crest_file` into the address
@@ -43,7 +44,7 @@ export function roundPreviewProps(data: SiteData, image: (file: string | null) =
 export function roundPreviewSummary({ round, games }: RoundPreviewCardProps, timeZone?: string): string {
   if (round === null) return NO_GAMES;
   const known = games.flatMap((g) => (g.date === null ? [] : [g.date]));
-  if (known.length === 0) return `${games.length} games`;
+  if (known.length === 0) return t("preview.games", { count: games.length });
   const first = known.reduce((a, b) => (Date.parse(b) < Date.parse(a) ? b : a));
-  return `${games.length} games · first tip-off ${formatTipoff(first, timeZone)}`;
+  return t("preview.gamesFirst", { count: games.length, time: formatTipoff(first, timeZone) });
 }

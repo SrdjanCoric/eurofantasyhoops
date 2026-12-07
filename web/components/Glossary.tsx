@@ -1,4 +1,5 @@
 import { GLOSSARY, GLOSSARY_INTRO, GLOSSARY_OWN } from "@/lib/glossary";
+import { t } from "@/lib/text";
 
 /**
  * The "Glossary" block under the all-players table, as in the mock-up. A native details element,
@@ -8,8 +9,8 @@ export default function Glossary() {
   return (
     <details className="card gloss">
       <summary>
-        <h2 className="ct">Glossary</h2>
-        <span className="cs">what every column means</span>
+        <h2 className="ct">{t("glossary.title")}</h2>
+        <span className="cs">{t("glossary.sub")}</span>
       </summary>
       <p className="small muted gloss-intro">{GLOSSARY_INTRO}</p>
       {GLOSSARY.flatMap((group) => [

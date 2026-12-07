@@ -1,0 +1,119 @@
+// The one place that turns numbers, percentages, dates, weekdays and month names into text for a
+// language. English is written exactly as the site always wrote it; Spanish (Spain), Serbian (Latin
+// script) and Greek follow their own local custom: a decimal comma, local day and month names and a
+// 24-hour clock. A missing value is the same dash in every language. Imported by modules the build
+// scripts run under Node, so it imports only Node-safe modules.
+import { MINUS, numberText } from "./minus.ts";
+
+/** The site's languages: English, Spanish (Spain), Serbian (Latin script), Greek. */
+export const LANGS = ["en", "es", "sr", "el"] as const;
+export type Lang = (typeof LANGS)[number];
+
+/** The locale each language formats with. Serbian is pinned to Latin script: never Cyrillic. */
+export const LOCALE: Record<Lang, string> = { en: "en-GB", es: "es-ES", sr: "sr-Latn-RS", el: "el-GR" };
+
+/** What every language shows for a value that is missing. */
+export const MISSING = "–";
+
+type Maybe = number | null | undefined;
+
+/** Intl writes a hyphen-minus in some languages; the site writes the true minus sign. */
+const trueMinus = (text: string) => text.replace(/^-/, MINUS);
+
+function localNumber(value: number, digits: number, lang: Lang, style: "decimal" | "percent" = "decimal"): string {
+  const format = new Intl.NumberFormat(LOCALE[lang], { style, minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const shown = format.format(style === "percent" ? value / 100 : value);
+  // "−0,0" is never shown: a value that rounds to zero is written without a sign, as in English.
+  const zero = format.format(0);
+  return shown.replace(/^[-−]/, "") === zero ? zero : trueMinus(shown);
+}
+
+/** `value` with `digits` decimals ("12.5", "12,5"), a true minus sign, and no "−0.0"; MISSING when there is none. */
+export function decimalText(value: Maybe, digits = 1, lang: Lang = "en"): string {
+  if (value == null) return MISSING;
+  return lang === "en" ? numberText(value, digits) : localNumber(value, digits, lang);
+}
+
+/** A whole number with a true minus sign; MISSING when there is none. */
+export const wholeText = (value: Maybe, lang: Lang = "en") => decimalText(value, 0, lang);
+
+/** Always signed: "+1.2", "−1.2", and "0.0" when it rounds to zero; MISSING when there is none. */
+export function signedText(value: Maybe, digits = 1, lang: Lang = "en"): string {
+  if (value == null) return MISSING;
+  const shown = decimalText(value, digits, lang);
+  return shown.startsWith(MINUS) || shown === decimalText(0, digits, lang) ? shown : `+${shown}`;
+}
+
+/** A percentage given as 0 to 100: "45%" in English, "45 %" in Spanish; MISSING when there is none. */
+export function percentText(value: Maybe, digits = 0, lang: Lang = "en"): string {
+  if (value == null) return MISSING;
+  return lang === "en" ? `${numberText(value, digits)}%` : localNumber(value, digits, lang, "percent");
+}
+
+function parts(iso: string, lang: Lang, timeZone: string | undefined, options: Intl.DateTimeFormatOptions) {
+  const list = new Intl.DateTimeFormat(LOCALE[lang], { ...options, timeZone }).formatToParts(new Date(iso));
+  return (type: Intl.DateTimeFormatPartTypes) => list.find((p) => p.type === type)?.value ?? "";
+}
+
+/** The whole date as the language's own pattern writes it. */
+const local = (iso: string, lang: Lang, timeZone: string | undefined, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(LOCALE[lang], { ...options, timeZone }).format(new Date(iso));
+
+const CLOCK: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
+
+/** "Thu 4 Dec", "jue, 4 dic": short weekday, day and short month in `timeZone` (the runtime's own when not given). */
+export function dayText(iso: string, lang: Lang = "en", timeZone?: string): string {
+  const options: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short" };
+  if (lang !== "en") return local(iso, lang, timeZone, options);
+  const part = parts(iso, lang, timeZone, options);
+  return `${part("weekday")} ${part("day")} ${part("month")}`;
+}
+
+/** "Thu", "jue": the short weekday in `timeZone`. */
+export const weekdayText = (iso: string, lang: Lang = "en", timeZone?: string) => parts(iso, lang, timeZone, { weekday: "short" })("weekday");
+
+/** "20:30": the 24-hour time in `timeZone`, in every language. */
+export function clockText(iso: string, lang: Lang = "en", timeZone?: string): string {
+  const part = parts(iso, lang, timeZone, CLOCK);
+  return `${part("hour")}:${part("minute")}`;
+}
+
+/** "Thu 18:30": short weekday and 24-hour time in `timeZone`. */
+export function tipoffText(iso: string, lang: Lang = "en", timeZone?: string): string {
+  if (lang !== "en") return local(iso, lang, timeZone, { weekday: "short", ...CLOCK });
+  const part = parts(iso, lang, timeZone, { weekday: "short", ...CLOCK });
+  return `${part("weekday")} ${part("hour")}:${part("minute")}`;
+}
+
+/** "4 Dec": day and short month in `timeZone`. */
+export function dateText(iso: string, lang: Lang = "en", timeZone?: string): string {
+  const options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
+  if (lang !== "en") return local(iso, lang, timeZone, options);
+  const part = parts(iso, lang, timeZone, options);
+  return `${part("day")} ${part("month")}`;
+}
+
+/** "24 September 2026", "24 de septiembre de 2026": day, full month and year in `timeZone`. */
+export const longDateText = (iso: string, lang: Lang = "en", timeZone?: string) =>
+  local(iso, lang, timeZone, { day: "numeric", month: "long", year: "numeric" });
+
+/** A month's name, January as 0: "December", "diciembre"; `short` gives "Dec", "dic". */
+export function monthName(month: number, lang: Lang = "en", width: "long" | "short" = "long"): string {
+  return new Intl.DateTimeFormat(LOCALE[lang], { month: width, timeZone: "UTC" }).format(Date.UTC(2026, month, 15));
+}
+
+/** A weekday's name, Sunday as 0: "Thursday", "jueves"; `short` gives "Thu", "jue". */
+export function weekdayName(day: number, lang: Lang = "en", width: "long" | "short" = "long"): string {
+  // 4 January 2026 is a Sunday.
+  return new Intl.DateTimeFormat(LOCALE[lang], { weekday: width, timeZone: "UTC" }).format(Date.UTC(2026, 0, 4 + day));
+}
+
+/** "2 hours ago", "hace 2 horas": at least a minute, then whole hours under a day, then whole days. */
+export function timeAgoText(iso: string, now: number, lang: Lang = "en"): string {
+  const minutes = Math.max(1, Math.floor((now - Date.parse(iso)) / 60_000));
+  const say = new Intl.RelativeTimeFormat(lang === "en" ? "en" : LOCALE[lang], { numeric: "always" });
+  if (minutes < 60) return say.format(-minutes, "minute");
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return say.format(-hours, "hour");
+  return say.format(-Math.floor(hours / 24), "day");
+}

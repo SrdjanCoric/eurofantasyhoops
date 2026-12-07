@@ -5,7 +5,8 @@
 import { nameKey } from "@/lib/all-players";
 import type { DefencePirKey, DefencePosition, SiteData } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
-import { numberText } from "@/lib/minus";
+import { MISSING, decimalText } from "@/lib/format-language";
+import { t } from "@/lib/text";
 import { topWithTies } from "@/lib/ranking";
 
 export type Position = "guards" | "forwards" | "centers";
@@ -46,27 +47,27 @@ export type DefenceKey = "club" | DefencePirKey | `${DefencePirKey}-rank`;
 export type DefenceColumn = { key: DefenceKey; label: string; title?: string };
 
 const LABEL: Record<DefencePirKey, string> = {
-  scored: "PIR scored",
-  allowed: "PIR allowed",
-  guards: "vs Guards",
-  forwards: "vs Forwards",
-  centers: "vs Centers",
+  scored: t("defence.scored"),
+  allowed: t("defence.allowed"),
+  guards: t("defence.guards"),
+  forwards: t("defence.forwards"),
+  centers: t("defence.centers"),
 };
 
 const TITLE: Record<DefencePirKey, string> = {
-  scored: "PIR the club's own players make per game",
-  allowed: "PIR all its opponents make per game",
-  guards: "PIR opposing guards make per game",
-  forwards: "PIR opposing forwards make per game",
-  centers: "PIR opposing centers make per game",
+  scored: t("defence.scoredTitle"),
+  allowed: t("defence.allowedTitle"),
+  guards: t("defence.guardsTitle"),
+  forwards: t("defence.forwardsTitle"),
+  centers: t("defence.centersTitle"),
 };
-const RANK_TITLE = "Rank 1 is the highest; in PIR allowed and the vs columns, the weakest defence";
+const RANK_TITLE = t("defence.rankTitle");
 
 export const DEFENCE_COLUMNS: DefenceColumn[] = [
-  { key: "club", label: "Club" },
+  { key: "club", label: t("defence.club") },
   ...PIR_KEYS.flatMap((k): DefenceColumn[] => [
     { key: k, label: LABEL[k], title: TITLE[k] },
-    { key: `${k}-rank`, label: "Rank", title: RANK_TITLE },
+    { key: `${k}-rank`, label: t("defence.rank"), title: RANK_TITLE },
   ]),
 ];
 
@@ -102,13 +103,13 @@ export function defenceProps(data: SiteData, image: (file: string | null) => str
 }
 
 /** The Last 5 view's note on a club that counts fewer than five games, or null. */
-export const gamesNote = (games: number) => (games > 0 && games < 5 ? `${games} ${games === 1 ? "game" : "games"}` : null);
+export const gamesNote = (games: number) => (games > 0 && games < 5 ? t("defence.games", { count: games }) : null);
 
 /** The colour band 1 (green, gives up the most) to 5 (red) of a rank: league fifths of the ranked clubs. */
 export const rankBand = (rank: number, ranked: number) => Math.ceil((rank * 5) / ranked);
 
-/** A value as shown: one decimal, or a dash when the club has played no game. */
-export const valueText = (value: number | null) => (value === null ? "–" : numberText(value, 1));
+/** A value as shown: one decimal, or the missing-value dash when the club has played no game. */
+export const valueText = (value: number | null) => (value === null ? MISSING : decimalText(value, 1));
 
 function sortValue(row: DefenceRow, key: DefenceKey, view: DefenceWindow): number | string | null {
   if (key === "club") return row.nameKey;
@@ -132,7 +133,7 @@ export type DefenceTopRow = { club: string; name: string; abbr: string; crest: s
 export type DefenceTopList = { position: Position; label: string; rows: DefenceTopRow[] };
 export type DefenceCardProps = { lists: DefenceTopList[]; summary: string; empty: string };
 
-export const DEFENCE_CARD_EMPTY = "No games played yet.";
+export const DEFENCE_CARD_EMPTY = t("defence.empty");
 
 const SHORT: Record<Position, string> = { guards: "G", forwards: "F", centers: "C" };
 
@@ -154,5 +155,5 @@ export function defenceCardProps(data: SiteData, image: (file: string | null) =>
       .map((r) => ({ club: r.club, name: r.name, abbr: r.abbr, crest: r.crest, href: r.href, rank: r.pir[position].rank!, value: valueText(r.pir[position].value) })),
   }));
   const tops = lists.filter((l) => l.rows.length > 0).map((l) => `${SHORT[l.position]} ${l.rows[0].abbr} ${l.rows[0].value}`);
-  return { lists, summary: tops.length === 0 ? "No games played yet" : `Most allowed: ${tops.join(" · ")}`, empty: DEFENCE_CARD_EMPTY };
+  return { lists, summary: tops.length === 0 ? t("defence.none") : t("defence.mostAllowed", { list: tops.join(" · ") }), empty: DEFENCE_CARD_EMPTY };
 }

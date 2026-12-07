@@ -8,7 +8,9 @@ import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { AllPlayersRow, PlayerFixture, SiteData } from "@/lib/site-data";
-import { MINUS, numberText } from "@/lib/minus";
+import { MISSING, decimalText, percentText } from "@/lib/format-language";
+import { MINUS } from "@/lib/minus";
+import { t, type TextKey } from "@/lib/text";
 
 type NumberField = {
   [F in keyof AllPlayersRow]: AllPlayersRow[F] extends number | null ? F : never;
@@ -43,77 +45,80 @@ export const isNumberColumn = (c: Column): c is NumberColumn => "value" in c;
 export const inView = (column: Column, analysis: boolean) =>
   column.view === "both" || (column.view === "analysis") === analysis;
 
-const avg = (key: string, label: string, title: string, field: NumberField, decimals = 1, view: View = "both"): NumberColumn => ({
+/** The columns whose heading has a hover text in the text list (`col.<key>` and `col.<key>.title`). */
+type TitledKey = { [K in TextKey]: K extends `col.${infer C}.title` ? C : never }[TextKey];
+const label = (key: TitledKey | "name" | "club") => t(`col.${key}`);
+const title = (key: TitledKey) => t(`col.${key}.title`);
+
+const avg = (key: TitledKey, field: NumberField, decimals = 1, view: View = "both"): NumberColumn => ({
   key,
-  label,
-  title,
+  label: label(key),
+  title: title(key),
   view,
   value: (row) => row.data[field],
   decimals,
 });
-const stat = (key: string, label: string, title: string, field: NumberField, decimals = 1) =>
-  avg(key, label, title, field, decimals, "stats");
-const analysis = (key: string, label: string, title: string, field: NumberField) =>
-  avg(key, label, title, field, 1, "analysis");
+const stat = (key: TitledKey, field: NumberField, decimals = 1) => avg(key, field, decimals, "stats");
+const analysis = (key: TitledKey, field: NumberField) => avg(key, field, 1, "analysis");
 
 /** Every column of both views in its desktop order, with the mock-up's keys, headers and hover texts. */
 const ALL_COLUMNS: Column[] = [
-  { key: "name", label: "Player", view: "both" },
-  { key: "pos", label: "Pos", title: "G guard, F forward, C center", view: "both" },
-  { key: "club", label: "Club", view: "both" },
-  avg("cr", "Credits", "Price in the fantasy game", "credits"),
-  { ...avg("fpt", "Fantasy pts", "Fantasy points per game", "fantasy_points"), look: "bold" },
-  avg("f3", "Last 3", "Fantasy points, last 3 games played", "last3"),
-  avg("f5", "Last 5", "Fantasy points, last 5 games played", "last5"),
-  avg("val", "Fantasy pts/cr", "Fantasy points per credit", "points_per_credit", 2),
-  stat("v5", "Last 5 pts/cr", "Fantasy points per game over the last 5 games played, per credit", "last5_per_credit", 2),
-  stat("f30", "Fantasy pts/30", "Fantasy points per 30 minutes on court this season", "fantasy_points_per_30"),
-  avg("own", "Own %", "Share of fantasy squads holding him", "ownership_pct"),
-  { key: "next", label: "Next game", title: "His club's next game: the opponent (@ away) and the day", view: "both" },
-  { key: "sched", label: "Next 5", title: "Next five opponents. Green is easier, red is harder", view: "analysis" },
+  { key: "name", label: label("name"), view: "both" },
+  { key: "pos", label: label("pos"), title: title("pos"), view: "both" },
+  { key: "club", label: label("club"), view: "both" },
+  avg("cr", "credits"),
+  { ...avg("fpt", "fantasy_points"), look: "bold" },
+  avg("f3", "last3"),
+  avg("f5", "last5"),
+  avg("val", "points_per_credit", 2),
+  stat("v5", "last5_per_credit", 2),
+  stat("f30", "fantasy_points_per_30"),
+  avg("own", "ownership_pct"),
+  { key: "next", label: label("next"), title: title("next"), view: "both" },
+  { key: "sched", label: label("sched"), title: title("sched"), view: "analysis" },
   {
     key: "odb",
-    label: "Opp D",
-    title: "Fantasy points a regular (10+ minutes) at his position scores against the next opponent. Lower is harder",
+    label: label("odb"),
+    title: title("odb"),
     view: "analysis",
     value: (row) => row.oppD,
     decimals: 1,
   },
-  avg("gp", "GP", "Games played", "games", 0),
-  stat("min", "Min", "Minutes per game", "minutes"),
-  { ...stat("pir", "PIR", "Performance index rating per game", "pir"), look: "bold" },
-  stat("pts", "Points", "Points per game", "points"),
-  stat("reb", "Reb", "Rebounds per game", "rebounds"),
-  stat("oreb", "OReb", "Offensive rebounds per game", "off_rebounds"),
-  stat("dreb", "DReb", "Defensive rebounds per game", "def_rebounds"),
-  stat("ast", "Ast", "Assists per game", "assists"),
-  stat("stl", "Stl", "Steals per game", "steals"),
-  stat("blk", "Blk", "Blocks per game", "blocks"),
-  stat("to", "TO", "Turnovers per game", "turnovers"),
-  stat("pf", "PF", "Fouls committed per game", "fouls"),
-  stat("fd", "FD", "Fouls drawn per game", "fouls_drawn"),
-  stat("pps", "PPS", "Points per shot from the field", "points_per_shot", 2),
-  stat("m2", "2PM", "Two-pointers made per game", "two_made"),
-  stat("a2", "2PA", "Two-pointers tried per game", "two_attempted"),
-  stat("p2", "2P%", "Two-point percentage", "two_pct"),
-  stat("m3", "3PM", "Three-pointers made per game", "three_made"),
-  stat("a3", "3PA", "Three-pointers tried per game", "three_attempted"),
-  stat("p3", "3P%", "Three-point percentage", "three_pct"),
-  stat("ftm", "FTM", "Free throws made per game", "ft_made"),
-  stat("fta", "FTA", "Free throws tried per game", "ft_attempted"),
-  stat("ftp", "FT%", "Free-throw percentage", "ft_pct"),
-  stat("ts", "TS%", "True shooting percentage", "true_shooting_pct"),
-  stat("efg", "eFG%", "Effective field-goal percentage", "effective_fg_pct"),
+  avg("gp", "games", 0),
+  stat("min", "minutes"),
+  { ...stat("pir", "pir"), look: "bold" },
+  stat("pts", "points"),
+  stat("reb", "rebounds"),
+  stat("oreb", "off_rebounds"),
+  stat("dreb", "def_rebounds"),
+  stat("ast", "assists"),
+  stat("stl", "steals"),
+  stat("blk", "blocks"),
+  stat("to", "turnovers"),
+  stat("pf", "fouls"),
+  stat("fd", "fouls_drawn"),
+  stat("pps", "points_per_shot", 2),
+  stat("m2", "two_made"),
+  stat("a2", "two_attempted"),
+  stat("p2", "two_pct"),
+  stat("m3", "three_made"),
+  stat("a3", "three_attempted"),
+  stat("p3", "three_pct"),
+  stat("ftm", "ft_made"),
+  stat("fta", "ft_attempted"),
+  stat("ftp", "ft_pct"),
+  stat("ts", "true_shooting_pct"),
+  stat("efg", "effective_fg_pct"),
   // In both views: Fantasy analysis shows it, and the Columns picker offers it in the normal view.
-  avg("minl3", "Min L3", "Minutes per game, last 3 games", "minutes_last3"),
-  stat("sl3", "Starts L3", "Games started of the last 3 games", "starts_last3", 0),
-  { ...analysis("dl3", "Δ L3", "Last 3 minus season fantasy points. Plus means he is heating up", "last3_change"), format: "signed" },
-  analysis("fpi", "FPI", "Top-fifth score: he has beaten this in about one game out of five", "ceiling"),
-  analysis("usg", "USG%", "Share of his club's attacks he finishes while on court", "usage_pct"),
-  { ...analysis("diff", "Diff", "Fantasy points minus price", "price_difference"), format: "signed" },
-  { ...analysis("x1", "Hit 1×", "Share of games where his fantasy points reached his price", "hit_rate_1x"), format: "percent" },
+  avg("minl3", "minutes_last3"),
+  stat("sl3", "starts_last3", 0),
+  { ...analysis("dl3", "last3_change"), format: "signed" },
+  analysis("fpi", "ceiling"),
+  analysis("usg", "usage_pct"),
+  { ...analysis("diff", "price_difference"), format: "signed" },
+  { ...analysis("x1", "hit_rate_1x"), format: "percent" },
   {
-    ...analysis("x15", "Hit 1.5×", "Share of games where his fantasy points reached 1.5 times his price", "hit_rate_1_5x"),
+    ...analysis("x15", "hit_rate_1_5x"),
     format: "percent",
   },
 ];
@@ -224,12 +229,12 @@ export type Chip = { text: string; level: number | null; title: string };
 
 /** The chip for one of his fixtures; `abbr` is the opponent's shown abbreviation. */
 export function chip(fixture: PlayerFixture, abbr: string): Chip {
-  const venue = fixture.home ? "home" : "away";
-  const difficulty = fixture.level === null ? "difficulty not known" : `difficulty ${fixture.level} of 5`;
+  const venue = t(fixture.home ? "players.chipHome" : "players.chipAway");
+  const difficulty = fixture.level === null ? t("players.chipUnknown") : t("players.chipLevel", { level: fixture.level });
   return {
     text: fixture.home ? abbr : abbr.toLowerCase(),
     level: fixture.level,
-    title: `Round ${fixture.round} · ${venue} v ${abbr} · ${difficulty}`,
+    title: t("players.chip", { round: fixture.round, venue, club: abbr, difficulty }),
   };
 }
 
@@ -303,8 +308,8 @@ function nextGames(data: SiteData): Map<string, NextGame> {
 
 /** The Next game cell: "vs OLY · Fri" at home, "@ OLY · Fri" away, the day from `weekday`; a dash with none. */
 export function nextGameText(game: NextGame | null, weekday: (iso: string) => string): string {
-  if (game === null) return "–";
-  return `${game.home ? "vs" : "@"} ${game.opponent} · ${weekday(game.tipoff)}`;
+  if (game === null) return MISSING;
+  return t(game.home ? "players.nextHome" : "players.nextAway", { club: game.opponent, day: weekday(game.tipoff) });
 }
 
 /**
@@ -313,10 +318,10 @@ export function nextGameText(game: NextGame | null, weekday: (iso: string) => st
  */
 export function cellText(column: NumberColumn, row: TableRow): string {
   const value = column.value(row);
-  if (value === null) return "–";
-  if (column.format === "percent") return `${numberText(value, 0)}%`;
-  const shown = numberText(value, column.decimals);
-  return column.format === "signed" && !shown.startsWith(MINUS) ? `+${shown}` : shown;
+  if (column.format === "percent") return percentText(value, 0);
+  // A signed cell shows "+0.0" when it rounds to zero, unlike signedText.
+  const shown = decimalText(value, column.decimals);
+  return column.format === "signed" && value !== null && !shown.startsWith(MINUS) ? `+${shown}` : shown;
 }
 
 /** The colour of a signed cell: "up-t" above +0.05, "dn-t" below −0.05, "" between or with no value. */

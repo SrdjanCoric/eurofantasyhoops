@@ -7,6 +7,7 @@ import PlayerPhoto from "@/components/PlayerPhoto";
 import { useScrollEdges } from "@/components/ScrollFade";
 import { usePhone } from "@/lib/fold";
 import { NOBODY_LISTED, STATUSES, type InjuryCardProps, type InjuryOption } from "@/lib/injury-card";
+import { t } from "@/lib/text";
 
 const PILL = new Map(STATUSES.map((s) => [s.key, s]));
 
@@ -48,7 +49,7 @@ export default function InjuryCard({ rows, statusOptions, clubOptions, summary }
       id="inj-card"
       starts="open"
       summary={summary}
-      title="Injury report"
+      title={t("injury.title")}
       titleClassName="ct"
       headClassName="ch"
       headExtra={<span className="cnt">{shown.length}</span>}
@@ -56,8 +57,8 @@ export default function InjuryCard({ rows, statusOptions, clubOptions, summary }
     >
       <div className="filters injsel">
         {/* On a phone the half-width box cuts "All statuses (121)"; the counts are left out there. */}
-        <Picker label="Status" options={statusOptions} value={status} onChange={choose(setStatus)} bare={phone} />
-        <Picker label="Club" options={clubOptions} value={club} onChange={choose(setClub)} />
+        <Picker label={t("injury.status")} options={statusOptions} value={status} onChange={choose(setStatus)} bare={phone} />
+        <Picker label={t("injury.club")} options={clubOptions} value={club} onChange={choose(setClub)} />
       </div>
       <div className="list scroll fill" ref={list}>
         {shown.map((r) => {
@@ -82,11 +83,11 @@ export default function InjuryCard({ rows, statusOptions, clubOptions, summary }
             </div>
           );
         })}
-        {shown.length === 0 && <p className="empty">{rows.length === 0 ? NOBODY_LISTED : "No players match both filters."}</p>}
+        {shown.length === 0 && <p className="empty">{rows.length === 0 ? NOBODY_LISTED : t("injury.noMatch")}</p>}
       </div>
       <p className="inj-more">
         <a className="backlink" href="/injuries/">
-          Full injury report →
+          {t("injury.full")}
         </a>
       </p>
     </CollapsibleSection>
