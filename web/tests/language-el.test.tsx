@@ -377,6 +377,10 @@ describe("the Greek pages", () => {
     const { formBefore } = await import("@/components/MatchHeader");
     expect([formBefore(1), formBefore(5)]).toEqual(["Ο τελευταίος αγώνας πριν από αυτόν", "Τελευταίοι 5 πριν από αυτόν τον αγώνα"]);
     expect([1, 5].map((count) => t("club.lastN", { count }))).toEqual(["τελευταίος αγώνας", "τελευταίοι 5"]);
+    expect([1, 9].map((count) => t("preview.gamesFirst", { count, time: "Πέμ 19:45" }))).toEqual([
+      "1 αγώνας · τζάμπολ Πέμ 19:45",
+      "9 αγώνες · πρώτο τζάμπολ Πέμ 19:45",
+    ]);
     expect([1, 7].map((played) => t("pastRound.played", { played, count: 10 }))).toEqual(["Αγώνες που έχουν γίνει: 1 από 10", "Αγώνες που έχουν γίνει: 7 από 10"]);
   });
 
@@ -534,7 +538,7 @@ const EL_NOTES: Record<string, string> = {
   "no reason, out": "Εκτός για την αγωνιστική 16.",
   "no reason, on the report": "Στη λίστα τραυματιών για την αγωνιστική 16. Χωρίς περισσότερες λεπτομέρειες.",
   "no reason, on the report with a comment": "Στη λίστα τραυματιών για την αγωνιστική 16.",
-  "not in the squad": "Εκτός αποστολής για την αγωνιστική 15. Δεν δόθηκε αιτία.",
+  "not in the squad": "Εκτός αποστολής στην αγωνιστική 15. Δεν αναφέρθηκε ο λόγος.",
   "a run of rounds": "Εκτός για τις αγωνιστικές 16–18.",
   "rounds broken by a moved game": "Εκτός για τις αγωνιστικές 16–22, 24 και 23.",
   "two rounds": "Αμφίβολος για τις αγωνιστικές 16 και 18.",
