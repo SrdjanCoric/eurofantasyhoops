@@ -48,6 +48,7 @@ CASES: list[tuple[str, dict]] = [
     ("return day next year", dict(status="out", rounds=[16], open_ended=False, expected_return=R(round=18, date=date(2027, 1, 2)), season_year=2026)),
     ("return day in September", dict(status="out", rounds=[16], open_ended=False, expected_return=R(date=date(2027, 9, 5)), season_year=2026)),
     ("return round", dict(status="out", rounds=[16], open_ended=False, expected_return=R(round=18))),
+    ("return round the status is for", dict(status="doubtful", rounds=[16], open_ended=False, expected_return=R(round=16))),
     ("return rounds", dict(status="out", rounds=[16], open_ended=False, expected_return=R(round=19, round_to=21))),
     ("return round at the earliest", dict(status="out", rounds=[16], open_ended=False, expected_return=R(round=21, at_least=True))),
     ("late in a month", dict(status="out", rounds=[16], open_ended=False, expected_return=R(date=date(2027, 1, 21), date_to=date(2027, 1, 31), period="late January 2027"))),

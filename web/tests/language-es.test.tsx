@@ -460,6 +460,7 @@ const ES_NOTES: Record<string, string> = {
   "return day next year": "Baja para la jornada 16. Se espera su regreso el 2 de enero de 2027.",
   "return day in September": "Baja para la jornada 16. Se espera su regreso el 5 de septiembre de 2027.",
   "return round": "Baja para la jornada 16. Se espera su regreso en la jornada 18.",
+  "return round the status is for": "Duda para la jornada 16.",
   "return rounds": "Baja para la jornada 16. Se espera su regreso entre las jornadas 19 y 21.",
   "return round at the earliest": "Baja para la jornada 16. Se espera su regreso, como pronto, en la jornada 21.",
   "late in a month": "Baja para la jornada 16. Se espera su regreso a finales de enero de 2027.",

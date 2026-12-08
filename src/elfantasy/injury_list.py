@@ -846,7 +846,9 @@ def note(
         }[status])
     if back and not season_said:
         sentence = return_sentence(back, season_year)
-        if sentence:
+        # "Doubtful for round 16. Expected back in round 16." says the round twice: the status names it.
+        repeats = not own_note and status != "not_in_squad" and len(rounds) == 1 and sentence == f"Expected back in round {rounds[0]}."
+        if sentence and not repeats:
             parts.append(sentence)
     if fantasy_out:
         parts.append("The fantasy game lists him as out.")

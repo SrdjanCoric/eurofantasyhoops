@@ -652,6 +652,35 @@
   }
  },
  {
+  "name": "return round the status is for",
+  "note": "Doubtful for round 16.",
+  "parts": {
+   "written": null,
+   "reason": null,
+   "status": "doubtful",
+   "rounds": [
+    16
+   ],
+   "open_ended": false,
+   "squad_round": null,
+   "commented": false,
+   "return": {
+    "season_over": false,
+    "after_last_game": false,
+    "round": 16,
+    "round_to": null,
+    "at_least": false,
+    "date": null,
+    "date_to": null,
+    "since": null,
+    "period": null,
+    "length": null,
+    "season_year": null
+   },
+   "fantasy_out": false
+  }
+ },
+ {
   "name": "return rounds",
   "note": "Out of round 16. Expected back in rounds 19–21.",
   "parts": {

@@ -155,7 +155,10 @@ export function noteSentences(parts: NoteParts): NoteSentence[] {
   }
   if (parts.return && !seasonSaid) {
     const back = returnSentence(parts.return);
-    if (back) sentences.push([back]);
+    // "Doubtful for round 16. Expected back in round 16." says the round twice: the status names it.
+    const repeats =
+      !parts.written && parts.status !== "not_in_squad" && parts.rounds.length === 1 && back === t("note.back.round", { round: parts.rounds[0] });
+    if (back && !repeats) sentences.push([back]);
   }
   if (parts.fantasy_out) sentences.push([t("note.fantasyOut")]);
   return sentences;

@@ -590,6 +590,7 @@ const SR_NOTES: Record<string, string> = {
   "return day next year": "Ne igra u 16. kolu. Očekuje se povratak 2. januara 2027.",
   "return day in September": "Ne igra u 16. kolu. Očekuje se povratak 5. septembra 2027.",
   "return round": "Ne igra u 16. kolu. Očekuje se povratak u 18. kolu.",
+  "return round the status is for": "Upitan u 16. kolu.",
   "return rounds": "Ne igra u 16. kolu. Očekuje se povratak između 19. i 21. kola.",
   "return round at the earliest": "Ne igra u 16. kolu. Očekuje se povratak najranije u 21. kolu.",
   "late in a month": "Ne igra u 16. kolu. Očekuje se povratak krajem januara 2027.",
