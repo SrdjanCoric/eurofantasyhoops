@@ -1082,13 +1082,9 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 .tile b{display:block;font-size:19px;font-weight:700;letter-spacing:-.3px;line-height:1.15;font-variant-numeric:tabular-nums}
 .tile span{font-size:var(--fs-label);font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2)}
 .tile b.neg{color:var(--red-ink)}.tile b.pos-t{color:var(--green)}
-/* The player page's row of small cards (Minutes, Consistency, Shooting beside Splits): no
-   half-empty card. Each card is a column whose tiles share its full height, their numbers centred
-   and larger; a card of two tiles stacks them. */
-@media (min-width:721px){
-  .slot>:is([data-fold-id="pl-minutes"],[data-fold-id="pl-consistency"],[data-fold-id="pl-shooting"]){display:flex;flex-direction:column}
-  .slot>:is([data-fold-id="pl-minutes"],[data-fold-id="pl-consistency"],[data-fold-id="pl-shooting"]) .tiles{flex:1;grid-auto-rows:1fr}
-}
+/* The player page's row of small cards (Minutes, Consistency, Shooting beside Splits): the cards
+   share the row's height, but their tiles keep their natural height at the top of the card rather
+   than stretching to fill it. Numbers are centred and larger; a card of two tiles stacks them. */
 .slot>:is([data-fold-id="pl-minutes"],[data-fold-id="pl-consistency"],[data-fold-id="pl-shooting"]) .tiles:has(>.tile:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
 .slot>:is([data-fold-id="pl-minutes"],[data-fold-id="pl-consistency"],[data-fold-id="pl-shooting"]) .tile{display:flex;flex-direction:column;justify-content:center}
 .slot>:is([data-fold-id="pl-minutes"],[data-fold-id="pl-consistency"],[data-fold-id="pl-shooting"]) .tile b{font-size:24px}

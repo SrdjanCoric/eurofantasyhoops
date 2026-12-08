@@ -160,14 +160,15 @@ describe("five type sizes, an 11px floor, less bold", () => {
   });
 });
 
-describe("the player page's row of small cards has no half-empty card", () => {
+describe("the player page's row of small cards keeps its tiles compact", () => {
   const ROW = ':is([data-fold-id="pl-minutes"],[data-fold-id="pl-consistency"],[data-fold-id="pl-shooting"])';
   const rule = (selector: string) => rules.find((r) => r.selector === `.slot>${ROW}${selector}`);
 
-  it("makes each card a column whose tiles fill its height, from 721px up", () => {
-    expect(rule("")?.body).toBe("display:flex;flex-direction:column");
-    expect(rule("")?.media).toEqual(["@media (min-width:721px)"]);
-    expect(rule(" .tiles")?.body).toBe("flex:1;grid-auto-rows:1fr");
+  it("never stretches the tiles to the row's height", () => {
+    expect(rule("")).toBeUndefined();
+    expect(rule(" .tiles")).toBeUndefined();
+    const stretched = rules.filter((r) => r.selector.includes(ROW) && /grid-auto-rows|flex:1/.test(r.body));
+    expect(stretched).toEqual([]);
   });
 
   it("centres each tile's content, sets its number at 24px, and stacks a card of two tiles", () => {
