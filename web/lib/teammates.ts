@@ -87,7 +87,7 @@ export function teammatesProps(file: OnOffFile, data: Pick<SiteData, "players" |
     options,
     footnote:
       file.games_excluded > 0
-        ? t("mates.excluded", { games: t("club.games", { count: file.games_excluded }) })
+        ? t("mates.excluded", { count: file.games_excluded })
         : t("mates.source"),
   };
 }
@@ -96,7 +96,7 @@ export function teammatesProps(file: OnOffFile, data: Pick<SiteData, "players" |
  * club's games he missed through injury or illness while on its roster, as the export gives it. */
 export function pickedLine(option: TeammateOption): string {
   if (option.missed === 0) return t("mates.missedNone");
-  const games = t("club.games", { count: option.missed });
+  const games = t("games.object", { count: option.missed });
   return t(option.hasRow ? "mates.missedRow" : "mates.missedFew", { games });
 }
 

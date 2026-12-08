@@ -300,7 +300,7 @@ export function meetingDate(iso: string, timeZone: string | undefined): string {
 /** "Robinson 14.3 fantasy pts · Punter 12.8" (the two best fantasy averages), "Tavares 18.1 fantasy pts in 6 games", or a line for none. */
 function vsSummary(rows: VsRow[]): string {
   if (rows.length === 0) return t("match.vs.none");
-  if (rows.length === 1) return t("match.vs.one", { name: rows[0].surname, points: numberText(rows[0].fpt, 1), games: games(rows[0].games) });
+  if (rows.length === 1) return t("match.vs.one", { name: rows[0].surname, points: numberText(rows[0].fpt, 1), games: t("games.object", { count: rows[0].games }) });
   const [a, b] = [...rows].sort((x, y) => y.fpt - x.fpt);
   return t("match.vs.two", { first: a.surname, firstPoints: numberText(a.fpt, 1), second: b.surname, secondPoints: numberText(b.fpt, 1) });
 }
@@ -359,7 +359,7 @@ function headToHeadProps(data: SiteData, codes: { home: string; away: string }, 
           points: `${numberText(ours.average_points!, 1)}–${numberText(theirs.average_points!, 1)}`,
         }
       : null,
-    summary: met ? t("match.h2hSummary", { club: leader, won, lost, games: games(pair.games) }) : t("match.noMeetings"),
+    summary: met ? t("match.h2hSummary", { club: leader, won, lost, games: t("games.object", { count: pair.games }) }) : t("match.noMeetings"),
     meetings: met ? meetings : [],
     players: { home: card(home, ours.players), away: card(away, theirs.players) },
   };

@@ -11,7 +11,7 @@ import type { AllPlayersRow, PlayerFixture, SiteData } from "@/lib/site-data";
 import { MISSING, decimalText, percentText, signedText } from "@/lib/format-language";
 import { glossaryLine } from "@/lib/glossary";
 import { t, type TextKey } from "@/lib/text";
-import { LOCALE, SITE_LANG, type SiteLang } from "@/lib/language";
+import { SITE_LANG, type SiteLang } from "@/lib/language";
 
 type NumberField = {
   [F in keyof AllPlayersRow]: AllPlayersRow[F] extends number | null ? F : never;
@@ -102,7 +102,8 @@ function addedSentence(sentence: string, name: string): string | null {
     if (labelled) {
       const [, label, rest] = labelled;
       if (sayTheSame(rest, name)) return null;
-      if (sayTheSame(label, name)) return rest.charAt(0).toLocaleUpperCase(LOCALE[SITE_LANG]) + rest.slice(1);
+      // Upper case without a locale: Greek's own drops the accent ("ένας" → "Ενας"), not what a sentence start takes.
+      if (sayTheSame(label, name)) return rest.charAt(0).toUpperCase() + rest.slice(1);
     }
   }
   return sayTheSame(sentence, name) ? null : sentence;

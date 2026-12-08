@@ -12,6 +12,8 @@ export const EN = {
   "site.coffee": "Buy me a coffee",
   "round.short": "R{round}",
   "games.min": { one: "min {count} game", other: "min {count} games" },
+  // A number of games after a word such as "in" or "missed" ("in 3 games"): Greek writes it in the accusative.
+  "games.object": { one: "{count} game", other: "{count} games" },
   "tipoff.tbc": "TBC",
   "hint.whatMeans": "What {label} means",
   "fold.expandAll": "Expand all",
@@ -653,6 +655,8 @@ export const EN = {
   "note.back.atEnd": "Expected back at the end of {month}{after}.",
   "note.back.between": "Expected back between {first} and {last}{after}.",
   "note.back.notBefore": "Not expected back before {period}{after}.",
+  // "Not expected back before" a part of one month, which some languages word apart ("before mid-February").
+  "note.back.notBeforePart": "Not expected back before {period}{after}.",
   "note.back.lengthBetween": "Out for {length} from {since}: back between {first} and {last}{after}.",
   "note.back.lengthAround": "Out for {length} from {since}: back around {first}{after}.",
   "note.back.lengthBy": "Out for {length} from {since}: back by {last}.",
@@ -662,6 +666,11 @@ export const EN = {
   "note.month.mid": "mid-{month}",
   "note.month.late": "late {month}",
   "note.month.end": "end of {month}",
+  // A part of a month as "Not expected back before …" names it.
+  "note.monthBefore.early": "early {month}",
+  "note.monthBefore.mid": "mid-{month}",
+  "note.monthBefore.late": "late {month}",
+  "note.monthBefore.end": "end of {month}",
   // A part of a month as "Expected back in …" names it.
   "note.monthIn.early": "early {month}",
   "note.monthIn.mid": "mid-{month}",
@@ -1768,7 +1777,7 @@ export const EN = {
   "mates.option": { one: "{name} ({missed} missed)", other: "{name} ({missed} missed)" },
   "mates.count": { one: "{count} teammate", other: "{count} teammates" },
   "mates.countLine": "{mates} · season {season}",
-  "mates.excluded": "{games} left out: incomplete play-by-play record.",
+  "mates.excluded": { one: "{count} game left out: incomplete play-by-play record.", other: "{count} games left out: incomplete play-by-play record." },
   "mates.source": "Worked out from the play-by-play record.",
   "mates.missedNone": "has missed no game injured or ill.",
   "mates.missedRow": "missed {games} injured or ill; his row is marked below.",

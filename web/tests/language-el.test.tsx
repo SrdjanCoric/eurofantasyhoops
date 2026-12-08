@@ -30,7 +30,7 @@ const ENGLISH_DECIMAL = /(?<![\d.])\d+\.(\d{1,2}|\d{4,})(?![\d.])/;
 const GREEK_TOO = new Set(["Fantasy", "Status", "Start", "Spread", "Starts", "Zone", "Final"]);
 
 /** Words in Latin letters a Greek entry may hold besides the agreed terms and the headers. */
-const LATIN_ALLOWED = /^(vs|VS|Elo|IP|RSS|Google|email|Cloudflare|browser|cookies|Final|Four|break|even|Break|Hit|Opp|OREB|DREB|TOV|FT|rate|PIR|scored|allowed|Next|game|Return|Misses|Team|Spread|Above|avg|Q|OT|k|X|Fantasy|fantasy|EuroLeague|Euroleague|Basketball|Challenge|Euro|Hoops|Buy|me|a|coffee|Dunkest|MVP|FPI|USG|TS|eFG|FPT|PPS|GP|Min|Pos|PF|FD|PTS|REB|AST|MIN|Reb|Ast|Stl|Blk|TO|PM|PA|P|M|A|L|W|S|G|F|C|H|OReb|DReb|FTM|FTA|Cr|Δ|Max)$/;
+const LATIN_ALLOWED = /^(vs|VS|Elo|IP|RSS|Google|email|Cloudflare|browser|cookies|Final|Four|break|even|Break|Hit|Opp|OREB|DREB|TOV|FT|rate|PIR|scored|allowed|Next|game|Return|Misses|Team|Spread|Above|avg|Q|OT|k|X|Fantasy|fantasy|EuroLeague|Euroleague|Basketball|Challenge|Euro|Hoops|Buy|me|a|coffee|Dunkest|MVP|FPI|USG|TS|eFG|FPT|PPS|GP|Min|Pos|PF|FD|PTS|REB|AST|MIN|Reb|Ast|Stl|Blk|TO|PM|PA|P|M|A|L|W|S|G|F|C|H|OReb|DReb|FTM|FTA|Cr|Δ|Max|pts|Last|average|Defence|position|Consistency)$/;
 
 describe("the Greek text list", () => {
   it("has every English entry and nothing else", () => {
@@ -304,7 +304,16 @@ describe("the Greek pages", () => {
     round.roundPreview.games = round.roundPreview.games.slice(0, 2).map((g, i) => ({ ...g, date: i === 0 ? "2026-12-10T17:45:00Z" : "2026-12-11T19:45:00Z" }));
     expect(roundMeta(round).description).toContain("10–11 Δεκεμβρίου 2026:");
     const { leftClubLine } = await import("@/lib/player-next-games");
-    expect(leftClubLine("Efes", "2026-12-01")).toBe("Αποχώρησε από την Efes στις 1 Δεκεμβρίου 2026, οπότε δεν έχει επόμενους αγώνες.");
+    // The first of a month is "την 1η", every other day "στις 7".
+    expect(leftClubLine("Efes", "2026-12-01")).toBe("Αποχώρησε από την Efes την 1η Δεκεμβρίου 2026, οπότε δεν έχει επόμενους αγώνες.");
+    expect(leftClubLine("Efes", "2026-12-11")).toBe("Αποχώρησε από την Efes στις 11 Δεκεμβρίου 2026, οπότε δεν έχει επόμενους αγώνες.");
+    expect(t("prices.asOf", { day: format.sentenceDayText("2026-12-01", true) })).toBe("Τιμές την 1η Δεκεμβρίου 2026");
+    expect(t("note.back.lengthAround", { length: "2 εβδομάδες", since: "1 Νοεμβρίου", first: "1 Δεκεμβρίου", after: "" })).toBe(
+      "Εκτός για 2 εβδομάδες από την 1η Νοεμβρίου: επιστροφή γύρω στην 1η Δεκεμβρίου.",
+    );
+    expect(t("note.back.lengthBy", { length: "2 εβδομάδες", since: "21 Νοεμβρίου", last: "1 Δεκεμβρίου" })).toBe(
+      "Εκτός για 2 εβδομάδες από τις 21 Νοεμβρίου: επιστροφή έως την 1η Δεκεμβρίου.",
+    );
   });
 
   it("name a club in a sentence with the article Greek gives it: feminine, but masculine for Olympiacos, Panathinaikos and Crvena Zvezda", async () => {
@@ -320,12 +329,13 @@ describe("the Greek pages", () => {
     expect(t("standings.lead", { team: clubInSentence("Real Madrid", true), wins: 10, losses: 2 })).toBe("Η Real Madrid προηγείται με 10–2");
     expect(t("club.nextHome", { club: clubInSentence("Panathinaikos"), time: "Πέμ 20:30" })).toBe("Επόμενος: με τον Panathinaikos εντός έδρας, Πέμ 20:30");
     expect(t("meta.player.left", { club: clubInSentence("Olympiacos Piraeus") })).toBe("αποχώρησε από τον Olympiacos Piraeus");
-    expect(t("match.cmp.scores", { club: clubInSentence("Olympiacos"), points: "85,0" })).toBe(" · Ο Olympiacos πετυχαίνει 85,0");
+    expect(t("match.cmp.scores", { club: clubInSentence("Olympiacos"), points: "85,0" })).toBe(" · ο Olympiacos πετυχαίνει 85,0");
+    expect(t("match.cmp.scores", { club: clubInSentence("Monaco"), points: "85,0" })).toBe(" · η Monaco πετυχαίνει 85,0");
     // A word that only starts like a masculine club, and a club code, keep their article.
     expect(t("game.vs", { club: "Olympiacosy" })).toBe("εναντίον της Olympiacosy");
     expect(t("players.nextHome", { club: "OLY", day: "Πέμ" })).toBe("vs OLY · Πέμ");
     const { leftClubLine } = await import("@/lib/player-next-games");
-    expect(leftClubLine("Olympiacos", "2026-12-01")).toMatch(/^Αποχώρησε από τον Olympiacos στις /);
+    expect(leftClubLine("Olympiacos", "2026-12-01")).toMatch(/^Αποχώρησε από τον Olympiacos την 1η Δεκεμβρίου /);
     const { standingsCardProps } = await import("@/lib/standings");
     expect(standingsCardProps(data, () => null).summary).toMatch(/^(Η|Ο) \S.* προηγείται με \d/);
   });
@@ -337,6 +347,18 @@ describe("the Greek pages", () => {
     expect(t("roundPreview.listedAt", { players: 2, count: 1 })).toBe("2 στη λίστα, από 1 ομάδα");
     expect(t("roundPreview.listedAt", { players: 30, count: 12 })).toBe("30 στη λίστα, από 12 ομάδες");
     expect([0, 1, 3].map((n) => t("mates.option", { name: "Doe", missed: n, count: n }))).toEqual(["Doe (0 αγώνες εκτός)", "Doe (1 αγώνας εκτός)", "Doe (3 αγώνες εκτός)"]);
+    // A count of games after "σε" or "έχει χάσει" is in the accusative.
+    expect(t("match.vs.one", { name: "Doe", points: "12,0", games: t("games.object", { count: 1 }) })).toBe("Doe 12,0 fantasy πόντοι σε 1 αγώνα");
+    expect(t("match.h2hSummary", { club: "Monaco", won: 3, lost: 2, games: t("games.object", { count: 5 }) })).toBe("Monaco 3–2 σε 5 αγώνες");
+    const { pickedLine } = await import("@/lib/teammates");
+    expect(pickedLine({ missed: 1, hasRow: true } as Parameters<typeof pickedLine>[0])).toMatch(/^έχει χάσει 1 αγώνα λόγω /);
+    expect([1, 2].map((count) => t("mates.excluded", { count }))).toEqual([
+      "1 αγώνας δεν μετρά: ελλιπής καταγραφή φάση προς φάση.",
+      "2 αγώνες δεν μετρούν: ελλιπής καταγραφή φάση προς φάση.",
+    ]);
+    expect([1, 5].map((count) => t("changes.minutesAgo", { count }))).toEqual(["πριν από 1 λεπτό", "πριν από 5 λεπτά"]);
+    expect([1, 3].map((count) => t("changes.hoursAgo", { count }))).toEqual(["πριν από 1 ώρα", "πριν από 3 ώρες"]);
+    expect([1, 7].map((played) => t("pastRound.played", { played, count: 10 }))).toEqual(["Αγώνες που έχουν γίνει: 1 από 10", "Αγώνες που έχουν γίνει: 7 από 10"]);
   });
 
   it("agree «εύστοχο» with the made shots", async () => {
@@ -356,8 +378,11 @@ describe("the Greek pages", () => {
   it("give each column's hover bubble its full name once, and only the glossary sentences that add to it", async () => {
     const { COLUMNS, columnHelp } = await import("@/lib/all-players");
     const help = (key: string) => columnHelp(COLUMNS.find((c) => c.key === key)!);
-    expect(help("pos")).toBe("G γκαρντ, F φόργουορντ, C σέντερ. Είναι η θέση του στο fantasy, όταν το παιχνίδι του δίνει μία.");
+    expect(help("pos")).toBe("G γκαρντ, F φόργουορντ, C σέντερ. Είναι η θέση του στο fantasy, όταν το fantasy τού έχει ορίσει θέση.");
     expect(help("gp")).toBe("Αγώνες");
+    // A sentence start keeps its accent in upper case, and a glossary line that says the name again goes.
+    expect(help("ts")).toMatch(/^Πραγματικό ποσοστό ευστοχίας\. Ένας αριθμός /);
+    expect([help("p2"), help("p3"), help("ftp")]).toEqual(["Ποσοστό εύστοχων διπόντων", "Ποσοστό εύστοχων τριπόντων", "Ποσοστό εύστοχων βολών"]);
     const plain = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
     for (const column of COLUMNS) {
       if (column.title === undefined) continue;
@@ -420,6 +445,13 @@ describe("the Greek pages", () => {
     expect(noteText({ ...base, return: { ...base.return!, period: period(1, 2, 2027) } })).toBe(
       "Εκτός για την αγωνιστική 16. Δεν αναμένεται να επιστρέψει νωρίτερα του Ιανουαρίου ή Φεβρουαρίου 2027.",
     );
+    const mid = (month: number) => ({ part: "mid" as const, month, year: 2027 });
+    expect(noteText({ ...base, return: { ...base.return!, period: { from: mid(2), to: null } } })).toBe(
+      "Εκτός για την αγωνιστική 16. Δεν αναμένεται να επιστρέψει πριν από τα μέσα Φεβρουαρίου 2027.",
+    );
+    expect(noteText({ ...base, return: { ...base.return!, at_least: false, period: { from: mid(2), to: mid(3) } } })).toBe(
+      "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει μεταξύ μέσων Φεβρουαρίου και μέσων Μαρτίου 2027.",
+    );
   });
 
   it("name each part of a mixed round list, and the rounds an award was won in", async () => {
@@ -456,7 +488,7 @@ const EL_NOTES: Record<string, string> = {
   "our label for a named injury": "Ρήξη χιαστού συνδέσμου. Εκτός για την αγωνιστική 16.",
   "the source's own wording": "Plantar fasciitis. Εκτός για την αγωνιστική 16.",
   "illness": "Ασθένεια. Απόφαση της τελευταίας στιγμής για την αγωνιστική 15.",
-  "coach's decision": "Επιλογή του προπονητή. Αναμένεται να αγωνιστεί για την αγωνιστική 15.",
+  "coach's decision": "Επιλογή του προπονητή. Αναμένεται να παίξει την αγωνιστική 15.",
   "personal reasons": "Προσωπικοί λόγοι. Εκτός για την αγωνιστική 16.",
   "family reasons": "Οικογενειακοί λόγοι. Αμφίβολος για την αγωνιστική 16.",
   "rest": "Ξεκούραση. Εκτός για την αγωνιστική 16.",
@@ -484,7 +516,7 @@ const EL_NOTES: Record<string, string> = {
   "return round at the earliest": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει στην αγωνιστική 21 το νωρίτερο.",
   "late in a month": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει στα τέλη Ιανουαρίου 2027.",
   "end of a month": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει στο τέλος Απριλίου 2027.",
-  "between two parts of months": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει μεταξύ μέσου Φεβρουαρίου και μέσου Μαρτίου 2027.",
+  "between two parts of months": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει μεταξύ μέσων Φεβρουαρίου και μέσων Μαρτίου 2027.",
   "between months of two years": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει μεταξύ Δεκεμβρίου 2026 και πρώτου δεκαημέρου Ιανουαρίου 2027.",
   "not before a month": "Εκτός για την αγωνιστική 16. Δεν αναμένεται να επιστρέψει νωρίτερα του Φεβρουαρίου 2027.",
   "a month after the last game": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει εντός Ιουνίου 2027, μετά τον τελευταίο αγώνα της ομάδας του.",

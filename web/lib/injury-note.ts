@@ -116,6 +116,11 @@ export function returnSentence(back: NoteReturn): string | null {
   if (back.period) {
     const { from, to } = back.period;
     if (to === null) {
+      if (back.at_least && from.part !== null) {
+        // A part of a month takes its own words after "before": Greek "πριν από τα μέσα Φεβρουαρίου".
+        const part = t(`note.monthBefore.${from.part}`, { month: monthInSentence(from.month - 1) });
+        return t("note.back.notBeforePart", { period: t("note.monthYear", { month: part, year: String(from.year) }), after });
+      }
       if (back.at_least) return t("note.back.notBefore", { period: month(from, true), after });
       if (from.part === "end") return t("note.back.atEnd", { month: month({ ...from, part: null }, true), after });
       if (from.part === null) return t("note.back.in", { period: month(from, true), after });

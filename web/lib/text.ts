@@ -5,6 +5,7 @@
 // build scripts that write page titles and descriptions run this under Node too.
 import { LOCALE, SITE_LANG, type Lang, type SiteLang } from "./language.ts";
 import { greekArticles } from "./club-in-sentence.ts";
+import { monthInSentence } from "./format-language.ts";
 import { EL } from "./text-el.ts";
 import { EN } from "./text-en.ts";
 import { ES } from "./text-es.ts";
@@ -53,6 +54,17 @@ const SPANISH_U = /(?<!\p{L})o(?= [hH]?[oóOÓ])/gu;
 const contract = (text: string) =>
   text.replace(SPANISH_CONTRACTION, (_, word: string) => `${word.charAt(0)}${word.length === 2 ? "el" : "l"}`).replace(SPANISH_U, "u");
 
+/**
+ * Greek names the first of a month as an ordinal with the article, "την 1η Δεκεμβρίου", where any
+ * other day is "στις 7 Δεκεμβρίου": "στις 1 Δεκεμβρίου" becomes "την 1η Δεκεμβρίου", "από τις 1" "από
+ * την 1η", "γύρω στις 1" "γύρω στην 1η".
+ */
+const GREEK_FIRST = new RegExp(
+  `(?<!\\p{L})(γύρω σ|σ)?τις 1 (?=(?:${Array.from({ length: 12 }, (_, m) => monthInSentence(m, "el")).join("|")})(?!\\p{L}))`,
+  "gu",
+);
+const greekFirstOfMonth = (text: string) => text.replace(GREEK_FIRST, (_, before?: string) => (before === "γύρω σ" ? "γύρω στην 1η " : "την 1η "));
+
 export function makeText(lang: Lang, list: TextList) {
   const plural = new Intl.PluralRules(LOCALE[lang]);
   const number = lang === "en" ? String : (n: number) => new Intl.NumberFormat(LOCALE[lang], { maximumFractionDigits: 20 }).format(n);
@@ -77,7 +89,7 @@ export function makeText(lang: Lang, list: TextList) {
     const text = pick(key, params).replace(HOLE, (_, name: string) => String(value(key, params, name)));
     if (lang === "en") return text;
     const dotted = text.replace(YEAR_DOT, "$1");
-    return lang === "es" ? contract(dotted) : lang === "el" ? greekArticles(dotted) : dotted;
+    return lang === "es" ? contract(dotted) : lang === "el" ? greekFirstOfMonth(greekArticles(dotted)) : dotted;
   }
 
   /**
