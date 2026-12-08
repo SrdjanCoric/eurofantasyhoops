@@ -335,6 +335,14 @@ describe("the Spanish pages", () => {
     expect(ES["footer.legal"]).toMatch(/^Web no oficial hecha por un aficionado\. /);
   });
 
+  it("put a comma between a day and its time, as the full tip-off does", async () => {
+    const { t } = await import("@/lib/text");
+    const { formatDay, formatClock } = await import("@/lib/fixtures");
+    const iso = "2026-12-11T19:15:00Z";
+    expect(t("changes.when", { day: formatDay(iso, "Europe/Madrid"), time: formatClock(iso, "Europe/Madrid") })).toBe("vie, 11 dic, 20:15");
+    expect(ES["glossary.own"]).toBe("El FPI y las columnas «Hit 1×» y «Hit 1.5×» son medidas propias de Euro Fantasy Hoops.");
+  });
+
   it("count one game, one club and one missed game in the singular", async () => {
     const { t } = await import("@/lib/text");
     expect([t("player.kpi.highest", { count: 1 }), t("player.kpi.lowest", { count: 10 })]).toEqual(["Más alto (última jornada)", "Más bajo (últimas 10 jornadas)"]);
@@ -431,7 +439,7 @@ describe("the Spanish pages", () => {
     const base = NOTE_CASES.find((c) => c.name === "a run of rounds")!.parts as NoteParts;
     expect(noteText({ ...base, rounds: [16, 17, 18, 20] })).toBe("Baja para las jornadas 16–18 y 20.");
     expect(noteText({ ...base, rounds: [10, 12, 13, 16] })).toBe("Baja para las jornadas 10, 12–13 y 16.");
-    expect(appliesText({ kind: "expected", round: 16 })).toBe("Se espera que juegue la jornada 16");
+    expect(appliesText({ kind: "expected", round: 16 })).toBe("Se espera que juegue en la jornada 16");
     const { awardsCardProps } = await import("@/lib/round-awards");
     const chip = (rounds: number[]) =>
       awardsCardProps({ value_min_minutes: 10, rounds: rounds.map((round) => ({ round, awards: [{ key: "mvp" as const, winners: ["P1"], value: 30 }] })) }, "P1", "Doe", "2026-27").won[0]
@@ -460,7 +468,7 @@ const ES_NOTES: Record<string, string> = {
   "our label for a named injury": "Rotura del ligamento cruzado anterior. Baja para la jornada 16.",
   "the source's own wording": "Plantar fasciitis. Baja para la jornada 16.",
   "illness": "Enfermedad. Decisión de última hora para la jornada 15.",
-  "coach's decision": "Decisión técnica. Se espera que juegue la jornada 15.",
+  "coach's decision": "Decisión técnica. Se espera que juegue en la jornada 15.",
   "personal reasons": "Motivos personales. Baja para la jornada 16.",
   "family reasons": "Motivos familiares. Duda para la jornada 16.",
   "rest": "Descanso. Baja para la jornada 16.",

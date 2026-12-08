@@ -27,5 +27,5 @@ export default function TipoffTime({ date }: { date: string | null }) {
 export function TipoffDate({ date }: { date: string | null }) {
   const zone = useTipoffZone();
   if (date === null) return <>{t("tipoff.tbc")}</>;
-  return <>{`${formatDay(date, zone)} ${formatClock(date, zone)}`}</>;
+  return <>{t("changes.when", { day: formatDay(date, zone), time: formatClock(date, zone) })}</>;
 }
