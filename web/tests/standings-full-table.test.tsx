@@ -55,7 +55,7 @@ describe("the Full table", () => {
     expect(text(first.cells[0])).toBe("1Olympiacos");
     expect(first.cells[0].querySelector(".rk")).toHaveTextContent(/^1$/);
     expect([...first.cells].slice(1, 10).map((c) => c.textContent)).toEqual([
-      "11", "3", ".786", "5-2", "6-1", "90.4", "81.3", "+9.1", "W4",
+      "11", "3", ".786", "5–2", "6–1", "90.4", "81.3", "+9.1", "W4",
     ]);
     expect(first.cells[8].querySelector(".up-t")).not.toBeNull();
     expect(first.cells[10].querySelectorAll(".form i")).toHaveLength(5);
@@ -74,7 +74,7 @@ describe("the Full table", () => {
         });
       }),
     );
-    expect([...rows()[19].cells].slice(1, 10).map((c) => c.textContent)).toEqual(["0", "0", ".000", "0-0", "0-0", "–", "–", "–", "–"]);
+    expect([...rows()[19].cells].slice(1, 10).map((c) => c.textContent)).toEqual(["0", "0", ".000", "0–0", "0–0", "–", "–", "–", "–"]);
   });
 
   it("sorts by a clicked column, highest first, then reversed, with markers staying on their club", async () => {

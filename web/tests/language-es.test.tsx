@@ -84,6 +84,13 @@ describe("the Spanish text list", () => {
       expect(text.length <= 30 && !/[!?:;]\s*$|\p{Ll}[.!?]\s+\p{Lu}\p{Ll}/u.test(text), `${key}: ${text}`).toBe(true);
     }
   });
+
+  it("says the time zone, a season-ending absence, the coffee note and the price table's «Cualquiera» the way the reviewers agreed", () => {
+    expect(es("club.timesAre")).toBe("hora {zone}");
+    expect(es("injuries.back.seasonOver")).toBe("No vuelve esta temporada");
+    expect(es("footer.tip")).toBe("{lead} Si la web ayuda a tu equipo fantasy, puedes darme las gracias con un café.");
+    expect(es("about.note.priceTable.4")).toBe("«Cualquiera» = está en el precio mínimo, 4,0 créditos, así que lo mantiene haga lo que haga.");
+  });
 });
 
 // ---------------------------------------------------------------------------------------------------

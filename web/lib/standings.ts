@@ -95,7 +95,8 @@ export function diffText(diff: number | null): string {
 /** A win or loss count, or the missing-value dash when the build's accuracy checks hid it. */
 export const countText = (n: number | null) => (n === null ? MISSING : String(n));
 
-export const recordText = (r: WinLoss) => `${countText(r.wins)}-${countText(r.losses)}`;
+/** A win–loss record with an en dash, as every other record on the site writes it: "12–3". */
+export const recordText = (r: WinLoss) => `${countText(r.wins)}–${countText(r.losses)}`;
 
 /** "W3": the result letter as the page writes it, then the length; the missing-value dash with none. */
 export const streakText = (s: OverallRow["streak"]) => (s === null ? MISSING : `${resultLetter(s.result)}${s.length}`);
