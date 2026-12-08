@@ -82,6 +82,25 @@ export function XIcon() {
   );
 }
 
+/** The YouTube mark as an outline: a rounded screen with a play triangle. Drawn here, no YouTube asset. */
+export function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2.5" y="5" width="19" height="14" rx="4" />
+      <path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** A filled play triangle: the latest video's play badge. */
+export function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+    </svg>
+  );
+}
+
 /** The coffee cup of the "Buy me a coffee" links; the steam lifts on hover (site.css). */
 /** The RSS feed mark, as in the news mock-up. */
 export function RssIcon() {

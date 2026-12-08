@@ -5,7 +5,7 @@ import type { SiteData } from "./site-data.ts";
 
 /**
  * The owner's list: PIR, the box-score short forms, the positions, the league, the fantasy game, the
- * site's own name, the word "fantasy" itself, and the table's stat short forms (GP, PF, FD, PPS, Pos,
+ * site's own name, the YouTube brand name, the word "fantasy" itself, and the table's stat short forms (GP, PF, FD, PPS, Pos,
  * OReb, DReb and the "last 3" L3 labels). Club codes and player, club and coach names stay too: see `dataTerms`.
  */
 export const NEVER_TRANSLATED: readonly string[] = [
@@ -27,6 +27,7 @@ export const NEVER_TRANSLATED: readonly string[] = [
   "Euroleague",
   "Dunkest",
   "Euro Fantasy Hoops",
+  "YouTube",
   "fantasy",
   "GP",
   "PF",

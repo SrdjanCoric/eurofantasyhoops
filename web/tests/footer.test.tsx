@@ -31,16 +31,28 @@ describe("site footer", () => {
     expect(container.querySelector("script, iframe")).toBeNull();
   });
 
-  it("links to the status changes feed beside the X link", () => {
+  it("links to the site's YouTube channel in a new tab next to the X link, with no YouTube scripts or frames", () => {
+    const { container } = render(<SiteFooter />);
+    const youtube = within(screen.getByRole("contentinfo")).getByRole("link", { name: "Watch @EFHoops on YouTube" });
+    expect(youtube).toHaveAttribute("href", "https://www.youtube.com/@EFHoops");
+    expect(youtube).toHaveAttribute("target", "_blank");
+    expect(youtube).toHaveAttribute("rel", "noopener");
+    expect(youtube.querySelector(".fl-ic svg[aria-hidden='true']")).not.toBeNull();
+    expect(youtube.previousElementSibling).toHaveAccessibleName("Follow @EFHoops on X");
+    expect(container.querySelector("script, iframe, img")).toBeNull();
+  });
+
+  it("links to the status changes feed beside the X and YouTube links", () => {
     render(<SiteFooter />);
     const follow = screen.getByRole("contentinfo").querySelector(".ft-follow")!;
     const links = [...follow.querySelectorAll("a")];
     expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
       ["Follow @EFHoops on X", "https://x.com/EFHoops"],
+      ["Watch @EFHoops on YouTube", "https://www.youtube.com/@EFHoops"],
       ["Status changes feed (RSS)", "/news.xml"],
     ]);
-    expect(links[1].querySelector(".fl-ic svg[aria-hidden='true']")).not.toBeNull();
-    expect(links[1]).not.toHaveAttribute("target");
+    expect(links[2].querySelector(".fl-ic svg[aria-hidden='true']")).not.toBeNull();
+    expect(links[2]).not.toHaveAttribute("target");
   });
 
   it("lists the Pages column", () => {

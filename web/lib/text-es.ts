@@ -53,6 +53,7 @@ export const ES = {
   "footer.tipLead": "Gratis, sin anuncios, hecha por un aficionado.",
   "footer.tip": "{lead} Si la web ayuda a tu equipo fantasy, puedes darme las gracias con un café.",
   "footer.followX": "Sigue a {handle} en X",
+  "footer.youtube": "Mira {handle} en YouTube",
   "footer.rss": "Feed de cambios de estado (RSS)",
   "footer.pages": "Páginas",
   "footer.site": "Web",
@@ -133,6 +134,10 @@ export const ES = {
   // Round cards
   "rounds.playerOfRound": "Jugador de la jornada",
   "rounds.seasonBest": "Mejor PIR de la temporada",
+  "video.latest": "Último vídeo",
+  "video.watch": "Ver →",
+  "video.label": "Último vídeo en YouTube: {title}",
+  "video.meta": "{length} · YouTube",
   "rounds.perGame": "por partido",
   "rounds.perGameMin": "por partido · {minimum}",
   "rounds.inNumbers": "La jornada en números",
@@ -1842,7 +1847,7 @@ export const SPANISH_ENGLISH_LABELS: readonly TextKey[] = ["stat.lastGames", "zo
  * "Personal", "Tendinitis"). Every other entry differs from English (tests/language-es.test.tsx).
  */
 export const SAME_AS_ENGLISH: readonly TextKey[] = [
-  "meta.titled", "form.win", "form.loss", "injury.club", "rounds.boxLine", "rounds.lead", "leaders.pir",
+  "meta.titled", "video.meta", "form.win", "form.loss", "injury.club", "rounds.boxLine", "rounds.lead", "leaders.pir",
   "standings.w", "standings.l", "standings.pct", "standings.playIn", "standings.pf", "standings.pa",
   "standings.diff", "value.credits", "players.nextAway", "col.pos", "col.gp", "col.min", "col.pir",
   "col.reb", "col.oreb", "col.dreb", "col.ast", "col.stl", "col.blk", "col.to", "col.pf", "col.fd",

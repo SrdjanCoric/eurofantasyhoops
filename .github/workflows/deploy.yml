@@ -16,8 +16,9 @@ on:
       - "design/share-image.html"
       - ".claude/**"
       - "handoffs/**"
-  # Called by the scheduled jobs of this repository, which pass the five secrets below by name; the
-  # fifth, the owner's Claude subscription token, is optional (without it nothing is translated).
+  # Called by the scheduled jobs of this repository, which pass the six secrets below by name. The
+  # last two are optional: the YouTube Data API key (without it the Latest video card keeps the live
+  # site's video) and the owner's Claude subscription token (without it nothing is translated).
   # The calling job must grant `permissions: contents: read`, `issues: write` (the
   # accuracy-warnings job below needs it) and `actions: write` (the prune-league-cache job below
   # needs it); without them GitHub refuses to start the caller.
@@ -42,6 +43,8 @@ on:
         required: true
       NEXT_PUBLIC_SUPABASE_ANON_KEY:
         required: true
+      YOUTUBE_API_KEY:
+        required: false
       CLAUDE_CODE_OAUTH_TOKEN:
         required: false
   # Started by hand from the Actions tab: builds the current main.
@@ -153,6 +156,9 @@ jobs:
       # page could be read, and with `stats` when the fixture list, the clubs or a roster could not
       # be read. The command's closing "network:" line, its per-source injury report and the played
       # games whose box-score lines it left out (problem games) go to the summary, also when it failed.
+      # The YouTube Data API key, for the dashboard's Latest video card, reaches this step only on main
+      # and only as the variable the command reads; nothing prints it. Without it, or when YouTube
+      # fails, the live site's video is kept (`--previous-video`); YouTube never fails the step.
       - name: 2. Build the site data
         id: data
         timeout-minutes: 45
@@ -160,10 +166,11 @@ jobs:
           ELFANTASY_CACHE: ${{ runner.temp }}/league-cache
           ELFANTASY_REQUEST_SPACING: "2"
           REFRESH: ${{ inputs.refresh }}
+          YOUTUBE_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.YOUTUBE_API_KEY || '' }}
         run: |
           python -m pip install -e .
           status=0
-          elfantasy site-data --out "$RUNNER_TEMP/site-data" --previous-news https://eurofantasyhoops.com/data/news.json ${REFRESH:+--refresh "$REFRESH"} 2>&1 | tee "$RUNNER_TEMP/site-data.log" || status=$?
+          elfantasy site-data --out "$RUNNER_TEMP/site-data" --previous-news https://eurofantasyhoops.com/data/news.json --previous-video https://eurofantasyhoops.com/data/latest-video.json ${REFRESH:+--refresh "$REFRESH"} 2>&1 | tee "$RUNNER_TEMP/site-data.log" || status=$?
           network="$(grep -E '^network: ' "$RUNNER_TEMP/site-data.log" | tail -n 1 || true)"
           {
             echo "- 2. Build the site data: $(( $(date +%s) - STAGE_START )) s, ${network:-no network line}"

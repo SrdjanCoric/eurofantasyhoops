@@ -1,9 +1,9 @@
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
-import { SUPPORT_URL, X_HANDLE, X_URL } from "@/lib/social";
+import { SUPPORT_URL, X_HANDLE, X_URL, YOUTUBE_URL } from "@/lib/social";
 import { RSS_PATH } from "@/lib/news-rss";
 import { SITE_NAME } from "@/lib/page-meta";
 import { t, textParts } from "@/lib/text";
-import { BallIcon, CupIcon, RssIcon, XIcon } from "./icons";
+import { BallIcon, CupIcon, RssIcon, XIcon, YouTubeIcon } from "./icons";
 import TextParts from "./TextParts";
 import { localPath } from "@/lib/language";
 
@@ -65,6 +65,14 @@ export default function SiteFooter() {
             </span>
             <span>
               <TextParts parts={textParts("footer.followX", { handle: <b>{X_HANDLE}</b> })} />
+            </span>
+          </a>
+          <a href={YOUTUBE_URL} target="_blank" rel="noopener">
+            <span className="fl-ic">
+              <YouTubeIcon />
+            </span>
+            <span>
+              <TextParts parts={textParts("footer.youtube", { handle: <b>{X_HANDLE}</b> })} />
             </span>
           </a>
           <a href={RSS_PATH}>

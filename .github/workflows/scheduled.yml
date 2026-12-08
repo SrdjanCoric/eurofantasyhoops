@@ -7,7 +7,7 @@
 # injuries or stats are due, or the injury check found a change, the refresh job calls the deploy
 # workflow once with refresh "injuries", "stats" or "injuries,stats". When credits are due, the
 # credits job reads the fantasy game's prices and commits a new round's files to main (the only job
-# that writes), and the deploy-credits job calls the deploy. The two calling jobs alone pass the five
+# that writes), and the deploy-credits job calls the deploy. The two calling jobs alone pass the six
 # deploy secrets, by name.
 name: scheduled
 
@@ -178,6 +178,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
   # Asks the fantasy game for its prices. A new round's files are committed to main (only the four
@@ -316,4 +317,5 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

@@ -58,6 +58,7 @@ export const EL = {
   "footer.tipLead": "Δωρεάν, χωρίς διαφημίσεις, από έναν φίλαθλο.",
   "footer.tip": "{lead} Αν η σελίδα βοηθά την ομάδα σας στο fantasy, μπορείτε να με ευχαριστήσετε με έναν καφέ.",
   "footer.followX": "Ακολουθήστε το {handle} στο X",
+  "footer.youtube": "Δείτε το {handle} στο YouTube",
   "footer.rss": "Ροή αλλαγών κατάστασης (RSS)",
   "footer.pages": "Σελίδες",
   "footer.site": "Ιστότοπος",
@@ -138,6 +139,10 @@ export const EL = {
   // Round cards
   "rounds.playerOfRound": "Παίκτης της αγωνιστικής",
   "rounds.seasonBest": "Υψηλότερο PIR της σεζόν",
+  "video.latest": "Τελευταίο βίντεο",
+  "video.watch": "Δείτε →",
+  "video.label": "Τελευταίο βίντεο στο YouTube: {title}",
+  "video.meta": "{length} · YouTube",
   "rounds.perGame": "ανά αγώνα",
   "rounds.perGameMin": "ανά αγώνα · {minimum}",
   "rounds.inNumbers": "Η αγωνιστική σε αριθμούς",
@@ -1852,7 +1857,7 @@ export const GREEK_ENGLISH_LABELS: readonly TextKey[] = ["stat.lastGames", "zone
  * (tests/language-el.test.tsx).
  */
 export const SAME_AS_ENGLISH: readonly TextKey[] = [
-  "meta.titled", "form.win", "form.loss", "rounds.boxLine", "rounds.lead", "leaders.pir", "standings.w",
+  "meta.titled", "video.meta", "form.win", "form.loss", "rounds.boxLine", "rounds.lead", "leaders.pir", "standings.w",
   "standings.l", "standings.pct", "standings.pf", "standings.pa", "standings.diff", "players.nextHome",
   "players.nextAway", "col.pos", "col.gp", "col.min", "col.pir", "col.reb", "col.oreb", "col.dreb", "col.ast",
   "col.stl", "col.blk", "col.to", "col.pf", "col.fd", "col.pps", "col.m2", "col.a2", "col.p2", "col.m3",

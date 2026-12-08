@@ -119,6 +119,12 @@ describe("site header", () => {
     expect(container.querySelector("script, iframe")).toBeNull();
   });
 
+  it("has no YouTube link: the channel is linked from the footer only", () => {
+    const { container } = render(<SiteHeader season="E2026" />);
+    expect(screen.queryByRole("link", { name: /YouTube/ })).toBeNull();
+    expect(container.querySelector('a[href*="youtube"]')).toBeNull();
+  });
+
   // The stylesheet's grid places the header's items in source order and lifts the pill row out of
   // the header, so this order and nesting are what keep each width's layout in the mock-up's order.
   it("keeps the header's items in the mock-up's order with the pill row right after the header", () => {

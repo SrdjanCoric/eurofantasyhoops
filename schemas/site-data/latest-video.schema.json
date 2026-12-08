@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "latest-video.schema.json",
+  "title": "latest-video.json",
+  "description": "The dashboard's Latest video card: the newest public video of the site's YouTube channel, or the one the live site showed when this build could not get it from YouTube. The site build publishes the file unchanged at /data/latest-video.json, where the next build reads it back (site-data --previous-video).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["video"],
+  "properties": {
+    "video": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "title", "published_at", "length_seconds", "url", "cover"],
+          "properties": {
+            "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{11}$", "description": "The YouTube video id."},
+            "title": {"type": "string", "minLength": 1, "description": "The title exactly as published; shown as written in every language."},
+            "published_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "When the video was published, UTC (the video details' snippet.publishedAt)."},
+            "length_seconds": {"type": "integer", "minimum": 1, "description": "The video's length in whole seconds (the video details' contentDetails.duration)."},
+            "url": {"type": "string", "pattern": "^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$", "description": "The watch address; Shorts open there too."},
+            "cover": {"type": "string", "pattern": "^images/latest-video/[A-Za-z0-9_-]{11}\\.jpg$", "description": "The cover picture saved next to the data files and served from the site: images/latest-video/<video id>.jpg."}
+          }
+        }
+      ],
+      "description": "The video the card shows; null when there is no card."
+    }
+  }
+}

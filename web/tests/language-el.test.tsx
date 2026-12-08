@@ -30,7 +30,7 @@ const ENGLISH_DECIMAL = /(?<![\d.])\d+\.(\d{1,2}|\d{4,})(?![\d.])/;
 const GREEK_TOO = new Set(["Fantasy", "Status", "Start", "Spread", "Starts", "Zone", "Final"]);
 
 /** Words in Latin letters a Greek entry may hold besides the agreed terms and the headers. */
-const LATIN_ALLOWED = /^(vs|VS|Elo|IP|RSS|Google|email|Cloudflare|browser|cookies|Final|Four|break|even|Break|Hit|Opp|OREB|DREB|TOV|FT|rate|PIR|scored|allowed|Next|game|Return|Misses|Team|Spread|Above|avg|Q|OT|k|X|Fantasy|fantasy|EuroLeague|Euroleague|Basketball|Challenge|Euro|Hoops|Buy|me|a|coffee|Dunkest|MVP|FPI|USG|TS|eFG|FPT|PPS|GP|Min|Pos|PF|FD|PTS|REB|AST|MIN|Reb|Ast|Stl|Blk|TO|PM|PA|P|M|A|L|W|S|G|F|C|H|OReb|DReb|FTM|FTA|Cr|Δ|Max|pts|Last|average|Defence|position|Consistency)$/;
+const LATIN_ALLOWED = /^(vs|VS|Elo|IP|RSS|Google|YouTube|email|Cloudflare|browser|cookies|Final|Four|break|even|Break|Hit|Opp|OREB|DREB|TOV|FT|rate|PIR|scored|allowed|Next|game|Return|Misses|Team|Spread|Above|avg|Q|OT|k|X|Fantasy|fantasy|EuroLeague|Euroleague|Basketball|Challenge|Euro|Hoops|Buy|me|a|coffee|Dunkest|MVP|FPI|USG|TS|eFG|FPT|PPS|GP|Min|Pos|PF|FD|PTS|REB|AST|MIN|Reb|Ast|Stl|Blk|TO|PM|PA|P|M|A|L|W|S|G|F|C|H|OReb|DReb|FTM|FTA|Cr|Δ|Max|pts|Last|average|Defence|position|Consistency)$/;
 
 describe("the Greek text list", () => {
   it("has every English entry and nothing else", () => {

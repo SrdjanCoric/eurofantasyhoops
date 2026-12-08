@@ -693,8 +693,8 @@ def _site_data(args: argparse.Namespace) -> int:
     from datetime import date, datetime, timezone
     from pathlib import Path
 
-    from . import (accuracy, box_scores, domestic, earlier_seasons, identity, injury_list, news_feed, news_images,
-                   onoff_files, overrides, playbyplay, shot_map, shots, site_data, site_images)
+    from . import (accuracy, box_scores, domestic, earlier_seasons, identity, injury_list, latest_video, news_feed,
+                   news_images, onoff_files, overrides, playbyplay, shot_map, shots, site_data, site_images)
 
     try:
         images = site_images.enabled()
@@ -782,6 +782,8 @@ def _site_data(args: argparse.Namespace) -> int:
     if images:
         saved, failed = site_images.save(files, state, out, lambda line: print(line, file=sys.stderr))
         drawn, not_drawn = news_images.save(files, out, lambda line: print(line, file=sys.stderr))
+    files[latest_video.FILE], video_line = latest_video.build(out, args.previous_video, images=images)
+    console.print(video_line, soft_wrap=True, markup=False)
     site_data.write(files, out)
     per_player = [name for name in files if name.startswith(site_data.PLAYER_FOLDER)]
     per_game = [name for name in files if name.startswith(box_scores.FOLDER)]
@@ -969,6 +971,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", required=True, help="folder to write into; created when missing")
     p.add_argument("--previous-news", help="the news.json the site published last time: a local path or an https "
                    "address; without it the news feed starts a new baseline")
+    p.add_argument("--previous-video", help="the latest-video.json the site published last time: a local path or "
+                   "an https address; its video is kept when YouTube gives no newest video this build")
     p.add_argument("--refresh", type=_refresh_parts, metavar="PARTS",
                    help="download these parts fresh and answer every other read from kept copies however "
                    f"old; comma-separated, of: {', '.join(REFRESH_PARTS)}. With injuries, exits 1 and "

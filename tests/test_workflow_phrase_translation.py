@@ -40,13 +40,13 @@ def _script(name: str) -> str:
     return "\n".join(line[10:] for line in lines[start + 1 :] if not line.lstrip().startswith("#"))
 
 
-def test_a_call_may_pass_the_token_as_a_fifth_optional_secret():
+def test_a_call_may_pass_the_token_as_the_last_optional_secret():
     on = deploy._section("on")
     call = on[on.index("  workflow_call:") + 1 : on.index("  workflow_dispatch:")]
     secrets = call[call.index("    secrets:") + 1 :]
 
     keys = deploy._keys(secrets, 6)
-    assert set(keys[:4]) == deploy.SECRETS and keys[4:] == [TOKEN]
+    assert set(keys[:4]) == deploy.SECRETS and keys[4:] == ["YOUTUBE_API_KEY", TOKEN]
     assert secrets[secrets.index(f"      {TOKEN}:") + 1].strip() == "required: false"
 
 

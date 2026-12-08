@@ -587,6 +587,34 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .pvcard .list{margin-bottom:10px}
 }
 
+/* ---------- dashboard Latest video (components/LatestVideo; the owner's mock-ups 2b on desktop, 2a on phones) ----------
+   One markup: on desktop a full-width 16:9 cover with a play badge and a length chip, the title under
+   it and Watch at the foot; on phones a compact row with a small cover on the left and Watch in the
+   top right. The cover fills its frame, centred, so a Short's tall picture inside a wide one still fits. */
+.vidcard{display:flex;flex-direction:column;color:var(--ink)}
+.vidcard .vid-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vidcard .vid-cover{position:relative;display:block;flex:none;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--tile);box-shadow:var(--sh-chip)}
+.vidcard .vid-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.vidcard .vid-play{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pcard-shade);color:var(--pcard-ink)}
+.vidcard .vid-play svg{width:15px;height:15px;margin-left:2px}
+.vidcard .vid-len{position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:7px;background:var(--pcard-shade);color:var(--pcard-ink);font-size:var(--fs-note);font-weight:700;font-variant-numeric:tabular-nums}
+.vidcard .vid-txt{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vidcard .vid-title{font-size:var(--fs-title);font-weight:700;letter-spacing:-.2px;line-height:1.3;overflow-wrap:anywhere}
+.vidcard .vid-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vidcard .vid-meta{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-note);font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}
+.vidcard .vid-meta svg{width:15px;height:15px;flex:none}
+.vidcard .vid-watch{display:inline-flex;align-items:center;font-size:var(--fs-row);font-weight:700;color:var(--accent-text);white-space:nowrap}
+.vidcard .ch .vid-watch{display:none}
+@media (max-width:720px){
+  .topgrid>.stack>.vidcard{order:-3}
+  .vidcard .vid-body{flex-direction:row;align-items:center;gap:12px}
+  .vidcard .vid-cover{width:112px;border-radius:10px}
+  .vidcard .vid-play,.vidcard .vid-len{display:none}
+  .vidcard .vid-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .vidcard .ch .vid-watch{display:inline-flex}
+  .vidcard .vid-foot .vid-watch{display:none}
+}
+
 /* ---------- dashboard all-players table (components/AllPlayersTable; mock-up #players-section) ----------
    The table scrolls sideways in its card with the Player column pinned. On a phone the Player
    column has a set width (the phone players tables rule, further down) and the tags wrap under the name. */

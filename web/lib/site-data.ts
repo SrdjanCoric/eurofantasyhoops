@@ -774,6 +774,20 @@ export type NewsItem = {
 };
 /** news.json: the feed of injury status changes, newest first. Its `statuses` are only read by the next export. */
 export type NewsData = { generated_at: string; items: NewsItem[] };
+/** The video the dashboard's Latest video card shows (see latest-video.schema.json). */
+export type LatestVideo = {
+  id: string;
+  /** As published; shown as written in every language. */
+  title: string;
+  published_at: string;
+  length_seconds: number;
+  /** The watch page, https://www.youtube.com/watch?v=<id>. */
+  url: string;
+  /** The cover saved beside the data files: images/latest-video/<id>.jpg. */
+  cover: string;
+};
+/** latest-video.json: null when there is no card. */
+export type LatestVideoData = { video: LatestVideo | null };
 export type SiteData = {
   meta: Meta;
   clubs: Club[];
@@ -803,6 +817,7 @@ export type SiteData = {
   headToHead: HeadToHeadData;
   domestic: DomesticData;
   news: NewsData;
+  latestVideo: LatestVideoData;
 };
 
 /** Folders of single files kept apart from the public ones (member/compare.json): each schema in the
@@ -951,5 +966,6 @@ export function readSiteData(dataDir: string = siteDataDir()): SiteData {
     headToHead: read("head-to-head.json") as HeadToHeadData,
     domestic: read("domestic.json") as DomesticData,
     news: read("news.json") as NewsData,
+    latestVideo: read("latest-video.json") as LatestVideoData,
   };
 }

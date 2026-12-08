@@ -125,7 +125,7 @@ def test_a_push_deploys_nothing_only_when_every_file_is_documentation(changed, s
     assert all(any(p.match(path) for p in patterns) for path in changed) is skipped
 
 
-def test_a_call_declares_refresh_and_ref_and_requires_exactly_the_four_secrets_and_allows_the_claude_token():
+def test_a_call_declares_refresh_and_ref_and_requires_exactly_the_four_secrets_and_allows_the_youtube_key_and_claude_token():
     on = _section("on")
     call = on[on.index("  workflow_call:") + 1 : on.index("  workflow_dispatch:")]
     inputs = call[call.index("    inputs:") + 1 : call.index("    secrets:")]
@@ -133,8 +133,8 @@ def test_a_call_declares_refresh_and_ref_and_requires_exactly_the_four_secrets_a
 
     assert _keys(inputs, 6) == ["refresh", "ref"]
     assert [line.strip() for line in inputs if "default:" in line] == ['default: ""', 'default: ""']
-    assert set(_keys(secrets, 6)) == SECRETS | {"CLAUDE_CODE_OAUTH_TOKEN"} and len(_keys(secrets, 6)) == 5
-    assert [line.strip() for line in secrets if "required" in line] == ["required: true"] * 4 + ["required: false"]
+    assert set(_keys(secrets, 6)) == SECRETS | {"YOUTUBE_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN"} and len(_keys(secrets, 6)) == 6
+    assert [line.strip() for line in secrets if "required" in line] == ["required: true"] * 4 + ["required: false"] * 2
 
 
 def test_the_deploy_job_has_no_condition_of_its_own():
@@ -216,6 +216,7 @@ def test_each_secret_reaches_only_its_step():
     }
 
     assert {name: found for name, found in where.items() if found} == {
+        "2. Build the site data": {"YOUTUBE_API_KEY"},
         "3. Build the site": {"NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"},
         "5. Upload to Cloudflare Pages": {"CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"},
         "Translate new injury wording": {"CLAUDE_CODE_OAUTH_TOKEN"},

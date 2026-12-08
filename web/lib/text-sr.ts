@@ -51,6 +51,7 @@ export const SR = {
   "footer.tipLead": "Besplatno, bez reklama, pravi ga jedan navijač.",
   "footer.tip": "{lead} Ako vam sajt pomaže u fantasy igri, možete se zahvaliti kafom.",
   "footer.followX": "Pratite {handle} na X-u",
+  "footer.youtube": "Gledajte {handle} na YouTube-u",
   "footer.rss": "RSS promena statusa",
   "footer.pages": "Stranice",
   "footer.site": "Sajt",
@@ -131,6 +132,10 @@ export const SR = {
   // Round cards
   "rounds.playerOfRound": "Igrač kola",
   "rounds.seasonBest": "Najveći PIR u sezoni",
+  "video.latest": "Najnoviji video",
+  "video.watch": "Pogledajte →",
+  "video.label": "Najnoviji video na YouTube-u: {title}",
+  "video.meta": "{length} · YouTube",
   "rounds.perGame": "po utakmici",
   "rounds.perGameMin": "po utakmici · {minimum}",
   "rounds.inNumbers": "Kolo u brojkama",
@@ -1848,7 +1853,7 @@ export { ENGLISH_LABELS };
  * English (tests/language-sr.test.tsx).
  */
 export const SAME_AS_ENGLISH: readonly TextKey[] = [
-  "meta.titled", "injury.status", "rounds.boxLine", "rounds.lead", "leaders.pir", "leaders.pm",
+  "meta.titled", "video.meta", "injury.status", "rounds.boxLine", "rounds.lead", "leaders.pir", "leaders.pm",
   "standings.pct", "standings.diff", "players.nextAway", "col.min", "col.pir", "col.reb", "col.oreb",
   "col.dreb", "col.ast", "col.stl", "col.blk", "col.to", "col.m2", "col.a2", "col.p2", "col.m3", "col.a3",
   "col.p3", "col.ftm", "col.fta", "col.ftp", "col.ts", "col.efg", "col.fpi", "col.usg", "col.minp", "col.help",

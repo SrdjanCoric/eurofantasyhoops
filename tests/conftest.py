@@ -24,6 +24,12 @@ def no_fantasy_game_token(monkeypatch, tmp_path_factory):
 
 
 @pytest.fixture(autouse=True)
+def no_youtube_key(monkeypatch):
+    """Hide a real ``YOUTUBE_API_KEY``, so no export asks YouTube unless the test sets a key itself."""
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+
+
+@pytest.fixture(autouse=True)
 def no_request_spacing(monkeypatch):
     """Requests to a fake site go out at once; ``test_http`` sets the spacing it checks."""
     monkeypatch.setattr(config, "REQUEST_SPACING", 0)

@@ -52,6 +52,7 @@ describe("the dashboard's WebSite", () => {
       description: "Stats, form, prices and injuries for EuroLeague fantasy managers. Updated after every game.",
       inLanguage: "en",
       dateModified: UPDATED,
+      sameAs: ["https://x.com/EFHoops", "https://www.youtube.com/@EFHoops"],
       potentialAction: {
         "@type": "SearchAction",
         target: { "@type": "EntryPoint", urlTemplate: `${SITE}/?q={search_term_string}` },
