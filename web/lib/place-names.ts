@@ -125,7 +125,68 @@ const ES_PLACES: Record<string, string> = {
   Valencia: "Valencia",
 };
 
-const PLACES: Partial<Record<Lang, Record<string, string>>> = { es: ES_PLACES, sr: SR_PLACES };
+/** Greek names for every country and city the data holds today. */
+const EL_PLACES: Record<string, string> = {
+  // Countries
+  Angola: "Αγκόλα",
+  Australia: "Αυστραλία",
+  Bahamas: "Μπαχάμες",
+  "Bosnia and Herzegovina": "Βοσνία-Ερζεγοβίνη",
+  Brazil: "Βραζιλία",
+  Bulgaria: "Βουλγαρία",
+  "Cabo Verde": "Πράσινο Ακρωτήριο",
+  Cameroon: "Καμερούν",
+  Canada: "Καναδάς",
+  Chile: "Χιλή",
+  Croatia: "Κροατία",
+  "Czech Republic": "Τσεχία",
+  Denmark: "Δανία",
+  "Dominican Republic": "Δομινικανή Δημοκρατία",
+  Finland: "Φινλανδία",
+  France: "Γαλλία",
+  Gabon: "Γκαμπόν",
+  Georgia: "Γεωργία",
+  Germany: "Γερμανία",
+  Greece: "Ελλάδα",
+  Guinea: "Γουινέα",
+  Hungary: "Ουγγαρία",
+  Ireland: "Ιρλανδία",
+  Israel: "Ισραήλ",
+  Italy: "Ιταλία",
+  Latvia: "Λετονία",
+  Lithuania: "Λιθουανία",
+  Mali: "Μάλι",
+  Montenegro: "Μαυροβούνιο",
+  Nigeria: "Νιγηρία",
+  "North Macedonia": "Βόρεια Μακεδονία",
+  Poland: "Πολωνία",
+  Senegal: "Σενεγάλη",
+  Serbia: "Σερβία",
+  Slovakia: "Σλοβακία",
+  Slovenia: "Σλοβενία",
+  "South Sudan": "Νότιο Σουδάν",
+  Spain: "Ισπανία",
+  Sweden: "Σουηδία",
+  Turkiye: "Τουρκία",
+  Ukraine: "Ουκρανία",
+  "United Arab Emirates": "Ηνωμένα Αραβικά Εμιράτα",
+  "United Kingdom": "Ηνωμένο Βασίλειο",
+  "United States of America": "ΗΠΑ",
+  // Cities
+  Barcelona: "Βαρκελώνη",
+  Belgrade: "Βελιγράδι",
+  Bologna: "Μπολόνια",
+  Dubai: "Ντουμπάι",
+  Istanbul: "Κωνσταντινούπολη",
+  Kaunas: "Κάουνας",
+  Madrid: "Μαδρίτη",
+  Munich: "Μόναχο",
+  Paris: "Παρίσι",
+  Piraeus: "Πειραιάς",
+  Valencia: "Βαλένθια",
+};
+
+const PLACES: Partial<Record<Lang, Record<string, string>>> = { es: ES_PLACES, sr: SR_PLACES, el: EL_PLACES };
 
 /** A country or city from the data in `lang`: "Francuska" for "France" in Serbian; the data's own name otherwise. */
 export const placeName = (name: string, lang: Lang = SITE_LANG): string => PLACES[lang]?.[name] ?? name;

@@ -12,11 +12,11 @@ export type Lang = (typeof LANGS)[number];
 export const LOCALE: Record<Lang, string> = { en: "en-GB", es: "es-ES", sr: "sr-Latn-RS", el: "el-GR" };
 
 /** The languages built so far, English first: the language menu lists these and only these. */
-export const SITE_LANGS = ["en", "es", "sr"] as const satisfies readonly Lang[];
+export const SITE_LANGS = ["en", "es", "sr", "el"] as const satisfies readonly Lang[];
 export type SiteLang = (typeof SITE_LANGS)[number];
 
 /** Each finished language's name in its own words, as the language menu shows it. */
-export const LANG_NAMES: Record<SiteLang, string> = { en: "English", es: "Español", sr: "Srpski" };
+export const LANG_NAMES: Record<SiteLang, string> = { en: "English", es: "Español", sr: "Srpski", el: "Ελληνικά" };
 
 function readLang(value: string | undefined): SiteLang {
   if (value === undefined || value === "") return "en";

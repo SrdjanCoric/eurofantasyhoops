@@ -4,6 +4,8 @@
 // this build writes (lib/language.ts); `makeText` reads any language's list. Plain functions: the
 // build scripts that write page titles and descriptions run this under Node too.
 import { LOCALE, SITE_LANG, type Lang, type SiteLang } from "./language.ts";
+import { greekArticles } from "./club-in-sentence.ts";
+import { EL } from "./text-el.ts";
 import { EN } from "./text-en.ts";
 import { ES } from "./text-es.ts";
 import { SR } from "./text-sr.ts";
@@ -75,7 +77,7 @@ export function makeText(lang: Lang, list: TextList) {
     const text = pick(key, params).replace(HOLE, (_, name: string) => String(value(key, params, name)));
     if (lang === "en") return text;
     const dotted = text.replace(YEAR_DOT, "$1");
-    return lang === "es" ? contract(dotted) : dotted;
+    return lang === "es" ? contract(dotted) : lang === "el" ? greekArticles(dotted) : dotted;
   }
 
   /**
@@ -98,7 +100,7 @@ export function makeText(lang: Lang, list: TextList) {
 }
 
 /** Every finished language's text list. */
-export const TEXT_LISTS: Record<SiteLang, TextList> = { en: EN, es: ES, sr: SR };
+export const TEXT_LISTS: Record<SiteLang, TextList> = { en: EN, es: ES, sr: SR, el: EL };
 
 const built = makeText(SITE_LANG, TEXT_LISTS[SITE_LANG]);
 

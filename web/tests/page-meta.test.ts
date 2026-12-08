@@ -29,7 +29,7 @@ function expected(title: string, description: string, route: string) {
     title,
     description,
     // The same page in every finished language, and English for any other.
-    alternates: { canonical: url, languages: { en: url, es: `https://eurofantasyhoops.com/es${route}`, sr: `https://eurofantasyhoops.com/sr${route}`, "x-default": url } },
+    alternates: { canonical: url, languages: { en: url, es: `https://eurofantasyhoops.com/es${route}`, sr: `https://eurofantasyhoops.com/sr${route}`, el: `https://eurofantasyhoops.com/el${route}`, "x-default": url } },
     openGraph: { title, description, url, type: "website", siteName: "Euro Fantasy Hoops", images: [SHARE] },
     twitter: { card: "summary_large_image" },
   };

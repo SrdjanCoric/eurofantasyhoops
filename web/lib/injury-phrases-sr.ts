@@ -1,9 +1,11 @@
 // The sources' own injury wording ("Knee discomfort", "Left ankle sprain") in Serbian, reviewed by
-// hand, and the lookup every language uses (Spanish keeps its list in lib/injury-phrases-es). Every
+// hand, and the lookup every language uses (Spanish and Greek keep their lists in lib/injury-phrases-es
+// and lib/injury-phrases-el). Every
 // phrase a Serbian page showed as the source wrote it is here; a phrase not listed still shows as
 // written. Keys are the English phrase as `phraseKey` writes it (lower case, single spaces,
 // no full stop); values are lower case, and the caller capitalises one that starts a sentence.
 // Latin script, ekavian; left/right are levo/desno.
+import { INJURY_PHRASES_EL } from "./injury-phrases-el.ts";
 import { INJURY_PHRASES_ES } from "./injury-phrases-es.ts";
 import type { Lang } from "./language.ts";
 
@@ -37,7 +39,7 @@ export const phraseKey = (text: string) =>
     .replace(/\.$/, "");
 
 /** Each translated language's reviewed phrase list. */
-const PHRASES: Partial<Record<Lang, Readonly<Record<string, string>>>> = { es: INJURY_PHRASES_ES, sr: INJURY_PHRASES_SR };
+const PHRASES: Partial<Record<Lang, Readonly<Record<string, string>>>> = { es: INJURY_PHRASES_ES, sr: INJURY_PHRASES_SR, el: INJURY_PHRASES_EL };
 
 /** The phrase in the page's language, lower case; null when English or when the list lacks it. */
 export function translatedPhrase(text: string, lang: Lang): string | null {

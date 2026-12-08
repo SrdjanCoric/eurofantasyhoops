@@ -51,11 +51,13 @@ const SMALL_WORDS: Record<SiteLang, Set<string>> = {
   en: new Set(["a", "an", "the", "his", "he", "him", "of", "in", "on", "per", "for", "over", "this", "that", "it", "is", "and", "or", "to"]),
   es: new Set(["a", "al", "de", "del", "el", "la", "los", "las", "lo", "un", "una", "su", "sus", "en", "por", "para", "con", "que", "y", "o", "es", "se", "ha", "le", "cada", "esta", "este"]),
   sr: new Set(["i", "u", "na", "po", "za", "od", "do", "s", "sa", "iz", "je", "se", "koji", "koja", "koje", "njegov", "njegova", "njegove", "njegovih", "ovoj", "ovom", "svaki", "svaku", "svakih"]),
+  el: new Set(["ο", "η", "το", "οι", "τα", "του", "της", "των", "τον", "την", "τη", "τους", "τις", "σε", "στο", "στη", "στην", "στον", "στα", "στους", "στις", "με", "για", "από", "και", "ή", "ένα", "μια", "μία", "ανά", "που", "είναι", "κάθε", "αυτή", "αυτό", "όταν"]),
 };
 const NUMBER_WORDS: Record<SiteLang, Record<string, string>> = {
   en: { one: "1", two: "2", three: "3", four: "4", five: "5" },
   es: { uno: "1", una: "1", dos: "2", tres: "3", cuatro: "4", cinco: "5" },
   sr: { jedan: "1", jedna: "1", dva: "2", dve: "2", tri: "3", četiri: "4", pet: "5" },
+  el: { ένα: "1", ένας: "1", μία: "1", μια: "1", δύο: "2", τρία: "3", τρεις: "3", τέσσερα: "4", τέσσερις: "4", πέντε: "5" },
 };
 
 /**

@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import RoundRoute from "@/app/(site)/round/[n]/page";
 import { checkHtml, FOOTER_LINE } from "@/lib/check-html";
 import { pastRoundMeta } from "@/lib/page-meta";
+import { EL } from "@/lib/text-el";
 import { ES } from "@/lib/text-es";
 import { SR } from "@/lib/text-sr";
 import { sampleData } from "./standings-helpers";
@@ -35,8 +36,8 @@ type Page = {
 
 /** The page at `canonical` in English and Serbian, English as x-default, as Next writes them from the page metadata. */
 function languageLinks(canonical: string): string[] {
-  const route = canonical.slice(SITE.length).replace(/^\/(es|sr)\//, "/");
-  const at = { en: `${SITE}${route}`, es: `${SITE}/es${route}`, sr: `${SITE}/sr${route}`, "x-default": `${SITE}${route}` };
+  const route = canonical.slice(SITE.length).replace(/^\/(es|sr|el)\//, "/");
+  const at = { en: `${SITE}${route}`, es: `${SITE}/es${route}`, sr: `${SITE}/sr${route}`, el: `${SITE}/el${route}`, "x-default": `${SITE}${route}` };
   return Object.entries(at).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}"/>`);
 }
 
@@ -376,7 +377,7 @@ describe("check:html fails, naming the file and the rule", () => {
 });
 
 /** Another language's build of `goodPages`, as Next writes it under <lang>/: its lang, footer, titles and links. */
-function translatedPages(lang: "es" | "sr", list: typeof SR | typeof ES, titles: Record<string, string>, compare: string): Record<string, Page> {
+function translatedPages(lang: "es" | "sr" | "el", list: typeof SR | typeof ES | typeof EL, titles: Record<string, string>, compare: string): Record<string, Page> {
   const toLang = (url: string) => url.replace(SITE, `${SITE}/${lang}`);
   return Object.fromEntries(
     Object.entries(goodPages()).map(([file, p]) => [
@@ -420,6 +421,19 @@ const spanishPages = () =>
       "match/E2026-2/index.html": "Dubai – Real Madrid: jornada 1",
     },
     "<p>Elige hasta cuatro jugadores.</p>",
+  );
+
+/** The Greek build of `goodPages`, as Next writes it under el/: Greek lang, footer, titles and links. */
+const greekPages = () =>
+  translatedPages(
+    "el",
+    EL,
+    {
+      "player/moses-wright/index.html": "Moses Wright: στατιστικά fantasy, τιμή και φόρμα",
+      "player/nemo-nobody/index.html": "Nemo Nobody: στατιστικά fantasy, τιμή και φόρμα",
+      "match/E2026-2/index.html": "Dubai – Real Madrid: αγωνιστική 1",
+    },
+    "<p>Επιλέξτε έως τέσσερις παίκτες.</p>",
   );
 
 const SR_ROUTES = SITEMAP_ROUTES.map((r) => `/sr${r}`);
@@ -494,6 +508,7 @@ describe("check:html on the pages of every language", () => {
       ["sr/injuries/index.html", 'has no hreflang="en" link'],
       ["sr/injuries/index.html", 'has no hreflang="es" link'],
       ["sr/injuries/index.html", 'has no hreflang="sr" link'],
+      ["sr/injuries/index.html", 'has no hreflang="el" link'],
       ["sr/injuries/index.html", 'has no hreflang="x-default" link'],
     ]);
   });
@@ -514,6 +529,24 @@ describe("check:html on the pages of every language", () => {
       ["es/injuries/index.html", "lang"],
       ["es/player/moses-wright/index.html", "main content"],
       ["es/prices/index.html", "footer line"],
+    ]);
+  });
+
+  it("passes English, Spanish, Serbian and Greek pages together, each held to its own language's words", async () => {
+    const routes = [...SITEMAP_ROUTES, ...SITEMAP_ROUTES.map((r) => `/es${r}`), ...SR_ROUTES, ...SITEMAP_ROUTES.map((r) => `/el${r}`)];
+    expect(await checkHtml(build({ ...bothLanguages(), ...spanishPages(), ...greekPages() }, routes))).toEqual([]);
+  });
+
+  it("fails a Greek page that does not say lang=el, shows the English footer line or keeps the English title", async () => {
+    const el = greekPages();
+    el["el/injuries/index.html"].lang = "en";
+    el["el/prices/index.html"].footer = LEGAL;
+    el["el/player/moses-wright/index.html"].title = `Moses Wright fantasy stats, price and form${SUFFIX}`;
+    const routes = [...SITEMAP_ROUTES, ...SITEMAP_ROUTES.map((r) => `/es${r}`), ...SR_ROUTES, ...SITEMAP_ROUTES.map((r) => `/el${r}`)];
+    expect(await failures(build({ ...bothLanguages(), ...spanishPages(), ...el }, routes))).toEqual([
+      ["el/injuries/index.html", "lang"],
+      ["el/player/moses-wright/index.html", "main content"],
+      ["el/prices/index.html", "footer line"],
     ]);
   });
 

@@ -6,8 +6,9 @@ import { MEANINGS } from "@/lib/injury-page";
 import { t } from "@/lib/text";
 import { LOCALE, SITE_LANG } from "@/lib/language";
 
-/** A status's meaning after the colon: Spanish starts it in lower case ("Baja: no jugará."). */
-const afterColon = (meaning: string) => (SITE_LANG === "es" ? meaning.charAt(0).toLocaleLowerCase(LOCALE.es) + meaning.slice(1) : meaning);
+/** A status's meaning after the colon: Spanish and Greek start it in lower case ("Baja: no jugará.", "Εκτός: δεν θα παίξει."). */
+const afterColon = (meaning: string) =>
+  SITE_LANG === "es" || SITE_LANG === "el" ? meaning.charAt(0).toLocaleLowerCase(LOCALE[SITE_LANG]) + meaning.slice(1) : meaning;
 
 export type AboutNote = { id: string; title: string; sentences: string[] };
 

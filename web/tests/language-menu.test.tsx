@@ -25,11 +25,12 @@ afterEach(() => {
 describe("the language menu", () => {
   it("lists English and every finished language, each opening this same page in that language", () => {
     const { container } = render(<LanguageMenu />);
-    expect(SITE_LANGS).toEqual(["en", "es", "sr"]);
+    expect(SITE_LANGS).toEqual(["en", "es", "sr", "el"]);
     expect(linksOf(container)).toEqual([
       ["English", "/player/moses-wright/", "en"],
       ["Español", "/es/player/moses-wright/", "es"],
       ["Srpski", "/sr/player/moses-wright/", "sr"],
+      ["Ελληνικά", "/el/player/moses-wright/", "el"],
     ]);
     expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "true");
     expect(screen.getByRole("link", { name: "Srpski" })).not.toHaveAttribute("aria-current");
@@ -39,13 +40,13 @@ describe("the language menu", () => {
   it("adds the closing slash the site's paths carry", () => {
     nav.pathname = "/injuries";
     const { container } = render(<LanguageMenu />);
-    expect(linksOf(container).map(([, href]) => href)).toEqual(["/injuries/", "/es/injuries/", "/sr/injuries/"]);
+    expect(linksOf(container).map(([, href]) => href)).toEqual(["/injuries/", "/es/injuries/", "/sr/injuries/", "/el/injuries/"]);
   });
 
   it("on the not-found page links each language's dashboard, never an address that does not exist", () => {
     nav.pathname = "/no-such-page/";
     const { container } = render(<LanguageMenu home />);
-    expect(linksOf(container).map(([, href]) => href)).toEqual(["/", "/es/", "/sr/"]);
+    expect(linksOf(container).map(([, href]) => href)).toEqual(["/", "/es/", "/sr/", "/el/"]);
   });
 
   it("in the Serbian build reads the path without its /sr prefix and marks Serbian as the current language", async () => {
@@ -58,6 +59,7 @@ describe("the language menu", () => {
       ["English", "/club/bas/", "en"],
       ["Español", "/es/club/bas/", "es"],
       ["Srpski", "/sr/club/bas/", "sr"],
+      ["Ελληνικά", "/el/club/bas/", "el"],
     ]);
     expect(within(container).getByRole("link", { name: "Srpski" })).toHaveAttribute("aria-current", "true");
     expect(container.querySelector("summary")).toHaveAttribute("aria-label", "Jezik");
@@ -73,11 +75,30 @@ describe("the language menu", () => {
       ["English", "/injuries/", "en"],
       ["Español", "/es/injuries/", "es"],
       ["Srpski", "/sr/injuries/", "sr"],
+      ["Ελληνικά", "/el/injuries/", "el"],
     ]);
     expect(within(container).getByRole("link", { name: "Español" })).toHaveAttribute("aria-current", "true");
     expect(within(container).getByRole("link", { name: "English" })).not.toHaveAttribute("aria-current");
     expect(container.querySelector("summary")).toHaveAttribute("aria-label", "Idioma");
     expect(container.querySelector("summary")?.textContent).toBe("ES");
+  });
+
+  it("in the Greek build reads the path without its /el prefix, shows EL and marks Greek as the current language", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "el");
+    vi.resetModules();
+    const Menu = (await import("@/components/LanguageMenu")).default as ComponentType;
+    nav.pathname = "/player/moses-wright/";
+    const { container } = render(<Menu />);
+    expect(linksOf(container)).toEqual([
+      ["English", "/player/moses-wright/", "en"],
+      ["Español", "/es/player/moses-wright/", "es"],
+      ["Srpski", "/sr/player/moses-wright/", "sr"],
+      ["Ελληνικά", "/el/player/moses-wright/", "el"],
+    ]);
+    expect(within(container).getByRole("link", { name: "Ελληνικά" })).toHaveAttribute("aria-current", "true");
+    expect(within(container).getByRole("link", { name: "English" })).not.toHaveAttribute("aria-current");
+    expect(container.querySelector("summary")).toHaveAttribute("aria-label", "Γλώσσα");
+    expect(container.querySelector("summary")?.textContent).toBe("EL");
   });
 
   it("is plain links: no redirect, and nothing is saved in the browser when it is opened or used", () => {
@@ -104,7 +125,7 @@ describe("the language menu", () => {
 });
 
 describe("telling search engines about every language", () => {
-  it("says the page's language in <html lang>: en in the English build, es and sr in the Spanish and Serbian builds", async () => {
+  it("says the page's language in <html lang>: en in the English build, es, sr and el in the Spanish, Serbian and Greek builds", async () => {
     const english = (await import("@/app/(site)/layout")).default as (props: { children: ReactNode }) => ReactNode;
     expect(renderToStaticMarkup(<>{english({ children: null })}</>)).toMatch(/^<html lang="en"/);
     vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "sr");
@@ -115,13 +136,17 @@ describe("telling search engines about every language", () => {
     vi.resetModules();
     const spanish = (await import("@/app/(site)/layout")).default as (props: { children: ReactNode }) => ReactNode;
     expect(renderToStaticMarkup(<>{spanish({ children: null })}</>)).toMatch(/^<html lang="es"/);
+    vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "el");
+    vi.resetModules();
+    const greek = (await import("@/app/(site)/layout")).default as (props: { children: ReactNode }) => ReactNode;
+    expect(renderToStaticMarkup(<>{greek({ children: null })}</>)).toMatch(/^<html lang="el"/);
   });
 
   it("links each page to the same page in every finished language, with English as x-default", async () => {
     const meta = pageMetadata({ title: "T", description: "D", path: "/club/bas/" });
     expect(meta.alternates).toEqual({
       canonical: `${SITE}/club/bas/`,
-      languages: { en: `${SITE}/club/bas/`, es: `${SITE}/es/club/bas/`, sr: `${SITE}/sr/club/bas/`, "x-default": `${SITE}/club/bas/` },
+      languages: { en: `${SITE}/club/bas/`, es: `${SITE}/es/club/bas/`, sr: `${SITE}/sr/club/bas/`, el: `${SITE}/el/club/bas/`, "x-default": `${SITE}/club/bas/` },
     });
     vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "sr");
     vi.resetModules();
@@ -135,6 +160,11 @@ describe("telling search engines about every language", () => {
     const spanish = (await import("@/lib/page-meta")).pageMetadata({ title: "T", description: "D", path: "/club/bas/" });
     expect(spanish.alternates?.canonical).toBe(`${SITE}/es/club/bas/`);
     expect(spanish.alternates?.languages).toEqual(meta.alternates?.languages);
+    vi.stubEnv("NEXT_PUBLIC_SITE_LANG", "el");
+    vi.resetModules();
+    const greek = (await import("@/lib/page-meta")).pageMetadata({ title: "T", description: "D", path: "/club/bas/" });
+    expect(greek.alternates?.canonical).toBe(`${SITE}/el/club/bas/`);
+    expect(greek.alternates?.languages).toEqual(meta.alternates?.languages);
   });
 
   it("lists every language version in the sitemap, each with its other languages", () => {
@@ -145,13 +175,15 @@ describe("telling search engines about every language", () => {
     expect(urls).toContain(`${SITE}/sr/`);
     expect(urls).toContain(`${SITE}/es/injuries/`);
     expect(urls).toContain(`${SITE}/es/`);
-    expect(urls.filter((u) => u.startsWith(`${SITE}/sr/`))).toHaveLength(urls.length / 3);
-    expect(urls.filter((u) => u.startsWith(`${SITE}/es/`))).toHaveLength(urls.length / 3);
+    expect(urls).toContain(`${SITE}/el/injuries/`);
+    expect(urls).toContain(`${SITE}/el/`);
+    for (const lang of ["es", "sr", "el"]) expect(urls.filter((u) => u.startsWith(`${SITE}/${lang}/`))).toHaveLength(urls.length / 4);
     const serbian = entries.find((e) => e.url === `${SITE}/sr/player/moses-wright/`);
     expect(serbian?.alternates?.languages).toEqual({
       en: pageUrl("/player/moses-wright/", "en"),
       es: pageUrl("/player/moses-wright/", "es"),
       sr: pageUrl("/player/moses-wright/", "sr"),
+      el: pageUrl("/player/moses-wright/", "el"),
       "x-default": pageUrl("/player/moses-wright/", "en"),
     });
   });
