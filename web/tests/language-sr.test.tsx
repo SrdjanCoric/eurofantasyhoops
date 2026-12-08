@@ -361,6 +361,11 @@ describe("the Serbian pages", () => {
     }
   });
 
+  it("title the header's form squares with the games there were, with the singular for one", async () => {
+    const { formBefore } = await import("@/components/MatchHeader");
+    expect([formBefore(1), formBefore(2), formBefore(5)]).toEqual(["Posl. utakmica pre ove", "Posl. 2 pre ove utakmice", "Posl. 5 pre ove utakmice"]);
+  });
+
   it("write a season with a slash, and a credit amount with its decimal in the genitive", async () => {
     const format = await import("@/lib/format-language");
     expect([format.seasonLabelText("2026-27"), format.seasonLabelText("2026-27", "en"), format.seasonLabelText("2026")]).toEqual(["2026/27", "2026-27", "2026"]);

@@ -10,8 +10,8 @@ import { AS_WRITTEN, t, textParts } from "@/lib/text";
 
 const asWritten = { [AS_WRITTEN]: "" };
 
-/** What the header's squares cover: the five games before this one (the Comparison tab's row is the form now). */
-export const FORM_BEFORE = t("match.formBefore", { count: 5 });
+/** What the header's squares cover: the games before this one, as many as there are, up to five (the Comparison tab's row is the form now). */
+export const formBefore = (count: number) => t("match.formBefore", { count });
 
 function Side({ club, right, final }: { club: MatchHeaderProps["home"]; right?: boolean; final: boolean }) {
   return (
@@ -19,9 +19,9 @@ function Side({ club, right, final }: { club: MatchHeaderProps["home"]; right?: 
       <ClubCrest abbreviation={club.abbr} src={club.crest} size="lg" />
       <div>
         <h2>{club.name}</h2>
-        <FormSquares results={club.form} title={FORM_BEFORE} />
+        <FormSquares results={club.form} title={club.form.length > 0 ? formBefore(club.form.length) : undefined} />
         {/* Once played, later games can change the club's form now, so the squares say which games they are. */}
-        {final && club.form.length > 0 && <small className="fcap">{FORM_BEFORE}</small>}
+        {final && club.form.length > 0 && <small className="fcap">{formBefore(club.form.length)}</small>}
       </div>
     </a>
   );

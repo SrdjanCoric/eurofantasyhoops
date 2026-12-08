@@ -288,8 +288,9 @@ describe("the analysis numbers", () => {
     expect(v.column("Min L3")).toEqual(["22.6", "9.0", "9.0"]);
     expect(v.column("FPI")).toEqual(["28.1", "−1.3", "1.0"]);
     expect(v.column("USG%")).toEqual(["30.5", "0.0", "1.0"]);
-    expect(v.column("Δ L3")).toEqual(["+0.9", "−2.0", "+0.0"]);
-    expect(v.column("Diff")).toEqual(["+8.2", "−0.1", "+0.0"]);
+    expect(v.column("Δ L3")).toEqual(["+0.9", "−2.0", "0.0"]);
+    // A value that rounds to zero has no sign.
+    expect(v.column("Diff")).toEqual(["+8.2", "−0.1", "0.0"]);
     expect(v.column("Hit 1×")).toEqual(["75%", "0%", "100%"]);
     expect(v.column("Hit 1.5×")).toEqual(["50%", "0%", "100%"]);
     const tone = (row: number, label: string) => v.cell(row, label).querySelector("span")?.className ?? "";

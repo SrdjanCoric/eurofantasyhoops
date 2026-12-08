@@ -15,6 +15,18 @@ describe("which games the form strips cover", () => {
     expect(upcoming.querySelector(".mhead .tm .fcap")).toBeNull();
   });
 
+  it("counts only the games there were before an early-round game, with the singular for one and no title for none", () => {
+    const props = matchProps(FINAL);
+    const early = { ...props, header: { ...props.header, home: { ...props.header.home, form: props.header.home.form.slice(0, 2) }, away: { ...props.header.away, form: props.header.away.form.slice(0, 1) } } };
+    const page = builtMatch(early);
+    expect([...page.querySelectorAll(".mhead .tm .form")].map((s) => s.getAttribute("title"))).toEqual(["Last 2 before this game", "Last game before this one"]);
+    expect([...page.querySelectorAll(".mhead .tm .fcap")].map((c) => text(c))).toEqual(["Last 2 before this game", "Last game before this one"]);
+    const none = { ...props, header: { ...props.header, home: { ...props.header.home, form: [] } } };
+    const first = builtMatch(none);
+    expect(first.querySelector(".mhead .tm .form")?.hasAttribute("title")).toBe(false);
+    expect(first.querySelectorAll(".mhead .tm .fcap")).toHaveLength(1);
+  });
+
   it("calls the Comparison tab's row the form now once the game is played", () => {
     expect(builtMatch(matchProps(FINAL)).body.textContent).toContain("Form now (last 5)");
     const upcoming = builtMatch(matchProps(SCHEDULED)).body.textContent;

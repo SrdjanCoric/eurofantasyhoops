@@ -1538,7 +1538,7 @@ export const SR = {
   "match.tab.h2h": "Međusobni dueli",
   "match.tab.compare": "Poređenje",
   "match.sections": "Odeljci utakmice",
-  "match.formBefore": "Posl. {count} pre ove utakmice",
+  "match.formBefore": { one: "Posl. utakmica pre ove", few: "Posl. {count} pre ove utakmice", other: "Posl. {count} pre ove utakmice" },
   "match.referees": "Sudije: {names}",
   "match.vs": "PROTIV",
 

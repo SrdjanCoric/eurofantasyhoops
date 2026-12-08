@@ -1532,7 +1532,7 @@ export const ES = {
   "match.tab.h2h": "Enfrentamientos directos",
   "match.tab.compare": "Comparación",
   "match.sections": "Secciones del partido",
-  "match.formBefore": "Últimos {count} antes de este partido",
+  "match.formBefore": { one: "Último partido antes de este", other: "Últimos {count} antes de este partido" },
   "match.referees": "Árbitros: {names}",
   "match.vs": "VS",
 

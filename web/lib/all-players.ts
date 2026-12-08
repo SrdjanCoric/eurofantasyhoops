@@ -8,9 +8,8 @@ import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
 import type { AllPlayersRow, PlayerFixture, SiteData } from "@/lib/site-data";
-import { MISSING, decimalText, percentText } from "@/lib/format-language";
+import { MISSING, decimalText, percentText, signedText } from "@/lib/format-language";
 import { glossaryLine } from "@/lib/glossary";
-import { MINUS } from "@/lib/minus";
 import { t, type TextKey } from "@/lib/text";
 import { LOCALE, SITE_LANG, type SiteLang } from "@/lib/language";
 
@@ -523,7 +522,7 @@ export function nextGameText(game: NextGame | null, weekday: (iso: string) => st
 }
 
 /**
- * A number cell as shown: rounded to the column's decimals, always signed for a "signed" column,
+ * A number cell as shown: rounded to the column's decimals, signed away from zero for a "signed" column,
  * a whole percent for a "percent" column, "±" before a "spread" column's number, or a dash when
  * there is no value.
  */
@@ -531,9 +530,8 @@ export function cellText(column: NumberColumn, row: TableRow): string {
   const value = column.value(row);
   if (column.format === "percent") return percentText(value, 0);
   if (column.format === "spread") return value === null ? MISSING : t("compare.spread", { value: decimalText(value, column.decimals) });
-  // A signed cell shows "+0.0" when it rounds to zero, unlike signedText.
-  const shown = decimalText(value, column.decimals);
-  return column.format === "signed" && value !== null && !shown.startsWith(MINUS) ? `+${shown}` : shown;
+  // A signed cell has no sign when it rounds to zero: "0.0", never "+0.0".
+  return column.format === "signed" ? signedText(value, column.decimals) : decimalText(value, column.decimals);
 }
 
 /** The colour of a signed cell: "up-t" above +0.05, "dn-t" below −0.05, "" between or with no value. */

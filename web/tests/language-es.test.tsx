@@ -285,6 +285,19 @@ describe("the Spanish pages", () => {
     }
   });
 
+  it("give a shot zone's rates one decimal each, a round one too, and a zero difference no sign", async () => {
+    const { shotZonesProps } = await import("@/lib/shot-zones");
+    const zone = { zone: "paint", shots: 58, made: 29, share: 87.9, made_pct: 50, points_per_shot: 1, league_points_per_shot: 1.1, versus_league: "below", frequency_percentile: 50, payoff_percentile: 50 } as const;
+    expect(shotZonesProps({ total_shots: 66, placed_shots: 66, points_per_shot: 1, by_zone: [zone] }).zones[0].line).toBe("58 tiros · 87,9\u00a0% de sus tiros · 50,0\u00a0% de acierto");
+    const { signedText } = await import("@/lib/format-language");
+    expect([signedText(0.04), signedText(-0.04), signedText(0.06)]).toEqual(["0,0", "0,0", "+0,1"]);
+  });
+
+  it("title the header's form squares with the games there were, in Spanish", async () => {
+    const { formBefore } = await import("@/components/MatchHeader");
+    expect([formBefore(1), formBefore(2), formBefore(5)]).toEqual(["Último partido antes de este", "Últimos 2 antes de este partido", "Últimos 5 antes de este partido"]);
+  });
+
   it("write the season in the header with the start year in full", async () => {
     const { seasonChip } = await import("@/lib/season");
     expect([seasonChip("E2026"), seasonChip("E2026", "en"), seasonChip("E2026", "sr")]).toEqual(["2026/27", "26/27", "2026/27"]);

@@ -100,12 +100,13 @@ describe("the Shot choice card", () => {
     expect(section.querySelector(".foot")!.textContent).toBe("120 shots this season at 1.21 points each.");
   });
 
+  // A round rate keeps its decimal ("30.0%"), like every other rate in the list.
   it("lists the five zones in order, each with its line, his points per shot coloured by versus_league and the league's", () => {
     const got = card().blocks();
     expect(got.map((b) => [b.name, b.line, b.pps, b.league, b.tone])).toEqual([
       ["At the rim", "29 shots · 24.8% of his shots · 96.6% made", "1.93", "league 1.89", "pps"],
       ["Paint", "56 shots · 47.9% of his shots · 62.5% made", "1.25", "league 1.16", "pps up-t"],
-      ["Mid-range", "20 shots · 17.1% of his shots · 30% made", "0.60", "league 0.77", "pps dn-t"],
+      ["Mid-range", "20 shots · 17.1% of his shots · 30.0% made", "0.60", "league 0.77", "pps dn-t"],
       ["Long two", "0 shots", "—", "league 0.87", "pps"],
       ["Three", "12 shots · 10.3% of his shots · 8.3% made", "0.25", "league 1.07", "pps dn-t"],
     ]);
@@ -134,7 +135,7 @@ describe("the Shot choice card", () => {
   it("reads '1 shot' for a single shot and shows a missing league value as a dash", () => {
     const zones = { ...ZONES, by_zone: ZONES.by_zone.map((z) => (z.zone === "long_two" ? row("long_two", { shots: 1, made: 1, share: 0.9, made_pct: 100, points_per_shot: 2, league_points_per_shot: null }) : z)) };
     const long = card(zones).blocks()[3];
-    expect([long.line, long.pps, long.league]).toEqual(["1 shot · 0.9% of his shots · 100% made", "2.00", "league —"]);
+    expect([long.line, long.pps, long.league]).toEqual(["1 shot · 0.9% of his shots · 100.0% made", "2.00", "league —"]);
   });
 
   it("ends with the closing note", () => {
