@@ -183,7 +183,15 @@ describe("the Splits card", () => {
     const { section } = card(<PlayerSplits {...splitsCardProps(SPLITS, STANDINGS)} />);
     expect(section.querySelector("h2")!.textContent).toBe("Splits home/away · wins/losses");
     expect(section.querySelector(".ch .cs")!.textContent).toBe("PIR · PTS");
-    expect([...section.querySelectorAll("thead th")].map((h) => h.textContent)).toEqual(["Split", "Games", "PIR", "PTS", "FPT"]);
+    const headers = [...section.querySelectorAll("thead tr")];
+    expect(headers.map((r) => [...r.querySelectorAll("th")].map((h) => h.textContent))).toEqual([
+      ["Split", "Games", "PIR", "PTS", "FPT"],
+      ["Split", "Games", "PIR", "PTS", "FPT"],
+    ]);
+    // The second header row only heads the right half on a wide screen: hidden from screen readers.
+    expect(headers[0]!.getAttribute("aria-hidden")).toBeNull();
+    expect(headers[1]!.className).toBe("dup");
+    expect(headers[1]!.getAttribute("aria-hidden")).toBe("true");
     expect(cells(section)).toEqual([
       ["Home", "8", "14.6", "10.9", "15.5"],
       ["Away", "6", "19.2", "16.7", "20.9"],
