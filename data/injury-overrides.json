@@ -164,6 +164,18 @@
       "round": "Round 5",
       "until": "2026-10-14",
       "source": "bebasket.fr (11 Oct)"
+    },
+    {
+      "player": "Theo Maledon",
+      "club": "RMB",
+      "status": "doubtful",
+      "note": "Right hamstring tendinosis; missed Round 15 and the domestic game, but travelling with the team to Paris for Round 16",
+      "round": "Round 16",
+      "until": "2026-12-11",
+      "source": "basketnews (8 Dec)",
+      "source_url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
+      "checked": "2026-12-08",
+      "body_part": "hamstring"
     }
   ]
 }
