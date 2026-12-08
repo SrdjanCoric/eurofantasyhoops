@@ -319,7 +319,11 @@ describe("the Serbian pages", () => {
     const { roundSpan } = await import("@/lib/compare");
     expect(roundSpan([3, 7, 14])).toBe("od K3 do K14");
     expect(t("roundPreview.gamesSpan", { count: 10, span: t("roundPreview.span", { first: "čet 18:45", last: "pet 20:45" }) })).toBe("10 utakmica · od čet 18:45 do pet 20:45");
-    expect(t("injuries.sortLabel", { column: "igrač", way: t("sort.aToZ") })).toBe("igrač (od A do Ž)");
+    expect(t("injuries.sortLabel", { column: "Player", way: t("sort.aToZ") })).toBe("„Player” (od A do Ž)");
+    // The sorted column keeps its English header's capitals, quoted.
+    const { sortLabel, PHONE_SORTS } = await import("@/lib/injury-filters");
+    expect(sortLabel(PHONE_SORTS.find((s) => s.value === "price-down")!.sort!)).toBe("„Price” (od najvećeg)");
+    expect(t("roundPreview.pickAway", { club: "Barcelona" })).toBe("u gostima kod kluba Barcelona");
     const { appliesText } = await import("@/lib/injury-note");
     expect(appliesText({ kind: "expected", round: 16 })).toBe("Očekuje se da igra u 16. kolu");
   });

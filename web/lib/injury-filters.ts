@@ -7,6 +7,7 @@ import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import type { InjuryStatus } from "@/lib/site-data";
 import { shownValue } from "@/lib/minus";
 import { t } from "@/lib/text";
+import { SITE_LANG } from "@/lib/language";
 
 export type QuickView = "" | "next" | "q" | "long";
 export type PriceBand = "" | "lo" | "mid" | "hi";
@@ -141,12 +142,15 @@ export function sortRows(rows: InjuryPageRow[], sort: Exclude<InjurySort, null>)
   return keyed.map((k) => k.row);
 }
 
-/** "Sorted by price (high to low)", "player (A to Z)": the column's heading in lower case as in the mock-up. */
+/**
+ * "Sorted by price (high to low)", "player (A to Z)": English writes the column's heading in lower
+ * case as in the mock-up; other languages quote the heading as the table writes it («Price»).
+ */
 export function sortLabel(sort: Exclude<InjurySort, null>): string {
   const way = isText(sort.col)
     ? t(sort.dir === "ascending" ? "sort.aToZ" : "sort.zToA")
     : t(sort.dir === "ascending" ? "sort.lowToHigh" : "sort.highToLow");
-  return t("injuries.sortLabel", { column: COLUMN_LABELS[COLUMNS[sort.col]].toLowerCase(), way });
+  return t("injuries.sortLabel", { column: SITE_LANG === "en" ? COLUMN_LABELS[COLUMNS[sort.col]].toLowerCase() : COLUMN_LABELS[COLUMNS[sort.col]], way });
 }
 
 const col = (name: (typeof COLUMNS)[number]) => COLUMNS.indexOf(name);

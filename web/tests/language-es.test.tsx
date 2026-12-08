@@ -317,6 +317,19 @@ describe("the Spanish pages", () => {
     expect(standingsCardProps(data, () => null).summary).toMatch(/^(El|La) \S.* lidera con \d/);
   });
 
+  it("quote an English header inside a sentence with its own capitals, and say a pick's away game in words", async () => {
+    const { t } = await import("@/lib/text");
+    const { sortLabel, PHONE_SORTS } = await import("@/lib/injury-filters");
+    const sort = (value: string) => PHONE_SORTS.find((s) => s.value === value)!.sort!;
+    expect(sortLabel(sort("price-down"))).toBe("«Price» (de mayor a menor)");
+    expect(sortLabel(sort("pir-down"))).toBe("«PIR» (de mayor a menor)");
+    expect(t("hint.whatMeans", { label: "FPI" })).toBe("Qué significa «FPI»");
+    expect(ES["players.analysisNote"]).toMatch(/^«\{next5\}» muestra/);
+    const { clubInSentence } = await import("@/lib/club-in-sentence");
+    expect(t("roundPreview.pickAway", { club: clubInSentence("Barcelona") })).toBe("en la pista del Barcelona");
+    expect(t("game.vs", { club: clubInSentence("Virtus") })).toBe("contra la Virtus");
+  });
+
   it("count one game, one club and one missed game in the singular", async () => {
     const { t } = await import("@/lib/text");
     expect([t("player.kpi.highest", { count: 1 }), t("player.kpi.lowest", { count: 10 })]).toEqual(["Más alto (última jornada)", "Más bajo (últimas 10 jornadas)"]);

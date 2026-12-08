@@ -82,7 +82,7 @@ export function pickLists(people: PickPerson[], picks: RoundPicksData, club: (co
       href: localPath(`/player/${p.slug}/`),
       name: p.name,
       club: club(row.club),
-      meta: t("roundPreview.pickMeta", { position: row.position, game: t(row.home ? "game.vs" : "roundPreview.atSign", { club: row.home ? clubInSentence(opponent) : opponent }) }),
+      meta: t("roundPreview.pickMeta", { position: row.position, game: t(row.home ? "game.vs" : "roundPreview.pickAway", { club: clubInSentence(opponent) }) }),
       level: null,
       value,
       caption,

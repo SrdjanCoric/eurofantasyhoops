@@ -1201,6 +1201,8 @@ export const EN = {
   "roundPreview.withOut": "{text} · {out} out",
   "roundPreview.pickMeta": "{position} · {game}",
   "roundPreview.atSign": "@ {club}",
+  // A pick's away game after its position: "@ Barcelona" in English, a phrase where a language says it in words.
+  "roundPreview.pickAway": "@ {club}",
   "roundPreview.noPicksShort": "No picks yet",
   "roundPreview.pickSummary": "{name} {value}",
   "roundPreview.picks.difficulty": "Best player difficulty",
