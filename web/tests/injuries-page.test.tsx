@@ -28,7 +28,7 @@ describe("the header band", () => {
     // Sample: 121 listed; out 38 + doubtful 2 + not in squad 30; expected 7 + game-time decision 3.
     expect(nums(container)).toEqual([
       ["Listed", "121"],
-      ["Out next round", "70"],
+      ["Likely to miss next round", "70"],
       ["Questionable", "10"],
     ]);
   });
@@ -41,21 +41,21 @@ describe("the header band", () => {
     );
     expect(nums(container)).toEqual([
       ["Listed", "7"],
-      ["Out next round", "3"],
+      ["Likely to miss next round", "3"],
       ["Questionable", "2"],
     ]);
   });
 
   it("says which statuses each count and quick view takes in", () => {
     const { q } = renderPage();
-    expect(q(".card.band .inj-groups")).toHaveTextContent(/^Out next round counts Out, Doubtful and Not in squad\.$/);
+    expect(q(".card.band .inj-groups")).toHaveTextContent(/^Likely to miss next round counts Out, Doubtful and Not in squad\.$/);
   });
 
   it("shows 0 for all three counts with no rows", () => {
     const { container } = renderPage(props(only()));
     expect(nums(container)).toEqual([
       ["Listed", "0"],
-      ["Out next round", "0"],
+      ["Likely to miss next round", "0"],
       ["Questionable", "0"],
     ]);
   });
@@ -356,7 +356,7 @@ describe("on a phone", () => {
     const intro = q('[data-fold-id="inj-intro"]')!;
     const toggle = within(intro).getByRole("button");
     expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(toggle.querySelector(".fold-tt")).toHaveTextContent(/^121 listed · 70 out · 10 questionable$/);
+    expect(toggle.querySelector(".fold-tt")).toHaveTextContent(/^121 listed · 70 likely to miss next round · 10 questionable$/);
     expect(toggle.querySelector(".fold-sum")).toHaveTextContent(/^$/);
     expect(intro.querySelector(".fold-body")).not.toBeVisible();
 

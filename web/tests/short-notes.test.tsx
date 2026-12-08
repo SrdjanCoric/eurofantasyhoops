@@ -196,7 +196,7 @@ const MOVED = [
   "Doubtful: Unlikely to play, but there is a chance.",
   "Out: Will not play.",
   "Collected from club announcements and press reports.",
-  "Out next round and the Next round view count Out, Doubtful and Not in squad.",
+  "Likely to miss next round and the Next round view count Out, Doubtful and Not in squad.",
   "Questionable counts Expected and Game-time decision.",
   "Price is in credits.",
   "Next game shows the opponent, home (H) or away (A).",

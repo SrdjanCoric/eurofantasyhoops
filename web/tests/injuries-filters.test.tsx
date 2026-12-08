@@ -178,9 +178,9 @@ describe("the filter row", () => {
     expect(shown(page).main).toEqual([ABALDE]);
   });
 
-  it("has an Out next round chip that keeps Out, Doubtful and Not in squad, on or off", async () => {
+  it("has a Likely to miss next round chip that keeps Out, Doubtful and Not in squad, on or off", async () => {
     const page = renderPage(props(only(...SPREAD)));
-    const chip = button(page, "Out next round");
+    const chip = button(page, "Likely to miss next round");
     await userEvent.click(chip);
     expect(chip).toHaveAttribute("aria-pressed", "true");
     expect(shown(page)).toEqual({ main: set(JACKSON, KONE, SHENGELIA), extra: [MICIC] });
@@ -218,7 +218,7 @@ describe("the filter row", () => {
     expect(shown(page)).toEqual({ main: [], extra: [] });
     await press(page, "All");
     await userEvent.type(page.getByRole("searchbox", { name: "Search by name" }), "tornike");
-    await press(page, "Out next round");
+    await press(page, "Likely to miss next round");
     expect(shown(page)).toEqual({ main: [SHENGELIA], extra: [] });
     await press(page, "Out");
     expect(shown(page)).toEqual({ main: [], extra: [] });
@@ -302,7 +302,7 @@ describe("Reset filters", () => {
   it("shows only while a quick view other than All, a filter or search text is in use", async () => {
     const page = renderPage(props(only(...SPREAD)));
     expect(reset(page)).not.toBeVisible();
-    for (const name of ["Next round", "G", "Out", "10+ cr", "Out next round"]) {
+    for (const name of ["Next round", "G", "Out", "10+ cr", "Likely to miss next round"]) {
       await press(page, name);
       expect(reset(page), name).toBeVisible();
       await press(page, name === "Next round" ? "All" : name);
@@ -327,7 +327,7 @@ describe("Reset filters", () => {
     await press(page, "F");
     await press(page, "Game-time decision");
     await press(page, "10+ cr");
-    await press(page, "Out next round");
+    await press(page, "Likely to miss next round");
     await userEvent.type(page.getByRole("searchbox", { name: "Search by name" }), "x");
     await userEvent.click(reset(page));
 
@@ -357,7 +357,7 @@ describe("on a phone", () => {
     expect(filters).not.toHaveClass("open");
   });
 
-  it("counts club, position, each status, price and Out next round on the Filters button, hiding the badge at zero", async () => {
+  it("counts club, position, each status, price and Likely to miss next round on the Filters button, hiding the badge at zero", async () => {
     const page = renderPage(props(only(...SPREAD)), 390);
     const badge = () => page.q("#inj-filters .fold-btn .fcount")!;
     expect(badge()).not.toBeVisible();
@@ -369,7 +369,7 @@ describe("on a phone", () => {
     await press(page, "Out");
     await press(page, "Doubtful");
     await press(page, "10+ cr");
-    await press(page, "Out next round");
+    await press(page, "Likely to miss next round");
     expect(badge()).toBeVisible();
     expect(badge()).toHaveTextContent(/^6$/);
   });

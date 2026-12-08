@@ -74,7 +74,7 @@ export function inUse(f: InjuryFilters): boolean {
   return f.view !== "" || f.club !== "" || f.position !== "" || f.statuses.length > 0 || f.price !== "" || f.outNext || f.query !== "";
 }
 
-/** The number on the phone's Filters button: club, position, each status, price and "Out next round". */
+/** The number on the phone's Filters button: club, position, each status, price and "Likely to miss next round". */
 export function foldedCount(f: InjuryFilters): number {
   return Number(f.club !== "") + Number(f.position !== "") + f.statuses.length + Number(f.price !== "") + Number(f.outNext);
 }
