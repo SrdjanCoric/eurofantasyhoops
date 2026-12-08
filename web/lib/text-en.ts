@@ -1814,5 +1814,5 @@ export const EN = {
   "ld.and": "{list} and {last}",
   "ld.credits": "{credits} credits.",
 
-  "shots.mapCount": "{count} shots",
+  "shots.mapCount": { one: "{count} shot", other: "{count} shots" },
 } as const;

@@ -38,6 +38,7 @@ describe("the English text list", () => {
       "30 listed at 12 clubs",
     ]);
     expect(t("mates.option", { name: "Doe", missed: 1, count: 1 })).toBe("Doe (1 missed)");
+    expect([t("shots.mapCount", { count: 1 }), t("shots.mapCount", { count: 8 })]).toEqual(["1 shot", "8 shots"]);
     expect(() => (t as (key: string) => string)("news.changes")).toThrow(/needs a count/);
   });
 
