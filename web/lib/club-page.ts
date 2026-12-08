@@ -15,7 +15,7 @@ import { POSSESSION_TITLES, possessionTitle } from "@/lib/possessions";
 import { TEAM_STAT_TITLES } from "@/lib/team-stat-titles";
 import { t } from "@/lib/text";
 import { clubInSentence } from "@/lib/club-in-sentence";
-import { groupedText, ordinalText, winShareText, seasonLabelText } from "@/lib/format-language";
+import { groupedText, ordinalText, rankText, winShareText, seasonLabelText } from "@/lib/format-language";
 import { localPath, sourceHref } from "@/lib/language";
 import { placeName } from "@/lib/place-names";
 
@@ -220,7 +220,7 @@ function tile(label: string, rating: TeamRating, net: boolean, title?: string): 
   const extra = title === undefined ? {} : { title };
   if (rating.value === null) return { label, value: DASH, ...extra };
   const value = net ? signed(rating.value) : decimal(rating.value);
-  return { label: rating.rank === null ? label : t("club.ranked", { label, rank: ordinal(rating.rank) }), value, ...extra };
+  return { label: rating.rank === null ? label : t("club.ranked", { label, rank: rankText(rating.rank) }), value, ...extra };
 }
 
 const PIR_TILES = [
@@ -239,7 +239,7 @@ function teamPirProps(data: SiteData, code: string): ClubPageProps["teamPir"] {
   const tiles = PIR_TILES.map(([key, label]): RatingTile => {
     const { value, rank } = pir?.[key] ?? { value: null, rank: null };
     if (value === null) return { label, value: DASH };
-    return { label: rank === null ? label : t("club.rankedOf", { label, rank: ordinal(rank), count: ranked }), value: decimal(value) };
+    return { label: rank === null ? label : t("club.rankedOf", { label, rank: rankText(rank), count: ranked }), value: decimal(value) };
   });
   const [scored, allowed] = [pir?.scored.value ?? null, pir?.allowed.value ?? null];
   return {
@@ -318,7 +318,7 @@ export function clubPageProps(data: SiteData, code: string, image: Image): ClubP
       ? t("club.noGames")
       : rating.net.rank === null
         ? t("club.netSummary", { net: signed(rating.net.value) })
-        : t("club.netSummaryRank", { net: signed(rating.net.value), rank: ordinal(rating.net.rank), count: data.teamRatings.clubs.length });
+        : t("club.netSummaryRank", { net: signed(rating.net.value), rank: rankText(rating.net.rank), count: data.teamRatings.clubs.length });
 
   const entries = new Map(data.injuries.entries.map((e) => [e.player_code, e]));
   const fantasy = new Map(data.allPlayers.players.map((r) => [r.code, r]));

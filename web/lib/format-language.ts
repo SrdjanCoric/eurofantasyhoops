@@ -53,6 +53,9 @@ export function ordinalText(n: number, lang: Lang = SITE_LANG): string {
   return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 }
 
+/** A rank in a league table: as `ordinalText` ("3rd", "3.º"), but "#3" in Greek, as Greek writes a rank. */
+export const rankText = (n: number, lang: Lang = SITE_LANG) => (lang === "el" ? `#${n}` : ordinalText(n, lang));
+
 /**
  * A win share from 0 to 1 with three decimals: English writes it the American way (".714", "1.000",
  * ".000" with no games); other languages keep the leading zero and their decimal comma ("0,714",

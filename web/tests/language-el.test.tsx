@@ -280,6 +280,12 @@ describe("the Greek pages", () => {
     expect(t("meta.club.descriptionPlace", { club: "Barcelona", place: format.ordinalText(3), record: "10 νίκες και 5 ήττες" })).toMatch(
       /^Barcelona: 3η θέση στη βαθμολογία της EuroLeague, 10 νίκες και 5 ήττες\. /,
     );
+    // A rank in a league table is "#3", never a place ("θέση").
+    expect([format.rankText(3), format.rankText(3, "en"), format.rankText(3, "es"), format.rankText(3, "sr")]).toEqual(["#3", "3rd", "3.º", "3."]);
+    const { clubPageProps } = await import("@/lib/club-page");
+    const page = clubPageProps(data, "BAR", () => null)!;
+    expect(JSON.stringify(page)).toMatch(/ · #\d+ από \d+/);
+    expect(JSON.stringify(page)).not.toMatch(/ · \d+η από /);
   });
 
   it("name a day inside a sentence with the month in the genitive, short months only in compact cells", async () => {
@@ -304,7 +310,11 @@ describe("the Greek pages", () => {
     round.roundPreview.games = round.roundPreview.games.slice(0, 2).map((g, i) => ({ ...g, date: i === 0 ? "2026-12-10T17:45:00Z" : "2026-12-11T19:45:00Z" }));
     expect(roundMeta(round).description).toContain("10–11 Δεκεμβρίου 2026:");
     const { leftClubLine } = await import("@/lib/player-next-games");
-    // The first of a month is "την 1η", every other day "στις 7".
+    // The first of a month is "την 1η", every other day "στις 7"; after "μεταξύ", "1ης".
+    expect(
+      t("note.back.lengthBetween", { length: "4 εβδομάδες", since: "21 Ιανουαρίου", first: "1 Φεβρουαρίου", last: "1 Μαρτίου 2027", after: "" }),
+    ).toBe("Εκτός για 4 εβδομάδες από τις 21 Ιανουαρίου: επιστροφή μεταξύ 1ης Φεβρουαρίου και 1ης Μαρτίου 2027.");
+    expect(t("note.back.between", { first: "Φεβρουαρίου", last: "Μαρτίου 2027", after: "" })).toBe("Αναμένεται να επιστρέψει μεταξύ Φεβρουαρίου και Μαρτίου 2027.");
     expect(leftClubLine("Efes", "2026-12-01")).toBe("Αποχώρησε από την Efes την 1η Δεκεμβρίου 2026, οπότε δεν έχει επόμενους αγώνες.");
     expect(leftClubLine("Efes", "2026-12-11")).toBe("Αποχώρησε από την Efes στις 11 Δεκεμβρίου 2026, οπότε δεν έχει επόμενους αγώνες.");
     expect(t("prices.asOf", { day: format.sentenceDayText("2026-12-01", true) })).toBe("Τιμές την 1η Δεκεμβρίου 2026");
@@ -547,7 +557,7 @@ const EL_NOTES: Record<string, string> = {
   "a length with a range of days":
     "Εκτός για την αγωνιστική 16. Εκτός για 2–3 εβδομάδες από τις 26 Νοεμβρίου: επιστροφή μεταξύ 10 Δεκεμβρίου και 17 Δεκεμβρίου.",
   "about a length": "Εκτός για την αγωνιστική 16. Εκτός για περίπου 1 μήνα από τις 2 Δεκεμβρίου: επιστροφή γύρω στις 2 Ιανουαρίου 2027.",
-  "up to a length": "Εκτός για την αγωνιστική 16. Εκτός για έως 3 μήνες από τις 6 Νοεμβρίου: επιστροφή έως τις 6 Φεβρουαρίου 2027.",
+  "up to a length": "Εκτός για την αγωνιστική 16. Εκτός για το πολύ 3 μήνες από τις 6 Νοεμβρίου: επιστροφή έως τις 6 Φεβρουαρίου 2027.",
   "a length after the last game":
     "Εκτός για την αγωνιστική 16. Εκτός για 6 μήνες από τις 8 Δεκεμβρίου: επιστροφή γύρω στις 8 Ιουνίου 2027, μετά τον τελευταίο αγώνα της ομάδας του.",
   "a length with no day to count from": "Εκτός για την αγωνιστική 16. Εκτός για αρκετούς μήνες.",

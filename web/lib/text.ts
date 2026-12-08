@@ -55,15 +55,19 @@ const contract = (text: string) =>
   text.replace(SPANISH_CONTRACTION, (_, word: string) => `${word.charAt(0)}${word.length === 2 ? "el" : "l"}`).replace(SPANISH_U, "u");
 
 /**
- * Greek names the first of a month as an ordinal with the article, "την 1η Δεκεμβρίου", where any
- * other day is "στις 7 Δεκεμβρίου": "στις 1 Δεκεμβρίου" becomes "την 1η Δεκεμβρίου", "από τις 1" "από
- * την 1η", "γύρω στις 1" "γύρω στην 1η".
+ * Greek names the first of a month as an ordinal, where any other day is a plain number: "στις 1
+ * Δεκεμβρίου" becomes "την 1η Δεκεμβρίου", "από τις 1" "από την 1η", "γύρω στις 1" "γύρω στην 1η", and
+ * after "μεταξύ" the genitive, "μεταξύ 1ης Φεβρουαρίου και 1ης Μαρτίου".
  */
-const GREEK_FIRST = new RegExp(
-  `(?<!\\p{L})(γύρω σ|σ)?τις 1 (?=(?:${Array.from({ length: 12 }, (_, m) => monthInSentence(m, "el")).join("|")})(?!\\p{L}))`,
-  "gu",
-);
-const greekFirstOfMonth = (text: string) => text.replace(GREEK_FIRST, (_, before?: string) => (before === "γύρω σ" ? "γύρω στην 1η " : "την 1η "));
+const GREEK_MONTH = `(?:${Array.from({ length: 12 }, (_, m) => monthInSentence(m, "el")).join("|")})(?!\\p{L})`;
+const GREEK_FIRST = new RegExp(`(?<!\\p{L})(γύρω σ|σ)?τις 1 (?=${GREEK_MONTH})`, "gu");
+const GREEK_FIRST_BETWEEN = new RegExp(`(?<!\\p{L})μεταξύ 1 (?=${GREEK_MONTH})`, "gu");
+const GREEK_FIRST_AND = new RegExp(`(?<!\\p{L})(μεταξύ [^.:·]*? και) 1 (?=${GREEK_MONTH})`, "gu");
+const greekFirstOfMonth = (text: string) =>
+  text
+    .replace(GREEK_FIRST, (_, before?: string) => (before === "γύρω σ" ? "γύρω στην 1η " : "την 1η "))
+    .replace(GREEK_FIRST_BETWEEN, "μεταξύ 1ης ")
+    .replace(GREEK_FIRST_AND, "$1 1ης ");
 
 export function makeText(lang: Lang, list: TextList) {
   const plural = new Intl.PluralRules(LOCALE[lang]);
