@@ -1,0 +1,74 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "dnrkS0GAh-MpFFXo-RX8o4l7zJs",
+  "items": [
+    {
+      "kind": "youtube#video",
+      "etag": "-C5tZQJSvkGf9Evs9-N5lRuw4rk",
+      "id": "FDnkOXoCjvc",
+      "snippet": {
+        "publishedAt": "2026-12-08T10:14:58Z",
+        "channelId": "UCoIAChN2itu1WyQm2JHqBPQ",
+        "title": "Sell Diarra Before Round 16? | EuroLeague Fantasy",
+        "description": "Aliou Diarra is a game-time decision for Round 16 with a bruised left shoulder. He scored 32 fantasy points last round, and Virtus play ASVEL in Round 17, the softest defence against centers. Hold or sell?\n\nLatest injury news, updated every hour: https://eurofantasyhoops.com\nDaily injury updates on X: @EFHoops\n\n#euroleaguefantasy #euroleague #shorts",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/FDnkOXoCjvc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/FDnkOXoCjvc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/FDnkOXoCjvc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/FDnkOXoCjvc/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/FDnkOXoCjvc/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Euro Fantasy Hoops",
+        "categoryId": "17",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "en",
+        "localized": {
+          "title": "Sell Diarra Before Round 16? | EuroLeague Fantasy",
+          "description": "Aliou Diarra is a game-time decision for Round 16 with a bruised left shoulder. He scored 32 fantasy points last round, and Virtus play ASVEL in Round 17, the softest defence against centers. Hold or sell?\n\nLatest injury news, updated every hour: https://eurofantasyhoops.com\nDaily injury updates on X: @EFHoops\n\n#euroleaguefantasy #euroleague #shorts"
+        },
+        "defaultAudioLanguage": "en"
+      },
+      "contentDetails": {
+        "duration": "PT1M2S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": false,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "status": {
+        "uploadStatus": "processed",
+        "privacyStatus": "public",
+        "license": "youtube",
+        "embeddable": true,
+        "publicStatsViewable": true,
+        "madeForKids": false
+      }
+    }
+  ],
+  "pageInfo": {
+    "totalResults": 1,
+    "resultsPerPage": 1
+  }
+}
