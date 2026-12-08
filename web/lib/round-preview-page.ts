@@ -119,13 +119,17 @@ export function gamesSubheading(count: number, timeZone: string | undefined): st
   return t(timeZone === CET_ZONE ? "roundPreview.gamesCet" : "roundPreview.gamesLocal", { count });
 }
 
+/** A tip-off inside a range: Spanish drops the comma after the weekday ("del jue 18:45 al vie 20:45"). */
+const inRange = (tipoff: string) => (SITE_LANG === "es" ? tipoff.replace(/^(\p{L}+), /u, "$1 ") : tipoff);
+
 /** The phone summary of "Games of the round": the count, then the first to the last tip-off. */
 export function gamesSummary(games: PreviewGame[], timeZone?: string): string {
   const known = games.flatMap((g) => (g.date === null ? [] : [g.date])).sort((a, b) => Date.parse(a) - Date.parse(b));
   if (known.length === 0) return t("preview.games", { count: games.length });
   const first = formatTipoff(known[0], timeZone);
   const last = formatTipoff(known[known.length - 1], timeZone);
-  return t("roundPreview.gamesSpan", { count: games.length, span: first === last ? first : t("roundPreview.span", { first, last }) });
+  if (first === last) return t("roundPreview.gamesSpan", { count: games.length, span: first });
+  return t("roundPreview.gamesSpan", { count: games.length, span: t("roundPreview.span", { first: inRange(first), last: inRange(last) }) });
 }
 
 /** The phone summary of "Key games": "<home>–<away>" short names joined by " · ". */

@@ -67,7 +67,8 @@ export function shotSummary(marks: Pick<ShotMark, "made" | "three">[]): string {
   const points = made.reduce((sum, m) => sum + (m.three ? 3 : 2), 0);
   return t("shots.summary", {
     shots: t("shots.mapCount", { count: marks.length }),
-    made: made.length,
+    // Its own text, so "1 anotado" agrees with the made shots while the summary agrees with the points ("21 poen").
+    made: t("shots.madeCount", { count: made.length }),
     percent: percentText(percent(made.length, marks.length)),
     points,
     count: points,

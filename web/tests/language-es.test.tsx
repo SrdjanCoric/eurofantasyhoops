@@ -321,13 +321,25 @@ describe("the Spanish pages", () => {
     const { t } = await import("@/lib/text");
     expect([t("preview.games", { count: 1 }), t("preview.games", { count: 9 })]).toEqual(["1 partido", "9 partidos"]);
     expect(t("preview.gamesFirst", { count: 9, time: "jue 18:30" })).toBe("9 partidos · el primero: jue 18:30");
-    expect(t("roundPreview.listedAt", { players: 2, count: 1 })).toBe("2 en la lista de 1 club");
-    expect(t("roundPreview.listedAt", { players: 30, count: 12 })).toBe("30 en la lista de 12 clubes");
+    expect(t("roundPreview.listedAt", { players: 2, count: 1 })).toBe("2 en la lista, de 1 club");
+    expect(t("roundPreview.listedAt", { players: 30, count: 12 })).toBe("30 en la lista, de 12 clubes");
     expect([0, 1, 3].map((n) => t("mates.option", { name: "Doe", missed: n, count: n }))).toEqual([
       "Doe (0 partidos de baja)",
       "Doe (1 partido de baja)",
       "Doe (3 partidos de baja)",
     ]);
+  });
+
+  it("agree \"anotado\" with the made shots, and write a range of tip-offs as \"del jue 18:45 al vie 20:45\"", async () => {
+    const { shotSummary } = await import("@/lib/shot-map");
+    const shots = (made: number, three: boolean) => Array.from({ length: made }, () => ({ made: true, three }));
+    expect(shotSummary([...shots(1, true), { made: false, three: false }])).toBe("2 tiros · 1 anotado · 50\u00a0% · 3 puntos");
+    expect(shotSummary(shots(2, false))).toBe("2 tiros · 2 anotados · 100\u00a0% · 4 puntos");
+    const { gamesSummary } = await import("@/lib/round-preview-page");
+    type Games = Parameters<typeof gamesSummary>[0];
+    const games = [{ date: "2026-12-10T17:45:00Z" }, { date: "2026-12-11T19:45:00Z" }] as Games;
+    expect(gamesSummary(games, "Europe/Madrid")).toBe("2 partidos · del jue 18:45 al vie 20:45");
+    expect(gamesSummary(games.slice(0, 1), "Europe/Madrid")).toBe("1 partido · jue, 18:45");
   });
 
   it("start a status's meaning after the colon in lower case", async () => {

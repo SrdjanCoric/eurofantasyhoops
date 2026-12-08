@@ -1750,7 +1750,8 @@ export const SR = {
   "shots.none": "Nema šuteva",
   "shots.noneRecorded": "Nema zabeleženih šuteva",
   "shots.count": { one: "{count} šut", few: "{count} šuta", other: "{count} šuteva" },
-  "shots.summary": { one: "{shots} · pogođeno {made} · {percent} · {points} poen", few: "{shots} · pogođeno {made} · {percent} · {points} poena", other: "{shots} · pogođeno {made} · {percent} · {points} poena" },
+  "shots.summary": { one: "{shots} · {made} · {percent} · {points} poen", few: "{shots} · {made} · {percent} · {points} poena", other: "{shots} · {made} · {percent} · {points} poena" },
+  "shots.madeCount": "pogođeno {count}",
   "shots.unplaced": {
     one: "Bez pozicije: {count}; uračunat iznad, nije na mapi.",
     few: "Bez pozicije: {count}; uračunati iznad, nisu na mapi.",

@@ -408,7 +408,7 @@ describe("the Serbian pages", () => {
   it("agree points with their number, keep a win share's zero and write ordinal ranges", async () => {
     const { shotSummary } = await import("@/lib/shot-map");
     const shots = (made: number, three: boolean) => Array.from({ length: made }, () => ({ made: true, three }));
-    expect(shotSummary([...shots(7, true), { made: false, three: false }])).toMatch(/ · 21 poen$/);
+    expect(shotSummary([...shots(7, true), { made: false, three: false }])).toBe("8 šuteva · pogođeno 7 · 88% · 21 poen");
     expect(shotSummary(shots(1, false))).toMatch(/ · 2 poena$/);
     const { winShare } = await import("@/lib/club-page");
     expect([winShare(0.6), winShare(1), winShare(null)]).toEqual(["0,600", "1,000", "–"]);
