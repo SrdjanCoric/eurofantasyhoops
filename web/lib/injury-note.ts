@@ -82,6 +82,12 @@ const month = (m: NoteMonth, withYear: boolean) => {
   return withYear ? t("note.monthYear", { month: named, year: String(m.year) }) : named;
 };
 
+/** A part of a month as "Not expected back before …" names it: Greek "τα μέσα Φεβρουαρίου", not the genitive. */
+const partBefore = (m: NoteMonth & { part: NonNullable<NoteMonth["part"]> }, withYear: boolean) => {
+  const named = t(`note.monthBefore.${m.part}`, { month: monthInSentence(m.month - 1) });
+  return withYear ? t("note.monthYear", { month: named, year: String(m.year) }) : named;
+};
+
 function lengthText(length: NoteLength): string {
   if (length.kind === "several") return t(({ day: "note.length.severalDays", week: "note.length.severalWeeks", month: "note.length.severalMonths" } as const)[length.unit]);
   const low = length.low ?? 0;
@@ -116,11 +122,7 @@ export function returnSentence(back: NoteReturn): string | null {
   if (back.period) {
     const { from, to } = back.period;
     if (to === null) {
-      if (back.at_least && from.part !== null) {
-        // A part of a month takes its own words after "before": Greek "πριν από τα μέσα Φεβρουαρίου".
-        const part = t(`note.monthBefore.${from.part}`, { month: monthInSentence(from.month - 1) });
-        return t("note.back.notBeforePart", { period: t("note.monthYear", { month: part, year: String(from.year) }), after });
-      }
+      if (back.at_least && from.part !== null) return t("note.back.notBeforePart", { period: partBefore({ ...from, part: from.part }, true), after });
       if (back.at_least) return t("note.back.notBefore", { period: month(from, true), after });
       if (from.part === "end") return t("note.back.atEnd", { month: month({ ...from, part: null }, true), after });
       if (from.part === null) return t("note.back.in", { period: month(from, true), after });
@@ -130,6 +132,10 @@ export function returnSentence(back: NoteReturn): string | null {
     }
     const first = month(from, from.year !== to.year);
     const last = month(to, true);
+    if (back.at_least && from.part !== null && to.part !== null) {
+      const span = t("note.monthSpan", { first: partBefore({ ...from, part: from.part }, from.year !== to.year), last: partBefore({ ...to, part: to.part }, true) });
+      return t("note.back.notBeforePart", { period: span, after });
+    }
     if (back.at_least) return t("note.back.notBefore", { period: t("note.monthSpan", { first, last }), after });
     return t("note.back.between", { first, last, after });
   }

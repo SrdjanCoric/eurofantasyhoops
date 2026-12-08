@@ -655,7 +655,7 @@ export const EN = {
   "note.back.atEnd": "Expected back at the end of {month}{after}.",
   "note.back.between": "Expected back between {first} and {last}{after}.",
   "note.back.notBefore": "Not expected back before {period}{after}.",
-  // "Not expected back before" a part of one month, which some languages word apart ("before mid-February").
+  // "Not expected back before" a part of a month or a span of parts, which some languages word apart ("before mid-February").
   "note.back.notBeforePart": "Not expected back before {period}{after}.",
   "note.back.lengthBetween": "Out for {length} from {since}: back between {first} and {last}{after}.",
   "note.back.lengthAround": "Out for {length} from {since}: back around {first}{after}.",

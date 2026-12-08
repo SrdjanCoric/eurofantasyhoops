@@ -358,6 +358,11 @@ describe("the Greek pages", () => {
     ]);
     expect([1, 5].map((count) => t("changes.minutesAgo", { count }))).toEqual(["πριν από 1 λεπτό", "πριν από 5 λεπτά"]);
     expect([1, 3].map((count) => t("changes.hoursAgo", { count }))).toEqual(["πριν από 1 ώρα", "πριν από 3 ώρες"]);
+    expect([1, 5].map((count) => t("club.formSummary", { wins: "1 νίκη", losses: "0 ήττες", count }))).toEqual([
+      "1 νίκη, 0 ήττες στον τελευταίο αγώνα",
+      "1 νίκη, 0 ήττες στους τελευταίους 5",
+    ]);
+    expect([1, 3].map((count) => t("match.fantasy.allOut", { count }))).toEqual(["Εκτός ο μοναδικός παίκτης", "Εκτός και οι 3 παίκτες"]);
     expect([1, 7].map((played) => t("pastRound.played", { played, count: 10 }))).toEqual(["Αγώνες που έχουν γίνει: 1 από 10", "Αγώνες που έχουν γίνει: 7 από 10"]);
   });
 
@@ -452,6 +457,17 @@ describe("the Greek pages", () => {
     expect(noteText({ ...base, return: { ...base.return!, at_least: false, period: { from: mid(2), to: mid(3) } } })).toBe(
       "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει μεταξύ μέσων Φεβρουαρίου και μέσων Μαρτίου 2027.",
     );
+    const part = (p: "early" | "mid" | "late" | "end", month: number, year = 2027) => ({ part: p, month, year });
+    expect(noteText({ ...base, return: { ...base.return!, at_least: false, period: { from: part("early", 2), to: part("late", 3) } } })).toBe(
+      "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει μεταξύ αρχών Φεβρουαρίου και τελών Μαρτίου 2027.",
+    );
+    // "Not before" a span of month parts: each part after "πριν από" with its article.
+    expect(noteText({ ...base, return: { ...base.return!, period: { from: mid(2), to: part("late", 3) } } })).toBe(
+      "Εκτός για την αγωνιστική 16. Δεν αναμένεται να επιστρέψει πριν από τα μέσα Φεβρουαρίου ή τα τέλη Μαρτίου 2027.",
+    );
+    expect(noteText({ ...base, return: { ...base.return!, period: { from: part("end", 12, 2026), to: part("early", 1) } } })).toBe(
+      "Εκτός για την αγωνιστική 16. Δεν αναμένεται να επιστρέψει πριν από το τέλος Δεκεμβρίου 2026 ή τις αρχές Ιανουαρίου 2027.",
+    );
   });
 
   it("name each part of a mixed round list, and the rounds an award was won in", async () => {
@@ -517,7 +533,7 @@ const EL_NOTES: Record<string, string> = {
   "late in a month": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει στα τέλη Ιανουαρίου 2027.",
   "end of a month": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει στο τέλος Απριλίου 2027.",
   "between two parts of months": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει μεταξύ μέσων Φεβρουαρίου και μέσων Μαρτίου 2027.",
-  "between months of two years": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει μεταξύ Δεκεμβρίου 2026 και πρώτου δεκαημέρου Ιανουαρίου 2027.",
+  "between months of two years": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει μεταξύ Δεκεμβρίου 2026 και αρχών Ιανουαρίου 2027.",
   "not before a month": "Εκτός για την αγωνιστική 16. Δεν αναμένεται να επιστρέψει νωρίτερα του Φεβρουαρίου 2027.",
   "a month after the last game": "Εκτός για την αγωνιστική 16. Αναμένεται να επιστρέψει εντός Ιουνίου 2027, μετά τον τελευταίο αγώνα της ομάδας του.",
   "a length with a range of days":
