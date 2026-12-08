@@ -241,6 +241,15 @@ export function monthInSentence(month: number, lang: Lang = SITE_LANG): string {
   return name.endsWith("bar") ? `${name.slice(0, -3)}bra` : `${name}a`;
 }
 
+/**
+ * A whole month as the object of "before", January as 0: Greek takes the accusative with its article
+ * ("πριν από τον Φεβρουάριο"), made from the nominative ("Φεβρουάριος" → "Φεβρουάριο"); every other
+ * language as `monthInSentence`.
+ */
+export function monthAsObject(month: number, lang: Lang = SITE_LANG): string {
+  return lang === "el" ? `τον ${monthName(month, lang).replace(/ς$/, "")}` : monthInSentence(month, lang);
+}
+
 /** A weekday's name, Sunday as 0: "Thursday", "jueves"; `short` gives "Thu", "jue". */
 export function weekdayName(day: number, lang: Lang = SITE_LANG, width: "long" | "short" = "long"): string {
   // 4 January 2026 is a Sunday.

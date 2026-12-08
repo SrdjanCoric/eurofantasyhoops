@@ -468,6 +468,14 @@ describe("the Greek pages", () => {
     expect(noteText({ ...base, return: { ...base.return!, period: { from: part("end", 12, 2026), to: part("early", 1) } } })).toBe(
       "Εκτός για την αγωνιστική 16. Δεν αναμένεται να επιστρέψει πριν από το τέλος Δεκεμβρίου 2026 ή τις αρχές Ιανουαρίου 2027.",
     );
+    // A whole month beside a part of one takes the accusative with its article.
+    const whole = (month: number) => ({ part: null, month, year: 2027 });
+    expect(noteText({ ...base, return: { ...base.return!, period: { from: whole(2), to: mid(3) } } })).toBe(
+      "Εκτός για την αγωνιστική 16. Δεν αναμένεται να επιστρέψει πριν από τον Φεβρουάριο ή τα μέσα Μαρτίου 2027.",
+    );
+    expect(noteText({ ...base, return: { ...base.return!, period: { from: part("late", 4), to: whole(5) } } })).toBe(
+      "Εκτός για την αγωνιστική 16. Δεν αναμένεται να επιστρέψει πριν από τα τέλη Απριλίου ή τον Μάιο 2027.",
+    );
   });
 
   it("name each part of a mixed round list, and the rounds an award was won in", async () => {

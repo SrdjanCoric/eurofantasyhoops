@@ -3,7 +3,7 @@
 // export's note. The owner's note and the source's own wording come out in the page's language when
 // the reviewed phrase list has them (lib/injury-phrases-sr), else as written: `{ written }` pieces
 // the page marks.
-import { monthInSentence, sentenceDayText } from "./format-language.ts";
+import { monthAsObject, monthInSentence, sentenceDayText } from "./format-language.ts";
 import { sentenceStart, translatedPhrase } from "./injury-phrases-sr.ts";
 import { SITE_LANG } from "./language.ts";
 import type { Applies, BodyPart, InjuryReason, NewsStatus, NoteLength, NoteMonth, NoteParts, NoteReturn } from "./site-data.ts";
@@ -82,9 +82,12 @@ const month = (m: NoteMonth, withYear: boolean) => {
   return withYear ? t("note.monthYear", { month: named, year: String(m.year) }) : named;
 };
 
-/** A part of a month as "Not expected back before …" names it: Greek "τα μέσα Φεβρουαρίου", not the genitive. */
-const partBefore = (m: NoteMonth & { part: NonNullable<NoteMonth["part"]> }, withYear: boolean) => {
-  const named = t(`note.monthBefore.${m.part}`, { month: monthInSentence(m.month - 1) });
+/**
+ * A month or a part of one as "Not expected back before …" names it: Greek "τα μέσα Φεβρουαρίου", "τον
+ * Φεβρουάριο", not the genitive.
+ */
+const monthBefore = (m: NoteMonth, withYear: boolean) => {
+  const named = m.part === null ? monthAsObject(m.month - 1) : t(`note.monthBefore.${m.part}`, { month: monthInSentence(m.month - 1) });
   return withYear ? t("note.monthYear", { month: named, year: String(m.year) }) : named;
 };
 
@@ -122,7 +125,7 @@ export function returnSentence(back: NoteReturn): string | null {
   if (back.period) {
     const { from, to } = back.period;
     if (to === null) {
-      if (back.at_least && from.part !== null) return t("note.back.notBeforePart", { period: partBefore({ ...from, part: from.part }, true), after });
+      if (back.at_least && from.part !== null) return t("note.back.notBeforePart", { period: monthBefore(from, true), after });
       if (back.at_least) return t("note.back.notBefore", { period: month(from, true), after });
       if (from.part === "end") return t("note.back.atEnd", { month: month({ ...from, part: null }, true), after });
       if (from.part === null) return t("note.back.in", { period: month(from, true), after });
@@ -132,8 +135,8 @@ export function returnSentence(back: NoteReturn): string | null {
     }
     const first = month(from, from.year !== to.year);
     const last = month(to, true);
-    if (back.at_least && from.part !== null && to.part !== null) {
-      const span = t("note.monthSpan", { first: partBefore({ ...from, part: from.part }, from.year !== to.year), last: partBefore({ ...to, part: to.part }, true) });
+    if (back.at_least && (from.part !== null || to.part !== null)) {
+      const span = t("note.monthSpan", { first: monthBefore(from, from.year !== to.year), last: monthBefore(to, true) });
       return t("note.back.notBeforePart", { period: span, after });
     }
     if (back.at_least) return t("note.back.notBefore", { period: t("note.monthSpan", { first, last }), after });
