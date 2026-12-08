@@ -22,12 +22,14 @@ export const INJURY_PHRASES_SR: Readonly<Record<string, string>> = {
   "knee injury": "povreda kolena",
   "left ankle sprain": "uganuće levog skočnog zgloba",
   "left hand injury": "povreda leve šake",
+  "left shoulder contusion": "kontuzija levog ramena",
   "left thigh injury": "povreda leve butine",
   "little finger fracture": "prelom malog prsta",
   "minor calf tear": "manja ruptura mišića lista",
   "neck injury": "povreda vrata",
   "psoas injury": "povreda psoasa",
   "rib injury": "povreda rebra",
+  "right thigh tendon tear": "ruptura tetive desne butine",
   "thigh injury": "povreda butine",
 };
 

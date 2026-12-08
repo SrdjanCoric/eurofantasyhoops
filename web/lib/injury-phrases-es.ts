@@ -15,11 +15,13 @@ export const INJURY_PHRASES_ES: Readonly<Record<string, string>> = {
   "knee injury": "lesión en la rodilla",
   "left ankle sprain": "esguince en el tobillo izquierdo",
   "left hand injury": "lesión en la mano izquierda",
+  "left shoulder contusion": "contusión en el hombro izquierdo",
   "left thigh injury": "lesión en el muslo izquierdo",
   "little finger fracture": "fractura en el dedo meñique",
   "minor calf tear": "pequeña rotura en el gemelo",
   "neck injury": "lesión en el cuello",
   "psoas injury": "lesión en el psoas",
   "rib injury": "lesión en una costilla",
+  "right thigh tendon tear": "rotura del tendón del muslo derecho",
   "thigh injury": "lesión en el muslo",
 };

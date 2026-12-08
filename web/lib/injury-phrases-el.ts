@@ -14,11 +14,13 @@ export const INJURY_PHRASES_EL: Readonly<Record<string, string>> = {
   "knee injury": "τραυματισμός στο γόνατο",
   "left ankle sprain": "διάστρεμμα στον αριστερό αστράγαλο",
   "left hand injury": "τραυματισμός στο αριστερό χέρι",
+  "left shoulder contusion": "κάκωση στον αριστερό ώμο",
   "left thigh injury": "τραυματισμός στον αριστερό μηρό",
   "little finger fracture": "κάταγμα στο μικρό δάχτυλο",
   "minor calf tear": "μικρή ρήξη στη γάμπα",
   "neck injury": "τραυματισμός στον αυχένα",
   "psoas injury": "τραυματισμός στον ψοΐτη",
   "rib injury": "τραυματισμός σε πλευρό",
+  "right thigh tendon tear": "ρήξη τένοντα δεξιού μηρού",
   "thigh injury": "τραυματισμός στον μηρό",
 };
