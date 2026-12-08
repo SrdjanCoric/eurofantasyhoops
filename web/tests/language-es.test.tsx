@@ -330,6 +330,11 @@ describe("the Spanish pages", () => {
     expect(t("game.vs", { club: clubInSentence("Virtus") })).toBe("contra la Virtus");
   });
 
+  it("call the top percentile band one of the league's best, not the best, and the site one fan's", () => {
+    expect([ES["pct.grade.best"], ES["pct.legend.best"]]).toEqual(["de los mejores de la liga", "De los mejores de la liga"]);
+    expect(ES["footer.legal"]).toMatch(/^Web no oficial hecha por un aficionado\. /);
+  });
+
   it("count one game, one club and one missed game in the singular", async () => {
     const { t } = await import("@/lib/text");
     expect([t("player.kpi.highest", { count: 1 }), t("player.kpi.lowest", { count: 10 })]).toEqual(["Más alto (última jornada)", "Más bajo (últimas 10 jornadas)"]);

@@ -56,7 +56,7 @@ export const ES = {
   "footer.pages": "Páginas",
   "footer.site": "Web",
   "footer.legal":
-    "Web no oficial hecha por aficionados. Sin relación con Euroleague Basketball ni con el EuroLeague Fantasy Challenge, y sin su respaldo. Los escudos de los clubes y las fotos de los jugadores pertenecen a sus propietarios.",
+    "Web no oficial hecha por un aficionado. Sin relación con Euroleague Basketball ni con el EuroLeague Fantasy Challenge, y sin su respaldo. Los escudos de los clubes y las fotos de los jugadores pertenecen a sus propietarios.",
   "page.dashboard": "Panel",
   "page.roundPreview": "Previa de la jornada",
   "page.injuryReport": "Parte de lesiones",
@@ -98,7 +98,7 @@ export const ES = {
   "news.rssLabel": "Feed RSS",
   "news.alsoOnX": "También publicado en X {handle}",
   "news.available": "Disponible",
-  "news.back": "Recuperado",
+  "news.back": "De vuelta",
   "news.backNote": "Ya no figura en el parte de lesiones.",
 
   // Injury statuses and the injury report card
@@ -1672,7 +1672,7 @@ export const ES = {
   "pct.steals": "Robos",
   "pct.blocks": "Tapones",
   "pct.efficiency": "Eficiencia",
-  "pct.grade.best": "el mejor de la liga",
+  "pct.grade.best": "de los mejores de la liga",
   "pct.grade.veryGood": "muy bueno",
   "pct.grade.average": "en la media",
   "pct.grade.weak": "flojo",
@@ -1680,7 +1680,7 @@ export const ES = {
   "pct.legend.weak": "Flojo",
   "pct.legend.average": "En la media",
   "pct.legend.veryGood": "Muy bueno",
-  "pct.legend.best": "El mejor de la liga",
+  "pct.legend.best": "De los mejores de la liga",
   "pct.vsGuards": "Percentil frente a los bases",
   "pct.vsForwards": "Percentil frente a los aleros",
   "pct.vsCenters": "Percentil frente a los pívots",
