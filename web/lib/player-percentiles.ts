@@ -54,7 +54,7 @@ const GROUPS = [
       { key: "pir", label: "PIR" },
       { key: "true_shooting_pct", label: t("club.col.ts") },
       { key: "effective_fg_pct", label: t("teamStat.col.efgPct") },
-      { key: "plus_minus", label: "+/-", format: "signed" },
+      { key: "plus_minus", label: "+/−", format: "signed" },
     ],
   },
 ] as const satisfies readonly { id: string; label: string; rows: readonly { key: string; label: string; format?: Format }[] }[];

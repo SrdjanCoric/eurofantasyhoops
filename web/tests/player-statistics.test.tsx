@@ -118,7 +118,7 @@ describe("the Player statistics card", () => {
     expect(button("Attack").getAttribute("aria-pressed")).toBe("false");
     expect(shown("Playmaking")).toEqual(["Assists", "Assists per turnover"]);
     expect(shown("Defence")).toEqual(["Steals", "Blocks"]);
-    expect(shown("Efficiency")).toEqual(["PIR", "TS%", "eFG%", "+/-"]);
+    expect(shown("Efficiency")).toEqual(["PIR", "TS%", "eFG%", "+/−"]);
     expect(shown("Attack")).toEqual(["Points", "Threes made", "Free throws made", "Three-point %"]);
   });
 
@@ -140,7 +140,7 @@ describe("the Player statistics card", () => {
       ["PIR", "95%", "16.6", "league best", "prow g-best"],
       ["TS%", "75%", "64.8", "very good", "prow g-good"],
       ["eFG%", "72%", "60.4", "very good", "prow g-good"],
-      ["+/-", "14%", "−6.4", "weak", "prow g-weak"],
+      ["+/−", "14%", "−6.4", "weak", "prow g-weak"],
     ]);
     const tags = (name: string) => card(<PlayerStatistics {...props({ ...BLOCK, points: entry(1, 50, name as never) })} />).section.querySelector(".prow .tag")!.className;
     expect(tags("league_best")).toBe("tag tag-best");
@@ -161,7 +161,7 @@ describe("the Player statistics card", () => {
     fireEvent.click(button("Playmaking"));
     expect(rows()[1]).toEqual(["Assists per turnover", "", "—", "not ranked", "prow"]);
     fireEvent.click(button("Efficiency"));
-    expect(rows()[3]).toEqual(["+/-", "", "—", "not ranked", "prow"]);
+    expect(rows()[3]).toEqual(["+/−", "", "—", "not ranked", "prow"]);
   });
 
   it("shows a dash in every row and tile for a player with no game", () => {

@@ -319,6 +319,7 @@ describe("the Spanish pages", () => {
 
   it("count one game, one club and one missed game in the singular", async () => {
     const { t } = await import("@/lib/text");
+    expect([t("player.kpi.highest", { count: 1 }), t("player.kpi.lowest", { count: 10 })]).toEqual(["Más alto (última jornada)", "Más bajo (últimas 10 jornadas)"]);
     expect([t("preview.games", { count: 1 }), t("preview.games", { count: 9 })]).toEqual(["1 partido", "9 partidos"]);
     expect(t("preview.gamesFirst", { count: 9, time: "jue 18:30" })).toBe("9 partidos · el primero: jue 18:30");
     expect(t("roundPreview.listedAt", { players: 2, count: 1 })).toBe("2 en la lista, de 1 club");
@@ -380,13 +381,13 @@ describe("the Spanish pages", () => {
       Object.assign(entry, { status: "out", injury_type: type, note_parts: { ...entry.note_parts, reason } });
       return playerMeta(copy, player.slug)!.description;
     };
-    expect(withReason({ kind: "part", part: "knee" }, "Knee")).toContain(" – baja (rodilla).");
-    expect(withReason({ kind: "named", injury: "meniscus" }, "Meniscus injury")).toContain(" – baja (lesión de menisco).");
-    expect(withReason({ kind: "written", text: "Calf strain" }, "Calf strain")).toContain(" – baja (distensión en el gemelo).");
+    expect(withReason({ kind: "part", part: "knee" }, "Knee")).toContain(": baja (rodilla).");
+    expect(withReason({ kind: "named", injury: "meniscus" }, "Meniscus injury")).toContain(": baja (lesión de menisco).");
+    expect(withReason({ kind: "written", text: "Calf strain" }, "Calf strain")).toContain(": baja (distensión en el gemelo).");
     const written = withReason({ kind: "written", text: "Sore toe after a dunk" }, "Sore toe after a dunk");
-    expect(written).toContain(" – baja.");
+    expect(written).toContain(": baja.");
     expect(written).not.toMatch(/sore|dunk|baja \(/i);
-    expect(playerMeta(data, "alberto-abalde")!.description).toMatch(/^Alberto Abalde \(Real Madrid, alero\) – baja \(dedo del pie\)\. /);
+    expect(playerMeta(data, "alberto-abalde")!.description).toMatch(/^Alberto Abalde \(Real Madrid, alero\): baja \(dedo del pie\)\. /);
   });
 
   it("write injury notes in Spanish from the same parts as English, the owner's and the source's words as written", async () => {
@@ -400,6 +401,10 @@ describe("the Spanish pages", () => {
     const period = (from: number, to: number, year: number) => ({ from: { part: null, month: from, year }, to: { part: null, month: to, year } });
     expect(noteText({ ...base, return: { ...base.return!, period: period(1, 2, 2027) } })).toBe(
       "Baja para la jornada 16. No se espera su regreso antes de enero o febrero de 2027.",
+    );
+    // "o" before an o sound is "u".
+    expect(noteText({ ...base, return: { ...base.return!, period: period(9, 10, 2027) } })).toBe(
+      "Baja para la jornada 16. No se espera su regreso antes de septiembre u octubre de 2027.",
     );
   });
 

@@ -46,7 +46,10 @@ const YEAR_DOT_END = /(?<![\d.])(\d{4})\.$/;
 const PUNCTUATION_START = /^[.,;:!?)]/;
 /** Spanish "de el" and "a el" ("en la pista de el Real Madrid", once a club's article is filled in): "del", "al". */
 const SPANISH_CONTRACTION = /(?<!\p{L})([Dd]e|[Aa]) el(?=\s)/gu;
-const contract = (text: string) => text.replace(SPANISH_CONTRACTION, (_, word: string) => `${word.charAt(0)}${word.length === 2 ? "el" : "l"}`);
+/** Spanish "o" before a word that starts with an o sound ("septiembre o octubre"): "u". */
+const SPANISH_U = /(?<!\p{L})o(?= [hH]?[oóOÓ])/gu;
+const contract = (text: string) =>
+  text.replace(SPANISH_CONTRACTION, (_, word: string) => `${word.charAt(0)}${word.length === 2 ? "el" : "l"}`).replace(SPANISH_U, "u");
 
 export function makeText(lang: Lang, list: TextList) {
   const plural = new Intl.PluralRules(LOCALE[lang]);

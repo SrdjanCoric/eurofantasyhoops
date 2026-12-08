@@ -1570,7 +1570,7 @@ export const SR = {
   "player.col.start": "Start",
   "player.col.threeMade": "3PM",
 
-  "player.min.plusMinus": "+/- po utakmici",
+  "player.min.plusMinus": "+/− po utakmici",
   "player.min.last": "Min · posl. {count}",
   "player.min.season": "Min · sezona",
   "player.min.started": "Utakmice kao starter",

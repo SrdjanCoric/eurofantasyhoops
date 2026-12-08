@@ -1560,7 +1560,7 @@ export const EN = {
   "player.col.start": "Start",
   "player.col.threeMade": "3PM",
 
-  "player.min.plusMinus": "+/- per game",
+  "player.min.plusMinus": "+/− per game",
   "player.min.last": "Min · last {count}",
   "player.min.season": "Min · season",
   "player.min.started": "Games started",

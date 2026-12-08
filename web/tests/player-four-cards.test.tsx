@@ -105,16 +105,16 @@ describe("the Minutes card", () => {
   it("is headed Minutes, not a second Role card, and shows its four tiles with the stated rounding", () => {
     const { section, tiles } = card(<PlayerMinutes {...minutesCardProps(MINUTES)} />);
     expect(section.querySelector("h2")!.textContent).toBe("Minutes");
-    expect(tiles()).toEqual(["Min · last 5=25.0", "Min · season=23.5", "Games started=100%", "+/- per game=−6.4"]);
+    expect(tiles()).toEqual(["Min · last 5=25.0", "Min · season=23.5", "Games started=100%", "+/− per game=−6.4"]);
     expect(section.querySelector(".tile b.neg")!.textContent).toBe("−6.4");
   });
 
   it("colours plus-minus by its rounded value: green with + above 0, plain 0.0 at 0, a dash when no game has one", () => {
     const pm = (plus_minus: number | null) => minutesCardProps({ ...MINUTES, plus_minus }).tiles[3];
-    expect(pm(2.25)).toEqual({ label: "+/- per game", value: "+2.3", tone: "pos" });
-    expect(pm(-0.04)).toEqual({ label: "+/- per game", value: "0.0" });
-    expect(pm(0.04)).toEqual({ label: "+/- per game", value: "0.0" });
-    expect(pm(null)).toEqual({ label: "+/- per game", value: "—" });
+    expect(pm(2.25)).toEqual({ label: "+/− per game", value: "+2.3", tone: "pos" });
+    expect(pm(-0.04)).toEqual({ label: "+/− per game", value: "0.0" });
+    expect(pm(0.04)).toEqual({ label: "+/− per game", value: "0.0" });
+    expect(pm(null)).toEqual({ label: "+/− per game", value: "—" });
     const { section } = card(<PlayerMinutes {...minutesCardProps({ ...MINUTES, plus_minus: 2.25 })} />);
     expect(section.querySelector(".tile b.pos-t")!.textContent).toBe("+2.3");
   });
@@ -136,7 +136,7 @@ describe("the Minutes card", () => {
 
   it("has dashes and no chip for a player with no game played", () => {
     const { section, tiles } = card(<PlayerMinutes {...minutesCardProps(NO_MINUTES)} />);
-    expect(tiles()).toEqual(["Min · last 5=—", "Min · season=—", "Games started=—", "+/- per game=—"]);
+    expect(tiles()).toEqual(["Min · last 5=—", "Min · season=—", "Games started=—", "+/− per game=—"]);
     expect(section.querySelector(".ch .cs")).toBeNull();
   });
 
