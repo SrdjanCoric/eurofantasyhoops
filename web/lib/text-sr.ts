@@ -133,7 +133,7 @@ export const SR = {
   "rounds.playerOfRound": "Igrač kola",
   "rounds.seasonBest": "Najveći PIR u sezoni",
   "video.latest": "Najnoviji video",
-  "video.watch": "Pogledajte →",
+  "video.watch": "Pogledaj →",
   "video.label": "Najnoviji video na YouTube-u: {title}",
   "video.meta": "{length} · YouTube",
   "rounds.perGame": "po utakmici",
