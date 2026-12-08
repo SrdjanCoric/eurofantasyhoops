@@ -125,9 +125,9 @@ describe("the Player statistics card", () => {
   it("shows each row's name, bar width, value and grade tag in the grade's colour", () => {
     const { rows, button } = card(<PlayerStatistics {...props()} />);
     expect(rows()).toEqual([
-      ["Points", "95%", "13.4", "league best", "prow g-best"],
+      ["Points", "95%", "13.4", "among the league's best", "prow g-best"],
       ["Threes made", "9%", "0.1", "weak", "prow g-weak"],
-      ["Free throws made", "95%", "3.0", "league best", "prow g-best"],
+      ["Free throws made", "95%", "3.0", "among the league's best", "prow g-best"],
       ["Three-point %", "9%", "7.1", "weak", "prow g-weak"],
     ]);
     fireEvent.click(button("Playmaking"));
@@ -137,7 +137,7 @@ describe("the Player statistics card", () => {
     ]);
     fireEvent.click(button("Efficiency"));
     expect(rows()).toEqual([
-      ["PIR", "95%", "16.6", "league best", "prow g-best"],
+      ["PIR", "95%", "16.6", "among the league's best", "prow g-best"],
       ["TS%", "75%", "64.8", "very good", "prow g-good"],
       ["eFG%", "72%", "60.4", "very good", "prow g-good"],
       ["+/−", "14%", "−6.4", "weak", "prow g-weak"],
@@ -182,7 +182,7 @@ describe("the Player statistics card", () => {
       ["Weak", "var(--red)"],
       ["Average", "var(--amber)"],
       ["Very good", "var(--green2)"],
-      ["League best", "var(--accent)"],
+      ["Among the league's best", "var(--accent)"],
     ]);
   });
 
@@ -209,7 +209,7 @@ describe("the percentile card on the player page", () => {
     expect(doc.querySelector('[data-fold-id="pl-stats"]')!.getAttribute("data-fold")).toBe("closed");
     const text = doc.body.textContent!;
     for (const label of ["Percentile vs", "Assists per turnover"]) expect(text).toContain(label);
-    expect(text).toMatch(/league best|very good|average|weak/);
+    expect(text).toMatch(/among the league's best|very good|average|weak/);
   });
 
   it("starts closed on a phone with its summary line from the live data, and remembers the visitor's choice", () => {
@@ -238,9 +238,10 @@ describe("the percentile card on the player page", () => {
 });
 
 describe("a statistic row on a phone", () => {
-  it("gives the grade tag the same 76px column as on a wide screen, so 'league best' stays inside the row", () => {
+  it("gives the grade tag the same 96px column as on a wide screen and lets a long grade wrap inside it, so it stays inside the row", () => {
     const css = readFileSync(resolve(__dirname, "../app/site.css"), "utf8");
-    expect(css).toMatch(/\n\.prow\{display:grid;grid-template-columns:[^;]* 76px;/);
-    expect(css).toContain("  .prow{grid-template-columns:minmax(90px,1.2fr) minmax(34px,1fr) 40px 76px;gap:8px}");
+    expect(css).toMatch(/\n\.prow\{display:grid;grid-template-columns:[^;]* 96px;/);
+    expect(css).toContain("  .prow{grid-template-columns:minmax(90px,1.2fr) minmax(34px,1fr) 40px 96px;gap:8px}");
+    expect(css).toContain(".prow .tag{justify-self:start;white-space:normal}");
   });
 });
