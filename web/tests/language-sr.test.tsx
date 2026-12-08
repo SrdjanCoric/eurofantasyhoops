@@ -339,20 +339,24 @@ describe("the Serbian pages", () => {
     expect(t("col.pf.title")).not.toBe(EN["col.pf.title"]);
   });
 
-  it("give every column's hover bubble its full Serbian name and every glossary sentence that adds to it", async () => {
+  it("give every column's hover bubble its full Serbian name once, and only the glossary sentences that add to it", async () => {
     const { COLUMNS, columnHelp } = await import("@/lib/all-players");
-    const { glossaryLine } = await import("@/lib/glossary");
     const help = (key: string) => columnHelp(COLUMNS.find((c) => c.key === key)!);
     expect(help("cr")).toBe("Cena, u kreditima. Koliko trenutno košta u fantasy igri. Menja se između kola, prema njegovoj formi.");
     expect(help("blk")).toBe("Blokade po utakmici. Šutevi protivnika koje je blokirao. Svaka blokada povećava PIR.");
     expect(help("usg")).toMatch(/^Koliko napada ide preko njega\. Korišćenje: /);
+    // The glossary's "Pozicija: G bek, …" and "Fantasy poeni po utakmici: …" would say the name again.
+    expect(help("pos")).toBe("G bek, F krilo, C centar. Gde postoji, to je pozicija iz fantasy igre.");
+    expect(help("fpt")).toBe("Fantasy poeni po utakmici. Prosek ocena koje fantasy igra daje za svaku njegovu utakmicu.");
+    expect(help("gp")).toBe("Odigrane utakmice");
+    expect(help("next")).toBe("Sledeća utakmica njegovog kluba: protivnik (@ u gostima) i dan. Timovi se zaključavaju dan po dan.");
+    const plain = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
     for (const column of COLUMNS) {
-      const line = glossaryLine(column.key);
-      if (column.title === undefined || line === undefined) continue;
-      // Each glossary sentence is in the bubble unless the full name already holds it word for word.
-      const plain = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-      for (const sentence of line.split(/(?<=\.)\s+/)) {
-        if (!plain(column.title).includes(plain(sentence))) expect(columnHelp(column), column.key).toContain(sentence);
+      if (column.title === undefined) continue;
+      const added = columnHelp(column)!.slice(column.title.length).split(/(?<=\.)\s+/).filter((s) => plain(s) !== "");
+      for (const sentence of added) {
+        expect(plain(column.title), column.key).not.toContain(plain(sentence));
+        expect(plain(column.title), column.key).not.toContain(plain(sentence.split(":")[0]));
       }
     }
   });

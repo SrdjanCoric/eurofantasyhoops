@@ -12,7 +12,7 @@ import { MISSING, decimalText, percentText } from "@/lib/format-language";
 import { glossaryLine } from "@/lib/glossary";
 import { MINUS } from "@/lib/minus";
 import { t, type TextKey } from "@/lib/text";
-import { SITE_LANG } from "@/lib/language";
+import { LOCALE, SITE_LANG, type SiteLang } from "@/lib/language";
 
 type NumberField = {
   [F in keyof AllPlayersRow]: AllPlayersRow[F] extends number | null ? F : never;
@@ -48,37 +48,63 @@ export const inView = (column: Column, analysis: boolean) =>
   column.view === "both" || (column.view === "analysis") === analysis;
 
 // Words that say little about a column, left out when a glossary sentence is compared with a full name.
-const SMALL_WORDS = new Set(["a", "an", "the", "his", "he", "him", "of", "in", "on", "per", "for", "over", "this", "that", "it", "is", "and", "or", "to"]);
-const NUMBER_WORDS: Record<string, string> = { one: "1", two: "2", three: "3", four: "4", five: "5" };
+const SMALL_WORDS: Record<SiteLang, Set<string>> = {
+  en: new Set(["a", "an", "the", "his", "he", "him", "of", "in", "on", "per", "for", "over", "this", "that", "it", "is", "and", "or", "to"]),
+  es: new Set(["a", "al", "de", "del", "el", "la", "los", "las", "lo", "un", "una", "su", "sus", "en", "por", "para", "con", "que", "y", "o", "es", "se", "ha", "le", "cada", "esta", "este"]),
+  sr: new Set(["i", "u", "na", "po", "za", "od", "do", "s", "sa", "iz", "je", "se", "koji", "koja", "koje", "njegov", "njegova", "njegove", "njegovih", "ovoj", "ovom", "svaki", "svaku", "svakih"]),
+};
+const NUMBER_WORDS: Record<SiteLang, Record<string, string>> = {
+  en: { one: "1", two: "2", three: "3", four: "4", five: "5" },
+  es: { uno: "1", una: "1", dos: "2", tres: "3", cuatro: "4", cinco: "5" },
+  sr: { jedan: "1", jedna: "1", dva: "2", dve: "2", tri: "3", četiri: "4", pet: "5" },
+};
 
-/** The words of `text` that carry its meaning: lower case, no punctuation, numbers as digits, no plural "s". */
+/**
+ * The words of `text` that carry its meaning: lower case, no punctuation, numbers as digits. English
+ * drops a plural "s"; other languages compare a word by its first five letters, which its endings
+ * ("partido", "partidos"; "utakmice", "utakmici") leave alone.
+ */
 function meaningWords(text: string): string[] {
   return text
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s]/gu, " ")
     .split(/\s+/)
-    .filter((w) => w !== "" && !SMALL_WORDS.has(w))
-    .map((w) => NUMBER_WORDS[w] ?? w.replace(/s$/, ""))
+    .filter((w) => w !== "" && !SMALL_WORDS[SITE_LANG].has(w))
+    .map((w) => NUMBER_WORDS[SITE_LANG][w] ?? (SITE_LANG === "en" ? w.replace(/s$/, "") : w.replace(/s$/, "").slice(0, 5)))
     .filter((w) => w !== "");
 }
 
 /**
  * Whether a glossary sentence only says the full name again: one holds the other, they start with
- * the same five words, or at least half the sentence's words are already in the name. Those rules
- * know English words; in any other language a sentence goes only when its words, in order, are
- * already in the name, so no sentence that adds something is ever dropped.
+ * the same five words, or at least half the sentence's words are already in the name. Outside
+ * English a word said twice counts once, so "día a día" is not half of a sentence on its own.
  */
 function sayTheSame(sentence: string, name: string): boolean {
-  if (SITE_LANG !== "en") {
-    const plain = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-    return plain(name).includes(plain(sentence));
-  }
   const said = meaningWords(name);
-  const words = meaningWords(sentence);
-  const [a, b] = [said.join(" "), words.join(" ")];
+  const all = meaningWords(sentence);
+  const words = SITE_LANG === "en" ? all : [...new Set(all)];
+  const [a, b] = [said.join(" "), all.join(" ")];
   if (a.includes(b) || b.includes(a)) return true;
   if (said.length >= 5 && words.length >= 5 && said.slice(0, 5).join(" ") === words.slice(0, 5).join(" ")) return true;
   return 2 * words.filter((w) => said.includes(w)).length >= words.length;
+}
+
+/**
+ * A glossary sentence as the bubble keeps it after the full name, or null when it only says the name
+ * again. Outside English a sentence that starts with a label ("Posición: G base, F alero, C pívot.",
+ * "Tiro real: un solo número …") goes when what follows the label is the name, and keeps only what
+ * follows when the label is the name.
+ */
+function addedSentence(sentence: string, name: string): string | null {
+  if (SITE_LANG !== "en") {
+    const labelled = /^([^:.]{1,60}):\s+(.+)$/u.exec(sentence);
+    if (labelled) {
+      const [, label, rest] = labelled;
+      if (sayTheSame(rest, name)) return null;
+      if (sayTheSame(label, name)) return rest.charAt(0).toLocaleUpperCase(LOCALE[SITE_LANG]) + rest.slice(1);
+    }
+  }
+  return sayTheSame(sentence, name) ? null : sentence;
 }
 
 /**
@@ -89,7 +115,10 @@ function sayTheSame(sentence: string, name: string): boolean {
 export function columnHelp(column: Column): string | undefined {
   const name = column.title;
   if (name === undefined) return undefined;
-  const more = (glossaryLine(column.key) ?? "").split(/(?<=\.)\s+/).filter((s) => s !== "" && !sayTheSame(s, name));
+  const more = (glossaryLine(column.key) ?? "")
+    .split(/(?<=\.)\s+/)
+    .flatMap((s) => (s === "" ? [] : [addedSentence(s, name)]))
+    .filter((s): s is string => s !== null);
   return more.length === 0 ? name : t("col.help", { name, text: more.join(" ") });
 }
 

@@ -256,6 +256,28 @@ describe("the Spanish pages", () => {
     }
   });
 
+  it("give each column's hover bubble its full name once, and only the glossary sentences that add to it", async () => {
+    const { COLUMNS, columnHelp } = await import("@/lib/all-players");
+    const help = (key: string) => columnHelp(COLUMNS.find((c) => c.key === key)!);
+    expect(help("pos")).toBe("G base, F alero, C pívot. Es la posición del juego fantasy cuando el juego le asigna una.");
+    expect(help("fpt")).toBe("Puntos fantasy por partido. La puntuación que da el juego fantasy a cada uno de sus partidos, de media.");
+    expect(help("ts")).toBe("Porcentaje de tiro real. Un solo número para los tiros de dos, los triples y los tiros libres juntos.");
+    expect(help("gp")).toBe("Partidos jugados");
+    expect(help("p3")).toBe("Porcentaje en triples");
+    // A sentence that shares a word or two with the name but says something new stays.
+    expect(help("next")).toBe("El próximo partido de su club: el rival (@ fuera) y el día. Las plantillas se cierran día a día.");
+    expect(help("cr")).toBe("Precio, en créditos. Lo que cuesta ahora mismo en el juego fantasy. Cambia entre jornadas según su forma.");
+    const plain = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    for (const column of COLUMNS) {
+      if (column.title === undefined) continue;
+      const added = columnHelp(column)!.slice(column.title.length).split(/(?<=\.)\s+/).filter((s) => plain(s) !== "");
+      for (const sentence of added) {
+        expect(plain(column.title), column.key).not.toContain(plain(sentence));
+        expect(plain(column.title), column.key).not.toContain(plain(sentence.split(":")[0]));
+      }
+    }
+  });
+
   it("write the season in the header with the start year in full", async () => {
     const { seasonChip } = await import("@/lib/season");
     expect([seasonChip("E2026"), seasonChip("E2026", "en"), seasonChip("E2026", "sr")]).toEqual(["2026/27", "26/27", "2026/27"]);
@@ -482,10 +504,10 @@ const ES_NOTES: Record<string, string> = {
   "two rounds": "Duda para las jornadas 16 y 18.",
   "open-ended with no return": "Lesión en el tendón de Aquiles. Baja sin fecha de regreso.",
   "open-ended with a return": "Baja para la jornada 16. Se espera su regreso en la jornada 18.",
-  "fantasy game's Out": "Lesión en el gemelo. Baja para la jornada 16. El juego fantasy lo da de baja.",
+  "fantasy game's Out": "Lesión en el gemelo. Baja para la jornada 16. El juego fantasy lo da como baja.",
   "season over": "Lesión en la rodilla. Baja para el resto de la temporada.",
   "season over while doubtful": "Duda para la jornada 16. Baja para el resto de la temporada.",
-  "owner's note": "Rested after a long trip. Se espera su regreso el 7 de diciembre. El juego fantasy lo da de baja.",
+  "owner's note": "Rested after a long trip. Se espera su regreso el 7 de diciembre. El juego fantasy lo da como baja.",
   "owner's note, season over": "Surgery on Monday. Baja para el resto de la temporada.",
   "return day": "Baja para la jornada 16. Se espera su regreso el 7 de diciembre.",
   "return day next year": "Baja para la jornada 16. Se espera su regreso el 2 de enero de 2027.",

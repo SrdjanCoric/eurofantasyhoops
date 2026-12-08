@@ -303,7 +303,7 @@ export const SR = {
   "col.sched": "Next 5",
   "col.sched.title": "Narednih pet protivnika. Zeleno je lakše, crveno teže",
   "col.odb": "Opp D",
-  "col.odb.title": "Fantasy poeni koje standardni igrač (10+ minuta) na njegovoj poziciji osvaja protiv sledećeg protivnika. Manje je teže",
+  "col.odb.title": "Fantasy poeni koje standardni igrač (10+ minuta) na njegovoj poziciji osvaja protiv sledećeg protivnika. Manje znači težu utakmicu",
   "col.gp": "GP",
   "col.gp.title": "Odigrane utakmice",
   "col.min": "Min",
