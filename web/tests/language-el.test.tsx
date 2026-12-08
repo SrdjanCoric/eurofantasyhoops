@@ -286,6 +286,7 @@ describe("the Greek pages", () => {
     const page = clubPageProps(data, "BAR", () => null)!;
     expect(JSON.stringify(page)).toMatch(/ · #\d+ από \d+/);
     expect(JSON.stringify(page)).not.toMatch(/ · \d+η από /);
+    expect(JSON.stringify(page)).toMatch(/Καθαρός δείκτης [+−]?\d+,\d · #\d+ από \d+/);
   });
 
   it("name a day inside a sentence with the month in the genitive, short months only in compact cells", async () => {
@@ -373,6 +374,9 @@ describe("the Greek pages", () => {
       "1 νίκη, 0 ήττες στους τελευταίους 5",
     ]);
     expect([1, 3].map((count) => t("match.fantasy.allOut", { count }))).toEqual(["Εκτός ο μοναδικός παίκτης", "Εκτός και οι 3 παίκτες"]);
+    const { formBefore } = await import("@/components/MatchHeader");
+    expect([formBefore(1), formBefore(5)]).toEqual(["Ο τελευταίος αγώνας πριν από αυτόν", "Τελευταίοι 5 πριν από αυτόν τον αγώνα"]);
+    expect([1, 5].map((count) => t("club.lastN", { count }))).toEqual(["τελευταίος αγώνας", "τελευταίοι 5"]);
     expect([1, 7].map((played) => t("pastRound.played", { played, count: 10 }))).toEqual(["Αγώνες που έχουν γίνει: 1 από 10", "Αγώνες που έχουν γίνει: 7 από 10"]);
   });
 
