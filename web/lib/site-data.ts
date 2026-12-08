@@ -824,6 +824,16 @@ export function siteDataDir(): string {
   return path.resolve(chosen ? chosen : "sample-data");
 }
 
+/**
+ * The text of the data folder's injury-phrases.json, which next.config.ts hands to the pages as
+ * INJURY_PHRASES_SAVED (lib/injury-phrases-saved); empty when the file is missing, which the build's
+ * data check refuses before any page is written.
+ */
+export function savedPhrasesText(dataDir: string = siteDataDir()): string {
+  const file = path.join(dataDir, "injury-phrases.json");
+  return existsSync(file) ? readFileSync(file, "utf8") : "";
+}
+
 /** The schema files committed next to the Python package; the site keeps no copy. */
 export function schemaDir(): string {
   return path.resolve("..", "schemas", "site-data");

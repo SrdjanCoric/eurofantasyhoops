@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { langPrefix, SITE_LANG } from "./lib/language.ts";
+import { savedPhrasesText } from "./lib/site-data.ts";
 
 /**
  * English builds to out/ at the plain address. Another language (NEXT_PUBLIC_SITE_LANG) builds to
@@ -13,6 +14,9 @@ const config: NextConfig = {
   output: "export",
   trailingSlash: true,
   ...language,
+  // The injury wording the scheduled build translated (lib/injury-phrases-saved), written into the
+  // pages and the browser code alike.
+  env: { INJURY_PHRASES_SAVED: savedPhrasesText() },
   // The site pages and the admin pages have root layouts of their own, so the 404 page is
   // app/global-not-found.tsx, which wraps itself in the site layout.
   experimental: { globalNotFound: true },

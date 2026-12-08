@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "injury-phrases.schema.json",
+  "title": "injury-phrases.json",
+  "description": "Approved Spanish, Serbian and Greek versions of the injury wording the site otherwise shows as written: the source's own wording the text list lacks and the owner's own notes. `elfantasy site-data` writes it empty; the deploy's translation step (`elfantasy translate-phrases`) fills it from the saved phrase list. The reviewed lists committed in web/lib/injury-phrases-<lang>.ts come first.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phrases"],
+  "properties": {
+    "phrases": {
+      "type": "array",
+      "description": "One row per phrase in this data with at least one approved version, injury entries first, then news items.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "es", "sr", "el"],
+        "properties": {
+          "key": {"type": "string", "minLength": 1, "description": "The English phrase as the site keys it: lower case, spaces collapsed, no full stop at the end."},
+          "es": {"type": ["string", "null"], "minLength": 1, "maxLength": 300, "description": "The approved Spanish (Spain) version without a closing full stop; null when none is approved, so the phrase shows as written."},
+          "sr": {"type": ["string", "null"], "minLength": 1, "maxLength": 300, "description": "The approved Serbian (Latin script) version, as es."},
+          "el": {"type": ["string", "null"], "minLength": 1, "maxLength": 300, "description": "The approved Greek version, as es."}
+        }
+      }
+    }
+  }
+}

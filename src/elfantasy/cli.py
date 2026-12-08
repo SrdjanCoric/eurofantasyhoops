@@ -833,6 +833,18 @@ def cmd_injury_changes(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_translate_phrases(args: argparse.Namespace) -> int:
+    """Translate the injury wording the site shows as written and write the approved versions into
+    the site data; a failed or skipped translation leaves the wording as written and exits 0."""
+    from pathlib import Path
+
+    from . import phrase_translation
+
+    phrase_translation.run(Path(args.site_data), Path(args.saved),
+                           translate=phrase_translation.claude, review=phrase_translation.claude)
+    return 0
+
+
 def _utc_time(text: str):
     """A ``--now`` value: an ISO time, read as UTC when it names no offset."""
     from datetime import datetime, timezone
@@ -976,6 +988,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--live", default=INJURIES_ADDRESS,
                    help="the live site's injuries.json: an https address or a local path")
     p.set_defaults(func=cmd_injury_changes)
+
+    p = sub.add_parser("translate-phrases", help="translate the injury wording shown as written with Claude Code "
+                       "(needs CLAUDE_CODE_OAUTH_TOKEN; changes no tracked file)")
+    p.add_argument("--site-data", required=True, help="the folder `site-data --out` wrote; its "
+                   "injury-phrases.json is written again")
+    p.add_argument("--saved", required=True, help="the saved phrase list kept between runs; created when missing")
+    p.set_defaults(func=cmd_translate_phrases)
 
     p = sub.add_parser(
         "earlier-seasons", help="load earlier seasons' box scores into the cache (changes no tracked file)"

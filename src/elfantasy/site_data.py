@@ -21,7 +21,7 @@ from jsonschema import Draft202012Validator
 from . import (all_players, box_scores, club_pages, coaches, compare, defence_vs_position, difficulty, domestic_file, fantasy_join, game_projections,
                gamelog, head_to_head, identity, injury_list,
                injury_page,
-               leaders, match_clubs, match_pages, onoff_files, overrides, player_career, player_cards, player_difficulty, player_fantasy, player_percentiles, player_price,
+               leaders, match_clubs, match_pages, onoff_files, overrides, player_career, player_cards, player_difficulty, player_fantasy, phrase_translation, player_percentiles, player_price,
                player_profile, player_records, price_model, price_radar, projection_rounds, rising_minutes, round_awards, round_cards, round_pages, round_picks, round_preview, shot_map, site_status, standings,
                team_advanced, team_ratings, value_board)
 from .analyze import LeagueState
@@ -452,6 +452,7 @@ def build(
         domestic_file.FILE: domestic_file.build(
             domestic or {}, [c["code"] for c in clubs], state.games,
             {code: sum(line.minutes for line in lines) / len(lines) for code, lines in played.items()}),
+        phrase_translation.FILE: {**phrase_translation.EMPTY, "phrases": []},
         "matches.json": match_pages.build(
             [g["id"] for g in games], state.games, difficulty_doc=difficulty_doc, injuries_doc=injuries_doc,
             names=names, display_name=display_name),
