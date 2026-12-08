@@ -125,7 +125,7 @@ def test_a_push_deploys_nothing_only_when_every_file_is_documentation(changed, s
     assert all(any(p.match(path) for p in patterns) for path in changed) is skipped
 
 
-def test_a_call_declares_refresh_and_ref_and_requires_exactly_the_four_secrets():
+def test_a_call_declares_refresh_and_ref_and_requires_exactly_the_four_secrets_and_allows_the_claude_token():
     on = _section("on")
     call = on[on.index("  workflow_call:") + 1 : on.index("  workflow_dispatch:")]
     inputs = call[call.index("    inputs:") + 1 : call.index("    secrets:")]
@@ -133,8 +133,8 @@ def test_a_call_declares_refresh_and_ref_and_requires_exactly_the_four_secrets()
 
     assert _keys(inputs, 6) == ["refresh", "ref"]
     assert [line.strip() for line in inputs if "default:" in line] == ['default: ""', 'default: ""']
-    assert set(_keys(secrets, 6)) == SECRETS and len(_keys(secrets, 6)) == 4
-    assert [line.strip() for line in secrets if "required" in line] == ["required: true"] * 4
+    assert set(_keys(secrets, 6)) == SECRETS | {"CLAUDE_CODE_OAUTH_TOKEN"} and len(_keys(secrets, 6)) == 5
+    assert [line.strip() for line in secrets if "required" in line] == ["required: true"] * 4 + ["required: false"]
 
 
 def test_the_deploy_job_has_no_condition_of_its_own():
@@ -192,8 +192,11 @@ LIVE_PRINTS = "Keep the live site's page fingerprints"
 def test_no_step_continues_after_a_failure_or_runs_on_failure_except_the_cache_save_and_its_guard():
     # Only saving the league cache, and the token check before it, run after a failure; the save's
     # own failure is ignored, the check's never is. Neither uploads anything, and every step after
-    # them still needs all earlier steps to have passed.
-    exempt = {"Save the league cache", GUARD, INDEXNOW}
+    # them still needs all earlier steps to have passed. The translation's steps may fail without
+    # stopping the deploy (test_workflow_phrase_translation), and never run after a failure.
+    translation = {"Install Claude Code", "Translate new injury wording", "Save the injury phrase list"}
+    exempt = {"Save the league cache", GUARD, INDEXNOW, *translation}
+    assert not any("always()" in line or "failure()" in line for name in translation for line in _step("deploy", name))
     others = "\n".join(line for name, lines in _steps("deploy") if name not in exempt for line in lines)
     save, guard = _step("deploy", "Save the league cache"), _step("deploy", GUARD)
 
@@ -215,6 +218,7 @@ def test_each_secret_reaches_only_its_step():
     assert {name: found for name, found in where.items() if found} == {
         "3. Build the site": {"NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"},
         "5. Upload to Cloudflare Pages": {"CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"},
+        "Translate new injury wording": {"CLAUDE_CODE_OAUTH_TOKEN"},
     }
     assert "ELFANTASY_DUNKEST_TOKEN" not in TEXT
     assert "secrets: inherit" not in TEXT

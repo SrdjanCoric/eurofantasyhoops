@@ -1,7 +1,7 @@
 """The `scheduled` workflow keeps to its trust model and reports the check's decision.
 
 It runs hourly from 06:17 to 23:17 UTC, so these tests pin its triggers, its permissions, its time limits and its
-actions. The check and the injury check name no secret; the refresh job calls the deploy workflow with the four deploy secrets by name. The steps that turn the decision and the injury
+actions. The check and the injury check name no secret; the refresh job calls the deploy workflow with the five deploy secrets by name. The steps that turn the decision and the injury
 comparison into the run's summary and the jobs' outputs are run here on what the commands printed. GitHub Actions
 cannot run on this machine; the real runs are watched after the first push to main.
 
@@ -46,7 +46,7 @@ def test_the_triggers_are_the_daytime_schedule_at_minute_17_and_a_hand_start():
 
 
 DEPLOY_SECRETS = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "NEXT_PUBLIC_SUPABASE_URL",
-                  "NEXT_PUBLIC_SUPABASE_ANON_KEY"]
+                  "NEXT_PUBLIC_SUPABASE_ANON_KEY", "CLAUDE_CODE_OAUTH_TOKEN"]
 
 
 def _job(name):
@@ -110,7 +110,7 @@ def test_the_refresh_calls_the_deploy_once_when_injuries_or_stats_are_due_or_the
 
 
 @pytest.mark.parametrize("name", ["refresh", "deploy-credits"])
-def test_the_calling_jobs_pass_exactly_the_four_deploy_secrets_by_name_and_nothing_else(name):
+def test_the_calling_jobs_pass_exactly_the_five_deploy_secrets_by_name_and_nothing_else(name):
     job = _job(name)
     secrets = job[job.index("    secrets:") + 1 :]
     assert secrets == [f"      {n}: ${{{{ secrets.{n} }}}}" for n in DEPLOY_SECRETS]

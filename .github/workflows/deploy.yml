@@ -16,7 +16,8 @@ on:
       - "design/share-image.html"
       - ".claude/**"
       - "handoffs/**"
-  # Called by the scheduled jobs of this repository, which pass the four secrets below by name.
+  # Called by the scheduled jobs of this repository, which pass the five secrets below by name; the
+  # fifth, the owner's Claude subscription token, is optional (without it nothing is translated).
   # The calling job must grant `permissions: contents: read`, `issues: write` (the
   # accuracy-warnings job below needs it) and `actions: write` (the prune-league-cache job below
   # needs it); without them GitHub refuses to start the caller.
@@ -41,6 +42,8 @@ on:
         required: true
       NEXT_PUBLIC_SUPABASE_ANON_KEY:
         required: true
+      CLAUDE_CODE_OAUTH_TOKEN:
+        required: false
   # Started by hand from the Actions tab: builds the current main.
   workflow_dispatch:
 
@@ -253,6 +256,68 @@ jobs:
           node-version-file: web/package.json
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
+
+      # The injury wording the site shows as written (the source's own words the text list lacks, the
+      # owner's notes) in Spanish, Serbian and Greek: `elfantasy translate-phrases` has Claude Code,
+      # on the owner's subscription, translate up to 20 new phrases and a second run approve or reject
+      # each version, and writes the approved ones into the site data. Only on main. The approved
+      # versions are kept between runs in their own cache entry, apart from the league cache; it holds
+      # only injury wording the site shows publicly and its translations. No failure here stops the
+      # deploy: the wording then shows as written and is tried again next run.
+      - name: Restore the injury phrase list
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/injury-phrases
+          key: injury-phrases-${{ github.run_id }}
+          restore-keys: injury-phrases-
+
+      # Installed before the token is in reach, so no install script can read it.
+      - name: Install Claude Code
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: npm install --global @anthropic-ai/claude-code@2.1.332
+
+      # The only step that sees the token, as the variable Claude Code reads; nothing prints it. Its
+      # Claude Code runs get no tools, no MCP servers and an empty folder (src/elfantasy/phrase_translation.py).
+      # The list's fingerprint before the run lets the next step tell whether to save it, also when
+      # this one failed or ran out of time after saving some versions.
+      - name: Translate new injury wording
+        id: phrases
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PHRASE_LIST: ${{ runner.temp }}/injury-phrases/phrases.json
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "- Injury wording: not translated, no CLAUDE_CODE_OAUTH_TOKEN secret; shown as written" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          { sha256sum "$PHRASE_LIST" 2>/dev/null || true; } > "$RUNNER_TEMP/injury-phrases-before"
+          elfantasy translate-phrases --site-data "$RUNNER_TEMP/site-data" --saved "$PHRASE_LIST"
+
+      - name: Note whether the injury phrase list changed
+        id: phrase-list
+        if: github.ref == 'refs/heads/main' && steps.phrases.outcome != 'skipped'
+        env:
+          PHRASE_LIST: ${{ runner.temp }}/injury-phrases/phrases.json
+        run: |
+          after="$(sha256sum "$PHRASE_LIST" 2>/dev/null || true)"
+          if [ -n "$after" ] && [ "$after" != "$(cat "$RUNNER_TEMP/injury-phrases-before" 2>/dev/null || true)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Saved only when this run approved a version, so a run that adds nothing leaves no new entry.
+      - name: Save the injury phrase list
+        if: github.ref == 'refs/heads/main' && steps.phrase-list.outputs.changed == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/injury-phrases
+          key: injury-phrases-${{ github.run_id }}
 
       # The build ends with the HTML check for search engines (`check:html`), so it is not run again.
       - name: 3. Build the site
