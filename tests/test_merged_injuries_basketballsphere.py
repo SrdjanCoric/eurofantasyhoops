@@ -46,7 +46,7 @@ def test_the_real_page_joins_the_merged_list_with_our_status_and_our_note(league
         "rows_skipped": 46, "updated": "2026-12-04T20:43:34Z",
     }
     assert [row["name"] for row in doc["sources"]] == [
-        "Manual", "BasketNews", "Basketballsphere", "Squad rule",
+        "Manual", "BasketNews", "Basketballsphere", "Fantasy game", "Squad rule",
     ]
     assert doc["updated_at"] == "2026-12-04T20:43:34Z"
     # BasketNews says "Uncertain" at 08:47; Basketballsphere's newer "Out" decides at the same rank.

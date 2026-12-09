@@ -676,10 +676,18 @@ def _chance_outcome(chance: float) -> str | None:
     return None
 
 
-def fantasy_reading(doc: dict, people: list[Person]) -> Reading:
-    """The fantasy game's flags: a chance of playing below 1, for the round its file names."""
+#: Days the saved fantasy-game flags are used for. They are saved once a round, when the new prices
+#: come out, so later in the week they are out of date (a player back from injury stayed "out").
+FLAGS_FRESH_DAYS = 1
+
+
+def fantasy_reading(doc: dict, people: list[Person], today: date | None = None) -> Reading:
+    """The fantasy game's flags: a chance of playing below 1, for the round its file names. Not used
+    (an unread source) when ``today`` is more than :data:`FLAGS_FRESH_DAYS` after the file was saved."""
     players = doc.get("players", [])
     fetched = _midnight(doc["fetched"])
+    if today is not None and (today - fetched.date()).days > FLAGS_FRESH_DAYS:
+        return unread(FANTASY, f"saved on {doc['fetched']}, more than {FLAGS_FRESH_DAYS} day old; not used")
     reading = Reading(FANTASY, read=True, rows_read=len(players), updated=fetched)
     for row in players:
         code = _matched(FANTASY.name, row["player"], row["club"], people, reading)
@@ -1241,8 +1249,17 @@ def readings(inputs: Inputs, teams: list[Team], players: list[Player], games: li
                             as_of=report_date(inputs.report[0])),
         _sphere(inputs.sphere, teams, games, people),
     ]
-    # The fantasy game's flags are saved once per round, when its prices come out, and never again
-    # that week, so they are not used: a player back from injury stayed "out" for days.
+    # The fantasy game's flags are a fallback for when no news site could be read: a player a news
+    # site leaves off its list is fit, and old flags must not mark him out.
+    if any(r.read for r in out[1:]):
+        out.append(unread(FANTASY, "not used: a news site was read"))
+    elif isinstance(inputs.flags, str):
+        out.append(unread(FANTASY, inputs.flags))
+    else:
+        try:
+            out.append(fantasy_reading(inputs.flags, people, inputs.today))
+        except (KeyError, TypeError, ValueError) as error:
+            out.append(unread(FANTASY, f"the flags file could not be read: {error!r}"))
     out.append(squad_reading(players, games, gamelog, people))
     return out
 

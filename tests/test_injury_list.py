@@ -236,6 +236,18 @@ def test_a_player_the_flags_do_not_list_has_no_fantasy_claim_and_an_unmatched_on
     assert (reading.rows_read, reading.rows_skipped) == (2, 1)
 
 
+@pytest.mark.parametrize("today, used", [
+    (date(2026, 12, 4), True), (date(2026, 12, 5), True), (date(2026, 12, 6), False), (date(2026, 12, 9), False),
+])
+def test_the_flags_are_used_for_a_day_after_they_were_saved_and_then_left_out(today, used):
+    reading = il.fantasy_reading(flags(("Mike James", "IST", 0)), PEOPLE, today)
+
+    assert reading.read is used
+    assert outcomes(reading) == ({"P1": "out"} if used else {})
+    if not used:
+        assert reading.reason == "saved on 2026-12-04, more than 1 day old; not used"
+
+
 # --- The squad rule ------------------------------------------------------------------
 
 DAY = datetime(2026, 11, 1, 19, 0, tzinfo=timezone.utc)

@@ -404,7 +404,7 @@ def test_a_failed_fetch_or_a_changed_layout_leaves_the_list_built_from_the_other
         "rows_skipped": 0, "updated": None,
     }
     assert f"Basketballsphere: not read: {reason}" in " ".join(printed.split())
-    assert all(r["read"] for r in doc["sources"] if r["name"] != "Basketballsphere")
+    assert all(r["read"] for r in doc["sources"] if r["name"] not in ("Basketballsphere", "Fantasy game"))
     assert doc["entries"] and all(e["source"]["name"] != "Basketballsphere" for e in doc["entries"])
 
 
