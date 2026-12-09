@@ -526,6 +526,29 @@ def test_a_build_dates_basketnews_by_the_page_it_downloaded():
     assert {c.updated for c in report.claims} == {BASKETNEWS_DATE_0612}
 
 
+@pytest.mark.parametrize("report, sphere, used", [
+    ("not fetched", "not fetched", True),    # both news sites failed: the flags fill in
+    ("<html><body>x</body></html>", "not fetched", False),  # BasketNews read, no rows: still a page
+    ("not fetched", "<html></html>", False),
+])
+def test_the_flags_are_a_fallback_only_when_no_news_site_was_read(report, sphere, used, monkeypatch):
+    fake = il.Reading(il.BASKETNEWS, read=True)
+    monkeypatch.setattr(il, "report_reading", lambda *a, **k: fake)
+    monkeypatch.setattr(il, "report_rows", lambda *a, **k: [])
+    monkeypatch.setattr(il, "report_date", lambda *a, **k: None)
+    monkeypatch.setattr(il, "_sphere", lambda sphere, *a: il.Reading(il.BASKETBALLSPHERE, read=True) if sphere != "not fetched"
+                        else il.unread(il.BASKETBALLSPHERE, sphere))
+    inputs = il.Inputs(manual={"injuries": []}, report=report if report == "not fetched" else (report, FETCHED),
+                       sphere=sphere, flags=flags(("Mike James", "IST", 0)), today=date(2026, 12, 4))
+
+    fantasy = next(r for r in il.readings(inputs, TEAMS, [], [], [], PEOPLE) if r.source is il.FANTASY)
+
+    assert fantasy.read is used
+    assert outcomes(fantasy) == ({"P1": "out"} if used else {})
+    if not used:
+        assert fantasy.reason == "not used: a news site was read"
+
+
 @pytest.mark.parametrize("code, status, source", [
     # Clear statuses that disagree: the newer report (Basketballsphere, 6 Dec) wins.
     ("DUB-BERTANS", "out", "Basketballsphere"),
