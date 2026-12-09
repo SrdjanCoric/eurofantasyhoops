@@ -33,6 +33,8 @@ FILE = "news.json"
 KEEP = timedelta(days=30)
 #: Items added by hand, in a run's items until they are older than :data:`KEEP`.
 BACKFILL = Path(__file__).resolve().parents[2] / "data" / "news-backfill.json"
+#: Items taken out by hand (wrong news), as ``{"player_code", "seen_at"}`` pairs.
+RETRACTED = Path(__file__).resolve().parents[2] / "data" / "news-retracted.json"
 #: Seconds the previous file's address may take to answer.
 TIMEOUT = 20
 
@@ -85,6 +87,14 @@ def read_previous(where: str | None) -> tuple[dict | None, str | None]:
     if problem is not None:
         return None, f"{where} does not match the news.json schema: {problem.json_path}: {problem.message}"
     return doc, None
+
+
+def read_retracted(path: Path | None = None) -> set[tuple[str, str]]:
+    """The ``(player_code, seen_at)`` pairs of ``data/news-retracted.json``; none when it is missing."""
+    path = RETRACTED if path is None else path
+    if not path.exists():
+        return set()
+    return {(row["player_code"], row["seen_at"]) for row in json.loads(path.read_text(encoding="utf-8"))["items"]}
 
 
 def read_backfill(path: Path | None = None) -> list[dict]:
@@ -202,7 +212,7 @@ def _seen(item: dict) -> datetime:
 
 
 def build(previous: dict | None, players: dict, injuries: dict, now: datetime, clubs: dict,
-          backfill: list[dict] | None = None) -> dict:
+          backfill: list[dict] | None = None, retracted: set[tuple[str, str]] | None = None) -> dict:
     """``news.json`` for this run: ``previous`` is the last published file, ``None`` for a new
     baseline (no items, this run's statuses only); ``clubs`` is this run's ``clubs.json``;
     ``backfill`` the items added by hand, :func:`read_backfill` when not given."""
@@ -226,7 +236,8 @@ def build(previous: dict | None, players: dict, injuries: dict, now: datetime, c
     added = [item for item in (read_backfill() if backfill is None else backfill)
              if (item["player_code"], item["seen_at"]) not in carried]
     older = sorted([*previous["items"], *added], key=lambda item: item["seen_at"], reverse=True)
-    kept = [item for item in older if now - _seen(item) <= KEEP]
+    gone = read_retracted() if retracted is None else retracted
+    kept = [item for item in older if now - _seen(item) <= KEEP and (item["player_code"], item["seen_at"]) not in gone]
     slugs = {player["code"]: player["slug"] for player in players["players"]}
     club_names = {club["code"]: club["short_name"] for club in clubs["clubs"]}
     items = [_made_each_run(item, slugs, club_names) for item in [*new, *kept]]

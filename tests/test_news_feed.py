@@ -561,3 +561,24 @@ def test_the_command_drops_a_new_item_whose_status_is_not_the_players_and_warns(
     warnings = test_site_data.read(tmp_path / "out", "accuracy-warnings")["warnings"]
     assert [w["check"] for w in warnings if w["check"] == accuracy.NEWS] == [accuracy.NEWS]
     assert "Accuracy warning · News items · news.json X-" in printed
+
+
+# --- Items taken out by hand: data/news-retracted.json ------------------------------------------
+
+
+def test_a_retracted_item_is_left_out_and_the_others_stay():
+    made = {"image": None, "post_text": "Shane Hunter is Out.", "page_url": None}
+    wrong, right = ({**backfilled(NOW - timedelta(hours=hours)), **made} for hours in (1, 3))
+    doc = news_feed.build(previous({"005985": row("out")}, [wrong, right]), players_doc(HUNTER),
+                          injuries_doc(entry("005985", "out")), NOW, CLUBS_DOC, backfill=[],
+                          retracted={("005985", wrong["seen_at"])})
+
+    assert [i["id"] for i in doc["items"]] == [right["id"]]
+
+
+def test_the_retracted_file_is_read_as_pairs(tmp_path):
+    path = tmp_path / "news-retracted.json"
+    path.write_text('{"items": [{"player_code": "005985", "seen_at": "2026-12-09T13:19:12Z", "player": "x"}]}')
+
+    assert news_feed.read_retracted(path) == {("005985", "2026-12-09T13:19:12Z")}
+    assert news_feed.read_retracted(tmp_path / "missing.json") == set()
