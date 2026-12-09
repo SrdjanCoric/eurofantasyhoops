@@ -1241,13 +1241,8 @@ def readings(inputs: Inputs, teams: list[Team], players: list[Player], games: li
                             as_of=report_date(inputs.report[0])),
         _sphere(inputs.sphere, teams, games, people),
     ]
-    if isinstance(inputs.flags, str):
-        out.append(unread(FANTASY, inputs.flags))
-    else:
-        try:
-            out.append(fantasy_reading(inputs.flags, people))
-        except (KeyError, TypeError, ValueError) as error:
-            out.append(unread(FANTASY, f"the flags file could not be read: {error!r}"))
+    # The fantasy game's flags are saved once per round, when its prices come out, and never again
+    # that week, so they are not used: a player back from injury stayed "out" for days.
     out.append(squad_reading(players, games, gamelog, people))
     return out
 

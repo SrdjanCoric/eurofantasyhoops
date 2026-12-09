@@ -101,16 +101,13 @@ def test_the_list_is_built_from_the_real_report_and_passes_its_schema(league, so
     report = by_name(doc)["BasketNews"]
     assert (report["read"], report["rows_read"], report["updated"]) == (True, 103, "2026-12-04T07:23:21Z")
     assert report["rows_skipped"] > 0
-    assert by_name(doc)["Fantasy game"] == {
-        "name": "Fantasy game", "rank": 3, "read": True, "reason": None, "rows_read": 3, "rows_skipped": 1,
-        "updated": "2026-12-04T00:00:00Z",
-    }
+    # The fantasy game's flags are saved once a round and go stale, so they are not a source.
+    assert "Fantasy game" not in by_name(doc)
     assert [row["name"] for row in doc["sources"]] == [
-        "Manual", "BasketNews", "Basketballsphere", "Fantasy game", "Squad rule",
+        "Manual", "BasketNews", "Basketballsphere", "Squad rule",
     ]
     # The newest read: the empty Basketballsphere page, which gives no date of its own.
     assert doc["updated_at"] == "2026-12-04T08:47:19Z"
-    assert "Fantasy game: Nobody Known (TEL) matches no player" in printed
 
 
 def test_the_squad_rule_lists_a_rostered_player_left_off_his_clubs_last_box_score(league, sources, tmp_path, capsys):
@@ -168,7 +165,7 @@ def test_an_injured_fantasy_game_player_with_no_league_code_is_listed_and_in_pla
     assert (page["profile"]["games"], page["profile"]["pir"], page["profile"]["credits"]) == (0, None, 4.2)
 
 
-@pytest.mark.parametrize("broken", ["report", "manual", "flags"])
+@pytest.mark.parametrize("broken", ["report", "manual"])
 def test_an_unreadable_source_is_printed_and_recorded_while_the_rest_is_built(
     league, sources, tmp_path, capsys, broken
 ):
@@ -176,9 +173,7 @@ def test_an_unreadable_source_is_printed_and_recorded_while_the_rest_is_built(
         sources["report"] = RuntimeError("GET failed after 3 attempts")
     elif broken == "manual":
         sources["manual"].unlink()
-    else:
-        sources["flags"].write_text("{not json", encoding="utf-8")
-    name = {"report": "BasketNews", "manual": "Manual", "flags": "Fantasy game"}[broken]
+    name = {"report": "BasketNews", "manual": "Manual"}[broken]
 
     doc, printed = build(tmp_path, capsys)
 
@@ -188,7 +183,8 @@ def test_an_unreadable_source_is_printed_and_recorded_while_the_rest_is_built(
     assert f"{name}: not read: {row['reason']}" in " ".join(printed.split())
     others = [r for r in doc["sources"] if r["name"] != name]
     assert all(r["read"] for r in others)
-    assert doc["entries"]
+    if broken != "report":  # the report is the only source here with injured players
+        assert doc["entries"]
 
 
 def test_a_report_page_with_no_readable_player_rows_gives_no_claims(league, sources, tmp_path, capsys):
