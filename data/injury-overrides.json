@@ -176,6 +176,30 @@
       "source_url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
       "checked": "2026-12-08",
       "body_part": "hamstring"
+    },
+    {
+      "player": "Aliou Diarra",
+      "club": "VIR",
+      "status": "available",
+      "note": "Cleared after a left shoulder bruise; missed the weekend league game as a precaution and plays Round 16 vs Maccabi",
+      "round": "Round 16",
+      "until": "2026-12-12",
+      "source": "EuroLeague injury report (10 Dec)",
+      "source_url": "https://www.euroleaguebasketball.net/en/euroleague/news/injury-report-round-15-el2627/",
+      "checked": "2026-12-10",
+      "body_part": "shoulder"
+    },
+    {
+      "player": "Marcus Carr",
+      "club": "VIR",
+      "status": "out",
+      "note": "Left hand injury from the Partizan game; set to miss Round 16 vs Maccabi",
+      "round": "Round 16",
+      "until": "2026-12-12",
+      "source": "Sportando (10 Dec)",
+      "source_url": "https://sportando.basketball/virtus-maccabi-carr-verso-il-forfait-attesa-per-klintman-e-diarra",
+      "checked": "2026-12-10",
+      "body_part": "hand"
     }
   ]
 }
