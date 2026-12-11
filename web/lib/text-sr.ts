@@ -20,7 +20,7 @@ export const SR = {
   "fold.expandAll": "Otvori sve",
   "fold.collapseAll": "Zatvori sve",
   "countdown.long": "{days} d {time}",
-  "countdown.gameOn": "Utakmica u toku",
+  "countdown.gameOn": "U toku",
   "form.win": "W",
   "form.loss": "L",
   "follow.saveError": "Čuvanje nije uspelo. Pokušajte ponovo.",
