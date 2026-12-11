@@ -156,6 +156,15 @@ describe("the team card's data, read from the site data at build time", () => {
     expect(player(d, "Kendrick Nunn (PAN)")?.slot.next).toBe("@ BES");
   });
 
+  it("keeps a club's game of the round in progress once it is played, not its next round's", () => {
+    const d = data((s) => {
+      roundInProgress(s);
+      s.games.filter((g) => g.round === 15 && (g.home === "PAN" || g.away === "PAN")).forEach((g) => (g.played = true));
+    });
+    expect(d.example.kicker).toBe("Round 15");
+    expect(player(d, "Kendrick Nunn (PAN)")?.slot.next).toBe("@ BES");
+  });
+
   describe("the example team", () => {
     it("is the reference's team, refilled from the current data, with the next round as its round", () => {
       const ex = data().example;

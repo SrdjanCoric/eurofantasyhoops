@@ -47,10 +47,18 @@ export function coachSurname(name: string): string {
   return name.replace(/^(?:\p{L}\.\s*)+/u, "").trim() || name;
 }
 
-/** "vs XXX" or "@ XXX" for each club's earliest unplayed, dated game from the round in progress (else the next round) on. */
-function nextGames(games: Game[], nextRound: number | null): Map<string, string> {
+/** "vs XXX" or "@ XXX" for each club: while a round is in progress, its game in that round, played or
+ * not; otherwise (and for a club with no game in that round) its earliest unplayed, dated game from the
+ * round on. */
+function nextGames(games: Game[], nextRound: number | null, inProgress = false): Map<string, string> {
   const next = new Map<string, string>();
   if (nextRound === null) return next;
+  if (inProgress) {
+    for (const g of games.filter((x) => x.round === nextRound)) {
+      if (!next.has(g.home)) next.set(g.home, `vs ${g.away}`);
+      if (!next.has(g.away)) next.set(g.away, `@ ${g.home}`);
+    }
+  }
   const upcoming = games
     .filter((g) => !g.played && g.date !== null && g.round >= nextRound)
     .sort((a, b) => Date.parse(a.date!) - Date.parse(b.date!) || a.game_code - b.game_code);
@@ -71,7 +79,7 @@ function utcDay(iso: string): string {
 export function teamCardData(data: SiteData): TeamCardData {
   // While a round is in progress the card stays on it; between rounds it looks to the next one.
   const round = data.status.current_round ?? data.status.next_round;
-  const next = nextGames(data.games, round);
+  const next = nextGames(data.games, round, data.status.current_round != null);
   // players.json holds every price in the game's current-round data, games played or not.
   const credits = new Map(data.players.map((p) => [p.code, p.credits]));
   const players = [...data.players]

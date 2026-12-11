@@ -209,9 +209,9 @@ function dayRange(times: string[]): string {
   return monthYear.join(" ") === last.split(" ").slice(1).join(" ") ? `${day.replace(/\.$/, "")}–${last}` : `${first} – ${last}`;
 }
 
-/** The injury report, naming the next round and the day of the latest injury news when the data has them. */
+/** The injury report, naming the round in progress (else the next round) and the day of the latest injury news when the data has them. */
 export function injuriesMeta(data: SiteData): PageMeta {
-  const round = data.status.next_round;
+  const round = data.status.current_round ?? data.status.next_round;
   const updated = data.injuries.updated_at;
   const description = round === null ? INJURIES.description : t("meta.injuries.descriptionRound", { round });
   return {

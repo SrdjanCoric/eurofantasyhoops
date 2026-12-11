@@ -13,6 +13,7 @@ import { metadata as pricesMetadata } from "@/app/(site)/prices/page";
 import { metadata as projectionsMetadata } from "@/app/(site)/_projections/page";
 import { generateMetadata as roundMetadata } from "@/app/(site)/round/[n]/page";
 import { generateMetadata as previewMetadata } from "@/app/(site)/round-preview/page";
+import { roundInProgress } from "./status-fixtures";
 import { clubMeta, injuriesMeta, matchMeta, playerMeta, roundMeta, SITE_URL } from "@/lib/page-meta";
 import { SAMPLE, sampleData } from "./standings-helpers";
 
@@ -172,6 +173,11 @@ describe("titles, descriptions and canonical addresses", () => {
     expect(injuriesMeta(late).description).toContain("Updated 5 December 2026.");
     const plainDay = sampleData((d) => (d.injuries.updated_at = "2026-12-03"));
     expect(injuriesMeta(plainDay).description).toContain("Updated 3 December 2026.");
+  });
+
+  it("names the round in progress, not the next one, on the injury report while a round is on", () => {
+    const data = sampleData(roundInProgress);
+    expect(injuriesMeta(data).title).toBe("EuroLeague injury report for round 15");
   });
 
   it("leaves the round or the day out of the injury report's title and description when the data has none", () => {
