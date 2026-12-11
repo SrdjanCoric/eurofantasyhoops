@@ -50,6 +50,14 @@ export type Status = {
   latest_round_games: string[];
   next_round_games: string[];
   next_round_first_tipoff: string | null;
+  /** The round in progress and its games (postponed ones too), or null and empty between rounds. */
+  current_round: number | null;
+  current_round_games: string[];
+  current_round_played: number | null;
+  current_round_total: number | null;
+  current_round_postponed: string[];
+  /** While a round is in progress, the next tip-off of a game without stats, UTC; it may have passed. */
+  next_tipoff: string | null;
   avg_pir: number | null;
   min_games: number;
   leaders: { code: string; avg_pir: number; games: number }[];

@@ -33,12 +33,13 @@ import { localPath } from "@/lib/language";
 
 const clubHref = (club: PreviewClub) => localPath(`/club/${club.code.toLowerCase()}/`);
 
-function TitleCard({ round, nav }: { round: number | null; nav?: RoundLinks }) {
+function TitleCard({ round, progress = null, nav }: { round: number | null; progress?: string | null; nav?: RoundLinks }) {
   return (
     <section className="card pv-title">
       <div className="eyebrow">{t("roundPreview.eyebrow")}</div>
       <h1 className="h1">{round === null ? t("preview.title") : t("roundPreview.titleRound", { round })}</h1>
       {round === null && <p className="pv-none">{NO_ROUND}</p>}
+      {progress !== null && <p className="pv-none">{progress}</p>}
       {nav && <RoundNav {...nav} />}
     </section>
   );
@@ -138,7 +139,8 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
 }
 
 /**
- * The round preview page's sections: the title card, "Games of the round", "Opponent difficulty by
+ * The round preview page's sections: the title card (saying how many games are left while the round
+ * is in progress), "Games of the round", "Opponent difficulty by
  * team", "For players", "Absences" and "Key games" (left out when no game qualifies). With no
  * preview round only the title card shows, with a line saying so. "For players" draws `picks` in the
  * built page, open to everyone, unless `picksLock` makes it a locked block (accounts on).
@@ -153,6 +155,7 @@ export default function RoundPreviewPage({
   absencesSummary,
   injuriesUpdatedAt,
   keyGames,
+  progress,
   picksLock,
   nav,
 }: RoundPreviewPageProps & { picksLock?: LockProps; nav?: RoundLinks }) {
@@ -160,7 +163,7 @@ export default function RoundPreviewPage({
   if (round === null) return <TitleCard round={null} nav={nav} />;
   return (
     <>
-      <TitleCard round={round} nav={nav} />
+      <TitleCard round={round} progress={progress} nav={nav} />
       <CollapsibleSection
         id="pv-games"
         starts="open"

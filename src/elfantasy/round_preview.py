@@ -1,7 +1,7 @@
 """``round-preview.json``: the round preview page's games, opponent difficulty, key games and absences.
 
-The preview round is the status bar's next round (:func:`.site_status.next_round`), so every game
-in it is unplayed. Difficulty, win chance and margin are the match difficulty model's own numbers
+The preview round is the round in progress, with only its games still to play, or between rounds
+the status bar's next round (:func:`.site_status.preview_games`), so every game listed is unplayed. Difficulty, win chance and margin are the match difficulty model's own numbers
 (``difficulty.json``), only rounded here for display. Key games come first when both clubs are in
 places 1 to 8 of the standings, then by the size of the expected margin as shown. Absences are the
 merged injury list (``injuries.json``) by club, for every club of the round.
@@ -171,15 +171,16 @@ def _absences(listed: list[dict], injuries: dict, players: list[dict], names: Ma
 
 
 def build(games: list[dict], venues: Venues, homes: Homes, names: Mapping[str, str], difficulty_doc: dict, *,
-          standings: dict, injuries: dict, players: list[dict]) -> dict:
+          standings: dict, injuries: dict, players: list[dict], done: set[str]) -> dict:
     """The file's content.
 
     ``games`` are rows as ``games.json`` holds them, ``names`` each club's ``short_name``,
     ``difficulty_doc``, ``standings`` and ``injuries`` the contents of ``difficulty.json``,
-    ``standings.json`` and ``injuries.json``, and ``players`` the list of ``players.json``.
+    ``standings.json`` and ``injuries.json``, ``players`` the list of ``players.json``, and
+    ``done`` the games with their stats in (``status.json`` ``games_with_stats``).
     """
-    rnd = site_status.next_round(games)
-    listed = [_game(g, venues, homes) for g in games if rnd is not None and g["round"] == rnd]
+    rnd, of_round = site_status.preview_games(games, done)
+    listed = [_game(g, venues, homes) for g in of_round]
     listed.sort(key=lambda g: (g["date"] is None, g["date"] or "", _name_key(names[g["home"]])))
     by_id = {g["id"]: g for g in games}
     rows = [row for g in listed for row in _sides(by_id[g["id"]], difficulty_doc)]

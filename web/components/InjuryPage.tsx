@@ -27,6 +27,7 @@ import {
   COLUMN_LABELS,
   COLUMN_TITLES,
   GROUPS_LINE,
+  GROUPS_LINE_IN_PROGRESS,
   INTRO,
   LIST_RULE,
   MEANINGS,
@@ -231,7 +232,8 @@ function useChangesTab(): [boolean, (on: boolean) => void] {
  * is pressed. The "Current list · Changes" switch swaps the lists, quick views and filters for the
  * news.json changes; both tabs are in the built HTML, and the switch row is the #changes target.
  */
-export default function InjuryPage({ main, collapsed, counts, updatedAt, statusesSummary, news }: InjuryPageProps) {
+export default function InjuryPage({ main, collapsed, counts, updatedAt, statusesSummary, news, inProgress }: InjuryPageProps) {
+  const outNext = inProgress ? t("injuries.outNextGame") : t("injuries.outNext");
   const phone = usePhone();
   const [all, setAll] = useState(false);
   const [filters, setFilters] = useState<InjuryFilters>(NO_FILTERS);
@@ -263,7 +265,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
             className="intro"
             titleClassName="only-phone injsum"
             title={
-              <TextParts parts={textParts("injuries.summary", { listed: <b>{counts.listed}</b>, out: <b>{counts.out}</b>, questionable: <b>{counts.questionable}</b> })} />
+              <TextParts parts={textParts(inProgress ? "injuries.summaryInProgress" : "injuries.summary", { listed: <b>{counts.listed}</b>, out: <b>{counts.out}</b>, questionable: <b>{counts.questionable}</b> })} />
             }
           >
             <p>{INTRO}</p>
@@ -277,14 +279,14 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
           </div>
           <div>
             <b>{counts.out}</b>
-            <span>{t("injuries.outNext")}</span>
+            <span>{outNext}</span>
           </div>
           <div>
             <b>{counts.questionable}</b>
             <span>{t("injuries.questionable")}</span>
           </div>
         </div>
-        <p className="small muted inj-groups">{GROUPS_LINE}</p>
+        <p className="small muted inj-groups">{inProgress ? GROUPS_LINE_IN_PROGRESS : GROUPS_LINE}</p>
       </section>
 
       <div className="rowbar inj-tabs" id="changes">
@@ -312,7 +314,7 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
       </div>
 
       <section className="card flush" hidden={changesTab}>
-        <InjuryFilterRow filters={filters} onChange={setFilters} clubs={clubs} sort={sort} onSort={setSort} />
+        <InjuryFilterRow filters={filters} onChange={setFilters} clubs={clubs} sort={sort} onSort={setSort} outNextLabel={outNext} />
         {sort && (
           <p className="sortnote" id="inj-sortnote">
             <span>

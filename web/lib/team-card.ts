@@ -47,7 +47,7 @@ export function coachSurname(name: string): string {
   return name.replace(/^(?:\p{L}\.\s*)+/u, "").trim() || name;
 }
 
-/** "vs XXX" or "@ XXX" for each club's earliest unplayed, dated game from the next round on. */
+/** "vs XXX" or "@ XXX" for each club's earliest unplayed, dated game from the round in progress (else the next round) on. */
 function nextGames(games: Game[], nextRound: number | null): Map<string, string> {
   const next = new Map<string, string>();
   if (nextRound === null) return next;
@@ -69,7 +69,9 @@ function utcDay(iso: string): string {
 
 /** Everything the page needs from the site data: the pick lists, the example team and the prices' date. */
 export function teamCardData(data: SiteData): TeamCardData {
-  const next = nextGames(data.games, data.status.next_round);
+  // While a round is in progress the card stays on it; between rounds it looks to the next one.
+  const round = data.status.current_round ?? data.status.next_round;
+  const next = nextGames(data.games, round);
   // players.json holds every price in the game's current-round data, games played or not.
   const credits = new Map(data.players.map((p) => [p.code, p.credits]));
   const players = [...data.players]
@@ -100,7 +102,7 @@ export function teamCardData(data: SiteData): TeamCardData {
   });
   const example: TeamCard = {
     ...REFERENCE_EXAMPLE,
-    kicker: data.status.next_round === null ? "" : `Round ${data.status.next_round}`,
+    kicker: round === null ? "" : `Round ${round}`,
     S: REFERENCE_EXAMPLE.S.map((s) => refill(s, players)),
     X: REFERENCE_EXAMPLE.X.map((s) => refill(s, players)),
     B: REFERENCE_EXAMPLE.B.map((s) => refill(s, players)),

@@ -22,6 +22,8 @@ type Props = {
   clubs: { code: string; name: string; rows: number }[];
   sort: InjurySort;
   onSort: (sort: InjurySort) => void;
+  /** The "Likely to miss" quick view's label, which depends on whether a round is in progress. */
+  outNextLabel: string;
 };
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: string }) {
@@ -33,7 +35,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 }
 
 /** The filter row at the top of the injury table card, as in the mock-up's #inj-filters. */
-export default function InjuryFilterRow({ filters, onChange, clubs, sort, onSort }: Props) {
+export default function InjuryFilterRow({ filters, onChange, clubs, sort, onSort, outNextLabel }: Props) {
   const [open, setOpen] = useState(false);
   const set = (patch: Partial<InjuryFilters>) => onChange({ ...filters, ...patch });
   const folded = foldedCount(filters);
@@ -84,9 +86,9 @@ export default function InjuryFilterRow({ filters, onChange, clubs, sort, onSort
           </Chip>
         ))}
       </div>
-      <div className="chips span2" role="group" aria-label={t("injuries.outNext")}>
+      <div className="chips span2" role="group" aria-label={outNextLabel}>
         <Chip on={filters.outNext} onClick={() => set({ outNext: !filters.outNext })}>
-          {t("injuries.outNext")}
+          {outNextLabel}
         </Chip>
       </div>
       <label className="search keep">

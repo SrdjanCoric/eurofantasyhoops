@@ -50,7 +50,7 @@ def key_games(fixtures: list[tuple[int, str, str, str | None, float | None]], or
                 difficulty["clubs"].setdefault(club, []).append(
                     {"game_code": code, "team": {"level": 3, "win_chance": 0.5, "expected_margin": sign * margin}})
     doc = round_preview.build(games, {}, {}, NAMES, difficulty, standings=standings(order, unplayed),
-                              injuries={"updated_at": None, "sources": [], "entries": []}, players=[])
+                              injuries={"updated_at": None, "sources": [], "entries": []}, players=[], done=set())
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     return doc["key_games"]
 

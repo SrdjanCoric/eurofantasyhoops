@@ -75,7 +75,7 @@ export function standingsCardProps(data: SiteData, crest: (file: string | null) 
     afterRound,
     tables: { all, home: withTeam(tables.home), away: withTeam(tables.away) },
     rounds,
-    firstRound: data.status.next_round ?? rounds.at(-1)?.round ?? null,
+    firstRound: data.status.current_round ?? data.status.next_round ?? rounds.at(-1)?.round ?? null,
     summary:
       afterRound === null || !leader
         ? t("standings.none")

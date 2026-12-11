@@ -46,7 +46,7 @@ def absences(entries: list[dict], players: list[dict], *, played: bool = False) 
         game(3, 9, "ASV", "OLY"),
     ]
     doc = round_preview.build(games, {}, {}, NAMES, {"clubs": {}}, standings=STANDINGS,
-                              injuries={"updated_at": None, "sources": [], "entries": entries}, players=players)
+                              injuries={"updated_at": None, "sources": [], "entries": entries}, players=players, done=set())
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     return doc["absences"]
 
@@ -113,7 +113,7 @@ def test_with_no_preview_round_there_are_no_cards():
     games = [game(1, 8, "ZAL", "PAN", played=True)]
     doc = round_preview.build(games, {}, {}, NAMES, {"clubs": {}}, standings=STANDINGS,
                               injuries={"updated_at": None, "sources": [], "entries": [injury("P1", "ZAL", "out")]},
-                              players=[named("P1", "ZAL", "One")])
+                              players=[named("P1", "ZAL", "One")], done=set())
 
     assert doc == {"round": None, "games": [], "difficulty": [], "key_games": [], "absences": []}
 

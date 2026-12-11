@@ -33,6 +33,7 @@ import {
   type TeamCardData,
 } from "@/lib/team-card";
 import { sampleData } from "./standings-helpers";
+import { roundInProgress } from "./status-fixtures";
 
 const data = (edit?: (d: SiteData) => void): TeamCardData => teamCardData(sampleData(edit));
 const player = (d: TeamCardData, label: string) => d.players.find((o) => o.label === label);
@@ -147,6 +148,12 @@ describe("the team card's data, read from the site data at build time", () => {
     expect(data().asOf).toBe("5 Dec 2026");
     expect(data((s) => (s.meta.generated_at = "2026-09-30T23:30:00Z")).asOf).toBe("30 Sep 2026");
     expect(data((s) => (s.meta.generated_at = "2026-12-31T23:30:00-02:00")).asOf).toBe("1 Jan 2027");
+  });
+
+  it("stays on the round in progress: its kicker, and the earliest unplayed game from that round on", () => {
+    const d = data(roundInProgress);
+    expect(d.example.kicker).toBe("Round 15");
+    expect(player(d, "Kendrick Nunn (PAN)")?.slot.next).toBe("@ BES");
   });
 
   describe("the example team", () => {

@@ -10,6 +10,7 @@ import { roundPreviewProps, roundPreviewSummary, type RoundPreviewCardProps } fr
 import type { SiteData } from "@/lib/site-data";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData, text } from "./standings-helpers";
+import { roundInProgress } from "./status-fixtures";
 
 // The visitor's own time zone for this file: far from Central Europe, so the two cannot agree.
 const before = process.env.TZ;
@@ -115,6 +116,54 @@ describe("the Round preview card", () => {
     const link = within(card()).getByRole("link", { name: "Open round preview →" });
     expect(link).toHaveAttribute("href", "/round-preview/");
     expect(card().querySelector(".fold-body > :last-child")).toContainElement(link);
+  });
+});
+
+describe("the Round preview card while a round is in progress", () => {
+  it("stays on the current round, headed with its chip, and says it holds scores and tip-offs", () => {
+    const { card } = renderCard(props(roundInProgress));
+    const heading = within(card()).getByRole("heading", { level: 2 });
+    expect(text(heading)).toBe("Round preview R15");
+    expect(card()).toHaveTextContent("Scores so far and tip-off times for the rest");
+    expect(card()).not.toHaveTextContent("Tip-off times for every game of the round");
+  });
+
+  it("summarises only the games still to play, not the ones already over", () => {
+    expect(roundPreviewSummary(props(roundInProgress), "Europe/Berlin")).toBe("3 games · first tip-off Fri 18:00");
+  });
+
+  it("lists every game of the round in the exported order, the score where the tip-off sits for a played game", () => {
+    const { rows } = renderCard(props(roundInProgress));
+    expect(rows().map((r) => r.getAttribute("href"))).toEqual(sampleData().status.latest_round_games.map((id) => `/match/${id}/`));
+    // IST 78 : 79 PAM is the first game; BES–PAN on Friday 17:00Z is Sat 02:00 in Tokyo.
+    expect(time(rows()[0])).toBe("78 : 79");
+    expect(rows().map(time).slice(0, 7)).toEqual(["78 : 79", "95 : 85", "74 : 83", "77 : 87", "89 : 77", "89 : 64", "83 : 89"]);
+    expect(rows().map(time).slice(7)).toEqual(["Sat 02:00", "Sat 03:00", "Sat 04:15"]);
+  });
+
+  it("shows a game's tip-off, not its score, until its stats are in", () => {
+    const { rows } = renderCard(
+      props((d) => {
+        roundInProgress(d);
+        d.status.games_with_stats = d.status.games_with_stats.filter((id) => id !== "E2026-142");
+      }),
+    );
+    expect(time(rows()[0])).toBe("Fri 02:30");
+  });
+
+  it("marks a postponed game Postponed instead of a time", () => {
+    const { rows } = renderCard(
+      props((d) => {
+        roundInProgress(d);
+        d.status.current_round_postponed = ["E2026-150"];
+      }),
+    );
+    expect(time(rows()[9])).toBe("Postponed");
+  });
+
+  it("still links to the round preview page", () => {
+    const { card } = renderCard(props(roundInProgress));
+    expect(within(card()).getByRole("link", { name: "Open round preview →" })).toHaveAttribute("href", "/round-preview/");
   });
 });
 

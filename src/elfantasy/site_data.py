@@ -429,7 +429,8 @@ def build(
         "player-difficulty.json": player_difficulty_doc,
         "round-preview.json": round_preview.build(
             games, venues, homes, short_names, difficulty_doc,
-            standings=standings_doc, injuries=injuries_doc, players=players),
+            standings=standings_doc, injuries=injuries_doc, players=players,
+            done=site_status.with_stats(games, state.gamelog)),
         round_picks.FILE: round_picks.build(
             games, state.gamelog, players, prices, injuries_doc, difficulty_doc, player_difficulty_doc, defence_doc),
         "defence-vs-position.json": defence_doc,

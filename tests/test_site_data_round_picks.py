@@ -118,7 +118,11 @@ class World:
             for club, level in self.levels.items()
         }}
         injuries = {"updated_at": None, "sources": [], "entries": self.injuries}
-        doc = round_picks.build(self.games, self.lines, self.players, self.prices, injuries, difficulty,
+        # Every played game has its box score in, as on the site; a player in no list stands for it.
+        with_lines = {l.game_code for l in self.lines}
+        filler = [line("FILLER", g["home"], g["away"], g["game_code"], 0.0, home=True)
+                  for g in self.games if g["played"] and g["game_code"] not in with_lines]
+        doc = round_picks.build(self.games, self.lines + filler, self.players, self.prices, injuries, difficulty,
                                 player_difficulty, defence)
         jsonschema.Draft202012Validator(SCHEMA).validate(doc)
         return doc
@@ -328,6 +332,21 @@ def test_one_club_may_fill_a_list_one_player_may_be_in_every_list_and_fewer_than
     assert codes(doc["difficulty"]) == codes(doc["defence"]) == codes(doc["value"]) == ["ONLY"]
 
 
+def test_while_the_round_is_in_progress_only_players_of_clubs_still_to_play_in_it_can_be_picked():
+    world = World()
+    world.add("PLAYED", "MAD")
+    world.add("TO-PLAY", "ASV")
+    first = next(g for g in world.games if g["game_code"] == 91)
+    first["played"] = True
+    world.lines.append(line("PLAYED", "MAD", "BAR", 91, 10.0, home=True))
+
+    doc = world.build()
+
+    assert doc["round"] == ROUND
+    for name in ("difficulty", "defence", "value"):
+        assert codes(doc[name]) == ["TO-PLAY"]
+
+
 def test_with_no_preview_round_every_list_is_empty():
     world = World()
     world.add("A", "MAD")
@@ -347,6 +366,10 @@ def season(league):  # noqa: F811
 
 
 def test_the_command_writes_the_picks_in_a_file_of_their_own_with_list_one_from_player_difficulty(season, tmp_path):
+    # Between rounds: round 15, whose last three games the captured feed has unplayed, is finished.
+    for row in season.feed["games"]["data"]:
+        if row["round"] == 15:
+            row["played"] = True
     assert test_site_data.run(tmp_path) == 0
     games = test_site_data.read(tmp_path, "games")["games"]
     players = test_site_data.read(tmp_path, "players")["players"]
@@ -360,6 +383,10 @@ def test_the_command_writes_the_picks_in_a_file_of_their_own_with_list_one_from_
                 home = g["home"] == p["club"]
                 pir = float(sum(map(ord, p["code"])) % 17 + 3)
                 season.lines.append(line(p["code"], p["club"], g["away"] if home else g["home"], g["game_code"], pir, home=home))
+    # Every other played game has its box score in too, from a player in no list.
+    with_lines = {l.game_code for l in season.lines}
+    season.lines += [line("FILLER", g["home"], g["away"], g["game_code"], 0.0, home=True)
+                     for g in games if g["played"] and g["game_code"] not in with_lines]
 
     assert test_site_data.run(tmp_path) == 0
 

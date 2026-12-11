@@ -1,3 +1,4 @@
+import { roundInProgress } from "./status-fixtures";
 import { within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -50,6 +51,11 @@ describe("the standings card's Schedule tab", () => {
     expect(pressed()).toEqual(["R16"]);
     const ids = data.games.filter((g) => g.round === 16).map((g) => g.id);
     expect(games().map((a) => a.getAttribute("href")).sort()).toEqual(ids.map((id) => `/match/${id}/`).sort());
+  });
+
+  it("first stays on the round in progress, not the next", async () => {
+    const { pressed } = await onSchedule(sampleProps(roundInProgress));
+    expect(pressed()).toEqual(["R15"]);
   });
 
   it("first shows the last round when the season's last round has started", async () => {

@@ -16,11 +16,12 @@ const PHONE_ROWS = 4;
 
 /**
  * The dashboard's "Round preview" card: the next round's games with their tip-offs, each linking to
- * its match page. On a phone it shows four games until "Show all" is tapped, and is a collapsible
+ * its match page. While a round is in progress it stays on that round: a played game shows its score
+ * where the tip-off sits, a postponed one "Postponed". On a phone it shows four games until "Show all" is tapped, and is a collapsible
  * section.
  */
 export default function RoundPreviewCard(props: RoundPreviewCardProps) {
-  const { round, games } = props;
+  const { round, games, inProgress } = props;
   const zone = useTipoffZone();
   const phone = usePhone();
   const [showAll, setShowAll] = useState(false);
@@ -47,7 +48,7 @@ export default function RoundPreviewCard(props: RoundPreviewCardProps) {
       headClassName="ch"
       className="card s3 fillcard pvcard"
     >
-      <p className="h2 pv-sub">{SHOW_PREDICTIONS ? t("preview.subPredictions") : t("preview.sub")}</p>
+      <p className="h2 pv-sub">{inProgress ? t("preview.subInProgress") : SHOW_PREDICTIONS ? t("preview.subPredictions") : t("preview.sub")}</p>
       {round === null ? (
         <p className="empty">{NO_GAMES}</p>
       ) : (
@@ -57,7 +58,7 @@ export default function RoundPreviewCard(props: RoundPreviewCardProps) {
               <ClubCrest abbreviation={g.home.abbr} src={g.home.crest} />
               <span className="nm">{g.home.abbr}</span>
               <span className="mt pv-time">
-                <TipoffTime date={g.date} />
+                {g.score !== null ? `${g.score[0]} : ${g.score[1]}` : g.postponed ? t("preview.postponed") : <TipoffTime date={g.date} />}
               </span>
               <span className="nm">{g.away.abbr}</span>
               <ClubCrest abbreviation={g.away.abbr} src={g.away.crest} />

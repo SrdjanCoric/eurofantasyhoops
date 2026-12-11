@@ -14,8 +14,12 @@ export type LeaderChip = { slug: string; name: string; surname: string; avgPir: 
 export type StatusBarProps = {
   latestRound: number | null;
   nextRound: number | null;
-  /** The next round's earliest known tip-off, UTC; the countdown counts to it. */
+  /** The next round's earliest known tip-off, UTC; between rounds the countdown counts to it. */
   firstTipoff: string | null;
+  /** The round in progress with its games played and in all, or null between rounds. */
+  inProgress: { round: number; played: number; total: number } | null;
+  /** While a round is in progress, the next tip-off of a game still to play, UTC; the countdown counts to it. */
+  nextTipoff: string | null;
   avgPir: number | null;
   /** Best first; the best season average tile shows the first one. */
   leaders: LeaderChip[];
@@ -23,9 +27,11 @@ export type StatusBarProps = {
   minGames: number;
 };
 
-/** The row under the header: round, countdown to the next round, season average / best season average PIR and the PIR leaders. */
-export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir, leaders, minGames }: StatusBarProps) {
-  const counting = nextRound !== null && firstTipoff !== null;
+/** The row under the header: round, countdown to the next round (to the next game while a round is in progress), season average / best season average PIR and the PIR leaders. */
+export default function StatusBar({ latestRound, nextRound, firstTipoff, inProgress, nextTipoff, avgPir, leaders, minGames }: StatusBarProps) {
+  const target = inProgress !== null ? nextTipoff : nextRound !== null ? firstTipoff : null;
+  const until =
+    inProgress !== null ? t("status.untilGame") : nextRound !== null && target !== null ? t("status.untilRound", { round: nextRound }) : t("status.untilNext");
   const minimum = t("games.min", { count: minGames });
   const avgHint = t("status.avgHint");
   const bestHint = t("status.bestHint", { minimum });
@@ -33,12 +39,12 @@ export default function StatusBar({ latestRound, nextRound, firstTipoff, avgPir,
   return (
     <section className="statusbar" aria-label={t("status.label")}>
       <div className="cell">
-        <span className="k">{t("status.round")}</span>
-        <span className="v">{roundLabel(latestRound)}</span>
+        <span className="k">{inProgress === null ? t("status.round") : t("status.roundPlayed", { played: inProgress.played, total: inProgress.total })}</span>
+        <span className="v">{roundLabel(inProgress === null ? latestRound : inProgress.round)}</span>
       </div>
       <div className="cell cd">
-        <span className="k">{counting ? t("status.untilRound", { round: nextRound }) : t("status.untilNext")}</span>
-        {counting ? <Countdown target={firstTipoff} /> : <span className="v">{MISSING}</span>}
+        <span className="k">{until}</span>
+        {target !== null ? <Countdown target={target} /> : <span className="v">{MISSING}</span>}
       </div>
       <div className="cell two">
         <div className="pair">

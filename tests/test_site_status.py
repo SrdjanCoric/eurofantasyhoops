@@ -92,6 +92,135 @@ def test_with_no_games_at_all_there_is_neither_round():
     assert status["latest_round"] is None and status["next_round"] is None
 
 
+# --- The round in progress -------------------------------------------------------------
+
+
+def with_stats(*games: dict) -> list[gamelog.Line]:
+    """One box-score line for each of ``games``, so each counts as a game with its stats in."""
+    return [line("P", g["round"], 10.0, game_code=g["game_code"]) for g in games]
+
+
+THU, FRI = "2026-12-10T18:00:00Z", "2026-12-11T19:30:00Z"
+NEXT_TUE = "2026-12-15T18:00:00Z"
+
+BETWEEN_ROUNDS = {
+    "current_round": None,
+    "current_round_games": [],
+    "current_round_played": None,
+    "current_round_total": None,
+    "current_round_postponed": [],
+    "next_tipoff": None,
+}
+
+
+def in_progress(status: dict) -> dict:
+    return {key: status[key] for key in BETWEEN_ROUNDS}
+
+
+def test_before_the_round_nothing_is_in_progress():
+    done = [game(1, 15, "2026-12-03T18:00:00Z", played=True), game(2, 15, "2026-12-04T18:00:00Z", played=True)]
+    games = done + [game(3, 16, THU), game(4, 16, FRI)]
+
+    assert in_progress(build(games, with_stats(*done))) == BETWEEN_ROUNDS
+
+
+def test_with_one_game_played_the_round_is_in_progress_and_counts_to_the_next_unplayed_tip_off():
+    first = game(1, 16, THU, played=True)
+    games = [first, game(2, 16, THU), game(3, 16, FRI), game(4, 16, FRI), game(5, 17, NEXT_TUE)]
+
+    assert in_progress(build(games, with_stats(first))) == {
+        "current_round": 16,
+        "current_round_games": ["E2026-1", "E2026-2", "E2026-3", "E2026-4"],
+        "current_round_played": 1,
+        "current_round_total": 4,
+        "current_round_postponed": [],
+        # Game 2 tipped off with game 1 and has no result yet: still the next game ("Game on").
+        "next_tipoff": THU,
+    }
+
+
+def test_with_all_but_one_played_it_counts_to_the_last_game():
+    done = [game(1, 16, THU, played=True), game(2, 16, THU, played=True), game(3, 16, FRI, played=True)]
+    games = done + [game(4, 16, "2026-12-11T20:30:00Z"), game(5, 17, NEXT_TUE)]
+
+    status = in_progress(build(games, with_stats(*done)))
+
+    assert (status["current_round"], status["current_round_played"], status["current_round_total"]) == (16, 3, 4)
+    assert status["next_tipoff"] == "2026-12-11T20:30:00Z"
+
+
+def test_once_every_game_has_its_stats_the_round_is_finished():
+    done = [game(1, 16, THU, played=True), game(2, 16, FRI, played=True)]
+
+    assert in_progress(build(done + [game(3, 17, NEXT_TUE)], with_stats(*done))) == BETWEEN_ROUNDS
+
+
+def test_a_game_counts_as_played_only_once_its_stats_are_in():
+    first, second = game(1, 16, THU, played=True), game(2, 16, FRI, played=True)
+
+    status = in_progress(build([first, second, game(3, 17, NEXT_TUE)], with_stats(first)))
+
+    assert (status["current_round"], status["current_round_played"]) == (16, 1)
+    assert status["next_tipoff"] == FRI
+
+
+def test_a_round_split_over_thursday_and_friday_counts_to_friday_not_to_the_next_round():
+    thursday = [game(1, 16, THU, played=True), game(2, 16, "2026-12-10T20:00:00Z", played=True)]
+    games = thursday + [game(3, 16, "2026-12-11T20:30:00Z"), game(4, 16, FRI), game(5, 17, NEXT_TUE)]
+
+    status = in_progress(build(games, with_stats(*thursday)))
+
+    assert status["current_round"] == 16
+    assert status["current_round_games"] == ["E2026-1", "E2026-2", "E2026-4", "E2026-3"]
+    assert status["next_tipoff"] == FRI
+
+
+def test_in_a_double_round_week_the_second_round_is_in_progress_once_it_has_a_game_in():
+    tuesday = [game(1, 16, "2026-12-08T18:00:00Z", played=True), game(2, 16, "2026-12-08T20:00:00Z", played=True)]
+    thursday = [game(3, 17, THU), game(4, 17, FRI)]
+
+    between = in_progress(build(tuesday + thursday, with_stats(*tuesday)))
+    started = in_progress(build(tuesday + [{**thursday[0], "played": True}, thursday[1]],
+                                with_stats(*tuesday, thursday[0])))
+
+    assert between == BETWEEN_ROUNDS
+    assert (started["current_round"], started["current_round_played"], started["current_round_total"]) == (17, 1, 2)
+    assert started["next_tipoff"] == FRI
+
+
+def test_a_round_a_later_round_has_overtaken_is_not_in_progress_and_its_game_is_not_next():
+    late = game(2, 16, "2026-12-09T18:00:00Z")
+    done = [game(1, 16, "2026-12-08T18:00:00Z", played=True), game(3, 17, THU, played=True)]
+
+    status = in_progress(build(done + [late, game(4, 17, FRI)], with_stats(*done)))
+
+    assert status["current_round"] == 17
+    assert status["next_tipoff"] == FRI
+
+
+@pytest.mark.parametrize("postponed_date", [None, "2026-12-15T18:00:00Z"], ids=["no tip-off", "more than 4 days later"])
+def test_a_postponed_game_is_counted_in_the_round_but_neither_holds_it_open_nor_is_next(postponed_date):
+    first, second = game(1, 16, THU, played=True), game(2, 16, FRI)
+    postponed = game(3, 16, postponed_date)
+
+    open_round = in_progress(build([first, second, postponed, game(4, 17, "2026-12-16T18:00:00Z")], with_stats(first)))
+    finished = in_progress(build([first, {**second, "played": True}, postponed], with_stats(first, second)))
+
+    assert open_round["current_round_total"] == 3
+    assert open_round["current_round_postponed"] == ["E2026-3"]
+    assert open_round["next_tipoff"] == FRI
+    assert finished == BETWEEN_ROUNDS
+
+
+def test_a_game_four_days_after_the_first_tip_off_is_still_in_the_round():
+    first = game(1, 16, "2026-12-08T18:00:00Z", played=True)
+
+    status = in_progress(build([first, game(2, 16, "2026-12-12T18:00:00Z")], with_stats(first)))
+
+    assert status["current_round_postponed"] == []
+    assert status["next_tipoff"] == "2026-12-12T18:00:00Z"
+
+
 # --- Avg PIR and the leaders -----------------------------------------------------------
 
 
@@ -238,7 +367,8 @@ def test_with_neither_round_both_game_lists_are_empty_and_there_is_no_first_tip_
 def test_the_fields_are_written_in_the_order_of_the_contract():
     assert list(build([])) == [
         "latest_round", "next_round", "latest_round_games", "next_round_games",
-        "next_round_first_tipoff", "avg_pir", "min_games", "leaders",
+        "next_round_first_tipoff", "current_round", "current_round_games", "current_round_played",
+        "current_round_total", "current_round_postponed", "next_tipoff", "avg_pir", "min_games", "leaders",
     ]
 
 
@@ -268,6 +398,9 @@ def test_the_command_writes_status_json_that_passes_its_schema_and_refers_to_kno
     assert status["leaders"] == [{"code": leader["code"], "avg_pir": 5.0, "games": 5}]
     assert leader["code"] in players
     assert status["avg_pir"] == 5.0
+    # The round in progress follows the games_with_stats the same file carries: five games of it are in.
+    assert in_progress(status) == site_status.in_progress(list(games.values()), set(status["games_with_stats"]))
+    assert len(status["games_with_stats"]) == 5
 
 
 @pytest.mark.parametrize(
@@ -299,6 +432,7 @@ def test_the_committed_sample_status_matches_the_sample_games_and_players():
 
     jsonschema.Draft202012Validator(schema).validate(status)
     expected = site_status.build(games, [], {})
-    for field in ("latest_round", "next_round", "latest_round_games", "next_round_games", "next_round_first_tipoff"):
+    for field in ("latest_round", "next_round", "latest_round_games", "next_round_games", "next_round_first_tipoff",
+                  *BETWEEN_ROUNDS):
         assert status[field] == expected[field], field
     assert {entry["code"] for entry in status["leaders"]} <= players

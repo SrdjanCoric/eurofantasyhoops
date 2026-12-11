@@ -57,12 +57,20 @@ describe("the countdown to the next round", () => {
     expect(value()).toHaveTextContent(/^23:59:59$/);
   });
 
-  it("stops at zero and stays there", () => {
+  it("says Game on once the tip-off arrives, and stays there", () => {
     const { value, tick } = shown(later(2));
-    tick(2);
-    expect(value()).toHaveTextContent(/^00:00:00$/);
+    tick();
+    expect(value()).toHaveTextContent(/^00:00:01$/);
+    tick();
+    expect(value()).toHaveTextContent(/^Game on$/);
+    expect(value().querySelector("small")).toBeNull();
     tick(30);
-    expect(value()).toHaveTextContent(/^00:00:00$/);
+    expect(value()).toHaveTextContent(/^Game on$/);
+  });
+
+  it("says Game on straight away when the tip-off has already passed", () => {
+    const { value } = shown(later(-3600));
+    expect(value()).toHaveTextContent(/^Game on$/);
   });
 
   it("shows --:--:-- in the built page, before any script runs", () => {

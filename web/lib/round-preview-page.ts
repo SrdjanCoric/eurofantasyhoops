@@ -57,6 +57,8 @@ export type RoundPreviewPageProps = {
   injuriesUpdatedAt: string | null;
   /** At most three, in the file's order; the second line replaces the venue. */
   keyGames: { game: PreviewGame; note: string }[];
+  /** While `round` is in progress, "Round in progress, 4 of 10 games left"; null between rounds. */
+  progress: string | null;
 };
 
 /** What the page shows for a value the model does not give. */
@@ -85,8 +87,11 @@ export function roundPreviewPageProps(
   }));
   const byId = new Map(shown.map((g) => [g.id, g]));
   const cards = previewCards(data, SHOW_PREDICTIONS ? picks : null, club);
+  const { current_round: current, current_round_total: total } = data.status;
   return {
     round,
+    // A postponed game is off the page, so not left; the total is every game of the round, as in the status bar.
+    progress: round !== null && round === current && total !== null ? t("roundPreview.inProgress", { count: games.length, total }) : null,
     games: shown,
     picks: cards.picks,
     absences: cards.absences,

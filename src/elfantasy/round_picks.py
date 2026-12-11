@@ -1,9 +1,10 @@
 """``member/round-picks.json``: the round preview page's three pick lists, our own rules.
 
-The preview round is the status bar's next round (:func:`.site_status.next_round`), so none of its
-games has been played. Who can be picked: a player of a club with a game in the round, with a
-position, who has played at least 5 games this season and at least 3 of his club's last 5 games,
-and whom the injury list does not have as Out or Not in squad. Each list then ranks the values
+The preview round and its games are the round preview's (:func:`.site_status.preview_games`): the
+round in progress with only its games still to play, or between rounds the next round. Who can be
+picked: a player of a club with one of those games, with a position, who has played at least 5
+games this season and at least 3 of his club's last 5 games, and whom the injury list does not
+have as Out or Not in squad. Each list then ranks the values
 other files hold: his own difficulty from ``player-difficulty.json``, the opponent's figure against
 his position from ``defence-vs-position.json``, and his recent fantasy points per credit in games
 whose team difficulty in ``difficulty.json`` is 3 or lower.
@@ -85,12 +86,11 @@ def _club_last(games: list[dict], count: int) -> dict[str, set[int]]:
 
 
 def _candidates(games: list[dict], lines: list[Line], players: list[dict], injuries: dict,
-                rnd: int) -> list[_Candidate]:
+                of_round: list[dict]) -> list[_Candidate]:
     fixtures: dict[str, tuple[int, str, bool]] = {}
-    for g in games:
-        if g["round"] == rnd and not g["played"]:
-            fixtures.setdefault(g["home"], (g["game_code"], g["away"], True))
-            fixtures.setdefault(g["away"], (g["game_code"], g["home"], False))
+    for g in of_round:
+        fixtures.setdefault(g["home"], (g["game_code"], g["away"], True))
+        fixtures.setdefault(g["away"], (g["game_code"], g["home"], False))
     when = _by_tipoff(games)
     season: dict[str, list[Line]] = {}
     for line in sorted((l for l in lines if l.played), key=lambda l: when(l.game_code)):
@@ -172,8 +172,8 @@ def build(games: list[dict], lines: list[Line], players: list[dict], prices: Map
     ``defence`` the contents of ``injuries.json``, ``difficulty.json``, ``player-difficulty.json``
     and ``defence-vs-position.json``.
     """
-    rnd = site_status.next_round(games)
-    found = [] if rnd is None else _candidates(games, lines, players, injuries, rnd)
+    rnd, of_round = site_status.preview_games(games, site_status.with_stats(games, lines))
+    found = _candidates(games, lines, players, injuries, of_round)
     return {
         "round": rnd,
         "difficulty": _difficulty(found, player_difficulty),

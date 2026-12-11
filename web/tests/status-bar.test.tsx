@@ -1,12 +1,13 @@
-import { render, within } from "@testing-library/react";
+import { act, render, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import SeasonStatus from "@/components/SeasonStatus";
+import SeasonStatus, { statusBarProps } from "@/components/SeasonStatus";
 import StatusBar from "@/components/StatusBar";
 import { fakeMedia } from "./fold-helpers";
-import { leaderChips } from "./status-fixtures";
+import { leaderChips, roundInProgress } from "./status-fixtures";
+import { sampleData } from "./standings-helpers";
 import { hintText } from "./hint-helpers";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -14,7 +15,17 @@ afterEach(() => vi.unstubAllGlobals());
 const bar = (props: Partial<Parameters<typeof StatusBar>[0]> = {}) => {
   fakeMedia({ width: 1280, reduce: true });
   const { container } = render(
-    <StatusBar latestRound={14} nextRound={15} firstTipoff="2030-01-01T18:00:00Z" avgPir={8.6} leaders={leaderChips(12)} minGames={5} {...props} />,
+    <StatusBar
+      latestRound={14}
+      nextRound={15}
+      firstTipoff="2030-01-01T18:00:00Z"
+      inProgress={null}
+      nextTipoff={null}
+      avgPir={8.6}
+      leaders={leaderChips(12)}
+      minGames={5}
+      {...props}
+    />,
   );
   const section = container.querySelector("section.statusbar") as HTMLElement;
   const cells = [...section.querySelectorAll<HTMLElement>(":scope > .cell")];
@@ -93,6 +104,20 @@ describe("the status bar", () => {
     expect(kv(cells[1])).toBe("Until next round | –");
   });
 
+  it("while a round is in progress, says how many of its games are played and counts to the next game", () => {
+    vi.useFakeTimers({ now: Date.parse("2026-12-11T15:00:00Z") });
+    const { cells } = bar({ latestRound: 16, nextRound: 17, inProgress: { round: 16, played: 6, total: 10 }, nextTipoff: "2026-12-11T16:00:00Z" });
+    act(() => vi.advanceTimersByTime(1000));
+    expect(kv(cells[0])).toBe("Round · 6/10 played | R16");
+    expect(kv(cells[1])).toBe("Until next game | 00:59:59");
+    vi.useRealTimers();
+  });
+
+  it("while a round is in progress with no known tip-off left, says 'Until next game' with –", () => {
+    const { cells } = bar({ inProgress: { round: 16, played: 9, total: 10 }, nextTipoff: null });
+    expect(kv(cells[1])).toBe("Until next game | –");
+  });
+
   it("shows – for both averages with no player games, and keeps the empty leaders row", () => {
     const { section, cells } = bar({ avgPir: null, leaders: [] });
     expect([...cells[2].querySelectorAll(".v")].map(text)).toEqual(["–", "–"]);
@@ -138,8 +163,24 @@ describe("the status bar built from the sample data", () => {
     expect(doc.querySelector(".ticker .lab .min")?.textContent).toBe(`min ${status.min_games} games`);
   });
 
+  it("between rounds says nothing of a round in progress", () => {
+    expect(status.current_round).toBeNull();
+    expect(html).not.toContain("played");
+    expect(html).not.toContain("Until next game");
+  });
+
   it("has no fixtures strip: the dashboard's round preview card lists the games", () => {
     expect(doc.querySelector(".fxstrip")).toBeNull();
+  });
+});
+
+describe("the status bar built from data with a round in progress", () => {
+  it("reads the round, its played and total games and the next tip-off from status.json", () => {
+    const html = renderToStaticMarkup(<StatusBar {...statusBarProps(sampleData(roundInProgress))} />);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const labels = [...doc.querySelectorAll(".statusbar > .cell > .k")].map((k) => k.textContent);
+    expect(labels.slice(0, 2)).toEqual(["Round · 7/10 played", "Until next game"]);
+    expect(doc.querySelector(".statusbar .cell .v")?.textContent).toBe("R15");
   });
 });
 

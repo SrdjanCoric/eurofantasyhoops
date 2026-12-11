@@ -25,6 +25,7 @@ NO_EXTRAS = {
     "standings": {"after_round": None, "tables": {"all": [], "home": [], "away": []}},
     "injuries": {"updated_at": None, "sources": [], "entries": []},
     "players": [],
+    "done": set(),
 }
 
 
@@ -235,6 +236,52 @@ def test_win_chances_add_to_100_and_margins_mirror_after_rounding(chance, margin
     assert (rows["ZAL"]["win_chance"], rows["ZAL"]["expected_margin"]) == home
     assert (rows["BAR"]["win_chance"], rows["BAR"]["expected_margin"]) == away
     assert str(rows["BAR"]["expected_margin"]) != "-0.0" and str(rows["ZAL"]["expected_margin"]) != "-0.0"
+
+
+# --- The round in progress -------------------------------------------------------------
+
+
+def test_while_a_round_is_in_progress_the_preview_is_its_games_still_to_play(season, tmp_path):
+    # Round 15 of the captured feed: seven games played on Thursday, three left on Friday.
+    played = [r for r in season.feed["games"]["data"] if r["round"] == 15 and r["played"]]
+    season.lines = [test_site_data.line("P1", "One", "MAD", r["gameCode"], 15) for r in played]
+
+    doc = written(tmp_path)
+
+    status = test_site_data.read(tmp_path, "status")
+    assert doc["round"] == status["current_round"] == 15
+    assert status["next_round"] == 16
+    assert [(g["id"], g["home"], g["away"]) for g in doc["games"]] == [
+        ("E2026-146", "BES", "PAN"), ("E2026-147", "ZAL", "DUB"), ("E2026-150", "OLY", "ASV"),
+    ]
+    assert sorted(r["club"] for r in doc["difficulty"]) == ["ASV", "BES", "DUB", "OLY", "PAN", "ZAL"]
+    assert sorted(c["club"] for c in doc["absences"]) == ["ASV", "BES", "DUB", "OLY", "PAN", "ZAL"]
+
+
+def test_a_postponed_or_played_game_of_the_round_in_progress_is_left_out_with_its_clubs_absences():
+    games = [
+        {"id": "E-1", "game_code": 1, "round": 16, "date": "2026-12-10T18:00:00Z", "home": "ZAL", "away": "MAD", "played": True},
+        {"id": "E-2", "game_code": 2, "round": 16, "date": "2026-12-11T19:00:00Z", "home": "ASV", "away": "BAR", "played": False},
+        {"id": "E-3", "game_code": 3, "round": 16, "date": None, "home": "PAN", "away": "OLY", "played": False},
+        {"id": "E-4", "game_code": 4, "round": 17, "date": "2026-12-16T19:00:00Z", "home": "ZAL", "away": "PAN", "played": False},
+    ]
+    names = {"ZAL": "Zalgiris", "MAD": "Real Madrid", "ASV": "ASVEL", "BAR": "Barcelona", "PAN": "Panathinaikos", "OLY": "Olympiacos"}
+    entries = [
+        {"player_code": code, "club": club, "status": "out", "expected_return": None}
+        for code, club in (("P1", "ZAL"), ("P2", "ASV"), ("P3", "PAN"))
+    ]
+    extras = {
+        **NO_EXTRAS,
+        "injuries": {"updated_at": None, "sources": [], "entries": entries},
+        "players": [{"code": code, "name": code} for code in ("P1", "P2", "P3")],
+        "done": {"E-1"},
+    }
+
+    doc = round_preview.build(games, {}, {}, names, {"clubs": {}}, **extras)
+
+    assert doc["round"] == 16
+    assert [g["id"] for g in doc["games"]] == ["E-2"]
+    assert {c["club"]: [p["player_code"] for p in c["players"]] for c in doc["absences"]} == {"ASV": ["P2"], "BAR": []}
 
 
 # --- No preview round ------------------------------------------------------------------

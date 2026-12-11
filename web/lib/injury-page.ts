@@ -64,6 +64,7 @@ export const OUT_NEXT_ROUND = new Set<InjuryStatus>(["out", "doubtful", "not_in_
 export const QUESTIONABLE = new Set<InjuryStatus>(["expected", "gtd"]);
 /** What the header's two counts and the matching quick views take in, by status. */
 export const GROUPS_LINE = t("injuries.groups");
+export const GROUPS_LINE_IN_PROGRESS = t("injuries.groupsInProgress");
 
 export type InjuryPageRow = {
   code: string;
@@ -104,6 +105,8 @@ export type InjuryPageProps = {
   statusesSummary: string;
   /** news.json for the Changes tab: every item, with the players and clubs they name. */
   news: { feed: NewsFeed; lookups: NewsLookups };
+  /** A round is in progress: "Likely to miss next round" reads "Likely to miss their next game". */
+  inProgress: boolean;
 };
 
 /** "5 minutes ago", "2 hours ago", "3 days ago"; under a minute counts as one minute. */
@@ -226,5 +229,6 @@ export function injuryPageProps(data: SiteData, image: (file: string | null) => 
     updatedAt: data.injuries.updated_at,
     statusesSummary: STATUSES_SUMMARY,
     news: { feed: { generated_at: data.news.generated_at, items: data.news.items }, lookups: newsLookups(data, image) },
+    inProgress: data.status.current_round !== null,
   };
 }

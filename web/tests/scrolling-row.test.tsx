@@ -15,7 +15,7 @@ afterEach(() => vi.unstubAllGlobals());
 const rows = () => [
   {
     name: "leaders row",
-    ui: <StatusBar latestRound={14} nextRound={15} firstTipoff={null} avgPir={8.6} leaders={leaderChips(3)} minGames={5} />,
+    ui: <StatusBar latestRound={14} nextRound={15} firstTipoff={null} inProgress={null} nextTipoff={null} avgPir={8.6} leaders={leaderChips(3)} minGames={5} />,
     row: (c: HTMLElement) => c.querySelector(".ticker .run") as HTMLElement,
     item: ".tchip",
   },

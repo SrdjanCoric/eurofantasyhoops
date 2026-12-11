@@ -1,5 +1,6 @@
 import type { LeaderChip } from "@/components/StatusBar";
 import type { StripGame } from "@/lib/fixtures";
+import type { SiteData } from "@/lib/site-data";
 
 /** `n` leader chips, best first; only the first has a photo. */
 export function leaderChips(n: number): LeaderChip[] {
@@ -21,4 +22,17 @@ export function stripGames(n: number, played: boolean): StripGame[] {
     date: `2026-12-1${i}T17:30:00Z`,
     score: played ? [70 + i, 80 + i] : null,
   }));
+}
+
+/**
+ * The sample data with its round 15 in progress, as status.json writes it then: the seven games
+ * played on Thursday have their stats in, three are left for Friday.
+ */
+export function roundInProgress(d: SiteData) {
+  d.status.current_round = 15;
+  d.status.current_round_games = [...d.status.latest_round_games];
+  d.status.current_round_played = 7;
+  d.status.current_round_total = 10;
+  d.status.current_round_postponed = [];
+  d.status.next_tipoff = "2026-12-04T17:00:00Z";
 }

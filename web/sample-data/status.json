@@ -26,6 +26,12 @@
   "E2026-159"
  ],
  "next_round_first_tipoff": "2026-12-10T17:45:00Z",
+ "current_round": null,
+ "current_round_games": [],
+ "current_round_played": null,
+ "current_round_total": null,
+ "current_round_postponed": [],
+ "next_tipoff": null,
  "avg_pir": 8.2,
  "min_games": 5,
  "leaders": [

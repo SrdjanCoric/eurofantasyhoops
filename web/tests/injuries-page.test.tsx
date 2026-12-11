@@ -9,6 +9,7 @@ import { fakeMedia } from "./fold-helpers";
 import { hintText } from "./hint-helpers";
 import { ABALDE, KONE, nums, only, props, renderPage } from "./injuries-helpers";
 import { noteParts } from "./note-parts";
+import { roundInProgress } from "./status-fixtures";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -49,6 +50,24 @@ describe("the header band", () => {
   it("says which statuses each count and quick view takes in", () => {
     const { q } = renderPage();
     expect(q(".card.band .inj-groups")).toHaveTextContent(/^Likely to miss next round counts Out, Doubtful and Not in squad\.$/);
+  });
+
+  it("while a round is in progress, says 'their next game' wherever it says 'next round' between rounds", async () => {
+    const page = renderPage(props(roundInProgress), 390);
+    expect(nums(page.container)).toEqual([
+      ["Listed", "121"],
+      ["Likely to miss their next game", "70"],
+      ["Questionable", "10"],
+    ]);
+    expect(page.q(".card.band .inj-groups")).toHaveTextContent(/^Likely to miss their next game counts Out, Doubtful and Not in squad\.$/);
+    expect(page.q(".card.band .injsum")).toHaveTextContent(/^121 listed · 70 likely to miss their next game · 10 questionable$/);
+    expect(page.container.querySelector('[role="group"][aria-label="Likely to miss their next game"]')).not.toBeNull();
+    expect(page.container).not.toHaveTextContent("Likely to miss next round");
+  });
+
+  it("between rounds says 'next round' in the phone summary line", () => {
+    const { q } = renderPage(props(), 390);
+    expect(q(".card.band .injsum")).toHaveTextContent(/^121 listed · 70 likely to miss next round · 10 questionable$/);
   });
 
   it("shows 0 for all three counts with no rows", () => {

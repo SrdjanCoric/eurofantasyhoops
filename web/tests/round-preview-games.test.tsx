@@ -11,7 +11,7 @@ import RoundPreviewPage from "@/components/RoundPreviewPage";
 import { foldKey } from "@/lib/fold";
 import { dropUnscheduledRound, NO_ROUND_PARAM } from "@/lib/round-pages";
 import type { SiteData } from "@/lib/site-data";
-import { noRound, PICKS_LOCK, props, renderPage } from "./round-preview-helpers";
+import { noRound, PICKS_LOCK, previewInProgress, props, renderPage } from "./round-preview-helpers";
 import { SAMPLE, sampleData, text } from "./standings-helpers";
 
 // These tests cover predictions, which the site hides; they keep the code tested for when they come back.
@@ -138,6 +138,22 @@ describe("the page with no preview round", () => {
     expect(within(main).getByRole("heading", { level: 1 })).toHaveTextContent(/^Round preview$/);
     expect(main.querySelector(".card")).toHaveTextContent(/^EuroLeague · PreviewRound previewNo round is scheduled\.$/);
     expect(container.querySelector("a.gm, table")).toBeNull();
+  });
+});
+
+describe("the page while its round is in progress", () => {
+  it("says how many of the round's games are left under the title, and lists only those", () => {
+    const { container, gameRows } = renderPage(props(previewInProgress));
+    const title = container.querySelector(".pv-title")!;
+    expect(within(title as HTMLElement).getByRole("heading", { level: 1 })).toHaveTextContent(/^Round preview: Round 15$/);
+    expect(title.querySelector("p")).toHaveTextContent(/^Round in progress, 3 of 10 games left$/);
+    expect(gameRows().map((r) => r.getAttribute("href"))).toEqual(["/match/E2026-146/", "/match/E2026-147/", "/match/E2026-150/"]);
+  });
+
+  it("says nothing of a round in progress between rounds", () => {
+    const { container } = renderPage(props());
+    expect(container.querySelector(".pv-title p")).toBeNull();
+    expect(container).not.toHaveTextContent("Round in progress");
   });
 });
 

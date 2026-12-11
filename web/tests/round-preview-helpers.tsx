@@ -5,6 +5,7 @@ import { roundPreviewPageProps, type RoundPreviewPageProps } from "@/lib/round-p
 import { fakeMedia } from "./fold-helpers";
 import { lockFor } from "./member-helpers";
 import { sampleData, type SampleData } from "./standings-helpers";
+import { roundInProgress } from "./status-fixtures";
 
 /** The page's props from the sample data; a crest_file is served at "/<file>". */
 export function props(edit?: (data: SampleData) => void): RoundPreviewPageProps {
@@ -19,6 +20,20 @@ export const PICKS_LOCK = lockFor("round-picks", "/round-preview/");
 export const noRound = (d: SampleData) => {
   d.roundPreview = { round: null, games: [], difficulty: [], key_games: [], absences: [] };
   d.roundPicks = { round: null, difficulty: [], defence: [], value: [] };
+};
+
+/** Round 15 in progress (see `roundInProgress`): the preview holds only its three games still to play. */
+export const previewInProgress = (d: SampleData) => {
+  roundInProgress(d);
+  const left = ["E2026-146", "E2026-147", "E2026-150"].map((id) => d.games.find((g) => g.id === id)!);
+  d.roundPreview = {
+    round: 15,
+    games: left.map((g) => ({ id: g.id, home: g.home, away: g.away, date: g.date, arena: null, city: null })),
+    difficulty: [],
+    key_games: [],
+    absences: [],
+  };
+  d.roundPicks = { round: 15, difficulty: [], defence: [], value: [] };
 };
 
 /** The page at `width` pixels wide (desktop unless said), inside the round pages' FoldPage. */

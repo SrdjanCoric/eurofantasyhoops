@@ -205,6 +205,14 @@ describe("round navigation", () => {
     expect(navLinks(parse(renderToStaticMarkup(await RoundRoute(params(14)))))).toEqual([["← Round 13", "/round/13/"]]);
   });
 
+  it("while round 15 is in progress, makes its preview round 15's page and links it with round 14 both ways", async () => {
+    dataDirWith((d) => {
+      d.roundPreview.round = 15;
+    });
+    expect(navLinks(await page(14))).toContainEqual(["Round 15 →", "/round/15/"]);
+    expect(navLinks(parse(renderToStaticMarkup(<RoundPreviewRoute />)))).toEqual([["← Round 14", "/round/14/"]]);
+  });
+
   it("gives the preview a link back to the last finished round", async () => {
     expect(navLinks(parse(renderToStaticMarkup(<RoundPreviewRoute />)))).toEqual([["← Round 14", "/round/14/"]]);
     expect(navLinks(await page(16))).toEqual([["← Round 14", "/round/14/"]]);

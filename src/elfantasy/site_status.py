@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import unicodedata
 from collections import defaultdict
+from datetime import datetime
 
 from . import ranking
+from .due import ROUND_WINDOW
 from .gamelog import Line
 
 #: A leader needs this many player games, or one per round played while fewer rounds have been.
@@ -39,6 +41,80 @@ def _strip_order(game: dict) -> tuple:
 def round_games(games: list[dict], rnd: int | None) -> list[dict]:
     """The games of round ``rnd`` in the strip's order; none when there is no such round."""
     return sorted((g for g in games if rnd is not None and g["round"] == rnd), key=_strip_order)
+
+
+def with_stats(games: list[dict], lines: list[Line]) -> set[str]:
+    """The played games whose box-score lines are in: a game counts as played only from then on."""
+    in_lines = {line.game_code for line in lines}
+    return {g["id"] for g in games if g["played"] and g["game_code"] in in_lines}
+
+
+def _moment(text: str) -> datetime:
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def postponed(games: list[dict], done: set[str]) -> set[str]:
+    """The games without stats that no longer hold their round open: no tip-off, a tip-off more than
+    :data:`.due.ROUND_WINDOW` after the round's first, or a later round already started (the rule of
+    :func:`.round_cards.completed_rounds`). ``done`` is :func:`with_stats`."""
+    firsts: dict[int, datetime] = {}
+    for g in games:
+        if g["date"] is not None:
+            when = _moment(g["date"])
+            firsts[g["round"]] = min(firsts.get(g["round"], when), when)
+    latest = max((g["round"] for g in games if g["id"] in done), default=None)
+    return {
+        g["id"] for g in games
+        if g["id"] not in done and (
+            g["date"] is None
+            or _moment(g["date"]) > firsts[g["round"]] + ROUND_WINDOW
+            or (latest is not None and latest > g["round"])
+        )
+    }
+
+
+def current_round(games: list[dict], done: set[str]) -> int | None:
+    """The round in progress: the latest round with a game in ``done`` while any of its games that
+    is not :func:`postponed` is still without stats; None between rounds."""
+    latest = max((g["round"] for g in games if g["id"] in done), default=None)
+    left = postponed(games, done) | done
+    if latest is None or all(g["id"] in left for g in games if g["round"] == latest):
+        return None
+    return latest
+
+
+def preview_games(games: list[dict], done: set[str]) -> tuple[int | None, list[dict]]:
+    """The round the round preview shows and its games: while a round is in progress, its games
+    still to play (not in ``done``, not postponed); otherwise every game of :func:`next_round`."""
+    rnd = current_round(games, done)
+    if rnd is None:
+        rnd = next_round(games)
+        return rnd, [g for g in games if rnd is not None and g["round"] == rnd]
+    skip = postponed(games, done) | done
+    return rnd, [g for g in games if g["round"] == rnd and g["id"] not in skip]
+
+
+def in_progress(games: list[dict], done: set[str]) -> dict:
+    """The ``status.json`` fields of the round in progress: its games in the strip's order, how many
+    have stats, which are postponed, and the earliest tip-off of any game still to play (it may have
+    passed while that game has no stats yet). Null and empty between rounds."""
+    rnd = current_round(games, done)
+    if rnd is None:
+        return {
+            "current_round": None, "current_round_games": [], "current_round_played": None,
+            "current_round_total": None, "current_round_postponed": [], "next_tipoff": None,
+        }
+    listed = round_games(games, rnd)
+    later = postponed(games, done)
+    waiting = [g["date"] for g in games if g["date"] is not None and g["id"] not in done | later]
+    return {
+        "current_round": rnd,
+        "current_round_games": [g["id"] for g in listed],
+        "current_round_played": sum(1 for g in listed if g["id"] in done),
+        "current_round_total": len(listed),
+        "current_round_postponed": [g["id"] for g in listed if g["id"] in later],
+        "next_tipoff": min(waiting, key=_moment, default=None),
+    }
 
 
 def _name_key(name: str) -> str:
@@ -86,6 +162,7 @@ def build(games: list[dict], lines: list[Line], names: dict[str, str]) -> dict:
         "latest_round_games": [g["id"] for g in round_games(games, latest)],
         "next_round_games": [g["id"] for g in next_games],
         "next_round_first_tipoff": min(tipoffs, default=None),
+        **in_progress(games, with_stats(games, lines)),
         "avg_pir": avg_pir(lines),
         "min_games": needed,
         "leaders": leaders(lines, names, needed),
@@ -98,10 +175,9 @@ def refresh_fields(
     """The fields the hourly check reads: when the data was built, when the injury press pages in
     use were downloaded, the played games whose box-score lines are in the build (by id, sorted),
     and the highest round with prices (``None`` with none)."""
-    with_lines = {line.game_code for line in lines}
     return {
         "built_at": built_at,
         "injuries_updated_at": injuries_updated_at,
-        "games_with_stats": sorted(g["id"] for g in games if g["played"] and g["game_code"] in with_lines),
+        "games_with_stats": sorted(with_stats(games, lines)),
         "price_round": max(price_rounds, default=None),
     }
