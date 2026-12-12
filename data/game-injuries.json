@@ -1,10 +1,15 @@
 {
- "round": 16,
- "fetched": "2026-12-04",
+ "round": 17,
+ "fetched": "2026-12-12",
  "players": [
   {
    "player": "Mike James",
    "club": "IST",
+   "chance": 0.0
+  },
+  {
+   "player": "Sasha Vezenkov",
+   "club": "OLY",
    "chance": 0.0
   },
   {
@@ -33,13 +38,13 @@
    "chance": 0.0
   },
   {
-   "player": "Tadas Sedekerskis",
-   "club": "BAS",
+   "player": "Alec Peters",
+   "club": "MIL",
    "chance": 0.0
   },
   {
-   "player": "Alec Peters",
-   "club": "MIL",
+   "player": "Luca Vildoza",
+   "club": "PAR",
    "chance": 0.0
   },
   {
@@ -48,8 +53,13 @@
    "chance": 0.0
   },
   {
-   "player": "Theo Maledon",
-   "club": "MAD",
+   "player": "Konstantinos Mitoglou",
+   "club": "PAN",
+   "chance": 0.0
+  },
+  {
+   "player": "Collin Malcolm",
+   "club": "IST",
    "chance": 0.0
   },
   {
@@ -73,19 +83,14 @@
    "chance": 0.0
   },
   {
-   "player": "Derek  Willis",
-   "club": "PAR",
+   "player": "Marko Guduric",
+   "club": "MIL",
    "chance": 0.0
   },
   {
    "player": "Iffe Lundberg",
    "club": "TEL",
    "chance": 0.0
-  },
-  {
-   "player": "Nigel Williams-Goss",
-   "club": "ZAL",
-   "chance": 0.5
   },
   {
    "player": "Juhann Begarin",
@@ -95,11 +100,16 @@
   {
    "player": "Mam Jaiteh",
    "club": "DUB",
-   "chance": 0.5
+   "chance": 0.0
   },
   {
-   "player": "Justus Hollatz",
-   "club": "MUN",
+   "player": "Tamir Blatt",
+   "club": "HTA",
+   "chance": 0.0
+  },
+  {
+   "player": "Dario Brizuela",
+   "club": "BAR",
    "chance": 0.0
   },
   {
@@ -110,6 +120,11 @@
   {
    "player": "Dovydas Giedraitis",
    "club": "ZAL",
+   "chance": 0.0
+  },
+  {
+   "player": "Metecan Birsen",
+   "club": "BES",
    "chance": 0.0
   },
   {
@@ -128,18 +143,13 @@
    "chance": 0.0
   },
   {
-   "player": "Chris Jones",
-   "club": "RED",
-   "chance": 0.25
-  },
-  {
    "player": "Jean Montero",
    "club": "OLY",
    "chance": 0.0
   },
   {
-   "player": "Bruno Fernando",
-   "club": "IST",
+   "player": "Vasilije Micic",
+   "club": "HTA",
    "chance": 0.0
   },
   {
@@ -150,7 +160,12 @@
   {
    "player": "Davis Bertans",
    "club": "DUB",
-   "chance": 0.5
+   "chance": 0.0
+  },
+  {
+   "player": "David Kramer",
+   "club": "RED",
+   "chance": 0.0
   },
   {
    "player": "Nathan Reuvers",
@@ -168,8 +183,8 @@
    "chance": 0.0
   },
   {
-   "player": "Umoja Gibson",
-   "club": "BAR",
+   "player": "Jared Butler",
+   "club": "RED",
    "chance": 0.0
   },
   {
@@ -188,13 +203,28 @@
    "chance": 0.0
   },
   {
-   "player": "Tosan Evbuomwan",
-   "club": "BAR",
+   "player": "Marjon Beauchamp",
+   "club": "MUN",
    "chance": 0.0
   },
   {
-   "player": "Marjon Beauchamp",
-   "club": "MUN",
+   "player": "Patty Mills",
+   "club": "ASV",
+   "chance": 0.0
+  },
+  {
+   "player": "Yves Pons",
+   "club": "ASV",
+   "chance": 0.0
+  },
+  {
+   "player": "Tyson Etienne",
+   "club": "PRS",
+   "chance": 0.0
+  },
+  {
+   "player": "Marcus Carr",
+   "club": "VIR",
    "chance": 0.0
   }
  ]
