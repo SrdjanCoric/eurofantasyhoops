@@ -1082,6 +1082,31 @@ a.mt{text-decoration:underline;text-underline-offset:2px;margin-left:4px;white-s
 .tile b{display:block;font-size:19px;font-weight:700;letter-spacing:-.3px;line-height:1.15;font-variant-numeric:tabular-nums}
 .tile span{font-size:var(--fs-label);font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2)}
 .tile b.neg{color:var(--red-ink)}.tile b.pos-t{color:var(--green)}
+/* A tile that opens the games behind its number (the Minutes card's "Min · last 5"): a small orange
+   arrow in the corner, flipped and with an orange outline while its panel is open. No transition. */
+button.tile.tap{position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:60px;margin:0;border:0;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.tap-chev{width:14px;height:14px;color:var(--accent-text);flex:none}
+.tile.tap .tap-chev{position:absolute;right:9px;top:10px}
+.tap[aria-expanded="true"] .tap-chev{transform:rotate(180deg)}
+.tile.tap[aria-expanded="true"]{box-shadow:var(--sh-chip),inset 0 0 0 1.5px var(--accent)}
+.tile.tap[aria-expanded="true"] span{color:var(--accent-text)}
+/* The panel under the tiles: one row per game, a bar where a full bar is 40 minutes, and a dashed
+   mark at his season average. */
+.behind{margin-top:10px;background:var(--tile);border-radius:12px;box-shadow:var(--sh-inset);padding:6px 12px 8px}
+table.gb{width:100%;border-collapse:collapse;font-size:var(--fs-row);font-variant-numeric:tabular-nums}
+.gb th,.gb td{padding:0;height:30px;border-bottom:1px solid var(--line);white-space:nowrap}
+.gb tr:last-child>*{border-bottom:0}
+.gb th{width:34px;padding-right:8px;text-align:left;font-weight:600;color:var(--ink)}
+.gb .gb-opp{width:1%;padding-right:12px;color:var(--ink2);font-weight:600}
+.gb-tag{font-size:var(--fs-label);font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.3px;margin-left:2px}
+.gb-bar{position:relative;min-width:48px}
+.gb-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;border-radius:99px;background:var(--line2)}
+.gb-bar i{position:relative;display:block;height:8px;border-radius:99px;background:var(--accent);min-width:3px}
+.gb-avg{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--ink2);margin-left:-1px}
+.gb .gb-val{width:46px;padding-left:10px;text-align:right;font-weight:700;color:var(--ink)}
+.gb-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;margin:6px 0 0;font-size:var(--fs-label);font-weight:600;color:var(--ink2)}
+.gb-foot a{margin-left:auto;color:var(--accent-text);font-weight:700;font-size:var(--fs-note);text-decoration:underline;text-underline-offset:2px;padding:12px 0}
+.gb-mark{display:inline-block;height:11px;border-left:1.5px dashed var(--ink2);margin-right:6px;vertical-align:-2px}
 /* The player page's row of small cards (Minutes, Consistency, Shooting beside Splits): the cards
    share the row's height, but their tiles keep their natural height at the top of the card rather
    than stretching to fill it. Numbers are centred and larger; a card of two tiles stacks them. */

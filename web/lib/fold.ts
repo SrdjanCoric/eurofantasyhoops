@@ -91,6 +91,12 @@ export class FoldRegistry {
     return [...this.entries.values()].some((e) => !e.open) ? "Expand all" : "Collapse all";
   };
 
+  /** Opens the section `id` when it is shut, as a link to something inside it does. */
+  open(id: string) {
+    const entry = this.entries.get(id);
+    if (entry && !entry.open) entry.apply(true);
+  }
+
   setAll(open: boolean) {
     for (const e of [...this.entries.values()]) e.apply(open);
   }

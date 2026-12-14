@@ -266,12 +266,13 @@ export function playerPageProps(
   if (!player) return null;
   const file = readPlayerFile(slug, dataDir);
   const header = playerHeaderProps(data, file, image);
+  const games = gamesCardProps(file.games, data.clubs);
   return {
     header,
     fantasyPoints: fantasyPointsCardProps(file.fantasy_points),
     price: { ...priceCardProps(file.price, player.fantasy_id), asOf: pricesAsOf(data.status.prices_as_of) },
-    games: gamesCardProps(file.games, data.clubs),
-    minutes: minutesCardProps(file.minutes_trend),
+    games,
+    minutes: minutesCardProps(file.minutes_trend, games.rows),
     consistency: consistencyCardProps(file.consistency),
     shooting: shootingCardProps(file.shooting, file.averages.games),
     splits: splitsCardProps(file.splits, data.standings),

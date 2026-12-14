@@ -1,7 +1,7 @@
 // The player page's four small cards: "Minutes", "Consistency", "Shooting
 // percentages" and "Splits". The minutes_trend, consistency, shooting and splits blocks of
 // players/<slug>.json hold every number; this module only rounds, formats and colours them.
-import { signedOneDecimal } from "@/lib/player-season";
+import { signedOneDecimal, type GameRow } from "@/lib/player-season";
 import { numberText, whole as signedWhole } from "@/lib/minus";
 import type { Standings } from "@/lib/site-data";
 import { t } from "@/lib/text";
@@ -43,7 +43,12 @@ export type SplitsBlock = {
 
 export type Tile = { label: string; value: string; tone?: "pos" | "neg"; wide?: boolean };
 export type TrendChip = { text: string; tone: "up" | "down" | null };
-export type MinutesCardProps = { tiles: Tile[]; chip: TrendChip | null; summary: string };
+/** One game behind "Min · last 5": `bar` is the share of a 40-minute game, in percent (null without minutes). */
+export type MinutesGame = { round: string; opponent: string; minutes: string; bar: number | null; bench: boolean };
+/** The games behind "Min · last 5", newest first; `average` places the season-average mark on the bars. */
+export type MinutesLast = { games: MinutesGame[]; caption: string; average: { text: string; at: number } | null };
+/** `last` is null when he has no game played: the tile is then not a button. */
+export type MinutesCardProps = { tiles: Tile[]; chip: TrendChip | null; summary: string; last: MinutesLast | null };
 export type ConsistencyCardProps = { tiles: Tile[]; summary: string };
 export type ShootingCardProps = { tiles: Tile[]; summary: string };
 export type SplitRow = { label: string; games: string; pir: string | null; points: string; fantasyPoints: string; smallSample: boolean };
@@ -62,26 +67,53 @@ const roundedSign = (value: number) => Math.sign(Number(value.toFixed(1)));
 
 // ---- Minutes ----
 
-export function minutesCardProps(block: MinutesTrendBlock): MinutesCardProps {
+/** The games "Min · last 5" averages: his last 5 games played (the export's games run newest first). */
+const LAST = 5;
+/** A full bar: a whole game without overtime. */
+const FULL_GAME = 40;
+const share = (minutes: number) => Math.min(100, Math.max(0, (100 * minutes) / FULL_GAME));
+
+type MinutesRow = Pick<GameRow, "round" | "home" | "abbreviation" | "started"> & { minutes: number | null };
+
+function minutesLast(block: MinutesTrendBlock, games: MinutesRow[]): MinutesLast | null {
+  const last = games.slice(0, LAST);
+  if (last.length === 0 || block.last5 === null) return null;
+  return {
+    games: last.map((g) => ({
+      round: t("round.short", { round: g.round }),
+      opponent: t(g.home ? "game.vsCode" : "game.atCode", { club: g.abbreviation }),
+      minutes: oneDecimal(g.minutes),
+      bar: g.minutes === null ? null : share(g.minutes),
+      bench: g.started === false,
+    })),
+    caption: t("player.min.lastCaption", { count: last.length }),
+    average: block.season === null ? null : { text: t("player.min.average", { value: oneDecimal(block.season) }), at: share(block.season) },
+  };
+}
+
+/** `games` are the Game by game card's rows, newest first; the first five are the games behind "Min · last 5". */
+export function minutesCardProps(block: MinutesTrendBlock, games: MinutesRow[] = []): MinutesCardProps {
   const pm = block.plus_minus;
   const pmSign = pm === null ? 0 : roundedSign(pm);
   const plusMinus: Tile = { label: t("player.min.plusMinus"), value: signedOneDecimal(pm) };
   if (pmSign !== 0) plusMinus.tone = pmSign > 0 ? "pos" : "neg";
   const tiles: Tile[] = [
-    { label: t("player.min.last", { count: 5 }), value: oneDecimal(block.last5) },
+    { label: t("player.min.last", { count: LAST }), value: oneDecimal(block.last5) },
     { label: t("player.min.season"), value: oneDecimal(block.season) },
     { label: t("player.min.started"), value: percent(block.started_pct) },
     plusMinus,
   ];
-  if (block.trend === null) return { tiles, chip: null, summary: NONE };
+  const last = minutesLast(block, games);
+  if (block.trend === null) return { tiles, chip: null, summary: NONE, last };
   const sign = roundedSign(block.trend);
   const size = numberText(Math.abs(block.trend), 1);
   return {
     tiles,
+    last,
     chip: { text: t("player.min.chip", { change: signedOneDecimal(block.trend) }), tone: sign > 0 ? "up" : sign < 0 ? "down" : null },
     summary: t("player.min.summary", {
       minutes: tiles[0].value,
-      count: 5,
+      count: LAST,
       change: sign > 0 ? t("player.min.up", { size }) : sign < 0 ? t("player.min.down", { size }) : t("player.priceSame"),
     }),
   };
