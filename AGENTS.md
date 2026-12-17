@@ -189,3 +189,10 @@ Everything the tracker linked for 19-20 September is read automatically now.
 The next round of friendlies (Fenerbahce-Besiktas 22 Sep, and whatever lands
 before tip-off on 24 September) should be checked with `elfantasy missing`
 first — the odds are the link is one of the ten systems already parsed.
+
+# Fantasy prices
+
+**Since 17 December 2026, new round prices are fetched on the owner's Mac, not by GitHub.**
+The scheduled `credits` job keeps failing (HTTP 403). When a new round's prices are out, run
+`.venv/bin/elfantasy prices` locally, commit the four changed `data/` files as
+`data: fantasy prices for round N`, and push only with the owner's yes.
