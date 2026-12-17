@@ -1,6 +1,6 @@
 {
- "round": 17,
- "fetched": "2026-12-12",
+ "round": 18,
+ "fetched": "2026-12-17",
  "players": [
   {
    "player": "Mike James",
@@ -10,7 +10,7 @@
   {
    "player": "Sasha Vezenkov",
    "club": "OLY",
-   "chance": 0.0
+   "chance": 0.5
   },
   {
    "player": "Wenyen Gabriel",
@@ -25,7 +25,7 @@
   {
    "player": "Kevin Punter",
    "club": "BAR",
-   "chance": 0.0
+   "chance": 0.5
   },
   {
    "player": "Nicolo Melli",
@@ -38,9 +38,9 @@
    "chance": 0.0
   },
   {
-   "player": "Alec Peters",
-   "club": "MIL",
-   "chance": 0.0
+   "player": "Bruno Caboclo",
+   "club": "HTA",
+   "chance": 0.5
   },
   {
    "player": "Luca Vildoza",
@@ -60,21 +60,16 @@
   {
    "player": "Collin Malcolm",
    "club": "IST",
-   "chance": 0.0
+   "chance": 0.25
   },
   {
    "player": "Isaia Cordinier",
    "club": "IST",
-   "chance": 0.5
+   "chance": 0.0
   },
   {
    "player": "Devin Booker",
    "club": "MIL",
-   "chance": 0.0
-  },
-  {
-   "player": "Mikael Jantunen",
-   "club": "MAD",
    "chance": 0.0
   },
   {
@@ -85,7 +80,12 @@
   {
    "player": "Marko Guduric",
    "club": "MIL",
-   "chance": 0.0
+   "chance": 0.5
+  },
+  {
+   "player": "Ante Zizic",
+   "club": "BES",
+   "chance": 0.5
   },
   {
    "player": "Iffe Lundberg",
@@ -108,11 +108,6 @@
    "chance": 0.0
   },
   {
-   "player": "Dario Brizuela",
-   "club": "BAR",
-   "chance": 0.0
-  },
-  {
    "player": "Alberto Abalde",
    "club": "MAD",
    "chance": 0.0
@@ -125,7 +120,7 @@
   {
    "player": "Metecan Birsen",
    "club": "BES",
-   "chance": 0.0
+   "chance": 0.5
   },
   {
    "player": "Yoan Makoundou",
@@ -143,29 +138,39 @@
    "chance": 0.0
   },
   {
+   "player": "Semi Ojeleye",
+   "club": "RED",
+   "chance": 0.5
+  },
+  {
    "player": "Jean Montero",
    "club": "OLY",
    "chance": 0.0
   },
   {
+   "player": "Arnas Butkevicius",
+   "club": "ZAL",
+   "chance": 0.0
+  },
+  {
+   "player": "Bar Timor",
+   "club": "HTA",
+   "chance": 0.5
+  },
+  {
+   "player": "Saben Lee",
+   "club": "ZAL",
+   "chance": 0.5
+  },
+  {
+   "player": "Lonnie Walker IV",
+   "club": "BES",
+   "chance": 0.5
+  },
+  {
    "player": "Vasilije Micic",
    "club": "HTA",
-   "chance": 0.0
-  },
-  {
-   "player": "Lamar Stevens",
-   "club": "PAR",
-   "chance": 0.0
-  },
-  {
-   "player": "Davis Bertans",
-   "club": "DUB",
-   "chance": 0.0
-  },
-  {
-   "player": "David Kramer",
-   "club": "RED",
-   "chance": 0.0
+   "chance": 0.5
   },
   {
    "player": "Nathan Reuvers",
@@ -173,19 +178,14 @@
    "chance": 0.0
   },
   {
-   "player": "Rodions Kurucs",
-   "club": "BAS",
-   "chance": 0.0
-  },
-  {
    "player": "Stefan Miljenovic",
    "club": "RED",
-   "chance": 0.0
+   "chance": 0.5
   },
   {
    "player": "Jared Butler",
    "club": "RED",
-   "chance": 0.0
+   "chance": 0.5
   },
   {
    "player": "Braxton Key",
@@ -195,7 +195,7 @@
   {
    "player": "Kenneth Faried",
    "club": "BAS",
-   "chance": 0.0
+   "chance": 0.5
   },
   {
    "player": "Nikola Djurisic",
@@ -223,9 +223,24 @@
    "chance": 0.0
   },
   {
-   "player": "Marcus Carr",
-   "club": "VIR",
+   "player": "Olivier Sarr",
+   "club": "MAD",
    "chance": 0.0
+  },
+  {
+   "player": "Max Shulga",
+   "club": "MAD",
+   "chance": 0.0
+  },
+  {
+   "player": "Lucas Mari",
+   "club": "PAM",
+   "chance": 0.5
+  },
+  {
+   "player": "Justin Minaya",
+   "club": "BAR",
+   "chance": 0.5
   }
  ]
 }
