@@ -236,6 +236,12 @@ export const SR = {
   "rising.empty": "Nema igrača u ovom kolu.",
   "rising.rule": { one: "Poslednje 3 utakmice u odnosu na sezonu, najmanje {count} odigrana utakmica", few: "Poslednje 3 utakmice u odnosu na sezonu, najmanje {count} odigrane utakmice", other: "Poslednje 3 utakmice u odnosu na sezonu, najmanje {count} odigranih utakmica" },
 
+  // A list that opens short: its button and the line after its last row (Rising minutes, Value board)
+  "list.showAll": "Prikaži sve",
+  "list.showMore": "Prikaži još {count}",
+  "list.allShown": "Prikazani su svi ({count})",
+  "list.topShown": "Prikazan je top {count}",
+
   // Defence vs position: the card and the clubs table
   "defence.title": "Odbrana po pozicijama",
   "defence.sub": "Primljeni PIR po utakmici",

@@ -21,7 +21,7 @@ import requests
 
 import test_injury_list as til
 import test_site_data
-from elfantasy import accuracy, analyze, box_scores, cli, config, fantasy_join, gamelog, http, identity, injury_list, site_data
+from elfantasy import accuracy, analyze, box_scores, cli, config, fantasy_join, gamelog, http, identity, injury_list, site_data, value_board
 from test_site_data import league, no_network  # noqa: F401  (fixtures)
 
 #: The real checks: the shared fake-league fixture switches them off for the tests of other files.
@@ -326,6 +326,22 @@ def test_a_value_board_ratio_off_its_rule_republishes_the_list_from_the_recomput
     assert board["rows"] == right
 
 
+def test_a_republished_value_board_list_carries_the_recomputed_rows_shown_first_and_players_qualifying(export):
+    files, src = export
+    board = files["value-board.json"]
+    board["min_games"] = 1
+    accuracy.run(files, src)
+    right = {k: board[k] for k in ("rows_first", "rows_qualifying")}
+    assert right["rows_qualifying"] >= len(board["rows"]) > 0
+    board["rows"][0]["ratio"] += 0.5
+    board.update(rows_first=99, rows_qualifying=999)
+
+    accuracy.run(files, src)
+
+    assert {k: board[k] for k in right} == right
+    assert board["rows_first"] == value_board.first(board["rows"])
+
+
 def test_a_defence_total_that_is_not_the_opponents_lines_is_hidden_and_its_rank_dropped(export):
     files, src = export
     row = files["defence-vs-position.json"]["clubs"][0]
@@ -427,8 +443,11 @@ def test_a_list_value_rounded_before_its_ratio_or_average_is_republished_from_ex
 def test_a_list_entry_below_its_stated_minimum_is_left_out_and_a_list_with_no_minimum_is_named(export):
     files, src = export
     rising = files["rising-minutes.json"]
-    rising["rising"].append({"player_code": "XX", "minutes_last3": 30.0, "minutes_season": 10.0, "change": 20.0,
-                             "games": rising["min_games"] - 1})
+    counts = (rising["rising_first"], rising["rising_qualifying"])
+    rising["rising"].insert(0, {"player_code": "XX", "minutes_last3": 30.0, "minutes_season": 10.0, "change": 20.0,
+                                "games": rising["min_games"] - 1})
+    rising["rising_first"] += 1
+    rising["rising_qualifying"] += 1
     files["value-board.json"]["min_games"] = 0
 
     warnings = warned(accuracy.run(files, src), accuracy.MINIMUMS)
@@ -438,6 +457,7 @@ def test_a_list_entry_below_its_stated_minimum_is_left_out_and_a_list_with_no_mi
     assert {"check": accuracy.MINIMUMS, "item": "value-board.json rows minimum", "shown": 0,
             "expected": "a stated minimum"} in warnings
     assert "XX" not in [e["player_code"] for e in rising["rising"]]
+    assert (rising["rising_first"], rising["rising_qualifying"]) == counts
 
 
 def test_the_round_lists_state_their_minute_minimum(export):

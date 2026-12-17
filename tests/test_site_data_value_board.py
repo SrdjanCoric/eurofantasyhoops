@@ -72,6 +72,11 @@ def test_the_command_writes_a_value_board_that_passes_the_schema_and_changes_no_
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     assert doc == {
         "min_games": 9,
+        "max_places": 50,
+        "rows_first": 2,
+        "rows_qualifying": 2,
+        "last5_rows_first": 0,
+        "last5_rows_qualifying": 0,
         "rows": [
             {"player_code": ABASS, "rank": 1, "credits": 5.0, "fantasy_points_avg": 5.5, "games": 10, "ratio": 1.1},
             {"player_code": LONATI, "rank": 2, "credits": 22.0, "fantasy_points_avg": 11.0, "games": 9, "ratio": 0.5},
@@ -120,7 +125,8 @@ def test_a_player_without_a_fantasy_row_is_not_listed(season, monkeypatch, tmp_p
 
     assert test_site_data.run(tmp_path / "out") == 0
 
-    assert test_site_data.read(tmp_path / "out", "value-board") == {"min_games": 9, "rows": [], "last5_rows": []}
+    doc = test_site_data.read(tmp_path / "out", "value-board")
+    assert (doc["rows"], doc["rows_qualifying"], doc["last5_rows"], doc["last5_rows_qualifying"]) == ([], 0, [], 0)
 
 
 def test_the_fantasy_game_token_appears_in_no_output(season, monkeypatch, tmp_path, capsys, caplog):
@@ -139,7 +145,9 @@ def test_the_fantasy_game_token_appears_in_no_output(season, monkeypatch, tmp_pa
 
 def _full_doc() -> dict:
     row = {"player_code": "A", "rank": 1, "credits": 12.1, "fantasy_points_avg": 20.2, "games": 14, "ratio": 1.67}
-    return {"min_games": 9, "rows": [dict(row) for _ in range(12)], "last5_rows": [dict(row) for _ in range(12)]}
+    return {"min_games": 9, "max_places": 50,
+            "rows": [dict(row) for _ in range(12)], "rows_first": 12, "rows_qualifying": 200,
+            "last5_rows": [dict(row) for _ in range(12)], "last5_rows_first": 12, "last5_rows_qualifying": 190}
 
 
 @pytest.mark.parametrize(
@@ -149,6 +157,13 @@ def _full_doc() -> dict:
         (lambda d: d.pop("min_games"), "$"),
         (lambda d: d.pop("rows"), "$"),
         (lambda d: d.update(min_games=9.5), "$.min_games"),
+        (lambda d: d.pop("max_places"), "$"),
+        (lambda d: d.pop("rows_first"), "$"),
+        (lambda d: d.pop("last5_rows_qualifying"), "$"),
+        (lambda d: d.update(max_places=0), "$.max_places"),
+        (lambda d: d.update(rows_first=-1), "$.rows_first"),
+        (lambda d: d.update(rows_qualifying=2.5), "$.rows_qualifying"),
+        (lambda d: d.update(last5_rows_first=None), "$.last5_rows_first"),
         (lambda d: d["rows"][0].update(rank=0), "$.rows[0].rank"),
         (lambda d: d["rows"][0].update(extra=1), "$.rows[0]"),
         (lambda d: d["rows"][0].pop("ratio"), "$.rows[0]"),
@@ -184,7 +199,9 @@ def test_the_committed_sample_value_board_names_sample_players_in_order():
 
     jsonschema.Draft202012Validator(SCHEMA).validate(committed)
     rows = committed["rows"]
-    assert len(rows) >= 12 and rows[11]["rank"] <= 12
+    assert len(rows) > 12 and rows[11]["rank"] <= 12
+    assert committed["rows_first"] == sum(1 for r in rows if r["rank"] <= 12)
+    assert rows[-1]["rank"] <= committed["max_places"] < committed["rows_qualifying"]
     assert {r["player_code"] for r in rows} <= players
     assert [r["ratio"] for r in rows] == sorted((r["ratio"] for r in rows), reverse=True)
     assert all(r["games"] >= committed["min_games"] for r in rows)
@@ -192,6 +209,8 @@ def test_the_committed_sample_value_board_names_sample_players_in_order():
     assert len(recent) >= 12 and {r["player_code"] for r in recent} <= players
     assert [r["ratio"] for r in recent] == sorted((r["ratio"] for r in recent), reverse=True)
     assert recent != rows
+    assert committed["last5_rows_first"] == sum(1 for r in recent if r["rank"] <= 12)
+    assert len(recent) <= committed["last5_rows_qualifying"]
 
 
 def test_a_value_board_that_breaks_its_schema_is_refused_and_nothing_is_written(season, monkeypatch, tmp_path, capsys):

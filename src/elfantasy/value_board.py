@@ -6,8 +6,10 @@ are his current fantasy price, joined by fantasy id. A player with no price, or 
 is left off: the ratio cannot be worked out and a price is never guessed. So is a player the merged
 injury list (``injuries.json``) has as out: the board recommends, so it never names someone who
 cannot play. Both lists follow the site's ranking rule (:mod:`.ranking`) on the exact ratio: level
-players share a rank, and a player level with the twelfth is listed too. The site only shows the
-board, with its minimum stated; every rule is applied here.
+players share a rank, and each list keeps its best ``MAX_PLACES`` ranks, a player level with the last
+of them included. With each list go how many rows the card shows first (the twelve best ranks, a
+player level with the twelfth included) and how many players qualify in all. The site only shows
+the board, with its minimum stated; every rule is applied here.
 
 ``last5_rows`` is the same board over each player's last 5 games played (by tip-off, then game
 code), from the same pool, without the players who have not played lately: none of their last 5
@@ -22,14 +24,28 @@ from . import all_players, fantasy_analysis, ranking
 from .gamelog import Line
 from .site_status import _name_key
 
+#: Ranks the card shows before "Show 10 more".
 TOP = 12
+#: Ranks the file keeps per list.
+MAX_PLACES = 50
 #: Games a player needs to be listed.
 MIN_GAMES = 9
 
 
+def first(rows: list[dict]) -> int:
+    """How many of a list's rows the card shows first: those ranked ``TOP`` or better."""
+    return sum(1 for r in rows if r["rank"] <= TOP)
+
+
+def listed(key: str, rows: list[dict], qualifying: int) -> dict:
+    """A list's fields in the file: its rows (``key``), the rows shown first (``<key>_first``) and
+    how many players qualify (``<key>_qualifying``)."""
+    return {key: rows, f"{key}_first": first(rows), f"{key}_qualifying": qualifying}
+
+
 def _rows(eligible: list[tuple[str, float, float, int]], names: dict[str, str]) -> list[dict]:
-    """The best twelve ranks of ``(code, price, average, games)`` on the exact ratio; inside a
-    shared rank, the higher average, then name A to Z."""
+    """The best ``MAX_PLACES`` ranks of ``(code, price, average, games)`` on the exact ratio; inside
+    a shared rank, the higher average, then name A to Z."""
     return [
         {
             "player_code": code,
@@ -40,7 +56,7 @@ def _rows(eligible: list[tuple[str, float, float, int]], names: dict[str, str]) 
             "ratio": round(avg / price, 2),
         }
         for place, (code, price, avg, count) in ranking.ranked(
-            eligible, lambda r: r[2] / r[1], top=TOP,
+            eligible, lambda r: r[2] / r[1], top=MAX_PLACES,
             then=lambda r: (-ranking.exact(r[2]), _name_key(names[r[0]])))
     ]
 
@@ -74,6 +90,8 @@ def build(lines: list[Line], prices: dict[str, float | None], names: dict[str, s
 
     return {
         "min_games": MIN_GAMES,
-        "rows": _rows([(code, price, sum(season[code]) / count, count) for code, price, count in pool], names),
-        "last5_rows": _rows(recent, names),
+        "max_places": MAX_PLACES,
+        **listed("rows", _rows([(code, price, sum(season[code]) / count, count) for code, price, count in pool], names),
+                 len(pool)),
+        **listed("last5_rows", _rows(recent, names), len(recent)),
     }

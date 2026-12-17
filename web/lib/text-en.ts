@@ -235,6 +235,12 @@ export const EN = {
   "rising.empty": "No player this round.",
   "rising.rule": "Last 3 games against the season, at least {count} games played",
 
+  // A list that opens short: its button and the line after its last row (Rising minutes, Value board)
+  "list.showAll": "Show all",
+  "list.showMore": "Show {count} more",
+  "list.allShown": "All {count} shown",
+  "list.topShown": "Top {count} shown",
+
   // Defence vs position: the card and the clubs table
   "defence.title": "Defence vs position",
   "defence.sub": "PIR allowed per game",

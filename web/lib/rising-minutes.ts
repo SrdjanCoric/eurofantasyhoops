@@ -1,9 +1,11 @@
 // The Rising minutes card's data and wording. Both lists come from rising-minutes.json in the order
-// `elfantasy site-data` ranked them, already without the players out and cut to the five best
-// places (plus anyone level with the fifth), with names, clubs and slugs from players.json and
-// clubs.json; this module only looks them up and writes them out.
+// `elfantasy site-data` ranked them, already without the players out and cut to the fifty best
+// places (plus anyone level with the fiftieth), with how many rows each opens on and how many players
+// qualify, and with names, clubs and slugs from players.json and clubs.json; this module only looks
+// them up and writes them out.
 import { smallPhoto } from "@/lib/player-image";
 import { oneDecimal, playerHref } from "@/lib/round-cards";
+import { showMore, type ShowMore } from "@/lib/show-more";
 import type { SiteData } from "@/lib/site-data";
 import { t } from "@/lib/text";
 
@@ -17,11 +19,14 @@ export type RisingRow = {
   line: string;
 };
 
+/** One of the card's lists: every row, and how the box opens and grows ("Show all"). */
+export type RisingList = { rows: RisingRow[]; more: ShowMore };
+
 export type RisingMinutesProps = {
   /** "Minutes up": rising-minutes.json `rising`. */
-  up: RisingRow[];
+  up: RisingList;
   /** "New starters": rising-minutes.json `new_starters`. */
-  starters: RisingRow[];
+  starters: RisingList;
   /** The line under the title while the section is closed on a phone. */
   summary: string;
   /** Shown in place of an empty list. */
@@ -63,9 +68,14 @@ export function risingMinutesProps(data: SiteData, photo: (file: string | null) 
       : starters.length > 0
         ? t("rising.summaryStarters", { names: starters.slice(0, SUMMARY_ROWS).map((l) => l.surname).join(" · ") })
         : EMPTY;
+  const rm = data.risingMinutes;
+  const shown = (rows: { row: RisingRow }[], first: number, qualifying: number): RisingList => ({
+    rows: rows.map((l) => l.row),
+    more: showMore(rows.length, { first, qualifying, maxPlaces: rm.max_places }),
+  });
   return {
-    up: up.map((l) => l.row),
-    starters: starters.map((l) => l.row),
+    up: shown(up, rm.rising_first, rm.rising_qualifying),
+    starters: shown(starters, rm.new_starters_first, rm.new_starters_qualifying),
     summary,
     empty: EMPTY,
     rule: t("rising.rule", { count: data.risingMinutes.min_games }),

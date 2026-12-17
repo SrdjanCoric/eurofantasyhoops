@@ -5,7 +5,7 @@
   "description": "The dashboard's value board: the players who return the most fantasy points for each credit they cost.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["min_games", "rows", "last5_rows"],
+  "required": ["min_games", "max_places", "rows", "rows_first", "rows_qualifying", "last5_rows", "last5_rows_first", "last5_rows_qualifying"],
   "$defs": {
     "row": {
       "type": "object",
@@ -23,15 +23,20 @@
   },
   "properties": {
     "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to be listed: 9."},
+    "max_places": {"type": "integer", "minimum": 1, "description": "Places each list keeps: 50. A list holds its best max_places ranks and every player exactly level with the last of them; the card says \"Top max_places shown\" when more players qualify than it holds."},
     "rows": {
       "type": "array",
-      "description": "The players with min_games or more games, a current price above zero and not out on the injury list, ranked on the exact ratio: the twelve best ranks, so every player level with the twelfth is listed too; inside a shared rank, more fantasy points per game, then display name A to Z ignoring capitals and accents. Empty when nobody qualifies.",
+      "description": "The players with min_games or more games, a current price above zero and not out on the injury list, ranked on the exact ratio: the best max_places ranks, so every player level with the last of them is listed too; inside a shared rank, more fantasy points per game, then display name A to Z ignoring capitals and accents. Empty when nobody qualifies.",
       "items": {"$ref": "#/$defs/row"}
     },
+    "rows_first": {"type": "integer", "minimum": 0, "description": "How many rows the card shows before Show 10 more: those ranked 12 or better, so every player level with the twelfth is shown first too."},
+    "rows_qualifying": {"type": "integer", "minimum": 0, "description": "How many players qualify for rows, before the cut at max_places."},
     "last5_rows": {
       "type": "array",
       "description": "The same board over each player's last 5 games played by tip-off, from the same pool as rows, without those none of whose last 5 games is among his club's last 3 played games, ranked the same way. Empty when nobody qualifies.",
       "items": {"$ref": "#/$defs/row"}
-    }
+    },
+    "last5_rows_first": {"type": "integer", "minimum": 0, "description": "How many last5_rows the card shows before Show 10 more: those ranked 12 or better."},
+    "last5_rows_qualifying": {"type": "integer", "minimum": 0, "description": "How many players qualify for last5_rows, before the cut at max_places."}
   }
 }

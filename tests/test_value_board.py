@@ -1,4 +1,5 @@
-"""``value-board.json``: the twelve players with the most fantasy points per credit.
+"""``value-board.json``: the players with the most fantasy points per credit, the first twelve
+shown before "Show 10 more".
 
 The rules are tested on real ``gamelog.Line`` objects with prices as the fantasy join gives them
 (league code -> price, ``None`` where the fantasy game has none). The command itself is tested in
@@ -54,7 +55,8 @@ def codes(doc: dict, rows: str = "rows") -> list[str]:
 def test_the_file_holds_the_minimum_and_the_rows():
     doc = build([], {})
 
-    assert doc == {"min_games": 9, "rows": [], "last5_rows": []}
+    assert doc == {"min_games": 9, "max_places": 50, "rows": [], "rows_first": 0, "rows_qualifying": 0,
+                   "last5_rows": [], "last5_rows_first": 0, "last5_rows_qualifying": 0}
 
 
 def test_the_ratio_is_fantasy_points_per_game_over_current_credits():
@@ -106,21 +108,49 @@ def test_eligibility_needs_nine_games_and_a_price_above_zero():
 # --- Order and length ------------------------------------------------------------------------
 
 
-def test_the_first_twelve_by_ratio_highest_first():
-    # Fourteen players at 10 credits; player i scores 10 + i fantasy points a game.
-    players = [f"p{i:02d}" for i in range(14)]
+def test_the_fifty_best_by_ratio_highest_first_the_first_twelve_shown_first():
+    # Fifty-five players at 10 credits; player i scores 10 + i fantasy points a game.
+    players = [f"p{i:02d}" for i in range(55)]
     lines = [l for i, code in enumerate(players) for l in games(code, 9, pir=10 + i)]
 
     doc = build(lines, {code: 10.0 for code in players})
 
-    assert codes(doc) == players[::-1][:12]
-    assert [r["ratio"] for r in doc["rows"]] == [round((10 + i) / 10, 2) for i in range(13, 1, -1)]
+    assert doc["max_places"] == 50
+    assert codes(doc) == players[::-1][:50]
+    assert [r["ratio"] for r in doc["rows"]] == [round((10 + i) / 10, 2) for i in range(54, 4, -1)]
+    assert (doc["rows_first"], doc["rows_qualifying"]) == (12, 55)
+    assert (doc["last5_rows_first"], doc["last5_rows_qualifying"]) == (12, 55)
 
 
-def test_fewer_than_twelve_eligible_are_all_listed():
+def test_a_player_level_with_the_fiftieth_is_listed_too():
+    # p49 and p50 are exactly level in 50th place; p51 is 52nd.
+    points = [100 - i for i in range(50)] + [51, 50]
+    players = [f"p{i:02d}" for i in range(len(points))]
+    lines = [l for code, pts in zip(players, points) for l in games(code, 9, pir=pts)]
+
+    doc = build(lines, {code: 10.0 for code in players})
+
+    assert codes(doc) == players[:51]
+    assert [r["rank"] for r in doc["rows"]][-2:] == [50, 50]
+    assert doc["rows_qualifying"] == 52
+
+
+def test_the_rows_shown_first_are_the_twelve_best_ranks_and_everyone_level_with_the_twelfth():
+    # p11 to p13 are exactly level in 12th place, so fourteen rows open the list.
+    points = [40 - i for i in range(11)] + [20, 20, 20, 10]
+    players = [f"p{i:02d}" for i in range(len(points))]
+    lines = [l for code, pts in zip(players, points) for l in games(code, 9, pir=pts)]
+
+    doc = build(lines, {code: 10.0 for code in players})
+
+    assert (len(doc["rows"]), doc["rows_first"], doc["rows_qualifying"]) == (15, 14, 15)
+
+
+def test_fewer_than_twelve_eligible_are_all_listed_and_all_shown_first():
     doc = build(games("A", 9, pir=10) + games("B", 10, pir=30), {"A": 5.0, "B": 10.0})
 
     assert codes(doc) == ["B", "A"]
+    assert (doc["rows_first"], doc["rows_qualifying"]) == (2, 2)
 
 
 def test_the_exact_ratio_decides_not_the_shown_one():
@@ -233,7 +263,7 @@ def test_lately_is_judged_by_his_current_clubs_last_3_games():
     assert doc["last5_rows"] == []
 
 
-def test_the_last_5_list_holds_the_twelve_best_ranks_on_the_exact_ratio_then_average_then_name():
+def test_the_last_5_list_opens_on_the_twelve_best_ranks_on_the_exact_ratio_then_average_then_name():
     # Fourteen players at 10 credits; player i scores 10 + i fantasy points a game.
     players = [f"p{i:02d}" for i in range(14)]
     lines = [l for i, code in enumerate(players) for l in games(code, 9, pir=10 + i)]
@@ -249,7 +279,8 @@ def test_the_last_5_list_holds_the_twelve_best_ranks_on_the_exact_ratio_then_ave
     # Cheap is 11th; p05 and Rich are exactly level at 1.5 with 15.0 a game, so both are 12th and
     # both listed, "p05" before "Rich".
     rows = doc["last5_rows"]
-    assert codes(doc, "last5_rows") == ["z", "x"] + players[::-1][:8] + ["Cheap", "p05", "Rich"]
-    assert [r["rank"] for r in rows] == [1, 1, *range(3, 11), 11, 12, 12]
+    assert codes(doc, "last5_rows")[:13] == ["z", "x"] + players[::-1][:8] + ["Cheap", "p05", "Rich"]
+    assert [r["rank"] for r in rows][:13] == [1, 1, *range(3, 11), 11, 12, 12]
+    assert (len(rows), doc["last5_rows_first"], doc["last5_rows_qualifying"]) == (18, 13, 18)
     rich = build(games("Cheap", 9, pir=6.01) + games("Rich", 9, pir=15.0), {"Cheap": 4.0, "Rich": 10.0})
     assert [(r["player_code"], r["ratio"]) for r in rich["last5_rows"]] == [("Cheap", 1.5), ("Rich", 1.5)]

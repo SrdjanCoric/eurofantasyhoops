@@ -80,7 +80,7 @@ describe("the Value board card", () => {
   });
 
   it("follows the data's order rather than ranking anything itself", () => {
-    const { rows } = renderCard(props((d) => d.valueBoard.rows.reverse()));
+    const { rows } = renderCard(props((d) => (d.valueBoard.rows = d.valueBoard.rows.slice(0, 12).reverse())));
     expect(rows()[0].querySelector(".nm")).toHaveTextContent("Kenneth Faried");
     expect(rows()[11].querySelector(".nm")).toHaveTextContent("Aliou Diarra");
   });
@@ -115,6 +115,87 @@ describe("the Value board card", () => {
 
   it("refuses a row for a player who is not in players.json", () => {
     expect(() => props((d) => (d.valueBoard.rows[0].player_code = "999999"))).toThrow(/999999/);
+  });
+});
+
+describe("Show 10 more in the Value board", () => {
+  const more = (card: HTMLElement) => card.querySelector<HTMLButtonElement>(".list > .list-more");
+
+  it("is the last item of the scrolling list, tied to the card's title", () => {
+    const { card } = renderCard();
+    const box = card().querySelector(".list")!;
+    expect(box.lastElementChild).toBe(more(card()));
+    expect(more(card())).toHaveClass("morebtn");
+    expect(more(card())).toHaveAttribute("type", "button");
+    const title = card().querySelector(`[id="${more(card())!.getAttribute("aria-describedby")}"]`);
+    expect(title).toHaveTextContent(/^Value board$/);
+  });
+
+  it("adds ten rows below on each press, moving focus to the first new row, then the rest, then says Top 50 shown", async () => {
+    const user = userEvent.setup();
+    const data = sampleData();
+    const { card, rows } = renderCard();
+    expect(rows()).toHaveLength(12);
+    for (const [label, after] of [["Show 10 more", 22], ["Show 10 more", 32], ["Show 10 more", 42], ["Show 8 more", 50]] as const) {
+      const before = rows().length;
+      expect(more(card())).toHaveTextContent(new RegExp(`^${label}$`));
+      await user.click(more(card())!);
+      expect(rows()).toHaveLength(after);
+      expect(rows()[before]).toHaveFocus();
+    }
+    const names = new Map(data.players.map((p) => [p.code, p.name]));
+    expect(rows().map((r) => r.querySelector(".nm")!.textContent)).toEqual(data.valueBoard.rows.map((r) => names.get(r.player_code)));
+    expect(more(card())).toBeNull();
+    expect(card().querySelector(".list > .list-end")).toHaveTextContent(/^Top 50 shown$/);
+  });
+
+  it("says All N shown when every qualifying player is in the list", async () => {
+    const user = userEvent.setup();
+    const { card } = renderCard(
+      props((d) => {
+        d.valueBoard.rows = d.valueBoard.rows.slice(0, 15);
+        d.valueBoard.rows_qualifying = 15;
+      }),
+    );
+    expect(more(card())).toHaveTextContent(/^Show 3 more$/);
+    await user.click(more(card())!);
+    expect(card().querySelector(".list-end")).toHaveTextContent(/^All 15 shown$/);
+  });
+
+  it("never splits players level on rank between two presses", async () => {
+    const user = userEvent.setup();
+    const { card, rows } = renderCard(
+      props((d) => {
+        const r = d.valueBoard.rows;
+        r[22].rank = r[21].rank;
+        r[22].ratio = r[21].ratio;
+      }),
+    );
+    // The 22nd and 23rd rows are level, so the first press shows both.
+    expect(more(card())).toHaveTextContent(/^Show 11 more$/);
+    await user.click(more(card())!);
+    expect(rows()).toHaveLength(23);
+    expect(more(card())).toHaveTextContent(/^Show 10 more$/);
+    await user.click(more(card())!);
+    expect(rows()).toHaveLength(33);
+  });
+
+  it("has no button and no end line when the list opens on all its rows", () => {
+    const { card, rows } = renderCard(props((d) => (d.valueBoard.rows = d.valueBoard.rows.slice(0, 12))));
+    expect(rows()).toHaveLength(12);
+    expect(card().querySelector(".list-more, .list-end")).toBeNull();
+  });
+
+  it("starts the other list again at its first rows when Season / Last 5 is switched", async () => {
+    const user = userEvent.setup();
+    const { card, rows } = renderCard();
+    await user.click(more(card())!);
+    expect(rows()).toHaveLength(22);
+    await user.click(within(card()).getByRole("button", { name: "Last 5" }));
+    expect(rows()).toHaveLength(12);
+    expect(more(card())).toHaveTextContent(/^Show 10 more$/);
+    await user.click(within(card()).getByRole("button", { name: "Season" }));
+    expect(rows()).toHaveLength(12);
   });
 });
 
@@ -154,10 +235,12 @@ describe("the Value board card in the built page", () => {
   );
   const doc = new DOMParser().parseFromString(html, "text/html");
 
-  it("contains every row of value-board.json, which the export already ranked without the players out", () => {
+  it("opens on the first rows of value-board.json, which the export already ranked without the players out", () => {
     const card = doc.querySelector('[data-fold-id="dash-value"]')!;
     const sample = sampleData();
-    expect(card.querySelectorAll(".list a.lr")).toHaveLength(sample.valueBoard.rows.length);
+    expect(card.querySelectorAll(".list a.lr")).toHaveLength(sample.valueBoard.rows_first);
+    expect(sample.valueBoard.rows.length).toBeGreaterThan(sample.valueBoard.rows_first);
+    expect(card.querySelector(".list > .list-more")?.textContent).toBe("Show 10 more");
     expect(card.querySelector(".list a.lr .nm")?.textContent).toBe(sample.players.find((p) => p.code === sample.valueBoard.rows[0].player_code)!.name);
   });
 

@@ -1,17 +1,22 @@
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
-import type { RisingMinutesProps, RisingRow } from "@/lib/rising-minutes";
+import ShowMoreList from "@/components/ShowMoreList";
+import type { RisingList, RisingMinutesProps } from "@/lib/rising-minutes";
 import { t } from "@/lib/text";
 
-function List({ heading, rows, empty }: { heading: string; rows: RisingRow[]; empty: string }) {
+/** One list: its first rows and "Show all" inside a box that scrolls once the rest are shown. */
+function List({ id, heading, list, empty }: { id: string; heading: string; list: RisingList; empty: string }) {
   return (
     <div className="rm-list">
-      <h3>{heading}</h3>
-      {rows.length === 0 ? (
+      <h3 id={id}>{heading}</h3>
+      {list.rows.length === 0 ? (
         <p className="empty-line">{empty}</p>
       ) : (
-        <div className="list">
-          {rows.map((r) => (
+        <ShowMoreList
+          className="list scroll rm-scroll"
+          describedBy={id}
+          more={list.more}
+          rows={list.rows.map((r) => (
             <a key={r.href} className="lr" href={r.href}>
               <PlayerPhoto name={r.name} src={r.photo} />
               <span className="txt">
@@ -22,7 +27,7 @@ function List({ heading, rows, empty }: { heading: string; rows: RisingRow[]; em
               </span>
             </a>
           ))}
-        </div>
+        />
       )}
     </div>
   );
@@ -31,7 +36,8 @@ function List({ heading, rows, empty }: { heading: string; rows: RisingRow[]; em
 /**
  * The dashboard's "Rising minutes" card: players whose minutes went up over their last 3 games,
  * and players who started lately after rarely starting, side by side (one under the other on a
- * phone). A collapsible section on a phone.
+ * phone). Each list opens on its five best places and shows the rest with "Show all", inside a box
+ * of fixed height. A collapsible section on a phone.
  */
 export default function RisingMinutesCard({ up, starters, summary, empty, rule }: RisingMinutesProps) {
   return (
@@ -45,8 +51,8 @@ export default function RisingMinutesCard({ up, starters, summary, empty, rule }
       className="card s12"
     >
       <div className="rm-lists">
-        <List heading={t("rising.up")} rows={up} empty={empty} />
-        <List heading={t("rising.starters")} rows={starters} empty={empty} />
+        <List id="rm-up-title" heading={t("rising.up")} list={up} empty={empty} />
+        <List id="rm-starters-title" heading={t("rising.starters")} list={starters} empty={empty} />
       </div>
       <p className="foot">{rule}</p>
     </CollapsibleSection>

@@ -51,6 +51,7 @@ def test_a_player_whose_last_3_average_is_3_minutes_or_more_above_his_season_is_
     assert doc["rising"] == [
         {"player_code": "A", "minutes_last3": 20.0, "minutes_season": 15.0, "change": 5.0, "games": 6},
     ]
+    assert (doc["rising_first"], doc["rising_qualifying"]) == (1, 1)
 
 
 def test_the_threshold_reads_the_change_at_one_decimal():
@@ -104,18 +105,45 @@ def test_rising_is_ordered_by_exact_change_then_minutes_last_3_then_name():
     assert codes(build(lines, players)["rising"]) == ["D", "C", "B", "F", "E"]
 
 
-def test_each_list_keeps_its_five_best_ranks_and_everyone_level_with_the_fifth():
-    # P00 rises most; P04 to P06 are exactly level in fifth place; P07 is sixth and left off.
+def test_each_list_keeps_its_fifty_best_ranks_and_everyone_level_with_the_fiftieth():
+    # P00 rises most, then one place per player; P49 to P51 are exactly level in 50th place and
+    # P52 is 53rd and left off.
+    gains = [60 - i * 0.5 for i in range(49)] + [35, 35, 35, 34.5]
+    codes_ = [f"P{i:02d}" for i in range(len(gains))]
+    lines = [l for c, g in zip(codes_, gains) for l in his(c, [10, 10, 10, 10 + g, 10 + g, 10 + g])]
+
+    doc = build(lines, [player(c) for c in codes_])
+
+    assert doc["max_places"] == 50
+    assert codes(doc["rising"]) == codes_[:52]
+    assert (doc["rising_first"], doc["rising_qualifying"]) == (5, 53)
+
+    # Every new starter here started 3 of 3 after none before: all level, so all listed and all
+    # shown first.
+    starters = [f"S{i:02d}" for i in range(55)]
+    lines = [l for c in starters for l in his(c, [20] * 6, [False] * 3 + [True] * 3)]
+    doc = build(lines, [player(c) for c in starters])
+    assert codes(doc["new_starters"]) == starters
+    assert (doc["new_starters_first"], doc["new_starters_qualifying"]) == (55, 55)
+
+
+def test_the_rows_shown_first_are_the_five_best_ranks_and_everyone_level_with_the_fifth():
+    # P04 to P06 are exactly level in fifth place, so seven rows open the list; P07 follows them.
     gains = [20, 19, 18, 17, 16, 16, 16, 15]
     codes_ = [f"P{i:02d}" for i in range(len(gains))]
     lines = [l for c, g in zip(codes_, gains) for l in his(c, [10, 10, 10, 10 + g, 10 + g, 10 + g])]
 
-    assert codes(build(lines, [player(c) for c in codes_])["rising"]) == codes_[:7]
+    doc = build(lines, [player(c) for c in codes_])
 
-    # Every new starter here started 3 of 3 after none before: all level, so all listed.
-    starters = [f"S{i:02d}" for i in range(7)]
-    lines = [l for c in starters for l in his(c, [20] * 6, [False] * 3 + [True] * 3)]
-    assert codes(build(lines, [player(c) for c in starters])["new_starters"]) == starters
+    assert codes(doc["rising"]) == codes_
+    assert (doc["rising_first"], doc["rising_qualifying"]) == (7, 8)
+
+
+def test_an_empty_list_opens_with_no_rows_and_nobody_qualifying():
+    doc = build(his("A", [20] * 6), [player("A")])
+
+    assert (doc["rising"], doc["rising_first"], doc["rising_qualifying"]) == ([], 0, 0)
+    assert (doc["new_starters"], doc["new_starters_first"], doc["new_starters_qualifying"]) == ([], 0, 0)
 
 
 def test_a_player_the_injury_list_has_as_out_is_on_neither_list():
@@ -219,13 +247,17 @@ def test_the_command_writes_rising_minutes_that_pass_the_schema_and_change_no_tr
     assert doc["rising"][0]["minutes_season"] == pytest.approx(12.4)
     assert doc["rising"][0]["change"] == pytest.approx(9.6)
     assert doc["new_starters"] == [{"player_code": ABASS, "starts_last3": 3, "starts_before": 0, "games_before": 12}]
+    assert doc["max_places"] == 50
+    assert [doc[k] for k in ("rising_first", "rising_qualifying", "new_starters_first", "new_starters_qualifying")] == [1] * 4
 
 
 def _full_doc() -> dict:
     up = {"player_code": "A", "minutes_last3": 24.1, "minutes_season": 17.8, "change": 6.3, "games": 9}
     start = {"player_code": "A", "starts_last3": 3, "starts_before": 1, "games_before": 9}
-    # Ties at the fifth place can make a list longer than five, so the schema sets no length.
-    return {"min_games": 6, "rising": [dict(up) for _ in range(12)], "new_starters": [dict(start) for _ in range(12)]}
+    # Ties at the last place can make a list longer than its places, so the schema sets no length.
+    return {"min_games": 6, "max_places": 50,
+            "rising": [dict(up) for _ in range(12)], "rising_first": 5, "rising_qualifying": 30,
+            "new_starters": [dict(start) for _ in range(12)], "new_starters_first": 5, "new_starters_qualifying": 12}
 
 
 @pytest.mark.parametrize(
@@ -235,6 +267,13 @@ def _full_doc() -> dict:
         (lambda d: d.pop("min_games"), "$"),
         (lambda d: d.pop("rising"), "$"),
         (lambda d: d.pop("new_starters"), "$"),
+        (lambda d: d.pop("max_places"), "$"),
+        (lambda d: d.pop("rising_first"), "$"),
+        (lambda d: d.pop("new_starters_qualifying"), "$"),
+        (lambda d: d.update(max_places=0), "$.max_places"),
+        (lambda d: d.update(rising_first=-1), "$.rising_first"),
+        (lambda d: d.update(rising_qualifying=1.5), "$.rising_qualifying"),
+        (lambda d: d.update(new_starters_first="5"), "$.new_starters_first"),
         (lambda d: d["rising"][0].update(extra=1), "$.rising[0]"),
         (lambda d: d["rising"][0].pop("change"), "$.rising[0]"),
         (lambda d: d["rising"][0].update(player_code=""), "$.rising[0].player_code"),
@@ -264,4 +303,6 @@ def test_the_committed_sample_names_sample_players():
 
     jsonschema.Draft202012Validator(SCHEMA).validate(committed)
     assert committed["rising"] and committed["new_starters"]
+    for key in ("rising", "new_starters"):
+        assert committed[f"{key}_first"] <= len(committed[key]) <= committed[f"{key}_qualifying"]
     assert {r["player_code"] for r in committed["rising"] + committed["new_starters"]} <= players

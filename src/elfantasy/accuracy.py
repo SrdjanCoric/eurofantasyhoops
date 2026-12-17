@@ -37,7 +37,7 @@ from datetime import date
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Sequence
 
-from . import box_scores, fantasy_analysis, injury_list, injury_page, news_feed, ranking
+from . import box_scores, fantasy_analysis, injury_list, injury_page, news_feed, ranking, value_board
 from .defence_vs_position import FIELDS as POSITION_FIELDS
 from .defence_vs_position import LAST_GAMES as DEFENCE_LAST_GAMES
 from .gamelog import Line, TeamTotal
@@ -796,6 +796,17 @@ def _put(target: dict, key: str, rows: list[dict] | None) -> Callable[[dict], No
     return repair
 
 
+def _put_rising(doc: dict, key: str, kept: list[dict]) -> Callable[[dict], None]:
+    """The repair of a Rising minutes list: ``kept`` in its place, the rows shown first and the
+    players qualifying less the entries left out."""
+    def repair(files: dict) -> None:
+        rows, first = doc[key], doc[f"{key}_first"]
+        doc[f"{key}_first"] = sum(1 for e in rows[:first] if e in kept)
+        doc[f"{key}_qualifying"] -= len(rows) - len(kept)
+        doc[key] = kept
+    return repair
+
+
 def _stated(value: object) -> int:
     """A stated minimum as a number to filter on; a missing one admits everyone."""
     return value if isinstance(value, (int, float)) and not isinstance(value, bool) else 0
@@ -885,14 +896,20 @@ def _value_board_lists(ex: _Export, rows: dict[str, list[_Row]]) -> list[_List]:
 
     def listed(items: list) -> list[dict]:
         return _ranked_rows(
-            items, lambda r: r[2] / r[1], 12, lambda r: (-ranking.exact(r[2]), ex.name_key(r[0])),
+            items, lambda r: r[2] / r[1], value_board.MAX_PLACES, lambda r: (-ranking.exact(r[2]), ex.name_key(r[0])),
             lambda place, r: {"player_code": r[0], "rank": place, "credits": round(r[1], 1),
                               "fantasy_points_avg": round(r[2], 1), "games": r[3], "ratio": round(r[2] / r[1], 2)})
+
+    def put(key: str, expected: list[dict], qualifying: int) -> Callable[[dict], None]:
+        # The list's rows shown first and players qualifying follow the republished rows.
+        def repair(files: dict) -> None:
+            doc.update(value_board.listed(key, expected, qualifying))
+        return repair
     games = lambda entry: entry["games"]  # noqa: E731
     return [
-        _List(f"value-board.json {key}", doc[key], expected, _put(doc, key, expected),
+        _List(f"value-board.json {key}", doc[key], expected, put(key, expected, len(items)),
               ("credits", "fantasy_points_avg", "ratio"), minimum=(stated, games), hidden=hidden)
-        for key, expected in (("rows", listed(season)), ("last5_rows", listed(recent)))
+        for key, items, expected in (("rows", season, listed(season)), ("last5_rows", recent, listed(recent)))
     ]
 
 
@@ -1043,8 +1060,8 @@ def _minimum_lists(ex: _Export, rows: dict[str, list[_Row]]) -> list[_List]:
     rising = ex.files["rising-minutes.json"]
     for key, count in (("rising", lambda e: e["games"]), ("new_starters", lambda e: e["games_before"] + 3)):
         kept = [e for e in rising[key] if count(e) >= _stated(rising["min_games"])]
-        out.append(_List(f"rising-minutes.json {key}", rising[key], kept, _put(rising, key, kept), (), ranked=False,
-                         minimum=(rising["min_games"], count)))
+        out.append(_List(f"rising-minutes.json {key}", rising[key], kept, _put_rising(rising, key, kept), (),
+                         ranked=False, minimum=(rising["min_games"], count)))
     cards = ex.files["round-cards.json"]
     for key, games in (("surprise", lambda e: len(rows.get(e["player_code"], []))), ("season_best", lambda e: e["games"])):
         entry = cards[key]

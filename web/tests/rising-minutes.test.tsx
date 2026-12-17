@@ -36,6 +36,16 @@ const starter = (player_code: string, starts_last3 = 3, starts_before = 1, games
   games_before,
 });
 
+/** Sets a list's rows, the rows it opens on (all of them by default) and the players qualifying. */
+function setList(d: SiteData, key: "rising", rows: Up[], first?: number, qualifying?: number): void;
+function setList(d: SiteData, key: "new_starters", rows: Starter[], first?: number, qualifying?: number): void;
+function setList(d: SiteData, key: "rising" | "new_starters", rows: (Up | Starter)[], first = rows.length, qualifying = rows.length) {
+  if (key === "rising") d.risingMinutes.rising = rows as Up[];
+  else d.risingMinutes.new_starters = rows as Starter[];
+  d.risingMinutes[`${key}_first`] = first;
+  d.risingMinutes[`${key}_qualifying`] = qualifying;
+}
+
 /** The sample with nobody on the injury list, then `edit`; a photo_file is served at "/<file>". */
 function props(edit?: (data: SiteData) => void): RisingMinutesProps {
   return risingMinutesProps(
@@ -104,12 +114,12 @@ describe("the Rising minutes card", () => {
     ]);
   });
 
-  it("shows every row of the data, in the data's order: the export already cut the lists, ties included, and left off players out", () => {
+  it("shows the rows of the data in the data's order: the export already cut the lists, ties included, and left off players out", () => {
     let d!: SiteData;
     const p = props((data) => {
       d = data;
-      data.risingMinutes.rising = codes(data, 7).map((c) => up(c));
-      data.risingMinutes.new_starters = codes(data, 6).reverse().map((c) => starter(c));
+      setList(data, "rising", codes(data, 7).map((c) => up(c)));
+      setList(data, "new_starters", codes(data, 6).reverse().map((c) => starter(c)));
     });
     const { rows } = renderCard(p);
     const names = (heading: string) => rows(heading).map((r) => r.querySelector(".nm")!.textContent);
@@ -131,6 +141,92 @@ describe("the Rising minutes card", () => {
 
   it("refuses a row for a player who is not in players.json", () => {
     expect(() => props((d) => (d.risingMinutes.rising = [up("999999")]))).toThrow(/999999/);
+  });
+});
+
+describe("Show all in the Rising minutes card", () => {
+  const eight = (data: SiteData) => codes(data, 8).map((c, i) => up(c, 24, 9 - i * 0.5));
+
+  it("opens each list on the rows the export marks first, in a box that scrolls, with Show all as its last item", () => {
+    const p = props((data) => {
+      setList(data, "rising", eight(data), 5, 8);
+      setList(data, "new_starters", codes(data, 7).map((c) => starter(c)), 6, 7);
+    });
+    const { list, rows } = renderCard(p);
+    expect(rows("Minutes up")).toHaveLength(5);
+    expect(rows("New starters")).toHaveLength(6);
+    for (const heading of ["Minutes up", "New starters"]) {
+      const box = list(heading).querySelector(".list")!;
+      expect(box).toHaveClass("scroll", "rm-scroll");
+      expect(box.lastElementChild).toHaveClass("morebtn", "list-more");
+      expect(box.lastElementChild).toHaveTextContent(/^Show all$/);
+    }
+  });
+
+  it("ties each Show all to its own list's heading", () => {
+    const p = props((data) => {
+      setList(data, "rising", eight(data), 5, 8);
+      setList(data, "new_starters", codes(data, 7).map((c) => starter(c)), 5, 7);
+    });
+    const { card } = renderCard(p);
+    const buttons = within(card()).getAllByRole("button", { name: "Show all" });
+    expect(buttons.map((b) => b.getAttribute("aria-describedby")).map((id) => card().querySelector(`[id="${id}"]`)?.textContent)).toEqual([
+      "Minutes up",
+      "New starters",
+    ]);
+  });
+
+  it("shows the rest of the list in the same box on one press, moves focus to the first new row and ends with All N shown", async () => {
+    const user = userEvent.setup();
+    let d!: SiteData;
+    const p = props((data) => {
+      d = data;
+      setList(data, "rising", eight(data), 5, 8);
+    });
+    const { list, rows } = renderCard(p);
+    await user.click(within(list("Minutes up")).getByRole("button", { name: "Show all" }));
+    expect(rows("Minutes up").map((r) => r.querySelector(".nm")!.textContent)).toEqual(codes(d, 8).map((c) => nameOf(d, c)));
+    expect(rows("Minutes up")[5]).toHaveFocus();
+    expect(within(list("Minutes up")).queryByRole("button")).toBeNull();
+    const end = list("Minutes up").querySelector(".list > .list-end");
+    expect(end).toHaveTextContent(/^All 8 shown$/);
+    expect(end).toHaveClass("cs");
+  });
+
+  it("is pressed from the keyboard too", async () => {
+    const user = userEvent.setup();
+    const p = props((data) => setList(data, "rising", eight(data), 5, 8));
+    const { list, rows } = renderCard(p);
+    within(list("Minutes up")).getByRole("button", { name: "Show all" }).focus();
+    await user.keyboard("{Enter}");
+    expect(rows("Minutes up")).toHaveLength(8);
+    expect(rows("Minutes up")[5]).toHaveFocus();
+  });
+
+  it("ends with Top 50 shown when more players qualify than the list holds", async () => {
+    const user = userEvent.setup();
+    const p = props((data) => {
+      data.risingMinutes.max_places = 50;
+      setList(data, "rising", codes(data, 50).map((c, i) => up(c, 30, 30 - i * 0.5)), 5, 64);
+    });
+    const { list, rows } = renderCard(p);
+    await user.click(within(list("Minutes up")).getByRole("button", { name: "Show all" }));
+    expect(rows("Minutes up")).toHaveLength(50);
+    expect(list("Minutes up").querySelector(".list-end")).toHaveTextContent(/^Top 50 shown$/);
+  });
+
+  it("has no button and no end line when the list opens on all its rows", () => {
+    const p = props((data) => setList(data, "rising", codes(data, 5).map((c) => up(c)), 5, 5));
+    const { list, rows } = renderCard(p);
+    expect(rows("Minutes up")).toHaveLength(5);
+    expect(list("Minutes up").querySelector(".list-more, .list-end")).toBeNull();
+  });
+
+  it("opens on everything when the export marks more first rows than the list holds", () => {
+    const p = props((data) => setList(data, "rising", codes(data, 2).map((c) => up(c)), 5, 2));
+    const { list, rows } = renderCard(p);
+    expect(rows("Minutes up")).toHaveLength(2);
+    expect(list("Minutes up").querySelector(".list-more, .list-end")).toBeNull();
   });
 });
 
@@ -182,16 +278,19 @@ describe("the Rising minutes card in the built page", () => {
   );
   const doc = new DOMParser().parseFromString(html, "text/html");
 
-  it("contains every row of the sample, in its order", () => {
+  it("opens on the sample's first rows, in its order, each list with Show all", () => {
     const sample = sampleData();
     const card = doc.querySelector('[data-fold-id="dash-rising"]')!;
     const [ups, starters] = [...card.querySelectorAll(".rm-list")].map((l) =>
       [...l.querySelectorAll("a.lr .nm")].map((n) => n.textContent),
     );
-    const all = (rows: { player_code: string }[]) => rows.map((r) => nameOf(sample, r.player_code));
-    expect(ups).toEqual(all(sample.risingMinutes.rising));
-    expect(starters).toEqual(all(sample.risingMinutes.new_starters));
+    const first = (rows: { player_code: string }[], n: number) => rows.slice(0, n).map((r) => nameOf(sample, r.player_code));
+    const rm = sample.risingMinutes;
+    expect(ups).toEqual(first(rm.rising, rm.rising_first));
+    expect(starters).toEqual(first(rm.new_starters, rm.new_starters_first));
     expect(ups).toHaveLength(5);
+    expect(rm.rising.length).toBeGreaterThan(5);
+    expect([...card.querySelectorAll(".rm-list .list-more")].map((b) => b.textContent)).toEqual(["Show all", "Show all"]);
   });
 
   it("marks the card as a collapsible section that starts closed", () => {

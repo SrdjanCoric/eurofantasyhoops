@@ -127,17 +127,35 @@ export type LeadersData = {
 };
 /** rank: 1 plus the players with a higher exact ratio; players exactly level share it. */
 type ValueBoardRow = { player_code: string; rank: number; credits: number; fantasy_points_avg: number; games: number; ratio: number };
+/**
+ * value-board.json. Each list keeps its best `max_places` ranks; `<list>_first` is how many rows the
+ * card opens on (ranked 12 or better) and `<list>_qualifying` how many players qualify in all.
+ */
 export type ValueBoardData = {
   min_games: number;
+  max_places: number;
   rows: ValueBoardRow[];
+  rows_first: number;
+  rows_qualifying: number;
   /** The same board over each player's last 5 games played. */
   last5_rows: ValueBoardRow[];
+  last5_rows_first: number;
+  last5_rows_qualifying: number;
 };
-/** rising-minutes.json: the Rising minutes card's two lists in the export's order, already cut and without the players out. */
+/**
+ * rising-minutes.json: the Rising minutes card's two lists in the export's order, already cut at
+ * `max_places` and without the players out; `<list>_first` is how many rows the card opens on (the
+ * five best places, ties included) and `<list>_qualifying` how many players qualify in all.
+ */
 export type RisingMinutesData = {
   min_games: number;
+  max_places: number;
   rising: { player_code: string; minutes_last3: number; minutes_season: number; change: number; games: number }[];
+  rising_first: number;
+  rising_qualifying: number;
   new_starters: { player_code: string; starts_last3: number; starts_before: number; games_before: number }[];
+  new_starters_first: number;
+  new_starters_qualifying: number;
 };
 export type InjuryStatus = "out" | "doubtful" | "gtd" | "expected" | "not_in_squad" | "unknown";
 /** Which round a club's injury entry applies to: the rest of the season, expected in the round, or the round. */

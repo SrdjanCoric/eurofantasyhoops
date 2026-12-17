@@ -4,19 +4,20 @@ import ArrowText from "@/components/ArrowText";
 import { useState } from "react";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import PlayerPhoto from "@/components/PlayerPhoto";
-import ScrollFade from "@/components/ScrollFade";
+import ShowMoreList from "@/components/ShowMoreList";
 import { t } from "@/lib/text";
 import type { ValueBoardProps } from "@/lib/value-board";
 import { localPath } from "@/lib/language";
 
 /**
  * The dashboard's "Value board" card: fantasy points per credit, best first, over the season or
- * the last 5 games. Every visit starts on Season; the choice is not kept. A collapsible section on
- * a phone.
+ * the last 5 games. Each list opens on its twelve best ranks and grows by ten with "Show 10 more",
+ * inside the same box. Every visit starts on Season; the choice is not kept, and switching starts
+ * the other list again at its first rows. A collapsible section on a phone.
  */
 export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoardProps) {
   const [recent, setRecent] = useState(false);
-  const { rows, summary } = recent ? last5 : season;
+  const { rows, more, summary } = recent ? last5 : season;
   return (
     <CollapsibleSection
       id="dash-value"
@@ -24,7 +25,7 @@ export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoar
       summary={summary}
       title={
         <>
-          {`${t("value.title")} `}
+          <span id="value-title">{t("value.title")}</span>{" "}
           <span className="r">{t("value.sub")}</span>
         </>
       }
@@ -44,8 +45,12 @@ export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoar
       {rows.length === 0 ? (
         <p className="empty-line">{empty}</p>
       ) : (
-        <ScrollFade className="list scroll value-list">
-          {rows.map((r) => (
+        <ShowMoreList
+          key={recent ? "last5" : "season"}
+          className="list scroll value-list"
+          describedBy="value-title"
+          more={more}
+          rows={rows.map((r) => (
             <a key={r.href} className="lr" href={r.href}>
               <PlayerPhoto name={r.name} src={r.photo} />
               <span className="nm">{r.name}</span>
@@ -55,7 +60,7 @@ export default function ValueBoardCard({ season, last5, empty, rule }: ValueBoar
               <span className="valnum">{r.ratio}</span>
             </a>
           ))}
-        </ScrollFade>
+        />
       )}
       <p className="leaders-more">
         <span className="cs leaders-min">{rule}</span>

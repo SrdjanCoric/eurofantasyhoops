@@ -542,9 +542,18 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .rm-list h3{font-size:var(--fs-label);font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2);margin:0 0 2px}
 .rm-list .empty-line{padding:9px 2px}
 .rm-list .txt{display:flex;flex-direction:column;gap:1px}
+/* Each list scrolls inside the card once Show all is pressed; the box fits 5 rows and the button, so nothing scrolls at first. */
+.rm-scroll{max-height:332px}
 @media (max-width:720px){
   .rm-lists{grid-template-columns:minmax(0,1fr);gap:14px}
+  .rm-scroll{max-height:346px}
 }
+
+/* ---------- a list that opens short (components/ShowMoreList: Rising minutes, Value board) ----------
+   "Show all" / "Show 10 more" is the site's .morebtn as the last thing inside the scrolling list;
+   once every row is shown, a quiet line takes its place. */
+.list>.list-more{flex:none;margin:8px 0 2px}
+.list>.list-end{flex:none;margin:0;padding:12px 2px 6px;text-align:center}
 
 /* ---------- dashboard injury report (components/InjuryCard; mock-up #inj-card) ----------
    The pickers share one line and cut their text with an ellipsis; the note wraps. */

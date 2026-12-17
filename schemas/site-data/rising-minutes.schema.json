@@ -5,12 +5,13 @@
   "description": "The dashboard's Rising minutes card: players whose minutes went up over their last 3 games, and players who started 2 or 3 of their last 3 games after rarely starting before. His games are his games played this season (minutes above 0) by tip-off; a player is listed only with min_games or more games and while one of them is among his club's (players.json club) last three played games.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["min_games", "rising", "new_starters"],
+  "required": ["min_games", "max_places", "rising", "rising_first", "rising_qualifying", "new_starters", "new_starters_first", "new_starters_qualifying"],
   "properties": {
     "min_games": {"type": "integer", "minimum": 1, "description": "Games a player needs to be listed: 6."},
+    "max_places": {"type": "integer", "minimum": 1, "description": "Places each list keeps: 50. A list holds its best max_places places and every player exactly level with the last of them; the card says \"Top max_places shown\" when more players qualify than it holds."},
     "rising": {
       "type": "array",
-      "description": "The players whose change, read at one decimal, is +3.0 minutes or more, without the players the merged injury list has as out: exact change highest first, then higher minutes_last3, then display name A to Z ignoring capitals and accents. Holds the five best places and every player exactly level with the fifth (the site's ranking rule). Empty when nobody qualifies.",
+      "description": "The players whose change, read at one decimal, is +3.0 minutes or more, without the players the merged injury list has as out: exact change highest first, then higher minutes_last3, then display name A to Z ignoring capitals and accents. Holds the best max_places places and every player exactly level with the last of them (the site's ranking rule). Empty when nobody qualifies.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -24,9 +25,11 @@
         }
       }
     },
+    "rising_first": {"type": "integer", "minimum": 0, "description": "How many rising rows the card shows before Show all: those in the five best places, every player level with the fifth included."},
+    "rising_qualifying": {"type": "integer", "minimum": 0, "description": "How many players qualify for rising, before the cut at max_places."},
     "new_starters": {
       "type": "array",
-      "description": "The players who started 2 or 3 of their last 3 games and under a quarter of their games before, without the players the merged injury list has as out: more starts_last3 first, then the lower share starts_before / games_before, then display name A to Z ignoring capitals and accents. Holds the five best places and every player level with the fifth on both figures (the site's ranking rule). Empty when nobody qualifies.",
+      "description": "The players who started 2 or 3 of their last 3 games and under a quarter of their games before, without the players the merged injury list has as out: more starts_last3 first, then the lower share starts_before / games_before, then display name A to Z ignoring capitals and accents. Holds the best max_places places and every player level with the last of them on both figures (the site's ranking rule). Empty when nobody qualifies.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -38,6 +41,8 @@
           "games_before": {"type": "integer", "minimum": 3, "description": "His games before his last 3."}
         }
       }
-    }
+    },
+    "new_starters_first": {"type": "integer", "minimum": 0, "description": "How many new_starters rows the card shows before Show all: those in the five best places, every player level with the fifth included."},
+    "new_starters_qualifying": {"type": "integer", "minimum": 0, "description": "How many players qualify for new_starters, before the cut at max_places."}
   }
 }

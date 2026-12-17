@@ -243,6 +243,12 @@ export const EL = {
   "rising.empty": "Κανένας παίκτης σε αυτή την αγωνιστική.",
   "rising.rule": "Οι 3 τελευταίοι αγώνες σε σχέση με τη σεζόν, με τουλάχιστον {count} αγώνες",
 
+  // A list that opens short: its button and the line after its last row (Rising minutes, Value board)
+  "list.showAll": "Εμφάνιση όλων",
+  "list.showMore": "Εμφάνιση {count} ακόμη",
+  "list.allShown": "Εμφανίζονται όλοι ({count})",
+  "list.topShown": "Εμφανίζονται οι {count} καλύτεροι",
+
   // Defence vs position: the card and the clubs table
   "defence.title": "Άμυνα ανά θέση",
   "defence.sub": "PIR που δέχεται ανά αγώνα",

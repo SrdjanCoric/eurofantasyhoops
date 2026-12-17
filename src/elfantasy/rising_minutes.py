@@ -7,11 +7,15 @@ at least 6 games and while playing lately: one of his games is among his club's 
 club) last three played games, the rule Min L3 uses. The season average includes his last 3.
 
 Players the merged injury list has as out are left off: the card points at players to pick. Each
-list follows the site's ranking rule (:mod:`.ranking`) and keeps its five best ranks, so a player
-level with the fifth is listed too; the site only shows them.
+list follows the site's ranking rule (:mod:`.ranking`) and keeps its best ``MAX_PLACES`` ranks, so a
+player level with the last of them is listed too. With each list go how many rows the card shows
+first (the five best ranks, ties included) and how many players qualify in all; the site only shows
+them.
 """
 
 from __future__ import annotations
+
+from typing import Callable
 
 from . import fantasy_analysis, ranking
 from .gamelog import Line
@@ -25,8 +29,10 @@ MIN_CHANGE = 3.0
 MIN_STARTS = 2
 #: A new starter started under this share of his games before.
 MAX_SHARE_BEFORE = 0.25
-#: Ranks shown per list.
+#: Ranks the card shows before "Show all".
 TOP = 5
+#: Ranks the file keeps per list.
+MAX_PLACES = 50
 
 
 def _rising(code: str, played: list[Line]) -> dict | None:
@@ -71,9 +77,25 @@ def build(played: dict[str, list[Line]], players: list[dict], games: list[dict],
             starters.append(row)
 
     name = lambda r: (_name_key(known[r["player_code"]]["name"]), r["player_code"])
-    rising = ranking.ranked(rising, lambda r: r["change"], top=TOP,
-                            then=lambda r: (-ranking.exact(r["minutes_last3"]), *name(r)))
-    # Ranked on both shown figures: more starts in his last 3, then the lower share before.
-    starters = ranking.ranked(starters, lambda r: (r["starts_last3"], -r["starts_before"] / r["games_before"]),
-                              top=TOP, then=name)
-    return {"min_games": MIN_GAMES, "rising": [r for _, r in rising], "new_starters": [r for _, r in starters]}
+    return {
+        "min_games": MIN_GAMES,
+        "max_places": MAX_PLACES,
+        **_listed("rising", rising, lambda r: r["change"],
+                  then=lambda r: (-ranking.exact(r["minutes_last3"]), *name(r))),
+        # Ranked on both shown figures: more starts in his last 3, then the lower share before.
+        **_listed("new_starters", starters, lambda r: (r["starts_last3"], -r["starts_before"] / r["games_before"]),
+                  then=name),
+    }
+
+
+def _listed(key: str, rows: list[dict], value: Callable[[dict], float | tuple[float, ...]], *,
+            then: Callable[[dict], tuple]) -> dict:
+    """One list's fields: its best ``MAX_PLACES`` ranks (``key``), how many of those rank ``TOP`` or
+    better, the rows the card shows first (``<key>_first``), and how many players qualify
+    (``<key>_qualifying``)."""
+    ranked = ranking.ranked(rows, value, top=MAX_PLACES, then=then)
+    return {
+        key: [r for _, r in ranked],
+        f"{key}_first": sum(1 for place, _ in ranked if place <= TOP),
+        f"{key}_qualifying": len(rows),
+    }

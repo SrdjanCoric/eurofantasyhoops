@@ -238,6 +238,12 @@ export const ES = {
   "rising.empty": "Ningún jugador esta jornada.",
   "rising.rule": "Últimos 3 partidos frente a la temporada, con al menos {count} partidos disputados",
 
+  // A list that opens short: its button and the line after its last row (Rising minutes, Value board)
+  "list.showAll": "Mostrar todos",
+  "list.showMore": "Mostrar {count} más",
+  "list.allShown": "Se muestran todos ({count})",
+  "list.topShown": "Se muestran los {count} mejores",
+
   // Defence vs position: the card and the clubs table
   "defence.title": "Defensa por posición",
   "defence.sub": "PIR concedido por partido",
