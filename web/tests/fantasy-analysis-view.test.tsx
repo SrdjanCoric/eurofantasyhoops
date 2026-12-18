@@ -11,22 +11,21 @@ import { text } from "./standings-helpers";
 // These tests cover predictions, which the site hides; they keep the code tested for when they come back.
 vi.mock("@/lib/predictions", () => ({ SHOW_PREDICTIONS: true }));
 
-// The columns both views lead with; the normal view follows them with its statistic columns.
-const BOTH = ["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game"];
+// The normal view's columns on Season, and the analysis view's, each in its default order.
 const STATS_HEADERS = [
-  ...BOTH, "Last 5 pts/cr", "Fantasy pts/30", "GP", "Min", "PIR", "Points", "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD",
-  "PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%", "FTM", "FTA", "FT%", "TS%", "eFG%", "Min L3", "Starts L3",
+  "Player", "Pos", "Club", "Credits", "Fantasy pts", "Fantasy pts/cr", "Min", "Reb", "Ast", "FD", "Own %", "Next game", "GP", "PIR", "Points",
+  "Fantasy pts/30", "OReb", "DReb", "Stl", "Blk", "TO", "PF", "PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%",
+  "FTM", "FTA", "FT%", "TS%", "eFG%", "Starts",
 ];
 const ANALYSIS_HEADERS = [
-  ...BOTH, "Next 5", "Opp D", "GP", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×",
-  "Min PIR", "Max PIR", "Spread", "Above avg",
+  "Player", "Pos", "Club", "Credits", "Fantasy pts", "Fantasy pts/cr", "Own %", "Next game", "Next 5", "Opp D", "GP", "Δ L3", "FPI", "USG%",
+  "Diff", "Hit 1×", "Hit 1.5×", "Min PIR", "Max PIR", "Spread", "Above avg",
 ];
 const CONSISTENCY_HEADERS = ["Min PIR", "Max PIR", "Spread", "Above avg"];
-const NEW_HEADERS = ["Next 5", "Opp D", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×", ...CONSISTENCY_HEADERS];
+const NEW_HEADERS = ["Next 5", "Opp D", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×", ...CONSISTENCY_HEADERS];
 const TITLES: Record<string, string> = {
   "Next 5": "Next five opponents. Green is easier, red is harder",
   "Opp D": "Fantasy points a regular (10+ minutes) at his position scores against the next opponent. Lower is harder",
-  "Min L3": "Minutes per game, last 3 games",
   "Δ L3": "Last 3 minus season fantasy points. Plus means he is heating up",
   FPI: "Top-fifth score: he has beaten this in about one game out of five",
   "USG%": "How much of the attack runs through him",
@@ -275,7 +274,7 @@ describe("the analysis numbers", () => {
     expect(v.column("Opp D")).toEqual(["–", "–", "–"]);
   });
 
-  it("rounds Min L3, FPI and USG% to one decimal, signs Δ L3 and Diff in colour, and shows hit rates as whole percents", async () => {
+  it("rounds FPI and USG% to one decimal, signs Δ L3 and Diff in colour, and shows hit rates as whole percents", async () => {
     const p = small(3, (r, i) => {
       Object.assign(r, [
         { minutes_last3: 22.56, last3_change: 0.875, ceiling: 28.08, usage_pct: 30.47, price_difference: 8.23, hit_rate_1x: 75, hit_rate_1_5x: 49.6 },
@@ -285,7 +284,6 @@ describe("the analysis numbers", () => {
     });
     const v = renderAnalysis(p);
     await userEvent.setup().click(v.toggle());
-    expect(v.column("Min L3")).toEqual(["22.6", "9.0", "9.0"]);
     expect(v.column("FPI")).toEqual(["28.1", "−1.3", "1.0"]);
     expect(v.column("USG%")).toEqual(["30.5", "0.0", "1.0"]);
     expect(v.column("Δ L3")).toEqual(["+0.9", "−2.0", "0.0"]);
@@ -327,7 +325,7 @@ describe("the analysis numbers", () => {
     );
     const v = renderAnalysis(p);
     await userEvent.setup().click(v.toggle());
-    for (const label of ["Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×"]) expect(v.column(label)).toEqual(["–"]);
+    for (const label of ["Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×"]) expect(v.column(label)).toEqual(["–"]);
   });
 });
 
@@ -339,7 +337,7 @@ describe("sorting in the analysis view", () => {
     const v = renderAnalysis(p);
     const user = userEvent.setup();
     await user.click(v.toggle());
-    for (const label of ["Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×"]) {
+    for (const label of ["Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×"]) {
       await user.click(v.headers()[v.index(label)]);
       expect(v.names()).toEqual(["P3", "P4", "P1", "P2"]);
       expect(v.headers()[v.index(label)]).toHaveAttribute("aria-sort", "descending");
@@ -416,10 +414,10 @@ describe("sorting in the analysis view", () => {
     expect(v.names()).toEqual(["P1", "P4", "P3", "P2"]);
   });
 
-  it("offers the four new Sort by options after Sort: last 5, as in the mock-up", () => {
+  it("offers the four analysis Sort by options after Sort: fouls drawn", () => {
     const v = renderAnalysis();
     const options = [...v.picker("Sort by")!.options].map((o) => o.textContent);
-    const at = options.indexOf("Sort: last 5");
+    const at = options.indexOf("Sort: fouls drawn");
     expect(options.slice(at + 1, at + 5)).toEqual([
       "Sort: heating up (Δ L3)",
       "Sort: top-fifth score (FPI)",

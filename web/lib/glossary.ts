@@ -27,10 +27,10 @@ const entry = (id: EntryId): GlossaryEntry => ({
 type Heading = "glossary.fantasy" | "glossary.box" | "glossary.shooting" | "glossary.analysis";
 
 const GROUPS: [heading: Heading, ids: EntryId[]][] = [
-  ["glossary.fantasy", ["pos", "cr", "fpt", "f3", "f5", "val", "v5", "f30", "own", "next", "status"]],
-  ["glossary.box", ["gp", "min", "pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "to", "pf", "fd", "sl3"]],
+  ["glossary.fantasy", ["pos", "cr", "fpt", "val", "f30", "vs", "own", "next", "status"]],
+  ["glossary.box", ["gp", "min", "pir", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "to", "pf", "fd", "sts"]],
   ["glossary.shooting", ["pps", "m2", "a2", "p2", "m3", "a3", "p3", "ftm", "fta", "ftp", "ts", "efg"]],
-  ["glossary.analysis", ["sched", "odb", "minl3", "dl3", "fpi", "usg", "diff", "x1", "x15", "minp", "maxp", "spr", "abv"]],
+  ["glossary.analysis", ["sched", "odb", "dl3", "fpi", "usg", "diff", "x1", "x15", "minp", "maxp", "spr", "abv"]],
 ];
 
 const IDS = new Set<string>(GROUPS.flatMap(([, ids]) => ids));

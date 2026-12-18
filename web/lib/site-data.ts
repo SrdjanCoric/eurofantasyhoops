@@ -236,6 +236,18 @@ export type InjuryPageRow = {
   next_game: { game_code: number; opponent: string; home: boolean; level: number | null } | null;
 };
 export type InjuryPageData = { rows: InjuryPageRow[] };
+/** The stat fields a recent-games block of all-players.json holds, the same as the season row's. */
+export type WindowStatField =
+  | "fantasy_points" | "points_per_credit" | "fantasy_points_per_30" | "minutes" | "pir" | "points"
+  | "rebounds" | "off_rebounds" | "def_rebounds" | "assists" | "steals" | "blocks" | "turnovers" | "fouls"
+  | "fouls_drawn" | "points_per_shot" | "two_made" | "two_attempted" | "two_pct" | "three_made"
+  | "three_attempted" | "three_pct" | "ft_made" | "ft_attempted" | "ft_pct" | "true_shooting_pct"
+  | "effective_fg_pct";
+/**
+ * A player's numbers over his last 5 or last 3 games played, rounded to the decimals the table shows;
+ * `games` is how many games it covers and `starts` how many of them he started.
+ */
+export type AllPlayersWindow = { games: number; starts: number } & { [F in WindowStatField]: number | null };
 /** One row of all-players.json: a player's season numbers, unrounded (see its schema). */
 /** The per-game averages are null when the build's accuracy checks hid them. */
 export type AllPlayersRow = {
@@ -246,6 +258,8 @@ export type AllPlayersRow = {
   credits: number | null;
   ownership_pct: number | null;
   games: number;
+  /** Games he started this season. */
+  starts: number;
   fantasy_points: number | null;
   last3: number | null;
   last5: number | null;
@@ -295,6 +309,9 @@ export type AllPlayersRow = {
   /** Null with fewer than 5 games played, as is above_average_pct. */
   pir_spread: number | null;
   above_average_pct: number | null;
+  /** His last 5 and last 3 games played; left out when he has played no more games than that, as it would equal the season. */
+  window5?: AllPlayersWindow;
+  window3?: AllPlayersWindow;
 };
 export type AllPlayersData = { players: AllPlayersRow[] };
 /** A club's value and rank against one position in defence-vs-position.json; null when it has played no game. */

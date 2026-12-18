@@ -31,7 +31,7 @@ ANALYSIS = ["minutes_last3", "starts_last3", "last3_change", "ceiling", "price_d
 SCHEMA = json.loads((test_site_data.SCHEMAS / "all-players.schema.json").read_text(encoding="utf-8"))
 
 FIELDS = [
-    "code", "position", "club", "fantasy_id", "credits", "ownership_pct", "games", "fantasy_points",
+    "code", "position", "club", "fantasy_id", "credits", "ownership_pct", "games", "starts", "fantasy_points",
     "last3", "last5", "points_per_credit", "last5_per_credit", "fantasy_points_per_30", "minutes", "pir", "points", "rebounds", "off_rebounds",
     "def_rebounds", "assists", "steals", "blocks", "turnovers", "fouls", "fouls_drawn",
     "points_per_shot", "two_made", "two_attempted", "two_pct", "three_made", "three_attempted",
@@ -39,6 +39,14 @@ FIELDS = [
     "next_tipoff", "status", "consistency", "small_sample", "role", "usage_pct", "minutes_last3",
     "starts_last3", "last3_change", "ceiling", "price_difference", "hit_rate_1x", "hit_rate_1_5x",
     "min_pir", "max_pir", "pir_spread", "above_average_pct",
+]
+
+#: The stat fields a recent-games block holds besides games and starts, as the season row names them.
+WINDOW_STATS = [
+    "fantasy_points", "points_per_credit", "fantasy_points_per_30", "minutes", "pir", "points", "rebounds",
+    "off_rebounds", "def_rebounds", "assists", "steals", "blocks", "turnovers", "fouls", "fouls_drawn",
+    "points_per_shot", "two_made", "two_attempted", "two_pct", "three_made", "three_attempted", "three_pct",
+    "ft_made", "ft_attempted", "ft_pct", "true_shooting_pct", "effective_fg_pct",
 ]
 
 #: The PIR consistency fields, the player page's Consistency card numbers.
@@ -218,6 +226,66 @@ def test_with_fewer_games_last_3_and_last_5_are_the_mean_of_the_games_he_has():
     assert (r["games"], r["fantasy_points"], r["last3"], r["last5"]) == (1, 12.0, 12.0, 12.0)
 
 
+def test_starts_count_the_games_he_started_this_season():
+    lines = [line("A", c, started=c in (1, 3, 4)) for c in range(1, 6)]
+
+    assert row(build(lines, [player("A")]), "A")["starts"] == 3
+
+
+def test_the_recent_blocks_are_the_season_rules_over_his_last_5_and_last_3_games():
+    # Games 1 to 4 are quiet; 5 to 9 have a bit of everything; the last three tipped off in code order.
+    lines = [line("A", c, minutes=10.0, pir=2.0) for c in range(1, 5)] + [
+        line("A", c, minutes=30.0, pir=float(c), won=c == 9, started=c >= 8, points=float(c), rebounds=4.0,
+             offensive_rebounds=1.0, defensive_rebounds=3.0, assists=2.0, steals=1.0, blocks=0.0,
+             turnovers=1.0, fouls_committed=2.0, fouls_drawn=3.0, two_points_made=2.0, two_points_attempted=4.0,
+             three_points_made=1.0, three_points_attempted=3.0, free_throws_made=1.0, free_throws_attempted=2.0)
+        for c in range(5, 10)
+    ]
+    r = row(build(lines, [player("A")], fantasy={"A": FantasyValues(fantasy_id=1, price=10.0, owned=1.0)}), "A")
+
+    w5, w3 = r["window5"], r["window3"]
+    assert list(w5) == ["games", "starts", *WINDOW_STATS] and list(w3) == list(w5)
+    assert (w5["games"], w5["starts"], w3["games"], w3["starts"]) == (5, 2, 3, 2)
+    # PIR 5 to 9, with a tenth of game 9's PIR added for the win.
+    assert w5["fantasy_points"] == pytest.approx(round((5 + 6 + 7 + 8 + 9.9) / 5, 1))
+    assert w3["fantasy_points"] == pytest.approx(round((7 + 8 + 9.9) / 3, 1))
+    assert w5["points_per_credit"] == pytest.approx(round(35.9 / 5 / 10.0, 2))
+    assert (w5["minutes"], w5["rebounds"], w5["fouls_drawn"], w5["pir"]) == (30, 4, 3, 7)
+    assert w5["two_pct"] == 50 and w5["three_pct"] == pytest.approx(33.3) and w5["ft_pct"] == 50
+    assert w5["points_per_shot"] == pytest.approx(1.0)
+    assert w5["effective_fg_pct"] == pytest.approx(round(100 * 3.5 / 7, 1))
+    # Nine games, past the small sample: per 30 minutes is shown, over these games' minutes.
+    assert w3["fantasy_points_per_30"] == pytest.approx(round(24.9 / 90 * 30, 1))
+
+
+def test_block_numbers_are_rounded_half_away_from_zero_as_the_site_writes_them():
+    # 12.25 and -0.25 are exact halves; 1.005 is just under one in floats, as toFixed reads it.
+    assert all_players._shown(12.25, 1) == 12.3
+    assert all_players._shown(-0.25, 1) == -0.3
+    assert all_players._shown(1.005, 2) == 1.0
+    assert all_players._shown(-0.04, 1) == 0 and str(all_players._shown(-0.04, 1)) == "0"
+    assert isinstance(all_players._shown(4.0, 1), int) and all_players._shown(None, 1) is None
+
+
+def test_a_block_is_left_out_while_it_would_equal_the_season():
+    three = build([line("A", c) for c in (1, 2, 3)], [player("A")])
+    four = build([line("A", c) for c in (1, 2, 3, 4)], [player("A")])
+    six = build([line("A", c) for c in range(1, 7)], [player("A")])
+
+    assert "window5" not in row(three, "A") and "window3" not in row(three, "A")
+    assert "window5" not in row(four, "A") and row(four, "A")["window3"]["games"] == 3
+    assert row(six, "A")["window5"]["games"] == 5
+
+
+def test_a_block_keeps_nulls_where_the_season_rules_give_none():
+    # Six games, a small sample: no per 30 minutes; no credits: no ratio; no shot tried: no percentage.
+    r = row(build([line("A", c) for c in range(1, 7)], [player("A")]), "A")
+
+    for name in ("fantasy_points_per_30", "points_per_credit", "two_pct", "three_pct", "ft_pct", "points_per_shot",
+                 "true_shooting_pct", "effective_fg_pct"):
+        assert r["window5"][name] is None and r["window3"][name] is None
+
+
 def test_credits_ownership_and_points_per_credit_come_from_the_fantasy_values():
     lines = [line("A", 1, pir=12.0), line("A", 2, pir=13.0)]
     fantasy = {"A": FantasyValues(fantasy_id=77, price=10.0, owned=12.5)}
@@ -393,7 +461,9 @@ def _full_doc() -> dict:
     r = {name: 1.5 for name in FIELDS}
     r.update(code="011187", position="G", club="MAD", fantasy_id=3917, games=4,
              next_tipoff="2026-12-04T19:45:00Z", status="out", consistency="safe", small_sample=True,
-             role="creator", usage_pct=21.5, starts_last3=2)
+             role="creator", usage_pct=21.5, starts_last3=2, starts=3)
+    block = {name: 1.5 for name in WINDOW_STATS}
+    r.update(window5={**block, "games": 5, "starts": 3}, window3={**block, "games": 3, "starts": 2})
     return {"players": [r]}
 
 
@@ -448,6 +518,17 @@ def _full_doc() -> dict:
         (lambda d: d["players"][0].update(pir_spread=-1), "$.players[0].pir_spread"),
         (lambda d: d["players"][0].update(above_average_pct=101), "$.players[0].above_average_pct"),
         (lambda d: d["players"][0].update(above_average_pct=-1), "$.players[0].above_average_pct"),
+        (lambda d: d["players"][0].pop("starts"), "$.players[0]"),
+        (lambda d: d["players"][0].update(starts=-1), "$.players[0].starts"),
+        (lambda d: d["players"][0].update(starts=1.5), "$.players[0].starts"),
+        (lambda d: d["players"][0].update(window5=None), "$.players[0].window5"),
+        (lambda d: d["players"][0]["window5"].update(extra=1), "$.players[0].window5"),
+        (lambda d: d["players"][0]["window3"].pop("games"), "$.players[0].window3"),
+        (lambda d: d["players"][0]["window3"].pop("starts"), "$.players[0].window3"),
+        (lambda d: d["players"][0]["window3"].pop("pir"), "$.players[0].window3"),
+        (lambda d: d["players"][0]["window5"].update(games=0), "$.players[0].window5.games"),
+        (lambda d: d["players"][0]["window5"].update(starts=-1), "$.players[0].window5.starts"),
+        (lambda d: d["players"][0]["window5"].update(two_pct="50"), "$.players[0].window5.two_pct"),
     ],
 )
 def test_the_all_players_schema_is_strict(edit, where):
@@ -466,6 +547,14 @@ def test_the_schema_allows_null_where_data_can_be_missing():
                              points_per_credit=None, last5_per_credit=None, fantasy_points_per_30=None,
                              next_tipoff=None, status=None, role=None,
                              usage_pct=None, pir_spread=None, above_average_pct=None, **{f: None for f in ANALYSIS})
+    doc["players"][0]["window5"].update({f: None for f in WINDOW_STATS})
+
+    jsonschema.Draft202012Validator(SCHEMA).validate(doc)
+
+
+def test_the_schema_allows_a_row_without_its_recent_games_blocks():
+    doc = _full_doc()
+    del doc["players"][0]["window5"], doc["players"][0]["window3"]
 
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
 

@@ -297,6 +297,36 @@ def test_an_average_within_the_shown_precision_passes(export):
     assert accuracy.run(files, src) == []
 
 
+def test_a_recent_games_average_off_its_last_game_lines_is_hidden_and_one_within_its_rounding_passes(export):
+    files, src = export
+    row = next(r for r in files["all-players.json"]["players"] if "window3" in r)
+    block = row["window3"]
+    assert accuracy.run(files, src) == []
+    right = block["rebounds"]
+    block["minutes"] += 0.04
+    block["rebounds"] = right + 0.1
+
+    warnings = warned(accuracy.run(files, src), accuracy.AVERAGES)
+
+    assert warnings == [{"check": accuracy.AVERAGES, "item": f"all-players.json {row['code']} window3.rebounds",
+                         "shown": right + 0.1, "expected": pytest.approx(right, abs=0.05)}]
+    assert block["rebounds"] is None and block["minutes"] is not None
+
+
+def test_a_recent_games_points_per_credit_off_its_unrounded_average_is_hidden(export):
+    files, src = export
+    row = next(r for r in files["all-players.json"]["players"] if "window3" in r and r["credits"])
+    block = row["window3"]
+    right = block["points_per_credit"]
+    block["points_per_credit"] = right + 0.01
+
+    warnings = warned(accuracy.run(files, src), accuracy.PER_CREDIT)
+
+    assert warnings == [{"check": accuracy.PER_CREDIT, "item": f"all-players.json {row['code']} window3.points_per_credit",
+                         "shown": right + 0.01, "expected": pytest.approx(right, abs=0.005)}]
+    assert block["points_per_credit"] is None
+
+
 def test_a_points_per_credit_that_is_not_the_average_over_credits_is_hidden(export):
     files, src = export
     row = next(r for r in files["all-players.json"]["players"] if r["points_per_credit"] is not None)

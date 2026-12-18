@@ -330,7 +330,7 @@ describe("the Serbian pages", () => {
 
   it("keep the stat short forms and short stat labels as English writes them", async () => {
     const { t } = await import("@/lib/text");
-    const keys = ["col.pos", "col.gp", "col.pf", "col.fd", "col.pps", "col.minl3", "col.sl3", "col.dl3", "gloss.pf", "box.col.fd", "club.col.gp", "standings.pf", "standings.w", "player.col.wl"] as const;
+    const keys = ["col.pos", "col.gp", "col.pf", "col.fd", "col.pps", "col.sts", "col.dl3", "gloss.pf", "box.col.fd", "club.col.gp", "standings.pf", "standings.w", "player.col.wl"] as const;
     expect(keys.map((key) => t(key))).toEqual(keys.map((key) => EN[key]));
     expect(t("sort.dl3.phone")).toBe("Sort.: Δ L3");
     expect(t("about.note.clubRoster.1")).toBe("GP = odigrane utakmice.");

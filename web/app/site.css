@@ -33,6 +33,8 @@ a[href],button:not(:disabled),summary,select,label:has(>input[type=checkbox]),[r
   table.dt:not([data-nosort]):not(.cmp) th:not([aria-sort]):hover{color:var(--ink)}
   .navpills a:not([aria-current]):hover{background:var(--line);color:var(--ink)}
   .seg button:not([aria-pressed="true"]):hover{background:var(--line);color:var(--ink)}
+  /* the all-players switch, locked on Season while Fantasy analysis is on, takes no hover */
+  .games-seg button:disabled:not([aria-pressed="true"]):hover{background:transparent;color:var(--ink2)}
   .chips button:not([aria-pressed="true"]):hover{background:var(--line);color:var(--ink)}
   .ptabs button:not([aria-pressed="true"]):not([aria-selected="true"]):hover,.ptabs a:not([aria-current]):hover{background:var(--line);color:var(--ink)}
   .rpick button:not([aria-pressed="true"]):hover{color:var(--ink)}
@@ -772,6 +774,45 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   #players-table td:first-child .who{padding-left:24px}
   #players-table .who .star{position:absolute;left:-5px;top:50%;transform:translateY(-50%);margin:0;padding:12px 6px;font-size:17px}
 }
+/* The all-players bar's two rows and its Season / Last 5 / Last 3 switch (components/AllPlayersFilters).
+   On a desktop the bar is two full-width rows: the switch, Fantasy analysis and Followed (pushed to
+   the right edge), then the filters, the search box taking the width the others leave so both rows
+   end at the same edge. From 1024px nothing wraps; a narrower window may wrap the second row's
+   pickers under the search box. On a phone the rows dissolve into the two-column grid above and each
+   control takes its place by order: the switch on a full row of its own, then Search | Filters and
+   Sort by | Fantasy analysis as before, and behind Filters the pickers, Followed and Clear filters. */
+.games-seg{flex:none}
+.games-seg button{height:30px;padding:0 14px}
+/* Locked on Season while Fantasy analysis is on: the other two fade. */
+.games-seg button:disabled{cursor:default}
+.games-seg button:disabled:not([aria-pressed="true"]){opacity:.45}
+@media (min-width:721px){
+  #p-filters{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px}
+  #p-filters>.frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+  #p-filters>.frow>.pfind{flex:1 1 0;min-width:120px}
+  #p-filters>.frow>:not(.pfind){flex:none}
+  #p-filters>.frow>.sel.keep{flex:0 1 auto;min-width:0;text-overflow:ellipsis}
+}
+@media (min-width:1024px){#p-filters>.frow{flex-wrap:nowrap}}
+@media (max-width:720px){
+  #p-filters>.frow{display:contents}
+  #p-filters>.frow>*{min-width:0;width:100%;margin:0!important;order:1}
+  #p-filters>.frow>.games-seg{order:-3;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;border-radius:14px}
+  #p-filters>.frow>.games-seg button{height:34px;min-height:34px;padding:0 4px;font-size:var(--fs-row)}
+  #p-filters>.frow>.pfind,#p-filters>.frow>.fold-btn{order:-2}
+  #p-filters>.frow>.fold-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px}
+  #p-filters>.frow>.sel.keep{order:-1}
+  #p-filters>.frow>.tgl.keep{order:0}
+  #p-filters>.frow>.follow-btn{order:2;grid-column:1/-1}
+  #p-filters>.frow>.span2{order:3;grid-column:1/-1;justify-content:center}
+  #p-filters:not(.open)>.frow>:not(.keep):not(.fold-btn){display:none}
+}
+/* On Last 5 / Last 3: the small L5 / L3 tag in the pinned Player heading (the "not in squad" pill's
+   colours), and the one line above the table saying what the numbers cover. */
+#players-table th .l5{display:inline-block;margin-left:7px;font-size:var(--fs-label);font-weight:700;letter-spacing:.5px;line-height:1.5;padding:0 5px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);color:color-mix(in srgb,var(--accent-text) 75%,var(--ink));background:color-mix(in srgb,var(--accent) 12%,var(--tile));vertical-align:1px}
+.l5note{margin:0 0 10px;font-size:var(--fs-note);line-height:1.5;color:var(--ink2)}
+.l5note b{color:var(--ink);font-weight:700}
+@media (max-width:720px){.l5note{line-height:1.4}}
 
 /* ---------- dashboard "Defence vs position" view (components/DefenceVsPosition; mock-up #dvp-btn, #p-dvp) ----------
    The button beside the "All players" heading swaps the players table for the clubs table. Rank

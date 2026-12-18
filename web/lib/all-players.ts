@@ -7,18 +7,36 @@ import { statusHint, tableStatus, type TableStatus } from "@/lib/injury-card";
 import { smallPhoto } from "@/lib/player-image";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { playerHref } from "@/lib/round-cards";
-import type { AllPlayersRow, PlayerFixture, SiteData } from "@/lib/site-data";
+import type { AllPlayersRow, PlayerFixture, SiteData, WindowStatField } from "@/lib/site-data";
 import { MISSING, decimalText, percentText, signedText } from "@/lib/format-language";
 import { glossaryLine } from "@/lib/glossary";
 import { t, type TextKey } from "@/lib/text";
 import { SITE_LANG, type SiteLang } from "@/lib/language";
 
 type NumberField = {
-  [F in keyof AllPlayersRow]: AllPlayersRow[F] extends number | null ? F : never;
+  [F in keyof AllPlayersRow]-?: AllPlayersRow[F] extends number | null ? F : never;
 }[keyof AllPlayersRow];
 
 /** Which view shows a column: both, the normal (statistics) view, or the fantasy analysis view. */
 export type View = "both" | "stats" | "analysis";
+
+/** The games the stat columns cover: the season, or each player's last 5 or last 3 games played. */
+export type GamesWindow = "season" | "last5" | "last3";
+export const GAMES_WINDOWS: readonly GamesWindow[] = ["season", "last5", "last3"];
+/** How many games a recent window covers. */
+export const WINDOW_GAMES = { last5: 5, last3: 3 } as const;
+const WINDOW_BLOCK = { last5: "window5", last3: "window3" } as const;
+
+/** The numbers a stat column reads that follow the switch. */
+export type WindowNumbers = Pick<AllPlayersRow, WindowStatField | "starts">;
+
+/**
+ * His numbers over `window`: the season row, or its last-5 or last-3 block. The export leaves a
+ * block out when he has played no more games than it covers, so it is then his season.
+ */
+export function numbersOver(row: AllPlayersRow, window: GamesWindow): WindowNumbers {
+  return window === "season" ? row : (row[WINDOW_BLOCK[window]] ?? row);
+}
 
 type TextColumn = { key: "name" | "pos" | "club"; label: string; title?: string; view: "both" };
 type NumberColumn = {
@@ -26,8 +44,12 @@ type NumberColumn = {
   label: string;
   title: string;
   view: View;
-  value: (row: TableRow) => number | null;
+  value: (row: TableRow, window: GamesWindow) => number | null;
   decimals: number;
+  /** True for a column that shows the games the Season / Last 5 / Last 3 switch picks. */
+  follows?: boolean;
+  /** True for a column shown only on Last 5 or Last 3 (vs season). */
+  windowOnly?: boolean;
   /** "bold": Fantasy pts and PIR in bold, as in the mock-up, unless sorted (the sorted column's cells are tinted instead). */
   look?: "bold";
   /** "signed": always with a sign, green or red away from zero; "percent": a whole percent; "spread": "±" before the number. */
@@ -114,14 +136,17 @@ function addedSentence(sentence: string, name: string): string | null {
  * sentences of the glossary's line about it that add something to the name. None for a column with
  * no full name.
  */
-export function columnHelp(column: Column): string | undefined {
+export function columnHelp(column: Column, window: GamesWindow = "season"): string | undefined {
   const name = column.title;
   if (name === undefined) return undefined;
   const more = (glossaryLine(column.key) ?? "")
     .split(/(?<=\.)\s+/)
     .flatMap((s) => (s === "" ? [] : [addedSentence(s, name)]))
     .filter((s): s is string => s !== null);
-  return more.length === 0 ? name : t("col.help", { name, text: more.join(" ") });
+  // On Last 5 / Last 3 a column that follows the switch says which games it covers.
+  const shown =
+    window !== "season" && isNumberColumn(column) && column.follows ? t("players.windowTitle", { title: name, count: WINDOW_GAMES[window] }) : name;
+  return more.length === 0 ? shown : t("col.help", { name: shown, text: more.join(" ") });
 }
 
 /** The columns whose heading has a hover text in the text list (`col.<key>` and `col.<key>.title`). */
@@ -138,20 +163,29 @@ const avg = (key: TitledKey, field: NumberField, decimals = 1, view: View = "bot
   decimals,
 });
 const stat = (key: TitledKey, field: NumberField, decimals = 1) => avg(key, field, decimals, "stats");
+/** A column that shows the season or the last 5 or last 3 games, as the switch picks. */
+const recent = (key: TitledKey, field: keyof WindowNumbers, decimals = 1, view: View = "stats"): NumberColumn => ({
+  ...avg(key, field, decimals, view),
+  value: (row, window) => numbersOver(row.data, window)[field],
+  follows: true,
+});
+/** One decimal, as the table shows it: the season average "vs season" is taken from. */
+const tenths = (value: number) => Number(value.toFixed(1));
 const analysis = (key: TitledKey, field: NumberField) => avg(key, field, 1, "analysis");
 
-/** Every column of both views in its desktop order, with the mock-up's keys, headers and hover texts. */
+/**
+ * Every column of both views in its desktop order, with the mock-up's keys, headers and hover texts.
+ * The ones made with `recent` follow the Season / Last 5 / Last 3 switch; Credits, Own %, Next game
+ * and GP are facts about today and never do.
+ */
 const ALL_COLUMNS: Column[] = [
   { key: "name", label: label("name"), view: "both" },
   { key: "pos", label: label("pos"), title: title("pos"), view: "both" },
   { key: "club", label: label("club"), view: "both" },
   avg("cr", "credits"),
-  { ...avg("fpt", "fantasy_points"), look: "bold" },
-  avg("f3", "last3"),
-  avg("f5", "last5"),
-  avg("val", "points_per_credit", 2),
-  stat("v5", "last5_per_credit", 2),
-  stat("f30", "fantasy_points_per_30"),
+  { ...recent("fpt", "fantasy_points", 1, "both"), look: "bold" },
+  recent("val", "points_per_credit", 2, "both"),
+  recent("f30", "fantasy_points_per_30"),
   avg("own", "ownership_pct"),
   { key: "next", label: label("next"), title: title("next"), view: "both" },
   { key: "sched", label: label("sched"), title: title("sched"), view: "analysis" },
@@ -164,33 +198,31 @@ const ALL_COLUMNS: Column[] = [
     decimals: 1,
   },
   avg("gp", "games", 0),
-  stat("min", "minutes"),
-  { ...stat("pir", "pir"), look: "bold" },
-  stat("pts", "points"),
-  stat("reb", "rebounds"),
-  stat("oreb", "off_rebounds"),
-  stat("dreb", "def_rebounds"),
-  stat("ast", "assists"),
-  stat("stl", "steals"),
-  stat("blk", "blocks"),
-  stat("to", "turnovers"),
-  stat("pf", "fouls"),
-  stat("fd", "fouls_drawn"),
-  stat("pps", "points_per_shot", 2),
-  stat("m2", "two_made"),
-  stat("a2", "two_attempted"),
-  stat("p2", "two_pct"),
-  stat("m3", "three_made"),
-  stat("a3", "three_attempted"),
-  stat("p3", "three_pct"),
-  stat("ftm", "ft_made"),
-  stat("fta", "ft_attempted"),
-  stat("ftp", "ft_pct"),
-  stat("ts", "true_shooting_pct"),
-  stat("efg", "effective_fg_pct"),
-  // In both views.
-  avg("minl3", "minutes_last3"),
-  stat("sl3", "starts_last3", 0),
+  recent("min", "minutes"),
+  { ...recent("pir", "pir"), look: "bold" },
+  recent("pts", "points"),
+  recent("reb", "rebounds"),
+  recent("oreb", "off_rebounds"),
+  recent("dreb", "def_rebounds"),
+  recent("ast", "assists"),
+  recent("stl", "steals"),
+  recent("blk", "blocks"),
+  recent("to", "turnovers"),
+  recent("pf", "fouls"),
+  recent("fd", "fouls_drawn"),
+  recent("pps", "points_per_shot", 2),
+  recent("m2", "two_made"),
+  recent("a2", "two_attempted"),
+  recent("p2", "two_pct"),
+  recent("m3", "three_made"),
+  recent("a3", "three_attempted"),
+  recent("p3", "three_pct"),
+  recent("ftm", "ft_made"),
+  recent("fta", "ft_attempted"),
+  recent("ftp", "ft_pct"),
+  recent("ts", "true_shooting_pct"),
+  recent("efg", "effective_fg_pct"),
+  recent("sts", "starts", 0),
   { ...analysis("dl3", "last3_change"), format: "signed" },
   analysis("fpi", "ceiling"),
   analysis("usg", "usage_pct"),
@@ -204,13 +236,25 @@ const ALL_COLUMNS: Column[] = [
   { ...analysis("maxp", "max_pir"), decimals: 0 },
   { ...analysis("spr", "pir_spread"), format: "spread" },
   { ...analysis("abv", "above_average_pct"), format: "percent" },
+  // Only on Last 5 / Last 3: his fantasy points over those games minus his season average, both as
+  // the table shows them, so the sign agrees with the two numbers a visitor compares.
+  {
+    ...recent("vs", "fantasy_points"),
+    windowOnly: true,
+    format: "signed",
+    value: (row, window) => {
+      const recentPoints = numbersOver(row.data, window).fantasy_points;
+      const season = row.data.fantasy_points;
+      return recentPoints === null || season === null ? null : tenths(recentPoints) - tenths(season);
+    },
+  },
 ];
 
 /** The columns the table shows: Next 5 (difficulty chips) only while predictions are shown. */
 export const COLUMNS: Column[] = ALL_COLUMNS.filter((column) => SHOW_PREDICTIONS || column.key !== "sched");
 
 /** The normal view's leading columns, in this order; its other columns follow in table order. */
-export const LEADING_COLUMNS: ColumnKey[] = ["name", "pos", "club", "cr", "fpt", "f3", "f5", "val", "own", "next"];
+export const LEADING_COLUMNS: ColumnKey[] = ["name", "pos", "club", "cr", "fpt", "val", "min", "reb", "ast", "fd", "own", "next", "gp", "pir", "pts"];
 
 /** The normal view's columns the Columns picker offers, in table order: every one but Player, which always shows. */
 export const PICKABLE_KEYS: ColumnKey[] = COLUMNS.filter((c) => inView(c, false) && c.key !== "name").map((c) => c.key);
@@ -234,14 +278,18 @@ export function tableColumns(order: ColumnKey[]): Column[] {
   return [...listed, ...COLUMNS.filter((c) => !order.includes(c.key))];
 }
 
+/** Whether `column` shows only on Last 5 / Last 3 (vs season). */
+export const isWindowOnly = (column: Column) => isNumberColumn(column) && column.windowOnly === true;
+
 /**
- * Whether `column` is on screen: the view's columns, less the normal view's ones in `hidden` (the
+ * Whether `column` is on screen: vs season only on Last 5 / Last 3 (`windowed`), then the view's columns, less the normal view's ones in `hidden` (the
  * visitor's unticked ones), and the column the table is sorted by when it belongs to the other
  * view, so a sort chosen there, from the Sort picker or a link is never invisible. (A sort that
  * lands on an unticked column ticks it, so the sorted column is never in `hidden` but after the
  * visitor unticks Fantasy pts, the first sort.)
  */
-export function isShown(column: Column, analysis: boolean, sortKey: ColumnKey, hidden: ReadonlySet<ColumnKey>): boolean {
+export function isShown(column: Column, analysis: boolean, sortKey: ColumnKey, hidden: ReadonlySet<ColumnKey>, windowed = false): boolean {
+  if (isWindowOnly(column) && !windowed) return false;
   if (!inView(column, analysis)) return column.key === sortKey;
   return analysis || !hidden.has(column.key);
 }
@@ -379,7 +427,7 @@ export function forgetPickedColumns() {
 }
 
 /** On a phone these columns lead, in this order; the rest follow in the desktop order. */
-const PHONE_LEAD: ColumnKey[] = ["name", "cr", "fpt", "f5", "val", "f3", "pos", "club"];
+const PHONE_LEAD: ColumnKey[] = ["name", "cr", "fpt", "val", "min", "reb", "ast", "fd", "pos", "club"];
 
 export function phoneColumns(): Column[] {
   const lead = PHONE_LEAD.map((key) => COLUMNS.find((c) => c.key === key)!);
@@ -405,6 +453,35 @@ export function sortFromAddress(search: string): Sort | null {
   const value = new URLSearchParams(search).get("sort");
   if (!value || !ADDRESS_SORT.has(value)) return null;
   return { key: value, direction: "descending" };
+}
+
+/** The address's `?games=` value for each recent window; Season has none. */
+const ADDRESS_GAMES: Record<Exclude<GamesWindow, "season">, string> = { last5: "last5", last3: "last3" };
+
+/** The games `?games=last5` or `?games=last3` in `search` asks for; Season otherwise. */
+export function gamesFromAddress(search: string): GamesWindow {
+  const value = new URLSearchParams(search).get("games");
+  return value === ADDRESS_GAMES.last5 ? "last5" : value === ADDRESS_GAMES.last3 ? "last3" : "season";
+}
+
+/** `search` with `?games=` set for `window`, or taken out for Season; every other part kept. */
+export function searchWithGames(search: string, window: GamesWindow): string {
+  const params = new URLSearchParams(search);
+  if (window === "season") params.delete("games");
+  else params.set("games", ADDRESS_GAMES[window]);
+  const text = params.toString();
+  return text === "" ? "" : `?${text}`;
+}
+
+/**
+ * The sort to keep when the table changes to `window`: the same one, but Fantasy pts (the first
+ * sort) in place of vs season back on Season, and in place of an analysis-only column on Last 5 /
+ * Last 3, which would put a season number in a recent-games table.
+ */
+export function fitSort(sort: Sort, window: GamesWindow): Sort {
+  const column = COLUMNS.find((c) => c.key === sort.key);
+  if (!column) return sort;
+  return (window === "season" ? isWindowOnly(column) : column.view === "analysis") ? FIRST_SORT : sort;
 }
 
 export type TableRow = {
@@ -529,8 +606,8 @@ export function nextGameText(game: NextGame | null, weekday: (iso: string) => st
  * a whole percent for a "percent" column, "±" before a "spread" column's number, or a dash when
  * there is no value.
  */
-export function cellText(column: NumberColumn, row: TableRow): string {
-  const value = column.value(row);
+export function cellText(column: NumberColumn, row: TableRow, window: GamesWindow = "season"): string {
+  const value = column.value(row, window);
   if (column.format === "percent") return percentText(value, 0);
   if (column.format === "spread") return value === null ? MISSING : t("compare.spread", { value: decimalText(value, column.decimals) });
   // A signed cell has no sign when it rounds to zero: "0.0", never "+0.0".
@@ -538,8 +615,8 @@ export function cellText(column: NumberColumn, row: TableRow): string {
 }
 
 /** The colour of a signed cell: "up-t" above +0.05, "dn-t" below −0.05, "" between or with no value. */
-export function tone(column: NumberColumn, row: TableRow): "up-t" | "dn-t" | "" {
-  const value = column.value(row);
+export function tone(column: NumberColumn, row: TableRow, window: GamesWindow = "season"): "up-t" | "dn-t" | "" {
+  const value = column.value(row, window);
   if (value === null) return "";
   return value > 0.05 ? "up-t" : value < -0.05 ? "dn-t" : "";
 }
@@ -550,22 +627,25 @@ function averageLevel(chips: Chip[]): number | null {
   return levels.length === 0 ? null : levels.reduce((a, b) => a + b, 0) / levels.length;
 }
 
-function sortValue(row: TableRow, key: ColumnKey): number | string | null {
+function sortValue(row: TableRow, key: ColumnKey, window: GamesWindow): number | string | null {
   if (key === "name") return row.nameKey;
   if (key === "pos") return row.position;
   if (key === "club") return row.abbr;
   if (key === "sched") return averageLevel(row.next5);
   if (key === "next") return row.nextGame?.tipoff ?? null;
   const column = COLUMNS.find((c) => c.key === key);
-  return column && isNumberColumn(column) ? column.value(row) : null;
+  return column && isNumberColumn(column) ? column.value(row, window) : null;
 }
 
-/** `rows` sorted by `sort`, unrounded; rows with no value go last either way, ties keep their order. */
-export function sortRows(rows: TableRow[], sort: Sort): TableRow[] {
+/**
+ * `rows` sorted by `sort` over `window`'s numbers, as exported (the season unrounded, a recent block
+ * rounded as shown); rows with no value go last either way, ties keep their order.
+ */
+export function sortRows(rows: TableRow[], sort: Sort, window: GamesWindow = "season"): TableRow[] {
   const sign = sort.direction === "ascending" ? 1 : -1;
   return [...rows].sort((a, b) => {
-    const x = sortValue(a, sort.key);
-    const y = sortValue(b, sort.key);
+    const x = sortValue(a, sort.key, window);
+    const y = sortValue(b, sort.key, window);
     if (x === null || y === null) return Number(x === null) - Number(y === null);
     return sign * (x < y ? -1 : x > y ? 1 : 0);
   });

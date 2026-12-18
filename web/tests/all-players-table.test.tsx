@@ -24,6 +24,7 @@ import {
 } from "@/lib/all-players";
 import { HINT_DELAY_MS } from "@/lib/hint";
 import type { AllPlayersRow, SiteData } from "@/lib/site-data";
+import { small } from "./all-players-helpers";
 import { fakeMedia } from "./fold-helpers";
 import { sampleData, text } from "./standings-helpers";
 import { hintText } from "./hint-helpers";
@@ -44,13 +45,14 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
 });
 
-// Every column of the normal view, in its default order: the ten leading columns, then the rest.
+// Every column of the normal view on Season, in its default order: the fifteen leading columns,
+// then the rest (vs season, the last one, shows only on Last 5 / Last 3).
 const HEADERS = [
-  "Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game", "Last 5 pts/cr", "Fantasy pts/30", "GP", "Min", "PIR", "Points",
-  "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD", "PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%",
-  "FTM", "FTA", "FT%", "TS%", "eFG%", "Min L3", "Starts L3",
+  "Player", "Pos", "Club", "Credits", "Fantasy pts", "Fantasy pts/cr", "Min", "Reb", "Ast", "FD", "Own %", "Next game", "GP", "PIR", "Points",
+  "Fantasy pts/30", "OReb", "DReb", "Stl", "Blk", "TO", "PF", "PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%",
+  "FTM", "FTA", "FT%", "TS%", "eFG%", "Starts",
 ];
-const PHONE_LEAD = ["Player", "Cr", "Fantasy pts", "Last 5", "Fantasy pts/cr", "Last 3", "Pos", "Club"];
+const PHONE_LEAD = ["Player", "Cr", "Fantasy pts", "Fantasy pts/cr", "Min", "Reb", "Ast", "FD", "Pos", "Club"];
 
 /** The table's props from the sample data; a photo_file or crest_file is served at "/<file>". */
 function props(edit?: (data: SiteData) => void): AllPlayersProps {
@@ -168,17 +170,17 @@ describe("the All players section", () => {
       blocks: 0.142857, turnovers: 1.0, fouls: 0.857142, fouls_drawn: 3.285714, points_per_shot: 1.327586,
       two_made: 5.357142, two_attempted: 7.5, two_pct: 71.428571, three_made: 1.928571, three_attempted: 4.928571,
       three_pct: 39.130434, ft_made: 3.714285, ft_attempted: 4.357142, ft_pct: 85.245901, true_shooting_pct: 70.54,
-      effective_fg_pct: 66.37, minutes_last3: 30.05, starts_last3: 2,
+      effective_fg_pct: 66.37, starts: 9,
     };
     const { rows } = renderTable(props((d) => Object.assign(rowOf(d, code), exact)));
     const cells = shownCells(rows()[0]).map(text);
     expect(cells.slice(1)).toEqual([
-      "F", sample.clubs.find((c) => c.code === sampleRows[0].club)!.fantasy_code, "20.1", "25.7", "29.0", "28.7", "1.28", "52.4",
-      expect.any(String), "1.43", "27.7", "14", "27.9", "23.9", "20.2", "6.1", "1.4", "4.8", "1.1", "0.7", "0.1", "1.0", "0.9", "3.3", "1.33", "5.4",
-      "7.5", "71.4", "1.9", "4.9", "39.1", "3.7", "4.4", "85.2", "70.5", "66.4", "30.1", "2",
+      "F", sample.clubs.find((c) => c.code === sampleRows[0].club)!.fantasy_code, "20.1", "25.7", "1.28", "27.9", "6.1", "1.1", "3.3", "52.4",
+      expect.any(String), "14", "23.9", "20.2", "27.7", "1.4", "4.8", "0.7", "0.1", "1.0", "0.9", "1.33", "5.4",
+      "7.5", "71.4", "1.9", "4.9", "39.1", "3.7", "4.4", "85.2", "70.5", "66.4", "9",
     ]);
     expect(shownCells(rows()[0])[4]).toHaveClass("hi");
-    expect(shownCells(rows()[0])[14].querySelector("b")).toHaveTextContent(/^23\.9$/);
+    expect(shownCells(rows()[0])[13].querySelector("b")).toHaveTextContent(/^23\.9$/);
   });
 
   it("shows a dash for missing credits, ownership, ratio and position, and for a percentage with no attempt", () => {
@@ -209,7 +211,7 @@ describe("a column's help text", () => {
     // The same first five words.
     expect(help("fpt")).toBe("Fantasy points per game");
     // Mostly the same words, numbers written out or not.
-    expect(help("f3")).toBe("Fantasy points, last 3 games played");
+    expect(help("f30")).toBe("Fantasy points per 30 minutes on court. Shown from 8 games played.");
     expect(help("own")).toBe("Share of fantasy squads holding him");
     expect(help("minp")).toBe("His lowest PIR in a game this season");
   });
@@ -381,38 +383,39 @@ describe("sorting the table", () => {
   });
 });
 
-describe("value on recent form: Last 5 pts/cr and Fantasy pts/30", () => {
-  it("are shown in the normal view right after the ten leading columns", () => {
+describe("Fantasy pts/30 and Starts", () => {
+  it("follow the fifteen leading columns: Fantasy pts/30 first, Starts last on Season", () => {
     const { headers } = renderTable();
-    expect(LEADING_COLUMNS).toHaveLength(10);
-    expect(headers().map(text).slice(10, 12)).toEqual(["Last 5 pts/cr", "Fantasy pts/30"]);
+    expect(LEADING_COLUMNS).toHaveLength(15);
+    expect(headers().map(text)[15]).toBe("Fantasy pts/30");
+    expect(headers().map(text).at(-1)).toBe("Starts");
   });
 
   it("carry hover texts that say what they measure", () => {
     const { header } = renderTable();
-    expect(hintText(header("Last 5 pts/cr"))).toBe("Fantasy points per game over the last 5 games played, per credit");
-    expect(hintText(header("Fantasy pts/30"))).toBe("Fantasy points per 30 minutes on court this season. Shown from 8 games played.");
+    expect(hintText(header("Fantasy pts/30"))).toBe("Fantasy points per 30 minutes on court. Shown from 8 games played.");
+    expect(hintText(header("Starts"))).toBe("Games started");
   });
 
-  it("show two decimals and one decimal, and a dash where the export has no value", () => {
+  it("show one decimal and a whole number, and a dash where the export has no value", () => {
     const [a, b] = [sampleRows[0].code, sampleRows[1].code];
     const { column } = renderTable(
       props((d) => {
-        Object.assign(rowOf(d, a), { last5_per_credit: 1.4251, fantasy_points_per_30: 31.96 });
-        Object.assign(rowOf(d, b), { last5_per_credit: null, fantasy_points_per_30: null });
+        Object.assign(rowOf(d, a), { fantasy_points_per_30: 31.96, starts: 12 });
+        Object.assign(rowOf(d, b), { fantasy_points_per_30: null, starts: 0 });
       }),
     );
-    expect([column("Last 5 pts/cr")[0], column("Fantasy pts/30")[0]]).toEqual(["1.43", "32.0"]);
-    expect([column("Last 5 pts/cr")[1], column("Fantasy pts/30")[1]]).toEqual(["–", "–"]);
+    expect([column("Fantasy pts/30")[0], column("Starts")[0]]).toEqual(["32.0", "12"]);
+    expect([column("Fantasy pts/30")[1], column("Starts")[1]]).toEqual(["–", "0"]);
   });
 
   it.each([
-    ["Last 5 pts/cr", "last5_per_credit", [1.2, null, 2.5, 0.8], ["2.50", "1.20", "0.80", "–"], ["0.80", "1.20", "2.50", "–"]],
     ["Fantasy pts/30", "fantasy_points_per_30", [null, 20, 35.5, 10], ["35.5", "20.0", "10.0", "–"], ["10.0", "20.0", "35.5", "–"]],
+    ["Starts", "starts", [2, 1, 3, 0], ["3", "2", "1", "0"], ["0", "1", "2", "3"]],
   ] as const)("sort %s highest first with dashes last both ways", async (label, field, values, high, low) => {
     const p = props((d) => {
       d.allPlayers.players = d.allPlayers.players.slice(0, 4);
-      d.allPlayers.players.forEach((r, i) => (r[field] = values[i]));
+      d.allPlayers.players.forEach((r, i) => ((r as Record<string, unknown>)[field] = values[i]));
     });
     const { header, column } = renderTable(p);
     const user = userEvent.setup();
@@ -427,56 +430,217 @@ describe("value on recent form: Last 5 pts/cr and Fantasy pts/30", () => {
     const { section } = renderTable();
     const entry = (name: string) =>
       [...section().querySelectorAll("details.gloss dl > div")].find((e) => text(e.querySelector("dt")!) === name)!;
-    expect(text(entry("Last 5 pts/cr").querySelector("dd")!)).toBe(
-      "Fantasy points per game over his last five games played, for each credit he costs now.",
-    );
     expect(text(entry("Fantasy pts/30").querySelector("dd")!)).toBe(
       "Fantasy points for every 30 minutes on court this season. Shown from 8 games played.",
     );
-    for (const name of ["Last 5 pts/cr", "Fantasy pts/30"]) expect(entry(name).querySelector("code")).toBeNull();
+    expect(text(entry("Starts").querySelector("dd")!)).toBe(
+      "How many games he started: this season, or of the last 5 or last 3 games played when the table shows those.",
+    );
+    expect(text(entry("vs season").querySelector("dd")!)).toMatch(/^On Last 5 and Last 3 only: /);
   });
 });
 
-describe("rising minutes: Min L3 and Starts L3", () => {
-  it("are the normal view's last two columns", () => {
-    const { headers } = renderTable();
-    expect(headers().map(text).slice(-2)).toEqual(["Min L3", "Starts L3"]);
+describe("the Season / Last 5 / Last 3 switch", () => {
+  /**
+   * Four players with set numbers: P1 a season of 10 games with a hot last 5 and a cold last 3;
+   * P2 the same season with a cold last 5; P3 four games (no last-5 block, his season is it);
+   * P4 two games, no block at all.
+   */
+  const block = (fantasy_points: number, minutes: number, games: number, starts: number): AllPlayersRow["window5"] => ({
+    ...Object.fromEntries(
+      ["fantasy_points", "points_per_credit", "fantasy_points_per_30", "minutes", "pir", "points", "rebounds", "off_rebounds",
+        "def_rebounds", "assists", "steals", "blocks", "turnovers", "fouls", "fouls_drawn", "points_per_shot", "two_made",
+        "two_attempted", "two_pct", "three_made", "three_attempted", "three_pct", "ft_made", "ft_attempted", "ft_pct",
+        "true_shooting_pct", "effective_fg_pct"].map((k) => [k, 1]),
+    ),
+    fantasy_points, points_per_credit: fantasy_points / 10, minutes, games, starts,
+  }) as AllPlayersRow["window5"];
+  const four = () =>
+    small(4, (r, i) => {
+      Object.assign(r, { fantasy_points: [20, 18, 12, 6][i], points_per_credit: [2, 1.8, 1.2, 0.6][i], minutes: [25, 24, 15, 8][i], games: [10, 10, 4, 2][i], starts: [8, 6, 2, 0][i], credits: 10, small_sample: i >= 2 });
+      delete r.window5;
+      delete r.window3;
+      if (i === 0) Object.assign(r, { window5: block(26.04, 30, 5, 5), window3: block(14.3, 20, 3, 1) });
+      if (i === 1) Object.assign(r, { window5: block(11.2, 18, 5, 2), window3: block(19.96, 26, 3, 3) });
+      if (i === 2) r.window3 = block(15, 17, 3, 2);
+    });
+  const seg = (v: ReturnType<typeof renderTable>) => within(v.section().querySelector(".games-seg") as HTMLElement);
+  const press = async (v: ReturnType<typeof renderTable>, name: string) => userEvent.setup().click(seg(v).getByRole("button", { name }));
+
+  it("sits first in the filter bar, Season pressed, as a group of three buttons", () => {
+    const v = renderTable(four());
+    const group = v.section().querySelector("#p-filters .games-seg")!;
+    expect(group).toHaveAttribute("role", "group");
+    expect(group).toHaveAttribute("aria-label", "Games the stats cover");
+    expect(v.section().querySelector("#p-filters button, #p-filters input, #p-filters select")!.closest(".games-seg")).toBe(group);
+    expect(seg(v).getAllByRole("button").map((b) => [text(b), b.getAttribute("aria-pressed")])).toEqual([
+      ["Season", "true"], ["Last 5", "false"], ["Last 3", "false"],
+    ]);
+    expect(v.section().querySelector(".l5note")).toBeNull();
+    expect(v.headers().map((h) => h.dataset.col)).not.toContain("vs");
   });
 
-  it("carry hover texts that say what they measure", () => {
-    const { header } = renderTable();
-    expect(hintText(header("Min L3"))).toBe("Minutes per game, last 3 games");
-    expect(hintText(header("Starts L3"))).toBe("Games started of the last 3 games");
+  it("shows every stat column over his last 5 games, re-sorted, and keeps Credits, Own %, Next game and GP", async () => {
+    const v = renderTable(four());
+    const before = { cr: v.column("Credits"), gp: v.column("GP"), own: v.column("Own %") };
+    await press(v, "Last 5");
+    expect(seg(v).getByRole("button", { name: "Last 5" })).toHaveAttribute("aria-pressed", "true");
+    // P1 26.0, P3 and P2: P3 has no last-5 block, so his season 12.0 is his last 5.
+    expect(v.names()).toEqual(["P1", "P3", "P2", "P4"]);
+    expect(v.column("Fantasy pts")).toEqual(["26.0", "12.0", "11.2", "6.0"]);
+    expect(v.column("Fantasy pts/cr")).toEqual(["2.60", "1.20", "1.12", "0.60"]);
+    expect(v.column("Min")).toEqual(["30.0", "15.0", "18.0", "8.0"]);
+    expect(v.column("Starts")).toEqual(["5", "2", "2", "0"]);
+    expect(v.column("GP")).toEqual(["10", "4", "10", "2"]);
+    expect(v.header("Fantasy pts")).toHaveAttribute("aria-sort", "descending");
+    for (const [label, was] of [["Credits", before.cr], ["Own %", before.own]] as const) expect([...v.column(label)].sort()).toEqual([...was].sort());
   });
 
-  it("show minutes with one decimal, starts as a whole number, and a dash where the export has none", () => {
-    const [a, b, c] = [sampleRows[0].code, sampleRows[1].code, sampleRows[2].code];
-    const { column } = renderTable(
-      props((d) => {
-        Object.assign(rowOf(d, a), { minutes_last3: 24.06, starts_last3: 3 });
-        Object.assign(rowOf(d, b), { minutes_last3: null, starts_last3: null });
-        Object.assign(rowOf(d, c), { minutes_last3: 9, starts_last3: 0 });
-      }),
+  it("re-sorts by the sorted column's new numbers on Last 3", async () => {
+    const v = renderTable(four());
+    await userEvent.setup().click(v.header("Min"));
+    expect(v.names()).toEqual(["P1", "P2", "P3", "P4"]);
+    await press(v, "Last 3");
+    expect(v.header("Min")).toHaveAttribute("aria-sort", "descending");
+    expect(v.column("Min")).toEqual(["26.0", "20.0", "17.0", "8.0"]);
+    expect(v.names()).toEqual(["P2", "P1", "P3", "P4"]);
+  });
+
+  it("adds vs season last: the shown fantasy points minus the shown season ones, signed and coloured", async () => {
+    const v = renderTable(four());
+    await press(v, "Last 5");
+    expect(v.headers().at(-1)!.dataset.col).toBe("vs");
+    expect(text(v.headers().at(-1)!)).toBe("vs season");
+    expect(v.column("vs season")).toEqual(["+6.0", "0.0", "−6.8", "0.0"]);
+    const cells = v.rows().map((r) => shownCells(r).at(-1)!.querySelector("span")!.className);
+    expect(cells).toEqual(["up-t", "", "dn-t", ""]);
+    await userEvent.setup().click(v.header("vs season"));
+    expect(v.names()).toEqual(["P1", "P3", "P4", "P2"]);
+  });
+
+  it("falls back to the Fantasy pts sort when sorted by vs season and back on Season", async () => {
+    const v = renderTable(four());
+    await press(v, "Last 3");
+    await userEvent.setup().click(v.header("vs season"));
+    expect(v.header("vs season")).toHaveAttribute("aria-sort", "descending");
+    await press(v, "Season");
+    expect(v.headers().map((h) => h.dataset.col)).not.toContain("vs");
+    expect(v.header("Fantasy pts")).toHaveAttribute("aria-sort", "descending");
+    expect(v.names()).toEqual(["P1", "P2", "P3", "P4"]);
+  });
+
+  it("tags the Player heading L5 or L3, says what the numbers are in one line, and ends the hover texts with the games", async () => {
+    const v = renderTable(four());
+    await press(v, "Last 5");
+    const tag = v.headers()[0].querySelector(".l5")!;
+    expect(text(tag)).toBe("L5");
+    expect(tag).toHaveAttribute("title", "Stats of his last 5 games played");
+    expect(text(v.section().querySelector(".l5note")!)).toBe(
+      "Every stat is each player's average over his last 5 games played. Credits, Own %, GP and Next game are as of today.",
     );
-    expect(column("Min L3").slice(0, 3)).toEqual(["24.1", "–", "9.0"]);
-    expect(column("Starts L3").slice(0, 3)).toEqual(["3", "–", "0"]);
+    expect(v.section().querySelector(".l5note b")).toHaveTextContent(/^last 5 games played$/);
+    expect(hintText(v.header("Min"))).toBe("Minutes per game, last 5 games played");
+    expect(hintText(v.header("Credits"))).toBe("Price, in credits. What he costs in the fantasy game right now. It changes between rounds with his form.");
+    await press(v, "Last 3");
+    expect(text(v.headers()[0].querySelector(".l5")!)).toBe("L3");
+    expect(hintText(v.header("Fantasy pts"))).toBe("Fantasy points per game, last 3 games played");
+    await press(v, "Season");
+    expect(v.headers()[0].querySelector(".l5")).toBeNull();
+    expect(hintText(v.header("Min"))).toBe("Minutes per game");
+  });
+
+  it("tags a player with fewer games than the window with his count, in place of Small sample", async () => {
+    const v = renderTable(four());
+    const tags = () => v.rows().map((r) => [r.querySelector("a")!.textContent, text(r.cells[0].querySelector(".tag-small") ?? document.createElement("i"))]);
+    expect(tags()).toEqual([["P1", ""], ["P2", ""], ["P3", "Small sample"], ["P4", "Small sample"]]);
+    await press(v, "Last 5");
+    expect(tags()).toEqual([["P1", ""], ["P3", "4 games"], ["P2", ""], ["P4", "2 games"]]);
+    await press(v, "Last 3");
+    expect(Object.fromEntries(tags())).toEqual({ P1: "", P2: "", P3: "", P4: "2 games" });
+  });
+
+  it("counts season games for Min. games", async () => {
+    const v = renderTable(four());
+    await press(v, "Last 5");
+    await userEvent.setup().selectOptions(within(v.section()).getByRole("combobox", { name: "Minimum games" }), "5");
+    expect(v.names()).toEqual(["P1", "P2"]);
+  });
+
+  it("writes ?games= into the address without a reload, keeping ?sort= and the hash, and takes it out on Season", async () => {
+    window.history.replaceState(null, "", "/?sort=min#all-players");
+    const v = renderTable(four());
+    await press(v, "Last 5");
+    expect(window.location.search).toBe("?sort=min&games=last5");
+    expect(window.location.hash).toBe("#all-players");
+    await press(v, "Last 3");
+    expect(window.location.search).toBe("?sort=min&games=last3");
+    await press(v, "Season");
+    expect(window.location.search).toBe("?sort=min");
   });
 
   it.each([
-    ["Min L3", "minutes_last3", [12.5, null, 30, 8], ["30.0", "12.5", "8.0", "–"], ["8.0", "12.5", "30.0", "–"]],
-    ["Starts L3", "starts_last3", [null, 1, 3, 0], ["3", "1", "0", "–"], ["0", "1", "3", "–"]],
-  ] as const)("sort %s highest first with dashes last both ways", async (label, field, values, high, low) => {
-    const p = props((d) => {
-      d.allPlayers.players = d.allPlayers.players.slice(0, 4);
-      d.allPlayers.players.forEach((r, i) => (r[field] = values[i]));
-    });
-    const { header, column } = renderTable(p);
+    ["?games=last5&sort=min", "Last 5", "Min", ["30.0", "18.0", "15.0", "8.0"]],
+    ["?games=last3", "Last 3", "Fantasy pts", ["20.0", "15.0", "14.3", "6.0"]],
+  ] as const)("opens %s on %s, sorted by %s", (search, pressed, sorted, values) => {
+    window.history.replaceState(null, "", `/${search}`);
+    const v = renderTable(four());
+    expect(seg(v).getByRole("button", { name: pressed })).toHaveAttribute("aria-pressed", "true");
+    expect(v.header(sorted)).toHaveAttribute("aria-sort", "descending");
+    expect(v.column(sorted)).toEqual(values);
+  });
+
+  it.each(["", "?games=", "?games=last10", "?games=LAST5"])("opens %s on Season", (search) => {
+    window.history.replaceState(null, "", `/${search}`);
+    const v = renderTable(four());
+    expect(seg(v).getByRole("button", { name: "Season" })).toHaveAttribute("aria-pressed", "true");
+    expect(v.column("Fantasy pts")).toEqual(["20.0", "18.0", "12.0", "6.0"]);
+  });
+
+  it("is locked on Season by Fantasy analysis, says why, and gives the choice back when analysis is off", async () => {
+    const v = renderTable(four());
     const user = userEvent.setup();
-    await user.click(header(label));
-    expect(header(label)).toHaveAttribute("aria-sort", "descending");
-    expect(column(label)).toEqual(high);
-    await user.click(header(label));
-    expect(column(label)).toEqual(low);
+    await press(v, "Last 5");
+    await user.click(within(v.section()).getByRole("button", { name: /^Fantasy analysis$/ }));
+    const buttons = seg(v).getAllByRole("button");
+    expect(buttons.map((b) => [b.getAttribute("aria-pressed"), (b as HTMLButtonElement).disabled])).toEqual([
+      ["true", true], ["false", true], ["false", true],
+    ]);
+    expect(v.section().querySelector(".games-seg")).toHaveAttribute("title", "Fantasy analysis always uses season numbers.");
+    expect(text(v.section().querySelector(".l5note")!)).toBe("Fantasy analysis always uses season numbers.");
+    expect(v.headers()[0].querySelector(".l5")).toBeNull();
+    expect(v.names()).toEqual(["P1", "P2", "P3", "P4"]);
+    await user.click(within(v.section()).getByRole("button", { name: /^Fantasy analysis$/ }));
+    expect(seg(v).getByRole("button", { name: "Last 5" })).toHaveAttribute("aria-pressed", "true");
+    expect(seg(v).getByRole("button", { name: "Last 5" })).not.toBeDisabled();
+    expect(v.names()).toEqual(["P1", "P3", "P2", "P4"]);
+  });
+
+  it("shows no lock line in Fantasy analysis when the choice was Season anyway", async () => {
+    const v = renderTable(four());
+    await userEvent.setup().click(within(v.section()).getByRole("button", { name: /^Fantasy analysis$/ }));
+    expect(v.section().querySelector(".l5note")).toBeNull();
+  });
+
+  it("hides the analysis-only sorts from Sort by on Last 5 / Last 3 and drops such a sort for Fantasy pts", async () => {
+    const v = renderTable(four());
+    const user = userEvent.setup();
+    const sortBy = () => within(v.section()).getByRole("combobox", { name: "Sort by" }) as HTMLSelectElement;
+    await user.selectOptions(sortBy(), "dl3");
+    expect(v.table().querySelector("th[aria-sort]")).toHaveAttribute("data-col", "dl3");
+    await press(v, "Last 5");
+    expect([...sortBy().options].map((o) => o.value)).toEqual(["", "fpt", "reb", "ast", "min", "fd", "pir", "pts", "ts", "val", "cr"]);
+    expect(v.header("Fantasy pts")).toHaveAttribute("aria-sort", "descending");
+    expect(sortBy().value).toBe("fpt");
+  });
+
+  it("offers vs season in the Columns picker only on Last 5 / Last 3", async () => {
+    const v = renderTable(four());
+    const user = userEvent.setup();
+    const offered = () => [...v.section().querySelectorAll(".colpick-grid label")].map((l) => text(l));
+    await user.click(within(v.section()).getByRole("button", { name: "Columns" }));
+    expect(offered()).not.toContain("vs season");
+    await press(v, "Last 3");
+    expect(offered().at(-1)).toBe("vs season");
   });
 });
 
@@ -524,8 +688,8 @@ describe("the table on a phone", () => {
     const { headers } = renderTable(props(), 390);
     const labels = headers().map(text);
     // Pos and Club start hidden on a phone: they show under each name instead.
-    expect(labels.slice(0, 6)).toEqual(PHONE_LEAD.filter((h) => h !== "Pos" && h !== "Club"));
-    expect(labels.slice(6)).toEqual(["Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", ...HEADERS.slice(12)]);
+    expect(labels.slice(0, 8)).toEqual(PHONE_LEAD.filter((h) => h !== "Pos" && h !== "Club"));
+    expect(labels.slice(8)).toEqual(["Fantasy pts/30", "Own %", "Next game", "GP", "PIR", "Points", ...HEADERS.slice(16)]);
   });
 
   it("shows position and club as a small line under each name instead of their own columns, so the sorted number is in view", () => {
@@ -579,7 +743,7 @@ describe("the table on a phone", () => {
     expect(picker.box("Club").checked).toBe(false);
     await user.click(picker.box("Pos"));
     await user.click(picker.box("Club"));
-    expect(headers().map(text).slice(0, 8)).toEqual(PHONE_LEAD);
+    expect(headers().map(text).slice(0, 10)).toEqual(PHONE_LEAD);
     expect(rows()[0].querySelector(".who .sub")).toBeNull();
     expect(JSON.parse(localStorage.getItem(PHONE_HIDDEN_KEY)!)).toEqual([]);
     // the desktop choice is its own
@@ -620,7 +784,7 @@ describe("the table on a phone", () => {
     const { rows, headers } = renderTable(props(), 390);
     const first = sampleRows[0];
     expect(text(rows()[0].cells[1])).toBe(first.credits!.toFixed(1));
-    expect(text(rows()[0].cells[6])).toBe(first.position ?? "–");
+    expect(text(rows()[0].cells[8])).toBe(first.position ?? "–");
     expect(shownCells(rows()[0])).toHaveLength(headers().length);
   });
 
@@ -893,7 +1057,7 @@ describe("the Columns picker", () => {
   it("opens on every normal-view column, in the default order", () => {
     const { headers, rows } = renderTable();
     expect(headers().map(text)).toEqual(HEADERS);
-    expect(headers().slice(0, 10).map((h) => h.dataset.col)).toEqual(LEADING_COLUMNS);
+    expect(headers().slice(0, 15).map((h) => h.dataset.col)).toEqual(LEADING_COLUMNS);
     for (const r of rows()) expect(shownCells(r)).toHaveLength(HEADERS.length);
   });
 
@@ -1192,7 +1356,7 @@ describe("the Columns picker", () => {
     await user.click(p.box("Reb"));
     await user.click(p.box("Credits"));
     fireEvent.keyDown(v.header("PIR").querySelector(".hint")!, { key: "ArrowLeft", altKey: true });
-    const shown = moved("PIR", 13).filter((h) => h !== "Reb" && h !== "Credits");
+    const shown = moved("PIR", 12).filter((h) => h !== "Reb" && h !== "Credits");
     expect(v.headers().map(text)).toEqual(shown);
     expect(JSON.parse(localStorage.getItem(HIDDEN_KEY)!)).toEqual(["cr", "reb"]);
     expect(localStorage.getItem(orderKey(false))).not.toBeNull();
@@ -1342,12 +1506,12 @@ describe("reordering columns by dragging a header with the mouse", () => {
 
   it("drops after the last column when released past its middle", () => {
     const { header, headers, box, dropMark } = setUpOrder();
-    // The 39th column starts at 3800; scrolled by 3300 it spans 500 to 600.
-    box.scrollLeft = 3300;
+    // The 35th column starts at 3400; scrolled by 2900 it spans 500 to 600.
+    box.scrollLeft = 2900;
     const credits = header("Credits");
     fireEvent.pointerDown(credits, { pointerType: "mouse", button: 0, buttons: 1, clientX: 300, clientY: 20 });
     fireEvent.pointerMove(credits, { pointerType: "mouse", buttons: 1, clientX: 552, clientY: 22 });
-    expect(dropMark()).toEqual(["after Starts L3"]);
+    expect(dropMark()).toEqual(["after Starts"]);
     fireEvent.pointerUp(credits, { pointerType: "mouse", clientX: 552, clientY: 22 });
     expect(headers().map(text)).toEqual(moved("Credits", HEADERS.length - 1));
   });
@@ -1478,16 +1642,16 @@ describe("the remembered column order", () => {
     await user.click(v.analysisButton());
     const analysisHeaders = defaultOrder(true);
     expect(v.headers().map((h) => h.dataset.col)).toEqual(analysisHeaders);
-    dragHeader(v.header("Min L3"), 160);
-    expect(v.headers().map((h) => h.dataset.col)).toEqual(["name", "pos", "minl3", ...analysisHeaders.slice(2).filter((k) => k !== "minl3")]);
-    expect(JSON.parse(localStorage.getItem(orderKey(true))!)[2]).toBe("minl3");
+    dragHeader(v.header("Δ L3"), 160);
+    expect(v.headers().map((h) => h.dataset.col)).toEqual(["name", "pos", "dl3", ...analysisHeaders.slice(2).filter((k) => k !== "dl3")]);
+    expect(JSON.parse(localStorage.getItem(orderKey(true))!)[2]).toBe("dl3");
     await user.click(v.analysisButton());
     expect(v.headers().map(text)).toEqual(moved("PIR", 2));
   });
 
   it("puts columns new to the site at their default place and drops ones that no longer exist", () => {
-    // Saved before Starts L3 existed, with a column the site has since dropped.
-    const saved = ["name", "pir", "gone", ...defaultOrder(false).slice(1).filter((k) => k !== "pir" && k !== "sl3")];
+    // Saved before Starts and vs season existed, with columns the site has since dropped.
+    const saved = ["name", "pir", "gone", "f5", ...defaultOrder(false).slice(1).filter((k) => k !== "pir" && k !== "sts" && k !== "vs"), "minl3"];
     localStorage.setItem(orderKey(false), JSON.stringify(saved));
     const { headers } = renderTable();
     expect(headers().map(text)).toEqual(moved("PIR", 1));
@@ -1514,7 +1678,7 @@ describe("the remembered column order", () => {
     const user = userEvent.setup();
     await user.click(v.analysisButton());
     expect(v.reset()).toBeNull();
-    dragHeader(v.header("Min L3"), 160);
+    dragHeader(v.header("Δ L3"), 160);
     expect(v.reset()).toHaveClass("linkbtn");
     expect(v.reset()!.previousElementSibling).toHaveClass("dvp-btn");
     // The normal view has the Columns button there instead, and its order resets from the picker.
@@ -1538,10 +1702,10 @@ describe("the remembered column order", () => {
   it("forgets the saved order when a column is moved back to its default place", () => {
     const v = setUpOrder();
     dragHeader(v.header("PIR"), 160);
-    // PIR now sits third; eleven places right puts it back after Min.
+    // PIR now sits third; eleven places right puts it back after GP.
     fireEvent.keyDown(v.header("PIR").querySelector(".hint")!, { key: "ArrowRight", altKey: true });
     expect(v.headers().map(text)).toEqual(moved("PIR", 3));
-    for (let i = 3; i < 14; i++) fireEvent.keyDown(v.header("PIR").querySelector(".hint")!, { key: "ArrowRight", altKey: true });
+    for (let i = 3; i < 13; i++) fireEvent.keyDown(v.header("PIR").querySelector(".hint")!, { key: "ArrowRight", altKey: true });
     expect(v.headers().map(text)).toEqual(HEADERS);
     expect(localStorage.getItem(orderKey(false))).toBeNull();
   });
@@ -1553,13 +1717,13 @@ describe("moving a column from the keyboard", () => {
     const label = header("PIR").querySelector<HTMLElement>(".hint")!;
     label.focus();
     fireEvent.keyDown(label, { key: "ArrowLeft", altKey: true });
-    expect(headers().map(text)).toEqual(moved("PIR", 13));
+    expect(headers().map(text)).toEqual(moved("PIR", 12));
     expect(document.activeElement).toBe(label);
     fireEvent.keyDown(label, { key: "ArrowRight", altKey: true });
     fireEvent.keyDown(label, { key: "ArrowRight", altKey: true });
-    expect(headers().map(text)).toEqual(moved("PIR", 15));
+    expect(headers().map(text)).toEqual(moved("PIR", 14));
     expect(document.activeElement).toBe(label);
-    expect(JSON.parse(localStorage.getItem(orderKey(false))!)[15]).toBe("pir");
+    expect(JSON.parse(localStorage.getItem(orderKey(false))!)[14]).toBe("pir");
   });
 
   it("does nothing without Alt, past either end, or on the Player column", () => {
@@ -1567,7 +1731,7 @@ describe("moving a column from the keyboard", () => {
     const pos = header("Pos").querySelector(".hint")!;
     fireEvent.keyDown(pos, { key: "ArrowRight" });
     fireEvent.keyDown(pos, { key: "ArrowLeft", altKey: true });
-    fireEvent.keyDown(header("Starts L3").querySelector(".hint")!, { key: "ArrowRight", altKey: true });
+    fireEvent.keyDown(header("Starts").querySelector(".hint")!, { key: "ArrowRight", altKey: true });
     fireEvent.keyDown(header("Player"), { key: "ArrowRight", altKey: true });
     expect(headers().map(text)).toEqual(HEADERS);
   });
@@ -1585,18 +1749,18 @@ describe("moving a column from the keyboard", () => {
   });
 
   it("steps over hidden columns, never past the last shown one", () => {
-    // Only the ten leading columns and PIR ticked.
-    localStorage.setItem(HIDDEN_KEY, JSON.stringify(PICKABLE_KEYS.filter((k) => !LEADING_COLUMNS.includes(k) && k !== "pir")));
-    const DEFAULT_HEADERS = HEADERS.slice(0, 10);
+    // Only the fifteen leading columns and Starts ticked.
+    localStorage.setItem(HIDDEN_KEY, JSON.stringify(PICKABLE_KEYS.filter((k) => !LEADING_COLUMNS.includes(k) && k !== "sts")));
+    const DEFAULT_HEADERS = HEADERS.slice(0, 15);
     const { header, headers } = renderTable();
     const step = (label: string, key: string) => fireEvent.keyDown(header(label).querySelector(".hint")!, { key, altKey: true });
-    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS, "PIR"]);
-    step("Next game", "ArrowRight");
-    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS.slice(0, 9), "PIR", "Next game"]);
-    step("Next game", "ArrowRight");
-    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS.slice(0, 9), "PIR", "Next game"]);
-    step("PIR", "ArrowLeft");
-    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS.slice(0, 8), "PIR", "Own %", "Next game"]);
+    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS, "Starts"]);
+    step("Points", "ArrowRight");
+    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS.slice(0, 14), "Starts", "Points"]);
+    step("Points", "ArrowRight");
+    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS.slice(0, 14), "Starts", "Points"]);
+    step("Starts", "ArrowLeft");
+    expect(headers().map(text)).toEqual([...DEFAULT_HEADERS.slice(0, 13), "Starts", "PIR", "Points"]);
   });
 
   it("tells assistive technology which keys move a header", () => {
@@ -1627,9 +1791,9 @@ describe("the dashboard", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     expect(doc.querySelector("#all-players h2")?.textContent).toBe("All players");
-    // Both views' columns: 39 in the normal view and 11 more in the fantasy analysis view (Min L3 is
-    // in both; Next 5 is hidden with the predictions).
-    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(50);
+    // Both views' columns: 36 in the normal view (vs season, hidden on Season, among them) and 11
+    // more in the fantasy analysis view (Next 5 is hidden with the predictions).
+    expect(doc.querySelectorAll("#players-table thead th")).toHaveLength(47);
     expect(doc.querySelectorAll("#players-table tbody tr")).toHaveLength(sampleRows.length);
   });
 });

@@ -4,7 +4,7 @@ import { fireEvent, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { snapTail } from "@/components/ColumnSnap";
-import { HIDDEN_KEY, PHONE_HIDDEN, PHONE_HIDDEN_KEY, defaultOrder, orderKey, phoneColumns } from "@/lib/all-players";
+import { HIDDEN_KEY, PHONE_HIDDEN, PHONE_HIDDEN_KEY, defaultOrder, isWindowOnly, orderKey, phoneColumns } from "@/lib/all-players";
 import { props, renderTable } from "./all-players-helpers";
 import { text } from "./standings-helpers";
 
@@ -54,8 +54,9 @@ describe("players tables on a phone (dashboard, club roster)", () => {
 const CONSISTENCY = ["Min PIR", "Max PIR", "Spread", "Above avg"];
 
 describe("the consistency columns on a phone", () => {
-  it("are the last four columns in phone order", () => {
-    expect(phoneColumns().slice(-4).map((c) => c.label)).toEqual(CONSISTENCY);
+  it("are the last four columns in phone order but vs season, which shows only on Last 5 / Last 3", () => {
+    expect(phoneColumns().at(-1)!.key).toBe("vs");
+    expect(phoneColumns().filter((c) => !isWindowOnly(c)).slice(-4).map((c) => c.label)).toEqual(CONSISTENCY);
   });
 
   it("have no width rule of their own: no phone rule sizes a column by its place", () => {
@@ -193,7 +194,7 @@ describe("column order on a touch screen", () => {
     localStorage.setItem(orderKey(false), JSON.stringify(["name", "pir", ...order.slice(1)]));
   };
   // Pos and Club start hidden on a phone (shown under each name instead).
-  const phoneHeaders = () => phoneColumns().filter((c) => c.view !== "analysis" && !PHONE_HIDDEN.includes(c.key)).map((c) => (c.key === "cr" ? "Cr" : c.label));
+  const phoneHeaders = () => phoneColumns().filter((c) => c.view !== "analysis" && !isWindowOnly(c) && !PHONE_HIDDEN.includes(c.key)).map((c) => (c.key === "cr" ? "Cr" : c.label));
 
   it("keeps the phone column order and ignores an order saved on a desktop, offering no reset", () => {
     saveDesktopOrder();
@@ -226,7 +227,7 @@ describe("the Columns picker on a phone", () => {
   afterEach(() => localStorage.clear());
 
   /** The phone's headers for every normal-view column, in phone order. */
-  const defaultPhone = () => phoneColumns().filter((c) => c.view !== "analysis" && !PHONE_HIDDEN.includes(c.key)).map((c) => (c.key === "cr" ? "Cr" : c.label));
+  const defaultPhone = () => phoneColumns().filter((c) => c.view !== "analysis" && !isWindowOnly(c) && !PHONE_HIDDEN.includes(c.key)).map((c) => (c.key === "cr" ? "Cr" : c.label));
 
   it("opens on every column but Pos and Club in phone order, lists every column but Player in that order, and hides an unticked one", async () => {
     const v = renderTable(props(), 390);
@@ -237,14 +238,14 @@ describe("the Columns picker on a phone", () => {
     const menu = v.section().querySelector<HTMLElement>(".colpick-list")!;
     expect(menu).not.toHaveAttribute("hidden");
     const boxes = within(menu).getAllByRole("checkbox") as HTMLInputElement[];
-    const normal = phoneColumns().filter((c) => c.view !== "analysis" && c.key !== "name");
+    const normal = phoneColumns().filter((c) => c.view !== "analysis" && !isWindowOnly(c) && c.key !== "name");
     expect(boxes.map((b) => text(b.closest("label")!))).toEqual(normal.map((c) => c.label));
-    await user.click(within(menu).getByRole("checkbox", { name: "Last 5" }));
-    expect(shown()).toEqual(defaultPhone().filter((h) => h !== "Last 5"));
+    await user.click(within(menu).getByRole("checkbox", { name: "Fantasy pts/30" }));
+    expect(shown()).toEqual(defaultPhone().filter((h) => h !== "Fantasy pts/30"));
     for (const r of v.rows()) expect([...r.cells].filter((c) => !c.hidden)).toHaveLength(defaultPhone().length - 1);
     await user.click(within(menu).getByRole("checkbox", { name: "PIR" }));
     expect(shown()).not.toContain("PIR");
-    expect(JSON.parse(localStorage.getItem(PHONE_HIDDEN_KEY)!)).toEqual(["pos", "club", "f5", "pir"]);
+    expect(JSON.parse(localStorage.getItem(PHONE_HIDDEN_KEY)!)).toEqual(["pos", "club", "f30", "pir"]);
     expect(localStorage.getItem(HIDDEN_KEY)).toBeNull();
   });
 });

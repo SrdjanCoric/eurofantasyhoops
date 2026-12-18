@@ -216,14 +216,16 @@ describe("the dashboard's fixtures", () => {
 });
 
 describe("the all-players table's columns", () => {
-  const LEADING_HEADERS = ["Player", "Pos", "Club", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Own %", "Next game"];
+  const LEADING_HEADERS = [
+    "Player", "Pos", "Club", "Credits", "Fantasy pts", "Fantasy pts/cr", "Min", "Reb", "Ast", "FD", "Own %", "Next game", "GP", "PIR", "Points",
+  ];
 
-  it("leads with the ten columns it used to open on, every other column after them", () => {
+  it("leads with the fifteen columns it opens on, every other column after them", () => {
     const view = renderTable(tableProps());
-    expect(view.headers().slice(0, 10)).toEqual(LEADING_HEADERS);
-    expect(view.headers()).toContain("PIR");
-    expect(view.headers()).toContain("Starts L3");
-    expect(LEADING_COLUMNS).toHaveLength(10);
+    expect(view.headers().slice(0, 15)).toEqual(LEADING_HEADERS);
+    expect(view.headers()).toContain("Fantasy pts/30");
+    expect(view.headers()).toContain("Starts");
+    expect(LEADING_COLUMNS).toHaveLength(15);
   });
 
   it("gives fantasy points and real points different names", () => {

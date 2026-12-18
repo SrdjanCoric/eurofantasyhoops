@@ -26,18 +26,22 @@ describe("the filter bar's controls", () => {
     for (const name of ["Position", "Club", "Minimum games", "Maximum price"]) expect(picker(name)!.selectedIndex).toBe(0);
   });
 
-  it("puts the controls in the task's order, with Followed (n) last at the right end of the bar", () => {
+  it("puts the controls on two rows: the switch, Fantasy analysis and Followed at the right end, then the filters", () => {
     const { bar } = renderTable(small(2));
     const css = readFileSync(path.resolve("app", "site.css"), "utf8");
-    const controls = [...bar().querySelectorAll("input, select, button:not(.only-phone)")].map(
-      (el) => el.getAttribute("aria-label") ?? el.textContent,
-    );
-    expect(controls).toEqual([
-      "Search players by name", "Position", "Club", "Minimum games", "Maximum price", "Sort by", "Fantasy analysis",
-      "Clear filters", "☆ Followed (0)",
-    ]);
-    expect(bar().lastElementChild).toHaveClass("follow-btn");
+    const rows = [...bar().children];
+    expect(rows.map((r) => r.className)).toEqual(["frow", "frow"]);
+    const controls = (row: Element) =>
+      [...row.querySelectorAll("input, select, button:not(.only-phone)")].map((el) => el.getAttribute("aria-label") ?? el.textContent);
+    expect(controls(rows[0])).toEqual(["Season", "Last 5", "Last 3", "Fantasy analysis", "☆ Followed (0)"]);
+    expect(controls(rows[1])).toEqual(["Search players by name", "Position", "Club", "Minimum games", "Maximum price", "Sort by", "Clear filters"]);
+    expect(rows[0].lastElementChild).toHaveClass("follow-btn");
     expect(css).toContain(".follow-btn{margin-left:auto}");
+    // The search box takes the width the others leave, Sort by gives way where a language's longest
+    // sort name would not fit, and from 1024px neither row wraps.
+    expect(css).toContain("#p-filters>.frow>.pfind{flex:1 1 0;min-width:120px}");
+    expect(css).toContain("#p-filters>.frow>.sel.keep{flex:0 1 auto;min-width:0;text-overflow:ellipsis}");
+    expect(css).toContain("@media (min-width:1024px){#p-filters>.frow{flex-wrap:nowrap}}");
   });
 
   it("lists every club in the table by its fantasy abbreviation, A to Z, after Club", () => {
@@ -156,13 +160,13 @@ describe("missing values", () => {
 
 describe("the Sort by picker", () => {
   const SORTS = [
-    "Sort: fantasy points", "Sort: last 3", "Sort: last 5", "Sort: heating up (Δ L3)", "Sort: top-fifth score (FPI)",
-    "Sort: usage (USG%)", "Sort: easier next opponent", "Sort: PIR", "Sort: points", "Sort: rebounds", "Sort: assists",
-    "Sort: minutes", "Sort: TS%", "Sort: points per credit", "Sort: price",
+    "Sort: fantasy points", "Sort: rebounds", "Sort: assists", "Sort: minutes", "Sort: fouls drawn", "Sort: heating up (Δ L3)",
+    "Sort: top-fifth score (FPI)", "Sort: usage (USG%)", "Sort: easier next opponent", "Sort: PIR", "Sort: points",
+    "Sort: TS%", "Sort: points per credit", "Sort: price",
   ];
   const shownChoice = (select: HTMLSelectElement) => select.options[select.selectedIndex].textContent;
 
-  it("lists the fifteen sorts after a hidden plain Sort by, and shows Sort: fantasy points on first load", () => {
+  it("lists the fourteen sorts after a hidden plain Sort by, and shows Sort: fantasy points on first load", () => {
     const { picker } = renderTable();
     const sort = picker("Sort by")!;
     expect(optionTexts(sort)).toEqual(["Sort by", ...SORTS]);

@@ -23,6 +23,7 @@
           "credits",
           "ownership_pct",
           "games",
+          "starts",
           "fantasy_points",
           "last3",
           "last5",
@@ -119,6 +120,11 @@
             "type": "integer",
             "minimum": 1,
             "description": "Games played this season: games he was on court in."
+          },
+          "starts": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Games he started this season."
           },
           "fantasy_points": {
             "type": [
@@ -439,7 +445,254 @@
             "minimum": 0,
             "maximum": 100,
             "description": "Percentage (0 to 100) of his games played with a PIR strictly above his season average PIR; null with fewer than 5 games played. The same value as above_average_pct in the consistency block of his players/<slug>.json."
+          },
+          "window5": {
+            "$ref": "#/$defs/window",
+            "description": "His last 5 games played by tip-off, for the table's Last 5 switch. Left out when he has played 5 games or fewer: it would equal the season numbers."
+          },
+          "window3": {
+            "$ref": "#/$defs/window",
+            "description": "His last 3 games played by tip-off, for the table's Last 3 switch. Left out when he has played 3 games or fewer: it would equal the season numbers."
           }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The season row's stat fields over his last games played, computed by the same rules, rounded to the decimals the table shows (half away from zero): two for points_per_credit and points_per_shot, one for every other number. A whole number may be written without decimals.",
+      "required": [
+        "games",
+        "starts",
+        "fantasy_points",
+        "points_per_credit",
+        "fantasy_points_per_30",
+        "minutes",
+        "pir",
+        "points",
+        "rebounds",
+        "off_rebounds",
+        "def_rebounds",
+        "assists",
+        "steals",
+        "blocks",
+        "turnovers",
+        "fouls",
+        "fouls_drawn",
+        "points_per_shot",
+        "two_made",
+        "two_attempted",
+        "two_pct",
+        "three_made",
+        "three_attempted",
+        "three_pct",
+        "ft_made",
+        "ft_attempted",
+        "ft_pct",
+        "true_shooting_pct",
+        "effective_fg_pct"
+      ],
+      "properties": {
+        "games": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many games the block covers: 5 in window5, 3 in window3."
+        },
+        "starts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many of those games he started."
+        },
+        "fantasy_points": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "points_per_credit": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "fantasy_points over these games divided by credits, or null when credits is null or 0."
+        },
+        "fantasy_points_per_30": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Fantasy points over these games divided by their minutes, times 30; null under the season field's rule (below 8 games played this season) or with no minutes."
+        },
+        "minutes": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "pir": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "points": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "rebounds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "off_rebounds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "def_rebounds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "assists": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "steals": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "blocks": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "turnovers": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "fouls": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "fouls_drawn": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "points_per_shot": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, made over tried in total over these games; null with no attempt, never 0."
+        },
+        "two_made": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "two_attempted": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "two_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, made over tried in total over these games; null with no attempt, never 0."
+        },
+        "three_made": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "three_attempted": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "three_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, made over tried in total over these games; null with no attempt, never 0."
+        },
+        "ft_made": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "ft_attempted": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, per game over these games. Null when it fails its accuracy check (shown as –)."
+        },
+        "ft_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, made over tried in total over these games; null with no attempt, never 0."
+        },
+        "true_shooting_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, made over tried in total over these games; null with no attempt, never 0."
+        },
+        "effective_fg_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "As the season field, made over tried in total over these games; null with no attempt, never 0."
         }
       }
     }

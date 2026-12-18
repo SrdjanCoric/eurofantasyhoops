@@ -15,14 +15,18 @@ import { useTipoffZone } from "@/components/TipoffTime";
 import {
   FIRST_SORT,
   PICKABLE_KEYS,
+  WINDOW_GAMES,
   cellText,
   columnHelp,
   defaultOrder,
   firstDirection,
+  fitSort,
   forgetPickedColumns,
+  gamesFromAddress,
   isNumberColumn,
   inView,
   isShown,
+  isWindowOnly,
   moveColumn,
   nextGameText,
   phoneColumns,
@@ -32,6 +36,7 @@ import {
   sameOrder,
   saveHidden,
   saveOrder,
+  searchWithGames,
   sortFromAddress,
   sortRows,
   stepColumn,
@@ -41,6 +46,7 @@ import {
   type Chip,
   type Column,
   type ColumnKey,
+  type GamesWindow,
   type Sort,
   type TableRow,
 } from "@/lib/all-players";
@@ -61,11 +67,13 @@ type Star = { on: boolean; toggle: () => void };
 
 /**
  * The name cell: star, photo, linked name, the small-sample tag and at most one injury-status tag.
- * With `sub` (a phone with Pos or Club hidden) his position and club sit in a small line under the
- * name, as in the price table.
+ * On Last 5 / Last 3 a "3 games" tag takes the small-sample tag's place for a player with fewer
+ * games than that, who is averaged over the games he has. With `sub` (a phone with Pos or Club
+ * hidden) his position and club sit in a small line under the name, as in the price table.
  */
-function PlayerCell({ row, star, sub }: { row: TableRow; star: Star; sub: boolean }) {
+function PlayerCell({ row, star, sub, over }: { row: TableRow; star: Star; sub: boolean; over: GamesWindow }) {
   const pill = row.status ? statusPill(row.status) : null;
+  const few = over !== "season" && row.data.games < WINDOW_GAMES[over];
   return (
     <td>
       <span className="who">
@@ -75,7 +83,9 @@ function PlayerCell({ row, star, sub }: { row: TableRow; star: Star; sub: boolea
         <PlayerPhoto name={row.name} src={row.photo} />
         <a href={row.href}>{row.name}</a>
         {sub && <span className="sub">{row.position ? t("prices.sub", { first: row.position, second: row.abbr }) : row.abbr}</span>}
-        {row.data.small_sample && <span className="tag-small">{t("players.smallSample")}</span>}
+        {over === "season"
+          ? row.data.small_sample && <span className="tag-small">{t("players.smallSample")}</span>
+          : few && <span className="tag-small">{t("players.windowGames", { count: row.data.games })}</span>}
         {pill && <span className={`pill ${pill.style}`} title={row.statusHint ?? undefined}>{pill.label}</span>}
       </span>
     </td>
@@ -95,11 +105,21 @@ function Chips({ chips }: { chips: Chip[] }) {
   );
 }
 
-type CellProps = { column: Column; row: TableRow; zone: string | undefined; star: Star; hidden: boolean; sorted: boolean; sub: boolean };
+type CellProps = {
+  column: Column;
+  row: TableRow;
+  zone: string | undefined;
+  star: Star;
+  hidden: boolean;
+  sorted: boolean;
+  sub: boolean;
+  /** The games the switch shows. */
+  over: GamesWindow;
+};
 
 /** A cell; the sorted column's number cells carry the tint (`hi`) that goes with its heading's arrow. */
-function Cell({ column, row, zone, star, hidden, sorted, sub }: CellProps) {
-  if (column.key === "name") return <PlayerCell row={row} star={star} sub={sub} />;
+function Cell({ column, row, zone, star, hidden, sorted, sub, over }: CellProps) {
+  if (column.key === "name") return <PlayerCell row={row} star={star} sub={sub} over={over} />;
   if (column.key === "next")
     return (
       <td hidden={hidden} className="nextg">
@@ -124,12 +144,12 @@ function Cell({ column, row, zone, star, hidden, sorted, sub }: CellProps) {
       </td>
     );
   if (!isNumberColumn(column)) return null;
-  const shown = cellText(column, row);
+  const shown = cellText(column, row, over);
   const className = sorted ? "hi" : undefined;
   if (column.format === "signed")
     return (
       <td hidden={hidden} className={className}>
-        <span className={tone(column, row)}>{shown}</span>
+        <span className={tone(column, row, over)}>{shown}</span>
       </td>
     );
   if (sorted)
@@ -153,13 +173,14 @@ type PickerProps = {
   hidden: ReadonlySet<ColumnKey>;
   onToggle: (key: ColumnKey) => void;
   onReset: () => void;
+  over: GamesWindow;
 };
 
 /**
  * The "Columns" button and its menu: a checkbox per normal-view column but Player, in the table's
  * order, and "Reset columns". Closes on a second press, Escape, or a click outside it.
  */
-function ColumnPicker({ columns, hidden, onToggle, onReset }: PickerProps) {
+function ColumnPicker({ columns, hidden, onToggle, onReset, over }: PickerProps) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -206,7 +227,7 @@ function ColumnPicker({ columns, hidden, onToggle, onReset }: PickerProps) {
           {columns.map((c) => (
             <label key={c.key}>
               <input type="checkbox" checked={!hidden.has(c.key)} onChange={() => onToggle(c.key)} />
-              <Hint text={columnHelp(c)} control>
+              <Hint text={columnHelp(c, over)} control>
                 {c.label}
               </Hint>
             </label>
@@ -236,12 +257,28 @@ function AnalysisNote({ hidden }: { hidden: boolean }) {
   );
 }
 
+/**
+ * The line above the table on Last 5 / Last 3, and while Fantasy analysis holds the switch on
+ * Season: what the numbers cover.
+ */
+function WindowNote({ over, locked }: { over: GamesWindow; locked: boolean }) {
+  if (locked) return <p className="l5note">{t("players.windowLocked")}</p>;
+  if (over === "season") return null;
+  return (
+    <p className="l5note">
+      <TextParts parts={textParts("players.windowNote", { games: <b>{t("players.windowNoteGames", { count: WINDOW_GAMES[over] })}</b> })} />
+    </p>
+  );
+}
+
 const DVP_HASH = "#p-dvp";
 
 /**
  * The dashboard's "All players" section: one row per player with his season numbers, sortable by
  * any column. The built page holds the first-load order; `?sort=` in the address is read after
- * load. The filter bar hides the rows that fail a chosen filter; followed players are read from
+ * load. The Season / Last 5 / Last 3 switch in the filter bar picks the games every stat column
+ * covers; the page is built on Season and `?games=last5` or `?games=last3` is read after load, and
+ * written (no reload) when the switch is pressed. The filter bar hides the rows that fail a chosen filter; followed players are read from
  * the visitor's browser after load, and from his account once it is read when he is signed in. On a phone the leading columns change order and 30 of the
  * rows that pass show until "Show all" is tapped. The "Defence vs position" button swaps the players
  * table and the filter bar for the clubs table; the page opens on the players unless the address
@@ -265,6 +302,10 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   const [showAll, setShowAll] = useState(false);
   const [dvp, setDvp] = useState(false);
   const [analysis, setAnalysis] = useState(false);
+  // The switch's choice; Fantasy analysis shows Season while it is on and gives the choice back after.
+  const [games, setGames] = useState<GamesWindow>("season");
+  const over = analysis ? "season" : games;
+  const windowed = over !== "season";
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   // Each view's desktop column order: the default in the built page, the visitor's own after load.
   const [orders, setOrders] = useState(() => ({ stats: defaultOrder(false), analysis: defaultOrder(true) }));
@@ -326,7 +367,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   const orderChanged = !sameOrder(viewOrder, defaultOrder(analysis));
   useHeaderDrag(box, !phone, (key, before) => reorder(moveColumn(viewOrder, key, before)));
   const movable = (key: ColumnKey) => !phone && key !== viewOrder[0] && viewOrder.includes(key);
-  const shown = (c: Column) => isShown(c, analysis, sort.key, hidden);
+  const shown = (c: Column) => isShown(c, analysis, sort.key, hidden, windowed);
   const stepKey = (key: ColumnKey) => (e: KeyboardEvent) => {
     if (!e.altKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
     // Alt+← is the browser's Back.
@@ -336,13 +377,31 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   };
 
   useEffect(() => {
+    const askedGames = gamesFromAddress(window.location.search);
     const asked = sortFromAddress(window.location.search);
-    if (!asked) return;
-    setSort(asked);
-    setOrder(sortRows(rows, asked));
+    if (!asked && askedGames === "season") return;
+    const next = fitSort(asked ?? FIRST_SORT, askedGames);
+    setGames(askedGames);
+    setSort(next);
+    setOrder(sortRows(rows, next, askedGames));
     // Read the screen now: this runs in the pass that takes over the built page, where usePhone is still false.
-    tick(asked.key, isPhoneNow());
+    if (asked) tick(next.key, isPhoneNow());
   }, [rows]);
+
+  // The table on other games: the same sort over the new numbers, or Fantasy pts where the sorted
+  // column does not belong there (see fitSort).
+  const showGames = (next: GamesWindow) => {
+    const fitted = fitSort(sort, next);
+    setSort(fitted);
+    setOrder((current) => sortRows(current, fitted, next));
+  };
+  const pressGames = (next: GamesWindow) => {
+    if (next === games) return;
+    setGames(next);
+    showGames(next);
+    const { pathname, search, hash } = window.location;
+    window.history.replaceState(window.history.state, "", pathname + searchWithGames(search, next) + hash);
+  };
 
   // A sort that lands on an unticked column ticks it, so the Columns menu and the table agree. The
   // update reads the latest choice, so it also holds for ?sort= read in the same pass as the choice.
@@ -357,7 +416,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
     });
   const sortBy = (next: Sort) => {
     setSort(next);
-    setOrder((current) => sortRows(current, next));
+    setOrder((current) => sortRows(current, next, over));
     tick(next.key);
   };
 
@@ -391,7 +450,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
     const isFirst = sort.key === FIRST_SORT.key && sort.direction === FIRST_SORT.direction;
     if (next.has(sort.key) && !isFirst) {
       setSort(FIRST_SORT);
-      setOrder((current) => sortRows(current, FIRST_SORT));
+      setOrder((current) => sortRows(current, FIRST_SORT, over));
     }
     setHidden(() => next);
     saveHidden([...next], phone);
@@ -407,12 +466,15 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   };
 
   const pressAnalysis = () => {
-    setAnalysis(dvp || !analysis);
+    const next = dvp || !analysis;
+    setAnalysis(next);
+    if (next !== analysis) showGames(next ? "season" : games);
     leaveDvp();
   };
 
   const columns = phone ? phoneColumns() : tableColumns(viewOrder);
-  const pickable = columns.filter((c) => PICKABLE_KEYS.includes(c.key));
+  // vs season is offered only while it can show.
+  const pickable = columns.filter((c) => PICKABLE_KEYS.includes(c.key) && (windowed || !isWindowOnly(c)));
   // On a phone, position and club go under the name while either column is hidden.
   const sub = phone && !analysis && (hidden.has("pos") || hidden.has("club"));
   // A sorted column from the other view is shown as an extra one (see isShown).
@@ -428,7 +490,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
         filters={filters}
         onChange={setFilters}
         clubs={clubs}
-        sort={sortChoice(sort)}
+        sort={sortChoice(sort, over)}
         onSort={(key) => {
           reveal.current = true;
           sortBy({ key, direction: "descending" });
@@ -436,6 +498,8 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
         followed={followedInTable}
         analysis={analysis}
         onAnalysis={pressAnalysis}
+        games={games}
+        onGames={pressGames}
         hidden={dvp}
       />
       <div className="rowbar players-head">
@@ -449,7 +513,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
             <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
           </svg>
         </button>
-        {!dvp && !analysis && <ColumnPicker columns={pickable} hidden={hidden} onToggle={toggleColumn} onReset={resetColumns} />}
+        {!dvp && !analysis && <ColumnPicker columns={pickable} hidden={hidden} onToggle={toggleColumn} onReset={resetColumns} over={over} />}
         {!dvp && analysis && !phone && orderChanged && (
           <button type="button" className="linkbtn col-reset" onClick={resetOrder}>
             {t("players.resetOrder")}
@@ -457,6 +521,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
         )}
       </div>
       <div id="p-players" hidden={dvp}>
+        <WindowNote over={over} locked={analysis && games !== "season"} />
         {SHOW_PREDICTIONS && <AnalysisNote hidden={!analysis} />}
         <div className="card flush">
           <div className="tw scroll players-scroll" ref={box} tabIndex={0} role="region" aria-label={t("players.title")}>
@@ -493,9 +558,14 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                         onKeyDown: stepKey(c.key),
                       })}
                     >
-                      <Hint text={columnHelp(c)} sortable>
+                      <Hint text={columnHelp(c, over)} sortable>
                         {phone && c.key === "cr" ? t("players.crShort") : c.label}
                       </Hint>
+                      {c.key === "name" && windowed && (
+                        <span className="l5" title={t("players.windowShortTitle", { count: WINDOW_GAMES[over] })}>
+                          {t("players.windowShort", { count: WINDOW_GAMES[over] })}
+                        </span>
+                      )}
                     </th>
                   ))}
                 </tr>
@@ -512,6 +582,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
                         hidden={!shown(c)}
                         sorted={sort.key === c.key}
                         sub={sub}
+                        over={over}
                         star={{ on: followed.has(r.code), toggle: () => toggleFollow(r.code) }}
                       />
                     ))}

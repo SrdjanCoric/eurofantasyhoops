@@ -448,7 +448,11 @@ def _object_schemas(schema):
 
 
 #: Objects each schema describes, when not the file and its list entries.
-OBJECT_SCHEMAS = {"box-score.schema.json": 4, "club-pages.schema.json": 10, "defence-vs-position.schema.json": 6, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 16, "injury-page.schema.json": 3, "leaders.schema.json": 5, "match-clubs.schema.json": 7, "matches.schema.json": 7, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 6, "meta.schema.json": 1, "news.schema.json": 15, "player-difficulty.schema.json": 3, "rising-minutes.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-pages.schema.json": 4, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
+OBJECT_SCHEMAS = {"all-players.schema.json": 3, "box-score.schema.json": 4, "club-pages.schema.json": 10, "defence-vs-position.schema.json": 6, "player.schema.json": 27, "difficulty.schema.json": 6, "domestic.schema.json": 9, "head-to-head.schema.json": 6, "injuries.schema.json": 16, "injury-page.schema.json": 3, "leaders.schema.json": 5, "match-clubs.schema.json": 7, "matches.schema.json": 7, "member/compare.schema.json": 5, "member/prices.schema.json": 6, "member/onoff.schema.json": 5, "member/projections.schema.json": 3, "member/shots.schema.json": 6, "meta.schema.json": 1, "news.schema.json": 15, "player-difficulty.schema.json": 3, "rising-minutes.schema.json": 3, "round-awards.schema.json": 3, "round-cards.schema.json": 5, "round-pages.schema.json": 4, "member/round-picks.schema.json": 4, "round-preview.schema.json": 6, "standings.schema.json": 6, "team-advanced.schema.json": 3, "team-ratings.schema.json": 3}
+
+# Fields a row may leave out: a player's last-5 and last-3 blocks are left out when they would only
+# repeat his season numbers.
+OPTIONAL_FIELDS = {"all-players.schema.json": {"window5", "window3"}}
 
 
 def test_there_is_one_strict_draft_2020_12_schema_per_file():
@@ -473,7 +477,8 @@ def test_there_is_one_strict_draft_2020_12_schema_per_file():
                 assert "properties" not in obj and isinstance(obj["additionalProperties"], dict), path.name
                 continue
             assert obj["additionalProperties"] is False, path.name
-            assert sorted(obj["required"]) == sorted(obj["properties"]), path.name
+            optional = OPTIONAL_FIELDS.get(name, set()) & set(obj["properties"])
+            assert sorted(obj["required"]) == sorted(set(obj["properties"]) - optional), path.name
 
 
 def test_every_schema_has_its_row_in_the_schema_folders_readme():

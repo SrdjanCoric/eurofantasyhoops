@@ -201,7 +201,7 @@ describe("every header, footer and dashboard text comes from the text list", () 
 
   it("takes the players table's Columns picker and Reset column order button from the list", async () => {
     const user = userEvent.setup();
-    localStorage.setItem(orderKey(true), JSON.stringify(["name", "minl3", "pos"]));
+    localStorage.setItem(orderKey(true), JSON.stringify(["name", "dl3", "pos"]));
     vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 404 })));
     try {
       const { container } = render(createElement(page.default));

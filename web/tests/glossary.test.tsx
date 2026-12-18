@@ -15,14 +15,14 @@ const OWN = "FPI and the hit rates are Euro Fantasy Hoops' own measures.";
 const GROUPS: [string, string[]][] = [
   [
     "Fantasy and price",
-    ["Pos", "Credits", "Fantasy pts", "Last 3", "Last 5", "Fantasy pts/cr", "Last 5 pts/cr", "Fantasy pts/30", "Own %", "Next game", "Out, Doubtful, Game-time decision"],
+    ["Pos", "Credits", "Fantasy pts", "Fantasy pts/cr", "Fantasy pts/30", "vs season", "Own %", "Next game", "Out, Doubtful, Game-time decision"],
   ],
   [
     "Box score, per game",
-    ["GP", "Min", "PIR", "Points", "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD", "Starts L3"],
+    ["GP", "Min", "PIR", "Points", "Reb", "OReb", "DReb", "Ast", "Stl", "Blk", "TO", "PF", "FD", "Starts"],
   ],
   ["Shooting", ["PPS", "2PM", "2PA", "2P%", "3PM", "3PA", "3P%", "FTM", "FTA", "FT%", "TS%", "eFG%"]],
-  ["Fantasy analysis view", ["Opp D", "Min L3", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×", "Min PIR", "Max PIR", "Spread", "Above avg"]],
+  ["Fantasy analysis view", ["Opp D", "Δ L3", "FPI", "USG%", "Diff", "Hit 1×", "Hit 1.5×", "Min PIR", "Max PIR", "Spread", "Above avg"]],
 ];
 
 /** The words each entry must carry (compared without capitals), from the task's "must say" lists. */
@@ -30,10 +30,8 @@ const MUST_SAY: Record<string, string[]> = {
   Pos: ["position", "g guard", "f forward", "c center", "fantasy game's position where it has one"],
   Credits: ["costs in the fantasy game"],
   "Fantasy pts": ["fantasy points per game", "the fantasy game's own score"],
-  "Last 3": ["fantasy points per game", "last three games played"],
-  "Last 5": ["last five games played"],
   "Fantasy pts/cr": ["fantasy points for each credit"],
-  "Last 5 pts/cr": ["last five games played", "for each credit he costs now"],
+  "vs season": ["on last 5 and last 3 only", "minus his season average"],
   "Fantasy pts/30": ["every 30 minutes on court", "from 8 games played"],
   "Own %": ["share of fantasy squads", "this round"],
   "Next game": ["next opponent", "@ means away", "the day it plays", "squads lock day by day"],
@@ -51,7 +49,7 @@ const MUST_SAY: Record<string, string[]> = {
   TO: ["turnovers", "fewer is better"],
   PF: ["fouls he committed", "fewer is better"],
   FD: ["fouls drawn", "add to pir", "free-throw line"],
-  "Starts L3": ["of his last three games he started"],
+  Starts: ["games he started", "last 5 or last 3 games played"],
   PPS: ["points per shot from the field", "three-point shooter with an inside scorer"],
   "2PM": ["two-point shots made"],
   "2PA": ["two-point shots tried"],
@@ -65,7 +63,6 @@ const MUST_SAY: Record<string, string[]> = {
   "TS%": ["true shooting", "twos, threes and free throws together"],
   "eFG%": ["field-goal percentage", "a three counts as one and a half twos"],
   "Opp D": ["regular player (10 minutes or more) at his position", "next opponent", "lower means a harder game"],
-  "Min L3": ["minutes per game over his last three games"],
   "Δ L3": ["last-three fantasy points minus his season average", "plus means he is heating up"],
   FPI: ["top-fifth score", "beaten in about one game out of five", "not his highest score"],
   "USG%": ["usage", "share of his club's attacks", "his shot, free throws or turnover", "while he is on court"],
@@ -143,7 +140,7 @@ describe("the Glossary block", () => {
     const lists = [...g.querySelectorAll("dl")];
     expect(lists.map((dl) => [...dl.querySelectorAll("dt")].map(text))).toEqual(GROUPS.map(([, names]) => names));
     for (const [i, dl] of lists.entries()) expect(dl.previousElementSibling).toBe(g.querySelectorAll("h3")[i]);
-    expect(v.entries()).toHaveLength(49);
+    expect(v.entries()).toHaveLength(46);
     expect(text(g.lastElementChild!)).toBe(OWN);
     expect(g.lastElementChild!.previousElementSibling).toBe(lists[3]);
   });
@@ -157,7 +154,7 @@ describe("the Glossary block", () => {
       const sentence = [...dd.childNodes].filter((n) => n.nodeName !== "CODE").map((n) => n.textContent).join("");
       expect(sentence.split(/[.!?](\s|$)/).filter((s) => s.trim()).length, name).toBeLessThanOrEqual(2);
     }
-    expect(Object.keys(MUST_SAY)).toHaveLength(49);
+    expect(Object.keys(MUST_SAY)).toHaveLength(46);
   });
 
   it("words FPI as a measured score, never a ceiling or a best case", () => {
@@ -193,7 +190,7 @@ describe("the Glossary block", () => {
     expect(shown(v.glossary())).toBe(false);
   });
 
-  it("is in the built page, closed, after the players table, with 49 entries and works without JavaScript", () => {
+  it("is in the built page, closed, after the players table, with 46 entries and works without JavaScript", () => {
     const html = renderToStaticMarkup(<AllPlayers />);
     const doc = new DOMParser().parseFromString(`<main>${html}</main>`, "text/html");
     const g = doc.querySelector("details.gloss")!;
@@ -201,7 +198,7 @@ describe("the Glossary block", () => {
     expect(g.hasAttribute("open")).toBe(false);
     expect(g.firstElementChild!.tagName).toBe("SUMMARY");
     expect(doc.querySelector("#players-table")!.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(g.querySelectorAll("dl > div")).toHaveLength(49);
+    expect(g.querySelectorAll("dl > div")).toHaveLength(46);
   });
 });
 
@@ -210,7 +207,7 @@ describe("no drift between the table and the glossary", () => {
     const v = renderGlossary();
     const names = new Set(v.entries().map((e) => text(e.querySelector("dt")!)));
     const headers = v.headers().map(text).filter((h) => !["Player", "Club"].includes(h));
-    expect(headers).toHaveLength(48);
+    expect(headers).toHaveLength(45);
     expect(headers.filter((h) => !names.has(h))).toEqual([]);
   });
 });

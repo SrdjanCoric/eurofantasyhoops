@@ -37,7 +37,7 @@ from datetime import date
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Sequence
 
-from . import box_scores, fantasy_analysis, injury_list, injury_page, news_feed, ranking, value_board
+from . import all_players, box_scores, fantasy_analysis, injury_list, injury_page, news_feed, ranking, value_board
 from .defence_vs_position import FIELDS as POSITION_FIELDS
 from .defence_vs_position import LAST_GAMES as DEFENCE_LAST_GAMES
 from .gamelog import Line, TeamTotal
@@ -592,6 +592,13 @@ def averages(ex: _Export) -> Outcome:
             compare(f"{where} {key}", row, key, _average(his, number))
         for key in ("last3", "last5"):
             compare(f"{where} {key}", row, key, _average(_windows(his)[key], _ROW_NUMBER["fantasy_points"]))
+        # The Last 5 / Last 3 blocks, rounded to what the table shows, so within the same half a tenth.
+        for field, size in all_players.WINDOWS.items():
+            block = row.get(field)
+            if block is None:
+                continue
+            for key, number in _ROW_NUMBER.items():
+                compare(f"{where} {field}.{key}", block, key, _average(his[-size:], number))
     for code in sorted(ex.players):
         player_file = ex.player_file(code)
         his = rows.get(code, [])
@@ -633,6 +640,7 @@ def per_credit(ex: _Export) -> Outcome:
     """Season per credit is the season average over current credits, last-5 per credit the last-5
     average over current credits; the player page shows the same ratio."""
     out = Outcome(PER_CREDIT)
+    rows = ex.rows()
 
     def compare(item: str, target: dict, key: str, points: float | None, credits: float | None) -> None:
         if points is None and target[key] is not None:
@@ -650,6 +658,15 @@ def per_credit(ex: _Export) -> Outcome:
         compare(f"all-players.json {row['code']} points_per_credit", row, "points_per_credit", row["fantasy_points"],
                 credits)
         compare(f"all-players.json {row['code']} last5_per_credit", row, "last5_per_credit", row["last5"], credits)
+        his = rows.get(row["code"], [])
+        for field, size in all_players.WINDOWS.items():
+            block = row.get(field)
+            if block is None:
+                continue
+            # Against the unrounded average: the block's own fantasy points are rounded to a tenth.
+            points = _average(his[-size:], _ROW_NUMBER["fantasy_points"]) if block["fantasy_points"] is not None else None
+            compare(f"all-players.json {row['code']} {field}.points_per_credit", block, "points_per_credit",
+                    None if points is HIDDEN else points, credits)
         player_file = ex.player_file(row["code"])
         if player_file is not None:
             block = player_file["fantasy_points"]
