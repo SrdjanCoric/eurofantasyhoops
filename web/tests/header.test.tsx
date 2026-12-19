@@ -145,18 +145,18 @@ describe("site header", () => {
   });
 });
 
-describe("Buy me a coffee button", () => {
+describe("Support the site button", () => {
   const css = readFileSync(path.resolve("app", "site.css"), "utf8");
 
   it("links to the Ko-fi page in a new tab, with a cup and the label, right of the season chip and left of the X link", () => {
     const { container } = render(<SiteHeader season="E2026" />);
-    const tip = screen.getByRole("link", { name: "Buy me a coffee" });
+    const tip = screen.getByRole("link", { name: "Support the site" });
     expect(tip).toHaveAttribute("href", "https://eurofantasyhoops.com/kofi");
     expect(tip).toHaveAttribute("target", "_blank");
     expect(tip).toHaveAttribute("rel", "noopener");
     expect(tip).toHaveClass("tipbtn", "tip-hdr");
     expect(tip.querySelector("svg.cup")).toHaveAttribute("aria-hidden", "true");
-    expect(tip.querySelector(".lbl")).toHaveTextContent(/^Buy me a coffee$/);
+    expect(tip.querySelector(".lbl")).toHaveTextContent(/^Support the site$/);
     expect(tip.parentElement!.previousElementSibling).toHaveClass("season");
     expect(tip.nextElementSibling).toHaveAccessibleName("Euro Fantasy Hoops on X");
     expect(container.querySelector("script, iframe")).toBeNull();
@@ -167,9 +167,15 @@ describe("Buy me a coffee button", () => {
     expect(css).not.toMatch(/\.season\{font-size:0/);
   });
 
+  it("shows only the words on a wider screen, with the button's look unchanged", () => {
+    expect(css).toMatch(/(?:^|\n)\.tip-hdr \.cup\{display:none\}/);
+    expect(css).toMatch(/(?:^|\n)\.tipbtn\{[^}]*height:40px[^}]*color:var\(--accent-text\)[^}]*background:color-mix\(in srgb,var\(--accent\) 13%,var\(--card\)\)/);
+  });
+
   it("shows the cup alone on a phone, keeping the label for screen readers", () => {
-    const phone = css.match(/\/\* phones: the coffee button[^]*?@media \(max-width:720px\)\{([^@]*)\}/)![1];
+    const phone = css.match(/\/\* phones: the support button[^]*?@media \(max-width:720px\)\{([^@]*)\}/)![1];
     expect(phone).toContain(".tip-hdr{width:40px;padding:0;border-radius:12px}");
+    expect(phone).toContain(".tip-hdr .cup{display:block;");
     expect(phone).toContain(".tip-hdr .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}");
     expect(phone).not.toMatch(/\.lbl\{display:none/);
   });

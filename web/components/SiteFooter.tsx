@@ -3,7 +3,7 @@ import { SUPPORT_URL, X_HANDLE, X_URL, YOUTUBE_URL } from "@/lib/social";
 import { RSS_PATH } from "@/lib/news-rss";
 import { SITE_NAME } from "@/lib/page-meta";
 import { t, textParts } from "@/lib/text";
-import { BallIcon, CupIcon, RssIcon, XIcon, YouTubeIcon } from "./icons";
+import { BallIcon, RssIcon, XIcon, YouTubeIcon } from "./icons";
 import TextParts from "./TextParts";
 import { localPath } from "@/lib/language";
 
@@ -37,15 +37,11 @@ export default function SiteFooter() {
   return (
     <footer className="footer">
       <div className="tip-card">
-        <span className="tip-ic">
-          <CupIcon />
-        </span>
         <p className="tip-tx">
           <TextParts parts={textParts("footer.tip", { lead: <b>{t("footer.tipLead")}</b> })} />
         </p>
         <a className="tipbtn" href={SUPPORT_URL} target="_blank" rel="noopener">
-          <CupIcon />
-          <span>{t("site.coffee")}</span>
+          <span>{t("site.support")}</span>
         </a>
       </div>
       <div>

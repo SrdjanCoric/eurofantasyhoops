@@ -1,12 +1,11 @@
 // The short labels every language shows in English, as the owner asked: every table and column
-// header (and the glossary's names for them, which are the same labels), and the Buy me a coffee
-// button. Sentences, explanations, buttons, headings and menus are translated. Imported by modules
+// header (and the glossary's names for them, which are the same labels). Sentences, explanations, buttons, headings and menus are translated. Imported by modules
 // the build scripts run under Node, so it imports only types.
 import type { TextKey } from "./text.ts";
 
 /** Keys whose text stays exactly as English writes it in every language. */
 export const ENGLISH_LABELS: readonly TextKey[] = [
-  "site.coffee", "standings.team", "standings.form", "standings.homeCol", "standings.awayCol",
+  "standings.team", "standings.form", "standings.homeCol", "standings.awayCol",
   "standings.streak", "defence.club", "defence.rank", "defence.scored", "defence.allowed", "defence.guards",
   "defence.forwards", "defence.centers", "players.crShort", "col.name", "col.club", "col.cr", "col.fpt",
   "col.val", "col.vs", "col.f30", "col.own", "col.next", "col.sched", "col.odb",

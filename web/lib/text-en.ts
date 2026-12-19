@@ -9,7 +9,8 @@ export const EN = {
   // The whole site
   "meta.titled": "{title} | {site}",
   "site.tagline": "Stats, form, prices and injuries for EuroLeague fantasy managers. Updated after every game.",
-  "site.coffee": "Buy me a coffee",
+  "site.support": "Support the site",
+  "site.supportLine": "Did this help your team? {link}.",
   "round.short": "R{round}",
   "games.min": { one: "min {count} game", other: "min {count} games" },
   // A number of games after a word such as "in" or "missed" ("in 3 games"): Greek writes it in the accusative.
@@ -49,7 +50,7 @@ export const EN = {
 
   // Footer
   "footer.tipLead": "Free, no ads, made by one fan.",
-  "footer.tip": "{lead} If the site helps your fantasy team, you can say thanks with a coffee.",
+  "footer.tip": "{lead} Support the site to help keep it that way.",
   "footer.followX": "Follow {handle} on X",
   "footer.youtube": "Watch {handle} on YouTube",
   "footer.rss": "Status changes feed (RSS)",

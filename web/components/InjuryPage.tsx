@@ -8,6 +8,7 @@ import InjuryFilterRow from "@/components/InjuryFilterRow";
 import InjuryNote from "@/components/InjuryNote";
 import NewsChanges from "@/components/NewsChanges";
 import PlayerPhoto from "@/components/PlayerPhoto";
+import SupportLine from "@/components/SupportLine";
 import { nameKey } from "@/lib/all-players";
 import { STATUSES } from "@/lib/injury-card";
 import {
@@ -349,6 +350,8 @@ export default function InjuryPage({ main, collapsed, counts, updatedAt, statuse
       )}
 
       <NewsChanges feed={feed} lookups={news.lookups} now={now} hidden={!changesTab} />
+
+      <SupportLine />
 
       <CollapsibleSection id="inj-statuses" starts="closed" summary={statusesSummary} title={t("injuries.meanings")} titleClassName="ct" headClassName="ch" className="card">
         <p className="small muted inj-rule">{LIST_RULE}</p>

@@ -13,7 +13,8 @@ export const ES = {
   // The whole site
   "meta.titled": "{title} | {site}",
   "site.tagline": "Estadísticas, forma, precios y lesiones para los mánagers del fantasy de la EuroLeague. Se actualiza después de cada partido.",
-  "site.coffee": "Buy me a coffee",
+  "site.support": "Apoya la web",
+  "site.supportLine": "¿Te ha ayudado con tu equipo? {link}.",
   "round.short": "J{round}",
   "games.min": { one: "mín. {count} partido", other: "mín. {count} partidos" },
   "games.object": { one: "{count} partido", other: "{count} partidos" },
@@ -52,7 +53,7 @@ export const ES = {
 
   // Footer
   "footer.tipLead": "Gratis, sin anuncios, hecha por un aficionado.",
-  "footer.tip": "{lead} Si la web ayuda a tu equipo fantasy, puedes darme las gracias con un café.",
+  "footer.tip": "{lead} Apoya la web para que siga así.",
   "footer.followX": "Sigue a {handle} en X",
   "footer.youtube": "Mira {handle} en YouTube",
   "footer.rss": "Feed de cambios de estado (RSS)",

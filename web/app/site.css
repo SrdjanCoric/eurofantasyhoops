@@ -61,7 +61,7 @@ a[href],button:not(:disabled),summary,select,label:has(>input[type=checkbox]),[r
    sign-in button, which is off while accounts are: add one auto column to each grid below to bring it back).
    From 1440px everything sits on one row, pills in the middle, the search box at its full 230px
    (its track gives up a pixel for each pixel of window below about 1482px, to make room for the
-   "Buy me a coffee" button). From 721px to 1439px (tablets and laptops) the pills take a full-width
+   "Support the site" button). From 721px to 1439px (tablets and laptops) the pills take a full-width
    row of their own under the brand and search, as on a phone, with room to breathe above them;
    the season chip keeps its words there, and steps aside below 861px rather than shrink to a bare icon. */
 .masthead>.topbar{display:contents}
@@ -1976,14 +1976,15 @@ svg.chart .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
 .ft-follow .fl-ic svg,.follow .fl-ic svg{width:13px;height:13px}
 @media (max-width:720px){.footer .ft-follow a{padding:8px 0}}
 
-/* ================= "Buy me a coffee" link (header and footer), as in the approved mock-up =================
-   A plain link to the Ko-fi page: no widget, no script. */
+/* ================= "Support the site" link (header and footer) =================
+   A plain link to the Ko-fi page: no widget, no script. Words only, except in the phone header,
+   which has room for nothing but the coffee cup. */
 .cup{width:17px;height:17px;flex:none;overflow:visible}
 .cup .steam{transition:transform .35s ease,opacity .35s ease;opacity:.75}
 a:focus-visible>.cup .steam{transform:translateY(-1.5px);opacity:1}
 @media (hover:hover){a:hover>.cup .steam{transform:translateY(-1.5px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.cup .steam{transition:none}}
-.tipbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 14px 0 12px;border-radius:14px;
+.tipbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 14px;border-radius:14px;
   font-size:var(--fs-row);font-weight:700;white-space:nowrap;color:var(--accent-text);
   background:color-mix(in srgb,var(--accent) 13%,var(--card));
   box-shadow:var(--sh-cell),inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent);
@@ -1999,11 +2000,12 @@ html[data-mode=light] .tipbtn:focus-visible{background:linear-gradient(135deg,va
 @media (min-width:721px) and (max-width:860px){
   .topbar .season{display:none}
 }
-/* phones: the coffee button drops its words and becomes a cup button, the same size as its neighbours */
+.tip-hdr .cup{display:none}
+/* phones: the support button drops its words and becomes a cup button, the same size as its neighbours */
 @media (max-width:720px){
   .tip-hdr{width:40px;padding:0;border-radius:12px}
   .tip-hdr .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .tip-hdr .cup{width:18px;height:18px}
+  .tip-hdr .cup{display:block;width:18px;height:18px}
   .hdr-acts{gap:6px}
   .masthead>.topbar{gap:6px}
 }
@@ -2011,19 +2013,30 @@ html[data-mode=light] .tipbtn:focus-visible{background:linear-gradient(135deg,va
 @media (max-width:340px){.topbar .xbtn{display:none}}
 
 /* The footer card: plain card colour, no tint. The footer's links are blocks, so the button
-   restates its own flex box, which keeps the cup and the label centred together. */
+   restates its own flex box, which keeps the label centred. */
 .footer .tip-card{grid-column:1/-1;display:flex;align-items:center;gap:13px;padding:11px 12px 11px 14px;border-radius:18px;background:var(--card);box-shadow:var(--sh-cell)}
-.tip-card .tip-ic{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--tile);box-shadow:var(--sh-chip);color:var(--accent-text)}
-.tip-card .tip-ic .cup{width:19px;height:19px}
 .tip-card .tip-tx{flex:1;min-width:0;margin:0;font-size:var(--fs-row);line-height:1.45;color:var(--ink2)}
 .tip-card .tip-tx b{color:var(--ink);font-weight:700}
-.footer a.tipbtn{display:inline-flex;align-items:center;justify-content:center;flex:none;height:36px;padding:0 14px 0 12px;border-radius:12px;font-size:var(--fs-detail)}
+.footer a.tipbtn{display:inline-flex;align-items:center;justify-content:center;flex:none;height:36px;padding:0 14px;border-radius:12px;font-size:var(--fs-detail)}
 /* phones: the footer card puts its words above a full-width button */
 @media (max-width:720px){
   .footer .tip-card{flex-wrap:wrap;gap:10px 12px;padding:12px 14px;border-radius:16px}
   .footer .tip-card .tip-tx{flex:1 1 0;font-size:var(--fs-row)}
   .tip-card .tip-tx b{display:block}
   .footer a.tipbtn{flex:1 1 100%;width:100%;height:44px;padding:0 14px;font-size:var(--fs-row)}
+}
+
+/* One quiet line after useful content ("Did this help your team? Support the site."): plain text on
+   the page, no card, lined up with the text inside the cards. At most one on a page. */
+.support-line{margin:0;padding:0 17px;font-size:var(--fs-note);color:var(--faint)}
+.support-link{color:var(--ink2);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:color .12s ease}
+.support-link:focus-visible{color:var(--ink);text-decoration-color:currentColor}
+@media (hover:hover){.support-link:hover{color:var(--ink);text-decoration-color:currentColor}}
+/* phones: a little larger, and the link gets a taller tap area without moving the line */
+@media (max-width:720px){
+  .support-line{padding:2px 16px;font-size:var(--fs-detail)}
+  .support-line .support-link{padding:10px 0}
 }
 
 /* ================= "Latest news" strip (dashboard), as in the approved mock-up ================= */

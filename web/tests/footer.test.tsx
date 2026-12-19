@@ -87,21 +87,20 @@ describe("footer support card", () => {
     return css.match(new RegExp(`(?:^|\\}|\\n)\\s*${escaped}\\{([^}]*)\\}`))?.[1] ?? "";
   };
 
-  it("sits first in the footer, with the cup, the words and a Buy me a coffee link to Ko-fi, and no Hide", () => {
+  it("sits first in the footer, with the words and a Support the site link to Ko-fi, no icon and no Hide", () => {
     const { container } = render(<SiteFooter />);
     const footer = screen.getByRole("contentinfo");
     const card = footer.firstElementChild!;
     expect(card).toHaveClass("tip-card");
-    expect(card.querySelector(".tip-ic svg.cup")).not.toBeNull();
+    expect(card.querySelector("svg")).toBeNull();
     expect(card.querySelector(".tip-tx b")).toHaveTextContent(/^Free, no ads, made by one fan\.$/);
     expect(card.querySelector(".tip-tx")).toHaveTextContent(
-      /^Free, no ads, made by one fan\. If the site helps your fantasy team, you can say thanks with a coffee\.$/,
+      /^Free, no ads, made by one fan\. Support the site to help keep it that way\.$/,
     );
-    const link = within(card as HTMLElement).getByRole("link", { name: "Buy me a coffee" });
+    const link = within(card as HTMLElement).getByRole("link", { name: "Support the site" });
     expect(link).toHaveAttribute("href", "https://eurofantasyhoops.com/kofi");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener");
-    expect(link.querySelector("svg.cup")).not.toBeNull();
     expect(within(card as HTMLElement).queryByRole("button")).toBeNull();
     expect(card).not.toHaveTextContent(/Hide/);
     expect(container.querySelector("script, iframe")).toBeNull();
@@ -115,7 +114,7 @@ describe("footer support card", () => {
     expect(card).not.toMatch(/margin-inline:-/);
   });
 
-  it("centres the cup and the label together in the button, beating the footer's block links", () => {
+  it("centres the label in the button, beating the footer's block links", () => {
     const button = rule(".footer a.tipbtn");
     expect(button).toContain("display:inline-flex");
     expect(button).toContain("align-items:center");

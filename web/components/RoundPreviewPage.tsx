@@ -5,6 +5,7 @@ import ClubCrest from "@/components/ClubCrest";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import type { LockProps } from "@/components/LockedBlock";
 import { AbsencesCard, PicksCard } from "@/components/RoundPreviewCards";
+import SupportLine from "@/components/SupportLine";
 import RoundNav from "@/components/RoundNav";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
 import { useTipoffZone } from "@/components/TipoffTime";
@@ -145,6 +146,7 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
  * preview round only the title card shows, with a line saying so. "For players" draws `picks` in the
  * built page, open to everyone, unless `picksLock` makes it a locked block (accounts on).
  * While predictions are hidden only the title card, "Games of the round" and "Absences" show.
+ * A quiet "Support the site" line sits right above "Absences".
  */
 export default function RoundPreviewPage({
   round,
@@ -198,6 +200,7 @@ export default function RoundPreviewPage({
         </CollapsibleSection>
       )}
       {SHOW_PREDICTIONS && <PicksCard lock={picksLock} lists={picks} />}
+      <SupportLine />
       <AbsencesCard clubs={absences} summary={absencesSummary} updatedAt={injuriesUpdatedAt} />
       {SHOW_PREDICTIONS && keyGames.length > 0 && (
         <CollapsibleSection

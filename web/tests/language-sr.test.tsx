@@ -79,7 +79,7 @@ describe("the Serbian text list", () => {
     }
   });
 
-  it("keeps in English only short labels: table and column headers and the Buy me a coffee button, never a sentence", () => {
+  it("keeps in English only short labels: table and column headers, never a sentence", () => {
     expect(ENGLISH_LABELS.length).toBeGreaterThan(100);
     for (const key of ENGLISH_LABELS) {
       const text = forms(sr(key)).join(" ").replace(/\{\w+\}/g, "");

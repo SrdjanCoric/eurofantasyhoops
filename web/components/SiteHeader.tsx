@@ -14,7 +14,7 @@ import { localPath } from "@/lib/language";
  * scroll away. On a wider screen the wrapper's grid places the header's items in this order and puts
  * the pills either on their own row below them or, when everything fits, between search and the chip.
  * Accounts are switched off, so the header has no sign-in button (components/AccountButton.tsx is kept
- * for when they come back). The coffee button, the X link and the theme button share one grid cell.
+ * for when they come back). The "Support the site" button, the X link and the theme button share one grid cell.
  */
 /** `notFound`: the not-found page, whose language menu links each language's dashboard. */
 export default function SiteHeader({ season, previewRound = null, notFound = false }: { season: string; previewRound?: number | null; notFound?: boolean }) {
@@ -37,7 +37,7 @@ export default function SiteHeader({ season, previewRound = null, notFound = fal
         <span className="hdr-acts">
           <a className="tipbtn tip-hdr" href={SUPPORT_URL} target="_blank" rel="noopener">
             <CupIcon />
-            <span className="lbl">{t("site.coffee")}</span>
+            <span className="lbl">{t("site.support")}</span>
           </a>
           <a className="iconbtn xbtn" href={X_URL} target="_blank" rel="noopener" aria-label={t("header.onX", { site: SITE_NAME })}>
             <XIcon />

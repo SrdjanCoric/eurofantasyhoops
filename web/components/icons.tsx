@@ -101,7 +101,6 @@ export function PlayIcon() {
   );
 }
 
-/** The coffee cup of the "Buy me a coffee" links; the steam lifts on hover (site.css). */
 /** The RSS feed mark, as in the news mock-up. */
 export function RssIcon() {
   return (
@@ -112,6 +111,8 @@ export function RssIcon() {
   );
 }
 
+/** The coffee cup of the "Support the site" button, shown on its own in the phone header; the steam
+ * lifts on hover (site.css). */
 export function CupIcon() {
   return (
     <svg className="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
