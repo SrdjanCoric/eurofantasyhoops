@@ -196,3 +196,4 @@ first — the odds are the link is one of the ten systems already parsed.
 The scheduled `credits` job keeps failing (HTTP 403). When a new round's prices are out, run
 `.venv/bin/elfantasy prices` locally, commit the four changed `data/` files as
 `data: fantasy prices for round N`, and push only with the owner's yes.
+Fetching needs no permission: run it as soon as a round ends (owner, 19 December 2026).
