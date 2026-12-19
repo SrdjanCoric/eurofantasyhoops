@@ -88,8 +88,8 @@ describe("the Spanish text list", () => {
   it("says the time zone, a season-ending absence, the support note and the price table's «Cualquiera» the way the reviewers agreed", () => {
     expect(es("club.timesAre")).toBe("hora {zone}");
     expect(es("injuries.back.seasonOver")).toBe("No vuelve esta temporada");
-    expect(es("footer.tip")).toBe("{lead} Apoya la web para que siga así.");
-    expect(es("site.support")).toBe("Apoya la web");
+    expect(es("footer.tip")).toBe("{lead} Apóyanos para que siga así.");
+    expect(es("site.support")).toBe("Apóyanos");
     expect(es("about.note.priceTable.4")).toBe("«Cualquiera» = está en el precio mínimo, 4,0 créditos, así que lo mantiene haga lo que haga.");
   });
 });

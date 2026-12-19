@@ -11,7 +11,7 @@ export const SR = {
   // The whole site
   "meta.titled": "{title} | {site}",
   "site.tagline": "Statistika, forma, cene i povrede za menadžere EuroLeague fantasy igre. Ažurira se posle svake utakmice.",
-  "site.support": "Podržite sajt",
+  "site.support": "Podržite nas",
   "site.supportLine": "Da li vam je ovo pomoglo oko tima? {link}.",
   "round.short": "K{round}",
   "games.min": { one: "najmanje {count} utakmica", few: "najmanje {count} utakmice", other: "najmanje {count} utakmica" },
@@ -51,7 +51,7 @@ export const SR = {
 
   // Footer
   "footer.tipLead": "Besplatno, bez reklama, pravi ga jedan navijač.",
-  "footer.tip": "{lead} Podržite sajt da tako i ostane.",
+  "footer.tip": "{lead} Podržite nas da tako i ostane.",
   "footer.followX": "Pratite {handle} na X-u",
   "footer.youtube": "Gledajte {handle} na YouTube-u",
   "footer.rss": "RSS promena statusa",

@@ -145,18 +145,18 @@ describe("site header", () => {
   });
 });
 
-describe("Support the site button", () => {
+describe("Support us button", () => {
   const css = readFileSync(path.resolve("app", "site.css"), "utf8");
 
   it("links to the Ko-fi page in a new tab, with a cup and the label, right of the season chip and left of the X link", () => {
     const { container } = render(<SiteHeader season="E2026" />);
-    const tip = screen.getByRole("link", { name: "Support the site" });
+    const tip = screen.getByRole("link", { name: "Support us" });
     expect(tip).toHaveAttribute("href", "https://eurofantasyhoops.com/kofi");
     expect(tip).toHaveAttribute("target", "_blank");
     expect(tip).toHaveAttribute("rel", "noopener");
     expect(tip).toHaveClass("tipbtn", "tip-hdr");
     expect(tip.querySelector("svg.cup")).toHaveAttribute("aria-hidden", "true");
-    expect(tip.querySelector(".lbl")).toHaveTextContent(/^Support the site$/);
+    expect(tip.querySelector(".lbl")).toHaveTextContent(/^Support us$/);
     expect(tip.parentElement!.previousElementSibling).toHaveClass("season");
     expect(tip.nextElementSibling).toHaveAccessibleName("Euro Fantasy Hoops on X");
     expect(container.querySelector("script, iframe")).toBeNull();

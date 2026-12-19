@@ -17,10 +17,10 @@ function expectOneLine(container: ParentNode) {
   expect(found).toHaveLength(1);
   const [line] = found;
   expect(line.tagName).toBe("P");
-  expect(line).toHaveTextContent(/^Did this help your team\? Support the site\.$/);
+  expect(line).toHaveTextContent(/^Did this help your team\? Support us\.$/);
   const links = line.querySelectorAll("a");
   expect(links).toHaveLength(1);
-  expect(links[0]).toHaveTextContent(/^Support the site$/);
+  expect(links[0]).toHaveTextContent(/^Support us$/);
   expect(links[0]).toHaveAttribute("href", "https://eurofantasyhoops.com/kofi");
   expect(links[0]).toHaveAttribute("target", "_blank");
   expect(links[0]).toHaveAttribute("rel", "noopener");

@@ -9,7 +9,7 @@ export const EN = {
   // The whole site
   "meta.titled": "{title} | {site}",
   "site.tagline": "Stats, form, prices and injuries for EuroLeague fantasy managers. Updated after every game.",
-  "site.support": "Support the site",
+  "site.support": "Support us",
   "site.supportLine": "Did this help your team? {link}.",
   "round.short": "R{round}",
   "games.min": { one: "min {count} game", other: "min {count} games" },
@@ -50,7 +50,7 @@ export const EN = {
 
   // Footer
   "footer.tipLead": "Free, no ads, made by one fan.",
-  "footer.tip": "{lead} Support the site to help keep it that way.",
+  "footer.tip": "{lead} Support us to help keep it that way.",
   "footer.followX": "Follow {handle} on X",
   "footer.youtube": "Watch {handle} on YouTube",
   "footer.rss": "Status changes feed (RSS)",

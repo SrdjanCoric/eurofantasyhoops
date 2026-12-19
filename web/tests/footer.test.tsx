@@ -87,7 +87,7 @@ describe("footer support card", () => {
     return css.match(new RegExp(`(?:^|\\}|\\n)\\s*${escaped}\\{([^}]*)\\}`))?.[1] ?? "";
   };
 
-  it("sits first in the footer, with the words and a Support the site link to Ko-fi, no icon and no Hide", () => {
+  it("sits first in the footer, with the words and a Support us link to Ko-fi, no icon and no Hide", () => {
     const { container } = render(<SiteFooter />);
     const footer = screen.getByRole("contentinfo");
     const card = footer.firstElementChild!;
@@ -95,9 +95,9 @@ describe("footer support card", () => {
     expect(card.querySelector("svg")).toBeNull();
     expect(card.querySelector(".tip-tx b")).toHaveTextContent(/^Free, no ads, made by one fan\.$/);
     expect(card.querySelector(".tip-tx")).toHaveTextContent(
-      /^Free, no ads, made by one fan\. Support the site to help keep it that way\.$/,
+      /^Free, no ads, made by one fan\. Support us to help keep it that way\.$/,
     );
-    const link = within(card as HTMLElement).getByRole("link", { name: "Support the site" });
+    const link = within(card as HTMLElement).getByRole("link", { name: "Support us" });
     expect(link).toHaveAttribute("href", "https://eurofantasyhoops.com/kofi");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener");

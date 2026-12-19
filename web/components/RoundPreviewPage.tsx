@@ -146,7 +146,7 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
  * preview round only the title card shows, with a line saying so. "For players" draws `picks` in the
  * built page, open to everyone, unless `picksLock` makes it a locked block (accounts on).
  * While predictions are hidden only the title card, "Games of the round" and "Absences" show.
- * A quiet "Support the site" line sits right above "Absences".
+ * A quiet "Support us" line sits right above "Absences".
  */
 export default function RoundPreviewPage({
   round,

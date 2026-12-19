@@ -111,7 +111,7 @@ export function RssIcon() {
   );
 }
 
-/** The coffee cup of the "Support the site" button, shown on its own in the phone header; the steam
+/** The coffee cup of the "Support us" button, shown on its own in the phone header; the steam
  * lifts on hover (site.css). */
 export function CupIcon() {
   return (

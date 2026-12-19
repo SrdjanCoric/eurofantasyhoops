@@ -18,7 +18,7 @@ export const EL = {
   // The whole site
   "meta.titled": "{title} | {site}",
   "site.tagline": "Στατιστικά, φόρμα, τιμές και τραυματισμοί για όσους παίζουν το fantasy της EuroLeague. Ενημερώνεται μετά από κάθε αγώνα.",
-  "site.support": "Στηρίξτε τη σελίδα",
+  "site.support": "Στηρίξτε μας",
   "site.supportLine": "Σας βοήθησε με την ομάδα σας; {link}.",
   "round.short": "Αγ.{round}",
   "games.min": { one: "τουλάχ. {count} αγώνας", other: "τουλάχ. {count} αγώνες" },
@@ -58,7 +58,7 @@ export const EL = {
 
   // Footer
   "footer.tipLead": "Δωρεάν, χωρίς διαφημίσεις, από έναν φίλαθλο.",
-  "footer.tip": "{lead} Στηρίξτε τη σελίδα για να μείνει έτσι.",
+  "footer.tip": "{lead} Στηρίξτε μας για να μείνει έτσι.",
   "footer.followX": "Ακολουθήστε το {handle} στο X",
   "footer.youtube": "Δείτε το {handle} στο YouTube",
   "footer.rss": "Ροή αλλαγών κατάστασης (RSS)",
