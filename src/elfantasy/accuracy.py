@@ -39,7 +39,7 @@ from typing import Callable, Iterable, Mapping, Sequence
 
 from . import all_players, box_scores, fantasy_analysis, injury_list, injury_page, news_feed, ranking, value_board
 from .defence_vs_position import FIELDS as POSITION_FIELDS
-from .defence_vs_position import LAST_GAMES as DEFENCE_LAST_GAMES
+from .defence_vs_position import WINDOWS as DEFENCE_WINDOWS
 from .gamelog import Line, TeamTotal
 from .models import Game, Player
 from .round_preview import one_decimal
@@ -681,8 +681,8 @@ def per_credit(ex: _Export) -> Outcome:
 def _defence_values(ex: _Export) -> dict[str, dict]:
     """Each club's defence numbers recomputed from the box-score rows: per position the fantasy points
     its opponents scored per game, its own and its opponents' PIR per game (overall and per
-    position), and the same PIR numbers over its last five played games. A number made from a row
-    value an earlier check hid is :data:`HIDDEN`."""
+    position), and the same PIR numbers over its last five and last three played games. A number
+    made from a row value an earlier check hid is :data:`HIDDEN`."""
     position = {code: POSITION_FIELDS.get((p["position"] or " ")[0]) for code, p in ex.players.items()}
     played: dict[str, list[dict]] = defaultdict(list)
     for game in ex.games.values():
@@ -716,7 +716,8 @@ def _defence_values(ex: _Export) -> dict[str, dict]:
     out = {}
     for club, games in played.items():
         games.sort(key=lambda g: (g["date"] or "", g["game_code"]))
-        out[club] = {"season": totals(club, games), "last5": totals(club, games[-DEFENCE_LAST_GAMES:])}
+        out[club] = {"season": totals(club, games),
+                     **{window: totals(club, games[-size:]) for window, size in DEFENCE_WINDOWS.items()}}
     return out
 
 
@@ -738,13 +739,14 @@ def defence(ex: _Export) -> Outcome:
     for row in ex.files["defence-vs-position.json"]["clubs"]:
         club = row["club"]
         where = f"defence-vs-position.json {club}"
-        mine = values.get(club, {"season": {"fp": {}, "pir": {}}, "last5": {"fp": {}, "pir": {}}})
+        mine = values.get(club, {key: {"fp": {}, "pir": {}} for key in ("season", *DEFENCE_WINDOWS)})
         for k in POSITION_FIELDS.values():
             compare(f"{where} {k}", row[k], "value", mine["season"]["fp"].get(k))
         for k, v in mine["season"]["pir"].items():
             compare(f"{where} pir.{k}", row["pir"][k], "value", v)
-        for k, v in mine["last5"]["pir"].items():
-            compare(f"{where} last5.{k}", row["last5"][k], "value", v)
+        for window in DEFENCE_WINDOWS:
+            for k, v in mine[window]["pir"].items():
+                compare(f"{where} {window}.{k}", row[window][k], "value", v)
         fp = [mine["season"]["fp"].get(k) for k in POSITION_FIELDS.values()]
         whole = HIDDEN if HIDDEN in fp else None if None in fp else sum(fp)
         compare(f"{where} all", row, "all", whole)
@@ -1120,8 +1122,8 @@ def _defence_ranks(ex: _Export, out: Outcome) -> int:
     rows = ex.files["defence-vs-position.json"]["clubs"]
     blocks = [(k, lambda r, k=k: r[k], lambda r: r["games"]) for k in POSITION_FIELDS.values()]
     blocks += [(f"pir.{k}", lambda r, k=k: r["pir"][k], lambda r: r["games"]) for k in ("scored", "allowed", *POSITION_FIELDS.values())]
-    blocks += [(f"last5.{k}", lambda r, k=k: r["last5"][k], lambda r: r["last5"]["games"])
-               for k in ("scored", "allowed", *POSITION_FIELDS.values())]
+    blocks += [(f"{w}.{k}", lambda r, k=k, w=w: r[w][k], lambda r, w=w: r[w]["games"])
+               for w in DEFENCE_WINDOWS for k in ("scored", "allowed", *POSITION_FIELDS.values())]
     covered = 0
     for label, cell, games in blocks:
         ranked_rows = [r for r in rows if games(r)]

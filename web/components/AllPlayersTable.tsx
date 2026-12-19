@@ -50,7 +50,7 @@ import {
   type Sort,
   type TableRow,
 } from "@/lib/all-players";
-import { NO_FILTERS, clubChoices, passes, sortChoice, type Filters } from "@/lib/all-players-filters";
+import { NO_FILTERS, clubChoices, passes, priceRange, sortChoice, type Filters } from "@/lib/all-players-filters";
 import { isPhoneNow, usePhone } from "@/lib/fold";
 import { statusPill } from "@/lib/injury-card";
 import { SHOW_PREDICTIONS } from "@/lib/predictions";
@@ -319,6 +319,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
   const setHidden = (update: (current: ReadonlySet<ColumnKey>) => ReadonlySet<ColumnKey>) =>
     setHiddenSets((sets) => (phone ? { ...sets, phone: update(sets.phone) } : { ...sets, desk: update(sets.desk) }));
   const clubs = useMemo(() => clubChoices(rows), [rows]);
+  const prices = useMemo(() => priceRange(rows), [rows]);
   const { codes: followedCodes, toggle: toggleFollow, saveFailed } = useFollowed(followSyncer);
   const followed = useMemo(() => new Set(followedCodes), [followedCodes]);
 
@@ -500,6 +501,7 @@ export default function AllPlayersTable({ rows, defence, followSyncer }: AllPlay
         onAnalysis={pressAnalysis}
         games={games}
         onGames={pressGames}
+        prices={prices}
         hidden={dvp}
       />
       <div className="rowbar players-head">

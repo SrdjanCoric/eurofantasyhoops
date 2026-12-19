@@ -1,6 +1,7 @@
 import userEvent from "@testing-library/user-event";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { props, renderTable, small } from "./all-players-helpers";
 import { sampleData } from "./standings-helpers";
@@ -13,6 +14,26 @@ afterEach(() => {
 
 const optionTexts = (select: HTMLSelectElement) => [...select.options].map((o) => o.textContent);
 
+type View = ReturnType<typeof renderTable>;
+type User = ReturnType<typeof userEvent.setup>;
+/** The Max. price button, named "Maximum price" with nothing chosen and "Maximum price: 8 or less" after. */
+const priceButton = (v: View) => v.button(/^Maximum price/)!;
+/** The card the button opens, while it is open. */
+const priceCard = (v: View) => within(v.section()).queryByRole("group", { name: "Maximum price" });
+const priceBox = (v: View) => within(v.section()).getByRole("textbox", { name: "Maximum price, for example 6.8" });
+const priceMessage = (v: View) => v.section().querySelector("#pp-hint")!;
+/** Opens the card and presses `label` in it: "Any price" or a preset such as "≤ 8". */
+async function choosePrice(v: View, user: User, label: string) {
+  await user.click(priceButton(v));
+  await user.click(within(priceCard(v)!).getByRole("button", { name: label }));
+}
+/** Opens the card, types `text` in the box and presses Enter. */
+async function typePrice(v: View, user: User, text: string) {
+  await user.click(priceButton(v));
+  await user.clear(priceBox(v));
+  await user.type(priceBox(v), `${text}{Enter}`);
+}
+
 describe("the filter bar's controls", () => {
   it("has the search box and the pickers with the mock-up's choices, each on its first choice", () => {
     const { search, picker } = renderTable();
@@ -20,10 +41,27 @@ describe("the filter bar's controls", () => {
     expect(search()).toHaveValue("");
     expect(optionTexts(picker("Position")!)).toEqual(["Position", "Guard", "Forward", "Center"]);
     expect(optionTexts(picker("Minimum games")!)).toEqual(["Min. games", "5+", "10+"]);
-    expect(optionTexts(picker("Maximum price")!)).toEqual([
-      "Max. price", "≤ 8", "≤ 10", "≤ 12", "≤ 14", "≤ 16", "≤ 18", "≤ 20", "≤ 22",
+    for (const name of ["Position", "Club", "Minimum games"]) expect(picker(name)!.selectedIndex).toBe(0);
+  });
+
+  it("has a Max. price button that opens Any price, the presets from 6 to 20 and a box to type a price", async () => {
+    const v = renderTable();
+    expect(priceButton(v)).toHaveTextContent(/^Max\. price$/);
+    expect(priceButton(v)).toHaveClass("sel");
+    expect(priceButton(v)).toHaveAttribute("aria-expanded", "false");
+    expect(priceCard(v)).toBeNull();
+    await userEvent.setup().click(priceButton(v));
+    expect(priceButton(v)).toHaveAttribute("aria-expanded", "true");
+    const card = within(priceCard(v)!);
+    expect(card.getAllByRole("button").map((b) => b.textContent)).toEqual([
+      "Any price", "≤ 6", "≤ 8", "≤ 10", "≤ 12", "≤ 14", "≤ 16", "≤ 18", "≤ 20", "Apply",
     ]);
-    for (const name of ["Position", "Club", "Minimum games", "Maximum price"]) expect(picker(name)!.selectedIndex).toBe(0);
+    expect(card.getByRole("button", { name: "Any price" })).toHaveAttribute("aria-pressed", "true");
+    expect(card.getByRole("button", { name: "Apply" })).toBeDisabled();
+    expect(priceBox(v)).toHaveAttribute("inputmode", "decimal");
+    expect(priceBox(v)).toHaveAttribute("type", "text");
+    expect(priceBox(v)).toHaveAttribute("placeholder", "6.8");
+    expect(card.getByText("Or type a price")).toBeInTheDocument();
   });
 
   it("puts the controls on two rows: the switch, Fantasy analysis and Followed at the right end, then the filters", () => {
@@ -32,7 +70,9 @@ describe("the filter bar's controls", () => {
     const rows = [...bar().children];
     expect(rows.map((r) => r.className)).toEqual(["frow", "frow"]);
     const controls = (row: Element) =>
-      [...row.querySelectorAll("input, select, button:not(.only-phone)")].map((el) => el.getAttribute("aria-label") ?? el.textContent);
+      [...row.querySelectorAll("input, select, button:not(.only-phone)")]
+        .filter((el) => !el.closest(".pp"))
+        .map((el) => el.getAttribute("aria-label") ?? el.textContent);
     expect(controls(rows[0])).toEqual(["Season", "Last 5", "Last 3", "Fantasy analysis", "☆ Followed (0)"]);
     expect(controls(rows[1])).toEqual(["Search players by name", "Position", "Club", "Minimum games", "Maximum price", "Sort by", "Clear filters"]);
     expect(rows[0].lastElementChild).toHaveClass("follow-btn");
@@ -109,12 +149,17 @@ describe("filtering the rows", () => {
 
   it("Maximum price keeps the players at or under that many credits, unrounded", async () => {
     const p = small(4, (r, i) => (r.credits = [7.9, 8, 8.04, 12][i]));
-    const { picker, names } = renderTable(p);
+    const v = renderTable(p);
     const user = userEvent.setup();
-    await user.selectOptions(picker("Maximum price")!, "≤ 8");
-    expect(names()).toEqual(["P1", "P2"]);
-    await user.selectOptions(picker("Maximum price")!, "≤ 12");
-    expect(names()).toEqual(["P1", "P2", "P3", "P4"]);
+    await choosePrice(v, user, "≤ 8");
+    expect(v.names()).toEqual(["P1", "P2"]);
+    expect(priceButton(v)).toHaveTextContent(/^≤ 8$/);
+    expect(priceButton(v)).toHaveAccessibleName("Maximum price: 8 or less");
+    expect(priceCard(v)).toBeNull();
+    await choosePrice(v, user, "≤ 12");
+    expect(v.names()).toEqual(["P1", "P2", "P3", "P4"]);
+    await choosePrice(v, user, "Any price");
+    expect(priceButton(v)).toHaveTextContent(/^Max\. price$/);
   });
 
   it("chosen filters combine: a row shows only when it passes every one", async () => {
@@ -125,15 +170,142 @@ describe("filtering the rows", () => {
       r.credits = [9, 9, 15, 9, 9, 9][i];
       r.club = ["MAD", "MAD", "MAD", "MAD", "PAN", "MAD"][i];
     });
-    const { picker, search, names } = renderTable(p);
+    const view = renderTable(p);
+    const { picker, search, names } = view;
     const user = userEvent.setup();
     await user.selectOptions(picker("Position")!, "Guard");
     await user.selectOptions(picker("Minimum games")!, "5+");
-    await user.selectOptions(picker("Maximum price")!, "≤ 10");
+    await choosePrice(view, user, "≤ 10");
     await user.selectOptions(picker("Club")!, "RMB");
     expect(names()).toEqual(["P1", "P6"]);
     await user.type(search(), "p6");
     expect(names()).toEqual(["P6"]);
+  });
+});
+
+describe("typing a maximum price", () => {
+  const priced = () => small(5, (r, i) => (r.credits = [4, 6.7, 6.8, 6.9, 20.1][i]));
+
+  it("Enter takes 6.8 or 6,8 as 6.8 or less, closes the card and gives the focus back to the button", async () => {
+    const v = renderTable(priced());
+    const user = userEvent.setup();
+    await typePrice(v, user, "6.8");
+    expect(v.names()).toEqual(["P1", "P2", "P3"]);
+    expect(priceButton(v)).toHaveTextContent(/^≤ 6\.8$/);
+    expect(priceButton(v)).toHaveAccessibleName("Maximum price: 6.8 or less");
+    expect(priceCard(v)).toBeNull();
+    expect(priceButton(v)).toHaveFocus();
+    await typePrice(v, user, "6,7");
+    expect(v.names()).toEqual(["P1", "P2"]);
+    expect(priceButton(v)).toHaveTextContent(/^≤ 6\.7$/);
+  });
+
+  it("Apply takes it too, a whole number reads as one, and a preset's value lights that preset", async () => {
+    const v = renderTable(priced());
+    const user = userEvent.setup();
+    await user.click(priceButton(v));
+    await user.type(priceBox(v), "7");
+    await user.click(within(priceCard(v)!).getByRole("button", { name: "Apply" }));
+    expect(v.names()).toEqual(["P1", "P2", "P3", "P4"]);
+    expect(priceButton(v)).toHaveTextContent(/^≤ 7$/);
+    await typePrice(v, user, "10.0");
+    expect(priceButton(v)).toHaveTextContent(/^≤ 10$/);
+    await user.click(priceButton(v));
+    expect(within(priceCard(v)!).getByRole("button", { name: "≤ 10" })).toHaveAttribute("aria-pressed", "true");
+    expect(priceBox(v)).toHaveValue("");
+  });
+
+  it("keeps a typed price in the box when the card opens again, with no preset lit", async () => {
+    const v = renderTable(priced());
+    const user = userEvent.setup();
+    await typePrice(v, user, "6,8");
+    await user.click(priceButton(v));
+    expect(priceBox(v)).toHaveValue("6.8");
+    expect(within(priceCard(v)!).queryAllByRole("button", { pressed: true })).toEqual([]);
+  });
+
+  it.each([
+    ["6.85", "Type a price like 6.8."],
+    ["6.", "Type a price like 6.8."],
+    [".8", "Type a price like 6.8."],
+    ["3.9", "No player costs less than 4.0."],
+    ["20.2", "The highest price is 20.1."],
+  ])("refuses %s: nothing changes, the box is marked and the card says why", async (typed, said) => {
+    const v = renderTable(priced());
+    const user = userEvent.setup();
+    await choosePrice(v, user, "≤ 8");
+    await typePrice(v, user, typed);
+    expect(v.names()).toEqual(["P1", "P2", "P3", "P4"]);
+    expect(priceButton(v)).toHaveTextContent(/^≤ 8$/);
+    expect(priceCard(v)).not.toBeNull();
+    expect(priceBox(v)).toHaveAttribute("aria-invalid", "true");
+    expect(priceMessage(v)).toHaveTextContent(said);
+    expect(priceMessage(v)).toHaveClass("pp-hint", "bad");
+    // Typing again clears the message until the next Enter.
+    await user.type(priceBox(v), "{Backspace}");
+    expect(priceBox(v)).not.toHaveAttribute("aria-invalid");
+    expect(priceMessage(v)).toHaveTextContent("From 4.0 to 20.1. One decimal.");
+  });
+
+  it("lets only digits and a comma or dot into the box, at most four characters", async () => {
+    const v = renderTable(priced());
+    const user = userEvent.setup();
+    await user.click(priceButton(v));
+    await user.type(priceBox(v), "a6-x,8 7");
+    expect(priceBox(v)).toHaveValue("6,87");
+    expect(priceBox(v)).toHaveAttribute("maxlength", "4");
+  });
+
+  it("shows the table's range under the box, and puts the cursor there on a desktop only", async () => {
+    const desk = renderTable(priced());
+    const user = userEvent.setup();
+    await user.click(priceButton(desk));
+    expect(priceMessage(desk)).toHaveTextContent("From 4.0 to 20.1. One decimal.");
+    expect(priceBox(desk)).toHaveFocus();
+    desk.unmount();
+    const phone = renderTable(priced(), 390);
+    await user.click(phone.button(/^Filters/)!);
+    await user.click(priceButton(phone));
+    expect(priceCard(phone)).not.toBeNull();
+    expect(priceBox(phone)).not.toHaveFocus();
+  });
+
+  it("closes unchanged on Escape, a click outside or a second press", async () => {
+    const v = renderTable(priced());
+    const user = userEvent.setup();
+    await user.click(priceButton(v));
+    await user.type(priceBox(v), "5");
+    await user.keyboard("{Escape}");
+    expect(priceCard(v)).toBeNull();
+    expect(priceButton(v)).toHaveFocus();
+    expect(priceButton(v)).toHaveTextContent(/^Max\. price$/);
+    await user.click(priceButton(v));
+    await user.click(v.search());
+    expect(priceCard(v)).toBeNull();
+    await user.click(priceButton(v));
+    await user.click(priceButton(v));
+    expect(priceCard(v)).toBeNull();
+    expect(v.names()).toEqual(["P1", "P2", "P3", "P4", "P5"]);
+  });
+
+  it.each([
+    ["es", "≤ 6,8"],
+    ["sr", "≤ 6,8"],
+    ["el", "≤ 6,8"],
+    ["en", "≤ 6.8"],
+  ])("writes a typed price on the %s site's button as %s", async (lang, shown) => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_SITE_LANG", lang);
+    try {
+      const { maxPriceText, readPrice } = await import("@/lib/all-players-filters");
+      expect(maxPriceText("6.8")).toBe(shown);
+      expect(maxPriceText("10")).toBe("≤ 10");
+      expect(readPrice("6,8", { low: 4, high: 20.1 })).toEqual({ value: "6.8" });
+      expect(readPrice("6.8", { low: 4, high: 20.1 })).toEqual({ value: "6.8" });
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
   });
 });
 
@@ -151,10 +323,10 @@ describe("missing values", () => {
 
   it("a player with no credits shows while Maximum price is on all and is hidden when one is chosen", async () => {
     const p = small(3, (r, i) => (r.credits = [10, null, 30][i]));
-    const { picker, names } = renderTable(p);
-    expect(names()).toEqual(["P1", "P2", "P3"]);
-    await userEvent.setup().selectOptions(picker("Maximum price")!, "≤ 22");
-    expect(names()).toEqual(["P1"]);
+    const v = renderTable(p);
+    expect(v.names()).toEqual(["P1", "P2", "P3"]);
+    await choosePrice(v, userEvent.setup(), "≤ 20");
+    expect(v.names()).toEqual(["P1"]);
   });
 });
 
@@ -356,7 +528,8 @@ describe("Clear filters", () => {
     ["a Position is chosen", async (v: ReturnType<typeof renderTable>, u: ReturnType<typeof userEvent.setup>) => u.selectOptions(v.picker("Position")!, "Guard")],
     ["a Club is chosen", async (v: ReturnType<typeof renderTable>, u: ReturnType<typeof userEvent.setup>) => u.selectOptions(v.picker("Club")!, v.picker("Club")!.options[1].value)],
     ["Minimum games is chosen", async (v: ReturnType<typeof renderTable>, u: ReturnType<typeof userEvent.setup>) => u.selectOptions(v.picker("Minimum games")!, "5+")],
-    ["Maximum price is chosen", async (v: ReturnType<typeof renderTable>, u: ReturnType<typeof userEvent.setup>) => u.selectOptions(v.picker("Maximum price")!, "≤ 8")],
+    ["Maximum price is chosen", async (v: ReturnType<typeof renderTable>, u: ReturnType<typeof userEvent.setup>) => choosePrice(v, u, "≤ 8")],
+    ["a Maximum price is typed", async (v: ReturnType<typeof renderTable>, u: ReturnType<typeof userEvent.setup>) => typePrice(v, u, "6.8")],
     ["the followed filter is on", async (v: ReturnType<typeof renderTable>, u: ReturnType<typeof userEvent.setup>) => u.click(v.button(/Followed \(/)!)],
   ])("shows as soon as %s", async (_, act) => {
     const view = renderTable();
@@ -379,13 +552,18 @@ describe("Clear filters", () => {
     const user = userEvent.setup();
     await user.click(header("PIR"));
     await user.type(search(), "p");
-    for (const [name, choice] of [["Position", "Guard"], ["Minimum games", "10+"], ["Maximum price", "≤ 10"]])
+    for (const [name, choice] of [["Position", "Guard"], ["Minimum games", "10+"]])
       await user.selectOptions(picker(name)!, choice);
+    await typePrice(view, user, "9,5");
     await user.selectOptions(picker("Club")!, picker("Club")!.options[1].value);
     await user.click(button(/Followed \(/)!);
     await user.click(clear(button)!);
     expect(search()).toHaveValue("");
-    for (const name of ["Position", "Club", "Minimum games", "Maximum price"]) expect(picker(name)!.selectedIndex).toBe(0);
+    for (const name of ["Position", "Club", "Minimum games"]) expect(picker(name)!.selectedIndex).toBe(0);
+    expect(priceButton(view)).toHaveTextContent(/^Max\. price$/);
+    await user.click(priceButton(view));
+    expect(priceBox(view)).toHaveValue("");
+    await user.click(priceButton(view));
     expect(button(/Followed \(/)).toHaveAttribute("aria-pressed", "false");
     expect(button(/Followed \(/)).toHaveTextContent("★ Followed (1)");
     expect(header("PIR")).toHaveAttribute("aria-sort", "descending");
@@ -436,7 +614,8 @@ describe("the filter bar on a phone", () => {
     expect(bar()).not.toHaveClass("open");
     expect(search().closest(".keep")).not.toBeNull();
     expect(picker("Sort by")).toHaveClass("keep");
-    for (const name of ["Position", "Club", "Minimum games", "Maximum price"]) expect(picker(name)).not.toHaveClass("keep");
+    for (const name of ["Position", "Club", "Minimum games"]) expect(picker(name)).not.toHaveClass("keep");
+    expect(priceButton(renderTable(small(3), 390)).closest(".pricepick")).not.toHaveClass("keep");
     expect(button(/Followed \(/)).not.toHaveClass("keep");
     const filters = button(/^Filters/)!;
     expect(filters).toHaveClass("fold-btn", "only-phone");
@@ -482,7 +661,7 @@ describe("the filter bar on a phone", () => {
     expect(badge()).toHaveTextContent(/^1$/);
     await user.selectOptions(picker("Club")!, picker("Club")!.options[1].value);
     await user.selectOptions(picker("Minimum games")!, "5+");
-    await user.selectOptions(picker("Maximum price")!, "≤ 8");
+    await choosePrice(view, user, "≤ 8");
     await user.click(button(/Followed \(/)!);
     expect(badge()).toHaveTextContent(/^5$/);
     await user.click(button(/^Clear filters$/)!);

@@ -1,7 +1,8 @@
 // The "Defence vs position" clubs table and dashboard card: data, columns and sorting. Every value
-// and rank comes from the `pir` block (or, in the table's Last 5 view, the `last5` block) of
-// defence-vs-position.json as `elfantasy site-data` computed it, with the shown name and crest from
-// clubs.json; this module only looks them up, rounds them for display and orders the rows.
+// and rank comes from the `pir` block (or, in the table's Last 5 and Last 3 views, the `last5` and
+// `last3` blocks) of defence-vs-position.json as `elfantasy site-data` computed it, with the shown
+// name and crest from clubs.json; this module only looks them up, rounds them for display and
+// orders the rows.
 import { nameKey } from "@/lib/all-players";
 import type { DefencePirKey, DefencePosition, SiteData } from "@/lib/site-data";
 import { clubHref } from "@/lib/standings";
@@ -32,12 +33,21 @@ export type DefenceRow = {
   pir: Record<DefencePirKey, DefencePosition>;
   /** The same over the club's last 5 played games. */
   last5: Record<DefencePirKey, DefencePosition>;
-  /** The games `last5` counts: at most 5, 0 when the club has played none. */
-  last5Games: number;
+  /** The same over the club's last 3 played games. */
+  last3: Record<DefencePirKey, DefencePosition>;
+  /** The games each recent view counts: at most 5 or 3, 0 when the club has played none. */
+  games: Record<RecentWindow, number>;
 };
 
-/** Which games the table's numbers count: the whole season (`pir`) or the last 5 (`last5`). */
-export type DefenceWindow = "pir" | "last5";
+/** Which games the table's numbers count: the whole season (`pir`), the last 5 or the last 3. */
+export type DefenceWindow = "pir" | RecentWindow;
+export type RecentWindow = "last5" | "last3";
+
+/** The table's switch, in its order. */
+export const DEFENCE_WINDOWS: DefenceWindow[] = ["pir", "last5", "last3"];
+
+/** How many games each recent view counts at most. */
+export const WINDOW_GAMES: Record<RecentWindow, number> = { last5: 5, last3: 3 };
 
 /** `ranked`: how many clubs hold a rank in each view, which the colour bands are fifths of. */
 export type DefenceProps = { rows: DefenceRow[]; ranked: Record<DefenceWindow, number> };
@@ -95,15 +105,20 @@ export function defenceProps(data: SiteData, image: (file: string | null) => str
       href: clubHref(r.club),
       pir: r.pir,
       last5: r.last5,
-      last5Games: r.last5.games,
+      last3: r.last3,
+      games: { last5: r.last5.games, last3: r.last3.games },
     };
   });
   const ranked = (view: DefenceWindow) => rows.filter((r) => r[view].allowed.rank !== null).length;
-  return { rows, ranked: { pir: ranked("pir"), last5: ranked("last5") } };
+  return { rows, ranked: { pir: ranked("pir"), last5: ranked("last5"), last3: ranked("last3") } };
 }
 
-/** The Last 5 view's note on a club that counts fewer than five games, or null. */
-export const gamesNote = (games: number) => (games > 0 && games < 5 ? t("defence.games", { count: games }) : null);
+/** A recent view's note on a club that counts fewer games than the view holds, or null. */
+export function gamesNote(row: DefenceRow, view: DefenceWindow): string | null {
+  if (view === "pir") return null;
+  const games = row.games[view];
+  return games > 0 && games < WINDOW_GAMES[view] ? t("defence.games", { count: games }) : null;
+}
 
 /** The colour band 1 (green, gives up the most) to 5 (red) of a rank: league fifths of the ranked clubs. */
 export const rankBand = (rank: number, ranked: number) => Math.ceil((rank * 5) / ranked);

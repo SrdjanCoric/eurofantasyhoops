@@ -320,8 +320,8 @@ export type DefencePosition = { value: number | null; rank: number | null };
 export type DefencePirKey = "scored" | "allowed" | "guards" | "forwards" | "centers";
 /**
  * One club of defence-vs-position.json: fantasy points it gives up per game, and in `pir` the plain
- * PIR it scores and allows per game, unrounded, rank 1 the highest (see its schema). `last5` holds
- * the `pir` numbers over its last 5 played games, with `games` the games used.
+ * PIR it scores and allows per game, unrounded, rank 1 the highest (see its schema). `last5` and
+ * `last3` hold the `pir` numbers over its last 5 or last 3 played games, with `games` the games used.
  */
 export type DefenceClub = {
   club: string;
@@ -331,8 +331,11 @@ export type DefenceClub = {
   centers: DefencePosition;
   all: number | null;
   pir: Record<DefencePirKey, DefencePosition>;
-  last5: { games: number } & Record<DefencePirKey, DefencePosition>;
+  last5: DefenceRecent;
+  last3: DefenceRecent;
 };
+/** A club's `pir` numbers over its latest played games, with `games` the games used. */
+export type DefenceRecent = { games: number } & Record<DefencePirKey, DefencePosition>;
 export type DefenceVsPositionData = { clubs: DefenceClub[] };
 /** A club's value against one position in a difficulty.json fixture. */
 export type FixturePosition = { level: number | null; conceded: number | null };

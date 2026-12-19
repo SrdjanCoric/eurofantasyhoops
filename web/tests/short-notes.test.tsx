@@ -83,8 +83,8 @@ describe("every page note is one short sentence", () => {
 }, 300_000);
 
 describe("the owner's decided notes", () => {
-  it("1: the dashboard's defence vs position table says only PIR allowed per game", () => {
-    expect(notes(page("home"))).toContain("PIR allowed per game");
+  it("1: the dashboard's defence vs position table says only PIR allowed per game, and which games it counts", () => {
+    expect(notes(page("home"))).toContain("PIR allowed per game · all games this season");
     expect(squash(page("home").body.textContent)).not.toContain("PIR scored is what");
   });
 

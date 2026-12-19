@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePhone } from "@/lib/fold";
 import { GAMES_WINDOWS, type GamesWindow } from "@/lib/all-players";
 import {
@@ -10,9 +10,15 @@ import {
   POSITIONS,
   anyInUse,
   foldedInUse,
+  maxPriceText,
+  priceHint,
+  priceText,
+  readPrice,
   sortChoices,
   type Filters,
+  type PriceRange,
 } from "@/lib/all-players-filters";
+import { decimalText } from "@/lib/format-language";
 import { t } from "@/lib/text";
 
 type Choice = { value: string; label: string };
@@ -33,11 +39,138 @@ type Props = {
   /** The games the stat columns cover: the switch's pressed button. */
   games: GamesWindow;
   onGames: (games: GamesWindow) => void;
+  /** The lowest and highest price in the table: the range a typed max. price must fall in. */
+  prices: PriceRange;
   /** True while the clubs table shows, which none of these filters apply to. */
   hidden?: boolean;
 };
 
-type PickerField = "position" | "club" | "minGames" | "maxPrice";
+type PickerField = "position" | "club" | "minGames";
+
+type PriceProps = { value: string; onChange: (value: string) => void; range: PriceRange; phone: boolean };
+
+/**
+ * The Max. price button and the small card it opens: Any price, the presets in a grid, then a box
+ * to type a price like 6.8 (or 6,8), which means "this price or less". Enter or Apply takes a typed
+ * price that fits the table's range and closes the card; any other text changes nothing and says
+ * why, in red. Escape, a click outside or a second press closes it unchanged. On a desktop opening
+ * puts the cursor in the box; a phone leaves it, so the keypad stays down until the box is tapped.
+ */
+function MaxPricePicker({ value, onChange, range, phone }: PriceProps) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [message, setMessage] = useState<string | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const preset = MAX_PRICES.some((c) => c.value === value);
+
+  const close = (focus: boolean) => {
+    setOpen(false);
+    if (focus) button.current?.focus();
+  };
+  const choose = (next: string) => {
+    onChange(next);
+    close(true);
+  };
+  const toggle = () => {
+    if (open) return close(false);
+    // A typed price stays in the box; a preset or none leaves it empty.
+    setText(value !== "" && !preset ? priceText(Number(value)) : "");
+    setMessage(null);
+    setOpen(true);
+  };
+  useEffect(() => {
+    if (open && !phone) input.current?.focus();
+  }, [open, phone]);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: MouseEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const escape = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (box.current?.contains(document.activeElement)) button.current?.focus();
+      setOpen(false);
+    };
+    document.addEventListener("mousedown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const typed = readPrice(text, range);
+    if ("value" in typed) choose(typed.value);
+    else if ("message" in typed) setMessage(typed.message);
+  };
+  const shown = maxPriceText(value);
+  const example = decimalText(6.8, 1);
+
+  return (
+    <div className="pricepick" ref={box}>
+      <button
+        type="button"
+        ref={button}
+        className="sel pp-btn"
+        aria-expanded={open}
+        aria-controls="pp-card"
+        aria-label={value === "" ? t("filters.maxPriceLabel") : t("filters.maxPriceChosen", { price: priceText(Number(value)) })}
+        onClick={toggle}
+      >
+        {shown}
+      </button>
+      <div className="card pp" id="pp-card" role="group" aria-label={t("filters.maxPriceLabel")} hidden={!open}>
+        <button type="button" className="pp-any" aria-pressed={value === ""} onClick={() => choose("")}>
+          {t("filters.anyPrice")}
+        </button>
+        <div className="pp-grid">
+          {MAX_PRICES.map((c) => (
+            <button key={c.value} type="button" aria-pressed={value === c.value} onClick={() => choose(c.value)}>
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <form className="pp-own" noValidate onSubmit={submit}>
+          <label htmlFor="pp-input">{t("filters.typePrice")}</label>
+          <div className="pp-row">
+            <div className="pp-field">
+              <span aria-hidden="true">≤</span>
+              <input
+                id="pp-input"
+                ref={input}
+                type="text"
+                inputMode="decimal"
+                enterKeyHint="done"
+                autoComplete="off"
+                maxLength={4}
+                placeholder={example}
+                aria-label={t("filters.priceInput", { example })}
+                aria-invalid={message !== null || undefined}
+                aria-describedby="pp-hint"
+                value={text}
+                onChange={(e) => {
+                  // Only digits and a comma or dot can be typed; a message waits for Enter.
+                  setText(e.target.value.replace(/[^\d.,]/g, ""));
+                  setMessage(null);
+                }}
+              />
+            </div>
+            <button type="submit" className="btn" disabled={text.trim() === ""}>
+              {t("filters.apply")}
+            </button>
+          </div>
+          <p id="pp-hint" className={message ? "pp-hint bad" : "pp-hint"} role="status">
+            {message ?? priceHint(range)}
+          </p>
+        </form>
+      </div>
+    </div>
+  );
+}
 
 /**
  * The all-players filter card. On a desktop it is two full-width rows: what the table shows (the
@@ -48,7 +181,7 @@ type PickerField = "position" | "club" | "minGames" | "maxPrice";
  * While Fantasy analysis is on the switch shows Season, pressed and locked: the analysis numbers
  * are season numbers. `games` is still the visitor's own choice, back when analysis is turned off.
  */
-export default function AllPlayersFilters({ filters, onChange, clubs, sort, onSort, followed, analysis, onAnalysis, games, onGames, hidden = false }: Props) {
+export default function AllPlayersFilters({ filters, onChange, clubs, sort, onSort, followed, analysis, onAnalysis, games, onGames, prices, hidden = false }: Props) {
   const [open, setOpen] = useState(false);
   // A phone's half-width boxes are too narrow for the long wording.
   const phone = usePhone();
@@ -120,7 +253,7 @@ export default function AllPlayersFilters({ filters, onChange, clubs, sort, onSo
           {picker("position", t("filters.position"), t("filters.position"), POSITIONS)}
           {picker("club", t("filters.club"), t("filters.club"), clubs.map((c) => ({ value: c, label: c })))}
           {picker("minGames", t("filters.minGamesLabel"), t("filters.minGames"), MIN_GAMES)}
-          {picker("maxPrice", t("filters.maxPriceLabel"), t("filters.maxPrice"), MAX_PRICES)}
+          <MaxPricePicker value={filters.maxPrice} onChange={(maxPrice) => set({ maxPrice })} range={prices} phone={phone} />
           <select className="sel keep" aria-label={t("filters.sortBy")} value={sort} onChange={(e) => e.target.value && onSort(e.target.value)}>
             <option value="" hidden>
               {t("filters.sortBy")}

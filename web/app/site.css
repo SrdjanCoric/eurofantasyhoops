@@ -807,6 +807,40 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   #p-filters>.frow>.span2{order:3;grid-column:1/-1;justify-content:center}
   #p-filters:not(.open)>.frow>:not(.keep):not(.fold-btn){display:none}
 }
+/* The Max. price picker (components/AllPlayersFilters): a button with the pickers' .sel look, and
+   under it a small card (the Columns menu's recipe): Any price, the presets in a 4 x 2 grid, then a
+   box to type a price. On a phone the card takes the filter grid's full width, its buttons and box
+   40px tall, the box's text 16px so an iPhone does not zoom in. */
+.pricepick{position:relative}
+.pricepick>.sel{width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pricepick>.sel[aria-expanded="true"]{background-color:var(--raise)}
+.pp{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:252px;padding:10px;border-radius:16px;box-shadow:var(--sh-card),0 0 0 1px var(--line2)}
+.pp-any,.pp-grid button{height:32px;border:0;border-radius:9px;background:var(--tile);color:var(--ink);font:700 var(--fs-detail) var(--font);box-shadow:var(--sh-chip);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-any{width:100%;margin-bottom:6px}
+.pp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pp [aria-pressed="true"]{background:var(--accent-deep);color:var(--on-accent)}
+@media (hover:hover){.pp-any:not([aria-pressed="true"]):hover,.pp-grid button:not([aria-pressed="true"]):hover{background:var(--raise)}}
+.pp-own{margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.pp-own label{display:block;font-size:var(--fs-label);font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.pp-row{display:flex;gap:6px}
+.pp-field{position:relative;flex:1 1 0;min-width:0}
+.pp-field span{position:absolute;left:11px;top:0;line-height:36px;font-size:var(--fs-row);font-weight:700;color:var(--faint);pointer-events:none}
+.pp-field input{width:100%;height:36px;border:0;border-radius:10px;background:var(--tile);box-shadow:var(--sh-inset);color:var(--ink);font:700 var(--fs-row) var(--font);font-variant-numeric:tabular-nums;padding:0 10px 0 28px}
+.pp-field input::placeholder{color:var(--faint);font-weight:400}
+.pp-field input[aria-invalid="true"]{outline:2px solid var(--red);outline-offset:0}
+.pp-row .btn{height:36px;border-radius:10px;padding:0 14px;font-size:var(--fs-detail);box-shadow:var(--sh-chip)}
+.pp-row .btn:disabled{opacity:.45;cursor:default}
+.pp-hint{margin:6px 0 0;font-size:var(--fs-note);line-height:1.4;color:var(--faint)}
+.pp-hint.bad{color:var(--red-ink);font-weight:600}
+@media (max-width:720px){
+  #p-filters{position:relative}
+  #p-filters>.frow>.pricepick{position:static}
+  .pp{top:auto;left:0;right:0;width:auto;margin-top:6px;padding:12px}
+  .pp-any,.pp-grid button{height:40px;font-size:var(--fs-row);border-radius:11px}
+  .pp-field span{line-height:40px}
+  .pp-field input{height:40px;font-size:16px}
+  .pp-row .btn{height:40px;font-size:var(--fs-row);padding:0 18px}
+}
 /* On Last 5 / Last 3: the small L5 / L3 tag in the pinned Player heading (the "not in squad" pill's
    colours), and the one line above the table saying what the numbers cover. */
 #players-table th .l5{display:inline-block;margin-left:7px;font-size:var(--fs-label);font-weight:700;letter-spacing:.5px;line-height:1.5;padding:0 5px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);color:color-mix(in srgb,var(--accent-text) 75%,var(--ink));background:color-mix(in srgb,var(--accent) 12%,var(--tile));vertical-align:1px}
@@ -839,12 +873,14 @@ dialog.modal::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
   .colpick-grid label{min-height:36px;font-size:var(--fs-row)}
   .foot{font-size:var(--fs-detail)}
 }
-/* The Season / Last 5 switch above the clubs table, and the "3 games" note under a club that has
-   fewer than five games in the Last 5 view. */
-.seg.dvp-window{margin:0 0 10px}
+/* The Season / Last 5 / Last 3 switch above the clubs table (the all-players switch's pill, 30px
+   buttons), and the "2 games" note under a club that has fewer games than a recent view counts. On
+   a phone the switch takes the full width in three equal parts, 34px tall, as the all-players one. */
+.seg.dvp-window{display:flex;width:max-content;margin:0 0 10px}
 #dvp-table .dvp-n{display:block;font-size:var(--fs-label);font-weight:500;color:var(--faint)}
 @media (max-width:720px){
-  .page .seg.dvp-window{display:inline-flex}
+  .page .seg.dvp-window{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;border-radius:14px}
+  .page .seg.dvp-window button{height:34px;min-height:34px;padding:0 4px;font-size:var(--fs-row)}
 }
 /* The dashboard card (components/DefenceCardView): three top-five lists side by side, one under
    another on a phone; "Full table" opens the clubs table above. */

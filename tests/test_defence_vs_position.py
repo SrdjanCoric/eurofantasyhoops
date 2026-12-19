@@ -47,10 +47,11 @@ def test_every_club_is_listed_a_to_z_with_its_fields_in_the_stated_order():
     assert list(doc) == ["clubs"]
     assert [c["club"] for c in doc["clubs"]] == ["BAR", "MAD", "PAN"]
     for c in doc["clubs"]:
-        assert list(c) == ["club", "games", "guards", "forwards", "centers", "all", "pir", "last5"]
+        assert list(c) == ["club", "games", "guards", "forwards", "centers", "all", "pir", "last5", "last3"]
         assert all(list(c[p]) == ["value", "rank"] for p in POSITIONS)
-        assert list(c["last5"]) == ["games", "scored", "allowed", "guards", "forwards", "centers"]
-        assert all(list(c["last5"][k]) == ["value", "rank"] for k in PIR_FIELDS)
+        for window in ("last5", "last3"):
+            assert list(c[window]) == ["games", "scored", "allowed", "guards", "forwards", "centers"]
+            assert all(list(c[window][k]) == ["value", "rank"] for k in PIR_FIELDS)
 
 
 def test_games_count_the_clubs_played_games_only():
@@ -211,6 +212,7 @@ def test_last5_holds_the_season_blocks_numbers_when_a_club_has_played_five_games
 
     for club in ("BAR", "MAD"):
         assert last5(doc, club) == {"games": 2, **entry(doc, club)["pir"]}
+        assert entry(doc, club)["last3"] == last5(doc, club)
     assert last5(doc, "MAD")["guards"] == {"value": 8.0, "rank": 1}
     assert last5(doc, "BAR")["allowed"] == {"value": 3.5, "rank": 2}
 
@@ -233,6 +235,25 @@ def test_last5_counts_only_a_clubs_five_latest_played_games_by_tip_off():
     assert mad["scored"]["value"] == pytest.approx(6.0)
     assert last5(doc, "BAR")["forwards"]["value"] == pytest.approx(6.0)
     assert entry(doc, "MAD")["pir"]["guards"]["value"] == pytest.approx(4.0)
+
+
+def test_last3_counts_only_a_clubs_three_latest_played_games_by_tip_off():
+    # Same seven games as above: the latest three by tip-off are games 1 to 3.
+    dates = ["2026-10-0%dT18:00:00Z" % d for d in (7, 6, 5, 4, 3, 2, 1)]
+    games = [game(code, code, "MAD", "BAR", date, played=True) for code, date in zip(range(1, 8), dates)]
+    players = [player("G1", "Guard", "BAR"), player("F1", "Forward", "MAD")]
+    lines = [line("G1", club="BAR", opponent="MAD", home=False, pir=float(code), game_code=code) for code in range(1, 8)]
+    lines += [line("F1", club="MAD", opponent="BAR", home=True, pir=2.0 * code, game_code=code) for code in range(1, 8)]
+    doc = build(games, lines=lines, players=players)
+
+    mad = entry(doc, "MAD")["last3"]
+    assert mad["games"] == 3
+    assert mad["guards"]["value"] == pytest.approx((1 + 2 + 3) / 3)
+    assert mad["allowed"]["value"] == pytest.approx(2.0)
+    assert mad["scored"]["value"] == pytest.approx(4.0)
+    assert mad["guards"]["rank"] == 1 and mad["scored"]["rank"] == 1
+    assert entry(doc, "BAR")["last3"]["forwards"] == {"value": pytest.approx(4.0), "rank": 1}
+    assert last5(doc, "MAD")["games"] == 5
 
 
 def test_last5_takes_a_played_game_with_no_tip_off_date_as_the_oldest():
@@ -265,6 +286,8 @@ def test_last5_ranks_highest_first_among_clubs_with_games_and_a_club_with_none_i
     assert {c["club"]: c["last5"]["guards"]["rank"] for c in doc["clubs"]} == {"ASV": 2, "BAR": 2, "MAD": 1, "OLY": 4, "PAN": None}
     pan = last5(doc, "PAN")
     assert pan == {"games": 0, **{k: {"value": None, "rank": None} for k in PIR_FIELDS}}
+    assert {c["club"]: c["last3"]["guards"]["rank"] for c in doc["clubs"]} == {"ASV": 2, "BAR": 2, "MAD": 1, "OLY": 4, "PAN": None}
+    assert entry(doc, "PAN")["last3"] == pan
 
 
 # --- The command ------------------------------------------------------------------------------
@@ -333,6 +356,8 @@ def test_the_committed_sample_ranks_every_sample_club_with_level_clubs_sharing_a
     for position in POSITIONS:
         assert shared({c["club"]: c[position] for c in doc["clubs"]})
     assert all(1 <= c["last5"]["games"] <= min(5, c["games"]) for c in doc["clubs"])
+    assert all(1 <= c["last3"]["games"] <= min(3, c["games"]) for c in doc["clubs"])
     for key in PIR_FIELDS:
         assert shared({c["club"]: c["pir"][key] for c in doc["clubs"]})
         assert shared({c["club"]: c["last5"][key] for c in doc["clubs"]})
+        assert shared({c["club"]: c["last3"][key] for c in doc["clubs"]})

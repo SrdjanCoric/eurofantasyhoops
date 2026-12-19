@@ -31,6 +31,7 @@ const unplayed = (code: string) => (d: SiteData) => {
   club.games = 0;
   for (const k of KEYS) club.pir[k] = { value: null, rank: null };
   club.last5 = { games: 0, ...Object.fromEntries(KEYS.map((k) => [k, { value: null, rank: null }])) } as typeof club.last5;
+  club.last3 = { ...club.last5 };
   for (const p of ["guards", "forwards", "centers"] as const) club[p] = { value: null, rank: null };
   club.all = null;
 };
@@ -121,7 +122,7 @@ describe("the full table", () => {
     const clubs = () => rows().map((r) => text(r.querySelector("a.who")));
     return { ...view, toggle, table, headers, rows, names, press, window, choose, clubs };
   }
-  const order = (key: DefencePirKey, sign: 1 | -1, block: "pir" | "last5" = "pir") =>
+  const order = (key: DefencePirKey, sign: 1 | -1, block: "pir" | "last5" | "last3" = "pir") =>
     [...sample().values()].sort((a, b) => sign * (a[block][key].value! - b[block][key].value!)).map((c) => shortName(c.club));
 
   it("has PIR scored, PIR allowed and allowed to G, F and C, each with its rank", () => {
@@ -171,26 +172,63 @@ describe("the full table", () => {
     }
   });
 
-  describe("the Season / Last 5 switch", () => {
+  describe("the Season / Last 5 / Last 3 switch", () => {
     /** Each row's ten numbers in column order, as the export gives them for `block`. */
-    const cells = (block: "pir" | "last5") =>
+    const cells = (block: "pir" | "last5" | "last3") =>
       [...sample().values()]
         .sort((a, b) => b[block].allowed.value! - a[block].allowed.value!)
         .map((c) => TABLE_KEYS.flatMap((k) => [one(c[block][k].value!), String(c[block][k].rank)]));
 
-    it("offers Season and Last 5, with Season chosen first", () => {
+    const foot = (v: ReturnType<typeof renderFull>) => text(v.section().querySelector("#p-dvp .foot"));
+
+    it("offers Season, Last 5 and Last 3 in the All players switch's pill, with Season chosen first", () => {
       const v = renderFull();
 
-      expect(v.window().map(text)).toEqual(["Season", "Last 5"]);
-      expect(v.window().map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
+      expect(v.window().map(text)).toEqual(["Season", "Last 5", "Last 3"]);
+      expect(v.window().map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "false", "false"]);
+      expect(v.section().querySelector('#p-dvp [role="group"]')).toHaveClass("seg", "games-seg", "dvp-window");
       expect(v.rows().map((r) => [...r.cells].slice(1).map(text))).toEqual(cells("pir"));
+      expect(foot(v)).toBe("PIR allowed per game · all games this season");
+    });
+
+    it("Last 3 swaps every number and rank for the last-3 ones, keeping the columns and the sort", () => {
+      const v = renderFull();
+      v.choose("Last 3");
+
+      expect(v.window().map((b) => b.getAttribute("aria-pressed"))).toEqual(["false", "false", "true"]);
+      expect(v.headers().map(text)).toEqual(HEADERS);
+      expect(v.headers()[1].getAttribute("aria-sort")).toBe("descending");
+      expect(v.clubs()).toEqual(order("allowed", -1, "last3"));
+      expect(v.rows().map((r) => [...r.cells].slice(1).map(text))).toEqual(cells("last3"));
+      expect(cells("last3")).not.toEqual(cells("last5"));
+      expect(foot(v)).toBe("PIR allowed per game · each club's last 3 games");
+
+      v.press(3);
+      expect(v.clubs()).toEqual(order("guards", -1, "last3"));
+      v.choose("Last 5");
+      expect(v.headers()[3].getAttribute("aria-sort")).toBe("descending");
+      expect(v.clubs()).toEqual(order("guards", -1, "last5"));
+      expect(foot(v)).toBe("PIR allowed per game · each club's last 5 games");
+    });
+
+    it("is its own choice: the All players switch does not move it, and it does not move that one", async () => {
+      const v = renderFull();
+      const user = userEvent.setup();
+      const players = () => [...v.section().querySelectorAll(".players-filters .games-seg button")] as HTMLButtonElement[];
+      await user.click(players().find((b) => text(b) === "Last 5")!);
+      await user.click(v.toggle());
+
+      expect(v.window().map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "false", "false"]);
+      v.choose("Last 3");
+      expect(players().map((b) => b.getAttribute("aria-pressed"))).toEqual(["false", "true", "false"]);
+      expect(window.location.search).not.toMatch(/last3/);
     });
 
     it("Last 5 swaps every number and rank for the last-5 ones, keeping the columns and the first sort", () => {
       const v = renderFull();
       v.choose("Last 5");
 
-      expect(v.window().map((b) => b.getAttribute("aria-pressed"))).toEqual(["false", "true"]);
+      expect(v.window().map((b) => b.getAttribute("aria-pressed"))).toEqual(["false", "true", "false"]);
       expect(v.headers().map(text)).toEqual(HEADERS);
       expect(v.headers()[1].getAttribute("aria-sort")).toBe("descending");
       expect(v.clubs()).toEqual(order("allowed", -1, "last5"));
@@ -236,9 +274,23 @@ describe("the full table", () => {
       expect(text(row(shortName("OLY")).cells[0])).toBe(shortName("OLY"));
     });
 
-    it("shows dashes in Last 5 for a club that has played no game and keeps it last whatever the sort", () => {
+    it("says how many games a club with fewer than three counts, only in Last 3", () => {
+      const v = renderFull((d) => {
+        const club = d.defenceVsPosition.clubs.find((c) => c.club === "MAD")!;
+        club.last5.games = club.last3.games = 2;
+      });
+      const row = (name: string) => v.rows().find((r) => text(r.querySelector("a.who")) === name)!;
+
+      v.choose("Last 3");
+      expect(text(row(shortName("MAD")).cells[0])).toBe(`${shortName("MAD")} 2 games`);
+      expect(text(row(shortName("OLY")).cells[0])).toBe(shortName("OLY"));
+      v.choose("Season");
+      expect(text(row(shortName("MAD")).cells[0])).toBe(shortName("MAD"));
+    });
+
+    it.each(["Last 5", "Last 3"])("shows dashes in %s for a club that has played no game and keeps it last whatever the sort", (label) => {
       const v = renderFull(unplayed("OLY"));
-      v.choose("Last 5");
+      v.choose(label);
 
       const last = v.rows().at(-1)!;
       expect(text(last.querySelector("a.who"))).toBe("Olympiacos");

@@ -8,7 +8,7 @@ import { hintText } from "./hint-helpers";
 import { text } from "./standings-helpers";
 
 const HEADERS = ["Club", "PIR allowed", "Rank", "vs Guards", "Rank", "vs Forwards", "Rank", "vs Centers", "Rank", "PIR scored", "Rank"];
-const FOOTNOTE = "PIR allowed per game";
+const FOOTNOTE = "PIR allowed per game · all games this season";
 /** The number columns in table order. */
 const KEYS = ["allowed", "guards", "forwards", "centers", "scored"] as const;
 

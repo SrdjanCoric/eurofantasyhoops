@@ -389,6 +389,20 @@ def test_a_defence_total_that_is_not_the_opponents_lines_is_hidden_and_its_rank_
     assert row["all"] == whole
 
 
+def test_a_last3_defence_total_that_is_not_the_opponents_last_three_games_is_hidden(export):
+    files, src = export
+    row = files["defence-vs-position.json"]["clubs"][0]
+    right = row["last3"]["allowed"]["value"]
+    row["last3"]["allowed"]["value"] = right + 1
+
+    warnings = accuracy.run(files, src)
+
+    assert warned(warnings, accuracy.DEFENCE) == [{
+        "check": accuracy.DEFENCE, "item": f"defence-vs-position.json {row['club']} last3.allowed", "shown": right + 1,
+        "expected": pytest.approx(right)}]
+    assert row["last3"]["allowed"] == {"value": None, "rank": None}
+
+
 def test_a_standings_line_that_is_not_the_counted_results_is_hidden(export):
     files, src = export
     row = files["standings.json"]["tables"]["all"][0]
@@ -448,6 +462,18 @@ def test_a_leaders_list_with_a_wrong_rank_or_a_cut_through_a_tie_is_republished_
 def test_a_defence_rank_that_is_not_one_plus_the_clubs_ahead_is_set_from_the_values(export):
     files, src = export
     cell = files["defence-vs-position.json"]["clubs"][0]["pir"]["allowed"]
+    right = cell["rank"]
+    cell["rank"] = right + 1
+
+    warnings = warned(accuracy.run(files, src), accuracy.TIES)
+
+    assert [(w["shown"], w["expected"]) for w in warnings] == [(right + 1, right)]
+    assert cell["rank"] == right
+
+
+def test_a_last3_defence_rank_that_is_not_one_plus_the_clubs_ahead_is_set_from_the_values(export):
+    files, src = export
+    cell = files["defence-vs-position.json"]["clubs"][0]["last3"]["guards"]
     right = cell["rank"]
     cell["rank"] = right + 1
 

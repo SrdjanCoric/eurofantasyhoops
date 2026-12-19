@@ -20,6 +20,7 @@ export const ABOUT_NOTES: AboutNote[] = [
       t("about.note.dvpTable.1"),
       t("about.note.dvpTable.2"),
       t("about.note.dvpTable.3"),
+      t("about.note.dvpTable.4"),
     ],
   },
   {
