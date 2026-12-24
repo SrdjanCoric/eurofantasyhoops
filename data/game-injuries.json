@@ -1,15 +1,10 @@
 {
- "round": 19,
- "fetched": "2026-12-19",
+ "round": 20,
+ "fetched": "2026-12-24",
  "players": [
   {
    "player": "Mike James",
    "club": "IST",
-   "chance": 0.0
-  },
-  {
-   "player": "Wade Baldwin",
-   "club": "ULK",
    "chance": 0.0
   },
   {
@@ -58,11 +53,6 @@
    "chance": 0.0
   },
   {
-   "player": "Konstantinos Mitoglou",
-   "club": "PAN",
-   "chance": 0.0
-  },
-  {
    "player": "Collin Malcolm",
    "club": "IST",
    "chance": 0.0
@@ -98,8 +88,8 @@
    "chance": 0.0
   },
   {
-   "player": "Ante Zizic",
-   "club": "BES",
+   "player": "Leandro Bolmaro",
+   "club": "MIL",
    "chance": 0.0
   },
   {
@@ -153,11 +143,6 @@
    "chance": 0.0
   },
   {
-   "player": "Semi Ojeleye",
-   "club": "RED",
-   "chance": 0.0
-  },
-  {
    "player": "Jean Montero",
    "club": "OLY",
    "chance": 0.0
@@ -168,19 +153,14 @@
    "chance": 0.0
   },
   {
-   "player": "Bar Timor",
-   "club": "HTA",
-   "chance": 0.0
-  },
-  {
    "player": "Lonnie Walker IV",
    "club": "BES",
    "chance": 0.0
   },
   {
-   "player": "Vasilije Micic",
-   "club": "HTA",
-   "chance": 0.5
+   "player": "Derrick Alston Jr.",
+   "club": "VIR",
+   "chance": 0.0
   },
   {
    "player": "Nathan Reuvers",
@@ -199,7 +179,7 @@
   },
   {
    "player": "Jared Butler",
-   "club": "RED",
+   "club": "HTA",
    "chance": 0.0
   },
   {
@@ -223,16 +203,6 @@
    "chance": 0.0
   },
   {
-   "player": "Patty Mills",
-   "club": "ASV",
-   "chance": 0.0
-  },
-  {
-   "player": "Jae Crowder",
-   "club": "ASV",
-   "chance": 0.0
-  },
-  {
    "player": "Mathis Dossou-yovo",
    "club": "ASV",
    "chance": 0.0
@@ -243,17 +213,17 @@
    "chance": 0.0
   },
   {
+   "player": "Guerschon Yabusele",
+   "club": "PAN",
+   "chance": 0.0
+  },
+  {
    "player": "Tyson Etienne",
    "club": "PRS",
    "chance": 0.0
   },
   {
    "player": "Olivier Sarr",
-   "club": "MAD",
-   "chance": 0.0
-  },
-  {
-   "player": "Max Shulga",
    "club": "MAD",
    "chance": 0.0
   },

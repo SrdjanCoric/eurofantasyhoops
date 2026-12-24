@@ -1,6 +1,6 @@
 {
- "fetched": "2026-12-19",
- "round": 19,
+ "fetched": "2026-12-24",
+ "round": 20,
  "players": [
   {"id": 3765, "first_name": "Mike", "last_name": "James", "club": "EFS", "jersey": "55", "position": "Guard"},
   {"id": 3766, "first_name": "Sasha", "last_name": "Vezenkov", "club": "OLY", "jersey": "14", "position": "Forward"},
@@ -219,7 +219,6 @@
   {"id": 7228, "first_name": "Klemen", "last_name": "Prepelic", "club": "DUB", "jersey": "7", "position": "Guard"},
   {"id": 7229, "first_name": "Mouhamed", "last_name": "Faye", "club": "PBB", "jersey": "15", "position": "Center"},
   {"id": 7230, "first_name": "Awudu", "last_name": "Abass", "club": "VIR", "jersey": "50", "position": "Forward"},
-  {"id": 7231, "first_name": "Brice", "last_name": "Dessert", "club": "EFS", "jersey": "13", "position": "Center"},
   {"id": 7232, "first_name": "Bodian", "last_name": "Massa", "club": "ASV", "jersey": "10", "position": "Forward"},
   {"id": 7234, "first_name": "Yankuba", "last_name": "Sima", "club": "VBC", "jersey": "77", "position": "Center"},
   {"id": 7237, "first_name": "Nathan", "last_name": "Reuvers", "club": "VBC", "jersey": "3", "position": "Forward"},
@@ -252,7 +251,7 @@
   {"id": 8677, "first_name": "Pedro", "last_name": "Souza", "club": "KBA", "jersey": "13", "position": "Forward"},
   {"id": 8681, "first_name": "Aleksej", "last_name": "Nedeljkovic", "club": "CZV", "jersey": "5", "position": "Forward"},
   {"id": 8714, "first_name": "Kobi", "last_name": "Simmons", "club": "KBA", "jersey": "2", "position": "Guard"},
-  {"id": 8721, "first_name": "Jared", "last_name": "Butler", "club": "CZV", "jersey": "6", "position": "Guard"},
+  {"id": 8721, "first_name": "Jared", "last_name": "Butler", "club": "HTA", "jersey": "6", "position": "Guard"},
   {"id": 8727, "first_name": "Braxton", "last_name": "Key", "club": "FBT", "jersey": "12", "position": "Forward"},
   {"id": 8730, "first_name": "Kenneth", "last_name": "Faried", "club": "KBA", "jersey": "35", "position": "Center"},
   {"id": 8762, "first_name": "Jared", "last_name": "Rhoden", "club": "PBB", "jersey": "8", "position": "Guard"},
@@ -291,7 +290,7 @@
   {"id": 11506, "first_name": "Ignas", "last_name": "Sargiunas", "club": "FBT", "jersey": "43", "position": "Guard"},
   {"id": 11507, "first_name": "Amir", "last_name": "Coffey", "club": "HTA", "jersey": "7", "position": "Forward"},
   {"id": 11508, "first_name": "Jacob", "last_name": "Toppin", "club": "HTA", "jersey": "0", "position": "Forward"},
-  {"id": 11509, "first_name": "Eugene", "last_name": "German", "club": "HTA", "jersey": "1", "position": "Guard"},
+  {"id": 11509, "first_name": "Eugene", "last_name": "German", "club": "BAY", "jersey": "1", "position": "Guard"},
   {"id": 11511, "first_name": "Chris", "last_name": "Duarte", "club": "KBA", "jersey": "5", "position": "Guard"},
   {"id": 11512, "first_name": "Aj", "last_name": "Lawson", "club": "KBA", "jersey": "1", "position": "Guard"},
   {"id": 11513, "first_name": "Damion", "last_name": "Baugh", "club": "KBA", "jersey": "12", "position": "Guard"},
@@ -308,14 +307,12 @@
   {"id": 11524, "first_name": "Nikolaos", "last_name": "Plotas", "club": "OLY", "jersey": "5", "position": "Guard"},
   {"id": 11525, "first_name": "Antonis", "last_name": "Karagiannidis", "club": "OLY", "jersey": "29", "position": "Center"},
   {"id": 11526, "first_name": "Guerschon", "last_name": "Yabusele", "club": "PAO", "jersey": "28", "position": "Forward"},
-  {"id": 11527, "first_name": "Tj", "last_name": "Warren", "club": "PBB", "jersey": "1", "position": "Forward"},
   {"id": 11528, "first_name": "Tyson", "last_name": "Etienne", "club": "PBB", "jersey": "9", "position": "Guard"},
   {"id": 11529, "first_name": "Alize", "last_name": "Johnson", "club": "PBB", "jersey": "24", "position": "Forward"},
   {"id": 11530, "first_name": "Maozinha", "last_name": "Pereira", "club": "PBB", "jersey": "45", "position": "Forward"},
   {"id": 11532, "first_name": "Ethan", "last_name": "Thompson", "club": "PAR", "jersey": "5", "position": "Guard"},
   {"id": 11533, "first_name": "Uros", "last_name": "Mijailovic", "club": "PAR", "jersey": "10", "position": "Forward"},
   {"id": 11534, "first_name": "Olivier", "last_name": "Sarr", "club": "RMB", "jersey": "33", "position": "Center"},
-  {"id": 11535, "first_name": "Max", "last_name": "Shulga", "club": "RMB", "jersey": "2", "position": "Guard"},
   {"id": 11536, "first_name": "Damian", "last_name": "Jones", "club": "RMB", "jersey": "30", "position": "Center"},
   {"id": 11537, "first_name": "Gonzalo", "last_name": "Corbalan", "club": "VBC", "jersey": "15", "position": "Guard"},
   {"id": 11538, "first_name": "Mo", "last_name": "Gueye", "club": "VBC", "jersey": "18", "position": "Forward"},
@@ -330,6 +327,7 @@
   {"id": 11548, "first_name": "Tommaso", "last_name": "Baldasso", "club": "VIR", "jersey": "11", "position": "Guard"},
   {"id": 11549, "first_name": "Jonas", "last_name": "Valanciunas", "club": "ZAL", "jersey": "17", "position": "Center"},
   {"id": 11558, "first_name": "Justin", "last_name": "Minaya", "club": "BAR", "jersey": "15", "position": "Forward"},
+  {"id": 11583, "first_name": "Reggie", "last_name": "Perry", "club": "BJK", "jersey": "3", "position": "Forward"},
   {"id": 12145, "first_name": "Nick", "last_name": "Smith Jr", "club": "RMB", "jersey": "1", "position": "Guard"},
   {"id": 12460, "first_name": "DaQuan", "last_name": "Jeffries", "club": "BJK", "jersey": "2", "position": "Forward"},
   {"id": 12465, "first_name": "Darius", "last_name": "Karutasu", "club": "EFS", "jersey": "2", "position": "Forward"},
@@ -346,6 +344,7 @@
   {"id": 13948, "first_name": "Dwight", "last_name": "Powell", "club": "FBT", "jersey": "7", "position": "Center"},
   {"id": 13960, "first_name": "Killian", "last_name": "Hayes", "club": "BAR", "jersey": "9", "position": "Guard"},
   {"id": 13965, "first_name": "Achille", "last_name": "Lonati", "club": "VIR", "jersey": "22", "position": "Guard"},
-  {"id": 13975, "first_name": "Ze'Rik", "last_name": "Onyema", "club": "MIL", "jersey": "12", "position": "Center"}
+  {"id": 13975, "first_name": "Ze'Rik", "last_name": "Onyema", "club": "MIL", "jersey": "12", "position": "Center"},
+  {"id": 14009, "first_name": "Dain", "last_name": "Dainja", "club": "BAR", "jersey": "42", "position": "Center"}
  ]
 }
