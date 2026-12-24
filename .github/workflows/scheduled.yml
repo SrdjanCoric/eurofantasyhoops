@@ -254,7 +254,10 @@ jobs:
           committed = top_round(subprocess.run(
               ["git", "show", "HEAD:data/price-history.json"], capture_output=True, text=True, check=True).stdout)
           read = top_round(open("data/price-history.json", encoding="utf-8").read())
-          with urllib.request.urlopen("https://eurofantasyhoops.com/status.json", timeout=30) as response:
+          # Cloudflare answers 403 to Python's default User-Agent.
+          request = urllib.request.Request(
+              "https://eurofantasyhoops.com/status.json", headers={"User-Agent": "eurofantasyhoops-scheduled"})
+          with urllib.request.urlopen(request, timeout=30) as response:
               live = json.load(response).get("price_round")
 
           head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()

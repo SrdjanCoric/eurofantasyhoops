@@ -192,8 +192,9 @@ first — the odds are the link is one of the ten systems already parsed.
 
 # Fantasy prices
 
-**Since 17 December 2026, new round prices are fetched on the owner's Mac, not by GitHub.**
-The scheduled `credits` job keeps failing (HTTP 403). When a new round's prices are out, run
-`.venv/bin/elfantasy prices` locally, commit the four changed `data/` files as
+**GitHub's scheduled `credits` job commits a new round's prices.** Its HTTP 403 (17 to 24 December 2026)
+came from our own `/status.json`: Cloudflare refuses Python's default User-Agent, so name one.
+The owner's Mac also checks every hour and uploads the site with the new prices when GitHub has not.
+If both fail, run `.venv/bin/elfantasy prices` locally, commit the four changed `data/` files as
 `data: fantasy prices for round N`, and push only with the owner's yes.
 Fetching needs no permission: run it as soon as a round ends (owner, 19 December 2026).
