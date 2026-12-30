@@ -1,10 +1,20 @@
 {
- "round": 20,
- "fetched": "2026-12-24",
+ "round": 21,
+ "fetched": "2026-12-30",
  "players": [
   {
    "player": "Mike James",
    "club": "IST",
+   "chance": 0.0
+  },
+  {
+   "player": "Shane Larkin",
+   "club": "ULK",
+   "chance": 0.0
+  },
+  {
+   "player": "Facundo Campazzo",
+   "club": "MAD",
    "chance": 0.0
   },
   {
@@ -20,6 +30,11 @@
   {
    "player": "Nigel Hayes-davis",
    "club": "PAN",
+   "chance": 0.0
+  },
+  {
+   "player": "Jordan Loyd",
+   "club": "OLY",
    "chance": 0.0
   },
   {
@@ -54,11 +69,6 @@
   },
   {
    "player": "Collin Malcolm",
-   "club": "IST",
-   "chance": 0.0
-  },
-  {
-   "player": "Isaia Cordinier",
    "club": "IST",
    "chance": 0.0
   },
@@ -98,6 +108,11 @@
    "chance": 0.0
   },
   {
+   "player": "Kamar Baldwin",
+   "club": "TEL",
+   "chance": 0.0
+  },
+  {
    "player": "Juhann Begarin",
    "club": "ASV",
    "chance": 0.0
@@ -113,6 +128,11 @@
    "chance": 0.0
   },
   {
+   "player": "Vanja Marinkovic",
+   "club": "PAR",
+   "chance": 0.0
+  },
+  {
    "player": "Dovydas Giedraitis",
    "club": "ZAL",
    "chance": 0.0
@@ -123,8 +143,8 @@
    "chance": 0.0
   },
   {
-   "player": "Mckinley Wright",
-   "club": "DUB",
+   "player": "Marcio Santos",
+   "club": "BAS",
    "chance": 0.0
   },
   {
@@ -153,13 +173,18 @@
    "chance": 0.0
   },
   {
-   "player": "Lonnie Walker IV",
-   "club": "BES",
+   "player": "Daniel Theis",
+   "club": "TEL",
    "chance": 0.0
   },
   {
-   "player": "Derrick Alston Jr.",
-   "club": "VIR",
+   "player": "Lamar Stevens",
+   "club": "PAR",
+   "chance": 0.5
+  },
+  {
+   "player": "Bodian Massa",
+   "club": "ASV",
    "chance": 0.0
   },
   {
@@ -175,16 +200,6 @@
   {
    "player": "Zacharie Perrin",
    "club": "BAS",
-   "chance": 0.0
-  },
-  {
-   "player": "Jared Butler",
-   "club": "HTA",
-   "chance": 0.0
-  },
-  {
-   "player": "Braxton Key",
-   "club": "ULK",
    "chance": 0.0
   },
   {
