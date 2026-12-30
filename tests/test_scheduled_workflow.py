@@ -46,7 +46,7 @@ def test_the_triggers_are_the_daytime_schedule_at_minute_17_and_a_hand_start():
 
 
 DEPLOY_SECRETS = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "NEXT_PUBLIC_SUPABASE_URL",
-                  "NEXT_PUBLIC_SUPABASE_ANON_KEY", "YOUTUBE_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN"]
+                  "NEXT_PUBLIC_SUPABASE_ANON_KEY", "CLAUDE_CODE_OAUTH_TOKEN"]
 
 
 def _job(name):

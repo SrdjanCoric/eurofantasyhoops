@@ -46,7 +46,7 @@ def test_a_call_may_pass_the_token_as_the_last_optional_secret():
     secrets = call[call.index("    secrets:") + 1 :]
 
     keys = deploy._keys(secrets, 6)
-    assert set(keys[:4]) == deploy.SECRETS and keys[4:] == ["YOUTUBE_API_KEY", TOKEN]
+    assert set(keys[:4]) == deploy.SECRETS and keys[4:] == [TOKEN]
     assert secrets[secrets.index(f"      {TOKEN}:") + 1].strip() == "required: false"
 
 

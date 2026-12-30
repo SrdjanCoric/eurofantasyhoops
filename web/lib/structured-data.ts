@@ -8,7 +8,7 @@ import { SEARCH_PARAM } from "@/lib/search";
 import type { Club, Player, SiteData } from "@/lib/site-data";
 import { t } from "@/lib/text";
 import { seasonLabelText } from "@/lib/format-language";
-import { X_URL, YOUTUBE_URL } from "@/lib/social";
+import { X_URL } from "@/lib/social";
 
 const CONTEXT = "https://schema.org";
 const HOME = pageUrl("/");
@@ -31,7 +31,7 @@ function webPage(data: SiteData, type: string, meta: { title: string; path: stri
   };
 }
 
-/** The dashboard's WebSite, with the site's X and YouTube accounts and a search action that opens the
+/** The dashboard's WebSite, with the site's X account and a search action that opens the
  * header search (/?q=<text>). */
 export function websiteJsonLd(data: SiteData) {
   return {
@@ -42,7 +42,7 @@ export function websiteJsonLd(data: SiteData) {
     description: DASHBOARD.description,
     inLanguage: SITE_LANG,
     dateModified: data.meta.generated_at,
-    sameAs: [X_URL, YOUTUBE_URL],
+    sameAs: [X_URL],
     potentialAction: {
       "@type": "SearchAction",
       target: { "@type": "EntryPoint", urlTemplate: `${HOME}?${SEARCH_PARAM}={search_term_string}` },

@@ -119,7 +119,7 @@ describe("site header", () => {
     expect(container.querySelector("script, iframe")).toBeNull();
   });
 
-  it("has no YouTube link: the channel is linked from the footer only", () => {
+  it("has no YouTube link", () => {
     const { container } = render(<SiteHeader season="E2026" />);
     expect(screen.queryByRole("link", { name: /YouTube/ })).toBeNull();
     expect(container.querySelector('a[href*="youtube"]')).toBeNull();

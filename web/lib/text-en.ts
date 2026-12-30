@@ -52,7 +52,6 @@ export const EN = {
   "footer.tipLead": "Free, no ads, made by one fan.",
   "footer.tip": "{lead} Support us to help keep it that way.",
   "footer.followX": "Follow {handle} on X",
-  "footer.youtube": "Watch {handle} on YouTube",
   "footer.rss": "Status changes feed (RSS)",
   "footer.pages": "Pages",
   "footer.site": "Site",
@@ -137,10 +136,6 @@ export const EN = {
   // Round cards
   "rounds.playerOfRound": "Player of the round",
   "rounds.seasonBest": "Highest PIR this season",
-  "video.latest": "Latest video",
-  "video.watch": "Watch →",
-  "video.label": "Latest video on YouTube: {title}",
-  "video.meta": "{length} · YouTube",
   "rounds.perGame": "per game",
   "rounds.perGameMin": "per game · {minimum}",
   "rounds.inNumbers": "Round in numbers",
