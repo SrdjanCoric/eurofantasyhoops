@@ -774,6 +774,8 @@ export const ES = {
   "meta.preview.roundDescription": "Jornada {round} de la EuroLeague: partidos, horarios y bajas.",
   "meta.preview.roundDaysDescriptionPredicted": "Jornada {round} de la EuroLeague, {days}: partidos, dificultad para cada club, recomendaciones fantasy y bajas.",
   "meta.preview.roundDaysDescription": "Jornada {round} de la EuroLeague, {days}: partidos, horarios y bajas.",
+  "meta.future.description": "Jornada {round} de la EuroLeague: partidos, horarios y pabellones.",
+  "meta.future.daysDescription": "Jornada {round} de la EuroLeague, {days}: partidos, horarios y pabellones.",
   "meta.past.title": "Resultados de la jornada {round}: fantasy de la EuroLeague",
   "meta.past.description": "Resultados de la jornada {round} de la EuroLeague: marcadores finales, mejores puntuaciones fantasy, premios de la jornada y puntos fantasy por crédito.",
   "position.Guard": "Base",

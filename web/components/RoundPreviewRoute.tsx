@@ -6,7 +6,7 @@ import { imageSrc } from "@/lib/images";
 import { readMemberFile } from "@/lib/open-data";
 import { pageMetadata, roundMeta } from "@/lib/page-meta";
 import { roundNav } from "@/lib/round-pages";
-import { roundPreviewPageProps } from "@/lib/round-preview-page";
+import { futureRoundPageProps, roundPreviewPageProps, type RoundPreviewPageProps } from "@/lib/round-preview-page";
 import { readSiteData, type RoundPicksData } from "@/lib/site-data";
 import { t } from "@/lib/text";
 import { localPath } from "@/lib/language";
@@ -16,11 +16,8 @@ export function previewMetadata(): Metadata {
   return pageMetadata(roundMeta(readSiteData()));
 }
 
-/** The round preview, as /round-preview/ and /round/<n>/ both show it, built from the site data with "For players" open to everyone. */
-export default function RoundPreviewRoute() {
-  const data = readSiteData();
-  const image = (file: string | null) => imageSrc(file);
-  const props = roundPreviewPageProps(data, image, readMemberFile<RoundPicksData>("round-picks.json"));
+/** The round pages' frame around `props`. */
+function Shell(props: RoundPreviewPageProps) {
   return (
     <FoldPage
       kind="round"
@@ -32,7 +29,19 @@ export default function RoundPreviewRoute() {
         </a>
       }
     >
-      <RoundPreviewPage {...props} nav={roundNav(data, props.round)} />
+      <RoundPreviewPage {...props} nav={roundNav(readSiteData(), props.round)} />
     </FoldPage>
   );
+}
+
+const image = (file: string | null) => imageSrc(file);
+
+/** The round preview, as /round-preview/ and /round/<n>/ both show it, built from the site data with "For players" open to everyone. */
+export default function RoundPreviewRoute() {
+  return <Shell {...roundPreviewPageProps(readSiteData(), image, readMemberFile<RoundPicksData>("round-picks.json"))} />;
+}
+
+/** /round/<n>/ for a round after the preview round: its games, tip-off times and venues. */
+export function FutureRoundRoute({ round }: { round: number }) {
+  return <Shell {...futureRoundPageProps(readSiteData(), image, round)} />;
 }

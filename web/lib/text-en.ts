@@ -773,6 +773,8 @@ export const EN = {
   "meta.preview.roundDescription": "EuroLeague round {round}: games, tip-off times and absences.",
   "meta.preview.roundDaysDescriptionPredicted": "EuroLeague round {round}, {days}: games, difficulty for every club, fantasy picks and absences.",
   "meta.preview.roundDaysDescription": "EuroLeague round {round}, {days}: games, tip-off times and absences.",
+  "meta.future.description": "EuroLeague round {round}: games, tip-off times and arenas.",
+  "meta.future.daysDescription": "EuroLeague round {round}, {days}: games, tip-off times and arenas.",
   "meta.past.title": "Round {round} results: EuroLeague fantasy",
   "meta.past.description": "EuroLeague round {round} results: every final score, the top fantasy scorers, the round awards and fantasy points per credit.",
   "position.Guard": "Guard",

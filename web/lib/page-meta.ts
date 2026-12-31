@@ -1,6 +1,7 @@
 // Each page's title, description and one true address, and the tags search engines and social
 // networks read from them. Imported by the check:html build script, which Node runs directly, so
 // this module imports only Node-safe modules.
+import { futureRounds } from "./future-rounds.ts";
 import { LOCALE, localPath, SITE_LANG, SITE_LANGS, type Lang } from "./language.ts";
 import type { Metadata } from "next";
 import { CET_ZONE } from "./fixtures.ts";
@@ -254,6 +255,17 @@ export function roundMeta(data: SiteData): PageMeta {
     description: when === null
       ? SHOW_PREDICTIONS ? t("meta.preview.roundDescriptionPredicted", { round }) : t("meta.preview.roundDescription", { round })
       : SHOW_PREDICTIONS ? t("meta.preview.roundDaysDescriptionPredicted", { round, days: when }) : t("meta.preview.roundDaysDescription", { round, days: when }),
+    path: `/round/${round}/`,
+  };
+}
+
+/** /round/<n>/ for a round after the preview round, or null for any other round. */
+export function futureRoundMeta(data: SiteData, round: number): PageMeta | null {
+  if (!futureRounds(data).includes(round)) return null;
+  const times = data.games.filter((g) => g.round === round).flatMap((g) => g.date ?? []);
+  return {
+    title: t("meta.preview.roundTitle", { round }),
+    description: times.length === 0 ? t("meta.future.description", { round }) : t("meta.future.daysDescription", { round, days: dayRange(times) }),
     path: `/round/${round}/`,
   };
 }

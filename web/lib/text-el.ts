@@ -780,6 +780,8 @@ export const EL = {
   "meta.preview.roundDescription": "Αγωνιστική {round} της EuroLeague: αγώνες, ώρες έναρξης και απουσίες.",
   "meta.preview.roundDaysDescriptionPredicted": "Αγωνιστική {round} της EuroLeague, {days}: αγώνες, δυσκολία για κάθε ομάδα, επιλογές fantasy και απουσίες.",
   "meta.preview.roundDaysDescription": "Αγωνιστική {round} της EuroLeague, {days}: αγώνες, ώρες έναρξης και απουσίες.",
+  "meta.future.description": "Αγωνιστική {round} της EuroLeague: αγώνες, ώρες έναρξης και γήπεδα.",
+  "meta.future.daysDescription": "Αγωνιστική {round} της EuroLeague, {days}: αγώνες, ώρες έναρξης και γήπεδα.",
   "meta.past.title": "Αποτελέσματα αγωνιστικής {round}: EuroLeague fantasy",
   "meta.past.description": "Αγωνιστική {round} της EuroLeague: όλα τα τελικά σκορ, οι πρώτοι σε fantasy πόντους, τα βραβεία και οι fantasy πόντοι ανά κρέντιτ.",
   "position.Guard": "Γκαρντ",

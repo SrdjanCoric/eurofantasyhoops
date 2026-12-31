@@ -55,7 +55,7 @@ function GameRow({ game, zone, note }: { game: PreviewGame; zone: string | undef
         <span className="nm">{game.home.name}</span>
       </span>
       <span className="mid">
-        <span>{formatGameTime(game.date, zone)}</span>
+        <span>{formatGameTime(game.date, zone, game.hourConfirmed)}</span>
         {note !== undefined ? <small>{note}</small> : game.venue !== null && <small {...{ [AS_WRITTEN]: "" }}>{game.venue}</small>}
       </span>
       <span className="side r">
@@ -146,6 +146,7 @@ function DifficultyTable({ rows }: { rows: DifficultyRow[] }) {
  * preview round only the title card shows, with a line saying so. "For players" draws `picks` in the
  * built page, open to everyone, unless `picksLock` makes it a locked block (accounts on).
  * While predictions are hidden only the title card, "Games of the round" and "Absences" show.
+ * A round after the preview round (`future`) shows only the title card and its games.
  * A quiet "Support us" line sits right above "Absences".
  */
 export default function RoundPreviewPage({
@@ -158,6 +159,7 @@ export default function RoundPreviewPage({
   injuriesUpdatedAt,
   keyGames,
   progress,
+  future = false,
   picksLock,
   nav,
 }: RoundPreviewPageProps & { picksLock?: LockProps; nav?: RoundLinks }) {
@@ -182,7 +184,7 @@ export default function RoundPreviewPage({
           ))}
         </div>
       </CollapsibleSection>
-      {SHOW_PREDICTIONS && (
+      {SHOW_PREDICTIONS && !future && (
         <CollapsibleSection
           id="pv-difficulty"
           starts="closed"
@@ -199,9 +201,9 @@ export default function RoundPreviewPage({
           <DifficultyTable rows={difficulty} />
         </CollapsibleSection>
       )}
-      {SHOW_PREDICTIONS && <PicksCard lock={picksLock} lists={picks} />}
+      {SHOW_PREDICTIONS && !future && <PicksCard lock={picksLock} lists={picks} />}
       <SupportLine />
-      <AbsencesCard clubs={absences} summary={absencesSummary} updatedAt={injuriesUpdatedAt} />
+      {!future && <AbsencesCard clubs={absences} summary={absencesSummary} updatedAt={injuriesUpdatedAt} />}
       {SHOW_PREDICTIONS && keyGames.length > 0 && (
         <CollapsibleSection
           id="pv-key"

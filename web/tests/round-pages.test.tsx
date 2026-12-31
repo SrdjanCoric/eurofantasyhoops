@@ -7,6 +7,7 @@ import RoundRoute, { generateMetadata as roundMetadata, generateStaticParams } f
 import RoundPreviewRoute from "@/app/(site)/round-preview/page";
 import { NOT_PLAYED, NO_WINNER, noPrices } from "@/lib/past-round-page";
 import { dropUnscheduledRound, NO_ROUND_PARAM, pastRounds, roundNav } from "@/lib/round-pages";
+import { formatGameTime } from "@/lib/round-preview-page";
 import { SAMPLE, sampleData, text, type SampleData } from "./standings-helpers";
 
 afterEach(() => {
@@ -42,15 +43,15 @@ const navLinks = (doc: Document) =>
   [...doc.querySelectorAll<HTMLAnchorElement>("nav.roundnav a")].map((a) => [a.textContent, a.getAttribute("href")]);
 
 describe("which /round/<n>/ pages are built", () => {
-  it("builds every finished round and the next round", async () => {
+  it("builds every finished round, the next round and every later one", async () => {
     // In the sample rounds 1 to 14 are finished, 15 has games to play and 16 is the next round.
     expect(pastRounds(sampleData())).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-    expect(await generateStaticParams()).toEqual([...Array.from({ length: 14 }, (_, i) => ({ n: String(i + 1) })), { n: "16" }]);
+    expect(await generateStaticParams()).toEqual([...Array.from({ length: 14 }, (_, i) => ({ n: String(i + 1) })), ...Array.from({ length: 23 }, (_, i) => ({ n: String(i + 16) }))]);
   });
 
   it("shows not-found for a round neither finished nor next", async () => {
     await expect(RoundRoute(params(15))).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
-    await expect(RoundRoute(params(17))).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
+    await expect(RoundRoute(params(39))).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
   });
 
   it("keeps the finished rounds' pages when no next round is scheduled, and the build deletes nothing", async () => {
@@ -202,7 +203,10 @@ describe("round navigation", () => {
       ["← Round 12", "/round/12/"],
       ["Round 14 →", "/round/14/"],
     ]);
-    expect(navLinks(parse(renderToStaticMarkup(await RoundRoute(params(14)))))).toEqual([["← Round 13", "/round/13/"]]);
+    expect(navLinks(parse(renderToStaticMarkup(await RoundRoute(params(14)))))).toEqual([
+      ["← Round 13", "/round/13/"],
+      ["Round 15 →", "/round/15/"],
+    ]);
   });
 
   it("while round 15 is in progress, makes its preview round 15's page and links it with round 14 both ways", async () => {
@@ -210,12 +214,58 @@ describe("round navigation", () => {
       d.roundPreview.round = 15;
     });
     expect(navLinks(await page(14))).toContainEqual(["Round 15 →", "/round/15/"]);
-    expect(navLinks(parse(renderToStaticMarkup(<RoundPreviewRoute />)))).toEqual([["← Round 14", "/round/14/"]]);
+    expect(navLinks(parse(renderToStaticMarkup(<RoundPreviewRoute />)))).toEqual([
+      ["← Round 14", "/round/14/"],
+      ["Round 16 →", "/round/16/"],
+    ]);
   });
 
-  it("gives the preview a link back to the last finished round", async () => {
-    expect(navLinks(parse(renderToStaticMarkup(<RoundPreviewRoute />)))).toEqual([["← Round 14", "/round/14/"]]);
-    expect(navLinks(await page(16))).toEqual([["← Round 14", "/round/14/"]]);
-    expect(roundNav(sampleData(), 16)).toEqual({ prev: { round: 14, href: "/round/14/" }, next: null });
+  it("links the preview back to the last finished round and forward to the round after it", async () => {
+    const links = [
+      ["← Round 14", "/round/14/"],
+      ["Round 17 →", "/round/17/"],
+    ];
+    expect(navLinks(parse(renderToStaticMarkup(<RoundPreviewRoute />)))).toEqual(links);
+    expect(navLinks(await page(16))).toEqual(links);
+    expect(roundNav(sampleData((d) => (d.games = d.games.filter((g) => g.round <= 16))), 16).next).toBeNull();
+  });
+
+  it("links each later round to the rounds on either side, the first back to the preview", async () => {
+    expect(navLinks(await page(17))).toEqual([
+      ["← Round 16", "/round/16/"],
+      ["Round 18 →", "/round/18/"],
+    ]);
+    expect(navLinks(await page(38))).toEqual([["← Round 37", "/round/37/"]]);
+  });
+});
+
+describe("a later round's page", () => {
+  it("shows the round's games by tip-off with their arenas, each linking to its match page, and no absences", async () => {
+    const data = sampleData();
+    const games = data.games.filter((g) => g.round === 20);
+    const doc = await page(20);
+    expect([...doc.querySelectorAll("h1")].map((h) => h.textContent)).toEqual(["Round preview: Round 20"]);
+    const rows = [...section(doc, "pv-games").querySelectorAll<HTMLAnchorElement>("a.gm")];
+    expect(rows).toHaveLength(games.length);
+    const shown = rows.map((a) => games.find((g) => `/match/${g.id}/` === a.getAttribute("href"))!);
+    expect(new Set(shown).size).toBe(games.length);
+    const times = shown.map((g) => Date.parse(g.date!));
+    expect(times).toEqual([...times].sort((a, b) => a - b));
+    expect(text(rows[0])).toContain(data.matches.matches[shown[0].id].arena!);
+    expect(doc.querySelector('[data-fold-id="pv-absences"]')).toBeNull();
+  });
+
+  it("has its own title, description and canonical address", async () => {
+    const [a, b] = [await roundMetadata(params(20)), await roundMetadata(params(21))];
+    expect(a.title).toContain("Round 20 preview");
+    expect(a.alternates?.canonical).toBe("https://eurofantasyhoops.com/round/20/");
+    expect(String(a.description)).toMatch(/^EuroLeague round 20, .*2027: games, tip-off times and arenas\.$|^EuroLeague round 20, .*2026.*: games, tip-off times and arenas\.$/);
+    expect(a.description).not.toBe(b.description);
+  });
+
+  it("shows only the day of a game whose hour is not confirmed", () => {
+    const at = "2027-01-28T19:00:00Z";
+    expect(formatGameTime(at, "UTC")).toMatch(/19:00$/);
+    expect(formatGameTime(at, "UTC", false)).toMatch(/2027$/);
   });
 });

@@ -41,7 +41,7 @@ export function llmsTxt(data: SiteData): string {
     `- ${url("/player/<slug>/")}: one player's fantasy points, price, form, game log and injury status${example}.`,
     `- ${url("/club/<code>/")}: one club's roster, fantasy numbers, schedule, standings and injuries; every club is listed below.`,
     `- ${url("/match/<id>/")}: one game's line-ups, injuries, head to head and box score.`,
-    `- ${url("/round/<n>/")}: a finished round's results, top fantasy scorers and awards, or the next round's preview.`,
+    `- ${url("/round/<n>/")}: a finished round's results, top fantasy scorers and awards, the next round's preview, or a later round's games.`,
     "",
     "## Clubs",
     "",

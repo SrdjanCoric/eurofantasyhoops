@@ -767,6 +767,8 @@ export const SR = {
   "meta.preview.roundDescription": "{round}. EuroLeague kolo: utakmice, vreme početka i odsustva.",
   "meta.preview.roundDaysDescriptionPredicted": "{round}. EuroLeague kolo, {days}: utakmice, težina za svaki klub, fantasy izbori i odsustva.",
   "meta.preview.roundDaysDescription": "{round}. EuroLeague kolo, {days}: utakmice, vreme početka i odsustva.",
+  "meta.future.description": "{round}. EuroLeague kolo: utakmice, vreme početka i dvorane.",
+  "meta.future.daysDescription": "{round}. EuroLeague kolo, {days}: utakmice, vreme početka i dvorane.",
   "meta.past.title": "Rezultati {round}. kola: EuroLeague fantasy",
   "meta.past.description": "Rezultati {round}. EuroLeague kola: svi konačni rezultati, najbolji fantasy igrači, nagrade kola i fantasy poeni po kreditu.",
   "position.Guard": "Bek",

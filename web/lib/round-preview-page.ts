@@ -30,6 +30,8 @@ export type PreviewGame = {
   date: string | null;
   /** "<arena>, <city>", either alone, or null with neither. */
   venue: string | null;
+  /** False when the schedule has the day but no fixed hour yet: only the day is then shown. */
+  hourConfirmed?: boolean;
 };
 
 export type DifficultyRow = {
@@ -59,11 +61,48 @@ export type RoundPreviewPageProps = {
   keyGames: { game: PreviewGame; note: string }[];
   /** While `round` is in progress, "Round in progress, 4 of 10 games left"; null between rounds. */
   progress: string | null;
+  /** A round after the preview round: only the title card and its games show. */
+  future?: boolean;
 };
 
 /** What the page shows for a value the model does not give. */
 export const DASH = "—";
 export const NO_ROUND = t("roundPreview.noRound");
+
+/** Looks a league club code up as the page shows it. */
+function clubLookup(data: SiteData, image: (file: string | null) => string | null, file: string): (code: string) => PreviewClub {
+  const clubs = new Map(data.clubs.map((c) => [c.code, c]));
+  return (code) => {
+    const c = clubs.get(code);
+    if (!c) throw new Error(`${file} names club ${code}, which clubs.json does not hold`);
+    return { code, name: c.short_name, abbr: c.fantasy_code, crest: image(c.crest_file) };
+  };
+}
+
+/** The page of a round after the preview round, from games.json and the arenas in matches.json; absences are not known that far ahead. */
+export function futureRoundPageProps(data: SiteData, image: (file: string | null) => string | null, round: number): RoundPreviewPageProps {
+  const club = clubLookup(data, image, "games.json");
+  const games = data.games
+    .filter((g) => g.round === round)
+    .map((g): PreviewGame => {
+      const match = data.matches.matches[g.id];
+      return { id: g.id, home: club(g.home), away: club(g.away), date: g.date, venue: match?.arena ?? null, hourConfirmed: match?.hour_confirmed ?? true };
+    });
+  const time = (g: PreviewGame) => (g.date === null ? Infinity : Date.parse(g.date));
+  games.sort((a, b) => (time(a) === time(b) ? 0 : time(a) - time(b)) || nameKey(a.home.name).localeCompare(nameKey(b.home.name)));
+  return {
+    round,
+    games,
+    difficulty: [],
+    picks: null,
+    absences: [],
+    absencesSummary: "",
+    injuriesUpdatedAt: null,
+    keyGames: [],
+    progress: null,
+    future: true,
+  };
+}
 
 /** Everything the page shows, from the checked data and `picks` (member/round-picks.json, null at build time). `image` turns a `crest_file` into an address or null. While predictions are hidden there are no picks, key games or difficulty rows. */
 export function roundPreviewPageProps(
@@ -71,12 +110,7 @@ export function roundPreviewPageProps(
   image: (file: string | null) => string | null,
   picks: RoundPicksData | null,
 ): RoundPreviewPageProps {
-  const clubs = new Map(data.clubs.map((c) => [c.code, c]));
-  const club = (code: string): PreviewClub => {
-    const c = clubs.get(code);
-    if (!c) throw new Error(`round-preview.json names club ${code}, which clubs.json does not hold`);
-    return { code, name: c.short_name, abbr: c.fantasy_code, crest: image(c.crest_file) };
-  };
+  const club = clubLookup(data, image, "round-preview.json");
   const { round, games, difficulty } = data.roundPreview;
   const shown = games.map((g) => ({
     id: g.id,
@@ -113,10 +147,11 @@ export function roundPreviewPageProps(
   };
 }
 
-/** "Thu 3 Dec 2026, 18:30" in `timeZone` (the runtime's own when not given), or "Date to be confirmed". */
-export function formatGameTime(iso: string | null, timeZone?: string): string {
+/** "Thu 3 Dec 2026, 18:30" in `timeZone` (the runtime's own when not given), only the day without a confirmed hour, or "Date to be confirmed". */
+export function formatGameTime(iso: string | null, timeZone?: string, hourConfirmed = true): string {
   if (iso === null) return t("roundPreview.dateTbc");
-  return fullTipoffText(iso, SITE_LANG, timeZone);
+  const shown = fullTipoffText(iso, SITE_LANG, timeZone);
+  return hourConfirmed ? shown : shown.slice(0, shown.lastIndexOf(","));
 }
 
 /** The sub-heading: Central European time in the built page, the visitor's zone once loaded. */

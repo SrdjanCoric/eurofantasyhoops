@@ -21,7 +21,9 @@ describe("the sitemap", () => {
       `${SITE}/privacy/`,
     ]);
     const past = data.roundPages.rounds.length;
-    const perLanguage = 7 + data.players.length + data.clubs.length + data.games.length + past;
+    // Rounds 17 to 38 come after the preview round.
+    const later = 38 - 16;
+    const perLanguage = 7 + data.players.length + data.clubs.length + data.games.length + past + later;
     // Every page in English, then every page in Spanish, in Serbian and in Greek.
     expect(urls).toHaveLength(4 * perLanguage);
     ["es", "sr", "el"].forEach((lang, i) => {
@@ -40,11 +42,11 @@ describe("the sitemap", () => {
     expect(paths.filter((p) => /login|account|404|not-found/.test(p))).toEqual([]);
   });
 
-  it("lists every past round page", () => {
+  it("lists every past round page, the preview round and every later one", () => {
     const paths = sitemapPaths(sampleData());
     // Rounds 1 to 14 are finished in the sample; 16 is the next round's preview.
     const rounds = Array.from({ length: 14 }, (_, i) => `/round/${i + 1}/`);
-    expect(paths.filter((p) => p.startsWith("/round/")).sort()).toEqual([...rounds, "/round/16/"].sort());
+    expect(paths.filter((p) => p.startsWith("/round/")).sort()).toEqual([...rounds, ...Array.from({ length: 23 }, (_, i) => `/round/${i + 16}/`)].sort());
   });
 
   it("lists /round-preview/ and only the past round pages while no round is scheduled", () => {

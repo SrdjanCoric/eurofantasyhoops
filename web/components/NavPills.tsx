@@ -17,10 +17,10 @@ const NAV = [
   { label: t("nav.prices"), href: "/prices/" },
 ].filter((pill) => SHOW_PREDICTIONS || pill.href !== "/projections/");
 
-/** The preview round's page (/round/<n>/) shows the same preview as /round-preview/, so it marks that pill; a past round's page marks none; a player page marks Players. */
+/** The preview round's page (/round/<n>/) shows the same preview as /round-preview/, so it marks that pill, as does every later round's; a past round's page marks none; a player page marks Players. */
 const isCurrent = (href: string, pathname: string, previewRound: number | null) =>
   href === pathname ||
-  (href === "/round-preview/" && previewRound !== null && pathname === `/round/${previewRound}/`) ||
+  (href === "/round-preview/" && previewRound !== null && Number(/^\/round\/(\d+)\/$/.exec(pathname)?.[1]) >= previewRound) ||
   (href === "/#all-players" && pathname.startsWith("/player/"));
 
 /** On a phone the row scrolls sideways; centre the current pill when it starts out of view. */
